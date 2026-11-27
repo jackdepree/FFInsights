@@ -46,6 +46,8 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 **Environment** (`environment`, the CEO's pick, 2026-11-27: "Ok let's kick off the environment expert"): the conditions a game is played in (weather, roof, surface, rest, travel, altitude) and how they move totals, margins, pace and each side's passing, rushing and kicking. Kickoff in the strategy chat (`projects/environment/BRIEF.md`); the CEO's hunches H123-H127 are in (2026-11-27), with Open-Meteo signed off for forecasts; the CEO picked all three ways to test, and the exploration ran (2026-11-27, GO): a small league-wide tax on yards a play, totals and the play mix, wind under-priced by the closing total, and no team, QB or role sensitivities that repeat. The CEO closed H123-H127 and set the brief around totals, the play mix and the wind bet; the CEO agreed the brief (2026-11-27), and the live forecast collector is in. The build waits for the CEO's go.
 
+**QB talent** (`qb-talent`, the CEO's pick, 2026-11-27: "Let's start the qb-talent expert"): how good a quarterback really is, beyond his teammates, the situation and his sample, as rates with ranges and as points to his team. Kickoff in the strategy chat (`projects/qb-talent/BRIEF.md`); the CEO's hunches come next.
+
 ## Later
 
 - **The remaining experts:** line play, game script, Context (retrospective), VOE (in-season), VOE (retrospective), opportunity quality, vacated opportunity, touchdowns, aging, injury & fatigue, roles & archetypes, QB talent, prospects, kicker & DST, market, crowd, news

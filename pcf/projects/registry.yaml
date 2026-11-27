@@ -835,10 +835,10 @@ projects:
     name: QB true talent
     phase: 1
     status: idea
-    horizon: later
+    horizon: now
     cadence: [in_season]
     depends_on: [context-live, stabilization, skill-over-expected]
-    summary: Completion over expected, sack avoidance and play under pressure, shrunk for sample size.
+    summary: "Completion over expected, sack avoidance and play under pressure, shrunk for sample size. The CEO's pick, 2026-11-27 (\"Let's start the qb-talent expert\"). Kickoff in projects/qb-talent/BRIEF.md: the usual way (EPA per dropback and CPOE after the situation, QBR's credit split, PFF's hand grades, pulls toward a prior, the market's points for a starter) and two analogies (baseball's ERA against FIP; chess engines' accuracy, not results). What we know: sacks, depth and the after-pressure part are his (F20, F21, F33, F40, F45); CPOE and EPA per dropback partly the team's (F13); a QB's VOE plus-minus repeats 0.40; no clutch (F3). The CEO's hunches come next."
 
   - id: prospects
     name: Prospects and rookies
