@@ -1,6 +1,6 @@
 # QB talent: how good a quarterback really is
 
-> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. No recommendation yet: the CEO's hunches come next, word for word, before any research or test.
+> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. The CEO's direction and two hunches (H129, H130) came 2026-11-27, word for word, with a request for the metrics available and more analogies: both are below. The CEO's odds and four questions are asked; the ways to test come after.
 
 ## Why now
 
@@ -72,4 +72,71 @@ It would update between games (in season) and feed:
 
 ## The CEO's direction and hunches (word for word, before any test)
 
-*Waiting for the CEO.*
+**The CEO, 2026-11-27:** "I think it all depends on the information we have available. I would love to separate situation and teammate performance between the choices that a quarterback and the throw the quarterback makes. But I do not know how many options we have to differentiate qb play against his surroundings. I would want to measure basically all stats on two domains, first how well does it follow a qb from game to game and from team to team, second how much impact does it have on cpoe. That way we will be able to tell which features to use to build a score or as an input. I think we could find a measure that has a large effect on qb outcomes but does not carry predictive power, like an interception that was actually a drop by the wide receiver. I think a conditional model would be interesting, maybe we can condition future qb outcomes on his past teammate performances to predict future qb outcomes and then measure the difference. I think I need to know more about the metrics and stats available for this expert. I'd would also help to explore more analogies."
+
+**As read** (Claude's reading, for the CEO to confirm or edit):
+- **The direction:** split a QB's play into **his choices** (where and when he throws) and **his throw** (how well he delivers it), apart from **the situation** and **his teammates**. How far we can go depends on the data, so the catalogue below comes first.
+- **The CEO's method, the two-domain screen:** every stat gets two scores.
+  1. **Does it follow the QB?** It repeats game to game and season to season, and it moves with him when he changes teams.
+  2. **How much does it move his outcomes?** The CEO named CPOE. (A question below: CPOE alone, or EPA per dropback too?)
+
+  A stat that scores on both is a candidate for a QB score or an input. A stat that scores only on the second belongs to his surroundings or to luck.
+- **H129, high impact, no predictive power:** some measures move a QB's results a lot but don't forecast his future, because they belong to his teammates or to luck. The CEO's example is an interception that was really a receiver's drop.
+- **H130, the conditional model:** a QB's future results are forecast better when his past results are read against his past teammates' quality (his receivers and his line). The difference between his results and what his teammates explain is his own part.
+
+The odds for H129 and H130 are asked (Claude's are in `HUNCHES.md`).
+
+## What we can measure: the catalogue (2026-11-27)
+
+**The short version:** the choice and the throw can be told apart, but only from 2022 on. Before that, we see the throw's results and part of his surroundings.
+
+| Years | What's there | What it lets us split |
+|---|---|---|
+| **2022-2024** (FTN charting; 2025 is the vault) | Every dropback hand-charted: which read he threw to, whether the ball was catchable, interception-worthy, dropped or contested, throwaways, out of the pocket, QB-fault sacks, blitzers and rushers | **Choice against throw against teammate**, play by play. Three seasons, so two season-to-season pairs, and few movers |
+| **2018 on** (PFR; participation's coverage) | Bad throws, on-target throws, drops, times pressured, hurried and hit; the defense's coverage (man or zone, and which shell) on each pass | **Throw against teammate** (drops, bad throws), and the coverage he faced |
+| **2016 on** (Next Gen Stats; participation) | Time to throw, aggressiveness (tight-window throws), depth against the sticks, tracking-based CPOE; on each play, pressure, routes and time to throw; receivers' separation and yards after the catch over expected | **The pressure he faced, his receivers' separation and YAC**, and his depth and timing |
+| **1999 on** (play-by-play) | EPA, CPOE (from 2006), air yards and yards after the catch split, scrambles, sacks, interceptions, QB hits, the expected pass rate | **His results after the situation**; air yards against yards after the catch |
+
+**By what each stat measures** (where PCF already knows whose it is, the finding is named):
+
+| | Stats | Source, years | Whose, so far |
+|---|---|---|---|
+| **His choices** | Which read he threw to (first, second, checkdown, designed, scramble drill) | FTN, 2022+ | Not measured |
+| | Throwaways; leaving the pocket | FTN, 2022+ | Not measured |
+| | Aggressiveness (tight windows); depth against the sticks; intended depth | NGS 2016+; pbp | Depth is his (F21) |
+| | Scrambles; time to throw | pbp; NGS and participation 2016+ | Time to throw partly his (F21) |
+| | Sacks, and sacks he caused (QB-fault) | pbp; FTN 2022+ | Sacks are his (F20, F45) |
+| **His throw** | CPOE (two versions: nflverse's from the throw's situation, NGS's from tracking) | pbp 2006+; NGS 2016+ | Partly his (F13), and it doesn't forecast completions (F16) |
+| | Bad throws and on-target throws | PFR, 2018+ | Not measured |
+| | Catchable balls; interception-worthy throws | FTN, 2022+ | Not measured |
+| **His teammates** | Drops (two counts) | PFR 2018+; FTN 2022+ | Not measured |
+| | Receivers' separation and cushion; yards after the catch over expected; contested balls; created receptions | NGS 2016+; FTN 2022+ | Separation and YAC: not measured for QBs |
+| | Pressure, hurries and hits; the line's pressure over expected | participation 2016+; PFR 2018+ | Pressure is half his and half the team's (F33); the line's is the line's (F10) |
+| **The defense and the scheme** | Coverage (man or zone, the shell); box count; rushers and blitzers | participation 2018+; FTN 2022+ | Not measured |
+| | Play action, RPO, screens, motion, no-huddle, shotgun; formation and personnel | FTN 2022+; pbp; participation | The offense's shotgun and no-huddle are the team's (F125) |
+| **The situation** | Down, distance, field position, score, win chance, the expected pass rate | pbp 1999+ | Context-live's expectation takes it out |
+| **His results** | EPA per dropback; completions, yards, touchdowns, interceptions; first downs; success | pbp 1999+ | EPA per dropback partly his (F13); thrown touchdowns over expected weakly his (F65) |
+
+**What PCF has built on top:**
+- **context-live and context-retro:** each play's expected EPA and completion from the situation (and, after the season, the pressure and the box);
+- **skill-over-expected's trait table:** a QB's sacks per dropback and per pressure, depth, time to throw and CPOE, each pulled by stabilization's k;
+- **VOE:** a QB's plus-minus from the 22 on the field.
+
+**The limits:**
+- **The richest split has 3 seasons** (2022-2024), so "follows him from team to team" will rest on a few dozen movers. 2016-2021 can check the parts that exist there.
+- **The other options he had aren't visible.** "Which read he threw to" is the nearest thing to his decision; we don't see whether a better read was open.
+- **Hand-charted flags are judgment calls.** "Interception-worthy" and "catchable" are a charter's opinion, and charters may differ across seasons.
+
+## More analogies (the CEO asked for more)
+
+- **Golf's strokes gained** (for H129). A round is split into off the tee, approach, around the green and putting, each against what a tour player averages from the same spot. Putting swings a week's score the most, but it barely repeats from year to year. Ball striking repeats and forecasts next season. **High impact, little prediction:** the shape of H129. The QB version: interceptions and yards after the catch may be his putting, and depth and sacks his ball striking.
+- **Fund managers: alpha against the market** (for H130). A fund's return is split into what its exposures earned (the market, small companies, value stocks) and what's left, its alpha. Most of a good year is exposure, and most alpha doesn't repeat. **The CEO's conditional model is a factor model:** his teammates are his exposures, and what's left after them is his own part. The finance lesson is that what's left often repeats less than the raw returns.
+- **Adoption studies** (for the screen's first domain). Twin and adoption studies tell nature from nurture by asking whether a trait follows the biological parents or the adoptive home. **A QB who moves is the adoptee:** a stat that stays with him is his; one that takes his new team's level is the team's. It's the "movers keep" test PCF already runs (F13, F20), and it's why we need movers.
+- **Hockey goalies: goals saved above expected.** Save rate is judged against each shot's quality (distance, angle, rebound), so a goalie behind a bad defense isn't blamed for its chances. Even so, goalie talent is notoriously hard to read in a season: most of the spread is the shots. **For QBs:** the conditional model can only work if teammates' quality is measured well. If it isn't, his part is just noise with a new name.
+
+## What the CEO is asked (before the methods)
+
+1. **Do H129 and H130 read right as worded?** Edit freely.
+2. **Your odds for each** (a percentage, and a size if you have one).
+3. **The screen's second domain: CPOE alone, or EPA per dropback too?** CPOE is partly the receivers' (separation and drops move it, F13), so a stat that moves CPOE may still be a teammate's. EPA per dropback is closer to what wins games and what the yardstick and the market read.
+4. **Which years:** the 2022-2024 charting (the full split, few seasons), 2016-2024 (more seasons, a partial split), or both, with the charting as a check?
