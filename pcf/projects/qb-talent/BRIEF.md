@@ -1,6 +1,6 @@
 # QB talent: how good a quarterback really is
 
-> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. The CEO's direction and two hunches (H129, H130) came 2026-11-27, word for word, with a request for the metrics available and more analogies: both are below. The CEO's odds and answers came the same day (H129 70%, H130 45%; the screen's second domain is both EPA per dropback and CPOE; the years are 2016-2024). What we expect and three ways to test are at the end; the CEO chose all three ("I love all three models please test them"). The exploration ran 2026-11-27 (GO): `EXPLORATION.md`, Results. The agreed brief comes after the CEO's direction.
+> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. The CEO's direction and two hunches (H129, H130) came 2026-11-27, word for word, with a request for the metrics available and more analogies: both are below. The CEO's odds and answers came the same day (H129 70%, H130 45%; the screen's second domain is both EPA per dropback and CPOE; the years are 2016-2024). What we expect and three ways to test are at the end; the CEO chose all three ("I love all three models please test them"). The exploration ran 2026-11-27 (GO): `EXPLORATION.md`, Results and the fourth look (the CEO's controls). The CEO closed H129 (held) and H130 (failed) and set a product rule for interceptions. **The brief is drafted at the end, for the CEO's agreement.**
 
 ## Why now
 
@@ -248,3 +248,131 @@ The CEO: "H129; 70%. H130; 45%. Both hunches are good as written. The screens se
 - **Proposed re-test, odds asked:**
   - **H129 with the controls:** each stat's share of game EPA per dropback read after the opponent's pass defense, the game's pace (plays and seconds a play) and his team's designed-run EPA; and each stat's repeat read on opponent-adjusted rates. Claude: 20% that a stat then meets H129's rule (interceptions' 0.19 repeat for stayers is the blocker, and schedule strength barely repeats); about 0 change to the pay test (80% -2% to +2%).
   - **H130 with the controls:** the forecast adds next season's schedule strength (opponents' last-season pass defense), his new team's pace and its run game. The ridge adds the run game and pace as play-level terms. Claude: 30% that one of them then beats his pulled EPA clearly; about +1% (80% -1% to +3%).
+
+## The CEO's closings and product rule (2026-11-27)
+
+**The CEO:** "H129 held. H130 failed. You can draft the brief now. Yes interceptions stay in his rate but aren't his skill as a product rule."
+
+- **H129 held** (by its rule with the CEO's controls), and **H130 failed** (a tie). Both are closed in `HUNCHES.md`.
+- **The product rule:** interceptions stay in a QB's rate (taking them out made every forecast worse), but they are **not shown as his skill.** On his card they appear as luck, beside the stats that are his.
+
+## The brief (draft, 2026-11-27, for the CEO's agreement)
+
+The build starts from this section, `EXPLORATION.md` (its Results, the fourth look and the technical calls), decision 0055 and the registry, and nothing else. It runs at night in the build session.
+
+### The question
+
+For every QB, before each game and before each season:
+- **how good is he, per dropback,** with a range that knows how much we've seen of him?
+- **what will his EPA per dropback be next season,** given his new teammates, schedule and offense?
+- **which parts of his play are his** (he carries them to a new team), and which belong to his teammates, his opponents or luck?
+
+### Why it matters
+
+- **The QB is the one player whose value shows up everywhere.** VOE's QB plus-minus repeats when nobody else's does, a starter change is the roster change that moves a team's forecast (F5), and the market prices it (F7, F50).
+- **Downstream experts need a QB that's measured once:** team-efficiency and Elo (a rating that knows who's at QB), the yardstick's passing board and player projections, and betting when a backup starts.
+- **The map answers questions the forecast can't.** A user asking "is his CPOE his?" or "will his sacks follow him?" gets an answer with a number behind it.
+
+### Terms
+
+- **EPA over the situation:** a dropback's EPA less the season's league mean in its cell (down, distance in four bands, field in four zones, score in three states). Context-live has no EPA edition, so this stands in.
+- **Pulled EPA per dropback:** his rate pulled toward the league by stabilization's shrink (n / (n + k)), then by the second pull's slope fit on earlier seasons (`pcf.validation.stabilize`).
+- **Opponent-adjusted:** a rate less the average, over his games, of how far each opponent's allowed rate (to other teams) sits from the league.
+- **A mover:** a QB whose main team (most dropbacks) changes between seasons.
+- **The map:** each QB stat's two scores, "does it follow him" (split halves, stayers' and movers' repeat, the share movers keep) and "does it move his outcomes" (its share of game EPA per dropback and of game CPOE). These place it in one of four corners.
+- **The style ability:** the one latent ability item response theory found from eight answers on each dropback. It runs from a scrambler (scrambles, deep throws) to a pocket distributor (quick throws, and the sacks of a QB who holds the ball in the pocket).
+- **The credit split:** a play-level ridge with terms for the QB, the targeted receiver, his offense (team-season) and the defense (team-season), heavily shrunk. His term is his part.
+- **The next-season context:** his new team's receivers (their last-season catch over expected and YAC, by last-season targets), its line (quick pressure) and run game, its pace, and his schedule's strength (next season's opponents at their last-season EPA per dropback allowed).
+
+### Builds on
+
+- **The exploration** (`EXPLORATION.md`, the four looks):
+  - the baseline removes 18% of next season's spread;
+  - the map, and the style ability;
+  - nothing combined beats his pulled EPA (the lasso -9% to -15%);
+  - the leads: the credit split +2.6% to +3.3%, and the next-season context beside his EPA +4.4% (-1.1% to +9.2%), both ties;
+  - H129: interceptions don't repeat once the schedule is out, and taking them out costs 2.0%.
+- **Stabilization:** k, the shrink, the second pull and the posterior range (`pcf.validation.stabilize`, decision 0052).
+- **Skill-over-expected:** the QB trait table (sacks per dropback, depth, time to throw, CPOE), read as inputs, not refit.
+- **Context-retro:** the after-pressure part of sacks (F40, F45). From 2023, a QB's whole sack rate stands in.
+- **VOE:** the QB plus-minus (repeats 0.40), read beside the credit split, not merged.
+- **Code:** `explore/data.py` (the dropback table, QB games and seasons), `common.py` (pairs, the pull, the walk, the gain) and the four looks. The logic moves into the package (`pcf.experts.qb_talent`); the scripts stay as exploration.
+- **Already tried, not to redo:**
+  - a lasso of the screened stats, or of all stats;
+  - one stat at a time beside his EPA;
+  - cleaning interceptions or YAC out of his rate;
+  - alpha from a factor model alone;
+  - latent abilities as a forecast;
+  - play-level pace in the credit split;
+  - pace as seconds a snap (0.1% of game EPA).
+
+### Assumptions
+
+- **Next season's EPA per dropback is the right target** (the CEO, 2026-11-27: "next epa per dropback is a great target"). The in-season update is scored on rest of season as a second target.
+- **The situation's cell is enough for the expectation.** An offense that sets up easy situations isn't adjusted beyond it (a stated limit).
+- **More seasons help the richer rungs.** Fits start in 2006 (play-by-play has targeted receivers and CPOE from then), so the credit split and the context get about three times the training pairs the exploration had.
+- **The schedule and his new team are known by kickoff.** A trade or a signing after the season's first week is a stated limit, and who is on his team is read from his team in the season's first game, not from the season's targets (the exploration's small leak). A receiver who joins later in the season isn't counted.
+
+### Goals and the ladder (rule k: a tie goes to the simpler rung)
+
+**Next season's EPA per dropback** (QBs with 200+ dropbacks the season before; 100+ as a second reading):
+1. **The baseline (the simpler side of every tie):** his pulled EPA per dropback, with stabilization's posterior range.
+2. **The next-season context:** rung 1 plus his new team's receivers, line, run game, pace and his schedule, each with one weight fit walk-forward.
+3. **The credit split (I196):** his ridge term, pulled by the second pull, with the penalty from an inner walk on a grid that reaches past where its gain flattens.
+4. **Rungs 2 and 3 together.**
+5. **Trees are not planned:** with about 30 pairs a season there's nothing for them to find that a weight can't. They run only if rung 4 beats rung 1 clearly, as a check.
+
+**The in-season update:** the shipped rung's season-start value, updated after each game with this season's dropbacks through the same shrink. It is scored on his EPA per dropback over the rest of the season.
+
+**The map and the style ability (outputs, not forecasts):**
+- every stat's two scores and its corner, refreshed after each season, with intervals and both floors;
+- the style ability per QB season, with its range.
+
+### Tests (walk-forward; fits from 2006; test seasons 2016-2024; the earlier-seasons check on 2010-2015, W14; the 2025 vault once, at the end)
+
+- **The expert's bar:**
+  - the shipped rung beats a shuffled null (QBs' t-1 values shuffled among QBs the same season, 19 copies) and the league average, with QBs resampled;
+  - each rung above 1 is kept only where it beats the rung below clearly (a 90% interval clear of 0);
+  - movers are reported apart.
+- **The no-noise target (for the CEO's approval):** next season's EPA per dropback (over the situation), the squared error weighted by dropbacks, 2016-2024. The rest of the season's EPA per dropback is the second target.
+- **Gains per season** (W13): every rung's gain for each test season.
+- **Ranges:** his true-talent range's 80% coverage of next season's rate within 75-85%, for starters and for QBs with under 300 dropbacks.
+- **Downstream:** the shipped rating as an input to the yardstick's QB passing yards (next season and next game), against 19 copies. Team-efficiency's offense rating beside the QB rating, on the margin after a starter change (I54's lag, I68's first games).
+- **The map's checks:** **I198** (do CPOE and EPA follow a mover, with 2006-2015's movers added) settles the two unsettled corners. H129's interceptions are re-read on 2006-2024.
+- **Football sanity:** the top and bottom 10 QBs each season, and the style ability's scramblers and pocket passers, read against reputation.
+- **Ideas tested in the build** (W17; odds in `IDEAS.md`):
+  - **I196:** the credit split, with the next-season context;
+  - **I197:** the style ability as a feature for next season's sack rate, QB rushing yards and his team's pass rate over expected;
+  - **I198:** do CPOE and EPA follow a mover.
+- **Fitting ideas not run:** I51 (a probable starter, N1) and I54, I68 and I85 (after a QB change, N4) stay in their batches. They need the rating this build ships, and the build's report lists them with that reason.
+- **Leakage:** every model's checks run (rule c). The next-season context uses only what's known by the season's first kickoff.
+
+### Inputs and outputs
+
+- **Cadence: in season** (rule m), plus a season-start value. It updates after each game.
+- **Inputs:**
+  - play-by-play (dropbacks, EPA, CPOE, air yards, YAC and its expectation, the targeted receiver), 2006 on;
+  - participation (pressure, time to throw, coverage), 2016 on, for the map only;
+  - NGS, PFR and FTN, each from its first season, for the map only;
+  - `team_game.pace` (pace, no-huddle) and the schedule;
+  - stabilization's k and second pull;
+  - skill-over-expected's trait table.
+- **Outputs, saved as walk-forward history in the standard schema:**
+  - **per QB, before each game and each season:** his true-talent EPA per dropback (q10, q50, q90), his next-season forecast (the shipped rung) and, if it ships, his credit-split term;
+  - **per QB season:** the map's stats with their corners, and the style ability with its range;
+  - **interceptions shown as luck:** his interception rate sits in the luck corner of his card, not among his skills (the CEO's product rule).
+
+### How it will be used
+
+- **Team-efficiency and Elo:** a QB-aware offense rating when a starter changes (I54, I68).
+- **The yardstick and player projections:** passing yards and touchdowns, through his rate and his style.
+- **Betting:** backup starts, and season-long QB props (passing yards, interceptions as luck).
+- **Reports:** his card, which shows what's his and what isn't.
+
+### Plan
+
+- **The data and the map** (the exploration's code into the package, fits from 2006).
+- **Rungs 1 to 4, then the in-season update and the ranges.**
+- **The ideas:** I196 is rungs 3 and 4; then I197 and I198.
+- **Downstream, the vault, the results one-pager.**
+- **About one night.** The trees' check and the 100 floor run only if time allows.

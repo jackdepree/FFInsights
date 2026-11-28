@@ -14,3 +14,9 @@
    - the lasso is scaled on features known up to the target season;
    - `design()` sorts its rows, because positional arrays from two calls must align;
    - the readings beyond the pre-registration are marked as such in the outputs.
+9. **The fourth look's controls** (the CEO: "Run the re-test, please"): the opponent's pass defense (EPA per dropback allowed to other teams), his team's plays, seconds a snap over expected and no-huddle share that game, and its season's designed-run EPA. Repeats are read on opponent-adjusted rates.
+10. **The draft brief's calls:**
+    - fits from 2006, test seasons 2016-2024, and the earlier-seasons check on 2010-2015;
+    - trees aren't planned, since about 30 pairs a season leave nothing for them to find;
+    - his team next season is read from its first game, not from the season's targets;
+    - the map and the style ability are outputs, not forecasts.
