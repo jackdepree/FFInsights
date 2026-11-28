@@ -272,6 +272,12 @@ I190's result is about our odds, not football, so it stays in IDEAS.md and here.
 - **An earlier-seasons flag blocks shipping** unless the CEO gives the go (`CLAUDE.md`, W14). *Claude's call:* a flag is a shipped rung that clears the test seasons but reverses, or falls to a tie, on the earlier seasons. Two rungs already shipped with flags: environment's dropbacks tax (0 on 2008-2015) and aging's QB and TE touch share (ties on 2010-2015). They wait for the CEO's word.
 - **Merges:** retro 6 and `pcf/qb-talent` into `main`.
 
+**The CEO's second answers (2026-11-28):** "1; push to main. 2; b. 3; the blocker should only cover reversals, not ties."
+
+- **Push:** `main` pushed to GitHub with the CEO's yes.
+- **The block covers reversals only** (`CLAUDE.md`, W14). *Claude's call:* a reversal is an earlier-seasons interval that sits below zero, the mirror of rule k's tie (an interval that includes zero). A tie is reported, not blocked.
+- **Both flagged rungs go back for a fix (b).** Under the reversals-only rule neither is blocked (dropbacks' −0.01% and aging's +0.26% and +0.07% are ties), so both stay shipped while the fix runs: I228 (dropbacks, night batch N12) and I229 (QB and TE touch share, night batch N2).
+
 ### The case against this retro
 
 - **The CEO's round was one project's claims.** Five of the six failures are environment's, written in one sitting about one expert. P2's "6 of 6" is closer to two independent tests than six.
