@@ -7,6 +7,7 @@ to `interim/aging_build/`. The 2025 vault stays closed: no 2025 outcome is read.
     python -m pcf.experts.aging.run ideas       # I157, I158, I188
     python -m pcf.experts.aging.run yardstick   # next season's share on the rest-of-season boards
     python -m pcf.experts.aging.run checks      # the leakage checks
+    python -m pcf.experts.aging.run recal       # I200: the still-playing chance recalibrated (after next)
     python -m pcf.experts.aging.run history     # the saved outputs and the MLflow attempt
 """
 
@@ -20,7 +21,7 @@ import numpy as np
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="aging.run")
     p.add_argument("command", choices=["data", "next", "career", "ideas", "yardstick", "checks",
-                                       "history"])  # fmt: skip
+                                       "recal", "history"])  # fmt: skip
     p.add_argument("--no-log", action="store_true")
     p.add_argument("--refresh", action="store_true")
     a = p.parse_args(argv)
@@ -49,6 +50,10 @@ def main(argv: list[str] | None = None) -> None:
         from pcf.experts.aging import checks as Ch
 
         Ch.report()
+    elif a.command == "recal":
+        from pcf.experts.aging import recal as Rc
+
+        Rc.report()
     elif a.command == "history":
         from pcf.experts.aging import history as H
 

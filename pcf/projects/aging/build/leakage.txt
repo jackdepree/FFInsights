@@ -1,7 +1,7 @@
 # Aging's leakage checks
 
 - known-at: player-season rows known on or after 1 March of the next season: 0 of 47,890 -> pass
-- code scan of 11 files: random splitters none; reads around the gateway: career.py: line 229: calls read_text(); checks.py: line 104: calls read_text(); data.py: line 56: calls read_parquet() (each a named read of aging's own cache, reports or source) -> pass
+- code scan of 14 files: random splitters none; reads around the gateway: career.py: line 257: calls read_text(); checks.py: line 105: calls read_text(); data.py: line 56: calls read_parquet(); downstream.py: line 28: calls read_text(); history.py: line 102: calls read_parquet(), line 170: calls read_text(), line 193: calls read_text(), line 215: calls read_text(), line 61: calls read_text(), line 69: calls read_parquet(), line 99: calls read_text(); recal.py: line 103: calls read_parquet(), line 95: calls read_text() (each a named read of aging's own cache, reports or source) -> pass
 - future deletion, touch WR, cut after 2017: 702 forecasts for 2016-2018, 0 differ -> pass
 - future deletion, touch WR, cut after 2021: 775 forecasts for 2020-2022, 0 differ -> pass
 - future deletion, touch QB, cut after 2017: 294 forecasts for 2016-2018, 0 differ -> pass

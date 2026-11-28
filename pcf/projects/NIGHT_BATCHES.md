@@ -20,8 +20,8 @@
 
 | Build | Ideas | Status |
 |---|---|---|
-| **`aging`** | I157 (killed), I158 (held in part), I188 (built in `pcf.validation`): all closed by the build | Built 2026-11-27 (`projects/aging/RESULTS.md`); waits for the CEO's spot-check and merge |
-| **`career-snaps`** | I200 (recalibrate the still-playing chance below 40%), I201 (scale snaps left's mean by its bias), I202 (whole-number ranges for seasons left), I205 (draft round in the life table) | Reads aging's history (registry); not kicked off |
+| **`aging`** | I157 (killed), I158 (held in part), I188 (built in `pcf.validation`), I200 (killed, 2026-11-28, the CEO's ask): all closed by the build | Built 2026-11-27; the CEO's spot-check of snaps left done 2026-11-28 (`projects/aging/SPOT_CHECK.md`); waits for the CEO's answer on the scale and the merge |
+| **`career-snaps`** | I201 (snaps left's remaining bias: the share forecast on an unweighted count), I202 (whole-number ranges for seasons left), I205 (draft round in the life table) | Reads aging's history (registry); not kicked off |
 | **`player-opportunity`** | I5 (rookies improve in their first season), I145 (distillation into the crude forecaster: a yardstick change, so it needs the CEO's yes first), I149 (players add up to their team), I152 (role drift), I184 (expected attempts from a forecaster) | The registry's next composite; it isn't kicked off. It waits for the CEO's pick of what comes after aging |
 | **`environment`** | I194 (wind and rain beyond the closing total), I195 (the cold mix beyond the lines), and the CEO's H128 | Brief agreed 2026-11-27; the build waits for the CEO's go |
 | **`market`'s exploration** | I150 (the market's update from open to close as a target) | Waits for odds-collection's lines (free lines only) |

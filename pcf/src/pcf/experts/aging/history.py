@@ -6,11 +6,15 @@ its MLflow attempt. Four variants, each `outputs/aging/<variant>/<run_id>/histor
   `p_nonzero` the still-playing chance, `if_nonzero_*` his share if he plays, `mean` their product
   (the shipped rung's forecast), `q10`-`q90` the mixture's 80% range. Plus `rung`, `range_scale`.
 - `still_playing`: the chance he is on a roster next season (`mean`; `q10`-`q90` the same
-  number): touch rows' logistic for QB-TE (fit from 2002), snap rows' for everyone else.
+  number): touch rows' logistic for QB-TE (fit from 2002), snap rows' for everyone else,
+  recalibrated walk-forward where I200 shipped (`recal.py`; `p_nonzero` in `next_share` is the
+  same chance).
 - `career`: `seasons_left` and `snaps_left` (full horizon, 20 seasons), mean from the chained
   forecast (rung 9) or, where the chain doesn't beat the life table clearly, the life table
   (rung 8); q10-q90 from simulated careers (rung 10), or the life table's own count quantiles;
-  `p_play_1`-`p_play_5`, the chance he's on a roster 1-5 seasons on. Seasons left from the touch
+  `p_play_1`-`p_play_5`, the chance he's on a roster 1-5 seasons on. Snaps left is scaled by the
+  part of a season a survivor spends on a roster where that beats the unscaled forecast clearly
+  (`scaled`; the CEO's spot-check, decision 0056, call 32). Seasons left from the touch
   chain at QB-TE, the snap chain elsewhere; snaps left from the snap chain (origins 2015 on).
 - `position_stage`: the life table and the survivors' mean share by position and years in the
   league, on every season to 2024 (a description for the other experts).
@@ -52,6 +56,11 @@ def _stamp(df: pl.DataFrame, inp: L.Inputs, run_id: str, quantity) -> pl.DataFra
     )  # fmt: skip
 
 
+def _recal_ships(kind: str) -> bool:
+    p = K.report_dir() / "i200.json"
+    return p.exists() and bool(json.loads(p.read_text(encoding="utf-8")).get(kind, {}).get("ships"))
+
+
 def next_share(inp: L.Inputs, verdicts: dict, run_id: str) -> tuple[pl.DataFrame, pl.DataFrame]:
     shares, still = [], []
     for kind in ("touch", "snap"):
@@ -66,7 +75,8 @@ def next_share(inp: L.Inputs, verdicts: dict, run_id: str) -> tuple[pl.DataFrame
                 "if_nonzero_q10", "if_nonzero_q50", "if_nonzero_q90", "rung", "range_scale",
             ))  # fmt: skip
             if (kind == "touch") == (pos in K.SKILL):
-                p = c(f"p:{v['lchamp']}")
+                # I200: the walk-forward recalibrated chance where it shipped (`recal.py`)
+                p = c("p:recal") if "p:recal" in f.columns and _recal_ships(kind) else c(f"p:{v['lchamp']}")
                 st = _stamp(f.with_columns(mean=p, q10=p, q50=p, q90=p), inp, run_id, "still_playing_next_season")
                 still.append(st.select("gsis_id", "season", "input_season", "pos", "as_of", "quantity", "mean",
                                        "q10", "q50", "q90", "model", "model_version", "run_id", "train_end",
@@ -105,6 +115,7 @@ def career(inp: L.Inputs, run_id: str) -> pl.DataFrame:
                 g = (cj.get(kind) or {}).get(key, {}).get("gain")
                 chained = g is not None and g[1] > 0
                 if q == "seasons_left":
+                    sc = None
                     if chained:
                         m, qs = x["sl_full"], x.select("sl_q10", "sl_q50", "sl_q90").to_numpy()
                     else:
@@ -115,16 +126,22 @@ def career(inp: L.Inputs, run_id: str) -> pl.DataFrame:
                     else:
                         per = (x["ltn_full"] / x["lt_full"].clip(1e-9)).to_numpy()
                         m, qs = x["ltn_full"], _count_q(lp) * per[:, None]
+                if q == "snaps_left":
+                    # the spot-check's scale ships only where it beats the unscaled forecast clearly
+                    sc = (cj.get(kind) or {}).get(key, {}).get("rho_chain" if chained else "rho_life")
+                    if not (sc is not None and sc[1] > 0):
+                        rho = x["rho"].to_numpy()
+                        m, qs = m / x["rho"], qs / rho[:, None]
                 qs = np.sort(qs, axis=1)
                 pp = {f"p_play_{h}": (x[f"p_play_{h}"] if chained else x[f"lp_{h}"]) for h in range(1, 6)}
                 rows.append(x.select("gsis_id", input_season="season", pos="pos").with_columns(
                     season=c("input_season") + 1, mean=m, q10=pl.Series(qs[:, 0]), q50=pl.Series(qs[:, 1]),
                     q90=pl.Series(qs[:, 2]), rung=pl.lit("chained" if chained else "life_table"),
-                    quantity=pl.lit(q), **pp))  # fmt: skip
+                    quantity=pl.lit(q), scaled=pl.lit(q == "snaps_left" and sc is not None and sc[1] > 0), **pp))  # fmt: skip
     df = pl.concat(rows, how="diagonal_relaxed")
     return _stamp(df, inp, run_id, c("quantity")).select(
         "gsis_id", "season", "input_season", "pos", "as_of", "quantity", "mean", "q10", "q50", "q90",
-        "model", "model_version", "run_id", "train_end", "cadence", "rung",
+        "model", "model_version", "run_id", "train_end", "cadence", "rung", "scaled",
         *[f"p_play_{h}" for h in range(1, 6)])  # fmt: skip
 
 

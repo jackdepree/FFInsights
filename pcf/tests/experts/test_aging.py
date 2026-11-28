@@ -107,3 +107,44 @@ def test_count_quantiles_from_survival_chances():
     assert q[0].tolist() == [0, 0, 0]
     assert q[1].tolist() == [3, 3, 3]
     assert q[2].tolist() == [1, 1, 3]  # P(N=0)=.05, P(N<=1)=.5, P(N<=2)=.8, P(N<=3)=1
+
+
+def test_roster_part_is_the_survivors_snaps_over_a_full_season():
+    from pcf.experts.aging import career as Ca
+
+    rows = []
+    for s in (2014, 2015):
+        for i in range(6):  # full-season players set the median team snaps: 1,000
+            rows.append({"gsis_id": f"f{i}", "season": s, "pos": "WR", "weeks": 17, "s_num": 500.0, "s_den": 1000.0})
+    # a survivor on a roster half of 2015 at a 50% share: 250 snaps, credited 0.5 x 1,000
+    rows += [{"gsis_id": "h", "season": 2014, "pos": "WR", "weeks": 17, "s_num": 500.0, "s_den": 1000.0},
+             {"gsis_id": "h", "season": 2015, "pos": "WR", "weeks": 8, "s_num": 250.0, "s_den": 500.0}]  # fmt: skip
+    rp = Ca.roster_part(pl.DataFrame(rows))
+    x = rp.filter((c("pos") == "WR") & (c("T") == 2015))
+    assert x["num"][0] == pytest.approx(6 * 500 + 250)
+    assert x["den"][0] == pytest.approx(6 * 500 + 500)
+    assert Ca._rho(rp, "WR", 2015) == pytest.approx(3250 / 3500)
+    assert Ca._rho(rp, "WR", 2014) == 1.0  # nothing known before the first pair
+
+
+def test_recalibrate_uses_earlier_seasons_only_and_low_leaves_the_top_alone():
+    from pcf.experts.aging import recal as Rc
+
+    rng = np.random.default_rng(4)
+    rows = []
+    for t in range(2010, 2016):
+        p = rng.uniform(0.05, 0.95, 400)
+        stay = rng.random(400) < np.clip(p + 0.15 * (p < 0.4), 0, 1)  # low chances stay more
+        rows += [{"gsis_id": f"p{i}", "season": t - 1, "T": t, "pos": "WR", "gone": not stay[i], "pc": p[i]}
+                 for i in range(400)]  # fmt: skip
+    f = pl.DataFrame(rows)
+    iso = Rc.recalibrate(f, "pc", "isotonic")
+    assert (iso.filter(c("T") == 2010)["p:recal"] == iso.filter(c("T") == 2010)["pc"]).all()  # no earlier rows
+    later = Rc.recalibrate(f.with_columns(gone=pl.when(c("T") == 2015).then(True).otherwise(c("gone"))), "pc", "isotonic")
+    keep = c("T") < 2015
+    assert iso.filter(keep)["p:recal"].to_list() == pytest.approx(later.filter(keep)["p:recal"].to_list())
+    low = Rc.recalibrate(f, "pc", "low").filter(c("T") == 2015)
+    top = low.filter(c("pc") >= Rc.LOW)
+    assert (top["p:recal"] == top["pc"]).all()
+    bot = low.filter(c("pc") < 0.3)
+    assert (bot["p:recal"] - bot["pc"]).mean() > 0.05

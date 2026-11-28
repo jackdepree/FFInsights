@@ -1,6 +1,6 @@
 # 0056: aging's build, its technical calls
 
-**Date:** 2026-11-27 · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `aging` (the build of the agreed brief, `projects/aging/BRIEF.md`, the CEO, 2026-11-27: "I agree to the brief. No vetoes. No scope change.") · **Vetoes:** waiting for the CEO (the list is at the end).
+**Date:** 2026-11-27 · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `aging` (the build of the agreed brief, `projects/aging/BRIEF.md`, the CEO, 2026-11-27: "I agree to the brief. No vetoes. No scope change.") · **Vetoes:** none on calls 1-31 (the CEO, 2026-11-28: "No vetoes. Please proceed"). Calls 32-33 came after, from the CEO's answers, and are listed for the CEO.
 
 The odds the build is scored against are the brief's "What we expect" (W16, written before the build) and the ideas' rows in `IDEAS.md` (written 2026-11-25 and 2026-11-26). The ideas' pass rules were written in `ideas.py`'s header at 22:15 local, before the ideas ran. Results: `projects/aging/RESULTS.md`; the reports in `projects/aging/build/`.
 
@@ -47,9 +47,22 @@ The odds the build is scored against are the brief's "What we expect" (W16, writ
 30. **Downstream:** next season's touch share (the `mean`, and beside it the still-playing chance) joined to the rest-of-season receiving and rushing boards by player and season, beside participation, on weeks 1-4 and on every week, against 19 copies shuffled within each week (`score_input(copies=19)`). It is made by the same function that writes the saved history (rule e).
 31. **The 2025 vault stays closed** (the CEO: "Keep 2025 vault closed"). The brief asked for it once at the end; its odds and pass rules are in RESULTS.md, unscored.
 
+## Calls after the CEO's answers (2026-11-28)
+
+32. **Snaps left's scale** (the CEO's spot-check, `projects/aging/SPOT_CHECK.md`).
+    - **Why:** his share is over his roster weeks, so a survivor's snaps are scaled by the part of a season survivors spend on a roster.
+    - **The scale:** survivors' snaps over the chain's credit, per position, on seasons up to the origin (`career.roster_part`, 0.85-0.95). It applies to the chain's mean, its simulated ranges and the life table's snaps.
+    - **Where it ships:** only where it beats the unscaled forecast clearly (rule k): QB, DB on the chain, LS on the life table. History column `scaled`.
+    - **A question for the CEO:** whether to ship it everywhere.
+33. **I200, the still-playing chance recalibrated walk-forward** (`recal.py`). Three versions, each with its pass rule written before its run:
+    - isotonic pooled over a kind's positions;
+    - Platt per position;
+    - isotonic only below 0.4.
+    - **Result:** none pays without a position clearly worse, so the shipped chance stays. `next_share` and `still_playing` would take the recalibrated chance only where it shipped (`i200.json`). `checks.code_scan` names `recal.py`'s reads, and `downstream.py`'s read of `verdicts.json`.
+
 ## For the CEO's veto
 
-All 31 calls above. The ones most worth a look:
+Calls 1-31: no vetoes (2026-11-28). Calls 32-33 are new. The ones that were most worth a look:
 - **3** (dropping camp bodies): it changes which players count as "on a roster" in snap seasons;
 - **11** (the conformal range scale): ranges are tuned to 80% on earlier seasons, not left as fitted;
 - **16** (snaps left at the league's median team snaps): a fast team's starter is undercounted;

@@ -162,8 +162,29 @@ def _q(a: np.ndarray, nP: int, qs=(0.1, 0.5, 0.9)) -> np.ndarray:
     return np.quantile(a.reshape(nP, DRAWS), qs, axis=1).T
 
 
+def roster_part(seasons: pl.DataFrame) -> pl.DataFrame:
+    """Per position and season T: a survivor's snaps on his side against his share times the
+    league's median full-season team snaps of T-1 (what the chain credits him), summed over the
+    players with a row in T-1 (the spot-check, `SPOT_CHECK.md`; decision 0056, call 32). Their
+    ratio, summed over T up to the origin, is the part of a season a survivor spends on a roster
+    (cut, traded away, on a reserve list): the chain's snaps are scaled by it."""
+    side = {q: K.SIDE[q] for q in K.ALL}
+    S = seasons.filter(c("season") >= K.FIRST_SNAP).with_columns(side=c("pos").replace_strict(side, default=None))
+    ts = S.filter(c("weeks") >= 15).group_by("season", "side").agg(TS=c("s_den").median())
+    prev = S.select("gsis_id", season=c("season") + 1)
+    x = S.join(prev, on=["gsis_id", "season"], how="semi").filter(c("s_den") > 0)
+    x = x.join(ts.with_columns(season=c("season") + 1), on=["season", "side"], how="inner")
+    return x.group_by("pos", T="season").agg(num=c("s_num").sum(), den=(c("s_num") / c("s_den") * c("TS")).sum())
+
+
+def _rho(rp: pl.DataFrame, pos: str, s: int) -> float:
+    x = rp.filter((c("pos") == pos) & (c("T") <= s))
+    return float(x["num"].sum() / x["den"].sum()) if x.height and x["den"].sum() > 0 else 1.0
+
+
 def run_kind(inp: L.Inputs, kind: str, verdicts: dict, origins: range) -> pl.DataFrame:
     out = []
+    rp = roster_part(inp.seasons)
     for pos in K.KINDS[kind]:
         v = verdicts[kind][pos]
         uspec, lspec = _spec(v["champ"]), _spec(v["lchamp"])
@@ -192,6 +213,9 @@ def run_kind(inp: L.Inputs, kind: str, verdicts: dict, origins: range) -> pl.Dat
             Sh, Eh, LSh, LEh, cnt, snp = chain(fit, te, k, n_full, team_snaps, seed=s * 31 + len(pos))
             cut = K.LAST - s
             nP = te.height
+            rho = _rho(rp, pos, s) if kind == "snap" else 1.0
+            raw_sn, raw_lt = (Eh[:, :cut].sum(1), LEh[:, :cut].sum(1)) if cut > 0 else (np.zeros(nP), np.zeros(nP))
+            Eh, LEh, snp = Eh * rho, LEh * rho, snp * rho
             cc, cs = cnt[:cut].sum(0) if cut > 0 else np.zeros(nP * DRAWS), snp[:cut].sum(0) if cut > 0 else np.zeros(nP * DRAWS)
             qc, qs_ = _q(cc, nP), _q(cs, nP)
             qf, qfs = _q(cnt.sum(0), nP), _q(snp.sum(0), nP)
@@ -210,6 +234,7 @@ def run_kind(inp: L.Inputs, kind: str, verdicts: dict, origins: range) -> pl.Dat
                 "sl_q10": qf[:, 0], "sl_q50": qf[:, 1], "sl_q90": qf[:, 2],
                 "sn_q10": qfs[:, 0], "sn_q50": qfs[:, 1], "sn_q90": qfs[:, 2],
                 "team_snaps": np.full(nP, team_snaps),
+                "rho": np.full(nP, rho), "sn_cut0": raw_sn, "ltn_cut0": raw_lt,
             }
             cols["ltn_full"] = LEh.sum(1)
             for h in range(H):
@@ -268,8 +293,10 @@ def report(inp: L.Inputs | None = None) -> dict:
         out("")
         if kind == "snap":
             out("**Snaps left** (snap chain; outcomes from weekly snap counts):", "",
-                "| Position | Rows | Snaps seen, mean | Chained, mean | Life table, mean | Chained against the life table | 80% range covers | Covers, young starters |",
-                "|---|---|---|---|---|---|---|---|")
+                "Snaps are scaled by the part of a season a survivor spends on a roster (`rho`, fit on seasons up to the origin; "
+                "the spot-check, SPOT_CHECK.md). It ships where it beats the unscaled forecast clearly (rule k: a tie goes to unscaled).", "",
+                "| Position | Rows | Snaps seen, mean | Chained, unscaled | Chained, scaled | Life table, scaled | Chained against the life table | Scale on the chain | Scale on the life table | 80% range covers | Covers, young starters |",
+                "|---|---|---|---|---|---|---|---|---|---|---|")
             for pos in K.ALL:
                 x = sc.filter((c("pos") == pos) & (c("origin") <= 2023))
                 if x.height < 30:
@@ -278,10 +305,13 @@ def report(inp: L.Inputs | None = None) -> dict:
                 g = K.cluster_gain((y - x["ltn_cut"].to_numpy()) ** 2, (y - x["sn_cut"].to_numpy()) ** 2, x["gsis_id"].to_numpy())
                 inside = (y >= x["sn_q10c"].to_numpy() - 1e-9) & (y <= x["sn_q90c"].to_numpy() + 1e-9)
                 yst = x.with_columns(i=pl.Series(inside)).filter((c("age") < 26) & (c("u") >= c("u").quantile(0.6)))
-                res[kind][f"{pos}_snaps"] = {"gain": g, "coverage": float(inside.mean()),
+                ids = x["gsis_id"].to_numpy()
+                gr = K.cluster_gain((y - x["sn_cut0"].to_numpy()) ** 2, (y - x["sn_cut"].to_numpy()) ** 2, ids)
+                grl = K.cluster_gain((y - x["ltn_cut0"].to_numpy()) ** 2, (y - x["ltn_cut"].to_numpy()) ** 2, ids)
+                res[kind][f"{pos}_snaps"] = {"gain": g, "coverage": float(inside.mean()), "rho_chain": gr, "rho_life": grl,
                                              "coverage_young_starters": float(yst["i"].mean()) if yst.height else None}
-                out(f"| {pos} | {x.height:,} | {y.mean():.0f} | {x['sn_cut'].mean():.0f} | {x['ltn_cut'].mean():.0f} | {K.fmt(g)} | "
-                    f"{100 * inside.mean():.1f}% | {100 * yst['i'].mean():.1f}% ({yst.height}) |")
+                out(f"| {pos} | {x.height:,} | {y.mean():.0f} | {x['sn_cut0'].mean():.0f} | {x['sn_cut'].mean():.0f} | {x['ltn_cut'].mean():.0f} | {K.fmt(g)} | "
+                    f"{K.fmt(gr)} | {K.fmt(grl)} | {100 * inside.mean():.1f}% | {100 * yst['i'].mean():.1f}% ({yst.height}) |")
             out("")
         # by years in the league, pooled positions, test window
         x = sc.filter(c("origin").is_between(2016, 2023))

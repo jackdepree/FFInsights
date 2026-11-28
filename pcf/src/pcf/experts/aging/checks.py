@@ -10,7 +10,7 @@
 4. **The code scan** (`pcf.validation.leakage.scan_code`) on aging's files and the shared
    pull-back module: no random splitter; reads around the gateway only where named (`data.py`
    reads its own cache of rows it read through the gateway; `history.py` and `downstream.py` read
-   aging's own saved walks and reports; `career.py` and `checks.py` read the build's own JSON and
+   aging's own saved walks and reports; `career.py`, `checks.py` and `recal.py` read the build's own JSON and
    source).
 The shuffled-stage null (19 copies) runs in the report.
 """
@@ -95,8 +95,9 @@ def known_at(inp: L.Inputs, out: K.Report) -> bool:
 
 def code_scan(out: K.Report) -> bool:
     expected = {"data.py": ("read_parquet",), "history.py": ("read_parquet", "read_text"),
-                "downstream.py": ("read_parquet",), "career.py": ("read_text",),
-                "checks.py": ("read_text",), "report.py": (), "ideas.py": ()}  # fmt: skip
+                "downstream.py": ("read_parquet", "read_text"), "career.py": ("read_text",),
+                "checks.py": ("read_text",), "recal.py": ("read_parquet", "read_text"), "report.py": (),
+                "ideas.py": ()}  # fmt: skip
     here = Path(__file__).parent
     files = sorted(here.glob("*.py")) + [Path(Lk.__file__).with_name("pullback.py")]
     ok, flags = True, {}
