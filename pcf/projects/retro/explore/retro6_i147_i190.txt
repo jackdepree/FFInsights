@@ -1,0 +1,85 @@
+I190: OUR ODDS, RECALIBRATED BY OUR OWN RECORD (fit on retros 3-5, scored on retro 6)
+
+Claude: 260 past bets, 90 new
+  band 0%-35%:  52 past bets at 23% stated -> recalibrated 34%
+  band 35%-55%:  66 past bets at 43% stated -> recalibrated 31%
+  band 55%-75%:  95 past bets at 61% stated -> recalibrated 57%
+  band 75%-100%:  47 past bets at 81% stated -> recalibrated 77%
+  Brier written 0.174, recalibrated 0.188; written minus recalibrated -0.013 (90% -0.027 to +0.000)
+  the bet (45% it beats the written odds): failed
+
+the CEO: 43 past bets, 8 new
+  band 0%-35%:  13 past bets at 28% stated -> recalibrated 30%
+  band 35%-55%:  12 past bets at 47% stated -> recalibrated 61%
+  band 55%-75%:   9 past bets at 62% stated -> recalibrated 65%
+  band 75%-100%:   9 past bets at 79% stated -> recalibrated 78%
+  Brier written 0.232, recalibrated 0.249; written minus recalibrated -0.017 (90% -0.062 to +0.020)
+  the bet (40% it beats the written odds): failed
+
+
+I147: SEASONS WON AS A VAULT-RISK TEST (the earlier-seasons check standing in for the vault; aging's cells)
+cells with both windows: 54; windows seen: ['earlier', 'test']
+counted on the test seasons (mean gain above 0): 51; held on the earlier seasons: 42; reversed: 9
+seasons won, holders: median 1.00 (n 42); reversers: median 1.00 (n 9)
+AUC 0.52 (90% 0.33 to 0.70); the bet (35% it separates clearly): failed
+
+the cells (test mean gain, seasons won, earlier mean gain):
+  snap/RB/shipped_vs_plain                      test +0.0462  won 100% of 9  earlier -0.0411 (1 seasons)  REVERSED
+  snap/OL/years_on_plain                        test +0.0452  won 100% of 9  earlier +0.0721 (1 seasons)  held
+  snap/DB/shipped_vs_plain                      test +0.0394  won 100% of 9  earlier +0.0111 (1 seasons)  held
+  touch/WR/still_vs_life                        test +0.1715  won 100% of 9  earlier +0.1817 (6 seasons)  held
+  snap/TE/still_vs_life                         test +0.1705  won 100% of 9  earlier +0.2066 (1 seasons)  held
+  snap/TE/years_on_plain                        test +0.0609  won 100% of 9  earlier -0.0586 (1 seasons)  REVERSED
+  snap/DL/years_on_plain                        test +0.0560  won 100% of 9  earlier +0.0597 (1 seasons)  held
+  snap/DL/shipped_vs_plain                      test +0.0663  won 100% of 9  earlier +0.0720 (1 seasons)  held
+  touch/TE/shipped_vs_plain                     test +0.0592  won 100% of 9  earlier +0.0025 (6 seasons)  held
+  touch/WR/shipped_vs_plain                     test +0.0486  won 100% of 9  earlier +0.0567 (6 seasons)  held
+  touch/RB/still_vs_life                        test +0.1264  won 100% of 9  earlier +0.1251 (6 seasons)  held
+  snap/OL/still_vs_life                         test +0.1279  won 100% of 9  earlier +0.1040 (1 seasons)  held
+  snap/WR/still_vs_life                         test +0.1629  won 100% of 9  earlier +0.1872 (1 seasons)  held
+  touch/TE/still_vs_life                        test +0.1430  won 100% of 9  earlier +0.1128 (6 seasons)  held
+  snap/LB/years_on_plain                        test +0.0501  won 100% of 9  earlier +0.0231 (1 seasons)  held
+  snap/LB/still_vs_life                         test +0.1405  won 100% of 9  earlier +0.1519 (1 seasons)  held
+  snap/DB/years_on_plain                        test +0.0394  won 100% of 9  earlier +0.0111 (1 seasons)  held
+  touch/TE/years_on_plain                       test +0.0435  won 100% of 9  earlier +0.0068 (6 seasons)  held
+  touch/QB/still_vs_life                        test +0.1403  won 100% of 9  earlier +0.1342 (6 seasons)  held
+  snap/TE/shipped_vs_plain                      test +0.0609  won 100% of 9  earlier -0.0586 (1 seasons)  REVERSED
+  snap/LB/shipped_vs_plain                      test +0.0501  won 100% of 9  earlier +0.0231 (1 seasons)  held
+  snap/OL/shipped_vs_plain                      test +0.0452  won 100% of 9  earlier +0.0721 (1 seasons)  held
+  snap/RB/years_on_plain                        test +0.0394  won 100% of 9  earlier -0.0421 (1 seasons)  REVERSED
+  snap/WR/years_on_plain                        test +0.0317  won 100% of 9  earlier -0.0227 (1 seasons)  REVERSED
+  snap/WR/shipped_vs_plain                      test +0.0443  won 100% of 9  earlier +0.0050 (1 seasons)  held
+  snap/RB/still_vs_life                         test +0.1311  won 100% of 9  earlier +0.1744 (1 seasons)  held
+  snap/DL/still_vs_life                         test +0.1500  won 100% of 9  earlier +0.1431 (1 seasons)  held
+  snap/DL/age_on_plain+years                    test +0.0109  won 89% of 9  earlier +0.0131 (1 seasons)  held
+  touch/RB/shipped_vs_plain                     test +0.0183  won 89% of 9  earlier +0.0133 (6 seasons)  held
+  touch/RB/years_on_plain                       test +0.0183  won 89% of 9  earlier +0.0133 (6 seasons)  held
+  touch/WR/years_on_plain                       test +0.0360  won 89% of 9  earlier +0.0355 (6 seasons)  held
+  snap/DB/still_vs_life                         test +0.1278  won 89% of 9  earlier +0.0609 (1 seasons)  held
+  touch/TE/mileage_on_plain+years               test +0.0165  won 89% of 9  earlier -0.0041 (6 seasons)  REVERSED
+  touch/QB/age_on_plain+years                   test +0.0109  won 89% of 9  earlier +0.0052 (6 seasons)  held
+  touch/RB/mileage_on_plain+years               test +0.0041  won 78% of 9  earlier +0.0024 (6 seasons)  held
+  snap/DB/age_on_plain+years                    test +0.0045  won 78% of 9  earlier +0.0005 (1 seasons)  held
+  snap/WR/age_on_plain+years                    test +0.0129  won 78% of 9  earlier +0.0271 (1 seasons)  held
+  touch/RB/stars_on_plain+years                 test +0.0039  won 78% of 9  earlier +0.0084 (6 seasons)  held
+  touch/QB/shipped_vs_plain                     test +0.0162  won 67% of 9  earlier -0.0012 (6 seasons)  REVERSED
+  touch/WR/mileage_on_plain+years+age           test +0.0064  won 67% of 9  earlier +0.0055 (6 seasons)  held
+  touch/QB/stars_on_plain+years+age             test +0.0066  won 67% of 9  earlier +0.0095 (6 seasons)  held
+  snap/RB/age_on_plain+years                    test +0.0072  won 67% of 9  earlier +0.0010 (1 seasons)  held
+  touch/WR/age_on_plain+years                   test +0.0129  won 67% of 9  earlier +0.0219 (6 seasons)  held
+  touch/RB/age_on_plain+years                   test +0.0079  won 67% of 9  earlier +0.0024 (6 seasons)  held
+  snap/LB/age_on_plain+years                    test +0.0047  won 67% of 9  earlier +0.0189 (1 seasons)  held
+  snap/WR/mileage_on_plain+years+age            test +0.0107  won 56% of 9  earlier +0.0291 (1 seasons)  held
+  snap/OL/age_on_plain+years                    test +0.0004  won 56% of 9  earlier +0.0026 (1 seasons)  held
+  snap/TE/mileage_on_plain+years                test +0.0085  won 56% of 9  earlier +0.0842 (1 seasons)  held
+  touch/QB/mileage_on_plain+years+age           test +0.0043  won 56% of 9  earlier -0.0155 (6 seasons)  REVERSED
+  snap/RB/mileage_on_plain+years+age            test +0.0005  won 56% of 9  earlier +0.0067 (1 seasons)  held
+  touch/QB/years_on_plain                       test +0.0055  won 56% of 9  earlier -0.0063 (6 seasons)  REVERSED
+
+environment beside it (RESULTS.md, the shipped and near-shipped rungs): seasons won of 9, earlier-seasons gain 2008-2015
+  dropbacks (shipped)                    won 6 of 9; earlier -0.01%  REVERSED (to about 0)
+  pass rate over expected (shipped)      won 7 of 9; earlier +0.92%  held
+  yards a play (shipped)                 won 7 of 9; earlier +0.31%  held
+  totals linear (not shipped)            won 6 of 9; earlier +0.23%  held
+
+(reading after the run) touch only, 6 earlier seasons: 21 counted, 4 reversed; AUC 0.85 (90% 0.62 to 1.00)
