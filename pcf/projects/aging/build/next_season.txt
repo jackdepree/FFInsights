@@ -1,0 +1,207 @@
+# Aging's build: next season (rungs 1-7)
+
+Gains are the share of the simpler rung's weighted squared error (usage) or log loss (still playing) removed, on target seasons 2016-2024; 90% intervals from resampling players. A rung is kept only where its interval clears 0. The 2025 vault stays closed.
+
+### touch share, QB (898 scored rows, targets 2016-2024)
+- years on plain: +0.88% (+0.13% to +1.64%) -> kept
+- age on plain+years: +1.19% (+0.15% to +2.19%) -> kept
+- mileage on plain+years+age: +0.55% (-0.11% to +1.22%) -> not kept (tie: the simpler rung)
+- stars on plain+years+age: +0.46% (-1.17% to +2.18%) -> not kept (tie: the simpler rung)
+- trees on plain+years+age's inputs: -4.15% (-7.91% to -0.44%) -> tie or worse: linear ships
+- shipped `plain+years+age` against the plain baseline: +2.06% (+0.57% to +3.57%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.22% over plain) -> pass
+- still playing: life table, then years on plain +2.98% (+1.70% to +4.37%) kept; age on plain+years +0.37% (-0.60% to +1.38%) not kept; mileage on plain+years +4.53% (+2.93% to +6.31%) kept
+  plain logistic against the life table +7.26% (+3.72% to +10.91%); shipped `plain+years+mileage` against the life table +14.10% (+10.51% to +17.80%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 3.6 points; 0.37/0.60 (n 5), 0.48/0.50 (n 14), 0.56/0.60 (n 67), 0.65/0.63 (n 140), 0.75/0.74 (n 166), 0.85/0.85 (n 213), 0.95/0.97 (n 293)
+- ranges: 80% coverage 82.7% (in 75-85%); range score 5.271 points of share; by group under 26 81.7%, 26-29 78.4%, 30+ 89.0%, movers 79.2%, stayers 84.2%
+- earlier seasons (2010-2015, 583 rows): shipped against plain +0.26% (-1.34% to +1.79%); still playing against the life table +14.02% (+9.53% to +18.08%); years as kept -0.36% (-1.63% to +0.99%); age as kept +0.61% (-0.35% to +1.59%)
+
+### touch share, RB (1,604 scored rows, targets 2016-2024)
+- years on plain: +1.74% (+0.95% to +2.50%) -> kept
+- age on plain+years: +0.85% (-0.11% to +1.80%) -> not kept (tie: the simpler rung)
+- mileage on plain+years: +0.42% (-0.23% to +0.97%) -> not kept (tie: the simpler rung)
+- stars on plain+years: +0.27% (-1.02% to +1.61%) -> not kept (tie: the simpler rung)
+- trees on plain+years's inputs: -4.35% (-7.87% to -0.78%) -> tie or worse: linear ships
+- shipped `plain+years` against the plain baseline: +1.74% (+0.95% to +2.50%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.22% over plain) -> pass
+- still playing: life table, then years on plain +1.49% (+0.84% to +2.08%) kept; age on plain+years -0.04% (-0.47% to +0.41%) not kept; mileage on plain+years +2.95% (+1.45% to +4.50%) kept
+  plain logistic against the life table +8.68% (+6.61% to +10.99%); shipped `plain+years+mileage` against the life table +12.69% (+10.39% to +15.14%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 10.5 points; 0.27/0.71 (n 7), 0.36/0.43 (n 28), 0.46/0.43 (n 84), 0.56/0.62 (n 208), 0.65/0.55 (n 272), 0.75/0.72 (n 338), 0.85/0.86 (n 327), 0.94/0.96 (n 340)
+- ranges: 80% coverage 79.0% (in 75-85%); range score 1.651 points of share; by group under 26 76.7%, 26-29 82.4%, 30+ 82.9%, movers 75.9%, stayers 79.8%
+- earlier seasons (2010-2015, 1,079 rows): shipped against plain +1.31% (+0.26% to +2.29%); still playing against the life table +12.37% (+9.57% to +14.89%); years as kept +1.31% (+0.26% to +2.29%)
+
+### touch share, WR (2,236 scored rows, targets 2016-2024)
+- years on plain: +3.79% (+2.35% to +5.20%) -> kept
+- age on plain+years: +1.10% (+0.20% to +1.93%) -> kept
+- mileage on plain+years+age: +0.96% (-0.38% to +2.27%) -> not kept (tie: the simpler rung)
+- trees on plain+years+age's inputs: -0.75% (-3.45% to +1.73%) -> tie or worse: linear ships
+- shipped `plain+years+age` against the plain baseline: +4.85% (+3.28% to +6.45%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.12% over plain) -> pass
+- still playing: life table, then years on plain +1.95% (+0.63% to +3.08%) kept; age on plain+years +0.62% (+0.06% to +1.16%) kept; mileage on plain+years+age +3.34% (+1.68% to +4.99%) kept
+  plain logistic against the life table +12.11% (+9.98% to +14.08%); shipped `plain+years+age+mileage` against the life table +17.22% (+14.04% to +20.21%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 6.3 points; 0.06/0.80 (n 5), 0.17/0.33 (n 9), 0.26/0.38 (n 13), 0.36/0.41 (n 68), 0.46/0.49 (n 161), 0.55/0.49 (n 285), 0.65/0.59 (n 311), 0.75/0.71 (n 342), 0.85/0.85 (n 409), 0.95/0.96 (n 633)
+- ranges: 80% coverage 82.1% (in 75-85%); range score 1.276 points of share; by group under 26 80.6%, 26-29 82.5%, 30+ 89.7%, movers 79.4%, stayers 82.8%
+- earlier seasons (2010-2015, 1,305 rows): shipped against plain +5.63% (+3.70% to +7.57%); still playing against the life table +18.11% (+14.22% to +21.91%); years as kept +3.52% (+1.90% to +5.18%); age as kept +2.18% (+1.08% to +3.30%)
+
+### touch share, TE (1,255 scored rows, targets 2016-2024)
+- years on plain: +4.30% (+2.76% to +5.76%) -> kept
+- age on plain+years: -0.14% (-0.87% to +0.63%) -> not kept (tie: the simpler rung)
+- mileage on plain+years: +1.63% (+0.85% to +2.43%) -> kept
+- trees on plain+years+mileage's inputs: -8.62% (-13.66% to -3.64%) -> tie or worse: linear ships
+- shipped `plain+years+mileage` against the plain baseline: +5.86% (+3.95% to +7.71%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.02% over plain) -> pass
+- still playing: life table, then years on plain +2.85% (+1.26% to +4.22%) kept; age on plain+years +0.00% (-0.55% to +0.52%) not kept; mileage on plain+years +4.87% (+3.51% to +6.29%) kept
+  plain logistic against the life table +7.51% (+4.92% to +10.23%); shipped `plain+years+mileage` against the life table +14.53% (+11.78% to +17.47%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 10.5 points; 0.17/0.50 (n 2), 0.24/0.50 (n 2), 0.37/0.50 (n 10), 0.46/0.47 (n 49), 0.56/0.45 (n 121), 0.65/0.59 (n 217), 0.75/0.71 (n 281), 0.85/0.86 (n 294), 0.95/0.95 (n 279)
+- ranges: 80% coverage 81.0% (in 75-85%); range score 0.908 points of share; by group under 26 80.1%, 26-29 82.0%, 30+ 81.8%, movers 79.8%, stayers 81.4%
+- earlier seasons (2010-2015, 742 rows): shipped against plain +0.07% (-2.77% to +2.61%); still playing against the life table +11.33% (+7.09% to +15.41%); years as kept +0.56% (-1.50% to +2.33%); mileage as kept -0.49% (-1.99% to +0.96%)
+
+### snap share, QB (898 scored rows, targets 2016-2024)
+- years on plain: -0.58% (-1.23% to +0.06%) -> not kept (tie: the simpler rung)
+- age on plain: +0.39% (-0.57% to +1.31%) -> not kept (tie: the simpler rung)
+- mileage on plain: +0.56% (-0.31% to +1.46%) -> not kept (tie: the simpler rung)
+- stars on plain: -0.85% (-2.85% to +1.31%) -> not kept (tie: the simpler rung)
+- trees on plain's inputs: -5.14% (-9.26% to -1.17%) -> tie or worse: linear ships
+- shipped `plain` against the plain baseline: +0.00% (+0.00% to +0.00%)
+- still playing: life table, then years on plain +2.14% (+1.01% to +3.32%) kept; age on plain+years -0.28% (-1.15% to +0.53%) not kept; mileage on plain+years +4.57% (+2.55% to +6.70%) kept
+  plain logistic against the life table +9.68% (+6.58% to +13.05%); shipped `plain+years+mileage` against the life table +15.66% (+12.11% to +19.42%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 9.5 points; 0.37/1.00 (n 1), 0.45/0.56 (n 9), 0.56/0.60 (n 52), 0.64/0.58 (n 92), 0.75/0.66 (n 141), 0.86/0.84 (n 245), 0.95/0.95 (n 358)
+- ranges: 80% coverage 80.8% (in 75-85%); range score 5.496 points of share; by group under 26 80.3%, 26-29 75.0%, 30+ 87.4%, movers 74.6%, stayers 83.5%
+- earlier seasons: none walkable (snap counts begin 2013)
+
+### snap share, RB (1,604 scored rows, targets 2016-2024)
+- years on plain: +3.90% (+2.77% to +5.09%) -> kept
+- age on plain+years: +0.80% (+0.02% to +1.62%) -> kept
+- mileage on plain+years+age: +0.11% (-0.56% to +0.73%) -> not kept (tie: the simpler rung)
+- stars on plain+years+age: -0.47% (-2.02% to +1.11%) -> not kept (tie: the simpler rung)
+- trees on plain+years+age's inputs: -13.94% (-17.56% to -10.60%) -> tie or worse: linear ships
+- shipped `plain+years+age` against the plain baseline: +4.67% (+3.12% to +6.26%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.10% over plain) -> pass
+- still playing: life table, then years on plain +2.70% (+1.55% to +3.71%) kept; age on plain+years -0.00% (-0.33% to +0.34%) not kept; mileage on plain+years +1.13% (+0.14% to +2.06%) kept
+  plain logistic against the life table +9.57% (+7.11% to +12.12%); shipped `plain+years+mileage` against the life table +13.00% (+10.38% to +15.74%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 17.5 points; 0.27/0.64 (n 11), 0.35/0.53 (n 36), 0.46/0.47 (n 106), 0.55/0.53 (n 238), 0.65/0.64 (n 283), 0.75/0.76 (n 282), 0.85/0.86 (n 311), 0.94/0.95 (n 337)
+- ranges: 80% coverage 79.7% (in 75-85%); range score 3.704 points of share; by group under 26 77.2%, 26-29 81.6%, 30+ 91.9%, movers 76.6%, stayers 80.5%
+- earlier seasons (2015-2015, 175 rows): shipped against plain -4.11% (-11.65% to +2.98%); still playing against the life table +17.44% (+10.48% to +23.28%); years as kept -4.21% (-11.19% to +2.65%); age as kept +0.10% (-1.51% to +1.48%)
+
+### snap share, WR (2,236 scored rows, targets 2016-2024)
+- years on plain: +3.25% (+2.26% to +4.24%) -> kept
+- age on plain+years: +1.15% (+0.11% to +2.11%) -> kept
+- mileage on plain+years+age: +1.28% (-0.05% to +2.58%) -> not kept (tie: the simpler rung)
+- trees on plain+years+age's inputs: -6.50% (-9.56% to -3.27%) -> tie or worse: linear ships
+- shipped `plain+years+age` against the plain baseline: +4.37% (+2.97% to +5.78%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.03% over plain) -> pass
+- still playing: life table, then years on plain +1.52% (+0.49% to +2.35%) kept; age on plain+years +0.48% (+0.03% to +0.92%) kept; mileage on plain+years+age +3.12% (+1.49% to +4.75%) kept
+  plain logistic against the life table +12.02% (+10.05% to +13.92%); shipped `plain+years+age+mileage` against the life table +16.46% (+13.66% to +19.07%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 10.8 points; 0.08/0.57 (n 7), 0.14/0.17 (n 6), 0.27/0.67 (n 9), 0.36/0.47 (n 79), 0.45/0.45 (n 202), 0.55/0.52 (n 299), 0.65/0.65 (n 303), 0.75/0.74 (n 370), 0.85/0.86 (n 476), 0.94/0.97 (n 485)
+- ranges: 80% coverage 82.8% (in 75-85%); range score 5.387 points of share; by group under 26 81.2%, 26-29 85.0%, 30+ 85.6%, movers 82.4%, stayers 82.9%
+- earlier seasons (2015-2015, 220 rows): shipped against plain +0.50% (-4.45% to +5.17%); still playing against the life table +18.72% (+11.40% to +25.35%); years as kept -2.27% (-4.61% to -0.40%); age as kept +2.71% (-2.24% to +7.36%)
+
+### snap share, TE (1,255 scored rows, targets 2016-2024)
+- years on plain: +5.57% (+3.59% to +7.21%) -> kept
+- age on plain+years: -0.50% (-2.24% to +1.10%) -> not kept (tie: the simpler rung)
+- mileage on plain+years: +0.83% (-0.38% to +1.93%) -> not kept (tie: the simpler rung)
+- trees on plain+years's inputs: -6.04% (-10.16% to -2.34%) -> tie or worse: linear ships
+- shipped `plain+years` against the plain baseline: +5.57% (+3.59% to +7.21%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.16% over plain) -> pass
+- still playing: life table, then years on plain +5.01% (+2.53% to +7.13%) kept; age on plain+years -0.61% (-1.36% to +0.04%) not kept; mileage on plain+years +2.59% (+1.38% to +3.89%) kept
+  plain logistic against the life table +10.70% (+7.78% to +13.67%); shipped `plain+years+mileage` against the life table +17.37% (+14.03% to +20.74%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 12.5 points; 0.15/0.17 (n 6), 0.26/0.38 (n 16), 0.36/0.49 (n 45), 0.46/0.52 (n 94), 0.55/0.54 (n 151), 0.65/0.60 (n 189), 0.75/0.73 (n 192), 0.85/0.87 (n 252), 0.95/0.96 (n 310)
+- ranges: 80% coverage 83.2% (in 75-85%); range score 4.934 points of share; by group under 26 82.1%, 26-29 83.4%, 30+ 86.8%, movers 84.8%, stayers 82.8%
+- earlier seasons (2015-2015, 131 rows): shipped against plain -5.86% (-13.63% to +0.85%); still playing against the life table +20.66% (+11.18% to +29.65%); years as kept -5.86% (-13.63% to +0.85%)
+
+### snap share, OL (3,224 scored rows, targets 2016-2024)
+- years on plain: +4.45% (+2.87% to +5.93%) -> kept
+- age on plain+years: +0.05% (-0.31% to +0.38%) -> not kept (tie: the simpler rung)
+- trees on plain+years's inputs: -5.65% (-7.89% to -3.47%) -> tie or worse: linear ships
+- shipped `plain+years` against the plain baseline: +4.45% (+2.87% to +5.93%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.15% over plain) -> pass
+- still playing: life table, then years on plain +6.07% (+4.35% to +7.63%) kept; age on plain+years -0.02% (-0.43% to +0.37%) not kept
+  plain logistic against the life table +7.31% (+5.44% to +9.06%); shipped `plain+years` against the life table +12.93% (+10.98% to +14.89%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 15.2 points; 0.08/0.29 (n 7), 0.16/0.27 (n 11), 0.26/0.48 (n 29), 0.35/0.50 (n 42), 0.45/0.50 (n 122), 0.56/0.57 (n 195), 0.66/0.65 (n 555), 0.75/0.73 (n 628), 0.86/0.86 (n 556), 0.95/0.95 (n 1079)
+- ranges: 80% coverage 81.9% (in 75-85%); range score 7.197 points of share; by group under 26 81.6%, 26-29 81.0%, 30+ 84.5%, movers 83.6%, stayers 81.4%
+- earlier seasons (2015-2015, 330 rows): shipped against plain +7.21% (+2.92% to +11.56%); still playing against the life table +10.40% (+3.90% to +16.62%); years as kept +7.21% (+2.92% to +11.56%)
+
+### snap share, DL (2,887 scored rows, targets 2016-2024)
+- years on plain: +5.75% (+4.13% to +7.30%) -> kept
+- age on plain+years: +1.11% (+0.46% to +1.87%) -> kept
+- trees on plain+years+age's inputs: -9.14% (-11.40% to -6.93%) -> tie or worse: linear ships
+- shipped `plain+years+age` against the plain baseline: +6.79% (+5.00% to +8.62%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.19% over plain) -> pass
+- still playing: life table, then years on plain +4.46% (+3.20% to +5.74%) kept; age on plain+years -0.17% (-0.77% to +0.37%) not kept
+  plain logistic against the life table +11.16% (+9.15% to +13.16%); shipped `plain+years` against the life table +15.13% (+12.93% to +17.28%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 17.1 points; 0.16/0.00 (n 5), 0.27/0.12 (n 25), 0.36/0.53 (n 43), 0.46/0.48 (n 90), 0.55/0.57 (n 201), 0.65/0.62 (n 373), 0.75/0.71 (n 495), 0.85/0.83 (n 672), 0.95/0.95 (n 983)
+- ranges: 80% coverage 81.1% (in 75-85%); range score 4.491 points of share; by group under 26 79.3%, 26-29 82.8%, 30+ 83.0%, movers 81.5%, stayers 81.0%
+- earlier seasons (2015-2015, 298 rows): shipped against plain +7.20% (+3.53% to +10.47%); still playing against the life table +14.31% (+8.33% to +19.80%); years as kept +5.97% (+3.24% to +8.46%); age as kept +1.31% (-1.50% to +3.96%)
+
+### snap share, LB (2,700 scored rows, targets 2016-2024)
+- years on plain: +5.01% (+3.96% to +6.06%) -> kept
+- age on plain+years: +0.49% (-0.26% to +1.21%) -> not kept (tie: the simpler rung)
+- trees on plain+years's inputs: -8.76% (-11.07% to -6.50%) -> tie or worse: linear ships
+- shipped `plain+years` against the plain baseline: +5.01% (+3.96% to +6.06%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.28% over plain) -> pass
+- still playing: life table, then years on plain +5.20% (+3.96% to +6.37%) kept; age on plain+years +0.17% (-0.14% to +0.48%) not kept
+  plain logistic against the life table +9.51% (+7.39% to +11.57%); shipped `plain+years` against the life table +14.22% (+11.93% to +16.48%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 5.6 points; 0.17/0.67 (n 6), 0.26/0.22 (n 9), 0.36/0.42 (n 53), 0.45/0.49 (n 131), 0.56/0.57 (n 227), 0.66/0.66 (n 509), 0.74/0.72 (n 565), 0.86/0.90 (n 469), 0.95/0.96 (n 731)
+- ranges: 80% coverage 79.6% (in 75-85%); range score 5.626 points of share; by group under 26 80.1%, 26-29 77.3%, 30+ 84.4%, movers 76.0%, stayers 80.7%
+- earlier seasons (2015-2015, 300 rows): shipped against plain +2.31% (-0.32% to +5.13%); still playing against the life table +15.19% (+10.82% to +19.97%); years as kept +2.31% (-0.32% to +5.13%)
+
+### snap share, DB (3,792 scored rows, targets 2016-2024)
+- years on plain: +3.96% (+3.15% to +4.78%) -> kept
+- age on plain+years: +0.44% (-0.07% to +0.90%) -> not kept (tie: the simpler rung)
+- trees on plain+years's inputs: -6.50% (-8.36% to -4.82%) -> tie or worse: linear ships
+- shipped `plain+years` against the plain baseline: +3.96% (+3.15% to +4.78%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +0.09% over plain) -> pass
+- still playing: life table, then years on plain +4.52% (+3.46% to +5.65%) kept; age on plain+years -0.11% (-0.50% to +0.26%) not kept
+  plain logistic against the life table +9.19% (+7.55% to +10.75%); shipped `plain+years` against the life table +13.29% (+11.36% to +15.04%)
+  shuffled-stage null: beats 19 of 19 -> pass
+  calibration by tenths (bins with 30+ rows): worst gap 18.4 points; 0.07/0.00 (n 2), 0.17/0.00 (n 10), 0.26/0.42 (n 33), 0.35/0.54 (n 78), 0.45/0.54 (n 132), 0.55/0.55 (n 235), 0.66/0.64 (n 592), 0.75/0.69 (n 785), 0.85/0.85 (n 736), 0.95/0.95 (n 1189)
+- ranges: 80% coverage 81.8% (in 75-85%); range score 6.142 points of share; by group under 26 80.6%, 26-29 82.2%, 30+ 86.3%, movers 81.8%, stayers 81.7%
+- earlier seasons (2015-2015, 390 rows): shipped against plain +1.11% (-1.90% to +3.81%); still playing against the life table +6.09% (-1.48% to +13.16%); years as kept +1.11% (-1.90% to +3.81%)
+
+### snap share, K (340 scored rows, targets 2016-2024)
+- years on plain: +1.53% (-1.51% to +4.73%) -> not kept (tie: the simpler rung)
+- age on plain: +0.82% (-2.94% to +4.95%) -> not kept (tie: the simpler rung)
+- trees on plain's inputs: -8.43% (-14.03% to -2.63%) -> tie or worse: linear ships
+- shipped `plain` against the plain baseline: +0.00% (+0.00% to +0.00%)
+- still playing: life table, then years on plain -0.20% (-1.30% to +0.83%) not kept; age on plain -0.96% (-2.64% to +0.79%) not kept
+  plain logistic against the life table +8.53% (+2.73% to +14.19%); shipped `plain` against the life table +8.53% (+2.73% to +14.19%)
+  calibration by tenths (bins with 30+ rows): worst gap 5.7 points; 0.45/1.00 (n 1), 0.57/0.40 (n 10), 0.66/0.72 (n 18), 0.76/0.73 (n 70), 0.86/0.81 (n 113), 0.93/0.88 (n 128)
+- ranges: 80% coverage 80.8% (in 75-85%); range score 2.721 points of share; by group under 26 81.9%, 26-29 83.3%, 30+ 77.3%, movers 74.3%, stayers 83.2%
+- earlier seasons: none walkable (snap counts begin 2013)
+
+### snap share, P (297 scored rows, targets 2016-2024)
+- years on plain: +0.53% (-1.65% to +2.81%) -> not kept (tie: the simpler rung)
+- age on plain: +3.80% (+1.53% to +6.48%) -> kept
+- trees on plain+age's inputs: -0.43% (-10.16% to +8.76%) -> tie or worse: linear ships
+- shipped `plain+age` against the plain baseline: +3.80% (+1.53% to +6.48%)
+- shuffled-stage null: beats 19 of 19 copies (the copies' best +2.19% over plain) -> pass
+- still playing: life table, then years on plain -1.14% (-3.06% to +0.86%) not kept; age on plain +2.11% (-0.14% to +4.66%) not kept
+  plain logistic against the life table +7.23% (-0.92% to +13.93%); shipped `plain` against the life table +7.23% (-0.92% to +13.93%)
+  calibration by tenths (bins with 30+ rows): worst gap 16.5 points; 0.34/0.00 (n 1), 0.45/0.80 (n 5), 0.56/0.50 (n 4), 0.66/0.38 (n 8), 0.77/0.84 (n 62), 0.84/0.85 (n 173), 0.94/0.77 (n 44)
+- ranges: 80% coverage 83.3% (in 75-85%); range score 2.814 points of share; by group under 26 78.8%, 26-29 84.0%, 30+ 88.2%, movers 83.0%, stayers 83.4%
+- earlier seasons: none walkable (snap counts begin 2013)
+
+### snap share, LS (295 scored rows, targets 2016-2024)
+- years on plain: +3.38% (-1.02% to +7.83%) -> not kept (tie: the simpler rung)
+- age on plain: +1.53% (-1.74% to +4.79%) -> not kept (tie: the simpler rung)
+- trees on plain's inputs: -5.06% (-9.80% to -0.49%) -> tie or worse: linear ships
+- shipped `plain` against the plain baseline: +0.00% (+0.00% to +0.00%)
+- still playing: life table, then years on plain +0.49% (-4.52% to +5.90%) not kept; age on plain -1.92% (-6.95% to +3.03%) not kept
+  plain logistic against the life table +5.36% (-3.25% to +14.10%); shipped `plain` against the life table +5.36% (-3.25% to +14.10%)
+  calibration by tenths (bins with 30+ rows): worst gap 10.6 points; 0.48/1.00 (n 1), 0.66/0.67 (n 3), 0.76/0.68 (n 19), 0.86/0.89 (n 137), 0.94/0.84 (n 135)
+- ranges: 80% coverage 84.5% (in 75-85%); range score 2.092 points of share; by group under 26 93.0%, 26-29 81.3%, 30+ 83.2%, movers 85.2%, stayers 84.4%
+- earlier seasons: none walkable (snap counts begin 2013)
+
+Pooled touch: shipped against plain +3.63% (mean over positions); still playing against the life table +14.64%
+Pooled snap: shipped against plain +3.51% (mean over positions); still playing against the life table +12.65%

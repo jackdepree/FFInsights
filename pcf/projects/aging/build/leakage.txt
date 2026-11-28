@@ -1,0 +1,22 @@
+# Aging's leakage checks
+
+- known-at: player-season rows known on or after 1 March of the next season: 0 of 47,890 -> pass
+- code scan of 14 files: random splitters none; reads around the gateway: career.py: line 257: calls read_text(); checks.py: line 105: calls read_text(); data.py: line 56: calls read_parquet(); downstream.py: line 28: calls read_text(); history.py: line 100: calls read_text(), line 103: calls read_parquet(), line 173: calls read_text(), line 196: calls read_text(), line 218: calls read_text(), line 62: calls read_text(), line 70: calls read_parquet(); recal.py: line 103: calls read_parquet(), line 95: calls read_text() (each a named read of aging's own cache, reports or source) -> pass
+- future deletion, touch WR, cut after 2017: 702 forecasts for 2016-2018, 0 differ -> pass
+- future deletion, touch WR, cut after 2021: 775 forecasts for 2020-2022, 0 differ -> pass
+- future deletion, touch QB, cut after 2017: 294 forecasts for 2016-2018, 0 differ -> pass
+- future deletion, touch QB, cut after 2021: 309 forecasts for 2020-2022, 0 differ -> pass
+- future deletion, snap DL, cut after 2017: 928 forecasts for 2016-2018, 0 differ -> pass
+- future deletion, snap DL, cut after 2021: 999 forecasts for 2020-2022, 0 differ -> pass
+- future deletion, snap OL, cut after 2017: 1018 forecasts for 2016-2018, 0 differ -> pass
+- future deletion, snap OL, cut after 2021: 1118 forecasts for 2020-2022, 0 differ -> pass
+- test-label scrambling, touch WR, outcomes from 2018 on: 476 forecasts for 2017-2018, 0 move -> pass
+- test-label scrambling, touch WR, outcomes from 2022 on: 529 forecasts for 2021-2022, 0 move -> pass
+- test-label scrambling, touch QB, outcomes from 2018 on: 197 forecasts for 2017-2018, 0 move -> pass
+- test-label scrambling, touch QB, outcomes from 2022 on: 215 forecasts for 2021-2022, 0 move -> pass
+- test-label scrambling, snap DL, outcomes from 2018 on: 626 forecasts for 2017-2018, 0 move -> pass
+- test-label scrambling, snap DL, outcomes from 2022 on: 694 forecasts for 2021-2022, 0 move -> pass
+- test-label scrambling, snap OL, outcomes from 2018 on: 696 forecasts for 2017-2018, 0 move -> pass
+- test-label scrambling, snap OL, outcomes from 2022 on: 773 forecasts for 2021-2022, 0 move -> pass
+
+all passed: True

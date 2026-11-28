@@ -1,0 +1,39 @@
+# Aging's build: the ideas (I157, I158, I188)
+
+Pass rules: `pcf/src/pcf/experts/aging/ideas.py`'s header, written before the run.
+
+## I157: wear in efficiency through rushing mileage after 29
+
+- QB: B (with rushing mileage) against A +1.46% (-1.33% to +3.83%) (177 rows)
+- RB: B (with rushing mileage) against A -0.69% (-1.30% to -0.19%) (74 rows)
+- WR: B (with rushing mileage) against A -0.07% (-0.63% to +0.41%) (150 rows)
+- TE: B (with rushing mileage) against A -1.12% (-2.66% to +0.02%) (118 rows)
+- **pooled: -0.11% (-0.93% to +0.56%) -> failed** (Claude 30%; size 0.3-1%)
+- the pull-back null (I188): I157 rushing mileage (29+): raw +0.006078 (-0.0009198 to +0.01316); beyond his level +0.003888 (-5.113e-05 to +0.007804); 1,200 rows, 448 players -> no effect
+
+## I158: stars keep their jobs beyond their play
+
+- I158 star, QB: raw +48.01 pts (+41.56 to +54.28); beyond his level +3.369 pts (+1.091 to +5.639); 2,001 rows, 418 players -> beyond the pull-back (0s)
+- I158 star, RB: raw +14.85 pts (+12.76 to +16.52); beyond his level +1.357 pts (+0.4879 to +2.224); 3,651 rows, 1,020 players -> beyond the pull-back (0s)
+- **pooled QB and RB: stars' leftover beyond their level and efficiency +2.10 pts of share (+0.90 to +3.19) -> pass 1 held** (Claude 45%)
+- stars with a positive leftover at s (378 seasons): their leftover at s+1 -1.17 pts (-3.09 to +0.54) -> pass 2 failed (Claude 35%)
+
+## I188: the pull-back null as a shared check
+
+- star band QB under 26: raw +57.2 pts (+49.25 to +64.85); beyond his level +11.61 pts (+7.056 to +15.48); 790 rows, 345 players -> beyond the pull-back
+- star band QB 26-29: raw +55.58 pts (+46.78 to +63.62); beyond his level +7.348 pts (+2.047 to +11.73); 620 rows, 225 players -> beyond the pull-back
+- star band QB 30+: raw +44.95 pts (+35.22 to +54.2); beyond his level +3.693 pts (+0.01489 to +6.875); 585 rows, 139 players -> beyond the pull-back
+- star band RB under 26: raw +20.96 pts (+19.1 to +22.75); beyond his level +3.231 pts (+2.065 to +4.425); 2,094 rows, 889 players -> beyond the pull-back
+- star band RB 26-29: raw +15.45 pts (+12.89 to +17.73); beyond his level +1.382 pts (+0.1204 to +2.617); 1,189 rows, 482 players -> beyond the pull-back
+- star band RB 30+: raw +8.112 pts (+4.522 to +11.67); beyond his level -0.1253 pts (-2.39 to +1.613); 360 rows, 158 players -> the pull-back
+- H119 comeback after a full decline, beyond method 1 (pulled rate, age): raw +0.07115 mEPA (-13.95 to +13.71); beyond his level +20.21 mEPA (+7.477 to +33.43); 5,197 rows, 1,438 players -> beyond the pull-back
+- H119 comeback after a full decline, beyond his own last seasons: raw +0.07115 mEPA (-13.95 to +13.71); beyond his level +2.076 mEPA (-10.7 to +15.17); 5,197 rows, 1,438 players -> no effect
+- H117 kept efficiency in a usage decline, beyond method 1 (pulled rate, age): raw -22.55 mEPA (-58.6 to +16.32); beyond his level -65.51 mEPA (-98.94 to -33.73); 488 rows, 392 players -> beyond the pull-back
+- H117 kept efficiency in a usage decline, beyond his own last seasons: raw -22.55 mEPA (-58.6 to +16.32); beyond his level -32.16 mEPA (-62.97 to -4.157); 488 rows, 392 players -> beyond the pull-back
+
+Re-runs of the exploration's kinds (their own rules read beyond method 1's level): falling under the pull-back (clear beyond method 1, not beyond his own seasons): H119 comeback after a full decline. The bet itself (50%) is on another past kinds result, H80, which needs skill-over-expected's tables: not scored here. Seconds a claim: median 0.2, max 0.5 -> held (Claude 70%: about a minute).
+
+Times (W18):
+- I157: 22:13:51 to 22:13:51
+- I158: 22:13:51 to 22:13:53
+- I188: 22:13:53 to 22:13:55
