@@ -1,0 +1,52 @@
+THE CEO'S FIRST NUMBERS (8 hunches with a verdict)
+  claim   bets 7, held 2, average odds 59%, Brier 0.236
+  method  bets 1, held 0, average odds 45%, Brier 0.203
+  all     bets 8, held 2, average odds 57%, Brier 0.232
+  the re-test numbers (H129, H130 with the controls): Brier 0.312; held 1 of 2 at 25%
+  given after the result, scored apart when settled: H136 separate runs and passes (given after the fifth look's tie; still open, the build re-tests)
+  CEO odds under 50%  3 bets, held 0
+  CEO odds 50-70%     4 bets, held 1
+  CEO odds 75% and up 1 bets, held 1
+
+CLAUDE ON THE CEO'S CLAIMS AS WORDED (W6)
+  bets 8, held 2, average odds 45%, Brier 0.121
+  head to head on the same 8: CEO closer 1, Claude 7, level 0
+    H123 conditions add up, 3+ of them (environment)             CEO 80%  Claude 95%  held  -> Claude
+    H124 roles under rain and wind                               CEO 70%  Claude 10%  failed  -> Claude
+    H125 pace moves with the weather                             CEO 70%  Claude 15%  failed  -> Claude
+    H126 home field is conditional                               CEO 30%  Claude 20%  failed  -> Claude
+    H127 where the largest effects are                           CEO 60%  Claude 85%  failed  -> CEO
+    H128 roles and schemes as a weather matchup                  CEO 30%  Claude 15%  failed  -> Claude
+    H129 high impact, no predictive power (qb-talent; held with  CEO 70%  Claude 85%  held  -> Claude
+    H130 the conditional model (qb-talent)                       CEO 45%  Claude 35%  failed  -> Claude
+
+CLAUDE'S SIDE BETS, IDEAS AND BUILD ODDS
+  bets 82, came true 35 (43%), average odds 47%, Brier 0.180
+  by band:
+    0% to 35%:  24 bets, came true 12%, average odds 24%
+    35% to 55%:  23 bets, came true 30%, average odds 41%
+    55% to 75%:  26 bets, came true 65%, average odds 62%
+    75% to 100%:   9 bets, came true 89%, average odds 80%
+  by source:
+    env-explore   13 bets, came true  4, average odds 34%, Brier 0.156
+    env-build     15 bets, came true  8, average odds 48%, Brier 0.122
+    env-spot       9 bets, came true  8, average odds 60%, Brier 0.170
+    aging-build    4 bets, came true  2, average odds 45%, Brier 0.151
+    aging-spot     4 bets, came true  1, average odds 42%, Brier 0.169
+    N1             6 bets, came true  5, average odds 67%, Brier 0.179
+    retro5-A       4 bets, came true  0, average odds 40%, Brier 0.174
+    qb-explore    14 bets, came true  3, average odds 46%, Brier 0.270
+    qb-fifth      13 bets, came true  4, average odds 45%, Brier 0.193
+  confident (70%+) and failed: 3: The fix: bias within 5% at 8+ of 11 (70%); Sacks and depth both his and matter (75%); D of 2+ wins (70%)
+  low (35% or under) and came true: 5: H123 side a, 3+ beside the obvious inputs (35%); H126 side, the cold mix by a point in sample (30%); I191 usage momentum counts on a board (30%); H129 meets its rule with the controls (Claude) (20%); d without the opponent, next game (35%)
+
+SIZES (W15: a middle and an 80% range; nominal coverage 80%)
+  65 sizes, in the range 36 (55%)
+    env-explore   6 of  8
+    env-build    11 of 18
+    env-spot      3 of  4
+    aging-build   3 of  9
+    aging-spot    0 of  1
+    N1            1 of  3
+    qb-explore    3 of  7
+    qb-fifth      9 of 15

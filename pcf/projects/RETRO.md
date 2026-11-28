@@ -5,7 +5,271 @@
 - **A pattern is a hypothesis, not a finding.** It was fitted after the fact, on a few dozen verdicts that come in clusters (one project can supply most of a pattern). It earns trust only by predicting verdicts before they're known, which is what the predictions table is for.
 - **Confidence means:** low, medium, high: roughly 60%, 75%, 90% sure the stated outcome happens. A retro scores them by counting how many in each band came true.
 - **Where things go:** new ideas go in [IDEAS.md](IDEAS.md) as Claude's (I46 on); the CEO's edits can turn one into a hunch ([HUNCHES.md](HUNCHES.md)). Accepted workflow changes go in `CLAUDE.md`.
-- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12).
+- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds.
+
+---
+
+## Retro 6 (2026-11-28)
+
+> The CEO, 2026-11-28: "Retro 6 now please."
+
+**Why now:** two builds have finished since retro 5, `environment` (built 2026-11-27 to 28, merged) and `aging` (built 2026-11-27 to 28, merged 9d136c3), so W12's retro is due. Night batch N1 (participation v2) ran too. `qb-talent`'s exploration (five looks) and brief sit on `pcf/qb-talent`, not merged. Its build has the CEO's go for tonight. Its bets are scored here from the branch.
+
+**Read:** hunches H123 to H136, every idea closed or opened since retro 5 (I187 to I225), findings F137 to F164, both builds' RESULTS and SPOT_CHECK files, N1's batch file, and qb-talent's EXPLORATION and BRIEF (on its branch).
+
+**The steps,** in the charter's order: 1. sort the backlog; 2. score the predictions and measure the process (W18); 3. run the ideas homed here; 4. update the patterns; 5. rehearsal; 6. dreaming; 7. new ideas and predictions; 8. the findings table; 9. how we're working.
+
+**What we expected (W16):** a retro like retro 5. The CEO's claims hold about 70% and Claude's middle band runs high. The ideas homed here are a coin flip at best. Only what went against that is told in detail below.
+- **Against the frame:** the CEO's claims held 2 of 8, the worst round so far. Every failure was a conditional claim (step 4, P2).
+- **Against the frame:** Claude's 80% size ranges covered 55%.
+
+### 1. The backlog, sorted (2026-11-28)
+
+**Every open idea already had a home** (W17, kept by both builds and N1): 57 are open on main after this retro, each in a build or a night batch (`NIGHT_BATCHES.md`). On `pcf/qb-talent`, I196 to I199 are homed in its build, and I221 and I224 graduated into its brief.
+
+**Opened and closed since retro 5:**
+- **Environment's build:** I194 graduated and I195 killed. I210 graduated (the market's move toward the wind). I211 to I215 opened, with homes in N11 and N12.
+- **Aging's build:** I157 killed, I158 held in part, I188 built into `pcf.validation`, I200 killed. I201 to I205 opened, with homes in `career-snaps`, N2 and N8.
+- **N1:** I138, I51 and I191 graduated (I191 flagged small); I11, I15 and I16 killed. I220 opened (home: `player-opportunity`'s build).
+- **This retro:** I190 and I147 killed (step 3).
+
+**Nothing was closed as "not planned" this round:** every home is a build or batch on the plan.
+
+**Open hunches:**
+- **H135** (the CEO's bye-week read, 75%) is tested in `player-opportunity`'s build, with I220.
+- **H136** (separate runs and passes for QBs, 60%, on `pcf/qb-talent`) is re-tested in qb-talent's build on 2006 onward.
+- **H6** waits for N10 (I141).
+- **H18** waits for the contract table's join.
+- **H71 and H74** belong to a VOE look.
+
+### 2. How the predictions scored ([`retro/explore/retro6_calibration.py`](retro/explore/retro6_calibration.py), output [`.txt`](retro/explore/retro6_calibration.txt))
+
+**What's scored:** every bet written before its test since retro 5 that now has a result, including:
+- environment's exploration, build and spot-check;
+- aging's build and spot-check;
+- N1;
+- retro 5's group A;
+- qb-talent's exploration and fifth look (from its branch).
+
+"Held in part" counts as held, as before. **H136's 60% was given after the fifth look's tie,** so it's scored apart when the build settles it.
+
+**The CEO's first numbers: 8 hunches (H123 to H130), 2 held.**
+
+| | Bets | Held | Average odds | Brier |
+|---|---|---|---|---|
+| **Retro 6: all** | 8 | 2 (25%) | 57% | **0.232** |
+| Football claims | 7 | 2 | 59% | 0.236 |
+| Methods | 1 | 0 | 45% | 0.203 |
+| Retro 5, for comparison | 9 | 7 (78%) | 49% | 0.262 |
+
+- **The two that held were both additive claims:** H123 (the conditions add up) and H129 (a QB's impact is high but doesn't forecast).
+- **The six that failed were all conditional claims,** five of them environment's:
+  - H124, roles under rain and wind;
+  - H125, pace moves with the weather;
+  - H126, home field is conditional;
+  - H127, where the largest effects are;
+  - H128, a weather matchup of roles and schemes;
+  - H130, qb-talent's conditional model.
+- **Step 4 reads this as P2.**
+- **By band:**
+  - Under 50%: 3 bets, none held.
+  - 50-70%: 4 bets, 1 held.
+  - 75% and up: 1 bet, held.
+- **Running total over five retros:** claims held 29 of 44 (66%); methods 8 of 23 (35%).
+
+**Claude on the CEO's claims as worded (W6): 8 bets, average odds 45%, Brier 0.121.**
+- **Head to head:** Claude was closer on 7 of 8; the CEO was closer on H127.
+- Claude's low numbers on the conditional claims (10-20%) carried it.
+- This reverses retro 5, where the CEO was closer bet by bet.
+
+**Claude's side bets, ideas and build odds: 82 bets, 35 came true (43%) at average odds of 47%. Brier 0.180,** the best of the four retros scored this way (retro 3: 0.260, retro 4: 0.220, retro 5: 0.233; a coin: 0.250).
+
+| Claude's stated odds | Bets | Came true | Average odds |
+|---|---|---|---|
+| 0 to 35% | 24 | 12% | 24% |
+| 35 to 55% | 23 | **30%** | 41% |
+| 55 to 75% | 26 | 65% | 62% |
+| 75% and up | 9 | 89% | 80% |
+
+- **The 35-55% band came true 30% for the third retro running** (retro 4: 29%, retro 5: 30%). It's the one band that misses the same way every time.
+- **The low band swung back:** 41% came true at retro 5, 12% now. That swing is why I190 failed (step 3).
+- **By source:**
+  - The environment build was the sharpest (Brier 0.122).
+  - qb-talent's first exploration was the worst (0.270): 3 of 14 came true at 46%. Its methods failed where Claude gave them even odds.
+- **Three confident bets (70%+) failed:**
+  - aging's fix bringing the bias within 5% at 8+ of 11 positions (70%);
+  - sacks and depth both being the QB's and mattering (75%);
+  - qb-talent's rating D winning on 2+ (70%).
+
+**Sizes (W15, its first round): 36 of 65 landed in Claude's 80% range (55%).**
+
+| Source | In the range |
+|---|---|
+| Environment's exploration | 6 of 8 |
+| Environment's build | 11 of 18 |
+| Environment's spot-check | 3 of 4 |
+| Aging's build | **3 of 9** |
+| Aging's spot-check | 0 of 1 |
+| N1 | 1 of 3 |
+| qb-talent's exploration | 3 of 7 |
+| qb-talent's fifth look | 9 of 15 |
+
+- **The misses run both ways, about evenly:** 14 above the range, 12 below and 3 that can't be placed. So the middles are fine and the ranges are too narrow. Claude's "80%" ranges behave like 50% ranges.
+- **Above the range:** mostly new information or plain measurement.
+  - the weather taxes on pass rate over expected, yards a play and the yardstick;
+  - still playing and seasons left;
+  - N1's report-status recalibration;
+  - the opponent in qb-talent's rating;
+  - a QB's runs a game repeating at 0.93.
+- **Below the range:** mostly methods on the same data.
+  - the weather matchup (H128) and the stars' input;
+  - the screened, ability and clean-pressured QB rates;
+  - pooling seasons.
+- **This is P4 again, in sizes:** a method that re-reads the same plays falls short of its middle, and a new column overshoots its range (P17, step 4).
+
+**The process (W18; [`retro6_costs.py`](retro/explore/retro6_costs.py), output [`.txt`](retro/explore/retro6_costs.txt)):**
+
+**The charging is fixed.** Each message is now charged to the folder it ran in, not to its session's branch. A worktree that held a second build is split by the branch name at the time.
+
+Since retro 5 (2026-11-27 on), in tokens:
+
+| Work | Messages | Cached input (millions) | Output (millions) |
+|---|---|---|---|
+| Aging's build | 220 | 48.5 | 0.25 |
+| Environment's build | 166 | 40.2 | 0.21 |
+| qb-talent's exploration (five looks) and brief | 155 | 33.9 | **0.28** |
+| Merges (the main-merge worktree) | 175 | 32.5 | 0.09 |
+| Aging's exploration and brief | 150 | 33.4 | 0.20 |
+| Environment's exploration | 98 | 23.4 | 0.16 |
+| N1 (a night batch) | 104 | 20.2 | 0.09 |
+| Retro 6 so far | 23 | 7.0 | 0.03 |
+| **All** | 1,157 | 250.8 | 1.38 |
+
+- **A project costs about 70-80 million cached tokens from exploration to build.** That's about 0.4 to 0.5 million output. The build is a bit more than half of it.
+- **Merges cost 13% of everything since retro 5** (32.5 million), about two thirds of a build. Each one re-reads the big tables (IDEAS, FINDINGS, NIGHT_BATCHES) to settle conflicts, and six merges ran on main in two days.
+- **A night batch costs about half a build** (N1: 20 million).
+- **Not done yet: costs per idea.** The builds don't yet log each idea's start and end time, so an idea's tokens can't be split from its build's.
+
+**How often a result changed at a check:**
+
+| Check | Count | Changed what ships? |
+|---|---|---|
+| The CEO's spot-checks | 2 | **1 of 2.** Aging's snaps left: the cause was the partial season (A held, B failed, C in part), and snaps left is now scaled at every position (the CEO's word). Environment's wind bet: 8 of 9 bets held, ships unchanged |
+| The earlier-seasons check (W14, its first round) | 2 builds | **0 of 2**, though it flagged 5 shipped cells. Environment: dropbacks fell to 0 on 2008-2015 (shipped, flagged). Aging: QB and TE touch tied on 2010-2015; RB and TE snap tied on 2015 |
+| Re-runs | 3 bugs | Environment's empty copies list and the wind bet's read were caught in unlogged runs, before any number was scored. **qb-talent's `design()` row order changed one written reading:** abilities beside EPA went from −18% to −1.4% on the rerun (every other number unchanged). The verdict didn't change |
+
+### 3. The ideas homed here, run (2026-11-28, discovery only; [`retro6_i147_i190.py`](retro/explore/retro6_i147_i190.py), output [`.txt`](retro/explore/retro6_i147_i190.txt))
+
+| Idea | Result | Claude's odds |
+|---|---|---|
+| **I190,** our odds recalibrated by our own record | **Killed.** A map from four bands of stated odds to each band's past hit rate (retros 3-5: Claude 260 bets, the CEO 43; smoothed toward the stated odds with the weight of 5 bets) loses to the written odds for both authors. Claude: Brier 0.174 written, 0.188 recalibrated (90% of the difference 0.000 to 0.027). The CEO: 0.232 against 0.249. The map lifted Claude's low band to 34%, and this round it came true 12%. The bands swing from retro to retro, so a map fit on the past doesn't carry | 45% it beats Claude's odds: **failed**. 40% the CEO's: **failed** |
+| **I147,** seasons won as a vault-risk test | **Killed as worded.** The vault stays closed, so the earlier-seasons check stood in for it, on aging's 54 cells with both windows (W13's per-season gains). 51 gained on 2016-2024 and 9 reversed earlier. Seasons won can't tell them apart: 45 of 51 won 8 or 9 of 9 (AUC 0.52, 90% 0.33 to 0.70). **A reading after the run, not pre-registered:** on the touch kind alone, whose earlier window is 6 seasons, not one, AUC 0.85 (0.62 to 1.00) on 4 reversals. That's too few to graduate. W14 found every reversal directly, so the count adds nothing as a gate. F165 | 35% it separates clearly: **failed**. 55% for F62: unscored (F62's per-season gains weren't saved) |
+
+- **Both failed, as the frame expected.** Neither leaves a tool to build.
+- **I190's lesson is for step 9:** the one band that misses the same way three times running (35-55%) is worth a rule. A map over all bands isn't.
+
+### 4. The patterns, updated
+
+| # | Pattern | New for it | New against it, or its limit |
+|---|---|---|---|
+| P2 | **"A matters only against B" fails** | **Six of the CEO's conditional claims failed this round:** H124, H125, H126, H127, H128 and H130. Also the cold mix (I195), the weather's scheme gap (F158), travel beside Elo (I192, retro 5) and qb-talent's conditional rates. H123 held as worded: the conditions **add up**, each on its own. A conditional *bias* in the market's close is real (F150, the wind) | The market is the exception: the close under-prices wind and rain (F150, F152). That's a gap in someone else's forecast, not a team's or player's interaction |
+| P4 | **Methods tie the simple version, or lose** | qb-talent's fifth look: pooling seasons, clean and pressured rates and capped EPA all tied or lost for next season. Aging: trees (F145) and the stars input (F144) tied. Sizes: methods fell below their ranges (step 2) | **The rating paid, through new information:** qb-talent's play-by-play rating gains +2.7% next game, most of it from the opponent, and still beats the simpler pooled-rate-plus-opponent version by +0.7%. P4 still reads "new information beats a clever re-read of the same information" |
+| P5 | The gains are where history is stale or blind | The weather (F153: the play mix pays the tax beyond the previous-8 means and the lines); report status for the chance he plays (F160); the opponent for a QB's next game | |
+| P13 | Bodies and usage hold | Aging: years in the league is the clock (F140), still playing is usage then years then mileage (F141), and mileage is durability (F143) | H135 (a bye's rest) is the next body claim; N1 found the miss is real (F163) |
+| P14 | Real but small loses to the board's noise | F144 (stars keep their usage, doesn't pay), F163 (the bye miss: the flag doesn't pay), F164 (game script adds nothing to snap share), F148 (aging's share adds nothing beside participation) | |
+| P15 | League-wide rates plus who is present | Home field isn't conditional on team (H126). Weather's effects are league-wide straight lines (F155) | |
+| **P17 (new)** | **New information overshoots its size; re-reading undershoots** | Step 2: of 26 placed size misses, the 14 above were mostly new columns (weather, survival, report status, the opponent) and the 12 below mostly methods on the same data | A hypothesis from one round of W15. Retro 7 checks whether the split holds when the bets are tagged before their results |
+
+**What the patterns say to do:**
+- A conditional claim should be bet low and tested as "does it add beyond the plain terms" (P2). Additive claims about bodies, usage and new information are where the CEO's claims hold.
+- A size for new information should reach well above its middle; a method's should reach below zero (P17, step 9's W19).
+
+### 5. Rehearsal
+
+**What was re-read:** F137 to F164 (the two builds and N1), against each other, qb-talent's branch and this retro's step 3.
+
+**No re-run this time, by design.** W14's earlier-seasons check already re-scored both builds' shipped rungs out of time, inside the builds. A rehearsal re-run would repeat it. The new out-of-time read is I147's (step 3).
+
+| Finding | What later work says | Done |
+|---|---|---|
+| F133 (retro 5: a Questionable listing pays through the chance he sits) | F160: participation's `active` is too sure on every listed status, and a recalibration by status fixes it (+2.8% of log loss). It's the mechanism F133 guessed | Supports; no change |
+| F159 (a walk trained on every season since 2000 over-forecasts runs) | The same trap can sit in any long walk with a league trend: qb-talent's 2006+ re-test, pace, participation. Nobody has checked | I226 (step 6) |
+| F163 (starters play more off a bye) and I56 (teams run more after a bye; its build form failed) | The bye is about **who** plays, not the team's play mix (P15) | H135 and I220 test it in `player-opportunity` |
+| F148 (aging's share adds nothing beside participation, next game) | I203 puts aging's share into stabilization's next-season ridge, a different horizon. F148 is next game, where participation has the season's snaps | I203's odds lowered (step 7) |
+| F145 (trees lose on career stage) and I103 and I117 (trees win on play-grain boards) | Trees pay with many rows and lose on season-grain samples of a few thousand | A limit, noted on F145's row; no change |
+| F119 (sacks per dropback and depth are the QB's) | qb-talent's fifth look: splitting clean and pressured plays lost (−4.9% next season), and "sacks and depth both his and matter" (Claude, 75%) failed. That's the forecast, not the trait | Supports F119 as a trait; no change |
+
+### 6. Dreaming
+
+**What was read:** all 225 ideas, the 164 findings and the 136 hunches (qb-talent's on its branch). Two threads stood out since retro 5:
+- the opponent carried qb-talent's in-season rating;
+- the league's drift trips walks trained on every season.
+
+Two dreams, tagged `dream, retro 6` in IDEAS.md, each with its home (W17):
+
+| # | The dream | From | Claude's odds | Home |
+|---|---|---|---|---|
+| I226 | **The league's drift, in every long walk:** the signed miss by season for every walk that trains on all earlier seasons (pace, participation, the crude forecaster, Elo's margin), and a season trend or a recent-seasons window where it drifts | F159, I213, the CEO's 2006+ re-test | 50% another expert's signed miss trends clearly by season; if so, about +0.3% of that board's squared error from a trend term (80% −0.1% to +1.5%) | N6 (harness and ranges) |
+| I227 | **The opponent in every next-game player forecast:** a receiver's or a back's next game beside the defense's shrunk allowed rate (yards a target, a carry), as qb-talent's rating did for QBs | qb-talent's rating (+2.7% next game, mostly the opponent), P5 | 40% it is clear on 1+ of the receiving and rushing boards beside opportunity-quality; about +0.3% (80% −0.1% to +1.5%) | N5 (team ratings), which builds the defense's rates |
+
+**How the dreams have done** (tested so far):
+- **Paid (3 of 9):** I146 (as a discovery), I152's form (stabilization's trend) and I191 (graduated, flagged small, in N1).
+- **Failed, small or unclear:** I151 (small), I153 (failed), I148 (unclear), I187 (failed), and now I147 and I190 (both failed).
+- A third paid, near the project-born rate (42%), on a tiny count.
+
+### 7. New ideas and predictions
+
+**New ideas:** the two dreams (I226, I227). No other new idea came out of this retro's tests.
+
+**Predictions moved by this retro** (every other open idea's and hunch's prediction stands as last written):
+
+| Bet | Was | Now | Why |
+|---|---|---|---|
+| I203, aging's share in stabilization's ridge | 40% | **30%** | F148: aging's share added nothing beside participation; stabilization's ridge already has the player's last two seasons |
+| I213, a level that follows the league | 65% | **70%** | F159: the over-forecast of runs grows to 0.73 a team-game since 2022; I226 generalizes it |
+| H18, schemes predict whom teams pay (Claude's number) | 30% | **25%** | P2 and P15: team-level conditional claims keep failing |
+
+### 8. The findings table
+
+One new row:
+- **F165 (I147):** seasons won doesn't tell which inputs will reverse on other seasons. The earlier-seasons check itself is what finds a reversal.
+
+I190's result is about our odds, not football, so it stays in IDEAS.md and here.
+
+### 9. How we're working
+
+**How retro 5's accepted changes went:**
+
+| Change | How it went |
+|---|---|
+| W13, per-season gains saved | Worked for aging (I147 ran on it); environment saved its rungs' seasons won |
+| W14, the earlier-seasons check | Worked: it ran in both builds and flagged 5 shipped inputs, but changed nothing that ships. It's cheap, and its flags are what I147 hoped to add |
+| W15, sizes as a middle and an 80% range | **Kept, but too narrow:** 55% coverage. The middles are fine; the widths aren't |
+| W16, the expectation frame | Worked: both builds' reports led with it, and the spot-checks went straight to what broke it (aging's snaps-left bias) |
+| W17, no standing backlog | Worked: 57 open, all homed; nothing fell through |
+| W18, measure the process | Started: costs by folder, and the change count above. Per-idea costs still need the builds' timestamps |
+
+**Proposed now** (the CEO accepts, edits or rejects):
+
+| # | Change | Why |
+|---|---|---|
+| W19 | **Wider size ranges, shaped by kind.** A method on the same data gets a range whose low end goes below zero (it can lose). A new column of information gets a high end of at least twice its middle. Claude checks each range against "would I be surprised 1 time in 5?" | 55% coverage, misses even on both sides (step 2), split the way P17 says |
+| W20 | **Claude's "about even" bets are shaded down.** A bet Claude would write at 35-55% is written 10 points lower, unless Claude writes why this one is different | The band came true 29-30% three retros running, at 41-44% stated. I190 showed a map over every band doesn't carry, but this one band never swung |
+| W21 | **Merges are batched.** The build chat merges main into a branch once, just before its own merge, not after every other merge. The strategy chat doesn't merge main into a branch it isn't building | Merges were 13% of all tokens since retro 5, about two thirds of a build |
+
+**Questions for the CEO:**
+1. The conditional claims failed 6 of 6 this round, and your additive claims held. Do you want to keep betting on conditional claims (they're your pushes, and a failure closes a path), or move your bets toward "what adds"?
+2. Should builds log each idea's start and end time, so retro 7 can cost each idea (W18's last part)? It costs a line per idea in each build's report.
+3. W14's earlier-seasons check flagged dropbacks (it falls to 0 on 2008-2015) but dropbacks shipped. Should a flag on earlier seasons block shipping, or only be reported, as now?
+
+### The case against this retro
+
+- **The CEO's round was one project's claims.** Five of the six failures are environment's, written in one sitting about one expert. P2's "6 of 6" is closer to two independent tests than six.
+- **qb-talent's bets are scored from an unmerged branch.** If its build changes a verdict (H136's re-test on 2006+), those scores move.
+- **The size misses were placed above or below by hand,** from each bet's label; three couldn't be placed. P17 rests on that sorting, which was done after the results were known.
+- **I147's touch-only reading was chosen after the run.** It is reported as a reading, and it isn't the reason I147 closed.
+- **The costs charge the strategy chat by folder.** Work done in the main checkout (5,517 messages over the whole project) can't be split by project; since retro 5 almost all of it ran in project folders, so the table above is clean, but the all-time table isn't.
+- **W20 is a rule fit on three retros of one band.** Retro 7 scores it: if the shaded bets come true more often than their new odds, it goes.
 
 ---
 
