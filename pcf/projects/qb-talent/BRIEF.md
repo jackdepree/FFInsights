@@ -1,6 +1,6 @@
 # QB talent: how good a quarterback really is
 
-> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. The CEO's direction and two hunches (H129, H130) came 2026-11-27, word for word, with a request for the metrics available and more analogies: both are below. The CEO's odds and answers came the same day (H129 70%, H130 45%; the screen's second domain is both EPA per dropback and CPOE; the years are 2016-2024). What we expect and three ways to test are at the end, for the CEO's pick.
+> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. The CEO's direction and two hunches (H129, H130) came 2026-11-27, word for word, with a request for the metrics available and more analogies: both are below. The CEO's odds and answers came the same day (H129 70%, H130 45%; the screen's second domain is both EPA per dropback and CPOE; the years are 2016-2024). What we expect and three ways to test are at the end; the CEO chose all three ("I love all three models please test them"). The exploration ran 2026-11-27 (GO): `EXPLORATION.md`, Results. The agreed brief comes after the CEO's direction.
 
 ## Why now
 

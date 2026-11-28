@@ -1,0 +1,52 @@
+
+====================================================================================================
+METHOD 2: HIS TEAMMATES' FACTORS AND HIS SEASON EPA PER DROPBACK (200+ QB seasons)
+====================================================================================================
+Each factor's correlation with his season EPA per dropback (over the situation), and the factors together, out of fold by season:
+  cpoe_p    r +0.306
+  yacoe_p   r +0.287
+  sep_p     r +0.155
+  quick_pr  r -0.225
+  run_epa   r +0.401
+  opp_def   r -0.148
+  together: 24.8% of the spread of his season EPA per dropback (out of fold by season)
+  weights (all seasons, for reading only): const -0.010, cpoe_p +2.110, yacoe_p +0.073, sep_p +0.055, quick_pr -0.294, run_epa +0.496, opp_def -0.361
+
+====================================================================================================
+H130'S TEST: next season's EPA per dropback from his pulled alpha, against his pulled EPA per dropback
+====================================================================================================
+  (a) his pulled alpha alone                    all -12.06% (-19.68 to -5.55), n 183
+                                                movers -1.39% (-14.97 to +10.45), n 31
+  (b) alpha plus his new teammates' quality     all +1.98% (-6.40 to +8.79), n 183
+                                                movers -6.42% (-32.44 to +15.17), n 31
+  (reading) pulled EPA and alpha together       all -0.77% (-4.11 to +2.67), n 183
+                                                movers -2.18% (-14.56 to +7.31), n 31
+  alpha's season-to-season r (200+ pairs): +0.274 against EPA's +0.393
+  2018: (a) -15.63%, (b) -1.50%, pairs 24
+  2019: (a) -1.96%, (b) +14.26%, pairs 25
+  2020: (a) -11.11%, (b) +9.80%, pairs 27
+  2021: (a) -21.85%, (b) -18.78%, pairs 24
+  2022: (a) -4.58%, (b) +1.31%, pairs 30
+  2023: (a) -10.97%, (b) -19.76%, pairs 25
+  2024: (a) -22.04%, (b) +11.07%, pairs 28
+
+====================================================================================================
+THE ONE-STEP VERSION: a play-level ridge with the QB, the targeted receiver, his offense and the defense
+====================================================================================================
+lambda picked by target season: {2018: 400, 2019: 6400, 2020: 6400, 2021: 6400, 2022: 6400, 2023: 6400, 2024: 6400}
+  lambda    25: -15.45% (-23.16 to -8.70), n 183
+  lambda   100: -8.78% (-15.54 to -2.99), n 183
+  lambda   400: -1.83% (-6.85 to +2.67), n 183
+  lambda  1600: +2.39% (-1.82 to +5.86), n 183
+  lambda  6400: +3.34% (-0.44 to +6.91), n 183
+ridge (inner walk) against the baseline: all +2.55% (-1.38 to +5.93), n 183
+                                       movers -2.30% (-6.73 to +2.05), n 31
+
+====================================================================================================
+READINGS AFTER THE RUN (not pre-registered): the grid's edge, and the obvious input (volume)
+====================================================================================================
+  lambda  25600: +3.19% (-0.47 to +6.70), n 183
+  lambda 102400: +3.08% (-0.56 to +6.45), n 183
+  baseline plus his dropbacks last season (centred): -0.72% (-3.23 to +1.85), n 183
+  his total EPA last season (rate x volume) alone: +0.08% (-2.50 to +2.77), n 183
+  H130 (b) plus his dropbacks, against the baseline plus his dropbacks: +2.06% (-5.69 to +9.04), n 183

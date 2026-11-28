@@ -1,6 +1,6 @@
 # qb-talent: the exploration
 
-> **Status:** pre-registered 2026-11-27, before any run (the CEO: "I love all three models please test them. Yes next epa per dropback is a great target. Yes pre register the exploration and run it in this session."). The designs, pass rules and odds below are committed before the scripts run; the results go under "Results", below them, and nothing above that line changes after the run.
+> **Status:** run 2026-11-27, GO (Results, at the end). Pre-registered 2026-11-27 (commit 7ea85e4), before any run (the CEO: "I love all three models please test them. Yes next epa per dropback is a great target. Yes pre register the exploration and run it in this session."). The designs, pass rules and odds below are committed before the scripts run; the results go under "Results", below them, and nothing above that line changes after the run.
 
 **What we expect** is in `BRIEF.md` ("What we expect": FIP for quarterbacks). The results explain in detail only what goes against it.
 
@@ -95,4 +95,119 @@ The open ideas that touch QBs have homes elsewhere (I51 and I54/I68/I85 in N1 an
 
 ## Results
 
-(After the run.)
+> Run 2026-11-27 (`explore/first_look.py`, `second_look.py`, `third_look.py`, `readings.py`; their `.txt` outputs beside them). 183 forecast pairs (QBs with 200+ dropbacks in both seasons, targets 2018-2024), 31 of them movers. Discovery only; the vault untouched.
+
+**The short version:** **GO**, with a narrower expert than the frame expected.
+- **Nothing beat his own pulled EPA per dropback** for next season, except one near miss: the one-step credit split (a play-level ridge), +2.6% to +3.3% of the squared error, with an interval that just touches 0.
+- **Both hunches failed by their written rules.** H129 missed narrowly: interceptions have its shape but repeat 0.19 for stayers, over the 0.15 bar. H130's best version tied (+2.0%, -6.4% to +8.8%).
+- **The screen's map is the useful product.** It says which stats are his and which belong to his team, and the exploratory model found one strong, repeating style axis (a creator against a pocket distributor), not a choice-against-throw split.
+
+### The noise ceiling
+
+- **A season of EPA per dropback is 60% real** (split halves stepped up to a season: 0.60, 0.51 to 0.67). CPOE is 57% real.
+- **It repeats 0.39 season to season** (209 pairs), so last season alone removes about 15% of the next season's spread. The baseline (pulled, second pull) removes **17.8%** against forecasting the league average (+10.5% to +24.4%).
+- **The fitting noise is negligible:** the lasso's gain moves 0.015 points across 20 seeds and row orders.
+- **The room:** an oracle could remove up to 60% of the target's spread, and the baseline takes 18%. The rest is either next season's own noise or change we can't see from last season.
+
+### Against the frame (in detail)
+
+1. **No combined score beat his own EPA per dropback** (the frame expected about +3%).
+   - The screened lasso lost 15.4% (-27.4% to -5.4%), and the all-stats lasso lost 8.6% (-16.9% to -1.2%), with no penalty grid or PFR reading changing that.
+   - No single stat added beside his pulled EPA either (`readings.txt`): the best was shotgun share at +0.3% (-1.4% to +1.9%), and most lose 1-4%.
+   - **Why:** about 25 pairs a season is too few to fit more than one weight. His season EPA per dropback already holds what the parts add up to. The screen's rule also dropped his own EPA, because movers kept little of it at the 200 floor.
+2. **Depth is his, but it barely moves results.** Intended depth repeats 0.47 and movers keep 82%, but it explains 0.6% of game EPA per dropback (deep throws 0.1%). It sits in "his but small", not "his and matters". The parts of the choice that pay are the sack (16% of game EPA) and throwing past the sticks (2.8%).
+3. **CPOE and EPA per dropback look like his team's at the 200 floor** (movers keep 13% and -14%). This rests on 33 movers. At the 100 floor (53 movers) movers' r is 0.28 for CPOE and 0.29 for EPA, so they keep about 70%. The two floors disagree, so how far CPOE and EPA follow a QB to a new team is unsettled.
+4. **The latent abilities found one style axis, not a choice and a throw.**
+   - **Shape:** one ability wins on held-out answers among starters (D=1 +333 log-likelihood over the difficulties, D=2 +240, D=3 +231). It loads on scrambling (+9.2) against sacks (-7.7) and quick throws (-5.6), with deep and past-the-sticks throws (+3.2) on the scrambler's side. Completions and interceptions load weakly.
+   - **It repeats better than EPA:** 0.62 for stayers against EPA's 0.41, a difference of +0.21 (+0.04 to +0.37), and 0.35 for movers.
+   - **But it isn't quality:** it correlates 0.21 with his season EPA. Alone it forecasts 18% worse than the baseline, and beside his EPA it ties (-1.4%, -6.6% to +2.9%).
+5. **H129's shape is there, but under its bar.**
+   - **Interceptions:** they explain 20% of game EPA per dropback, repeat 0.19 for stayers and -0.01 for movers. That is big impact with almost no carry-over, but 0.19 is over the 0.15 rule.
+   - **Fumbles lost:** 7.8% of game EPA, repeating 0.04, but movers' 0.45 on 33 QBs breaks the movers part (0.21 at the 100 floor).
+   - **The CEO's example:** interceptions that weren't interception-worthy are 13% of interceptions and explain only 1.2% of game EPA (2022-2024).
+   - **Taking them out doesn't pay:** interceptions -2.6% (-5.3% to +0.2%), YAC -5.3% (-8.8% to -2.0%), nflverse's expected YAC in place of the real one -7.4%, fumbles -1.0%. Only the not-interception-worthy interceptions show a gain: +3.2% (-2.9% to +8.1%) on one test season (28 pairs).
+   - **Why YAC fails:** it repeats 0.46 for stayers but -0.06 for movers. It is his receivers', and the receivers stay with a QB who stays, so taking it out loses real information about next season.
+
+**What matched the frame** (one line each):
+- Sacks are his and matter (repeat 0.47, movers keep 71%, 16% of game EPA).
+- Scrambles repeat best (0.78, movers keep 100%).
+- Interceptions, drops and fumbles repeat least (0.04-0.19).
+- YAC over expected is in "matters but not his".
+- The room is small.
+
+### The map (method 1's two domains)
+
+The full tables are in `first_look.txt`. Each line gives stayers' repeat, then movers keep, then the share of game EPA per dropback and of game CPOE.
+- **His and matters:**
+  - sacks: 0.47, 71%, 16% / 1%;
+  - PFR's bad throws: 0.49, 115%, 9% / 29%, from 2018;
+  - FTN's catchable balls: 0.36, 110%, 15% / 33%, 2022-2024;
+  - PFR's pressures on him: 0.47, 115%, 9%;
+  - touchdown rate: 0.32, 80%, 37%;
+  - NGS air yards to the sticks: 0.39, 54%, 2%.
+- **His but small:** scrambles, out of the pocket, throwaways, depth, deep throws, the first read (0.33, 138%, about 0%), and the coverage and blitzes he faces (0.38-0.52, kept fully: defenses play a QB the same way wherever he goes).
+- **Matters but not his** (as measured at the 200 floor):
+  - interceptions, YAC over expected and drops;
+  - CPOE, NGS CPOE, completion rate and EPA per dropback (all fragile, point 3 above);
+  - nflverse's pressure (0.52, 22%), time to throw (0.63, 31%) and shotgun (0.73, 10%), which are his offense's.
+- **Neither:** checkdowns, contested balls, QB-fault sacks (repeat -0.07: FTN's call isn't a trait), and not-interception-worthy interceptions.
+
+**The throw is his when it's charted, not when it's inferred.** Bad throws (PFR) and catchable balls (FTN) follow a mover fully. CPOE, which infers the throw from the catch, keeps 13-70% depending on the floor. This is the CEO's split between his throw and his teammates, read from the data: a charter's judgment of the ball travels with the QB, and the catch partly doesn't.
+
+### Method 2 (H130)
+
+- **His teammates' factors explain 24.8% of the spread of his season EPA per dropback** (out of fold). The run game's EPA a carry correlates most (r 0.40), then receivers' catch over expected (0.31), receivers' YAC (0.29), quick pressure (-0.23), separation (0.16) and the defenses faced (-0.15).
+- **His alpha repeats less than his EPA** (0.27 against 0.39), as fund alphas do.
+- **The forecasts against the baseline:**
+  - (a) alpha alone: -12.1% (-19.7% to -5.6%);
+  - (b) alpha plus his new teammates: +2.0% (-6.4% to +8.8%), and movers -6.4%;
+  - EPA and alpha together: -0.8%.
+- **The one-step ridge** (QB, targeted receiver, offense and defense on each play, heavily shrunk): +2.6% with the inner walk's penalty (-1.4% to +5.9%), and +3.1% to +3.3% at the three largest penalties (6,400 to 102,400; intervals from about -0.5% to +6.9%). Movers -2.3%. It isn't volume: dropbacks beside EPA -0.7%, total EPA +0.1%.
+
+### Odds scored
+
+| Bet | Who, odds | Result |
+|---|---|---|
+| H129 as worded | CEO 70%, Claude 85% | failed by its rule (interceptions 0.19 against the 0.15 bar) |
+| H129 pays (the cleaned rate) | Claude 40%, +2% (0 to +5%) | no: -2.6% for interceptions, -5.3% for YAC (outside the range) |
+| H129 side: not-interception-worthy interceptions are one | Claude 60% | no: 1.2% of game EPA |
+| H129 side: YAC over expected is one | Claude 60% | no: repeats 0.46 for stayers |
+| H130 | CEO 45%, Claude 35%; +1% (0 to +3%) | failed (tie): +2.0%, -6.4% to +8.8% (the middle in the range, not clear) |
+| H130 for movers, above 0 | Claude 45% | no: -6.4% |
+| The one-step ridge beats the baseline | Claude 30%, +1% (-2% to +4%) | tie: +2.6% (-1.4% to +5.9%); the middle in the range |
+| The screened score beats the baseline | Claude 45%, +3% (0 to +7%) | no: -15.4% (outside the range) |
+| Sacks and depth both "his and matters" | Claude 75% | no: sacks yes, depth small |
+| YAC over expected "matters but not his" | Claude 55% | yes |
+| D of 2+ wins | Claude 70% | no: one ability |
+| The choice and throw split | Claude 40% | no |
+| The abilities repeat better than EPA | Claude 55% | yes: +0.21 (+0.04 to +0.37) |
+| They beat method 1's score | Claude 25%, +1% (-2% to +3%) | no: -2.7% (-5.6% to -0.1%) |
+
+### The case against
+
+- **183 pairs, about 25 a season.** Every model with more than one weight is fit on 26 to 160 rows, so the tests favour the one-weight baseline by construction. A next-games target (QB games, thousands of rows) could change every forecast verdict. The CEO chose next season's EPA per dropback, so that stays the target, but this is the main reason a richer model might still pay later.
+- **"Follows him to a new team" rests on 31-33 movers,** and the 100 floor reads CPOE and EPA differently (point 3). The corners for those two stats are not settled.
+- **The EPA expectation is a cell mean** (down, distance, field, score), not context-live, which has no EPA edition. A QB in an offense that sets up easy situations isn't adjusted beyond the cell.
+- **FTN's stats have three seasons** and two season pairs (45 pairs, 8 movers). Their rows are discovery only.
+- **The ridge's best penalties are at and past the grid's edge.** Its gain is flat from 6,400 up, so the edge isn't hiding more, but the largest penalties were read after the run.
+
+### Changes after the run (none to the pass rules)
+
+1. **The lasso's scaling** uses the features of every row up to the target season (features only, no outcome). A stat pulled with a k from one season (fumbles, 2016) was nearly constant in 2018's training rows and blew the forecast up.
+2. **Readings beyond the pre-registration, marked as such in the outputs:**
+   - a wider lasso penalty grid;
+   - the screened stats with his own EPA always in;
+   - the ridge's penalty past the grid;
+   - the volume check;
+   - the abilities' held-out fit on starters only (the backups' few answers overfit the joint fit, so every D lost on all QB seasons);
+   - the abilities beside his EPA;
+   - one stat at a time beside his EPA.
+3. **A row-order fix:** `design()` now sorts its rows. Only the abilities-beside-EPA reading had been misaligned (it first read -18% and now reads -1.4%). Every other number was unchanged on the rerun.
+
+### What it means for the brief (proposed, for the CEO)
+
+- **The expert's first rung is his pulled EPA per dropback** (the baseline), with a range from stabilization's posterior.
+- **The rung to beat is the one-step credit split:** the play-level ridge with heavy shrinkage, which came closest (+2.6% to +3.3%). The build would test it on more seasons of training rows (2006+, where play-by-play has receivers) and walk-forward. Idea I196.
+- **The map is an output:** which QB stats are his (sacks, bad throws, catchable balls, scrambles, out of the pocket) and which are his team's (YAC, drops, nflverse's pressure, time to throw), for downstream experts that need a QB trait rather than a forecast.
+- **The style ability is a feature candidate:** it repeats 0.62 and follows movers (0.35), so it is a consistent descriptor of how he plays, for sacks, QB rushing (I67) and the play mix. Idea I197.
+- **The movers question is unsettled,** and the 100 floor and earlier seasons can settle it cheaply. Idea I198.

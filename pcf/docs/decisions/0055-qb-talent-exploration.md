@@ -1,0 +1,16 @@
+# 0055: qb-talent's exploration
+
+**Date:** 2026-11-27 · **Decided by:** Claude (technical calls, for the CEO's veto) · **Asked by:** the CEO, 2026-11-27: "I love all three models please test them. Yes next epa per dropback is a great target. Yes pre register the exploration and run it in this session." · **Detail:** `projects/qb-talent/EXPLORATION.md` (pre-registered in commit 7ea85e4, then Results)
+
+**The calls:**
+1. **The window is 2016-2024** (the CEO: "We should use 2016-2024 as the years"). A stat that starts later is screened on its own years: PFR and coverage from 2018, FTN's charting 2022-2024.
+2. **A dropback is credited to nflverse's `id`** (scrambles included; kneels and spikes out).
+3. **EPA over the situation is EPA less the season's league mean in its cell** (down, distance, field, score). No context-live edition forecasts EPA.
+4. **The floors:** QB seasons with 200+ dropbacks (100+ as a second reading) and QB games with 15+. A mover is a QB whose main team (most dropbacks) changes between seasons.
+5. **The target and the baseline:** next season's EPA per dropback over the situation, walk-forward for 2018-2024. The baseline is his pulled EPA per dropback (stabilization's shrink, then the second pull's slope). Walk fits need 20 earlier pairs, since 2018 has 26 before it.
+6. **Teammates' quality is read from their previous season** (receivers' catch over expected, YAC and separation, each pulled by targets / (targets + 60)). The line is the team's pressure rate on throws out in under 2.5 seconds, plus its designed-run EPA. The defenses faced are opponents' EPA allowed to other teams. Who is on his team next season is read from that season's targets, a stand-in for the opening roster.
+7. **The latent abilities:** eight binary answers per dropback. Each item's difficulty comes from a per-season logistic on the situation, pressure, coverage and shotgun. The fit is a joint maximum a posteriori one, with abilities drawn from N(0, 1).
+8. **After the run (no pass rule changed):**
+   - the lasso is scaled on features known up to the target season;
+   - `design()` sorts its rows, because positional arrays from two calls must align;
+   - the readings beyond the pre-registration are marked as such in the outputs.

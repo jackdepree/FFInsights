@@ -1,0 +1,24 @@
+One stat beside his pulled EPA per dropback (walk-forward OLS, no intercept), against pulled EPA alone; 2016+ stats on targets 2018-2024, 2018+ stats on 2020-2024
+  shotgun          +0.28% (-1.40 to +1.91), n 183
+  past_sticks      -0.26% (-3.24 to +2.50), n 183
+  ngs_aggressive   -0.38% (-2.24 to +1.36), n 183
+  completion       -0.68% (-1.91 to +0.50), n 183
+  box              -0.78% (-2.10 to +0.46), n 183
+  scramble         -0.90% (-2.58 to +1.04), n 183
+  separation       -1.25% (-3.40 to +0.61), n 183
+  ngs_to_sticks    -1.62% (-4.20 to +1.10), n 183
+  pressure         -1.63% (-3.14 to -0.09), n 183
+  bad_throw        -1.65% (-5.21 to +1.34), n 134
+  cpoe             -2.02% (-4.59 to +0.25), n 183
+  time_to_throw    -2.06% (-4.28 to +0.33), n 183
+  yac_over_exp     -2.20% (-7.43 to +2.03), n 183
+  depth            -2.27% (-4.69 to +0.27), n 183
+  ngs_cpoe         -2.87% (-7.32 to +0.83), n 183
+  td_rate          -2.89% (-5.34 to -0.58), n 183
+  sack             -3.68% (-7.70 to +0.33), n 183
+  interception     -3.79% (-6.22 to -1.42), n 183
+  pressure_pfr     -7.43% (-14.71 to -1.11), n 134
+  deep             -8.08% (-11.59 to -4.62), n 183
+  man_coverage     -440.98% (-687.25 to -225.96), n 134
+  drop_pfr         -498.26% (-818.68 to -262.56), n 134
+  fumble_lost      -3674.83% (-6159.19 to -1936.02), n 183

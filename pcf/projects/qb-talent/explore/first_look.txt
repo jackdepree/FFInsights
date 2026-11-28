@@ -1,0 +1,224 @@
+
+====================================================================================================
+THE NOISE CEILING (200+ dropback QB seasons, 2016-2024)
+====================================================================================================
+epa   split-half r 0.428 (0.340 to 0.504), stepped up to a season 0.599 (0.508 to 0.670); QB seasons 325; season-to-season r 0.391 (209 pairs) -> last season alone removes about 15.3% of the spread; the oracle (the target's own reliability) 59.9%
+cpoe  split-half r 0.401 (0.322 to 0.476), stepped up to a season 0.573 (0.487 to 0.645); QB seasons 325; season-to-season r 0.384 (209 pairs) -> last season alone removes about 14.7% of the spread; the oracle (the target's own reliability) 57.3%
+
+====================================================================================================
+METHOD 1, DOMAIN 1: DOES IT FOLLOW HIM (200+ QB seasons; 100+ beside it)
+====================================================================================================
+shape: (39, 15)
+┌────────────────┬───────────┬─────────┬────────────┬───────────┬──────────┬────────┬─────────┬─────────┬───────────┬───────┬────────┬─────────────┬────────────┬─────────────┐
+│ stat           ┆ group     ┆ years   ┆ split_half ┆ stayers_r ┆ movers_r ┆ kept   ┆ kept_lo ┆ kept_hi ┆ k         ┆ pairs ┆ movers ┆ stayers_100 ┆ movers_100 ┆ movers_n100 │
+│ ---            ┆ ---       ┆ ---     ┆ ---        ┆ ---       ┆ ---      ┆ ---    ┆ ---     ┆ ---     ┆ ---       ┆ ---   ┆ ---    ┆ ---         ┆ ---        ┆ ---         │
+│ str            ┆ str       ┆ str     ┆ f64        ┆ f64       ┆ f64      ┆ f64    ┆ f64     ┆ f64     ┆ f64       ┆ i64   ┆ i64    ┆ f64         ┆ f64        ┆ i64         │
+╞════════════════╪═══════════╪═════════╪════════════╪═══════════╪══════════╪════════╪═════════╪═════════╪═══════════╪═══════╪════════╪═════════════╪════════════╪═════════════╡
+│ sack           ┆ choice    ┆ 2016-24 ┆ 0.465      ┆ 0.471     ┆ 0.334    ┆ 0.710  ┆ -0.030  ┆ 1.344   ┆ 281.106   ┆ 176   ┆ 33     ┆ 0.435       ┆ 0.300      ┆ 53          │
+│ scramble       ┆ choice    ┆ 2016-24 ┆ 0.757      ┆ 0.776     ┆ 0.787    ┆ 1.014  ┆ 0.852   ┆ 1.168   ┆ 73.634    ┆ 176   ┆ 33     ┆ 0.769       ┆ 0.692      ┆ 53          │
+│ time_to_throw  ┆ choice    ┆ 2016-24 ┆ 0.750      ┆ 0.629     ┆ 0.194    ┆ 0.308  ┆ -0.147  ┆ 0.747   ┆ 81.223    ┆ 176   ┆ 33     ┆ 0.637       ┆ 0.241      ┆ 53          │
+│ depth          ┆ choice    ┆ 2016-24 ┆ 0.577      ┆ 0.471     ┆ 0.387    ┆ 0.822  ┆ 0.269   ┆ 1.397   ┆ 211.783   ┆ 176   ┆ 33     ┆ 0.484       ┆ 0.238      ┆ 53          │
+│ past_sticks    ┆ choice    ┆ 2016-24 ┆ 0.587      ┆ 0.477     ┆ 0.172    ┆ 0.360  ┆ -0.330  ┆ 1.080   ┆ 202.966   ┆ 176   ┆ 33     ┆ 0.501       ┆ 0.273      ┆ 53          │
+│ deep           ┆ choice    ┆ 2016-24 ┆ 0.416      ┆ 0.347     ┆ 0.388    ┆ 1.117  ┆ -0.231  ┆ 2.175   ┆ 360.883   ┆ 176   ┆ 33     ┆ 0.378       ┆ 0.321      ┆ 53          │
+│ ngs_aggressive ┆ choice    ┆ 2016-24 ┆ 0.439      ┆ 0.525     ┆ 0.152    ┆ 0.290  ┆ -0.314  ┆ 0.827   ┆ 438.882   ┆ 176   ┆ 33     ┆ 0.401       ┆ 0.200      ┆ 53          │
+│ ngs_to_sticks  ┆ choice    ┆ 2016-24 ┆ 0.523      ┆ 0.389     ┆ 0.211    ┆ 0.541  ┆ -0.199  ┆ 1.539   ┆ 280.286   ┆ 176   ┆ 33     ┆ 0.440       ┆ 0.078      ┆ 53          │
+│ throwaway      ┆ choice    ┆ 2022-24 ┆ 0.332      ┆ 0.552     ┆ 0.556    ┆ 1.008  ┆ 0.220   ┆ 2.194   ┆ 434.641   ┆ 45    ┆ 8      ┆ 0.514       ┆ 0.423      ┆ 13          │
+│ out_of_pocket  ┆ choice    ┆ 2022-24 ┆ 0.774      ┆ 0.794     ┆ 0.661    ┆ 0.833  ┆ -0.140  ┆ 1.205   ┆ 70.393    ┆ 45    ┆ 8      ┆ 0.765       ┆ 0.753      ┆ 13          │
+│ first_read     ┆ choice    ┆ 2022-24 ┆ 0.519      ┆ 0.332     ┆ 0.458    ┆ 1.379  ┆ -0.701  ┆ 4.669   ┆ 316.751   ┆ 45    ┆ 8      ┆ 0.310       ┆ 0.558      ┆ 13          │
+│ checkdown      ┆ choice    ┆ 2022-24 ┆ 0.377      ┆ 0.137     ┆ -0.007   ┆ -0.051 ┆ -7.766  ┆ 5.025   ┆ 290.752   ┆ 45    ┆ 8      ┆ 0.024       ┆ 0.177      ┆ 13          │
+│ qb_fault_sack  ┆ choice    ┆ 2022-24 ┆ 0.381      ┆ -0.074    ┆ -0.001   ┆ NaN    ┆ -7.062  ┆ 4.501   ┆ 976.856   ┆ 45    ┆ 8      ┆ -0.071      ┆ -0.350     ┆ 13          │
+│ cpoe           ┆ throw     ┆ 2016-24 ┆ 0.401      ┆ 0.435     ┆ 0.054    ┆ 0.125  ┆ -0.572  ┆ 0.650   ┆ 367.291   ┆ 176   ┆ 33     ┆ 0.369       ┆ 0.283      ┆ 53          │
+│ ngs_cpoe       ┆ throw     ┆ 2016-24 ┆ 0.387      ┆ 0.415     ┆ 0.106    ┆ 0.255  ┆ -0.642  ┆ 1.000   ┆ 409.873   ┆ 176   ┆ 33     ┆ 0.362       ┆ 0.332      ┆ 53          │
+│ completion     ┆ throw     ┆ 2016-24 ┆ 0.475      ┆ 0.495     ┆ 0.225    ┆ 0.456  ┆ -0.279  ┆ 1.096   ┆ 336.572   ┆ 176   ┆ 33     ┆ 0.434       ┆ 0.310      ┆ 53          │
+│ interception   ┆ throw     ┆ 2016-24 ┆ 0.100      ┆ 0.192     ┆ -0.006   ┆ -0.031 ┆ -1.960  ┆ 1.387   ┆ 1572.633  ┆ 176   ┆ 33     ┆ 0.183       ┆ 0.054      ┆ 53          │
+│ bad_throw      ┆ throw     ┆ 2018-24 ┆ 0.288      ┆ 0.487     ┆ 0.562    ┆ 1.154  ┆ 0.692   ┆ 1.665   ┆ 433.828   ┆ 131   ┆ 28     ┆ 0.403       ┆ 0.580      ┆ 40          │
+│ catchable      ┆ throw     ┆ 2022-24 ┆ 0.411      ┆ 0.364     ┆ 0.400    ┆ 1.099  ┆ -1.885  ┆ 3.211   ┆ 528.311   ┆ 45    ┆ 8      ┆ 0.473       ┆ 0.265      ┆ 13          │
+│ int_worthy     ┆ throw     ┆ 2022-24 ┆ 0.249      ┆ 0.205     ┆ 0.078    ┆ 0.382  ┆ -3.568  ┆ 4.028   ┆ 895.204   ┆ 45    ┆ 8      ┆ 0.343       ┆ 0.435      ┆ 13          │
+│ yac_over_exp   ┆ teammates ┆ 2016-24 ┆ 0.296      ┆ 0.464     ┆ -0.062   ┆ -0.134 ┆ -0.917  ┆ 0.497   ┆ 294.474   ┆ 176   ┆ 33     ┆ 0.488       ┆ 0.192      ┆ 53          │
+│ drop_pfr       ┆ teammates ┆ 2018-24 ┆ 0.176      ┆ 0.059     ┆ 0.053    ┆ 0.894  ┆ -2.647  ┆ 3.797   ┆ 2113.177  ┆ 131   ┆ 28     ┆ 0.175       ┆ -0.039     ┆ 40          │
+│ drop_ftn       ┆ teammates ┆ 2022-24 ┆ 0.077      ┆ 0.134     ┆ -0.534   ┆ -3.995 ┆ -9.537  ┆ -0.117  ┆ 18271.664 ┆ 45    ┆ 8      ┆ 0.236       ┆ -0.290     ┆ 13          │
+│ separation     ┆ teammates ┆ 2016-24 ┆ 0.495      ┆ 0.501     ┆ 0.184    ┆ 0.368  ┆ -0.126  ┆ 0.826   ┆ 186.759   ┆ 176   ┆ 33     ┆ 0.437       ┆ 0.143      ┆ 53          │
+│ contested      ┆ teammates ┆ 2022-24 ┆ 0.187      ┆ 0.027     ┆ -0.421   ┆ NaN    ┆ -13.909 ┆ 5.232   ┆ 657.234   ┆ 45    ┆ 8      ┆ -0.012      ┆ 0.013      ┆ 13          │
+│ created        ┆ teammates ┆ 2022-24 ┆ 0.199      ┆ 0.174     ┆ 0.331    ┆ 1.897  ┆ -1.270  ┆ 4.914   ┆ 2407.583  ┆ 45    ┆ 8      ┆ 0.095       ┆ 0.256      ┆ 13          │
+│ pressure       ┆ teammates ┆ 2016-24 ┆ 0.632      ┆ 0.523     ┆ 0.116    ┆ 0.221  ┆ -0.333  ┆ 0.907   ┆ 173.271   ┆ 176   ┆ 33     ┆ 0.487       ┆ 0.060      ┆ 53          │
+│ pressure_pfr   ┆ teammates ┆ 2018-24 ┆ 0.464      ┆ 0.467     ┆ 0.539    ┆ 1.154  ┆ 0.673   ┆ 1.770   ┆ 268.339   ┆ 131   ┆ 28     ┆ 0.454       ┆ 0.311      ┆ 40          │
+│ man_coverage   ┆ defense   ┆ 2018-24 ┆ 0.585      ┆ 0.377     ┆ 0.440    ┆ 1.168  ┆ 0.560   ┆ 2.027   ┆ 801.671   ┆ 131   ┆ 28     ┆ 0.399       ┆ 0.405      ┆ 40          │
+│ blitz          ┆ defense   ┆ 2022-24 ┆ 0.248      ┆ 0.524     ┆ 0.556    ┆ 1.063  ┆ -0.802  ┆ 2.114   ┆ 951.214   ┆ 45    ┆ 8      ┆ 0.419       ┆ 0.365      ┆ 13          │
+│ box            ┆ defense   ┆ 2016-24 ┆ 0.435      ┆ 0.424     ┆ 0.279    ┆ 0.658  ┆ -0.083  ┆ 1.397   ┆ 453.632   ┆ 176   ┆ 33     ┆ 0.414       ┆ 0.303      ┆ 53          │
+│ play_action    ┆ defense   ┆ 2022-24 ┆ 0.516      ┆ 0.394     ┆ 0.010    ┆ 0.026  ┆ -1.259  ┆ 2.068   ┆ 176.456   ┆ 45    ┆ 8      ┆ 0.436       ┆ -0.187     ┆ 13          │
+│ shotgun        ┆ defense   ┆ 2016-24 ┆ 0.879      ┆ 0.728     ┆ 0.074    ┆ 0.101  ┆ -0.285  ┆ 0.492   ┆ 40.324    ┆ 176   ┆ 33     ┆ 0.744       ┆ 0.008      ┆ 53          │
+│ epa            ┆ results   ┆ 2016-24 ┆ 0.428      ┆ 0.409     ┆ -0.057   ┆ -0.140 ┆ -1.029  ┆ 0.770   ┆ 346.434   ┆ 176   ┆ 33     ┆ 0.425       ┆ 0.290      ┆ 53          │
+│ success        ┆ results   ┆ 2016-24 ┆ 0.522      ┆ 0.470     ┆ 0.029    ┆ 0.061  ┆ -0.603  ┆ 0.688   ┆ 247.258   ┆ 176   ┆ 33     ┆ 0.494       ┆ 0.295      ┆ 53          │
+│ first_down     ┆ results   ┆ 2016-24 ┆ 0.511      ┆ 0.486     ┆ 0.233    ┆ 0.480  ┆ -0.097  ┆ 1.026   ┆ 267.125   ┆ 176   ┆ 33     ┆ 0.494       ┆ 0.285      ┆ 53          │
+│ td_rate        ┆ results   ┆ 2016-24 ┆ 0.377      ┆ 0.321     ┆ 0.258    ┆ 0.804  ┆ -0.007  ┆ 1.815   ┆ 389.244   ┆ 176   ┆ 33     ┆ 0.381       ┆ 0.328      ┆ 53          │
+│ fumble_lost    ┆ results   ┆ 2016-24 ┆ 0.071      ┆ 0.039     ┆ 0.448    ┆ NaN    ┆ 1.843   ┆ 9.637   ┆ 8588.206  ┆ 176   ┆ 33     ┆ 0.036       ┆ 0.209      ┆ 53          │
+│ int_not_worthy ┆ results   ┆ 2022-24 ┆ 0.057      ┆ 0.038     ┆ 0.379    ┆ NaN    ┆ -1.903  ┆ 9.903   ┆ 3082.443  ┆ 45    ┆ 8      ┆ 0.062       ┆ -0.235     ┆ 13          │
+└────────────────┴───────────┴─────────┴────────────┴───────────┴──────────┴────────┴─────────┴─────────┴───────────┴───────┴────────┴─────────────┴────────────┴─────────────┘
+
+====================================================================================================
+METHOD 1, DOMAIN 2: DOES IT MOVE HIS GAME EPA PER DROPBACK AND HIS GAME CPOE (QB games, 15+ dropbacks; out of fold by season)
+====================================================================================================
+All 2016+ stats together: 78.8% of game EPA per dropback's spread, 90.3% of game CPOE's (out of fold)
+shape: (39, 6)
+┌────────────────┬─────────┬─────────┬───────────┬────────────┬─────────────┐
+│ stat           ┆ r2_epa  ┆ r2_cpoe ┆ slope_epa ┆ unique_epa ┆ unique_cpoe │
+│ ---            ┆ ---     ┆ ---     ┆ ---       ┆ ---        ┆ ---         │
+│ str            ┆ f64     ┆ f64     ┆ f64       ┆ f64        ┆ f64         │
+╞════════════════╪═════════╪═════════╪═══════════╪════════════╪═════════════╡
+│ sack           ┆ 0.1576  ┆ 0.0101  ┆ -2.4668   ┆ 0.0502     ┆ -0.0001     │
+│ scramble       ┆ 0.0011  ┆ -0.0002 ┆ 0.2692    ┆ 0.0034     ┆ -0.0000     │
+│ time_to_throw  ┆ -0.0002 ┆ 0.0042  ┆ -0.0140   ┆ -0.0002    ┆ 0.0009      │
+│ depth          ┆ 0.0063  ┆ 0.0032  ┆ 0.0109    ┆ 0.0080     ┆ 0.0012      │
+│ past_sticks    ┆ 0.0283  ┆ -0.0004 ┆ 0.4888    ┆ 0.0012     ┆ 0.0023      │
+│ deep           ┆ 0.0013  ┆ 0.0005  ┆ 0.2041    ┆ 0.0006     ┆ 0.0006      │
+│ ngs_aggressive ┆ 0.0122  ┆ 0.0488  ┆ -0.0043   ┆ -0.0001    ┆ 0.0072      │
+│ ngs_to_sticks  ┆ 0.0210  ┆ -0.0003 ┆ 0.0184    ┆ 0.0005     ┆ -0.0002     │
+│ throwaway      ┆ 0.0063  ┆ 0.0007  ┆ -0.6706   ┆ null       ┆ null        │
+│ out_of_pocket  ┆ -0.0024 ┆ -0.0005 ┆ -0.0028   ┆ null       ┆ null        │
+│ first_read     ┆ -0.0011 ┆ 0.0003  ┆ 0.0381    ┆ null       ┆ null        │
+│ checkdown      ┆ 0.0052  ┆ -0.0019 ┆ -0.2646   ┆ null       ┆ null        │
+│ qb_fault_sack  ┆ 0.0293  ┆ 0.0010  ┆ -1.2684   ┆ null       ┆ null        │
+│ cpoe           ┆ 0.3846  ┆ NaN     ┆ 0.0203    ┆ 0.0044     ┆ NaN         │
+│ ngs_cpoe       ┆ 0.2841  ┆ 0.7571  ┆ 0.0188    ┆ -0.0001    ┆ 0.0291      │
+│ completion     ┆ 0.2812  ┆ 0.7761  ┆ 1.5856    ┆ 0.0054     ┆ 0.0491      │
+│ interception   ┆ 0.2005  ┆ 0.0587  ┆ -4.6185   ┆ 0.0762     ┆ 0.0004      │
+│ bad_throw      ┆ 0.0885  ┆ 0.2948  ┆ -1.1559   ┆ null       ┆ null        │
+│ catchable      ┆ 0.1483  ┆ 0.3284  ┆ 1.1366    ┆ null       ┆ null        │
+│ int_worthy     ┆ 0.1041  ┆ 0.0815  ┆ -2.4690   ┆ null       ┆ null        │
+│ yac_over_exp   ┆ 0.1479  ┆ 0.0037  ┆ 0.0673    ┆ 0.0506     ┆ -0.0000     │
+│ drop_pfr       ┆ 0.0187  ┆ 0.1029  ┆ -0.9965   ┆ null       ┆ null        │
+│ drop_ftn       ┆ 0.0075  ┆ 0.0781  ┆ -0.7533   ┆ null       ┆ null        │
+│ separation     ┆ 0.0087  ┆ 0.0278  ┆ 0.0414    ┆ -0.0000    ┆ 0.0005      │
+│ contested      ┆ -0.0013 ┆ -0.0104 ┆ -0.0215   ┆ null       ┆ null        │
+│ created        ┆ 0.0285  ┆ 0.0278  ┆ 1.5076    ┆ null       ┆ null        │
+│ pressure       ┆ 0.0289  ┆ 0.0128  ┆ -0.4489   ┆ -0.0000    ┆ -0.0004     │
+│ pressure_pfr   ┆ 0.0907  ┆ 0.0131  ┆ -0.8663   ┆ null       ┆ null        │
+│ man_coverage   ┆ 0.0040  ┆ -0.0011 ┆ 0.1270    ┆ null       ┆ null        │
+│ blitz          ┆ -0.0011 ┆ -0.0014 ┆ 0.0638    ┆ null       ┆ null        │
+│ box            ┆ 0.0155  ┆ 0.0110  ┆ 0.0992    ┆ 0.0001     ┆ 0.0010      │
+│ play_action    ┆ 0.0278  ┆ 0.0185  ┆ 0.5072    ┆ null       ┆ null        │
+│ shotgun        ┆ 0.0254  ┆ 0.0191  ┆ -0.3887   ┆ -0.0001    ┆ -0.0002     │
+│ epa            ┆ NaN     ┆ 0.3871  ┆ 1.0000    ┆ null       ┆ null        │
+│ success        ┆ 0.5453  ┆ 0.4766  ┆ 2.1755    ┆ null       ┆ null        │
+│ first_down     ┆ 0.5909  ┆ 0.3828  ┆ 2.5482    ┆ null       ┆ null        │
+│ td_rate        ┆ 0.3702  ┆ 0.1951  ┆ 4.7768    ┆ 0.0326     ┆ 0.0005      │
+│ fumble_lost    ┆ 0.0775  ┆ -0.0004 ┆ -5.3819   ┆ 0.0393     ┆ -0.0000     │
+│ int_not_worthy ┆ 0.0123  ┆ -0.0008 ┆ -3.6274   ┆ null       ┆ null        │
+└────────────────┴─────────┴─────────┴───────────┴────────────┴─────────────┘
+
+====================================================================================================
+THE CORNERS (follows: stayers r 0.30+ and movers keep 50%+; matters: 2%+ of either outcome alone) AND H129'S RULE
+====================================================================================================
+shape: (39, 11)
+┌────────────────┬───────────┬─────────┬───────────┬──────────┬────────┬────────┬─────────┬────────────┬─────────────────────┬───────┐
+│ stat           ┆ group     ┆ years   ┆ stayers_r ┆ movers_r ┆ kept   ┆ r2_epa ┆ r2_cpoe ┆ unique_epa ┆ corner              ┆ h129  │
+│ ---            ┆ ---       ┆ ---     ┆ ---       ┆ ---      ┆ ---    ┆ ---    ┆ ---     ┆ ---        ┆ ---                 ┆ ---   │
+│ str            ┆ str       ┆ str     ┆ f64       ┆ f64      ┆ f64    ┆ f64    ┆ f64     ┆ f64        ┆ str                 ┆ bool  │
+╞════════════════╪═══════════╪═════════╪═══════════╪══════════╪════════╪════════╪═════════╪════════════╪═════════════════════╪═══════╡
+│ bad_throw      ┆ throw     ┆ 2018-24 ┆ 0.487     ┆ 0.562    ┆ 1.154  ┆ 0.088  ┆ 0.295   ┆ null       ┆ his and matters     ┆ false │
+│ catchable      ┆ throw     ┆ 2022-24 ┆ 0.364     ┆ 0.400    ┆ 1.099  ┆ 0.148  ┆ 0.328   ┆ null       ┆ his and matters     ┆ false │
+│ ngs_to_sticks  ┆ choice    ┆ 2016-24 ┆ 0.389     ┆ 0.211    ┆ 0.541  ┆ 0.021  ┆ -0.000  ┆ 0.001      ┆ his and matters     ┆ false │
+│ pressure_pfr   ┆ teammates ┆ 2018-24 ┆ 0.467     ┆ 0.539    ┆ 1.154  ┆ 0.091  ┆ 0.013   ┆ null       ┆ his and matters     ┆ false │
+│ sack           ┆ choice    ┆ 2016-24 ┆ 0.471     ┆ 0.334    ┆ 0.710  ┆ 0.158  ┆ 0.010   ┆ 0.050      ┆ his and matters     ┆ false │
+│ td_rate        ┆ results   ┆ 2016-24 ┆ 0.321     ┆ 0.258    ┆ 0.804  ┆ 0.370  ┆ 0.195   ┆ 0.033      ┆ his and matters     ┆ false │
+│ blitz          ┆ defense   ┆ 2022-24 ┆ 0.524     ┆ 0.556    ┆ 1.063  ┆ -0.001 ┆ -0.001  ┆ null       ┆ his but small       ┆ false │
+│ box            ┆ defense   ┆ 2016-24 ┆ 0.424     ┆ 0.279    ┆ 0.658  ┆ 0.016  ┆ 0.011   ┆ 0.000      ┆ his but small       ┆ false │
+│ deep           ┆ choice    ┆ 2016-24 ┆ 0.347     ┆ 0.388    ┆ 1.117  ┆ 0.001  ┆ 0.000   ┆ 0.001      ┆ his but small       ┆ false │
+│ depth          ┆ choice    ┆ 2016-24 ┆ 0.471     ┆ 0.387    ┆ 0.822  ┆ 0.006  ┆ 0.003   ┆ 0.008      ┆ his but small       ┆ false │
+│ first_read     ┆ choice    ┆ 2022-24 ┆ 0.332     ┆ 0.458    ┆ 1.379  ┆ -0.001 ┆ 0.000   ┆ null       ┆ his but small       ┆ false │
+│ man_coverage   ┆ defense   ┆ 2018-24 ┆ 0.377     ┆ 0.440    ┆ 1.168  ┆ 0.004  ┆ -0.001  ┆ null       ┆ his but small       ┆ false │
+│ out_of_pocket  ┆ choice    ┆ 2022-24 ┆ 0.794     ┆ 0.661    ┆ 0.833  ┆ -0.002 ┆ -0.001  ┆ null       ┆ his but small       ┆ false │
+│ scramble       ┆ choice    ┆ 2016-24 ┆ 0.776     ┆ 0.787    ┆ 1.014  ┆ 0.001  ┆ -0.000  ┆ 0.003      ┆ his but small       ┆ false │
+│ throwaway      ┆ choice    ┆ 2022-24 ┆ 0.552     ┆ 0.556    ┆ 1.008  ┆ 0.006  ┆ 0.001   ┆ null       ┆ his but small       ┆ false │
+│ completion     ┆ throw     ┆ 2016-24 ┆ 0.495     ┆ 0.225    ┆ 0.456  ┆ 0.281  ┆ 0.776   ┆ 0.005      ┆ matters but not his ┆ false │
+│ cpoe           ┆ throw     ┆ 2016-24 ┆ 0.435     ┆ 0.054    ┆ 0.125  ┆ 0.385  ┆ NaN     ┆ 0.004      ┆ matters but not his ┆ false │
+│ created        ┆ teammates ┆ 2022-24 ┆ 0.174     ┆ 0.331    ┆ 1.897  ┆ 0.028  ┆ 0.028   ┆ null       ┆ matters but not his ┆ false │
+│ drop_ftn       ┆ teammates ┆ 2022-24 ┆ 0.134     ┆ -0.534   ┆ -3.995 ┆ 0.007  ┆ 0.078   ┆ null       ┆ matters but not his ┆ false │
+│ drop_pfr       ┆ teammates ┆ 2018-24 ┆ 0.059     ┆ 0.053    ┆ 0.894  ┆ 0.019  ┆ 0.103   ┆ null       ┆ matters but not his ┆ false │
+│ epa            ┆ results   ┆ 2016-24 ┆ 0.409     ┆ -0.057   ┆ -0.140 ┆ NaN    ┆ 0.387   ┆ null       ┆ matters but not his ┆ false │
+│ first_down     ┆ results   ┆ 2016-24 ┆ 0.486     ┆ 0.233    ┆ 0.480  ┆ 0.591  ┆ 0.383   ┆ null       ┆ matters but not his ┆ false │
+│ fumble_lost    ┆ results   ┆ 2016-24 ┆ 0.039     ┆ 0.448    ┆ NaN    ┆ 0.078  ┆ -0.000  ┆ 0.039      ┆ matters but not his ┆ false │
+│ int_worthy     ┆ throw     ┆ 2022-24 ┆ 0.205     ┆ 0.078    ┆ 0.382  ┆ 0.104  ┆ 0.081   ┆ null       ┆ matters but not his ┆ false │
+│ interception   ┆ throw     ┆ 2016-24 ┆ 0.192     ┆ -0.006   ┆ -0.031 ┆ 0.200  ┆ 0.059   ┆ 0.076      ┆ matters but not his ┆ false │
+│ ngs_aggressive ┆ choice    ┆ 2016-24 ┆ 0.525     ┆ 0.152    ┆ 0.290  ┆ 0.012  ┆ 0.049   ┆ -0.000     ┆ matters but not his ┆ false │
+│ ngs_cpoe       ┆ throw     ┆ 2016-24 ┆ 0.415     ┆ 0.106    ┆ 0.255  ┆ 0.284  ┆ 0.757   ┆ -0.000     ┆ matters but not his ┆ false │
+│ past_sticks    ┆ choice    ┆ 2016-24 ┆ 0.477     ┆ 0.172    ┆ 0.360  ┆ 0.028  ┆ -0.000  ┆ 0.001      ┆ matters but not his ┆ false │
+│ play_action    ┆ defense   ┆ 2022-24 ┆ 0.394     ┆ 0.010    ┆ 0.026  ┆ 0.028  ┆ 0.018   ┆ null       ┆ matters but not his ┆ false │
+│ pressure       ┆ teammates ┆ 2016-24 ┆ 0.523     ┆ 0.116    ┆ 0.221  ┆ 0.029  ┆ 0.013   ┆ -0.000     ┆ matters but not his ┆ false │
+│ qb_fault_sack  ┆ choice    ┆ 2022-24 ┆ -0.074    ┆ -0.001   ┆ NaN    ┆ 0.029  ┆ 0.001   ┆ null       ┆ matters but not his ┆ false │
+│ separation     ┆ teammates ┆ 2016-24 ┆ 0.501     ┆ 0.184    ┆ 0.368  ┆ 0.009  ┆ 0.028   ┆ -0.000     ┆ matters but not his ┆ false │
+│ shotgun        ┆ defense   ┆ 2016-24 ┆ 0.728     ┆ 0.074    ┆ 0.101  ┆ 0.025  ┆ 0.019   ┆ -0.000     ┆ matters but not his ┆ false │
+│ success        ┆ results   ┆ 2016-24 ┆ 0.470     ┆ 0.029    ┆ 0.061  ┆ 0.545  ┆ 0.477   ┆ null       ┆ matters but not his ┆ false │
+│ yac_over_exp   ┆ teammates ┆ 2016-24 ┆ 0.464     ┆ -0.062   ┆ -0.134 ┆ 0.148  ┆ 0.004   ┆ 0.051      ┆ matters but not his ┆ false │
+│ checkdown      ┆ choice    ┆ 2022-24 ┆ 0.137     ┆ -0.007   ┆ -0.051 ┆ 0.005  ┆ -0.002  ┆ null       ┆ neither             ┆ false │
+│ contested      ┆ teammates ┆ 2022-24 ┆ 0.027     ┆ -0.421   ┆ NaN    ┆ -0.001 ┆ -0.010  ┆ null       ┆ neither             ┆ false │
+│ int_not_worthy ┆ results   ┆ 2022-24 ┆ 0.038     ┆ 0.379    ┆ NaN    ┆ 0.012  ┆ -0.001  ┆ null       ┆ neither             ┆ false │
+│ time_to_throw  ┆ choice    ┆ 2016-24 ┆ 0.629     ┆ 0.194    ┆ 0.308  ┆ -0.000 ┆ 0.004   ┆ -0.000     ┆ neither             ┆ false │
+└────────────────┴───────────┴─────────┴───────────┴──────────┴────────┴────────┴─────────┴────────────┴─────────────────────┴───────┘
+
+H129's rule met by: none
+Stats with 5%+ of game EPA's spread alone:
+ shape: (15, 4)
+┌──────────────┬──────────┬───────────┬───────────┐
+│ stat         ┆ r2_epa   ┆ stayers_r ┆ movers_r  │
+│ ---          ┆ ---      ┆ ---       ┆ ---       │
+│ str          ┆ f64      ┆ f64       ┆ f64       │
+╞══════════════╪══════════╪═══════════╪═══════════╡
+│ sack         ┆ 0.157625 ┆ 0.470643  ┆ 0.334209  │
+│ cpoe         ┆ 0.384603 ┆ 0.434571  ┆ 0.054466  │
+│ ngs_cpoe     ┆ 0.284082 ┆ 0.415385  ┆ 0.105998  │
+│ completion   ┆ 0.281153 ┆ 0.494643  ┆ 0.225402  │
+│ interception ┆ 0.20047  ┆ 0.191882  ┆ -0.005967 │
+│ …            ┆ …        ┆ …         ┆ …         │
+│ epa          ┆ NaN      ┆ 0.409092  ┆ -0.057309 │
+│ success      ┆ 0.545308 ┆ 0.470428  ┆ 0.028866  │
+│ first_down   ┆ 0.590944 ┆ 0.485591  ┆ 0.233106  │
+│ td_rate      ┆ 0.370174 ┆ 0.320654  ┆ 0.257703  │
+│ fumble_lost  ┆ 0.077535 ┆ 0.03907   ┆ 0.447555  │
+└──────────────┴──────────┴───────────┴───────────┘
+
+====================================================================================================
+THE FORECASTS: next season's EPA per dropback over the situation, 200+ in both seasons, targets 2018-2024
+====================================================================================================
+baseline (pulled EPA per dropback, second pull) against forecasting the league average: +17.83% (+10.48 to +24.39), n 183
+obvious-input baseline (pulled EPA, CPOE, sack rate) against the baseline: -6.07% (-11.34 to -1.54), n 183
+
+H129's pay test: the cleaned rate against the raw rate (both pulled and walked the same way)
+  fumble_lost taken out (game slope)                         all -0.98% (-2.42 to +0.34), n 183; movers -5.38% (-9.67 to -1.42), n 31
+  int_not_worthy taken out (game slope)                      all +3.18% (-2.85 to +8.08), n 28; movers -7.15% (-50.42 to +35.95), n 5
+  interception taken out (game slope)                        all -2.60% (-5.32 to +0.24), n 183; movers -1.99% (-8.31 to +3.75), n 31
+  yac_over_exp taken out (game slope)                        all -5.26% (-8.81 to -2.04), n 183; movers +0.29% (-3.92 to +4.27), n 31
+  YAC replaced by nflverse's expected YAC EPA                all -7.43% (-11.12 to -3.98), n 183; movers -0.92% (-7.60 to +5.92), n 31
+
+====================================================================================================
+THE SCORE: a lasso of the pulled t-1 stats (2016+ stats), screened inside the walk, against the baseline
+====================================================================================================
+stats entering, by target season:
+  2018: (none: the baseline)
+  2019: pressure
+  2020: ngs_to_sticks, interception
+  2021: sack, interception, separation
+  2022: sack, ngs_aggressive, ngs_to_sticks, separation
+  2023: sack, ngs_aggressive, ngs_to_sticks, separation
+  2024: sack, separation, td_rate
+screened lasso against the baseline: -15.36% (-27.39 to -5.37), n 183
+screened lasso against the obvious-input baseline: -8.75% (-18.66 to -0.17), n 183
+all-stats lasso (2016+ stats) against the baseline: -8.59% (-16.86 to -1.24), n 183
+second reading, a wider penalty grid (up to 0.064): screened -15.36% (-26.42 to -5.35), n 183 ; all-stats -11.58% (-21.02 to -3.28), n 183
+  the screened stats plus his own EPA (always in), wider grid: -6.62% (-15.10 to +0.66), n 183
+with PFR's stats (bad throws, drops, PFR pressures; in the fits from target 2020), targets 2019-2024, against the baseline: -7.90% (-17.30 to +0.80), n 159
+  the same seasons, all-stats 2016+ lasso: -7.13% (-16.36 to +0.51), n 159
+movers (screened lasso): -31.63% (-63.75 to -4.53), n 31
+per target season (screened lasso against the baseline, squared-error gain):
+  2018: screened +0.00%, all-stats -23.78%, pairs 24
+  2019: screened -3.22%, all-stats +5.77%, pairs 25
+  2020: screened -10.48%, all-stats -6.81%, pairs 27
+  2021: screened -45.67%, all-stats -23.58%, pairs 24
+  2022: screened -18.52%, all-stats -8.94%, pairs 30
+  2023: screened -24.26%, all-stats -6.17%, pairs 25
+  2024: screened -13.08%, all-stats -8.29%, pairs 28
+
+====================================================================================================
+THE FITTING NOISE: the all-stats lasso under 20 seeds and shuffled row order
+====================================================================================================
+gain over seeds: mean -8.592%, sd 0.015%, range -8.629% to -8.546%
