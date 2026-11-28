@@ -277,6 +277,7 @@ I190's result is about our odds, not football, so it stays in IDEAS.md and here.
 - **Push:** `main` pushed to GitHub with the CEO's yes.
 - **The block covers reversals only** (`CLAUDE.md`, W14). *Claude's call:* a reversal is an earlier-seasons interval that sits below zero, the mirror of rule k's tie (an interval that includes zero). A tie is reported, not blocked.
 - **Both flagged rungs go back for a fix (b).** Under the reversals-only rule neither is blocked (dropbacks' −0.01% and aging's +0.26% and +0.07% are ties), so both stay shipped while the fix runs: I228 (dropbacks, night batch N12) and I229 (QB and TE touch share, night batch N2).
+- **They stay shipped until the fixes run** (the CEO, 2026-11-28: "Keep both shipped until the fixes run(a)").
 
 ### The case against this retro
 
