@@ -32,8 +32,13 @@ from pcf.validation.leakage import scan_code
 c = pl.col
 CUTOFFS = 12
 TOL = 1e-9
-FEATURES = (*D.TEAM_X, "spread", "total_line", "implied",
-            *[f"{o}_{k}" for o in D.TEAM_OUT for k in ("prior", "opp")])  # fmt: skip
+FEATURES = (
+    *D.TEAM_X,
+    "spread",
+    "total_line",
+    "implied",
+    *[f"{o}_{k}" for o in D.TEAM_OUT for k in ("prior", "opp")],
+)
 
 
 def gateway_only() -> tuple[bool, str]:
@@ -53,7 +58,10 @@ def known_at(g: pl.DataFrame, t: pl.DataFrame) -> tuple[bool, str]:
     early_obs = g.filter(c("weather_observed_known_at") <= c("kickoff")).height
     pre = t.filter(c("pregame_known_at") > c("kickoff")).height
     ok = late == 0 and early_obs == 0 and pre == 0
-    return ok, f"weather after kickoff {late}; observed by kickoff {early_obs}; lines after kickoff {pre}"
+    return (
+        ok,
+        f"weather after kickoff {late}; observed by kickoff {early_obs}; lines after kickoff {pre}",
+    )
 
 
 def _diff(a: pl.DataFrame, b: pl.DataFrame, keys: list[str], cols) -> int:
@@ -78,7 +86,11 @@ def _forecast(x: pl.DataFrame, o: str, rows: pl.DataFrame, s: int) -> np.ndarray
 
 def future_deletion(g: pl.DataFrame, t: pl.DataFrame, seed: int) -> tuple[bool, str]:
     rng = np.random.default_rng(seed)
-    pool = g.filter(c("season").is_between(2017, 2024) & c("week").is_between(3, 17))["kickoff"].unique().sort()
+    pool = (
+        g.filter(c("season").is_between(2017, 2024) & c("week").is_between(3, 17))["kickoff"]
+        .unique()
+        .sort()
+    )
     cuts = sorted(pool[int(i)] for i in rng.choice(pool.len(), CUTOFFS, replace=False))
     bad, rows, fbad = 0, 0, 0
     for cut in cuts:
@@ -94,12 +106,23 @@ def future_deletion(g: pl.DataFrame, t: pl.DataFrame, seed: int) -> tuple[bool, 
         if s is not None:
             for o in ("dropbacks", "yards_per_play"):
                 pa = _forecast(t, o, a.drop_nulls([f"{o}_prior", f"{o}_opp"]), s)
-                pb = _forecast(tc, o, b.join(a.drop_nulls([f"{o}_prior", f"{o}_opp"]).select("game_id", "team"),
-                                             on=["game_id", "team"], how="semi").sort("kickoff", "game_id", "team"), s)  # fmt: skip
+                pb = _forecast(
+                    tc,
+                    o,
+                    b.join(
+                        a.drop_nulls([f"{o}_prior", f"{o}_opp"]).select("game_id", "team"),
+                        on=["game_id", "team"],
+                        how="semi",
+                    ).sort("kickoff", "game_id", "team"),
+                    s,
+                )
                 if len(pa) != len(pb) or np.max(np.abs(pa - pb), initial=0) > 1e-6:
                     fbad += 1
     ok = bad == 0 and fbad == 0 and rows > 0
-    return ok, f"{CUTOFFS} cutoffs, {rows} team-game rows compared: {bad} features and {fbad} forecasts differ"
+    return (
+        ok,
+        f"{CUTOFFS} cutoffs, {rows} team-game rows compared: {bad} features and {fbad} forecasts differ",
+    )
 
 
 def test_labels(t: pl.DataFrame, seed: int) -> tuple[bool, str]:
@@ -134,7 +157,10 @@ def vintage(v, g: pl.DataFrame) -> tuple[bool, str]:
     late = mix.filter(c("as_of") > c("start")).height
     e = D.elo_margin(v).join(g.select("game_id", "kickoff"), on="game_id", how="inner")
     elate = e.filter(c("elo_as_of") > c("kickoff")).height
-    return late == 0 and elate == 0, f"role mixes made after their season began {late}; Elo rows after kickoff {elate}"
+    return (
+        late == 0 and elate == 0,
+        f"role mixes made after their season began {late}; Elo rows after kickoff {elate}",
+    )
 
 
 def run_all(out, seed: int, walks: list[pl.DataFrame] | None = None) -> dict[str, bool]:
@@ -143,11 +169,14 @@ def run_all(out, seed: int, walks: list[pl.DataFrame] | None = None) -> dict[str
     g = D.games(v)
     t = D.team_games(v, g)
     res = {}
-    for name, fn in (("gateway_only", gateway_only), ("known_at", lambda: known_at(g, t)),
-                     ("future_deletion", lambda: future_deletion(g, t, seed)),
-                     ("test_labels", lambda: test_labels(t, seed)),
-                     ("walk_forward", lambda: walk_forward(walks or [], g.select("game_id", "kickoff"))),
-                     ("vintage", lambda: vintage(v, g))):  # fmt: skip
+    for name, fn in (
+        ("gateway_only", gateway_only),
+        ("known_at", lambda: known_at(g, t)),
+        ("future_deletion", lambda: future_deletion(g, t, seed)),
+        ("test_labels", lambda: test_labels(t, seed)),
+        ("walk_forward", lambda: walk_forward(walks or [], g.select("game_id", "kickoff"))),
+        ("vintage", lambda: vintage(v, g)),
+    ):
         ok, detail = fn()
         res[name] = bool(ok)
         out(f"  {name}: {'passed' if ok else 'FAILED'} ({detail})")

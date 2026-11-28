@@ -91,7 +91,9 @@ def window_mean(payload: Mapping, kickoff: datetime) -> dict[str, float | None]:
     return out
 
 
-def read_saved(kind: str, kickoffs: Mapping[str, datetime], folder: Path | None = None) -> pl.DataFrame:
+def read_saved(
+    kind: str, kickoffs: Mapping[str, datetime], folder: Path | None = None
+) -> pl.DataFrame:
     """Every saved game of a kind: game_id, the window's means and the elevation. `kickoffs`
     maps game_id to its kickoff (UTC); files for other games are skipped."""
     folder = folder or raw_dir(kind)
@@ -118,7 +120,9 @@ def read_live(kickoffs: Mapping[str, datetime], folder: Path | None = None) -> p
         if k is None or fetched is None:
             continue
         w = window_mean(j.get("response") or j.get("forecast") or {}, k)
-        rows.append({"game_id": gid, "fetched_utc": fetched, "lead_hours": j.get("lead_hours"), **w})
+        rows.append(
+            {"game_id": gid, "fetched_utc": fetched, "lead_hours": j.get("lead_hours"), **w}
+        )
     return pl.DataFrame(rows) if rows else pl.DataFrame(schema={"game_id": pl.String})
 
 

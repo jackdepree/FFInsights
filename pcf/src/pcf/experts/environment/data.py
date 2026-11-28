@@ -37,7 +37,17 @@ CADENCE = "in_season"
 FIRST = 1999
 LAST = 2024  # the 2025 vault stays closed (the CEO: "Keep 2025 vault closed")
 WEATHER = ("wind", "cold", "precip")
-GAME_X = ("wind", "cold", "precip", "dome", "turf", "short_rest", "long_rest", "altitude", "primetime")
+GAME_X = (
+    "wind",
+    "cold",
+    "precip",
+    "dome",
+    "turf",
+    "short_rest",
+    "long_rest",
+    "altitude",
+    "primetime",
+)
 TEAM_X = (*GAME_X, "opp_short_rest", "opp_long_rest")
 MIX = ("dropbacks", "runs", "proe", "yards_per_play")
 TEAM_OUT = ("points", *MIX)
@@ -105,8 +115,9 @@ def games(v: View) -> pl.DataFrame:
 
 def bad_weather(prefix: str = "") -> pl.Expr:
     """Outdoors with 10+ mph wind, 0.02+ inches an hour, or 40°F or colder (cold 10+)."""
-    return ~c("dome") & ((c(f"{prefix}wind") >= 10) | (c(f"{prefix}precip") >= 0.02)
-                         | (c(f"{prefix}cold") >= 10))  # fmt: skip
+    return ~c("dome") & (
+        (c(f"{prefix}wind") >= 10) | (c(f"{prefix}precip") >= 0.02) | (c(f"{prefix}cold") >= 10)
+    )
 
 
 def prior_means(t: pl.DataFrame, cols: Sequence[str], n: int = PRIOR_N) -> pl.DataFrame:
@@ -114,9 +125,14 @@ def prior_means(t: pl.DataFrame, cols: Sequence[str], n: int = PRIOR_N) -> pl.Da
     (`<col>_prior`, `<col>_opp`). Rows must be one a team-game; only earlier games are read."""
     t = t.sort("team", "kickoff")
     t = t.with_columns(
-        [c(o).shift(1).rolling_mean(n, min_samples=3).over("team").alias(f"{o}_prior") for o in cols]
+        [
+            c(o).shift(1).rolling_mean(n, min_samples=3).over("team").alias(f"{o}_prior")
+            for o in cols
+        ]
     )
-    opp = t.select("game_id", c("team").alias("opponent"), *[c(f"{o}_prior").alias(f"{o}_opp") for o in cols])
+    opp = t.select(
+        "game_id", c("team").alias("opponent"), *[c(f"{o}_prior").alias(f"{o}_opp") for o in cols]
+    )
     return t.join(opp, on=["game_id", "opponent"], how="left")
 
 
@@ -124,13 +140,29 @@ def team_games(v: View, g: pl.DataFrame) -> pl.DataFrame:
     """Every team-game 2000-2024 (pace's part starts there) with the outcomes, priors, lines and
     conditions (see the module)."""
     t = v.table("team_game").filter((c("game_type") == "REG") & (c("season") <= LAST))
-    keep = ["game_id", "dome", "turf", "altitude", "primetime", "wind", "cold", "precip",
-            "has_weather", "obs_wind", "obs_temp", "obs_precip", "obs_ok", "month", "close_total"]  # fmt: skip
+    keep = [
+        "game_id",
+        "dome",
+        "turf",
+        "altitude",
+        "primetime",
+        "wind",
+        "cold",
+        "precip",
+        "has_weather",
+        "obs_wind",
+        "obs_temp",
+        "obs_precip",
+        "obs_ok",
+        "month",
+        "close_total",
+    ]
     t = t.join(g.select(keep), on="game_id", how="inner").filter(c("season") >= 2000)
     plays = c("attempts") + c("sacks_suffered") + c("carries")
     t = t.with_columns(
         points=c("points_for").cast(pl.Float64),
-        yards_per_play=(c("passing_yards") + c("rushing_yards") - c("sack_yards_lost").fill_null(0)) / plays,
+        yards_per_play=(c("passing_yards") + c("rushing_yards") - c("sack_yards_lost").fill_null(0))
+        / plays,
         dropbacks=c("dropbacks").cast(pl.Float64),
         runs=c("runs").cast(pl.Float64),
         short_rest=c("rest") <= 5,
@@ -138,7 +170,9 @@ def team_games(v: View, g: pl.DataFrame) -> pl.DataFrame:
         implied=(c("total_line") - c("spread")) / 2,
     )
     t = prior_means(t, TEAM_OUT)
-    rest = t.select("game_id", opponent=c("team"), opp_short_rest=c("short_rest"), opp_long_rest=c("long_rest"))
+    rest = t.select(
+        "game_id", opponent=c("team"), opp_short_rest=c("short_rest"), opp_long_rest=c("long_rest")
+    )
     return t.join(rest, on=["game_id", "opponent"], how="left").sort("kickoff", "game_id", "team")
 
 
@@ -150,9 +184,12 @@ def last_season_tendencies(v: View) -> pl.DataFrame:
     """Each team's neutral pass rate over expected over a season, weighted by neutral plays, keyed
     to the next season (`season` + 1): known before that season starts."""
     t = v.table("team_game").filter(c("game_type") == "REG")
-    return (t.filter(c("neutral_plays") > 0).group_by("team", "season")
-            .agg(proe_last=(c("neutral_pass_oe") * c("neutral_plays")).sum() / c("neutral_plays").sum())
-            .with_columns(season=c("season") + 1))  # fmt: skip
+    return (
+        t.filter(c("neutral_plays") > 0)
+        .group_by("team", "season")
+        .agg(proe_last=(c("neutral_pass_oe") * c("neutral_plays")).sum() / c("neutral_plays").sum())
+        .with_columns(season=c("season") + 1)
+    )
 
 
 def role_mix(v: View) -> pl.DataFrame:

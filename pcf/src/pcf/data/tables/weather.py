@@ -38,23 +38,37 @@ def weather_parts(
     """The two parts on `schedule` (game_id, season, kickoff, roof), from the saved windows
     (`open_meteo.read_saved`) of each kind."""
     base = schedule.select("game_id", "season", "kickoff", outside=om.outdoor(schedule))
-    obs = (base.filter(c("outside")).join(archive, on="game_id", how="inner")
-           .with_columns(known_at=c("kickoff") + pl.duration(days=1))  # with the result
-           .select("game_id", "season", "known_at", *[c(v).alias(f"obs_{v}") for v in VALUES]))  # fmt: skip
+    obs = (
+        base.filter(c("outside"))
+        .join(archive, on="game_id", how="inner")
+        .with_columns(known_at=c("kickoff") + pl.duration(days=1))  # with the result
+        .select("game_id", "season", "known_at", *[c(v).alias(f"obs_{v}") for v in VALUES])
+    )
     fc = forecast.rename({v: f"f_{v}" for v in VALUES})
     ar = archive.rename({v: f"a_{v}" for v in VALUES})
     w = base.join(fc, on="game_id", how="left").join(ar, on="game_id", how="left")
     has_f = c("f_wind").is_not_null()
     has_a = c("a_wind").is_not_null()
-    src = (pl.when(~c("outside")).then(pl.lit("roof"))
-           .when(has_f).then(pl.lit("forecast"))
-           .when(has_a).then(pl.lit("observed_stand_in")))  # fmt: skip
+    src = (
+        pl.when(~c("outside"))
+        .then(pl.lit("roof"))
+        .when(has_f)
+        .then(pl.lit("forecast"))
+        .when(has_a)
+        .then(pl.lit("observed_stand_in"))
+    )
     cols = []
     for v in VALUES:
         dome = pl.lit(DOME.get(v)) if v in DOME else pl.coalesce(f"f_{v}", f"a_{v}")
-        cols.append(pl.when(~c("outside")).then(dome)
-                    .when(has_f).then(c(f"f_{v}")).otherwise(c(f"a_{v}"))
-                    .cast(pl.Float64).alias(f"wx_{v}"))  # fmt: skip
+        cols.append(
+            pl.when(~c("outside"))
+            .then(dome)
+            .when(has_f)
+            .then(c(f"f_{v}"))
+            .otherwise(c(f"a_{v}"))
+            .cast(pl.Float64)
+            .alias(f"wx_{v}")
+        )
     wx = w.with_columns(*cols, wx_source=src, known_at=c("kickoff")).select(
         "game_id", "season", "known_at", "wx_source", *[f"wx_{v}" for v in VALUES]
     )
@@ -70,8 +84,10 @@ def build_weather(seasons: Sequence[int] | None = None, root: Path | None = None
     spine = read_part("game", "schedule", seasons, root).collect()
     k = _kickoffs(spine)
     parts = weather_parts(spine, om.read_saved("archive", k), om.read_saved("forecast", k))
-    chosen = sorted(set(parts["weather"]["season"].unique().to_list())
-                    | set(parts["weather_observed"]["season"].unique().to_list()))  # fmt: skip
+    chosen = sorted(
+        set(parts["weather"]["season"].unique().to_list())
+        | set(parts["weather_observed"]["season"].unique().to_list())
+    )
     if seasons is not None:
         chosen = [s for s in chosen if s in set(seasons)]
     write_parts(parts, "game", chosen, root)

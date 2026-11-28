@@ -73,12 +73,19 @@ class Fit:
     var_beta: np.ndarray | None = None  # the conditional spread's fit (squared residuals)
 
 
-def fit(x: pl.DataFrame, y: np.ndarray, cols: Sequence[str], kind: str = "ols", seed: int = 0,
-        var_cols: Sequence[str] = ()) -> Fit:  # fmt: skip
+def fit(
+    x: pl.DataFrame,
+    y: np.ndarray,
+    cols: Sequence[str],
+    kind: str = "ols",
+    seed: int = 0,
+    var_cols: Sequence[str] = (),
+) -> Fit:
     X = design(x, cols) if cols else np.zeros((len(y), 0))
     if kind == "trees":
-        m = HistGradientBoostingRegressor(max_iter=150, learning_rate=0.05, max_leaf_nodes=15,
-                                          random_state=seed).fit(X, y)  # fmt: skip
+        m = HistGradientBoostingRegressor(
+            max_iter=150, learning_rate=0.05, max_leaf_nodes=15, random_state=seed
+        ).fit(X, y)
         e = y - m.predict(X)
         f = Fit(kind, tuple(cols), trees=m)
     else:
@@ -106,10 +113,19 @@ def spread(f: Fit, x: pl.DataFrame, var_cols: Sequence[str] = ()) -> np.ndarray:
     return np.sqrt(np.maximum(v, (0.5 * f.sigma) ** 2))
 
 
-def walk(x: pl.DataFrame, y: str, cols: Sequence[str], test: Sequence[int], *, offset: str | None = None,
-         kind: str = "ols", seed: int = 0, var_cols: Sequence[str] = (),
-         transform: Callable[[pl.DataFrame, int], pl.DataFrame] | None = None,
-         tax_cols: Sequence[str] = ()) -> pl.DataFrame:  # fmt: skip
+def walk(
+    x: pl.DataFrame,
+    y: str,
+    cols: Sequence[str],
+    test: Sequence[int],
+    *,
+    offset: str | None = None,
+    kind: str = "ols",
+    seed: int = 0,
+    var_cols: Sequence[str] = (),
+    transform: Callable[[pl.DataFrame, int], pl.DataFrame] | None = None,
+    tax_cols: Sequence[str] = (),
+) -> pl.DataFrame:
     """Walk-forward forecasts of `y` for each `test` season, fit on every earlier season. With
     `offset`, the model forecasts `y - offset` and the offset is added back (the close). Returns
     the test rows' keys (game_id, team where present), season, week, y, mean and sd.
@@ -131,8 +147,11 @@ def walk(x: pl.DataFrame, y: str, cols: Sequence[str], test: Sequence[int], *, o
         f = fit(tr, tr[y].to_numpy() - off_tr, cols, kind, seed, var_cols)
         mean = predict(f, te) + off_te
         rows = te.select(*keys, "season", "week").with_columns(
-            y=te[y], mean=pl.Series(mean), sd=pl.Series(spread(f, te, var_cols)),
-            train_end=pl.lit(tr["kickoff"].max()) if "kickoff" in tr.columns else pl.lit(None))  # fmt: skip
+            y=te[y],
+            mean=pl.Series(mean),
+            sd=pl.Series(spread(f, te, var_cols)),
+            train_end=pl.lit(tr["kickoff"].max()) if "kickoff" in tr.columns else pl.lit(None),
+        )
         if tax_cols and f.kind == "ols":
             idx = [1 + list(cols).index(k) for k in tax_cols]
             Xt = design(te, tax_cols)
@@ -168,8 +187,13 @@ def _joined(new: pl.DataFrame, base: pl.DataFrame, rows: pl.Series | None = None
     return j.drop_nulls(["y", "mean", "base_mean"])
 
 
-def gain(new: pl.DataFrame, base: pl.DataFrame, rows: pl.Series | None = None, seed: int = 0,
-         draws: int = DRAWS) -> Gain:  # fmt: skip
+def gain(
+    new: pl.DataFrame,
+    base: pl.DataFrame,
+    rows: pl.Series | None = None,
+    seed: int = 0,
+    draws: int = DRAWS,
+) -> Gain:
     """The share of `base`'s squared error that `new` removes, on the same rows (`rows`: only
     these game_ids), with a 90% interval from resampled weeks."""
     j = _joined(new, base, rows)
@@ -182,11 +206,17 @@ def gain(new: pl.DataFrame, base: pl.DataFrame, rows: pl.Series | None = None, s
     a, b = np.bincount(inv, e1), np.bincount(inv, e0)
     idx = np.random.default_rng(seed).integers(0, len(u), (draws, len(u)))
     boot = 1 - a[idx].sum(1) / b[idx].sum(1)
-    return Gain(float(1 - e1.sum() / e0.sum()), float(np.quantile(boot, 0.05)),
-                float(np.quantile(boot, 0.95)), len(j))  # fmt: skip
+    return Gain(
+        float(1 - e1.sum() / e0.sum()),
+        float(np.quantile(boot, 0.05)),
+        float(np.quantile(boot, 0.95)),
+        len(j),
+    )
 
 
-def by_season(new: pl.DataFrame, base: pl.DataFrame, rows: pl.Series | None = None) -> dict[int, float]:
+def by_season(
+    new: pl.DataFrame, base: pl.DataFrame, rows: pl.Series | None = None
+) -> dict[int, float]:
     j = _joined(new, base, rows)
     out = {}
     for (s,), d in j.group_by("season"):
@@ -239,16 +269,22 @@ def range_gain(new: pl.DataFrame, base: pl.DataFrame, seed: int = 0) -> Gain:
             tot += np.maximum(q * d, (q - 1) * d)
         return tot / 3
 
-    j = a.select(*keys, "season", "week").with_columns(la=pl.Series(loss(a))).join(
-        b.select(*keys).with_columns(lb=pl.Series(loss(b))), on=keys
+    j = (
+        a.select(*keys, "season", "week")
+        .with_columns(la=pl.Series(loss(a)))
+        .join(b.select(*keys).with_columns(lb=pl.Series(loss(b))), on=keys)
     )
     wk = (j["season"] * 100 + j["week"]).to_numpy()
     u, inv = np.unique(wk, return_inverse=True)
     A, B = np.bincount(inv, j["la"].to_numpy()), np.bincount(inv, j["lb"].to_numpy())
     idx = np.random.default_rng(seed).integers(0, len(u), (DRAWS, len(u)))
     boot = 1 - A[idx].sum(1) / B[idx].sum(1)
-    return Gain(float(1 - A.sum() / B.sum()), float(np.quantile(boot, 0.05)),
-                float(np.quantile(boot, 0.95)), j.height)  # fmt: skip
+    return Gain(
+        float(1 - A.sum() / B.sum()),
+        float(np.quantile(boot, 0.05)),
+        float(np.quantile(boot, 0.95)),
+        j.height,
+    )
 
 
 def coverage(rows: pl.DataFrame) -> float:
