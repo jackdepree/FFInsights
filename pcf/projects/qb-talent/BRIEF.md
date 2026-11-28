@@ -231,3 +231,20 @@ The CEO: "H129; 70%. H130; 45%. Both hunches are good as written. The screens se
 **Costs:** a session or more. A fit over about 180,000 dropbacks takes minutes per number of dimensions, and choosing that number needs several fits.
 
 **Rule k's simpler side:** method 1's score (a lasso of the screened stats) is the simpler model. Methods 2 and 3 must beat it clearly, or it ships.
+
+## After the exploration: the CEO's questions and readings (2026-11-27)
+
+**The CEO:** "Did you include defensive strength, pace, and rushing efficiency when you tested h129 and h130? Yes cpoe and yac should stay with the team because those are strongly associated with receiver performance."
+
+- **The CEO's reading (a football call):** CPOE and yards after the catch belong to the team, because they follow the receivers. The screen agrees: CPOE keeps 13% for movers at the 200 floor (I198 checks the 100 floor's 77%), YAC over expected keeps none, and receivers' separation keeps 37%.
+- **What the tests controlled for:**
+
+  | | Defensive strength | Pace | Rushing efficiency (the team's run game) |
+  |---|---|---|---|
+  | **H129** (method 1) | no: the outcome is EPA over the situation's cell (down, distance, field, score) only. The screen had what defenses did (man coverage, blitzes, the box), not how good they were | no | no (only his own scrambles) |
+  | **H130** (method 2's factor model) | yes, on his past season (opponents' EPA per dropback allowed to other teams); **left out of the forecast for the new season**, though the schedule is known by kickoff | no | yes: designed-run EPA a carry, the strongest factor (r 0.40) |
+  | **H130** (the one-step ridge) | yes: a term for each defense (team-season) on every play | no | no |
+
+- **Proposed re-test, odds asked:**
+  - **H129 with the controls:** each stat's share of game EPA per dropback read after the opponent's pass defense, the game's pace (plays and seconds a play) and his team's designed-run EPA; and each stat's repeat read on opponent-adjusted rates. Claude: 20% that a stat then meets H129's rule (interceptions' 0.19 repeat for stayers is the blocker, and schedule strength barely repeats); about 0 change to the pay test (80% -2% to +2%).
+  - **H130 with the controls:** the forecast adds next season's schedule strength (opponents' last-season pass defense), his new team's pace and its run game. The ridge adds the run game and pace as play-level terms. Claude: 30% that one of them then beats his pulled EPA clearly; about +1% (80% -1% to +3%).
