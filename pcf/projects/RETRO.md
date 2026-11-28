@@ -253,14 +253,24 @@ I190's result is about our odds, not football, so it stays in IDEAS.md and here.
 
 | # | Change | Why |
 |---|---|---|
-| W19 | **Wider size ranges, shaped by kind.** A method on the same data gets a range whose low end goes below zero (it can lose). A new column of information gets a high end of at least twice its middle. Claude checks each range against "would I be surprised 1 time in 5?" | 55% coverage, misses even on both sides (step 2), split the way P17 says |
-| W20 | **Claude's "about even" bets are shaded down.** A bet Claude would write at 35-55% is written 10 points lower, unless Claude writes why this one is different | The band came true 29-30% three retros running, at 41-44% stated. I190 showed a map over every band doesn't carry, but this one band never swung |
-| W21 | **Merges are batched.** The build chat merges main into a branch once, just before its own merge, not after every other merge. The strategy chat doesn't merge main into a branch it isn't building | Merges were 13% of all tokens since retro 5, about two thirds of a build |
+| W19 | **Accepted 2026-11-28.** **Wider size ranges, shaped by kind.** A method on the same data gets a range whose low end goes below zero (it can lose). A new column of information gets a high end of at least twice its middle. Claude checks each range against "would I be surprised 1 time in 5?" | 55% coverage, misses even on both sides (step 2), split the way P17 says |
+| W20 | **Rejected 2026-11-28** ("too meta, stick with your gut"). **Claude's "about even" bets are shaded down.** A bet Claude would write at 35-55% is written 10 points lower, unless Claude writes why this one is different | The band came true 29-30% three retros running, at 41-44% stated. I190 showed a map over every band doesn't carry, but this one band never swung |
+| W21 | **Accepted 2026-11-28.** **Merges are batched.** The build chat merges main into a branch once, just before its own merge, not after every other merge. The strategy chat doesn't merge main into a branch it isn't building | Merges were 13% of all tokens since retro 5, about two thirds of a build |
 
 **Questions for the CEO:**
 1. The conditional claims failed 6 of 6 this round, and your additive claims held. Do you want to keep betting on conditional claims (they're your pushes, and a failure closes a path), or move your bets toward "what adds"?
 2. Should builds log each idea's start and end time, so retro 7 can cost each idea (W18's last part)? It costs a line per idea in each build's report.
 3. W14's earlier-seasons check flagged dropbacks (it falls to 0 on 2008-2015) but dropbacks shipped. Should a flag on earlier seasons block shipping, or only be reported, as now?
+
+### The CEO's answers (2026-11-28)
+
+> "I reject w20 because it is too "meta," stick with your gut. I approve w19 and w21. Yes met retro main. Yes merge qb-talent into main. I think conditional bets are very helpful, even if we find failures I think this ideology is not flawed. No we can not log idea costs, not necessary. We should probably block the shipment and figure out how to resolve the issue unless I give the go ahead."
+
+- **W19 and W21** are in `CLAUDE.md` (the odds paragraph; Git). **W20 is rejected:** Claude's odds stay its own gut call, and retro 7 scores the 35-55% band as usual.
+- **Conditional bets stay.** The CEO keeps writing them. Step 4's advice is narrowed to Claude's side: Claude's own number on a conditional claim stays low, as P2 says, and the test asks whether the condition adds beyond the plain terms. A failure closes a path.
+- **No per-idea costs.** W18's cost part is now per project and exploration, charged by folder (`CLAUDE.md`, the retro's step 2).
+- **An earlier-seasons flag blocks shipping** unless the CEO gives the go (`CLAUDE.md`, W14). *Claude's call:* a flag is a shipped rung that clears the test seasons but reverses, or falls to a tie, on the earlier seasons. Two rungs already shipped with flags: environment's dropbacks tax (0 on 2008-2015) and aging's QB and TE touch share (ties on 2010-2015). They wait for the CEO's word.
+- **Merges:** retro 6 and `pcf/qb-talent` into `main`.
 
 ### The case against this retro
 
