@@ -71,7 +71,7 @@ Every call below is a technical call (CLAUDE.md, "Technical calls and taste call
     
     The expert's moment is kickoff, not the Saturday run, so the harness's Saturday moments don't fit.
 26. **A custom runner** (`pcf.experts.environment.run`), not the Expert contract class, as roles-archetypes, skill-over-expected and stabilization did. The outputs are in the standard schema.
-27. **Two output files:** `game.parquet` (game-level: `total`, `total_beyond_close`, `total_tax`) and `history.parquet` (team-game: the five outcomes and their taxes). The registry's `history_runs` points to the run.
+27. **Two output files:** `game.parquet` (game-level: `total`, `total_beyond_close`, `total_tax`) and `history.parquet` (team-game: the five outcomes and their taxes), under the registered version's run. No `history_runs` pin: the gateway finds the run through `pcf.environment` v1, and reads `history.parquet` only (`game.parquet` is read by path).
 28. **The registered model** (`pcf.environment` v1) is the linear tax on the totals leftover, fit on every season through 2024, as a scikit-learn LinearRegression. It is a record of the coefficients, since the close ships for totals; the play-mix rungs are saved in the history and the rung child runs.
 29. **The yardstick:** `score_input` on the team yards board (next game), the play-mix taxes as four inputs filled with 0, 19 copies. **The split of that gain into weather and schedule facts** (`explore/env_build_yardstick.py`) was written after the result, and is disclosed as such.
 30. **Ruff:** the package was formatted. `run.py` carries a file-level `noqa: E501` for its long report lines. Four E501s remain in the other environment files. The repo isn't ruff-clean, and no test runs ruff.
