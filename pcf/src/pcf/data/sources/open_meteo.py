@@ -40,6 +40,7 @@ HOURLY = "temperature_2m,precipitation,rain,snowfall,wind_speed_10m,wind_gusts_1
 HOSTS = {
     "archive": "https://archive-api.open-meteo.com/v1/archive",
     "forecast": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+    "live": "https://api.open-meteo.com/v1/forecast",  # today's forecast (the paper bet's)
 }
 FORECAST_FROM = 2022  # the historical forecast API's first season
 OUTDOOR = ("outdoors", "open")  # roofs that let the weather in (a null roof counts as outdoors)
@@ -159,8 +160,8 @@ def fetch(kind: str, games: pl.DataFrame, workers: int = 3) -> int:
     """Fetch and save every game in `games` (game_id, kickoff, stadium_id) not saved yet, for an
     outdoor or open roof. Resumable. Returns how many games failed. Never fetches the vault or
     later seasons unless asked: the caller picks the games."""
-    if kind not in HOSTS:
-        raise ValueError(f"fetch: {kind!r} isn't a history kind")
+    if kind not in ("archive", "forecast"):
+        raise ValueError(f"fetch: {kind!r} isn't a history kind (today's forecast: forecast_now)")
     folder = raw_dir(kind)
     folder.mkdir(parents=True, exist_ok=True)
     have = {f.stem for f in folder.glob("*.json")}
@@ -183,6 +184,38 @@ def fetch(kind: str, games: pl.DataFrame, workers: int = 3) -> int:
         fails = sum(ex.map(one, groups))
     log.info("open-meteo %s: %d games, %d failed", kind, todo.height, fails)
     return fails
+
+
+def forecast_now(games: pl.DataFrame, now: datetime) -> pl.DataFrame:
+    """Today's forecast for each game in `games` (game_id, kickoff, stadium_id; the caller picks
+    the outdoor ones), read at `now` and not saved (the collector saves its own raw copies):
+    game_id, `fetched_at`, `lead_hours`, and the window's `wx_` means. A game whose request
+    failed is left out (the paper bet's runner counts it; decision 0057, call 34)."""
+    todo = games.join(stadiums(), on="stadium_id", how="left")
+    missing = todo.filter(c("lat").is_null())["stadium_id"].unique().to_list()
+    if missing:
+        raise ValueError(f"forecast_now: stadiums without coordinates: {missing}")
+    rows = []
+    todo = todo.with_columns(day=c("kickoff").dt.date())
+    for _, g in todo.group_by("day", maintain_order=True):
+        r = g.to_dicts()
+        body = _request("live", r, tries=3)
+        if body is None:
+            continue
+        for row, b in zip(r, body, strict=True):
+            w = window_mean(b, row["kickoff"])
+            lead = (row["kickoff"] - now).total_seconds() / 3600
+            rows.append(
+                {"game_id": row["game_id"], "fetched_at": now, "lead_hours": lead}
+                | {f"wx_{k}": v for k, v in w.items()}
+            )
+    schema = {
+        "game_id": pl.String,
+        "fetched_at": pl.Datetime("us", "UTC"),
+        "lead_hours": pl.Float64,
+        **{f"wx_{k}": pl.Float64 for k in [*VARIABLES, "elevation"]},
+    }
+    return pl.DataFrame(rows, schema=schema)
 
 
 def seasons_with(kind: str, seasons: Iterable[int]) -> list[int]:

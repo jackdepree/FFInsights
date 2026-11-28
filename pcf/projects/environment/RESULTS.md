@@ -56,7 +56,7 @@ The brief's success test passes for the play mix and fails for totals: the close
 | Calibration and range coverage | 80% ranges: the total 82.6% (outdoors 82.8%, domes 82.1%, 15+ mph 82.6%). Dropbacks 81.3%, runs 82.0%, pass rate over expected 81.3%, yards a play 81.0%, bad weather 81.0-82.3%. A width that moves with the conditions ties (−0.08% of the range score), so the constant width ships |
 | Leakage | Six checks passed ([checks.py](../../src/pcf/experts/environment/checks.py)): gateway only; known-at (no weather after kickoff, no observed weather read by kickoff, no line after kickoff); future deletion (12 cutoffs, 362 rows: 0 features and 0 forecasts differ); test labels (0 forecasts moved when their own season's outcomes were shuffled); walk-forward (0 rows trained on a game at or after their kickoff); vintage (role mixes and Elo rows made before their row) |
 | Football sanity | Read below; nothing flagged. One note: beyond the close, cold *adds* points (+1.2 at 20°F), the reverse of the raw cold effect, and domes subtract 1.6 |
-| CEO spot-check | Pending (morning). Suggested: the yardstick's +2.16%, or the wind bet's 108 unders |
+| CEO spot-check | Done 2026-11-28: the wind bet ([SPOT_CHECK.md](SPOT_CHECK.md)). It holds as discovery: the forecast's miss leaves it at 59.8%, the forecast seasons alone are 10 of 18, no season or stadium carries it, and real prices make it +0.17 units a bet. What ships doesn't change. Found along the way: the rain rule (69 of 109; 16 of 24 on the forecast seasons) |
 
 **The brief's tests:**
 - **The expert's bar:** held for the play mix (3 of 4 outcomes), failed for totals and points (their baselines ship).
@@ -82,7 +82,7 @@ Proposed; the CEO closes hunches. Copied into [`HUNCHES.md`](../HUNCHES.md) as p
 
 | # | Hunch | Verdict (proposed) | Evidence, with its size |
 |---|---|---|---|
-| H128 | Roles and schemes decide who fares better in the weather, as a matchup (the CEO 30%; Claude 15%) | **failed** (real? no sign of it; pays? no) | **As worded** (both sides' role mix and last season's scheme tendencies, as differences, × wind and rain, on the margin beside the closing spread, 158 games in 15+ mph or rain, 2018-2024): −29.57% of the margin's squared error (−62.30% to −8.51%). That is mostly overfitting: the role table starts in 2016, so the first test season trains on one season of rows. **The fair version** (the scheme alone, the pass-rate gap and its wind and rain terms, trained from 2001, 205 games, 2016-2024): −0.40% (−1.93% to +1.02%); the weather terms beside the gap −0.42%. **Side (35%):** the more run-heavy side beats the spread by +0.06 points (se 1.00, 182 games): no. **On dropbacks** the weather terms beside the matchup cost −10.33% (316 rows). Nothing points to a matchup in the weather |
+| H128 | Roles and schemes decide who fares better in the weather, as a matchup (the CEO 30%; Claude 15%) | **failed** (real? no sign of it; pays? no). Closed by the CEO, 2026-11-28: "Close h128 as failed" | **As worded** (both sides' role mix and last season's scheme tendencies, as differences, × wind and rain, on the margin beside the closing spread, 158 games in 15+ mph or rain, 2018-2024): −29.57% of the margin's squared error (−62.30% to −8.51%). That is mostly overfitting: the role table starts in 2016, so the first test season trains on one season of rows. **The fair version** (the scheme alone, the pass-rate gap and its wind and rain terms, trained from 2001, 205 games, 2016-2024): −0.40% (−1.93% to +1.02%); the weather terms beside the gap −0.42%. **Side (35%):** the more run-heavy side beats the spread by +0.06 points (se 1.00, 182 games): no. **On dropbacks** the weather terms beside the matchup cost −10.33% (316 rows). Nothing points to a matchup in the weather |
 
 ## Terms
 
@@ -210,8 +210,8 @@ Also in `environment`'s `interface` block in `registry.yaml`.
 | **Interval** | every regular-season game, 2016-2024 walk-forward (each season trained on all earlier ones) |
 | **Cadence** | in_season |
 | **Known at** | kickoff (the forecast weather; the closing lines). Live, the forecast issued before the moment the reader uses |
-| **How to use it** | The play-mix taxes as features for pace's forecasts and the yardstick's team (and player) yards boards. The totals: the close, unchanged; `total_beyond_close` only for the betting products' discovery work (the wind bet), not as a shipped edge. Before 2022 the rows read the observed weather: don't train a live model on them without the forecast's miss |
-| **Feeds** | `kicker-dst`, the game simulator, `crude-forecaster` (the yardstick), pace, the betting products |
+| **How to use it** | The play-mix taxes as features for pace's forecasts and the yardstick's team (and player) yards boards. Dome, rest and prime time belong here, not in pace (the CEO, 2026-11-28): pace reads them from this tax, not from its own terms. The totals: the close, unchanged; `total_beyond_close` only for the betting products' discovery work (the wind bet), not as a shipped edge. Before 2022 the rows read the observed weather: don't train a live model on them without the forecast's miss |
+| **Feeds** | `kicker-dst`, the game simulator, `crude-forecaster` (the yardstick), pace, the betting products; the 2026 paper bet (`environment/wind_bet` in the prediction ledger, I211; decision 0057, calls 32-36) |
 
 ## Football sanity
 
@@ -239,7 +239,7 @@ Not opened (the CEO: "Keep 2025 vault closed"). From [build/ODDS.md](build/ODDS.
 | I195 the cold mix | 20% | +0.01% beside the close, −0.21% beside Elo | killed |
 | I56 more runs after a bye (build form) | 30% | runs +0.03%, dropbacks +0.36% on 530 off-bye rows, neither counted | killed in this form; its pace form stays in N4 |
 | I210 the market moves toward the wind (new) | 55%; 45% | leftover −0.27 beside the opener vs −0.14; the move −0.127 a mph (t −4.0); 8 of 11 fell | graduated to discovery: F152 |
-| H128 (the CEO's) | the CEO 30%, Claude 15% | −0.40% (fair version) | proposed failed; the CEO closes |
+| H128 (the CEO's) | the CEO 30%, Claude 15% | −0.40% (fair version) | failed (closed by the CEO, 2026-11-28) |
 
 **Fitting ideas not run:**
 - **I150** (the market's update as a target): its home is the market's exploration. Only its narrow wind cousin (I210) ran here.
@@ -259,3 +259,18 @@ Not opened (the CEO: "Keep 2025 vault closed"). From [build/ODDS.md](build/ODDS.
 2. **Is the schedule part (dome, rest, prime time) environment's, or pace's?** It carries about a third of the yardstick gain. Keeping it here is simplest. Moving it would make "environment" mean the weather only.
 3. **H128: do you agree with "failed"?** The roles part couldn't be tested fairly (one training season), and the scheme part ties. Or would you rather leave it open until the role table has more seasons?
 4. **The 2025 vault:** open it now, on the odds above, or keep it closed for a later batch?
+
+## The CEO's answers (2026-11-28, word for word)
+
+"1; spot check snaps left in career for aging and wind bet for environment. ... Yes track the wind bet as a paper bet for 2026. I think dome, rest, and prime time belong to environment rather than pace. Close h128 as failed. 2025 vault stays closed. No vetoes. Please proceed"
+
+1. **Spot-check: the wind bet.** Done ([SPOT_CHECK.md](SPOT_CHECK.md)): it holds as discovery, and nothing that ships changes.
+2. **The wind bet is tracked as a 2026 paper bet.** It is the ledger model `environment/wind_bet`, run after each scheduled ledger run once merged (decision 0057, calls 32-36):
+   - no money;
+   - the build's rule, frozen at 1999-2024, read from the forecast at the run;
+   - the two shadow rules beside it.
+   
+   Graded in February 2027 (I211, night batch N11).
+3. **Dome, rest and prime time belong to environment, not pace.** They stay in the saved tax (the interface card).
+4. **H128 is closed as failed** (HUNCHES.md).
+5. **The 2025 vault stays closed. No vetoes** on decision 0057's calls 1-31.

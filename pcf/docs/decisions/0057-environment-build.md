@@ -1,6 +1,6 @@
 # 0057: environment's build, its technical calls
 
-**Date:** 2026-11-27 · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `environment` (the build of the agreed brief, `projects/environment/BRIEF.md`, agreed 2026-11-27: "Agree; merge"; the go: "Yes you can run builds that are ready, aging and environment") · **Results:** `projects/environment/RESULTS.md` · **Vetoes:** pending
+**Date:** 2026-11-27 · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `environment` (the build of the agreed brief, `projects/environment/BRIEF.md`, agreed 2026-11-27: "Agree; merge"; the go: "Yes you can run builds that are ready, aging and environment") · **Results:** `projects/environment/RESULTS.md` · **Vetoes:** none (the CEO, 2026-11-28: "No vetoes")
 
 Every call below is a technical call (CLAUDE.md, "Technical calls and taste calls"). The CEO may veto any of them before the merge. The taste calls are questions in RESULTS.md ("Open questions for the CEO").
 
@@ -76,3 +76,36 @@ Every call below is a technical call (CLAUDE.md, "Technical calls and taste call
 29. **The yardstick:** `score_input` on the team yards board (next game), the play-mix taxes as four inputs filled with 0, 19 copies. **The split of that gain into weather and schedule facts** (`explore/env_build_yardstick.py`) was written after the result, and is disclosed as such.
 30. **Ruff:** the package was formatted. `run.py` carries a file-level `noqa: E501` for its long report lines. Four E501s remain in the other environment files. The repo isn't ruff-clean, and no test runs ruff.
 31. **The misses by condition** (`explore/env_build_misses.py`) stand in for the miss-lenses report, which is player-game.
+
+## After the CEO's answers (2026-11-28)
+
+The CEO, word for word: "1; spot check snaps left in career for aging and wind bet for environment. ... Yes track the wind bet as a paper bet for 2026. I think dome, rest, and prime time belong to environment rather than pace. Close h128 as failed. 2025 vault stays closed. No vetoes. Please proceed"
+
+- **No vetoes** on calls 1-31.
+- **A taste call, the CEO's:** dome, rest and prime time belong to environment, not pace. The saved tax keeps them, and the interface card says so. I214 (saving the weather and schedule parts apart) stays open as a way to read the tax, not a move to pace.
+- **H128 is closed as failed** (HUNCHES.md). **The 2025 vault stays closed.**
+- **The spot-check** of the wind bet (`projects/environment/SPOT_CHECK.md`): it holds as discovery, and what ships doesn't change.
+
+**The paper bet's calls** (the CEO: "Yes track the wind bet as a paper bet for 2026"; I211):
+
+32. **The bet is the build's rule, unchanged:**
+    - the under at the close when the linear rung's lean beyond the close is −1.5 points or lower;
+    - the rung is frozen: fit on every game 1999-2024 with a close (`environment.paper.frozen`), so it neither reads the vault nor learns from 2026;
+    - the lean needs no line, so the forecast alone fixes the bet before kickoff;
+    - it is graded after the game against nflverse's closing total, as the backtest was.
+    
+    **Two shadow rules ride beside each row**, recorded and never scored in the bet's place, so the spot-check's comparison can be made on 2026 without choosing after the fact: the close alone at 15+ mph (`rule_wind15`), and 0.02+ in/h of rain (`rule_rain`).
+33. **One function makes the conditions** for the backtest and the live rows (`environment.data.conditions`, split out of `games`). The build's record reproduces after the split: 65 of 108.
+34. **Today's forecast is read at the run** from Open-Meteo's forecast API (`open_meteo.forecast_now`), with the backtest's window. It isn't saved here: the collector saves its own raw copies at its fetch times.
+    - **Domes and closed roofs** are calm, dry and 70°F (`wx_source` = roof).
+    - **A missing forecast:** an outdoor game whose request fails is left out and listed in `run.json`.
+    - **`as_of`** is the fetch time.
+35. **It runs after the ledger's own run** in `ops/ledger-run.ps1` (Tuesday 10:00, Thursday 12:00 and Saturday 12:00 local, from origin/main, so it starts once this branch is merged).
+    - **Which games:** the ledger's due games (`live.due_games`, the Saturday moment). Thursday's run bets Thursday's and Friday's games, and Saturday's run the rest, about a day out.
+    - **The record:** one ledger model, `environment/wind_bet`, quantity `total_beyond_close`, written once and pushed like every ledger run. The first forecast counts.
+    - **Failures:** a wind-bet failure comes after the ledger has pushed its own forecasts, so it can't cost them.
+36. **Where the code lives:**
+    - **The pure lean** is in `pcf.experts.environment.paper`. Experts never import sources (check 1).
+    - **The fetch and the write** are in `pcf.validation.paper`, beside the ledger's live run.
+    - **Commands:** `pcf ledger wind-bet` runs it, with `--no-push` for a local trial and `--grade` for the record so far.
+    - **What it isn't:** an Expert contract class. The lean is a frozen model, not refit each run as the ledger's experts are, which is what I211 tests.

@@ -82,9 +82,10 @@ def with_conditions(x: pl.DataFrame, prefix: str = "wx_") -> pl.DataFrame:
     )
 
 
-def games(v: View) -> pl.DataFrame:
-    """Every regular-season game through 2024 with its conditions and lines (see the module)."""
-    g = v.table("game").filter((c("game_type") == "REG") & (c("season") <= LAST))
+def conditions(g: pl.DataFrame) -> pl.DataFrame:
+    """The conditions (GAME_X) from the schedule's facts (roof, surface, kickoff, weekday, rest)
+    and the `wx_` weather columns. Shared by `games` and the live paper bet (decision 0057, call
+    33), so a live row is made exactly as a backtest row was."""
     et = c("kickoff").dt.convert_time_zone("America/New_York")
     surface = c("surface").str.strip_chars().fill_null("")
     g = g.with_columns(
@@ -92,20 +93,29 @@ def games(v: View) -> pl.DataFrame:
         turf=~surface.is_in(["grass", "dessograss", ""]),
         primetime=(et.dt.hour() >= 19) | (c("weekday") != "Sunday"),
         altitude=(c("wx_elevation") > 1000).fill_null(False),
-        total=(c("home_score") + c("away_score")).cast(pl.Float64),
-        margin=(c("home_score") - c("away_score")).cast(pl.Float64),
-        close_total=c("total_line"),
-        close_spread=c("spread_line"),  # the home side's expected margin
         home_short=c("home_rest") <= 5,
         away_short=c("away_rest") <= 5,
         home_long=c("home_rest") >= 13,
         away_long=c("away_rest") >= 13,
         month=c("kickoff").dt.month(),
     )
-    g = with_conditions(g).with_columns(
+    return with_conditions(g).with_columns(
         altitude=c("altitude") & ~c("dome"),
         short_rest=c("home_short") | c("away_short"),
         long_rest=c("home_long") | c("away_long"),
+    )
+
+
+def games(v: View) -> pl.DataFrame:
+    """Every regular-season game through 2024 with its conditions and lines (see the module)."""
+    g = v.table("game").filter((c("game_type") == "REG") & (c("season") <= LAST))
+    g = g.with_columns(
+        total=(c("home_score") + c("away_score")).cast(pl.Float64),
+        margin=(c("home_score") - c("away_score")).cast(pl.Float64),
+        close_total=c("total_line"),
+        close_spread=c("spread_line"),  # the home side's expected margin
+    )
+    g = conditions(g).with_columns(
         has_weather=c("wx_source").is_not_null(),
         obs_ok=c("obs_wind").is_not_null() | c("dome"),
     )

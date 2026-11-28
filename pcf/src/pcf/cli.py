@@ -200,6 +200,15 @@ def ledger(args: argparse.Namespace) -> None:
                 print(close)
         print(f"saved: {path}")
         return
+    if args.ledger_command == "wind-bet":
+        from pcf.validation import paper
+
+        if args.grade:
+            print(paper.grade())
+            return
+        out = paper.wind_bets(send=not args.no_push)
+        print(f"wind bet run: {out.folder}" if out else "wind bet: nothing due now")
+        return
     if args.ledger_command == "replay":
         out = live.replay(args.weeks, send=not args.no_push)
     else:
@@ -268,6 +277,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     lr.add_argument("--no-push", action="store_true", help="write locally, don't push")
     sc = lg_commands.add_parser("score", help="score the ledger against each model's backtest")
     sc.add_argument("--replay", action="store_true", help="score the replay, not the record")
+    wb = lg_commands.add_parser("wind-bet", help="environment's wind bet as a paper bet (I211)")
+    wb.add_argument("--no-push", action="store_true", help="write locally, don't push")
+    wb.add_argument("--grade", action="store_true", help="the record so far, not a new run")
     rp = lg_commands.add_parser("replay", help="remake forecasts for played weeks (not a record)")
     rp.add_argument("weeks", nargs="+", type=int, help="the live season's weeks")
     rp.add_argument("--no-push", action="store_true", help="write locally, don't push")
