@@ -294,7 +294,7 @@ def report(inp: L.Inputs | None = None) -> dict:
         if kind == "snap":
             out("**Snaps left** (snap chain; outcomes from weekly snap counts):", "",
                 "Snaps are scaled by the part of a season a survivor spends on a roster (`rho`, fit on seasons up to the origin; "
-                "the spot-check, SPOT_CHECK.md). It ships where it beats the unscaled forecast clearly (rule k: a tie goes to unscaled).", "",
+                "the spot-check, SPOT_CHECK.md). On the chain it ships at every position, as a units fix (the CEO, 2026-11-28: decision 0056, call 32's exception to rule k); on the life table only where it beats the unscaled forecast clearly.", "",
                 "| Position | Rows | Snaps seen, mean | Chained, unscaled | Chained, scaled | Life table, scaled | Chained against the life table | Scale on the chain | Scale on the life table | 80% range covers | Covers, young starters |",
                 "|---|---|---|---|---|---|---|---|---|---|---|")
             for pos in K.ALL:

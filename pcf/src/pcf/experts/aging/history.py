@@ -13,8 +13,9 @@ its MLflow attempt. Four variants, each `outputs/aging/<variant>/<run_id>/histor
   forecast (rung 9) or, where the chain doesn't beat the life table clearly, the life table
   (rung 8); q10-q90 from simulated careers (rung 10), or the life table's own count quantiles;
   `p_play_1`-`p_play_5`, the chance he's on a roster 1-5 seasons on. Snaps left is scaled by the
-  part of a season a survivor spends on a roster where that beats the unscaled forecast clearly
-  (`scaled`; the CEO's spot-check, decision 0056, call 32). Seasons left from the touch
+  part of a season a survivor spends on a roster (`scaled`; the CEO's spot-check, decision 0056,
+  call 32): on the chain at every position, as a units fix (the CEO's exception to rule k), and on
+  the life table (K, P, LS) only where it beats the unscaled forecast clearly. Seasons left from the touch
   chain at QB-TE, the snap chain elsewhere; snaps left from the snap chain (origins 2015 on).
 - `position_stage`: the life table and the survivors' mean share by position and years in the
   league, on every season to 2024 (a description for the other experts).
@@ -114,8 +115,8 @@ def career(inp: L.Inputs, run_id: str) -> pl.DataFrame:
                 key = f"{pos}_2016-2023" if q == "seasons_left" else f"{pos}_snaps"
                 g = (cj.get(kind) or {}).get(key, {}).get("gain")
                 chained = g is not None and g[1] > 0
+                scaled = False
                 if q == "seasons_left":
-                    sc = None
                     if chained:
                         m, qs = x["sl_full"], x.select("sl_q10", "sl_q50", "sl_q90").to_numpy()
                     else:
@@ -127,9 +128,11 @@ def career(inp: L.Inputs, run_id: str) -> pl.DataFrame:
                         per = (x["ltn_full"] / x["lt_full"].clip(1e-9)).to_numpy()
                         m, qs = x["ltn_full"], _count_q(lp) * per[:, None]
                 if q == "snaps_left":
-                    # the spot-check's scale ships only where it beats the unscaled forecast clearly
+                    # the spot-check's scale (call 32): on the chain at every position, as a units fix
+                    # (the CEO's exception to rule k); on the life table only where it beats unscaled clearly
                     sc = (cj.get(kind) or {}).get(key, {}).get("rho_chain" if chained else "rho_life")
-                    if not (sc is not None and sc[1] > 0):
+                    scaled = chained or (sc is not None and sc[1] > 0)
+                    if not scaled:
                         rho = x["rho"].to_numpy()
                         m, qs = m / x["rho"], qs / rho[:, None]
                 qs = np.sort(qs, axis=1)
@@ -137,7 +140,7 @@ def career(inp: L.Inputs, run_id: str) -> pl.DataFrame:
                 rows.append(x.select("gsis_id", input_season="season", pos="pos").with_columns(
                     season=c("input_season") + 1, mean=m, q10=pl.Series(qs[:, 0]), q50=pl.Series(qs[:, 1]),
                     q90=pl.Series(qs[:, 2]), rung=pl.lit("chained" if chained else "life_table"),
-                    quantity=pl.lit(q), scaled=pl.lit(q == "snaps_left" and sc is not None and sc[1] > 0), **pp))  # fmt: skip
+                    quantity=pl.lit(q), scaled=pl.lit(scaled), **pp))  # fmt: skip
     df = pl.concat(rows, how="diagonal_relaxed")
     return _stamp(df, inp, run_id, c("quantity")).select(
         "gsis_id", "season", "input_season", "pos", "as_of", "quantity", "mean", "q10", "q50", "q90",

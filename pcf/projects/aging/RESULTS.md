@@ -1,6 +1,6 @@
 # Results: Aging curves (`aging`)
 
-**Date:** 2026-11-27 (the night build) · **Brief:** [BRIEF.md](BRIEF.md) · **Decision:** [0056](../../docs/decisions/0056-aging-build.md) · **MLflow experiment:** `aging`, run `d3363d7fe0da41428b6534e61cb8fbc9` (aging v1, saved after the CEO's spot-check; first save `b875c9cb`) · **Reports:** [`build/`](build/) (`next_season.txt`, `career.txt`, `ideas.txt`, `leakage.txt`, `downstream.txt`, `history.txt`, `gains_per_season.csv`, `ideas_gains_per_season.csv`) · **Code:** `pcf.experts.aging`, `pcf.validation.pullback`
+**Date:** 2026-11-27 (the night build) · **Brief:** [BRIEF.md](BRIEF.md) · **Decision:** [0056](../../docs/decisions/0056-aging-build.md) · **MLflow experiment:** `aging`, run `4118d457ae7a4811a0d69eac186c0782` (aging v1, saved after the CEO's answers on the spot-check; earlier saves `b875c9cb`, `d3363d7f`) · **Reports:** [`build/`](build/) (`next_season.txt`, `career.txt`, `ideas.txt`, `leakage.txt`, `downstream.txt`, `history.txt`, `gains_per_season.csv`, `ideas_gains_per_season.csv`) · **Code:** `pcf.experts.aging`, `pcf.validation.pullback`
 
 ## In short
 
@@ -19,7 +19,7 @@ Aging works as its own expert. **Years in the league is the clock.** With age wh
 - **Snaps left beat the life table by 32-45%,** but the chained mean is **biased high**: forecast against seen, QB 1,365 against 1,095, DB 1,348 against 1,066, about 5-25% across positions.
   - The yearly share if he plays is fed back as his history, so a player's forecast share doesn't fall the way survivors' shares really do.
   - It still wins on squared error because it ranks players far better.
-  - A scaled-down mean is idea I201.
+  - The CEO's spot-check found most of it is a units mismatch, now scaled out on the chain at every position (SPOT_CHECK.md); what's left is idea I201.
 - **Stars didn't pay.**
   - The frame expected about +3% from the star-by-age bands at QB and RB.
   - They tied at both, in both kinds (+0.46%, +0.27%, -0.85%, -0.47%, every interval across 0).
@@ -34,7 +34,7 @@ Aging works as its own expert. **Years in the league is the clock.** With age wh
   - Career stage beats the plain baseline by about 3% (pooled touch +3.63%, snap +3.51%; +1.7% to +6.8% where kept).
   - Age is a small correction: +0.8% to +1.2% at QB and WR (touch) and RB, WR and DL (snap), with punters +3.8%.
   - Next season's 80% ranges cover 79-85% at every position.
-  - Snaps left's ranges cover 80-90%, and less for young starters (72-86%).
+  - Snaps left's ranges cover 77-86% where the chain ships (scaled), and less for young starters (60-77%).
   - Downstream is small: weeks 1-4 point gains of +0.05% (receiving) and +0.38% (rushing), inside the frame's range, but neither counts.
 
 **Vault:** kept closed (the CEO: "Keep 2025 vault closed"). Its odds and pass rules are below, unscored. **Versions tried:** 1 (v1). Earlier drafts were fixed before any scoring: targets, camp bodies, the range scale and the weight (see Pitfalls).
@@ -42,12 +42,12 @@ Aging works as its own expert. **Years in the league is the clock.** With age wh
 | Check (docs/VALIDATION.md) | Result |
 |---|---|
 | Signal / no noise | The shipped rung beats the plain baseline clearly at 12 of 15 position-kinds. It beats 19 of 19 shuffled-stage copies at every position where career stage was kept. Still playing beats the life table clearly at 13 of 15 (punters and long snappers tie) and beats 19 of 19 copies. Where nothing clears (QB snap share, K, LS), the plain rung ships (rule k). |
-| Calibration and range coverage | Next season: 79.0-84.5% at every position. By age band it over-covers for 30+ (up to 92%); movers cover 74.6-85.2%. Still playing is within about 3 points in the top tenths, and off by 6-18 points in some lower tenth at 14 of 15. Snaps left covers 80-90%. Seasons left covers 83-97% (whole numbers). |
+| Calibration and range coverage | Next season: 79.0-84.5% at every position. By age band it over-covers for 30+ (up to 92%); movers cover 74.6-85.2%. Still playing is within about 3 points in the top tenths, and off by 6-18 points in some lower tenth at 14 of 15. Snaps left covers 77-86% where the chain ships (scaled). Seasons left covers 83-97% (whole numbers). |
 | Earlier seasons (W14) | Touch 2010-2015: WR +5.63% (clear), RB +1.31% (clear), QB +0.26% and TE +0.07% (ties). Snap 2015 only: OL +7.2%, DL +7.2% (clear); RB -4.1%, TE -5.9% (ties, 131-175 rows). Still playing beats the life table in every earlier window (+6% to +21%). |
 | Gains per season (W13) | The shipped rung beats plain in all 9 test seasons at 10 positions, 8 of 9 at touch RB and 6 of 9 at touch QB. Still playing beats the life table in 8-9 of 9 seasons everywhere but K and P (6 of 8). It is a steady gain, not one or two seasons (`gains_per_season.csv`). |
 | Leakage | Every check passes (`leakage.txt`): future deletion (cut after 2017 and 2021, 0 of 6,143 forecasts differ), test-label scrambling (0 of 4,206 move), known-at (0 of 47,890 rows late) and the code scan. |
 | Football sanity (the CEO, 2026-11-28: "Yes those seasons left for kickers makes sense") | See below. The specialists' first chain (about 7 seasons left at every age) was flagged and not shipped: the life table ships for K, P and LS. |
-| CEO spot-check (2026-11-28): snaps left (F146) | [SPOT_CHECK.md](SPOT_CHECK.md). The bias is mostly a units mismatch: a share over his roster weeks times a full season of team snaps. Call 16 (the league median) isn't the cause. A scale for survivors' part of a season ships where it's clear (QB, DB, LS); it ties elsewhere. The CEO is asked whether to ship it everywhere |
+| CEO spot-check (2026-11-28): snaps left (F146) | [SPOT_CHECK.md](SPOT_CHECK.md). The bias is mostly a units mismatch: a share over his roster weeks times a full season of team snaps. Call 16 (the league median) isn't the cause. A scale for survivors' part of a season ships on the chain at every position, as a units fix (the CEO, 2026-11-28: "Scale it at every position as a units fix." Decision 0056, call 32's exception to rule k: it ties on squared error at 8 and clearly pays at QB, DB and LS). K and P keep the unscaled life table, LS the scaled one |
 
 ## The ladder (target seasons 2016-2024; gains are the share of the rung below's weighted squared error, or log loss)
 
@@ -157,16 +157,26 @@ Rows: forecasts made from 2024 and earlier, saved in run `d3363d7f` (target seas
 - **I191:** night batch N1 (within a season).
 - **I45, I66:** night batches N6 and N3. Aging's walks join I66's "blend trees with the linear rung" group, though trees lost here by more than a blend is likely to win back.
 
+## Where it misses
+
+- **The still-playing chance below about 40%: a known pattern** (F142; the CEO, 2026-11-28: "leave it as a known pattern"). Players given a low chance stay on a roster 10-18 points more often than forecast (RB 0.35 forecast against 0.53 seen, DB 0.35 against 0.54, OL 0.26 against 0.48; DL's 0.27 tenth the other way). It is the same before and after 2020's roster rules. Three walk-forward recalibrations failed out of sample (I200, killed), so the chance ships as fitted. A model of low-chance players' exits isn't routed anywhere for now.
+- **Snaps left's mean at QB and DB** stays +15% to +18% high after the scale (the share forecast, fit weighted by team opportunities, on an unweighted count; I201). K and P's life table runs about +15% high, unscaled because the scale ties there.
+- **Young starters' snaps-left ranges** cover less than 80% (59.9% at OL to 77.4% at RB, QB 66.9%, DB 69.2%): their ranges were already narrow, and the scale moves them down.
+- **Seasons left's ranges** are whole numbers and cover 83-97% (58-79% with ends counted half; F147, I202).
+- **The middle tenths of still playing** miss by up to 11 points at RB and TE (F142).
+- The shared lens scan (`pcf.validation.misses`) is built for weekly forecasts and wasn't run on season-level rows.
+
 ## The case against
 
 - **The life table is a weak baseline, so the big gains flatter the expert.** It knows only position and years. Any model with his usage beats it.
   - The fair question is whether career stage adds to his usage, and that's the +1% to +6% in the ladder, not the +12% to +45% against the table.
   - The 12-45% says what dynasty values lose by reading a life table. It doesn't say aging found something deep.
 - **The test seasons are the fat part of the data.** At QB and TE the earlier seasons (2010-2015) tie (+0.26%, +0.07%), so their career-stage gain may be an era effect of 2016-2024 (more rotation, more two-TE sets). The snap kind's earlier check is one season (2015, 131-390 rows) and can't confirm anything.
-- **Scored through 2024, rest-of-career gains are mostly short careers.** Origins 2016-2023 see 1-8 seasons. The long windows (2010-2015, 9-14 seasons) exist for touch only, and TE's long window ties. A long career's tail is mostly unseen, and young starters' snaps-left ranges cover only 72-86%.
+- **Scored through 2024, rest-of-career gains are mostly short careers.** Origins 2016-2023 see 1-8 seasons. The long windows (2010-2015, 9-14 seasons) exist for touch only, and TE's long window ties. A long career's tail is mostly unseen, and young starters' snaps-left ranges cover only 60-77% after the scale.
 - **The ranges were tuned.** The conformal scale was picked on earlier seasons, not the scored ones, but it was added after the first ranges over-covered. That is one more version tried on the same test seasons.
 - **Camp bodies were dropped after a result looked wrong** (2017's still-playing). It was a data fix with a football reason (the 2016 roster file), but it was found by looking at a test result.
 - **Snaps left is a count of league-average seasons.** It ignores pace and his team's snaps. A starter on a fast offense is undercounted, and its mean is biased high anyway (F146).
+- **The snaps scale was adopted after its test.** It was fit walk-forward on seasons up to each origin, and its pass rule was written first, but shipping it at the 8 positions where it ties is the CEO's call after seeing the scores (a units fix, decision 0056 call 32's exception to rule k). It is one switch in `history.career` and can be reverted.
 - **What would check it:** the vault (2025) on next season's share and still playing, and the earlier-seasons rows re-read at QB and TE with an era term.
 
 ## Pitfalls
@@ -188,7 +198,7 @@ Rows: forecasts made from 2024 and earlier, saved in run `d3363d7f` (target seas
 ## Could be improved
 
 1. **The share forecast's bias on an unweighted count** (I201, narrowed by the spot-check). It is fit weighted by team opportunities, so backups' forecasts run high when snaps are summed. That is the rest of snaps left's bias at QB and DB.
-2. **The still-playing chance below 40%** (F142): three recalibrations failed out of sample (I200, killed). What's left is a better model of low-chance players, not a map. Their exits may depend on something the plain inputs miss, such as contract year or draft round (I205).
+2. **The still-playing chance below 40%** (F142): three recalibrations failed out of sample (I200, killed). Left as a known pattern (the CEO, 2026-11-28); a model of low-chance players' exits (contract year, draft round) isn't routed for now.
 3. **Whole-number ranges for seasons left** (I202): randomized coverage, or quantiles with ties split.
 4. **Aging's share as an input to stabilization's next-season ridge** for usage rates (I203), as the brief's "how it will be used" says.
 5. **Draft round in the life table** for players in their first three seasons (I205): young players' exits are where the table and the chain miss most.
@@ -208,12 +218,12 @@ Also in `registry.yaml` (`aging.interface`).
 | | |
 |---|---|
 | **Inputs** | `play.pbp` (1999 on), `player_game` roster, stats (PPR) and snaps (2013 on), through the as_of gateway (retrospective view); stabilization's k, fit here walk-forward the same way |
-| **Outputs** | `outputs/aging/<variant>/<run_id>/history.parquet`, run `d3363d7fe0da41428b6534e61cb8fbc9` (v1 after the spot-check; the first save was `b875c9cb`). **`next_share`:** `touch_share_next_season` (QB-TE) and `snap_share_next_season` (everyone), keyed `gsis_id`, `season` (the target season), with `input_season`; spike form (`mean` = `p_nonzero` × `if_nonzero_mean`, `if_nonzero_q10/50/90`, `q10`-`q90` the mixture), `rung`, `range_scale`. **`still_playing`:** `still_playing_next_season` (`mean` the chance). **`career`:** `seasons_left` (touch chain at QB-TE, snap chain elsewhere) and `snaps_left` (snap chain, origins 2015 on), mean and q10-q90, `rung` (chained or life_table), `scaled` (snaps left scaled by the part of a season on a roster), `p_play_1`-`p_play_5`. **`position_stage`:** the life table and survivors' mean share by `pos` and `yrs` (0-15), on seasons to 2024 |
+| **Outputs** | `outputs/aging/<variant>/<run_id>/history.parquet`, run `4118d457ae7a4811a0d69eac186c0782` (v1 with the CEO's answers: the scale at every chained position; earlier saves `b875c9cb`, `d3363d7f`). **`next_share`:** `touch_share_next_season` (QB-TE) and `snap_share_next_season` (everyone), keyed `gsis_id`, `season` (the target season), with `input_season`; spike form (`mean` = `p_nonzero` × `if_nonzero_mean`, `if_nonzero_q10/50/90`, `q10`-`q90` the mixture), `rung`, `range_scale`. **`still_playing`:** `still_playing_next_season` (`mean` the chance). **`career`:** `seasons_left` (touch chain at QB-TE, snap chain elsewhere) and `snaps_left` (snap chain, origins 2015 on), mean and q10-q90, `rung` (chained or life_table), `scaled` (snaps left scaled by the part of a season on a roster: every chained position, and LS), `p_play_1`-`p_play_5`. **`position_stage`:** the life table and survivors' mean share by `pos` and `yrs` (0-15), on seasons to 2024 |
 | **Level of detail** | player-season (every player on a regular-season game-day roster); position by years in the league |
 | **Interval** | once a season; target seasons 2006-2025 (touch), 2015-2025 (snap), with 2025 the priors from 2024 |
 | **Cadence** | retrospective |
 | **Known at** | `as_of` 1 March after the input season |
-| **How to use it** | Next season's share and still-playing chance as a prior for player-opportunity and fantasy projections (rule e: read the history, never refit). Seasons and snaps left for dynasty values and `career-snaps`. Snaps left's mean is scaled for the part of a season a survivor spends on a roster at QB, DB and LS (`scaled`), and still runs about 10-18% high at QB, DB, RB, WR, TE and OL (F146, SPOT_CHECK.md). Below a 40% still-playing chance, players stay more often than forecast (F142). On the yardstick it adds nothing beside participation (F148), so don't add it to the crude forecaster. **Products show a star tag** (a top-5 PPR season at his position up to now, QB and RB) beside the number, as a story: stars are real beyond their play (F144), though the tag doesn't change the forecast (the CEO, 2026-11-28: "Products should show a start tag", read as "star tag"). Seasons left's q10-q90 are whole numbers: read them as a range, not an 80% interval |
+| **How to use it** | Next season's share and still-playing chance as a prior for player-opportunity and fantasy projections (rule e: read the history, never refit). Seasons and snaps left for dynasty values and `career-snaps`. Snaps left's mean is scaled for the part of a season a survivor spends on a roster at every chained position and LS (`scaled`). It is then within about ±5% of what's seen at RB, WR, TE, OL, DL and LB, still +15% to +18% high at QB and DB, and +15% at K and P, which keep the unscaled life table (F146, SPOT_CHECK.md). **A known pattern:** below a 40% still-playing chance, players stay on a roster 10-18 points more often than forecast (F142). No walk-forward map fixes it (I200, killed), so read low chances as too low; it is left as is (the CEO, 2026-11-28: "leave it as a known pattern"). On the yardstick it adds nothing beside participation (F148), so don't add it to the crude forecaster. **Products show a star tag** (a top-5 PPR season at his position up to now, QB and RB) beside the number, as a story: stars are real beyond their play (F144), though the tag doesn't change the forecast (the CEO, 2026-11-28: "Products should show a start tag", read as "star tag"). Seasons left's q10-q90 are whole numbers: read them as a range, not an 80% interval |
 | **Feeds** | player-opportunity, fantasy-projections, dynasty-values, career-snaps; a candidate for stabilization's next version (I203) |
 
 ## The CEO's answers (2026-11-28)
@@ -231,9 +241,14 @@ Word for word: "1; spot check snaps left in career for aging and wind bet for en
 - **Star tag:** products show it, as a story. Read as "star tag" (the message says "start tag"). If "start" was meant (start/sit), that belongs to fantasy-projections, not aging.
 - **The 2025 vault stays closed.**
 - **No vetoes** on decision 0056's calls 1-31. Calls 32-33 (the spot-check's scale, I200's recalibration) were made after the answer and are listed for the CEO.
-- **The spot-check of snaps left:** in SPOT_CHECK.md. **It changes what ships at three positions** (QB, DB, LS), and it leaves one question for the CEO (below).
+- **The spot-check of snaps left:** in SPOT_CHECK.md. It changed what ships at three positions (QB, DB, LS), and left one question (below).
 
-## Open questions for the CEO (after the spot-check)
+The follow-up answers, word for word: "Scale it at every position as a units fix." and "leave it as a known pattern." Merge approved once they are in ("yes you may merge").
+
+- **The scale ships on the chain at every position** (call 32's exception to rule k, recorded so it can be reverted). K and P keep the unscaled life table; LS keeps the scaled one. History saved again as run `4118d457`.
+- **The below-40% miss** is a known pattern (Where it misses, the interface card). I200 stays killed; nothing goes to `career-snaps` for it.
+
+## Open questions for the CEO (after the spot-check, answered above)
 
 1. **Snaps left's scale: everywhere, or only where it's clear?** The branch has rule k's way: QB, DB and LS scaled, the other 8 positions as before.
    - Why it matters: unscaled, a dynasty or career-snaps user who adds snaps up reads a mean 10-17% high at RB, WR, TE and OL.

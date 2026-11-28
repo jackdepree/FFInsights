@@ -77,3 +77,10 @@ How the chain makes snaps (decision 0056, calls 14 and 16): each season ahead, t
   - A dynasty or `career-snaps` user who adds snaps up will read a mean 10-17% high at RB, WR, TE and OL under rule k.
   - Claude's view: rule k's way is on the branch, but this is a units fix, not a new input, and a tie on squared error with a much smaller bias is a fair case for everywhere.
 - **What would change the answer:** a weighted share forecast on an unweighted count (C) is the remaining bias at QB and DB. I201 stays open, renamed to that part.
+
+## The CEO's answer (2026-11-28)
+
+"Scale it at every position as a units fix."
+
+- The scale now ships on the chain at every position (QB through DB), not only where it clears (decision 0056, call 32's exception to rule k). K and P keep the unscaled life table; LS keeps its scaled one.
+- History saved again as run `4118d457`. Bias after it: within about ±5% at RB, WR, TE, OL, DL and LB; QB +17.7%, DB +15.3%; LS +7.9%; K and P about +15% (unscaled).

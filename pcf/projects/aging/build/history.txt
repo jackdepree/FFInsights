@@ -5,4 +5,4 @@
 - career: 49,758 rows; quantities ['seasons_left', 'snaps_left']; target seasons 2006-2025
 - position_stage: 474 rows; quantities ['life_table_snap', 'life_table_touch', 'snap_share_if_playing', 'touch_share_if_playing']; target seasons ---
 
-run d3363d7fe0da41428b6534e61cb8fbc9; leakage passed: True; saved 2026-11-28 16:11 UTC
+run 4118d457ae7a4811a0d69eac186c0782; leakage passed: True; saved 2026-11-28 18:12 UTC

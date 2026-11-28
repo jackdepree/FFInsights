@@ -1,6 +1,6 @@
 # 0056: aging's build, its technical calls
 
-**Date:** 2026-11-27 · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `aging` (the build of the agreed brief, `projects/aging/BRIEF.md`, the CEO, 2026-11-27: "I agree to the brief. No vetoes. No scope change.") · **Vetoes:** none on calls 1-31 (the CEO, 2026-11-28: "No vetoes. Please proceed"). Calls 32-33 came after, from the CEO's answers, and are listed for the CEO.
+**Date:** 2026-11-27 · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `aging` (the build of the agreed brief, `projects/aging/BRIEF.md`, the CEO, 2026-11-27: "I agree to the brief. No vetoes. No scope change.") · **Vetoes:** none on calls 1-31 (the CEO, 2026-11-28: "No vetoes. Please proceed"). Calls 32-33 came after, from the CEO's answers; the CEO set call 32's reach ("Scale it at every position as a units fix") and approved the merge ("yes you may merge").
 
 The odds the build is scored against are the brief's "What we expect" (W16, written before the build) and the ideas' rows in `IDEAS.md` (written 2026-11-25 and 2026-11-26). The ideas' pass rules were written in `ideas.py`'s header at 22:15 local, before the ideas ran. Results: `projects/aging/RESULTS.md`; the reports in `projects/aging/build/`.
 
@@ -52,8 +52,9 @@ The odds the build is scored against are the brief's "What we expect" (W16, writ
 32. **Snaps left's scale** (the CEO's spot-check, `projects/aging/SPOT_CHECK.md`).
     - **Why:** his share is over his roster weeks, so a survivor's snaps are scaled by the part of a season survivors spend on a roster.
     - **The scale:** survivors' snaps over the chain's credit, per position, on seasons up to the origin (`career.roster_part`, 0.85-0.95). It applies to the chain's mean, its simulated ranges and the life table's snaps.
-    - **Where it ships:** only where it beats the unscaled forecast clearly (rule k): QB, DB on the chain, LS on the life table. History column `scaled`.
-    - **A question for the CEO:** whether to ship it everywhere.
+    - **Where it ships:** on the chain at **every position** (QB-DB), and on the life table only where it beats the unscaled forecast clearly (LS; K and P tie and stay unscaled). History column `scaled`.
+    - **An exception to rule k, the CEO's** (2026-11-28: "Scale it at every position as a units fix."). Why: it is a units fix (a share over his roster weeks times a full season of team snaps), not a new input. It ties on squared error at 8 positions and clearly pays at QB, DB and LS, and it removes most of the bias where it ties. First shipped by rule k at QB, DB and LS only (run d3363d7f).
+    - **To revert:** in `history.career`, `scaled = chained or (...)` back to the clear-gain test alone.
 33. **I200, the still-playing chance recalibrated walk-forward** (`recal.py`). Three versions, each with its pass rule written before its run:
     - isotonic pooled over a kind's positions;
     - Platt per position;
@@ -62,7 +63,7 @@ The odds the build is scored against are the brief's "What we expect" (W16, writ
 
 ## For the CEO's veto
 
-Calls 1-31: no vetoes (2026-11-28). Calls 32-33 are new. The ones that were most worth a look:
+Calls 1-31: no vetoes (2026-11-28). Call 32 is the CEO's own exception to rule k; call 33 shipped nothing. The ones that were most worth a look:
 - **3** (dropping camp bodies): it changes which players count as "on a roster" in snap seasons;
 - **11** (the conformal range scale): ranges are tuned to 80% on earlier seasons, not left as fitted;
 - **16** (snaps left at the league's median team snaps): a fast team's starter is undercounted;
