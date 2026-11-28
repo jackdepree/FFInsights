@@ -1,0 +1,143 @@
+features built in 442 s
+rows 103,627
+done: as it is (124 s)
+done: I11 + bye (110 s)
+done: I15 adjusted in place of raw (99 s)
+done: I15 + adjusted beside raw (115 s)
+done: I15 + past margins (86 s)
+done: I16 + tendency x form (115 s)
+done: I16 + tendency x close (can't ship) (105 s)
+done: I191 + momentum (side look) (96 s)
+
+Strong tendency cut (RB/TE top quarter of |tendency|): 0.00238 share per point of margin
+
+Paired by week against `as it is` (trees_week), pinball x100, 90% interval; negative is better
+
+== 2016-2024
+I11 + bye
+  all                      +0.0035 (-0.0002 to +0.0074) = +0.10% of the loss; 79,417 rows
+  QB                       +0.0044 (-0.0109 to +0.0201) = +0.15% of the loss; 12,659 rows
+  RB                       +0.0010 (-0.0039 to +0.0063) = +0.03% of the loss; 20,701 rows
+  WR                       +0.0055 (-0.0001 to +0.0108) = +0.14% of the loss; 29,208 rows
+  TE                       +0.0024 (-0.0039 to +0.0088) = +0.07% of the loss; 16,849 rows
+  off a bye                -0.0113 (-0.0279 to +0.0044) = -0.32% of the loss; 5,302 rows
+  RB/TE strong tendency    +0.0026 (-0.0073 to +0.0125) = +0.07% of the loss; 9,378 rows
+I15 adjusted in place of raw
+  all                      +0.0029 (-0.0022 to +0.0079) = +0.08% of the loss; 79,417 rows
+  QB                       +0.0018 (-0.0194 to +0.0225) = +0.06% of the loss; 12,659 rows
+  RB                       +0.0003 (-0.0074 to +0.0079) = +0.01% of the loss; 20,701 rows
+  WR                       +0.0041 (-0.0031 to +0.0115) = +0.10% of the loss; 29,208 rows
+  TE                       +0.0048 (-0.0029 to +0.0121) = +0.13% of the loss; 16,849 rows
+  off a bye                +0.0057 (-0.0139 to +0.0260) = +0.16% of the loss; 5,302 rows
+  RB/TE strong tendency    +0.0119 (-0.0009 to +0.0247) = +0.31% of the loss; 9,378 rows
+I15 + adjusted beside raw
+  all                      +0.0026 (-0.0023 to +0.0073) = +0.07% of the loss; 79,417 rows
+  QB                       -0.0143 (-0.0332 to +0.0063) = -0.49% of the loss; 12,659 rows
+  RB                       +0.0033 (-0.0033 to +0.0091) = +0.10% of the loss; 20,701 rows
+  WR                       +0.0059 (-0.0008 to +0.0123) = +0.15% of the loss; 29,208 rows
+  TE                       +0.0086 (+0.0011 to +0.0163) = +0.24% of the loss; 16,849 rows
+  off a bye                +0.0117 (-0.0068 to +0.0299) = +0.34% of the loss; 5,302 rows
+  RB/TE strong tendency    +0.0089 (-0.0017 to +0.0193) = +0.23% of the loss; 9,378 rows
+I15 + past margins
+  all                      +0.0030 (-0.0020 to +0.0083) = +0.08% of the loss; 79,417 rows
+  QB                       +0.0057 (-0.0154 to +0.0279) = +0.19% of the loss; 12,659 rows
+  RB                       +0.0026 (-0.0056 to +0.0105) = +0.08% of the loss; 20,701 rows
+  WR                       +0.0001 (-0.0062 to +0.0066) = +0.00% of the loss; 29,208 rows
+  TE                       +0.0064 (-0.0029 to +0.0153) = +0.18% of the loss; 16,849 rows
+  off a bye                +0.0205 (+0.0033 to +0.0366) = +0.59% of the loss; 5,302 rows
+  RB/TE strong tendency    +0.0099 (-0.0022 to +0.0226) = +0.26% of the loss; 9,378 rows
+I16 + tendency x form
+  all                      +0.0042 (-0.0013 to +0.0096) = +0.12% of the loss; 79,417 rows
+  QB                       -0.0023 (-0.0288 to +0.0227) = -0.08% of the loss; 12,659 rows
+  RB                       +0.0010 (-0.0059 to +0.0083) = +0.03% of the loss; 20,701 rows
+  WR                       +0.0063 (+0.0005 to +0.0124) = +0.16% of the loss; 29,208 rows
+  TE                       +0.0092 (+0.0002 to +0.0189) = +0.26% of the loss; 16,849 rows
+  off a bye                +0.0238 (+0.0030 to +0.0435) = +0.68% of the loss; 5,302 rows
+  RB/TE strong tendency    +0.0305 (+0.0152 to +0.0457) = +0.80% of the loss; 9,378 rows
+I16 + tendency x close (can't ship)
+  all                      +0.0027 (-0.0038 to +0.0095) = +0.08% of the loss; 79,417 rows
+  QB                       +0.0072 (-0.0214 to +0.0360) = +0.24% of the loss; 12,659 rows
+  RB                       +0.0060 (-0.0024 to +0.0146) = +0.19% of the loss; 20,701 rows
+  WR                       +0.0023 (-0.0038 to +0.0085) = +0.06% of the loss; 29,208 rows
+  TE                       -0.0039 (-0.0142 to +0.0061) = -0.11% of the loss; 16,849 rows
+  off a bye                +0.0122 (-0.0071 to +0.0320) = +0.35% of the loss; 5,302 rows
+  RB/TE strong tendency    +0.0247 (+0.0080 to +0.0404) = +0.65% of the loss; 9,378 rows
+I191 + momentum (side look)
+  all                      +0.0026 (-0.0022 to +0.0074) = +0.07% of the loss; 79,417 rows
+  QB                       +0.0012 (-0.0167 to +0.0182) = +0.04% of the loss; 12,659 rows
+  RB                       +0.0014 (-0.0058 to +0.0088) = +0.04% of the loss; 20,701 rows
+  WR                       +0.0065 (+0.0001 to +0.0131) = +0.16% of the loss; 29,208 rows
+  TE                       -0.0016 (-0.0096 to +0.0062) = -0.05% of the loss; 16,849 rows
+  off a bye                +0.0099 (-0.0061 to +0.0260) = +0.28% of the loss; 5,302 rows
+  RB/TE strong tendency    +0.0037 (-0.0074 to +0.0152) = +0.10% of the loss; 9,378 rows
+
+== 2014-2015 (earlier seasons)
+I11 + bye
+  all                      -0.0090 (-0.0238 to +0.0053) = -0.24% of the loss; 16,092 rows
+  QB                       -0.0639 (-0.1254 to -0.0094) = -2.22% of the loss; 2,711 rows
+  RB                       +0.0325 (+0.0154 to +0.0488) = +0.89% of the loss; 3,831 rows
+  WR                       -0.0064 (-0.0239 to +0.0105) = -0.16% of the loss; 6,060 rows
+  TE                       -0.0165 (-0.0432 to +0.0075) = -0.41% of the loss; 3,490 rows
+  off a bye                -0.0750 (-0.1112 to -0.0384) = -1.97% of the loss; 1,146 rows
+  RB/TE strong tendency    -0.0322 (-0.0628 to -0.0024) = -0.72% of the loss; 1,840 rows
+I15 adjusted in place of raw
+  all                      -0.0086 (-0.0290 to +0.0114) = -0.23% of the loss; 16,092 rows
+  QB                       +0.0057 (-0.0856 to +0.0908) = +0.20% of the loss; 2,711 rows
+  RB                       +0.0147 (-0.0105 to +0.0390) = +0.41% of the loss; 3,831 rows
+  WR                       -0.0393 (-0.0610 to -0.0174) = -0.96% of the loss; 6,060 rows
+  TE                       +0.0082 (-0.0226 to +0.0396) = +0.20% of the loss; 3,490 rows
+  off a bye                -0.0210 (-0.0691 to +0.0270) = -0.55% of the loss; 1,146 rows
+  RB/TE strong tendency    +0.0010 (-0.0253 to +0.0288) = +0.02% of the loss; 1,840 rows
+I15 + adjusted beside raw
+  all                      -0.0046 (-0.0249 to +0.0143) = -0.12% of the loss; 16,092 rows
+  QB                       +0.0208 (-0.0488 to +0.0925) = +0.72% of the loss; 2,711 rows
+  RB                       +0.0111 (-0.0108 to +0.0336) = +0.31% of the loss; 3,831 rows
+  WR                       -0.0344 (-0.0551 to -0.0140) = -0.84% of the loss; 6,060 rows
+  TE                       +0.0100 (-0.0208 to +0.0439) = +0.25% of the loss; 3,490 rows
+  off a bye                +0.0112 (-0.0418 to +0.0601) = +0.29% of the loss; 1,146 rows
+  RB/TE strong tendency    +0.0093 (-0.0166 to +0.0359) = +0.21% of the loss; 1,840 rows
+I15 + past margins
+  all                      +0.0216 (+0.0000 to +0.0433) = +0.57% of the loss; 16,092 rows
+  QB                       -0.0067 (-0.0993 to +0.0872) = -0.23% of the loss; 2,711 rows
+  RB                       +0.0090 (-0.0184 to +0.0361) = +0.25% of the loss; 3,831 rows
+  WR                       +0.0386 (+0.0098 to +0.0696) = +0.94% of the loss; 6,060 rows
+  TE                       +0.0280 (-0.0115 to +0.0691) = +0.69% of the loss; 3,490 rows
+  off a bye                +0.0646 (-0.0050 to +0.1342) = +1.70% of the loss; 1,146 rows
+  RB/TE strong tendency    +0.0066 (-0.0299 to +0.0425) = +0.15% of the loss; 1,840 rows
+I16 + tendency x form
+  all                      +0.0115 (-0.0083 to +0.0308) = +0.30% of the loss; 16,092 rows
+  QB                       -0.0306 (-0.1344 to +0.0706) = -1.06% of the loss; 2,711 rows
+  RB                       +0.0550 (+0.0193 to +0.0898) = +1.51% of the loss; 3,831 rows
+  WR                       +0.0225 (-0.0022 to +0.0475) = +0.55% of the loss; 6,060 rows
+  TE                       -0.0226 (-0.0798 to +0.0334) = -0.56% of the loss; 3,490 rows
+  off a bye                -0.0095 (-0.1047 to +0.0920) = -0.25% of the loss; 1,146 rows
+  RB/TE strong tendency    -0.0121 (-0.0934 to +0.0675) = -0.27% of the loss; 1,840 rows
+I16 + tendency x close (can't ship)
+  all                      +0.0084 (-0.0104 to +0.0265) = +0.22% of the loss; 16,092 rows
+  QB                       +0.0646 (-0.0147 to +0.1456) = +2.25% of the loss; 2,711 rows
+  RB                       +0.0338 (+0.0071 to +0.0596) = +0.93% of the loss; 3,831 rows
+  WR                       -0.0065 (-0.0257 to +0.0134) = -0.16% of the loss; 6,060 rows
+  TE                       -0.0373 (-0.0825 to +0.0068) = -0.92% of the loss; 3,490 rows
+  off a bye                -0.0085 (-0.0590 to +0.0508) = -0.22% of the loss; 1,146 rows
+  RB/TE strong tendency    +0.0030 (-0.0550 to +0.0601) = +0.07% of the loss; 1,840 rows
+I191 + momentum (side look)
+  all                      +0.0200 (+0.0012 to +0.0398) = +0.53% of the loss; 16,092 rows
+  QB                       +0.0515 (-0.0099 to +0.1157) = +1.79% of the loss; 2,711 rows
+  RB                       +0.0139 (-0.0102 to +0.0383) = +0.38% of the loss; 3,831 rows
+  WR                       +0.0279 (+0.0026 to +0.0558) = +0.68% of the loss; 6,060 rows
+  TE                       -0.0114 (-0.0490 to +0.0274) = -0.28% of the loss; 3,490 rows
+  off a bye                +0.0564 (-0.0097 to +0.1233) = +1.48% of the loss; 1,146 rows
+  RB/TE strong tendency    -0.0052 (-0.0436 to +0.0356) = -0.12% of the loss; 1,840 rows
+
+I11: the miss under trees_week, actual less forecast (points of share), 90% interval by weeks
+  off a bye, 2016-2024       -0.79 (-1.02 to -0.55); 5,302 rows
+  not off a bye, 2016-2024   -0.28 (-0.44 to -0.15); 74,115 rows
+  off a bye, 2014-2015       -1.55 (-2.05 to -1.05); 1,146 rows
+  not off a bye, 2014-2015   -0.73 (-0.91 to -0.54); 14,946 rows
+  by season, off a bye: 2014: -1.86 (others -1.06); 2015: -1.24 (others -0.40); 2016: -1.86 (others -1.68); 2017: -0.47 (others +0.05); 2018: -0.94 (others -0.18); 2019: -0.87 (others -0.14); 2020: -0.93 (others -0.21); 2021: -0.36 (others +0.18); 2022: -0.41 (others -0.09); 2023: -0.93 (others -0.38); 2024: -0.22 (others -0.07)
+  off a bye, QB, 2016-2024: -1.24 (-1.79 to -0.71); 849 rows
+  off a bye, RB, 2016-2024: -0.79 (-1.09 to -0.48); 1,383 rows
+  off a bye, WR, 2016-2024: -1.05 (-1.54 to -0.56); 1,957 rows
+  off a bye, TE, 2016-2024: +0.03 (-0.55 to +0.64); 1,113 rows
+
+total 1293 s
