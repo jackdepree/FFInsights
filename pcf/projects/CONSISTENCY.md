@@ -340,6 +340,7 @@ Schemes rows measured 2026-11-08 with [`projects/schemes-v2/explore/tendencies.p
 
 | Output | Expert | Where to read it | Consistent? | Quality against the close | Note |
 |---|---|---|---|---|---|
+| The play-mix taxes (`dropbacks_tax`, `proe_tax`, `yards_per_play_tax`, `runs_tax`) and the total's tax | environment | `history.parquet` and `game.parquet` under `pcf.environment` v1 | League-wide, not a team trait: the exploration's odd and even-season fits agree 0.83-0.95; team and QB sensitivities are noise; the play-mix gains win 6-7 of 9 seasons | No close for the play mix; the total's tax ties the close (+0.50%) | The team yards board takes +2.16% (environment#F157) |
 | Plays like this one (`plays-like-this-k300`) and the expected outcomes per play | context-live | `outputs/context-live/<champion run>/neighbours_history.parquet` and `history.parquet` (one row per play and outcome) | Per play, not a repeating measure; a player's or team's average context is (above) | No close: post-game. Method A's expected outcomes beat the shuffled nulls on held-out plays and the vault; plays-like-this is 0.3 to 3.5 points of share behind A (context-live#R8) | The CEO, 2026-11-19: plays-like-this "can be very powerful in the future for a feature for downstream models". Its outcomes agree with each other (one set of plays) and it can say how many past plays it stands on |
 | Team rating (points against an average team) | elo | `home_rating`, `away_rating` in the `margin` history (decision 0021) | Yes: the end-of-season rating repeats into next season at r 0.58, and its inputs (margin, same-team share) are traits | Its margin forecast is 0.27 points behind the close (elo#F2), 0.22 outside the last two weeks | Ties the close when blended (elo#F4), so a betting model gains little from it directly. Most useful to other experts and before a line exists |
 | Offense and defense ratings | elo | `home_offense`, `home_defense`, `away_offense`, `away_defense` | Yes: points scored r 0.44 and allowed 0.31 season to season | Its total is 0.30 behind the close (elo#F2) | Game environments for fantasy and props |
@@ -441,3 +442,12 @@ Player-games with 5+ involvements (dropbacks, targets, carries), 2005-2024, `pcf
 |---|---|---|---|---|---|
 | `risk` | a play's chance of an injury to him, averaged over his involvements (a logistic on the play's kind, yards, a tackle, a QB hit; fit 2005-2009) | 0.36, 0.43, 0.15, 0.12 | 0.23, 0.40, 0.19, 0.09 | trait (it is his play mix) | Summed over a career, it beats age alone for next season's usage (+2.6%), but not plain mileage (+0.4%, not clear) |
 | `hurt` | named as injured on the play, per involvement | 0.00, -0.01, 0.01, 0.01 | 0.03, -0.01, 0.09, 0.13 | noise | Not tested as an input |
+
+
+## The weather tax (environment's build, 2026-11-27)
+
+| Measure | Repeats? | Verdict | Note |
+|---|---|---|---|
+| The conditions' tax on each outcome (league-wide) | The exploration's odd and even-season fits agree 0.83-0.95; the build's play-mix gains win 6-7 of 9 test seasons, the totals gain 6 of 9 | signal (a league fact, not a team trait) | environment#F153; RESULTS.md, gains per season |
+| A team's or QB's own weather sensitivity | No (the exploration's method 3) | noise | Not built (the brief) |
+| The cold mix (a cold home team against a dome or warm visitor under 40°F) | — (a game flag) | no gain out of sample | environment#F158 |

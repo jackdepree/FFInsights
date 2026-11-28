@@ -22,7 +22,7 @@
 |---|---|---|
 | **`aging`** | I157 (wear in efficiency, through rushing mileage after 29), I158 (stars keep their jobs beyond their play), I188 (the pull-back null as a shared check) | Brief agreed 2026-11-27; the build runs tonight |
 | **`player-opportunity`** | I5 (rookies improve in their first season), I145 (distillation into the crude forecaster: a yardstick change, so it needs the CEO's yes first), I149 (players add up to their team), I152 (role drift), I184 (expected attempts from a forecaster) | The registry's next composite; it isn't kicked off. It waits for the CEO's pick of what comes after aging |
-| **`environment`** | I194 (wind and rain beyond the closing total), I195 (the cold mix beyond the lines), and the CEO's H128 | Brief agreed 2026-11-27; the build waits for the CEO's go |
+| **`environment`** | I194 (wind and rain beyond the closing total), I195 (the cold mix beyond the lines), I210 (the market moves toward the wind), and the CEO's H128 | Built 2026-11-27 (`environment/RESULTS.md`): I194 and I210 graduated (F150-F152), I195 killed, I56's build form failed (its pace form stays in N4), H128 proposed failed (the CEO closes it). Follow-ups I211 (N11) and I212-I215 (N12) |
 | **`market`'s exploration** | I150 (the market's update from open to close as a target) | Waits for odds-collection's lines (free lines only) |
 
 ## The night batches
@@ -41,7 +41,8 @@ In the order Claude proposes. The first three feed player-opportunity and the ya
 | N8 | **Nearest outcomes** | I81 (linemen's absences on pressure), I92 (expected yards after contact per game; the CEO's addition 2026-11-26), I99 (measure each player on the outcome nearest his job, then compose upward) | skill-over-expected's and context-retro's tables, participation's on-field lists | A night, maybe two | The AlphaGenome bet: nearer outcomes are less noisy. About 1 of 3 pays, most likely I81 |
 | N9 | **Causal player value** | I77 (double machine learning for rotating players), I78 (synthetic control for each long absence), I82 (playing time as the coaches' read of skill) | participation's on-field lists, skill-over-expected's outcomes | A night, maybe two | The exploratory methods. Methods have paid less often than football claims (retro record), so about 1 of 3 pays |
 | N10 | **Real but unpaid** | I141 (every real-but-unpaid measure scored on every board it wasn't built for), with the CEO's H6 inside it | `score_input` and the 19 copies; every saved measure | A night | Most measures stay unpaid; 2 to 4 of about 40 find a board where they pay |
-| N11 | **After 2026** | I6 (ECR over-projects top players who play while questionable), I8 (ECR under-projects players at home) | ECR and the 2026 season | Quick | Runs once 2026's data is in (February 2027): these need a season no test has seen. About 1 of 2 holds |
+| N11 | **After 2026** | I6 (ECR over-projects top players who play while questionable), I8 (ECR under-projects players at home), I211 (the wind bet, live, at the forecast's real lead) | ECR and the 2026 season | Quick | Runs once 2026's data is in (February 2027): these need a season no test has seen. About 1 of 2 holds |
+| N12 | **Environment v2** | I212 (rain as any measurable rain, beside the close), I213 (a level that follows the league, for the play mix), I214 (two taxes: the weather's and the schedule's, both inside environment: the CEO, 2026-11-28), I215 (the tax on the player yards boards) | environment's package (`pcf.experts.environment`), its walks and the yardstick's `score_input` | A night | I213 fixes runs' drift (65%); I212 30%; I215 counts on passing (60%); the gains stay small (0.2-0.8%) |
 
 ## Homes in a retro
 

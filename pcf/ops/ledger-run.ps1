@@ -55,6 +55,9 @@ try {
     # python.exe -m, not the pcf.exe launcher: Smart App Control blocked pcf.exe on 2026-11-12.
     # The collectors already run this way.
     Step "pcf ledger run" { & (Join-Path $pcf ".venv\Scripts\python.exe") -m pcf.cli ledger run }
+    # environment's wind bet as a paper bet (I211; the CEO, 2026-11-28; decision 0057, call 35):
+    # after the ledger's own run, so a failure here can't cost the ledger its forecasts
+    Step "pcf ledger wind-bet" { & (Join-Path $pcf ".venv\Scripts\python.exe") -m pcf.cli ledger wind-bet }
     Add-Content $log ("{0:s} done" -f (Get-Date))
 } catch {
     Add-Content $log ("{0:s} FAILED: {1}" -f (Get-Date), $_)
