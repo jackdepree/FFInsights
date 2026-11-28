@@ -25,3 +25,10 @@
     - his value is his pulled rate less replacement, times his team's expected dropbacks a game (last season's, then this season's shrunk toward it), since EPA is already in points;
     - the market check fits the closing spread on home field, team-season and opponent-season terms plus the starters' value differences, so the slope is read from starter changes within a season;
     - it is an output, not a rung: its check doesn't decide what ships.
+12. **The fifth look** (the CEO, 2026-11-28: "why not try them now in the exploration?"):
+    - pressure: a sack counts as pressured in all seasons (before 2023 sacks carry no pressure flag), and clean is a charted dropback with neither;
+    - a QB designed run is a run whose rusher has 50+ dropbacks that season, its EPA taken over the season's mean for all runs in the cell;
+    - capped EPA is clipped at the season's quantiles and re-centred on all dropbacks;
+    - the rating: game observations with the per-dropback variance from 2016, drifts chosen on 2016-2017's one-step likelihood, defenses' starting variance fixed at 0.004;
+    - choices made walk-forward (δ, the cap) are picked by the in-sample error of earlier targets' slope fits, ties to the simpler choice;
+    - the next game's forecasts are centred on all dropbacks (EPA over the cell averages 0), and every forecast's last step is one slope fit on earlier seasons.

@@ -467,6 +467,10 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | EPA per dropback | 0.43 | 0.41 | -0.06 (0.29 at the 100 floor) | -14% (68%) | (the outcome) | trait, whose unsettled (I198) |
 | Interception rate | 0.10 | 0.19 | -0.01 | 0% | 20% | noise (the CEO's H129 shape) |
 | Interception rate, opponent-adjusted (fourth look) | | 0.14 (0.15 at the 100 floor) | -0.01 | 0% | 17.9% beside the controls | noise: H129 held by its rule |
+| Designed runs a game (fifth look; rushers with 50+ dropbacks) | 0.95 | 0.93 | 0.38 | 41% | | trait, his and his scheme's |
+| Designed-run EPA a carry, over all runs in the cell (fifth look; 20+ carries) | 0.16 (0.11 at 10+) | -0.20 (0.10 at 10+) | (2 movers) | | | noise: no QB spread; a league-level QB-run premium of about +0.09 |
+| Clean-pocket and pressured EPA per dropback mixed by his line's pressure share (fifth look) | | | | | | doesn't pay: -4.9% next season |
+| The play-by-play rating (Kalman-Elo; fifth look) | | r 0.93 with his pulled EPA | | | | pays for the next game with the opponent (+2.7%); ties next season |
 | Interception-worthy (FTN) | 0.25 | 0.21 | 0.08 | 38% | 10% | weak |
 | YAC over expected | 0.30 | 0.46 | -0.06 | 0% | 15% | trait, his receivers' |
 | Drops (PFR) | 0.18 | 0.06 | 0.05 | | 1.9% | noise |

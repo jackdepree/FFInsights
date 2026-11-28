@@ -265,7 +265,18 @@ The CEO: "H129; 70%. H130; 45%. Both hunches are good as written. The screens se
 - **The brief is agreed as drafted,** with only that addition.
 - **The build runs on the CEO's go,** not before.
 
-## The brief (agreed 2026-11-28; the fifth look runs first and may change its ladder, `EXPLORATION.md`)
+## The fifth look's changes (2026-11-28, proposed, for the CEO's agreement)
+
+The CEO, 2026-11-28: "I would love to try those four methods, why not try them now in the exploration? No odds these will be your ideas. Yes I think we will need to include designed runs. We should separate runs and passes for quarterbacks. Yes we can add the next game as a target." The results are in `EXPLORATION.md` ("The fifth look's results"). If the CEO agrees, the brief below changes in five places:
+1. **The next game is a target** (the CEO's call): the in-season update is scored on the next game's EPA per dropback (QB games with 15+ dropbacks, weighted by dropbacks) and on the rest of the season.
+2. **The in-season update becomes the play-by-play rating with the opponent (I203):** +2.7% on the next game over the brief's update, and +0.7% (clear) over its simpler side, the pooled rate (I200, δ 0.5) plus the opponent's allowed rate. The build re-fits its drifts walk-forward from 2006.
+3. **The next-season ladder adds the rating at season end** as a rung beside the credit split (a tie here, +3.3%), re-tested on 2006+.
+4. **Designed runs, apart from passes (the CEO's call):** his card shows his passing rate, and his designed runs a game (his and his scheme's) with the league's QB-run premium. His designed-run efficiency is shown at the league's level, since no QB spread shows in it.
+5. **His value in points adds a running part:** (his designed runs a game less a replacement QB's) times the QB-run premium (about +0.09 EPA a carry), beside the passing part.
+
+Closed (Claude's ideas): the clean/pressured split (I201), capped plays (I202) and separate run and pass pulls (I204).
+
+## The brief (agreed 2026-11-28; the fifth look's changes above wait for the CEO's agreement)
 
 The build starts from this section, `EXPLORATION.md` (its Results, the fourth look and the technical calls), decision 0055 and the registry, and nothing else. It runs at night in the build session.
 

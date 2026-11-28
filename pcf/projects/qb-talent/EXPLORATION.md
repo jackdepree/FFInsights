@@ -332,3 +332,79 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 | Movers keep half or more of designed runs a game | 60% | |
 | His pulled run rate beats the league average clearly | 45% | +4% (-2% to +10%) |
 | Separate beats together clearly (I204) | 30% | +0.5% (-0.5% to +2%) |
+
+### The fifth look's results (run 2026-11-28, `explore/fifth_look.py` and `.txt`)
+
+**The short version:** **for next season, nothing beats his one-season pulled EPA; for the next game, the play-by-play rating with the opponent wins clearly.**
+- **Next season (183 pairs): all four methods tie or lose.** The rating comes closest at +3.3% (-3.2% to +9.0%), and pooling seasons gains only +0.2%.
+- **The next game (3,785 games): two methods hold.** Pooling gains +0.7% (+0.4% to +1.1%). The rating with the opponent's defense gains **+2.7% (+1.6% to +3.8%)**, and it beats the simpler pooled rate plus the opponent's allowed rate by +0.7% (+0.2% to +1.3%).
+- **Designed runs:** his designed runs a game are a strong trait (stayers 0.93). His EPA a carry on them shows no QB-to-QB spread we can find (a season is about 16% real, and it doesn't repeat). Pulling the two apart ties.
+
+**Against the frame (in detail):**
+1. **Pooling seasons didn't pay next season** (the frame expected the Marcel lesson to hold).
+   - With δ chosen walk-forward it gains +0.2% (-2.8% to +3.4%). The choice jumps between seasons (0.25 to 1.0), and δ = 1 in 2020 cost 2021 16.8%.
+   - Fixed at 0.25 it gains +1.5% (-0.2% to +3.2%), close but not clear. That was read after the fact, so it can't count.
+   - **Why:** the second pull's slope, fit on about 25 pairs a season, already takes most of what an older season adds. A wrong δ costs more than a right one gains. The next game has 3,785 rows, and there pooling pays every season but 2022 (δ = 0.5 chosen every season).
+2. **The clean/pressured split is worse, not a tie:** -4.9% next season (-9.4% to -0.3%) and -0.7% next game (-1.3% to -0.1%).
+   - Mixing by his next team's pressure share assumes the pressure is his line's. The map said otherwise: PFR's pressures on him follow movers fully (115%).
+   - For movers alone the split gains +5.7%, so the line's part is real for a QB who changes teams. For stayers, splitting his rate only adds the noise of two smaller samples.
+3. **The rating's next-game gain is mostly the opponent** (the frame said the rating would pay only as far as it pools).
+   - Its QB part does pay only as far as pooling does: without the opponent it ties method a (+0.02%).
+   - The opponent's defense, which the brief's in-season update ignores, adds about 2%. The rating's defense term does that a little better than a pooled allowed rate (+0.7%, clear), because it adjusts each defense for the QBs it faced.
+   - For next season, the rating at season end correlates 0.93 with his pulled EPA, and it loses for movers (-10.5%): it carries his old team's offense in his number.
+4. **A game is more repeatable than expected:** odd and even dropbacks within a game correlate 0.12, which steps up to 0.22 for a game (Claude's range was 0.06 to 0.12). Most of that is the game, not him: the two halves share the opponent, the weather and the plan. So it is a ceiling for next-game forecasts, not a measure of his talent.
+5. **Designed runs a game are much more repeatable than expected** (stayers 0.93; Claude 0.75, 0.6 to 0.85). Movers keep only 41% (0.38 on 33 movers), so the volume is his and his scheme's.
+6. **His designed-run efficiency isn't a trait we can see.**
+   - A season of designed-run EPA a carry is 16% real at 20+ carries (10.7% at 10+), and stayers' r is -0.20 (43 pairs).
+   - Stabilization's spread comes out at zero, so the pull takes every QB's run rate to the league's. His pulled run rate ties the league average (+0.3%, 20 rows).
+   - **Running QBs' designed runs do beat other runs in the same situation:** by about +0.09 EPA a carry on average (from -0.02 to +0.21 by season). It's a league-level premium for a QB run (the defense has to account for him), not one QB's skill.
+
+**What matched (one line each):**
+- Capped plays tie (next season +0.2%, next game +0.0%).
+- The game baseline beats the league average (+4.6%).
+- Separate and together tie (-0.3%).
+
+**Odds scored:**
+
+| Bet | Claude's odds | Result |
+|---|---|---|
+| a, next season | 55%; +3% (+1% to +6%) | no: +0.2% (-2.8% to +3.4%), below the range |
+| b, next season | 30%; +1% (-1% to +3%) | no: -4.9%, below the range |
+| c, next season | 40%; +1.5% (0% to +4%) | no: +0.2%, in the range |
+| d, next season | 30%; +1% (-2% to +4%) | no: +3.3% (-3.2% to +9.0%), in the range |
+| The next game's reliability | 0.09 (0.06 to 0.12) | 0.22, above the range (shared game conditions) |
+| The game baseline beats the league average | 95%; +4% (+2% to +7%) | yes: +4.6%, in the range |
+| a, next game | 40%; +0.3% (-0.2% to +1%) | **yes:** +0.7% (+0.4% to +1.1%), in the range |
+| b, next game | 25%; +0.1% (-0.3% to +0.5%) | no: -0.7%, below the range |
+| c, next game | 40%; +0.5% (0% to +1.5%) | no: +0.0%, in the range |
+| d with the opponent, next game | 55%; +1% (+0.2% to +2%) | **yes:** +2.7% (+1.6% to +3.8%), above the range |
+| d without the opponent, next game | 35%; +0.3% (-0.5% to +1%) | **yes:** +0.8% (+0.2% to +1.4%), in the range |
+| Designed-run EPA a carry is real | 35% (15% to 55%) | 16%, in the range (at the low edge) |
+| Designed runs a game repeat for stayers | r 0.75 (0.6 to 0.85) | 0.93, above the range |
+| Movers keep half of designed runs a game | 60% | no: 41% |
+| His pulled run rate beats the league average | 45%; +4% (-2% to +10%) | no: +0.3% (20 rows), in the range |
+| Separate beats together (I204) | 30%; +0.5% (-0.5% to +2%) | no: -0.3% (-7.5% to +6.4%), in the range |
+
+**The case against:**
+- **The next-season verdicts rest on 183 pairs again.** The rating's +3.3% and the fixed-δ pooling's +1.5% could clear with 2006-2015's pairs added. The build re-tests both on 2006+.
+- **The rating's drifts were chosen on 2016-2017's games only,** and the defenses' starting variance was fixed at 0.004 (a call, not fit). Its next-game gain is positive in every test season, smallest in 2024 (+0.3%).
+- **The opponent was new information.** Against the brief's update, which ignores the opponent, the rating's +2.7% is mostly the opponent. The fair comparison is the reading after the run (pooled rate plus the opponent's allowed rate), where the rating still wins by +0.7%, clear.
+- **Pressure changes source in 2023:** before it, sacks carry no pressure flag (here counted as pressured), and from 2023 every sack is flagged. Method b's two rates mix the two eras.
+- **Designed runs are thin:** 87 QB seasons have 20+ carries and 43 pairs have them in both. "No spread" can't be told apart from "too few carries to see one".
+- **Versions tried:** four methods on two targets, plus readings. The three holds have intervals well clear of 0 (lower ends +0.2% to +1.6%), not at the edge.
+
+**Changes after the run (none to the pass rules):**
+- **Readings beyond the pre-registration, marked in the output:**
+  - the pooled rate plus the opponent's allowed rate at four pulls;
+  - the pooled rate plus the rating's defense term;
+  - the rating against the pooled rate plus the opponent;
+  - the QB-run premium by season.
+- **The run pull:** with no measurable spread, stabilization's k comes out near infinite, so every pulled run rate is the league's. It was kept as computed.
+
+**What it means for the brief (proposed, for the CEO):**
+- **The in-season update becomes the rating with the opponent (I203).** It is scored on the next game (the CEO's new target) and on the rest of the season. Its simpler side, for the tie rule, is the pooled rate plus the opponent's allowed rate.
+- **Next season keeps rung 1 as the baseline.** The rating at season end joins the ladder as a rung to re-test on 2006+, beside the credit split.
+- **Pooling (I200) graduates for the next game only,** as the rating's simpler side.
+- **Designed runs on his card:** his designed runs a game (his and his scheme's) and the league's QB-run premium. His run efficiency is shown at the league's level, since it isn't a trait we can see.
+- **His value in points:** his passing part, (rate less replacement) times dropbacks, plus a running part, (his designed runs a game less a replacement QB's) times the QB-run premium.
+- **Closed:** the clean/pressured split (I201, worse), capped plays (I202, a tie, and the raw rate is simpler) and separate run and pass pulls (I204, a tie, with no run spread to pull).
