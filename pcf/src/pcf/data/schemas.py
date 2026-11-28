@@ -48,7 +48,12 @@ _SEASON = ("season", pl.Int32)
 TABLES: dict[str, Table] = {
     t.name: t
     for t in [
-        Table("game", (_GAME,), ("schedule", "pregame", "result"), after=("result",)),
+        Table(
+            "game",
+            (_GAME,),
+            ("schedule", "pregame", "result", "weather", "weather_observed"),
+            after=("result", "weather_observed"),
+        ),
         Table(
             "team_game",
             (_GAME, _TEAM),

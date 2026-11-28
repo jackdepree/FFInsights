@@ -1,0 +1,8 @@
+# Wind beside the collected closes (2022-2024), 495 games
+
+Providers with closes: ESPN BET 1044, DraftKings 419, Caesars Sportsbook (New Jersey) 207, MGM 207, Titanbets 207, Caesars Sportsbook (Tennessee) 207, SugarHouse 207, Caesars Sportsbook (Colorado) 207, Unibet 206, accuscore 196, PointsBet 146, Caesars Sportsbook 21
+- beside close_total (495 games): wind -0.232 points a mph (t -1.2); rain -71.3 an inch an hour (t -3.4); dome -1.34 (t -0.6)
+- beside espn_close (495 games): wind -0.208 points a mph (t -1.1); rain -75.2 an inch an hour (t -3.5); dome -1.32 (t -0.6)
+- beside espn_open (450 games): wind -0.278 points a mph (t -1.4); rain -87.7 an inch an hour (t -3.7); dome -1.03 (t -0.5)
+- ESPN's median close against nflverse's: mean gap 0.44 points; equal in 39%
+- 15+ mph forecast games: 8; total less nflverse's close +2.31, less ESPN's +2.50

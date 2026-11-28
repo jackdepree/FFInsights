@@ -429,3 +429,13 @@
 | `aging#F147` | Next season's spike ranges need a conformal scale (86-91% without, 79-85% with); seasons left's whole-number ranges aren't 80% intervals | strong | [RESULTS.md](aging/RESULTS.md) |
 | `aging#F148` | Aging's next-season share adds nothing beside participation on the yardstick (weeks 1-4 +0.05% receiving, +0.38% rushing, neither counts) | strong | [RESULTS.md](aging/RESULTS.md) |
 | `aging#F149` | The stats table's targets are a third short in 2003-2008 (rebuild from play-by-play); 2016's week-1 rosters hold about 780 camp bodies | strong | [RESULTS.md](aging/RESULTS.md) |
+| `environment#F150` | The closing total runs 2.8 points high on 10-15 mph games, 3.4 at 15+ mph and 4.3 in rain; a straight-line weather tax beside the close gains +0.50% of the squared error (not clear), so the close ships | strong for the miss, weak for the fix | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F151` | The wind bet (the under where the linear tax sits 1.5+ below the close) won 65 of 108, 2016-2024 (60.2%, 52.3% to 67.6%): discovery, from an unshipped rung | suggestive | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F152` | The market moves the total toward the wind from open to close: −0.127 points a mph of forecast wind (t −4.0, 2022-2024, ESPN's openers) | suggestive | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F153` | The weather and schedule tax pays on the play mix beside the previous-8 means and the lines: pass rate over expected +0.96% (bad weather +3.97%), yards a play +0.93% (+2.30%), dropbacks +0.39% (+0.88%); runs tie | strong | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F154` | The archived forecast keeps about two thirds (0.68) of the observed weather's gain on the total, 2022-2024 | suggestive | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F155` | Weather's effect is a straight line: wind bands, wind × rain and trees never beat it | strong | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F156` | A constant 80% range around the close covers 82.6% of games, the same outdoors, in domes and in 15+ mph wind | strong | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F157` | The yardstick's team yards board has no weather, dome or rest: the play-mix tax adds +2.16% there (weather +1.98%, schedule facts +0.86%) | suggestive | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F158` | The cold mix (I195) and H128's scheme gap in the weather add nothing beside the close or Elo | strong | [RESULTS.md](environment/RESULTS.md) |
+| `environment#F159` | A walk trained on every season since 2000 over-forecasts runs by 0.41 a team-game (0.73 since 2022): the league runs less each year | strong | [RESULTS.md](environment/RESULTS.md) |

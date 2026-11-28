@@ -1,0 +1,7 @@
+# The play-mix tax on the team yards board, split (next game, 2019-2024)
+
+- weather (wind, cold, precip): +1.98% (90%: +1.14% to +2.79%); copies' best +0.24%; counts True
+- facts (dome, turf, short_rest, long_rest, altitude, primetime, opp_short_rest, opp_long_rest): +0.86% (90%: +0.30% to +1.47%); copies' best +0.26%; counts True
+- all (wind, cold, precip, dome, turf, short_rest, long_rest, altitude, primetime, opp_short_rest, opp_long_rest): +2.16% (90%: +1.38% to +2.99%); copies' best +0.32%; counts True
+
+Board columns: game_id, team, season, week, off_y_s, off_y_l4, off_y_ls, off_vol_s, off_vol_l4, off_vol_ls, off_fd_s, off_fd_l4, off_fd_ls, off_td_s, off_td_l4, off_td_ls, off_y_cum, off_y_trend, off_y_sd, off_y_ls_sd, off_ypa_s, off_ypa_ls, off_n_games, off_has_ls, off_no_history, def_y_s, def_y_l4, def_y_ls, def_vol_s, def_vol_l4, def_vol_ls, def_fd_s, def_fd_l4, def_fd_ls, def_td_s, def_td_l4, def_td_ls, def_y_cum, def_y_trend, def_y_sd, def_y_ls_sd, def_ypa_s, def_ypa_ls, def_n_games, def_has_ls, def_no_history, elo_own, elo_opp, elo_own_off, elo_opp_def, elo_margin, elo_total, te_off, te_off_pass, te_off_run, te_opp_def, te_opp_def_pass, te_opp_def_run, pace_plays, pace_dropbacks, pace_runs, pace_proe, pace_oe, pace_opp_plays, sch_pass_oe, sch_shotgun, sch_depth, sch_tempo, step, step_season, step_week, as_of, shuffled_elo_own, shuffled_elo_opp, shuffled_elo_own_off, shuffled_elo_opp_def, shuffled_elo_margin, shuffled_elo_total
