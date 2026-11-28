@@ -8,8 +8,8 @@
   k (attempts = his team's opportunities over his roster games), k fit on seasons up to s only;
 - `y`: next season's share less this season's mean, with a player out of the league as 0
   (`gone`); `yraw` the share itself;
-- `w`: his team's opportunities over his roster games this season, over the position's median
-  (the brief's "weighted by the team's opportunities");
+- `w`: his team's opportunities over his roster games this season, in thousands (the brief's
+  "weighted by the team's opportunities"; least squares and the gains ignore the scale);
 - career stage (`yrs`, `age`), mileage (`cm_pass`, `cm_rush`, `pre_pbp`), `star` (a top-5 PPR
   season at his position up to s) and `T` = s + 1, the target season.
 
@@ -35,7 +35,7 @@ MIN_SHARE = 0.02
 
 
 def kind_cols(kind: str) -> tuple[str, str]:
-    return ("t_num", "t_den") if kind == "touch" else ("s_num", "s_den")
+    return {"touch": ("t_num", "t_den"), "snap": ("s_num", "s_den"), "eff": ("e_num", "e_den")}[kind]
 
 
 def k_fit(games: pl.DataFrame, seasons: pl.DataFrame, kind: str, pos: str, before: int) -> float:
@@ -84,13 +84,12 @@ def base_rows(seasons: pl.DataFrame, kind: str) -> pl.DataFrame:
         T=c("season") + 1,
         yrs=(c("season") - c("entry")).clip(0, 25).cast(pl.Float64),
     ).with_columns(y=c("yraw") - c("mu"))
-    med = s.group_by("pos").agg(med=c("n").median())
-    s = s.join(med, on="pos").with_columns(w=c("n") / c("med"))
+    s = s.with_columns(w=c("n") / 1000.0)  # his team's opportunities, in thousands
     stars = seasons.sort("gsis_id", "season").with_columns(
         star=(c("rank") <= 5).cast(pl.Int8).cum_max().over("gsis_id")
     )
     s = s.join(stars.select("gsis_id", "season", "star"), on=["gsis_id", "season"], how="left")
-    return s.drop("on_next", "u_next", "team_next", "med").sort("pos", "gsis_id", "season")
+    return s.drop("on_next", "u_next", "team_next").sort("pos", "gsis_id", "season")
 
 
 def pulled(rows: pl.DataFrame, ks: dict[str, float]) -> pl.DataFrame:
@@ -109,35 +108,39 @@ def agez(age: np.ndarray) -> list[np.ndarray]:
     return [z, z**2, z**3]
 
 
-def design(r: pl.DataFrame, spec: tuple[str, ...]) -> np.ndarray:
-    """The columns of a spec (no intercept; standardized by the caller)."""
+FIELDS = ("x", "l1", "l2", "yrs", "age", "cm_pass", "cm_rush", "pre_pbp", "star")
+
+
+def arrays(r: pl.DataFrame) -> dict[str, np.ndarray]:
+    """A frame's inputs as arrays (nulls kept as NaN for the lags)."""
+    d = {f: r[f].cast(pl.Float64).to_numpy() for f in FIELDS if f not in ("pre_pbp", "star")}
+    d["pre_pbp"] = r["pre_pbp"].cast(pl.Float64).fill_null(0).to_numpy()
+    d["star"] = r["star"].cast(pl.Float64).fill_null(0).to_numpy()
+    return d
+
+
+def design_np(d: dict[str, np.ndarray], spec: tuple[str, ...]) -> np.ndarray:
+    """The columns of a spec from arrays (no intercept; standardized by the caller)."""
     cols: list[np.ndarray] = []
     if "plain" in spec:
-        cols += [
-            r["x"].to_numpy(),
-            r["l1"].fill_null(0).to_numpy(),
-            r["l2"].fill_null(0).to_numpy(),
-            r["l1"].is_null().to_numpy().astype(float),
-            r["l2"].is_null().to_numpy().astype(float),
-        ]
+        l1, l2 = d["l1"], d["l2"]
+        cols += [d["x"], np.nan_to_num(l1), np.nan_to_num(l2), np.isnan(l1).astype(float),
+                 np.isnan(l2).astype(float)]  # fmt: skip
     if "years" in spec:
-        y = r["yrs"].to_numpy()
-        cols += [y, y**2]
+        cols += [d["yrs"], d["yrs"] ** 2]
     if "age" in spec:
-        cols += agez(r["age"].to_numpy())
+        cols += agez(d["age"])
     if "mileage" in spec:
-        cols += [
-            np.log1p(r["cm_pass"].to_numpy()),
-            np.log1p(r["cm_rush"].to_numpy()),
-            r["pre_pbp"].to_numpy().astype(float),
-        ]
+        cols += [np.log1p(d["cm_pass"]), np.log1p(d["cm_rush"]), d["pre_pbp"]]
     if "stars" in spec:
-        a = np.nan_to_num(r["age"].to_numpy(), nan=27.0)
-        st = r["star"].fill_null(0).to_numpy().astype(float)
-        cols += [st * ((a >= lo) & (a < hi)) for lo, hi in K.AGE_BANDS]
-    if "stage_null" in spec:  # placeholder never used: kept so a spec typo fails loudly
-        raise ValueError("stage_null isn't a spec part")
+        a = np.nan_to_num(d["age"], nan=27.0)
+        cols += [d["star"] * ((a >= lo) & (a < hi)) for lo, hi in K.AGE_BANDS]
     return np.column_stack(cols).astype(float)
+
+
+def design(r: pl.DataFrame, spec: tuple[str, ...]) -> np.ndarray:
+    """The columns of a spec (no intercept; standardized by the caller)."""
+    return design_np(arrays(r), spec)
 
 
 def stage_columns(spec: tuple[str, ...]) -> list[int]:

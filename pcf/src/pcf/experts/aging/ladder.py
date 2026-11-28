@@ -255,10 +255,19 @@ def _cond_q(inm: np.ndarray, lev: np.ndarray, pool_inm: np.ndarray, pool_r: np.n
     return np.clip(inm + out, 0.0, 1.0)
 
 
+def _cover(inm, p, y, pool_inm, pool_r, lam):
+    lo_l = (0.1 - (1 - p)) / p
+    hi_l = (0.9 - (1 - p)) / p
+    q10 = np.where(lo_l <= 0, 0.0, _cond_q(inm, np.clip(lo_l, 0, 1), pool_inm, pool_r * lam))
+    q90 = np.where(hi_l <= 0, 0.0, _cond_q(inm, np.clip(hi_l, 0, 1), pool_inm, pool_r * lam))
+    return ((y >= q10 - 1e-12) & (y <= q90 + 1e-12)).mean()
+
+
 def ranges(f: pl.DataFrame, fcol: str, pcol: str, min_pool: int = 50) -> pl.DataFrame:
     """The spike form: `p_nonzero` = the still-playing chance; `if_nonzero_mean` = the forecast
     share over it (so `mean` is the ladder's forecast, clipped to [0, 1]); the if-playing range
-    from survivors' residuals in earlier target seasons (in-season residuals are never used);
+    from survivors' residuals in earlier target seasons, scaled by `range_scale`: the factor that
+    gives 80% coverage on those earlier seasons' rows (a conformal scale, decision 0056, call 11);
     `q10`-`q90` the mixture's quantiles."""
     f = f.with_columns(
         p_nonzero=c(pcol).clip(1e-3, 1.0),
@@ -266,21 +275,27 @@ def ranges(f: pl.DataFrame, fcol: str, pcol: str, min_pool: int = 50) -> pl.Data
     ).with_columns(if_nonzero_mean=(c("_m") / c("p_nonzero")).clip(0.0, 1.0))
     f = f.with_columns(mean=c("p_nonzero") * c("if_nonzero_mean"))
     out = []
-    Ts = sorted(f["T"].unique().to_list())
-    for T in Ts:
+    for T in sorted(f["T"].unique().to_list()):
         te = f.filter(c("T") == T)
-        pool = f.filter((c("T") < T) & c("gone").is_not_null() & ~c("gone").fill_null(True))
+        early = f.filter((c("T") < T) & c("gone").is_not_null())
+        pool = early.filter(~c("gone"))
         if pool.height < min_pool:
             continue
         pi = pool["if_nonzero_mean"].to_numpy()
         pr = (pool["yraw"] - pool["if_nonzero_mean"]).to_numpy()
+        ei, ep, ey = (early[x].to_numpy() for x in ("if_nonzero_mean", "p_nonzero", "yraw"))
+        lam = 1.0
+        for cand in np.arange(1.5, 0.09, -0.05):
+            lam = float(cand)
+            if _cover(ei, ep, ey, pi, pr, lam) <= 0.80:
+                break
         inm = te["if_nonzero_mean"].to_numpy()
         p = te["p_nonzero"].to_numpy()
-        cols = {}
+        cols = {"range_scale": np.full(te.height, lam)}
         for lv in LEVELS:
-            cols[f"if_nonzero_q{int(lv * 100)}"] = _cond_q(inm, np.full(len(inm), lv), pi, pr)
+            cols[f"if_nonzero_q{int(lv * 100)}"] = _cond_q(inm, np.full(len(inm), lv), pi, pr * lam)
             lev = (lv - (1 - p)) / p
-            q = _cond_q(inm, np.clip(lev, 0, 1), pi, pr)
+            q = _cond_q(inm, np.clip(lev, 0, 1), pi, pr * lam)
             cols[f"q{int(lv * 100)}"] = np.where(lev <= 0, 0.0, q)
         out.append(te.with_columns(**{k: pl.Series(v) for k, v in cols.items()}))
     return pl.concat(out, how="diagonal_relaxed")

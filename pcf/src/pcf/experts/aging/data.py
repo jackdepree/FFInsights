@@ -157,6 +157,14 @@ def _season_games(season: int) -> tuple[pl.DataFrame | None, pl.DataFrame]:
     )  # fmt: skip
     if season < K.FIRST_SNAP:
         g = g.with_columns(s_num=pl.lit(None, pl.Float64), s_den=pl.lit(None, pl.Float64))
+    else:
+        # camp bodies: 2016's week-1 roster lists about 780 extra players, nearly all with no snap
+        # and no other game. A player-season whose only roster game is week 1, with no snap on
+        # his side, is dropped in every snap season (decision 0056, call 3)
+        one = g.group_by("gsis_id").agg(
+            only1=(c("week").max() == 1) & (pl.len() == 1), sn=c("s_num").sum()
+        ).filter(c("only1") & (c("sn") == 0))
+        g = g.join(one.select("gsis_id"), on="gsis_id", how="anti")
     g = g.with_columns(season=pl.lit(season, pl.Int32)).select(
         "gsis_id", "game_id", "season", "week", "team", "pos", "t_num", "t_den", "s_num", "s_den",
         "e_num", "e_den", "ppr", "birth_date", "entry_year", "draft_number", "known_at",
