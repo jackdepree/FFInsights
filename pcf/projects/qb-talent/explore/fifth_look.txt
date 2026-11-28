@@ -1,0 +1,175 @@
+
+====================================================================================================
+SETUP
+====================================================================================================
+dropbacks 180,598; QB games 5,822; QB designed runs 6,416 (rushers with 50+ dropbacks)
+per-dropback variance (2016) 2.385; pressured share 0.321
+caps (2016's quantiles): 0.010: -5.03 / +3.90, 0.025: -3.13 / +3.11, 0.050: -1.87 / +2.51, 0.100: -1.42 / +1.89
+
+====================================================================================================
+TARGET 1: NEXT SEASON'S EPA PER DROPBACK (200+ both seasons, targets 2018-2024)
+====================================================================================================
+check: this script's M1 against common.py's, max difference 6.94e-17
+baseline against the league average: +17.83% (+10.60 to +24.68), n 183
+
+METHOD A (I221): pooling seasons t, t-1, t-2 with weight delta^(years back)
+  check: delta 0 against the baseline's M1, max difference 8.33e-17
+  delta chosen per target: [(2017, 0.0), (2018, 0.0), (2019, 0.25), (2020, 1.0), (2021, 0.75), (2022, 0.25), (2023, 0.25), (2024, 0.5)]
+  a: pooled, delta chosen walk-forward                         vs baseline: +0.24% (-2.76 to +3.36), n 183; movers +1.5%
+      per season: 2018 +0.0%; 2019 +1.5%; 2020 +0.2%; 2021 -10.4%; 2022 -0.4%; 2023 +6.0%; 2024 +1.9%
+    (reading) a at fixed delta 0.25                            vs baseline: +1.50% (-0.19 to +3.24), n 183; movers +1.5%
+      per season: 2018 +0.3%; 2019 +1.5%; 2020 +1.0%; 2021 -0.2%; 2022 -0.4%; 2023 +6.0%; 2024 +2.4%
+    (reading) a at fixed delta 0.5                             vs baseline: +1.54% (-1.48 to +4.73), n 183; movers +2.6%
+      per season: 2018 -0.2%; 2019 +3.6%; 2020 +1.3%; 2021 -4.3%; 2022 -0.8%; 2023 +8.2%; 2024 +1.9%
+    (reading) a at fixed delta 0.75                            vs baseline: +0.56% (-3.36 to +4.80), n 183; movers +3.0%
+      per season: 2018 -0.9%; 2019 +5.3%; 2020 +0.9%; 2021 -10.4%; 2022 -1.3%; 2023 +7.8%; 2024 -0.2%
+    (reading) a at fixed delta 1.0                             vs baseline: -0.96% (-6.13 to +4.04), n 183; movers +2.8%
+      per season: 2018 -1.8%; 2019 +6.5%; 2020 +0.2%; 2021 -16.8%; 2022 -1.9%; 2023 +5.9%; 2024 -3.1%
+
+METHOD B (I222): his clean and pressured rates, mixed by his next team's pressure share last season
+  clean mean +0.185, pressured mean -0.387; next team's pressure share 0.318 (sd 0.055)
+  b: clean/pressured, his next team's pressure share           vs baseline: -4.93% (-9.38 to -0.25), n 183; movers +5.7%
+      per season: 2018 +0.3%; 2019 -0.4%; 2020 -4.8%; 2021 -18.2%; 2022 -5.4%; 2023 -5.1%; 2024 -3.7%
+    (reading) b with his own last-season pressure share        vs baseline: -6.63% (-10.50 to -2.43), n 183; movers -2.4%
+      per season: 2018 -1.7%; 2019 -9.4%; 2020 -5.2%; 2021 -16.4%; 2022 -11.0%; 2023 -5.5%; 2024 +0.3%
+
+METHOD C (I223): the one-season pull on capped EPA (target raw)
+  cap chosen per target: [(2017, 0.01), (2018, 0.025), (2019, 0.025), (2020, 0.01), (2021, 0.01), (2022, 0.01), (2023, 0.01), (2024, 0.025)]
+  c: capped, level chosen walk-forward                         vs baseline: +0.20% (-0.71 to +1.28), n 183; movers +0.6%
+      per season: 2018 +2.5%; 2019 -1.8%; 2020 +0.4%; 2021 +1.4%; 2022 +0.6%; 2023 +1.1%; 2024 -1.1%
+    (reading) c at fixed cap 0.01                              vs baseline: +0.45% (-0.22 to +1.25), n 183; movers +1.2%
+      per season: 2018 +1.8%; 2019 -0.3%; 2020 +0.4%; 2021 +1.4%; 2022 +0.6%; 2023 +1.1%; 2024 -0.6%
+    (reading) c at fixed cap 0.025                             vs baseline: +0.33% (-0.80 to +1.58), n 183; movers -0.0%
+      per season: 2018 +2.5%; 2019 -1.8%; 2020 -0.2%; 2021 -0.2%; 2022 +2.1%; 2023 +2.5%; 2024 -1.1%
+    (reading) c at fixed cap 0.05                              vs baseline: -0.46% (-2.20 to +1.32), n 183; movers -1.7%
+      per season: 2018 +2.7%; 2019 -4.1%; 2020 -2.3%; 2021 -5.2%; 2022 +3.5%; 2023 +3.3%; 2024 -0.6%
+    (reading) c at fixed cap 0.1                               vs baseline: -0.22% (-2.55 to +2.14), n 183; movers -2.0%
+      per season: 2018 +2.9%; 2019 -4.0%; 2020 -3.0%; 2021 -7.6%; 2022 +5.4%; 2023 +3.5%; 2024 +0.8%
+
+METHOD D (I224): the play-by-play rating (Kalman-Elo), drifts chosen on 2016-2017's games
+  tau2 (new QB) 0.00971; best drifts (QB game, QB season, defense game, defense season) (0.0, 0.005, 0.0, 0.002); log lik 670.1 (worst 656.7)
+  r of the season-end rating with the baseline's M1: 0.927
+  d: the rating at season end                                  vs baseline: +3.28% (-3.16 to +8.97), n 183; movers -10.5%
+      per season: 2018 +3.5%; 2019 +3.9%; 2020 +7.5%; 2021 +4.1%; 2022 -6.5%; 2023 +7.7%; 2024 +3.9%
+
+EACH METHOD AGAINST METHOD A
+  b against a                                                  vs a: -5.18% (-11.41 to +1.39), n 183; movers +4.3%
+  c against a                                                  vs a: -0.04% (-3.17 to +2.94), n 183; movers -0.9%
+  d against a                                                  vs a: +3.05% (-2.14 to +7.64), n 183; movers -12.2%
+
+====================================================================================================
+TARGET 2: THE NEXT GAME'S EPA PER DROPBACK (QB games with 15+ dropbacks, test seasons 2018-2024)
+====================================================================================================
+a game's split-half r 0.124; stepped up to a game 0.221 (QB games 4,821; mean dropbacks 36.8)
+game baseline against the league average: +4.64% (+2.95 to +6.46), n 3785
+
+METHOD A, next game: delta chosen per test season: [(2018, 0.5), (2019, 0.5), (2020, 0.5), (2021, 0.5), (2022, 0.5), (2023, 0.5), (2024, 0.5)]
+  a: pooled                                                    vs baseline: +0.73% (+0.43 to +1.08), n 3785
+      per season: 2018 +1.2%; 2019 +0.8%; 2020 +0.6%; 2021 +1.3%; 2022 -0.7%; 2023 +1.1%; 2024 +0.6%
+    (reading) a at fixed delta 0.0                             vs baseline: -1.05% (-1.55 to -0.62), n 3785
+      per season: 2018 -0.7%; 2019 -0.5%; 2020 -1.2%; 2021 -1.5%; 2022 -0.8%; 2023 -0.8%; 2024 -1.9%
+    (reading) a at fixed delta 0.25                            vs baseline: +0.37% (+0.24 to +0.53), n 3785
+      per season: 2018 +0.9%; 2019 +0.4%; 2020 +0.3%; 2021 +0.4%; 2022 -0.2%; 2023 +0.7%; 2024 -0.0%
+    (reading) a at fixed delta 0.5                             vs baseline: +0.73% (+0.44 to +1.05), n 3785
+      per season: 2018 +1.2%; 2019 +0.8%; 2020 +0.6%; 2021 +1.3%; 2022 -0.7%; 2023 +1.1%; 2024 +0.6%
+    (reading) a at fixed delta 0.75                            vs baseline: +0.65% (+0.18 to +1.10), n 3785
+      per season: 2018 +1.0%; 2019 +0.8%; 2020 +0.4%; 2021 +1.6%; 2022 -1.5%; 2023 +1.1%; 2024 +0.7%
+    (reading) a at fixed delta 1.0                             vs baseline: +0.42% (-0.17 to +1.01), n 3785
+      per season: 2018 +0.7%; 2019 +0.8%; 2020 -0.0%; 2021 +1.6%; 2022 -2.2%; 2023 +0.9%; 2024 +0.6%
+
+METHOD B, next game
+  b: clean/pressured                                           vs baseline: -0.69% (-1.29 to -0.13), n 3785
+      per season: 2018 +0.9%; 2019 -1.6%; 2020 -0.9%; 2021 +1.0%; 2022 -3.3%; 2023 -1.0%; 2024 -0.5%
+
+METHOD C, next game
+  cap chosen per test season: [(2018, 0.05), (2019, 0.025), (2020, 0.1), (2021, 0.025), (2022, 0.025), (2023, 0.1), (2024, 0.025)]
+  c: capped                                                    vs baseline: +0.01% (-0.24 to +0.25), n 3785
+      per season: 2018 +0.3%; 2019 +0.3%; 2020 +0.2%; 2021 +0.3%; 2022 -0.0%; 2023 -0.9%; 2024 -0.1%
+    (reading) c at fixed cap 0.01                              vs baseline: +0.06% (-0.04 to +0.15), n 3785
+      per season: 2018 +0.2%; 2019 +0.2%; 2020 +0.3%; 2021 +0.1%; 2022 -0.1%; 2023 -0.2%; 2024 -0.2%
+    (reading) c at fixed cap 0.025                             vs baseline: +0.08% (-0.11 to +0.27), n 3785
+      per season: 2018 +0.3%; 2019 +0.3%; 2020 +0.3%; 2021 +0.3%; 2022 -0.0%; 2023 -0.5%; 2024 -0.1%
+    (reading) c at fixed cap 0.05                              vs baseline: +0.07% (-0.17 to +0.33), n 3785
+      per season: 2018 +0.3%; 2019 +0.3%; 2020 +0.2%; 2021 +0.3%; 2022 +0.1%; 2023 -0.7%; 2024 +0.0%
+    (reading) c at fixed cap 0.1                               vs baseline: +0.11% (-0.23 to +0.45), n 3785
+      per season: 2018 +0.2%; 2019 +0.4%; 2020 +0.2%; 2021 +0.3%; 2022 +0.3%; 2023 -0.9%; 2024 +0.3%
+
+METHOD D, next game
+  d: the rating, with the opponent's defense                   vs baseline: +2.68% (+1.64 to +3.78), n 3785
+      per season: 2018 +3.0%; 2019 +4.2%; 2020 +4.1%; 2021 +2.8%; 2022 +1.2%; 2023 +2.8%; 2024 +0.3%
+  d: the rating, without the opponent                          vs baseline: +0.76% (+0.22 to +1.37), n 3785
+      per season: 2018 +1.6%; 2019 +0.7%; 2020 +1.4%; 2021 +0.7%; 2022 -0.2%; 2023 +0.8%; 2024 +0.2%
+
+EACH METHOD AGAINST METHOD A, next game
+  b against a                                                  vs a: -1.43% (-2.09 to -0.83), n 3785
+  c against a                                                  vs a: -0.73% (-1.11 to -0.35), n 3785
+  d with the opponent against a                                vs a: +1.96% (+0.98 to +2.95), n 3785
+  d without against a                                          vs a: +0.02% (-0.45 to +0.52), n 3785
+
+====================================================================================================
+DESIGNED RUNS, APART FROM PASSES (I225): QB designed runs, rushers with 50+ dropbacks
+====================================================================================================
+QB seasons with designed runs 449; 20+ carries 87; 10+ 182
+shape: (9, 4)
+┌────────┬─────┬─────────┬────────┐
+│ season ┆ n   ┆ carries ┆ epa    │
+│ ---    ┆ --- ┆ ---     ┆ ---    │
+│ i32    ┆ u32 ┆ f64     ┆ f64    │
+╞════════╪═════╪═════════╪════════╡
+│ 2016   ┆ 7   ┆ 34.0    ┆ -0.019 │
+│ 2017   ┆ 7   ┆ 35.6    ┆ 0.198  │
+│ 2018   ┆ 9   ┆ 40.7    ┆ 0.104  │
+│ 2019   ┆ 7   ┆ 46.3    ┆ 0.208  │
+│ 2020   ┆ 9   ┆ 57.6    ┆ 0.083  │
+│ 2021   ┆ 13  ┆ 41.8    ┆ 0.072  │
+│ 2022   ┆ 15  ┆ 42.9    ┆ 0.175  │
+│ 2023   ┆ 9   ┆ 48.7    ┆ 0.028  │
+│ 2024   ┆ 11  ┆ 48.5    ┆ 0.095  │
+└────────┴─────┴─────────┴────────┘
+floor 20: designed-run EPA a carry, split-half r 0.088 (-0.09 to 0.26); stepped up to a season 0.162; QB seasons 87
+floor 10: designed-run EPA a carry, split-half r 0.057 (-0.04 to 0.17); stepped up to a season 0.107; QB seasons 182
+designed runs a game (200+ dropback seasons): split-half r 0.897, stepped up 0.946; QB seasons 325
+  designed-run EPA a carry (20+ both)           stayers r -0.20 (-0.42 to 0.04, n 41); movers r nan (n 2); kept nan%
+  designed-run EPA a carry (10+ both)           stayers r 0.10 (-0.05 to 0.26, n 86); movers r 0.18 (n 11); kept 173%
+  designed runs a game (200+ dropbacks both)    stayers r 0.93 (0.86 to 0.96, n 176); movers r 0.38 (n 33); kept 41%
+
+HIS RUN FORECAST: next season's designed-run EPA a carry (20+ carries both), his pulled rate against the league average
+  pairs 43; forecast rows (20 earlier pairs needed) 20, targets [2022, 2023, 2024]; k (through 2023) 2237400089247.9 carries
+  pulled run rate against the league average: +0.33% (-1.41 to +2.04), n 20
+
+SEPARATE OR TOGETHER: next season's EPA per play over his dropbacks and designed runs (200+ dropbacks both, targets 2018-2024)
+  mean designed-run share of his plays 0.034 (max 0.349); run k 2099092761732.6 carries
+  together against the league average: +18.43% (+11.14 to +25.20), n 183
+  separate against together: -0.25% (-7.49 to +6.37), n 183
+      per season: 2018 -35.9%; 2019 +0.0%; 2020 +6.2%; 2021 +15.0%; 2022 +1.4%; 2023 +0.6%; 2024 +0.0%
+  (reading) runners only (8%+ of plays designed runs, n 19): +2.38% (-6.84 to +4.28), n 19
+
+====================================================================================================
+SUMMARY: each method against the baseline (pass rule: the 90% interval above 0)
+====================================================================================================
+  next season  a: pooled, delta chosen walk-forward          +0.24% (-2.76 to +3.36), n 183  no
+  next season  b: clean/pressured, his next team's pressure share -4.93% (-9.38 to -0.25), n 183  no
+  next season  c: capped, level chosen walk-forward          +0.20% (-0.71 to +1.28), n 183  no
+  next season  d: the rating at season end                   +3.28% (-3.16 to +8.97), n 183  no
+  next game    a: pooled                                     +0.73% (+0.43 to +1.08), n 3785  HOLDS
+  next game    b: clean/pressured                            -0.69% (-1.29 to -0.13), n 3785  no
+  next game    c: capped                                     +0.01% (-0.24 to +0.25), n 3785  no
+  next game    d: the rating, with the opponent's defense    +2.68% (+1.64 to +3.78), n 3785  HOLDS
+  next game    d: the rating, without the opponent           +0.76% (+0.22 to +1.37), n 3785  HOLDS
+  I225 separate against together                       -0.25% (-7.49 to +6.37), n 183  no
+
+====================================================================================================
+READINGS AFTER THE RUN (not pre-registered): is the rating's next-game gain just the opponent? (rule k: the simpler version)
+====================================================================================================
+    (reading) a (delta 0.5) + the opponent's pooled allowed rate, k 250 vs baseline: +1.98% (+1.25 to +2.81), n 3785
+      per season: 2018 +2.1%; 2019 +4.3%; 2020 +3.4%; 2021 +1.9%; 2022 -0.4%; 2023 +2.2%; 2024 -0.3%
+    (reading) a (delta 0.5) + the opponent's pooled allowed rate, k 500 vs baseline: +1.98% (+1.15 to +2.84), n 3785
+      per season: 2018 +2.2%; 2019 +4.3%; 2020 +3.6%; 2021 +1.9%; 2022 -0.6%; 2023 +2.2%; 2024 -0.3%
+    (reading) a (delta 0.5) + the opponent's pooled allowed rate, k 1000 vs baseline: +1.98% (+1.20 to +2.69), n 3785
+      per season: 2018 +2.3%; 2019 +4.2%; 2020 +3.7%; 2021 +1.9%; 2022 -0.7%; 2023 +2.2%; 2024 -0.4%
+    (reading) a (delta 0.5) + the opponent's pooled allowed rate, k 2000 vs baseline: +1.97% (+1.19 to +2.81), n 3785
+      per season: 2018 +2.3%; 2019 +4.1%; 2020 +3.7%; 2021 +1.9%; 2022 -0.9%; 2023 +2.2%; 2024 -0.4%
+    (reading) a (delta 0.5) + the rating's defense term        vs baseline: +2.03% (+0.93 to +3.13), n 3785
+      per season: 2018 +2.4%; 2019 +4.0%; 2020 +2.6%; 2021 +2.8%; 2022 -0.2%; 2023 +2.2%; 2024 -0.4%
+    (reading) the rating with the opponent, against a + the opponent's allowed rate (k 1000) vs a + opp: +0.71% (+0.20 to +1.30), n 3785
+  QB-run premium: QB designed runs' mean EPA over all runs in the cell, by season: 2016 -0.019; 2017 +0.198; 2018 +0.101; 2019 +0.208; 2020 +0.089; 2021 +0.066; 2022 +0.174; 2023 +0.028; 2024 +0.089

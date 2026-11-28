@@ -1,0 +1,70 @@
+answers 1,335,461, QB seasons 975
+
+====================================================================================================
+HOW MANY ABILITIES: fit on odd weeks, scored on even weeks (all of 2016-2024), 5 seeds
+====================================================================================================
+  D=1: held-out log-likelihood over the difficulties alone -357.4 (seeds -361.5 to -354.2)
+  D=2: held-out log-likelihood over the difficulties alone -899.0 (seeds -1059.5 to -644.7)
+  D=3: held-out log-likelihood over the difficulties alone -1435.5 (seeds -1465.9 to -1417.9)
+  best D = 1; its gain over D=1 +0.0, against a seed spread of 7.3
+  a reading after the run: the same fits scored on the 200+ QB seasons only (the backups' few answers overfit a joint MAP fit)
+    D=1: +332.9 (seeds +332.7 to +333.1)
+    D=2: +239.8 (seeds +86.5 to +464.9)
+    D=3: +230.9 (seeds +226.9 to +234.2)
+
+====================================================================================================
+THE LOADINGS (all seasons, rotated by varimax for D 2 and 3)
+====================================================================================================
+  D=1:
+    sacked       -7.687
+    scrambled    +9.232
+    out_quickly  -5.584
+    past_sticks  +3.171
+    deep         +3.178
+    completed    -0.998
+    intercepted  +1.790
+    pressured    +1.343
+  D=2:
+    sacked       +7.422  -2.009
+    scrambled    -8.711  -0.966
+    out_quickly  +4.892  +2.620
+    past_sticks  -3.423  +2.970
+    deep         -3.312  +3.044
+    completed    +1.141  -1.802
+    intercepted  -1.425  +2.629
+    pressured    -0.517  -7.617
+  D=3:
+    sacked       +6.464  +1.437  -1.324
+    scrambled    -7.923  +1.136  +0.220
+    out_quickly  +1.368  -5.117  -5.807
+    past_sticks  -0.689  -1.214  +5.738
+    deep         -0.735  -1.538  +5.248
+    completed    -0.008  +0.812  -2.512
+    intercepted  +0.572  -0.760  +3.193
+    pressured    -0.018  +7.770  -0.521
+  D=2's two largest loadings per dimension: {np.str_('scrambled'), np.str_('sacked')} and {np.str_('pressured'), np.str_('deep')} -> the choice and throw shape: False
+  THE SPLIT RULE (D 2+ wins beyond seeds, and the shape): False
+
+====================================================================================================
+DO THE ABILITIES REPEAT (200+ QB seasons, the abilities from the all-seasons fit)
+====================================================================================================
+  D=1, ability 0: stayers r +0.616 (EPA's +0.409; difference +0.207, +0.038 to +0.367); movers r +0.348; with his season EPA r +0.209
+  D=2, ability 0: stayers r +0.605 (EPA's +0.409; difference +0.196, +0.029 to +0.353); movers r +0.299; with his season EPA r -0.220
+  D=2, ability 1: stayers r +0.556 (EPA's +0.409; difference +0.147, -0.045 to +0.318); movers r +0.245; with his season EPA r +0.080
+
+====================================================================================================
+THE FORECAST: next season's EPA per dropback from the t-1 abilities (loadings fit on seasons before t)
+====================================================================================================
+  D=1: against the baseline -18.42% (-30.61 to -8.30), n 183; against method 1's score -2.65% (-5.59 to -0.05), n 183
+        movers against the baseline -34.09% (-65.30 to -6.98), n 31
+  D=2: against the baseline -21.03% (-33.46 to -9.99), n 183; against method 1's score -4.91% (-7.89 to -2.18), n 183
+        movers against the baseline -34.29% (-66.11 to -5.96), n 31
+  D=3: against the baseline -19.79% (-31.48 to -9.21), n 183; against method 1's score -3.83% (-7.82 to -0.42), n 183
+        movers against the baseline -30.29% (-58.82 to -4.88), n 31
+
+====================================================================================================
+A READING AFTER THE RUN: the abilities beside his own pulled EPA per dropback (does the style add?)
+====================================================================================================
+  D=1: pulled EPA plus the abilities, against the baseline -1.44% (-6.57 to +2.86), n 183
+  D=2: pulled EPA plus the abilities, against the baseline -4.40% (-9.66 to +0.16), n 183
+  D=3: pulled EPA plus the abilities, against the baseline -5.88% (-11.31 to -1.32), n 183

@@ -1,0 +1,94 @@
+
+====================================================================================================
+THE CONTROLS ALONE: their share of game EPA per dropback (out of fold by season)
+====================================================================================================
+  all five together: 6.0%
+  k_opp_def    +1.13%
+  k_plays      +0.48%
+  k_pace_oe    +0.07%
+  k_no_huddle  +1.50%
+  k_run_epa    +2.98%
+
+====================================================================================================
+H129 WITH THE CONTROLS: each stat beside the controls, and its repeat on opponent-adjusted rates
+====================================================================================================
+shape: (36, 7)
+┌────────────────┬───────────┬─────────────┬─────────────┬────────────┬────────┬───────┐
+│ stat           ┆ increment ┆ of_residual ┆ stayers_adj ┆ movers_adj ┆ kept   ┆ h129  │
+│ ---            ┆ ---       ┆ ---         ┆ ---         ┆ ---        ┆ ---    ┆ ---   │
+│ str            ┆ f64       ┆ f64         ┆ f64         ┆ f64        ┆ f64    ┆ bool  │
+╞════════════════╪═══════════╪═════════════╪═════════════╪════════════╪════════╪═══════╡
+│ cpoe           ┆ 0.351     ┆ 0.373       ┆ 0.435       ┆ 0.156      ┆ 0.359  ┆ false │
+│ td_rate        ┆ 0.346     ┆ 0.368       ┆ 0.332       ┆ 0.254      ┆ 0.765  ┆ false │
+│ ngs_cpoe       ┆ 0.264     ┆ 0.281       ┆ 0.390       ┆ 0.262      ┆ 0.670  ┆ false │
+│ completion     ┆ 0.259     ┆ 0.276       ┆ 0.488       ┆ 0.386      ┆ 0.791  ┆ false │
+│ interception   ┆ 0.179     ┆ 0.190       ┆ 0.143       ┆ -0.012     ┆ -0.085 ┆ true  │
+│ catchable      ┆ 0.144     ┆ 0.153       ┆ 0.471       ┆ 0.602      ┆ 1.277  ┆ false │
+│ sack           ┆ 0.131     ┆ 0.140       ┆ 0.440       ┆ 0.337      ┆ 0.765  ┆ false │
+│ yac_over_exp   ┆ 0.130     ┆ 0.138       ┆ 0.472       ┆ -0.141     ┆ -0.298 ┆ false │
+│ int_worthy     ┆ 0.096     ┆ 0.102       ┆ 0.251       ┆ 0.173      ┆ 0.688  ┆ false │
+│ bad_throw      ┆ 0.080     ┆ 0.086       ┆ 0.480       ┆ 0.597      ┆ 1.244  ┆ false │
+│ pressure_pfr   ┆ 0.072     ┆ 0.077       ┆ 0.424       ┆ 0.461      ┆ 1.089  ┆ false │
+│ fumble_lost    ┆ 0.068     ┆ 0.072       ┆ 0.028       ┆ 0.386      ┆ NaN    ┆ false │
+│ created        ┆ 0.027     ┆ 0.029       ┆ 0.147       ┆ 0.273      ┆ 1.864  ┆ false │
+│ past_sticks    ┆ 0.025     ┆ 0.027       ┆ 0.517       ┆ 0.191      ┆ 0.370  ┆ false │
+│ qb_fault_sack  ┆ 0.023     ┆ 0.024       ┆ -0.078      ┆ 0.233      ┆ NaN    ┆ false │
+│ pressure       ┆ 0.021     ┆ 0.023       ┆ 0.517       ┆ 0.091      ┆ 0.176  ┆ false │
+│ ngs_to_sticks  ┆ 0.018     ┆ 0.020       ┆ 0.419       ┆ 0.288      ┆ 0.687  ┆ false │
+│ drop_pfr       ┆ 0.018     ┆ 0.020       ┆ 0.061       ┆ 0.033      ┆ 0.544  ┆ false │
+│ play_action    ┆ 0.018     ┆ 0.019       ┆ 0.330       ┆ 0.058      ┆ 0.175  ┆ false │
+│ shotgun        ┆ 0.016     ┆ 0.017       ┆ 0.724       ┆ 0.051      ┆ 0.070  ┆ false │
+│ int_not_worthy ┆ 0.013     ┆ 0.014       ┆ -0.003      ┆ 0.573      ┆ NaN    ┆ false │
+│ box            ┆ 0.010     ┆ 0.011       ┆ 0.392       ┆ 0.214      ┆ 0.547  ┆ false │
+│ ngs_aggressive ┆ 0.009     ┆ 0.010       ┆ 0.506       ┆ 0.198      ┆ 0.391  ┆ false │
+│ throwaway      ┆ 0.008     ┆ 0.008       ┆ 0.560       ┆ 0.467      ┆ 0.833  ┆ false │
+│ separation     ┆ 0.007     ┆ 0.007       ┆ 0.491       ┆ 0.229      ┆ 0.466  ┆ false │
+│ drop_ftn       ┆ 0.006     ┆ 0.007       ┆ 0.193       ┆ -0.406     ┆ -2.110 ┆ false │
+│ depth          ┆ 0.006     ┆ 0.006       ┆ 0.496       ┆ 0.448      ┆ 0.905  ┆ false │
+│ man_coverage   ┆ 0.003     ┆ 0.003       ┆ 0.382       ┆ 0.369      ┆ 0.965  ┆ false │
+│ checkdown      ┆ 0.002     ┆ 0.002       ┆ 0.055       ┆ 0.076      ┆ 1.381  ┆ false │
+│ time_to_throw  ┆ 0.001     ┆ 0.001       ┆ 0.646       ┆ 0.127      ┆ 0.196  ┆ false │
+│ deep           ┆ 0.001     ┆ 0.001       ┆ 0.345       ┆ 0.430      ┆ 1.246  ┆ false │
+│ scramble       ┆ 0.001     ┆ 0.001       ┆ 0.774       ┆ 0.786      ┆ 1.015  ┆ false │
+│ first_read     ┆ -0.001    ┆ -0.001      ┆ 0.275       ┆ 0.392      ┆ 1.425  ┆ false │
+│ contested      ┆ -0.001    ┆ -0.001      ┆ -0.013      ┆ -0.300     ┆ NaN    ┆ false │
+│ blitz          ┆ -0.001    ┆ -0.001      ┆ 0.439       ┆ 0.256      ┆ 0.584  ┆ false │
+│ out_of_pocket  ┆ -0.006    ┆ -0.006      ┆ 0.795       ┆ 0.567      ┆ 0.713  ┆ false │
+└────────────────┴───────────┴─────────────┴─────────────┴────────────┴────────┴───────┘
+H129's rule met by: ['interception']
+
+====================================================================================================
+H129'S PAY TEST WITH THE CONTROLS: cleaned opponent-adjusted EPA against opponent-adjusted EPA
+====================================================================================================
+opponent-adjusted EPA per dropback against the original baseline: -1.43% (-2.68 to -0.30), n 183
+  fumble_lost     cleaned, against adjusted EPA: all -0.79% (-2.03 to +0.34), n 183; movers -4.52% (-7.93 to -1.31), n 31
+  int_not_worthy  cleaned, against adjusted EPA: all +4.82% (-0.46 to +10.08), n 28; movers -6.13% (-40.84 to +27.67), n 5
+  interception    cleaned, against adjusted EPA: all -2.02% (-4.28 to +0.18), n 183; movers -1.13% (-6.14 to +3.40), n 31
+  yac_over_exp    cleaned, against adjusted EPA: all -4.51% (-7.62 to -1.78), n 183; movers +0.16% (-3.25 to +3.65), n 31
+
+====================================================================================================
+H130 WITH THE CONTROLS: the factor model plus pace, and next season's schedule, pace and run game
+====================================================================================================
+  the factors with pace: 25.0% of his season EPA per dropback's spread (out of fold); pace's own correlations: plays +0.113, pace_oe -0.004, no_huddle -0.146
+  (a') alpha with pace                                               all -12.73% (-21.27 to -5.56), n 183
+                                                                     movers -1.10% (-14.95 to +10.74), n 31
+  (b') plus next season's teammates, schedule, pace and run game     all +3.78% (-3.00 to +10.19), n 183
+                                                                     movers -5.61% (-30.30 to +14.97), n 31
+  (reading) pulled EPA plus (b')'s new-season part                   all +4.37% (-1.05 to +9.24), n 183
+                                                                     movers -7.11% (-26.12 to +7.76), n 31
+
+====================================================================================================
+THE RIDGE' : the one-step ridge plus play-level no-huddle, the game's pace and the team's run game
+====================================================================================================
+  ridge (as in the second look, rerun): inner walk +2.55% (-1.40 to +6.05), n 183; lambda 6400 +3.34% (-0.66 to +6.86), n 183
+      movers -2.30% (-6.89 to +2.07), n 31
+  ridge' (with the play-level controls): inner walk -1.75% (-5.62 to +1.86), n 183; lambda 6400 -0.93% (-4.95 to +2.71), n 183
+      movers -3.43% (-12.97 to +5.68), n 31
+
+====================================================================================================
+A READING AFTER THE RUN (not pre-registered): how firm is interceptions' 0.143 against the 0.15 bar?
+====================================================================================================
+  raw rates          floor 200: stayers r 0.192 (90% 0.033 to 0.329, 176 pairs); movers r -0.006 (33)
+  raw rates          floor 100: stayers r 0.183 (90% 0.057 to 0.292, 201 pairs); movers r +0.054 (53)
+  opponent-adjusted  floor 200: stayers r 0.143 (90% -0.017 to 0.292, 176 pairs); movers r -0.012 (33)
+  opponent-adjusted  floor 100: stayers r 0.148 (90% 0.037 to 0.254, 201 pairs); movers r +0.013 (53)

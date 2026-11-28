@@ -451,3 +451,44 @@ Player-games with 5+ involvements (dropbacks, targets, carries), 2005-2024, `pcf
 | The conditions' tax on each outcome (league-wide) | The exploration's odd and even-season fits agree 0.83-0.95; the build's play-mix gains win 6-7 of 9 test seasons, the totals gain 6 of 9 | signal (a league fact, not a team trait) | environment#F153; RESULTS.md, gains per season |
 | A team's or QB's own weather sensitivity | No (the exploration's method 3) | noise | Not built (the brief) |
 | The cold mix (a cold home team against a dome or warm visitor under 40°F) | — (a game flag) | no gain out of sample | environment#F158 |
+
+## QB stats (qb-talent's exploration, 2026-11-27)
+
+Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its own years; FTN's rows have 45 pairs and 8 movers). The details are in `projects/qb-talent/EXPLORATION.md` and `explore/first_look.txt`.
+- **Split half:** odd weeks against even weeks.
+- **Stayers r and movers r:** season to season; a mover changes main team. 33 movers at this floor.
+- **Kept:** movers' r over stayers' r.
+- **Game EPA share:** the share of the spread of his game EPA per dropback (over the situation's cell) the stat explains alone, out of fold by season.
+- **Verdict:** trait when stayers' r is 0.30+ (his, if movers keep it too); noise when the split half is under 0.2.
+- **Helps its target:** no single stat beside his pulled EPA per dropback improves next season's (`explore/readings.txt`: the best, shotgun, +0.3%).
+
+| Measure | Split half | Stayers r | Movers r | Kept | Game EPA share | Verdict |
+|---|---|---|---|---|---|---|
+| Sack rate | 0.47 | 0.47 | 0.33 | 71% | 16% | trait, his |
+| Scramble rate | 0.76 | 0.78 | 0.79 | 101% | 0.1% | trait, his |
+| Out of the pocket (FTN) | 0.77 | 0.79 | 0.66 | 83% | 0% | trait, his |
+| Throwaways (FTN) | 0.33 | 0.55 | 0.56 | 101% | 0.6% | trait, his |
+| Intended depth | 0.58 | 0.47 | 0.39 | 82% | 0.6% | trait, his |
+| Past the sticks | 0.59 | 0.48 | 0.17 | 36% | 2.8% | trait, partly his |
+| Time to throw | 0.75 | 0.63 | 0.19 | 31% | 0% | trait, mostly his offense's |
+| Bad throws (PFR, 2018+) | 0.29 | 0.49 | 0.56 | 115% | 8.9% | trait, his |
+| Catchable balls (FTN) | 0.41 | 0.36 | 0.40 | 110% | 15% | trait, his |
+| CPOE | 0.40 | 0.43 | 0.05 (0.28 at the 100 floor) | 13% (77%) | 38% | trait, whose unsettled (I198) |
+| EPA per dropback | 0.43 | 0.41 | -0.06 (0.29 at the 100 floor) | -14% (68%) | (the outcome) | trait, whose unsettled (I198) |
+| Interception rate | 0.10 | 0.19 | -0.01 | 0% | 20% | noise (the CEO's H129 shape) |
+| Interception rate, opponent-adjusted (fourth look) | | 0.14 (0.15 at the 100 floor) | -0.01 | 0% | 17.9% beside the controls | noise: H129 held by its rule |
+| Designed runs a game (fifth look; rushers with 50+ dropbacks) | 0.95 | 0.93 | 0.38 | 41% | | trait, his and his scheme's |
+| Designed-run EPA a carry, over all runs in the cell (fifth look; 20+ carries) | 0.16 (0.11 at 10+) | -0.20 (0.10 at 10+) | (2 movers) | | | noise: no QB spread; a league-level QB-run premium of about +0.09 |
+| Clean-pocket and pressured EPA per dropback mixed by his line's pressure share (fifth look) | | | | | | doesn't pay: -4.9% next season |
+| The play-by-play rating (Kalman-Elo; fifth look) | | r 0.93 with his pulled EPA | | | | pays for the next game with the opponent (+2.7%); ties next season |
+| Interception-worthy (FTN) | 0.25 | 0.21 | 0.08 | 38% | 10% | weak |
+| YAC over expected | 0.30 | 0.46 | -0.06 | 0% | 15% | trait, his receivers' |
+| Drops (PFR) | 0.18 | 0.06 | 0.05 | | 1.9% | noise |
+| Receivers' separation (NGS) | 0.50 | 0.50 | 0.18 | 37% | 0.9% | trait, his receivers' |
+| Pressure rate (participation) | 0.63 | 0.52 | 0.12 | 22% | 2.9% | trait, his offense's |
+| Pressures (PFR) | 0.46 | 0.47 | 0.54 | 115% | 9.1% | trait, his |
+| Man coverage faced | 0.59 | 0.38 | 0.44 | 117% | 0.4% | trait, his (defenses play him the same way) |
+| Shotgun share | 0.88 | 0.73 | 0.07 | 10% | 2.5% | trait, his offense's |
+| Fumbles lost | 0.07 | 0.04 | 0.45 | | 7.8% | noise |
+| QB-fault sacks (FTN) | 0.38 | -0.07 | 0.00 | | 2.9% | not a trait across seasons |
+| The style ability (method 3) | | 0.62 | 0.35 | 56% | (with season EPA r 0.21) | trait, his (I197) |
