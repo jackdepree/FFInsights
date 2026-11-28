@@ -267,3 +267,68 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 - **The CEO's claim held:** an interception moves a QB's results a lot and doesn't forecast him, once his schedule is accounted for.
 - **It still doesn't pay:** the forecast is better with interceptions in, not out. So the expert should keep interceptions in his rate, and not report them as his skill. It is the FIP lesson in reverse: they're not his, but taking them out costs more than it cleans.
 - **The next-season context is the live lead for H130:** schedule, pace and run game beside his EPA (+4.4%). It belongs with I196 in the build, on more seasons.
+
+## Fifth look: four ways to read his talent, designed runs and the next game (pre-registered 2026-11-28)
+
+> **The CEO, 2026-11-28:** "I would love to try those four methods, why not try them now in the exploration? No odds these will be your ideas. Yes I think we will need to include designed runs. We should separate runs and passes for quarterbacks. Yes we can add the next game as a target." Written before `explore/fifth_look.py` ran. The four methods are Claude's ideas (I200-I203), with Claude's odds only. Separating runs from passes is the CEO's design call, tested as I204 with Claude's odds. Discovery only, 2016-2024; the vault untouched.
+
+**What we expect (W16):** this is baseball's Marcel lesson. The forecast that is hard to beat weights the last three seasons, pulls toward the league, and does nothing clever. So pooling seasons (method a) should pay, the rating (method d) should pay only as far as it pools, and the split and the caps should mostly tie. For the next game, a game is so noisy (about 9% of its spread is real) that gains will be fractions of a percent, but with thousands of games they can be clear.
+
+**The two targets:**
+1. **Next season's EPA per dropback**, as before: QBs with 200+ dropbacks in both seasons, targets 2018-2024, the squared error weighted by next season's dropbacks, QBs resampled.
+2. **The next game's EPA per dropback** (the CEO's new target): every QB game with 15+ dropbacks, test seasons 2018-2024, the squared error weighted by that game's dropbacks, QBs resampled. Every forecast uses only games before it.
+   - **Its baseline is the brief's in-season update:** his season-start value (rung 1: last season's pulled EPA times the second pull's slope, or 0 without a 200+ season) carried as k dropbacks of prior, then this season's dropbacks before the game added through the same shrink.
+   - **Its noise ceiling first:** a game's split-half reliability (odd and even dropbacks, stepped up), and the baseline against the league average.
+
+**Every forecast gets the same last step:** a slope on earlier test seasons (the second pull), so a method wins by what it reads, not by its scale.
+
+**Method a, pooling seasons (I200):**
+- **Next season:** his EPA per dropback over seasons t, t-1 and t-2 (any dropbacks in the earlier ones), each season's dropbacks weighted by δ^(years back), shrunk by season t's k on the weighted dropbacks. δ is chosen walk-forward from earlier targets on a grid of 0, 0.25, 0.5, 0.75 and 1 (δ = 0 is the baseline). Each δ's result is also printed as a reading.
+- **Next game:** the same pool over this season's earlier games (weight 1) and the two seasons before, δ chosen the same way on earlier test seasons.
+
+**Method b, clean pocket and under pressure (I201):**
+- **Pressure:** a dropback is pressured if it was a sack or participation marks pressure. Before 2023 sacks carry no pressure flag, so every sack counts as pressured in all seasons. Clean is a charted dropback with neither. Dropbacks without participation sit in neither.
+- **His two rates:** EPA over the situation on clean and on pressured dropbacks, each pulled by its own k.
+- **Next season:** the forecast reweights them by his next team's pressure share last season (all its dropbacks), the line's part. A reading uses his own last-season share instead.
+- **Next game:** this season's earlier games and last season, through the baseline's structure, mixed by his own pressure share over the same games.
+
+**Method c, capped plays (I202):**
+- Each dropback's EPA over the situation is capped at its season's pooled quantiles (all dropbacks) before the sums. Interceptions stay in, just capped. The cap level is chosen walk-forward from 1%/99%, 2.5%/97.5%, 5%/95% and 10%/90%, and each level is printed as a reading.
+- **Next season:** the one-season pull on capped EPA, so it changes only the input. **Next game:** the baseline's structure on capped EPA.
+- **The target stays raw EPA.**
+
+**Method d, exploratory: a play-by-play rating (I203):**
+- **Shape:** an Elo-like rating with Kalman's variance, like Glicko in chess. Each QB game's EPA per dropback over the situation is his talent plus the defense's allowed level plus noise. The noise's variance is the season's per-dropback variance over his dropbacks.
+- **Drift:** both talents drift as random walks, a little between games and more between seasons (QB and defense each have their own). A new QB starts at 0 with stabilization's variance (σ²/k).
+- **The update:** after each game both are updated from the miss, by their shares of the total variance, using only pre-game values.
+- **The fit:** the four drift sizes are chosen by the one-step predictive log likelihood of 2016-2017's games, then frozen.
+- **Next season:** his rating at season end. **Next game:** his pre-game rating, read twice: with the opponent's defense rating added, and without it.
+
+**Designed runs, apart from passes (I204, the CEO's call):**
+- **A QB designed run:** a run play (not a dropback, not a kneel) whose rusher has 50+ dropbacks that season. Its EPA is taken over the season's mean for all runs in its situation cell (the same cells).
+- **The noise ceiling and the map:** split halves and season-to-season repeat (stayers, movers, share kept) for his designed-run EPA a carry and for his designed runs a game, at the 20-carry floor (10 as a second reading). These are discovery only: 7 to 15 QBs a season reach 20 carries.
+- **His run forecast:** next season's designed-run EPA a carry (20+ carries both seasons), his pulled rate against the league average.
+- **Separate or together:** for QBs with 200+ dropbacks both seasons, the target is next season's EPA per play over his dropbacks and designed runs. Together is one pull on the combined rate. Separate is each rate pulled by its own k, then combined by his last-season mix.
+
+**The pass rules:** a method holds if it beats the baseline with its 90% interval above 0. Each method is also printed against method a, gains per test season (W13), and movers apart (next season).
+
+**The odds (Claude's, before the run; the CEO asked that these be Claude's ideas):**
+
+| Bet | Claude's odds | Size, middle (80% range) |
+|---|---|---|
+| a pools seasons, next season | 55% | +3% (+1% to +6%) |
+| b the clean/pressured split, next season | 30% | +1% (-1% to +3%) |
+| c capped plays, next season | 40% | +1.5% (0% to +4%) |
+| d the rating, next season | 30% | +1% (-2% to +4%) |
+| The next game's reliability | | 0.09 (0.06 to 0.12) |
+| The game baseline beats the league average clearly | 95% | +4% (+2% to +7%) |
+| a, next game | 40% | +0.3% (-0.2% to +1%) |
+| b, next game | 25% | +0.1% (-0.3% to +0.5%) |
+| c, next game | 40% | +0.5% (0% to +1.5%) |
+| d with the opponent, next game | 55% | +1% (+0.2% to +2%) |
+| d without the opponent, next game | 35% | +0.3% (-0.5% to +1%) |
+| A season of designed-run EPA a carry is real | | 35% (15% to 55%) |
+| Designed runs a game repeat for stayers | | r 0.75 (0.6 to 0.85) |
+| Movers keep half or more of designed runs a game | 60% | |
+| His pulled run rate beats the league average clearly | 45% | +4% (-2% to +10%) |
+| Separate beats together clearly (I204) | 30% | +0.5% (-0.5% to +2%) |
