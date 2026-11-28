@@ -1,0 +1,12 @@
+2016-2024, trees_week as it is. Points of share; 90% interval by weeks
+  off a bye      no snap: was 23.9%, said 22.9% (gap +1.01, +0.29 to +1.70); 5,302 rows
+  off a bye      share when he plays: actual less forecast -0.74 (-1.04 to -0.45); 4,034 rows
+  not off a bye  no snap: was 24.8%, said 24.2% (gap +0.54, +0.18 to +1.00); 74,115 rows
+  not off a bye  share when he plays: actual less forecast -0.12 (-0.22 to -0.02); 55,754 rows
+
+Off a bye, by kind (whole forecast, actual less forecast)
+  listed on the report     +0.55 (-1.19 to +2.33); 359 rows
+  not listed               -0.88 (-1.15 to -0.62); 4,943 rows
+  back from missed games   +0.79 (-0.12 to +1.83); 845 rows
+  starters (depth 1)       +1.34 (+0.72 to +1.98); 2,073 rows
+  not starters             -2.15 (-2.56 to -1.74); 3,229 rows

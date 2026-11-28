@@ -1,0 +1,34 @@
+rows 79,417 (history 79,417); seasons 2016-2024
+shape: (4, 4)
+┌──────────────┬───────┬──────────┬──────────┐
+│ status       ┆ n     ┆ active   ┆ said     │
+│ ---          ┆ ---   ┆ ---      ┆ ---      │
+│ str          ┆ u32   ┆ f64      ┆ f64      │
+╞══════════════╪═══════╪══════════╪══════════╡
+│ Doubtful     ┆ 479   ┆ 0.037578 ┆ 0.073765 │
+│ Out          ┆ 2434  ┆ 0.030813 ┆ 0.051644 │
+│ Questionable ┆ 4075  ┆ 0.696933 ┆ 0.721653 │
+│ not listed   ┆ 72429 ┆ 0.884798 ┆ 0.883896 │
+└──────────────┴───────┴──────────┴──────────┘
+
+Scored 2017-2024. Gain: share of raw `active`'s log loss removed (positive is better), 90% interval by weeks
+  all           70,513 rows: log loss raw 0.2036, recalibrated 0.2037; gain -0.05% (-1.04 to +0.96); slope raw 0.915, recalibrated 1.037; error raw 0.72, recalibrated 2.45 pts
+  Questionable   3,511 rows: log loss raw 0.5996, recalibrated 0.5756; gain +4.02% (+2.65 to +5.38); slope raw 0.540, recalibrated 1.111; error raw 5.92, recalibrated 3.60 pts
+  Doubtful         403 rows: log loss raw 0.4009, recalibrated 0.2262; gain +43.59% (+31.72 to +57.34); slope raw -0.321, recalibrated -0.115; error raw 9.20, recalibrated 4.85 pts
+  Out            2,119 rows: log loss raw 0.3629, recalibrated 0.2464; gain +32.12% (+18.74 to +63.88); slope raw -0.728, recalibrated -0.693; error raw 8.70, recalibrated 4.48 pts
+  not listed    64,480 rows: log loss raw 0.1756, recalibrated 0.1820; gain -3.62% (-4.62 to -2.70); slope raw 0.966, recalibrated 1.068; error raw 0.86, recalibrated 2.60 pts
+
+Questionable rows by season, gain %: 2017: +3.34 (426); 2018: +5.18 (413); 2019: +5.85 (394); 2020: -4.86 (443); 2021: +5.70 (458); 2022: +6.98 (486); 2023: +3.61 (482); 2024: +4.63 (409)
+  Questionable, 2017-2018 (no game statuses): gain +4.27% (+1.74 to +6.76); slope 1.376; 839 rows
+  Questionable, 2019-2024 (game statuses): gain +3.93% (+2.28 to +5.54); slope 1.048; 2,672 rows
+  Questionable QB: gain +9.67% (+4.27 to +13.98); 265 rows
+  Questionable RB: gain +2.54% (+0.18 to +4.74); 952 rows
+  Questionable WR: gain +2.27% (+0.11 to +4.32); 1,652 rows
+  Questionable TE: gain +7.65% (+3.84 to +11.02); 642 rows
+
+After the result, not pre-registered: listed rows recalibrated, unlisted left raw
+  all     70,513 rows: gain +2.80% (+2.24 to +3.38); slope 0.945, error 0.82 pts
+  listed   6,033 rows: gain +13.24% (+10.45 to +16.32); slope 0.756, error 3.57 pts
+  by season, all rows: 2017: +0.45; 2018: +0.85; 2019: +1.16; 2020: -0.21; 2021: +4.63; 2022: +5.61; 2023: +5.33; 2024: +5.71
+  unlisted, 2019-2024: raw said 0.902, recalibrated said 0.894, were 0.913
+  unlisted, 2017-2018: raw said 0.844, recalibrated said 0.795, were 0.842
