@@ -21,9 +21,8 @@
 | Build | Ideas | Status |
 |---|---|---|
 | **`aging`** | I157 (wear in efficiency, through rushing mileage after 29), I158 (stars keep their jobs beyond their play), I188 (the pull-back null as a shared check) | Brief agreed 2026-11-27; the build runs tonight |
-| **`player-opportunity`** | I5 (rookies improve in their first season), I145 (distillation into the crude forecaster: a yardstick change, so it needs the CEO's yes first), I149 (players add up to their team), I152 (role drift), I184 (expected attempts from a forecaster), I191 (usage momentum, graduated thin from N1: to confirm on rest-of-season rushing) | The registry's next composite; it isn't kicked off. It waits for the CEO's pick of what comes after aging |
+| **`player-opportunity`** | I5 (rookies improve in their first season), I145 (distillation into the crude forecaster: a yardstick change, so it needs the CEO's yes first), I149 (players add up to their team), I152 (role drift), I184 (expected attempts from a forecaster), I191 (usage momentum, graduated small from N1, carried mostly by 2021: to confirm on rest-of-season rushing); from N1, homed here (the CEO, 2026-11-28: "they should go into player opportunity build"): I138 (`active` recalibrated on listed rows), I51 (a probable starting QB, published on QB rows), I220 (starters and backups off a bye, with the CEO's H135) | The registry's next composite; it isn't kicked off. It waits for the CEO's pick of what comes after aging |
 | **`environment`** | I194 (wind and rain beyond the closing total), I195 (the cold mix beyond the lines), and the CEO's H128 | Brief agreed 2026-11-27; the build waits for the CEO's go |
-| **`participation`'s next version** | I138 (`active` recalibrated on listed rows), I51 (a probable starting QB, published on QB rows), I220 (starters and backups off a bye): all from N1, 2026-11-28 | Not in the registry yet: a participation build needs the CEO's pick (N1's question 1). Until then these wait here |
 | **`market`'s exploration** | I150 (the market's update from open to close as a target) | Waits for odds-collection's lines (free lines only) |
 
 ## The night batches
