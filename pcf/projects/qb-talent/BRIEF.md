@@ -1,6 +1,6 @@
 # QB talent: how good a quarterback really is
 
-> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. The CEO's direction and two hunches (H129, H130) came 2026-11-27, word for word, with a request for the metrics available and more analogies: both are below. The CEO's odds and four questions are asked; the ways to test come after.
+> **Status:** kickoff, 2026-11-27 (the CEO: "Let's start the qb-talent expert"). The usual way and two analogies are below, with what PCF already knows. The CEO's direction and two hunches (H129, H130) came 2026-11-27, word for word, with a request for the metrics available and more analogies: both are below. The CEO's odds and answers came the same day (H129 70%, H130 45%; the screen's second domain is both EPA per dropback and CPOE; the years are 2016-2024). What we expect and three ways to test are at the end, for the CEO's pick.
 
 ## Why now
 
@@ -140,3 +140,94 @@ The odds for H129 and H130 are asked (Claude's are in `HUNCHES.md`).
 2. **Your odds for each** (a percentage, and a size if you have one).
 3. **The screen's second domain: CPOE alone, or EPA per dropback too?** CPOE is partly the receivers' (separation and drops move it, F13), so a stat that moves CPOE may still be a teammate's. EPA per dropback is closer to what wins games and what the yardstick and the market read.
 4. **Which years:** the 2022-2024 charting (the full split, few seasons), 2016-2024 (more seasons, a partial split), or both, with the charting as a check?
+
+## The CEO's answers (2026-11-27)
+
+The CEO: "H129; 70%. H130; 45%. Both hunches are good as written. The screens second domain should be both epa per dropback and cpoe. We should use 2016-2024 as the years"
+
+1. **H129 and H130 stand as worded** (and as read above).
+2. **The odds:** H129 70% (Claude 85%), H130 45% (Claude 35%). No sizes given. Both are in `HUNCHES.md`.
+3. **The screen's second domain is both:** how much a stat moves his EPA per dropback, and how much it moves his CPOE, scored apart.
+4. **The years are 2016-2024** (2025 stays the vault). **Read as** (a technical call, for veto): the window is 2016-2024, and a stat that starts later is screened on the years it has: PFR's bad throws and drops and participation's coverage from 2018, FTN's charting 2022-2024. Each stat's row says its years and its sample, so a charting stat's wider range is visible beside the rest.
+
+**What the data gives in that window** (counted 2026-11-27, regular season):
+- **About 20,000 dropbacks a season.** CPOE exists on 84-90% of them (not on sacks or throwaways), pressure and time to throw on 88-100%, and coverage on 89-100% from 2018.
+- **About 535-575 QB games a season in Next Gen Stats, and 640-706 in PFR.** Receivers' separation covers about 1,300-1,470 receiver games a season.
+- **317 QB seasons with 200+ dropbacks, 204 back-to-back pairs, and 33 movers** (a different main team the next season; 2 to 6 a season). **Team to team rests on 33 QBs.** A 100-dropback floor adds more movers, but noisier ones; the screen reports both floors.
+
+## What we expect
+
+**The frame: FIP for quarterbacks.** The screen should sort his stats the way baseball sorted a pitcher's: a short list he owns and a longer list that belongs to his fielders and to luck.
+- **What it feeds:** team-efficiency and Elo (a rating that knows who's at QB), player projections and the yardstick's passing board, and betting when a backup starts.
+- **What it overlaps:** skill-over-expected's trait table (sacks, depth, time to throw, CPOE, pulled) and VOE's plus-minus.
+- **What it shouldn't redo:** it reads those traits as inputs instead of re-estimating them. What it adds is the stats nobody has screened (bad throws, drops, YAC, the read, interception-worthy throws, coverage faced) and one score that puts them together.
+
+**The results we expect, in plain units:**
+- **Follows him:** sacks per dropback, depth and scrambles repeat best (0.5+ season to season) and movers keep most of it. CPOE and EPA per dropback sit in the middle (about 0.4, movers keep a third to a half). Interceptions, YAC and drops repeat least (under 0.2).
+- **Moves his outcomes:** interceptions, sacks and YAC move his game EPA per dropback the most. Bad throws, catchable balls and the receivers' separation move CPOE the most.
+- **The corners:** YAC and interceptions land in "matters but not his", H129's corner. Sacks and depth land in "his and matters". The read he threw to lands in "his but small" (three seasons, few throws a game).
+- **The score:** a score from the stats that pass both domains forecasts his next season's EPA per dropback better than his own pulled EPA per dropback, by about +3% of the squared error (80% 0 to +7%).
+- **The room** (the noise ceiling): a season of EPA per dropback repeats about 0.45, so about 20% of its spread is forecastable from last season at best. Any gain will be small against that room.
+
+## Ways to test (for the CEO's pick)
+
+**The noise ceiling comes first, whichever methods run:**
+- **Split halves:** odd games against even games of his season, for EPA per dropback and CPOE.
+- **The hindsight oracle:** his true next-season rate, read through that reliability.
+- **The fitting noise:** seeds and row order.
+
+**The target for the forecast tests** (a technical call, for veto): his next season's EPA per dropback over context-live's expectation, among QBs with 200+ dropbacks, walk-forward (fit through season s, forecast s+1, for 2018-2024). **The baseline** is his own pulled EPA per dropback. **The obvious-input check:** every gain is also read beside his pulled CPOE and sack rate, the two traits most likely to carry it already.
+
+### Method 1: the two-domain screen (the CEO's method)
+
+**What it does:** every stat (about 30 QB-level rates from pbp, NGS, PFR, participation and FTN, each over its expectation where context-live has one) gets two scores.
+- **Domain 1, does it follow him:**
+  - split-half reliability within a season;
+  - the season-to-season repeat for stayers;
+  - movers' repeat over stayers' (the share kept);
+  - stabilization's k (how many dropbacks it takes to settle).
+- **Domain 2, does it move his outcomes:** its share of the spread of his game EPA per dropback, and apart, of his game CPOE. Each is read alone and beside the other stats, out of fold by season.
+
+**What it gives:** a map with four corners: his and matters (the score's inputs), his but small (traits kept, per `CONSISTENCY.md`), matters but not his (H129's corner), and neither (noise).
+
+**H129's test:** a stat in H129's corner, at its rule (5%+ of the spread of game EPA per dropback, repeat under 0.15, movers keep under 25%). Then the pay test: his EPA per dropback with those plays taken out ("cleaned") against the raw rate, on the target.
+
+**Assumes:** that a stat's repeat and its impact are enough to judge it. Linear shares of the spread can miss a stat that matters only in some situations.
+
+**Costs:** under a session.
+
+### Method 2: the factor model (H130, fund alpha)
+
+**What it does:** splits his season into what his teammates explain and what's left.
+- **His teammates' quality is measured without him,** or it would be him again:
+  - his receivers' separation and YAC over expected (tracking, NGS);
+  - his receivers' drops and catch rate over expected on other QBs' throws, where they have them;
+  - his line's pressure over expected (context-retro), and the run game's EPA a carry.
+- **His part:** his EPA per dropback (and CPOE) regressed on those, by season. The residual is his alpha.
+
+**H130's test:** next season's forecast from his pulled alpha plus his new teammates' quality (last season's numbers, known by kickoff), against his pulled raw rate. All QBs, and movers apart.
+
+**A one-step version beside it:** a play-level ridge with crossed terms for the QB, the targeted receiver, the line (team-season) and the defense, over context-live's expectation. It fits his part and his teammates' at once, the way QBR splits credit and VOE's plus-minus does, but on the targeted receiver rather than all 22.
+
+**Assumes:** that teammates' quality can be measured without the QB. Separation and YAC are partly the QB's (timing, placement), so some of his talent may be taken out as "teammates" (the goalie warning).
+
+**Costs:** about a session.
+
+### Method 3, the exploratory one: a latent ability model (psychometrics' item response theory)
+
+**What it does:** treats every dropback as a test question.
+- **Each flag is a scored answer:** sacked or not, scrambled, threw past the sticks, on-target, a bad throw, completed, an interception, and from 2022 the read and interception-worthy.
+- **Each question's difficulty** is set by the situation, the pressure and the coverage.
+- **The model finds a few hidden abilities for each QB** (two or three dimensions) that best explain his answers, the way a school test finds reading and maths ability from many questions. The CEO's choice and throw would show up as two dimensions, if the data has them: one loading on depth, sacks and throwaways, one on on-target, bad throws and CPOE.
+
+**What it adds over methods 1 and 2:**
+- it doesn't decide in advance which stat is a "choice" and which a "throw": the data sorts them;
+- each ability has its own uncertainty, so a QB with 80 dropbacks gets a wide range by construction.
+
+**Its test:** do the abilities repeat better than the stats they're built from, and does the forecast from them beat method 1's score on the target?
+
+**Assumes:** that the answers on a dropback are independent given his abilities and the difficulty (they aren't fully: a sack and a scramble exclude each other), and that abilities are steady within a season.
+
+**Costs:** a session or more. A fit over about 180,000 dropbacks takes minutes per number of dimensions, and choosing that number needs several fits.
+
+**Rule k's simpler side:** method 1's score (a lasso of the screened stats) is the simpler model. Methods 2 and 3 must beat it clearly, or it ships.
