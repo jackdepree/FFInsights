@@ -20,3 +20,8 @@
     - trees aren't planned, since about 30 pairs a season leave nothing for them to find;
     - his team next season is read from its first game, not from the season's targets;
     - the map and the style ability are outputs, not forecasts.
+11. **The value in points** (the CEO, 2026-11-28: "1; yes I approve. 2; yes the brief should add value in points to his team. 3; agree as is. 4; qb talent build will run when I give the go."):
+    - replacement level is the average pulled EPA per dropback of QBs in their backup starts, from earlier seasons only;
+    - his value is his pulled rate less replacement, times his team's expected dropbacks a game (last season's, then this season's shrunk toward it), since EPA is already in points;
+    - the market check fits the closing spread on home field, team-season and opponent-season terms plus the starters' value differences, so the slope is read from starter changes within a season;
+    - it is an output, not a rung: its check doesn't decide what ships.
