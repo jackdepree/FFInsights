@@ -12,7 +12,7 @@ TARGET 1: NEXT SEASON'S EPA PER DROPBACK (200+ both seasons, targets 2018-2024)
 check: this script's M1 against common.py's, max difference 6.94e-17
 baseline against the league average: +17.83% (+10.60 to +24.68), n 183
 
-METHOD A (I200): pooling seasons t, t-1, t-2 with weight delta^(years back)
+METHOD A (I221): pooling seasons t, t-1, t-2 with weight delta^(years back)
   check: delta 0 against the baseline's M1, max difference 8.33e-17
   delta chosen per target: [(2017, 0.0), (2018, 0.0), (2019, 0.25), (2020, 1.0), (2021, 0.75), (2022, 0.25), (2023, 0.25), (2024, 0.5)]
   a: pooled, delta chosen walk-forward                         vs baseline: +0.24% (-2.76 to +3.36), n 183; movers +1.5%
@@ -26,14 +26,14 @@ METHOD A (I200): pooling seasons t, t-1, t-2 with weight delta^(years back)
     (reading) a at fixed delta 1.0                             vs baseline: -0.96% (-6.13 to +4.04), n 183; movers +2.8%
       per season: 2018 -1.8%; 2019 +6.5%; 2020 +0.2%; 2021 -16.8%; 2022 -1.9%; 2023 +5.9%; 2024 -3.1%
 
-METHOD B (I201): his clean and pressured rates, mixed by his next team's pressure share last season
+METHOD B (I222): his clean and pressured rates, mixed by his next team's pressure share last season
   clean mean +0.185, pressured mean -0.387; next team's pressure share 0.318 (sd 0.055)
   b: clean/pressured, his next team's pressure share           vs baseline: -4.93% (-9.38 to -0.25), n 183; movers +5.7%
       per season: 2018 +0.3%; 2019 -0.4%; 2020 -4.8%; 2021 -18.2%; 2022 -5.4%; 2023 -5.1%; 2024 -3.7%
     (reading) b with his own last-season pressure share        vs baseline: -6.63% (-10.50 to -2.43), n 183; movers -2.4%
       per season: 2018 -1.7%; 2019 -9.4%; 2020 -5.2%; 2021 -16.4%; 2022 -11.0%; 2023 -5.5%; 2024 +0.3%
 
-METHOD C (I202): the one-season pull on capped EPA (target raw)
+METHOD C (I223): the one-season pull on capped EPA (target raw)
   cap chosen per target: [(2017, 0.01), (2018, 0.025), (2019, 0.025), (2020, 0.01), (2021, 0.01), (2022, 0.01), (2023, 0.01), (2024, 0.025)]
   c: capped, level chosen walk-forward                         vs baseline: +0.20% (-0.71 to +1.28), n 183; movers +0.6%
       per season: 2018 +2.5%; 2019 -1.8%; 2020 +0.4%; 2021 +1.4%; 2022 +0.6%; 2023 +1.1%; 2024 -1.1%
@@ -46,7 +46,7 @@ METHOD C (I202): the one-season pull on capped EPA (target raw)
     (reading) c at fixed cap 0.1                               vs baseline: -0.22% (-2.55 to +2.14), n 183; movers -2.0%
       per season: 2018 +2.9%; 2019 -4.0%; 2020 -3.0%; 2021 -7.6%; 2022 +5.4%; 2023 +3.5%; 2024 +0.8%
 
-METHOD D (I203): the play-by-play rating (Kalman-Elo), drifts chosen on 2016-2017's games
+METHOD D (I224): the play-by-play rating (Kalman-Elo), drifts chosen on 2016-2017's games
   tau2 (new QB) 0.00971; best drifts (QB game, QB season, defense game, defense season) (0.0, 0.005, 0.0, 0.002); log lik 670.1 (worst 656.7)
   r of the season-end rating with the baseline's M1: 0.927
   d: the rating at season end                                  vs baseline: +3.28% (-3.16 to +8.97), n 183; movers -10.5%
@@ -107,7 +107,7 @@ EACH METHOD AGAINST METHOD A, next game
   d without against a                                          vs a: +0.02% (-0.45 to +0.52), n 3785
 
 ====================================================================================================
-DESIGNED RUNS, APART FROM PASSES (I204): QB designed runs, rushers with 50+ dropbacks
+DESIGNED RUNS, APART FROM PASSES (I225): QB designed runs, rushers with 50+ dropbacks
 ====================================================================================================
 QB seasons with designed runs 449; 20+ carries 87; 10+ 182
 shape: (9, 4)
@@ -156,7 +156,7 @@ SUMMARY: each method against the baseline (pass rule: the 90% interval above 0)
   next game    c: capped                                     +0.01% (-0.24 to +0.25), n 3785  no
   next game    d: the rating, with the opponent's defense    +2.68% (+1.64 to +3.78), n 3785  HOLDS
   next game    d: the rating, without the opponent           +0.76% (+0.22 to +1.37), n 3785  HOLDS
-  I204 separate against together                       -0.25% (-7.49 to +6.37), n 183  no
+  I225 separate against together                       -0.25% (-7.49 to +6.37), n 183  no
 
 ====================================================================================================
 READINGS AFTER THE RUN (not pre-registered): is the rating's next-game gain just the opponent? (rule k: the simpler version)

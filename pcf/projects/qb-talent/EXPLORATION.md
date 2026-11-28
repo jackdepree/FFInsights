@@ -270,7 +270,7 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 
 ## Fifth look: four ways to read his talent, designed runs and the next game (pre-registered 2026-11-28)
 
-> **The CEO, 2026-11-28:** "I would love to try those four methods, why not try them now in the exploration? No odds these will be your ideas. Yes I think we will need to include designed runs. We should separate runs and passes for quarterbacks. Yes we can add the next game as a target." Written before `explore/fifth_look.py` ran. The four methods are Claude's ideas (I200-I203), with Claude's odds only. Separating runs from passes is the CEO's design call, tested as I204 with Claude's odds. Discovery only, 2016-2024; the vault untouched.
+> **The CEO, 2026-11-28:** "I would love to try those four methods, why not try them now in the exploration? No odds these will be your ideas. Yes I think we will need to include designed runs. We should separate runs and passes for quarterbacks. Yes we can add the next game as a target." Written before `explore/fifth_look.py` ran. The four methods are Claude's ideas (I221-I224), with Claude's odds only. Separating runs from passes is the CEO's design call, tested as I225 with Claude's odds. Discovery only, 2016-2024; the vault untouched.
 
 **What we expect (W16):** this is baseball's Marcel lesson. The forecast that is hard to beat weights the last three seasons, pulls toward the league, and does nothing clever. So pooling seasons (method a) should pay, the rating (method d) should pay only as far as it pools, and the split and the caps should mostly tie. For the next game, a game is so noisy (about 9% of its spread is real) that gains will be fractions of a percent, but with thousands of games they can be clear.
 
@@ -282,29 +282,29 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 
 **Every forecast gets the same last step:** a slope on earlier test seasons (the second pull), so a method wins by what it reads, not by its scale.
 
-**Method a, pooling seasons (I200):**
+**Method a, pooling seasons (I221):**
 - **Next season:** his EPA per dropback over seasons t, t-1 and t-2 (any dropbacks in the earlier ones), each season's dropbacks weighted by δ^(years back), shrunk by season t's k on the weighted dropbacks. δ is chosen walk-forward from earlier targets on a grid of 0, 0.25, 0.5, 0.75 and 1 (δ = 0 is the baseline). Each δ's result is also printed as a reading.
 - **Next game:** the same pool over this season's earlier games (weight 1) and the two seasons before, δ chosen the same way on earlier test seasons.
 
-**Method b, clean pocket and under pressure (I201):**
+**Method b, clean pocket and under pressure (I222):**
 - **Pressure:** a dropback is pressured if it was a sack or participation marks pressure. Before 2023 sacks carry no pressure flag, so every sack counts as pressured in all seasons. Clean is a charted dropback with neither. Dropbacks without participation sit in neither.
 - **His two rates:** EPA over the situation on clean and on pressured dropbacks, each pulled by its own k.
 - **Next season:** the forecast reweights them by his next team's pressure share last season (all its dropbacks), the line's part. A reading uses his own last-season share instead.
 - **Next game:** this season's earlier games and last season, through the baseline's structure, mixed by his own pressure share over the same games.
 
-**Method c, capped plays (I202):**
+**Method c, capped plays (I223):**
 - Each dropback's EPA over the situation is capped at its season's pooled quantiles (all dropbacks) before the sums. Interceptions stay in, just capped. The cap level is chosen walk-forward from 1%/99%, 2.5%/97.5%, 5%/95% and 10%/90%, and each level is printed as a reading.
 - **Next season:** the one-season pull on capped EPA, so it changes only the input. **Next game:** the baseline's structure on capped EPA.
 - **The target stays raw EPA.**
 
-**Method d, exploratory: a play-by-play rating (I203):**
+**Method d, exploratory: a play-by-play rating (I224):**
 - **Shape:** an Elo-like rating with Kalman's variance, like Glicko in chess. Each QB game's EPA per dropback over the situation is his talent plus the defense's allowed level plus noise. The noise's variance is the season's per-dropback variance over his dropbacks.
 - **Drift:** both talents drift as random walks, a little between games and more between seasons (QB and defense each have their own). A new QB starts at 0 with stabilization's variance (σ²/k).
 - **The update:** after each game both are updated from the miss, by their shares of the total variance, using only pre-game values.
 - **The fit:** the four drift sizes are chosen by the one-step predictive log likelihood of 2016-2017's games, then frozen.
 - **Next season:** his rating at season end. **Next game:** his pre-game rating, read twice: with the opponent's defense rating added, and without it.
 
-**Designed runs, apart from passes (I204, the CEO's call):**
+**Designed runs, apart from passes (I225, the CEO's call):**
 - **A QB designed run:** a run play (not a dropback, not a kneel) whose rusher has 50+ dropbacks that season. Its EPA is taken over the season's mean for all runs in its situation cell (the same cells).
 - **The noise ceiling and the map:** split halves and season-to-season repeat (stayers, movers, share kept) for his designed-run EPA a carry and for his designed runs a game, at the 20-carry floor (10 as a second reading). These are discovery only: 7 to 15 QBs a season reach 20 carries.
 - **His run forecast:** next season's designed-run EPA a carry (20+ carries both seasons), his pulled rate against the league average.
@@ -331,7 +331,7 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 | Designed runs a game repeat for stayers | | r 0.75 (0.6 to 0.85) |
 | Movers keep half or more of designed runs a game | 60% | |
 | His pulled run rate beats the league average clearly | 45% | +4% (-2% to +10%) |
-| Separate beats together clearly (I204) | 30% | +0.5% (-0.5% to +2%) |
+| Separate beats together clearly (I225) | 30% | +0.5% (-0.5% to +2%) |
 
 ### The fifth look's results (run 2026-11-28, `explore/fifth_look.py` and `.txt`)
 
@@ -383,7 +383,7 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 | Designed runs a game repeat for stayers | r 0.75 (0.6 to 0.85) | 0.93, above the range |
 | Movers keep half of designed runs a game | 60% | no: 41% |
 | His pulled run rate beats the league average | 45%; +4% (-2% to +10%) | no: +0.3% (20 rows), in the range |
-| Separate beats together (I204) | 30%; +0.5% (-0.5% to +2%) | no: -0.3% (-7.5% to +6.4%), in the range |
+| Separate beats together (I225) | 30%; +0.5% (-0.5% to +2%) | no: -0.3% (-7.5% to +6.4%), in the range |
 
 **The case against:**
 - **The next-season verdicts rest on 183 pairs again.** The rating's +3.3% and the fixed-δ pooling's +1.5% could clear with 2006-2015's pairs added. The build re-tests both on 2006+.
@@ -402,9 +402,9 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 - **The run pull:** with no measurable spread, stabilization's k comes out near infinite, so every pulled run rate is the league's. It was kept as computed.
 
 **What it means for the brief (proposed, for the CEO):**
-- **The in-season update becomes the rating with the opponent (I203).** It is scored on the next game (the CEO's new target) and on the rest of the season. Its simpler side, for the tie rule, is the pooled rate plus the opponent's allowed rate.
+- **The in-season update becomes the rating with the opponent (I224).** It is scored on the next game (the CEO's new target) and on the rest of the season. Its simpler side, for the tie rule, is the pooled rate plus the opponent's allowed rate.
 - **Next season keeps rung 1 as the baseline.** The rating at season end joins the ladder as a rung to re-test on 2006+, beside the credit split.
-- **Pooling (I200) graduates for the next game only,** as the rating's simpler side.
+- **Pooling (I221) graduates for the next game only,** as the rating's simpler side.
 - **Designed runs on his card:** his designed runs a game (his and his scheme's) and the league's QB-run premium. His run efficiency is shown at the league's level, since it isn't a trait we can see.
 - **His value in points:** his passing part, (rate less replacement) times dropbacks, plus a running part, (his designed runs a game less a replacement QB's) times the QB-run premium.
-- **Closed:** the clean/pressured split (I201, worse), capped plays (I202, a tie, and the raw rate is simpler) and separate run and pass pulls (I204, a tie, with no run spread to pull).
+- **Closed:** the clean/pressured split (I222, worse), capped plays (I223, a tie, and the raw rate is simpler) and separate run and pass pulls (I225, a tie, with no run spread to pull).

@@ -59,7 +59,7 @@ for L in CAPS:
     d = d.with_columns((c(f"cap{L}") - c(f"cap{L}").mean().over("season")).alias(f"cap{L}"))  # centred on all dropbacks, as EPA over the cell is
 SIG2 = float(d.filter(c("season") == 2016)["epa_x"].var())  # the per-dropback noise, from 2016 (the rating)
 
-# QB designed runs: a run play whose rusher has 50+ dropbacks that season (I204)
+# QB designed runs: a run play whose rusher has 50+ dropbacks that season (I225)
 qbs = d.group_by("season", "id").agg(ndb=pl.len()).filter(c("ndb") >= 50).select("season", "id")
 rr = (
     read_part("play", "pbp", data.SEASONS, None)
@@ -232,7 +232,7 @@ def report1(label, fc, ref=None, refname="baseline") -> None:
 
 
 # method a: pooling seasons
-print("\nMETHOD A (I200): pooling seasons t, t-1, t-2 with weight delta^(years back)")
+print("\nMETHOD A (I221): pooling seasons t, t-1, t-2 with weight delta^(years back)")
 hist = {j: B.select("season", "id").with_columns(c("season") - j).join(AS.select("season", "id", "db", "epa"), on=["season", "id"], **LO) for j in (0, 1, 2)}
 kt = np.array([k_of("epa", int(t)) for t in B["season"]])
 
@@ -263,7 +263,7 @@ for dl in DELTAS[1:]:
 fa_ref = fa
 
 # method b: clean and pressured
-print("\nMETHOD B (I201): his clean and pressured rates, mixed by his next team's pressure share last season")
+print("\nMETHOD B (I222): his clean and pressured rates, mixed by his next team's pressure share last season")
 mc, mp = m1_of("clean", B), m1_of("press", B)
 team_t = (
     d.group_by("season", "posteam").agg(tp=c("press").sum() / (c("press").sum() + c("clean").sum()))
@@ -288,7 +288,7 @@ report1("b: clean/pressured, his next team's pressure share", fb)
 report1("  (reading) b with his own last-season pressure share", cm.walk_ols(np.nan_to_num(mix(p_own), nan=0.0), y, w, tgt))
 
 # method c: capped plays
-print("\nMETHOD C (I202): the one-season pull on capped EPA (target raw)")
+print("\nMETHOD C (I223): the one-season pull on capped EPA (target raw)")
 C1 = {L: m1_of(f"cap{L}", B) for L in CAPS}
 fc_, picks = choose_walk(C1, y, w, tgt, CAPS)  # ties go to the lightest cap (closest to raw)
 print("  cap chosen per target:", picks)
@@ -297,7 +297,7 @@ for L in CAPS:
     report1(f"  (reading) c at fixed cap {L}", cm.walk_ols(C1[L], y, w, tgt))
 
 # method d: the rating
-print("\nMETHOD D (I203): the play-by-play rating (Kalman-Elo), drifts chosen on 2016-2017's games")
+print("\nMETHOD D (I224): the play-by-play rating (Kalman-Elo), drifts chosen on 2016-2017's games")
 tau2 = SIG2 / k_of("epa", 2016)
 grid = list(itertools.product([0.0, 2e-5, 1e-4, 5e-4], [5e-4, 2e-3, 5e-3, 1e-2], [0.0, 2e-5, 1e-4, 5e-4], [5e-4, 2e-3, 5e-3]))
 lls = [(run_rating(*gp, tau2, upto=2017), gp) for gp in grid]
@@ -489,8 +489,8 @@ print("\nEACH METHOD AGAINST METHOD A, next game")
 for lab, fc in (("b", gb), ("c", gc), ("d with the opponent", gd_with), ("d without", gd_wo)):
     report2(f"{lab} against a", fc, ga, "a")
 
-# ------------------------------------------------------------------ designed runs (I204)
-header("DESIGNED RUNS, APART FROM PASSES (I204): QB designed runs, rushers with 50+ dropbacks")
+# ------------------------------------------------------------------ designed runs (I225)
+header("DESIGNED RUNS, APART FROM PASSES (I225): QB designed runs, rushers with 50+ dropbacks")
 RS2 = RS.join(main, on=["season", "id"], **LO).join(AS.select("season", "id", "n_games", "db"), on=["season", "id"], **LO)
 print(f"QB seasons with designed runs {RS2.height}; 20+ carries {RS2.filter(c('run_n') >= 20).height}; 10+ {RS2.filter(c('run_n') >= 10).height}")
 print(RS2.filter(c("run_n") >= 20).group_by("season").agg(n=pl.len(), carries=c("run_n").mean().round(1), epa=(c("run_epa").sum() / c("run_n").sum()).round(3)).sort("season"))
@@ -572,7 +572,7 @@ for lab, (gd, _) in RES1.items():
 for lab, gd in RES2.items():
     if "(reading)" not in lab:
         print(f"  next game    {lab:45s} {cm.fmt(gd)}  {'HOLDS' if gd['lo'] > 0 else 'no'}")
-print(f"  I204 separate against together                       {cm.fmt(g4)}  {'HOLDS' if g4['lo'] > 0 else 'no'}")
+print(f"  I225 separate against together                       {cm.fmt(g4)}  {'HOLDS' if g4['lo'] > 0 else 'no'}")
 
 # ------------------------------------------------------------------ readings after the run (not pre-registered; marked)
 header("READINGS AFTER THE RUN (not pre-registered): is the rating's next-game gain just the opponent? (rule k: the simpler version)")

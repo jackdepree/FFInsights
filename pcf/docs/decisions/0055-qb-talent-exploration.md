@@ -31,4 +31,6 @@
     - capped EPA is clipped at the season's quantiles and re-centred on all dropbacks;
     - the rating: game observations with the per-dropback variance from 2016, drifts chosen on 2016-2017's one-step likelihood, defenses' starting variance fixed at 0.004;
     - choices made walk-forward (δ, the cap) are picked by the in-sample error of earlier targets' slope fits, ties to the simpler choice;
-    - the next game's forecasts are centred on all dropbacks (EPA over the cell averages 0), and every forecast's last step is one slope fit on earlier seasons.
+    - the next game's forecasts are centred on all dropbacks (EPA over the cell averages 0), and every forecast's last step is one slope fit on earlier seasons;
+    - the fifth look's ideas were renumbered I221-I225 (from I200-I204, which aging's build took on main first), and the hunch is H136 (main used H135).
+13. **The brief's fifth-look changes, agreed** (the CEO, 2026-11-28: "1; agree all five. Yes we can treat separate runs and passes as a hunch with 60% confidence. 3; the build should retest on 2006 onward. Yes it can trigger after aging tonight."): the in-season update climbs three rungs (the first update, the pooled rate plus the opponent, the rating), the rating at season end is next season's rung 5, and the running part of his value uses the league's QB-run premium unless H136's re-test finds a spread.
