@@ -211,3 +211,29 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 - **The map is an output:** which QB stats are his (sacks, bad throws, catchable balls, scrambles, out of the pocket) and which are his team's (YAC, drops, nflverse's pressure, time to throw), for downstream experts that need a QB trait rather than a forecast.
 - **The style ability is a feature candidate:** it repeats 0.62 and follows movers (0.35), so it is a consistent descriptor of how he plays, for sacks, QB rushing (I67) and the play mix. Idea I197.
 - **The movers question is unsettled,** and the 100 floor and earlier seasons can settle it cheaply. Idea I198.
+
+## Fourth look: the controls (the CEO's re-test, pre-registered 2026-11-27)
+
+> **The CEO, 2026-11-27:** "Run the re-test, please. My odds are low for both, I think 25% for both. I think pace will matter because I think all conditional and situational information is good to test, if it fails then at least we know it fails." The question that started it ("Did you include defensive strength, pace, and rushing efficiency when you tested h129 and h130?") and what each test had controlled for are in `BRIEF.md` ("After the exploration"). Written before `explore/fourth_look.py` ran.
+
+**The controls, per QB game:**
+- **Defensive strength:** the opponent's EPA per dropback allowed to other teams that season.
+- **Pace:** his team's plays that game, its seconds a snap over expected (`team_game.pace`'s `pace_oe`) and its no-huddle share.
+- **The run game:** his team's designed-run EPA a carry that season.
+
+**H129 with the controls:**
+- **Impact:** each stat's out-of-fold share of game EPA per dropback beside the controls, read as the increment over the controls alone (of the full spread), and as a share of what the controls leave.
+- **Repeat:** each stat's season rate adjusted for the opponents he faced (less the dropback-weighted mean, over his games, of each opponent's allowed rate of that stat to other teams, against the league). Stayers' r, movers' r and kept are then read on the adjusted rates.
+- **The rule, as worded:** the increment is 5%+, stayers' adjusted r is under 0.15, and movers keep under 25% (or movers' r is under 0.04).
+- **The pay test:** his opponent-adjusted EPA per dropback, cleaned of the stat's slope fit beside the controls, against his opponent-adjusted EPA per dropback, both pulled and walked the same way. The adjusted baseline is also read against the original one.
+
+**H130 with the controls:**
+- **(a') and (b'):** method 2's factors plus pace (his team's plays a game, seconds a snap over expected, no-huddle share). (b') adds, for next season:
+  - his schedule's strength (next season's opponents, from the schedule, weighted by games, at their last-season EPA per dropback allowed);
+  - his new team's last-season pace and run game.
+- **The ridge':** the one-step ridge plus play-level columns: a no-huddle flag, the game's seconds a snap over expected, and his team's season run EPA (standardized, under the same penalty). Its offense term (team-season) already absorbs anything at the team-season level, so only the play- and game-level parts can add.
+- **The rule:** H130 holds if (a'), (b') or the ridge' beats the original baseline with its interval above 0.
+
+**The odds:**
+- **H129 with the controls:** the CEO 25%. Claude 20% that a stat meets the rule, and about no change to the pay test (80% -2% to +2%).
+- **H130 with the controls:** the CEO 25%. Claude 30% that one of them beats the baseline clearly, about +1% (80% -1% to +3%).
