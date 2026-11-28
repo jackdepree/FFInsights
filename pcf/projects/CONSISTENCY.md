@@ -466,6 +466,7 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | CPOE | 0.40 | 0.43 | 0.05 (0.28 at the 100 floor) | 13% (77%) | 38% | trait, whose unsettled (I198) |
 | EPA per dropback | 0.43 | 0.41 | -0.06 (0.29 at the 100 floor) | -14% (68%) | (the outcome) | trait, whose unsettled (I198) |
 | Interception rate | 0.10 | 0.19 | -0.01 | 0% | 20% | noise (the CEO's H129 shape) |
+| Interception rate, opponent-adjusted (fourth look) | | 0.14 (0.15 at the 100 floor) | -0.01 | 0% | 17.9% beside the controls | noise: H129 held by its rule |
 | Interception-worthy (FTN) | 0.25 | 0.21 | 0.08 | 38% | 10% | weak |
 | YAC over expected | 0.30 | 0.46 | -0.06 | 0% | 15% | trait, his receivers' |
 | Drops (PFR) | 0.18 | 0.06 | 0.05 | | 1.9% | noise |

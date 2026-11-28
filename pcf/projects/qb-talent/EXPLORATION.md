@@ -237,3 +237,33 @@ The full tables are in `first_look.txt`. Each line gives stayers' repeat, then m
 **The odds:**
 - **H129 with the controls:** the CEO 25%. Claude 20% that a stat meets the rule, and about no change to the pay test (80% -2% to +2%).
 - **H130 with the controls:** the CEO 25%. Claude 30% that one of them beats the baseline clearly, about +1% (80% -1% to +3%).
+
+### The fourth look's results (run 2026-11-27, `explore/fourth_look.py` and `.txt`)
+
+**The short version:** **the controls flip H129 to held, by its rule and narrowly.** H130 still ties, and the ridge gets worse with play-level pace.
+
+- **The controls alone explain 6.0% of game EPA per dropback:** the run game 3.0%, no-huddle 1.5%, the opponent's pass defense 1.1%, plays 0.5%, and seconds a snap over expected 0.1%. Pace as speed doesn't move a QB's rate per dropback. No-huddle does, mostly because it marks hurry-up drives.
+- **H129, held by its rule with the controls:**
+  - **Interceptions meet all three parts.** Beside the controls they add 17.9% of game EPA per dropback. Their opponent-adjusted repeat for stayers is 0.143 (under the 0.15 bar; 0.19 raw), and movers' is -0.01.
+  - **It is narrow.** The 100 floor reads 0.148, and the 90% intervals run from about 0 to 0.29, so the bar sits well inside the noise. The schedule explains part of why interceptions seemed to repeat: some QBs face the same ball-hawking defenses each year.
+  - **No other stat comes close.** Fumbles lost (6.8%, stayers 0.03) fail on movers again (0.39, 33 QBs).
+- **H129's pay test still fails:** taking interceptions out of his opponent-adjusted EPA loses 2.0% (-4.3% to +0.2%), and the adjusted baseline itself loses 1.4% to the plain one. Not-interception-worthy interceptions show +4.8% (-0.5% to +10.1%), but on one test season and 28 pairs.
+- **H130, still a tie:**
+  - **(a')** alpha with pace: -12.7%.
+  - **(b')** with next season's schedule, pace and run game: **+3.8% (-3.0% to +10.2%)**, up from +2.0%. Movers -5.6%.
+  - **A reading:** his pulled EPA plus (b')'s new-season part gives +4.4% (-1.1% to +9.2%), the closest any forecast has come, but it isn't the pre-registered rule.
+  - **Pace's correlations with his season EPA are small:** plays +0.11, no-huddle -0.15, seconds a snap 0.00.
+- **The ridge' with play-level controls is worse:** -1.8% (-5.6% to +1.9%), against the plain ridge's +2.6% on the same rerun. Three standardized columns under the same penalty pull weight from the QB terms.
+
+**Odds scored:**
+
+| Bet | Who, odds | Result |
+|---|---|---|
+| H129 meets its rule with the controls | the CEO 25%, Claude 20% | **held**: interceptions, 0.143 against the 0.15 bar |
+| H129's pay test changes little | Claude, 0 (80% -2% to +2%) | -2.0% for interceptions: at the edge of the range |
+| H130 beats the baseline clearly with the controls | the CEO 25%, Claude 30%; +1% (-1% to +3%) | no: +3.8% (-3.0% to +10.2%), the middle above the range |
+
+**What it means:**
+- **The CEO's claim held:** an interception moves a QB's results a lot and doesn't forecast him, once his schedule is accounted for.
+- **It still doesn't pay:** the forecast is better with interceptions in, not out. So the expert should keep interceptions in his rate, and not report them as his skill. It is the FIP lesson in reverse: they're not his, but taking them out costs more than it cleans.
+- **The next-season context is the live lead for H130:** schedule, pace and run game beside his EPA (+4.4%). It belongs with I196 in the build, on more seasons.
