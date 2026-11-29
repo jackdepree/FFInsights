@@ -540,10 +540,10 @@ projects:
     name: Line play
     phase: 1
     status: idea
-    horizon: later
+    horizon: now
     cadence: [in_season]
     depends_on: [grain-tables, tag-tables, validation-harness, skill-over-expected]
-    summary: Pass protection and run blocking as a unit (pressure over expected, yards before contact).
+    summary: "Pass protection and run blocking as a unit (pressure over expected, yards before contact). The CEO's pick, 2026-11-28 (\"I'd like to do offensive line-play as the next expert.\"). Kickoff in projects/line-play/BRIEF.md: the usual way (PFF's hand grades, ESPN's block win rates, team pressure and adjusted line yards) and two analogies (a rowing eight and seat racing; a levee, or O-ring theory's weakest link). Hunches H137 (plus-minus finds the weakest link, 30%), H138 (longer together, better, 70%), H139 (the correlation is within a line, not between lines, 30%), H140 (the QB's pressure-to-sack against the line's pressure rate as two features, 40%). It feeds every downstream model named (the CEO). Methods proposed: the line's own shrunk rates; seat racing (a ridge plus-minus on pressure over expected); exploratory: the line's production function (a CES bend from average to weakest link)."
 
   - id: game-script
     name: Game script
