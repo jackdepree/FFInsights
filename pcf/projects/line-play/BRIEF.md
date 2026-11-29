@@ -1,6 +1,6 @@
 # Line play: how well an offensive line protects and blocks, as a unit
 
-> **Status:** kickoff, 2026-11-28 (the CEO: "I'd like to do offensive line-play as the next expert."). The usual way and two analogies are below, with what PCF already knows. The CEO's hunches came 2026-11-28, word for word below (H137 to H140). Open: the CEO's sizes, H139's reading, and H140's target. Then the methods are picked together, and the exploration runs.
+> **Status:** kickoff, 2026-11-28 (the CEO: "I'd like to do offensive line-play as the next expert."). The usual way and two analogies are below, with what PCF already knows. The CEO's hunches came 2026-11-28, word for word below (H137 to H140), and the CEO's answers on sizes, H139's reading, H140's target and the methods (all three) came the same day. The pass rules are below, written before any test. Next: the exploration.
 
 ## Why now
 
@@ -67,7 +67,8 @@ Claude's odds beside each are in `HUNCHES.md`.
 - **H138, continuity.**
   - **Assumes:** "longer together" can be counted from snaps with the same five, or from returning starters.
   - **Limit:** the CEO names the bias already. Good linemen stay and play, so a raw link carries talent. The test that tells "together" apart from "good" holds the players fixed: the same line early and late in a season, or continuity beside the line's own past rating.
-- **H139, within a line, not between lines.** The reading is open. The question to the CEO is below.
+- **H139, within a line, not between lines.** The CEO's reading: the same five play better as their snaps together grow, so their pressure rate falls. That is H138 with the players held fixed, which is the test that tells "together" apart from "good".
+  - **Limit:** lines that stay together are healthy ones, and pressure moves with the schedule and the week of the season. The test takes out the league's week-of-season trend and the opponent's pass rush.
 - **H140, the two-part split.**
   - **Assumes:** pressure allowed and sacks per pressure are separate, real traits with different owners (H82 and F114 say yes).
   - **Open:** which target the "significant feature" is for. Next games' sacks is the nearest. Passing yards is the yardstick, where the plain sack rate already pays +0.66%.
@@ -97,12 +98,25 @@ Claude's odds beside each are in `HUNCHES.md`.
 - Continuity adds little once talent is counted: under +1% of the squared error.
 - The two-part split pays on next games' sacks by a few percent, and under 1% on passing yards.
 
-## Open questions for the CEO
+## The CEO's answers (2026-11-28)
 
-1. **Sizes.** Rough sizes for H137, H138 and H140, in the target's units. For example: "about 1% of the pressure forecast's squared error" or "about 0.3 sacks a game".
-2. **H139's reading.** Which do you mean?
-   - (a) A line's five linemen rise and fall together from game to game, and that matters more than the differences between lines.
-   - (b) A lineman's play goes with his line-mates' (one weak spot drags the others), and not with other lines.
-   - (c) Something else.
-3. **H140's target.** Which forecast should the two parts improve: (a) next games' sacks, (b) passing yards and QB fantasy points, (c) both?
-4. **The methods:** all three, or a subset?
+> "1; the sizes will be small like 1-4% error. 2; looking within a line, as they earn more snaps together they also play better together. So, their pressure rate drops as the consecutive snaps together and games on the same team grow, the pressure rate also decreases within the same line. 3; c. 4; all three"
+
+- **Sizes:** 1-4% of the error, for every hunch.
+- **H139** is read as the within-line test above.
+- **H140's target:** both, next games' sacks and passing yards (with QB fantasy points).
+- **Methods:** all three.
+
+## The pass rules (written 2026-11-28, before any test)
+
+**The noise ceiling comes first:** for the line's pressure over expected per team-game and per season, measure split halves, season to season, the hindsight oracle's room on next games, and the fitting noise (seeds, row order).
+
+**Then each hunch:**
+- **H137 holds** if both parts hold:
+  - backups' shrunk plus-minus on pressure over expected sits below starters' (the 90% interval of the gap is below 0);
+  - the line's weakest value adds beyond its average on next games' pressure over expected (an interval clear of 0).
+  - Also reported: the share of backups below zero, the CEO's "almost always".
+- **H138 holds** if a line's continuity (snaps and games together of the current five) goes with lower pressure over expected, clear of 0, with nothing held fixed. The CEO's claim includes the talent bias. Its side bet holds the players fixed.
+- **H139 holds** if, within the same five (a line fixed effect), pressure over expected falls as snaps together grow, beyond the league's week-of-season trend and the opponent's pass rush. The slope's 90% interval must sit below 0.
+- **H140 holds** if the two parts together clearly improve next games' sacks, or passing yards, beside the QB's plain sack rate. The two parts are the line's pressure over expected allowed and the QB's sacks per pressure. Both targets are reported.
+- **The method rungs:** the CES bend (method 3) is read against method 2's plain average of the five. The tie goes to the average (rule k).
