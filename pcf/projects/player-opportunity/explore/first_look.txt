@@ -19,7 +19,7 @@ shape: (3, 4)
     split-half (odd and even games in a season, 4+ each): r 0.951 over 2,242 player-seasons
   The fits here are least squares (no seeds); their only noise is the bootstrap, 1,000 team-season draws.
 
-== H141: designed targets repeat, undesigned ones are noise (2022-2024)
+== H142: designed targets repeat, undesigned ones are noise (2022-2024)
   next-game pairs (same player, team and season): 16,169
   WR+TE  game-to-game r: designed 0.611, undesigned 0.285; difference +0.326 (90% +0.302 to +0.349); per game: designed 2.37, undesigned 0.92
   RB     game-to-game r: designed 0.322, undesigned 0.322; difference -0.001 (90% -0.041 to +0.039); per game: designed 0.71, undesigned 1.25
@@ -41,7 +41,7 @@ shape: (3, 4)
       the 2024 fit's weights a target: designed 0.926, undesigned 0.755 (undesigned counts 0.82 of a designed one)
   RB+WR+TE: the same, both beside his snap share                    : +0.51% (90% +0.31% to +0.69%)  counts
 
-== H142: undesigned share follows a player's efficiency more than designed share does (2022-2024)
+== H143: undesigned share follows a player's efficiency more than designed share does (2022-2024)
   WR+TE  last season's yards over expected a target, against shares                            : designed r +0.265, undesigned +0.247; undesigned minus designed -0.018 (90% -0.067 to +0.040); 514 player-seasons
   WR+TE  last season's yards over expected a target, against shares, snap share partialled out : designed r +0.140, undesigned +0.114; undesigned minus designed -0.027 (90% -0.112 to +0.058); 514 player-seasons
   WR+TE  last season's catches over expected a target, against shares                            : designed r +0.257, undesigned +0.244; undesigned minus designed -0.013 (90% -0.066 to +0.039); 514 player-seasons
@@ -56,7 +56,7 @@ shape: (3, 4)
   RB: + last season's efficiency, on next game's undesigned targets : -0.05% (90% -0.41% to +0.31%)  tie
   RB: + the same, on next game's designed targets (the comparison)  : -0.14% (90% -0.57% to +0.30%)  tie
 
-== H146: a team's designed spread repeats; its undesigned spread is chance (2022-2024)
+== H147: a team's designed spread repeats; its undesigned spread is chance (2022-2024)
   team-seasons 96; concentration (sum of squared shares): designed mean 0.167 (sd 0.033), undesigned 0.126 (sd 0.021)
   split-half r (designed concentration, odd and even weeks): +0.765 over 96 team-seasons; 19 copies (halves shuffled among teams in a season): max +0.329, mean +0.000
   split-half r (undesigned concentration, odd and even weeks): +0.471 over 96 team-seasons; 19 copies (halves shuffled among teams in a season): max +0.212, mean +0.024

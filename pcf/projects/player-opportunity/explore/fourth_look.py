@@ -8,7 +8,7 @@ played, which the board's crude inputs and participation can't know before kicko
 Here every board row (player x game, whether or not he played it) gets its inputs from the player's state after his
 last game played *before* that game:
   - his last-8 target and carry shares, and the control (his last share minus his last-8 share);
-  - H147's backcast pair: a linear model fit on the league week before the board game (snap share x position, the
+  - H148's backcast pair: a linear model fit on the league week before the board game (snap share x position, the
     team's pass rate and targets, as in the second look), run back over his last 8 games played; backcast mean, gap mean;
   - the smoother's level and gap after his last game (the local-level filter; ratios as the second look picked them on
     2016-2018: targets RB 0.01, WR 0.03, TE 0.03; carries RB 0.1, WR 0.01, TE 0.003);
@@ -16,7 +16,7 @@ last game played *before* that game:
     TE 0.3; carries RB 0.45, WR 0.2, TE 0.05).
 A player with no game before gets the median (the board's own no-history flag covers him).
 Each input is scored beside his last-8 share and the control, beside crude and beside participation, with 19 copies
-shuffled within each week (R7). Not pre-registered as a separate look; H147's pays rule named the yardstick.
+shuffled within each week (R7). Not pre-registered as a separate look; H148's pays rule named the yardstick.
 
 Run from pcf/:  python projects/player-opportunity/explore/fourth_look.py > projects/player-opportunity/explore/fourth_look.txt
 """
@@ -137,17 +137,17 @@ def board_inputs(board):
 
 SETS = {
     "receiving": (["t_sh_r8", "ctl_t_sh"], {
-        "H147 the backcast pair": ["bc_t", "gap_t"],
+        "H148 the backcast pair": ["bc_t", "gap_t"],
         "the share per snap (the simpler cousin)": ["tps", "snap_r8"],
-        "H147 the backcast pair, beside the share per snap": ("tps", "snap_r8", "bc_t", "gap_t"),
+        "H148 the backcast pair, beside the share per snap": ("tps", "snap_r8", "bc_t", "gap_t"),
         "the smoother's level": ["kf_t_sh"],
         "the smoother's level and gap": ["kf_t_sh", "kg_t_sh"],
         "the recency-weighted share": ["ew_t_sh"],
     }),
     "rushing": (["c_sh_r8", "ctl_c_sh"], {
-        "H147 the backcast pair": ["bc_c", "gap_c"],
+        "H148 the backcast pair": ["bc_c", "gap_c"],
         "the share per snap (the simpler cousin)": ["cps", "snap_r8"],
-        "H147 the backcast pair, beside the share per snap": ("cps", "snap_r8", "bc_c", "gap_c"),
+        "H148 the backcast pair, beside the share per snap": ("cps", "snap_r8", "bc_c", "gap_c"),
         "the smoother's level": ["kf_c_sh"],
         "the smoother's level and gap": ["kf_c_sh", "kg_c_sh"],
         "the recency-weighted share": ["ew_c_sh"],

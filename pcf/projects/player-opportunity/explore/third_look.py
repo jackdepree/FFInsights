@@ -1,8 +1,8 @@
 # ruff: noqa: E501
-"""player-opportunity, the third look (2026-11-30): H143 (opportunity chances, like participation's snaps) and
-H145 (the closest role takes a missing starter's snaps). Discovery only, 2016-2024 (the 2025 vault untouched).
+"""player-opportunity, the third look (2026-11-30): H144 (opportunity chances, like participation's snaps) and
+H146 (the closest role takes a missing starter's snaps). Discovery only, 2016-2024 (the 2025 vault untouched).
 
-H143 (rule m: participation's on-field lists are known after the season only, so this is the retrospective form):
+H144 (rule m: participation's on-field lists are known after the season only, so this is the retrospective form):
   - every regular-season target (a pass attempt with a receiver) and carry (a rush attempt with a rusher) whose
     player was on the field as a RB, FB, WR or TE; the play's other on-field RB/FB/WR/TE are the ones who didn't get it;
   - a logistic model, fit per season on the seasons before (2017 on: the role table needs a finished season), gives
@@ -11,7 +11,7 @@ H143 (rule m: participation's on-field lists are known after the season only, so
     play, carries a run play, depth; missing for rookies: the position's median and a flag); the play's situation
     (down, distance, shotgun, red zone, score, the personnel: how many WR, TE, RB are on), each crossed with position;
   - a player-game's expected targets and carries = the sum of his chances; their variance = the sum of p(1-p).
-H145: a starter (60%+ of the team's snaps over its previous 3 games, or the team's top back) who misses a game the
+H146: a starter (60%+ of the team's snaps over its previous 3 games, or the team's top back) who misses a game the
 team plays, having played its previous game. Who takes his snaps among the teammates who play (RB, WR, TE with a
 share in the previous 3 games): the next man up (the highest previous share at his position, starters aside), the
 nearest role (roles' coordinates z0-z3, last season; z4 and z5 drift in meaning, registry), or everyone by share.
@@ -77,8 +77,8 @@ RT = ["t0_snap_share", "t1_tgt_per_pass", "t2_car_per_run", "t3_adot"]
 ZC = ["z0", "z1", "z2", "z3"]
 prev_role = roles.select("gsis_id", *RT, *ZC, season=c("season") + 1)
 
-# ---------------------------------------------------------------- H143: the plays and who was on
-print("== H143: opportunity chances (2017-2024 plays; tests 2019-2024)")
+# ---------------------------------------------------------------- H144: the plays and who was on
+print("== H144: opportunity chances (2017-2024 plays; tests 2019-2024)")
 pb = src.part("play", "pbp").filter((c("season_type") == "REG") & c("season").is_between(2017, LAST) & (c("two_point_attempt").fill_null(0) == 0))
 pb = pb.filter(((c("pass_attempt") == 1) & c("receiver_player_id").is_not_null()) | ((c("rush_attempt") == 1) & c("rusher_player_id").is_not_null() & (c("qb_dropback").fill_null(0) == 0)))
 pb = pb.select(
@@ -157,8 +157,8 @@ lo_x, hi_x = np.floor(mu - 1.2816 * sdv + 0.5), np.ceil(mu + 1.2816 * sdv - 0.5)
 for lab, lo, hi in (("Poisson on the counts", lo_p, hi_p), ("the chances' variance (+ their game-to-game spread)", np.maximum(lo_x, 0), hi_x)):
     print(f"    {lab:52s}: covers {np.mean((yv >= lo) & (yv <= hi)):.3f}; mean width {np.mean(hi - lo):.2f} targets")
 
-# ---------------------------------------------------------------- H145: a missing starter's snaps
-print("\n== H145: who takes a missing starter's snaps (2017-2024)")
+# ---------------------------------------------------------------- H146: a missing starter's snaps
+print("\n== H146: who takes a missing starter's snaps (2017-2024)")
 pg2 = pl.read_parquet(OUT / "player_games.parquet").filter(c("season") >= 2017)
 sched = src.part("team_game", "schedule").filter(c("game_type") == "REG").select("game_id", "team", "season", "week").sort("team", "season", "week")
 sched = sched.with_columns(tg=pl.int_range(pl.len()).over("team", "season"))

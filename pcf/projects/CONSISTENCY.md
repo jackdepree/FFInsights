@@ -506,5 +506,5 @@ Player-games played, 2016-2024 (FTN's read 2022-2024). The details are in `proje
 | A team's concentration of undesigned targets | | 0.47 (copies' best 0.29) | 0.19 | not tested | team trait, weaker |
 | Opportunities per snap: share of the team's targets over snap share, WR+TE | 0.35 | 0.75 | 0.74 | +0.77% of receiving yards beside participation (yardstick) | trait, the player's |
 | Opportunities per snap, backs: targets / carries | 0.25 / 0.70 | 0.65 / 0.93 | 0.70 / 0.85 | +1.16% of rushing yards beside participation (carries) | trait, the player's |
-| H147's backcast gap (actual minus a latest-week model's backcast) | not measured | | | the same as share per snap, nothing beside it | (its simpler cousin is the trait) |
+| H148's backcast gap (actual minus a latest-week model's backcast) | not measured | | | the same as share per snap, nothing beside it | (its simpler cousin is the trait) |
 

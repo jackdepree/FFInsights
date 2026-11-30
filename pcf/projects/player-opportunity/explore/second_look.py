@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""player-opportunity, the second look (2026-11-30): H144 (team first) and H147 (the backcast, with a Kalman
+"""player-opportunity, the second look (2026-11-30): H145 (team first) and H148 (the backcast, with a Kalman
 smoother as its exploratory cousin and the latest share minus the rolling share as the control). Discovery only,
 2016-2024 (the 2025 vault untouched); tests on 2019-2024, each season fit on the seasons before it.
 
@@ -8,9 +8,9 @@ Targets: next game's targets, carries, and opportunities (targets + carries). Ev
   - the player's last-8 means (targets, carries, shares of his team's, snap share) and his last game's snap share;
   - the team's last-8 targets and carries (offense) and the opponent's last-8 allowed (defense);
   - the betting line: the team's spread and the game's total (team_game.pregame, known before kickoff).
-H144's chain: the team's targets and carries are forecast first (and, in a variant, the game's total plays first,
+H145's chain: the team's targets and carries are forecast first (and, in a variant, the game's total plays first,
 then the team's share of them); a player's forecast = the team's forecast x his recent share.
-H147's backcast: at each week, a model is fit on that league week alone (the latest week) and run back over each
+H148's backcast: at each week, a model is fit on that league week alone (the latest week) and run back over each
 player's previous 8 games; its outputs are the backcast share (mean) and actual minus backcast (mean).
 
 Run from pcf/:  python projects/player-opportunity/explore/second_look.py > projects/player-opportunity/explore/second_look.txt
@@ -103,7 +103,7 @@ def team_walk(y, feats):
     return pl.concat(out)
 
 
-print("== H144, step 1: the team's volume (team-games 2017-2024, each season fit on the ones before)")
+print("== H145, step 1: the team's volume (team-games 2017-2024, each season fit on the ones before)")
 own = ["team_targets_r", "team_carries_r"]
 mt = ["team_targets_r", "team_carries_r", "o_a_targets_r", "o_a_carries_r", "spread", "total_line"]
 th = team_walk("team_targets", mt).join(team_walk("team_carries", mt), on=["game_id", "team"])
@@ -138,7 +138,7 @@ rows = rows.with_columns(
     gt_c=c("plays_hat") * c("team_carries_hat") / (c("team_targets_hat") + c("team_carries_hat")) * c("c_sh_r"),
 )
 rows = rows.with_columns(td_o=c("td_t") + c("td_c"), gt_o=c("gt_t") + c("gt_c"), to_o=c("to_t") + c("to_c"))
-print(f"\n== H144, step 2: players (player-games 2017-2024 with 3+ earlier games: {rows.height:,}; tests 2019-2024)")
+print(f"\n== H145, step 2: players (player-games 2017-2024 with 3+ earlier games: {rows.height:,}; tests 2019-2024)")
 snap = ["snap_last", "snap_share_r"]
 for y, bu, td, gt, to in (
     ("targets", ["targets_r"], ["td_t"], ["gt_t"], ["to_t"]),
@@ -152,8 +152,8 @@ for y, bu, td, gt, to in (
     show(f"{y}: the chain with the team's own last-8 only (no line, no opponent), against his counts", gain(walk(rows, y, to), base, y))
     show(f"{y}: the game's total first, then the split, against the team's direct forecast", gain(walk(rows, y, gt + snap), walk(rows, y, td + snap), y))
 
-# ---------------------------------------------------------------- H147: the backcast
-print("\n== H147: the backcast (a model fit on the latest league week, run back over each player's last 8 games)")
+# ---------------------------------------------------------------- H148: the backcast
+print("\n== H148: the backcast (a model fit on the latest league week, run back over each player's last 8 games)")
 pg = pg.with_columns(
     pos_wr=(c("pos") == "WR").cast(pl.Float64), pos_te=(c("pos") == "TE").cast(pl.Float64),
     pass_rate=c("team_targets") / (c("team_targets") + c("team_carries")),

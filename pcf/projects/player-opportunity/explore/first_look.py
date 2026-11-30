@@ -1,6 +1,6 @@
 # ruff: noqa: E501
-"""player-opportunity, the first look (2026-11-30): the noise ceiling, then H141 (designed opportunities repeat),
-H142 (ability confounds undesigned opportunity) and H146 (schemes design the spread). Discovery only, 2016-2024
+"""player-opportunity, the first look (2026-11-30): the noise ceiling, then H142 (designed opportunities repeat),
+H143 (ability confounds undesigned opportunity) and H147 (schemes design the spread). Discovery only, 2016-2024
 (the 2025 vault untouched). Pass rules: BRIEF.md, "Pass rules", written before this ran.
 
 Rows:
@@ -144,8 +144,8 @@ for y in ("targets", "opps"):
     print(f"    split-half (odd and even games in a season, 4+ each): r {np.corrcoef(h['0'].to_numpy(), h['1'].to_numpy())[0, 1]:.3f} over {h.height:,} player-seasons")
 print("  The fits here are least squares (no seeds); their only noise is the bootstrap, 1,000 team-season draws.")
 
-# ---------------------------------------------------------------- H141: designed opportunities repeat, undesigned don't
-print("\n== H141: designed targets repeat, undesigned ones are noise (2022-2024)")
+# ---------------------------------------------------------------- H142: designed opportunities repeat, undesigned don't
+print("\n== H142: designed targets repeat, undesigned ones are noise (2022-2024)")
 f = pg.filter(c("season") >= FTN0).sort("gsis_id", "season", "week")
 pairs = f.with_columns(
     nx_des=c("des").shift(-1).over("gsis_id", "season", "team"), nx_und=c("und").shift(-1).over("gsis_id", "season", "team"),
@@ -190,8 +190,8 @@ for grp in (["WR", "TE"], ["RB"], ["RB", "WR", "TE"]):
     split2, _ = walk(z, "targets", ["des_r", "und_r", "oth_r", "snap_share_r"], [2023, 2024])
     show(f"{'+'.join(grp)}: the same, both beside his snap share", gain(split2, base2, "targets"))
 
-# ---------------------------------------------------------------- H142: ability confounds undesigned opportunity
-print("\n== H142: undesigned share follows a player's efficiency more than designed share does (2022-2024)")
+# ---------------------------------------------------------------- H143: ability confounds undesigned opportunity
+print("\n== H143: undesigned share follows a player's efficiency more than designed share does (2022-2024)")
 oq = src.part("player_game", "opportunity").join(src.part("game", "schedule").filter(c("game_type") == "REG").select("game_id"), on="game_id")
 eff = oq.group_by("gsis_id", "season").agg(
     t=c("oq_targets").sum(), yoe=(c("oq_rec_yards") - c("oq_rec_yards_exp")).sum(), coe=(c("oq_catches") - c("oq_catch_exp")).sum()
@@ -230,8 +230,8 @@ for grp in (["WR", "TE"], ["RB"]):
     new, _ = walk(z, "des", ["des_r", "und_r", "snap_share_r", "yoe_t", "coe_t"], [2023, 2024])
     show(f"{'+'.join(grp)}: + the same, on next game's designed targets (the comparison)", gain(new, base, "des"))
 
-# ---------------------------------------------------------------- H146: schemes design the spread, not random opportunity
-print("\n== H146: a team's designed spread repeats; its undesigned spread is chance (2022-2024)")
+# ---------------------------------------------------------------- H147: schemes design the spread, not random opportunity
+print("\n== H147: a team's designed spread repeats; its undesigned spread is chance (2022-2024)")
 tm = f.group_by("team", "season", "gsis_id").agg(des=c("des").sum(), und=c("und").sum())
 tm = tm.with_columns(ds=c("des") / c("des").sum().over("team", "season"), us=c("und") / c("und").sum().over("team", "season"))
 hhi = tm.group_by("team", "season").agg(hhi_des=(c("ds") ** 2).sum(), hhi_und=(c("us") ** 2).sum(), n_des=c("des").sum(), n_und=c("und").sum()).sort("team", "season")

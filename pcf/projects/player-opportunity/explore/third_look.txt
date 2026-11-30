@@ -1,4 +1,4 @@
-== H143: opportunity chances (2017-2024 plays; tests 2019-2024)
+== H144: opportunity chances (2017-2024 plays; tests 2019-2024)
   plays with an on-field list: 241,077; the opportunity went to an on-field RB/WR/TE on 0.972 of them (the rest dropped: QB carries kept out, mislabels)
   carries: log score a play -0.235 against -1.593 for an even split among the on-field players (2018-2024, each season fit on the ones before)
   targets: log score a play -1.580 against -1.605 for an even split among the on-field players (2018-2024, each season fit on the ones before)
@@ -14,7 +14,7 @@
     Poisson on the counts                               : covers 0.808; mean width 3.97 targets
     the chances' variance (+ their game-to-game spread) : covers 0.868; mean width 4.74 targets
 
-== H145: who takes a missing starter's snaps (2017-2024)
+== H146: who takes a missing starter's snaps (2017-2024)
   starters missing a game they'd played the week before: 792 (by position {'RB': 228, 'TE': 142, 'WR': 422})
   absences where the missing starter has role coordinates from last season: 691 (5,465 teammate rows; 0.28 of teammates have none)
   the biggest snap gainer was the next man up in 0.29 of absences, the nearest role in 0.25; they were the same player in 0.28

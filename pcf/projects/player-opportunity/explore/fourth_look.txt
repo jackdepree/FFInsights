@@ -1,31 +1,31 @@
 == The yardstick: next game's yards, every board row with the player's state before the game
   receiving: board rows 53,355 (seasons 2016-2024); with a game before them 0.98
     beside crude: his last-8 share and the control add +0.81% (90% +0.64% to +0.96%); copies max +0.00%
-      + H147 the backcast pair        : +0.23% (90% +0.12% to +0.35%); copies max +0.01%; counts yes; range score neutral
+      + H148 the backcast pair        : +0.23% (90% +0.12% to +0.35%); copies max +0.01%; counts yes; range score neutral
       + the share per snap (the simpler cousin): +0.27% (90% +0.18% to +0.37%); copies max +0.01%; counts yes; range score adds value
-      + H147 the backcast pair, beside the share per snap: -0.00% (90% -0.03% to +0.02%); copies max +0.01%; counts no; range score adds value
+      + H148 the backcast pair, beside the share per snap: -0.00% (90% -0.03% to +0.02%); copies max +0.01%; counts no; range score adds value
       + the smoother's level          : +0.08% (90% +0.04% to +0.12%); copies max +0.01%; counts yes; range score neutral
       + the smoother's level and gap  : +0.08% (90% +0.04% to +0.13%); copies max +0.01%; counts yes; range score neutral
       + the recency-weighted share    : +0.05% (90% +0.01% to +0.09%); copies max +0.01%; counts yes; range score neutral
     beside participation: his last-8 share and the control add +0.29% (90% +0.20% to +0.38%); copies max +0.00%
-      + H147 the backcast pair        : +0.43% (90% +0.29% to +0.58%); copies max +0.01%; counts yes; range score adds value
+      + H148 the backcast pair        : +0.43% (90% +0.29% to +0.58%); copies max +0.01%; counts yes; range score adds value
       + the share per snap (the simpler cousin): +0.77% (90% +0.60% to +0.95%); copies max +0.02%; counts yes; range score adds value
-      + H147 the backcast pair, beside the share per snap: +0.00% (90% -0.01% to +0.02%); copies max +0.01%; counts no; range score neutral
+      + H148 the backcast pair, beside the share per snap: +0.00% (90% -0.01% to +0.02%); copies max +0.01%; counts no; range score neutral
       + the smoother's level          : +0.05% (90% +0.02% to +0.09%); copies max +0.01%; counts yes; range score neutral
       + the smoother's level and gap  : +0.06% (90% +0.02% to +0.09%); copies max +0.01%; counts yes; range score neutral
       + the recency-weighted share    : +0.02% (90% -0.01% to +0.04%); copies max +0.01%; counts no; range score neutral
   rushing: board rows 15,383 (seasons 2016-2024); with a game before them 0.98
     beside crude: his last-8 share and the control add +2.72% (90% +1.99% to +3.46%); copies max +0.06%
-      + H147 the backcast pair        : +0.01% (90% -0.04% to +0.06%); copies max +0.03%; counts no; range score neutral
+      + H148 the backcast pair        : +0.01% (90% -0.04% to +0.06%); copies max +0.03%; counts no; range score neutral
       + the share per snap (the simpler cousin): -0.02% (90% -0.10% to +0.05%); copies max +0.02%; counts no; range score neutral
-      + H147 the backcast pair, beside the share per snap: +0.00% (90% -0.06% to +0.06%); copies max +0.03%; counts no; range score adds value
+      + H148 the backcast pair, beside the share per snap: +0.00% (90% -0.06% to +0.06%); copies max +0.03%; counts no; range score adds value
       + the smoother's level          : -0.10% (90% -0.22% to +0.03%); copies max +0.05%; counts no; range score neutral
       + the smoother's level and gap  : -0.09% (90% -0.22% to +0.05%); copies max +0.03%; counts no; range score neutral
       + the recency-weighted share    : -0.17% (90% -0.35% to +0.02%); copies max +0.04%; counts no; range score neutral
     beside participation: his last-8 share and the control add +1.31% (90% +0.72% to +1.93%); copies max +0.04%
-      + H147 the backcast pair        : +1.16% (90% +0.85% to +1.49%); copies max +0.02%; counts yes; range score adds value
+      + H148 the backcast pair        : +1.16% (90% +0.85% to +1.49%); copies max +0.02%; counts yes; range score adds value
       + the share per snap (the simpler cousin): +1.16% (90% +0.83% to +1.50%); copies max +0.02%; counts yes; range score adds value
-      + H147 the backcast pair, beside the share per snap: -0.04% (90% -0.13% to +0.06%); copies max +0.02%; counts no; range score neutral
+      + H148 the backcast pair, beside the share per snap: -0.04% (90% -0.13% to +0.06%); copies max +0.02%; counts no; range score neutral
       + the smoother's level          : -0.03% (90% -0.12% to +0.06%); copies max +0.02%; counts no; range score neutral
       + the smoother's level and gap  : -0.04% (90% -0.13% to +0.06%); copies max +0.01%; counts no; range score neutral
       + the recency-weighted share    : -0.04% (90% -0.16% to +0.08%); copies max +0.02%; counts no; range score neutral
