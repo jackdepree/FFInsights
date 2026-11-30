@@ -492,3 +492,23 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | Fumbles lost | 0.07 | 0.04 | 0.45 | | 7.8% | noise |
 | QB-fault sacks (FTN) | 0.38 | -0.07 | 0.00 | | 2.9% | not a trait across seasons |
 | The style ability (method 3) | | 0.62 | 0.35 | 56% | (with season EPA r 0.21) | trait, his (I197) |
+
+### The build's refresh (qb-talent's build, 2026-11-29: 2006-2024, 60 movers at the 200 floor)
+
+`projects/qb-talent/build/map.txt`, `runs.txt`, `style.txt`; saved as the `map` and `traits` histories (run `8d3aa1042522416892448b6220ec5485`). Where it differs from the exploration's table above, this one stands (three times the pairs).
+
+| Measure | Split half (stepped up) | Stayers r (90%) | Movers r | Kept (90%) | Game EPA share | Verdict | Helps its target? |
+|---|---|---|---|---|---|---|---|
+| Sack rate | 0.65 | 0.49 (0.38 to 0.57) | 0.24 | 48% (12% to 90%) | 14.6% | trait, partly his | — |
+| Scramble rate | 0.88 | 0.81 (0.77 to 0.85) | 0.84 | 103% | 0.1% | trait, his | — |
+| Intended depth | 0.68 | 0.43 (0.32 to 0.53) | 0.32 | 73% | 0.6% | trait, his | — |
+| Past the sticks | 0.68 | 0.45 (0.33 to 0.55) | 0.28 | 61% | 2.8% | trait, his and matters | — |
+| Bad throws (PFR, 2018+) | 0.45 | 0.47 (0.35 to 0.58) | 0.62 | 132% | 8.8% (29.6% of CPOE) | trait, his and matters | — |
+| CPOE | 0.58 | 0.53 (0.45 to 0.58) | 0.17 (0.29 at 100) | 32% (60% at 100) | 38.8% | trait, mostly not carried at 200 (I198 failed) | — |
+| EPA per dropback | 0.61 | 0.43 (0.33 to 0.50) | −0.01 (0.22 at 100) | −3% (52% at 100) | (the outcome) | trait; his pulled rate is the forecast (F180) | yes: next season +15.6% |
+| Interception rate | 0.31 | 0.14 (0.02 to 0.24) | −0.04 | — | 22.5% | noise: luck on his card (H129 re-read, held) | kept in his rate |
+| YAC over expected | 0.43 | 0.35 (0.26 to 0.42) | −0.13 | −36% | 12.9% | trait, his receivers' | — |
+| Designed runs a game (200+ dropbacks both) | 0.92 | 0.92 (0.84 to 0.95) | 0.38 | 42% | | trait, his and his scheme's | in his value, × the premium |
+| Designed-run EPA a carry (20+ carries) | 0.11 (−0.20 to 0.38) | −0.09 (−0.28 to 0.11) | (2 movers) | | | noise: the league's premium, +0.111 a carry (H136) | no: −1.15% against the premium |
+| The style ability (2016-2024, loadings frozen on 2016-2017) | | 0.62 | 0.38 | 61% | (season EPA r 0.21) | trait, his; a descriptor | no (I197 killed) |
+| The play-by-play rating (walk-forward drifts) | | r 0.88 with his pulled EPA at season end | | | | — | ties rung 2 next game, worse on the rest of the season (F182) |

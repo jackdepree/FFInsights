@@ -1,0 +1,17 @@
+# qb-talent: where the shipped next-game forecast misses (rung 2, 2016-2024, 15+ dropbacks)
+
+rows 4,821; lens list 2026-11-15; method 2026-11-03
+
+| Kind | Lens | When | Top group | Rows | Average miss (90%) |
+|---|---|---|---|---|---|
+| fixed | position | before | QB | 4821 | +0.000 (-0.007 to +0.007) |
+| fixed | depth | before | 2 | 532 | -0.017 (-0.036 to +0.005) |
+| fixed | week | before | 1 | 289 | -0.016 (-0.056 to +0.023) |
+| fixed | snap_share | after | 50-75% | 207 | -0.163 (-0.208 to -0.120) |
+| fixed | team_points | after | 31+ | 1032 | +0.222 (+0.209 to +0.236) |
+| fixed | margin | after | lost by 14+ | 862 | -0.232 (-0.248 to -0.217) |
+| fixed | qb_efficiency | after | false | 2284 | -0.137 (-0.147 to -0.128) |
+| fixed | player_change | before | new to the team, weeks 1-4 | 243 | -0.042 (-0.074 to -0.011) |
+| fixed | team_change | before | QB changed in season, games 1-4 | 1133 | -0.022 (-0.038 to -0.008) |
+| flagged | tag_weather_game | after | true | 493 | -0.053 (-0.094 to -0.015) |
+| flagged | tag_new_team | before | true | 846 | -0.030 (-0.055 to -0.001) |

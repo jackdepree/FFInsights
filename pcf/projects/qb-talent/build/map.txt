@@ -1,0 +1,91 @@
+# qb-talent build: the map, refreshed on 2006-2024; I198 and H129's re-read
+
+Started 2026-11-29 23:43 local.
+Each row: split halves (stepped up), stayers' r (90%), movers' r, kept (90%), the share of game EPA per dropback / of game CPOE (out of fold), the corner. Floor 200 (100 below).
+
+## Floor 200
+  sack            choice    2006+  split +0.65  stayers +0.49 (+0.38 to +0.57, n 402)  movers +0.24 (n 60)  kept +48% (+12% to +90%)  shares 14.6% / 1.2%  -> matters but not his
+  scramble        choice    2006+  split +0.88  stayers +0.81 (+0.77 to +0.85, n 402)  movers +0.84 (n 60)  kept +103% (+92% to +111%)  shares 0.1% / 0.0%  -> his but small
+  depth           choice    2006+  split +0.68  stayers +0.43 (+0.32 to +0.53, n 402)  movers +0.32 (n 60)  kept +73% (+30% to +115%)  shares 0.6% / 0.5%  -> his but small
+  past_sticks     choice    2006+  split +0.68  stayers +0.45 (+0.33 to +0.55, n 402)  movers +0.28 (n 60)  kept +61% (+21% to +98%)  shares 2.8% / -0.0%  -> his and matters
+  deep            choice    2006+  split +0.56  stayers +0.35 (+0.26 to +0.44, n 402)  movers +0.17 (n 60)  kept +49% (-35% to +138%)  shares 0.2% / 0.2%  -> neither
+  time_to_throw   choice    2016+  split +0.86  stayers +0.67 (+0.58 to +0.73, n 176)  movers +0.18 (n 33)  kept +27% (-23% to +74%)  shares -0.0% / 0.4%  -> neither
+  ngs_aggressive  choice    2016+  split +0.61  stayers +0.45 (+0.33 to +0.56, n 176)  movers +0.16 (n 33)  kept +35% (-23% to +92%)  shares 1.2% / 4.9%  -> matters but not his
+  throwaway       choice    2022+  split +0.50  stayers +0.53 (+0.28 to +0.71, n 45)  movers +0.47 (n 8)  kept +88% (-4% to +197%)  shares 0.6% / 0.1%  -> his but small
+  out_of_pocket   choice    2022+  split +0.87  stayers +0.78 (+0.69 to +0.86, n 45)  movers +0.65 (n 8)  kept +83% (-17% to +120%)  shares -0.2% / -0.1%  -> his but small
+  first_read      choice    2022+  split +0.68  stayers +0.33 (+0.08 to +0.53, n 45)  movers +0.24 (n 8)  kept +73% (-99% to +333%)  shares -0.1% / 0.1%  -> his but small
+  cpoe            throw     2006+  split +0.58  stayers +0.53 (+0.45 to +0.58, n 402)  movers +0.17 (n 60)  kept +32% (-9% to +76%)  shares 38.8% / 100.0%  -> matters but not his
+  completion      throw     2006+  split +0.69  stayers +0.55 (+0.46 to +0.62, n 402)  movers +0.24 (n 60)  kept +43% (+2% to +94%)  shares 28.7% / 78.7%  -> matters but not his
+  interception    throw     2006+  split +0.31  stayers +0.14 (+0.02 to +0.24, n 402)  movers -0.04 (n 60)  kept -31% (-461% to +266%)  shares 22.5% / 5.8%  -> matters but not his
+  ngs_cpoe        throw     2016+  split +0.56  stayers +0.51 (+0.40 to +0.60, n 176)  movers +0.16 (n 33)  kept +31% (-30% to +84%)  shares 28.4% / 75.9%  -> matters but not his
+  bad_throw       throw     2018+  split +0.45  stayers +0.47 (+0.35 to +0.58, n 131)  movers +0.62 (n 28)  kept +132% (+93% to +188%)  shares 8.8% / 29.6%  -> his and matters
+  catchable       throw     2022+  split +0.58  stayers +0.34 (+0.11 to +0.56, n 45)  movers +0.32 (n 8)  kept +93% (-205% to +351%)  shares 14.8% / 32.6%  -> his and matters
+  int_worthy      throw     2022+  split +0.40  stayers +0.13 (-0.14 to +0.43, n 45)  movers +0.01 (n 8)  kept +10% (-1013% to +911%)  shares 10.4% / 8.1%  -> matters but not his
+  yac_over_exp    teammates 2006+  split +0.43  stayers +0.35 (+0.26 to +0.42, n 402)  movers -0.13 (n 60)  kept -36% (-115% to +32%)  shares 12.9% / 0.2%  -> matters but not his
+  qb_hit          teammates 2006+  split +0.74  stayers +0.62 (+0.54 to +0.69, n 402)  movers +0.24 (n 60)  kept +38% (+9% to +65%)  shares 9.1% / 0.9%  -> matters but not his
+  pressure        teammates 2016+  split +0.77  stayers +0.54 (+0.42 to +0.63, n 176)  movers +0.11 (n 33)  kept +21% (-33% to +84%)  shares 2.9% / 1.3%  -> matters but not his
+  pressure_pfr    teammates 2018+  split +0.63  stayers +0.49 (+0.32 to +0.61, n 131)  movers +0.49 (n 28)  kept +99% (+40% to +158%)  shares 9.1% / 1.4%  -> his and matters
+  drop_pfr        teammates 2018+  split +0.30  stayers +0.06 (-0.16 to +0.24, n 131)  movers +0.12 (n 28)  kept +197% (-946% to +1286%)  shares 1.9% / 10.2%  -> matters but not his
+  drop_ftn        teammates 2022+  split +0.14  stayers +0.16 (-0.11 to +0.40, n 45)  movers -0.55 (n 8)  kept -346% (-1993% to +1866%)  shares 0.7% / 7.9%  -> matters but not his
+  man_coverage    defense   2018+  split +0.74  stayers +0.29 (+0.11 to +0.43, n 131)  movers +0.04 (n 28)  kept +16% (-60% to +145%)  shares 0.4% / -0.1%  -> neither
+  box             defense   2016+  split +0.61  stayers +0.35 (+0.23 to +0.46, n 176)  movers +0.10 (n 33)  kept +29% (-51% to +113%)  shares 1.6% / 1.1%  -> neither
+  shotgun         defense   2006+  split +0.98  stayers +0.69 (+0.61 to +0.74, n 402)  movers +0.08 (n 60)  kept +11% (-26% to +43%)  shares 0.3% / 0.3%  -> neither
+  no_huddle       defense   2006+  split +0.91  stayers +0.61 (+0.50 to +0.68, n 402)  movers -0.00 (n 60)  kept -1% (-29% to +28%)  shares 0.2% / -0.0%  -> neither
+  epa             results   2006+  split +0.61  stayers +0.43 (+0.33 to +0.50, n 402)  movers -0.01 (n 60)  kept -3% (-58% to +49%)  shares 100.0% / 38.8%  -> matters but not his
+  success         results   2006+  split +0.66  stayers +0.50 (+0.43 to +0.57, n 402)  movers +0.05 (n 60)  kept +11% (-39% to +54%)  shares 54.0% / 51.0%  -> matters but not his
+  first_down      results   2006+  split +0.66  stayers +0.47 (+0.38 to +0.54, n 402)  movers +0.11 (n 60)  kept +23% (-28% to +73%)  shares 59.4% / 40.6%  -> matters but not his
+  td_rate         results   2006+  split +0.52  stayers +0.28 (+0.17 to +0.37, n 402)  movers +0.16 (n 60)  kept +58% (+3% to +132%)  shares 36.5% / 18.8%  -> matters but not his
+  fumble_lost     results   2006+  split +0.17  stayers +0.06 (-0.02 to +0.15, n 402)  movers +0.37 (n 60)  kept +601% (-1967% to +3366%)  shares 7.3% / -0.0%  -> matters but not his
+  int_not_worthy  results   2022+  split +0.11  stayers +0.05 (-0.12 to +0.22, n 45)  movers +0.44 (n 8)  kept +895% (-1802% to +3404%)  shares 1.2% / -0.1%  -> neither
+
+## Floor 100
+  sack            choice    2006+  split +0.53  stayers +0.45 (+0.37 to +0.52, n 468)  movers +0.31 (n 97)  kept +69% (+29% to +112%)
+  scramble        choice    2006+  split +0.82  stayers +0.80 (+0.75 to +0.83, n 468)  movers +0.76 (n 97)  kept +95% (+81% to +107%)
+  depth           choice    2006+  split +0.61  stayers +0.43 (+0.35 to +0.50, n 468)  movers +0.28 (n 97)  kept +64% (+22% to +112%)
+  past_sticks     choice    2006+  split +0.59  stayers +0.46 (+0.36 to +0.54, n 468)  movers +0.36 (n 97)  kept +77% (+49% to +111%)
+  deep            choice    2006+  split +0.46  stayers +0.34 (+0.28 to +0.41, n 468)  movers +0.12 (n 97)  kept +34% (-46% to +111%)
+  time_to_throw   choice    2016+  split +0.81  stayers +0.67 (+0.60 to +0.74, n 201)  movers +0.21 (n 53)  kept +31% (-18% to +66%)
+  ngs_aggressive  choice    2016+  split +0.53  stayers +0.30 (+0.15 to +0.45, n 201)  movers +0.05 (n 53)  kept +17% (-53% to +97%)
+  throwaway       choice    2022+  split +0.53  stayers +0.49 (+0.27 to +0.70, n 49)  movers +0.43 (n 13)  kept +88% (+14% to +157%)
+  out_of_pocket   choice    2022+  split +0.77  stayers +0.76 (+0.66 to +0.85, n 49)  movers +0.74 (n 13)  kept +96% (+44% to +123%)
+  first_read      choice    2022+  split +0.70  stayers +0.32 (+0.08 to +0.51, n 49)  movers +0.53 (n 13)  kept +167% (-24% to +439%)
+  cpoe            throw     2006+  split +0.52  stayers +0.49 (+0.40 to +0.56, n 468)  movers +0.29 (n 97)  kept +60% (+19% to +102%)
+  completion      throw     2006+  split +0.60  stayers +0.52 (+0.43 to +0.59, n 468)  movers +0.29 (n 97)  kept +55% (+17% to +97%)
+  interception    throw     2006+  split +0.29  stayers +0.13 (+0.03 to +0.22, n 468)  movers +0.08 (n 97)  kept +60% (-161% to +349%)
+  ngs_cpoe        throw     2016+  split +0.50  stayers +0.43 (+0.28 to +0.57, n 201)  movers +0.31 (n 53)  kept +71% (+19% to +129%)
+  bad_throw       throw     2018+  split +0.22  stayers +0.37 (+0.25 to +0.48, n 150)  movers +0.60 (n 40)  kept +162% (+111% to +242%)
+  catchable       throw     2022+  split +0.59  stayers +0.46 (+0.21 to +0.65, n 49)  movers +0.34 (n 13)  kept +74% (-12% to +208%)
+  int_worthy      throw     2022+  split +0.28  stayers +0.30 (-0.04 to +0.53, n 49)  movers +0.29 (n 13)  kept +96% (-305% to +479%)
+  yac_over_exp    teammates 2006+  split +0.40  stayers +0.32 (+0.19 to +0.42, n 468)  movers +0.08 (n 97)  kept +27% (-36% to +96%)
+  qb_hit          teammates 2006+  split +0.69  stayers +0.60 (+0.52 to +0.66, n 468)  movers +0.18 (n 97)  kept +29% (+4% to +55%)
+  pressure        teammates 2016+  split +0.71  stayers +0.51 (+0.38 to +0.61, n 201)  movers +0.02 (n 53)  kept +3% (-50% to +57%)
+  pressure_pfr    teammates 2018+  split +0.58  stayers +0.48 (+0.34 to +0.60, n 150)  movers +0.25 (n 40)  kept +51% (-11% to +102%)
+  drop_pfr        teammates 2018+  split +0.15  stayers +0.21 (-0.01 to +0.39, n 150)  movers -0.04 (n 40)  kept -21% (-284% to +262%)
+  drop_ftn        teammates 2022+  split +0.04  stayers +0.30 (+0.07 to +0.45, n 49)  movers -0.30 (n 13)  kept -102% (-433% to +65%)
+  man_coverage    defense   2018+  split +0.68  stayers +0.27 (+0.09 to +0.41, n 150)  movers +0.06 (n 40)  kept +23% (-45% to +156%)
+  box             defense   2016+  split +0.55  stayers +0.38 (+0.26 to +0.50, n 201)  movers +0.20 (n 53)  kept +52% (-11% to +98%)
+  shotgun         defense   2006+  split +0.97  stayers +0.64 (+0.56 to +0.70, n 468)  movers +0.13 (n 97)  kept +21% (-8% to +43%)
+  no_huddle       defense   2006+  split +0.90  stayers +0.57 (+0.45 to +0.65, n 468)  movers -0.09 (n 97)  kept -16% (-43% to +10%)
+  epa             results   2006+  split +0.59  stayers +0.43 (+0.35 to +0.50, n 468)  movers +0.22 (n 97)  kept +52% (+9% to +98%)
+  success         results   2006+  split +0.62  stayers +0.52 (+0.45 to +0.57, n 468)  movers +0.26 (n 97)  kept +49% (+18% to +85%)
+  first_down      results   2006+  split +0.62  stayers +0.49 (+0.41 to +0.55, n 468)  movers +0.22 (n 97)  kept +46% (+16% to +83%)
+  td_rate         results   2006+  split +0.45  stayers +0.31 (+0.22 to +0.40, n 468)  movers +0.28 (n 97)  kept +88% (+44% to +142%)
+  fumble_lost     results   2006+  split +0.27  stayers +0.07 (-0.01 to +0.15, n 468)  movers +0.18 (n 97)  kept +239% (-268% to +1455%)
+  int_not_worthy  results   2022+  split -0.15  stayers +0.07 (-0.08 to +0.24, n 49)  movers -0.21 (n 13)  kept -305% (-2861% to +1877%)
+
+## I198: do CPOE and EPA per dropback follow a mover? (2006-2024)
+  cpoe floor 200: stayers +0.53 (n 402), movers +0.17 (-0.03 to +0.36, n 60), kept 32% (-9% to 76%)
+  cpoe floor 100: stayers +0.49 (n 468), movers +0.29 (+0.10 to +0.47, n 97), kept 60% (19% to 102%)
+  epa floor 200: stayers +0.43 (n 402), movers -0.01 (-0.23 to +0.21, n 60), kept -3% (-58% to 49%)
+  epa floor 100: stayers +0.43 (n 468), movers +0.22 (+0.05 to +0.38, n 97), kept 52% (9% to 98%)
+    cpoe 2006-2015 (200 floor): stayers +0.58 (n 202), movers +0.40 (n 24), kept 69%
+    cpoe 2016-2024 (200 floor): stayers +0.44 (n 176), movers +0.05 (n 33), kept 12%
+    epa 2006-2015 (200 floor): stayers +0.46 (n 202), movers +0.04 (n 24), kept 9%
+    epa 2016-2024 (200 floor): stayers +0.41 (n 176), movers -0.08 (n 33), kept -20%
+
+## H129's interceptions, re-read on 2006-2024 (raw and opponent-adjusted)
+  floor 200: raw stayers +0.140 (+0.02 to +0.24), movers -0.043; opponent-adjusted stayers +0.147 (+0.02 to +0.24), movers -0.067 (n 60)
+  floor 100: raw stayers +0.125 (+0.03 to +0.22), movers +0.075; opponent-adjusted stayers +0.121 (+0.03 to +0.22), movers +0.037 (n 97)
+  interceptions' share of game EPA per dropback alone: 22.5%
+
+Ended 2026-11-29 23:44 local.

@@ -1,0 +1,21 @@
+# qb-talent build: the style ability and I197
+
+Started 2026-11-29 23:45 local.
+  the loadings (fit on 2016-2017, frozen): sacked -5.87, scrambled +5.84, out_quickly -4.30, past_sticks +2.61, deep +1.87, completed -0.92, intercepted +1.75, pressured +1.70
+  the ability's season-to-season r: stayers +0.62 (n 402), movers +0.38 (n 60)
+  its r with his season EPA per dropback: +0.21
+  2024, the most scrambling styles: Anthony Richardson +0.13, Lamar Jackson +0.09, Bo Nix +0.05, Sam Darnold +0.05, Justin Herbert +0.05, Josh Allen +0.05
+  2024, the most pocket styles: Tua Tagovailoa -0.12, Gardner Minshew -0.07, Aaron Rodgers -0.06, Cooper Rush -0.05, Jared Goff -0.04, Joe Burrow -0.04
+
+## I197 (targets 2018-2024, 200+ dropbacks both seasons)
+  I197, next season's sack rate: the ability beside the baseline +0.52% (-7.60 to +8.00), n 183  tie
+      per season: 2018 +9.4%; 2019 -16.5%; 2020 +2.5%; 2021 -10.7%; 2022 +4.5%; 2023 +0.6%; 2024 +4.8%
+      the 19 shuffled copies' best +1.72%
+  I197, his rushing yards a game: the ability beside the baseline -2.02% (-3.97 to -0.23), n 183  worse
+      per season: 2018 -7.8%; 2019 -3.1%; 2020 +1.4%; 2021 -7.0%; 2022 -0.2%; 2023 -0.0%; 2024 +1.7%
+      the 19 shuffled copies' best +3.86%
+  I197, his next team's pass rate over expected: the ability beside the baseline -1.48% (-4.37 to +1.03), n 183  tie
+      per season: 2018 -4.4%; 2019 -4.2%; 2020 +0.6%; 2021 +4.4%; 2022 -2.0%; 2023 +1.7%; 2024 -3.0%
+      the 19 shuffled copies' best +1.55%
+
+Ended 2026-11-29 23:45 local.
