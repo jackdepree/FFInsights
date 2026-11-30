@@ -1,6 +1,6 @@
 # Line play: how well an offensive line protects and blocks, as a unit
 
-> **Status:** kickoff, 2026-11-28 (the CEO: "I'd like to do offensive line-play as the next expert."). The usual way and two analogies are below, with what PCF already knows. The CEO's hunches came 2026-11-28, word for word below (H137 to H140), and the CEO's answers on sizes, H139's reading, H140's target and the methods (all three) came the same day. The pass rules are below, written before any test. Next: the exploration.
+> **Status:** **agreed 2026-11-30** (the CEO: "A", closing H137-H140 as proposed and agreeing the build below), with the CEO's go for tonight's build. Kickoff 2026-11-28 (the CEO: "I'd like to do offensive line-play as the next expert."); hunches H137-H140 and the CEO's answers the same day; explored 2026-11-28 (`EXPLORATION.md`, GO). The build reads this file, `EXPLORATION.md` and the registry, and nothing else.
 
 ## Why now
 
@@ -120,3 +120,89 @@ Claude's odds beside each are in `HUNCHES.md`.
 - **H139 holds** if, within the same five (a line fixed effect), pressure over expected falls as snaps together grow, beyond the league's week-of-season trend and the opponent's pass rush. The slope's 90% interval must sit below 0.
 - **H140 holds** if the two parts together clearly improve next games' sacks, or passing yards, beside the QB's plain sack rate. The two parts are the line's pressure over expected allowed and the QB's sacks per pressure. Both targets are reported.
 - **The method rungs:** the CES bend (method 3) is read against method 2's plain average of the five. The tie goes to the average (rule k).
+
+## The exploration's verdicts (closed by the CEO, 2026-11-30: "A")
+
+- **H137 failed:** backups are worse than starters (+0.13 points of pressure rate), but only 54% are below zero, and the weakest lineman adds nothing beyond the five's mean.
+- **H138 held, small:** lines with more games together allow less pressure (3.2 points, top fifth to bottom). As a forecast it adds +0.3%.
+- **H139 failed:** within the same five, more snaps together doesn't lower pressure. H138's link is between lines.
+- **H140 held as worded, flagged:** met on passing yards only by undoing the plain sack rate's loss. The line's part adds +0.67% on next game's sacks beside the QB's plain rate.
+- **Method 3:** the line adds up as its average (neither weakest nor strongest link), so the mean ships.
+
+## The build (agreed 2026-11-30)
+
+**The question:** how well does a team's offensive line protect the passer and block the run, as two ratings with ranges, for every expert above it?
+
+**The terms:**
+- **Pressure over expected (poe):** a dropback's pressure (the flag, or a sack) minus the league's rate in its season × down × distance × pass rushers × shotgun cell, minus the defense's habit. Per dropback, in points of pressure rate.
+- **Yards before contact over expected:** a carry's yards before contact (PFR) minus the season's league average a carry. The build may add the run's situation (down, distance, box count) if it's clearly better.
+- **The starting five:** the five linemen with the most offensive snaps in a game. **The expected five:** the previous game's starting five, the stand-in known before kickoff.
+
+**Timing (rule m). This is the one thing the exploration didn't settle:**
+- Participation's pressure flag is known **after the season only**, so it can't drive an in-season rating.
+- **The in-season rating** must use what's known live:
+  - play-by-play's sacks and QB hits (at once);
+  - PFR's weekly pressures allowed for the passer (`pfr_pass_times_pressured`, known the Tuesday after the following week);
+  - PFR's yards before contact (the same lag).
+- **The retrospective rating** (participation's flag, the exploration's poe) is made between seasons. It feeds the in-season rating only from completed seasons, as a prior.
+- If the two cadences need two registry ids, the build splits them, as `voe-live` and `voe-retro` were (a technical call, logged).
+- **The build's first check:** how well the live stand-in agrees with participation's poe, per team-season and per team-game.
+
+**The ladder** (rule k; the tie goes to the simpler rung, named first):
+0. The league average.
+1. The line's own rate over its previous games, opponent-adjusted, pulled by a constant fit with `pcf.validation.stabilize` on earlier seasons (the exploration's 400 was a guess). Pass protection and run blocking are separate ratings: they don't share an input (r −0.03).
+2. Rung 1 plus last completed season's retrospective rating as the prior. It should matter most in weeks 1-4.
+3. Rung 2 plus the expected five's mean plus-minus (the ridge on poe, last season) and their snaps together (log).
+   - No weakest link and no strongest link: closed in the exploration, so not re-run.
+4. Trees, only if rung 3 beats rung 2.
+
+**Targets and horizons:**
+- **Pass protection:** next game's poe a dropback, rest of season and next season. The live stand-in's target is the same.
+- **Run blocking:** yards before contact over expected a carry, on the same horizons. The game-level room is near 0, so next season and rest of season are its main tests.
+- **Sacks:** the team-game's sacks a dropback, with the line's rating beside the QB's plain sack rate (H140's finding). qb-talent owns the QB's part; the line owns the pressure part.
+
+**The tests:**
+- **The expert's bar:** each rating beats 19 shuffled copies (the line's values shuffled among teams in the same week) on its target, and adds no noise (range score).
+- **Gains per season** (W13) are saved for every rung and input.
+- **The earlier-seasons check** (W14): the live rating from play-by-play (sacks and hits) can be scored on 2006-2015. A rung that reverses there (its interval below zero) blocks shipping. A tie is reported.
+- **Downstream:** the ratings on the yardstick's passing and rushing boards, next game and rest of season, through `score_input` with 19 copies, alone and beside participation and efficiency.
+- **Leakage:** the stacked checks. Every input is known by its known-at rule, and the expected five is the previous game's.
+- **The vault (2025) stays closed.**
+
+**Outputs:** two ratings per team, with ranges (mean, q10-q90), in-season and between seasons:
+- `line_pass` (poe a dropback);
+- `line_run` (yards before contact over expected a carry);
+- the five's mean plus-minus and snaps together, as columns.
+
+They're keyed by team and game, saved as walk-forward histories in the standard schema (rule e).
+
+**It feeds:**
+- qb-talent (the pressure taken out of his sacks);
+- skill-over-expected's backs (yards before contact);
+- context (the pressure expectation);
+- team-efficiency and Elo;
+- the market's sack and total props.
+
+The CEO: "This expert should feed all of those downstream models that you mentioned."
+
+**The backlog that fits:**
+- **I81** (linemen's absences on pressure) stays in N8. Rung 3's five's mean covers part of it, and its fixed-effect design is its own night.
+- **I99**'s line part reads this build's outputs.
+- No other open idea fits the line's data.
+
+## The build's odds (Claude, 2026-11-30, before any build result)
+
+Sizes are a middle and an 80% range (W15). Methods on the same data get a low end below zero, and new information gets a high end at least twice its middle (W19).
+
+| # | Bet | Odds | Size |
+|---|---|---|---|
+| B1 | The live pass rating (play-by-play and PFR) beats 19 copies on next game's poe | 85% | +4% of the league average's squared error (80% +1.5% to +8%) |
+| B2 | The live stand-in agrees with participation's poe at r 0.7+ per team-season | 60% | r about 0.75 (80% 0.55 to 0.88) |
+| B3 | Rung 2 (last season's prior) clears rung 1 on weeks 1-4 | 55% | +2% of weeks 1-4's error (80% −1% to +6%) |
+| B4 | Rung 3 (the expected five's mean and snaps together) clears rung 2 | 30% | +0.3% (80% −0.3% to +1.0%) |
+| B5 | The run rating beats its copies on next season's yards before contact | 70% | +15% of the league average's squared error (80% +4% to +30%) |
+| B6 | The run rating beats its copies on next game | 35% | +0.2% (80% −0.2% to +0.8%) |
+| B7 | The line's pass rating adds beside the QB's plain sack rate on next game's sacks | 60% | +0.6% (80% −0.2% to +1.5%) |
+| B8 | The line's ratings count on the passing-yards board (next game) | 25% | +0.2% (80% −0.3% to +0.8%) |
+| B9 | The line's ratings count on the rushing-yards board (next game) | 30% | +0.2% (80% −0.3% to +0.8%) |
+| B10 | The live pass rating reverses on 2006-2015 (W14's block) | 10% | |
