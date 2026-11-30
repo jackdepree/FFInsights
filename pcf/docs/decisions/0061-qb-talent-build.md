@@ -1,6 +1,6 @@
 # 0061: qb-talent's build, its technical calls
 
-**Date:** 2026-11-29 (the night of 29-30 November) · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `qb-talent` (the build of the agreed brief, `projects/qb-talent/BRIEF.md`; the CEO's approvals, 2026-11-28: "1; yes I approve. 2; yes the brief should add value in points to his team. 3; agree as is. 4; qb talent build will run when I give the go"; the go, 2026-11-29: "start both") · **Results:** `projects/qb-talent/RESULTS.md` · **Odds:** `projects/qb-talent/build/ODDS.md`, written before any result · **Vetoes:** pending
+**Date:** 2026-11-29 (the night of 29-30 November) · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `qb-talent` (the build of the agreed brief, `projects/qb-talent/BRIEF.md`; the CEO's approvals, 2026-11-28: "1; yes I approve. 2; yes the brief should add value in points to his team. 3; agree as is. 4; qb talent build will run when I give the go"; the go, 2026-11-29: "start both") · **Results:** `projects/qb-talent/RESULTS.md` · **Odds:** `projects/qb-talent/build/ODDS.md`, written before any result · **Vetoes:** none on calls 1-42 (the CEO, 2026-11-30: "no vetoes."); calls 43-45 (the spot-check, 2026-11-30) pending
 
 Every call below is a technical call (CLAUDE.md, "Technical calls and taste calls"). The CEO may veto any of them before the merge. The taste calls are questions in RESULTS.md ("Open questions for the CEO"). The call numbers are the ones the code's docstrings cite.
 
@@ -139,3 +139,33 @@ Every call below is a technical call (CLAUDE.md, "Technical calls and taste call
 42. **One expert, with some retrospective rows.** The registry keeps qb-talent's cadence `[in_season]`, as the brief set it. Three histories (`next_season`, `traits`, `map`) are retrospective, and each of their rows says so in its `cadence` column. The gateway then shows them to an in-season reader only for finished seasons (rule m).
     - **Rule m's split** into two experts (`qb-talent` and a `qb-talent-retro`) wasn't made, since the brief agreed one expert. The map is the only output that reads post-season data (participation, FTN, NGS, PFR).
     - **If the CEO vetoes this,** the map and the style ability move to a retrospective expert of their own, with no change to their numbers.
+
+## After the CEO's spot-check (2026-11-30): v2
+
+The CEO: "spot check the backup-start miss please." The spot-check (`projects/qb-talent/build/spotcheck_backup.txt`; RESULTS.md, "The spot-check") found the miss real: v1's next-game forecast ran 0.086 EPA a dropback too high on backup starts. It was below zero in 9 of 9 test seasons and on 2010-2015, and no shuffled copy reached it. So these three calls are new, listed for veto. The saved history is v2: run `cfa68589a8f64f238f565524d81c34f5`. v1's run `8d3aa1042522416892448b6220ec5485` stays pinned beside it.
+
+43. **Replacement level is the averaged backup start** (`value.py`):
+    - **The level:** for season T, it is backup starters' actual EPA a dropback in the backup starts of seasons before T. That counts 2007 on, games with 15+ dropbacks, dropback-weighted: one number a season, −0.087 to −0.098.
+    - **Why:** the CEO's answer 3 allows it: "I think we can use a generalized value for replacement level but we should not use the actual individual's backup as the value."
+    - **Why not v1's level:** v1 used the backups' mean pre-game forecast (−0.026), and that forecast was the thing running 0.086 too high.
+    - **What it changes:** every usual starter's value rises by about 2.6 points a game. Value differences, and with them the market slopes, don't see the level. v1's level is kept in the value history as `repl_v1`.
+44. **The shipped next-game forecast adds a walk-forward backup-start offset** (`value.py`, `history.py`):
+    - **The offset:** when today's starter (`team_game.qb_id`, known before kickoff) isn't the usual starter, his rung 2 forecast adds the mean miss on backup starts of the seasons before. That runs −0.060 to −0.079 a season.
+    - **Where it applies:** the same offset goes on the starter's rate in his value (`bk_off`). The rest-of-season forecast and `talent_epa_per_dropback` (his part) are left without it. The miss fades over a run of starts (5th on −0.033), and his talent isn't the situation.
+    - **Why it ships:** it beats rung 2 on the next game on both windows (+1.26%, +0.78 to +1.85; +0.62%, +0.06 to +1.24), with 9 of 9 test seasons positive. It's the simplest form of I242.
+    - **Its known flaw:** it's flat. It is still too kind under 100 dropbacks seen (−0.069) and too harsh at 400+ (+0.072). I242's scaled prior (N4) has to beat it.
+45. **Rung 2 without the offset is saved beside it** as `next_game_epa_per_dropback_rung2`, a reading:
+    - **The yardstick's passing board:** v1's rung 2 is clear there (+1.09%), while v2 ties (+0.20%).
+    - **Team-efficiency:** v2's starter difference is clear beside its offense rating (+0.88%), while v1's added nothing.
+    - **So:** each downstream reader picks its column, and feature selection decides (rule k: an expert's own target decides what ships; downstream decides use).
+    - **The version:** `model_version` becomes v2.
+
+## The CEO's answers (2026-11-30)
+
+Relayed from the build chat, word for word:
+1. "spot check the backup-start miss please." (Done: calls 43-45.)
+2. "yes close h136 as failed." (Closed in HUNCHES.md.)
+3. "The replacement level does not need to move to actual backup starts, unless we are averaging those values. I think we can use a generalized value for replacement level but we should not use the actual individual's backup as the value." (Call 43.)
+4. "yes I think we can test the qb rate in the yardstick. Yes the play by play rating can stay as a saved reading." (Tested on the passing board, F188 and call 45. A standard yardstick input is crude-forecaster's change, I246. The rating stays saved.)
+5. The vault wasn't answered; it stays closed.
+6. "no vetoes." (Calls 1-42.)
