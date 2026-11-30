@@ -85,23 +85,23 @@ Trees weren't run: rung 4 didn't beat rung 1 (the brief's condition).
 
 ## Where it misses
 
-The next-game forecast (rung 2), 2016-2024, QB games with 15+ dropbacks, with `pcf.validation.misses` (lens list 2026-11-15, method 2026-11-03), saved beside the talent history (`misses.parquet`). The overall average miss is −0.011 EPA a dropback.
+The next-game forecast (rung 2), 2016-2024, QB games with 15+ dropbacks, with `pcf.validation.misses` (lens list 2026-11-15, method 2026-11-03), saved beside the talent history (`misses.parquet`; `build/misses.txt`, `python -m pcf.experts.qb_talent.run misses`). A first run from a scratch script flagged rookies (−0.039, −0.069 to −0.007, 512 games) as the fifth tag; the package's run, with another week resample, flags big favorites instead. The overall average miss is −0.011 EPA a dropback.
 
 | Lens | Group | Rows | Average miss (actual − predicted) | 90% interval | Idea |
 |---|---|---|---|---|---|
-| team change (before) | QB changed in season, games 1-4 | 1,133 | −0.063 | −0.078 to −0.048 | I242 (N4, with I54, I68) |
-| depth (before) | depth 2 | 532 | −0.059 | −0.080 to −0.038 | I242 |
-| player change (before) | new to the team, weeks 1-4 | 243 | −0.062 | −0.095 to −0.033 | I240 |
+| team change (before) | QB changed in season, games 1-4 | 1,133 | −0.063 | −0.077 to −0.047 | I242 (N4, with I54, I68) |
+| depth (before) | depth 2 | 532 | −0.059 | −0.081 to −0.038 | I242 |
+| player change (before) | new to the team, weeks 1-4 | 243 | −0.062 | −0.096 to −0.031 | I240 |
 | week (before) | 10-14 | 1,339 | −0.022 | −0.037 to −0.008 | |
-| team points (after, diagnostic) | under 17 | 1,309 | −0.234 | −0.247 to −0.223 | |
-| margin (after, diagnostic) | lost by 14+ | 862 | −0.248 | −0.263 to −0.234 | |
-| flagged: backup QB start (before) | true | 765 | −0.074 | −0.106 to −0.046 | **I242** |
-| flagged: a same-position teammate Out (before) | true | 256 | −0.066 | −0.108 to −0.022 | I242 (the same games) |
-| flagged: new to the team (before) | true | 846 | −0.042 | −0.068 to −0.016 | I240 |
-| flagged: rookie (before) | true | 512 | −0.039 | −0.069 to −0.007 | I242 |
-| flagged: cold or windy game (after) | true | 493 | −0.053 | −0.094 to −0.018 | (environment's tax, N12) |
+| team points (after, diagnostic) | under 17 | 1,309 | −0.234 | −0.246 to −0.222 | |
+| margin (after, diagnostic) | lost by 14+ | 862 | −0.248 | −0.263 to −0.233 | |
+| flagged: backup QB start (before) | true | 765 | −0.074 | −0.101 to −0.048 | **I242** |
+| flagged: a same-position teammate Out (before) | true | 256 | −0.066 | −0.115 to −0.022 | I242 (the same games) |
+| flagged: new to the team (before) | true | 846 | −0.042 | −0.070 to −0.018 | I240 |
+| flagged: a big favorite (before) | true | 295 | +0.039 | +0.003 to +0.077 | |
+| flagged: cold or windy game (after) | true | 493 | −0.053 | −0.093 to −0.012 | (environment's tax, N12) |
 
-**The pattern:** the forecast is too kind to QBs we know little about (backups, rookies, newcomers). They're pulled toward the league average, and their true level is below it. I242 tests a lower prior for them.
+**The pattern:** the forecast is too kind to QBs we know little about (backups, depth-2 QBs, newcomers; rookies in the first run), and a little harsh on big favorites. They're pulled toward the league average, and their true level is below it. I242 tests a lower prior for them.
 
 ## Football sanity
 

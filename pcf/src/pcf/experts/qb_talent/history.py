@@ -284,3 +284,30 @@ def save(no_log: bool = False) -> dict:
     out.save()
     (K.report_dir() / "history_run.txt").write_text(run_id + "\n", encoding="utf-8")
     return tabs
+
+
+def misses(run_id: str | None = None) -> pl.DataFrame:
+    """Where the shipped next-game forecast misses (`pcf.validation.misses`, the fixed lenses and
+    the flagged tags), 2016-2024, QB games with 15+ dropbacks. A diagnosis after the fact: the lens
+    frame is never a model input. Saved beside the talent history as `misses.parquet`."""
+    from pcf.data.gateway import TableSource
+    from pcf.validation import misses as Ms
+
+    run_id = run_id or (K.report_dir() / "history_run.txt").read_text(encoding="utf-8").strip()
+    folder = get_config().zone("outputs") / D.ID / "talent" / run_id
+    h = pl.read_parquet(folder / "history.parquet")
+    g = D.qb_games().select("game_id", c("id").alias("gsis_id"), "db", y=c("epa_x") / c("db"))
+    s = h.filter(c("quantity") == "next_game_epa_per_dropback", c("season").is_in(K.TEST)).join(
+        g, on=["game_id", "gsis_id"]).filter(c("db") >= K.GAME_FLOOR)
+    lf = Ms.lens_frame(TableSource(seasons=list(K.TEST)), list(K.TEST))
+    r = Ms.report(s.select("gsis_id", "game_id", "y", "mean"), lf)
+    f = r.frame(run_id)
+    f.write_parquet(folder / "misses.parquet")
+    out = K.Report("misses")
+    out("# qb-talent: where the shipped next-game forecast misses (rung 2, 2016-2024, 15+ dropbacks)", "",
+        f"rows {r.rows:,}; lens list {r.lens_list}; method {r.method}", "",
+        "| Kind | Lens | When | Top group | Rows | Average miss (90%) |", "|---|---|---|---|---|---|")  # fmt: skip
+    for x in f.iter_rows(named=True):
+        out(f"| {x['kind']} | {x['lens']} | {x['when']} | {x['top_group']} | {x['top_rows']} | {x['avg_miss']:+.3f} ({x['lo']:+.3f} to {x['hi']:+.3f}) |")
+    out.save()
+    return f
