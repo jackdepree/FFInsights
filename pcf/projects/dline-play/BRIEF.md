@@ -1,6 +1,6 @@
 # D-line play: how well a defense's front rushes the passer and stops the run
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds, and answered the readings (H157 closed untestable). Methods, the frame and pass rules are drafted below for the CEO; next, the exploration.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds, and answered the readings (H157 closed untestable). Methods, the frame and pass rules are drafted below. Explored the same day (the CEO: "Yes please start the exploration, thank you!"; `EXPLORATION.md`, GO); the CEO closes H149-H156 next, then the build section.
 
 ## Why now
 

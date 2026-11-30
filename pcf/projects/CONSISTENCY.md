@@ -512,3 +512,22 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | Designed-run EPA a carry (20+ carries) | 0.11 (−0.20 to 0.38) | −0.09 (−0.28 to 0.11) | (2 movers) | | | noise: the league's premium, +0.111 a carry (H136) | no: −1.15% against the premium |
 | The style ability (2016-2024, loadings frozen on 2016-2017) | | 0.62 | 0.38 | 61% | (season EPA r 0.21) | trait, his; a descriptor | no (I197 killed) |
 | The play-by-play rating (walk-forward drifts) | | r 0.88 with his pulled EPA at season end | | | | — | ties rung 2 next game, worse on the rest of the season (F182) |
+
+## The defensive front (dline-play's exploration, 2026-11-30)
+
+Team-seasons 2016-2024 (players 2018-2024); split halves are odd against even weeks; season to season pairs a team-season with the same team's next.
+
+| Measure | Split half | Season-to-season r | Verdict | Helps its target? |
+|---|---|---|---|---|
+| A defense's pressure rate (sacks counted) | 0.50 | 0.28 | trait, but 71% of its true spread is the offense's (H153) | its last 8 adds +0.5% beside the opponent's last 8 (a tie) |
+| A defense's sack rate | 0.24 | 0.15 | weak trait; 81% the offense's | no beside the opponent |
+| A defense's stuff rate | 0.48 | | trait | its last 8 takes 37% of its 10% room |
+| Yards before contact allowed (2018+) | 0.29 | | weak trait | its last 8 loses (unpulled enough) |
+| Pressure on non-blitz dropbacks | 0.34 | 0.24 | trait | no: apart from blitz, −4.3% |
+| Pressure on blitzes (5+ rushers) | 0.46 | 0.19 | state, the scheme's within a season | no |
+| How often a defense blitzes | | 0.53 | trait, the scheme's | not tested here (schemes-v2) |
+| Pressure on throws at the league's time mix (four bins) | | 0.33 | trait; more consistent than the plain rate on throws (0.25) | +2.1% on throws; ties the plain rate with sacks |
+| Pressure with fast pressures dropped | 0.49 | 0.29 | trait, the same as plain | no |
+| A rusher's pressures per pass snap (DL, OLB, 150+ pass snaps) | | 0.69 | trait, his | the front's average of them tracks the team's rate (r 0.41) |
+| A rusher's sacks per pressure (PFR, 20+ pressures) | | 0.09 (slope 0.10) | noise: pull to the league | the pull wins 42% on next season's sacks |
+| A run defender's stops per run snap, and missed tackles per snap | | | not measured here | no: the weakest and the average both tie |
