@@ -21,3 +21,13 @@
 12. **I229's rotation measure:** the row's two-TE rate needs personnel, which free data has only from 2016, so it can't explain a pre-2016 difference. In its place, on both windows: one less the top player's share of his team's position touches in the input season. Its QB result became a new idea (I250), homed with `player-opportunity`'s build, not built into aging here: changing aging's shipped rung is the CEO's call (a question in the report).
 13. **I229's verdict:** TE's earlier window is a tie, and W14 as amended reports ties without blocking, so the rung stays shipped. QB's rung stays shipped too until the CEO decides on I250.
 14. **Graduates' home:** I183, I189 and I203 graduate into findings (F190-F192). They have no build yet: stabilization has no next version in the registry (a question in the report).
+
+## The CEO's answers (2026-11-30)
+
+The CEO: "no vetoes." Calls 1-14 stand. The graduates' home: "I think n2 and n12 can go into player opportunity." The football read (word for word in [N2.md](../../projects/retro/batches/N2.md)) becomes ideas I251-I253. The merge: "Yes merge batches now too, thank you!"
+
+15. **`player-opportunity`'s `depends_on` gains stabilization, aging and environment.** Its build now takes N2's graduates (I183, I189, I203) and N12's (I213, I214, I215). It reads those experts' saved histories (rule e), so the registry says so.
+16. **The CEO's read becomes three ideas, not hunches.** The build chat relayed that these are claims.
+    - **I251:** split by whether the head coach stayed. Free data names head coaches only, not coordinators (`DATA_SOURCES.md`, schedules), and no new sources are allowed. A coordinator change under a staying head coach therefore hides among the stayers. The idea's row says so. Home: night batch N7 (the coach table).
+    - **I252:** homed with I183's build.
+    - **I253:** homed with I214's build.

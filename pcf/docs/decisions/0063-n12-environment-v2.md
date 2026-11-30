@@ -22,3 +22,18 @@
 13. **New ideas' homes:** I255 (pace takes the whole tax at a fitted slope) goes to `game-simulator`'s build, the registry's first model that reads both pace and environment (`depends_on`). I256 (the player-board tax on forecast seasons only) goes to N11, After 2026, since it needs forecast-weather seasons no test has seen.
 14. **Graduates' home:** I213, I214 and I215 graduate into findings (F195, F198, F199). They have no build yet: environment has no next version in the registry. Where they are built joins N2's first question (the report says so).
 15. **`shuffle_conditions`' copies aren't repeatable** (its `group_by` has no `maintain_order`, so the groups' order, and so the copies, change between runs with one seed). Found on I212's confirming rerun (best copy +0.27%, then +0.13%; the gain identical). Not fixed here: it is package code. The saved outputs are each script's first run. A follow-up for the next environment build.
+
+## The CEO's answers (2026-11-30)
+
+The CEO: "no vetoes." Calls 1-15 stand, and call 15's bug stays a follow-up for the next environment build. The graduates' home: "I think n2 and n12 can go into player opportunity." The merge: "Yes merge batches now too, thank you!" Weather inputs on forecast seasons only: "yes."
+
+16. **The forecast-seasons rule, from now on.**
+    - A weather input is any input built from environment's weather conditions: wind, cold or precipitation, or a tax whose fit includes them.
+    - It is reported on 2019-2021 (observed weather) and 2022 on (the archived forecast) beside the pooled gain.
+    - It graduates only if it clears on 2022 on.
+    - A schedule-only input (dome, turf, rest, altitude, prime time) is not a weather input.
+17. **Tonight's graduates under the rule.** They ran before it, so their verdicts stand as written.
+    - I213 is a season term, not weather.
+    - I214's weather part clears on 2022-2024 (+1.48%, +0.52 to +2.48).
+    - I215 ties on 2022-2024, so `player-opportunity`'s build applies the rule before shipping it: it ships only if 2022 on clears.
+18. **I253** (the CEO's read on dome, rest and prime time) is homed with I214 in `player-opportunity`'s build.
