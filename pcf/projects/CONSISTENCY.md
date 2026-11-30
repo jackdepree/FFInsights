@@ -492,3 +492,16 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | Fumbles lost | 0.07 | 0.04 | 0.45 | | 7.8% | noise |
 | QB-fault sacks (FTN) | 0.38 | -0.07 | 0.00 | | 2.9% | not a trait across seasons |
 | The style ability (method 3) | | 0.62 | 0.35 | 56% | (with season EPA r 0.21) | trait, his (I197) |
+
+## Line play (line-play's exploration, 2026-11-28)
+
+Team-seasons and team-games, 2016-2024 (yards before contact 2018-2024). The details are in `projects/line-play/EXPLORATION.md` and `explore/`.
+
+| Measure | Split half (a full season) | Season to season | Movers | Predicts | Verdict |
+|---|---|---|---|---|---|
+| The line's pressure over expected (the defense's habit out) | 0.59 (0.74) | 0.38 | (team) | previous 8 games: +4.5% of next game's squared error | trait, the line's |
+| The line's yards before contact a carry | 0.38 (0.55) | 0.44 | (team) | near 0 at the game level | trait, the line's (r −0.03 with its pressure: a second trait) |
+| A lineman's ridge plus-minus on pressure | | stayers 0.21 | 0.02 (479) | the five's mean +0.21% beside the line's previous 8 (a tie) | his line's, not his (agrees with F10) |
+| The QB's part of the pressure (the same ridge) | | 0.38 | | | trait, his (agrees with H82) |
+| Continuity: pair games, snaps of the same five | | | | snaps of the five +0.30% beside the previous 8 | between lines only (H139: no learning within a five) |
+
