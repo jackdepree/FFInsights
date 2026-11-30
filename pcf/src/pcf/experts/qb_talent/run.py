@@ -12,6 +12,7 @@ tables to `interim/qb_talent_build/`. The 2025 vault stays closed: no 2025 row i
     python -m pcf.experts.qb_talent.run checks      # the leakage checks
     python -m pcf.experts.qb_talent.run history     # the saved outputs and the MLflow attempt
     python -m pcf.experts.qb_talent.run misses      # where the shipped next-game forecast misses
+    python -m pcf.experts.qb_talent.run spotcheck   # the CEO's spot-check (backup starts, v1)
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ def main(argv: list[str] | None = None) -> None:
     warnings.filterwarnings("ignore")
     p = argparse.ArgumentParser(prog="qb_talent.run")
     p.add_argument("command", choices=["data", "inseason", "next", "runs", "value", "map", "style",
-                                       "yardstick", "checks", "history", "misses"])  # fmt: skip
+                                       "yardstick", "checks", "history", "misses", "spotcheck"])  # fmt: skip
     p.add_argument("--no-log", action="store_true")
     p.add_argument("--refresh", action="store_true")
     a = p.parse_args(argv)
@@ -74,6 +75,10 @@ def main(argv: list[str] | None = None) -> None:
         from pcf.experts.qb_talent import history as H
 
         H.misses()
+    elif a.command == "spotcheck":
+        from pcf.experts.qb_talent import spotcheck as Sc
+
+        Sc.report()
 
 
 if __name__ == "__main__":

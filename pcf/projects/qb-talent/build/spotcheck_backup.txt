@@ -1,0 +1,73 @@
+# The CEO's spot-check: the backup-start miss (2026-11-30)
+
+The CEO: "spot check the backup-start miss please." Odds in `ODDS.md`, written before the run.
+
+Started 2026-11-30 08:24 local.
+
+## 1. Is it real? (shipped next-game forecast, QB games with 15+ dropbacks)
+  every QB game 2016-2024: 4,821 games, average miss -0.011 (-0.018 to -0.004); dropback-weighted -0.015
+  backup starts, the backup's own rows 2016-2024: 721 games, average miss -0.086 (-0.104 to -0.068); dropback-weighted -0.081
+  every QB game 2010-2015: 3,122 games, average miss -0.013 (-0.021 to -0.005); dropback-weighted -0.020
+  backup starts 2010-2015 (the earlier seasons): 450 games, average miss -0.056 (-0.081 to -0.029); dropback-weighted -0.058
+  shuffled copies (2,000, the flag shuffled within season): 0.00% reach -0.086; the copies' 1st percentile -0.033
+
+  by season (backup starts; average miss, 90% resampling weeks; games):
+    2016: -0.097 (-0.146 to -0.036), 54
+    2017: -0.126 (-0.189 to -0.070), 70
+    2018: -0.094 (-0.134 to -0.056), 74
+    2019: -0.110 (-0.162 to -0.051), 75
+    2020: -0.119 (-0.195 to -0.043), 83
+    2021: -0.111 (-0.163 to -0.052), 74
+    2022: -0.059 (-0.092 to -0.024), 108
+    2023: -0.047 (-0.081 to -0.012), 102
+    2024: -0.046 (-0.084 to -0.009), 81
+  below zero in 9 of 9 test seasons
+
+## 2. How the backup came in (2016-2024)
+  usual starter: 3,894 games, average miss +0.005 (-0.003 to +0.013); dropback-weighted -0.002
+  relief: 206 games, average miss -0.042 (-0.083 to +0.001); dropback-weighted -0.036
+  backup start: usual Out or Doubtful: 152 games, average miss -0.117 (-0.153 to -0.080); dropback-weighted -0.118
+  backup start: usual off the roster: 225 games, average miss -0.088 (-0.128 to -0.050); dropback-weighted -0.079
+  backup start: usual on the roster (planned): 344 games, average miss -0.072 (-0.096 to -0.048); dropback-weighted -0.067
+  backup start: usual Out or Doubtful, 2010-2015: 147 games, average miss -0.047 (-0.091 to -0.000); dropback-weighted -0.039
+  backup start: usual off the roster, 2010-2015: 74 games, average miss -0.048 (-0.098 to +0.006); dropback-weighted -0.074
+  backup start: usual on the roster (planned), 2010-2015: 229 games, average miss -0.063 (-0.101 to -0.022); dropback-weighted -0.065
+
+  backup starts by how much of him we'd seen (the pool's dropbacks before the game):
+  under 100: 305 games, average miss -0.141 (-0.168 to -0.115); dropback-weighted -0.137
+  100 to 400: 322 games, average miss -0.060 (-0.082 to -0.037); dropback-weighted -0.052
+  400 or more: 94 games, average miss -0.001 (-0.052 to +0.047); dropback-weighted -0.010
+
+  backup starts by start in his run (1 = his first backup start of the season for this team):
+  first: 286 games, average miss -0.117 (-0.145 to -0.089); dropback-weighted -0.103
+  second to fourth: 349 games, average miss -0.075 (-0.098 to -0.051); dropback-weighted -0.076
+  fifth on: 86 games, average miss -0.033 (-0.088 to +0.021); dropback-weighted -0.027
+
+## 3. Replacement level (EPA a dropback over the situation, seasons before T)
+  season: today's (backup starters' mean forecast) | averaged (their actual EPA a dropback) | backup starts behind it
+    2010: -0.026 | -0.093 | 265
+    2011: -0.028 | -0.090 | 345
+    2012: -0.028 | -0.093 | 424
+    2013: -0.030 | -0.099 | 478
+    2014: -0.029 | -0.093 | 559
+    2015: -0.028 | -0.088 | 634
+    2016: -0.028 | -0.087 | 715
+    2017: -0.028 | -0.089 | 769
+    2018: -0.029 | -0.094 | 839
+    2019: -0.028 | -0.094 | 913
+    2020: -0.027 | -0.096 | 988
+    2021: -0.027 | -0.098 | 1,071
+    2022: -0.027 | -0.098 | 1,145
+    2023: -0.026 | -0.097 | 1,253
+    2024: -0.026 | -0.095 | 1,355
+  usual starters' own average miss 2016-2024 (the forecast's general level): +0.005; dropback-weighted -0.002
+
+## 4. Does a walk-forward backup-start offset help the shipped forecast?
+  test seasons 2016-2024: every QB game +1.26% (+0.78 to +1.85), n 4821; backup starts +7.72% (+5.16 to +10.31), n 721
+    offsets used: 2016 -0.060; 2017 -0.063; 2018 -0.068; 2019 -0.070; 2020 -0.073; 2021 -0.077; 2022 -0.079; 2023 -0.077; 2024 -0.075
+    gain by season: 2016 +1.2%; 2017 +1.7%; 2018 +1.5%; 2019 +1.7%; 2020 +1.8%; 2021 +1.2%; 2022 +1.2%; 2023 +0.6%; 2024 +0.3%
+  earlier seasons 2010-2015: every QB game +0.62% (+0.06 to +1.24), n 3122; backup starts +3.75% (+0.40 to +7.09), n 450
+    offsets used: 2010 -0.069; 2011 -0.067; 2012 -0.069; 2013 -0.073; 2014 -0.066; 2015 -0.063
+    gain by season: 2010 +0.3%; 2011 +1.2%; 2012 +1.3%; 2013 +0.1%; 2014 +0.4%; 2015 +0.4%
+
+Ended 2026-11-30 08:24 local.

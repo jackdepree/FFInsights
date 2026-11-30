@@ -51,7 +51,10 @@ def frame_for(rows: pl.DataFrame) -> pl.DataFrame:
         bo[int(T)] = float(st.wls(X[ok], yf[ok], x["w"][ok])[1])
     b_opp = np.array([bo.get(int(t), np.nan) for t in r["season"]])
     opp = ((r["pre_ae"].fill_null(0) + 0.5 * r["h_ae"].fill_null(0)) / (r["pre_an"].fill_null(0) + 0.5 * r["h_an"].fill_null(0) + kd)).to_numpy()
-    return r.with_columns(qbt_game=c("qbt_rate") + pl.Series(b_opp * opp)).select("gsis_id", "game_id", "qbt_rate", "qbt_game")
+    bko = pl.read_parquet(D.cache_dir() / "values.parquet").select("game_id", "team", "qb_id", "bk_off")
+    r = r.with_columns(qbt_game=c("qbt_rate") + pl.Series(b_opp * opp)).join(bko, on=["game_id", "team"], how="left")
+    r = r.with_columns(qbt_v2=c("qbt_game") + pl.when(c("gsis_id") == c("qb_id")).then(c("bk_off")).otherwise(0.0).fill_null(0.0))
+    return r.select("gsis_id", "game_id", "qbt_rate", "qbt_game", "qbt_v2")
 
 
 def report() -> dict:
@@ -67,7 +70,8 @@ def report() -> dict:
         cover = f["qbt_rate"].is_finite().mean()
         groups = board.base.expert_groups()
         beside = ("participation",) if "participation" in groups else ()
-        for name, cols in (("his rate (rung 2's QB part)", ["qbt_rate"]), ("his rate plus the opponent (rung 2)", ["qbt_game"])):
+        for name, cols in (("his rate (rung 2's QB part)", ["qbt_rate"]), ("his rate plus the opponent (rung 2)", ["qbt_game"]),
+                           ("rung 2 with the backup-start offset (v2, shipped)", ["qbt_v2"])):  # fmt: skip
             fr = f.select(*board.keys, *cols)
             r = Y.score_input(board, fr, f"qb-talent {name}", beside=beside, copies=K.COPIES)
             res[(horizon, name)] = r

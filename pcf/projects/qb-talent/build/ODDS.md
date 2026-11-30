@@ -80,3 +80,26 @@ The vault stays closed (the task: "the 2025 vault stays closed"). If the CEO ope
 - **Pass rule, next season:** rung 1 (or the shipped rung) beats the league average on 2025 (targets with 200+ dropbacks in 2024 and 2025), QBs resampled, interval above 0. **Odds: 85%**, about +14% (0% to +28%; about 30 QBs).
 - **Pass rule, next game:** the shipped in-season rung beats rung 1 on 2025's QB games with 15+ dropbacks, interval above 0. **Odds: 70%** for rung 2 (+2%, 0 to +4%); 50% for the rating if it ships (+2.5%, -0.5% to +5%).
 - **The market check on 2025:** the slope's interval includes the test seasons' middle: 75%.
+
+## The CEO's spot-check: the backup-start miss (written 2026-11-30, before the run)
+
+The CEO, 2026-11-30: "spot check the backup-start miss please." The miss: on backup starts, the shipped next-game forecast runs 0.074 EPA a dropback high (765 QB games, 2016-2024).
+
+| Bet | Claude's odds | Size |
+|---|---|---|
+| The miss is real: below zero in 6+ of 9 test seasons, and fewer than 1 in 100 shuffled copies of the tag (within season) reach it | 85% | about −0.07 (−0.10 to −0.04) |
+| It holds on the earlier seasons (2010-2015, below zero) | 75% | about −0.06 (−0.11 to −0.01) |
+| By how the backup came in: injury starts (the usual starter listed Out) miss more than planned starts (not listed Out: benchings, rookies taking over, rest) | 55% | injury −0.09 (−0.14 to −0.04); planned −0.05 (−0.11 to +0.01) |
+| Relief appearances (he came in mid-game, 15+ dropbacks, then the next game's forecast) aren't part of the tag; their own miss is below zero | 60% | −0.04 (−0.10 to +0.02) |
+| An averaged replacement level (backup starts' actual EPA a dropback, earlier seasons, one number per season) sits below today's −0.027 | 85% | about −0.10 (−0.14 to −0.06) |
+| A walk-forward backup-start offset on the shipped next-game forecast (the earlier seasons' mean miss on backup starts) is a clear gain on all QB games | 55% | +0.5% (−0.1% to +1.2%); on backup starts +4% (−1% to +9%) |
+
+**Added after the spot-check's first run, before the follow-ons ran (2026-11-30):** the miss is real (−0.086, 9 of 9 seasons, no copy reaches it) and the offset is a clear gain, so the averaged replacement level and the offset go into v2. Odds for what they move:
+
+| Bet | Claude's odds | Size |
+|---|---|---|
+| An average usual starter's value with the averaged replacement level | — | about +4.4 points a game (+3.9 to +4.9), from +2.05 |
+| The spread's slope on our value difference falls once backup starters carry the offset (it widens the difference) | 70% | about 0.45 (0.35 to 0.56), from 0.55 |
+| The margin's slope stays within 0.15 of 0.80 | 60% | about 0.72 (0.55 to 0.90) |
+| The yardstick (passing yards next game, beside participation): the offset's rung 2 clears and beats 19 copies | 65% | about +1.3% (+0.4% to +2.4%), from +1.09% |
+| The backup-start tag no longer flags in the miss lenses | 75% | its average miss within ±0.02 |

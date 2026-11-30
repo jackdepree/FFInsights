@@ -1,16 +1,18 @@
 # qb-talent downstream: the in-season rate on the yardstick's QB passing yards
 
-Started 2026-11-29 23:46 local.
+Started 2026-11-30 08:27 local.
 
 | Board | Input | Rows | Gain (share of squared error) | 90% interval | Range score change | Copies' best | Counts |
 |---|---|---|---|---|---|---|---|
 | passing next | his rate (rung 2's QB part) | 3,413 | +0.70% | -0.00% to +1.36% | +0.17% | +0.33% | False |
 | passing next | his rate plus the opponent (rung 2) | 3,413 | +1.09% | +0.23% to +1.85% | +0.58% | +0.31% | True |
+| passing next | rung 2 with the backup-start offset (v2, shipped) | 3,413 | +0.20% | -0.36% to +0.72% | +0.19% | +0.26% | False |
 
   passing next: board rows with a qb-talent rate 100.0% (the rest get the median); beside ('participation',)
 | passing rest | his rate (rung 2's QB part) | 3,413 | -0.23% | -0.92% to +0.39% | +0.43% | +0.19% | False |
 | passing rest | his rate plus the opponent (rung 2) | 3,413 | +0.22% | -0.42% to +0.81% | +1.18% | +0.14% | False |
+| passing rest | rung 2 with the backup-start offset (v2, shipped) | 3,413 | -0.46% | -0.97% to +0.01% | +0.64% | +0.12% | False |
 
   passing rest: board rows with a qb-talent rate 100.0% (the rest get the median); beside ('participation',)
 
-Ended 2026-11-29 23:47 local.
+Ended 2026-11-30 08:28 local.

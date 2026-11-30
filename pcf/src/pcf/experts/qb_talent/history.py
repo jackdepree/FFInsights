@@ -4,8 +4,10 @@ and its MLflow attempt. Each variant is `outputs/qb-talent/<variant>/<run_id>/hi
 - `talent` (in season, per QB game, keys `game_id`, `gsis_id`): `talent_epa_per_dropback`, his
   true talent before the game (rung 2's QB part: his pooled rate times the fitted weight, over the
   league average), q10-q90 from its posterior spread; `next_game_epa_per_dropback`, the shipped
-  in-season forecast (rung 2: his part plus the opponent's), q10-q90 adding the game's noise at
-  his expected dropbacks; `rest_epa_per_dropback`, rung 2 fit to the rest of the season, q10-q90
+  in-season forecast (rung 2: his part plus the opponent's; v2 adds the walk-forward backup-start
+  offset when he starts a backup start, decision 0061, call 44), q10-q90 adding the game's noise at
+  his expected dropbacks; `next_game_epa_per_dropback_rung2`, the same without the offset (v1's
+  shipped forecast, a reading kept for the yardstick's passing board, call 45); `rest_epa_per_dropback`, rung 2 fit to the rest of the season, q10-q90
   at his expected dropbacks over the team's games left.
 - `rating` (in season, per QB game): `rating_qb` and `rating_opponent_defense`, the rating's
   pre-game means with their 80% ranges (a reading: the rating ties on the next game and doesn't
@@ -50,7 +52,7 @@ from pcf.experts.qb_talent import inseason as I
 from pcf.experts.qb_talent import value as V
 
 c = pl.col
-MODEL, VERSION = "qb-talent", "v1"
+MODEL, VERSION = "qb-talent", "v2"  # v2: the CEO's spot-check (2026-11-30), calls 43-44
 STD = ["as_of", "quantity", "mean", "q10", "q50", "q90", "model", "model_version", "run_id", "train_end", "cadence"]
 # the CEO's product rule and the map's corners, as the card shows them
 LUCK = {"interception", "int_not_worthy", "fumble_lost"}
@@ -93,11 +95,17 @@ def talent_and_rating(o: dict, run_id: str) -> tuple[pl.DataFrame, pl.DataFrame,
                      "pre_q", "var_q", "pre_d", "var_d").with_columns(
         rate=rt["rate"], rate_sd=rt["rate_sd"], nexp=pl.Series(nexp), r2=o["next"]["r2"], r2_rest=o["rest"]["r2"],
     ).join(left, on=["game_id", "posteam"], how="left").with_columns(c("left").fill_null(1))  # fmt: skip
+    # v2: the backup-start offset (value.py writes it per team-game, known before kickoff)
+    bko = pl.read_parquet(D.cache_dir() / "values.parquet").select("game_id", c("team").alias("posteam"), "qb_id", "bk_off")
+    base = base.join(bko, on=["game_id", "posteam"], how="left").with_columns(r2_v1=c("r2")).with_columns(
+        r2=c("r2") + pl.when(c("gsis_id") == c("qb_id")).then(c("bk_off")).otherwise(0.0).fill_null(0.0))
     sig2 = o["sig2"]
     parts = [
         _amount(base, "talent_epa_per_dropback", c("rate"), c("rate_sd")),
         _amount(base, "next_game_epa_per_dropback", c("r2"), (c("rate_sd") ** 2 + sig2 / c("nexp")).sqrt()),
         _amount(base, "rest_epa_per_dropback", c("r2_rest"), (c("rate_sd") ** 2 + sig2 / (c("nexp") * c("left"))).sqrt()),
+        # a reading: v1's rung 2 without the offset (the yardstick's passing board reads it better, call 45)
+        _amount(base, "next_game_epa_per_dropback_rung2", c("r2_v1"), (c("rate_sd") ** 2 + sig2 / c("nexp")).sqrt()),
     ]
     keep = ["game_id", "gsis_id", "season", "week", "posteam", "defteam"]
     tal = pl.concat([p.select(*keep, "quantity", "mean", "q10", "q90") for p in parts]).filter(c("mean").is_finite(), c("q10").is_finite(), c("season") > D.FIRST)
@@ -125,7 +133,7 @@ def value_rows(run_id: str) -> pl.DataFrame:
     tg = D.load("team_games").select("game_id", "team", "kickoff")
     left = tg.with_columns(left=pl.int_range(pl.len(), 0, -1).over(pl.col("game_id").str.slice(0, 4), "team", order_by="kickoff")).select("game_id", "team", "left")
     v = v.filter(c("value").is_finite(), c("value_q10").is_finite(), c("value_q90").is_finite()).join(left, on=["game_id", "team"], how="left")
-    extra = ["pass_value", "run_value", "repl", "repl_runs", "premium", "exp_db", "backup", "usual"]
+    extra = ["pass_value", "run_value", "repl", "repl_v1", "bk_off", "repl_runs", "premium", "exp_db", "backup", "usual"]
     keep = ["game_id", "team", "season", "week", c("qb_id").alias("gsis_id")]
     lo, hi = pl.min_horizontal("value_q10", "value_q90"), pl.max_horizontal("value_q10", "value_q90")
     game = v.select(*keep, *extra, usual_value=c("us_value"), quantity=pl.lit("value_points_game"), mean=c("value"), q10=lo, q90=hi, kickoff=c("kickoff"))
@@ -264,9 +272,9 @@ def save(no_log: bool = False) -> dict:
     lk = K.report_dir() / "leakage.txt"
     passed = lk.exists() and "FAIL" not in lk.read_text(encoding="utf-8")
     train_end = D.qb_games()["known_at"].max()
-    with tracking.attempt(D.ID, train_end=train_end, name="qb-talent v1",
+    with tracking.attempt(D.ID, train_end=train_end, name="qb-talent v2",
                           params={"copies": K.COPIES, "test": "2016-2024", "earlier": "2010-2015", "vault": "closed",
-                                  "next_season": "rung 1", "in_season": "rung 2"}) as run:  # fmt: skip
+                                  "next_season": "rung 1", "in_season": "rung 2 + backup-start offset", "replacement": "averaged backup starts"}) as run:  # fmt: skip
         run_id = run.info.run_id
         tabs, cov = build(run_id)
         for k, v in tabs.items():

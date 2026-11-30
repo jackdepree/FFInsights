@@ -7,8 +7,14 @@ calls 18-23). Writes `value.txt`.
 - **A backup start** is a team-game whose starting QB (`team_game.qb_id`, known before kickoff)
   isn't the usual starter: the most dropbacks in the team's earlier games that season; in its
   first game, last season's main QB if he's on its first-game roster, else the starter.
-- **Replacement level** for season T is the mean pre-game rate of the starters in backup starts of
-  seasons before T.
+- **Replacement level** for season T (v2, the CEO's spot-check, 2026-11-30; decision 0061, call 43)
+  is the backup starters' actual EPA a dropback in backup starts of seasons before T (2007 on,
+  games with 15+ dropbacks, dropback-weighted): one generalized number a season, never the
+  individual backup (the CEO: "we should not use the actual individual's backup as the value").
+  v1's level, their mean pre-game rate, ran 0.07 too kind and is kept as `repl_v1`.
+- **The backup-start offset** (v2, call 44): in a backup start, the starter's rate adds the mean
+  miss of the shipped next-game forecast on backup starts of seasons before T (2007 on, 15+
+  dropbacks), walk-forward.
 - **Value (passing)** = (his rate - replacement) x his team's expected dropbacks a game (last
   season's a game, then this season's so far, shrunk with 4 games of last season's weight).
   **Running** = (his designed runs a game - a replacement's) x the QB-run premium (QB seasons with
@@ -144,19 +150,24 @@ def values(o: dict | None = None) -> dict:
     us_ = rate_at(tg.select("season", c("usual").alias("id"), "kickoff"), clock, s, co, pull)
     tg = tg.with_columns(st_rate=st_["rate"], st_sd=st_["rate_sd"], st_runs=st_["runs_g"], st_seen=st_["seen"],
                          us_rate=us_["rate"], us_runs=us_["runs_g"])  # fmt: skip
+    seasons = sorted(tg["season"].unique().to_list())
+    sb = starter_games(o, tg, g)
+    off = backup_offsets(sb, seasons)
+    tg = tg.with_columns(bk_off=pl.when(c("backup")).then(c("season").replace_strict(off, default=0.0)).otherwise(0.0).fill_null(0.0))
+    tg = tg.with_columns(st_rate=c("st_rate") + c("bk_off"))
     # replacement level and premium, from earlier seasons only
     bk = tg.filter(c("backup"), c("st_rate").is_finite())
-    seasons = sorted(tg["season"].unique().to_list())
-    repl, repl_runs, prem = {}, {}, {}
+    repl, repl_v1, repl_runs, prem = averaged_replacement(sb, seasons), {}, {}, {}
     pr = Ru.premium()
     for T in seasons:
         e = bk.filter(c("season") < T)
-        repl[T] = float(e["st_rate"].mean()) if e.height >= 20 else np.nan
+        repl_v1[T] = float((e["st_rate"] - e["bk_off"]).mean()) if e.height >= 20 else np.nan
         repl_runs[T] = float(e["st_runs"].mean()) if e.height >= 20 else np.nan
         ps = [v for t, v in pr.items() if t < T]
         prem[T] = float(np.mean(ps)) if ps else np.nan
     tg = tg.with_columns(
         repl=c("season").replace_strict(repl, default=None).cast(pl.Float64),
+        repl_v1=c("season").replace_strict(repl_v1, default=None).cast(pl.Float64),
         repl_runs=c("season").replace_strict(repl_runs, default=None).cast(pl.Float64),
         premium=c("season").replace_strict(prem, default=None).cast(pl.Float64),
     )
@@ -169,7 +180,39 @@ def values(o: dict | None = None) -> dict:
         value_q10=(c("st_rate") - K.Z80 * c("st_sd") - c("repl")) * c("exp_db") + c("run_value"),
         value_q90=(c("st_rate") + K.Z80 * c("st_sd") - c("repl")) * c("exp_db") + c("run_value"),
     ).with_columns(delta=c("value") - c("us_value"))
-    return {"team_games": tg, "repl": repl, "repl_runs": repl_runs, "premium": prem, "coefs": co, "o": o}
+    return {"team_games": tg, "repl": repl, "repl_v1": repl_v1, "repl_runs": repl_runs, "premium": prem,
+            "offsets": off, "coefs": co, "o": o}  # fmt: skip
+
+
+def starter_games(o: dict, tg: pl.DataFrame, g: pl.DataFrame) -> pl.DataFrame:
+    """Every QB game the rung 2 forecast scored (15+ dropbacks), with whether he started a backup
+    start: season, y (his EPA a dropback), r2 (the forecast), db, epa_x, bstart."""
+    x = o["next"]
+    fr = o["frame"].select("game_id", "id", "posteam", "season").with_columns(
+        y=pl.Series(x["y"]), r2=pl.Series(x["r2"]), sc=pl.Series(x["scored"]))
+    fr = fr.filter(c("sc"), c("y").is_finite(), c("r2").is_finite())
+    fr = fr.join(g.select("game_id", "id", "db", "epa_x"), on=["game_id", "id"], how="left").filter(c("db") >= K.GAME_FLOOR)
+    t = tg.select("game_id", c("team").alias("posteam"), "qb_id", "backup")
+    fr = fr.join(t, on=["game_id", "posteam"], how="left")
+    return fr.with_columns(bstart=((c("id") == c("qb_id")) & c("backup")).fill_null(False))
+
+
+def backup_offsets(sb: pl.DataFrame, seasons, first: int = D.FIRST + 1) -> dict[int, float]:
+    """Per season T: the mean miss (y - r2) of backup starters in seasons first..T-1 (0 if under 20)."""
+    out = {}
+    for T in seasons:
+        e = sb.filter(c("bstart"), c("season") < T, c("season") >= first)
+        out[int(T)] = float((e["y"] - e["r2"]).mean()) if e.height >= 20 else 0.0
+    return out
+
+
+def averaged_replacement(sb: pl.DataFrame, seasons, first: int = D.FIRST + 1) -> dict[int, float]:
+    """Per season T: backup starters' actual EPA a dropback in seasons first..T-1, dropback-weighted."""
+    out = {}
+    for T in seasons:
+        e = sb.filter(c("bstart"), c("season") < T, c("season") >= first)
+        out[int(T)] = float(e["epa_x"].sum() / e["db"].sum()) if e.height >= 20 else np.nan
+    return out
 
 
 def market(tg: pl.DataFrame, y_col: str, seasons, draws: int = 1000) -> dict:
@@ -210,7 +253,9 @@ def report() -> dict:
     out("# qb-talent build: his value in points against a replacement, and the market check (I199)", "", f"Started {datetime.now():%Y-%m-%d %H:%M} local.")
     v = values()
     tg = v["team_games"]
-    out("  replacement level by season (the mean pre-game rate of backup starters in earlier seasons, EPA a dropback over the situation): " + "; ".join(f"{t} {x:+.3f}" for t, x in v["repl"].items() if np.isfinite(x)))
+    out("  replacement level by season (v2: backup starters' actual EPA a dropback in backup starts of earlier seasons, over the situation): " + "; ".join(f"{t} {x:+.3f}" for t, x in v["repl"].items() if np.isfinite(x)))
+    out("  v1's level (their mean pre-game rate, too kind): " + "; ".join(f"{t} {x:+.3f}" for t, x in v["repl_v1"].items() if np.isfinite(x)))
+    out("  the backup-start offset on the starter's rate (earlier seasons' mean miss on backup starts): " + "; ".join(f"{t} {x:+.3f}" for t, x in v["offsets"].items() if x))
     out("  a replacement's designed runs a game: " + "; ".join(f"{t} {x:.2f}" for t, x in v["repl_runs"].items() if np.isfinite(x)))
     out("  the QB-run premium used (20+ run seasons, earlier seasons' mean): " + "; ".join(f"{t} {x:+.3f}" for t, x in v["premium"].items() if np.isfinite(x)))
     bk = tg.filter(c("backup"))
@@ -228,7 +273,8 @@ def report() -> dict:
     out("  the most valuable starter each season (8+ starts; points a game, running part): " + "; ".join(f"{r_['season']} {r_['name']} {r_['v']:+.1f} ({r_['runv']:+.1f})" for r_ in top.iter_rows(named=True)))
     out(f"  the best season's value: {per['v'].max():+.2f} points a game ({per['v'].max() * SEASON_GAMES:+.0f} a season)")
     res = {"starter_mean": float(starters["value"].mean()), "best": float(per["v"].max()),
-           "repl_2024": v["repl"].get(2024), "premium_2024": v["premium"].get(2024)}  # fmt: skip
+           "repl_2024": v["repl"].get(2024), "repl_v1_2024": v["repl_v1"].get(2024), "offset_2024": v["offsets"].get(2024),
+           "premium_2024": v["premium"].get(2024)}  # fmt: skip
     out("", "## The market check (I199): beta = market points per point of our value")
     for lab, yrs in (("test seasons 2016-2024", K.TEST), ("earlier seasons 2008-2015", tuple(range(2008, 2016))), ("all 2008-2024", tuple(range(2008, 2025)))):
         for ycol, nm in (("spread", "the closing spread"), ("margin", "the actual margin (second reading)"),

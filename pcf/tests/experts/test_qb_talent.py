@@ -123,3 +123,23 @@ def test_market_slope_recovers_beta_beside_team_season_effects():
 def test_code_scan_allows_only_named_reads():
     ok, msg = Ch.gateway_only()
     assert ok, msg
+
+
+def test_backup_offset_and_replacement_read_earlier_seasons_only():
+    # v2 (the CEO's spot-check, decision 0061, calls 43-44): season T's offset and replacement
+    # level come from backup starts of seasons before T; season T's own rows never move them
+    rows = []
+    for season, miss, rate in ((2010, -0.10, -0.2), (2011, -0.05, -0.1), (2012, 9.0, 5.0)):
+        for _ in range(25):
+            for bstart, y, e in ((True, miss, rate * 30), (False, 1.0, 30.0)):
+                rows.append(
+                    {"season": season, "bstart": bstart, "y": y, "r2": 0.0, "epa_x": e, "db": 30.0}
+                )
+    sb = pl.DataFrame(rows)
+    off = V.backup_offsets(sb, [2010, 2011, 2012, 2013], first=2010)
+    assert off[2010] == 0.0  # nothing earlier: no offset
+    assert off[2011] == pytest.approx(-0.10) and off[2012] == pytest.approx(-0.075)
+    assert off[2013] == pytest.approx((-0.10 - 0.05 + 9.0) / 3)  # 2012 counts only from 2013
+    rp = V.averaged_replacement(sb, [2010, 2012], first=2010)
+    assert np.isnan(rp[2010])
+    assert rp[2012] == pytest.approx(-0.15)  # backups only, dropback-weighted
