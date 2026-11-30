@@ -136,3 +136,6 @@ Every call below is a technical call (CLAUDE.md, "Technical calls and taste call
     - **The rest of the season:** it clears on 2016-2024 and ties on 2010-2015 (−0.05 to +7.63), which isn't a reversal under W14 as amended.
     - **The rating (rung 3) doesn't ship:** it ties rung 2 on the next game (+0.55%, −0.08 to +1.29) and loses on the rest of the season (−6.23%).
 41. **No model is registered in MLflow's registry tonight.** The histories are pinned in the registry's `history_runs`, as aging's were. Registration waits for the CEO's merge approval.
+42. **One expert, with some retrospective rows.** The registry keeps qb-talent's cadence `[in_season]`, as the brief set it. Three histories (`next_season`, `traits`, `map`) are retrospective, and each of their rows says so in its `cadence` column. The gateway then shows them to an in-season reader only for finished seasons (rule m).
+    - **Rule m's split** into two experts (`qb-talent` and a `qb-talent-retro`) wasn't made, since the brief agreed one expert. The map is the only output that reads post-season data (participation, FTN, NGS, PFR).
+    - **If the CEO vetoes this,** the map and the style ability move to a retrospective expert of their own, with no change to their numbers.

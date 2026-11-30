@@ -277,3 +277,11 @@
 | **A bad-weather game** | Outdoors with 10+ mph wind, 0.02+ inches an hour of precipitation, or 40°F or colder | environment RESULTS (decision 0057) |
 | **The wind bet** | The under, when the linear tax's total sits 1.5+ points below the close (I194); discovery only | environment RESULTS (decision 0057) |
 | **The forecast's miss** | The forecast less the observed weather for the same game and hours (2022-2024: wind −1.14 mph, sd 2.16) | environment RESULTS (decision 0057) |
+| **EPA over the situation** | A dropback's (or a run's) EPA less the season's league mean in its cell: down, distance in four bands, field in four zones, score in three states | qb-talent BRIEF (decision 0055, call 3) |
+| **A QB designed run** | A run play (not a dropback, not a kneel) whose rusher has 50+ dropbacks that season; its EPA is over all runs in its cell | qb-talent RESULTS (decision 0061) |
+| **The QB-run premium** | The league's designed-run EPA a carry for QBs over all runs in the same cells, from QB seasons with 20+ designed runs (+0.11, 2006-2024) | qb-talent RESULTS (decision 0061) |
+| **The pooled QB rate** (rung 2) | His EPA per dropback over this season's earlier games and the two seasons before, weighted 1, δ, δ² (δ 0.5), shrunk by k; beside the opponent's pooled allowed rate (this season's games plus half of last season's, shrunk by kd) | qb-talent RESULTS (decision 0061) |
+| **A backup start** | A team-game whose starting QB isn't the usual starter (most dropbacks in the team's earlier games that season; in week 1, last season's main QB if on the first-game roster) | qb-talent RESULTS (decision 0061) |
+| **QB replacement level** | The mean pre-game rate of starters in backup starts of earlier seasons (−0.027 EPA a dropback); not the fantasy "replacement level" above | qb-talent RESULTS (decision 0061) |
+| **QB value in points** | (His rate − replacement) × his team's expected dropbacks a game + (his designed runs a game − a replacement's) × the premium, in points a game | qb-talent RESULTS (decision 0061) |
+| **The card** (`card`) | How a stat is shown on a QB's card: his, luck (interceptions, by the CEO's product rule), not his, teammates, defense, neither | qb-talent RESULTS (decision 0061) |
