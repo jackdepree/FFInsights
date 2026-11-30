@@ -244,6 +244,12 @@ Relayed from the build chat, word for word:
 5. **The vault:** not answered; it stays closed.
 6. **Technical calls:** "no vetoes." (Calls 1-42.) Calls 43-45 are new, from the spot-check, and are listed for veto.
 
+**The second round** (after the spot-check, relayed from the build chat, word for word):
+
+7. **Calls 43-45:** "no vetoes." v2 stands: the averaged replacement level, the backup-start offset in the shipped next-game forecast, and the saved rung 2 reading.
+8. **The merge:** "yes please merge into main." Main is merged into this branch (W21); the build chat merges it into main.
+9. **Why a barely-seen backup plays worse than his numbers:** "yes I would argue that when we have observed his play time, the backup played in either garbage time or that the team changed the game plan to fit his needs. But when the backup is forced to play spontaneously then he performs worse because the situation is unfavorable. It could even be the case that they play more often against good defenses or that they play in poor situations (even for the starter) because the start has gotten hurt or benched. I would argue that starters are more likely to get hurt when they are in more stressful and difficult situations because they are pushing their bodies harder. You can log that as a hunch for 40% confidence." Logged as **H137** (open, the CEO's 40%; Claude's odds beside them), homed in night batch N4 with I247, which reads the same rows.
+
 ## The spot-check: the backup-start miss (2026-11-30)
 
 `build/spotcheck_backup.txt` (`python -m pcf.experts.qb_talent.run spotcheck`, on v1's saved history); odds in ODDS.md before the run.
@@ -274,6 +280,6 @@ Relayed from the build chat, word for word:
 
 ## Open questions for the CEO
 
-1. **Calls 43-45 (decision 0061), for veto:** the averaged replacement level, the backup-start offset in the shipped next-game forecast (v2), and the saved rung 2 reading for the passing board.
-2. **The vault:** keep it closed (Claude's default), or open it once for next season and next game? (Not answered on 2026-11-30.)
-3. **The merge,** with v2 shipping.
+1. **The vault:** keep it closed (Claude's default), or open it once for next season and next game? (Not answered on 2026-11-30; it stays closed.)
+
+Answered on 2026-11-30: calls 1-45 (no vetoes), H136 (closed failed), the spot-check (done, v2), replacement level, the yardstick and the rating, the merge (yes).

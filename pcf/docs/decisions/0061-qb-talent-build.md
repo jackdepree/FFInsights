@@ -1,6 +1,6 @@
 # 0061: qb-talent's build, its technical calls
 
-**Date:** 2026-11-29 (the night of 29-30 November) · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `qb-talent` (the build of the agreed brief, `projects/qb-talent/BRIEF.md`; the CEO's approvals, 2026-11-28: "1; yes I approve. 2; yes the brief should add value in points to his team. 3; agree as is. 4; qb talent build will run when I give the go"; the go, 2026-11-29: "start both") · **Results:** `projects/qb-talent/RESULTS.md` · **Odds:** `projects/qb-talent/build/ODDS.md`, written before any result · **Vetoes:** none on calls 1-42 (the CEO, 2026-11-30: "no vetoes."); calls 43-45 (the spot-check, 2026-11-30) pending
+**Date:** 2026-11-29 (the night of 29-30 November) · **Decided by:** Claude (technical calls, for the CEO's veto) · **Project:** `qb-talent` (the build of the agreed brief, `projects/qb-talent/BRIEF.md`; the CEO's approvals, 2026-11-28: "1; yes I approve. 2; yes the brief should add value in points to his team. 3; agree as is. 4; qb talent build will run when I give the go"; the go, 2026-11-29: "start both") · **Results:** `projects/qb-talent/RESULTS.md` · **Odds:** `projects/qb-talent/build/ODDS.md`, written before any result · **Vetoes:** none (the CEO, 2026-11-30: "no vetoes." on calls 1-42, and again on calls 43-45) · **Merge:** approved (the CEO, 2026-11-30: "yes please merge into main.")
 
 Every call below is a technical call (CLAUDE.md, "Technical calls and taste calls"). The CEO may veto any of them before the merge. The taste calls are questions in RESULTS.md ("Open questions for the CEO"). The call numbers are the ones the code's docstrings cite.
 
@@ -169,3 +169,6 @@ Relayed from the build chat, word for word:
 4. "yes I think we can test the qb rate in the yardstick. Yes the play by play rating can stay as a saved reading." (Tested on the passing board, F188 and call 45. A standard yardstick input is crude-forecaster's change, I246. The rating stays saved.)
 5. The vault wasn't answered; it stays closed.
 6. "no vetoes." (Calls 1-42.)
+7. On calls 43-45: "no vetoes." They stand.
+8. "yes please merge into main."
+9. On why a barely-seen backup plays worse than his numbers: "yes I would argue that when we have observed his play time, the backup played in either garbage time or that the team changed the game plan to fit his needs. But when the backup is forced to play spontaneously then he performs worse because the situation is unfavorable. It could even be the case that they play more often against good defenses or that they play in poor situations (even for the starter) because the start has gotten hurt or benched. I would argue that starters are more likely to get hurt when they are in more stressful and difficult situations because they are pushing their bodies harder. You can log that as a hunch for 40% confidence." (Logged as H137, open, homed in night batch N4.)
