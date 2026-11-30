@@ -1,0 +1,18 @@
+I229: QB and TE touch share, next season: the career stage by era (aging's walk, refit here; players resampled)
+
+### QB (shipped `plain+years+age`; 583 rows 2010-2015, 898 rows 2016-2024)
+- 2010-2015: shipped vs plain +0.26% (-1.29% to +1.93%); with the era term vs plain -0.33% (-3.29% to +2.96%) (vs shipped -0.59% (-2.84% to +1.78%)); with rotation vs plain +3.95% (+1.11% to +6.99%) (vs shipped +3.71% (+1.37% to +6.22%))
+- 2016-2024: shipped vs plain +2.06% (+0.59% to +3.44%); with the era term vs plain +0.72% (-0.57% to +2.05%) (vs shipped -1.37% (-2.96% to +0.22%)); with rotation vs plain +2.87% (+0.36% to +5.19%) (vs shipped +0.83% (-1.04% to +2.61%))
+- the stage curve fit on 2016-on rows only (targets 2017-2024): vs the shipped fit on everything -0.67% (-3.01% to +1.51%); vs plain +1.79% (-1.20% to +4.53%)
+- shipped vs plain by target season: 2007 -0.9%, 2008 +2.7%, 2009 +1.5%, 2010 +1.1%, 2011 +5.5%, 2012 +1.0%, 2013 -4.3%, 2014 -5.4%, 2015 +1.5%, 2016 +3.7%, 2017 -3.0%, 2018 +0.3%, 2019 +1.1%, 2020 -2.0%, 2021 +3.9%, 2022 +4.5%, 2023 +6.7%, 2024 -0.6%
+- rotation (one less the top player's share of the team's QB touches), league mean by input season: 2008 0.14, 2009 0.17, 2010 0.17, 2011 0.17, 2012 0.12, 2013 0.17, 2014 0.16, 2015 0.16, 2016 0.12, 2017 0.15, 2018 0.14, 2019 0.15, 2020 0.16, 2021 0.16, 2022 0.20, 2023 0.20
+
+### TE (shipped `plain+years+mileage`; 742 rows 2010-2015, 1255 rows 2016-2024)
+- 2010-2015: shipped vs plain +0.07% (-2.92% to +2.89%); with the era term vs plain -0.97% (-4.30% to +2.03%) (vs shipped -1.04% (-1.90% to -0.10%)); with rotation vs plain +0.70% (-2.28% to +3.32%) (vs shipped +0.62% (-0.13% to +1.31%))
+- 2016-2024: shipped vs plain +5.86% (+4.01% to +7.62%); with the era term vs plain +5.46% (+3.29% to +7.63%) (vs shipped -0.43% (-1.24% to +0.39%)); with rotation vs plain +6.17% (+4.36% to +7.96%) (vs shipped +0.33% (-0.22% to +0.93%))
+- the stage curve fit on 2016-on rows only (targets 2017-2024): vs the shipped fit on everything -2.18% (-4.33% to -0.11%); vs plain +4.12% (+0.90% to +7.06%)
+- shipped vs plain by target season: 2007 +4.0%, 2008 -1.9%, 2009 +9.4%, 2010 +3.9%, 2011 +3.8%, 2012 +1.5%, 2013 -6.5%, 2014 +1.2%, 2015 -2.4%, 2016 +3.7%, 2017 +3.9%, 2018 +6.8%, 2019 +6.0%, 2020 +6.6%, 2021 +6.5%, 2022 +13.8%, 2023 +5.1%, 2024 +0.8%
+- rotation (one less the top player's share of the team's TE touches), league mean by input season: 2008 0.34, 2009 0.33, 2010 0.32, 2011 0.29, 2012 0.28, 2013 0.32, 2014 0.33, 2015 0.35, 2016 0.35, 2017 0.36, 2018 0.38, 2019 0.42, 2020 0.35, 2021 0.35, 2022 0.37, 2023 0.34
+
+== an era term explains it (clear over plain in both windows at QB and TE): False
+== a look that makes 2010-2015 clear over plain: QB ['rot']; TE none (the own-window fit can't score 2010-2015: those fits already read only pre-2016 rows)

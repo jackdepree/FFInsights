@@ -1,0 +1,7 @@
+The graduates' gains by weather era (a check after the result)
+
+- team board, weather: 2019-2021 (observed weather) +2.46% (90%: +1.16% to +3.72%); 2022-2024 (forecast) +1.48% (90%: +0.52% to +2.48%)
+- team board, schedule: 2019-2021 (observed weather) +1.23% (90%: +0.26% to +2.23%); 2022-2024 (forecast) +0.48% (90%: -0.19% to +1.12%)
+- team board, all: 2019-2021 (observed weather) +2.68% (90%: +1.42% to +3.89%); 2022-2024 (forecast) +1.63% (90%: +0.77% to +2.54%)
+- passing board, the four taxes beside participation: 2019-2021 (observed weather) +2.22% (90%: +1.37% to +3.04%); 2022-2024 (forecast) -0.03% (90%: -0.74% to +0.68%)
+- receiving board, the four taxes beside participation: 2019-2021 (observed weather) +0.28% (90%: +0.15% to +0.40%); 2022-2024 (forecast) +0.02% (90%: -0.10% to +0.13%)
