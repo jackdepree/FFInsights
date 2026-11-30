@@ -1,0 +1,81 @@
+# qb-talent build: the in-season update (the next game and the rest of the season)
+
+Started 2026-11-29 23:38 local.
+Rows: QB games with 15+ dropbacks; the next game's squared error weighted by its dropbacks, the rest of the season's by his remaining dropbacks; QBs resampled (1,000 draws). Fits from 2006.
+  the per-dropback noise (2006) 2.598; a new QB's spread 0.00654 (k 397 dropbacks)
+  the rating's drifts chosen walk-forward (QB game, QB season, defense game, defense season): 2010 (0.0001, 0.005, 0.0, 0.002); 2011 (0.0001, 0.002, 0.0, 0.0005); 2012 (2e-05, 0.002, 0.0, 0.0005); 2013 (0.0, 0.002, 2e-05, 0.0005); 2014 (0.0, 0.002, 2e-05, 0.0005); 2015 (2e-05, 0.0005, 2e-05, 0.0005); 2016 (0.0001, 0.0005, 2e-05, 0.0005); 2017 (0.0001, 0.0005, 2e-05, 0.0005); 2018 (0.0, 0.002, 2e-05, 0.0005); 2019 (2e-05, 0.0005, 2e-05, 0.0005); 2020 (2e-05, 0.0005, 2e-05, 0.0005); 2021 (0.0, 0.002, 2e-05, 0.0005); 2022 (0.0001, 0.0005, 2e-05, 0.0005); 2023 (0.0001, 0.0005, 2e-05, 0.0005); 2024 (0.0001, 0.0005, 2e-05, 0.0005)
+
+## Target: the next game
+  rung 2's (delta, kd) by season: {2007: (0.0, 250.0), 2008: (0.75, 250.0), 2009: (0.75, 8000.0), 2010: (0.5, 8000.0), 2011: (0.5, 8000.0), 2012: (0.5, 8000.0), 2013: (0.5, 250.0), 2014: (0.5, 4000.0), 2015: (0.5, 4000.0), 2016: (0.5, 8000.0), 2017: (0.5, 8000.0), 2018: (0.5, 4000.0), 2019: (0.5, 8000.0), 2020: (0.5, 2000.0), 2021: (0.5, 8000.0), 2022: (0.5, 8000.0), 2023: (0.5, 2000.0), 2024: (0.5, 2000.0)}
+
+### test seasons 2016-2024: 4,821 QB games
+  rung 1 (the first update) against the league average           +4.55% (+2.92 to +6.33), n 4821  CLEAR
+      per season: 2016 +5.8%; 2017 +2.8%; 2018 +5.5%; 2019 +2.0%; 2020 +5.4%; 2021 +3.5%; 2022 +4.8%; 2023 +5.5%; 2024 +6.3%
+  rung 2 (pooled rate + opponent, I221) against rung 1           +2.34% (+1.71 to +2.97), n 4821  CLEAR
+      per season: 2016 +3.9%; 2017 +2.8%; 2018 +2.3%; 2019 +3.9%; 2020 +3.7%; 2021 +2.3%; 2022 -0.8%; 2023 +2.5%; 2024 +0.1%
+  rung 3 (the rating with the opponent, I224) against rung 2     +0.55% (-0.08 to +1.29), n 4821  tie
+      per season: 2016 +0.6%; 2017 +0.4%; 2018 +1.1%; 2019 +0.5%; 2020 -0.7%; 2021 +1.2%; 2022 +1.5%; 2023 +0.1%; 2024 +0.4%
+  rung 3 against rung 1                                          +2.88% (+1.96 to +3.86), n 4821  CLEAR
+      per season: 2016 +4.4%; 2017 +3.2%; 2018 +3.3%; 2019 +4.4%; 2020 +3.0%; 2021 +3.4%; 2022 +0.7%; 2023 +2.6%; 2024 +0.5%
+  (reading) the pooled rate alone against rung 1                 +0.90% (+0.60 to +1.21), n 4821  CLEAR
+      per season: 2016 +0.8%; 2017 +1.5%; 2018 +1.1%; 2019 +0.7%; 2020 +0.8%; 2021 +1.4%; 2022 -0.8%; 2023 +1.4%; 2024 +0.9%
+  (reading) the rating without the opponent against the pooled rate -1.16% (-1.80 to -0.56), n 4821  worse
+      per season: 2016 -1.2%; 2017 +0.5%; 2018 -1.6%; 2019 -0.2%; 2020 -1.7%; 2021 -1.8%; 2022 -1.0%; 2023 -1.6%; 2024 -2.1%
+  (reading) the rating without the opponent against rung 2       -2.66% (-3.62 to -1.70), n 4821  worse
+      per season: 2016 -4.4%; 2017 -0.9%; 2018 -2.9%; 2019 -3.5%; 2020 -4.8%; 2021 -2.7%; 2022 -0.9%; 2023 -2.7%; 2024 -1.3%
+
+### earlier seasons 2010-2015 (W14): 3,122 QB games
+  rung 1 (the first update) against the league average           +5.63% (+2.74 to +8.29), n 3122  CLEAR
+      per season: 2010 +5.7%; 2011 +12.2%; 2012 +5.6%; 2013 +6.8%; 2014 +2.5%; 2015 +0.8%
+  rung 2 (pooled rate + opponent, I221) against rung 1           +1.69% (+1.06 to +2.28), n 3122  CLEAR
+      per season: 2010 +0.9%; 2011 +2.0%; 2012 +1.7%; 2013 +1.9%; 2014 +1.6%; 2015 +2.1%
+  rung 3 (the rating with the opponent, I224) against rung 2     +0.43% (-0.16 to +1.03), n 3122  tie
+      per season: 2010 -0.2%; 2011 -1.7%; 2012 +1.3%; 2013 +1.0%; 2014 +1.6%; 2015 +0.5%
+  rung 3 against rung 1                                          +2.11% (+1.26 to +2.98), n 3122  CLEAR
+      per season: 2010 +0.7%; 2011 +0.3%; 2012 +3.0%; 2013 +2.8%; 2014 +3.1%; 2015 +2.6%
+  (reading) the pooled rate alone against rung 1                 +0.83% (+0.31 to +1.31), n 3122  CLEAR
+      per season: 2010 +1.0%; 2011 +2.5%; 2012 +1.2%; 2013 +0.3%; 2014 +0.9%; 2015 -0.7%
+  (reading) the rating without the opponent against the pooled rate -0.91% (-1.49 to -0.39), n 3122  worse
+      per season: 2010 -1.4%; 2011 -1.1%; 2012 -0.5%; 2013 -1.6%; 2014 -0.3%; 2015 -0.6%
+  (reading) the rating without the opponent against rung 2       -1.80% (-2.51 to -1.10), n 3122  worse
+      per season: 2010 -1.3%; 2011 -0.6%; 2012 -1.1%; 2013 -3.2%; 2014 -1.0%; 2015 -3.5%
+
+  the rating's 80% range for the next game: coverage 81.0% (n 4,821); mean width 0.748
+  rung 2's 80% range (a normal, its variance = earlier seasons' mean squared miss times dropbacks, over his expected dropbacks): coverage 82.1%
+
+## Target: the rest of the season
+  rung 2's (delta, kd) by season: {2007: (0.0, 250.0), 2008: (0.75, 250.0), 2009: (0.75, 8000.0), 2010: (0.5, 8000.0), 2011: (0.5, 250.0), 2012: (0.75, 250.0), 2013: (0.5, 250.0), 2014: (0.5, 250.0), 2015: (0.75, 500.0), 2016: (0.5, 8000.0), 2017: (0.5, 8000.0), 2018: (0.5, 8000.0), 2019: (0.5, 8000.0), 2020: (0.5, 8000.0), 2021: (0.5, 8000.0), 2022: (0.5, 8000.0), 2023: (0.5, 8000.0), 2024: (0.5, 8000.0)}
+
+### test seasons 2016-2024: 4,821 QB games
+  rung 1 (the first update) against the league average           +16.56% (+11.19 to +22.26), n 4821  CLEAR
+      per season: 2016 +17.4%; 2017 +15.1%; 2018 +15.5%; 2019 +1.4%; 2020 +19.5%; 2021 +19.9%; 2022 +16.4%; 2023 +20.2%; 2024 +19.9%
+  rung 2 (pooled rate + opponent, I221) against rung 1           +2.88% (+1.05 to +4.74), n 4821  CLEAR
+      per season: 2016 +3.3%; 2017 +1.5%; 2018 +6.3%; 2019 +0.8%; 2020 +0.2%; 2021 +5.7%; 2022 -6.5%; 2023 +6.6%; 2024 +5.3%
+  rung 3 (the rating with the opponent, I224) against rung 2     -6.23% (-9.24 to -3.30), n 4821  worse
+      per season: 2016 -4.4%; 2017 -6.3%; 2018 -6.2%; 2019 +0.2%; 2020 -6.8%; 2021 -8.3%; 2022 -7.5%; 2023 -8.7%; 2024 -8.0%
+  rung 3 against rung 1                                          -3.17% (-6.17 to +0.06), n 4821  tie
+      per season: 2016 -0.9%; 2017 -4.7%; 2018 +0.5%; 2019 +1.0%; 2020 -6.6%; 2021 -2.1%; 2022 -14.5%; 2023 -1.5%; 2024 -2.2%
+  (reading) the pooled rate alone against rung 1                 +2.82% (+0.97 to +4.66), n 4821  CLEAR
+      per season: 2016 +3.2%; 2017 +1.5%; 2018 +6.4%; 2019 +0.6%; 2020 -0.2%; 2021 +5.8%; 2022 -6.3%; 2023 +6.5%; 2024 +5.4%
+  (reading) the rating without the opponent against the pooled rate -3.43% (-7.89 to +0.33), n 4821  tie
+      per season: 2016 -5.7%; 2017 +2.0%; 2018 -6.9%; 2019 -0.4%; 2020 -5.4%; 2021 -14.9%; 2022 +0.4%; 2023 -2.5%; 2024 +2.1%
+  (reading) the rating without the opponent against rung 2       -3.49% (-7.91 to +0.31), n 4821  tie
+      per season: 2016 -5.8%; 2017 +2.0%; 2018 -6.8%; 2019 -0.6%; 2020 -5.8%; 2021 -14.9%; 2022 +0.5%; 2023 -2.6%; 2024 +2.2%
+
+### earlier seasons 2010-2015 (W14): 3,122 QB games
+  rung 1 (the first update) against the league average           +17.33% (+6.91 to +25.10), n 3122  CLEAR
+      per season: 2010 +21.7%; 2011 +37.5%; 2012 +25.9%; 2013 +23.6%; 2014 -7.4%; 2015 -8.9%
+  rung 2 (pooled rate + opponent, I221) against rung 1           +3.85% (-0.05 to +7.63), n 3122  tie
+      per season: 2010 +4.7%; 2011 +17.0%; 2012 -1.3%; 2013 -1.3%; 2014 +9.0%; 2015 -4.5%
+  rung 3 (the rating with the opponent, I224) against rung 2     -0.16% (-2.87 to +2.44), n 3122  tie
+      per season: 2010 -9.1%; 2011 -11.9%; 2012 -1.1%; 2013 +2.6%; 2014 +9.7%; 2015 +4.7%
+  rung 3 against rung 1                                          +3.70% (+0.45 to +6.87), n 3122  CLEAR
+      per season: 2010 -4.0%; 2011 +7.1%; 2012 -2.4%; 2013 +1.4%; 2014 +17.8%; 2015 +0.5%
+  (reading) the pooled rate alone against rung 1                 +3.91% (+0.01 to +7.69), n 3122  CLEAR
+      per season: 2010 +4.8%; 2011 +16.9%; 2012 -1.1%; 2013 -1.3%; 2014 +9.0%; 2015 -4.4%
+  (reading) the rating without the opponent against the pooled rate -0.75% (-4.32 to +2.15), n 3122  tie
+      per season: 2010 -4.5%; 2011 -1.3%; 2012 -2.4%; 2013 -6.4%; 2014 +1.9%; 2015 +4.9%
+  (reading) the rating without the opponent against rung 2       -0.69% (-4.26 to +2.23), n 3122  tie
+      per season: 2010 -4.4%; 2011 -1.4%; 2012 -2.2%; 2013 -6.4%; 2014 +2.0%; 2015 +4.9%
+
+Ended 2026-11-29 23:38 local.
