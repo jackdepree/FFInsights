@@ -60,6 +60,7 @@ def main(argv: list[str] | None = None) -> None:
         from pcf.experts.qb_talent import downstream as Y
 
         Y.report()
+        Y.team_efficiency()
     elif a.command == "checks":
         from pcf.experts.qb_talent import checks as Ch
 

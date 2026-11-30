@@ -1,6 +1,6 @@
 # qb-talent build: his value in points against a replacement, and the market check (I199)
 
-Started 2026-11-29 23:42 local.
+Started 2026-11-29 23:54 local.
   replacement level by season (the mean pre-game rate of backup starters in earlier seasons, EPA a dropback over the situation): 2008 -0.012; 2009 -0.018; 2010 -0.026; 2011 -0.028; 2012 -0.028; 2013 -0.030; 2014 -0.029; 2015 -0.028; 2016 -0.028; 2017 -0.028; 2018 -0.029; 2019 -0.028; 2020 -0.027; 2021 -0.027; 2022 -0.027; 2023 -0.026; 2024 -0.026
   a replacement's designed runs a game: 2008 0.58; 2009 0.58; 2010 0.60; 2011 0.62; 2012 0.65; 2013 0.63; 2014 0.61; 2015 0.63; 2016 0.60; 2017 0.62; 2018 0.61; 2019 0.67; 2020 0.66; 2021 0.66; 2022 0.70; 2023 0.72; 2024 0.74
   the QB-run premium used (20+ run seasons, earlier seasons' mean): 2007 +0.002; 2008 +0.044; 2009 +0.029; 2010 -0.034; 2011 +0.027; 2012 +0.056; 2013 +0.085; 2014 +0.085; 2015 +0.094; 2016 +0.102; 2017 +0.091; 2018 +0.100; 2019 +0.100; 2020 +0.108; 2021 +0.106; 2022 +0.104; 2023 +0.108; 2024 +0.104
@@ -24,4 +24,4 @@ Started 2026-11-29 23:42 local.
   all 2008-2024, the actual margin (second reading): beta 0.68 (90% 0.46 to 0.88); games 4,415, with a starter change 1,267
   all 2008-2024, (reading after the run) the margin beyond the closing spread: beta 0.22 (90% -0.00 to 0.43); games 4,415, with a starter change 1,267
 
-Ended 2026-11-29 23:42 local.
+Ended 2026-11-29 23:54 local.

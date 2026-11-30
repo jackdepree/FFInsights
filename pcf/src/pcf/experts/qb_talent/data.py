@@ -189,6 +189,14 @@ def qb_seasons(g: pl.DataFrame | None = None) -> pl.DataFrame:
     return s.join(main, on=["season", "id"]).sort("season", "id")
 
 
+def roster() -> pl.DataFrame:
+    """The game rosters, each row only if it was known by its game's kickoff (a few rows, 79 of
+    them, are added a day after the game; decision 0061, call 33)."""
+    k = load("team_games").select("game_id", "team", "kickoff")
+    ro = load("roster").join(k, on=["game_id", "team"], how="left")
+    return ro.filter(c("kickoff").is_null() | (c("known_at") <= c("kickoff"))).drop("kickoff")
+
+
 def names() -> pl.DataFrame:
     """id -> his most recent roster name (for the report's sanity lists)."""
     ro = load("roster")

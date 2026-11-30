@@ -58,7 +58,7 @@ def pairs(s: pl.DataFrame, pull: K.Pull, floor: int) -> pl.DataFrame:
 def context(s: pl.DataFrame) -> pl.DataFrame:
     """Per team and season t: its context as known by t's first kickoff (centred by season)."""
     d = D.load("dropbacks")
-    ro = D.load("roster")
+    ro = D.roster()
     tg = D.load("team_games")
     # receivers: last season's catch and YAC over expected per target, pulled
     rec = (
@@ -98,7 +98,7 @@ def context(s: pl.DataFrame) -> pl.DataFrame:
 
 def next_team(s: pl.DataFrame) -> pl.DataFrame:
     """His team at season t's first game he's on a roster for (known by kickoff), else his main team."""
-    ro = D.load("roster")
+    ro = D.roster()
     first = ro.sort("week").group_by("season", "gsis_id").agg(team_r=c("team").first())
     return s.select("season", "id", "team").join(
         first.rename({"gsis_id": "id"}), on=["season", "id"], how="left"

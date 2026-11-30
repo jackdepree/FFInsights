@@ -94,7 +94,7 @@ def team_frame(g: pl.DataFrame) -> pl.DataFrame:
     """Per team-game: the starter, the usual starter, the team's expected dropbacks a game, the
     spread and the margin."""
     tg = D.load("team_games").filter(c("season") >= D.FIRST).sort("kickoff", "game_id", "team")
-    ro = D.load("roster")
+    ro = D.roster()
     tdb = g.group_by("game_id", c("posteam").alias("team")).agg(t_db=c("db").sum())
     tg = tg.join(tdb, on=["game_id", "team"], how="left").with_columns(c("t_db").fill_null(0.0))
     # the usual starter: most dropbacks in the team's earlier games this season
