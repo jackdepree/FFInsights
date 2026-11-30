@@ -1,0 +1,30 @@
+# qb-talent build: designed runs apart from passes (H136, re-tested on 2006-2024)
+
+Started 2026-11-29 23:40 local.
+  QB designed runs 11,056 (rushers with 50+ dropbacks that season); the QB-run premium by season: 2006 +0.002; 2007 +0.086; 2008 +0.000; 2009 -0.224; 2010 +0.272; 2011 +0.202; 2012 +0.261; 2013 +0.083; 2014 +0.168; 2015 +0.171; 2016 -0.019; 2017 +0.198; 2018 +0.104; 2019 +0.208; 2020 +0.083; 2021 +0.072; 2022 +0.175; 2023 +0.028; 2024 +0.095
+  the premium (QB seasons with 20+ designed runs) over 2006-2024: +0.111 EPA a carry; 2016-2024 +0.106
+  by his season's designed runs (all QB designed runs, over all runs in the cell): 2006-2015 10-19: -0.237 (1,361 carries); 2006-2015 20+: +0.121 (1,803 carries); 2006-2015 <10: -0.597 (1,476 carries); 2016-2024 10-19: -0.193 (1,314 carries); 2016-2024 20+: +0.106 (3,855 carries); 2016-2024 <10: -0.469 (1,247 carries)
+
+## Is his designed-run EPA a carry a trait?
+  20+ carries: split-half r +0.060 (-0.09 to +0.23); stepped up to a season +0.114 (-0.20 to +0.38); QB seasons 136
+  10+ carries: split-half r +0.067 (-0.03 to +0.17); stepped up to a season +0.126 (-0.05 to +0.29); QB seasons 333
+  stabilization's k for designed-run EPA a carry (through 2023): 2214869507996.1 carries; (through 2015) 365.3
+  designed-run EPA a carry (20+ both)           stayers r -0.09 (-0.28 to +0.11, n 61); movers r +nan (n 2); kept nan%
+  designed-run EPA a carry (10+ both)           stayers r +0.21 (+0.06 to +0.34, n 157); movers r +0.06 (n 15); kept 29%
+  designed runs a game (200+ dropbacks both)    stayers r +0.92 (+0.84 to +0.95, n 402); movers r +0.38 (n 60); kept 42%
+  designed runs a game, split-half r 0.858, stepped up 0.924 (QB seasons 689)
+
+## His pulled run rate against the league's premium (next season, 20+ carries both)
+  pulled run rate against the premium (43 pairs, test seasons)   -1.15% (-3.26 to -0.11), n 43  worse
+
+## H136 as worded: separate pulls against one pull on all his plays (next season's EPA per play over dropbacks and designed runs, 200+ dropbacks both)
+  together against the league average, test seasons 2016-2024    +15.94% (+5.88 to +24.67), n 236  CLEAR
+  separate against together, test seasons 2016-2024              +0.87% (-0.53 to +2.11), n 236  tie
+      per season: 2016 +1.7%; 2017 +2.0%; 2018 +1.4%; 2019 +4.3%; 2020 -0.7%; 2021 +2.2%; 2022 +1.8%; 2023 -0.3%; 2024 -3.4%
+    (reading) runners only (8%+ of plays designed runs), test seasons 2016-2024 +1.16% (-7.29 to +3.82), n 21  tie
+  together against the league average, earlier seasons 2010-2015 +20.62% (+5.23 to +31.92), n 159  CLEAR
+  separate against together, earlier seasons 2010-2015           +0.11% (-1.59 to +1.61), n 159  tie
+      per season: 2010 +1.3%; 2011 +0.6%; 2012 -4.6%; 2013 +2.1%; 2014 +0.5%; 2015 -1.3%
+  the mean designed-run share of his plays 0.028 (max 0.364); the run pull's k 680 carries (median)
+
+Ended 2026-11-29 23:40 local.

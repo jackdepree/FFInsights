@@ -135,7 +135,7 @@ def build(refresh: bool = False) -> None:
               "pregame_known_at", "result_known_at", "pace_known_at").write_parquet(
         cache_dir() / "team_games.parquet")  # fmt: skip
     ro = v.table("player_game").filter(c("season").is_between(FIRST, LAST))
-    ro.select("gsis_id", "game_id", "season", "week", "team", "position", "known_at").write_parquet(
+    ro.select("gsis_id", "game_id", "season", "week", "team", "position", "full_name", "known_at").write_parquet(
         cache_dir() / "roster.parquet"
     )
 
@@ -187,3 +187,11 @@ def qb_seasons(g: pl.DataFrame | None = None) -> pl.DataFrame:
         n_games=(c("db") > 0).sum(),
     )
     return s.join(main, on=["season", "id"]).sort("season", "id")
+
+
+def names() -> pl.DataFrame:
+    """id -> his most recent roster name (for the report's sanity lists)."""
+    ro = load("roster")
+    if "full_name" not in ro.columns:
+        return pl.DataFrame({"id": [], "name": []}, schema={"id": pl.Utf8, "name": pl.Utf8})
+    return ro.sort("season", "week").group_by("gsis_id").agg(name=c("full_name").last()).rename({"gsis_id": "id"})
