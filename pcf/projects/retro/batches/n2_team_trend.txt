@@ -1,0 +1,20 @@
+I186: the pull plus the trend against the second pull, next season, 14 team sides (teams resampled)
+
+side             pairs  2018-2024                    copies best  2010-2017                    trend slope
+off_hitsack        224  +0.9% (-1.3 to +3.0)               +0.2%  -5.8% (-11.2 to -0.8)        -0.18
+off_proe           224  +3.1% (+0.9 to +5.4)               +0.4%  -0.8% (-2.4 to +1.2)         -0.14  COUNTS
+off_shotgun        224  +0.1% (-1.7 to +2.0)               +1.2%  -0.4% (-1.1 to +0.5)         -0.09
+off_no_huddle      224  +0.3% (-1.6 to +2.2)               +0.4%  -2.7% (-6.4 to +1.6)         +0.09
+off_explosive      224  -1.2% (-2.8 to +0.2)               +0.1%  +1.6% (-0.5 to +3.7)         -0.16
+off_success        224  -0.8% (-5.0 to +3.5)               +0.8%  -0.0% (-8.9 to +7.8)         -0.25
+off_adot           224  +0.2% (-1.2 to +1.6)               +1.1%  -0.9% (-1.9 to +0.1)         -0.12
+def_hitsack        224  +0.1% (-0.7 to +0.9)               +1.8%  -1.2% (-3.0 to +0.6)         -0.06
+def_proe           224  +1.3% (-0.3 to +2.6)               +0.6%  -2.5% (-6.5 to +1.3)         -0.18
+def_shotgun        224  +0.9% (-3.5 to +4.8)               +1.0%  +0.9% (-1.5 to +3.2)         -0.46
+def_no_huddle      224  +1.7% (-2.0 to +5.6)               +1.1%  +2.7% (+0.3 to +5.0)         -0.79
+def_explosive      224  -2.1% (-3.9 to -0.2)               +1.5%  +2.4% (-0.5 to +5.2)         -0.25
+def_success        224  -0.1% (-2.0 to +1.7)               +0.1%  +1.7% (-0.2 to +3.6)         -0.18
+def_adot           224  +0.5% (-1.0 to +2.0)               +1.4%  -0.4% (-3.0 to +2.2)         -0.15
+
+== sides that count (clear and beat all 19 copies): 1 of 14: off_proe (the bar: 2+)
+  off_proe by test season: 2018 +2.4%, 2019 +3.9%, 2020 +2.2%, 2021 +3.4%, 2022 +2.5%, 2023 -0.4%, 2024 +8.8%

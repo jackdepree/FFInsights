@@ -1,0 +1,31 @@
+I189: k by role against k by position (I185's), next season's M1, targets 2018-2024, players resampled
+
+- targets a route (2626 pairs; 99% of rows with a role): role k vs position k +2.59% (+1.66 to +3.53); best of 19 copies +0.42%  COUNTS
+    side looks: position k fit on 2016 on vs position k +0.19% (+0.10 to +0.28); role k vs that +2.41% (+1.47 to +3.32)
+    k (2023 input): by position WR 74, RB 38, TE 28; by role outside 69, in-line 41, slot 91, early-down back 92, receiving back 74
+- yards a route (2626 pairs; 99% of rows with a role): role k vs position k +0.97% (-0.02 to +1.93); best of 19 copies -0.25%
+    side looks: position k fit on 2016 on vs position k +0.09% (-0.03 to +0.22); role k vs that +0.88% (-0.04 to +1.78)
+    k (2023 input): by position WR 129, RB 79, TE 57; by role outside 129, in-line 86, slot 178, early-down back 215, receiving back 140
+- aDOT (air yards a target) (1948 pairs; 100% of rows with a role): role k vs position k +1.15% (+0.57 to +1.66); best of 19 copies +0.60%  COUNTS
+    side looks: position k fit on 2016 on vs position k +0.01% (-0.14 to +0.16); role k vs that +1.14% (+0.55 to +1.68)
+    k (2023 input): by position WR 19, RB 19, TE 24; by role outside 24, slot 18, in-line 23, receiving back 41, early-down back 24
+- catch over expected (1948 pairs; 100% of rows with a role): role k vs position k +0.57% (-0.06 to +1.21); best of 19 copies +0.77%
+    side looks: position k fit on 2016 on vs position k +0.58% (+0.21 to +0.92); role k vs that -0.01% (-0.51 to +0.50)
+    k (2023 input): by position WR 126, RB 206, TE 168; by role outside 175, slot 301, in-line 176, receiving back 608, early-down back 156
+- YAC over expected (1717 pairs; 100% of rows with a role): role k vs position k -0.67% (-1.70 to +0.38); best of 19 copies -0.28%
+    side looks: position k fit on 2016 on vs position k -0.57% (-1.02 to -0.15); role k vs that -0.10% (-0.98 to +0.88)
+    k (2023 input): by position WR 100, RB 130, TE 58; by role outside 70, slot 129, receiving back 81, early-down back 63981809105951, in-line 119
+- targets a coverage snap (2605 pairs; 100% of rows with a role): role k vs position k -0.67% (-2.26 to +0.81); best of 19 copies +0.09%
+    side looks: position k fit on 2016 on vs position k -0.00% (-0.00 to +0.00); role k vs that -0.67% (-2.33 to +0.85)
+    k (2023 input): by position S 91, LB 49; by role base defensive back 89, box linebacker 275, run defender 112, slot defender 269, pass rusher 74
+- catch rate allowed (1980 pairs; 100% of rows with a role): role k vs position k -0.22% (-0.49 to +0.03); best of 19 copies +0.55%
+    side looks: position k fit on 2016 on vs position k +0.00% (-0.00 to +0.00); role k vs that -0.22% (-0.49 to +0.03)
+    k (2023 input): by position S 110, LB 372; by role base defensive back 122, box linebacker 336, run defender 130, slot defender 130, pass rusher 130, None 372
+- aDOT allowed (1979 pairs; 100% of rows with a role): role k vs position k +1.94% (+1.26 to +2.56); best of 19 copies +0.60%  COUNTS
+    side looks: position k fit on 2016 on vs position k +0.00% (+0.00 to +0.00); role k vs that +1.94% (+1.24 to +2.55)
+    k (2023 input): by position S 32, LB 69; by role base defensive back 41, box linebacker 78, run defender 33, slot defender 33, pass rusher 33, None 69
+- missed tackle rate (2307 pairs; 100% of rows with a role): role k vs position k -0.04% (-0.20 to +0.12); best of 19 copies +0.32%
+    side looks: position k fit on 2016 on vs position k +0.00% (-0.00 to +0.00); role k vs that -0.04% (-0.20 to +0.11)
+    k (2023 input): by position S 267, LB 165; by role base defensive back 282, box linebacker 195, run defender 196, pass rusher 213, slot defender 213, None 165
+
+== the role's k counts (clear over the position's k and beats all 19 copies) for 3 of 9: tprr, adot, adot_allowed (the bar: 2+)
