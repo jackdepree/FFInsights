@@ -1,6 +1,6 @@
 # Player opportunity: each player's volume and role for the coming games
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"). The usual way and two analogies are below, with what PCF already has. The CEO's hunches came the same day (H141-H146, below). The CEO's odds, H147 (the backcast) and the horizon (next game first) came the same day; methods, the expectation frame and pass rules are drafted below. Explored 2026-11-30 (the CEO: "Start now"; `EXPLORATION.md`, GO, with proposed verdicts). The CEO closed H141-H147 as proposed the same day ("Yes, as proposed"). The build section below is a draft for the CEO's agreement.
+> **Status:** **agreed 2026-11-30** (the CEO: "Agree as drafted"), ready for the build chat. Kickoff 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"); hunches H141-H147 with the CEO's odds the same day; explored the same day (`EXPLORATION.md`, GO); H141-H147 closed as proposed ("Yes, as proposed"). The build reads this file, `EXPLORATION.md` and the registry, and nothing else.
 
 ## Why now
 
@@ -221,7 +221,7 @@ Each gain is in percent of the simple baseline's squared error on next game's ta
 - **H146 failed** as worded: the designed spread is a team trait, and so is the undesigned spread.
 - **H147 held, small:** the backcast is opportunities per snap in disguise. The plain ratio carries it (+0.77% receiving, +1.16% rushing beside participation), so the ratio ships (rule k).
 
-## The build (a draft, for the CEO's agreement)
+## The build (agreed 2026-11-30: "Agree as drafted")
 
 **The question:** how many targets and carries will each running back, wide receiver and tight end get in his team's next game, as a mean and a range? The answer has to be usable by every product above it.
 
