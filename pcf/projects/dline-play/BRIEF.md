@@ -1,6 +1,6 @@
 # D-line play: how well a defense's front rushes the passer and stops the run
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds; sizes and three readings are asked.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds, and answered the readings (H157 closed untestable). Methods, the frame and pass rules are drafted below for the CEO; next, the exploration.
 
 ## Why now
 
@@ -82,10 +82,10 @@ Numbered H149-H157 in `HUNCHES.md`. Line-play's branch holds H137-H140 and playe
 | H151 | Non-blitz pressure (under 5 rushers) is more consistent than blitz pressure | 70% | 80% | Season-to-season r higher by 0.15 (+0.03 to +0.30). On equal samples: 50% |
 | H152 | On blitzes, the weakest link, the strongest link and the fifth rusher's role interact, and beat pressure rate on sack rate and future pressure | 30% | 15% | +0.5% of next season's pressure-rate error (−1% to +2%) |
 | H153 | A sack is as much the opposing QB's and line's as the front's | 40% | 75% | The offense's share of explained variance: 60% (45% to 75%) |
-| H154 | Sacks per pressure don't repeat past 0.20 | 40% | 70% | Fronts over 0.20 keep a quarter of their excess (none to 55%) |
+| H154 | Sacks per pressure don't repeat past 0.20 (per player, the CEO's reading) | 40% | 75% | Rushers over 0.20 keep a fifth of their excess (none to 45%) |
 | H155 | Pressures faster than the 10th percentile of time to throw are the line's blown assignments; dropping them makes pressure rate more consistent | 30% | 20% | Season-to-season r: −0.02 (−0.06 to +0.03) |
 | H156 | Pressure rate binned by time to throw is more consistent and more predictive | 60% | 35% | +1.5% of next season's pressure-rate error (−2% to +5%). More consistent alone: 45% |
-| H157 | Sack rate can be binned by time to throw | 40% | 15% | Stand-in (sacks against the long dropbacks): 35%; r up 0.05 (−0.05 to +0.15) |
+| H157 | Sack rate can be binned by time to throw | 40% | 15% | Closed untested by the CEO ("close it as untestable") |
 
 ### Claude's reading: assumptions, limits, and what the data allows
 
@@ -104,9 +104,98 @@ Numbered H149-H157 in `HUNCHES.md`. Line-play's branch holds H137-H140 and playe
 - **H150:** the hard part is a player's run-defense skill. Free data has tackles, missed tackles, tackle depth and run stops, but not who held his gap. Line-play found the offensive line adds up as its average, which is why Claude's odds are low.
 - **H151:** a blitz is the smaller share of dropbacks, so non-blitz pressure would look more consistent from sample size alone. The fair test also cuts both to the same number of dropbacks; both are reported.
 - **H152:** the fifth rusher isn't named. His role comes from who was on the field (an inside linebacker or a defensive back with a high rush rate in roles-archetypes).
-- **H153:** this is read as the offense, QB and line together, carrying at least as much of a game's sack rate as the defense. It's a split of the variance between the two sides (a crossed random-effects model).
-- **H154:** this is read as sacks per pressure, per team-season. To be confirmed.
+- **H153:** the offense, QB and line together, carrying at least as much of a game's sack rate as the defense (the CEO's reading). It's a split of the variance between the two sides (a crossed random-effects model).
+- **H154:** sacks per pressure, per player (the CEO's reading).
 - **H155 and H157:** a sack has no time to throw, so fast sacks can't be dropped, and sack rate can't be binned directly. H155 is tested on the fast pressures on throws only. H157 needs a stand-in or a rewording (the CEO's call).
 - **H156:** time to throw is partly caused by the pressure (a pressured QB throws early, or holds and scrambles), and the QB's style sets much of it. The bins are also a form of pressure over expected, which is what line-play rates.
 
-**Open for the CEO:** a size for each hunch; the readings of H153 and H154; and what to do with H157.
+**Asked of the CEO:** a size for each hunch, the readings of H153 and H154, and what to do with H157 (answered below).
+
+### The CEO's answers (2026-11-30)
+
+> I will not give sizes for hunches from now on, just the confidence. 2; the offense counts at least as much. 3; per player. 4; close it as untestable.
+
+- **No sizes for hunches** from now on, only the CEO's confidence. Claude still writes a size beside each hunch. This is written into the charter ("Every bet states its odds first").
+- **H153** is read as the offense, QB and line together, counting at least as much as the defense.
+- **H154** is per player: a rusher's sacks per pressure, from PFR's weekly defense (2018 on). Claude's odds for that reading are 75% (it was 70% for the team reading), set before any test. Size: rushers over 0.20 keep about a fifth of their excess the next season (80% between none and 45%).
+- **H157 is closed as untestable** on free data (a sack has no time to throw). Real? unclear; Pays? not tested.
+
+## Methods (one exploratory)
+
+All seasons 2016-2024, with player pressures from 2018 (PFR). 2025 stays closed (the vault).
+
+**The targets:**
+- **Pass rush:** a defense's pressure rate and sack rate per dropback, next game and next season.
+- **Run defense:** yards before contact allowed per carry (PFR's rushing, summed over the opponent's runners) and stuff rate (runs for no gain or a loss, from play-by-play), next game and next season.
+
+**The methods:**
+
+1. **Consistency of the splits (simple; H151, H154, H155, H156).** Run with `pcf.validation.consistency`: season to season, and split halves within a season. Each split is then scored on next season's plain pressure rate.
+   - **The blitz split (H151):** a team's pressure rate on non-blitz dropbacks (under 5 rushers) and on blitzes (5 or more), as drawn, then with both cut to the same number of dropbacks.
+   - **Sacks per pressure (H154):** per player, for rushers with at least 20 pressures in a season, above and below 0.20.
+   - **Fast pressures dropped (H155):** pressures on throws under 1.67 seconds (the 10th percentile) counted as non-pressures.
+   - **Time-to-throw bins (H156):** pressure rate in four bins (the quartiles of time to throw), combined with weights fit inside the folds.
+2. **The links (simple; H149, H150).** Each front's players come from the game's defensive snap counts. Each player's earlier rates:
+   - **pass rush:** pressures per defensive snap, last season, pulled toward the position mean (the shrink constants from skill-over-expected, F110);
+   - **run defense:** tackles per snap, tackle depth (roles-archetypes) and missed tackles.
+
+   The front's rating is then compared as its top one, its top two, its average and its weakest, on next game's and next season's team rates.
+
+   **The side bet (gravity):** in games the top rusher misses, the second rusher's pressures per snap against his games beside the star, using the missing-starter design from player-opportunity.
+3. **The power mean (exploratory; H149, H150).** A front's rating is the power mean of its players' rates: (mean of rate^p)^(1/p).
+   - **One number answers the strong-link question:** p = 1 is the average; a large p leans to the best; a negative p to the weakest.
+   - p is fit inside the folds, separately for the pass rush and the run defense, with a bootstrap interval.
+   - **It assumes** one shape for every front; **it costs** minutes.
+   - **It shows** where between the top one and the top two the pass rush sits, and whether run defense is weak-link or average.
+4. **Who owns the sack (H153).** A crossed random-effects model per game: sack rate and pressure rate on the offense's team-season (QB and line together), the defense's team-season and the situation. Each side's share of the variance comes with team-season bootstrap intervals. Pressure rate runs beside it as the contrast: the defense should own more of the pressure than of the sack.
+5. **Blitz interactions (H152).** On blitz dropbacks only:
+   - **the inputs:** the front's weakest and strongest rusher, and the fifth rusher's role (the non-lineman on the field with the highest rush rate in roles-archetypes), with their pairwise products;
+   - **the fit:** a lasso inside the folds;
+   - **the comparison:** against the front's pressure rate alone, on next game's sack rate and pressure rate.
+
+**Rule m:** time to throw, the rusher count and on-field lists are retrospective. Everything built from them enters an in-season model only from completed seasons, as a prior. PFR's weekly pressures, the snap counts and play-by-play are known in season.
+
+## What we expect (the frame)
+
+**A chess clock.** Every dropback starts the QB's clock.
+- **The front's job** is to run his clock down before he finds a man: that's pressure, and it's mostly the front's.
+- **What happens when the clock runs out** (a sack, a throwaway, a scramble) is mostly the QB's, and partly his line's.
+- **How the front runs the clock down:**
+  - its best two rushers win early;
+  - the scheme adds attackers (the blitz) for a price;
+  - the run defense is a different game on the same board.
+- **How it sits with the other experts:**
+  - **line-play** is the other player at this board; the two meet in every game;
+  - **skill-over-expected** rates each piece;
+  - **qb-talent** owns what the QB does when the clock runs out;
+  - **schemes-v2** says how often the defense adds attackers.
+- **It shouldn't redo** the players' traits or the QB's sack habit. It reads them.
+
+**The few results we expect, in plain units:**
+- **The blitz split:** non-blitz pressure repeats season to season about 0.15 higher than blitz pressure as drawn, and about the same on equal samples.
+- **The sack's owner:** the offense owns at least as much of a game's sack rate as the defense (about 60%), and the defense owns more of the pressure rate.
+- **The links:** the pass rush leans to its best rushers (p above 1, nearer the top two than the top one); run defense sits near its average.
+- **Sacks per pressure:** a rusher's ratio regresses most of the way to the mean.
+- **Time to throw:** dropping fast pressures and binning by time to throw tie plain pressure rate.
+
+## Pass rules (written before any test)
+
+Gains are in percent of the simple baseline's squared error, with team-season bootstrap intervals. "Above zero" means the interval's low end is above zero.
+
+| # | Held if | Pays if |
+|---|---|---|
+| H149 | The top two's mean beats the top one on next season's team pressure rate, above zero | The top two add to next game's pressure rate beside the front's own last-8 rate, above zero |
+| H150 | The weakest link beats the average on next season's yards before contact allowed or stuff rate, above zero, and loses on neither | The weakest link adds to next game's run defense beside the team's last-8 rate, above zero |
+| H151 | Non-blitz pressure's season-to-season r beats blitz pressure's, with the difference above zero, as drawn (equal samples reported beside it) | The two rates apart beat plain pressure rate on next season's pressure rate, above zero |
+| H152 | The interaction model beats pressure rate alone on next game's sack rate or pressure rate on blitzes, above zero, and beats 19 shuffled copies | The same gain, on all dropbacks |
+| H153 | The offense's share of sack-rate variance minus the defense's share has an interval that doesn't sit below zero | The opposing offense's sack rate adds to a defense's next-game sack rate beside its own, above zero |
+| H154 | For rushers above 0.20, the season-to-season slope of sacks per pressure has an interval that includes zero (or sits below the slope under 0.20) | Treating the excess over 0.20 as noise beats the plain ratio on next season's sacks, above zero |
+| H155 | Dropping fast pressures raises the season-to-season r of team pressure rate, difference above zero | The trimmed rate beats the plain rate on next season's plain pressure rate, above zero |
+| H156 | The binned rates are both more consistent (r difference above zero) and more predictive (next season's pressure rate, above zero) | The predictive half alone |
+
+**First, the noise ceiling:**
+- what a hindsight oracle (the team-season's own final rate) would remove from next game's pressure rate, sack rate and yards before contact allowed;
+- the split-half repeat of each;
+- the fits' own noise across seeds and row order.
+
+**The obvious-input check:** each new input sits beside the front's own recent rate (last 8 games), the input most likely to carry it already, and beside the opponent line's rate.
