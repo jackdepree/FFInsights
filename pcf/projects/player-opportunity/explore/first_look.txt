@@ -1,0 +1,70 @@
+player-games 51,410 (2016-2024); by position {'RB': 14915, 'TE': 13752, 'WR': 22743}
+check against opportunity-quality's counts: targets match 1.000, carries 1.000 of 51,410 rows
+2022-2024 targets by read: designed 33,489 (0.65), undesigned 17,512 (0.34), no label 697
+shape: (3, 4)
+┌─────┬──────────┬──────────┬──────────┐
+│ pos ┆ des      ┆ und      ┆ tpg      │
+│ --- ┆ ---      ┆ ---      ┆ ---      │
+│ str ┆ f64      ┆ f64      ┆ f64      │
+╞═════╪══════════╪══════════╪══════════╡
+│ RB  ┆ 0.356739 ┆ 0.631314 ┆ 1.925343 │
+│ TE  ┆ 0.6251   ┆ 0.360339 ┆ 2.282365 │
+│ WR  ┆ 0.74568  ┆ 0.240754 ┆ 3.875454 │
+└─────┴──────────┴──────────┴──────────┘
+
+== The noise ceiling: next game's targets and opportunities (targets + carries), 2019-2024 player-games played
+  targets: league (position) average's squared error 9.64; the hindsight oracle (his same-season mean, this game left out) removes +49.64%; his last-8 mean removes +44.41%
+    split-half (odd and even games in a season, 4+ each): r 0.910 over 2,242 player-seasons
+  opps: league (position) average's squared error 27.92; the hindsight oracle (his same-season mean, this game left out) removes +59.05%; his last-8 mean removes +53.79%
+    split-half (odd and even games in a season, 4+ each): r 0.951 over 2,242 player-seasons
+  The fits here are least squares (no seeds); their only noise is the bootstrap, 1,000 team-season draws.
+
+== H141: designed targets repeat, undesigned ones are noise (2022-2024)
+  next-game pairs (same player, team and season): 16,169
+  WR+TE  game-to-game r: designed 0.611, undesigned 0.285; difference +0.326 (90% +0.302 to +0.349); per game: designed 2.37, undesigned 0.92
+  RB     game-to-game r: designed 0.322, undesigned 0.322; difference -0.001 (90% -0.041 to +0.039); per game: designed 0.71, undesigned 1.25
+  WR     game-to-game r: designed 0.580, undesigned 0.265; difference +0.315 (90% +0.287 to +0.341); per game: designed 2.95, undesigned 0.96
+  TE     game-to-game r: designed 0.585, undesigned 0.316; difference +0.269 (90% +0.233 to +0.305); per game: designed 1.44, undesigned 0.84
+  Per target (so volume doesn't decide it): split-half r of each type per game, and k = the targets at which a player's rate is half signal
+    WR+TE  des: split-half r 0.912 (821 player-seasons), 16.7 des targets a half: k = 1.6 targets
+    WR+TE  und: split-half r 0.728 (821 player-seasons), 6.3 und targets a half: k = 2.4 targets
+    RB     des: split-half r 0.745 (314 player-seasons), 4.8 des targets a half: k = 1.7 targets
+    RB     und: split-half r 0.736 (314 player-seasons), 8.5 und targets a half: k = 3.1 targets
+  Pays? next game's targets, walk-forward (2023 fit on 2022, 2024 on 2022-2023), rows with 3+ games since 2022
+  WR+TE: designed and undesigned apart, against plain targets       : +0.15% (90% +0.04% to +0.27%)  counts
+      the 2024 fit's weights a target: designed 0.918, undesigned 0.782 (undesigned counts 0.85 of a designed one)
+  WR+TE: the same, both beside his snap share                       : +0.31% (90% +0.13% to +0.49%)  counts
+  RB: designed and undesigned apart, against plain targets          : -0.41% (90% -0.92% to +0.08%)  tie
+      the 2024 fit's weights a target: designed 0.866, undesigned 0.770 (undesigned counts 0.89 of a designed one)
+  RB: the same, both beside his snap share                          : -0.39% (90% -0.90% to +0.09%)  tie
+  RB+WR+TE: designed and undesigned apart, against plain targets    : +0.33% (90% +0.16% to +0.49%)  counts
+      the 2024 fit's weights a target: designed 0.926, undesigned 0.755 (undesigned counts 0.82 of a designed one)
+  RB+WR+TE: the same, both beside his snap share                    : +0.51% (90% +0.31% to +0.69%)  counts
+
+== H142: undesigned share follows a player's efficiency more than designed share does (2022-2024)
+  WR+TE  last season's yards over expected a target, against shares                            : designed r +0.265, undesigned +0.247; undesigned minus designed -0.018 (90% -0.067 to +0.040); 514 player-seasons
+  WR+TE  last season's yards over expected a target, against shares, snap share partialled out : designed r +0.140, undesigned +0.114; undesigned minus designed -0.027 (90% -0.112 to +0.058); 514 player-seasons
+  WR+TE  last season's catches over expected a target, against shares                            : designed r +0.257, undesigned +0.244; undesigned minus designed -0.013 (90% -0.066 to +0.039); 514 player-seasons
+  WR+TE  last season's catches over expected a target, against shares, snap share partialled out : designed r +0.136, undesigned +0.116; undesigned minus designed -0.019 (90% -0.104 to +0.065); 514 player-seasons
+  RB     last season's yards over expected a target, against shares                            : designed r +0.240, undesigned +0.207; undesigned minus designed -0.033 (90% -0.130 to +0.059); 158 player-seasons
+  RB     last season's yards over expected a target, against shares, snap share partialled out : designed r +0.162, undesigned +0.112; undesigned minus designed -0.050 (90% -0.176 to +0.083); 158 player-seasons
+  RB     last season's catches over expected a target, against shares                            : designed r +0.195, undesigned +0.201; undesigned minus designed +0.006 (90% -0.088 to +0.098); 158 player-seasons
+  RB     last season's catches over expected a target, against shares, snap share partialled out : designed r +0.111, undesigned +0.114; undesigned minus designed +0.003 (90% -0.132 to +0.144); 158 player-seasons
+  Pays? next game's undesigned targets, walk-forward, beside his recent designed and undesigned targets and snap share
+  WR+TE: + last season's efficiency, on next game's undesigned targets: -0.08% (90% -0.23% to +0.07%)  tie
+  WR+TE: + the same, on next game's designed targets (the comparison): +0.07% (90% -0.18% to +0.32%)  tie
+  RB: + last season's efficiency, on next game's undesigned targets : -0.05% (90% -0.41% to +0.31%)  tie
+  RB: + the same, on next game's designed targets (the comparison)  : -0.14% (90% -0.57% to +0.30%)  tie
+
+== H146: a team's designed spread repeats; its undesigned spread is chance (2022-2024)
+  team-seasons 96; concentration (sum of squared shares): designed mean 0.167 (sd 0.033), undesigned 0.126 (sd 0.021)
+  split-half r (designed concentration, odd and even weeks): +0.765 over 96 team-seasons; 19 copies (halves shuffled among teams in a season): max +0.329, mean +0.000
+  split-half r (undesigned concentration, odd and even weeks): +0.471 over 96 team-seasons; 19 copies (halves shuffled among teams in a season): max +0.212, mean +0.024
+  season to season (designed): r +0.347 (90% +0.114 to +0.526) over 64 team pairs; same coach r +0.274 (51), new coach +0.593 (13)
+  season to season (undesigned): r +0.193 (90% -0.029 to +0.360) over 64 team pairs; same coach r -0.019 (51), new coach +0.830 (13)
+  The spread follows the players a team has, so a team's repeat is partly its roster; few coach moves in three seasons.
+
+== (added after the fourth look) Opportunities per snap: his share of the team's targets (carries) over his snap share, 2016-2024
+  WR+TE  targets per snap: game to game r 0.349 (28,865 pairs); split-half r 0.750 (2,073 player-seasons); season to season r 0.735 (1,475)
+  RB     targets per snap: game to game r 0.248 (10,937 pairs); split-half r 0.653 (774 player-seasons); season to season r 0.695 (550)
+  RB     carries per snap: game to game r 0.703 (10,937 pairs); split-half r 0.931 (774 player-seasons); season to season r 0.848 (550)

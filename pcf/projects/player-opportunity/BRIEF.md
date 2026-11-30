@@ -1,6 +1,6 @@
 # Player opportunity: each player's volume and role for the coming games
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"). The usual way and two analogies are below, with what PCF already has. The CEO's hunches came the same day (H141-H146, below). The CEO's odds, H147 (the backcast) and the horizon (next game first) came the same day; methods, the expectation frame and pass rules are drafted below. Next: the CEO's sizes and go for the exploration.
+> **Status:** kickoff, 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"). The usual way and two analogies are below, with what PCF already has. The CEO's hunches came the same day (H141-H146, below). The CEO's odds, H147 (the backcast) and the horizon (next game first) came the same day; methods, the expectation frame and pass rules are drafted below. Explored 2026-11-30 (the CEO: "Start now"; `EXPLORATION.md`, GO, with proposed verdicts). Next: the CEO closes H141-H147, then the build section.
 
 ## Why now
 

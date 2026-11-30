@@ -492,3 +492,19 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | Fumbles lost | 0.07 | 0.04 | 0.45 | | 7.8% | noise |
 | QB-fault sacks (FTN) | 0.38 | -0.07 | 0.00 | | 2.9% | not a trait across seasons |
 | The style ability (method 3) | | 0.62 | 0.35 | 56% | (with season EPA r 0.21) | trait, his (I197) |
+
+## Player opportunity (player-opportunity's exploration, 2026-11-30)
+
+Player-games played, 2016-2024 (FTN's read 2022-2024). The details are in `projects/player-opportunity/EXPLORATION.md` and `explore/`.
+
+| Measure | Game to game | Split half (a season) | Season to season | Predicts | Verdict |
+|---|---|---|---|---|---|
+| Designed targets a game (the first read or a designed throw), WR+TE | 0.61 | 0.91 | | beside undesigned, +0.15% of next game's targets | trait |
+| Undesigned targets a game (second read, checkdown, scramble drill), WR+TE | 0.29 | 0.73 | | counts 0.82-0.85 of a designed target | trait, weaker |
+| Designed and undesigned targets, backs | 0.32 and 0.32 | 0.75 and 0.74 | | no gain apart | trait, no split |
+| A team's concentration of designed targets | | 0.77 (copies' best 0.33) | 0.35 | not tested | team trait |
+| A team's concentration of undesigned targets | | 0.47 (copies' best 0.29) | 0.19 | not tested | team trait, weaker |
+| Opportunities per snap: share of the team's targets over snap share, WR+TE | 0.35 | 0.75 | 0.74 | +0.77% of receiving yards beside participation (yardstick) | trait, the player's |
+| Opportunities per snap, backs: targets / carries | 0.25 / 0.70 | 0.65 / 0.93 | 0.70 / 0.85 | +1.16% of rushing yards beside participation (carries) | trait, the player's |
+| H147's backcast gap (actual minus a latest-week model's backcast) | not measured | | | the same as share per snap, nothing beside it | (its simpler cousin is the trait) |
+
