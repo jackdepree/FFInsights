@@ -1,6 +1,6 @@
 # D-line play: how well a defense's front rushes the passer and stops the run
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. Next: the CEO's hunches, with odds and sizes, before any recommendation.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds; sizes and three readings are asked.
 
 ## Why now
 
@@ -69,15 +69,44 @@
 
 **Rule m, as for line-play:** participation's pressure flag is known after the season only. An in-season rating would use sacks, QB hits and PFR's weekly pressures, with the participation rating as a prior from completed seasons.
 
-## The CEO's hunches
+## The CEO's hunches (2026-11-30, word for word)
 
-*(to come, word for word, each with its odds and a size)*
+> I am 70% confident that the dline's overall pressure rate is based on its top two players rather than its top player. This is because the offensive line can double block the best player. I am 60% confident that the rushing performance is based on the weakest link. I am 70% confident that pressure rate on plays that are not a blitz (5 or more rushers) are more consistent than pressure rate on blitz plays. I am 30% confident that there are interaction effects on blitzing plays. What I mean is that when accounting for the weakest link, the strongest link, and the role of the 5th blitzer predict sack rate and future pressure rate better than just pressure rate. I am 40% confident that sacks are just as dependent upon the opposing qb and offensive line than just the defensive line. I am 40% confident that pressure to sack ratio is not consistent past the 0.20 threshold. I am 30% confident that we can exclude sacks and pressures that occur below the 10th percentile of time to throw because those plays are blown coverages by the offensive line. This will increase consistency of pressure rate if we count those plays as non-pressures. Along the same lines, I am 60% confident that if we bin pressure rate by time to throw then those features are more consistent and predictively powerful than plain pressure rate. I am 40% confident that we can bin sack rate by time to throw bins.
 
-Some prompts, if they help (no view from Claude yet):
-- **The pass rush:** is a front's pressure its best rusher, its average, or does a star lift the others (gravity)?
-- **Run defense:** is it the weakest gap? Is it the same trait as the pass rush, or a second one, as on offense?
-- **Blitz or talent:** how much of a front's pressure is the four-man rush, and how much is the scheme sending more?
-- **Edge or interior:** who owns the pressure, and who owns the sack?
-- **Continuity:** does a front that has played together rush better? (On offense, lines with more games together allowed less pressure, between lines and not within one.)
-- **What it should feed:** the QB's forecast, sack props, game script, team strength, the rushing board, or line-play's matchup?
-- **Anything the usual way gets wrong,** from watching football.
+Numbered H149-H157 in `HUNCHES.md`. Line-play's branch holds H137-H140 and player-opportunity's holds H142-H148, and neither is merged yet. Claude's odds are each for the claim as worded; the full rows hold the side bets.
+
+| # | The claim | The CEO | Claude | Claude's size (middle, 80% range) |
+|---|---|---|---|---|
+| H149 | Pressure is the top two rushers, not the top one (the line doubles the best) | 70% | 60% | Next season's team pressure rate: +4 points of variance explained (−2 to +10). Side, gravity (the second rusher does better when the star plays): 45% |
+| H150 | Run defense is the weakest link | 60% | 25% | −2 points against the front's average (−8 to +4) |
+| H151 | Non-blitz pressure (under 5 rushers) is more consistent than blitz pressure | 70% | 80% | Season-to-season r higher by 0.15 (+0.03 to +0.30). On equal samples: 50% |
+| H152 | On blitzes, the weakest link, the strongest link and the fifth rusher's role interact, and beat pressure rate on sack rate and future pressure | 30% | 15% | +0.5% of next season's pressure-rate error (−1% to +2%) |
+| H153 | A sack is as much the opposing QB's and line's as the front's | 40% | 75% | The offense's share of explained variance: 60% (45% to 75%) |
+| H154 | Sacks per pressure don't repeat past 0.20 | 40% | 70% | Fronts over 0.20 keep a quarter of their excess (none to 55%) |
+| H155 | Pressures faster than the 10th percentile of time to throw are the line's blown assignments; dropping them makes pressure rate more consistent | 30% | 20% | Season-to-season r: −0.02 (−0.06 to +0.03) |
+| H156 | Pressure rate binned by time to throw is more consistent and more predictive | 60% | 35% | +1.5% of next season's pressure-rate error (−2% to +5%). More consistent alone: 45% |
+| H157 | Sack rate can be binned by time to throw | 40% | 15% | Stand-in (sacks against the long dropbacks): 35%; r up 0.05 (−0.05 to +0.15) |
+
+### Claude's reading: assumptions, limits, and what the data allows
+
+**The data, checked 2026-11-30 (dropbacks, 2016-2024):**
+- **Time to throw** (participation) is on about 95% of dropbacks that aren't sacks. It's **blank on sacks**: on every sack before 2023, and on 97-98% of them in 2023-24.
+  - Its median is 2.55 seconds; the 10th percentile is 1.67 and the 90th is 3.91.
+  - It's known after the season only (rule m), so every time-to-throw rating is retrospective: a prior from completed seasons.
+- **The number of rushers** (participation) is on 96-99% of dropbacks from 2016, sacks included, so a blitz (5 or more) can be told on every season. FTN's count of blitzers starts in 2022.
+- **The pressure flag** is on every dropback that isn't a sack; on sacks it's blank before 2023 (F34), and a sack counts as a pressure.
+- **Each player's pressures** come from PFR's weekly defense from 2018 (pressures, hurries, QB hits, sacks, times blitzed).
+  - What isn't there: who rushed on a play, each player's pass-rush snaps (his defensive snaps stand in), and double teams.
+  - So "top two" and "weakest link" are built from the players' earlier rates. Who rushed on a play isn't recorded.
+
+**By hunch:**
+- **H149:** fair and testable from 2018. The claim is about the forecast; the reason given (the double team) is gravity, tested as a side bet.
+- **H150:** the hard part is a player's run-defense skill. Free data has tackles, missed tackles, tackle depth and run stops, but not who held his gap. Line-play found the offensive line adds up as its average, which is why Claude's odds are low.
+- **H151:** a blitz is the smaller share of dropbacks, so non-blitz pressure would look more consistent from sample size alone. The fair test also cuts both to the same number of dropbacks; both are reported.
+- **H152:** the fifth rusher isn't named. His role comes from who was on the field (an inside linebacker or a defensive back with a high rush rate in roles-archetypes).
+- **H153:** this is read as the offense, QB and line together, carrying at least as much of a game's sack rate as the defense. It's a split of the variance between the two sides (a crossed random-effects model).
+- **H154:** this is read as sacks per pressure, per team-season. To be confirmed.
+- **H155 and H157:** a sack has no time to throw, so fast sacks can't be dropped, and sack rate can't be binned directly. H155 is tested on the fast pressures on throws only. H157 needs a stand-in or a rewording (the CEO's call).
+- **H156:** time to throw is partly caused by the pressure (a pressured QB throws early, or holds and scrambles), and the QB's style sets much of it. The bins are also a form of pressure over expected, which is what line-play rates.
+
+**Open for the CEO:** a size for each hunch; the readings of H153 and H154; and what to do with H157.

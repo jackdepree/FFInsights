@@ -552,7 +552,7 @@ projects:
     horizon: now
     cadence: [in_season]
     depends_on: [grain-tables, tag-tables, validation-harness, skill-over-expected, roles-archetypes]
-    summary: "The defensive front as a unit: pass rush (pressure over expected, sacks) and run defense (yards before contact allowed, stuffs); line-play's counterpart. The CEO's pick, 2026-11-30 (\"Let's build the counter part to the o line expert, the d-line play expert.\"). Kickoff in projects/dline-play/BRIEF.md: the usual way (pressure and adjusted sack rates, win rates, adjusted line yards and stuffs, four-man pressure), two analogies (strong-link and weak-link sports; a star's gravity), what PCF has (skill-over-expected's rusher traits F9, F18, F49, F112; line-play's exploration; rule m as for line-play). The CEO's hunches next."
+    summary: "The defensive front as a unit: pass rush (pressure over expected, sacks) and run defense (yards before contact allowed, stuffs); line-play's counterpart. The CEO's pick, 2026-11-30 (\"Let's build the counter part to the o line expert, the d-line play expert.\"). Kickoff in projects/dline-play/BRIEF.md: the usual way (pressure and adjusted sack rates, win rates, adjusted line yards and stuffs, four-man pressure), two analogies (strong-link and weak-link sports; a star's gravity), what PCF has (skill-over-expected's rusher traits F9, F18, F49, F112; line-play's exploration; rule m as for line-play). The CEO's hunches H149-H157 recorded 2026-11-30 with odds (the top two rushers, run defense's weakest link, non-blitz consistency, blitz interactions, sacks are the offense's too, sacks per pressure, fast pressures, time-to-throw bins); sizes and readings asked."
 
   - id: game-script
     name: Game script
