@@ -147,6 +147,11 @@ Claude's odds beside each are in `HUNCHES.md`.
 - **The retrospective rating** (participation's flag, the exploration's poe) is made between seasons. It feeds the in-season rating only from completed seasons, as a prior.
 - If the two cadences need two registry ids, the build splits them, as `voe-live` and `voe-retro` were (a technical call, logged).
 - **The build's first check:** how well the live stand-in agrees with participation's poe, per team-season and per team-game.
+- **Both live inputs are tried** (the CEO, 2026-11-30: "A, both"):
+  - the simpler rung is sacks and QB hits alone (known at once, reaching back to 2006);
+  - the other adds PFR's weekly pressures, with their lag.
+  - PFR's pressures ship only if they clear sacks and hits alone; the tie goes to sacks and hits.
+  - The earlier-seasons check (2006-2015) scores the sacks-and-hits version.
 
 **The ladder** (rule k; the tie goes to the simpler rung, named first):
 0. The league average.
