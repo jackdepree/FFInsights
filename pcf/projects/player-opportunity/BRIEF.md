@@ -1,6 +1,6 @@
 # Player opportunity: each player's volume and role for the coming games
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"). The usual way and two analogies are below, with what PCF already has. The CEO's hunches came the same day (H141-H146, below). The CEO's odds, H147 (the backcast) and the horizon (next game first) came the same day; methods, the expectation frame and pass rules are drafted below. Explored 2026-11-30 (the CEO: "Start now"; `EXPLORATION.md`, GO, with proposed verdicts). Next: the CEO closes H141-H147, then the build section.
+> **Status:** kickoff, 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"). The usual way and two analogies are below, with what PCF already has. The CEO's hunches came the same day (H141-H146, below). The CEO's odds, H147 (the backcast) and the horizon (next game first) came the same day; methods, the expectation frame and pass rules are drafted below. Explored 2026-11-30 (the CEO: "Start now"; `EXPLORATION.md`, GO, with proposed verdicts). The CEO closed H141-H147 as proposed the same day ("Yes, as proposed"). The build section below is a draft for the CEO's agreement.
 
 ## Why now
 
@@ -210,3 +210,94 @@ Each gain is in percent of the simple baseline's squared error on next game's ta
 - the fits' own noise across seeds and row order.
 
 **The obvious-input check:** each new input sits beside the player's recent target share, the input most likely to carry it already.
+
+## The exploration's verdicts (closed by the CEO, 2026-11-30: "Yes, as proposed")
+
+- **H141 held** for receivers and tight ends, not backs: designed targets repeat 0.61 game to game, undesigned 0.29. Keeping them apart adds +0.15% to +0.5% on next game's targets.
+- **H142 failed:** undesigned targets don't follow efficiency.
+- **H143 failed** as worded: summed chances lose 3.7% in place of the counts, and add +0.3% beside them.
+- **H144 held in part:** the team-first chain counts on carries (+1.2%) and ties on targets. The game's total first failed.
+- **H145 held in part:** the nearest role adds +0.6% beside the next man up, who matters about four times more. The efficiency half failed.
+- **H146 failed** as worded: the designed spread is a team trait, and so is the undesigned spread.
+- **H147 held, small:** the backcast is opportunities per snap in disguise. The plain ratio carries it (+0.77% receiving, +1.16% rushing beside participation), so the ratio ships (rule k).
+
+## The build (a draft, for the CEO's agreement)
+
+**The question:** how many targets and carries will each running back, wide receiver and tight end get in his team's next game, as a mean and a range? The answer has to be usable by every product above it.
+
+**The terms:**
+- **Opportunities per snap:** his last-8 share of the team's targets (or carries), over his last-8 snap share. Rung 1 pulls it toward his position's mean by a constant fit with `pcf.validation.stabilize`.
+- **Designed and undesigned targets:** FTN's read, as in the exploration (2022 on).
+- **The team's volume:** the team's targets and carries next game, from its last 8, the opponent's last 8 allowed, the spread and the total.
+
+**Every rostered player-game gets a forecast,** made before kickoff, whether or not he then plays.
+- Rows only for games he played are what leaked in the exploration's first yardstick run.
+- `history_columns` lines the saved history up to the board. A row missing from the history would be filled with the median, which is the same leak.
+- The forecast "given that he plays" is saved beside the unconditional one (× participation's chance he's active).
+
+**Timing (rule m):**
+- **Known live:** snap counts and the play-by-play, so opportunities per snap, the team's volume and the line all update weekly.
+- **FTN's read** is known 14 days after a game. The designed and undesigned history therefore skips the latest two games, and the build checks what that lag costs.
+- **The role table** (roles-archetypes) and participation's on-field lists are retrospective. They enter only from completed seasons, as priors.
+- **The snap forecast** is participation-live's.
+
+**The ladder** (rule k; the tie goes to the simpler rung, named first):
+0. His last-8 counts (the exploration's baseline). On the yardstick, the crude forecast.
+1. **Snaps × opportunities per snap × the team's plays:** participation-live's snap share, × his pulled opportunities per snap, × the team's own last-8 targets and carries.
+2. Rung 1 with the team's volume from the line and the opponent (H144's chain). It should matter most for carries.
+3. Rung 2 with designed and undesigned targets apart, for receivers and tight ends, 2022 on (H141). The undesigned weight is fit inside the folds.
+4. Trees, only if rung 3 beats rung 2.
+
+**Recency:** the exploration's smoother and recency-weighted share beat the last 8 on the own tests, but not on the yardstick, where the crude forecast already weights recent games.
+- Rung 1 uses the recency weight the walk picks.
+- I257 tests whether plain shrinkage toward the position mean ties the smoother.
+
+**Targets and horizon** (the CEO, 2026-11-30: "2; a"): next game's targets, carries and opportunities. The rest of season and next season come in a second round, with the ideas listed below.
+
+**The tests:**
+- **The expert's bar:** each rung beats 19 shuffled copies (the input shuffled among players in the same week) on its own target, and adds no noise (range score).
+- **Ranges:** 80% ranges cover 75-85% on the test seasons, per position. The exploration's Poisson on counts covered 81%.
+- **Gains per season (W13)** are saved for every rung and input.
+- **The earlier-seasons check (W14):** snap counts start in 2013, so rungs 1-2 are scored on 2013-2015 too. A reversal blocks shipping; a tie is reported.
+- **Downstream:** each rung's output on the yardstick's receiving and rushing boards, next game, through `score_input` with 19 copies, beside crude and beside participation.
+  - H144's chain is re-scored here: its only yardstick row in the exploration was the void one.
+- **Leakage:** the stacked checks. Every input is known by its known-at rule, and FTN's two-game lag is enforced.
+- **The vault (2025) stays closed.**
+
+**Outputs:**
+- per player-game: targets, carries and opportunities (mean, q10-q90), unconditional and given that he plays;
+- opportunities per snap (targets and carries) with their ranges;
+- the team's forecast targets and carries;
+- for receivers and tight ends from 2022, the designed and undesigned forecast.
+
+They're saved as walk-forward histories in the standard schema (rule e), keyed by player and game.
+
+**It feeds:**
+- fantasy projections and start/sit;
+- td-expert (chances);
+- the props products;
+- vacated-live (shares when a teammate is out);
+- the crude forecaster (I145, with the CEO's yes).
+
+**The backlog in this build** (next game):
+- I5 (rookies improve during their first season: the pull constant by experience);
+- I138, I51, I220 with H135 (who plays: the unconditional forecast's chance);
+- I183, I189, I213, I214, I215, I252 and I253 (the team's volume: rung 2's inputs);
+- I257, I258 and I259 (below).
+
+**Waiting for the second round** (rest of season and next season, the CEO's horizon call): I149, I152, I184, I191, I203 and I250. I145 needs the CEO's yes. Each keeps its home here.
+
+## The build's odds (Claude, 2026-11-30, before any build result)
+
+Sizes are a middle and an 80% range (W15, W19).
+
+| # | Bet | Odds | Size |
+|---|---|---|---|
+| B1 | Rung 1 (snaps × opportunities per snap × team plays) beats his last-8 counts on next game's opportunities | 65% | +0.6% of the squared error (80% −0.2% to +1.5%) |
+| B2 | Rung 1's opportunities per snap count on the receiving board beside participation | 80% | +0.7% (80% +0.2% to +1.4%) |
+| B3 | The same on the rushing board | 80% | +1.1% (80% +0.3% to +2.2%) |
+| B4 | Rung 2 (the line and the opponent) clears rung 1 on next game's carries | 60% | +0.8% (80% −0.2% to +1.8%) |
+| B5 | H144's chain counts on the rushing board without the leak | 55% | +0.4% (80% −0.2% to +1.0%) |
+| B6 | Rung 3 (designed and undesigned apart, with the two-game lag) clears rung 2 on receivers' and tight ends' targets | 40% | +0.15% (80% −0.15% to +0.5%) |
+| B7 | The 80% ranges cover 75-85% for every position | 65% | |
+| B8 | A rung reverses on 2013-2015 (W14's block) | 10% | |
