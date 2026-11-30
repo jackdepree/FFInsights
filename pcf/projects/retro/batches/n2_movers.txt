@@ -1,0 +1,17 @@
+I173, part 1: one movers' slope pooled over the five team-owned trait-groups, against the shared second pull, movers only (standardized units; players resampled)
+
+movers scored: 407 (170 players), targets 2019-2024
+the movers' slope vs the second pull: -5.42% (-23.26 to +9.42); best of 19 random-player copies +3.04% (median -3.20%)
+the movers' slope by target season (fit on earlier movers): 2019 -0.74, 2020 -0.08, 2021 -0.01, 2022 0.09, 2023 0.15, 2024 0.16
+the shared second pull vs M1, movers (standardized): +24.51% (+19.38 to +29.41)
+
+each trait-group alone (not scored):
+  ol_press_rate/OL: 108 movers; movers' slope vs second pull +1.90% (-9.74 to +11.58); second pull's slope about 0.35
+  ol_sack_rate/OL: 108 movers; movers' slope vs second pull -11.54% (-44.70 to +11.29); second pull's slope about 0.50
+  press_rate/ILB: 80 movers; movers' slope vs second pull -10.24% (-45.52 to +17.28); second pull's slope about 0.78
+  qb_ttt/QB: 31 movers; movers' slope vs second pull -7.77% (-48.07 to +19.21); second pull's slope about 0.65
+  rush_share/ILB: 80 movers; movers' slope vs second pull +3.62% (-50.12 to +40.70); second pull's slope about 0.86
+
+by target season: 2019 (36) -65.9%, 2020 (58) +9.3%, 2021 (69) -3.2%, 2022 (78) -2.1%, 2023 (80) +8.6%, 2024 (86) +3.7%
+
+I173, part 2 (edge pressure's new-team gain on 2025-2026): not run; 2025 is the vault and 2026 isn't scored yet

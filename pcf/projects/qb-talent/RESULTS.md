@@ -219,11 +219,11 @@ The ranges landed 82%, close to 80%: W19's shapes did their job.
   - **I54, I68, I85** (the misses after a QB change): in night batch N4. They need this build's saved rating and value, which exist now. Their batch runs them together with I242.
   - **I120** (thrown touchdowns as a mixture): N3. It needs td-expert's walk, not this one.
   - **I99** (measure each player on the outcome nearest his job): N8. It's a composite across positions.
-  - **I173** (a movers' pull): N2. It is stabilization v2's, and I240 joins it there.
+  - **I173** (a movers' pull): N2. It is stabilization v2's. (N2 ran on 2026-11-29 and killed its pooled movers' slope; I240 never reached it and is re-homed to N4.)
   - **I226** (the league's drift in every long walk): N6. Our targets are centred by season, so a league drift can't show here.
   - **I227** (the opponent in every next-game player forecast): N5. It's for receivers and backs. Our QB result (the opponent adds +1.4 of rung 2's +2.3 points) is its evidence, and I243 joins it.
 - **New ideas** (in IDEAS.md, with odds and homes):
-  - **I240:** the context for movers only (N2).
+  - **I240:** the context for movers only (N4; first homed in N2, which ran before it reached main).
   - **I241:** the margin beyond the spread on starter changes (market's exploration).
   - **I242:** a lower prior for QBs we know little about (N4; graduated in part on 2026-11-30, below).
   - **I243:** the opponent's shrink past its edge (N5).

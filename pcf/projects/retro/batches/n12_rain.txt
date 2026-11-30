@@ -1,0 +1,13 @@
+I212: the totals' linear rung beside the close, with a wet flag and a snow flag added (weeks resampled)
+
+rows 6,695; outdoor wet games 316, snow games 110; 2016-2024 wet 109, snow 31
+
+2016-2024: the flags beside the linear rung -0.15% (90%: -0.42% to +0.13%; 2,367 rows); best of 19 copies +0.27%
+  on wet games: -0.38% (90%: -6.01% to +4.37%; 109 rows)
+  the linear rung with the flags against the close +0.35% (90%: -0.39% to +1.08%; 2,367 rows) (without them +0.50% (90%: -0.25% to +1.22%; 2,367 rows))
+2008-2015 (W14): the flags beside the linear rung +0.32% (90%: -0.07% to +0.73%; 2,048 rows); wet games -0.22% (90%: -5.18% to +4.49%; 97 rows)
+by season (2016-2024): 2016 -0.79%, 2017 -0.71%, 2018 +0.55%, 2019 -0.10%, 2020 -0.61%, 2021 +0.46%, 2022 -0.29%, 2023 -0.17%, 2024 +0.25%
+  the fit on 1999-2024 beside the close (points; t): wind -0.26 (-5.4), precip -8.51 (-0.5), wet -2.14 (-1.7), snow +3.61 (+2.2)
+  forecast wet against observed wet, 2022-2024 (556 outdoor games): forecast 24, observed 48, both 13; of the forecast, 54% came true; of the observed, 27% were forecast
+  forecast snow against observed snow, 2022-2024 (556 outdoor games): forecast 5, observed 11, both 5; of the forecast, 100% came true; of the observed, 45% were forecast
+  the amounts' r (inches an hour): 0.46
