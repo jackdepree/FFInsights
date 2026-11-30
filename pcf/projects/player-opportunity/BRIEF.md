@@ -1,6 +1,6 @@
 # Player opportunity: each player's volume and role for the coming games
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"). The usual way and two analogies are below, with what PCF already has. Next: the CEO's hunches, with odds and sizes, before any recommendation.
+> **Status:** kickoff, 2026-11-30 (the CEO: "We are going to kick off another project here right now while the build runs on its own in the other chat"). The usual way and two analogies are below, with what PCF already has. The CEO's hunches came the same day (H141-H146, below). Next: the CEO's odds and sizes for each, then the methods, the expectation frame and the exploration.
 
 ## Why now
 
@@ -78,12 +78,34 @@
 
 ## The CEO's hunches
 
-*(to come, word for word, each with its odds and a size)*
+Given 2026-11-30, word for word:
 
-Some prompts, if they help (no view from Claude yet):
-- **What should it forecast?** Snaps, routes, targets, carries, red-zone chances, expected points, or all of them? And over what horizon: next game, next 3, rest of season, next season?
-- **Top-down or bottom-up:** team totals first, or players first?
-- **When a starter is out,** who takes his work: the next man up, everyone by share, or whoever has the closest role?
-- **Coaches:** do some coaches spread the ball and others feed one player, and does that carry to a new team?
-- **Game script:** does a team that's expected to trail throw more to its slot receivers and pass-catching backs, beyond the pass rate?
-- **Anything the usual way gets wrong,** from watching football.
+> "I think it would be interesting to observe which types of opportunities repeat and which types are variable or inconsistent. Maybe under certain conditions an opportunity should be valued less because it was allocated randomly rather than designed. I think one confounder for opportunity would be the player's ability and efficiency. I player might be designed to get an opportunity on a given play, but on a random or undesigned play that player may obtain the target because they got open rather than they were the first read. I think it would be interesting to replication the participation expert idea but in the lens of mapping the chance that each skill player on the play was to get the opportunity. Then we can perform cumulative sums and variance on each play's chances for each player to get the opportunities to predict future real opportunities. Obviously to predict the chance that a player gets and opportunity we would need to observe roles, schemes, down, distance, and other charters as confounders. I think we should look at team first snap totals and then break down the team interactions (between the offense and defense of each team) to determine the total snaps for each offense. Then we can forecast the opportunity share for each player based on their forecasted snaps share and other covariates. When a starter is out I would expect that the closest player to his role (coordinates) will take his snap share but his efficiency will be a confounder to his opportunity (designed and random). Yes I would argue that some schemes are more likely to develop designed plays that spread the ball out between multiple players and that schemes will not affect random opportunity plays."
+
+**Split into six rows** (`HUNCHES.md`, H141-H146), with the football claims apart from the methods:
+
+| # | Kind | The bet | The CEO's odds | Claude, on the exact claim | Claude's side bets |
+|---|---|---|---|---|---|
+| H141 | Claim | **Designed opportunities repeat; undesigned ones are noise.** A player's designed targets and carries (the first read, designed throws, designed runs) repeat from game to game more than his undesigned ones (a later read, a checkdown, the scramble drill), so an undesigned opportunity should count for less in a forecast | asked | 65% that designed targets repeat more, per player, than undesigned ones | 45% that counting undesigned targets for less beats plain targets on next game's targets: +0.4% of the squared error (80% −0.2% to +1.2%) |
+| H142 | Claim | **Ability confounds opportunity.** On an undesigned play the target goes to whoever got open, so a player's undesigned share follows his skill more than his designed share does | asked | 60% that undesigned share follows last season's efficiency more closely than designed share does: about 0.15 more correlation (80% 0.0 to 0.30) | 35% that efficiency then adds to next game's undesigned targets beside the role: +0.2% (80% −0.2% to +0.6%) |
+| H143 | Method | **Opportunity chances, like participation's snaps.** A model gives each skill player on the field a chance of getting each play's target or carry, from his role, the scheme, down, distance and the rest. Summing the chances (and their variance) forecasts his future opportunities better than counting what he got | asked | 45% that summed chances beat the plain counts on next game's targets and carries: +0.5% (80% −0.5% to +1.5%) | 50% that the summed variance gives better-calibrated ranges than a plain count model |
+| H144 | Method | **Team first.** Forecast the game's total snaps, split them between the two offenses from the offense-defense matchup, then give each player his share from his forecast snap share and other inputs | asked | 60% that the top-down chain beats each player's own recent counts on next game's targets and carries: +1% (80% −0.3% to +2.5%) | 30% that the game's total first, then the split, beats forecasting each offense's plays directly (the tie goes to the direct one, the simpler) |
+| H145 | Claim | **The closest role takes a missing starter's snaps; efficiency decides the rest.** When a starter is out, the player nearest his role (roles' coordinates) takes his snap share, but that player's own efficiency confounds the opportunities he gets, designed and undesigned | asked | 35% that the closest role takes the most of his snaps beyond the same position's next man up: +0.3% of next game's snap error (80% −0.3% to +1.0%) | 45% that, once in, the stand-in's undesigned targets follow his efficiency while his designed ones follow the role |
+| H146 | Claim | **Schemes design the spread; they don't touch random opportunity.** Some schemes design plays that spread the ball among several players. Undesigned opportunity is spread the same way under every scheme | asked | 35% that both halves hold | 60% that the designed spread repeats from season to season within a team (r about 0.4, 80% 0.2 to 0.6); 50% that the undesigned spread shows no difference between coaches beyond chance |
+
+**Claude's reading (assumptions and limits, before any test):**
+- **The designed / undesigned split exists in free data.** FTN charting's `read_thrown` (in `play.ftn`, 2022 on, known 14 days after a game) labels every throw: the first read, a designed throw, the second read, a checkdown, or the scramble drill.
+  - On 2022-2024's targeted throws, about 65% were designed (the first read or a designed throw) and 35% undesigned (8,200 checkdowns, 6,600 second reads, 3,500 scramble drill).
+  - FTN's charters infer the read from the film, so the label is a judgment, not the play call.
+  - Only 2022-2024 are open (2025 is the vault), so these tests rest on three seasons. Coach moves within them are few, which makes H146's coach half thin.
+- **Carries have no read label.** For runs, "undesigned" can only mean QB scrambles and broken plays. H141's run half is mostly a QB question.
+- **A checkdown can be designed into a back's role.** A back's checkdowns may repeat as much as a receiver's first reads. That is H141's main way to fail.
+- **Rule m for H143:** who was on the field on each play (participation) is known after the season only.
+  - The play-level chance model is retrospective: it is fit on completed seasons.
+  - In-season, a player's chances come from his forecast snaps and the team's forecast play mix, priced by last season's model.
+  - That is a technical call, logged when the exploration runs.
+- **H144 is the usual way's top-down chain,** with one extra step: the game's total first. The pace table and F58 (team totals are the more readable forecasts) already sit under it.
+- **H145 sits beside two closed results:**
+  - H111 failed: roles' coordinates didn't predict who took an absent player's targets.
+  - F102 found that participation already holds the snap part.
+  - H145 is about snaps and the stand-in's efficiency, so it is a new test, not a re-run.
