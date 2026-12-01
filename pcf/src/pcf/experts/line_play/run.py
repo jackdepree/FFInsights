@@ -9,6 +9,7 @@ tables to `interim/line_play_build/`. The 2025 vault stays closed: no 2025 row i
     python -m pcf.experts.line_play.run sacks       # the line's part of the sack (B7)
     python -m pcf.experts.line_play.run earlier     # the earlier-seasons check (W14)
     python -m pcf.experts.line_play.run readings    # readings after the runs (the room, weeks 1-4, I300)
+    python -m pcf.experts.line_play.run misses      # where the shipped pass rating misses
     python -m pcf.experts.line_play.run yardstick   # downstream on the yardstick
     python -m pcf.experts.line_play.run checks      # the leakage checks
     python -m pcf.experts.line_play.run history     # the saved outputs and the MLflow attempt
@@ -35,7 +36,7 @@ def main(argv: list[str] | None = None) -> None:
             "next",
             "sacks",
             "earlier",
-            "readings",
+            "readings", "misses",
             "yardstick",
             "checks",
             "history",
@@ -70,6 +71,8 @@ def main(argv: list[str] | None = None) -> None:
         R.earlier()
     elif a.command == "readings":
         R.readings()
+    elif a.command == "misses":
+        R.misses()
     elif a.command == "yardstick":
         from pcf.experts.line_play import downstream as Y
 

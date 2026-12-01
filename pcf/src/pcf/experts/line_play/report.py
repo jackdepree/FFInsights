@@ -750,3 +750,36 @@ def readings() -> dict:
         {"readings": {k: {a: b for a, b in v.items() if a != "per_season"} for k, v in res.items()}}
     )
     return res
+
+
+def misses() -> dict:
+    """Where the shipped next-game pass rating misses (actual - forecast, points of pressure rate),
+    test seasons, by a few lenses known before the game; 90% intervals resample team-seasons."""
+    out = K.Report("misses")
+    out("# line-play: where the shipped next-game pass rating misses (2018-2024; actual minus forecast, points of pressure rate)", "")
+    g = L.features().filter(c("season").is_in(L.TEST))
+    fp = pl.read_parquet(L.F.D.cache_dir() / "forecast_pass.parquet")
+    g = g.join(fp, on=["game_id", "team"]).filter(c("pass_next_mean").is_finite())
+    prev_qb = g.sort("kickoff").with_columns(pq=c("qb_id").shift(1).over("team"))
+    g = prev_qb.with_columns(
+        weeks=pl.when(c("week") <= 4).then(pl.lit("weeks 1-4")).when(c("week") <= 12).then(pl.lit("weeks 5-12")).otherwise(pl.lit("weeks 13+")),
+        new_qb=pl.when(c("qb_id") != c("pq")).then(pl.lit("a different starter from last game")).otherwise(pl.lit("the same starter")),
+        five=pl.when(c("five_snaps") < 100).then(pl.lit("a new five (under 100 snaps together)")).otherwise(pl.lit("a five with 100+ snaps together")),
+        miss=100 * (c("poe") - c("pass_next_mean")),
+    )  # fmt: skip
+    out("| Lens | Group | Rows | Average miss | 90% interval |", "|---|---|---|---|---|")
+    res = {}
+    rng = K.rng(21)
+    for lens in ("weeks", "new_qb", "five"):
+        for grp in sorted(g[lens].unique().to_list()):
+            x = g.filter(c(lens) == grp)
+            m, w, ids = x["miss"].to_numpy(), x["pn"].to_numpy(), x["ts_id"].to_numpy()
+            _, inv = np.unique(ids, return_inverse=True)
+            a, b = np.bincount(inv, m * w), np.bincount(inv, w)
+            idx = rng.integers(0, len(a), (2000, len(a)))
+            lo, hi = np.percentile(a[idx].sum(1) / b[idx].sum(1), [5, 95])
+            avg = float(np.sum(m * w) / np.sum(w))
+            res[f"{lens}|{grp}"] = (avg, lo, hi)
+            out(f"| {lens} | {grp} | {x.height:,} | {avg:+.2f} | {lo:+.2f} to {hi:+.2f} |")
+    out.save()
+    return res

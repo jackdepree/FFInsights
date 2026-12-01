@@ -42,3 +42,9 @@
 | I300 | The starting QB's own part of the pressure (last season's ridge value) adds beside the line's rating on next game's poe | 40% | +0.4% (−0.2% to +1.2%) |
 | I301 | A decaying weight on the line's past games (half-life fit on earlier seasons) beats the fixed previous-8 window | 30% | +0.1% (−0.3% to +0.5%) |
 | I99 (line part) | The build's outputs carry the line's pressure part for N8 to compose; no test of its own here | | |
+
+## Added during the build (2026-11-30, after the misses table, before its test)
+
+| Idea | Bet | Odds | Size (middle, 80% range) |
+|---|---|---|---|
+| I302 | A week-of-season term (weeks 1-4, 5-12, 13+) beside rung 1 clears on **2008-2015** (sacks and hits over expected, next game), seasons the misses table never saw. The misses table (2018-2024) showed +0.72 points in weeks 1-4 and −0.58 from week 13. | 45% | +0.2% (−0.1% to +0.6%) |
