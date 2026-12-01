@@ -85,7 +85,9 @@ def standin() -> dict:
         b=(c("fpoe") * c("pn")).sum() / c("pn").sum(),
         w=c("pn").sum(),
     )
-    s = s.with_columns(ts=c("dft") + c("season").cast(pl.Utf8))
+    s = s.with_columns(ts=c("dft") + c("season").cast(pl.Utf8)).sort(
+        "ts"
+    )  # a fixed order for the seeded resample
     r_s = _r(s["a"], s["b"])
     lo, hi = _boot_r(s["ts"], s["a"], s["b"], np.ones(s.height))
     r_g = _r(g["sh_d"], g["fpoe"], g["pn"])
@@ -643,7 +645,10 @@ def season_pairs() -> pl.DataFrame:
         r1=c("r"),
     )
     p = s.join(nxt, on=["dft", "season"], how="inner").with_columns(target=c("season") + 1)
-    return p.with_columns(ts_id=c("dft") + c("target").cast(pl.Utf8), wk=c("target").cast(pl.Utf8))
+    # sorted: group_by's row order varies between runs, and the seeded shuffle follows row order
+    return p.with_columns(
+        ts_id=c("dft") + c("target").cast(pl.Utf8), wk=c("target").cast(pl.Utf8)
+    ).sort("dft", "target")
 
 
 def next_season() -> dict:
@@ -901,4 +906,35 @@ def misses() -> dict:
             res[f"{lens}|{grp}"] = (avg, float(lo), float(hi))
             out(f"| {lens} | {grp} | {x.height:,} | {avg:+.2f} | {lo:+.2f} to {hi:+.2f} |")
     out.save()
+    return res
+
+
+# ---------------------------------------------------------------- I303, born from the misses
+def late_season() -> dict:
+    """I303: a late-season term (weeks 13+) beside rung 4, next game's pressure, 2019-2024; and
+    beside rung 1 on sacks and hits, 2008-2015 (the earlier seasons). Line-play's I302 tied."""
+    out = K.Report("late_season")
+    _head(out, "dline-play: I303, a late-season term (weeks 13+) beside the shipped rungs")
+    g = g_all().with_columns(late=(c("week") >= 13).cast(pl.Float64))
+    res = {}
+    r4 = g.filter(c("season") >= 2016, c("pn") > 0, c("lp_press").is_not_null())
+    res["I303"] = K.compare(out, r4, "pr_oe", "pn", K.walk(r4, ["lp_press", "d_sh"], "pr_oe", "pn"),
+                            K.walk(r4, ["lp_press", "d_sh", "late"], "pr_oe", "pn"),
+                            "I303: + weeks 13+ beside rung 4, pressure, 2019-2024", "pressure", "next game, I303", TEST_PFR)  # fmt: skip
+    r1 = g.filter(c("n") > 0, c("sh_t").is_not_null())
+    for seasons, tag in ((EARLIER, "2008-2015"), (TEST, "2018-2024")):
+        res[f"I303 sh {tag}"] = K.compare(out, r1, "sh_t", "n", K.walk(r1, ["o_sh", "d_sh"], "sh_t", "n"),
+                                          K.walk(r1, ["o_sh", "d_sh", "late"], "sh_t", "n"),
+                                          f"I303: + weeks 13+ beside rung 1, sacks and hits, {tag}", "sacks and hits",
+                                          f"next game, I303, {tag}", seasons)  # fmt: skip
+    out.save()
+    K.write_gains()
+    K.save_verdicts(
+        {
+            "I303": {
+                k: {"gain": v["gain"], "lo": v["lo"], "hi": v["hi"], "verdict": v["verdict"]}
+                for k, v in res.items()
+            }
+        }
+    )
     return res

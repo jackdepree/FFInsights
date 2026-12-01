@@ -461,3 +461,15 @@
 | `line-play#F309` | Neither line rating counts on next game's yards; run blocking adds +0.16-0.23% to rest-of-season rushing yards | strong | [RESULTS.md](line-play/RESULTS.md) |
 | `line-play#F310` | A week-of-season term for the line's rating ties on unseen seasons (I302) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
 | `line-play#F311` | A decaying window ties the previous 8 games (I301) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `dline-play#F312` | Sacks and QB hits allowed over expected stand in live for the front's pressure: r 0.73 per team-season | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F313` | Next game's pressure is mostly the offense's; the defense adds +1.07% beside it (2008-2015 +0.99%) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F314` | A front's pass rate needs 585-717 dropbacks of pull, 2.5 times the run pull per play; stuffs 230-250 runs (I32 in part) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F315` | Line-play's pressure forecast carries the offense's side (+1.73%); qb-talent's talent ties beside it | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F316` | The expected front's rushers, the star out and a power mean tie beside the team's window in season | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F317` | Run defense is the front's: stuffs +3.9% next game, +17.6% rest of season, +11.8% next season | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F318` | The front's part of the sack is +0.26% on 2018-2024, a tie on 2008-2015 | suggestive | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F319` | The front's pass rating doesn't clearly forecast the rest of the season or next season | suggestive | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F320` | Opponent-adjusting a defense's 8-game window ties the raw window (I260) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F321` | PFR's pressures, the pass prior, the time-binned prior, yards before contact allowed and trees tie beside the front's live rates | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F322` | The front counts alone on next game's rushing yards (+0.33%), ties beside efficiency and participation | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F323` | Pressure forecasts drift within the season; a weeks-13+ term ties (I303) | suggestive | [RESULTS.md](dline-play/RESULTS.md) |

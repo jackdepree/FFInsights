@@ -50,6 +50,8 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 **Line play** (`line-play`, the CEO's pick, 2026-11-28): pass protection and run blocking as a unit. Explored 2026-11-28 (GO); brief agreed 2026-11-30. Built 2026-11-30 overnight, validating (`projects/line-play/RESULTS.md`, decision 0064): the line's sacks and QB hits over its previous 8 games are the live pass rating (+2.5% of next game's pressure error), PFR's pressures tie it, last season's rating is the between-seasons one; run blocking forecasts once pulled (+2.7% next game, +21.5% next season); the starter's own pressure part ships beside it (I300). Waiting for the CEO's spot-check and merge; feeds `dline-play`'s rung 4.
 
+**D-line play** (`dline-play`, the CEO's pick, 2026-11-30): the defensive front's half of every game's line-against-front matchup. Explored and brief agreed 2026-11-30. Built 2026-12-01 overnight, validating (`projects/dline-play/RESULTS.md`, decision 0065): next game's pressure is mostly the offense's, and the front adds a small real slice (+1.1%) beside it; the shipped matchup reads line-play's pressure forecast for the offense's side (+1.7%); run defense is the front's stronger half (stuffs +3.9% next game, +17.6% rest of season, +11.8% next season); the rushers, the star out and the opponent adjustment tie. Waiting for the CEO's spot-check and merge, after line-play's.
+
 ## Later
 
 - **The remaining experts:** line play, game script, Context (retrospective), VOE (in-season), VOE (retrospective), opportunity quality, vacated opportunity, touchdowns, aging, injury & fatigue, roles & archetypes, QB talent, prospects, kicker & DST, market, crowd, news

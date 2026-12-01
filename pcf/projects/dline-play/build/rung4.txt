@@ -1,6 +1,6 @@
 # dline-play: rung 4's columns (rule k), and rung 5 (trees) on them, next game's pressure, 2019-2024
 
-Started 2026-12-01 06:53 local.
+Started 2026-12-01 06:58 local.
 
 - qb-talent's talent beside line-play's pressure_next_game: +0.20% (-0.13 to +0.50), n 3,198 -> tie
     by season: 2019 +0.5%; 2020 +0.5%; 2021 +0.4%; 2022 +0.6%; 2023 -0.4%; 2024 -0.2%
@@ -14,4 +14,4 @@ Started 2026-12-01 06:53 local.
 - rung 5, trees on rung 4's columns, against rung 4: -2.25% (-3.06 to -1.39), n 3,198 -> below
     by season: 2019 -3.9%; 2020 -2.6%; 2021 -1.6%; 2022 -1.0%; 2023 -3.8%; 2024 -0.6%
 
-Ended 2026-12-01 06:53 local.
+Ended 2026-12-01 06:58 local.

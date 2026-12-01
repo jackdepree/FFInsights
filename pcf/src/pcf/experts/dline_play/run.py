@@ -1,7 +1,7 @@
 """dline-play's build, step by step: `python -m pcf.experts.dline_play.run <step>` (decision 0065).
 
 Steps: data, frame, standin, pass, rung4, run, sacks, earlier, next, consistency, misses,
-yardstick, checks, history (`--no-log` for a dry run), all (every step in order).
+late (I303), yardstick, checks, history (`--no-log` for a dry run), all (every step in order).
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ def main(argv: list[str] | None = None) -> None:
         "next": lambda a: report.next_season(),
         "consistency": lambda a: report.consistency(),
         "misses": lambda a: report.misses(),
+        "late": lambda a: report.late_season(),
         "yardstick": lambda a: downstream.report(),
         "checks": lambda a: checks.report(),
         "history": lambda a: history.save(no_log=a.no_log),

@@ -554,3 +554,16 @@ Team-seasons, the line's own measures, from `projects/line-play/build/consistenc
 | Sacks and QB hits over expected, live (last season's cells, the opponent's habit before the game) | 2007-2024 | 0.57 (0.72) | 0.45 | 544 | +2.5% of next game's pressure error (F301) | trait, the line's; **feature candidate** (ships as the pass rating) |
 | PFR's pressures over expected, live | 2018-2024 | 0.49 (0.66) | 0.30 | 192 | nothing beside sacks and hits (F302) | trait, weaker |
 | Yards before contact over expected, the defense's habit out | 2018-2024 | 0.40 (0.57) | 0.41 | 192 | +2.7% next game, +21.5% next season (F306) | trait, the line's; **feature candidate** (ships as the run rating) |
+
+## Defensive front, the build (dline-play's build, 2026-12-01)
+
+Defense team-seasons, from `projects/dline-play/build/consistency.txt`. Split half is odd against even weeks (in brackets: stepped up to a full season); season to season is the same defense's next season. Details in `projects/dline-play/RESULTS.md`.
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| Participation's pressure allowed over expected, the offense's habit out (`fpoe`) | 2016-2024 | 0.41 (0.58) | 0.28 | 256 | next game's front rate +1.17%; not the season (F319) | trait, the defense's, weaker than the line's (0.38) |
+| Sacks and hits allowed over expected, live, the offense's habit out | 2007-2024 | 0.36 (0.53) | 0.28 | 544 | +1.07% beside the offense on next game's pressure (F313) | trait, the defense's; **feature candidate** (ships in the matchup) |
+| PFR's pressures allowed over expected, live | 2018-2024 | 0.24 (0.38) | 0.26 | 192 | nothing beside sacks and hits (F321) | trait, weak |
+| Stuffs a designed run over expected, the offense's habit out (`fst`) | 2006-2024 | 0.43 (0.60) | 0.39 | 576 | +17.6% rest of season, +11.8% next season (F317) | trait, the defense's; **feature candidate** (ships as the run rating) |
+| Stuffs over expected, live | 2007-2024 | 0.43 (0.61) | 0.33 | 544 | +3.88% next game beside the offense (F317) | trait, the defense's; **feature candidate** |
+| Yards before contact allowed over expected, live | 2018-2024 | 0.29 (0.45) | 0.02 | 192 | nothing beside the offense (F321) | within a season only; **noise** across seasons |

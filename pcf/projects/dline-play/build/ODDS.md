@@ -59,3 +59,4 @@
 | I261 | The star out (the expected front's top rusher missing) adds beside the rushers' average on next game's pressure rate | 30% | +0.1% (−0.2% to +0.5%) |
 | I32 (in part) | = B18 | 60% | |
 | I81 | Touched by I261's star out; stays in night batch N8 (no test of its own here) | | |
+| I303 | Born from the misses (2026-12-01, before its test): a late-season term (weeks 13+) beside rung 4 cuts next game's pressure error, 2019-2024, and doesn't reverse on 2008-2015 (beside rung 1). Line-play's I302 tried a week-of-season term and tied | 25% | +0.1% (−0.2% to +0.4%) |

@@ -1,6 +1,6 @@
 # dline-play: the earlier-seasons check (W14), 2008-2015, on the matchup's sacks and hits and stuffs
 
-Started 2026-12-01 06:53 local.
+Started 2026-12-01 06:58 local.
 
 - sacks and hits: rung 1 vs rung 0, 2008-2015: +6.19% (+4.65 to +7.74), n 4,096 -> clears
     by season: 2008 +11.8%; 2009 +2.4%; 2010 +5.1%; 2011 +2.5%; 2012 +5.1%; 2013 +5.5%; 2014 +10.0%; 2015 +6.2%
@@ -21,4 +21,4 @@ Started 2026-12-01 06:53 local.
 
   A reversal on 2008-2015: False
 
-Ended 2026-12-01 06:53 local.
+Ended 2026-12-01 06:58 local.
