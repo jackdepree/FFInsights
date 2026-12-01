@@ -477,3 +477,7 @@
 | `line-play#F325` | The line's own pressure (the starter out) is forecast by the plain window (+1.8%); a QB-adjusted window loses (−0.5%) | strong | [RESULTS.md](line-play/RESULTS.md) |
 | `line-play#F326` | Last season's line pass rating fades within 1-2 games (a tie); the run prior shouldn't fade | suggestive | [RESULTS.md](line-play/RESULTS.md) |
 | `line-play#F327` | Run blocking's next-game gain doesn't hang on the pull or PFR's timing; the raw window ties the adjusted one | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `dline-play#F328` | Run defense being the front's holds with any pull, with the game's script in the expected rate and with a 1-yard stuff | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F329` | The CEO's form of the opponent adjustment ties the build's once weighted; at weight 1, 8-game raw rates are noise (−4% to −13%) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F330` | Opponent-adjusting ties because 8 games of opponents average out: the schedule's spread is under half the fronts' | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F331` | Front priors: pass may fade in (a tie), runs keep last season at full weight (fading loses) | suggestive | [RESULTS.md](dline-play/RESULTS.md) |

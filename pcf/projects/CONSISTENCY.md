@@ -575,3 +575,12 @@ Team-seasons 2017-2024 (the starter's part needs last season's ridge), the same 
 |---|---|---|---|---|---|---|
 | The line's own pressure over expected (the starter's part out) | 2017-2024 | 0.53 (0.69) | 0.23 (plain pressure on the same seasons: 0.34) | 224 | forecast by the line's window, +1.78% (F325) | trait, the line's; it repeats less once the QB is out |
 | Sacks and hits over expected, live, each game's starter's part out | 2017-2024 | 0.55 (0.71) | 0.31 (plain: 0.39) | 224 | loses to the plain window (F325) | trait; a column only (`m_shq`) |
+
+## Defensive front, the CEO's answers (dline-play, 2026-12-01)
+
+Details in `projects/dline-play/RESULTS.md` ("The CEO's answers"). Neither new measure got its own consistency run, and why:
+
+| Measure | Seasons | Split half | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| The CEO's front effect (the front's 8-game residual less its opponents' raw allowed rates, their games not against it) | 2018-2024 | | | | ties the build's adjusted window, fitted (F329) | a variant of the build's adjusted effect (r 0.94), whose consistency is in the build's section above; not measured apart |
+| The front's schedule (its last 8 opponents' mean allowed rate) | 2018-2024 | | | | where adjusting helps a little more (F330) | not a trait of the front (it's who the schedule sent); a split, not a feature |

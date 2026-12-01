@@ -131,3 +131,32 @@ def test_bar_shuffles_only_the_defense_and_finds_signal_only_where_there_is_some
 def test_code_scan_passes():
     ok, msg = Ch.gateway_only()
     assert ok, msg
+
+
+def test_ceo_window_leaves_out_the_games_against_this_front():
+    # front B stuffs everyone (+5 a game against it); offense A leaks +3 a game against anyone. The
+    # CEO's form: A's allowed rate from its games not against B is 0.3 a play, so B's effect is 0.5
+    # a play whoever it played, and a neutral front's effect is 0 even after playing A
+    from pcf.experts.dline_play import ceo as CE
+
+    g = _league(weeks=12).with_columns(
+        res=pl.when(c("dft") == "B").then(5.0).otherwise(0.0)
+        + pl.when(c("team") == "A").then(3.0).otherwise(0.0)
+    )
+    out = CE.ceo_window(g, "res", "n", "known", "x")
+    last = out.filter(c("kickoff") == out["kickoff"].max())
+    b = last.filter(c("dft") == "B")
+    assert np.allclose(b["d_ceo_x"].to_numpy(), 0.5)
+    # (the other fronts' opponents carry B's +5 in their allowed rates: one step, as the CEO's form)
+    # with A's leak alone, a front that played A has a raw window above 0 but an effect of 0
+    g2 = _league(weeks=12).with_columns(res=pl.when(c("team") == "A").then(3.0).otherwise(0.0))
+    o2 = CE.ceo_window(g2, "res", "n", "known", "x")
+    assert np.allclose(o2.filter(c("kickoff") == o2["kickoff"].max())["d_ceo_x"].to_numpy(), 0.0)
+    # the next opponent's allowed rate leaves out its games against this front
+    l2 = o2.filter(c("kickoff") == o2["kickoff"].max())
+    assert np.allclose(l2.filter(c("team") == "A")["o_ceo_x"].to_numpy(), 0.3)
+    # in the first league A's games against B count for any other front (A plays D last: B's +5 and C's 0)
+    assert np.allclose(last.filter(c("team") == "A")["o_ceo_x"].to_numpy(), 0.55)
+    # nothing known before the first week
+    first = out.filter(c("kickoff") == out["kickoff"].min())
+    assert (first["d_ceo_n_x"] == 0).all()

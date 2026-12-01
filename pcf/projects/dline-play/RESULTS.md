@@ -1,8 +1,8 @@
 # Results: D-line play (`dline-play`)
 
-> Written by Claude when the build finished (2026-12-01, overnight, after line-play's). Status `validating`: the CEO's spot-check, vetoes and merge are still to come.
+> Written by Claude when the build finished (2026-12-01, overnight, after line-play's). Status `validating`. The CEO's answers (2026-12-01: the spot-check, the adjustment, fading priors, no vetoes) are in "The CEO's answers" below. History v2 is run `e460feda`.
 
-**Date:** 2026-12-01 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0065](../../docs/decisions/0065-dline-play-build.md) (calls 1-40) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `dline-play`, run `99575a2f2c1645fcb40ce6cf345d4427` · **Code:** `pcf.experts.dline_play` (`python -m pcf.experts.dline_play.run <step>`)
+**Date:** 2026-12-01 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0065](../../docs/decisions/0065-dline-play-build.md) (calls 1-51; 43-51 after the CEO's answers, 2026-12-01) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `dline-play`, run `99575a2f2c1645fcb40ce6cf345d4427` · **Code:** `pcf.experts.dline_play` (`python -m pcf.experts.dline_play.run <step>`)
 
 ## In short
 
@@ -196,14 +196,61 @@ The pass side's season-level bets failed where the run side's held. The pass rat
 - B7: +1.73% against −0.3% to +1.0%, above;
 - B23: +17.6% against +1.5% to +14%, above.
 
-## Open questions for the CEO
+## The CEO's answers (2026-12-01)
+
+The CEO's words, quoted in full in [decision 0065](../../docs/decisions/0065-dline-play-build.md) ("The CEO's answers", calls 43-51):
+- **The spot-check:** "Yes, the spot checks should be those suggested for. I think those 4 are good." That is F317 here.
+- **Priors:** "ratings should be used as like priors. They should fade in to the first couple of weeks of the next [season]".
+- **The adjustment:** "I think it should definitely be adjusted ... because an offensive line and defensive line, their performance is so intertwined, because they're going head-to-head, exactly head-to-head, on every single play."
+- **Vetoes:** "I do not have any vetoes".
+
+The odds (D1-D10, S3-S5) were written before these tests (`build/ODDS.md`).
+
+**The spot-check of F317 (run defense is the front's): it holds** (`build/spotcheck_f317.txt`, call 43).
+- **The finding:** the defense's stuff effect adds +3.88% (+2.52 to +5.25) beside the offense's, every test season but 2023 (−0.0%) positive (+1.8% to +6.7%).
+- **Not the pull:** k from 0 to 1,000 runs gives +3.85% to +3.90%.
+- **Not the game's script:** with the stuff rate expected by score band and quarter too, +3.92%.
+- **Not the definition:** a stuff at 1 yard or less, target and windows rebuilt, +3.49%.
+- **By team:** 2024's second half, rating against actual, r 0.81 over 32 fronts (BUF, CLE, DEN top; CAR, DAL, NO, SEA bottom; TEN the miss).
+- Nothing in it changes what ships.
+
+**Rung 4 on line-play's history v2:** the same, to the digit (+1.33% for the defense beside the offense), since line-play's `pressure_next_game` didn't change (call 44).
+
+**The adjustment: the CEO's form against the build's** (`build/adjustment.txt`, calls 45-47).
+- **Same idea, different details.** Both take a front's results and subtract what its opponents usually allow. The CEO's form takes the opponents' last 8 games against anyone else, raw, and adds the front's effect to the next opponent's usual rate at weight 1. The build's takes each opponent's last 16 games before that meeting (which can include an earlier game against this same front), shrinks it toward average, and lets the walk weigh the two sides.
+- **Fitted, the CEO's form ties the build's:** pressure −0.19% (−0.63 to +0.24), stuffs +0.25% (−0.19 to +0.68, slightly ahead).
+- **At weight 1, it loses badly:** −4.3% on sacks and hits, −13.2% on stuffs, against the league average. Eight games of raw rates are mostly noise at full weight. The walk's weights act as the shrinking.
+- **Why adjusting ties:** over 8 games a front's opponents mostly average out. The schedule's spread is under half the spread of the fronts themselves (0.012 against 0.028 a dropback), and the adjusted and raw windows correlate at 0.97.
+- **Where it helps more:** in the most lopsided third of schedules (+0.09% pressure, +0.41% stuffs, against −0.02% and +0.11% elsewhere, all ties), and for stuffs in weeks 5-8 (+0.85%, the one split that clears). Least in weeks 1-4 (pressure −0.36%, a tie), when the window still holds last season's games.
+- **What ships:** the build's adjusted window for both fronts, the CEO's call over rule k.
+
+**Fading priors** (`build/fading_prior.txt`, calls 48-49).
+- **Pass: they ship.** Last season's pass rating fading in ties both no prior and the constant prior, on the matchup (rung 4: −0.23%) and on the front's own rating (−0.12%). It ships on `matchup_pressure_next_game` and `front_pass_next_game` under the CEO's rule. It adds nothing measurable. The half-life picked is 1 game since 2021.
+- **Runs: last season's rating stays at full weight.** Fading loses to the constant prior (matchup −0.15%, the front's own −0.14%), and the longest half-life is picked every season, as in line-play. `front_run_next_game` now carries last season's run rating at full weight (it ties no prior, +0.44%).
+
+**What ships now (v2, run `e460feda`):**
+- `matchup_pressure_next_game` and `front_pass_next_game`: with last season's pass rating fading in;
+- `front_run_next_game`: with last season's run rating at full weight;
+- the rest unchanged.
+
+Coverage of the 80% ranges on 2018-2024: matchup pressure 79.7%, matchup stuffs 81.3%, the front's pass next game 81.3%, its run next game 81.3%, rest of season 82.9%, next season 82.6%.
+
+**Bets:**
+- **Held:** D1 (90%, the same gain; its size was written from a misremembered v1 number, +1.73%, so it missed its range), D3 (85%), D6 (70%), D7 (65%), D9 (65%; both splits tie), S3 (85%), S4 (85%), S5 (70%).
+- **Failed:** D2 (20%), D4 (30%), D5 (75%: the run fade lost), D8 (35%: the sum at weight 1 lost, as I leaned), D10 (45%).
+
+**Open questions for the CEO, from the answers:**
+1. **Switch to your form of the adjustment?** It ties the build's (fitted), reads more plainly, and leaves out rematches with the same front. Switching changes the columns, so it needs its own leakage pass and history. My lean is to keep the build's form and save yours as a reading. Either is adjusted, as you asked.
+2. **Last season's run rating stays at full weight all season** in both builds (fading it loses). Is that the prior you meant, or should runs fade anyway?
+
+## Open questions for the CEO (the build's, answered 2026-12-01)
 
 1. **Rung 4 reads line-play's history, so the merge order matters.**
    - Why: dline-play's best pressure forecast stands on line-play's `pressure_next_game` (run 957d3152). If line-play's spot-check changes it, rung 4's numbers move.
    - Options:
      - (a) merge line-play first, then dline-play, re-running rung 4 if line-play's history changed (recommended, cheap);
      - (b) ship only the rung 1 forecast for now (simpler, −1.7%).
-2. **I260 ties: keep the adjusted window, or go raw?**
+2. *(Answered 2026-12-01: adjusted, the CEO's call over rule k; see above.)* **I260 ties: keep the adjusted window, or go raw?**
    - Why: rule k gives a tie to the simpler side, and the raw window is simpler. The brief agreed the adjusted one ("opponent-adjusted by construction"), and its ratings are what downstream experts read as "the front's own".
    - Options:
      - (a) keep the adjusted window (the brief; the cost is one extra join);
@@ -215,14 +262,14 @@ The pass side's season-level bets failed where the run side's held. The pass rat
      - (a) ship it as the season's description and the in-season prior;
      - (b) drop it.
 4. **The within-season drift seen in both builds.** Pressure is under-forecast early and over-forecast late. A week term doesn't fix it (I302, I303). Is this worth a night batch on a league level updated through the season, or a closed path?
-5. **Spot-check:** suggested is F317 (run defense as the front's stronger half), the build's biggest departure from the frame. The alternative is F315 (rung 4 reading line-play).
+5. *(Answered: F317, done above.)* **Spot-check:** suggested is F317 (run defense as the front's stronger half), the build's biggest departure from the frame. The alternative is F315 (rung 4 reading line-play).
 
 ## Interface card
 
 | | |
 |---|---|
-| **Inputs** | `play.pbp` (live), `player_game` roster, depth chart, snaps, PFR (live, with their lags), `team_game` schedule; `play.participation` and time to throw (retrospective, last season only); line-play `in_season` history (run 957d3152), qb-talent `talent` v2 (read, not shipped) |
-| **Outputs** | `outputs/dline-play/in_season/<run>/history.parquet` (keys `game_id`, `team` = the offense, `defteam`): `matchup_pressure_next_game` (rung 4), `matchup_pressure_next_game_own` (rung 1), `matchup_sack_next_game` (per dropback, over expected), `matchup_stuff_next_game` (per designed run, over expected), `front_pass_next_game`, `front_run_next_game`, `front_run_rest_of_season`; columns `d_sh`, `d_st`, `o_sh`, `o_st`, `ravg`, `star_out`. `outputs/dline-play/between_seasons/<run>/history.parquet` (keys `defteam`, `season`): `front_pass_season`, `front_run_season`, `front_run_next_season`. Mean, q10, q50, q90. |
+| **Inputs** | `play.pbp` (live), `player_game` roster, depth chart, snaps, PFR (live, with their lags), `team_game` schedule; `play.participation` and time to throw (retrospective, last season only); line-play `in_season` history (v2, run bfc3af4e), qb-talent `talent` v2 (read, not shipped) |
+| **Outputs** | `outputs/dline-play/in_season/<run>/history.parquet` (keys `game_id`, `team` = the offense, `defteam`): `matchup_pressure_next_game` (rung 4, v2: with last season's pass rating fading in), `matchup_pressure_next_game_own` (rung 1), `matchup_sack_next_game` (per dropback, over expected), `matchup_stuff_next_game` (per designed run, over expected), `front_pass_next_game`, `front_run_next_game`, `front_run_rest_of_season`; columns `d_sh`, `d_st`, `o_sh`, `o_st`, `ravg`, `star_out`. `outputs/dline-play/between_seasons/<run>/history.parquet` (keys `defteam`, `season`): `front_pass_season`, `front_run_season`, `front_run_next_season`. Mean, q10, q50, q90. |
 | **Level of detail** | team-game, read from the defense's side (in season); defense team-season (between seasons) |
 | **Interval** | weekly, every game, 2010-2024 in the history; between seasons, once |
 | **Cadence** | in_season (live) and retrospective (between seasons; feeds the in-season rating only as last season's prior) |

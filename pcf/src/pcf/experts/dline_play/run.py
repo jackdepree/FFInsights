@@ -1,7 +1,8 @@
 """dline-play's build, step by step: `python -m pcf.experts.dline_play.run <step>` (decision 0065).
 
 Steps: data, frame, standin, pass, rung4, run, sacks, earlier, next, consistency, misses,
-late (I303), yardstick, checks, history (`--no-log` for a dry run), all (every step in order).
+late (I303), yardstick, checks, history; after the CEO's answers (2026-12-01): features,
+adjustment, fade, spotcheck (`--no-log` for a dry run), all (every step in order).
 """
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ import argparse
 
 
 def main(argv: list[str] | None = None) -> None:
-    from pcf.experts.dline_play import checks, data, downstream, frame, history, ladder, report
+    from pcf.experts.dline_play import ceo, checks, data, downstream, frame, history, ladder, report
 
     steps = {
         "data": lambda a: data.build(refresh=True),
@@ -28,6 +29,10 @@ def main(argv: list[str] | None = None) -> None:
         "yardstick": lambda a: downstream.report(),
         "checks": lambda a: checks.report(),
         "history": lambda a: history.save(no_log=a.no_log),
+        "features": lambda a: ladder.features(refresh=True),
+        "adjustment": lambda a: ceo.adjustment(),
+        "fade": lambda a: ceo.fading(),
+        "spotcheck": lambda a: ceo.spotcheck(),
     }
     p = argparse.ArgumentParser(prog="pcf.experts.dline_play.run")
     p.add_argument("step", choices=[*steps, "all"])

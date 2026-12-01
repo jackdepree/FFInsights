@@ -3,8 +3,9 @@ MLflow attempt. Each variant is `outputs/dline-play/<variant>/<run_id>/history.p
 
 - `in_season` (per game and offense, keys `game_id`, `team` (the offense), with `defteam`; as of the
   kickoff; shares of a dropback or a designed run over the league's rate in the situation):
-  - `matchup_pressure_next_game`: rung 4, line-play's saved `pressure_next_game` for the offense
-    plus the defense's effect (2019 on);
+  - `matchup_pressure_next_game`: rung 4, line-play's saved `pressure_next_game` (history v2) for
+    the offense plus the defense's effect, and (v2, the CEO's answers) last season's pass rating
+    fading in over the first games (2019 on);
   - `matchup_pressure_next_game_own`: rung 1, the two sides' own effects (where line-play's
     history is missing; 2018 on);
   - `matchup_sack_next_game`: sacks a dropback, the offense's sacks-and-hits and sacks effects plus
@@ -12,9 +13,10 @@ MLflow attempt. Each variant is `outputs/dline-play/<variant>/<run_id>/history.p
   - `matchup_stuff_next_game`: stuffs a designed run, rung 2 (both sides' effects and the defense's
     last season);
   - `front_pass_next_game`: the front's own pressure over expected
-    (the offense's habit out), from its sacks-and-hits effect (no rest-of-season pass quantity:
-    it doesn't beat its copies, B14);
-  - `front_run_next_game`, `front_run_rest_of_season`: the same for stuffs;
+    (the offense's habit out), from its sacks-and-hits effect, with (v2) last season's pass rating
+    fading in (no rest-of-season pass quantity: it doesn't beat its copies, B14);
+  - `front_run_next_game`: the same for stuffs, with (v2) last season's run rating at full weight
+    (fading it loses); `front_run_rest_of_season`: from the stuff effect alone;
   - columns beside every row: `d_sh`, `d_st` (the defense's pulled effects), `o_sh`, `o_st`
     (the offense's), `ravg` (the expected front's rushers' average), `star_out`.
 - `between_seasons` (retrospective, per defense and target season, keys `team` (the defense),
@@ -33,13 +35,14 @@ import polars as pl
 
 from pcf.config import get_config
 from pcf.core.contract import UTC_TIME, check_output
+from pcf.experts.dline_play import ceo as CE
 from pcf.experts.dline_play import common as K
 from pcf.experts.dline_play import data as D
 from pcf.experts.dline_play import report as R
 from pcf.validation import stabilize as st
 
 c = pl.col
-MODEL, VERSION = "dline-play", "v1"
+MODEL, VERSION = "dline-play", "v2"
 STD = [
     "as_of",
     "quantity",
@@ -54,14 +57,15 @@ STD = [
     "cadence",
 ]
 EXTRA = ["d_sh", "d_st", "o_sh", "o_st", "ravg", "star_out"]
-# quantity: (target, weight, columns, first season of rows)
+# quantity: (target, weight, columns, first season of rows); "fade:<p>" is last season's rating fading in,
+# its half-life picked per season on the earlier seasons (decision 0065, the CEO's answers)
 IN_SEASON = {
-    "matchup_pressure_next_game": ("pr_oe", "pn", ["lp_press", "d_sh"], 2016),
+    "matchup_pressure_next_game": ("pr_oe", "pn", ["lp_press", "d_sh", "fade:fp"], 2016),
     "matchup_pressure_next_game_own": ("pr_oe", "pn", ["o_sh", "d_sh"], 2016),
     "matchup_sack_next_game": ("sk_tr", "n", ["o_sh", "o_sk", "d_sh"], 2008),
     "matchup_stuff_next_game": ("st_t", "r", ["o_st", "d_st", "prior_st"], 2008),
-    "front_pass_next_game": ("fpoe", "pn", ["d_sh"], 2016),
-    "front_run_next_game": ("fst", "r", ["d_st"], 2008),
+    "front_pass_next_game": ("fpoe", "pn", ["d_sh", "fade:fp"], 2016),
+    "front_run_next_game": ("fst", "r", ["d_st", "prior_st"], 2008),
     "front_run_rest_of_season": ("fst_rest", "rr", ["d_st"], 2008),
 }
 
@@ -79,11 +83,18 @@ def _stamp(
 
 
 def in_season(run_id: str) -> tuple[pl.DataFrame, dict]:
-    g0 = R.g_all()
+    g0 = CE.columns(R.g_all())
     parts, cov = [], {}
     for q, (y, w, cols, first) in IN_SEASON.items():
-        g = g0.filter(c("season") >= first, c(w) > 0, *[c(x).is_not_null() for x in cols])
-        fc = K.walk(g, cols, y, w)
+        base = [x for x in cols if not x.startswith("fade:")]
+        fade = [x.removeprefix("fade:") for x in cols if x.startswith("fade:")]
+        g = g0.filter(
+            c("season") >= first,
+            c(w) > 0,
+            c(y).is_not_null() if fade else pl.lit(True),
+            *[c(x).is_not_null() for x in base],
+        )
+        fc = CE._fade(g, base, fade[0], y, w)[0] if fade else K.walk(g, cols, y, w)
         sd = K.range_sd(
             g[y].to_numpy(),
             fc,
@@ -205,7 +216,7 @@ def save(no_log: bool = False) -> dict:
         lk = K.report_dir() / "leakage.txt"
         passed = lk.exists() and "FAIL" not in lk.read_text(encoding="utf-8")
         train_end = D.load("dropbacks")["known_at"].max()
-        with tracking.attempt(D.ID, train_end=train_end, name="dline-play v1",
+        with tracking.attempt(D.ID, train_end=train_end, name="dline-play v2",
                               params={"copies": K.COPIES, "test": "2018-2024 (PFR 2019-2024)", "earlier": "2008-2015", "vault": "closed",
                                       "pressure": "rung 4 (line-play's pressure_next_game + the defense's sacks-and-hits effect)",
                                       "stuffs": "rung 2 (both sides + the defense's last season)", "sacks": "offense + the defense's sacks-and-hits effect"}) as run:  # fmt: skip
@@ -229,6 +240,9 @@ def save(no_log: bool = False) -> dict:
                 "consistency",
                 "misses",
                 "leakage",
+                "adjustment",
+                "fading_prior",
+                "spotcheck_f317",
             ):
                 p = K.report_dir() / f"{name}.txt"
                 if p.exists():

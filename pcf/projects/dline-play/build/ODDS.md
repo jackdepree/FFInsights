@@ -60,3 +60,28 @@
 | I32 (in part) | = B18 | 60% | |
 | I81 | Touched by I261's star out; stays in night batch N8 (no test of its own here) | | |
 | I303 | Born from the misses (2026-12-01, before its test): a late-season term (weeks 13+) beside rung 4 cuts next game's pressure error, 2019-2024, and doesn't reverse on 2008-2015 (beside rung 1). Line-play's I302 tried a week-of-season term and tied | 25% | +0.1% (−0.2% to +0.4%) |
+
+## The CEO's answers (2026-12-01): odds before the tests
+
+The CEO asked for the spot-check of F317 (run defense as the front's stronger half), rung 4 re-run on line-play's new history (v2), and last season's ratings as priors that fade over the first weeks. Bets written before any of these ran (Claude, 2026-12-01, 08:15 local).
+
+| # | Bet | Odds | Size (middle, 80% range) |
+|---|---|---|---|
+| D1 | Rung 4 on line-play's v2 history gives the same gain as on v1 (line-play's `pressure_next_game` didn't change) | 90% | +1.73% (+1.6% to +1.9%) |
+| D2 | The fading pass prior (last season's front rating, fading by games played) beats rung 4, next game | 20% | +0.1% (−0.3% to +0.5%) |
+| D3 | The fading pass prior doesn't lose to rung 4 | 85% | |
+| D4 | The fading run prior beats the constant run prior (rung 2), next game | 30% | +0.1% (−0.3% to +0.5%) |
+| D5 | The fading run prior doesn't lose to the constant one | 75% | |
+| S3 | Spot-check F317: with the stuff target re-celled by score and quarter (the game's script), the defense's stuff effect still beats its copies beside the offense's | 85% | +3.3% (+1.5% to +5%) |
+| S4 | Spot-check F317: with a stuff defined as a gain of 1 yard or less, the defense's side still beats its copies | 85% | +3.5% (+1.5% to +6%) |
+| S5 | Spot-check F317: the gain doesn't hang on the pull (k from 0 to 1,000 designed runs moves it under 0.5 points) | 70% | |
+
+**The CEO's form of the opponent adjustment** (the CEO's second answer, 2026-12-01, relayed 08:00). Bets written before it ran (Claude, 2026-12-01, 08:40 local):
+
+| # | Bet | Odds | Size (middle, 80% range) |
+|---|---|---|---|
+| D6 | The CEO's form, fit by the walk, ties the build's adjusted window on next game's pressure | 70% | −0.1% (−0.6% to +0.4%) |
+| D7 | The CEO's form, fit by the walk, ties the build's adjusted window on next game's stuffs | 65% | −0.3% (−1.2% to +0.5%) |
+| D8 | The CEO's sum at weight 1 (no weights fit, unpulled 8-game rates) beats the league average on sacks and hits | 35% | −1% (−5% to +1%) |
+| D9 | Adjusting gains more over raw in the front's most lopsided third of schedules than in the other two thirds (pressure) | 65% | +0.4% (−0.2% to +1.2%) in the lopsided third |
+| D10 | Adjusting gains more over raw in weeks 1-4 than in weeks 9 on (pressure) | 45% | |

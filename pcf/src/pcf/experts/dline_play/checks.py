@@ -37,7 +37,7 @@ CUTOFFS = 8
 TOL = 1e-9
 NAMED = {"data.py": ("read_parquet", "load"), "common.py": ("read_text", "open"), "checks.py": ("read_parquet", "load", "read_text"),
          "report.py": ("read_text", "read_parquet", "load"), "history.py": ("read_parquet", "load", "read_text"),
-         "ladder.py": ("read_parquet", "open", "load", "read_text"), "frame.py": ("read_parquet", "load")}  # fmt: skip
+         "ladder.py": ("read_parquet", "open", "load", "read_text"), "frame.py": ("read_parquet", "load"), "ceo.py": ("read_parquet", "load", "table")}  # fmt: skip
 DEFAULT = ("load", "read_parquet")
 LIVE = tuple(
     f"{p}_{s}_{x}" for s in F.SIDES for p in ("d", "draw", "o") for x in ("x8", "n8")
@@ -72,7 +72,7 @@ def known_at() -> tuple[bool, str]:
         c("season") == D.RETRO_FIRST, c("prior_p").is_not_null()
     ).height
     lp = (
-        stored_outputs("line-play/in_season", 1)
+        stored_outputs("line-play/in_season", 2)
         .filter(c("quantity") == "pressure_next_game")
         .select("game_id", "team", "train_end", "as_of")
     )

@@ -293,7 +293,7 @@ def features(refresh: bool = False) -> pl.DataFrame:
     # rung 3
     g = g.join(front(g), on=["game_id", "dft"], how="left")
     # rung 4: line-play's and qb-talent's saved histories (rule e)
-    lp = stored_outputs("line-play/in_season", 1).filter(
+    lp = stored_outputs("line-play/in_season", 2).filter(
         c("quantity").is_in(["pressure_next_game", "line_pass_next_game"])
     )
     lp = lp.pivot(on="quantity", index=["game_id", "team"], values="mean").rename(
