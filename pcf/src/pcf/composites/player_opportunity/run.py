@@ -31,7 +31,7 @@ TARGETS = ("targets", "carries", "opps")
 
 
 def out_dir() -> Path:
-    d = Path(__file__).resolve().parents[3] / "projects" / PROJECT / "build"
+    d = Path(__file__).resolve().parents[4] / "projects" / PROJECT / "build"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
