@@ -1,0 +1,27 @@
+# line-play: readings after the runs (not pre-registered)
+
+Started 2026-11-30 22:27 local.
+
+## The room: the hindsight oracle (the rest of the team's season, this game left out) against rung 0
+- oracle, poe: +5.84% (+3.36 to +8.32), n 3,710 -> clears
+    by season: 2018 +11.1%; 2019 +1.9%; 2020 +6.2%; 2021 +5.7%; 2022 +10.2%; 2023 +5.4%; 2024 +1.3%
+-   the shipped rung, poe, for scale: +2.53% (+0.71 to +4.45), n 3,710 -> clears
+    by season: 2018 +4.4%; 2019 -2.9%; 2020 +2.4%; 2021 +3.4%; 2022 +7.2%; 2023 +5.2%; 2024 -2.2%
+- oracle, yb_oe: +1.07% (-1.14 to +3.30), n 3,198 -> tie
+    by season: 2019 +4.1%; 2020 +3.4%; 2021 +0.6%; 2022 +1.6%; 2023 -1.6%; 2024 -2.0%
+-   the shipped rung, yb_oe, for scale: +2.67% (+0.91 to +4.31), n 2,686 -> clears
+    by season: 2020 +4.2%; 2021 +1.1%; 2022 +4.2%; 2023 +1.5%; 2024 +1.9%
+
+## Rung 2's prior in weeks 1-4 only (the prior times a weeks-1-4 flag), pass, next game
+- rung 1 + the prior in weeks 1-4 only, against rung 1: +0.17% (-0.19 to +0.53), n 3,710 -> tie
+    by season: 2018 +0.2%; 2019 -0.3%; 2020 +0.5%; 2021 +0.4%; 2022 +0.1%; 2023 +0.9%; 2024 -0.6%
+
+## I300 on the rest of the season and with rung 2
+- I300 beside rung 1, rest of season: +3.52% (+1.55 to +5.52), n 3,710 -> clears
+    by season: 2018 -2.0%; 2019 +0.1%; 2020 +2.2%; 2021 +6.7%; 2022 +6.2%; 2023 +2.9%; 2024 +10.3%
+- I300 beside rung 2, next game: +0.81% (+0.14 to +1.46), n 3,710 -> clears
+    by season: 2018 -1.2%; 2019 +0.5%; 2020 +2.3%; 2021 +1.0%; 2022 +1.3%; 2023 +1.4%; 2024 +0.4%
+- rung 1 + I300 against 19 copies: +4.09% (+2.10 to +6.17), n 3,710; 19 copies' best +0.04% -> counts; range score +2.34% better than the league average's range; 80% range covers 81.8%
+  the last fit's weights (target 2024): intercept +0.0011, m_sh +0.996, qb_pm +0.0190 (qb_pm in points of pressure rate)
+
+Ended 2026-11-30 22:27 local.
