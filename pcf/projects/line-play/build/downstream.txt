@@ -1,0 +1,35 @@
+# line-play downstream: the line's ratings on the yardstick
+
+Started 2026-11-30 22:28 local.
+
+| Board | Input | Beside | Rows | Gain (share of squared error) | 90% interval | Range score change | Copies' best | Counts |
+|---|---|---|---|---|---|---|---|---|
+| passing next | both ratings | crude | 3,413 | -0.18% | -0.31% to -0.05% | -0.68% | +0.14% | False |
+| passing next | both ratings | efficiency+participation | 3,413 | +0.45% | +0.08% to +0.85% | +0.35% | +0.49% | False |
+| passing next | pass protection alone | crude | 3,413 | -0.01% | -0.03% to +0.00% | -0.43% | +0.01% | False |
+| passing next | run blocking alone | crude | 3,413 | -0.16% | -0.30% to -0.04% | -0.80% | +0.15% | False |
+
+  passing next: board rows with a pass rating 100.0% (missing rows get the column's median)
+
+| rushing next | both ratings | crude | 10,207 | +0.05% | -0.07% to +0.17% | +0.08% | +0.09% | False |
+| rushing next | both ratings | efficiency+participation | 10,207 | -0.01% | -0.07% to +0.06% | -0.09% | +0.03% | False |
+| rushing next | pass protection alone | crude | 10,207 | -0.02% | -0.04% to +0.01% | -0.01% | +0.01% | False |
+| rushing next | run blocking alone | crude | 10,207 | +0.06% | -0.06% to +0.18% | +0.14% | +0.11% | False |
+
+  rushing next: board rows with a pass rating 100.0% (missing rows get the column's median)
+
+| passing rest | both ratings | crude | 3,413 | -0.08% | -0.43% to +0.28% | -0.51% | +0.47% | False |
+| passing rest | both ratings | efficiency+participation | 3,413 | +0.03% | -0.28% to +0.34% | -0.01% | +0.23% | False |
+| passing rest | pass protection alone | crude | 3,413 | +0.08% | -0.17% to +0.33% | +0.07% | +0.21% | False |
+| passing rest | run blocking alone | crude | 3,413 | -0.12% | -0.39% to +0.14% | -0.17% | +0.48% | False |
+
+  passing rest: board rows with a pass rating 100.0% (missing rows get the column's median)
+
+| rushing rest | both ratings | crude | 10,207 | +0.16% | +0.03% to +0.30% | -0.29% | +0.01% | True |
+| rushing rest | both ratings | efficiency+participation | 10,207 | +0.23% | +0.05% to +0.39% | -0.18% | +0.21% | True |
+| rushing rest | pass protection alone | crude | 10,207 | +0.00% | -0.00% to +0.00% | +0.00% | +0.01% | False |
+| rushing rest | run blocking alone | crude | 10,207 | +0.16% | +0.03% to +0.30% | -0.29% | +0.01% | True |
+
+  rushing rest: board rows with a pass rating 100.0% (missing rows get the column's median)
+
+Ended 2026-11-30 22:30 local.

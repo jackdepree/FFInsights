@@ -531,3 +531,26 @@ Team-seasons 2016-2024 (players 2018-2024); split halves are odd against even we
 | A rusher's pressures per pass snap (DL, OLB, 150+ pass snaps) | | 0.69 | trait, his | the front's average of them tracks the team's rate (r 0.41) |
 | A rusher's sacks per pressure (PFR, 20+ pressures) | | 0.09 (slope 0.10) | noise: pull to the league | the pull wins 42% on next season's sacks |
 | A run defender's stops per run snap, and missed tackles per snap | | | not measured here | no: the weakest and the average both tie |
+## Line play (line-play's exploration, 2026-11-28)
+
+Team-seasons and team-games, 2016-2024 (yards before contact 2018-2024). The details are in `projects/line-play/EXPLORATION.md` and `explore/`.
+
+| Measure | Split half (a full season) | Season to season | Movers | Predicts | Verdict |
+|---|---|---|---|---|---|
+| The line's pressure over expected (the defense's habit out) | 0.59 (0.74) | 0.38 | (team) | previous 8 games: +4.5% of next game's squared error | trait, the line's |
+| The line's yards before contact a carry | 0.38 (0.55) | 0.44 | (team) | near 0 at the game level | trait, the line's (r −0.03 with its pressure: a second trait) |
+| A lineman's ridge plus-minus on pressure | | stayers 0.21 | 0.02 (479) | the five's mean +0.21% beside the line's previous 8 (a tie) | his line's, not his (agrees with F10) |
+| The QB's part of the pressure (the same ridge) | | 0.38 | | | trait, his (agrees with H82) |
+| Continuity: pair games, snaps of the same five | | | | snaps of the five +0.30% beside the previous 8 | between lines only (H139: no learning within a five) |
+
+
+## Line play, the build (line-play's build, 2026-11-30)
+
+Team-seasons, the line's own measures, from `projects/line-play/build/consistency.txt`. Split half is odd against even weeks (in brackets: stepped up to a full season); season to season is the same team's next season. Details in `projects/line-play/RESULTS.md`.
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| Sacks and QB hits over expected (season cells, the defense's habit out) | 2007-2024 | 0.58 (0.73) | 0.48 | 544 | the earlier seasons' target (F308) | trait, the line's |
+| Sacks and QB hits over expected, live (last season's cells, the opponent's habit before the game) | 2007-2024 | 0.57 (0.72) | 0.45 | 544 | +2.5% of next game's pressure error (F301) | trait, the line's; **feature candidate** (ships as the pass rating) |
+| PFR's pressures over expected, live | 2018-2024 | 0.49 (0.66) | 0.30 | 192 | nothing beside sacks and hits (F302) | trait, weaker |
+| Yards before contact over expected, the defense's habit out | 2018-2024 | 0.40 (0.57) | 0.41 | 192 | +2.7% next game, +21.5% next season (F306) | trait, the line's; **feature candidate** (ships as the run rating) |

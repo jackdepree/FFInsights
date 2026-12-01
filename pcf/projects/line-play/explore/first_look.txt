@@ -1,0 +1,52 @@
+dropbacks with a pressure read: 175,139 (2016-2024); pressure rate 0.321; sacks 0.064
+shape: (9, 4)
+┌────────┬───────┬──────────┬──────────┐
+│ season ┆ n     ┆ pres     ┆ sack     │
+│ ---    ┆ ---   ┆ ---      ┆ ---      │
+│ i32    ┆ u32   ┆ f64      ┆ f64      │
+╞════════╪═══════╪══════════╪══════════╡
+│ 2016   ┆ 19338 ┆ 0.292223 ┆ 0.057814 │
+│ 2017   ┆ 18627 ┆ 0.293713 ┆ 0.064154 │
+│ 2018   ┆ 18875 ┆ 0.358464 ┆ 0.067868 │
+│ 2019   ┆ 19051 ┆ 0.340035 ┆ 0.066978 │
+│ 2020   ┆ 19069 ┆ 0.334207 ┆ 0.059521 │
+│ 2021   ┆ 19889 ┆ 0.329981 ┆ 0.062547 │
+│ 2022   ┆ 19305 ┆ 0.338565 ┆ 0.067185 │
+│ 2023   ┆ 20770 ┆ 0.294848 ┆ 0.067886 │
+│ 2024   ┆ 20215 ┆ 0.308731 ┆ 0.065001 │
+└────────┴───────┴──────────┴──────────┘
+
+team-games with a starting five and dropbacks: 4,730
+
+== THE NOISE CEILING (the line's pressure over expected, poe, per dropback)
+split halves (odd against even weeks), team-season: r 0.59; stepped up to a full season 0.74
+season to season, team: r 0.38 (raw over expected, defense not taken out: 0.38; 256 pairs)
+spread of team-seasons: sd 0.0450 a dropback (about 4.5 points of pressure rate)
+  the line's previous 8 games, pulled (the simple forecast) : +5.04% of a game's squared error against the league average
+  hindsight: the rest of its season (the oracle)            : +5.84% of a game's squared error against the league average
+  (a game is ~35 dropbacks, so most of a game's error is the coin flip of each dropback: the room is the oracle's line)
+
+== H138: LINES THAT HAVE PLAYED TOGETHER LONGER ARE BETTER (as worded: nothing held fixed), 2018-2024 team-games
+  pair games (log)                    : slope -1.82 points of pressure rate per log unit (90% -2.46 to -1.17); top fifth minus bottom fifth -3.19 points  HELD (clear, less pressure)
+  games the same five started (log)   : slope -0.80 points of pressure rate per log unit (90% -1.19 to -0.42); top fifth minus bottom fifth -1.49 points  HELD (clear, less pressure)
+  snaps the same five played (log)    : slope -0.31 points of pressure rate per log unit (90% -0.44 to -0.17); top fifth minus bottom fifth -1.30 points  HELD (clear, less pressure)
+  pair games, by fifth (median pair games -> pressure over expected, points):
+    fifth 1:   3.7 pair games -> +1.68 (742 games)
+    fifth 2:   6.9 pair games -> +0.59 (742 games)
+    fifth 3:  10.3 pair games -> -0.47 (742 games)
+    fifth 4:  14.6 pair games -> -0.25 (742 games)
+    fifth 5:  22.2 pair games -> -1.52 (742 games)
+
+  side bet: continuity beside the line's previous-8 rate, next game, walk-forward (train on earlier seasons, 2019-2024 scored)
+    + pair games                : +0.30% of the previous-8 forecast's squared error (90% -0.29% to +0.91%)  tie
+    + games the five started    : +0.23% of the previous-8 forecast's squared error (90% +0.00% to +0.45%)  counts
+    + snaps of the five         : +0.30% of the previous-8 forecast's squared error (90% +0.10% to +0.53%)  counts
+    + all three                 : +0.16% of the previous-8 forecast's squared error (90% -0.51% to +0.80%)  tie
+
+== H139: WITHIN THE SAME FIVE, PRESSURE FALLS AS SNAPS TOGETHER GROW (line fixed effect, week-of-season taken out)
+rows: 2,373 games by 337 fives that started 4+ games together
+  snaps the five played together (log)      : slope +0.083 points per log unit (90% -0.195 to +0.339); 200 -> 1,000 snaps: +0.13 points  not clear
+  pair games (log)                          : slope +0.272 points per log unit (90% -1.599 to +2.082); 200 -> 1,000 snaps: +0.44 points  not clear
+  snaps together, within a five's season    : slope +0.146 points per log unit (90% -0.169 to +0.445); 200 -> 1,000 snaps: +0.23 points  not clear
+  (the CEO's size, 1-4% of the error, and Claude's, about 1 point of pressure rate from 200 to 1,000 snaps: read beside these)
+  as a forecast beside the previous 8 (snaps together of tonight's five): +0.30% (90% +0.09% to +0.51%)

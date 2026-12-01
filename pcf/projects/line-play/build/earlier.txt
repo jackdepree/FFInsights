@@ -1,0 +1,18 @@
+# line-play: the earlier-seasons check (W14): the sacks-and-hits rating on 2008-2015
+
+Participation's pressure doesn't exist before 2016, so the rating is scored on its own live target (next game's sacks and QB hits over expected), and on the rest of the season, beside the same scores on the test seasons.
+Started 2026-11-30 22:34 local.
+
+- rung 1 against the league average, next game, 2008-2015 (earlier): +5.21% (+3.24 to +7.13), n 4,096 -> clears
+    by season: 2008 +8.2%; 2009 +4.1%; 2010 +6.0%; 2011 -0.0%; 2012 +4.0%; 2013 +3.5%; 2014 +9.6%; 2015 +5.1%
+- rung 1 against the league average, next game, 2018-2024 (test): +7.68% (+5.70 to +9.68), n 3,710 -> clears
+    by season: 2018 +10.7%; 2019 +4.3%; 2020 +8.5%; 2021 +4.8%; 2022 +9.6%; 2023 +10.4%; 2024 +5.0%
+- rung 1 against 19 copies, next game, 2008-2015: +5.21% (+3.24 to +7.13), n 4,096; 19 copies' best -0.04% -> counts; range score +2.20% better than the league average's range; 80% range covers 80.6%
+- rung 1 against the league average, rest of season, 2008-2015 (earlier): +15.56% (+8.21 to +22.01), n 4,096 -> clears
+    by season: 2008 +19.8%; 2009 +5.7%; 2010 +27.4%; 2011 +9.3%; 2012 -0.3%; 2013 +4.8%; 2014 +22.0%; 2015 +25.0%
+- rung 1 against the league average, rest of season, 2018-2024 (test): +21.16% (+15.01 to +27.10), n 3,710 -> clears
+    by season: 2018 +8.2%; 2019 +15.5%; 2020 +24.6%; 2021 +24.1%; 2022 +27.5%; 2023 +36.2%; 2024 +11.2%
+- rung 1 against 19 copies, rest of season, 2008-2015: +15.56% (+8.21 to +22.01), n 4,096; 19 copies' best -0.01% -> counts; range score +8.08% better than the league average's range; 80% range covers 81.7%
+
+**W14:** no reversal on 2008-2015
+Ended 2026-11-30 22:34 local.

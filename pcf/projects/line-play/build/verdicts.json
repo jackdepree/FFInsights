@@ -1,0 +1,839 @@
+{
+ "standin": {
+  "sh_oe": {
+   "season_r": 0.7391917865432531,
+   "season_lo": 0.6747200505612294,
+   "season_hi": 0.7863678848960329,
+   "game_r": 0.5321552443074514,
+   "game_lo": 0.5125210855443928,
+   "game_hi": 0.5512471611679467
+  },
+  "pfr_oe": {
+   "season_r": 0.7454288083217955,
+   "season_lo": 0.6848096593148122,
+   "season_hi": 0.7968800696718988,
+   "game_r": 0.517626546060624,
+   "game_lo": 0.49452073423793175,
+   "game_hi": 0.5399974426418125
+  },
+  "sack_rate": {
+   "season_r": 0.5305936119680632,
+   "season_lo": 0.44129929297774495,
+   "season_hi": 0.6071868349919333,
+   "game_r": 0.36095971027091467,
+   "game_lo": 0.3373892158270811,
+   "game_hi": 0.3837878871958061
+  }
+ },
+ "pass": {
+  "next game|vs0|rung 1, the line's own live rate": {
+   "gain": 0.025304453539697347,
+   "lo": 0.0070844527461216555,
+   "hi": 0.04446856864618544,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "next game|vs0|rung 1 with PFR's pressures": {
+   "gain": 0.025383205681747456,
+   "lo": 0.0076149699903187325,
+   "hi": 0.04429964682959532,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "next game|vs0|rung 2, + last season's retrospective rating": {
+   "gain": 0.03441844313685394,
+   "lo": 0.017824653462376938,
+   "hi": 0.05203696450610435,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "next game|vs0|rung 3, + the expected five's mean plus-minus and snaps together": {
+   "gain": 0.03206431916136587,
+   "lo": 0.015406810195151366,
+   "hi": 0.04954426493962216,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "next game|pfr": {
+   "gain": 9.240145078426298e-05,
+   "lo": -0.0011302960132333673,
+   "hi": 0.0012726922792673733,
+   "n": 3198,
+   "verdict": "tie"
+  },
+  "next game|r2": {
+   "gain": 0.009350601457301044,
+   "lo": -0.0008460227333317305,
+   "hi": 0.019208417739144945,
+   "n": 3710,
+   "verdict": "tie"
+  },
+  "next game|r2_w14": {
+   "gain": 0.017134980872593353,
+   "lo": 0.006635387399953297,
+   "hi": 0.026920701734265733,
+   "n": 890,
+   "verdict": "clears"
+  },
+  "next game|r3": {
+   "gain": 0.0022526529419483188,
+   "lo": -0.0015960012133048429,
+   "hi": 0.00612796806523369,
+   "n": 3710,
+   "verdict": "tie"
+  },
+  "copies_r1": {
+   "gain": 0.025304453539697347,
+   "lo": 0.0070844527461216555,
+   "hi": 0.04446856864618544,
+   "n": 3710,
+   "copies_max": 0.0008203370507997576,
+   "counts": true,
+   "range_gain": 0.01624564979111609,
+   "coverage": 0.8169811320754717
+  },
+  "copies_pf": {
+   "gain": 0.022682423781069105,
+   "lo": 0.0038227387002959415,
+   "hi": 0.04262287929645018,
+   "n": 3198,
+   "copies_max": 0.00059856472407116,
+   "counts": true,
+   "range_gain": 0.013841234443214612,
+   "coverage": 0.8080050031269543
+  },
+  "rest of season|vs0|rung 1, the line's own live rate": {
+   "gain": 0.10840490106135392,
+   "lo": 0.0371809393924618,
+   "hi": 0.17569141543937278,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "rest of season|vs0|rung 1 with PFR's pressures": {
+   "gain": 0.10655173254126404,
+   "lo": 0.038616003305796676,
+   "hi": 0.1703108949613122,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "rest of season|vs0|rung 2, + last season's retrospective rating": {
+   "gain": 0.13597637060255974,
+   "lo": 0.06730174863948313,
+   "hi": 0.201449352014719,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "rest of season|vs0|rung 3, + the expected five's mean plus-minus and snaps together": {
+   "gain": 0.12391796700616964,
+   "lo": 0.05176985910244601,
+   "hi": 0.19126240233684375,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "rest of season|pfr": {
+   "gain": -0.0025453604301994837,
+   "lo": -0.01350886758597698,
+   "hi": 0.008477952268985317,
+   "n": 3198,
+   "verdict": "tie"
+  },
+  "rest of season|r2": {
+   "gain": 0.030923756281328707,
+   "lo": -0.010750734676903318,
+   "hi": 0.07332083055940807,
+   "n": 3710,
+   "verdict": "tie"
+  },
+  "rest of season|r2_w14": {
+   "gain": 0.05084617731113783,
+   "lo": 0.007344575501984458,
+   "hi": 0.0953822234181727,
+   "n": 890,
+   "verdict": "clears"
+  },
+  "rest of season|r3": {
+   "gain": -0.00727174366108585,
+   "lo": -0.019767385592491894,
+   "hi": 0.005377504503818184,
+   "n": 3710,
+   "verdict": "tie"
+  },
+  "copies_rest": {
+   "gain": 0.10840490106135392,
+   "lo": 0.0371809393924618,
+   "hi": 0.17569141543937278,
+   "n": 3710,
+   "copies_max": 0.0004463007235993022,
+   "counts": true,
+   "range_gain": 0.05150282104618953,
+   "coverage": 0.8369272237196765
+  },
+  "I300": {
+   "gain": 0.016002606516038687,
+   "lo": 0.00923059341152443,
+   "hi": 0.02281121958980971,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "I301": {
+   "gain": 0.00787227065298679,
+   "lo": -0.007238361499848645,
+   "hi": 0.02179861740274693,
+   "n": 3710,
+   "verdict": "tie"
+  }
+ },
+ "pass_ship": {
+  "next": [
+   "m_sh"
+  ],
+  "rest": [
+   "m_sh"
+  ]
+ },
+ "run": {
+  "next game|vs0|rung 1, the line's own live rate": {
+   "gain": 0.01875176273639989,
+   "lo": 0.0039003764122204575,
+   "hi": 0.03419022893211999,
+   "n": 3198,
+   "verdict": "clears"
+  },
+  "next game|vs0|rung 2, + last season's retrospective rating": {
+   "gain": 0.026673609341719806,
+   "lo": 0.009114732052672997,
+   "hi": 0.04314405828435248,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "next game|vs0|rung 3, + the expected five's mean plus-minus and snaps together": {
+   "gain": 0.022891196864679997,
+   "lo": 0.005751649143098075,
+   "hi": 0.03863400999940917,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "next game|r2": {
+   "gain": 0.008822269443768849,
+   "lo": 0.004245902520609806,
+   "hi": 0.01352548377073014,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "next game|r2_w14": {
+   "gain": 0.004489653661900572,
+   "lo": -0.0036587210270285883,
+   "hi": 0.01233316564979218,
+   "n": 638,
+   "verdict": "tie"
+  },
+  "next game|r3": {
+   "gain": -0.0038860679350136706,
+   "lo": -0.00654621784199314,
+   "hi": -0.0013872606560938255,
+   "n": 2686,
+   "verdict": "below"
+  },
+  "copies_next": {
+   "gain": 0.026673609341719806,
+   "lo": 0.009114732052672997,
+   "hi": 0.04314405828435248,
+   "n": 2686,
+   "copies_max": 0.00041874689792420483,
+   "counts": true,
+   "range_gain": 0.013703051811448042,
+   "coverage": 0.8017479300827967
+  },
+  "rest of season|vs0|rung 1, the line's own live rate": {
+   "gain": 0.10558020537138124,
+   "lo": 0.045314920944340184,
+   "hi": 0.16061585925494687,
+   "n": 3198,
+   "verdict": "clears"
+  },
+  "rest of season|vs0|rung 2, + last season's retrospective rating": {
+   "gain": 0.1603380689940508,
+   "lo": 0.07479892894550416,
+   "hi": 0.23905548552656072,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "rest of season|vs0|rung 3, + the expected five's mean plus-minus and snaps together": {
+   "gain": 0.13362785206053496,
+   "lo": 0.04990291106460614,
+   "hi": 0.20992116717615525,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "rest of season|r2": {
+   "gain": 0.05367560564238527,
+   "lo": 0.016957303002418978,
+   "hi": 0.08988137488911929,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "rest of season|r2_w14": {
+   "gain": 0.05705045348800453,
+   "lo": 0.011295719401801652,
+   "hi": 0.09938028914020797,
+   "n": 638,
+   "verdict": "clears"
+  },
+  "rest of season|r3": {
+   "gain": -0.03181067992628406,
+   "lo": -0.06308924716438166,
+   "hi": -0.0033624407485781846,
+   "n": 2686,
+   "verdict": "below"
+  },
+  "copies_rest": {
+   "gain": 0.1603380689940508,
+   "lo": 0.07479892894550416,
+   "hi": 0.23905548552656072,
+   "n": 2686,
+   "copies_max": -0.0033923645957527615,
+   "counts": true,
+   "range_gain": 0.0838738146373762,
+   "coverage": 0.8325666973321068
+  }
+ },
+ "run_ship": {
+  "next": [
+   "m_yb",
+   "prior_yb"
+  ],
+  "rest": [
+   "m_yb",
+   "prior_yb"
+  ]
+ },
+ "next_season": {
+  "y_poe1|the live sacks-and-hits rating": {
+   "gain": 0.09116598815563393,
+   "lo": -0.008148712187371121,
+   "hi": 0.1852484502747431,
+   "n": 192,
+   "copies_max": 0.012743178909097486,
+   "counts": false,
+   "range_gain": 0.07155901696113742,
+   "coverage": 0.8125
+  },
+  "y_poe1|+ PFR's pressures": {
+   "gain": 0.12242435277534369,
+   "lo": 0.028708845169205216,
+   "hi": 0.2037930036896492,
+   "n": 128,
+   "copies_max": 0.011322640655271554,
+   "counts": true,
+   "range_gain": 0.037015068140748175,
+   "coverage": 0.765625
+  },
+  "y_poe1|the retrospective rating (participation's poe)": {
+   "gain": 0.12951408128586517,
+   "lo": 0.04871140603414969,
+   "hi": 0.20155024769422775,
+   "n": 192,
+   "copies_max": 0.011132036988328986,
+   "counts": true,
+   "range_gain": 0.08198812073291362,
+   "coverage": 0.7890625
+  },
+  "y_poe1|both (retrospective + sacks and hits)": {
+   "gain": 0.13318604147079205,
+   "lo": 0.04384752961767245,
+   "hi": 0.21293761171279044,
+   "n": 192,
+   "copies_max": 0.003959950185283945,
+   "counts": true,
+   "range_gain": 0.09059820013815378,
+   "coverage": 0.78125
+  },
+  "pass_retro_vs_live": {
+   "gain": 0.046235124090353574,
+   "lo": -0.002452684331777044,
+   "hi": 0.09077116703096333,
+   "n": 192,
+   "verdict": "tie"
+  },
+  "pass_pf_vs_sh": {
+   "gain": -0.042126240631666256,
+   "lo": -0.09768913649068611,
+   "hi": 0.013607789500630069,
+   "n": 128,
+   "verdict": "tie"
+  },
+  "y_yb1|the run rating (opponent-adjusted, live)": {
+   "gain": 0.21535298002643266,
+   "lo": 0.12540090688196953,
+   "hi": 0.29750301383295946,
+   "n": 160,
+   "copies_max": 0.008477269690884137,
+   "counts": true,
+   "range_gain": 0.11700206034671512,
+   "coverage": 0.8359375
+  },
+  "y_yb1|the run rating (the target's own measure)": {
+   "gain": 0.20998170605674327,
+   "lo": 0.12294606895028078,
+   "hi": 0.29287416282515594,
+   "n": 160,
+   "copies_max": 0.011808798758128236,
+   "counts": true,
+   "range_gain": 0.10800977087012831,
+   "coverage": 0.84375
+  }
+ },
+ "sacks": {
+  "sh_test": {
+   "gain": 0.011819523055436099,
+   "lo": 0.0058738739230586815,
+   "hi": 0.018082108708821407,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "sh_earlier": {
+   "gain": 0.0016504219863402447,
+   "lo": -0.0026565188560744523,
+   "hi": 0.006054485607035092,
+   "n": 4096,
+   "verdict": "tie"
+  },
+  "ship_test": {
+   "gain": 0.010568206562848181,
+   "lo": 0.004234341619774701,
+   "hi": 0.01691948610072214,
+   "n": 3198,
+   "verdict": "clears"
+  },
+  "qsr_vs0": {
+   "gain": 0.05430619612008436,
+   "lo": 0.03945771785807463,
+   "hi": 0.07045864464857067,
+   "n": 3710,
+   "verdict": "clears"
+  }
+ },
+ "earlier": {
+  "next game|2008-2015 (earlier)": {
+   "gain": 0.05209544685824152,
+   "lo": 0.03244836484705518,
+   "hi": 0.0712901951848479,
+   "n": 4096,
+   "verdict": "clears"
+  },
+  "next game|2018-2024 (test)": {
+   "gain": 0.0768205130747125,
+   "lo": 0.05695239123170162,
+   "hi": 0.09680794281010437,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "copies|next game": {
+   "gain": 0.05209544685824152,
+   "lo": 0.03244836484705518,
+   "hi": 0.0712901951848479,
+   "n": 4096,
+   "copies_max": -0.00035502562014855243,
+   "counts": true,
+   "range_gain": 0.022029137363747786,
+   "coverage": 0.8060825892857143
+  },
+  "rest of season|2008-2015 (earlier)": {
+   "gain": 0.15559538430691222,
+   "lo": 0.08210381452833013,
+   "hi": 0.2200681186566468,
+   "n": 4096,
+   "verdict": "clears"
+  },
+  "rest of season|2018-2024 (test)": {
+   "gain": 0.21162169281066168,
+   "lo": 0.15006319432500476,
+   "hi": 0.270991792163217,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "copies|rest of season": {
+   "gain": 0.15559538430691222,
+   "lo": 0.08210381452833013,
+   "hi": 0.2200681186566468,
+   "n": 4096,
+   "copies_max": -6.128169817953832e-05,
+   "counts": true,
+   "range_gain": 0.0808457278213971,
+   "coverage": 0.8169642857142857
+  }
+ },
+ "earlier_blocked": false,
+ "readings": {
+  "oracle|poe": {
+   "gain": 0.05840517014072888,
+   "lo": 0.03356461699253677,
+   "hi": 0.08315451282078969,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "ship|poe": {
+   "gain": 0.025304453539697347,
+   "lo": 0.0070844527461216555,
+   "hi": 0.04446856864618544,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "oracle|yb_oe": {
+   "gain": 0.01069061836799079,
+   "lo": -0.011438195502341587,
+   "hi": 0.0330481472172345,
+   "n": 3198,
+   "verdict": "tie"
+  },
+  "ship|yb_oe": {
+   "gain": 0.026673609341719806,
+   "lo": 0.009114732052672997,
+   "hi": 0.04314405828435248,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "prior_early": {
+   "gain": 0.001683287567351699,
+   "lo": -0.0019077268954311387,
+   "hi": 0.005254379743913084,
+   "n": 3710,
+   "verdict": "tie"
+  },
+  "I300_rest": {
+   "gain": 0.03522847101751214,
+   "lo": 0.01549370012190528,
+   "hi": 0.05516873195919653,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "I300_r2": {
+   "gain": 0.008097015250455697,
+   "lo": 0.001399407973621375,
+   "hi": 0.014647894763070523,
+   "n": 3710,
+   "verdict": "clears"
+  },
+  "I300_copies": {
+   "gain": 0.040902122842636834,
+   "lo": 0.020956996149448227,
+   "hi": 0.0616694510164827,
+   "n": 3710,
+   "copies_max": 0.000400624313130038,
+   "counts": true,
+   "range_gain": 0.023407943489774707,
+   "coverage": 0.8177897574123989
+  }
+ },
+ "downstream": {
+  "passing|next|both ratings|crude": {
+   "alone": -0.001768144101421327,
+   "alone_lo": -0.0030604769023689494,
+   "alone_hi": -0.0005027774561554214,
+   "range_alone": -0.006825207036677401,
+   "range_lo": -0.011601808680143127,
+   "range_hi": -0.002230079885056883,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.001424009255102801,
+   "copies_range_max": 0.0032331662362043824,
+   "p": 0.65,
+   "counts": false
+  },
+  "passing|next|both ratings|efficiency+participation": {
+   "alone": 0.004485444246946835,
+   "alone_lo": 0.0008259663921453886,
+   "alone_hi": 0.008512278682863035,
+   "range_alone": 0.0035443546801661816,
+   "range_lo": 0.0007422246686804405,
+   "range_hi": 0.0065254838094641,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.004923377440191469,
+   "copies_range_max": 0.004673577598925929,
+   "p": 0.3,
+   "counts": false
+  },
+  "passing|next|pass protection alone|crude": {
+   "alone": -0.00014785502550760624,
+   "alone_lo": -0.0003232588535479059,
+   "alone_hi": 2.9836281086113824e-05,
+   "range_alone": -0.004272519882674835,
+   "range_lo": -0.006737612941806807,
+   "range_hi": -0.0019296081218636164,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.00013129589392948108,
+   "copies_range_max": 0.0003184853266896974,
+   "p": 0.45,
+   "counts": false
+  },
+  "passing|next|run blocking alone|crude": {
+   "alone": -0.0016174386418036574,
+   "alone_lo": -0.002953937458082437,
+   "alone_hi": -0.00036637824525325607,
+   "range_alone": -0.008047090188784172,
+   "range_lo": -0.012655326547972974,
+   "range_hi": -0.0036825683494899164,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.0015296073256442788,
+   "copies_range_max": 0.0034605952275358638,
+   "p": 0.65,
+   "counts": false
+  },
+  "rushing|next|both ratings|crude": {
+   "alone": 0.0005343119983125209,
+   "alone_lo": -0.0007149463880144451,
+   "alone_hi": 0.0017291713433736462,
+   "range_alone": 0.0008410159277139575,
+   "range_lo": -0.0005760192957953352,
+   "range_hi": 0.0023062884453448813,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.0009149697665302681,
+   "copies_range_max": 0.0026356392713723495,
+   "p": 0.1,
+   "counts": false
+  },
+  "rushing|next|both ratings|efficiency+participation": {
+   "alone": -5.9178373762765267e-05,
+   "alone_lo": -0.000678386747031193,
+   "alone_hi": 0.0005775485842799007,
+   "range_alone": -0.000880100208266283,
+   "range_lo": -0.0017643361750109968,
+   "range_hi": 4.6791375214874646e-05,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.00029446912375392134,
+   "copies_range_max": 0.0004143639797915305,
+   "p": 0.15,
+   "counts": false
+  },
+  "rushing|next|pass protection alone|crude": {
+   "alone": -0.0001609525103885837,
+   "alone_lo": -0.00042560083329527864,
+   "alone_hi": 9.672374309561365e-05,
+   "range_alone": -0.000137269423178661,
+   "range_lo": -0.000545266879488504,
+   "range_hi": 0.0002699571290364571,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.00014851452269842963,
+   "copies_range_max": 0.0004907485547174489,
+   "p": 0.75,
+   "counts": false
+  },
+  "rushing|next|run blocking alone|crude": {
+   "alone": 0.0006352671461980209,
+   "alone_lo": -0.0005764812973129791,
+   "alone_hi": 0.0018292012279978915,
+   "range_alone": 0.0013599903790222699,
+   "range_lo": 3.196139643145423e-05,
+   "range_hi": 0.0027481878346339965,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.0011379819706380141,
+   "copies_range_max": 0.0023113013577375813,
+   "p": 0.15,
+   "counts": false
+  },
+  "passing|rest|both ratings|crude": {
+   "alone": -0.0007806165046973933,
+   "alone_lo": -0.004254244861412119,
+   "alone_hi": 0.0028112993963598123,
+   "range_alone": -0.005058982053229569,
+   "range_lo": -0.009731061257674688,
+   "range_hi": -0.00034884148827097656,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.004713412882096431,
+   "copies_range_max": 0.00855211208943803,
+   "p": 0.75,
+   "counts": false
+  },
+  "passing|rest|both ratings|efficiency+participation": {
+   "alone": 0.00032513860711731675,
+   "alone_lo": -0.0027778893962027524,
+   "alone_hi": 0.0033922953889608596,
+   "range_alone": -9.28522648774698e-05,
+   "range_lo": -0.004855473553612174,
+   "range_hi": 0.004734730149648566,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.0022864343861253027,
+   "copies_range_max": 0.013573580222561875,
+   "p": 0.3,
+   "counts": false
+  },
+  "passing|rest|pass protection alone|crude": {
+   "alone": 0.0008211948249835326,
+   "alone_lo": -0.0017068193986306468,
+   "alone_hi": 0.003266149357544205,
+   "range_alone": 0.0007350741144105696,
+   "range_lo": -0.001537648188078166,
+   "range_hi": 0.0032529405418040575,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.0020758636675869665,
+   "copies_range_max": 0.003515152045128742,
+   "p": 0.15,
+   "counts": false
+  },
+  "passing|rest|run blocking alone|crude": {
+   "alone": -0.0012249019308879208,
+   "alone_lo": -0.003945860591081015,
+   "alone_hi": 0.0014183153557359184,
+   "range_alone": -0.0016996492085081492,
+   "range_lo": -0.005502676273256849,
+   "range_hi": 0.002022101641257288,
+   "rows": 3413,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.004772273861376098,
+   "copies_range_max": 0.007534003343779371,
+   "p": 0.8,
+   "counts": false
+  },
+  "rushing|rest|both ratings|crude": {
+   "alone": 0.0016315884367505546,
+   "alone_lo": 0.00025643134053154523,
+   "alone_hi": 0.0029649026723812264,
+   "range_alone": -0.0029208965284149083,
+   "range_lo": -0.0040114120763862495,
+   "range_hi": -0.001843957728639911,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 7.74622918038488e-05,
+   "copies_range_max": 0.00046799626923340313,
+   "p": 0.05,
+   "counts": true
+  },
+  "rushing|rest|both ratings|efficiency+participation": {
+   "alone": 0.002250832011606303,
+   "alone_lo": 0.0004939578855333364,
+   "alone_hi": 0.0039334274399235435,
+   "range_alone": -0.0018497824520570215,
+   "range_lo": -0.003274362424784439,
+   "range_hi": -0.0004435668732823017,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 0.00211047977705241,
+   "copies_range_max": 0.0012786630191330428,
+   "p": 0.05,
+   "counts": true
+  },
+  "rushing|rest|pass protection alone|crude": {
+   "alone": 5.304514317863803e-09,
+   "alone_lo": -3.727388485656987e-09,
+   "alone_hi": 1.4295148303991032e-08,
+   "range_alone": 1.1627548177619584e-08,
+   "range_lo": 3.6339303800373825e-09,
+   "range_hi": 1.993090331195536e-08,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 8.825002518392171e-05,
+   "copies_range_max": 0.00014351213122008755,
+   "p": 0.4,
+   "counts": false
+  },
+  "rushing|rest|run blocking alone|crude": {
+   "alone": 0.0016312423270745764,
+   "alone_lo": 0.0002561183735120983,
+   "alone_hi": 0.0029646767758943,
+   "range_alone": -0.002921090013012032,
+   "range_lo": -0.004011561891683338,
+   "range_hi": -0.0018441375130223343,
+   "rows": 10207,
+   "weeks": 106,
+   "copies": 19,
+   "copies_max": 7.746229180486393e-05,
+   "copies_range_max": 0.0004679962066518491,
+   "p": 0.05,
+   "counts": true
+  }
+ },
+ "leakage": {
+  "code scan": true,
+  "known-at": true,
+  "future deletion": true,
+  "test labels": true,
+  "the vault": true
+ },
+ "coverage": {
+  "coverage_line_pass_next_game": 0.8169811320754717,
+  "coverage_line_pass_rest_of_season": 0.8369272237196765,
+  "coverage_pressure_next_game": 0.8177897574123989,
+  "coverage_line_run_next_game": 0.8017479300827967,
+  "coverage_line_run_rest_of_season": 0.8325666973321068,
+  "coverage_pass_next_season": 0.8125,
+  "coverage_run_next_season": 0.84375
+ },
+ "I302": {
+  "next game": {
+   "gain": -0.001635952101426419,
+   "lo": -0.0033119088291511554,
+   "hi": 9.605641834234933e-05,
+   "n": 4096,
+   "verdict": "tie"
+  }
+ },
+ "run_plain": {
+  "r1|next game": {
+   "gain": 0.019953043062004183,
+   "lo": 0.006186772239569738,
+   "hi": 0.034246626370064884,
+   "n": 3198,
+   "verdict": "clears"
+  },
+  "r2|next game": {
+   "gain": 0.027947520145419236,
+   "lo": 0.010949074217549593,
+   "hi": 0.04463422944377285,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "r1|rest of season": {
+   "gain": 0.10855918704103407,
+   "lo": 0.054796124022863935,
+   "hi": 0.15731513894979166,
+   "n": 3198,
+   "verdict": "clears"
+  },
+  "r2|rest of season": {
+   "gain": 0.17320573243231085,
+   "lo": 0.08663379953090779,
+   "hi": 0.24915218465550062,
+   "n": 2686,
+   "verdict": "clears"
+  },
+  "r1|next game, the build's target": {
+   "gain": 0.01875176273639989,
+   "lo": 0.0039003764122204575,
+   "hi": 0.03419022893211999,
+   "n": 3198,
+   "verdict": "clears"
+  },
+  "r2|next game, the build's target": {
+   "gain": 0.026673609341719806,
+   "lo": 0.009114732052672997,
+   "hi": 0.04314405828435248,
+   "n": 2686,
+   "verdict": "clears"
+  }
+ }
+}

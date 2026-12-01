@@ -449,3 +449,15 @@
 | `qb-talent#F187` | A QB's style ability repeats (stayers 0.62, movers 0.38) and forecasts nothing beside each outcome's own rate (sacks, rushing, pass rate over expected) | strong | [RESULTS.md](qb-talent/RESULTS.md) |
 | `qb-talent#F188` | Rung 2 adds +1.09% to the yardstick's passing yards next game beside participation (v2's backup-start offset ties there); v2's starter difference adds +0.88% beside team-efficiency's ratings (v1's added nothing) | suggestive | [RESULTS.md](qb-talent/RESULTS.md) |
 | `qb-talent#F189` | qb-talent's 80% ranges cover 81-83% except rest of season (75.7%) and next season under 300 dropbacks (73.7%) | strong | [RESULTS.md](qb-talent/RESULTS.md) |
+| `line-play#F300` | Sacks and QB hits over expected stand in live for the line's pressure: r 0.74 per team-season, 0.53 per team-game; they repeat 0.48 season to season (participation's pressure 0.38) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F301` | The line's sacks and hits over its previous 8 games, pulled by about 250 dropbacks, forecast its pressure: +2.5% next game, +10.8% rest of season | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F302` | PFR's weekly pressures add nothing beside sacks and hits (ties on every horizon) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F303` | Last season's participation rating is the between-seasons pass rating (+13.0%); in season it helps weeks 1-4 only (+1.7%) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F304` | The expected five's mean plus-minus and snaps together add nothing beside the line's rate (runs: they hurt) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F305` | The starting QB's own pressure part adds +1.6% beside the line's rating (I300); shipped as `pressure_next_game` | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F306` | Run blocking (PFR's yards before contact, pulled by 340-420 carries, plus last season's) forecasts: +2.7% next game, +16% rest of season, +21.5% next season | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F307` | The line's part of the sack adds +1.2% beside the QB's sack rate on 2018-2024; ties on 2008-2015 | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F308` | The live pass rating holds on 2008-2015 (+5.2% next game on its own target) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F309` | Neither line rating counts on next game's yards; run blocking adds +0.16-0.23% to rest-of-season rushing yards | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F310` | A week-of-season term for the line's rating ties on unseen seasons (I302) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F311` | A decaying window ties the previous 8 games (I301) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
