@@ -508,3 +508,15 @@ Player-games played, 2016-2024 (FTN's read 2022-2024). The details are in `proje
 | Opportunities per snap, backs: targets / carries | 0.25 / 0.70 | 0.65 / 0.93 | 0.70 / 0.85 | +1.16% of rushing yards beside participation (carries) | trait, the player's |
 | H148's backcast gap (actual minus a latest-week model's backcast) | not measured | | | the same as share per snap, nothing beside it | (its simpler cousin is the trait) |
 
+## Player opportunity, the build (player-opportunity's build, 2026-11-30)
+
+The build's new measures are mostly forecasts; the two tests where they apply:
+
+| Measure | Consistent? | Predicts | Verdict |
+|---|---|---|---|
+| Pulled opportunities per snap (targets, carries; recency weight 0.1 and 0.2) | the raw ratio is a trait (the exploration: game to game 0.35 WR+TE, 0.70 backs' carries; season to season 0.74, 0.85) | +0.46% receiving, +1.24% rushing yards beside participation (yardstick); nothing on his own volume beyond participation's snaps (F342) | trait, kept |
+| The team's forecast targets and carries (own last 8, the opponent's last 8 allowed) | not measured (a forecast) | +1.91% of players' opportunities beside rung 1 (F341) | shipped |
+| The chance he plays, recalibrated on listed rows (I138) | not measured | +0.43% every row, carried by 2022-2024 (F350) | flagged small |
+| Rookies' under-forecast (actual minus the shipped forecast) | flat across the season (+0.159 games 1-8, +0.151 after) | not yet (rookie terms tie) | a level, not a drift (F349) |
+| Off-bye snap share miss by starter and backup (I220) | 2024's corrections +0.003 and −0.015 of share | ties | noise for a correction (I220 killed) |
+

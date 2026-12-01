@@ -439,3 +439,21 @@
 | `environment#F157` | The yardstick's team yards board has no weather, dome or rest: the play-mix tax adds +2.16% there (weather +1.98%, schedule facts +0.86%) | suggestive | [RESULTS.md](environment/RESULTS.md) |
 | `environment#F158` | The cold mix (I195) and H128's scheme gap in the weather add nothing beside the close or Elo | strong | [RESULTS.md](environment/RESULTS.md) |
 | `environment#F159` | A walk trained on every season since 2000 over-forecasts runs by 0.41 a team-game (0.73 since 2022): the league runs less each year | strong | [RESULTS.md](environment/RESULTS.md) |
+| `player-opportunity#F340` | Participation's snap forecast × his pulled share per snap × his team's volume beats his last-8 counts on next game's opportunities by 10.99% (+9.90 to +12.14), every season | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F341` | The team's volume from its own last 8 and the opponent's last 8 allowed adds +1.91% more (carries +2.75%); the line adds nothing beside it (+0.09%) | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F342` | Rung 1's gain on its own target is participation's snap forecast: counts plus that forecast tie it (−0.18%) | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F343` | Without participation's snap forecast rung 1 loses to the counts (−0.54%) | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F344` | × the chance he plays beats given-he-plays on every rostered row by 18.6% | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F345` | Designed and undesigned targets apart add nothing beside the team's volume (+0.01%; +0.11% without FTN's lag), 2023-2024 | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F346` | Negative binomial 80% ranges cover 72% for backs' carries and opportunities, 77-80% for targets | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F347` | The shipped forecast adds +1.36% to receiving and +3.65% to rushing yards beside participation (the yardstick), every season | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F348` | The line helps yards (+0.29 points receiving, +0.16 rushing on the yardstick) but not volume | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F349` | Rookies are under-forecast about 0.15 opportunities a game, flat through their first season | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F350` | `active` recalibrated on listed rows: +12.4% log loss, +0.43% on every row's opportunities, carried by 2022-2024 (flagged small) | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F351` | The opponent defense's faced rates add to team carries (+0.31%), not targets, barely to players (+0.05%) | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F352` | N2's faced-rate forecast holds on 2010-2017 and in both halves of the season, stronger after week 10 | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F353` | The play-mix tax on the receiving board ties on 2022-2024 (+0.02%); 2019-2021 carry it (+0.28%) | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F354` | The schedule facts' team-board gain runs through the play mix (+0.86%), not yards a play (−0.01%); dome alone +0.85% on 2019-2024, short of its copies on 2018 | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F355` | Usage momentum's rushing gain (+0.28%) sits in the per-snap rate (−0.13% beside it) | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F356` | The season trend, the weather and schedule taxes and the QB chance add nothing to team volume | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F357` | Plain shrinkage ties or beats the smoother (−0.56% for the smoother on opportunities); a k per role doesn't beat a k per position | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
