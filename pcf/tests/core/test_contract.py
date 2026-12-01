@@ -56,12 +56,12 @@ def test_a_benchmark_may_run_at_kickoff():
 
 
 def test_a_model_that_skips_a_model_it_depends_on_is_refused():
-    class GameScript(Elo):
-        id = "game-script"  # depends on elo, team-efficiency and pace
+    class GameReplay(Elo):
+        id = "game-replay"  # depends on elo, team-efficiency and pace
         inputs = {"team_game": ("result",), "elo": 1}
 
     with pytest.raises(ValueError, match="team-efficiency"):
-        check_expert(GameScript)
+        check_expert(GameReplay)
 
 
 def output(**changes):

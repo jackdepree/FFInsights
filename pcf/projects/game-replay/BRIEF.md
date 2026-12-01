@@ -1,6 +1,6 @@
-# Game script: how likely each team is to be leading or trailing through a game, and what that does to its play mix
+# Game replay: what each team earned and what bounced its way (was: game script)
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below; the name is open.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below. Named **Game replay** (`game-replay`, was `game-script`) by the CEO the same day ("So A, option A"); the exploration started the same day ("yes, please start the exploration with those methods"). The branch keeps its name, `pcf/game-script`.
 
 ## Why now
 
