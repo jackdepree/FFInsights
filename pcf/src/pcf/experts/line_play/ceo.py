@@ -38,9 +38,10 @@ from pcf.experts.line_play import ridge as RG
 
 c = pl.col
 HALF = (1.0, 2.0, 4.0, 8.0, 16.0)
-# the run prior fades too, the CEO's call over the data (2026-12-01, after the merge; decision 0064, call 55):
-# its half-life is capped at 4 games, so last season's run rating is a quarter by week 9 and under 6% by week 17
+# the run prior's fade, capped at 4 games (a quarter by week 9, under 6% by week 17), was tried at the CEO's ask
+# after the merge (decision 0064, call 55) and lost; the CEO then chose full weight (call 58). RUN_FADE switches it on.
 RUN_HALF = (1.0, 2.0, 4.0)
+RUN_FADE = False
 LINE_Q = ["m_shq"]
 SCALE = 1.0  # the starter's part in the ridge's own units (decision 0064, call 42)
 
@@ -372,7 +373,7 @@ def fading() -> dict:
         halves = HALF if key == "pass" else RUN_HALF
         if key == "run":
             out(
-                "  The run prior's half-life is capped at 4 games (the CEO's call: it fades within the season)."
+                "  The run prior's fade, half-life capped at 4 games, tried at the CEO's ask; it ships only with RUN_FADE on (off: the CEO chose full weight, call 58)."
             )
             fu, cu = fade_pick(gg, base, prior, y, w)
             res["run|uncapped_vs_const"] = L.compare(
@@ -474,7 +475,7 @@ def fading() -> dict:
         # what ships (the CEO's rule: the prior fades in unless it loses; runs fade anyway, the CEO's call)
         nxt = (
             (ff, "fade")
-            if key == "run"
+            if (key == "run" and RUN_FADE)
             or res[f"{key}|fade_vs_r1"]["verdict"] != "below"
             and res[f"{key}|fade_vs_const"]["verdict"] != "below"
             else (
@@ -497,7 +498,7 @@ def fading() -> dict:
         )
         rst = (
             (frr, "fade")
-            if key == "run"
+            if (key == "run" and RUN_FADE)
             or res[f"{key}|rest_fade_vs_r1"]["verdict"] != "below"
             and res[f"{key}|rest_fade_vs_const"]["verdict"] != "below"
             else (

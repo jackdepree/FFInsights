@@ -778,8 +778,8 @@
   "coverage_line_pass_next_game": 0.7908067542213884,
   "coverage_line_pass_rest_of_season": 0.8223889931207005,
   "coverage_pressure_next_game": 0.8177897574123989,
-  "coverage_line_run_next_game": 0.8031278748850046,
-  "coverage_line_run_rest_of_season": 0.8321067157313707,
+  "coverage_line_run_next_game": 0.8017479300827967,
+  "coverage_line_run_rest_of_season": 0.8325666973321068,
   "coverage_pass_next_season": 0.7916666666666666,
   "coverage_run_next_season": 0.84375
  },
@@ -1135,8 +1135,8 @@
    "verdict": "clears"
   },
   "run|ship": {
-   "next": "fade",
-   "rest": "fade"
+   "next": "constant",
+   "rest": "constant"
   },
   "pass|copies": {
    "gain": 0.0237955781727478,
@@ -1149,14 +1149,14 @@
    "coverage": 0.7886178861788617
   },
   "run|copies": {
-   "gain": 0.015458297945990851,
-   "lo": -0.0010236453876932726,
-   "hi": 0.030679684468153126,
+   "gain": 0.026673609341719806,
+   "lo": 0.009114732052672997,
+   "hi": 0.04314405828435248,
    "n": 2686,
-   "copies_max": -0.0007727462231024163,
-   "counts": false,
-   "range_gain": 0.009005361467549267,
-   "coverage": 0.8031278748850046
+   "copies_max": 0.00041874689792420483,
+   "counts": true,
+   "range_gain": 0.013703051811448042,
+   "coverage": 0.8017479300827967
   }
  },
  "next_season_q": {

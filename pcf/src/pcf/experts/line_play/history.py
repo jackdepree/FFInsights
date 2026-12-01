@@ -10,7 +10,8 @@ MLflow attempt. Each variant is `outputs/line-play/<variant>/<run_id>/history.pa
   - `pressure_next_game`: the team's pressure over expected with the starter's own part added
     (rung 1 + I300, graduated), for the sack and QB models;
   - `line_run_next_game`, `line_run_rest_of_season`: yards before contact over expected a carry
-    (the live PFR rate and, since v3, last season's run rating fading, its half-life capped at 4 games; v1-v2 kept it at full weight), 2020 on;
+    (the live PFR rate and last season's run rating at full weight; a fade capped at 4 games was tried
+    and lost, call 55, and the CEO chose full weight, call 58), 2020 on;
   - columns beside every row: `five_pm` (the expected five's mean plus-minus from last season,
     points of pressure rate), `five_snaps` (their snaps together), `qb_pm` (the starter's part),
     `m_sh`, `m_yb` (the pulled live rates), `m_shq` (the line's window with each past game's
@@ -41,7 +42,7 @@ from pcf.experts.line_play import ladder as L
 from pcf.experts.line_play import report as R
 
 c = pl.col
-MODEL, VERSION = "line-play", "v3"
+MODEL, VERSION = "line-play", "v2"
 STD = [
     "as_of",
     "quantity",
@@ -83,7 +84,7 @@ def in_season(run_id: str) -> tuple[pl.DataFrame, dict]:
 
     g = ceo.columns().filter(c("season") >= 2016)
     # the CEO's answers (2026-12-01; decision 0064, calls 41-50): the line's pass rating forecasts its own
-    # pressure (the starter's part out) with last season's QB-adjusted rating fading in; runs fade too, capped at 4 games (the CEO, after the merge; call 55)
+    # pressure (the starter's part out) with last season's QB-adjusted rating fading in; runs keep last season's rating at full weight (the CEO, call 58)
     fc = pl.read_parquet(D.cache_dir() / "forecast_ceo.parquet")
     fp = fc.select(
         "game_id", "team", "pass_next_mean", "pass_next_sd", "pass_rest_mean", "pass_rest_sd"
@@ -265,7 +266,7 @@ def save(no_log: bool = False) -> dict:
         lk = K.report_dir() / "leakage.txt"
         passed = lk.exists() and "FAIL" not in lk.read_text(encoding="utf-8")
         train_end = D.load("dropbacks")["known_at"].max()
-        with tracking.attempt(D.ID, train_end=train_end, name="line-play v3",
+        with tracking.attempt(D.ID, train_end=train_end, name="line-play v2",
                               params={"copies": K.COPIES, "test": "2018-2024 (runs 2019-2024)", "earlier": "2008-2015", "vault": "closed",
                                       "pass": "the line's own pressure: sacks and hits + last season's QB-adjusted rating fading in", "run": "rung 2 (PFR yards before contact + last season)", "pressure": "rung 1 + I300"}) as run:  # fmt: skip
             run_id = run.info.run_id

@@ -1,12 +1,12 @@
 # line-play's walk-forward history (the standard schema)
 
-Started 2026-12-01 14:20 local.
+Started 2026-12-01 08:00 local.
 
 - in_season: 14,454 rows; quantities ['line_pass_next_game', 'line_pass_rest_of_season', 'line_run_next_game', 'line_run_rest_of_season', 'pressure_next_game']; seasons 2018-2024
 - between_seasons: 896 rows; quantities ['line_pass_next_season', 'line_pass_season', 'line_run_next_season', 'line_run_season']; seasons 2017-2025
 
-  80% ranges' coverage on the test seasons: line_pass_next_game 79.1%; line_pass_rest_of_season 82.2%; pressure_next_game 81.8%; line_run_next_game 80.3%; line_run_rest_of_season 83.2%; pass_next_season 79.2%; run_next_season 84.4%
+  80% ranges' coverage on the test seasons: line_pass_next_game 79.1%; line_pass_rest_of_season 82.2%; pressure_next_game 81.8%; line_run_next_game 80.2%; line_run_rest_of_season 83.3%; pass_next_season 79.2%; run_next_season 84.4%
 
-run 41efe33c1f1f469d85ff81b03e2d330e; leakage passed: True; saved 2026-12-01 19:20 UTC
+run bfc3af4e70a144eeb4364f4c3dcb7414; leakage passed: True; saved 2026-12-01 13:00 UTC
 
-Ended 2026-12-01 14:20 local.
+Ended 2026-12-01 08:00 local.

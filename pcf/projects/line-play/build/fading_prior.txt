@@ -1,6 +1,6 @@
 # line-play: last season's ratings as priors that fade over the first weeks (the CEO, 2026-12-01)
 
-Started 2026-12-01 14:20 local.
+Started 2026-12-01 15:21 local.
 
 ## pass (the line's own pressure), test seasons 2018-2024
 
@@ -24,7 +24,7 @@ Started 2026-12-01 14:20 local.
 
 ## run (yards before contact over expected), test seasons 2019-2024
 
-  The run prior's half-life is capped at 4 games (the CEO's call: it fades within the season).
+  The run prior's fade, half-life capped at 4 games, tried at the CEO's ask; it ships only with RUN_FADE on (off: the CEO chose full weight, call 58).
 - the uncapped fade (half-lives to 16 games) vs the constant prior: -0.24% (-0.38 to -0.10), n 2,686 -> below
     by season: 2020 -0.7%; 2021 -0.2%; 2022 -0.1%; 2023 -0.1%; 2024 -0.1%
   (uncapped half-life picked: {2020: 16.0, 2021: 16.0, 2022: 16.0, 2023: 16.0, 2024: 16.0})
@@ -44,11 +44,11 @@ Started 2026-12-01 14:20 local.
 - rest of season: the constant prior vs no prior: +5.37% (+1.70 to +8.99), n 2,686 -> clears
     by season: 2020 -1.8%; 2021 +6.1%; 2022 +5.9%; 2023 +9.5%; 2024 +7.4%
 
-**Ships (run):** next game, prior fade; rest of season, prior fade
+**Ships (run):** next game, prior constant; rest of season, prior constant
 
 ## The expert's bar for the shipped forms (19 copies)
 
 - pass, next game (m_sh + fpq_1; the median half-life): +2.38% (+1.07 to +3.73), n 3,710; 19 copies' best +0.25% -> counts; range score +1.23% better than the league average's range; 80% range covers 78.9%
-- run, next game (m_yb + fyb_4; the median half-life): +1.55% (-0.10 to +3.07), n 2,686; 19 copies' best -0.08% -> does not count; range score +0.90% better than the league average's range; 80% range covers 80.3%
+- run, next game (m_yb + prior_yb; the median half-life): +2.67% (+0.91 to +4.31), n 2,686; 19 copies' best +0.04% -> counts; range score +1.37% better than the league average's range; 80% range covers 80.2%
 
-Ended 2026-12-01 14:20 local.
+Ended 2026-12-01 15:21 local.

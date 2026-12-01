@@ -15,8 +15,8 @@ MLflow attempt. Each variant is `outputs/dline-play/<variant>/<run_id>/history.p
   - `front_pass_next_game`: the front's own pressure over expected
     (the offense's habit out), from its sacks-and-hits effect, with (v2) last season's pass rating
     fading in (no rest-of-season pass quantity: it doesn't beat its copies, B14);
-  - `front_run_next_game`: the same for stuffs, with (v3, the CEO's call after the merge) last
-    season's run rating fading, its half-life capped at 4 games (v2 kept it at full weight);
+  - `front_run_next_game`: the same for stuffs, with (v2) last season's run rating at full weight
+    (a fade capped at 4 games was tried at the CEO's ask and lost; the CEO chose full weight, call 54);
     `front_run_rest_of_season`: from the stuff effect alone;
   - columns beside every row: `d_sh`, `d_st` (the defense's pulled effects), `o_sh`, `o_st`
     (the offense's), `ravg` (the expected front's rushers' average), `star_out`.
@@ -43,7 +43,7 @@ from pcf.experts.dline_play import report as R
 from pcf.validation import stabilize as st
 
 c = pl.col
-MODEL, VERSION = "dline-play", "v3"
+MODEL, VERSION = "dline-play", "v2"
 STD = [
     "as_of",
     "quantity",
@@ -66,7 +66,7 @@ IN_SEASON = {
     "matchup_sack_next_game": ("sk_tr", "n", ["o_sh", "o_sk", "d_sh"], 2008),
     "matchup_stuff_next_game": ("st_t", "r", ["o_st", "d_st", "prior_st"], 2008),
     "front_pass_next_game": ("fpoe", "pn", ["d_sh", "fade:fp"], 2016),
-    "front_run_next_game": ("fst", "r", ["d_st", "fade:fs"], 2008),
+    "front_run_next_game": ("fst", "r", ["d_st", "prior_st"], 2008),
     "front_run_rest_of_season": ("fst_rest", "rr", ["d_st"], 2008),
 }
 
@@ -217,7 +217,7 @@ def save(no_log: bool = False) -> dict:
         lk = K.report_dir() / "leakage.txt"
         passed = lk.exists() and "FAIL" not in lk.read_text(encoding="utf-8")
         train_end = D.load("dropbacks")["known_at"].max()
-        with tracking.attempt(D.ID, train_end=train_end, name="dline-play v3",
+        with tracking.attempt(D.ID, train_end=train_end, name="dline-play v2",
                               params={"copies": K.COPIES, "test": "2018-2024 (PFR 2019-2024)", "earlier": "2008-2015", "vault": "closed",
                                       "pressure": "rung 4 (line-play's pressure_next_game + the defense's sacks-and-hits effect)",
                                       "stuffs": "rung 2 (both sides + the defense's last season)", "sacks": "offense + the defense's sacks-and-hits effect"}) as run:  # fmt: skip

@@ -355,7 +355,9 @@ def _fade(g, base, prior, y, w):
     """The fading prior's walk; the run prior's half-life is capped at 4 games (the CEO's call after
     the merge, 2026-12-01; decision 0065, call 52)."""
     gw = g.with_columns(c(w).cast(pl.Float64))
-    return LC.fade_pick(gw, base, prior, y, w, LC.RUN_HALF if prior == "fs" else HALF)
+    return LC.fade_pick(
+        gw, base, prior, y, w, LC.RUN_HALF if prior == "fs" else HALF
+    )  # the run fade, capped (off in the history: call 54)
 
 
 def run_fade() -> dict:

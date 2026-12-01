@@ -146,4 +146,5 @@ def test_run_fade_is_capped_to_fade_within_the_season():
     from pcf.experts.line_play import ceo
 
     assert max(ceo.RUN_HALF) == 4.0 and set(ceo.RUN_HALF) <= set(ceo.HALF)
+    assert ceo.RUN_FADE is False  # the CEO chose full weight (decision 0064, call 58)
     assert 0.5 ** (16 / max(ceo.RUN_HALF)) < 0.07  # under 7% of last season's run rating by week 17
