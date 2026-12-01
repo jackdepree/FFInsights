@@ -1,0 +1,78 @@
+player-opportunity build, 2026-12-01 03:26 UTC. Rostered rows 2013-2024: 84,313 (played 0.803); the 2025 vault unread.
+participation's forecast covers 100.00% of the test seasons' rostered rows (the rest use the stand-ins)
+
+== The ladder, given he plays (games he played, 2019-2024), each rung against the one below
+  rung 1's recency weight (alpha, picked per test season on the walk's earlier seasons): {"2019": {"targets": 0.1, "carries": 0.2}, "2020": {"targets": 0.1, "carries": 0.2}, "2021": {"targets": 0.1, "carries": 0.2}, "2022": {"targets": 0.1, "carries": 0.2}, "2023": {"targets": 0.1, "carries": 0.2}, "2024": {"targets": 0.1, "carries": 0.2}}
+  rung 1 against rung 0 (his last-8 counts)                  targets : +6.88% (90% +6.22% to +7.58%) counts [19:+6.9 20:+8.1 21:+6.3 22:+6.0 23:+5.7 24:+8.2]  n=34,920
+  rung 1 against rung 0 (his last-8 counts)                  carries : +10.46% (90% +9.01% to +11.94%) counts [19:+6.2 20:+10.1 21:+11.7 22:+12.6 23:+14.6 24:+6.5]  n=34,920
+  rung 1 against rung 0 (his last-8 counts)                  opps    : +10.99% (90% +9.90% to +12.14%) counts [19:+9.1 20:+10.8 21:+11.9 22:+11.6 23:+13.4 24:+8.9]  n=34,920
+  obvious input: counts + participation's snaps, against rung 0 targets : +7.11% (90% +6.54% to +7.71%) counts [19:+7.3 20:+8.0 21:+6.5 22:+6.4 23:+6.2 24:+8.2]  n=34,920
+  obvious input: counts + participation's snaps, against rung 0 carries : +10.56% (90% +9.29% to +11.87%) counts [19:+6.2 20:+9.6 21:+11.7 22:+13.1 23:+14.4 24:+7.3]  n=34,920
+  obvious input: counts + participation's snaps, against rung 0 opps    : +11.15% (90% +10.16% to +12.13%) counts [19:+9.5 20:+10.3 21:+11.7 22:+12.2 23:+13.5 24:+9.5]  n=34,920
+  rung 1 against counts + participation's snaps              targets : -0.25% (90% -0.65% to +0.18%) tie    [19:-0.4 20:+0.2 21:-0.2 22:-0.5 23:-0.5 24:-0.0]  n=34,920
+  rung 1 against counts + participation's snaps              carries : -0.11% (90% -0.81% to +0.56%) tie    [19:+0.0 20:+0.5 21:+0.0 22:-0.6 23:+0.2 24:-0.9]  n=34,920
+  rung 1 against counts + participation's snaps              opps    : -0.18% (90% -0.60% to +0.24%) tie    [19:-0.5 20:+0.5 21:+0.2 22:-0.6 23:-0.2 24:-0.6]  n=34,920
+  rung 2 (the line and the opponent) against rung 1          targets : +1.48% (90% +1.15% to +1.79%) counts [19:+1.5 20:+1.2 21:+1.6 22:+1.5 23:+1.4 24:+1.7]  n=34,920
+  rung 2 (the line and the opponent) against rung 1          carries : +2.75% (90% +1.93% to +3.52%) counts [19:+3.2 20:+1.0 21:+3.1 22:+2.3 23:+4.8 24:+2.2]  n=34,920
+  rung 2 (the line and the opponent) against rung 1          opps    : +2.00% (90% +1.52% to +2.46%) counts [19:+2.4 20:+1.0 21:+2.0 22:+1.7 23:+3.4 24:+1.5]  n=34,920
+  rung 2 without the line (Saturday form) against rung 1     targets : +1.39% (90% +1.10% to +1.66%) counts [19:+1.4 20:+1.2 21:+1.1 22:+1.3 23:+1.5 24:+1.7]  n=34,920
+  rung 2 without the line (Saturday form) against rung 1     carries : +2.75% (90% +2.06% to +3.40%) counts [19:+3.4 20:+1.3 21:+2.9 22:+2.3 23:+4.3 24:+2.3]  n=34,920
+  rung 2 without the line (Saturday form) against rung 1     opps    : +1.91% (90% +1.48% to +2.31%) counts [19:+2.4 20:+1.0 21:+1.9 22:+1.7 23:+3.1 24:+1.5]  n=34,920
+  the line, beside the opponent (rung 2 against its Saturday form) targets : +0.09% (90% -0.05% to +0.26%) tie    [19:+0.0 20:+0.0 21:+0.4 22:+0.2 23:-0.1 24:-0.0]  n=34,920
+  the line, beside the opponent (rung 2 against its Saturday form) carries : +0.01% (90% -0.27% to +0.30%) tie    [19:-0.2 20:-0.3 21:+0.2 22:-0.1 23:+0.5 24:-0.0]  n=34,920
+  the line, beside the opponent (rung 2 against its Saturday form) opps    : +0.09% (90% -0.04% to +0.24%) tie    [19:+0.1 20:-0.0 21:+0.1 22:+0.0 23:+0.3 24:+0.0]  n=34,920
+
+== The same, every rostered row (unconditional: × participation's chance of a snap)
+  rung 1 against rung 0                                      targets : +5.70% (90% +5.09% to +6.34%) counts [19:+5.8 20:+7.2 21:+4.8 22:+4.7 23:+4.4 24:+7.3]  n=42,983
+  rung 1 against rung 0                                      carries : +9.07% (90% +7.77% to +10.33%) counts [19:+5.6 20:+8.5 21:+10.0 22:+10.1 23:+13.3 24:+6.2]  n=42,983
+  rung 1 against rung 0                                      opps    : +9.19% (90% +8.23% to +10.10%) counts [19:+7.6 20:+9.0 21:+9.7 22:+9.2 23:+11.5 24:+8.0]  n=42,983
+  rung 2 against rung 1                                      targets : +1.42% (90% +1.11% to +1.69%) counts [19:+1.3 20:+1.2 21:+1.5 22:+1.5 23:+1.3 24:+1.7]  n=42,983
+  rung 2 against rung 1                                      carries : +2.36% (90% +1.67% to +3.02%) counts [19:+3.0 20:+0.6 21:+2.2 22:+2.4 23:+4.1 24:+2.1]  n=42,983
+  rung 2 against rung 1                                      opps    : +1.75% (90% +1.34% to +2.15%) counts [19:+2.2 20:+0.7 21:+1.5 22:+1.8 23:+2.8 24:+1.6]  n=42,983
+  B11: rung 2 × the chance of a snap against rung 2 given he plays, targets: +12.69% (90% +11.52% to +13.87%)
+  B11: rung 2 × the chance of a snap against rung 2 given he plays, carries: +17.73% (90% +16.07% to +19.53%)
+  B11: rung 2 × the chance of a snap against rung 2 given he plays, opps: +18.62% (90% +17.12% to +20.16%)
+
+== The copies: each rung's new input moved among same-position players (or teams) of the same week, 19 times
+  rung 1 (alpha 0.1 fixed) against rung 0: the 19 copies' gains on opportunities: best -43.38%, median -45.36%
+  rung 1 (alpha 0.1 fixed) itself: +10.80%; beats every copy: True
+  rung 2 (alpha 0.1 fixed) against rung 1: the 19 copies' gains on opportunities: best -0.56%, median -0.83%
+  rung 2 (alpha 0.1 fixed) itself: +1.98%; beats every copy: True
+
+== Rung 3: designed and undesigned targets apart (receivers and tight ends; FTN 2022 on; tests 2023-2024)
+  rung 3 with FTN's two-week lag (shipped form)              targets : +0.01% (90% -0.12% to +0.13%) tie    [23:-0.0 24:+0.0]  n=8,645
+    WR (fit on 2022-2023): coefficients raw +1.066, designed +0.030, undesigned -0.089
+    TE (fit on 2022-2023): coefficients raw +0.995, designed +0.065, undesigned +0.072
+  rung 3 without the lag (a leak, only to price it)          targets : +0.11% (90% -0.02% to +0.21%) tie    [23:+0.1 24:+0.1]  n=8,645
+    WR (fit on 2022-2023): coefficients raw +1.039, designed +0.060, undesigned -0.083
+    TE (fit on 2022-2023): coefficients raw +0.985, designed +0.075, undesigned +0.063
+  rung 3's 19 copies on targets: best -0.01%, median -0.07%
+
+== Ranges: a negative binomial around each forecast (dispersion per position, fit on the walk's earlier seasons), 2019-2024
+  rung 2, given he plays             targets : RB cover 91.3% (randomized 79.7%), width 3.9, range score 0.387; WR cover 86.8% (randomized 76.9%), width 5.7, range score 0.583; TE cover 90.5% (randomized 78.9%), width 4.0, range score 0.398; all cover 89.1% (randomized 78.0%), width 4.7, range score 0.477
+  rung 2, given he plays             carries : RB cover 81.5% (randomized 72.9%), width 9.4, range score 1.010; WR cover 96.0% (randomized 80.9%), width 0.5, range score 0.059; TE cover 98.5% (randomized 79.7%), width 0.0, range score 0.012; all cover 92.5% (randomized 78.2%), width 2.9, range score 0.317
+  rung 2, given he plays             opps    : RB cover 79.5% (randomized 72.0%), width 10.9, range score 1.170; WR cover 86.3% (randomized 76.7%), width 5.9, range score 0.600; TE cover 90.5% (randomized 78.9%), width 4.0, range score 0.402; all cover 85.5% (randomized 76.0%), width 6.8, range score 0.709
+  rung 2, unconditional              targets : RB cover 92.6% (randomized 79.9%), width 3.2, range score 0.313; WR cover 89.4% (randomized 78.5%), width 5.1, range score 0.510; TE cover 91.5% (randomized 79.5%), width 3.5, range score 0.356; all cover 90.9% (randomized 78.8%), width 4.1, range score 0.410
+  rung 2, unconditional              carries : RB cover 87.4% (randomized 77.1%), width 8.2, range score 0.846; WR cover 96.4% (randomized 80.7%), width 0.4, range score 0.050; TE cover 98.7% (randomized 79.6%), width 0.0, range score 0.010; all cover 94.3% (randomized 79.2%), width 2.7, range score 0.282
+  rung 2, unconditional              opps    : RB cover 86.8% (randomized 77.4%), width 9.6, range score 0.994; WR cover 89.1% (randomized 78.6%), width 5.2, range score 0.525; TE cover 91.4% (randomized 79.6%), width 3.6, range score 0.359; all cover 89.0% (randomized 78.1%), width 6.2, range score 0.626
+  rung 1, given he plays             targets : RB cover 91.4% (randomized 79.6%), width 4.0, range score 0.389; WR cover 86.8% (randomized 76.8%), width 5.8, range score 0.590; TE cover 90.5% (randomized 78.9%), width 4.0, range score 0.401; all cover 89.1% (randomized 77.9%), width 4.8, range score 0.482
+  rung 1, given he plays             carries : RB cover 81.7% (randomized 72.4%), width 9.5, range score 1.025; WR cover 95.9% (randomized 80.9%), width 0.5, range score 0.059; TE cover 98.5% (randomized 79.7%), width 0.0, range score 0.012; all cover 92.5% (randomized 78.1%), width 3.0, range score 0.322
+  rung 1, given he plays             opps    : RB cover 79.8% (randomized 72.0%), width 11.0, range score 1.184; WR cover 86.4% (randomized 76.7%), width 5.9, range score 0.605; TE cover 90.5% (randomized 78.8%), width 4.0, range score 0.405; all cover 85.6% (randomized 76.0%), width 6.9, range score 0.716
+  rung 0, given he plays             targets : RB cover 91.7% (randomized 79.4%), width 4.2, range score 0.404; WR cover 85.7% (randomized 75.2%), width 6.1, range score 0.623; TE cover 90.3% (randomized 78.4%), width 4.2, range score 0.421; all cover 88.7% (randomized 77.1%), width 5.0, range score 0.506
+  rung 0, given he plays             carries : RB cover 80.6% (randomized 71.6%), width 10.1, range score 1.104; WR cover 96.1% (randomized 80.8%), width 0.5, range score 0.060; TE cover 98.6% (randomized 79.8%), width 0.1, range score 0.012; all cover 92.4% (randomized 77.9%), width 3.1, range score 0.345
+  rung 0, given he plays             opps    : RB cover 79.2% (randomized 71.4%), width 11.9, range score 1.284; WR cover 85.5% (randomized 75.0%), width 6.2, range score 0.639; TE cover 90.3% (randomized 78.4%), width 4.2, range score 0.425; all cover 85.0% (randomized 74.9%), width 7.3, range score 0.765
+
+== The earlier-seasons check (W14): 2014-2015, with the stand-ins (his last-8 snap share for participation's forecast), trained from 2013
+  earlier: rung 1 (stand-in) against rung 0                  targets : +0.22% (90% -0.64% to +1.06%) tie    [14:+0.3 15:+0.1]  n=10,928
+  earlier: rung 1 (stand-in) against rung 0                  carries : -0.93% (90% -2.34% to +0.51%) tie    [14:+1.2 15:-3.1]  n=10,928
+  earlier: rung 1 (stand-in) against rung 0                  opps    : -0.67% (90% -1.57% to +0.26%) tie    [14:+0.7 15:-1.9]  n=10,928
+  earlier: rung 2 (stand-in) against rung 1                  targets : +0.46% (90% -0.13% to +1.01%) tie    [14:+0.6 15:+0.3]  n=10,928
+  earlier: rung 2 (stand-in) against rung 1                  carries : +0.55% (90% -0.70% to +1.76%) tie    [14:-0.7 15:+1.7]  n=10,928
+  earlier: rung 2 (stand-in) against rung 1                  opps    : +0.31% (90% -0.47% to +1.07%) tie    [14:-0.4 15:+0.9]  n=10,928
+  ... and the stand-in form on the test seasons, for comparison (trained from 2014)
+  test seasons: rung 1 (stand-in) against rung 0             targets : +0.49% (90% -0.02% to +0.99%) tie    [19:-0.3 20:+1.4 21:+0.4 22:+0.6 23:-0.8 24:+1.6]  n=34,920
+  test seasons: rung 1 (stand-in) against rung 0             carries : -0.84% (90% -1.63% to -0.05%) worse  [19:-1.2 20:-0.8 21:-1.0 22:-0.3 23:-0.7 24:-1.2]  n=34,920
+  test seasons: rung 1 (stand-in) against rung 0             opps    : -0.54% (90% -1.08% to -0.02%) worse  [19:-0.6 20:-0.4 21:-0.7 22:-0.0 23:-1.2 24:-0.3]  n=34,920
+  test seasons: rung 2 (stand-in) against rung 1 (stand-in)  targets : +1.01% (90% +0.69% to +1.30%) counts [19:+0.7 20:+0.8 21:+1.4 22:+0.9 23:+0.9 24:+1.3]  n=34,920
+  test seasons: rung 2 (stand-in) against rung 1 (stand-in)  carries : +1.84% (90% +1.12% to +2.53%) counts [19:+2.3 20:+0.5 21:+1.8 22:+1.6 23:+3.4 24:+1.6]  n=34,920
+  test seasons: rung 2 (stand-in) against rung 1 (stand-in)  opps    : +1.34% (90% +0.92% to +1.73%) counts [19:+1.5 20:+0.6 21:+1.4 22:+1.0 23:+2.3 24:+1.2]  n=34,920
