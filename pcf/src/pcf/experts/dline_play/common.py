@@ -67,16 +67,35 @@ def save_verdicts(d: dict) -> None:
 
 
 def arr(g: pl.DataFrame, cols) -> np.ndarray:
-    return np.column_stack([g[x].cast(pl.Float64).to_numpy() for x in cols]) if cols else np.zeros((g.height, 0))
+    return (
+        np.column_stack([g[x].cast(pl.Float64).to_numpy() for x in cols])
+        if cols
+        else np.zeros((g.height, 0))
+    )
 
 
 def walk(g: pl.DataFrame, cols, y: str, w: str, min_rows: int = MIN_FIT) -> np.ndarray:
-    return walk_ols(arr(g, cols), g[y].to_numpy(), g[w].cast(pl.Float64).to_numpy(), g["season"].to_numpy(), min_rows, intercept=True)
+    return walk_ols(
+        arr(g, cols),
+        g[y].to_numpy(),
+        g[w].cast(pl.Float64).to_numpy(),
+        g["season"].to_numpy(),
+        min_rows,
+        intercept=True,
+    )
 
 
 def _log(target, horizon, label, yy, ww, b, m, ss, gd) -> None:
     for t, v in per_season(yy, ww, b, m, ss).items():
-        GAINS.append({"target": target, "horizon": horizon, "comparison": label, "season": t, "gain": round(v, 6)})
+        GAINS.append(
+            {
+                "target": target,
+                "horizon": horizon,
+                "comparison": label,
+                "season": t,
+                "gain": round(v, 6),
+            }
+        )
     GAINS.append({"target": target, "horizon": horizon, "comparison": label, "season": "pooled", "gain": round(gd["gain"], 6),
                   "lo": round(gd["lo"], 6), "hi": round(gd["hi"], 6)})  # fmt: skip
 
@@ -90,7 +109,9 @@ def write_gains() -> None:
     keys = {(r["target"], r["horizon"], r["comparison"]) for r in GAINS}
     rows = [r for r in old if (r["target"], r["horizon"], r["comparison"]) not in keys] + GAINS
     with p.open("w", encoding="utf-8", newline="") as f:
-        wr = csv.DictWriter(f, fieldnames=["target", "horizon", "comparison", "season", "gain", "lo", "hi"])
+        wr = csv.DictWriter(
+            f, fieldnames=["target", "horizon", "comparison", "season", "gain", "lo", "hi"]
+        )
         wr.writeheader()
         wr.writerows(rows)
     GAINS.clear()
@@ -127,13 +148,24 @@ def bar(out: Report, g: pl.DataFrame, keep, test, y: str, w: str, label: str, se
         Z = shuffle_within(XT, g[group].to_numpy(), seed=k)
         f = walk_ols(np.column_stack([XK, Z]), yv, wv, tg, min_rows, intercept=True)
         mm = m & np.isfinite(f)
-        null.append(1 - np.sum(wv[mm] * (yv[mm] - f[mm]) ** 2) / np.sum(wv[mm] * (yv[mm] - fb[mm]) ** 2))
+        null.append(
+            1 - np.sum(wv[mm] * (yv[mm] - f[mm]) ** 2) / np.sum(wv[mm] * (yv[mm] - fb[mm]) ** 2)
+        )
     sd_m, sd_b = range_sd(yv, fc, wv, wv, tg, min_rows), range_sd(yv, fb, wv, wv, tg, min_rows)
     mm = m & np.isfinite(sd_m) & np.isfinite(sd_b)
     rm, rb = pinball(yv[mm], fc[mm], sd_m[mm], wv[mm]), pinball(yv[mm], fb[mm], sd_b[mm], wv[mm])
-    cover = float(np.mean((yv[mm] >= fc[mm] - Z80 * sd_m[mm]) & (yv[mm] <= fc[mm] + Z80 * sd_m[mm])))
+    cover = float(
+        np.mean((yv[mm] >= fc[mm] - Z80 * sd_m[mm]) & (yv[mm] <= fc[mm] + Z80 * sd_m[mm]))
+    )
     counts = bool(real["lo"] > 0 and real["gain"] > max(null))
     out(f"- {label}: {fmt(real)}; {n} copies' best {100 * max(null):+.2f}% -> {'counts' if counts else 'does not count'}; "
         f"range score {100 * (1 - rm / rb):+.2f}% better than the base's range; 80% range covers {cover:.1%}",
         f"    by season: {per_season_txt(ps)}")  # fmt: skip
-    return {**real, "copies_max": float(max(null)), "counts": counts, "range_gain": float(1 - rm / rb), "coverage": cover, "per_season": ps}
+    return {
+        **real,
+        "copies_max": float(max(null)),
+        "counts": counts,
+        "range_gain": float(1 - rm / rb),
+        "coverage": cover,
+        "per_season": ps,
+    }

@@ -1,0 +1,11 @@
+# dline-play: where the shipped matchup pressure forecast misses (rung 4, 2019-2024; actual minus forecast, points of pressure rate)
+
+| Lens | Group | Rows | Average miss | 90% interval |
+|---|---|---|---|---|
+| weeks | weeks 1-4 | 764 | +0.55 | -0.07 to +1.15 |
+| weeks | weeks 13+ | 1,054 | -0.59 | -1.13 to -0.06 |
+| weeks | weeks 5-12 | 1,380 | -0.08 | -0.52 to +0.40 |
+| star | the front's star missing | 510 | -0.26 | -0.91 to +0.44 |
+| star | the star in the front (or none) | 2,688 | -0.06 | -0.43 to +0.32 |
+| line | a leaky line (line-play's top fifth) | 639 | +0.15 | -0.57 to +0.82 |
+| line | the other lines | 2,559 | -0.15 | -0.54 to +0.24 |

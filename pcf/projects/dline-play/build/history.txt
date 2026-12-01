@@ -1,0 +1,12 @@
+# dline-play's walk-forward history (the standard schema)
+
+Started 2026-12-01 06:57 local.
+
+- in_season: 41,330 rows; quantities ['front_pass_next_game', 'front_run_next_game', 'front_run_rest_of_season', 'matchup_pressure_next_game', 'matchup_pressure_next_game_own', 'matchup_sack_next_game', 'matchup_stuff_next_game']; seasons 2010-2024
+- between_seasons: 1,376 rows; quantities ['front_pass_season', 'front_run_next_season', 'front_run_season']; seasons 2007-2025
+
+  80% ranges' coverage on the test seasons (2018-2024): matchup_pressure_next_game 79.4%; matchup_pressure_next_game_own 81.2%; matchup_sack_next_game 80.6%; matchup_stuff_next_game 81.3%; front_pass_next_game 81.1%; front_run_next_game 81.4%; front_run_rest_of_season 82.9%; front_run_next_season 82.6%
+
+run 99575a2f2c1645fcb40ce6cf345d4427; leakage passed: True; saved 2026-12-01 11:57 UTC
+
+Ended 2026-12-01 06:57 local.

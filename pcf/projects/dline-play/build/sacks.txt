@@ -1,0 +1,12 @@
+# dline-play: the front's part of the sack, next game's sacks a dropback (the matchup), test 2018-2024
+
+Started 2026-12-01 06:53 local.
+
+- B16: the defense's sacks-and-hits effect beside the offense's (its sacks and hits, and its sacks): +0.26% (+0.05 to +0.48), n 3,710; 19 copies' best +0.04% -> counts; range score +0.13% better than the base's range; 80% range covers 80.6%
+    by season: 2018 +0.1%; 2019 +0.2%; 2020 +0.8%; 2021 +0.2%; 2022 +0.6%; 2023 +0.5%; 2024 -0.4%
+- + the defense's own sacks effect too (reading): +0.25% (+0.03 to +0.47), n 3,710; 19 copies' best +0.08% -> counts; range score -102.70% better than the base's range; 80% range covers 100.0%
+    by season: 2018 +0.1%; 2019 +0.2%; 2020 +0.7%; 2021 +0.2%; 2022 +0.7%; 2023 +0.4%; 2024 -0.4%
+- B16 on 2008-2015 (W14): -0.18% (-0.51 to +0.17), n 3,584; 19 copies' best +0.08% -> does not count; range score -0.04% better than the base's range; 80% range covers 81.1%
+    by season: 2009 -1.3%; 2010 -0.6%; 2011 +0.3%; 2012 -0.0%; 2013 +0.3%; 2014 +0.2%; 2015 -0.2%
+
+Ended 2026-12-01 06:53 local.

@@ -29,7 +29,14 @@ FIRST, LAST = LD.FIRST, LD.LAST
 SEASONS = LD.SEASONS
 RETRO_FIRST = LD.RETRO_FIRST
 PFR_FIRST = 2018
-FRONT = ("DE", "DT", "NT", "DL", "OLB", "EDGE")  # the pass front: roster DL, or a depth-chart DE, DT, NT or OLB (decision 0065, call 4)
+FRONT = (
+    "DE",
+    "DT",
+    "NT",
+    "DL",
+    "OLB",
+    "EDGE",
+)  # the pass front: roster DL, or a depth-chart DE, DT, NT or OLB (decision 0065, call 4)
 LIVE_INPUTS = LD.LIVE_INPUTS
 RETRO_INPUTS = {"play": ("participation",)}
 RUN = ["game_id", "play_id", "season", "week", "season_type", "posteam", "defteam", "down", "ydstogo", "shotgun",
@@ -51,8 +58,24 @@ def _runs(season: int) -> pl.DataFrame:
     return p.with_columns(
         stuff=(c("yards_gained") <= 0).cast(pl.Float64),
         down=c("down").fill_null(0).cast(pl.Int8),
-        dist=pl.when(c("ydstogo") <= 3).then(0).when(c("ydstogo") <= 7).then(1).otherwise(2).cast(pl.Int8),
-    ).select("game_id", "play_id", "season", "week", "posteam", "defteam", "down", "dist", "stuff", "known_at")
+        dist=pl.when(c("ydstogo") <= 3)
+        .then(0)
+        .when(c("ydstogo") <= 7)
+        .then(1)
+        .otherwise(2)
+        .cast(pl.Int8),
+    ).select(
+        "game_id",
+        "play_id",
+        "season",
+        "week",
+        "posteam",
+        "defteam",
+        "down",
+        "dist",
+        "stuff",
+        "known_at",
+    )
 
 
 def _ttt(season: int) -> pl.DataFrame:
@@ -66,9 +89,13 @@ def build(refresh: bool = False) -> None:
     if path.exists() and not refresh:
         return
     pl.concat([_runs(s) for s in SEASONS], how="diagonal_relaxed").write_parquet(path)
-    pl.concat([_ttt(s) for s in range(RETRO_FIRST, LAST + 1)]).write_parquet(cache_dir() / "ttt.parquet")
+    pl.concat([_ttt(s) for s in range(RETRO_FIRST, LAST + 1)]).write_parquet(
+        cache_dir() / "ttt.parquet"
+    )
     v = LD.view("in_season", SEASONS)
-    pg = v.table("player_game").filter(c("season").is_between(FIRST, LAST), c("defense_snaps").fill_null(0) > 0)
+    pg = v.table("player_game").filter(
+        c("season").is_between(FIRST, LAST), c("defense_snaps").fill_null(0) > 0
+    )
     keep = ["gsis_id", "game_id", "season", "week", "team", "position", "depth_chart_position", "defense_snaps", "snaps_known_at",
             "pfr_def_def_pressures", "pfr_def_def_sacks", "pfr_known_at"]  # fmt: skip
     pg.select(keep).write_parquet(cache_dir() / "def_player_games.parquet")

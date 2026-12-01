@@ -1,0 +1,12 @@
+# dline-play: is each new measure consistent? (defense team-seasons)
+
+Started 2026-12-01 06:55 local.
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs |
+|---|---|---|---|---|
+| participation's pressure allowed over expected, the offense's habit out (fpoe) | 2016-2024 | 0.41 (0.58) | 0.28 | 256 |
+| sacks and hits allowed over expected, live, the offense's habit out | 2007-2024 | 0.36 (0.53) | 0.28 | 544 |
+| PFR's pressures allowed over expected, live | 2018-2024 | 0.24 (0.38) | 0.26 | 192 |
+| stuffs a designed run over expected, the offense's habit out (fst) | 2006-2024 | 0.43 (0.60) | 0.39 | 576 |
+| stuffs over expected, live | 2007-2024 | 0.43 (0.61) | 0.33 | 544 |
+| yards before contact allowed over expected, live | 2018-2024 | 0.29 (0.45) | 0.02 | 192 |

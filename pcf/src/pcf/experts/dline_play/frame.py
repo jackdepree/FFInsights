@@ -44,16 +44,22 @@ SIDES = {  # name: (residual, count, known, the habit's pull)
 }
 
 
-def _habit(g: pl.DataFrame, by: str, res: str, n: str, known: str, k: float, out: str) -> pl.DataFrame:
+def _habit(
+    g: pl.DataFrame, by: str, res: str, n: str, known: str, k: float, out: str
+) -> pl.DataFrame:
     """`by`'s habit before each game: its previous 16 known games' residual over their count plus k."""
-    rows = g.filter(c(res).is_not_null()).select(c(by).alias("who"), "game_id", "kickoff", res, n, known)
+    rows = g.filter(c(res).is_not_null()).select(
+        c(by).alias("who"), "game_id", "kickoff", res, n, known
+    )
     w = LF.prior_window(rows, "who", [res, n], known, LF.HAB_WINDOW, LF.HAB_LOOKBACK, "_h")
     w = w.select(c("who").alias(by), "game_id", (c(f"{res}_h") / (c(f"{n}_h") + k)).alias(out))
     return g.join(w, on=[by, "game_id"], how="left").with_columns(c(out).fill_null(0.0))
 
 
 def _window(g: pl.DataFrame, by: str, x: str, n: str, known: str, tag: str) -> pl.DataFrame:
-    rows = g.filter(c(x).is_not_null()).select(c(by).alias("who"), "game_id", "kickoff", x, n, known)
+    rows = g.filter(c(x).is_not_null()).select(
+        c(by).alias("who"), "game_id", "kickoff", x, n, known
+    )
     w = LF.prior_window(rows, "who", [x, n], known)
     w = w.select(c("who").alias(by), "game_id", c(f"{x}_p8").alias(f"{tag}_x8"), c(f"{n}_p8").alias(f"{tag}_n8"),
                  c("n_prior").alias(f"{tag}_games"), c("known_max").alias(f"{tag}_known_max"))  # fmt: skip
@@ -67,7 +73,11 @@ def raw_inputs() -> pl.DataFrame:
     d = LF.dropback_frame()
     cell = ["down", "dist", "shotgun"]
     sk = d.group_by("season", *cell).agg(sk_cell=c("sack").mean())
-    d = d.join(sk.with_columns(season=c("season") + 1).rename({"sk_cell": "sk_last"}), on=["season", *cell], how="left")
+    d = d.join(
+        sk.with_columns(season=c("season") + 1).rename({"sk_cell": "sk_last"}),
+        on=["season", *cell],
+        how="left",
+    )
     d = d.join(sk, on=["season", *cell], how="left").with_columns(
         pr_exp=c("pres").mean().over("season", *cell)
     )  # fmt: skip
@@ -77,7 +87,11 @@ def raw_inputs() -> pl.DataFrame:
     ).rename({"posteam": "team"})  # fmt: skip
     r = D.load("runs")
     rc = r.group_by("season", "down", "dist").agg(st_cell=c("stuff").mean())
-    r = r.join(rc.with_columns(season=c("season") + 1).rename({"st_cell": "st_last"}), on=["season", "down", "dist"], how="left")
+    r = r.join(
+        rc.with_columns(season=c("season") + 1).rename({"st_cell": "st_last"}),
+        on=["season", "down", "dist"],
+        how="left",
+    )
     r = r.join(rc, on=["season", "down", "dist"], how="left")
     ra = r.group_by("game_id", "posteam").agg(
         r=pl.len().cast(pl.Float64), stuffs=c("stuff").sum(), st_res=(c("stuff") - c("st_last")).sum(),
@@ -85,9 +99,16 @@ def raw_inputs() -> pl.DataFrame:
     ).rename({"posteam": "team"})  # fmt: skip
     keep = ["game_id", "team", "defteam", "season", "week", "kickoff", "qb_id", "n", "sh", "sacks", "sh_res", "sh_res_t",
             "pn", "db_known", "pf", "pf_n", "pf_res", "pfr_known", "car", "ybc", "yb_res", "yb_mu", "sh_adj", "sh_adj_p8", "n_p8"]  # fmt: skip
-    g = base.select(keep).join(a, on=["game_id", "team"], how="left").join(ra, on=["game_id", "team"], how="left")
+    g = (
+        base.select(keep)
+        .join(a, on=["game_id", "team"], how="left")
+        .join(ra, on=["game_id", "team"], how="left")
+    )
     # the season x down x distance rates need every season's own runs; a season without last season's cells is burn-in
-    g = g.with_columns(sk_res=pl.when(c("season") > D.FIRST).then(c("sk_res")), st_res=pl.when(c("season") > D.FIRST).then(c("st_res")))
+    g = g.with_columns(
+        sk_res=pl.when(c("season") > D.FIRST).then(c("sk_res")),
+        st_res=pl.when(c("season") > D.FIRST).then(c("st_res")),
+    )
     return g.rename({"defteam": "dft"})
 
 
@@ -95,9 +116,16 @@ def derive(g: pl.DataFrame) -> pl.DataFrame:
     """The habits, both sides' adjusted windows, the targets. Every live column reads only rows
     known before its kickoff (the future-deletion check recomputes this on truncated rows)."""
     for s, (res, n, known, k) in SIDES.items():
-        g = _habit(g, "team", res, n, known, k, f"oh_{s}")  # the offense's habit (adjusts the defense)
-        g = _habit(g, "dft", res, n, known, k, f"dh_{s}")  # the defense's habit (adjusts the offense)
-        g = g.with_columns((c(res) - c(n) * c(f"oh_{s}")).alias(f"da_{s}"), (c(res) - c(n) * c(f"dh_{s}")).alias(f"oa_{s}"))
+        g = _habit(
+            g, "team", res, n, known, k, f"oh_{s}"
+        )  # the offense's habit (adjusts the defense)
+        g = _habit(
+            g, "dft", res, n, known, k, f"dh_{s}"
+        )  # the defense's habit (adjusts the offense)
+        g = g.with_columns(
+            (c(res) - c(n) * c(f"oh_{s}")).alias(f"da_{s}"),
+            (c(res) - c(n) * c(f"dh_{s}")).alias(f"oa_{s}"),
+        )
         g = _window(g, "dft", f"da_{s}", n, known, f"d_{s}")
         g = _window(g, "dft", res, n, known, f"draw_{s}")
         g = _window(g, "team", f"oa_{s}", n, known, f"o_{s}")
@@ -108,7 +136,9 @@ def derive(g: pl.DataFrame) -> pl.DataFrame:
     )  # fmt: skip
     for res, n, out in (("pr_r", "pn", "pr_loo"), ("st_tt", "r", "st_loo")):
         s, m = c(res).sum().over("team", "season"), c(n).sum().over("team", "season")
-        g = g.with_columns(pl.when(c(n) > 0).then(((s - c(res)) / (m - c(n))).fill_nan(0.0)).alias(out))
+        g = g.with_columns(
+            pl.when(c(n) > 0).then(((s - c(res)) / (m - c(n))).fill_nan(0.0)).alias(out)
+        )
     return g.with_columns(fpoe=c("pr_oe") - c("pr_loo"), fst=c("st_t") - c("st_loo"))
 
 
