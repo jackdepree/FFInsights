@@ -512,3 +512,24 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | Designed-run EPA a carry (20+ carries) | 0.11 (−0.20 to 0.38) | −0.09 (−0.28 to 0.11) | (2 movers) | | | noise: the league's premium, +0.111 a carry (H136) | no: −1.15% against the premium |
 | The style ability (2016-2024, loadings frozen on 2016-2017) | | 0.62 | 0.38 | 61% | (season EPA r 0.21) | trait, his; a descriptor | no (I197 killed) |
 | The play-by-play rating (walk-forward drifts) | | r 0.88 with his pulled EPA at season end | | | | — | ties rung 2 next game, worse on the rest of the season (F182) |
+
+## A game's luck, its replay, and the calls (game-replay's exploration, 2026-12-01)
+
+Team-games, regular seasons 2006-2024. Split half: a team-season's odd weeks against its even weeks; season to season: the same team (the same head coach for the coaches' rows). The details are in `projects/game-replay/EXPLORATION.md` and `explore/`.
+
+| Measure | Split-half r | Season to season r | Verdict | Helps the target? |
+|---|---|---|---|---|
+| The real margin | 0.49 | 0.42 | signal | its last 8: 12.4% of next game's margin |
+| The earned margin (luck items at league rates) | 0.51 | 0.44 | signal | no: −0.93% against the real margin; ties beside Elo (H158) |
+| The replayed margin (1,000 drive replays) | 0.48 | 0.38 | signal | no: −1.44% against the real margin; ties beside Elo (H158) |
+| A game's luck, all items | 0.08 | 0.10 | noise | no (ties as an input) |
+| Fumble recoveries | −0.08 | 0.04 | noise: pure luck | no (taking them out ties) |
+| Field goals over the make rate for their distance | 0.11 | 0.14 | weak: kicking skill (I264) | — |
+| Extra points over the rate | 0.15 | 0.13 | weak: kicking skill (I264) | — |
+| Return touchdowns over the rate | 0.11 | 0.14 | weak: return units (I264) | — |
+| Fourth-down conversions over the rate | 0.05 | 0.01 | noise | — |
+| The first quarter's EPA margin a play → the second's, beyond the ratings | (partial r within a game: 0.035) | — | weak, within a game | not a pre-game forecast (H159) |
+| The second-half edge (score, spread, first half out) | 0.005 | 0.07 (same coach), 0.02 (a change) | noise | no (H161) |
+| A coach's fourth-down value given up a decision (version B) | 0.18 | 0.37 (0.43 with the situation mix out) | signal: the coach's | no: −0.12% beside Elo (H162) |
+| A coach's fourth-down aggressiveness (go rate over the cell's) | — | 0.66 | signal: the coach's (the known trait) | untested here (I88, I265 in N7) |
+

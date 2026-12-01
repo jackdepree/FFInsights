@@ -1,0 +1,43 @@
+fourth downs, neutral situations, 2006-2024: 55,835 (go 9.9%, field goal 25.4%, punt 64.7%)
+
+######## A. the go value = the mean EPA of the league's fourth-down tries in the cell (selected: teams go when they expect to convert) ########
+decisions with two or more options valued and the chosen one valued: 39,450 (71%)
+   the best choice was taken 33.4% of the time; value given up a decision: mean 0.431 points (median 0.314)
+   where the model says go but the coach didn't: 22,498 decisions, mean given up 0.688
+   by yards to go (1, 2-3, 4-6, 7-10, 11+): the coaches' go rate against the model's: 50% vs 83%; 15% vs 90%; 7% vs 75%; 3% vs 56%; 3% vs 0%
+
+== H162 measurable: the best choice from odd seasons against even seasons agrees on 75.3% of 26,160 decisions (the rule: 80%+)
+   close calls (the best two options within 0.25 points): 18.4% of decisions
+
+== H162 real: a head coach's fourth-down value given up, season to season (461 coach-season pairs, 15+ decisions a season) ==
+   value given up a decision: r +0.392 (90% +0.332 to +0.452)
+   value given up a decision beyond the average coach in the same spot (the situation mix out): r +0.463 (90% +0.405 to +0.520)
+   value given up a game: r +0.354 (90% +0.284 to +0.422)
+   context, aggressiveness (go rate over the cell's expected): r +0.655 (90% +0.605 to +0.700)
+   r of aggressiveness with value given up (coach-seasons): -0.571
+   split-half r (odd against even weeks, value given up a decision): +0.290 (623 coach-seasons)
+   value given up a game: mean 1.73 points, sd across coach-seasons 0.44; best quarter against worst quarter (raw) 1.12 points a game
+   the repeatable part (sd x the square root of the repeat, x 2.54 for the quarters' gap): 0.67 points a game, about 2.0 points of win chance a game near a tie
+
+== H162 pays: a team's fourth-down value given up (last 8) beside Elo on next game's margin (2016-2024, 2,367 games): +0.06% (90% -0.23% to +0.35%)
+
+######## B. the go value from third-down conversion rates x the fourth-down tries' value when they convert and when they fail (less selected) ########
+decisions with two or more options valued and the chosen one valued: 50,018 (90%)
+   the best choice was taken 74.5% of the time; value given up a decision: mean 0.165 points (median 0.000)
+   where the model says go but the coach didn't: 8,543 decisions, mean given up 0.667
+   by yards to go (1, 2-3, 4-6, 7-10, 11+): the coaches' go rate against the model's: 50% vs 100%; 15% vs 58%; 6% vs 12%; 3% vs 0%; 1% vs 0%
+
+== H162 measurable: the best choice from odd seasons against even seasons agrees on 98.3% of 50,018 decisions (the rule: 80%+)
+   close calls (the best two options within 0.25 points): 12.5% of decisions
+
+== H162 real: a head coach's fourth-down value given up, season to season (465 coach-season pairs, 15+ decisions a season) ==
+   value given up a decision: r +0.366 (90% +0.299 to +0.430)
+   value given up a decision beyond the average coach in the same spot (the situation mix out): r +0.428 (90% +0.364 to +0.492)
+   value given up a game: r +0.324 (90% +0.254 to +0.391)
+   context, aggressiveness (go rate over the cell's expected): r +0.664 (90% +0.618 to +0.707)
+   r of aggressiveness with value given up (coach-seasons): -0.364
+   split-half r (odd against even weeks, value given up a decision): +0.175 (630 coach-seasons)
+   value given up a game: mean 0.84 points, sd across coach-seasons 0.31; best quarter against worst quarter (raw) 0.80 points a game
+   the repeatable part (sd x the square root of the repeat, x 2.54 for the quarters' gap): 0.45 points a game, about 1.4 points of win chance a game near a tie
+
+== H162 pays: a team's fourth-down value given up (last 8) beside Elo on next game's margin (2016-2024, 2,367 games): -0.12% (90% -0.22% to -0.02%)
