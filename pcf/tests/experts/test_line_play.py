@@ -111,3 +111,32 @@ def test_plus_minus_design():
 def test_code_scan_passes():
     ok, msg = Ch.gateway_only()
     assert ok, msg
+
+
+def test_qb_slopes_within_and_between():
+    """The CEO's answers (decision 0064, call 42): the within-team-season slope reads only QB changes
+    inside a season; the between slope reads every team-game."""
+    from pcf.experts.line_play import ceo
+
+    rng = np.random.default_rng(0)
+    rows = []
+    for t in range(40):
+        line = rng.normal(0, 0.05)
+        for wk in range(16):
+            q = 0.02 if wk < 8 else -0.02  # a QB change mid-season
+            rows.append(
+                {"team": f"T{t}", "season": 2020, "x": q + line, "y": line + 2.0 * q, "w": 30.0}
+            )
+    d = pl.DataFrame(rows)
+    # within team-seasons the line drops out (the slope is the QB's, 2); across teams the line dilutes it
+    assert ceo._within(d, "y", "x", "w") == pytest.approx(2.0)
+    assert 1.0 < ceo._between(d, "y", "x", "w") < 2.0
+
+
+def test_fade_halves_at_its_half_life():
+    """The fading prior: last season's rating times 0.5^(games played / h)."""
+    gp = np.array([0.0, 1.0, 2.0, 4.0])
+    for h in (1.0, 2.0, 4.0):
+        f = 0.5 ** (gp / h)
+        assert f[0] == 1.0
+        assert f[list(gp).index(h)] == pytest.approx(0.5)

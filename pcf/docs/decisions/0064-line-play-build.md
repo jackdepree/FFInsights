@@ -64,3 +64,53 @@ Every call below is a technical call (CLAUDE.md, "Technical calls and taste call
 38. **One registry id** (`line-play`), with cadence `[in_season, retrospective]` and two history variants, as qb-talent did. The retrospective variant feeds the in-season one only as last season's prior (rule m). Splitting it into `line-play-live` and `line-play-retro` would change no number.
 39. **The earlier-seasons check scores rung 1 on its own target** (sacks and hits over expected) on 2008-2015, beside the same score on 2018-2024.
 40. **I302** (the week-of-season term) was tested on 2008-2015 only, because the misses table that suggested it read 2018-2024.
+
+## The CEO's answers (2026-12-01)
+
+Relayed by the build chat. The CEO's words, where they apply to line-play:
+- **Spot-checks:** "Yes, the spot checks should be those suggested for. I think those 4 are good." For line-play that is F306 (run blocking forecasting the next game).
+- **The QB's share of the pressure:** "I think we should. I mean, so the QB's share of pressure rate and like their own consistent impact on pressure rate, I think should be like stripped out of offensive line. But what I mean by that is like the offensive line's pressure rate should be adjusted for the quarterback's performance, basically. So if the quarterback is really bad at getting pressures, like they accumulate a lot of pressures because of the quarterback, that should not hurt the offensive line's rating, right? But what I don't mean is that like if a quarterback is really good at avoiding pressures, then what if we keep that measure in and ignore the quarterback and just say, oh, it's actually for the offensive line. The offensive line's really good at it. No, it should be accounted for. It should be adjusted. So if a quarterback is good at it, it should not look like the offensive line is good at it. It should look like the quarterback is good at it."
+- **Last season's ratings:** "ratings should be used as like priors. They should fade in to the first couple of weeks of the next [season] because that should increase accuracy and help with correction."
+- **Vetoes and merge:** "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me. And then after everything, after all the projects, we can push to GitHub."
+
+The build chat's instruction for both: ship the QB-adjusted rating and the fading prior if they don't lose; rule k otherwise. The code is `pcf.experts.line_play.ceo` (steps `spotcheck`, `qb`, `fade`, `nextq`). Odds C1-C9, S1 and S2 were written first (`build/ODDS.md`).
+
+41. **The spot-check of F306** (`build/spotcheck_f306.txt`) holds the finding:
+    - the pull doesn't carry it: rung 1 with k = 0, 100 or 1,000 carries gains +1.96%, +1.98% and +2.03% (fitted k: +1.88%);
+    - PFR's numbers read a week later than their known-at still clear (+1.77%; rung 2 +2.23%);
+    - the plain target gives +2.79%;
+    - 2024's second half lines up by team at r 0.60.
+    - **One flag for rule k:** the raw window (the defense's habit not taken out) beats the adjusted one alone (−0.31%, −0.58 to −0.01) and ties it inside rung 2 (−0.06%, −0.33 to +0.20). Rule k would ship the raw window, which is simpler. It's not changed here: it's beyond the CEO's two asks, so it goes to the CEO first.
+42. **The starter's part is his ridge value as is (scale 1)** (`ceo.slopes`, a reading). How much a starter's last-season ridge value moves a game's pressure:
+    - for QBs who changed teams: 1.25 (sacks and hits 1.26), because their line is new;
+    - for stayers: 2.95, because their line came with them;
+    - within team-seasons: 2.40 pooled, but −3.0 to +5.8 season by season, too noisy to fit walk-forward.
+    - A between-team slope fit on the seasons before (2.2-2.9) was tried first. It took part of the line out with the QB, and the line's own pressure then stopped being forecastable (+0.82%, not beating its copies).
+43. **`line_pass` forecasts the line's own pressure:** pressure over expected less the starter's part (`poe_q`; over the rest of the season, each game's starter's part, `poe_rest_q`). The starter's part is last season's ridge value (I300's), known before the kickoff. A starter with no value from last season counts as 0.
+44. **The window isn't QB-adjusted, because it loses.** `m_shq` takes each past game's starter's part (× its dropbacks) out of that game's sacks and hits.
+    - On the line's own pressure it loses to the plain window: −0.47% next game (−0.72 to −0.19), −2.50% over the rest of the season.
+    - Alone it doesn't beat its copies (+1.33%, −0.28 to +3.04).
+    - The plain window ships, fit on the line's own pressure: +1.78% (+0.16 to +3.54), beating its copies.
+    - **The cost:** the rating's correlation with the starter's part stays 0.34 (with `m_shq` it would be 0.22). A pressure-prone QB still lands partly on the line through the line's own past games. This is the CEO's open question 1. `m_shq` is saved as a column so it can be read either way.
+45. **A first design was dropped:** the window's starters' part as its own column (`qb_w8`), fit by the walk. It took a positive weight (+0.93), so it carried the QB rather than taking him out.
+46. **The fading prior:** last season's rating × 0.5^(games played this season / h), with h from {1, 2, 4, 8, 16} games. h is picked for each target season by the earlier test seasons' walked error (the first season uses 16). Games played is the team's games this season before the kickoff (the schedule).
+47. **The pass prior is last season's line pressure with that season's QBs' parts out** (that season's ridge values, scale 1), pulled by the pressure k.
+    - The fading prior ties rung 1 (+0.35%, −0.47 to +1.08) and ties the constant prior (−0.24%), so it ships under the CEO's rule.
+    - h picked: 16 (2018), 1 (2019-2022), 2 (2023-2024).
+    - Weeks 1-4: +0.94% (−0.03 to +1.87).
+    - Over the rest of the season it ties too (+1.51%), and ships the same way.
+48. **The run prior keeps its constant form.** The fading prior loses to the constant one: −0.24% next game (−0.38 to −0.10), −0.90% over the rest of the season. h is picked at 16 games in every season. Last season's run rating keeps helping all season, as PFR's lagged rate stays thin. Rung 2 ships as before.
+49. **Between seasons, `line_pass_season` is the season's line pressure with its QBs' parts out.** It ties the old rating on next season's line pressure (−0.54%, −1.28 to +0.20) and beats its copies (+12.4%), so it ships. `line_pass_next_season` forecasts next season's line pressure (its own QBs out).
+50. **`pressure_next_game` is unchanged** (the line's window and the starter's part, on pressure over expected). The QB-adjusted window ties inside it (−0.07%).
+51. **History v2:** MLflow run `bfc3af4e70a144eeb4364f4c3dcb7414`, pinned as version 2 of both variants in the registry. dline-play's rung 4 reads v2.
+52. **Leakage:** the five checks rerun and pass.
+    - `m_shq` uses the same checked window function, and only inputs known before the kickoff: the starter's value is last season's, and the scale isn't fit.
+    - Games played is the schedule.
+    - The future-deletion check doesn't recompute `m_shq`, which isn't shipped as a rating.
+53. **The earlier seasons can't test the QB adjustment.** The starter's part needs participation's ridge (2016 on), so before 2017 every starter's part is 0, and the adjusted target and rating equal the old ones there (F308 stands).
+
+**The CEO on the opponent adjustment (2026-12-01, relayed by the build chat), the part for the line:** "I think we should definitely adjust the offensive line play ... an offensive line and defensive line, their performance is so intertwined, because they're going head-to-head, exactly head-to-head, on every single play. So I think it should be adjusted." The full answer is quoted in dline-play's [decision 0065](0065-dline-play-build.md).
+
+54. **The line's windows stay opponent-adjusted, pass and run: the CEO's call over rule k.** The spot-check's flag (call 41) found the raw run window better alone (−0.31% for the adjusted one) and tied inside rung 2 (−0.06%), so rule k alone would ship the raw window. The CEO's answer keeps the adjusted one. This answers RESULTS' open question 2; nothing that ships changes.
+    - **How the line's adjustment compares with the CEO's form.** The CEO's form: each opponent's usual rate from its games not against this team, the line's effect as its rate less those usual rates, the next game's forecast as the next opponent's usual rate plus the line's effect. Here each past game's sacks and hits (or yards before contact) has the defense's habit taken out: its previous 16 known games' residual, pulled toward 0 by 300 dropbacks (150 carries). The line's window is the mean of those differences over its previous 8 games, so the line's effect is the CEO's. Three things differ: the habit is pulled, not raw; it is 16 games, not 8; and it can include an earlier meeting with this same line (a division rematch). The target takes the defense out with its season habit, this game left out, so the next opponent's part isn't forecast here: it sits in dline-play's rating and in `pressure_next_game`'s consumers.
+    - The CEO's exact form is run as a third window in dline-play (decision 0065), where the next opponent is part of the forecast. Its result applies here in kind; line-play's windows aren't re-run.

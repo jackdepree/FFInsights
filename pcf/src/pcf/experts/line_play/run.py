@@ -13,6 +13,10 @@ tables to `interim/line_play_build/`. The 2025 vault stays closed: no 2025 row i
     python -m pcf.experts.line_play.run yardstick   # downstream on the yardstick
     python -m pcf.experts.line_play.run checks      # the leakage checks
     python -m pcf.experts.line_play.run history     # the saved outputs and the MLflow attempt
+    python -m pcf.experts.line_play.run spotcheck   # the CEO's spot-check of F306 (2026-12-01)
+    python -m pcf.experts.line_play.run qb          # the line's pass rating with the starter's part out (the CEO, 2026-12-01)
+    python -m pcf.experts.line_play.run fade        # last season's ratings as fading priors (the CEO, 2026-12-01)
+    python -m pcf.experts.line_play.run nextq       # the between-seasons pass rating with the QBs' parts out
 """
 
 # ruff: noqa: E501
@@ -36,10 +40,15 @@ def main(argv: list[str] | None = None) -> None:
             "next",
             "sacks",
             "earlier",
-            "readings", "misses",
+            "readings",
+            "misses",
             "yardstick",
             "checks",
             "history",
+            "spotcheck",
+            "qb",
+            "fade",
+            "nextq",
         ],
     )
     p.add_argument("--refresh", action="store_true")
@@ -81,6 +90,15 @@ def main(argv: list[str] | None = None) -> None:
         from pcf.experts.line_play import checks as Ch
 
         Ch.report()
+    elif a.command in ("spotcheck", "qb", "fade", "nextq"):
+        from pcf.experts.line_play import ceo
+
+        {
+            "spotcheck": ceo.spotcheck,
+            "qb": ceo.qb_line,
+            "fade": ceo.fading,
+            "nextq": ceo.next_season_q,
+        }[a.command]()
     elif a.command == "history":
         from pcf.experts.line_play import history as H
 

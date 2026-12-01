@@ -1,8 +1,8 @@
 # Results: Line play (`line-play`)
 
-> Written by Claude when the build finished (2026-11-30, overnight). Status `validating`: the CEO's spot-check, vetoes and merge are still to come.
+> Written by Claude when the build finished (2026-11-30, overnight). Status `validating`. The CEO's answers (2026-12-01: the spot-check, the QB adjustment, fading priors, no vetoes) are in "The CEO's answers" below. History v2 is run `bfc3af4e`.
 
-**Date:** 2026-11-30 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0064](../../docs/decisions/0064-line-play-build.md) (calls 1-40) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `line-play`, run `957d3152895741d6ac23f1d84dc051ac` · **Code:** `pcf.experts.line_play` (`python -m pcf.experts.line_play.run <step>`)
+**Date:** 2026-11-30 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0064](../../docs/decisions/0064-line-play-build.md) (calls 1-54; 41-54 after the CEO's answers, 2026-12-01) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `line-play`, run `957d3152895741d6ac23f1d84dc051ac` · **Code:** `pcf.experts.line_play` (`python -m pcf.experts.line_play.run <step>`)
 
 ## In short
 
@@ -174,21 +174,72 @@ All four are game-level signal I underrated.
 
 **Sizes outside the 80% range:** B6, B16, B21 (runs: all far above), I300 (above), I301 (above, but a tie), I302 (below).
 
-## Open questions for the CEO
+## The CEO's answers (2026-12-01)
 
-1. **Should last season's rating feed the first weeks only?** It clears in weeks 1-4 (+1.7%) and ties over the season. Today rung 1 ships alone. Options:
+The CEO's words that apply to line-play, quoted in full in [decision 0064](../../docs/decisions/0064-line-play-build.md) ("The CEO's answers"):
+- **The spot-check:** "Yes, the spot checks should be those suggested for. I think those 4 are good." That is F306 here.
+- **The QB's share:** "the offensive line's pressure rate should be adjusted for the quarterback's performance ... So if a quarterback is good at it, it should not look like the offensive line is good at it. It should look like the quarterback is good at it."
+- **Priors:** "ratings should be used as like priors. They should fade in to the first couple of weeks of the next [season]".
+- **Vetoes:** "I do not have any vetoes".
+
+The odds (C1-C9, S1, S2) were written before these tests (`build/ODDS.md`).
+
+**The spot-check of F306 (run blocking forecasting the next game): it holds** (`build/spotcheck_f306.txt`, call 41).
+- **The rows:** 2,686 team-games, 2020-2024 for rung 2. The gain is +2.67% (+0.91 to +4.31), every season positive (+1.1% to +4.2%).
+- **The pull isn't what carries it.** Rung 1 with k = 0, 100 or 1,000 carries gains +1.96%, +1.98% and +2.03%. The windows' carries hardly vary between lines, so k mostly rescales the column. The exploration's near-0 room came from scoring the unpulled rate directly. S1 failed as bet (30%).
+- **PFR a week late:** with PFR's yards before contact read a week after their known-at, rung 1 still clears (+1.77%) and rung 2 gives +2.23%. S2 held.
+- **The plain target** (the defense left in) gives +2.79%.
+- **By team:** 2024's second half, forecast against actual, r 0.60 over 32 lines. BAL, ARI and PHI were forecast best and ran +0.45 to +0.85 yards a carry over expected. LV and LAC were forecast near the bottom and ran −0.4.
+- **One flag (rule k), overruled by the CEO (call 54: the windows stay adjusted, pass and run):** the raw window (the defense's habit not taken out) beats the adjusted one alone (−0.31%, −0.58 to −0.01) and ties it in rung 2 (−0.06%). Rule k would ship the raw, simpler window. It's beyond the CEO's two asks, so it's open question 2 below.
+
+**The QB adjustment** (`build/qb_adjusted.txt`, calls 42-45): **the line's rating now forecasts the line's own pressure, but its inputs stay plain.**
+- **The starter's part is his ridge value as is.** QBs who changed teams carry it at 1.25 a unit, stayers at 2.95, because their line came with them. Scaling by a fitted between-team slope (2.2-2.9) took some of the line out with the QB, and the line's own pressure then stopped being forecastable (+0.82%).
+- **The target:** pressure over expected less the starter's part. The line's sacks-and-hits window forecasts it at +1.78% (+0.16 to +3.54), beating 19 copies (best +0.08%). The range score is +1.16% better, and the 80% range covers 81.7%.
+- **Taking each past game's starter out of the window loses:** −0.47% (−0.72 to −0.19) next game, −2.50% over the rest of the season. Alone it doesn't beat its copies (+1.33%, −0.28 to +3.04). So the window stays plain (the CEO's rule as relayed: ship unless it loses).
+- **What that means:** the rating moves with the starter's part as much as before (r 0.34; the adjusted window would give 0.22). A pressure-prone QB still lands partly on the line through the line's own past games. The adjusted window is saved as a column, `m_shq`. This is open question 1.
+- **The earlier seasons can't test it:** the starter's part needs participation (2016 on).
+- **Between seasons:** the season rating with its QBs' parts out ties the old one on next season's line pressure (−0.54%) and beats its copies (+12.4%). It ships as `line_pass_season` (C9 held).
+- `pressure_next_game` (the line and the starter together) is unchanged.
+
+**Fading priors** (`build/fading_prior.txt`, calls 46-48):
+- **Pass:** last season's QB-adjusted rating, fading by games played, ties rung 1 (+0.35%; weeks 1-4 +0.94%, −0.03 to +1.87) and ties the constant prior (−0.24%). It ships under the CEO's rule. The half-life picked is 1 game (2019-2022) and 2 games (2023-2024), so it's nearly gone after week 3. With it, the rating gains +2.38% (+1.07 to +3.73) over the league average, beating its copies.
+- **Run:** fading loses to the constant prior (−0.24%, −0.38 to −0.10; rest of season −0.90%), and the longest half-life is picked every season. The run rating keeps last season's rating at full weight, as before. PFR's 8-day lag keeps the live rate thin all season.
+
+**What ships now (v2, run `bfc3af4e`):**
+- `line_pass_next_game` and `line_pass_rest_of_season`: the line's own pressure (the starter's part out), from the sacks-and-hits window, with last season's QB-adjusted rating fading in;
+- `line_pass_season` and `line_pass_next_season`: with their QBs' parts out;
+- `pressure_next_game`, the run quantities and the other columns: unchanged;
+- a new column, `m_shq`.
+
+Coverage of the 80% ranges: 79.1% (pass next game), 82.2% (rest of season), 79.2% (next season).
+
+**Bets:** C2 (85%) held. C5 (90%), C8 (55%), C9 (70%) and S2 (65%) held. C1 (35%), C3 (60%), C4 (40%), C6 (25%), C7 (85%) and S1 (30%) failed.
+- C2 is scored on the shipped plain window. The adjusted window alone didn't count.
+- C7 is against my lean: the run prior's fade lost.
+- C3 also went against me: the adjusted window cut the QB correlation by a third, not half, and it doesn't ship.
+
+**Open questions for the CEO, from the answers:**
+1. **How far should the line's rating go to leave the QB out?** Today the target leaves the starter out, but the inputs don't. The rating still moves with the starter (r 0.34). Options:
+   - (a) keep it, the more accurate form (+0.47% next game, +2.5% rest of season);
+   - (b) ship the adjusted window `m_shq`: the rating moves less with the QB (r 0.22), but it no longer beats its copies next game.
+   My lean is (a), with `m_shq` read beside it where the QB matters.
+2. *(Answered 2026-12-01: adjusted, the CEO's call over rule k: "I think we should definitely adjust the offensive line play"; decision 0064, call 54.)* **The run window: raw or defense-adjusted?** The spot-check found the raw window better alone and tied in rung 2, so rule k says raw. Shall I switch it? It changes `line_run_*` slightly, and dline-play's run defense doesn't read it.
+
+## Open questions for the CEO (the build's, answered 2026-12-01)
+
+1. *(Answered: priors fade in; see above.)* **Should last season's rating feed the first weeks only?** It clears in weeks 1-4 (+1.7%) and ties over the season. Today rung 1 ships alone. Options:
    - ship it as is (simpler);
    - fit a fading prior next (a small change, its own test).
 2. **The run target takes the defense's habit out, as pressure does** (call 14). The brief said only "minus the season's league average". Both give the same verdicts. Keep the defense out?
-3. **The QB's part of the pressure (I300) ships as its own quantity**, `pressure_next_game`, so `line_pass` stays the line's. Do you want the line's rating to keep the QB out, or one combined forecast?
-4. **Spot-check:** suggested is F306 (run blocking forecasting the next game against the exploration's near-0 room), the build's biggest surprise.
+3. *(Answered: the line's rating leaves the QB out; see above.)* **The QB's part of the pressure (I300) ships as its own quantity**, `pressure_next_game`, so `line_pass` stays the line's. Do you want the line's rating to keep the QB out, or one combined forecast?
+4. *(Answered: F306, done above.)* **Spot-check:** suggested is F306 (run blocking forecasting the next game against the exploration's near-0 room), the build's biggest surprise.
 
 ## Interface card
 
 | | |
 |---|---|
 | **Inputs** | `play.pbp` (live), `player_game` roster, snaps, PFR (live, with their lags), `team_game` schedule and pregame (live); `play.participation`, `player_play.on_field` (retrospective, last season only) |
-| **Outputs** | `outputs/line-play/in_season/<run>/history.parquet` (keys `game_id`, `team`): `line_pass_next_game`, `line_pass_rest_of_season` (poe a dropback), `pressure_next_game` (with the starter's part), `line_run_next_game`, `line_run_rest_of_season` (yards before contact over expected a carry); columns `five_pm`, `five_snaps`, `qb_pm`, `m_sh`, `m_yb`. `outputs/line-play/between_seasons/<run>/history.parquet` (keys `team`, `season`): `line_pass_season`, `line_pass_next_season`, `line_run_season`, `line_run_next_season`. Mean, q10, q50, q90. |
+| **Outputs** | `outputs/line-play/in_season/<run>/history.parquet` (v2, run `bfc3af4e`; keys `game_id`, `team`): `line_pass_next_game`, `line_pass_rest_of_season` (the line's own pressure over expected a dropback, the starter's part out, last season's QB-adjusted rating fading in), `pressure_next_game` (with the starter's part), `line_run_next_game`, `line_run_rest_of_season` (yards before contact over expected a carry); columns `five_pm`, `five_snaps`, `qb_pm`, `m_sh`, `m_shq` (the window with each past game's starter out), `m_yb`. `outputs/line-play/between_seasons/<run>/history.parquet` (keys `team`, `season`): `line_pass_season`, `line_pass_next_season` (with their QBs' parts out), `line_run_season`, `line_run_next_season`. Mean, q10, q50, q90. |
 | **Level of detail** | team-game (in season); team-season (between seasons) |
 | **Interval** | weekly, every game; between seasons, once |
 | **Cadence** | in_season (live) and retrospective (between seasons; feeds the in-season rating only as last season's prior) |

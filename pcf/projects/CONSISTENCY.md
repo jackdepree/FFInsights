@@ -516,3 +516,12 @@ Team-seasons, the line's own measures, from `projects/line-play/build/consistenc
 | Sacks and QB hits over expected, live (last season's cells, the opponent's habit before the game) | 2007-2024 | 0.57 (0.72) | 0.45 | 544 | +2.5% of next game's pressure error (F301) | trait, the line's; **feature candidate** (ships as the pass rating) |
 | PFR's pressures over expected, live | 2018-2024 | 0.49 (0.66) | 0.30 | 192 | nothing beside sacks and hits (F302) | trait, weaker |
 | Yards before contact over expected, the defense's habit out | 2018-2024 | 0.40 (0.57) | 0.41 | 192 | +2.7% next game, +21.5% next season (F306) | trait, the line's; **feature candidate** (ships as the run rating) |
+
+## Line play, the CEO's answers (line-play, 2026-12-01)
+
+Team-seasons 2017-2024 (the starter's part needs last season's ridge), the same odd and even weeks split. Details in `projects/line-play/RESULTS.md` ("The CEO's answers").
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| The line's own pressure over expected (the starter's part out) | 2017-2024 | 0.53 (0.69) | 0.23 (plain pressure on the same seasons: 0.34) | 224 | forecast by the line's window, +1.78% (F325) | trait, the line's; it repeats less once the QB is out |
+| Sacks and hits over expected, live, each game's starter's part out | 2017-2024 | 0.55 (0.71) | 0.31 (plain: 0.39) | 224 | loses to the plain window (F325) | trait; a column only (`m_shq`) |

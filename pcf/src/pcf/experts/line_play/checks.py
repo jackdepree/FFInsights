@@ -34,7 +34,7 @@ CUTOFFS = 8
 TOL = 1e-9
 NAMED = {"data.py": ("read_parquet", "load"), "common.py": ("read_text",), "checks.py": ("read_parquet", "load", "read_text"),
          "report.py": ("read_text", "read_parquet", "load"), "history.py": ("read_parquet", "load", "read_text"),
-         "ladder.py": ("read_parquet", "open", "load")}  # fmt: skip
+         "ladder.py": ("read_parquet", "open", "load"), "ceo.py": ("read_text", "read_parquet", "load")}  # fmt: skip
 DEFAULT = ("load", "read_parquet")
 LIVE = (
     "sh_adj_p8",

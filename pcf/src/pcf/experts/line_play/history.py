@@ -2,9 +2,10 @@
 MLflow attempt. Each variant is `outputs/line-play/<variant>/<run_id>/history.parquet`:
 
 - `in_season` (per team-game, keys `game_id`, `team`; as of the kickoff):
-  - `line_pass_next_game`: the line's pressure over expected a dropback next game (rung 1, sacks
-    and hits; points of pressure rate / 100), q10-q90 from the walked spread at the game's
-    expected dropbacks;
+  - `line_pass_next_game`: the line's own pressure over expected a dropback next game, the
+    starter's part out (v2, the CEO's answers, 2026-12-01: sacks and hits over the previous 8
+    games, with last season's QB-adjusted rating fading in over the first games; points of
+    pressure rate / 100), q10-q90 from the walked spread at the game's expected dropbacks;
   - `line_pass_rest_of_season`: the same over the rest of the season;
   - `pressure_next_game`: the team's pressure over expected with the starter's own part added
     (rung 1 + I300, graduated), for the sack and QB models;
@@ -12,10 +13,11 @@ MLflow attempt. Each variant is `outputs/line-play/<variant>/<run_id>/history.pa
     (rung 2: the live PFR rate and last season's run rating), 2020 on;
   - columns beside every row: `five_pm` (the expected five's mean plus-minus from last season,
     points of pressure rate), `five_snaps` (their snaps together), `qb_pm` (the starter's part),
-    `m_sh`, `m_yb` (the pulled live rates).
+    `m_sh`, `m_yb` (the pulled live rates), `m_shq` (the line's window with each past game's
+    starter's part out: the QB-free reading, not shipped as the rating; decision 0064, call 44).
 - `between_seasons` (retrospective, per team and target season, keys `team`, `season`, with
   `input_season`; as of 1 March after the input season): `line_pass_season` (the season's
-  retrospective rating: participation's poe pulled), `line_pass_next_season` (its walked forecast
+  retrospective rating: participation's poe with its QBs' parts out, pulled), `line_pass_next_season` (its walked forecast
   of next season's poe), `line_run_season`, `line_run_next_season`. Input season 2024's rows are
   the 2025 priors (made from 2024 and earlier; the vault's outcomes are never read).
 
@@ -39,7 +41,7 @@ from pcf.experts.line_play import ladder as L
 from pcf.experts.line_play import report as R
 
 c = pl.col
-MODEL, VERSION = "line-play", "v1"
+MODEL, VERSION = "line-play", "v2"
 STD = [
     "as_of",
     "quantity",
@@ -53,7 +55,7 @@ STD = [
     "train_end",
     "cadence",
 ]
-EXTRA = ["five_pm", "five_snaps", "qb_pm", "m_sh", "m_yb"]
+EXTRA = ["five_pm", "five_snaps", "qb_pm", "m_sh", "m_shq", "m_yb"]
 
 
 def _season_end() -> dict[int, datetime]:
@@ -77,9 +79,18 @@ def _amount(df: pl.DataFrame, q: str, mean: str, sd: str) -> pl.DataFrame:
 
 
 def in_season(run_id: str) -> tuple[pl.DataFrame, dict]:
-    g = L.features().filter(c("season") >= 2016)
-    fp = pl.read_parquet(D.cache_dir() / "forecast_pass.parquet")
-    fr = pl.read_parquet(D.cache_dir() / "forecast_run.parquet")
+    from pcf.experts.line_play import ceo
+
+    g = ceo.columns().filter(c("season") >= 2016)
+    # the CEO's answers (2026-12-01; decision 0064, calls 41-50): the line's pass rating forecasts its own
+    # pressure (the starter's part out) with last season's QB-adjusted rating fading in; runs keep rung 2
+    fc = pl.read_parquet(D.cache_dir() / "forecast_ceo.parquet")
+    fp = fc.select(
+        "game_id", "team", "pass_next_mean", "pass_next_sd", "pass_rest_mean", "pass_rest_sd"
+    )
+    fr = fc.select(
+        "game_id", "team", "run_next_mean", "run_next_sd", "run_rest_mean", "run_rest_sd"
+    )
     pr = R._forecast_table(g, ["m_sh", "qb_pm"], "poe", "pn", "pressure_next")
     x = g.select(
         "game_id",
@@ -90,6 +101,8 @@ def in_season(run_id: str) -> tuple[pl.DataFrame, dict]:
         "poe",
         "pn",
         "poe_rest",
+        "poe_q",
+        "poe_rest_q",
         "yb_oe",
         "car",
         "yb_rest",
@@ -113,8 +126,8 @@ def in_season(run_id: str) -> tuple[pl.DataFrame, dict]:
     )
     cov = {}
     for q, y in (
-        ("line_pass_next_game", "poe"),
-        ("line_pass_rest_of_season", "poe_rest"),
+        ("line_pass_next_game", "poe_q"),
+        ("line_pass_rest_of_season", "poe_rest_q"),
         ("pressure_next_game", "poe"),
         ("line_run_next_game", "yb_oe"),
         ("line_run_rest_of_season", "yb_rest"),
@@ -150,9 +163,17 @@ def between_seasons(run_id: str) -> tuple[pl.DataFrame, dict]:
         x_poe=pl.when(c("pn") > 0).then(c("ps") / (c("pn") + kmap("poe"))),
         x_ybt=pl.when(c("car") > 0).then(c("ys") / (c("car") + kmap("yb"))),
     )
+    from pcf.experts.line_play import ceo
+
+    sq, pq = (
+        ceo.season_q()
+    )  # the pass rating with its QBs' parts out (the CEO, 2026-12-01; call 47)
     rows, cov = [], {}
-    for name, xcol, y, w in (("pass", "x_poe", "y_poe1", "pn1"), ("run", "x_ybt", "y_yb1", "car1")):
-        q = p.filter(c(y).is_not_null(), c(w) > 0, c(xcol).is_not_null())
+    for name, xcol, y, w, pp, ss in (
+        ("pass", "x_pq", "y_pq1", "pn1", pq, sq),
+        ("run", "x_ybt", "y_yb1", "car1", p, s),
+    ):
+        q = pp.filter(c(y).is_not_null(), c(w) > 0, c(xcol).is_not_null())
         X = np.column_stack([np.ones(q.height), q[xcol].to_numpy()])
         yv, wv, tg = q[y].to_numpy(), q[w].cast(pl.Float64).to_numpy(), q["target"].to_numpy()
         co = L.K.walk_coefs(X, yv, wv, tg, min_rows=30)
@@ -170,7 +191,7 @@ def between_seasons(run_id: str) -> tuple[pl.DataFrame, dict]:
             for T in co
             if ((tg < T) & np.isfinite(res2)).sum() >= 30
         }
-        r = s.filter(c(xcol).is_not_null()).with_columns(target=c("season") + 1)
+        r = ss.filter(c(xcol).is_not_null()).with_columns(target=c("season") + 1)
         b = [co.get(int(t)) for t in r["target"]]
         mean = np.array(
             [
@@ -244,9 +265,9 @@ def save(no_log: bool = False) -> dict:
         lk = K.report_dir() / "leakage.txt"
         passed = lk.exists() and "FAIL" not in lk.read_text(encoding="utf-8")
         train_end = D.load("dropbacks")["known_at"].max()
-        with tracking.attempt(D.ID, train_end=train_end, name="line-play v1",
+        with tracking.attempt(D.ID, train_end=train_end, name="line-play v2",
                               params={"copies": K.COPIES, "test": "2018-2024 (runs 2019-2024)", "earlier": "2008-2015", "vault": "closed",
-                                      "pass": "rung 1 (sacks and hits)", "run": "rung 2 (PFR yards before contact + last season)", "pressure": "rung 1 + I300"}) as run:  # fmt: skip
+                                      "pass": "the line's own pressure: sacks and hits + last season's QB-adjusted rating fading in", "run": "rung 2 (PFR yards before contact + last season)", "pressure": "rung 1 + I300"}) as run:  # fmt: skip
             run_id = run.info.run_id
             tabs, cov = build(run_id)
             for k, v in tabs.items():
@@ -256,6 +277,10 @@ def save(no_log: bool = False) -> dict:
             tracking.log_metrics(cov)
             tracking.log_checks({"leakage": passed})
             for name in (
+                "spotcheck_f306",
+                "qb_adjusted",
+                "fading_prior",
+                "next_season_q",
                 "standin",
                 "pass",
                 "run",

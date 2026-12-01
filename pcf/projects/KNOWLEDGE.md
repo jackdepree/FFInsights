@@ -451,3 +451,7 @@
 | `line-play#F309` | Neither line rating counts on next game's yards; run blocking adds +0.16-0.23% to rest-of-season rushing yards | strong | [RESULTS.md](line-play/RESULTS.md) |
 | `line-play#F310` | A week-of-season term for the line's rating ties on unseen seasons (I302) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
 | `line-play#F311` | A decaying window ties the previous 8 games (I301) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F324` | A starter's ridge value carries to a new team at about 1 a unit, to a stayer's next season at about 3 (the line comes with him) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F325` | The line's own pressure (the starter out) is forecast by the plain window (+1.8%); a QB-adjusted window loses (−0.5%) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F326` | Last season's line pass rating fades within 1-2 games (a tie); the run prior shouldn't fade | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F327` | Run blocking's next-game gain doesn't hang on the pull or PFR's timing; the raw window ties the adjusted one | strong | [RESULTS.md](line-play/RESULTS.md) |
