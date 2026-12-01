@@ -48,3 +48,22 @@
 | Idea | Bet | Odds | Size (middle, 80% range) |
 |---|---|---|---|
 | I302 | A week-of-season term (weeks 1-4, 5-12, 13+) beside rung 1 clears on **2008-2015** (sacks and hits over expected, next game), seasons the misses table never saw. The misses table (2018-2024) showed +0.72 points in weeks 1-4 and −0.58 from week 13. | 45% | +0.2% (−0.1% to +0.6%) |
+
+## The CEO's answers (2026-12-01): odds before the tests
+
+The CEO asked for the line's pass rating with the starter's own part taken out, both ways, and for last season's ratings as priors that fade over the first weeks. Bets written before any of these ran (Claude, 2026-12-01, 08:05 local).
+
+| # | Bet | Odds | Size (middle, 80% range) |
+|---|---|---|---|
+| C1 | On the line's own pressure (the starter's part out), the window's starters' part (`qb_w8`) beside the line's sacks-and-hits window beats the window alone, next game | 35% | +0.2% (−0.3% to +0.8%) |
+| C2 | The QB-adjusted line rating beats 19 copies on the line's own pressure, next game | 85% | +2.5% of the league average's error (+0.7% to +4.5%) |
+| C3 | The adjusted rating's correlation with the starter's part (`qb_pm`) is at most half the old rating's | 60% | |
+| C4 | The fading prior (the QB-adjusted retrospective rating) beats the QB-adjusted rung 1, next game | 40% | +0.3% (−0.3% to +1.0%) |
+| C5 | The fading pass prior doesn't lose (its interval isn't below 0) | 90% | |
+| C6 | The fading run prior beats the constant run prior (rung 2), next game | 25% | +0.1% (−0.3% to +0.5%) |
+| C7 | The fading run prior doesn't lose to the constant one | 85% | |
+| C8 | The pass fade's half-life picked is 4 games or less in most test seasons | 55% | |
+| C9 | The QB-adjusted between-seasons rating beats its copies on next season's line pressure | 70% | +10% (+3% to +20%) |
+| S1 | Spot-check F306: with the exploration's pull (k = 100 carries) the run rating keeps under half its gain | 30% | |
+| S2 | Spot-check F306: with PFR's yards before contact read a week later than their known-at, run rung 1 still clears the league average | 65% | +1.2% (−0.3% to +2.5%) |
+

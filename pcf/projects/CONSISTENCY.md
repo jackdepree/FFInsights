@@ -567,3 +567,11 @@ Defense team-seasons, from `projects/dline-play/build/consistency.txt`. Split ha
 | Stuffs a designed run over expected, the offense's habit out (`fst`) | 2006-2024 | 0.43 (0.60) | 0.39 | 576 | +17.6% rest of season, +11.8% next season (F317) | trait, the defense's; **feature candidate** (ships as the run rating) |
 | Stuffs over expected, live | 2007-2024 | 0.43 (0.61) | 0.33 | 544 | +3.88% next game beside the offense (F317) | trait, the defense's; **feature candidate** |
 | Yards before contact allowed over expected, live | 2018-2024 | 0.29 (0.45) | 0.02 | 192 | nothing beside the offense (F321) | within a season only; **noise** across seasons |
+## Line play, the CEO's answers (line-play, 2026-12-01)
+
+Team-seasons 2017-2024 (the starter's part needs last season's ridge), the same odd and even weeks split. Details in `projects/line-play/RESULTS.md` ("The CEO's answers").
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| The line's own pressure over expected (the starter's part out) | 2017-2024 | 0.53 (0.69) | 0.23 (plain pressure on the same seasons: 0.34) | 224 | forecast by the line's window, +1.78% (F325) | trait, the line's; it repeats less once the QB is out |
+| Sacks and hits over expected, live, each game's starter's part out | 2017-2024 | 0.55 (0.71) | 0.31 (plain: 0.39) | 224 | loses to the plain window (F325) | trait; a column only (`m_shq`) |

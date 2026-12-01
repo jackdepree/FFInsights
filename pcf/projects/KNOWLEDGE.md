@@ -473,3 +473,7 @@
 | `dline-play#F321` | PFR's pressures, the pass prior, the time-binned prior, yards before contact allowed and trees tie beside the front's live rates | strong | [RESULTS.md](dline-play/RESULTS.md) |
 | `dline-play#F322` | The front counts alone on next game's rushing yards (+0.33%), ties beside efficiency and participation | strong | [RESULTS.md](dline-play/RESULTS.md) |
 | `dline-play#F323` | Pressure forecasts drift within the season; a weeks-13+ term ties (I303) | suggestive | [RESULTS.md](dline-play/RESULTS.md) |
+| `line-play#F324` | A starter's ridge value carries to a new team at about 1 a unit, to a stayer's next season at about 3 (the line comes with him) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F325` | The line's own pressure (the starter out) is forecast by the plain window (+1.8%); a QB-adjusted window loses (−0.5%) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F326` | Last season's line pass rating fades within 1-2 games (a tie); the run prior shouldn't fade | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F327` | Run blocking's next-game gain doesn't hang on the pull or PFR's timing; the raw window ties the adjusted one | strong | [RESULTS.md](line-play/RESULTS.md) |
