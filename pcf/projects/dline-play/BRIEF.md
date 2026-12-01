@@ -1,6 +1,6 @@
 # D-line play: how well a defense's front rushes the passer and stops the run
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds, and answered the readings (H157 closed untestable). Methods, the frame and pass rules are drafted below. Explored the same day (the CEO: "Yes please start the exploration, thank you!"; `EXPLORATION.md`, GO); the CEO closes H149-H156 next, then the build section.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds, and answered the readings (H157 closed untestable). Methods, the frame and pass rules are drafted below. Explored the same day (the CEO: "Yes please start the exploration, thank you!"; `EXPLORATION.md`, GO); The CEO closed H149-H156 as proposed and chose both, with the matchup first ("1a, 2c"). The build section below is a draft for the CEO's agreement.
 
 ## Why now
 
@@ -199,3 +199,105 @@ Gains are in percent of the simple baseline's squared error, with team-season bo
 - the fits' own noise across seeds and row order.
 
 **The obvious-input check:** each new input sits beside the front's own recent rate (last 8 games), the input most likely to carry it already, and beside the opponent line's rate.
+
+## The exploration's verdicts (closed by the CEO, 2026-11-30: "1a")
+
+- **H149 held:** the top two beat the top one (+3.4%), and gravity is real (the second rusher loses a fifth of his pressures without the star). But the front sits near its rushers' average (the power mean's p is about 2), and the average pays more.
+- **H150 failed:** the weakest link never beats the average. Real? unclear: free data's player run measures are too weak to see links.
+- **H151 failed:** blitz pressure repeats as much, and within a season more.
+- **H152 failed:** the interactions tie and don't beat the shuffled copies.
+- **H153 held:** the offense owns 81% of sack rate and 71% of pressure rate. Next game, the opponent's last 8 adds +4.7% and +6.3% beside the defense's own.
+- **H154 failed as worded:** 0.20 sits below PFR's league ratio (0.271). The ratio barely repeats anywhere, so it's pulled to the league.
+- **H155 failed:** fast pressures are 1.3% of all, and dropping them changes nothing.
+- **H156 held in part:** binning by time to throw steadies pressure on throws, but it ties the plain rate with sacks. It's a retrospective prior only.
+
+**The CEO's direction (2026-11-30: "2c"):** both, with the matchup first. The expert is the front's half of every game's line-against-front matchup, and its own rating, adjusted for the opponent, comes out of that.
+
+## The build (a draft, for the CEO's agreement)
+
+**The question:** in each game, how does a defense's front meet the offense across from it? The answer is the matchup's pressure rate, sack rate and stuff rate, as a mean and a range, plus the front's own ratings, adjusted for the offenses it faced, for every expert above it.
+
+**The terms:**
+- **The matchup forecast:** the league's rate + the offense's effect + the defense's effect, for a game's dropbacks (or designed runs), over the situation (season × down × distance × shotgun). It's the additive fit from H153, run forward.
+- **The front's pass rating (`front_pass`):** the defense's effect on pressure a dropback, from the additive fit over its previous games, pulled by a constant fit with `pcf.validation.stabilize`. Opponent-adjusted by construction (I260).
+- **The front's run rating (`front_run`):** the same for stuffs a designed run, and for yards before contact allowed a carry (PFR, 2018 on).
+- **The expected front:** the previous game's regulars (40%+ of the defensive snaps). It stands in before kickoff, as line-play's expected five does.
+- **The rushers' average:** the snap-weighted mean of the expected front's pulled pressures per pass snap (PFR, previous seasons and this season to date).
+- **The star out:** the front's top rusher (by that average's inputs) is missing from the expected front (I261, gravity).
+
+**Timing (rule m), the same as line-play's:**
+- Participation's pressure flag is known after the season only, so it can't drive the in-season rating.
+- **The in-season rating** uses what's known live:
+  - play-by-play's sacks and QB hits, at once;
+  - the stuff rate, at once;
+  - PFR's weekly pressures (the opposing passers' `pfr_pass_times_pressured`, and each rusher's `pfr_def_def_pressures`), known the Tuesday after the following week;
+  - PFR's yards before contact, with the same lag.
+- **The retrospective rating** (participation's flag, and the time-to-throw bins of H156 as a variant) is made between seasons. It feeds the in-season rating only from completed seasons, as a prior.
+- **Two registry ids if needed:** if the two cadences need them, the build splits them (a technical call, logged), as line-play may.
+- **Both live inputs are tried,** as for line-play: sacks and QB hits alone (the simpler rung, back to 2006), and with PFR's pressures. PFR ships only if it clears sacks and hits; the tie goes to sacks and hits.
+- **The build's first check:** how well the live stand-in agrees with participation's pressure, per team-season.
+
+**The ladder** (rule k; the tie goes to the simpler rung, named first):
+0. The league's rate in the situation.
+1. **The matchup:** the offense's own opponent-adjusted effect + the defense's, both from previous games and pulled. Pass and run are separate (they share no input).
+   - **I260's test:** the adjusted defense effect against the defense's raw last 8, both beside the offense's.
+   - **I32's test, in part:** the pass and run pulls are fit apart (does pass defense need more pull than run defense?). I32 stays homed in night batch N5 for team-efficiency's version.
+2. Rung 1 plus last completed season's retrospective rating as the prior. It should matter most in weeks 1-4. H156's time-binned rate is tried as the prior's variant; the tie goes to the plain rate.
+3. Rung 2 plus the expected front's rushers' average and the star out (I261).
+   - **The exploratory variant:** the power mean with p fit inside the folds. The tie goes to the plain average.
+   - **Not re-run:** no weakest link for the run front, and no blitz interactions (closed in the exploration).
+4. **The offense's side from line-play's and qb-talent's saved histories** in place of the offense's own effect, if those histories exist when this build runs (rule e). The tie goes to rung 3's own offense effect.
+5. Trees, only if rung 4 (or rung 3) beats the rung below.
+
+**Sacks:** the matchup's pressure rate × the QB's conversion. The conversion is the QB's (F33, F40; qb-talent owns it). A rusher's sacks per pressure is pulled to the league (H154), not capped.
+
+**Targets and horizons:**
+- **Next game first** (the matchup): the matchup's pressure rate, sack rate and stuff rate.
+- **The front's own ratings:** also on rest of season and next season, as line-play's are. Run defense's game-level room is the largest (10% of a game's stuff error), so next game counts for it too.
+
+**The tests:**
+- **The expert's bar:** the defense's side beats 19 shuffled copies (its values shuffled among defenses in the same week) on next game's rates, beside the offense's side, and adds no noise (range score).
+- **Ranges:** 80% ranges cover 75-85% of team-games on the test seasons.
+- **Gains per season (W13)** are saved for every rung and input.
+- **The earlier-seasons check (W14):** the sacks-and-hits version and the stuff rate are scored on 2006-2015. A rung that reverses there (its interval below zero) blocks shipping; a tie is reported.
+- **Downstream:** the front's ratings and the matchup on the yardstick's passing board (the opposing QB's yards) and rushing board, next game, through `score_input` with 19 copies, beside participation (and beside line-play's ratings if they exist).
+- **Leakage:** the stacked checks. Every input is known by its known-at rule, and the expected front is the previous game's.
+- **The vault (2025) stays closed.**
+
+**Outputs,** per team and game, with ranges (mean, q10-q90), in season and between seasons:
+- `front_pass` and `front_run` (the defense's effects);
+- the matchup's forecast pressure, sack and stuff rates for that game;
+- the rushers' average and the star-out flag, as columns.
+
+They're saved as walk-forward histories in the standard schema (rule e).
+
+**It feeds:**
+- line-play, in place of its crude defense stand-in;
+- qb-talent (the front he faces);
+- context's pressure expectation;
+- team-efficiency, Elo and game script;
+- the market's sack props;
+- the rushing board and skill-over-expected's backs (stuffs and yards before contact).
+
+**The backlog in this build:**
+- I260 (rung 1) and I261 (rung 3);
+- I32 in part (rung 1's pulls);
+- I81 is touched by rung 3's star out, and stays in night batch N8 for its own design.
+
+## The build's odds (Claude, 2026-11-30, before any build result)
+
+Sizes are a middle and an 80% range (W15). Methods on the same data get a low end below zero, and new information gets a high end at least twice its middle (W19).
+
+| # | Bet | Odds | Size |
+|---|---|---|---|
+| B1 | The defense's side beats 19 copies on next game's pressure rate, beside the offense's side | 70% | +0.8% of the offense-only forecast's squared error (80% +0.1% to +2.0%) |
+| B2 | I260: the adjusted defense effect beats the raw last 8, beside the offense's | 65% | +0.4% (80% −0.2% to +1.2%) |
+| B3 | The live stand-in (sacks and QB hits) agrees with participation's pressure at r 0.7+ per team-season | 55% | r about 0.72 (80% 0.50 to 0.88) |
+| B4 | Rung 2 (last season's prior) clears rung 1 on weeks 1-4 | 55% | +1.5% of weeks 1-4's error (80% −1% to +5%) |
+| B5 | Rung 3 (the rushers' average and the star out) clears rung 2 on next game's pressure rate | 45% | +0.3% (80% −0.2% to +0.9%) |
+| B6 | The power mean (p fit) beats the plain average in rung 3 | 25% | +0.1% (80% −0.3% to +0.4%) |
+| B7 | Rung 4 (line-play's and qb-talent's histories) clears rung 3's own offense effect | 40% | +0.3% (80% −0.3% to +1.0%) |
+| B8 | The run rating beats its copies on next game's stuff rate | 80% | +3% of the league average's squared error (80% +1% to +6%) |
+| B9 | The front's ratings count on the passing-yards board (next game) | 30% | +0.2% (80% −0.3% to +0.8%) |
+| B10 | The same on the rushing-yards board | 35% | +0.2% (80% −0.3% to +0.8%) |
+| B11 | A rung reverses on 2006-2015 (W14's block) | 10% | |
