@@ -126,6 +126,19 @@ def prep_pull(alpha: float, standin: bool = False, shuffle_seed: int | None = No
     return prepare
 
 
+def per_snap(d: pl.DataFrame, picks: dict, seasons: Sequence[int], train_from: int = 2016) -> pl.DataFrame:
+    """Rung 1's pulled opportunities per snap (`tps`, `cps`) for every row of `seasons`, the pull
+    fit on the earlier seasons from `train_from`, each target with its season's recency weight
+    (`picks[str(season)]["targets" | "carries"]`)."""
+    out = []
+    for s in seasons:
+        part = d.filter(c("season").is_between(train_from, s))
+        a = prep_pull(picks[str(s)]["targets"])(part, s).filter(c("season") == s)
+        b = prep_pull(picks[str(s)]["carries"])(part, s).filter(c("season") == s)
+        out.append(a.select(*KEYS, "tps").join(b.select(*KEYS, "cps"), on=KEYS))
+    return pl.concat(out)
+
+
 def rung_raw(rung: int, team: str = "_r") -> dict[str, pl.Expr]:
     """The raw product each rung calibrates: targets and carries."""
     if rung == 0:

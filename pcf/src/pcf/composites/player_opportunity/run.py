@@ -259,6 +259,9 @@ def main() -> None:
     r2walk = B.rung_preds(dh, 1, a_mode, B.WALK, 2016, team="_hat")
     rng_given = ranges(r2walk, yr, R, "rung 2, given he plays", uncond=False)
     rng_unc = ranges(r2walk, yr, R, "rung 2, unconditional", uncond=True)
+    r2swalk = B.rung_preds(dh, 1, a_mode, B.WALK, 2016, team="_sat")  # the shipped form (no line)
+    rng_ship = ranges(r2swalk, yr, R, "rung 2 Saturday (ships), given", uncond=False)
+    ranges(r2swalk, yr, R, "rung 2 Saturday (ships), uncond.", uncond=True)
     r1walk = B.rung_preds(d, 1, a_mode, B.WALK, 2016)
     r0walk = B.rung_preds(d, 0, 0.0, B.WALK, 2016)
     ranges(r1walk, yr, R, "rung 1, given he plays", uncond=False)
@@ -287,15 +290,20 @@ def main() -> None:
         v.write_parquet(F.cache_dir() / f"pred_{k}.parquet")
     dh.write_parquet(F.cache_dir() / "rows_hat.parquet")
     (F.cache_dir() / "picks.json").write_text(json.dumps({"a_mode": a_mode, "rung1": picks1, "rung2": picks2}), encoding="utf-8")
-    save_history(d, dh, r1, r2, r2s, yr, rng_given, args.no_log, R)
+    rates = B.per_snap(d, {str(k): v for k, v in picks1.items()}, B.TEST)
+    save_history(d, dh, r1, r2, r2s, r2swalk, rates, yr, rng_ship, args.no_log, R)
 
 
-def save_history(d, dh, r1, r2, r2s, yr, rng, no_log, R) -> None:
+def save_history(d, dh, r1, r2, r2s, r2swalk, rates, yr, rng, no_log, R) -> None:
     """The walk-forward history in the standard schema (rule e): per rostered player-game,
-    2019-2024, targets, carries and opportunities (rung 2, unconditional and given he plays, with
-    q10-q90), rung 2's Saturday form (no line) and rung 1, opportunities per snap and the team's
-    volume. as_of: kickoff for rung 2 (the line); participation's Saturday run for the rest."""
-    j = r2.join(r2s.select(*B.KEYS, *[c(f"{t}_pred").alias(f"{t}_sat") for t in TARGETS]), on=B.KEYS)
+    2019-2024, targets, carries and opportunities from the shipped rung, rung 2's Saturday form
+    (the opponent and the team's volume, no line: decision 0066), unconditional (x participation's
+    chance of a snap) and given he plays (`_if_plays`), with q10-q90 from the negative binomial
+    mixture. Beside it, not shipped: rung 2 with the line (`_kickoff`, as_of kickoff) and rung 1
+    (`_rung1`), means only; opportunities per snap (`targets_per_snap`, `carries_per_snap`:
+    his pulled share of the team's targets or carries over his snap share), means only; the team's volume (`team_*`, Saturday form; `team_*_kickoff`).
+    as_of: participation's Saturday run (the day before kickoff where it has none)."""
+    j = r2s.join(r2.select(*B.KEYS, *[c(f"{t}_pred").alias(f"{t}_kick") for t in TARGETS]), on=B.KEYS)
     j = j.join(r1.select(*B.KEYS, *[c(f"{t}_pred").alias(f"{t}_r1") for t in TARGETS]), on=B.KEYS)
     j = j.join(dh.select(*B.KEYS, "season", "pos", "kickoff", "part_as_of", "p_snap", "p_si", "team_targets_hat", "team_carries_hat", "team_targets_sat", "team_carries_sat"), on=B.KEYS)
     j = j.with_columns(p_use=c("p_snap").fill_null(c("p_si")), sat=c("part_as_of").fill_null(c("kickoff") - pl.duration(days=1)))
@@ -304,7 +312,7 @@ def save_history(d, dh, r1, r2, r2s, yr, rng, no_log, R) -> None:
         phi = {}
         for s in B.TEST:
             for pos in ("RB", "WR", "TE"):
-                tr = r2.join(yr, on=B.KEYS).filter((c("season") < s) & (c("season") >= 2017) & (c("pos") == pos) & c("played"))
+                tr = r2swalk.join(yr, on=B.KEYS).filter((c("season") < s) & (c("pos") == pos) & c("played"))
                 phi[(s, pos)] = M.dispersion(tr[t].to_numpy().astype(float), tr[f"{t}_pred"].to_numpy()) if tr.height else 0.0
         for cond in ("", "_if_plays"):
             for (s, pos), v in phi.items():
@@ -315,15 +323,18 @@ def save_history(d, dh, r1, r2, r2s, yr, rng, no_log, R) -> None:
                 p = None if cond else e["p_use"].to_numpy()
                 q = M.quantiles(M.cdf(m, v, p))
                 mean = m if cond else m * p
-                long.append(e.select(*B.KEYS, as_of="kickoff").with_columns(
+                long.append(e.select(*B.KEYS, as_of="sat").with_columns(
                     quantity=pl.lit(f"{t}{cond}"), mean=pl.Series(mean), q10=pl.Series(q[:, 0]), q50=pl.Series(q[:, 1]), q90=pl.Series(q[:, 2]),
-                    model_version=pl.lit("rung2"), season=pl.lit(s)))
+                    model_version=pl.lit("rung2_saturday"), season=pl.lit(s)))
     for t in TARGETS:
-        long.append(j.select(*B.KEYS, as_of="sat", season="season", quantity=pl.lit(f"{t}_saturday"), mean=c(f"{t}_sat") * c("p_use"), model_version=pl.lit("rung2_saturday")))
+        long.append(j.select(*B.KEYS, as_of="kickoff", season="season", quantity=pl.lit(f"{t}_kickoff"), mean=c(f"{t}_kick") * c("p_use"), model_version=pl.lit("rung2_line")))
         long.append(j.select(*B.KEYS, as_of="sat", season="season", quantity=pl.lit(f"{t}_rung1"), mean=c(f"{t}_r1") * c("p_use"), model_version=pl.lit("rung1")))
+    jr = j.select(*B.KEYS, "sat", "season").join(rates, on=B.KEYS)
+    for side, k in (("targets", "tps"), ("carries", "cps")):
+        long.append(jr.select(*B.KEYS, as_of="sat", season="season", quantity=pl.lit(f"{side}_per_snap"), mean=c(k), model_version=pl.lit("rung1")))
     for side in ("targets", "carries"):
-        long.append(j.select(*B.KEYS, as_of="kickoff", season="season", quantity=pl.lit(f"team_{side}"), mean=c(f"team_{side}_hat"), model_version=pl.lit("rung2")))
-        long.append(j.select(*B.KEYS, as_of="sat", season="season", quantity=pl.lit(f"team_{side}_saturday"), mean=c(f"team_{side}_sat"), model_version=pl.lit("rung2_saturday")))
+        long.append(j.select(*B.KEYS, as_of="sat", season="season", quantity=pl.lit(f"team_{side}"), mean=c(f"team_{side}_sat"), model_version=pl.lit("rung2_saturday")))
+        long.append(j.select(*B.KEYS, as_of="kickoff", season="season", quantity=pl.lit(f"team_{side}_kickoff"), mean=c(f"team_{side}_hat"), model_version=pl.lit("rung2_line")))
     h = pl.concat(long, how="diagonal_relaxed")
     h = h.with_columns(
         q10=c("q10").fill_null(c("mean")), q50=c("q50").fill_null(c("mean")), q90=c("q90").fill_null(c("mean")),
@@ -341,7 +352,7 @@ def save_history(d, dh, r1, r2, r2s, yr, rng, no_log, R) -> None:
     from pcf.core import tracking
 
     with tracking.attempt(PROJECT, train_end=datetime(2024, 3, 1, tzinfo=UTC), name="player-opportunity v1",
-                          params={"copies": COPIES, "test": "2019-2024", "rungs": "0-3"}) as run:  # fmt: skip
+                          params={"copies": COPIES, "test": "2019-2024", "rungs": "0-3", "ships": "rung2_saturday"}) as run:  # fmt: skip
         rid = run.info.run_id
         folder = get_config().zone("outputs") / PROJECT / rid
         folder.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,12 @@
+== Rung 2's Saturday form beside participation and rung 1's per-snap rate (both forecasts carry the rate), next game
+  receiving: + rung 2 Saturday targets: +0.90% (90% +0.73% to +1.08%) [19:+0.87 20:+0.70 21:+0.85 22:+1.23 23:+0.98 24:+0.77]
+  rushing  : + rung 2 Saturday carries: +2.33% (90% +1.89% to +2.75%) [19:+1.97 20:+1.82 21:+2.17 22:+3.72 23:+2.69 24:+1.59]
+
+== I246: qb-talent v2's next-game EPA a dropback (rung 2, saved history) on the passing board, next game
+  rows 5,147, 89% with a forecast; made after the board's moment: 4594; coverage played/not 0.991/0.000, leak True
+  passing beside crude                                      : +0.01% (90% -0.01% to +0.04%); copies' best +0.03%; counts False; range neutral; 2018 -1.19% (-2.24% to -0.14%) [19:+0.00 20:-0.00 21:+0.00 22:+0.07 23:+0.00 24:-0.00]
+  passing beside participation                              : +0.15% (90% -0.28% to +0.56%); copies' best +0.31%; counts False; range neutral; 2018 +0.12% (-0.16% to +0.42%) [19:+0.58 20:+2.38 21:-0.31 22:-0.28 23:-0.60 24:-1.20]
+
+== I191: usage momentum (N1's momentum6) on the rushing rest-of-season board
+  rushing rest beside participation                         : +0.28% (90% +0.12% to +0.45%); copies' best +0.04%; counts True; range neutral; 2018 +0.08% (-0.04% to +0.20%) [19:+0.21 20:-0.10 21:+1.35 22:+0.13 23:-0.09 24:+0.07]
+  rushing rest beside participation + rung 1 carries a snap : -0.13% (90% -0.26% to -0.00%) [19:-0.00 20:-0.00 21:-0.38 22:+0.00 23:-0.02 24:-0.35]

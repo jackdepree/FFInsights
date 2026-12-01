@@ -235,14 +235,7 @@ def main() -> None:
     # ---------------------------------------------------------------- I215 and I253 on the boards
     R("\n== I215: the four play-mix taxes on the receiving board beside participation (N12's frame), by era")
     _, te = N12.load()
-    tx4 = None
-    for o in ("dropbacks", "runs", "proe", "yards_per_play"):
-        x = N12.mix_rows(te, o)
-        from pcf.experts.environment import data as ED
-        from pcf.experts.environment import ladder as EL
-
-        w = EL.walk(x, o, [*N12.base_cols(o), *ED.TEAM_X], N12.TEST, tax_cols=list(ED.TEAM_X)).select("game_id", "team", c("tax").alias(f"env_{o}_tax"))
-        tx4 = w if tx4 is None else tx4.join(w, on=["game_id", "team"], how="full", coalesce=True)
+    tx4 = N12T.taxes(te, N12T.PARTS["all"], "tax")
     board = Y.load_board("receiving", "next")
     f = board.features.select(*board.keys, "team").join(tx4, on=["game_id", "team"], how="left").drop("team")
     for lab, ss in (("2022-2024 (forecast weather: the rule)", [2022, 2023, 2024]), ("2019-2021 (observed weather)", [2019, 2020, 2021])):
@@ -253,18 +246,14 @@ def main() -> None:
 
     R("\n== I253: on the team yards board (next game, beside crude), the schedule facts")
     tb = Y.load_board("team", "next")
-    sch = None
-    for o in ("dropbacks", "runs", "proe", "yards_per_play"):
-        x = N12.mix_rows(te, o)
-        w = EL.walk(x, o, [*N12.base_cols(o), *ED.TEAM_X], N12.TEST, tax_cols=list(N12T.SCHEDULE)).select("game_id", "team", c("tax").alias(f"sch_{o}"))
-        sch = w if sch is None else sch.join(w, on=["game_id", "team"], how="full", coalesce=True)
+    sch = N12T.taxes(te, N12T.SCHEDULE, "sch").rename(lambda k: k.replace("env_", "sch_").replace("_sch", ""))
     fs = tb.features.select(*tb.keys).join(sch, on=["game_id", "team"], how="left")
     early = dataclasses.replace(tb, test=[st.index for st in tb.steps if st.season == 2018], preds={})
     for lab, cols in (("(1) yards a play's schedule tax alone", ["sch_yards_per_play"]), ("(1) the three play-mix schedule taxes alone", ["sch_dropbacks", "sch_runs", "sch_proe"])):
         r = Y.score_input(tb, fs.select(*tb.keys, *cols), lab, fill=0.0, copies=COPIES, seed=SEED)
         e = Y.score_input(early, fs.select(*tb.keys, *cols), lab, fill=0.0)
         R(f"  {lab:46s}: {pct(r['alone'])} (90% {pct(r['alone_lo'])} to {pct(r['alone_hi'])}); copies' best {pct(r['copies_max'])}; counts {r['counts']}; 2018 {pct(e['alone'])} ({pct(e['alone_lo'])} to {pct(e['alone_hi'])})")
-    facts = te.select("game_id", "team", "dome", "short_rest", "long_rest", "primetime")
+    facts = te.select("game_id", "team", *[c(k).cast(pl.Float64) for k in ("dome", "short_rest", "long_rest", "primetime")])
     ff = tb.features.select(*tb.keys).join(facts, on=["game_id", "team"], how="left")
     for lab, cols in (("(2) dome", ["dome"]), ("(2) rest (short, long)", ["short_rest", "long_rest"]), ("(2) prime time", ["primetime"])):
         r = Y.score_input(tb, ff.select(*tb.keys, *cols), lab, fill=0.0, copies=COPIES, seed=SEED)
