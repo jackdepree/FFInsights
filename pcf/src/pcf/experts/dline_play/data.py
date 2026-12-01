@@ -1,0 +1,83 @@
+"""dline-play's inputs, read a season at a time through the gateway and cached (decision 0065, calls 1-6).
+
+- **Dropbacks and team games** are line-play's (`pcf.experts.line_play.data`, the same gateway
+  reads, cached once): each dropback's offense and defense, the situation, sacks, QB hits and,
+  2016 on, participation's pressure flag and pass rushers.
+- **Designed runs** (the live view): regular-season rushes, no scrambles, no kneels; a stuff is no
+  gain or a loss.
+- **Time to throw** (the retrospective view, 2016 on): for rung 2's time-binned prior only (H156).
+- **Defensive player games** (the live view): defensive snaps (known a day after the game) and PFR's
+  weekly pressures (known about 8 days after).
+
+The 2025 vault stays closed: nothing here reads a season after `LAST`.
+"""
+
+# ruff: noqa: E501
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import polars as pl
+
+from pcf.config import get_config
+from pcf.experts.line_play import data as LD
+
+c = pl.col
+ID = "dline-play"
+FIRST, LAST = LD.FIRST, LD.LAST
+SEASONS = LD.SEASONS
+RETRO_FIRST = LD.RETRO_FIRST
+PFR_FIRST = 2018
+FRONT = ("DE", "DT", "NT", "DL", "OLB", "EDGE")  # the pass front: roster DL, or a depth-chart DE, DT, NT or OLB (decision 0065, call 4)
+LIVE_INPUTS = LD.LIVE_INPUTS
+RETRO_INPUTS = {"play": ("participation",)}
+RUN = ["game_id", "play_id", "season", "week", "season_type", "posteam", "defteam", "down", "ydstogo", "shotgun",
+       "rush_attempt", "qb_scramble", "qb_kneel", "yards_gained", "known_at"]  # fmt: skip
+
+
+def cache_dir() -> Path:
+    p = get_config().data_dir / "interim" / "dline_play_build"
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def _runs(season: int) -> pl.DataFrame:
+    p = LD.view("in_season", [season]).table("play", seasons=[season])
+    p = p.select([x for x in RUN if x in p.columns]).filter(
+        c("season_type") == "REG", c("rush_attempt") == 1, c("qb_scramble").fill_null(0) != 1,
+        c("qb_kneel").fill_null(0) != 1, c("posteam").is_not_null(), c("yards_gained").is_not_null(),
+    )  # fmt: skip
+    return p.with_columns(
+        stuff=(c("yards_gained") <= 0).cast(pl.Float64),
+        down=c("down").fill_null(0).cast(pl.Int8),
+        dist=pl.when(c("ydstogo") <= 3).then(0).when(c("ydstogo") <= 7).then(1).otherwise(2).cast(pl.Int8),
+    ).select("game_id", "play_id", "season", "week", "posteam", "defteam", "down", "dist", "stuff", "known_at")
+
+
+def _ttt(season: int) -> pl.DataFrame:
+    p = LD.view("retrospective", [season]).table("play", seasons=[season])
+    return p.select("game_id", "play_id", "time_to_throw").filter(c("time_to_throw").is_not_null())
+
+
+def build(refresh: bool = False) -> None:
+    """Writes the designed runs, time to throw and defensive player games to the cache."""
+    path = cache_dir() / "runs.parquet"
+    if path.exists() and not refresh:
+        return
+    pl.concat([_runs(s) for s in SEASONS], how="diagonal_relaxed").write_parquet(path)
+    pl.concat([_ttt(s) for s in range(RETRO_FIRST, LAST + 1)]).write_parquet(cache_dir() / "ttt.parquet")
+    v = LD.view("in_season", SEASONS)
+    pg = v.table("player_game").filter(c("season").is_between(FIRST, LAST), c("defense_snaps").fill_null(0) > 0)
+    keep = ["gsis_id", "game_id", "season", "week", "team", "position", "depth_chart_position", "defense_snaps", "snaps_known_at",
+            "pfr_def_def_pressures", "pfr_def_def_sacks", "pfr_known_at"]  # fmt: skip
+    pg.select(keep).write_parquet(cache_dir() / "def_player_games.parquet")
+
+
+def load(name: str) -> pl.DataFrame:
+    """`runs`, `ttt` and `def_player_games` from this cache; `dropbacks` and `team_games` from
+    line-play's (the same gateway reads)."""
+    if name in ("dropbacks", "team_games"):
+        return LD.load(name)
+    build()
+    return pl.read_parquet(cache_dir() / f"{name}.parquet")
