@@ -783,3 +783,67 @@ def misses() -> dict:
             out(f"| {lens} | {grp} | {x.height:,} | {avg:+.2f} | {lo:+.2f} to {hi:+.2f} |")
     out.save()
     return res
+
+
+def i302() -> dict:
+    """I302: a week-of-season term beside rung 1, tested on 2008-2015 only (sacks and hits over
+    expected, next game): the misses table that suggested it read 2018-2024."""
+    out = K.Report("i302")
+    out("# line-play: I302, a week-of-season term (odds in build/ODDS.md, written before this ran)", "")
+    g = L.features().filter(c("season") >= 2007).with_columns(
+        w14=(c("week") <= 4).cast(pl.Float64), w13=(c("week") >= 13).cast(pl.Float64))
+    res = {}
+    for y, w, hz in (("sh_oe", "n", "next game"),):
+        res[hz] = L.compare(out, g, y, w, L.walk(g, SH, y, w), L.walk(g, [*SH, "w14", "w13"], y, w),
+                            f"I302 beside rung 1, {hz}, 2008-2015", "sacks and hits", hz + " I302", L.EARLIER)  # fmt: skip
+        L.compare(out, g, y, w, L.walk(g, SH, y, w), L.walk(g, [*SH, "w14", "w13"], y, w),
+                  f"  (the same on 2018-2024, where the misses were seen: not a test)", "sacks and hits", hz + " I302 test", L.TEST)  # fmt: skip
+    co = K.walk_coefs(np.column_stack([np.ones(g.height), L.arr(g, [*SH, "w14", "w13"])]), g["sh_oe"].to_numpy(), g["n"].to_numpy(), g["season"].to_numpy())
+    out(f"  the fit for 2015: weeks 1-4 {100 * co[2015][2]:+.2f} points, weeks 13+ {100 * co[2015][3]:+.2f} points of sacks-and-hits rate")
+    out.save()
+    L.write_gains()
+    K.save_verdicts({"I302": {k: {a: b for a, b in v.items() if a != "per_season"} for k, v in res.items()}})
+    return res
+
+
+def run_plain() -> dict:
+    """A reading for the CEO (decision 0064, call 14): the run ladder's shipped rung on the brief's
+    plain target (yards before contact a carry less the season's league average, the defense's
+    habit left in), beside the build's target (the defense's habit out)."""
+    out = K.Report("run_plain")
+    out("# line-play: run blocking on the brief's plain target (the defense's habit left in), a reading", "")
+    g = L.features().filter(c("season") >= 2018, c("yb_oe").is_not_null())
+    g = g.with_columns(yb_plain=c("ybc") / c("car") - c("yb_mu"))
+    g = g.sort("kickoff", "team").with_columns(
+        yp_rest=(c("yb_plain") * c("car")).reverse().cum_sum().reverse().over("team", "season") / c("rcar"))
+    res = {}
+    for y, w, hz in (("yb_plain", "car", "next game"), ("yp_rest", "rcar", "rest of season"), ("yb_oe", "car", "next game, the build's target")):
+        f0 = L.walk(g, [], y, w)
+        res[f"r1|{hz}"] = L.compare(out, g, y, w, f0, L.walk(g, ["m_yb"], y, w), f"rung 1 against the league average, {hz}", "run plain", hz + " r1", L.TEST_RUN)
+        res[f"r2|{hz}"] = L.compare(out, g, y, w, f0, L.walk(g, ["m_yb", "prior_yb"], y, w), f"rung 2 against the league average, {hz}", "run plain", hz + " r2", L.TEST_RUN)
+    out.save()
+    L.write_gains()
+    K.save_verdicts({"run_plain": {k: {a: b for a, b in v.items() if a != "per_season"} for k, v in res.items()}})
+    return res
+
+
+def consistency() -> dict:
+    """Test 2 for the build's new measures (CLAUDE.md, "Two tests for every new measure"): split
+    halves (odd against even weeks) and season to season, per team-season, weighted by dropbacks
+    (carries)."""
+    out = K.Report("consistency")
+    out("# line-play: is each new measure consistent? (team-seasons)", "", "| Measure | Seasons | Split half (a full season) | Season to season | Pairs |", "|---|---|---|---|---|")
+    g = L.features().with_columns(pf_oe=c("pf_adj") / c("pf_n"), sh_live=c("sh_adj") / c("n"), yb_live=c("yb_adj") / c("car"))
+    res = {}
+    for lab, col, w, lo in (("sacks and hits over expected (the target's measure)", "sh_oe", "n", 2007), ("sacks and hits over expected, live (the rating's input)", "sh_live", "n", 2007),
+                            ("PFR's pressures over expected, live", "pf_oe", "pf_n", 2018), ("yards before contact over expected, the defense out", "yb_oe", "car", 2018)):  # fmt: skip
+        x = g.filter(c("season") >= lo, c(col).is_finite(), c(w) > 0).with_columns(h=c("week") % 2)
+        hs = x.group_by("team", "season", "h").agg(v=(c(col) * c(w)).sum() / c(w).sum()).pivot(on="h", index=["team", "season"], values="v").drop_nulls()
+        rh = _r(hs["0"], hs["1"])
+        s = x.group_by("team", "season").agg(v=(c(col) * c(w)).sum() / c(w).sum())
+        p = s.join(s.select("team", season=c("season") - 1, v1="v"), on=["team", "season"])
+        rs = _r(p["v"], p["v1"])
+        res[col] = {"split": rh, "season": rs}
+        out(f"| {lab} | {lo}-2024 | {rh:.2f} ({2 * rh / (1 + rh):.2f}) | {rs:.2f} | {p.height} |")
+    out.save()
+    return res

@@ -1,0 +1,11 @@
+# line-play: where the shipped next-game pass rating misses (2018-2024; actual minus forecast, points of pressure rate)
+
+| Lens | Group | Rows | Average miss | 90% interval |
+|---|---|---|---|---|
+| weeks | weeks 1-4 | 890 | +0.72 | +0.07 to +1.40 |
+| weeks | weeks 13+ | 1,214 | -0.58 | -1.06 to -0.12 |
+| weeks | weeks 5-12 | 1,606 | +0.08 | -0.39 to +0.57 |
+| new_qb | a different starter from last game | 461 | +0.61 | -0.24 to +1.44 |
+| new_qb | the same starter | 3,249 | -0.06 | -0.42 to +0.28 |
+| five | a five with 100+ snaps together | 2,381 | -0.23 | -0.63 to +0.19 |
+| five | a new five (under 100 snaps together) | 1,329 | +0.46 | -0.03 to +0.94 |
