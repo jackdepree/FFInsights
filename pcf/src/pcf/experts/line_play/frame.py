@@ -131,6 +131,14 @@ def team_games(refresh: bool = False) -> pl.DataFrame:
     if path.exists() and not refresh:
         return pl.read_parquet(path)
     tg = D.load("team_games")
+    g = derive(raw_inputs(tg)).join(fives(tg), on=["game_id", "team"], how="left")
+    g = g.sort("kickoff", "team").with_columns(i_team=pl.int_range(pl.len()).over("team"))
+    g.write_parquet(path)
+    return g
+
+
+def raw_inputs(tg: pl.DataFrame) -> pl.DataFrame:
+    """Each team-game's own sums (play-by-play and PFR), with the season means the targets use."""
     d = dropback_frame()
     g = d.group_by("game_id", "posteam", "defteam").agg(
         n=pl.len().cast(pl.Float64), sh=c("sh").sum(), sacks=c("sack").sum(),
@@ -156,6 +164,13 @@ def team_games(refresh: bool = False) -> pl.DataFrame:
     last = lg.with_columns(season=c("season") + 1).rename({"pf_mu": "pf_mu_last", "yb_mu": "yb_mu_last"})
     g = g.join(lg, on="season", how="left").join(last, on="season", how="left").with_columns(
         pf_mu_last=c("pf_mu_last"), yb_mu_last=c("yb_mu_last"))
+    return g
+
+
+def derive(g: pl.DataFrame) -> pl.DataFrame:
+    """From the team-games' own sums: the league's live means, the residuals, the opponents'
+    habits, the targets and the windows. Every live column of a row reads only rows known before
+    its kickoff (the future-deletion check recomputes this on truncated rows)."""
     g = g.join(_league_live(g), on=["game_id", "team"], how="left")
     g = g.with_columns(
         pf_res=c("pf") - c("n") * c("pf_mu_live"), pf_n=pl.when(c("pf").is_not_null()).then(c("n")),
@@ -190,11 +205,7 @@ def team_games(refresh: bool = False) -> pl.DataFrame:
     w2 = prior_window(g.filter(c("pf_adj").is_not_null()).with_columns(pf_nn=c("pf_n")), "team", ["pf_adj", "pf_nn"], "pfr_known")
     w3 = prior_window(g.filter(c("yb_adj").is_not_null()), "team", ["yb_adj", "car"], "pfr_known")
     g = g.join(w1.rename({"n_prior": "sh_games", "known_max": "sh_known_max"}), on=["team", "game_id"], how="left")
-    g = g.join(_on_all(g, w2, "pf"), on=["team", "game_id"], how="left").join(_on_all(g, w3, "yb"), on=["team", "game_id"], how="left")
-    g = g.join(fives(tg), on=["game_id", "team"], how="left")
-    g = g.sort("kickoff", "team").with_columns(i_team=pl.int_range(pl.len()).over("team"))
-    g.write_parquet(path)
-    return g
+    return g.join(_on_all(g, w2, "pf"), on=["team", "game_id"], how="left").join(_on_all(g, w3, "yb"), on=["team", "game_id"], how="left")
 
 
 def _on_all(g: pl.DataFrame, w: pl.DataFrame, tag: str) -> pl.DataFrame:
