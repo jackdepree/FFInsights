@@ -1,6 +1,6 @@
 # D-line play: how well a defense's front rushes the passer and stops the run
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds, and answered the readings (H157 closed untestable). Methods, the frame and pass rules are drafted below. Explored the same day (the CEO: "Yes please start the exploration, thank you!"; `EXPLORATION.md`, GO); The CEO closed H149-H156 as proposed and chose both, with the matchup first ("1a, 2c"). The build section below is a draft for the CEO's agreement.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Let's build the counter part to the o line expert, the d-line play expert."). The usual way and two analogies are below, with what PCF already has. The CEO gave nine hunches the same day (H149-H157, below), with odds, and answered the readings (H157 closed untestable). Methods, the frame and pass rules are drafted below. Explored the same day (the CEO: "Yes please start the exploration, thank you!"; `EXPLORATION.md`, GO); The CEO closed H149-H156 as proposed and chose both, with the matchup first ("1a, 2c"). The build below was agreed the same day ("1a"); it runs in the build chat after line-play's and player-opportunity's builds, so rung 4 can read line-play's history (the CEO: "2a").
 
 ## Why now
 
@@ -213,7 +213,7 @@ Gains are in percent of the simple baseline's squared error, with team-season bo
 
 **The CEO's direction (2026-11-30: "2c"):** both, with the matchup first. The expert is the front's half of every game's line-against-front matchup, and its own rating, adjusted for the opponent, comes out of that.
 
-## The build (a draft, for the CEO's agreement)
+## The build (agreed 2026-11-30: "1a")
 
 **The question:** in each game, how does a defense's front meet the offense across from it? The answer is the matchup's pressure rate, sack rate and stuff rate, as a mean and a range, plus the front's own ratings, adjusted for the offenses it faced, for every expert above it.
 
@@ -283,6 +283,8 @@ They're saved as walk-forward histories in the standard schema (rule e).
 - I260 (rung 1) and I261 (rung 3);
 - I32 in part (rung 1's pulls);
 - I81 is touched by rung 3's star out, and stays in night batch N8 for its own design.
+
+**When:** in the build chat, after line-play's and player-opportunity's builds, so rung 4 can read line-play's history (the CEO, 2026-11-30: "2a"). Order: line-play, then player-opportunity, then dline-play.
 
 ## The build's odds (Claude, 2026-11-30, before any build result)
 
