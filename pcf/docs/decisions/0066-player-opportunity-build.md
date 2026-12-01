@@ -55,3 +55,11 @@
 34. **I138's recalibrated chance doesn't replace participation's chance in v1,** though it counts on every row (+0.43%): its gain is carried by 2022-2024 (2019-2021 slightly negative), so it graduates flagged small, and swapping it in is a question for the CEO (v1.1).
 35. **No package change to participation, environment or stabilization.** The yardstick change is call 21.
 36. **`shuffle_conditions`' unrepeatable copies (0063, call 15) aren't used here;** every copy in this build sorts first and is repeatable (tested).
+
+## The CEO's answers (2026-12-01)
+
+The CEO: "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me. And then after everything, after all the projects, we can push to GitHub." Calls 1-36 stand.
+
+37. **I138 stays out of production; its chance is saved as a stress-test reading** (the CEO: "We can always keep it and just use it if we want to stress test something ... But for production, for the build, it should not be."). `build/save_i138_reading.py` reruns its walk-forward logistic and writes `<interim>/player-opportunity-build/i138_recalibrated_chance.parquet` (2017-2024) with a `use` column saying so. Nothing in production reads it; the shipped chance is participation's (call 34).
+38. **The spot-check of rung 2's team volume** (the CEO: "Yes, the spot checks should be those suggested for."; `build/spotcheck_team_volume.py`) changes nothing that ships. The windows are point-in-time (0 of 500 hand recomputes differ), and the opponent's part adds +0.28% on opportunities (+0.12 to +0.45). The own volume's fit carries +1.61% of rung 2's +1.89%. F341's wording is corrected to say so. The alternative (own last 8 only) is built with `team_walk` directly, since `with_team_hat` always adds the opponent's columns.
+

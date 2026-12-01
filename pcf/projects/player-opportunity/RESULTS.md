@@ -23,7 +23,7 @@ Next game's targets and carries for every rostered back, receiver and tight end 
 | Leakage | Every state from games played strictly before (tested); FTN's 14-day cut; the shipped rows as_of the Saturday run, 0 of 558,779 at or after kickoff; train_end ≤ as_of asserted; I259's coverage check 1.000/1.000 on every frame; the vault unread |
 | Earlier seasons (W14) | 2014-2015 with stand-ins: rung 1 against rung 0 −0.67% (−1.57 to +0.26), rung 2 Saturday against rung 1 +0.31% (−0.50 to +1.08): ties, no reversal |
 | Football sanity (CEO review date) | Pending: backs get the most from the opponent (carries +2.75%), the line helps yards but not volume, rookies are under-forecast all season |
-| CEO spot-check (date): what was checked | Pending |
+| CEO spot-check (2026-12-01): what was checked | Rung 2's team volume (the opponent's last 8 allowed): `build/spotcheck_team_volume.txt`. Windows hold only earlier games (0 of 500 mismatches); the weights make football sense; of rung 2's +1.91%, the fitted own volume carries +1.61% and the opponent +0.28% (+0.12 to +0.45; carries +0.64%, targets a tie). What ships doesn't change |
 
 ## The bets (odds written before any result)
 
@@ -176,3 +176,33 @@ Trees (rung 4); the rest of season and next season (the second round); vacated-l
 3. **H135: close as failed?** The heaviest-used starters don't gain more off a bye than the lightest (+0.12 points, −1.60 to +1.66). Backups behind heavy starters do lose more (−2.52 against −0.30 points), which may be worth its own claim.
 4. **Is rung 1 worth keeping when counts plus participation's snaps tie it?** It ships because the per-snap rate pays on the yardstick (+0.46%, +1.24% beside participation); the plain form would be simpler on its own target.
 5. **One spot-check:** suggested: rung 2's team volume (the opponent's last 8 allowed), the composite's own biggest gain.
+
+## The CEO's answers (2026-12-01)
+
+Relayed word for word by the build chat.
+
+1. **I138's recalibrated chance he plays:** "I do not think we should use the recalibrated chance that someone plays because it's on such a limited scale. If it was like from 2022 all the way to now, then obviously I would say yes, because we can hopefully continue to use it. But because it's only for those couple of years, those 3 years, I do not want it. It's like inflates those data for those years, and then after that we can't even use it, so it's just not really super great. We can always keep it and just use it if we want to stress test something. Maybe we have a bunch that this would fit under, and we want to test a bunch. But for production, for the build, it should not be."
+   - The shipped chance he plays stays participation's (call 34 unchanged). I138's walk-forward chance is saved as a stress-test reading only: `build/save_i138_reading.py` writes `<interim>/player-opportunity-build/i138_recalibrated_chance.parquet` (2017-2024, 56,632 rows). Nothing in production reads it (decision 0066, call 37).
+2. **The spot-check:** "Yes, the spot checks should be those suggested for. I think those 4 are good." For this build: rung 2's team volume (the opponent's last 8 allowed). See "The spot-check" below.
+3. **H135:** not answered yet. It stays proposed failed (the CEO closes it).
+4. **Technical calls and the merge:** "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me. And then after everything, after all the projects, we can push to GitHub." Calls 1-36 stand. Questions 2 and 4 got no separate answer, so under "no vetoes" the build's calls stand: the Saturday form ships with the line form saved, and rung 1 is kept.
+
+## The spot-check: rung 2's team volume (2026-12-01)
+
+The CEO picked the composite's biggest gain: the team's volume from its own last 8 and the opponent's last 8 allowed (F341). The script is `build/spotcheck_team_volume.py`, its output `spotcheck_team_volume.txt`.
+
+- **The rows.** Take 2023 week 10, Baltimore against Cleveland. Baltimore's last 8 averaged 29.2 targets and 33.5 carries. Cleveland's last 8 allowed 25.5 and 24.0. The forecast is 29.8 targets and 28.8 carries (own volume only: 31.0 and 29.7); Baltimore got 23 and 24. The opponent pulls the forecast toward what it allows, and the fit pulls every team toward the league.
+- **Point in time.** 500 random test team-games were recomputed by hand from games with an earlier kickoff, and 0 mismatched. Every window holds the last 8 games of each side before kickoff (through week 8 it reaches into last season, as designed).
+- **The weights make football sense** and barely move from 2019 to 2024:
+  - targets: own targets +0.46 to +0.52, opponent's allowed targets +0.10 to +0.15;
+  - carries: own carries +0.37 to +0.39, opponent's allowed carries +0.28.
+  The opponent matters most for the run game, as the build found (backs' carries gained most).
+- **The alternative: the team's own last 8 only, no opponent.**
+  - Team level: the opponent adds +0.83% for targets (+0.51 to +1.15) and +1.64% for carries (+0.97 to +2.24), on top of own-only.
+  - Player level, of rung 2's +1.89% on opportunities over rung 1:
+    - **+1.61% (+1.24 to +1.97) is the fitted own volume.** It's the team's last 8 pulled toward the league, against rung 1's raw last-8 mean.
+    - **+0.28% (+0.12 to +0.45) is the opponent.** Carries +0.64% (clear); targets +0.04% (a tie).
+- **What would change the answer.** By week of season, the opponent's part for carries is largest in weeks 1-4 (+3.13%, +1.62 to +4.67), when both windows still hold last season's games. A season-only window would lose exactly those early-season rows. Targets' part is a tie in weeks 1-4 and clear after.
+
+**The verdict: nothing changes in what ships.** The opponent's part is real but small (+0.28% on opportunities). Most of the "+1.9% from the team's volume" is the volume being fitted and pulled toward the league. F341's wording gave the opponent the credit. It now says where the gain comes from (FINDINGS, F341).
+

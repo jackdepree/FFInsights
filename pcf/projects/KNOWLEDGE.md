@@ -440,7 +440,7 @@
 | `environment#F158` | The cold mix (I195) and H128's scheme gap in the weather add nothing beside the close or Elo | strong | [RESULTS.md](environment/RESULTS.md) |
 | `environment#F159` | A walk trained on every season since 2000 over-forecasts runs by 0.41 a team-game (0.73 since 2022): the league runs less each year | strong | [RESULTS.md](environment/RESULTS.md) |
 | `player-opportunity#F340` | Participation's snap forecast × his pulled share per snap × his team's volume beats his last-8 counts on next game's opportunities by 10.99% (+9.90 to +12.14), every season | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
-| `player-opportunity#F341` | The team's volume from its own last 8 and the opponent's last 8 allowed adds +1.91% more (carries +2.75%); the line adds nothing beside it (+0.09%) | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `player-opportunity#F341` | The team's volume from its own last 8 and the opponent's last 8 allowed adds +1.91% more (carries +2.75%); the line adds nothing beside it (+0.09%). The CEO's spot-check (2026-12-01): the opponent's own part is +0.28% (carries +0.64%, targets a tie); the rest is the team volume's fit | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
 | `player-opportunity#F342` | Rung 1's gain on its own target is participation's snap forecast: counts plus that forecast tie it (−0.18%) | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
 | `player-opportunity#F343` | Without participation's snap forecast rung 1 loses to the counts (−0.54%) | strong | [RESULTS.md](player-opportunity/RESULTS.md) |
 | `player-opportunity#F344` | × the chance he plays beats given-he-plays on every rostered row by 18.6% | strong | [RESULTS.md](player-opportunity/RESULTS.md) |

@@ -1,0 +1,54 @@
+# Spot-check: rung 2's team volume (the opponent's last 8 allowed), 2019-2024
+
+## 1. The rows (2023 week 10, first four teams): own last 8, the opponent's last 8 allowed, the forecast, the outcome
+  ARI v ATL: targets own 31.0, opp allowed 30.1 -> 31.8 (own only 32.3); actual 31 | carries own 26.8, opp allowed 27.2 -> 27.1 (own only 27.0); actual 26
+  ATL v ARI: targets own 33.8, opp allowed 29.5 -> 32.9 (own only 33.5); actual 19 | carries own 30.5, opp allowed 31.2 -> 29.3 (own only 28.1); actual 41
+  BAL v CLE: targets own 29.2, opp allowed 25.5 -> 29.8 (own only 31.0); actual 23 | carries own 33.5, opp allowed 24.0 -> 28.8 (own only 29.7); actual 24
+  BUF v DEN: targets own 33.5, opp allowed 31.8 -> 33.4 (own only 33.7); actual 25 | carries own 25.8, opp allowed 28.8 -> 26.9 (own only 26.4); actual 26
+
+## 2. Point in time: each window recomputed from games with an earlier kickoff (500 random test team-games)
+  mismatches: 0 of 500 (0 means every window holds only games before kickoff, the last 8 of each side)
+
+## 3. The weights each test season (least squares on every earlier season from 2013, with an intercept)
+  team_targets  2019: intercept +16.91; own targets +0.458, own carries -0.086, opp allowed targets +0.104, opp allowed carries +0.013
+  team_targets  2020: intercept +16.17; own targets +0.468, own carries -0.072, opp allowed targets +0.113, opp allowed carries +0.001
+  team_targets  2021: intercept +15.83; own targets +0.484, own carries -0.061, opp allowed targets +0.098, opp allowed carries +0.002
+  team_targets  2022: intercept +14.26; own targets +0.491, own carries -0.055, opp allowed targets +0.115, opp allowed carries +0.020
+  team_targets  2023: intercept +12.68; own targets +0.520, own carries -0.058, opp allowed targets +0.141, opp allowed carries +0.009
+  team_targets  2024: intercept +13.19; own targets +0.507, own carries -0.056, opp allowed targets +0.149, opp allowed carries -0.007
+  team_carries  2019: intercept +9.12; own targets -0.047, own carries +0.371, opp allowed targets +0.048, opp allowed carries +0.284
+  team_carries  2020: intercept +8.57; own targets -0.040, own carries +0.390, opp allowed targets +0.039, opp allowed carries +0.287
+  team_carries  2021: intercept +9.44; own targets -0.067, own carries +0.389, opp allowed targets +0.046, opp allowed carries +0.283
+  team_carries  2022: intercept +10.65; own targets -0.070, own carries +0.379, opp allowed targets +0.024, opp allowed carries +0.280
+  team_carries  2023: intercept +11.76; own targets -0.092, own carries +0.374, opp allowed targets +0.020, opp allowed carries +0.278
+  team_carries  2024: intercept +11.91; own targets -0.092, own carries +0.369, opp allowed targets +0.020, opp allowed carries +0.276
+
+## 4. The alternative: own last 8 only (no opponent). Team level, share of own-only's squared error removed
+  team_targets: with the opponent against own only             +0.83% (90% +0.51% to +1.15%) [19:+0.5 20:-0.3 21:+0.5 22:+1.4 23:+1.4 24:+1.6] n=3,198
+  team_targets: own only (fit) against the raw last-8 mean     +5.07% (90% +3.58% to +6.35%) [19:+5.7 20:+5.0 21:+5.6 22:+0.4 23:+9.2 24:+4.9] n=3,198
+  team_carries: with the opponent against own only             +1.64% (90% +0.97% to +2.24%) [19:+2.2 20:+0.5 21:+1.6 22:+1.2 23:+1.1 24:+3.2] n=3,198
+  team_carries: own only (fit) against the raw last-8 mean     +6.52% (90% +5.36% to +7.63%) [19:+7.5 20:+3.8 21:+8.9 22:+5.6 23:+7.9 24:+5.0] n=3,198
+
+  Player level, rung 2 Saturday (shipped) against rung 2 with own-only team volume, games he played 2019-2024:
+  (check: own-only and shipped team targets differ by 0.33 a game on average)
+  rung 2 Saturday against rung 2 own-only volume             targets : +0.04% (90% -0.02% to +0.10%) tie    [19:+0.1 20:-0.1 21:-0.0 22:+0.1 23:+0.1 24:+0.0]  n=34,920
+  rung 2 Saturday against rung 2 own-only volume             carries : +0.64% (90% +0.38% to +0.92%) counts [19:+0.5 20:+0.6 21:+0.5 22:+0.3 23:+1.2 24:+0.9]  n=34,920
+  rung 2 Saturday against rung 2 own-only volume             opps    : +0.28% (90% +0.12% to +0.45%) counts [19:+0.2 20:+0.3 21:+0.3 22:+0.1 23:+0.6 24:+0.3]  n=34,920
+  rung 2 own-only volume against rung 1                      targets : +1.35% (90% +1.07% to +1.60%) counts [19:+1.4 20:+1.3 21:+1.1 22:+1.2 23:+1.5 24:+1.7]  n=34,920
+  rung 2 own-only volume against rung 1                      carries : +2.07% (90% +1.44% to +2.67%) counts [19:+3.1 20:+0.8 21:+2.4 22:+1.9 23:+2.9 24:+1.4]  n=34,920
+  rung 2 own-only volume against rung 1                      opps    : +1.61% (90% +1.24% to +1.97%) counts [19:+2.2 20:+0.8 21:+1.6 22:+1.5 23:+2.4 24:+1.3]  n=34,920
+  rung 2 Saturday against rung 1 (the shipped gain)          targets : +1.39% (90% +1.10% to +1.66%) counts [19:+1.4 20:+1.2 21:+1.1 22:+1.3 23:+1.5 24:+1.7]  n=34,920
+  rung 2 Saturday against rung 1 (the shipped gain)          carries : +2.70% (90% +1.99% to +3.38%) counts [19:+3.6 20:+1.3 21:+2.9 22:+2.2 23:+4.1 24:+2.2]  n=34,920
+  rung 2 Saturday against rung 1 (the shipped gain)          opps    : +1.89% (90% +1.47% to +2.29%) counts [19:+2.4 20:+1.1 21:+1.9 22:+1.6 23:+3.0 24:+1.5]  n=34,920
+
+## 5. By week of season (the windows reach into last season through week 8): the opponent's part at the team level
+  weeks 1-4, team_targets                                      +0.43% (90% -0.27% to +1.17%) [19:+0.1 20:-1.3 21:+0.4 22:+1.2 23:-0.8 24:+2.3] n=764
+  weeks 1-4, team_carries                                      +3.13% (90% +1.62% to +4.67%) [19:+7.5 20:+2.6 21:+2.2 22:+2.9 23:+2.3 24:+2.1] n=764
+  weeks 5-8, team_targets                                      +1.03% (90% +0.42% to +1.64%) [19:+1.1 20:+1.3 21:+0.3 22:+1.2 23:+0.8 24:+1.5] n=696
+  weeks 5-8, team_carries                                      +1.06% (90% -0.39% to +2.59%) [19:+3.7 20:-0.4 21:+1.2 22:-1.6 23:-0.2 24:+3.6] n=696
+  weeks 9-13, team_targets                                     +0.82% (90% +0.19% to +1.46%) [19:+0.8 20:-0.8 21:-0.1 22:+1.1 23:+3.1 24:+1.9] n=862
+  weeks 9-13, team_carries                                     +1.33% (90% +0.07% to +2.61%) [19:-2.8 20:+0.4 21:+1.4 22:+3.0 23:+2.1 24:+3.6] n=862
+  weeks 14-22, team_targets                                    +1.08% (90% +0.49% to +1.70%) [19:+0.1 20:-0.2 21:+1.2 22:+2.3 23:+2.6 24:+0.3] n=876
+  weeks 14-22, team_carries                                    +1.11% (90% -0.18% to +2.37%) [19:+1.9 20:-0.4 21:+1.7 22:-0.3 23:-0.0 24:+3.7] n=876
+
+(the Report's per-season rows are not saved: this is a reading)
