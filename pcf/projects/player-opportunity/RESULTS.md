@@ -52,7 +52,7 @@ The brief's hunches were closed by the CEO after the exploration. What the build
 | H142 | Designed opportunities repeat; undesigned ones are noise | Real (the exploration), but **doesn't pay in the build**: rung 3 ties rung 2 (+0.01%). The coefficients: receivers' designed +0.03, undesigned −0.09 beside the shipped forecast |
 | H145 | Team first | **Pays more than the exploration showed:** rung 2 +1.91% on opportunities (+2.75% carries, +1.39% targets), every season; on the yardstick +3.65% rushing, +1.36% receiving beside participation. The game's total first wasn't rebuilt (it failed in the exploration) |
 | H148 | The backcast (opportunities per snap carries it) | The per-snap rate counts on both boards beside participation (B2, B3) |
-| **H135** (open; **proposed: failed**, the CEO closes) | After a bye, starters play more and backups less, because they're rested (Claude's 40% on "the heaviest-used third gain 1+ point more than the lightest") | Starters off a bye beat participation by +0.22 (lightest third), +0.54 (middle), +0.34 (heaviest) points of snap share: heaviest minus lightest +0.12 points (−1.60 to +1.66), not 1+. Backups behind the heaviest-used starters lose more (−2.52 points against −0.30 behind the lightest): a side note in the hunch's direction, not tested for chance. I220's correction ties (call 28) |
+| **H135** (**failed**, closed by the CEO 2026-12-01) | After a bye, starters play more and backups less, because they're rested (Claude's 40% on "the heaviest-used third gain 1+ point more than the lightest") | Starters off a bye beat participation by +0.22 (lightest third), +0.54 (middle), +0.34 (heaviest) points of snap share: heaviest minus lightest +0.12 points (−1.60 to +1.66), not 1+. Backups behind the heaviest-used starters lose more (−2.52 points against −0.30 behind the lightest): a side note in the hunch's direction, not tested for chance. I220's correction ties (call 28) |
 
 ## Terms
 
@@ -106,7 +106,7 @@ Not run through `pcf.validation.misses` (the scorecard harness doesn't know this
 | I138 | **Confirmed, flagged small** (carried by 2022-2024; F350); not swapped in for v1 (call 34) | 65%: held; +3.97% inside (0 to +5); all rows +0.43% above (−0.05 to +0.3) |
 | I51 | **Not confirmed here:** ties on the team's volume and players (F356); stays graduated for its own claim (a calibrated chance) | 30% and 20%: failed; +0.02% inside |
 | I220 | **Killed:** the off-bye correction ties (+0.27%, −0.33 to +0.83; opps +0.09%) | 35%: failed (scored on squared error of the share, the row named the range score: disclosed) |
-| H135 | Proposed **failed** (above); the CEO closes | Claude's 40%: failed |
+| H135 | **Failed**, closed by the CEO (2026-12-01) | Claude's 40%: failed |
 | I183 | **Confirmed on team carries, flagged small**; ties on players (F351); not added in v1 (rule k on the players' target) | 45% team targets: failed (carries counted); 25% players: failed; +0.16% inside |
 | I252 | **Graduated:** clear on 2010-2017 and in both halves (F352) | 70% and 55%: held; +1.1 to +3.4% inside or at the top |
 | I189 | **Not confirmed:** k per role ties or loses (F357) | 35%: failed; −0.11% below the range |
@@ -184,7 +184,14 @@ Relayed word for word by the build chat.
 1. **I138's recalibrated chance he plays:** "I do not think we should use the recalibrated chance that someone plays because it's on such a limited scale. If it was like from 2022 all the way to now, then obviously I would say yes, because we can hopefully continue to use it. But because it's only for those couple of years, those 3 years, I do not want it. It's like inflates those data for those years, and then after that we can't even use it, so it's just not really super great. We can always keep it and just use it if we want to stress test something. Maybe we have a bunch that this would fit under, and we want to test a bunch. But for production, for the build, it should not be."
    - The shipped chance he plays stays participation's (call 34 unchanged). I138's walk-forward chance is saved as a stress-test reading only: `build/save_i138_reading.py` writes `<interim>/player-opportunity-build/i138_recalibrated_chance.parquet` (2017-2024, 56,632 rows). Nothing in production reads it (decision 0066, call 37).
 2. **The spot-check:** "Yes, the spot checks should be those suggested for. I think those 4 are good." For this build: rung 2's team volume (the opponent's last 8 allowed). See "The spot-check" below.
-3. **H135:** not answered yet. It stays proposed failed (the CEO closes it).
+3. **H135 (relayed later the same day):** "I think we can close it. I think it's fine. It seems like the information you figured out seems like points in the direction that's not true. You can mention why it's not true, and you can also mention what you did not test, because maybe in the future we might want to test that, or I'll have another hunch that kind of reflects the same idea. We can look at this hunch for a baseline or more information or whatever. So you can close it as failed. That's fine."
+   - **Closed as failed.** Why it isn't true: heavily used starters gain about the same off a bye as lightly used ones (heaviest third minus lightest +0.12 points of share, 90% −1.60 to +1.66), so rest (stamina) isn't what moves starters' snaps off a bye.
+   - **What wasn't tested**, kept as a baseline for a later hunch on the same idea:
+     - backups behind the heaviest-used starters losing more off a bye (−2.52 points of share against −0.30 behind the lightest): in the hunch's direction, but not tested for chance;
+     - rest measured as the starter's snaps in the games just before the bye, rather than his last-8 season share;
+     - a player returning from injury off the bye (his first game back after the week off);
+     - efficiency off a bye (yards or EPA a snap), not only snaps;
+     - the bye's place in the season (early against late) and whether the opponent is also coming off a bye.
 4. **Technical calls and the merge:** "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me. And then after everything, after all the projects, we can push to GitHub." Calls 1-36 stand. Questions 2 and 4 got no separate answer, so under "no vetoes" the build's calls stand: the Saturday form ships with the line form saved, and rung 1 is kept.
 
 ## The spot-check: rung 2's team volume (2026-12-01)
