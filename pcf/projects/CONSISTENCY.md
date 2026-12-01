@@ -512,3 +512,17 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | Designed-run EPA a carry (20+ carries) | 0.11 (−0.20 to 0.38) | −0.09 (−0.28 to 0.11) | (2 movers) | | | noise: the league's premium, +0.111 a carry (H136) | no: −1.15% against the premium |
 | The style ability (2016-2024, loadings frozen on 2016-2017) | | 0.62 | 0.38 | 61% | (season EPA r 0.21) | trait, his; a descriptor | no (I197 killed) |
 | The play-by-play rating (walk-forward drifts) | | r 0.88 with his pulled EPA at season end | | | | — | ties rung 2 next game, worse on the rest of the season (F182) |
+
+## Coaches and calls (night batch N7, 2026-12-01)
+
+Season r is year t against t+1, each trait centred by season, teams resampled (`retro/batches/n7.py`, F385-F389).
+
+| Measure | Project | What it is | Week r | Season r | Verdict | Helps its target? | Note |
+|---|---|---|---|---|---|---|---|
+| Shotgun rate (team, regular season) | night batch N7 (I21) | Share of runs and passes from shotgun | | 0.75 coach kept, 0.22 changed (main QB kept) | **trait of the head coach** | Not tested here (schemes-v2 forecasts it) | Coach movers 0.41 |
+| No-huddle rate | night batch N7 (I21) | Share of runs and passes without a huddle | | 0.72 coach kept, 0.43 changed | **trait of the head coach** | Not tested here | Coach movers 0.54 |
+| Fourth-down go rate over expected | night batch N7 (I21) | Go for it, less the season's rate for the same distance, field position and score bucket | | 0.40 coach kept, 0.00 changed | **trait of the head coach, entirely** | No for the offense's later miss (I88) | N10's list; asked for `game-script` |
+| Pass rate over expected (nflverse `pass_oe`) | night batch N7 (I21) | Mean pass over expected on runs and passes | | 0.57 coach kept, 0.38 changed | trait, partly the coach's | Not tested here | The drop ties (+0.18) |
+| The defense's part of the faced pass rate over expected and shotgun | night batch N7 (I251) | Each play less the offense's season average, by defense; last 8 games against the next season's first 8 | (within a season: F190) | 0.19 and 0.24 coach kept, 0.01 and 0.09 changed | trait of the coach (or his coordinator) and the season, weak across seasons | Within a season yes (F190) | |
+| A defense's box, blitz, rushers, man, two-high over the usual | night batch N7 (I71) | Schemes-v2's charted calls over the league's usual for the look | | 0.47, 0.49, 0.46, 0.53, 0.47 | **trait of the defense** | No on the team yards board (−0.25%) | N10's list |
+| A team's play action over expected | night batch N7 (I93) | FTN play action less a situation model's chance | | 0.59 (2022-2024, 64 pairs) | **trait of the offense** | Not tested on a board | N10's list |

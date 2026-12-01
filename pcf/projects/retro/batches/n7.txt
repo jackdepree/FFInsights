@@ -1,0 +1,39 @@
+== I21: stayers for coaches. Team-season pairs (t, t+1), 2006-2024, the main QB kept: head coach kept against changed
+  pairs with the main QB kept: 357 (299 coach kept, 58 coach changed)
+  pass rate over expected        stayers r +0.57 (+0.44 to +0.66); changers +0.38 (+0.14 to +0.60); drop +0.18 (90% -0.07 to +0.48) tie
+  shotgun                        stayers r +0.75 (+0.69 to +0.81); changers +0.22 (+0.03 to +0.43); drop +0.53 (90% +0.31 to +0.73) CLEARS
+  no-huddle                      stayers r +0.72 (+0.62 to +0.81); changers +0.43 (-0.10 to +0.69); drop +0.30 (90% +0.01 to +0.85) CLEARS
+  fourth-down go over expected   stayers r +0.40 (+0.28 to +0.50); changers +0.00 (-0.15 to +0.19); drop +0.40 (90% +0.20 to +0.56) CLEARS
+  EPA a play (efficiency)        stayers r +0.47 (+0.37 to +0.55); changers +0.46 (+0.26 to +0.64); drop +0.01 (90% -0.20 to +0.22) tie
+  the movers design: 31 head coaches who moved teams (last season at the old team, first at the new):
+    pass rate over expected        movers r +0.23 (-0.19 to +0.52)
+    shotgun                        movers r +0.41 (-0.03 to +0.71)
+    no-huddle                      movers r +0.54 (-0.06 to +0.88)
+    fourth-down go over expected   movers r +0.12 (-0.11 to +0.37)
+    EPA a play (efficiency)        movers r +0.11 (-0.17 to +0.37)
+
+== I251 (the CEO's read): a defense's faced tendency, last 8 games of t against the first 8 of t+1, head coach kept against changed
+  pairs (targets 2010-2024): 480 (380 coach kept, 100 changed)
+  faced pass rate over expected, the defense's part: stayers r +0.19 (+0.09 to +0.28); changers +0.01 (-0.16 to +0.17); gap +0.18 (90% -0.00 to +0.35)
+  faced shotgun, the defense's part: stayers r +0.24 (+0.16 to +0.32); changers +0.09 (-0.04 to +0.21); gap +0.15 (90% -0.01 to +0.31)
+
+== I71: a defense's calls over the usual as a scheme trait (schemes-v2's charted table, 2016-2024)
+  def_box_oe: season to season r +0.47 (+0.36 to +0.56), 256 pairs
+  def_blitz_rate_oe: season to season r +0.49 (+0.41 to +0.55), 256 pairs
+  def_rushers_oe: season to season r +0.46 (+0.39 to +0.52), 256 pairs
+  def_man_rate_oe: season to season r +0.53 (+0.41 to +0.61), 192 pairs
+  def_two_high_rate_oe: season to season r +0.47 (+0.36 to +0.56), 192 pairs
+  the team board (yards gained, next game; the opponent defense's last-season calls; 89% of rows have them): beside schemes -0.25% (90% -0.78% to +0.31%); copies' best +0.05%; counts False
+    crude alone -0.46% (90% -0.82% to -0.09%); 2018 beside schemes +1.02% (+0.19% to +1.98%)
+    by season: 2019 +0.01%, 2020 -2.18%, 2021 -0.71%, 2022 +2.06%, 2023 -0.38%, 2024 -0.16%
+
+== I88: weeks 1-4 aggressiveness (less the coach's habit) against team-efficiency's offense miss on game 5 (next 3)
+  rows (a team's 5th game, 2016-2024): 288; with a coach habit 245; r(miss, early pass over expected less habit) -0.000, r(miss, early go less habit) -0.107
+  slopes: pass over expected -0.007 to -0.000; go -0.629 to -0.081 (EPA a play per unit)
+  2017-2024, 256 rows: -4.53% (90% -12.74% to +2.14%) tie; by season [17:-38.0 18:+1.4 19:+5.4 20:+4.8 21:-19.5 22:-2.7 23:-3.4 24:+3.6]
+
+== I93: propensity for play action (FTN, 2022-2024 pass attempts)
+  54,195 attempts, play action 21.7%; propensity range 0.02-0.96
+  air yards: plain +0.109 (-0.100 to +0.332); propensity-weighted -0.349 (-0.647 to -0.015); shrink +422% (90% -1587% to +2458%)
+  completion: plain +0.026 (+0.020 to +0.033); propensity-weighted +0.027 (+0.016 to +0.038); shrink -5% (90% -42% to +33%)
+  (2) a team's play action over expected, season to season (2022→2023, 2023→2024; 64 pairs): r +0.59 (+0.42 to +0.73)
