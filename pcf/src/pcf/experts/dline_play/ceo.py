@@ -352,8 +352,135 @@ def columns(g: pl.DataFrame | None = None) -> pl.DataFrame:
 
 
 def _fade(g, base, prior, y, w):
+    """The fading prior's walk; the run prior's half-life is capped at 4 games (the CEO's call after
+    the merge, 2026-12-01; decision 0065, call 52)."""
     gw = g.with_columns(c(w).cast(pl.Float64))
-    return LC.fade_pick(gw, base, prior, y, w)
+    return LC.fade_pick(gw, base, prior, y, w, LC.RUN_HALF if prior == "fs" else HALF)
+
+
+def run_fade() -> dict:
+    """The front's own run rating with last season's run rating fading (capped at 4 games), against
+    the constant prior and no prior: next game and rest of season (the CEO, after the merge)."""
+    out = K.Report("run_fade")
+    _stamp(
+        out,
+        "dline-play: last season's run rating fades, capped at 4 games (the CEO's call, 2026-12-01, after the merge)",
+    )
+    g = columns().filter(c("r") > 0, c("fst").is_not_null())
+    res: dict = {}
+    y, w, yr, wr_ = "fst", "r", "fst_rest", "rr"
+    fb, fk = K.walk(g, ["d_st"], y, w), K.walk(g, ["d_st", "prior_st"], y, w)
+    fu, cu = LC.fade_pick(g.with_columns(c(w).cast(pl.Float64)), ["d_st"], "fs", y, w)
+    ff, chosen = _fade(g, ["d_st"], "fs", y, w)
+    out("## The front's own run rating, next game (`front_run_next_game`)", "")
+    res["next|uncapped_vs_const"] = K.compare(
+        out,
+        g,
+        y,
+        w,
+        fk,
+        fu,
+        "the uncapped fade (half-lives to 16 games) vs the constant prior",
+        "front run",
+        "next game, uncapped vs const",
+        R.TEST,
+    )
+    res["next|fade_vs_const"] = K.compare(
+        out,
+        g,
+        y,
+        w,
+        fk,
+        ff,
+        "the capped fade vs the constant prior",
+        "front run",
+        "next game, capped vs const",
+        R.TEST,
+    )
+    res["next|fade_vs_none"] = K.compare(
+        out,
+        g,
+        y,
+        w,
+        fb,
+        ff,
+        "the capped fade vs no prior",
+        "front run",
+        "next game, capped vs none",
+        R.TEST,
+    )
+    e = g["week"].to_numpy() <= 4
+    ge = g.filter(pl.Series(e))
+    res["next|fade_vs_const_w14"] = K.compare(
+        out,
+        ge,
+        y,
+        w,
+        fk[e],
+        ff[e],
+        "  weeks 1-4: the capped fade vs the constant prior",
+        "front run",
+        "next game w1-4, capped vs const",
+        R.TEST,
+    )
+    out(
+        f"  half-life picked (capped), by season: {', '.join(f'{t}: {int(h)}' for t, h in sorted(chosen.items()) if t in R.TEST)}; uncapped: {', '.join(f'{t}: {int(h)}' for t, h in sorted(cu.items()) if t in R.TEST)}",
+        "",
+    )
+    res["h"] = {str(t): h for t, h in chosen.items()}
+    out(
+        "## Rest of season (`front_run_rest_of_season`, which ships without a prior; reported, not changed)",
+        "",
+    )
+    gr = g.filter(c(wr_) > 0, c(yr).is_not_null())
+    tg = gr["season"].to_numpy()
+    fhr = {h: K.walk(gr, ["d_st", f"fs_{int(h)}"], yr, wr_) for h in LC.RUN_HALF}
+    frr = np.full(gr.height, np.nan)
+    for t, h in chosen.items():
+        frr[tg == t] = fhr[h][tg == t]
+    fbr, fkr = K.walk(gr, ["d_st"], yr, wr_), K.walk(gr, ["d_st", "prior_st"], yr, wr_)
+    res["rest|fade_vs_const"] = K.compare(
+        out,
+        gr,
+        yr,
+        wr_,
+        fkr,
+        frr,
+        "rest of season: the capped fade vs the constant prior",
+        "front run",
+        "rest, capped vs const",
+        R.TEST,
+    )
+    res["rest|fade_vs_none"] = K.compare(
+        out,
+        gr,
+        yr,
+        wr_,
+        fbr,
+        frr,
+        "rest of season: the capped fade vs no prior",
+        "front run",
+        "rest, capped vs none",
+        R.TEST,
+    )
+    res["rest|const_vs_none"] = K.compare(
+        out,
+        gr,
+        yr,
+        wr_,
+        fbr,
+        fkr,
+        "rest of season: the constant prior vs no prior",
+        "front run",
+        "rest, const vs none",
+        R.TEST,
+    )
+    out(
+        "",
+        "Next season (`front_run_next_season`) is forecast between seasons from the season's rating and doesn't read the in-season prior: unchanged.",
+    )
+    _end(out, "run_fade", res)
+    return res
 
 
 def fading() -> dict:

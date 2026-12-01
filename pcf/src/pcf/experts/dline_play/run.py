@@ -2,7 +2,8 @@
 
 Steps: data, frame, standin, pass, rung4, run, sacks, earlier, next, consistency, misses,
 late (I303), yardstick, checks, history; after the CEO's answers (2026-12-01): features,
-adjustment, fade, spotcheck (`--no-log` for a dry run), all (every step in order).
+adjustment, fade, spotcheck; after the merge: runfade (`--no-log` for a dry run), all
+(every step in order).
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ def main(argv: list[str] | None = None) -> None:
         "adjustment": lambda a: ceo.adjustment(),
         "fade": lambda a: ceo.fading(),
         "spotcheck": lambda a: ceo.spotcheck(),
+        "runfade": lambda a: ceo.run_fade(),
     }
     p = argparse.ArgumentParser(prog="pcf.experts.dline_play.run")
     p.add_argument("step", choices=[*steps, "all"])

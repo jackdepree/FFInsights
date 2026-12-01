@@ -1,6 +1,6 @@
 # line-play build: the leakage checks
 
-Started 2026-12-01 08:00 local.
+Started 2026-12-01 14:20 local.
 
 - code scan: 12 files; imports around the gateway or random splitters: none; 32 reads, each a named read of the package's own cache (built through the gateway), its reports or its source -> pass
 - known-at: rows read after their kickoff, by input: sh_known_max 0; pf_known_max 0; yb_known_max 0; five_known 0; starter named 0; prior from this season 0; plus-minus from this season 0 (of 9,854 team-games) -> pass
@@ -8,4 +8,4 @@ Started 2026-12-01 08:00 local.
 - test labels: forecasts that moved when their own season's outcomes were shuffled: 0 of 4; next season's forecasts that moved (the check can see a leak): 4 of 4 -> pass
 - the vault: latest season in each of 8 cached tables: 2024 -> pass
 
-Ended 2026-12-01 08:00 local.
+Ended 2026-12-01 14:20 local.

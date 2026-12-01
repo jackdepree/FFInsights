@@ -38,6 +38,9 @@ from pcf.experts.line_play import ridge as RG
 
 c = pl.col
 HALF = (1.0, 2.0, 4.0, 8.0, 16.0)
+# the run prior fades too, the CEO's call over the data (2026-12-01, after the merge; decision 0064, call 55):
+# its half-life is capped at 4 games, so last season's run rating is a quarter by week 9 and under 6% by week 17
+RUN_HALF = (1.0, 2.0, 4.0)
 LINE_Q = ["m_shq"]
 SCALE = 1.0  # the starter's part in the ridge's own units (decision 0064, call 42)
 
@@ -156,11 +159,11 @@ def columns(g: pl.DataFrame | None = None) -> pl.DataFrame:
 
 
 def fade_pick(
-    g: pl.DataFrame, base: list[str], prior: str, y: str, w: str
+    g: pl.DataFrame, base: list[str], prior: str, y: str, w: str, halves: tuple = HALF
 ) -> tuple[np.ndarray, dict]:
-    """The fading prior's walked forecast: for each target season, the half-life whose walk did best
-    on the earlier test seasons (the first season with a forecast uses the longest)."""
-    fcs = {h: L.walk(g, [*base, f"{prior}_{int(h)}"], y, w) for h in HALF}
+    """The fading prior's walked forecast: for each target season, the half-life (from `halves`) whose
+    walk did best on the earlier test seasons (the first season with a forecast uses the longest)."""
+    fcs = {h: L.walk(g, [*base, f"{prior}_{int(h)}"], y, w) for h in halves}
     yv, wv, tg = g[y].to_numpy(), g[w].cast(pl.Float64).to_numpy(), g["season"].to_numpy()
     pick, chosen = np.full(len(yv), np.nan), {}
     for t in np.unique(tg):
@@ -169,7 +172,7 @@ def fade_pick(
             tr = (tg < t) & np.isfinite(f) & np.isfinite(yv) & (wv > 0)
             if tr.sum() >= K.MIN_FIT:
                 err[h] = float(np.sum(wv[tr] * (yv[tr] - f[tr]) ** 2) / np.sum(wv[tr]))
-        h = min(err, key=err.get) if len(err) == len(fcs) else max(HALF)
+        h = min(err, key=err.get) if len(err) == len(fcs) else max(halves)
         if np.isfinite(fcs[h][tg == t]).any():
             chosen[int(t)] = h
         pick[tg == t] = fcs[h][tg == t]
@@ -366,7 +369,26 @@ def fading() -> dict:
         out(f"## {lab}, test seasons {seasons[0]}-{seasons[-1]}", "")
         f1 = L.walk(gg, base, y, w)
         fc = L.walk(gg, [*base, const], y, w)
-        ff, chosen = fade_pick(gg, base, prior, y, w)
+        halves = HALF if key == "pass" else RUN_HALF
+        if key == "run":
+            out(
+                "  The run prior's half-life is capped at 4 games (the CEO's call: it fades within the season)."
+            )
+            fu, cu = fade_pick(gg, base, prior, y, w)
+            res["run|uncapped_vs_const"] = L.compare(
+                out,
+                gg,
+                y,
+                w,
+                fc,
+                fu,
+                "the uncapped fade (half-lives to 16 games) vs the constant prior",
+                key,
+                "next game uncapped vs const",
+                seasons,
+            )
+            out(f"  (uncapped half-life picked: {cu})")
+        ff, chosen = fade_pick(gg, base, prior, y, w, halves)
         out(f"  half-life picked for each target season (games played this season): {chosen}")
         res[f"{key}|fade_vs_r1"] = L.compare(
             out,
@@ -449,10 +471,11 @@ def fading() -> dict:
             "rest fade vs const",
             seasons,
         )
-        # what ships (the CEO's rule: the prior fades in unless it loses)
+        # what ships (the CEO's rule: the prior fades in unless it loses; runs fade anyway, the CEO's call)
         nxt = (
             (ff, "fade")
-            if res[f"{key}|fade_vs_r1"]["verdict"] != "below"
+            if key == "run"
+            or res[f"{key}|fade_vs_r1"]["verdict"] != "below"
             and res[f"{key}|fade_vs_const"]["verdict"] != "below"
             else (
                 (fc, "constant")
@@ -474,7 +497,8 @@ def fading() -> dict:
         )
         rst = (
             (frr, "fade")
-            if res[f"{key}|rest_fade_vs_r1"]["verdict"] != "below"
+            if key == "run"
+            or res[f"{key}|rest_fade_vs_r1"]["verdict"] != "below"
             and res[f"{key}|rest_fade_vs_const"]["verdict"] != "below"
             else (
                 (fcr, "constant")

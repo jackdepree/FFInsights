@@ -118,3 +118,19 @@ The build chat's instruction for both: ship the QB-adjusted rating and the fadin
 ## At the merge (2026-12-01)
 
 Merged into main with dline-play on the CEO's approval (2026-12-01: "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me."). The spot-check (F306) held and changed nothing beyond the CEO's asks (the QB adjustment, the fading priors, the opponent adjustment). Status done; the vault stays closed.
+
+## The CEO's answers (2026-12-01, after the merge)
+
+Relayed by the build chat after line-play and dline-play were merged into main. The CEO's words:
+- **On how far the line's rating should leave the QB out (RESULTS' open question 1):** "I think the current version is enough, maybe you can create an idea or note that can be tested later."
+- **On the run prior:** "I think we can far away the run prior." The build chat read "far away" as "fade away": fade last season's run rating like the pass rating, the CEO's call over the data and rule k (fading lost in both builds).
+
+On branch `claude/line-run-prior-fade`, from main. Odds R1-R3 were written first (`build/ODDS.md`).
+
+55. **The run prior fades, its half-life capped at 4 games.** The pick from 1, 2, 4, 8 or 16 games (call 46) chose 16 in every season, which halves the prior only by the season's end. Capped at 4 (`ceo.RUN_HALF`, from 1, 2 and 4), last season's run rating is half its weight after 4 games, a quarter by week 9 and under 6% by week 17. The pick then chose 4 in every season.
+    - **Its cost, next game** (`line_run_next_game`, 2020-2024): −1.15% (−1.68 to −0.68) against the constant prior; against no prior, −0.26% (−0.83 to +0.25), a tie. The uncapped fade would have cost −0.24%.
+    - **Over the rest of the season** (`line_run_rest_of_season`): −3.89% (−6.15 to −1.80) against the constant prior; against no prior, +1.69%, a tie.
+    - **Next season** (`line_run_next_season`): no cost. It is forecast between seasons from the season's rating and doesn't read the in-season prior.
+    - **The run rating no longer clears the expert's bar.** Against the league average it gains +1.55% (−0.10 to +3.07) next game, beating its 19 copies (best −0.08%) but with an interval that touches zero, so it doesn't count. With the constant prior it gained +2.67% (+0.91 to +4.31) and counted. PFR's 8-day lag keeps the live rate thin all season, and last season's rating was carrying it. It ships faded, as the CEO's call; whether to keep it so is put back to the CEO (RESULTS).
+56. **History v3:** MLflow run `41efe33c1f1f469d85ff81b03e2d330e`, after the leakage checks reran (all pass). Only the run quantities moved; the pass quantities and `pressure_next_game` are as in v2. Coverage of the 80% ranges: line_run_next_game 80.3%, line_run_rest_of_season 83.2%. The registry pins it as version 3 of both variants. dline-play's rung 4 still reads version 2: `pressure_next_game` is the same in both.
+57. **The CEO's answer 1 is idea I304** (`IDEAS.md`, homed in night batch N8): how much further the line's rating could leave the QB out (it still moves with the starter, r 0.34), tested later. The shipped form stays.

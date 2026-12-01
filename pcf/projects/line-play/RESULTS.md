@@ -2,7 +2,7 @@
 
 > Written by Claude when the build finished (2026-11-30, overnight). Status `validating`. The CEO's answers (2026-12-01: the spot-check, the QB adjustment, fading priors, no vetoes) are in "The CEO's answers" below. History v2 is run `bfc3af4e`.
 
-**Date:** 2026-11-30 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0064](../../docs/decisions/0064-line-play-build.md) (calls 1-54; 41-54 after the CEO's answers, 2026-12-01) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `line-play`, run `957d3152895741d6ac23f1d84dc051ac` · **Code:** `pcf.experts.line_play` (`python -m pcf.experts.line_play.run <step>`)
+**Date:** 2026-11-30 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0064](../../docs/decisions/0064-line-play-build.md) (calls 1-57; 41-57 after the CEO's answers, 2026-12-01) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `line-play`, run `957d3152895741d6ac23f1d84dc051ac` · **Code:** `pcf.experts.line_play` (`python -m pcf.experts.line_play.run <step>`)
 
 ## In short
 
@@ -219,11 +219,25 @@ Coverage of the 80% ranges: 79.1% (pass next game), 82.2% (rest of season), 79.2
 - C3 also went against me: the adjusted window cut the QB correlation by a third, not half, and it doesn't ship.
 
 **Open questions for the CEO, from the answers:**
-1. **How far should the line's rating go to leave the QB out?** Today the target leaves the starter out, but the inputs don't. The rating still moves with the starter (r 0.34). Options:
+1. *(Answered after the merge: the current version is enough; idea I304.)* **How far should the line's rating go to leave the QB out?** Today the target leaves the starter out, but the inputs don't. The rating still moves with the starter (r 0.34). Options:
    - (a) keep it, the more accurate form (+0.47% next game, +2.5% rest of season);
    - (b) ship the adjusted window `m_shq`: the rating moves less with the QB (r 0.22), but it no longer beats its copies next game.
    My lean is (a), with `m_shq` read beside it where the QB matters.
 2. *(Answered 2026-12-01: adjusted, the CEO's call over rule k: "I think we should definitely adjust the offensive line play"; decision 0064, call 54.)* **The run window: raw or defense-adjusted?** The spot-check found the raw window better alone and tied in rung 2, so rule k says raw. Shall I switch it? It changes `line_run_*` slightly, and dline-play's run defense doesn't read it.
+
+## The CEO's answers (2026-12-01, after the merge)
+
+- **How far to leave the QB out:** "I think the current version is enough, maybe you can create an idea or note that can be tested later." It's idea I304, homed in night batch N8 (decision 0064, call 57). The shipped form stays.
+- **The run prior:** "I think we can far away the run prior." (read as "fade away"). Last season's run rating now fades, its half-life capped at 4 games so it's mostly gone by midseason (call 55). The data was against it, and it costs:
+  - **next game:** −1.15% (−1.68 to −0.68) against the constant prior, and a tie with no prior at all (−0.26%);
+  - **rest of season:** −3.89% (−6.15 to −1.80) against the constant prior;
+  - **next season:** nothing (it doesn't read the in-season prior).
+  - **The run rating no longer clears its bar:** +1.55% (−0.10 to +3.07) over the league average next game, against +2.67% (+0.91 to +4.31) with the constant prior. PFR's lag keeps the live rate thin, and last season's rating was carrying it.
+- **History v3** is run `41efe33c`; only the run quantities moved.
+
+**Bets (R1-R3):** R1 (75%, the fade loses next game) and R2 (85%, it loses over the rest of the season) held, both larger than my ranges (−1.15% and −3.89%, against −0.8% and −3% at the low ends). R3 (40%, it still beats no prior) failed.
+
+**Open question for the CEO:** the faded run rating now ties having no prior, and no longer beats its copies. Keep it faded (your call), or go back to last season's rating at full weight for runs only? My lean is back to full weight for runs.
 
 ## Open questions for the CEO (the build's, answered 2026-12-01)
 
@@ -239,7 +253,7 @@ Coverage of the 80% ranges: 79.1% (pass next game), 82.2% (rest of season), 79.2
 | | |
 |---|---|
 | **Inputs** | `play.pbp` (live), `player_game` roster, snaps, PFR (live, with their lags), `team_game` schedule and pregame (live); `play.participation`, `player_play.on_field` (retrospective, last season only) |
-| **Outputs** | `outputs/line-play/in_season/<run>/history.parquet` (v2, run `bfc3af4e`; keys `game_id`, `team`): `line_pass_next_game`, `line_pass_rest_of_season` (the line's own pressure over expected a dropback, the starter's part out, last season's QB-adjusted rating fading in), `pressure_next_game` (with the starter's part), `line_run_next_game`, `line_run_rest_of_season` (yards before contact over expected a carry); columns `five_pm`, `five_snaps`, `qb_pm`, `m_sh`, `m_shq` (the window with each past game's starter out), `m_yb`. `outputs/line-play/between_seasons/<run>/history.parquet` (keys `team`, `season`): `line_pass_season`, `line_pass_next_season` (with their QBs' parts out), `line_run_season`, `line_run_next_season`. Mean, q10, q50, q90. |
+| **Outputs** | `outputs/line-play/in_season/<run>/history.parquet` (v3, run `41efe33c`; keys `game_id`, `team`): `line_pass_next_game`, `line_pass_rest_of_season` (the line's own pressure over expected a dropback, the starter's part out, last season's QB-adjusted rating fading in), `pressure_next_game` (with the starter's part), `line_run_next_game`, `line_run_rest_of_season` (yards before contact over expected a carry; v3: last season's run rating fading, half-life capped at 4 games); columns `five_pm`, `five_snaps`, `qb_pm`, `m_sh`, `m_shq` (the window with each past game's starter out), `m_yb`. `outputs/line-play/between_seasons/<run>/history.parquet` (keys `team`, `season`): `line_pass_season`, `line_pass_next_season` (with their QBs' parts out), `line_run_season`, `line_run_next_season`. Mean, q10, q50, q90. |
 | **Level of detail** | team-game (in season); team-season (between seasons) |
 | **Interval** | weekly, every game; between seasons, once |
 | **Cadence** | in_season (live) and retrospective (between seasons; feeds the in-season rating only as last season's prior) |
