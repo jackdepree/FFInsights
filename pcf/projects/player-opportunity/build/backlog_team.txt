@@ -1,0 +1,46 @@
+== The team's volume: the shipped team model with each input, 2019-2024 (team-seasons resampled, 19 copies)
+  I183: the opponent's faced rates             team_targets: +0.16% (90% -0.17% to +0.50%); copies' best +0.06%; counts False [19:-0.2 20:+0.8 21:+0.6 22:+0.1 23:-0.2 24:-0.2] n=3,198
+  I183: the opponent's faced rates             team_carries: +0.31% (90% +0.06% to +0.56%); copies' best +0.08%; counts True [19:-0.4 20:+0.6 21:+0.5 22:+0.3 23:-0.1 24:+0.9] n=3,198
+    players, I183                                 targets : +0.06% (90% -0.01% to +0.12%) tie [19:-0.1 20:+0.2 21:+0.1 22:+0.1 23:-0.0 24:+0.1]
+    players, I183                                 carries : +0.09% (90% -0.01% to +0.19%) tie [19:-0.2 20:+0.2 21:+0.3 22:+0.1 23:-0.2 24:+0.3]
+    players, I183                                 opps    : +0.05% (90% +0.00% to +0.11%) counts [19:-0.1 20:+0.1 21:+0.1 22:+0.1 23:-0.1 24:+0.2]
+  I213: the season trend                       team_carries: -0.07% (90% -0.24% to +0.11%); copies' best -0.07%; counts False [19:-0.1 20:-0.3 21:-0.1 22:-0.1 23:+0.1 24:+0.1] n=3,198
+    players, I213                                 targets : +0.00% (90% -0.00% to +0.00%) tie [19:+0.0 20:+0.0 21:+0.0 22:+0.0 23:+0.0 24:+0.0]
+    players, I213                                 carries : -0.01% (90% -0.08% to +0.05%) tie [19:-0.1 20:+0.0 21:+0.1 22:-0.1 23:+0.0 24:-0.1]
+    players, I213                                 opps    : -0.02% (90% -0.05% to +0.02%) tie [19:-0.0 20:-0.0 21:+0.0 22:-0.0 23:+0.0 24:-0.1]
+  I214: the weather part of the tax            team_targets: +0.43% (90% -0.01% to +0.84%); copies' best +0.16%; counts False [19:+1.2 20:+1.0 21:-0.1 22:-0.3 23:+0.9 24:-0.0] n=3,198
+  I214: the weather part of the tax            team_carries: +0.13% (90% -0.21% to +0.47%); copies' best +0.11%; counts False [19:-0.3 20:+0.1 21:+0.3 22:-0.1 23:+0.5 24:+0.2] n=3,198
+    players, I214 weather                         targets : +0.10% (90% +0.03% to +0.17%) counts [19:+0.2 20:+0.1 21:+0.1 22:+0.0 23:+0.2 24:+0.0]
+    players, I214 weather                         carries : -0.03% (90% -0.16% to +0.09%) tie [19:-0.5 20:-0.1 21:+0.0 22:+0.2 23:+0.1 24:+0.1]
+    players, I214 weather                         opps    : +0.02% (90% -0.05% to +0.08%) tie [19:-0.2 20:-0.0 21:+0.0 22:+0.1 23:+0.1 24:+0.1]
+  I214: the schedule part of the tax           team_targets: -0.18% (90% -0.43% to +0.07%); copies' best +0.10%; counts False [19:-1.0 20:-0.2 21:+0.4 22:-0.4 23:-0.2 24:+0.3] n=3,198
+  I214: the schedule part of the tax           team_carries: +0.01% (90% -0.18% to +0.21%); copies' best -0.01%; counts False [19:-0.2 20:-0.2 21:+0.3 22:+0.1 23:+0.0 24:+0.0] n=3,198
+    players, I214 schedule                        targets : -0.03% (90% -0.08% to +0.02%) tie [19:-0.2 20:+0.0 21:+0.1 22:-0.1 23:-0.0 24:+0.0]
+    players, I214 schedule                        carries : -0.06% (90% -0.15% to +0.02%) tie [19:-0.2 20:-0.2 21:+0.2 22:-0.0 23:-0.2 24:+0.0]
+    players, I214 schedule                        opps    : -0.05% (90% -0.09% to -0.01%) worse [19:-0.2 20:-0.1 21:+0.1 22:-0.1 23:-0.1 24:-0.0]
+  I51: the chance the last starting QB starts  team_targets: +0.02% (90% -0.16% to +0.22%); copies' best +0.08%; counts False [19:+0.1 20:+0.2 21:-0.3 22:+0.3 23:-0.3 24:-0.0] n=3,198
+  I51: the chance the last starting QB starts  team_carries: -0.07% (90% -0.13% to -0.02%); copies' best +0.09%; counts False [19:-0.1 20:-0.1 21:+0.0 22:-0.2 23:-0.0 24:-0.1] n=3,198
+    players, I51                                  targets : +0.00% (90% -0.03% to +0.03%) tie [19:+0.0 20:+0.0 21:-0.1 22:+0.0 23:-0.0 24:+0.0]
+    players, I51                                  carries : -0.01% (90% -0.03% to +0.01%) tie [19:-0.0 20:-0.0 21:+0.1 22:-0.1 23:+0.0 24:-0.0]
+    players, I51                                  opps    : -0.00% (90% -0.02% to +0.02%) tie [19:+0.0 20:+0.0 21:+0.0 22:-0.1 23:-0.0 24:+0.0]
+
+== I252: I183's own forecast (N2's form) spot-checked again: next game's faced rate, the defense's part beside the opponent's usual
+  proe     earlier seasons 2010-2017 : +1.1% (+0.4 to +1.8)
+  proe     2018-2024, weeks 1-9      : +1.3% (+0.4 to +2.2)
+  proe     2018-2024, weeks 10 on    : +2.5% (+1.3 to +3.8)
+  proe     by season: 10:+2.5 11:+1.9 12:+1.0 13:+0.7 14:+0.2 15:+0.1 16:+1.2 17:+1.0 18:+0.9 19:+1.7 20:+0.9 21:+4.0 22:+2.5 23:+0.9 24:+2.1
+  shotgun  earlier seasons 2010-2017 : +1.7% (+0.8 to +2.5)
+  shotgun  2018-2024, weeks 1-9      : +1.3% (+0.2 to +2.3)
+  shotgun  2018-2024, weeks 10 on    : +3.4% (+2.1 to +4.7)
+  shotgun  by season: 10:+1.2 11:+1.5 12:+2.9 13:+1.5 14:+3.4 15:+2.2 16:+0.9 17:-0.9 18:+1.6 19:+1.5 20:+3.3 21:+3.2 22:+3.6 23:+1.3 24:+2.2
+
+== I215: the four play-mix taxes on the receiving board beside participation (N12's frame), by era
+  receiving, 2022-2024 (forecast weather: the rule): +0.02% (90% -0.10% to +0.13%); copies' best +0.00%; counts False
+  receiving, 2019-2021 (observed weather): +0.28% (90% +0.15% to +0.40%); copies' best +0.03%; counts True
+
+== I253: on the team yards board (next game, beside crude), the schedule facts
+  (1) yards a play's schedule tax alone         : -0.01% (90% -0.15% to +0.13%); copies' best +0.20%; counts False; 2018 -0.45% (-0.64% to -0.26%)
+  (1) the three play-mix schedule taxes alone   : +0.86% (90% +0.29% to +1.44%); copies' best +0.24%; counts True; 2018 +1.62% (+0.59% to +2.80%)
+  (2) dome                                      : +0.85% (90% +0.34% to +1.39%); copies' best +0.35%; counts True; 2018 +1.04% (copies' best +2.00%, counts False)
+  (2) rest (short, long)                        : -0.09% (90% -0.17% to -0.02%); copies' best +0.01%; counts False; 2018 -0.29% (copies' best +2.64%, counts False)
+  (2) prime time                                : -0.00% (90% -0.09% to +0.10%); copies' best +0.23%; counts False; 2018 +1.91% (copies' best +1.95%, counts False)

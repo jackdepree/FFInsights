@@ -622,3 +622,17 @@ def test_continuity_counts_starters_and_snaps_of_players_with_no_snap_the_season
     assert a["off_new_hindsight"] == pytest.approx(0.5)  # half A's 2018 offensive snaps
     b = out.filter(c("team") == "B").row(0, named=True)
     assert b["off_new_pre"] == 0.0 and b["off_new_hindsight"] == 0.0
+
+
+def test_the_coverage_check_flags_an_input_made_only_for_games_played():
+    """I259: a frame missing exactly on the games a player missed tells the board who played."""
+    board = _fake()
+    played = board.features.filter(c("x_real") > 0).select("gsis_id", "game_id")
+    void = played.join(board.features.select("gsis_id", "game_id", z="x_real"), on=["gsis_id", "game_id"])
+    fixed = board.features.select("gsis_id", "game_id", z="x_noise")
+    assert Y.coverage_check(board, void, played)["leak"]
+    assert not Y.coverage_check(board, fixed, played)["leak"]
+    with pytest.raises(ValueError, match="who played"):
+        Y.score_input(board, void, "void", played=played)
+    r = Y.score_input(board, fixed, "fixed", played=played)
+    assert not r["leak"] and r["coverage"]["z"] == (1.0, 1.0)

@@ -1,0 +1,53 @@
+== I5: rookies (years_exp 0) under the shipped rung, given he plays
+  rookies, games 1-8 of the season   targets : mean miss (actual - forecast) +0.052 (90% -0.008 to +0.114), 3,386 games
+  rookies, games 1-8 of the season   carries : mean miss (actual - forecast) +0.107 (90% +0.041 to +0.173), 3,386 games
+  rookies, games 1-8 of the season   opps    : mean miss (actual - forecast) +0.159 (90% +0.070 to +0.255), 3,386 games
+  rookies, after their 8th game      targets : mean miss (actual - forecast) +0.074 (90% -0.016 to +0.162), 1,776 games
+  rookies, after their 8th game      carries : mean miss (actual - forecast) +0.077 (90% -0.031 to +0.189), 1,776 games
+  rookies, after their 8th game      opps    : mean miss (actual - forecast) +0.151 (90% +0.011 to +0.277), 1,776 games
+  veterans, after their 8th game     targets : mean miss (actual - forecast) -0.002 (90% -0.049 to +0.047), 11,469 games
+  veterans, after their 8th game     carries : mean miss (actual - forecast) +0.015 (90% -0.024 to +0.055), 11,469 games
+  veterans, after their 8th game     opps    : mean miss (actual - forecast) +0.012 (90% -0.040 to +0.068), 11,469 games
+  I5: the rookie terms (rookie, rookie after game 8), rookies' rows targets : +0.13% (90% -0.08% to +0.36%) tie    [19:+0.1 20:+0.2 21:+0.3 22:-0.0 23:+0.2 24:+0.1] n=5,162
+  I5: the rookie terms (rookie, rookie after game 8), rookies' rows carries : +0.34% (90% -0.19% to +0.81%) tie    [19:+1.2 20:+0.5 21:+0.4 22:+0.3 23:-0.3 24:-0.3] n=5,162
+  I5: the rookie terms (rookie, rookie after game 8), rookies' rows opps    : +0.27% (90% -0.11% to +0.61%) tie    [19:+0.8 20:+0.3 21:+0.6 22:-0.2 23:+0.3 24:-0.2] n=5,162
+  I5: the rookie terms, every row                              targets : +0.01% (90% -0.01% to +0.04%) tie    [19:+0.0 20:+0.0 21:+0.0 22:-0.0 23:+0.0 24:+0.0] n=34,920
+  I5: the rookie terms, every row                              carries : +0.06% (90% -0.03% to +0.17%) tie    [19:+0.3 20:+0.1 21:-0.0 22:+0.1 23:-0.0 24:-0.0] n=34,920
+  I5: the rookie terms, every row                              opps    : +0.05% (90% -0.01% to +0.12%) tie    [19:+0.2 20:+0.1 21:-0.0 22:-0.0 23:+0.1 24:+0.0] n=34,920
+
+== I138: the chance of a snap recalibrated on listed rows (walk-forward logistic by status, from 2016)
+  I138: recalibrated chance, listed rows (unconditional)       targets : +3.89% (90% +2.03% to +5.76%) counts [19:-0.1 20:-0.3 21:-1.9 22:+11.5 23:+6.9 24:+6.4] n=4,021
+  I138: recalibrated chance, listed rows (unconditional)       carries : +3.25% (90% +0.32% to +6.27%) counts [19:+0.6 20:-4.9 21:-2.0 22:+1.3 23:+12.2 24:+11.6] n=4,021
+  I138: recalibrated chance, listed rows (unconditional)       opps    : +3.97% (90% +1.57% to +6.56%) counts [19:+0.3 20:-3.3 21:-2.6 22:+5.9 23:+11.6 24:+11.4] n=4,021
+  I138: recalibrated chance, every rostered row (unconditional) targets : +0.36% (90% +0.19% to +0.54%) counts [19:-0.0 20:-0.0 21:-0.2 22:+1.2 23:+0.8 24:+0.5] n=42,983
+  I138: recalibrated chance, every rostered row (unconditional) carries : +0.33% (90% +0.03% to +0.63%) counts [19:+0.1 20:-0.4 21:-0.2 22:+0.1 23:+1.5 24:+1.2] n=42,983
+  I138: recalibrated chance, every rostered row (unconditional) opps    : +0.43% (90% +0.17% to +0.71%) counts [19:+0.0 20:-0.3 21:-0.3 22:+0.6 23:+1.5 24:+1.2] n=42,983
+  I138: log loss of played on listed rows: raw 0.4031, recalibrated 0.3531; gain +12.43% (90% +9.49% to +14.98%); 4,021 rows
+
+== I220 and H135: off a bye (N1's flag), starters (depth 1) and backups, participation's snap share given he plays
+  I220: off-bye rows (2,103): the corrected snap share against participation's: +0.27% of the squared error (90% -0.33% to +0.83%) [19:+0.4 20:-0.5 21:+1.9 22:-1.2 23:+0.4 24:+0.7]
+    the corrections (2024's): starters +0.0032, backups -0.0152 of share
+  I220: the shipped rung with the corrected snap share, off-bye rows targets : -0.04% (90% -0.30% to +0.21%) tie    [19:+0.6 20:+0.1 21:+0.3 22:-0.8 23:-0.3 24:-0.3] n=2,103
+  I220: the shipped rung with the corrected snap share, off-bye rows carries : +0.36% (90% -0.43% to +1.28%) tie    [19:+0.3 20:-0.4 21:+2.0 22:-1.8 23:+1.4 24:+1.7] n=2,103
+  I220: the shipped rung with the corrected snap share, off-bye rows opps    : +0.09% (90% -0.56% to +0.76%) tie    [19:+0.4 20:-0.3 21:+1.7 22:-2.2 23:+0.7 24:+0.6] n=2,103
+  I220: the same, every row                                    targets : -0.01% (90% -0.03% to +0.01%) tie    [19:+0.0 20:+0.0 21:+0.0 22:-0.1 23:-0.0 24:-0.0] n=34,920
+  I220: the same, every row                                    carries : +0.03% (90% -0.03% to +0.08%) tie    [19:+0.0 20:-0.0 21:+0.2 22:-0.2 23:+0.1 24:+0.1] n=34,920
+  I220: the same, every row                                    opps    : +0.00% (90% -0.04% to +0.04%) tie    [19:+0.0 20:-0.0 21:+0.1 22:-0.2 23:+0.0 24:+0.0] n=34,920
+  H135: starters off a bye, lightest third by last-8 snap share (0.00-0.57): actual - forecast +0.22 points of share (469 games)
+  H135: starters off a bye, middle third by last-8 snap share (0.57-0.77): actual - forecast +0.54 points of share (469 games)
+  H135: starters off a bye, heaviest third by last-8 snap share (0.77-1.00): actual - forecast +0.34 points of share (470 games)
+  H135: heaviest minus lightest third: +0.12 points of share (90% -1.60 to +1.66); the claim needs +1 point or more
+  H135: backups off a bye behind the heaviest-used starters -2.52 points, behind the lightest -0.30 (1,741 backup games)
+
+== I257: plain shrinkage (a recency-weighted share pulled toward the position mean) against the local-level smoother
+  I257: the smoother's level against the pulled recency share  targets : +0.11% (90% -0.19% to +0.41%) tie    [19:-0.8 20:+0.3 21:-0.0 22:+1.2 23:-0.1 24:+0.1] n=34,920
+  I257: the smoother's level against the pulled recency share  carries : +0.22% (90% -0.43% to +0.85%) tie    [19:+0.3 20:+0.9 21:-0.0 22:+0.1 23:-1.1 24:+1.1] n=34,920
+  I257: the smoother's level against the pulled recency share  opps    : -0.56% (90% -1.03% to -0.07%) worse  [19:-1.2 20:-0.4 21:-0.7 22:+0.2 23:-1.2 24:-0.1] n=34,920
+
+(I189 rerun alone with --only189: the first run read the role table's position group, not the role; its output is replaced by this one)
+
+== I189: rung 1's pull with a k per coarse role (roles-archetypes' role, his main row last season; N2's map) against a k per position
+  test rows with last season's role: 0.762; roles [(None, 10224), ('early-down back', 4701), ('in-line', 6603), ('outside', 13221), ('receiving back', 4406), ('slot', 3828)]
+  I189: k per role against k per position                      targets : -0.11% (90% -0.24% to +0.02%) tie    [19:-0.1 20:-0.4 21:+0.1 22:-0.0 23:-0.0 24:-0.3] n=34,920
+  I189: k per role against k per position                      carries : -0.30% (90% -0.57% to -0.05%) worse  [19:-1.2 20:+0.0 21:+0.0 22:-0.8 23:-0.1 24:+0.1] n=34,920
+  I189: k per role against k per position                      opps    : -0.11% (90% -0.29% to +0.05%) tie    [19:-0.4 20:-0.2 21:+0.4 22:-0.4 23:+0.0 24:-0.1] n=34,920
