@@ -204,7 +204,7 @@ Two dreams, tagged `dream, retro 7` in IDEAS.md, each with its home (W17). Retro
 | I410 | **The ownership map:** for every consistent team measure in CONSISTENCY.md, the season-to-season carry split at once by who stayed (head coach, offensive and defensive coordinator, QB, the line's five, the top two receivers), with the coordinator table and rosters. The output is one owner per measure, or "nobody's" (the opponents' or the league's) | F385, F391, H153, P1 | 55% that 3 or more measures have a clear owner other than the head coach. 30% that an owner-change flag (shrink the measure's prior to the league when its owner leaves) pays on 1 or more boards, about +0.3% (80% −0.2% to +1.0%) | N10 (real but unpaid), which already scores every saved measure |
 | I411 | **One shift table for every change:** a single walk-forward table of shifts by kind of change (QB, head coach, coordinator, the line's starters, a top receiver out) and games since it, with the kinds pooled toward each other, in place of a shift fit for each kind alone | I41, I54, I247, F381, F382, P2's exception | 40% it ties or beats the separate shifts on their own rows while covering more kinds of change; on every row about +0.3% (80% −0.2% to +0.8%) | `team-strength`'s build, with I41, I54 and I247 |
 
-**How the dreams have done** (tested so far): still 3 of 9. No dream was tested this round (I226 and I227 wait in N6 and N5).
+**How the dreams have done** (tested so far): **4 of 10 paid**, up from 3 of 9. I189 (k from the role, retro 5's dream) graduated in N2 at +2.6%, its largest gain, though it didn't carry into player-opportunity (F357). I226 and I227 wait in N6 and N5. Four in ten is about the rate of ideas born in projects. (Corrected 2026-12-01, after the CEO's question: the first version of this line missed I189.)
 
 ### 7. New ideas and predictions
 
@@ -241,9 +241,9 @@ H165's and I262's rows are on `pcf/game-script`, where they move to N7b; the new
 
 | # | Change | Why |
 |---|---|---|
-| W22 | **A batch graduate is scored beside the composite it's homed in, in the batch.** Before a graduate is sent to a build, the batch scores it beside that build's current shipped forecast (or the yardstick's), not only beside its own board. One that ties goes to the build as "flagged: ties downstream" | Of the six N2 and N12 graduates sent to player-opportunity, one carried, and one carried on carries only. Each costs a build test and a log row; scoring in the batch costs a few minutes (P14) |
-| W23 | **Each size bet is tagged "new information" or "method" when it's written.** W19 already shapes the range by kind; the tag makes the shape checkable | P17 has held twice, both times on tags written after the result. A tag written first lets retro 8 test it properly |
-| W24 | **A home must be a build or batch that hasn't run.** When an idea or hunch is homed, its home's status is checked; a home that has run gets a second night (like N7b) | H163-H165 were homed in N7 after N7 ran; I262 sat in N7's row unrun |
+| W22 | **Accepted 2026-12-01.** **A batch graduate is scored beside the composite it's homed in, in the batch.** Before a graduate is sent to a build, the batch scores it beside that build's current shipped forecast (or the yardstick's), not only beside its own board. One that ties goes to the build as "flagged: ties downstream" | Of the six N2 and N12 graduates sent to player-opportunity, one carried, and one carried on carries only. Each costs a build test and a log row; scoring in the batch costs a few minutes (P14) |
+| W23 | **Rejected 2026-12-01.** **Each size bet is tagged "new information" or "method" when it's written.** W19 already shapes the range by kind; the tag makes the shape checkable | P17 has held twice, both times on tags written after the result. A tag written first lets retro 8 test it properly |
+| W24 | **Accepted 2026-12-01.** **A home must be a build or batch that hasn't run.** When an idea or hunch is homed, its home's status is checked; a home that has run gets a second night (like N7b) | H163-H165 were homed in N7 after N7 ran; I262 sat in N7's row unrun |
 
 **Questions for the CEO:**
 1. **Your conditional claims held 1 of 13, and your additive ones 10 of 12.** You keep writing both (your call, retro 6). Should Claude pair each conditional claim with its plain "what adds" twin, recorded as Claude's idea, so a failed condition still tests whether the plain part pays? Or keep them as worded?
@@ -251,6 +251,18 @@ H165's and I262's rows are on `pcf/game-script`, where they move to N7b; the new
 3. **N7b** (H163-H165, I262, I265): tonight after game-replay's build if the night has room, or a night of its own?
 4. **W22, W23 and W24:** accept, edit or reject each.
 5. **How are we working together?** This was four builds and four batches in three days. Is the pace right? Is there anything in the reports or questions you'd like shorter, longer or different?
+
+### The CEO's answers (2026-12-01)
+
+> "1; yes. 2a. 3a, 4; w22 and w24 agreed, w23 is rejected. 5; yes the pace is right! 7; why only two ideas from the dream session? How many total ideas do you have?"
+
+- **1, conditional claims get a plain twin.** The CEO keeps the claim as worded, and Claude writes its plain twin as Claude's idea, with odds and the same home (`CLAUDE.md`, "Football claims first"). The one open conditional hunch, H164 (safer calls when leading win more), gets its twin now: **I266** (safer calls win more than expected, whatever the score), in N7b, on `pcf/game-script`. H163 (risk by the score) and H165 (who owns the habit) aren't conditional.
+- **2a:** player-opportunity's second round runs **the next free night after game-replay's build** (`NIGHT_BATCHES.md`).
+- **3a:** **N7b runs tonight after game-replay's build if the night has room**; if not, it goes first the next night, ahead of the second round.
+- **4:** **W22 and W24 are accepted** (W22 in `NIGHT_BATCHES.md`, "How a batch runs"; W24 in `CLAUDE.md`, the retro's step 1). **W23 is rejected:** sizes keep W19's shapes, and later retros tag them after the results as this one did.
+- **5:** the pace stays.
+- **7, why only two dreams?** No rule caps them. Claude followed retro 6's count, and the counts had been shrinking: 8 at retro 4, 5 at retro 5, 2 at retro 6, 2 at retro 7. The record doesn't support shrinking them: dreams paid 4 of 10, about the project-born rate. **How many ideas:** 244 on main (61 open, 75 graduated, 108 killed), plus I263-I266 on `pcf/game-script`. 17 of them are dreams.
+- **The merge:** not yet answered.
 
 ### The case against this retro
 
