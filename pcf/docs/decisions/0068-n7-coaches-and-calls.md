@@ -28,3 +28,10 @@
    - (2) The same model without the team's rate, giving play action over expected per team-season, season r over 2022→2023 and 2023→2024.
    - I93 graduates in part (the trait) and the reweighting is killed.
 10. **No new ideas.** The consistent but unpaid measures (I71's five calls, I93's play action over expected, I21's fourth-down go rate over expected) join N10's list under I141, which scores every real-but-unpaid measure on every board. They also go in CONSISTENCY.md. The report asks the CEO whether `game-script` takes the fourth-down rate.
+
+## The CEO's answers (2026-12-01)
+
+Relayed by the build chat, quoted as given. The full text is in [N7.md](../../projects/retro/batches/N7.md#the-ceos-answers-2026-12-01).
+
+- Coordinators: "Yes, I definitely think that if we can get the data for the coordinators each year, then we should get it. If it's free and if you can get it, and we have it for like every week or every year, as far back as we go, like that would be great."
+- Vetoes: "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me. And then after everything, after all the projects, we can push to GitHub." Calls 1-10 stand.

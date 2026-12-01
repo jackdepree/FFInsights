@@ -42,3 +42,21 @@
 
 17. **The graduates go to `team-strength`:** I41, I54 and I247, with the new idea I380. It's the registry's first model that reads Elo, team-efficiency and qb-talent together (`depends_on`). A row is added to NIGHT_BATCHES' builds table. The report asks the CEO whether a short v3 should take them first.
 18. **I68's Saturday form is I51** (the probable starting QB, graduated in N1 and built in `player-opportunity`), so no new idea is opened for it.
+
+## The CEO's answers (2026-12-01)
+
+Relayed by the build chat, quoted as given. The full text is in [N4.md](../../projects/retro/batches/N4.md#the-ceos-answers-2026-12-01).
+
+- The spot-checks: "Yes, the spot checks should be those suggested for. I think those 4 are good."
+- H141: "I think we can keep Hunch 141 open for the game plan built around him part. I think that could be interesting if we can squeeze that in somewhere and try and test that."
+- The graduates' home: "I think N4 should go into team strength."
+- Vetoes: "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me. And then after everything, after all the projects, we can push to GitHub." Calls 1-18 stand.
+- The CEO's read on I54 is logged as ideas I381-I383 (below).
+
+## Calls added after the answers
+
+19. **I247's graduate becomes two bins** (under 100 dropbacks seen, 100+), by rule k. The spot-check (`n4_i247_spotcheck.py`) found two bins tie four on 2016-2024 (+2.50% against +2.53%) and do better on 2010-2015 (−0.99% against −1.69%, both ties). The earlier window ties because the gradient barely exists before 2016 (v2's miss under 100 dropbacks −0.011 against −0.069), not because of 2015 (without it −0.43%, still a tie). Nothing ships yet: `team-strength` isn't built.
+20. **H141 (5) compares within a team-season.** For each team-season with both, the mean of the backup starts less the mean of the usual starter's games (qb-talent v2's rows, `how` "usual starter"), averaged over team-seasons and resampled by team-season (1,000 draws). The play mix comes from play-by-play's regular-season runs and passes: `pass_oe` (percentage points), shotgun, air yards on attempts (sacks out), the share at 20+ air yards, and FTN's play action on attempts (2022-2024). Forced, planned and under-100 splits use v2's `how` and `st_seen`. The r with v2's miss is a reading after the game, not a pay test.
+21. **I381's first look** compares N4's games 1-4 after an in-season change with the same team's games before any change that season (`since_qb` empty), 2015-2024, by the same paired method.
+22. **I383 closes "not planned".** The psychological domain (chemistry, communication, fit as a backup) has no free data. It can be reopened if a free source turns up.
+23. **The new ideas I381, I382 and I384 are homed in `team-strength`**, with N4's graduates (the CEO's "N4 should go into team strength"). I384 (a backup start lowers the team's pass rate over expected) is H141 (5)'s pay test; H141 itself stays open.
