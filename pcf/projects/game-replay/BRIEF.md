@@ -1,6 +1,6 @@
 # Game replay: what each team earned and what bounced its way (was: game script)
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below. Named **Game replay** (`game-replay`, was `game-script`) by the CEO the same day ("So A, option A"); the exploration started the same day ("yes, please start the exploration with those methods") and ran 2026-12-01 (`EXPLORATION.md`: GO by the rule, but H158, the expert's own claim, proposed failed). The CEO chose the direction the same day: the game simulator's engine, the pre-game replay with its cone calibrated (below, word for word). The build was agreed the same day and runs tonight after the other builds. The CEO's hunches H163-H165 (the risk of a call by the score) are recorded below; where they're tested is open. The branch keeps its name, `pcf/game-script`.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below. Named **Game replay** (`game-replay`, was `game-script`) by the CEO the same day ("So A, option A"); the exploration started the same day ("yes, please start the exploration with those methods") and ran 2026-12-01 (`EXPLORATION.md`: GO by the rule, but H158, the expert's own claim, proposed failed). The CEO chose the direction the same day: the game simulator's engine, the pre-game replay with its cone calibrated (below, word for word). The build was agreed the same day and runs tonight after the other builds. The CEO's hunches H163-H165 (the risk of a call by the score) are recorded below; they're tested in night batch N7. The branch keeps its name, `pcf/game-script`.
 
 ## Why now
 
@@ -288,7 +288,7 @@ Sizes are a middle and an 80% range. Methods on the same data get a low end belo
 |---|---|---|---|---|
 | H163 | Teams call riskier plays when losing and safer ones when winning | 90% | 92% | In the second half, teams up 9+ pick calls with about 20% less spread than teams down 9+ (10% to 35%) |
 | H164 | Playing safe when winning raises the chance of winning, more the safer; risky when losing raises it too | 60% | 30% (the inverse 45%) | Leading in the second half, the safest third win about 1 point of win chance more than expected against the riskiest third (−3 to +4) |
-| H165 | How much a team's risk changes with the score follows its head coach (or coordinators) | not given yet | 55% | The tilt repeats with the same head coach at r about 0.2 (0.0 to 0.4) |
+| H165 | How much a team's risk changes with the score follows its head coach (or coordinators), season to season and team to team | 80% | 45% (the same head coach alone, 55%) | The tilt repeats with the same head coach at r about 0.2 (0.0 to 0.4); for movers about 0.15 (−0.1 to +0.4) |
 
 ### Claude's reading
 
@@ -298,3 +298,4 @@ Sizes are a middle and an 80% range. Methods on the same data get a low end belo
 - **H165:** nflverse has head coaches, not coordinators or play-callers, so the head coach is tested first. Coordinators would need a one-time list (allowed as a research case study, rule b), which is the CEO's call.
 - **Why it matters for this build:** the replay draws plays without the score, so a team protecting a lead plays the same as one chasing. If H163 holds, a score-aware replay (calls drawn by score state) is the obvious next rung for the simulator.
 
+**H165's confidence and the home** (the CEO, 2026-12-01, word for word): "I am 80% confident that it will follow a head coach or a coordinator from team to team and from season to season. And where we should test them, I think we should test them in the 9th batch N7. Pretty please." ("9th batch N7" read as night batch N7, Coaches and calls.) H163-H165 are tested there, not in this build. Coordinators wait for the CEO's call on a one-time list (rule b; a new data source needs the CEO's sign-off); until then N7 tests head coaches.
