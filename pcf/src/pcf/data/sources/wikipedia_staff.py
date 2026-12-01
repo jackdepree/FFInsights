@@ -229,10 +229,156 @@ def table() -> pl.DataFrame:
     return pl.DataFrame(rows).sort("team", "season")
 
 
+# ---- the fill: each coach's own page (the CEO, 2026-12-01: "yes fill in the missing pieces from
+# Wikipedia"). A coach's infobox lists his career as "<Team> (<years>)<br>Role" lines. Every coach
+# linked from a season page's head coach or coordinator row (or its staff box) is read, and his
+# NFL coordinator stints fill the team-seasons whose own page names none.
+
+TEAMS = sorted([*_FIXED, "LA", "LAC", "LV", "WAS"])
+_SKIP_LINK = re.compile(r":|_season$|NFL|football$|_draft$", re.I)
+_DC = re.compile(r"(?<!assistant )(?<!associate )(?<!assistant-)defensive coordinator", re.I)
+_OC = re.compile(r"(?<!assistant )(?<!associate )(?<!assistant-)offensive coordinator", re.I)
+
+
+def coach_dir() -> Path:
+    d = raw_dir() / "coaches"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _links(fragment: str) -> set[str]:
+    out = set()
+    for m in re.finditer(r'href="(?:https://en\.wikipedia\.org/wiki/|\./)([^"#?]+)"', fragment):
+        t = urllib.parse.unquote(m.group(1))
+        if not _SKIP_LINK.search(t) and t.replace("_", " ") not in _ALL_NAMES:
+            out.add(t)
+    return out
+
+
+_ALL_NAMES = {team_name(t, s): t for t in TEAMS for s in range(FIRST, LAST + 1)}
+
+
+def coach_links() -> list[str]:
+    """Every person linked from a season page's head coach or coordinator rows and staff lines."""
+    names: set[str] = set()
+    for p in raw_dir().glob("*.html"):
+        s = p.read_text(encoding="utf-8")
+        for m in re.finditer(r"<tr>(.*?)</tr>", s, re.S):
+            th = re.search(r"<th[^>]*>(.*?)</th>", m.group(1), re.S)
+            td = re.search(r"<td[^>]*>(.*?)</td>", m.group(1), re.S)
+            if th and td and re.search(r"head coach|coordinator", _text(th.group(1)), re.I):
+                names |= _links(td.group(1))
+        for m in re.finditer(r"<li>\s*([^<–]*?)\s*–\s*(.*?)</li>", s, re.S):
+            if re.search(r"head coach|coordinator", _text(m.group(1)), re.I):
+                names |= _links(m.group(2))
+    return sorted(names)
+
+
+def _coach_file(name: str) -> Path:
+    return coach_dir() / (urllib.parse.quote(name, safe="") + ".html")
+
+
+def fetch_coaches(names: Iterable[str], refresh: bool = False) -> list[tuple[str, str]]:
+    """Saves each coach page's infobox; returns the ones that failed (name, reason)."""
+    failed = []
+    for name in names:
+        dest = _coach_file(name)
+        if dest.exists() and not refresh:
+            continue
+        url = BASE + urllib.parse.quote(name)
+        try:
+            page = _get(url)
+            m = re.search(r'<table class="infobox.*?</table>', page, re.S)
+            dest.write_text(f"<!-- {url} -->\n" + (m.group(0) if m else ""), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001 (a missing page is reported, not fatal)
+            failed.append((name, str(e)[:80]))
+            log.warning("wikipedia_staff: coach %s failed: %s", name, e)
+        time.sleep(PAUSE)
+    return failed
+
+
+def _years(s: str) -> list[int]:
+    out: list[int] = []
+    for part in s.split(","):
+        m = re.match(r"\s*(\d{4})\s*(?:[–-]\s*(\d{4}|present))?", part)
+        if m:
+            a = int(m.group(1))
+            b = a if m.group(2) is None else (LAST if m.group(2) == "present" else int(m.group(2)))
+            out.extend(range(a, b + 1))
+    return out
+
+
+def career(path: Path) -> list[dict]:
+    """A coach's NFL coordinator stints: team, season, role ('oc' or 'dc'), stint's first season."""
+    s = path.read_text(encoding="utf-8")
+    cap = re.search(r'<th[^>]*class="infobox-above[^"]*"[^>]*>(.*?)</th>', s, re.S)
+    name = _text(cap.group(1)) if cap else urllib.parse.unquote(path.stem).replace("_", " ")
+    rows = []
+    for m in re.finditer(r"<li>(.*?)</li>", s, re.S):
+        x = re.match(r"^(.*?)\s*\(([^()]*\d{4}[^()]*)\)\s*;?\s*(.*)$", _text(m.group(1)))
+        if not x or x.group(1) not in _ALL_NAMES:
+            continue
+        team, yrs, role = _ALL_NAMES[x.group(1)], _years(x.group(2)), x.group(3)
+        for r, pat in (("oc", _OC), ("dc", _DC)):
+            if pat.search(role):
+                rows += [
+                    {"team": team, "season": y, "role": r, "name": name, "start": min(yrs)}
+                    for y in yrs
+                ]
+    name = re.sub(r"\s*\([^()]*\)$", "", name)  # "George Edwards (American football)"
+    return [{**r, "name": name} for r in rows if FIRST <= r["season"] <= LAST]
+
+
+def coach_stints() -> pl.DataFrame:
+    rows = [r for p in sorted(coach_dir().glob("*.html")) for r in career(p)]
+    schema = {
+        "team": pl.String,
+        "season": pl.Int64,
+        "role": pl.String,
+        "name": pl.String,
+        "start": pl.Int64,
+    }
+    return pl.DataFrame(rows, schema=schema).unique()
+
+
+def fill(t: pl.DataFrame, stints: pl.DataFrame) -> pl.DataFrame:
+    """Fills a missing OC or DC from the coaches' pages. `oc_src`/`dc_src` say where each came
+    from ("season page", "coach pages" or null); two stints in one season list both, in the
+    order they started, and count as a change."""
+    out = t
+    for r in ("oc", "dc"):
+        c = stints.filter(pl.col("role") == r).sort("start", "name")
+        c = c.group_by("team", "season", maintain_order=True).agg(
+            pl.col("name").unique(maintain_order=True).alias("_names")
+        )
+        out = out.join(c, on=["team", "season"], how="left")
+        miss = pl.col(f"{r}_open").is_null() & pl.col("_names").is_not_null()
+        out = out.with_columns(
+            pl.when(pl.col(f"{r}_open").is_not_null())
+            .then(pl.lit("season page"))
+            .when(miss)
+            .then(pl.lit("coach pages"))
+            .otherwise(None)
+            .alias(f"{r}_src"),
+            pl.when(miss).then(pl.col("_names").list.join("; ")).otherwise(pl.col(r)).alias(r),
+            pl.when(miss)
+            .then(pl.col("_names").list.first())
+            .otherwise(pl.col(f"{r}_open"))
+            .alias(f"{r}_open"),
+            pl.when(miss)
+            .then(pl.col("_names").list.len() > 1)
+            .otherwise(pl.col(f"{r}_changed"))
+            .alias(f"{r}_changed"),
+        ).drop("_names")
+    return out
+
+
 def build(teams: Iterable[str], seasons: Iterable[int] = range(FIRST, LAST + 1)) -> pl.DataFrame:
-    """Fetches what is missing, parses it all, saves `interim/coordinators/coordinators.parquet`."""
+    """Fetches what is missing (season pages, then coaches' pages), parses it all, fills the
+    gaps, saves `interim/coordinators/coordinators.parquet`."""
     failed = fetch([(t, s) for s in seasons for t in teams])
-    t = table()
+    failed += [(n, 0, r) for n, r in fetch_coaches(coach_links())]
+    t = fill(table(), coach_stints())
     out = get_config().zone("interim") / "coordinators"
     out.mkdir(parents=True, exist_ok=True)
     t.write_parquet(out / "coordinators.parquet")
@@ -243,4 +389,16 @@ def build(teams: Iterable[str], seasons: Iterable[int] = range(FIRST, LAST + 1))
     return t
 
 
-__all__ = ["build", "fetch", "parse", "table", "team_name", "title"]
+__all__ = [
+    "build",
+    "career",
+    "coach_links",
+    "coach_stints",
+    "fetch",
+    "fetch_coaches",
+    "fill",
+    "parse",
+    "table",
+    "team_name",
+    "title",
+]

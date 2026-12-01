@@ -42,3 +42,11 @@ Relayed by the build chat, quoted as given. The full text is in [N7.md](../../pr
 12. **What the table holds:** the infobox's head coach and coordinator rows (which can list a mid-season change), else the final staff box (`{{NFL final staff}}`). The opening holder is the first name listed. A change is flagged when two names or a note ("fired", "interim", ...) appear. The table is retrospective (DATA_SOURCES.md has its known-at rule). 608 team-seasons; the DC is named for 516, the OC for 517. A parser test runs on three saved fragments (`tests/fixtures/wikipedia_staff/`).
 13. **I251's coordinator pairs:** the DC at season t's end (the staff box's last name, else the infobox's) against t+1's opening DC. Names match after dropping notes, periods, suffixes and middle names. A pair without both DCs drops (139 of 576).
 14. **I251 stays killed as worded.** The DC carry is finding F391, and I385 (a new DC resets the faced pass-rate tendency) is homed in `game-script`'s build.
+
+## Calls added: the fill from coaches' pages (2026-12-01)
+
+The CEO, 2026-12-01: "yes fill in the missing pieces from Wikipedia."
+
+15. **The fill reads each linked coach's own page.** The candidates are every person linked from a season page's head coach or coordinator rows and staff lines (528). Only the infobox is kept. A career line counts when its team is an NFL team's name that season and its role says "offensive coordinator" or "defensive coordinator" (not "assistant" or "associate"). A team-season whose season page names a coordinator keeps it; the coach pages only fill blanks (`oc_src`, `dc_src`). Two stints in one season list both, earlier start first, and count as a change. Checked where both sources name someone: 99% agree.
+16. **I251's split is re-run on the filled table**, unchanged otherwise. F391 is updated, not replaced: its first-run numbers stay in its row and in N7.md.
+17. **The CEO's game-script answer is idea I400** (play-calling tendencies within down bins, as coach and coordinator inputs), homed in `game-script`'s build with I385.
