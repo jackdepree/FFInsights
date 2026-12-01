@@ -1,6 +1,6 @@
 # Game replay: what each team earned and what bounced its way (was: game script)
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below. Named **Game replay** (`game-replay`, was `game-script`) by the CEO the same day ("So A, option A"); the exploration started the same day ("yes, please start the exploration with those methods") and ran 2026-12-01 (`EXPLORATION.md`: GO by the rule, but H158, the expert's own claim, proposed failed). The CEO chose the direction the same day: the game simulator's engine, the pre-game replay with its cone calibrated (below, word for word). The build is drafted below for agreement. The branch keeps its name, `pcf/game-script`.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below. Named **Game replay** (`game-replay`, was `game-script`) by the CEO the same day ("So A, option A"); the exploration started the same day ("yes, please start the exploration with those methods") and ran 2026-12-01 (`EXPLORATION.md`: GO by the rule, but H158, the expert's own claim, proposed failed). The CEO chose the direction the same day: the game simulator's engine, the pre-game replay with its cone calibrated (below, word for word). The build was agreed the same day and runs tonight after the other builds. The CEO's hunches H163-H165 (the risk of a call by the score) are recorded below; where they're tested is open. The branch keeps its name, `pcf/game-script`.
 
 ## Why now
 
@@ -216,7 +216,7 @@ Gains are percent of the base's squared error, leave-one-season-out, with 90% in
   - The CEO's gut agrees with the 0.84 points a game.
   - The score-state point (safe when leading, risky when trailing, and it differs by coach) is a football claim. Expected points don't see the score; win chance does. It waits for the CEO's call on logging it as a hunch with a confidence.
 
-## The build (draft, for the CEO's agreement)
+## The build (agreed 2026-12-01: "So I agreed to the build draft")
 
 **The question:** before kickoff, what's the spread of ways the next game could go? The answer is each game's replayed scores, run 1,000 times from both teams' recent plays. It gives the margin and the total as a mean and a range (q10, q50, q90), plus the draws themselves for the game simulator.
 
@@ -259,7 +259,7 @@ Gains are percent of the base's squared error, leave-one-season-out, with 90% in
 
 **The backlog in this build:** I263 is the whole build. I265 (a coach's fourth-down habit and the total) stays in night batch N7, though rung 4 reads the same measure. No other open idea fits.
 
-**When:** the CEO's call.
+**When:** tonight, in the build chat, after the other agreed builds (the CEO, 2026-12-01: "I'll give you the go for tonight, and it can go after the other builds or whatever"). Order: line-play, player-opportunity, dline-play, then game-replay.
 
 ## The build's odds (Claude, 2026-12-01, before any build result)
 
@@ -277,3 +277,24 @@ Sizes are a middle and an 80% range. Methods on the same data get a low end belo
 | B8 | The best rung beats its 19 shuffled copies | 75% | |
 | B9 | The replay's cone beats the closing spread's own cone | 5% | |
 | B10 | A rung reverses on 2008-2015 (W14's block) | 10% | |
+
+## The CEO's agreement and three new hunches (2026-12-01, word for word)
+
+> So I agreed to the build draft. I'll give you the go for tonight, and it can go after the other builds or whatever. But so for the fourth down point, I think it could almost be like two kinds of hunches. I think it would be interesting to see if we can measure plays by like how much variance does like an offensive call or a defensive call, like maybe a blitz has higher variance, like it gives up, sometimes it gives up really big plays, but also you can get a sack and you can get a lot of good points for the defense based on that, like or you can decrease the points for the offense. So some plays have more variability, obviously, like play calls, and it would be interesting to see if we could measure, like, okay, do teams play riskier when they are losing? First of all, I would say 90% confident that teams play riskier when they're losing, and that they play safer when they are winning. They like they'll take a knee, like that's one example, like super safe, like there's basically zero variance in taking a knee, but you basically guarantee that you win. Or maybe you run the ball when you're trying to run out the clock or whatever, and instead of throwing. So, and then number two would be, if you do play safe, does that increase your chances of winning if you're already winning? And the same, like the reverse, the inverse would be, if you're losing and you play risky, does that increase the chance of winning? And then it would also be interesting, and I would say there's probably 50%, I would say 60%, actually not 50, I would say 60% chance that is the case, that you progressively get more and more likely, to win as you play safe, when you're winning. And then I guess those are my two hunches. So, I guess my third hunch could be like, well, does it follow head coaches? Like, could this be applied to schemes? Does it follow head coaches? Does it follow coordinators, like play calling and like what you're trying to do within a game and within a situation?
+
+**The build:** agreed, for tonight, after the other builds (above).
+
+| # | The claim | The CEO | Claude (the claim as worded) | Claude's size (middle, 80% range) |
+|---|---|---|---|---|
+| H163 | Teams call riskier plays when losing and safer ones when winning | 90% | 92% | In the second half, teams up 9+ pick calls with about 20% less spread than teams down 9+ (10% to 35%) |
+| H164 | Playing safe when winning raises the chance of winning, more the safer; risky when losing raises it too | 60% | 30% (the inverse 45%) | Leading in the second half, the safest third win about 1 point of win chance more than expected against the riskiest third (−3 to +4) |
+| H165 | How much a team's risk changes with the score follows its head coach (or coordinators) | not given yet | 55% | The tilt repeats with the same head coach at r about 0.2 (0.0 to 0.4) |
+
+### Claude's reading
+
+- **The measure (all three):** a call's risk is the league's spread of outcomes (sd of EPA) for that call in that situation, fit on other seasons. Offense: run or pass, the pass's depth, shotgun. Defense: the blitz (participation, 2016 on); FTN's coverage from 2022. A kneel has almost no spread; a deep shot a lot. The mean (expected points) and the spread are kept apart, so "safe" doesn't just mean "bad".
+- **H163** is close to certain as worded (kneels and the four-minute offense are the plain cases). The interesting part is its size, and whether it shows before the fourth quarter.
+- **H164 is a causal claim, and the hard one.** The trap: a team that can afford to play safe may be the team with the better defense or the bigger lead. The test compares teams in the same score, clock and field state, after both teams' strength, and checks whether the safer ones win more than expected. Win chance is refit out of sample (nflverse's is in-sample before 2020).
+- **H165:** nflverse has head coaches, not coordinators or play-callers, so the head coach is tested first. Coordinators would need a one-time list (allowed as a research case study, rule b), which is the CEO's call.
+- **Why it matters for this build:** the replay draws plays without the score, so a team protecting a lead plays the same as one chasing. If H163 holds, a score-aware replay (calls drawn by score state) is the obvious next rung for the simulator.
+
