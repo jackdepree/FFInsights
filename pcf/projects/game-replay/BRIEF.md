@@ -191,6 +191,16 @@ Gains are percent of the base's squared error, leave-one-season-out, with 90% in
 
 **The obvious-input check:** the earned margin sits beside the team's real margin and Elo, the inputs most likely to carry it already.
 
+## The exploration's verdicts (closed by the CEO, 2026-12-01: "And yes, you can close all those as you propose them")
+
+| # | The claim | Verdict | Real? | Pays? |
+|---|---|---|---|---|
+| H158 | A replayed score forecasts the next game better than the real one | Failed | Partly (the score is partly luck) | No |
+| H159 | The first quarter is associated with the second, beyond the ratings | Held, small (a tie on 2016-2024) | Yes, small | Not tested |
+| H160 | A big turnover changes how the teams play afterwards | Failed | No | Not tested |
+| H161 | Halftime adjustments repeat with the same coach | Failed | No | No |
+| H162 | Some coaches' calls are better than their results show | Held: real and measurable (fourth downs) | Yes | No |
+
 ## The CEO's direction after the exploration (2026-12-01, word for word)
 
 > I think the game replay should be the game simulator's engine with the calibrated version. I would still kind of be interested. I don't know if that's part of the simulation and the cone calibration, but I'd be interested if we summed up every play and the corresponding expected points on that play, and then we compared both teams and does that predict future game scores or future margins better than the real margin of the current game? That's kind of like looking at every single play and saying, well, how many expected points did they even expect to get? And then also, I think you mentioned what if we shuffled plays around to see randomly to see if we would get different results within the game, and that would also be interesting. I don't know if this is part of the simulation or not. And then for my gut feeling, I think that 0.84 points per game makes sense. I think a lot of times teams do kick instead of go for it on 4th down. I think some teams might go for it a little bit too often, especially when they're winning, because when you're winning, you want to play safe and you don't want to give your opponent the opportunity to take back the lead. But when you're losing, obviously you want to play risky and you want to increase the variance because you want to increase the chance that you can take back the lead. So I think it can flip-flop between persons, or between coaches, I mean. But yeah, I do see that a lot of times coaches will play it safe when they are actually giving up points, or at least expected points.

@@ -1,6 +1,6 @@
 # game-replay: the exploration
 
-> **Status:** explored 2026-12-01 (the CEO: "yes, please start the exploration with those methods"), discovery only, regular seasons 2006-2024 (the 2025 vault untouched). Four looks in `explore/` (scripts and their outputs; every script re-runs to the same output, checked twice). **GO by the rule, but the expert's own claim failed:** the replayed score doesn't forecast better than the real one. The verdicts below are proposed; the CEO closes the hunches.
+> **Status:** explored 2026-12-01 (the CEO: "yes, please start the exploration with those methods"), discovery only, regular seasons 2006-2024 (the 2025 vault untouched). Four looks in `explore/` (scripts and their outputs; every script re-runs to the same output, checked twice). **GO by the rule, but the expert's own claim failed:** the replayed score doesn't forecast better than the real one. The CEO closed the five hunches as proposed on 2026-12-01 and chose the direction: the game simulator's engine (`BRIEF.md`).
 
 **What we expect** is in `BRIEF.md` (expected goals, for football). Only what went against it is explained in detail below.
 
@@ -48,9 +48,9 @@
 - **Fumble recoveries are pure luck** (split-half r −0.08, season to season 0.04). The others repeat a little: field goals 0.14 season to season, extra points 0.13, return touchdowns 0.14 (kickers and return teams), fourth-down conversions 0.01.
 - **The real margin is already close to earned:** r with the EPA margin 0.987, with the earned margin 0.90, with the replayed margin 0.82.
 
-## The hunches (proposed verdicts; the CEO closes)
+## The hunches (closed by the CEO, 2026-12-01, as proposed: "And yes, you can close all those as you propose them")
 
-| # | The claim | CEO | Claude | Proposed verdict | Real? | Pays? |
+| # | The claim | CEO | Claude | Verdict | Real? | Pays? |
 |---|---|---|---|---|---|---|
 | H158 | The final score is partly luck, and a replayed score forecasts the next game better than the real one | 75% | 65% | **Failed** | Partly | No |
 | H159 | A team's first quarter is associated with its second, beyond its rating | 60% | 70% | **Held, small** (a tie on 2016-2024) | Yes, small | Not tested |
