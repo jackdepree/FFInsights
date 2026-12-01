@@ -2,7 +2,7 @@
 
 > Written by Claude when the build finished (2026-12-01, overnight, after line-play's). Status `validating`. The CEO's answers (2026-12-01: the spot-check, the adjustment, fading priors, no vetoes) are in "The CEO's answers" below. History v2 is run `e460feda`.
 
-**Date:** 2026-12-01 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0065](../../docs/decisions/0065-dline-play-build.md) (calls 1-51; 43-51 after the CEO's answers, 2026-12-01) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `dline-play`, run `99575a2f2c1645fcb40ce6cf345d4427` · **Code:** `pcf.experts.dline_play` (`python -m pcf.experts.dline_play.run <step>`)
+**Date:** 2026-12-01 · **Brief:** [BRIEF.md](BRIEF.md) · **Decisions:** [0065](../../docs/decisions/0065-dline-play-build.md) (calls 1-54; 43-54 after the CEO's answers, 2026-12-01) · **Odds:** [build/ODDS.md](build/ODDS.md), written before any result · **MLflow experiment:** `dline-play`, run `99575a2f2c1645fcb40ce6cf345d4427` · **Code:** `pcf.experts.dline_play` (`python -m pcf.experts.dline_play.run <step>`)
 
 ## In short
 
@@ -230,7 +230,7 @@ The odds (D1-D10, S3-S5) were written before these tests (`build/ODDS.md`).
 
 **What ships now (v2, run `e460feda`):**
 - `matchup_pressure_next_game` and `front_pass_next_game`: with last season's pass rating fading in;
-- `front_run_next_game`: with last season's run rating at full weight;
+- `front_run_next_game`: with last season's run rating at full weight (a fade was tried after the merge and dropped);
 - the rest unchanged.
 
 Coverage of the 80% ranges on 2018-2024: matchup pressure 79.7%, matchup stuffs 81.3%, the front's pass next game 81.3%, its run next game 81.3%, rest of season 82.9%, next season 82.6%.
@@ -240,8 +240,19 @@ Coverage of the 80% ranges on 2018-2024: matchup pressure 79.7%, matchup stuffs 
 - **Failed:** D2 (20%), D4 (30%), D5 (75%: the run fade lost), D8 (35%: the sum at weight 1 lost, as I leaned), D10 (45%).
 
 **Open questions for the CEO, from the answers:**
-1. **Switch to your form of the adjustment?** It ties the build's (fitted), reads more plainly, and leaves out rematches with the same front. Switching changes the columns, so it needs its own leakage pass and history. My lean is to keep the build's form and save yours as a reading. Either is adjusted, as you asked.
-2. **Last season's run rating stays at full weight all season** in both builds (fading it loses). Is that the prior you meant, or should runs fade anyway?
+1. *(Not answered after the merge: the build's form stays.)* **Switch to your form of the adjustment?** It ties the build's (fitted), reads more plainly, and leaves out rematches with the same front. Switching changes the columns, so it needs its own leakage pass and history. My lean is to keep the build's form and save yours as a reading. Either is adjusted, as you asked.
+2. *(Answered after the merge: full weight, after a trial of fading; see below.)* **Last season's run rating stays at full weight all season** in both builds (fading it loses). Is that the prior you meant, or should runs fade anyway?
+
+## The CEO's answers (2026-12-01, after the merge)
+
+- **The run prior: fading was tried at the CEO's ask, then dropped.** The CEO first said "I think we can far away the run prior" (read as "fade away"). The front's own run rating (`front_run_next_game`) faded last season's rating, its half-life capped at 4 games (decision 0065, call 52). It cost:
+  - **next game:** −0.46% (−0.78 to −0.14) against the full-weight prior, a tie with no prior (−0.01%);
+  - **rest of season:** −1.85% (reported only: that quantity ships without a prior);
+  - **next season:** nothing.
+- **Then the CEO chose full weight:** "Okay, so based on what you just said, I think we should definitely, let's keep the prior full season, full weight. We don't need to fade it away." `front_run_next_game` is back at full weight (call 54), and history v2 (run `e460feda`) is pinned again. The trial's v3 (run `5cd497c7`) is kept in MLflow, unpinned. `matchup_stuff_next_game` never changed.
+- **Your form of the adjustment:** not answered, so the build's form stays.
+
+**Bets (R4, R5):** R4 (70%, the fade loses next game) held, inside my range. R5 (75%, it loses over the rest of the season) held, larger than my range.
 
 ## Open questions for the CEO (the build's, answered 2026-12-01)
 

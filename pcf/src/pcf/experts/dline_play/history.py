@@ -16,7 +16,8 @@ MLflow attempt. Each variant is `outputs/dline-play/<variant>/<run_id>/history.p
     (the offense's habit out), from its sacks-and-hits effect, with (v2) last season's pass rating
     fading in (no rest-of-season pass quantity: it doesn't beat its copies, B14);
   - `front_run_next_game`: the same for stuffs, with (v2) last season's run rating at full weight
-    (fading it loses); `front_run_rest_of_season`: from the stuff effect alone;
+    (a fade capped at 4 games was tried at the CEO's ask and lost; the CEO chose full weight, call 54);
+    `front_run_rest_of_season`: from the stuff effect alone;
   - columns beside every row: `d_sh`, `d_st` (the defense's pulled effects), `o_sh`, `o_st`
     (the offense's), `ravg` (the expected front's rushers' average), `star_out`.
 - `between_seasons` (retrospective, per defense and target season, keys `team` (the defense),
@@ -243,6 +244,7 @@ def save(no_log: bool = False) -> dict:
                 "adjustment",
                 "fading_prior",
                 "spotcheck_f317",
+                "run_fade",
             ):
                 p = K.report_dir() / f"{name}.txt"
                 if p.exists():

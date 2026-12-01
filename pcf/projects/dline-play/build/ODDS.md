@@ -85,3 +85,17 @@ The CEO asked for the spot-check of F317 (run defense as the front's stronger ha
 | D8 | The CEO's sum at weight 1 (no weights fit, unpulled 8-game rates) beats the league average on sacks and hits | 35% | −1% (−5% to +1%) |
 | D9 | Adjusting gains more over raw in the front's most lopsided third of schedules than in the other two thirds (pressure) | 65% | +0.4% (−0.2% to +1.2%) in the lopsided third |
 | D10 | Adjusting gains more over raw in weeks 1-4 than in weeks 9 on (pressure) | 45% | |
+
+## The CEO's answers after the merge (2026-12-01): odds before the run-prior fade
+
+The CEO: "I think we can far away the run prior" (read by the build chat as "fade away"). Last season's run rating fades in both builds, with the half-life capped at 4 games so it's mostly gone by midseason. Bets written before it ran (Claude, 2026-12-01, 14:25 local):
+
+| # | Bet | Odds | Size (middle, 80% range) |
+|---|---|---|---|
+| R1 | line-play: the capped run fade loses to the constant run prior, next game (`line_run_next_game`) | 75% | −0.4% (−0.8% to −0.1%) |
+| R2 | line-play: it loses to the constant prior over the rest of the season | 85% | −1.5% (−3% to −0.3%) |
+| R3 | line-play: the capped run fade still beats no prior, next game | 40% | +0.3% (−0.3% to +0.9%) |
+| R4 | dline-play: the capped run fade loses to the constant prior on the front's own run rating, next game (`front_run_next_game`) | 70% | −0.25% (−0.5% to +0.05%) |
+| R5 | dline-play: the same on the front's rest of season | 75% | −0.6% (−1.5% to 0%) |
+
+Next season's forecasts don't read the in-season prior, so the fade can't move them: no bet.

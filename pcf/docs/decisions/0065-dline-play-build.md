@@ -139,3 +139,22 @@ The build chat's instructions: run the spot-check; re-run rung 4 on line-play's 
 ## At the merge (2026-12-01)
 
 Merged into main with line-play on the CEO's approval (2026-12-01: "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me."). The spot-check (F317) held and changed nothing beyond the CEO's asks. Status done; the vault stays closed.
+
+## The CEO's answers (2026-12-01, after the merge)
+
+Relayed by the build chat after line-play and dline-play were merged into main. The CEO's words:
+- **On the run prior:** "I think we can far away the run prior." The build chat read "far away" as "fade away": fade last season's run rating like the pass rating, the CEO's call over the data and rule k.
+- The question on switching to the CEO's own form of the adjustment wasn't answered, so the build's form stays (my lean, call 46).
+
+On branch `claude/line-run-prior-fade`, from main. Odds R4 and R5 were written first (`build/ODDS.md`).
+
+52. **The front's run prior's fade, tried at the CEO's ask, its half-life capped at 4 games** (line-play's `RUN_HALF`, decision 0064 call 55), on `front_run_next_game`. Uncapped, the pick chose 16 games in every season; capped, 4 in every season (`build/run_fade.txt`, `ceo.run_fade`).
+    - **Its cost, next game:** −0.46% (−0.78 to −0.14) against the constant prior (weeks 1-4 −0.47%); against no prior, −0.01%, a tie. The uncapped fade would have cost −0.15%.
+    - **Over the rest of the season** (reported only: `front_run_rest_of_season` ships without a prior, as before): a capped fade would cost −1.85% (−3.46 to −0.33) against the constant prior.
+    - **Next season** (`front_run_next_season`): no cost; it doesn't read the in-season prior.
+    - `matchup_stuff_next_game` keeps last season's run rating at full weight (rung 2): the CEO's answer was relayed for `front_run_next_game`. Fading it too is a question for the CEO.
+53. **History v3 (the trial):** MLflow run `5cd497c7e16c4290aec6fe94e0a6efb7`, after the leakage checks reran (all pass). Only `front_run_next_game` moved. It stays in MLflow and the outputs but is no longer pinned (call 54).
+
+**The CEO's choice after the trial (2026-12-01, relayed by the build chat):** "Okay, so based on what you just said, I think we should definitely, let's keep the prior full season, full weight. We don't need to fade it away."
+
+54. **The front's run prior is back at full weight; the registry pins history v2 again.** `front_run_next_game` reads last season's run rating unfaded again; the capped fade stays as `ceo.run_fade`'s report. Rebuilt, the in-season history equals v2 (run `e460feda`) to the last digit, so v2 is pinned again. `matchup_stuff_next_game` was never changed.
