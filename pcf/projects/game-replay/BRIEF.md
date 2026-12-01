@@ -1,6 +1,6 @@
 # Game replay: what each team earned and what bounced its way (was: game script)
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below. Named **Game replay** (`game-replay`, was `game-script`) by the CEO the same day ("So A, option A"); the exploration started the same day ("yes, please start the exploration with those methods") and ran 2026-12-01 (`EXPLORATION.md`: GO by the rule, but H158, the expert's own claim, proposed failed). The CEO's direction next. The branch keeps its name, `pcf/game-script`.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below. Named **Game replay** (`game-replay`, was `game-script`) by the CEO the same day ("So A, option A"); the exploration started the same day ("yes, please start the exploration with those methods") and ran 2026-12-01 (`EXPLORATION.md`: GO by the rule, but H158, the expert's own claim, proposed failed). The CEO chose the direction the same day: the game simulator's engine, the pre-game replay with its cone calibrated (below, word for word). The build is drafted below for agreement. The branch keeps its name, `pcf/game-script`.
 
 ## Why now
 
@@ -190,3 +190,80 @@ Gains are percent of the base's squared error, leave-one-season-out, with 90% in
 - the replay's own noise (seeds).
 
 **The obvious-input check:** the earned margin sits beside the team's real margin and Elo, the inputs most likely to carry it already.
+
+## The CEO's direction after the exploration (2026-12-01, word for word)
+
+> I think the game replay should be the game simulator's engine with the calibrated version. I would still kind of be interested. I don't know if that's part of the simulation and the cone calibration, but I'd be interested if we summed up every play and the corresponding expected points on that play, and then we compared both teams and does that predict future game scores or future margins better than the real margin of the current game? That's kind of like looking at every single play and saying, well, how many expected points did they even expect to get? And then also, I think you mentioned what if we shuffled plays around to see randomly to see if we would get different results within the game, and that would also be interesting. I don't know if this is part of the simulation or not. And then for my gut feeling, I think that 0.84 points per game makes sense. I think a lot of times teams do kick instead of go for it on 4th down. I think some teams might go for it a little bit too often, especially when they're winning, because when you're winning, you want to play safe and you don't want to give your opponent the opportunity to take back the lead. But when you're losing, obviously you want to play risky and you want to increase the variance because you want to increase the chance that you can take back the lead. So I think it can flip-flop between persons, or between coaches, I mean. But yeah, I do see that a lot of times coaches will play it safe when they are actually giving up points, or at least expected points.
+
+**The direction:** the game simulator's engine: the pre-game replay with its cone calibrated (the exploration's option 1, I263).
+
+### Claude's reading
+
+- **Summing each play's expected points:** read as each play's expected points added (EPA), summed for each team and differenced. That's the exploration's EPA margin, already tested. Over the last 8 it forecasts next game's margin a hair worse than the real margin (−0.18%, 90% −0.32% to −0.03%), and ties beside Elo (−0.06%) and the spread (+0.01%).
+  - **A second reading is new: the chances margin.** It's the expected points each drive offered at its start (what the field position gave), summed, team minus opponent. It separates the chances a team got from what it did with them. The build tests it as an input (B7).
+- **Shuffling the plays:** the exploration's replay is that shuffle, inside situation buckets: a team's plays redrawn by down, distance and field zone. Within a game the results differ a lot: the margin's sd across replays is 12.5 points. The plain shuffle (plays drawn with no buckets) is the simpler version, so it becomes a rung, and a tie goes to it (rule k).
+- **Fourth downs:**
+  - The CEO's gut agrees with the 0.84 points a game.
+  - The score-state point (safe when leading, risky when trailing, and it differs by coach) is a football claim. Expected points don't see the score; win chance does. It waits for the CEO's call on logging it as a hunch with a confidence.
+
+## The build (draft, for the CEO's agreement)
+
+**The question:** before kickoff, what's the spread of ways the next game could go? The answer is each game's replayed scores, run 1,000 times from both teams' recent plays. It gives the margin and the total as a mean and a range (q10, q50, q90), plus the draws themselves for the game simulator.
+
+**The terms:**
+- **The pre-game replay:** the exploration's drive replay, run forward.
+  - A team's snaps are drawn half from its offense's last 8 games and half from what the opponent's defense allowed in its last 8 (the matchup). They use the exploration's situation buckets, mixed with the league's snaps at n/(n+5).
+  - The number of drives a team gets is its last-8 mean. Each drive starts at a field position drawn from its last-8 drive starts.
+  - Fourth downs follow the league's choices, and kicks are made at the league's rate for their distance.
+- **The cone:** the replayed margin's and total's quantiles. Its width is scaled once, by a factor fit on earlier seasons (walk-forward). A replay of a team's own plays can run too wide or too narrow: the exploration's post-game cone held 97.6% of games inside its 80% band.
+- **The plain shuffle:** the same replay with no situation buckets, so any of the team's snaps can be drawn on any down.
+- **The chances margin:** each drive's expected points at its start, summed, team minus opponent. The expected points come from a table by field position, fit on other seasons.
+
+**Timing (rule m):** in season. Every input comes from completed games before kickoff, and the replay runs between games. A post-game mode (the exploration's replay of a finished game, with its luck items) is kept for reports, not forecasts.
+
+**The ladder** (rule k; the tie goes to the simpler rung, named first):
+0. **The simple cone:** the margin centred on Elo's forecast and the total on both teams' last-8 points, with a normal width fit on earlier seasons. Elo's own q10-q90 are reported beside it.
+1. **The plain shuffle** (the CEO's method): the pre-game replay with no situation buckets, the width scaled.
+2. **The situation replay:** rung 1 with the exploration's buckets (down group, distance, red zone).
+3. **Recentred:** the cone's shape from the better of rungs 1 and 2, moved to Elo's mean margin. The replay supplies the spread of outcomes; the rating supplies the centre.
+4. **The coaches' own fourth-down choices** in place of the league's: each head coach's go rate over the cell's expected, pulled (H162's measure).
+- **No trees:** the replay has no fitted model for trees to replace.
+- **The chances margin (B7)** is tested apart from the ladder (it's cheap): as an input on next game's margin, beside the real margin and Elo.
+
+**Targets:** next game's home margin and total points, in regular seasons. The test seasons are 2016-2024, where Elo's history exists; the walk starts in 2008.
+
+**The tests:**
+- **Calibration:** 80% bands cover 75-85% of games on the test seasons, for both margin and total. The PIT histogram is flat within its noise.
+- **The range score** (pinball loss over q10, q50 and q90), against rung 0 and against Elo's own quantiles. The tie goes to the simpler rung.
+- **The expert's bar:** beats 19 shuffled copies (team pools swapped among teams in the same week) and adds no noise.
+- **The market, reported:** the closing spread and total with a normal width, as a cone of their own.
+- **Gains per season (W13)** for every rung. **The earlier-seasons check (W14)** runs on 2008-2015; a reversal blocks shipping.
+- **Leakage:** the stacked checks. The pools hold only completed games before kickoff.
+- **The vault (2025) stays closed.**
+
+**Outputs,** per game, as a walk-forward history in the standard schema (rule e):
+- home and away points, margin and total, each with mean, q10, q50 and q90;
+- 200 saved draws a game, for the game simulator.
+
+**It feeds:** the game simulator (the engine), outcome distributions, the market's spread and total ranges, and reports (through the post-game mode).
+
+**The backlog in this build:** I263 is the whole build. I265 (a coach's fourth-down habit and the total) stays in night batch N7, though rung 4 reads the same measure. No other open idea fits.
+
+**When:** the CEO's call.
+
+## The build's odds (Claude, 2026-12-01, before any build result)
+
+Sizes are a middle and an 80% range. Methods on the same data get a low end below zero.
+
+| # | Bet | Odds | Size |
+|---|---|---|---|
+| B1 | The replay's scaled 80% band covers 75-85% of games on the margin | 55% | coverage about 79% (80% 74% to 84%) |
+| B2 | The best replay rung (1 or 2) beats rung 0 on the margin's range score | 20% | −0.5% (80% −2.0% to +0.8%) |
+| B3 | Rung 3 (the replay's shape on Elo's centre) beats rung 0 on the margin | 35% | +0.3% (80% −0.5% to +1.2%) |
+| B4 | The best replay rung beats rung 0 on the total's range score | 40% | +0.5% (80% −1.0% to +2.0%) |
+| B5 | The plain shuffle ties the situation replay (so it ships) | 55% | |
+| B6 | Rung 4 (coaches' own fourth-down choices) clears rung 3 | 15% | +0.05% (80% −0.2% to +0.3%) |
+| B7 | The chances margin beats the real margin on next game's margin (last 8) | 25% | −0.3% (80% −1.5% to +0.8%); beside Elo, it adds: 15% |
+| B8 | The best rung beats its 19 shuffled copies | 75% | |
+| B9 | The replay's cone beats the closing spread's own cone | 5% | |
+| B10 | A rung reverses on 2008-2015 (W14's block) | 10% | |
