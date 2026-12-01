@@ -1,0 +1,31 @@
+# line-play: the line's pass rating with the starter's own part out, both ways (the CEO, 2026-12-01)
+
+Started 2026-12-01 07:58 local.
+
+## Next game, the line's own pressure (`poe_q` = poe less the starter's part), 2018-2024
+
+- the line's window alone vs the league average: +1.78% (+0.16 to +3.54), n 3,710 -> clears
+    by season: 2018 +3.3%; 2019 -3.5%; 2020 +1.5%; 2021 +2.8%; 2022 +6.2%; 2023 +4.5%; 2024 -2.6%
+- C1: the window with each past game's starter's part out (m_shq) vs the plain window (m_sh): -0.47% (-0.72 to -0.19), n 3,710 -> below
+    by season: 2018 -1.0%; 2019 +0.4%; 2020 -0.7%; 2021 -0.5%; 2022 -0.8%; 2023 -0.5%; 2024 -0.3%
+- C2: the QB-adjusted rating (m_shq) against 19 copies: +1.33% (-0.28 to +3.04), n 3,710; 19 copies' best +0.11% -> does not count; range score +0.96% better than the league average's range; 80% range covers 81.7%
+- the shipped rating (m_sh, fit on the line's own pressure) against 19 copies: +1.78% (+0.16 to +3.54), n 3,710; 19 copies' best +0.08% -> counts; range score +1.16% better than the league average's range; 80% range covers 81.7%
+
+- C3: the rating's correlation with the starter's part (team-games 2018-2024): old rating +0.338; the plain window fit on the line's own pressure +0.338; the adjusted window +0.221
+  the scale behind it, a reading: a starter's ridge value moves a game's rate by (per unit) pressure: movers 1.25; pressure: stayers 2.95; pressure: within team-seasons 2.40; sacks and hits: movers 1.26; sacks and hits: stayers 1.94; sacks and hits: within team-seasons 0.91; mover team-games 512
+  movers carry their value at about 1 (the line is new), stayers at about 3 (the line came with them), so the adjustment takes the ridge's value as is (scale 1)
+- reading: the old rating (fit on poe) scored on the line's own pressure: +1.40% (-0.39 to +3.31), n 3,710 -> tie
+    by season: 2018 +2.7%; 2019 -4.4%; 2020 +1.1%; 2021 +2.8%; 2022 +6.4%; 2023 +4.6%; 2024 -3.5%
+
+## Rest of season, the line's own pressure (`poe_rest_q`)
+
+- the adjusted window (m_shq) vs the plain window, rest of season: -2.50% (-3.80 to -1.22), n 3,710 -> below
+    by season: 2018 -3.4%; 2019 +1.0%; 2020 -2.1%; 2021 -3.3%; 2022 -4.3%; 2023 -2.3%; 2024 -2.8%
+- the QB-adjusted rating (m_sh) against 19 copies, rest of season: +8.19% (+1.31 to +14.74), n 3,710; 19 copies' best +0.05% -> counts; range score +3.67% better than the league average's range; 80% range covers 84.6%
+- reading: pressure_next_game (line + starter) with the adjusted window in place of the plain one: -0.07% (-0.25 to +0.11), n 3,710 -> tie
+    by season: 2018 -0.5%; 2019 +0.4%; 2020 +0.1%; 2021 +0.0%; 2022 -0.2%; 2023 -0.1%; 2024 -0.3%
+
+Earlier seasons (W14): the starter's part needs participation's ridge (2016 on), so before 2017 every `qb_pm` is 0 and the QB-adjusted rating equals the old one there. The old rating's earlier-seasons check (F308: +5.2% on 2008-2015) is the only one possible.
+
+**Ships:** line_pass = m_sh on the line's own pressure
+Ended 2026-12-01 07:58 local.

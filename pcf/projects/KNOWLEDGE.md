@@ -449,3 +449,35 @@
 | `qb-talent#F187` | A QB's style ability repeats (stayers 0.62, movers 0.38) and forecasts nothing beside each outcome's own rate (sacks, rushing, pass rate over expected) | strong | [RESULTS.md](qb-talent/RESULTS.md) |
 | `qb-talent#F188` | Rung 2 adds +1.09% to the yardstick's passing yards next game beside participation (v2's backup-start offset ties there); v2's starter difference adds +0.88% beside team-efficiency's ratings (v1's added nothing) | suggestive | [RESULTS.md](qb-talent/RESULTS.md) |
 | `qb-talent#F189` | qb-talent's 80% ranges cover 81-83% except rest of season (75.7%) and next season under 300 dropbacks (73.7%) | strong | [RESULTS.md](qb-talent/RESULTS.md) |
+| `line-play#F300` | Sacks and QB hits over expected stand in live for the line's pressure: r 0.74 per team-season, 0.53 per team-game; they repeat 0.48 season to season (participation's pressure 0.38) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F301` | The line's sacks and hits over its previous 8 games, pulled by about 250 dropbacks, forecast its pressure: +2.5% next game, +10.8% rest of season | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F302` | PFR's weekly pressures add nothing beside sacks and hits (ties on every horizon) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F303` | Last season's participation rating is the between-seasons pass rating (+13.0%); in season it helps weeks 1-4 only (+1.7%) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F304` | The expected five's mean plus-minus and snaps together add nothing beside the line's rate (runs: they hurt) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F305` | The starting QB's own pressure part adds +1.6% beside the line's rating (I300); shipped as `pressure_next_game` | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F306` | Run blocking (PFR's yards before contact, pulled by 340-420 carries, plus last season's) forecasts: +2.7% next game, +16% rest of season, +21.5% next season | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F307` | The line's part of the sack adds +1.2% beside the QB's sack rate on 2018-2024; ties on 2008-2015 | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F308` | The live pass rating holds on 2008-2015 (+5.2% next game on its own target) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F309` | Neither line rating counts on next game's yards; run blocking adds +0.16-0.23% to rest-of-season rushing yards | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F310` | A week-of-season term for the line's rating ties on unseen seasons (I302) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F311` | A decaying window ties the previous 8 games (I301) | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `dline-play#F312` | Sacks and QB hits allowed over expected stand in live for the front's pressure: r 0.73 per team-season | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F313` | Next game's pressure is mostly the offense's; the defense adds +1.07% beside it (2008-2015 +0.99%) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F314` | A front's pass rate needs 585-717 dropbacks of pull, 2.5 times the run pull per play; stuffs 230-250 runs (I32 in part) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F315` | Line-play's pressure forecast carries the offense's side (+1.73%); qb-talent's talent ties beside it | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F316` | The expected front's rushers, the star out and a power mean tie beside the team's window in season | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F317` | Run defense is the front's: stuffs +3.9% next game, +17.6% rest of season, +11.8% next season | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F318` | The front's part of the sack is +0.26% on 2018-2024, a tie on 2008-2015 | suggestive | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F319` | The front's pass rating doesn't clearly forecast the rest of the season or next season | suggestive | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F320` | Opponent-adjusting a defense's 8-game window ties the raw window (I260) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F321` | PFR's pressures, the pass prior, the time-binned prior, yards before contact allowed and trees tie beside the front's live rates | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F322` | The front counts alone on next game's rushing yards (+0.33%), ties beside efficiency and participation | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F323` | Pressure forecasts drift within the season; a weeks-13+ term ties (I303) | suggestive | [RESULTS.md](dline-play/RESULTS.md) |
+| `line-play#F324` | A starter's ridge value carries to a new team at about 1 a unit, to a stayer's next season at about 3 (the line comes with him) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F325` | The line's own pressure (the starter out) is forecast by the plain window (+1.8%); a QB-adjusted window loses (−0.5%) | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F326` | Last season's line pass rating fades within 1-2 games (a tie); the run prior shouldn't fade | suggestive | [RESULTS.md](line-play/RESULTS.md) |
+| `line-play#F327` | Run blocking's next-game gain doesn't hang on the pull or PFR's timing; the raw window ties the adjusted one | strong | [RESULTS.md](line-play/RESULTS.md) |
+| `dline-play#F328` | Run defense being the front's holds with any pull, with the game's script in the expected rate and with a 1-yard stuff | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F329` | The CEO's form of the opponent adjustment ties the build's once weighted; at weight 1, 8-game raw rates are noise (−4% to −13%) | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F330` | Opponent-adjusting ties because 8 games of opponents average out: the schedule's spread is under half the fronts' | strong | [RESULTS.md](dline-play/RESULTS.md) |
+| `dline-play#F331` | Front priors: pass may fade in (a tie), runs keep last season at full weight (fading loses) | suggestive | [RESULTS.md](dline-play/RESULTS.md) |

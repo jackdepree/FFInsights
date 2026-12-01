@@ -1,0 +1,61 @@
+# line-play: the CEO's spot-check of F306, run blocking forecasting the next game
+
+Started 2026-12-01 07:55 local.
+
+## 1. The finding as shipped (rung 2: the live rate + last season's run rating)
+
+- rung 2 vs the league average: +2.67% (+0.91 to +4.31), n 2,686 -> clears
+    by season: 2020 +4.2%; 2021 +1.1%; 2022 +4.2%; 2023 +1.5%; 2024 +1.9%
+- rung 1 (the live rate alone) vs the league average: +1.88% (+0.39 to +3.42), n 3,198 -> clears
+    by season: 2019 +2.2%; 2020 +5.3%; 2021 -0.1%; 2022 +3.5%; 2023 -0.2%; 2024 +0.1%
+- last season's run rating alone vs the league average: +2.57% (+1.39 to +3.82), n 2,686 -> clears
+    by season: 2020 +2.7%; 2021 +1.5%; 2022 +2.7%; 2023 +2.9%; 2024 +2.8%
+
+## 2. The pull: does the gain hang on k? (k carries added to the window's carries)
+
+  the fitted k (yards before contact), by season: 2018: 626, 2019: 363, 2020: 342, 2021: 353, 2022: 355, 2023: 386, 2024: 418
+- rung 1 with k = 0 carries vs the league average: +1.96% (+0.78 to +3.16), n 3,198 -> clears
+    by season: 2019 +2.3%; 2020 +4.5%; 2021 +1.2%; 2022 +3.2%; 2023 +0.1%; 2024 +0.2%
+- rung 1 with k = 100 carries vs the league average: +1.98% (+0.72 to +3.30), n 3,198 -> clears
+    by season: 2019 +2.1%; 2020 +5.0%; 2021 +1.0%; 2022 +3.4%; 2023 +0.1%; 2024 +0.1%
+- rung 1 with k = 1000 carries vs the league average: +2.03% (+0.67 to +3.44), n 3,198 -> clears
+    by season: 2019 +2.2%; 2020 +5.2%; 2021 +0.8%; 2022 +3.4%; 2023 +0.2%; 2024 +0.1%
+
+  Why the pull matters little to a straight line: the window's carries vary little between lines (about 200 over 8 games), so k mostly rescales the column; the exploration's near-0 room came from scoring the unpulled rate directly, not from the fit.
+
+## 3. The alternatives: the raw window (the defense not taken out) and the plain target
+
+- the adjusted window vs the raw window (both alone): -0.31% (-0.58 to -0.01), n 3,198 -> below
+    by season: 2019 -1.0%; 2020 -0.4%; 2021 +0.4%; 2022 -0.1%; 2023 -0.7%; 2024 +0.1%
+-   the same with last season's run rating beside both (rung 2): -0.06% (-0.33 to +0.20), n 2,686 -> tie
+    by season: 2020 -0.7%; 2021 +0.6%; 2022 -0.0%; 2023 -0.3%; 2024 +0.1%
+-   rung 2 with the raw window vs the league average: +2.73% (+0.92 to +4.46), n 2,686 -> clears
+    by season: 2020 +4.9%; 2021 +0.5%; 2022 +4.2%; 2023 +1.8%; 2024 +1.8%
+- rung 2 on the plain target (the defense's habit left in): +2.79% (+1.09 to +4.46), n 2,686 -> clears
+    by season: 2020 +3.6%; 2021 +1.7%; 2022 +4.4%; 2023 +1.6%; 2024 +2.4%
+
+## 4. What if PFR's numbers arrived a week later than their known-at says? (S2)
+
+- S2: rung 1 with PFR a week late vs the league average: +1.77% (+0.21 to +3.36), n 3,198 -> clears
+    by season: 2019 +2.9%; 2020 +4.4%; 2021 -0.2%; 2022 +3.3%; 2023 -0.6%; 2024 +0.4%
+-   rung 2 with PFR a week late vs the league average: +2.23% (+0.39 to +4.03), n 2,686 -> clears
+    by season: 2020 +2.3%; 2021 +0.9%; 2022 +4.0%; 2023 +1.2%; 2024 +2.1%
+
+## 5. The rows: the five best and worst run-blocking lines by the shipped forecast, 2024 (weeks 9-18), against what they did
+
+| Team | Forecast (yards a carry over expected) | Actual | Carries |
+|---|---|---|---|
+| PIT | -0.23 | +0.20 | 267 |
+| LV | -0.17 | -0.43 | 202 |
+| NE | -0.17 | +0.05 | 241 |
+| LAC | -0.16 | -0.36 | 259 |
+| HOU | -0.16 | +0.08 | 214 |
+| SF | +0.15 | -0.19 | 209 |
+| CHI | +0.16 | +0.13 | 230 |
+| PHI | +0.31 | +0.66 | 381 |
+| ARI | +0.32 | +0.85 | 244 |
+| BAL | +0.42 | +0.45 | 294 |
+
+  team-level r between forecast and actual, 2024 weeks 9-18: 0.60 (32 teams)
+
+Ended 2026-12-01 07:55 local.

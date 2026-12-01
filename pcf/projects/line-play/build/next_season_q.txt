@@ -1,0 +1,10 @@
+# line-play: the between-seasons pass rating with the QBs' parts out (next season's line pressure)
+
+Started 2026-12-01 07:59 local.
+
+- C9: the QB-adjusted season rating vs the league average, next season's line pressure: +12.40% (+4.48 to +19.81), n 192; 19 copies' best +1.95% -> counts; range score +5.58% better than the league average's range; 80% range covers 81.2%
+- reading: the old season rating (QBs in) on the same target: +12.87% (+5.07 to +20.15), n 192; 19 copies' best +1.78% -> counts; range score +5.90% better than the league average's range; 80% range covers 81.8%
+- the QB-adjusted season rating vs the old one, next season's line pressure: -0.54% (-1.28 to +0.20), n 192 -> tie
+    by season: 2019 +0.4%; 2020 -0.7%; 2021 +1.5%; 2022 +0.4%; 2023 -2.8%; 2024 -1.5%
+
+Ended 2026-12-01 07:59 local.

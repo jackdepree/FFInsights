@@ -1,0 +1,16 @@
+# dline-play: between seasons, next season's front rates (the offense's habit out)
+
+Started 2026-12-01 07:01 local.
+
+- B15: the retrospective pass rating vs the league average, next season: +3.37% (-3.96 to +10.83), n 192; 19 copies' best +0.42% -> does not count; range score +0.29% better than the base's range; 80% range covers 71.1%
+    by season: 2019 +11.0%; 2020 +3.4%; 2021 -21.5%; 2022 -4.8%; 2023 +13.0%; 2024 +9.3%
+- the live sacks-and-hits rating alone (reading): -0.46% (-9.49 to +7.79), n 192; 19 copies' best +0.58% -> does not count; range score -0.72% better than the base's range; 80% range covers 75.0%
+    by season: 2019 +4.6%; 2020 +1.1%; 2021 -19.8%; 2022 -11.2%; 2023 +1.0%; 2024 +9.2%
+- the live rating beside the retrospective one (reading): -1.33% (-4.80 to +2.00), n 192; 19 copies' best +1.41% -> does not count; range score -0.76% better than the base's range; 80% range covers 71.9%
+    by season: 2019 +0.1%; 2020 -1.3%; 2021 -2.7%; 2022 -3.8%; 2023 -2.9%; 2024 +0.9%
+- the run rating vs the league average, next season: +11.82% (+6.22 to +17.21), n 480; 19 copies' best +0.42% -> counts; range score +6.82% better than the base's range; 80% range covers 79.7%
+    by season: 2010 +8.7%; 2011 +27.3%; 2012 +10.3%; 2013 +3.1%; 2014 +24.6%; 2015 +19.0%; 2016 +5.3%; 2017 -11.8%; 2018 +20.7%; 2019 +16.5%; 2020 +28.6%; 2021 +16.6%; 2022 +37.6%; 2023 -28.4%; 2024 -0.2%
+- the same, 2018-2024: +14.01% (+6.02 to +21.09), n 224; 19 copies' best +0.83% -> counts; range score +8.27% better than the base's range; 80% range covers 79.9%
+    by season: 2018 +20.7%; 2019 +16.5%; 2020 +28.6%; 2021 +16.6%; 2022 +37.6%; 2023 -28.4%; 2024 -0.2%
+
+Ended 2026-12-01 07:01 local.

@@ -1,0 +1,6 @@
+team-games 2017-2024 (2016 is the last 8's burn-in): 4,222
+
+== H153 pays: the opposing offense's own last 8 beside the defense's last 8 ==
+   sack rate: the offense's last-8 sack rate allowed beside the defense's last-8 sack rate: +4.66% (90% +3.54% to +5.70%)
+   pressure rate: the offense's last-8 pressure rate allowed beside the defense's: +6.28% (90% +4.87% to +7.61%)
+   for scale, the defense's own last 8 beside the offense's (the reverse): sack +0.32% (90% -0.03% to +0.68%), pressure +0.49% (90% -0.01% to +1.03%)

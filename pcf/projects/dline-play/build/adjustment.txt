@@ -1,0 +1,92 @@
+# dline-play: the opponent adjustment, the CEO's form beside the build's and the raw window (the CEO, 2026-12-01)
+
+Started 2026-12-01 08:13 local.
+
+The build's adjusted window: each past game's residual less the opponent's habit (its previous 16 known games, pulled by 300 dropbacks or 150 runs, as it stood before that game), over the front's previous 8 known games, pulled by k.
+The CEO's form: each past opponent's allowed rate from its previous 8 known games not against this front, raw, as of this kickoff; the front's effect is its residual less those rates; the next opponent's allowed rate (its games not against this front) is the other side.
+The raw window: the front's previous 8 games, nothing taken out.
+
+## pressure (participation's, over expected), next game, test seasons 2018-2024
+
+- the build's adjusted window (offense + defense) vs the league average: +3.82% (+2.23 to +5.42), n 3,710 -> clears
+    by season: 2018 +4.3%; 2019 -1.7%; 2020 +5.3%; 2021 +4.3%; 2022 +7.6%; 2023 +6.7%; 2024 -0.1%
+- the raw defense window (beside the offense's) vs the league average: +3.80% (+2.26 to +5.41), n 3,710 -> clears
+    by season: 2018 +4.3%; 2019 -1.4%; 2020 +4.9%; 2021 +4.3%; 2022 +8.1%; 2023 +6.2%; 2024 +0.0%
+- the CEO's form, fit by the walk, vs the league average: +3.64% (+1.96 to +5.29), n 3,710 -> clears
+    by season: 2018 +4.9%; 2019 -2.3%; 2020 +4.9%; 2021 +3.4%; 2022 +7.7%; 2023 +6.7%; 2024 -0.0%
+-   the build's adjusted vs raw (I260 again): +0.02% (-0.18 to +0.22), n 3,710 -> tie
+    by season: 2018 +0.0%; 2019 -0.2%; 2020 +0.5%; 2021 +0.0%; 2022 -0.5%; 2023 +0.6%; 2024 -0.2%
+-   the CEO's form vs the build's adjusted window: -0.19% (-0.63 to +0.24), n 3,710 -> tie
+    by season: 2018 +0.6%; 2019 -0.6%; 2020 -0.5%; 2021 -1.0%; 2022 +0.1%; 2023 -0.1%; 2024 +0.1%
+-   the CEO's form vs the raw window: -0.17% (-0.70 to +0.34), n 3,710 -> tie
+    by season: 2018 +0.7%; 2019 -0.9%; 2020 -0.0%; 2021 -1.0%; 2022 -0.5%; 2023 +0.5%; 2024 -0.1%
+-   the CEO's front effect beside the build's adjusted window: -0.08% (-0.30 to +0.14), n 3,710 -> tie
+    by season: 2018 +0.4%; 2019 -0.2%; 2020 +0.1%; 2021 -0.4%; 2022 -0.1%; 2023 -0.1%; 2024 -0.2%
+-   the CEO's front effect in place of the build's (the offense's side the build's): -0.16% (-0.45 to +0.15), n 3,710 -> tie
+    by season: 2018 +0.7%; 2019 -0.3%; 2020 +0.1%; 2021 -0.5%; 2022 -0.1%; 2023 -0.3%; 2024 -0.6%
+- the CEO's sum at weight 1 (the level walked, no weights fit), on sh_t, vs the league average: -4.28% (-7.46 to -1.05), n 3,710 -> below
+    by season: 2018 +3.1%; 2019 -11.6%; 2020 -0.7%; 2021 -10.7%; 2022 -2.7%; 2023 -0.7%; 2024 -7.7%
+-   the CEO's form fit by the walk, on sh_t: +8.71% (+7.39 to +10.13), n 3,710 -> clears
+    by season: 2018 +12.0%; 2019 +5.6%; 2020 +10.7%; 2021 +4.4%; 2022 +9.8%; 2023 +10.6%; 2024 +7.4%
+-   the build's adjusted window, on sh_t: +8.76% (+7.51 to +10.12), n 3,710 -> clears
+    by season: 2018 +11.2%; 2019 +5.7%; 2020 +10.4%; 2021 +4.9%; 2022 +10.3%; 2023 +11.4%; 2024 +6.7%
+
+  Adjusted vs raw, by how lopsided the front's last 8 opponents were (|their mean allowed rate| above the top-third cut, 0.0115 a play, or not):
+-   adjusted vs raw, lopsided third: +0.09% (-0.33 to +0.52), n 1,237 -> tie
+    by season: 2018 +1.4%; 2019 -0.3%; 2020 +0.7%; 2021 -0.5%; 2022 -0.6%; 2023 +0.6%; 2024 -0.6%
+-   adjusted vs raw, the other two thirds: -0.02% (-0.24 to +0.20), n 2,473 -> tie
+    by season: 2018 -0.8%; 2019 -0.2%; 2020 +0.3%; 2021 +0.2%; 2022 -0.5%; 2023 +0.5%; 2024 +0.1%
+  And by weeks:
+-   adjusted vs raw, weeks 1-4: -0.36% (-0.78 to +0.08), n 890 -> tie
+    by season: 2018 -0.7%; 2019 -0.7%; 2020 -0.3%; 2021 -0.2%; 2022 -0.1%; 2023 +0.0%; 2024 -0.6%
+-   adjusted vs raw, weeks 5-8: +0.09% (-0.30 to +0.50), n 812 -> tie
+    by season: 2018 +0.5%; 2019 +0.3%; 2020 +1.4%; 2021 -1.3%; 2022 -0.3%; 2023 +1.2%; 2024 -1.1%
+-   adjusted vs raw, weeks 9 on: +0.17% (-0.14 to +0.48), n 2,008 -> tie
+    by season: 2018 +0.1%; 2019 -0.2%; 2020 +0.3%; 2021 +0.6%; 2022 -0.9%; 2023 +0.6%; 2024 +0.5%
+
+  Correlations (test seasons): adjusted with raw r 0.970; the CEO's front effect with raw 0.899, with the build's adjusted 0.938.
+  Spread: the schedule's mean allowed rate has sd 0.0122 a play; the CEO's front effect sd 0.0277. The schedule's spread is 44% of the front effect's.
+
+## stuffs a designed run (over expected), next game, test seasons 2018-2024
+
+- the build's adjusted window (offense + defense) vs the league average: +4.49% (+2.98 to +6.02), n 3,710 -> clears
+    by season: 2018 +4.2%; 2019 +6.0%; 2020 +6.6%; 2021 +4.9%; 2022 +1.6%; 2023 +1.4%; 2024 +7.2%
+- the raw defense window (beside the offense's) vs the league average: +4.29% (+2.85 to +5.74), n 3,710 -> clears
+    by season: 2018 +4.1%; 2019 +5.4%; 2020 +6.2%; 2021 +5.0%; 2022 +1.1%; 2023 +1.3%; 2024 +7.3%
+- the CEO's form, fit by the walk, vs the league average: +4.73% (+3.21 to +6.28), n 3,710 -> clears
+    by season: 2018 +5.0%; 2019 +6.3%; 2020 +6.9%; 2021 +4.7%; 2022 +1.5%; 2023 +1.9%; 2024 +7.1%
+-   the build's adjusted vs raw (I260 again): +0.21% (-0.07 to +0.49), n 3,710 -> tie
+    by season: 2018 +0.1%; 2019 +0.6%; 2020 +0.4%; 2021 -0.1%; 2022 +0.5%; 2023 +0.1%; 2024 -0.1%
+-   the CEO's form vs the build's adjusted window: +0.25% (-0.19 to +0.68), n 3,710 -> tie
+    by season: 2018 +0.9%; 2019 +0.4%; 2020 +0.4%; 2021 -0.3%; 2022 -0.1%; 2023 +0.5%; 2024 -0.1%
+-   the CEO's form vs the raw window: +0.46% (-0.03 to +0.93), n 3,710 -> tie
+    by season: 2018 +0.9%; 2019 +0.9%; 2020 +0.8%; 2021 -0.4%; 2022 +0.4%; 2023 +0.6%; 2024 -0.2%
+-   the CEO's front effect beside the build's adjusted window: +0.15% (-0.19 to +0.50), n 3,710 -> tie
+    by season: 2018 +0.8%; 2019 +0.2%; 2020 +0.2%; 2021 -0.2%; 2022 +0.0%; 2023 +0.1%; 2024 -0.2%
+-   the CEO's front effect in place of the build's (the offense's side the build's): +0.12% (-0.26 to +0.50), n 3,710 -> tie
+    by season: 2018 +0.8%; 2019 +0.2%; 2020 +0.2%; 2021 -0.3%; 2022 +0.0%; 2023 +0.1%; 2024 -0.3%
+- the CEO's sum at weight 1 (the level walked, no weights fit), on st_t, vs the league average: -13.18% (-17.09 to -9.43), n 3,710 -> below
+    by season: 2018 -12.6%; 2019 -11.2%; 2020 -12.3%; 2021 -14.4%; 2022 -21.3%; 2023 -14.6%; 2024 -5.7%
+-   the CEO's form fit by the walk, on st_t: +4.73% (+3.21 to +6.28), n 3,710 -> clears
+    by season: 2018 +5.0%; 2019 +6.3%; 2020 +6.9%; 2021 +4.7%; 2022 +1.5%; 2023 +1.9%; 2024 +7.1%
+-   the build's adjusted window, on st_t: +4.49% (+2.98 to +6.02), n 3,710 -> clears
+    by season: 2018 +4.2%; 2019 +6.0%; 2020 +6.6%; 2021 +4.9%; 2022 +1.6%; 2023 +1.4%; 2024 +7.2%
+
+  Adjusted vs raw, by how lopsided the front's last 8 opponents were (|their mean allowed rate| above the top-third cut, 0.0159 a play, or not):
+-   adjusted vs raw, lopsided third: +0.41% (-0.24 to +1.02), n 1,237 -> tie
+    by season: 2018 +0.7%; 2019 +1.5%; 2020 +0.3%; 2021 -0.3%; 2022 +0.8%; 2023 -0.2%; 2024 -0.8%
+-   adjusted vs raw, the other two thirds: +0.11% (-0.12 to +0.35), n 2,473 -> tie
+    by season: 2018 -0.3%; 2019 -0.2%; 2020 +0.4%; 2021 +0.0%; 2022 +0.5%; 2023 +0.1%; 2024 +0.2%
+  And by weeks:
+-   adjusted vs raw, weeks 1-4: +0.14% (-0.36 to +0.66), n 890 -> tie
+    by season: 2018 -0.1%; 2019 +0.6%; 2020 +0.6%; 2021 +0.1%; 2022 +1.0%; 2023 -0.4%; 2024 -0.8%
+-   adjusted vs raw, weeks 5-8: +0.85% (+0.19 to +1.50), n 812 -> clears
+    by season: 2018 +0.7%; 2019 +2.4%; 2020 +1.1%; 2021 +1.2%; 2022 +0.4%; 2023 -0.5%; 2024 +0.3%
+-   adjusted vs raw, weeks 9 on: -0.01% (-0.34 to +0.31), n 2,008 -> tie
+    by season: 2018 -0.1%; 2019 -0.3%; 2020 +0.0%; 2021 -0.7%; 2022 +0.4%; 2023 +0.5%; 2024 +0.1%
+
+  Correlations (test seasons): adjusted with raw r 0.972; the CEO's front effect with raw 0.920, with the build's adjusted 0.946.
+  Spread: the schedule's mean allowed rate has sd 0.0160 a play; the CEO's front effect sd 0.0414. The schedule's spread is 39% of the front effect's.
+
+
+Ended 2026-12-01 08:13 local.
