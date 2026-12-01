@@ -108,7 +108,7 @@
 **New ideas from this exploration** (Claude's; odds before any test; each homed):
 - **I263:** the replay as the simulator's pre-game engine, its cone calibrated out of sample (45% it covers 75-85% after a width scale; home: the `game-simulator` build).
 - **I264:** kicking and returns over expected, by kicker and return unit, as kicker-dst's inputs (60% a kicker's make rate over expected repeats 0.2+; home: the `kicker-dst` build).
-- **I265:** a coach's fourth-down habit moves his games' total beyond the closing total (20%, about +0.1%; home: night batch N7).
+- **I265:** a coach's fourth-down habit moves his games' total beyond the closing total (20%, about +0.1%; home: night batch N7, moved to N7b at retro 7).
 
 ## The case against
 
