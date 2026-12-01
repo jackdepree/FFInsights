@@ -1,0 +1,8 @@
+I68 on the passing board, next game: 5,147 rows, 850 in games 2-5 after an in-season change (Saturday-known)
+
+  the crude forecast's miss on those rows: +2.0 yards (607 rows scored)
+- every row: beside participation -0.05% (90% -0.31% to +0.21%); copies' best +0.29%; counts False
+    crude alone +0.85% (90% -0.15% to +1.83%); 2018 beside participation -0.88% (90% -2.00% to +0.34%); range score -0.23%
+- games 2-5 after the change: beside participation -0.69% (90% -1.44% to +0.09%); copies' best +0.16%; counts False
+    crude alone -2.95% (90% -5.40% to -0.63%); 2018 beside participation -2.26% (90% -7.66% to +2.29%); range score -1.00%
+    by season (every row): 2019 -0.58%, 2020 +1.36%, 2021 +0.02%, 2022 -1.18%, 2023 -0.04%, 2024 +0.00%
