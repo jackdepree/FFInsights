@@ -552,7 +552,7 @@ projects:
     horizon: now
     cadence: [in_season]
     depends_on: [elo, team-efficiency, pace]
-    summary: "How likely each team is to be leading or trailing through a game, and what that does to its pass and run mix. The CEO's pick, 2026-11-30 (\"Game script please\"). Kickoff in projects/game-script/BRIEF.md: the usual way (Chase Stuart's average margin over every second; the spread and total; win probability and expected pass rate; neutral situations; drive simulation), two analogies (path-dependent options; ensemble weather forecasts), what PCF has (Elo, team-efficiency, pace's H20 and H19, environment's play-mix tax, F4, F164, F131; nflverse's win probability in-sample before 2020). The CEO's hunches next."
+    summary: "How likely each team is to be leading or trailing through a game, and what that does to its pass and run mix. The CEO's pick, 2026-11-30 (\"Game script please\"). Kickoff in projects/game-script/BRIEF.md: the usual way (Chase Stuart's average margin over every second; the spread and total; win probability and expected pass rate; neutral situations; drive simulation), two analogies (path-dependent options; ensemble weather forecasts), what PCF has (Elo, team-efficiency, pace's H20 and H19, environment's play-mix tax, F4, F164, F131; nflverse's win probability in-sample before 2020). 2026-12-01: the CEO chose version 1, replaying the game (what each team earned and what bounced its way: the earned margin, a replay's spread), over the play's situation and momentum, or the coaches' decisions; hunches H158-H162 with the CEO's confidence; methods (the replay exploratory), the frame (expected goals) and pass rules drafted; the name is open."
 
   - id: voe
     name: VOE, value over expected

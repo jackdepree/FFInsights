@@ -1,6 +1,6 @@
 # Game script: how likely each team is to be leading or trailing through a game, and what that does to its play mix
 
-> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; next, the CEO picks the direction and gives hunches with confidence.
+> **Status:** kickoff, 2026-11-30 (the CEO: "Game script please"). The usual way and two analogies are below, with what PCF already has. The CEO saw three versions on 2026-12-01 (below, word for word), with Claude's reading of each; the CEO chose version 1 and gave five hunches (H158-H162) on 2026-12-01. Methods, the frame and pass rules are drafted below; the name is open.
 
 ## Why now
 
@@ -104,16 +104,89 @@
 - halftime adjustments: some teams play better in the second half than the first, and it repeats (the coach's);
 - decision quality: some coaches' calls are better than their results show, and it repeats.
 
-## The CEO's hunches
+## The CEO's direction and hunches (2026-12-01, word for word)
 
-*(to come, word for word, each with its odds; the CEO gives confidence only, no size)*
+> I think we should definitely go with version 1. I think that makes a lot of sense. And my confidence that the final score is partly luck, and that a replayed score forecasts the next game better than the real one. I would say I'm 75% confident. My confidence that a team's first order tells you about its second beyond its rating, I'm 60% confident that the first order has some sort of association with the second order. A big turnover changes how teams play. Afterwards, I am 65% confident, partly because a big play kind of shows that you are better in a sense, so it's a little bit of survivorship bias, but I do think momentum is real, and I think we could measure it. Some teams play better in the second half than first. Is it repeats with the same coach? I would be about 60% confident that some teams play better in the second half and that it repeats with coaches, because I do know there are some seasons where teams consistently play much better in the second half. I know a lot of people look into that kind of thing. Some coaches' calls are better than the results show and are decision quality. I'm 70% sure that it's real, but I'm only like 35% certain we have enough data in order to measure that. I'm not really sure how we would measure that. I'm sure you can figure it out, and if you need my input, I'm more than happy to brainstorm if you have questions. So yeah. And also, if we go with version 1 for GameScript, can you come up with a better name than GameScript? Maybe you think GameScript is still a really good name, but can you come up with a better name for the expert?
 
-Some prompts, if they help (no view from Claude yet):
-- **What script is:** the final margin, the average margin over the game, time spent ahead by two scores, or the chance of being ahead at each point?
-- **Does the spread carry it all?** Or do some matchups script beyond their spread (fast starters, slow starters, a defense that collapses late)?
-- **The cone's width:** are some games more volatile than their spread says (turnover-prone QBs, aggressive coaches, weather)?
-- **Reactions:** do coaches react to script differently (some keep passing with a lead, some run early when behind)? Is it the coach's, the QB's, or the roster's?
-- **Who it moves:** backs and tight ends (F4), receivers, QBs' rushing, kickers, defenses?
-- **The halves:** is the first half a different game from the second?
-- **What it should feed:** player-opportunity's team volume, the simulator, props, fantasy?
-- **Anything the usual way gets wrong,** from watching football.
+**The direction:** version 1, replaying the game: what each team earned and what bounced its way. "First order" is read as "first quarter" (the voice transcript; the CEO's claim is about the first quarter and the second).
+
+| # | The claim | The CEO | Claude (the claim as worded) | Claude's size (middle, 80% range) |
+|---|---|---|---|---|
+| H158 | The final score is partly luck, and a replayed score forecasts the next game better than the real one | 75% | 65% | Next game's margin: the replayed margin removes about 1.5% more of the squared error than the real margin (−0.5% to +4%). Side: it adds beside Elo, 45% (+0.5%, −0.3% to +1.5%); beside the closing spread, 20% |
+| H159 | A team's first quarter is associated with its second, beyond its rating | 60% | 70% | Partial r about 0.08 between the two quarters' EPA a play margins, beyond both teams' ratings and the spread (0.02 to 0.15) |
+| H160 | A big turnover changes how the teams play afterwards (momentum), beyond the survivorship of being the better team | 65% | 25% | The gaining side's next three drives beat their expectation (ratings, the game's form so far, the score) by about +0.02 EPA a play (−0.03 to +0.06) |
+| H161 | Some teams play better in the second half than the first, and it repeats with the same coach | 60% | 20% | A team's second-half edge repeats season to season under the same head coach at r about 0.05 (−0.08 to +0.15) |
+| H162 | Some coaches' calls are better than their results show (decision quality) | 70% real; 35% that we can measure it | 55% real; 50% measurable | On fourth downs: the coach's value given up against the best choice repeats season to season at r about 0.3 (0.1 to 0.5); the best and worst quarters of coaches differ by about 0.5 points of win chance a game (0.1 to 1.5) |
+
+### Claude's reading
+
+- **H158** is the expert's own claim. The test that matters most for the mission is beside the closing spread: if the market already prices a lucky win, the replayed score is a description, not an edge.
+- **H159:** the two quarters share more than the teams' ratings (the weather, who's injured, the matchup on the day), so some association is likely. That's the claim as worded; it's not a pre-game forecast (live in-game prediction is a non-goal), so it pays only if the replay uses it.
+- **H160:** the CEO's survivorship point is the trap. A team that forces a turnover may simply be the better team that day. The test takes out each side's form in the game so far, and runs the same test at random breaks in the game as a placebo.
+- **H161:** half splits are noisy (about 30 plays a half). Repeating with a coach needs the same coach in both seasons, and a coach change as the contrast.
+- **H162:** fourth downs are where the choices are clear (go, punt or kick), so the decision can be valued against its alternatives with a win-chance model. Other calls (a first-down pass, two deep shots) need a value for every alternative, which free data gives only roughly (FTN's designed reads, 2022 on). The exploration tests fourth downs; the rest is homed with the parked `play-caller` expert.
+
+## Methods (one exploratory)
+
+All seasons 2006-2024 for the replay (2025 stays closed). nflverse's win chance and expected points are in-sample before 2020 (tag-tables F4), so anything that leans on them is refit on earlier seasons or tested on 2020 on.
+
+**The targets:** next game's margin and total (points), and next game's result against the closing spread.
+
+1. **Luck accounting (simple; H158).** Each game's points, minus what bounced:
+   - fumbles lost, swapped for the league's recovery rate;
+   - field goals and extra points (both teams), swapped for the league's make rate at their distance;
+   - return touchdowns, swapped for their expected rate;
+   - fourth-down and two-point tries, swapped for the league's rate at their distance.
+
+   Each swap is valued in points (expected points before and after). The result is the "earned margin".
+2. **The EPA margin (the simple cousin; H158).** Each team's offensive minus defensive EPA a play × plays: what team-efficiency already rates. The earned margin must beat it to be new.
+3. **The replay (exploratory; H158).** A drive-level simulation of each game, run 1,000 times:
+   - each team's play outcomes are drawn from its own plays in that game, by situation (down, distance, field), as a Markov chain;
+   - the luck items are drawn at league rates;
+   - the result is the replayed margin's mean and spread (the cone).
+   - **It assumes** plays are independent given the situation (no momentum: that's H160, tested apart).
+   - **It costs** about an hour of compute.
+   - **What it adds:** the spread of what could have happened, not only its centre, and the engine the game simulator can reuse.
+4. **The quarters (H159).** First-quarter EPA a play margin against the second's, beyond both teams' pre-game ratings (team-efficiency, Elo) and the spread: a partial correlation over team-games.
+5. **Momentum (H160).** After a big turnover (an interception or lost fumble worth 10+ points of win chance), the next three drives of both teams against their expectation (ratings, the game's form so far, the score). The placebo is the same test at random drive breaks.
+6. **Halftime (H161).** Second-half minus first-half EPA a play, garbage time out, the score state taken out. It's repeated season to season by team, with the same head coach and after a coach change.
+7. **Fourth downs (H162).** An empirical win-chance value of going, punting and kicking at each situation, fit on other seasons. Each coach's value given up against the best choice is repeated season to season.
+   - **Measurable** means the model's verdicts agree when it's fit on two separate halves of the seasons.
+
+**Rule m:** every input is known by the end of the game it describes, so the earned margin is ready for the next game (in season). The replay can run between games.
+
+## What we expect (the frame)
+
+**Expected goals, for football.** In soccer a 1-0 win on 0.3 expected goals against 2.5 is read as a lucky win. The earned margin is football's expected goals: what the chances were worth, with the bounces taken out.
+- **How it sits with the other experts:**
+  - **Elo and team-efficiency** read it (rate teams on what they earned);
+  - **the market** compares it with the spread;
+  - **context** gives it each play's expectation;
+  - **the game simulator** reuses the replay engine to play the next game forward (the cone of score paths).
+- **It shouldn't redo** team-efficiency's EPA ratings: what's new is the luck EPA doesn't remove (recoveries, kicks, conversions, the order of plays) and the replay's spread.
+
+**The few results we expect, in plain units:**
+- The luck items swing a game's margin by about 4-6 points (sd).
+- The earned margin forecasts next game's margin a little better than the real one (about +1.5% of its squared error), and adds little beside Elo; the spread already holds most of it.
+- The first quarter and the second share a little beyond the ratings (partial r about 0.08).
+- Momentum and halftime adjustments are near zero once form and the score are out.
+- Coaches' fourth-down choices repeat (aggressiveness is a known trait); the value they give up repeats less.
+
+## Pass rules (written before any test)
+
+Gains are percent of the base's squared error, leave-one-season-out, with 90% intervals from resampled team-seasons. "Above zero" means the interval's low end is above zero.
+
+| # | Held if | Pays if |
+|---|---|---|
+| H158 | The earned margin (or the replay's) beats the real margin on next game's margin, each over the team's last 8, above zero | It adds beside Elo's forecast, above zero (beside the closing spread reported too) |
+| H159 | The partial r of first- and second-quarter EPA margins, beyond ratings and the spread, is above zero | Not a pre-game forecast: not tested unless the replay uses it |
+| H160 | After big turnovers, the gaining side's next three drives beat expectation, above zero, and the placebo breaks don't | Not a pre-game forecast: not tested unless the replay uses it |
+| H161 | A team's second-half edge repeats season to season with the same head coach, r above zero, and more than after a coach change | The coach's edge adds to next game's margin beside Elo, above zero |
+| H162 | Real: a coach's fourth-down value given up repeats season to season, r above zero. Measurable: the model's verdicts agree across two halves of the seasons on 80%+ of decisions | The coach's value adds to next game's margin beside Elo, above zero |
+
+**First, the noise ceiling:**
+- how much of next game's margin a hindsight oracle (the team's season rate) would remove;
+- the split-half repeat of the earned and the real margin;
+- the replay's own noise (seeds).
+
+**The obvious-input check:** the earned margin sits beside the team's real margin and Elo, the inputs most likely to carry it already.
