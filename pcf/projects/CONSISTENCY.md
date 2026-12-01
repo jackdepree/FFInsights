@@ -505,3 +505,14 @@ Team-seasons and team-games, 2016-2024 (yards before contact 2018-2024). The det
 | The QB's part of the pressure (the same ridge) | | 0.38 | | | trait, his (agrees with H82) |
 | Continuity: pair games, snaps of the same five | | | | snaps of the five +0.30% beside the previous 8 | between lines only (H139: no learning within a five) |
 
+
+## Line play, the build (line-play's build, 2026-11-30)
+
+Team-seasons, the line's own measures, from `projects/line-play/build/consistency.txt`. Split half is odd against even weeks (in brackets: stepped up to a full season); season to season is the same team's next season. Details in `projects/line-play/RESULTS.md`.
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| Sacks and QB hits over expected (season cells, the defense's habit out) | 2007-2024 | 0.58 (0.73) | 0.48 | 544 | the earlier seasons' target (F308) | trait, the line's |
+| Sacks and QB hits over expected, live (last season's cells, the opponent's habit before the game) | 2007-2024 | 0.57 (0.72) | 0.45 | 544 | +2.5% of next game's pressure error (F301) | trait, the line's; **feature candidate** (ships as the pass rating) |
+| PFR's pressures over expected, live | 2018-2024 | 0.49 (0.66) | 0.30 | 192 | nothing beside sacks and hits (F302) | trait, weaker |
+| Yards before contact over expected, the defense's habit out | 2018-2024 | 0.40 (0.57) | 0.41 | 192 | +2.7% next game, +21.5% next season (F306) | trait, the line's; **feature candidate** (ships as the run rating) |
