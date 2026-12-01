@@ -1,0 +1,1 @@
+Three team-season fragments kept by `pcf.data.sources.wikipedia_staff` (the season infobox and the final staff box only), for `tests/data/sources/test_wikipedia_staff.py`. From English Wikipedia (each file's first line gives its page), CC BY-SA 4.0. Public rows, about 30 KB in all.

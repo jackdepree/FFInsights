@@ -35,3 +35,10 @@ Relayed by the build chat, quoted as given. The full text is in [N7.md](../../pr
 
 - Coordinators: "Yes, I definitely think that if we can get the data for the coordinators each year, then we should get it. If it's free and if you can get it, and we have it for like every week or every year, as far back as we go, like that would be great."
 - Vetoes: "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me. And then after everything, after all the projects, we can push to GitHub." Calls 1-10 stand.
+
+## Calls added: the coordinator table and I251's re-run (2026-12-01)
+
+11. **The source is Wikipedia's team-season pages** (`pcf.data.sources.wikipedia_staff`), the only free source found that names coordinators by team and season back to 2006. Pro Football Reference has them, but it's on DATA_SOURCES' "deliberately not used" list (it blocks scrapers). Only the plain `/wiki/` article pages are read, since Wikipedia's robots.txt disallows `/w/` and `/api/` for automated clients. One request at a time, a 1.5 s pause, gzip, a generic client name. Only the infobox and the staff lines are kept.
+12. **What the table holds:** the infobox's head coach and coordinator rows (which can list a mid-season change), else the final staff box (`{{NFL final staff}}`). The opening holder is the first name listed. A change is flagged when two names or a note ("fired", "interim", ...) appear. The table is retrospective (DATA_SOURCES.md has its known-at rule). 608 team-seasons; the DC is named for 516, the OC for 517. A parser test runs on three saved fragments (`tests/fixtures/wikipedia_staff/`).
+13. **I251's coordinator pairs:** the DC at season t's end (the staff box's last name, else the infobox's) against t+1's opening DC. Names match after dropping notes, periods, suffixes and middle names. A pair without both DCs drops (139 of 576).
+14. **I251 stays killed as worded.** The DC carry is finding F391, and I385 (a new DC resets the faced pass-rate tendency) is homed in `game-script`'s build.
