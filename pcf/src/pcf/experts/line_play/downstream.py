@@ -21,16 +21,24 @@ from pcf.experts.line_play import common as K
 from pcf.experts.line_play import ladder as L
 
 c = pl.col
-SETS = (("both ratings", ["lp_pass", "lp_run", "lp_run_prior"]), ("pass protection alone", ["lp_pass"]), ("run blocking alone", ["lp_run", "lp_run_prior"]))
+SETS = (
+    ("both ratings", ["lp_pass", "lp_run", "lp_run_prior"]),
+    ("pass protection alone", ["lp_pass"]),
+    ("run blocking alone", ["lp_run", "lp_run_prior"]),
+)
 
 
 def frame_for(rows: pl.DataFrame) -> pl.DataFrame:
-    f = L.features().select("game_id", "team", lp_pass="m_sh", lp_run="m_yb", lp_run_prior="prior_yb")
+    f = L.features().select(
+        "game_id", "team", lp_pass="m_sh", lp_run="m_yb", lp_run_prior="prior_yb"
+    )
     f = f.with_columns(c("lp_run").fill_nan(None), c("lp_pass").fill_nan(None))
     return rows.join(f, on=["game_id", "team"], how="left")
 
 
-def report(boards=(("passing", "next"), ("rushing", "next"), ("passing", "rest"), ("rushing", "rest"))) -> dict:
+def report(
+    boards=(("passing", "next"), ("rushing", "next"), ("passing", "rest"), ("rushing", "rest")),
+) -> dict:
     out = K.Report("downstream")
     out("# line-play downstream: the line's ratings on the yardstick", "", f"Started {datetime.now():%Y-%m-%d %H:%M} local.", "",
         "| Board | Input | Beside | Rows | Gain (share of squared error) | 90% interval | Range score change | Copies' best | Counts |",
@@ -48,9 +56,22 @@ def report(boards=(("passing", "next"), ("rushing", "next"), ("passing", "rest")
                 fr = f.select(*board.keys, *cols)
                 r = Y.score_input(board, fr, f"line-play {name}", beside=beside, copies=K.COPIES)
                 res[(target, horizon, name, "+".join(beside) or "crude")] = r
-                out(f"| {target} {horizon} | {name} | {'+'.join(beside) or 'crude'} | {r['rows']:,} | {100 * r['alone']:+.2f}% | {100 * r['alone_lo']:+.2f}% to {100 * r['alone_hi']:+.2f}% | {100 * r['range_alone']:+.2f}% | {100 * r['copies_max']:+.2f}% | {r['counts']} |")
-        out("", f"  {target} {horizon}: board rows with a pass rating {cover:.1%} (missing rows get the column's median)", "")
+                out(
+                    f"| {target} {horizon} | {name} | {'+'.join(beside) or 'crude'} | {r['rows']:,} | {100 * r['alone']:+.2f}% | {100 * r['alone_lo']:+.2f}% to {100 * r['alone_hi']:+.2f}% | {100 * r['range_alone']:+.2f}% | {100 * r['copies_max']:+.2f}% | {r['counts']} |"
+                )
+        out(
+            "",
+            f"  {target} {horizon}: board rows with a pass rating {cover:.1%} (missing rows get the column's median)",
+            "",
+        )
     out(f"Ended {datetime.now():%Y-%m-%d %H:%M} local.")
     out.save()
-    K.save_verdicts({"downstream": {"|".join(k): {a: b for a, b in v.items() if isinstance(b, (int, float, bool))} for k, v in res.items()}})
+    K.save_verdicts(
+        {
+            "downstream": {
+                "|".join(k): {a: b for a, b in v.items() if isinstance(b, (int, float, bool))}
+                for k, v in res.items()
+            }
+        }
+    )
     return res

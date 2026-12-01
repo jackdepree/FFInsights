@@ -1,6 +1,6 @@
 # line-play: the line's part of the sack (H140's finding, B7): next game's sacks a dropback
 
-Started 2026-11-30 22:26 local.
+Started 2026-11-30 22:34 local.
 - the line's sacks-and-hits rating beside the QB's plain sack rate, 2018-2024: +1.18% (+0.59 to +1.81), n 3,710 -> clears
     by season: 2018 +2.0%; 2019 -0.1%; 2020 +1.7%; 2021 +0.3%; 2022 +2.0%; 2023 +1.5%; 2024 +1.0%
 -   the same, 2008-2015 (earlier seasons): +0.17% (-0.27 to +0.61), n 4,096 -> tie
@@ -10,4 +10,4 @@ Started 2026-11-30 22:26 local.
 -   (the QB's plain sack rate itself against the league average, 2018-2024): +5.43% (+3.95 to +7.05), n 3,710 -> clears
     by season: 2018 +5.1%; 2019 +3.2%; 2020 +4.2%; 2021 +4.3%; 2022 +7.5%; 2023 +8.8%; 2024 +4.0%
 
-Ended 2026-11-30 22:26 local.
+Ended 2026-11-30 22:34 local.

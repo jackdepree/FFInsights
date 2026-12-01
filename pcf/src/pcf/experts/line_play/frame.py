@@ -30,6 +30,8 @@ kickoff, last season's retrospective prior, and the targets.
 - `yb_oe` (2018 on): yards before contact a carry less the season's league average.
 """
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 import numpy as np
@@ -61,8 +63,10 @@ def prior_window(rows: pl.DataFrame, by: str, sums: list[str], known: str, windo
     x = x.sort("lag").group_by(by, "game_id", maintain_order=True).head(window)
     agg = x.group_by(by, "game_id").agg(*[c(s).sum().alias(s + suffix) for s in sums],
                                          n_prior=pl.len(), known_max=c(known).max())  # fmt: skip
-    return base.select(by, "game_id").join(agg, on=[by, "game_id"], how="left").with_columns(
-        *[c(s + suffix).fill_null(0.0) for s in sums], c("n_prior").fill_null(0)
+    return (
+        base.select(by, "game_id")
+        .join(agg, on=[by, "game_id"], how="left")
+        .with_columns(*[c(s + suffix).fill_null(0.0) for s in sums], c("n_prior").fill_null(0))
     )
 
 
@@ -71,14 +75,23 @@ def dropback_frame() -> pl.DataFrame:
     d = D.load("dropbacks")
     cell = ["down", "dist", "shotgun"]
     rates = d.group_by("season", *cell).agg(sh_cell=c("sh").mean())
-    d = d.join(rates.with_columns(season=c("season") + 1).rename({"sh_cell": "sh_last"}), on=["season", *cell], how="left")
+    d = d.join(
+        rates.with_columns(season=c("season") + 1).rename({"sh_cell": "sh_last"}),
+        on=["season", *cell],
+        how="left",
+    )
     d = d.join(rates, on=["season", *cell], how="left")
     d = d.with_columns(sh_res=c("sh") - c("sh_last"), sh_res_t=c("sh") - c("sh_cell"))
     # the target: pressure = the flag or a sack (the flag is empty on every sack before 2023)
     d = d.with_columns(
-        pres=pl.when(c("season") < D.RETRO_FIRST).then(None).when(c("sack") == 1).then(1.0)
+        pres=pl.when(c("season") < D.RETRO_FIRST)
+        .then(None)
+        .when(c("sack") == 1)
+        .then(1.0)
         .otherwise(c("was_pressure").cast(pl.Float64)),
-        rush=pl.when(c("number_of_pass_rushers").is_null()).then(-1).otherwise(c("number_of_pass_rushers").clip(3, 7)),
+        rush=pl.when(c("number_of_pass_rushers").is_null())
+        .then(-1)
+        .otherwise(c("number_of_pass_rushers").clip(3, 7)),
     )
     d = d.with_columns(p_exp=c("pres").mean().over("season", *cell, "rush"))
     return d.with_columns(p_res=c("pres") - c("p_exp"))
@@ -96,9 +109,14 @@ def _league_live(g: pl.DataFrame) -> pl.DataFrame:
         "season", "pfr_known", a=c("pf").fill_null(0.0), b=pl.when(c("pf").is_not_null()).then(c("n")).otherwise(0.0),
         y=c("ybc").fill_null(0.0), k=c("car").fill_null(0.0)).sort("pfr_known")  # fmt: skip
     lg = lg.with_columns(c("b").fill_null(0.0)).with_columns(
-        ca=c("a").cum_sum().over("season"), cb=c("b").cum_sum().over("season"),
-        cy=c("y").cum_sum().over("season"), ck=c("k").cum_sum().over("season"))
-    left = g.select("game_id", "team", "season", "kickoff", "pf_mu", "yb_mu", "pf_mu_last", "yb_mu_last").sort("kickoff")
+        ca=c("a").cum_sum().over("season"),
+        cb=c("b").cum_sum().over("season"),
+        cy=c("y").cum_sum().over("season"),
+        ck=c("k").cum_sum().over("season"),
+    )
+    left = g.select(
+        "game_id", "team", "season", "kickoff", "pf_mu", "yb_mu", "pf_mu_last", "yb_mu_last"
+    ).sort("kickoff")
     j = left.join_asof(lg.select("season", "pfr_known", "ca", "cb", "cy", "ck"), left_on="kickoff",
                        right_on="pfr_known", by="season", strategy="backward", allow_exact_matches=False)  # fmt: skip
     first = c("pf_mu_last").is_null() | (c("season") == 2018)
@@ -121,8 +139,12 @@ def _loo_habit(g: pl.DataFrame, res: str, n: str, out: str) -> pl.DataFrame:
 def _live_habit(g: pl.DataFrame, res: str, n: str, known: str, k: float, out: str) -> pl.DataFrame:
     """The defense's habit before each game: its previous 16 known games' residual over their count
     plus `k` (pulled toward 0)."""
-    w = prior_window(g.rename({"defteam": "dteam"}), "dteam", [res, n], known, HAB_WINDOW, HAB_LOOKBACK, "_h")
-    w = w.with_columns((c(f"{res}_h") / (c(f"{n}_h") + k)).alias(out)).select(c("dteam").alias("defteam"), "game_id", out)
+    w = prior_window(
+        g.rename({"defteam": "dteam"}), "dteam", [res, n], known, HAB_WINDOW, HAB_LOOKBACK, "_h"
+    )
+    w = w.with_columns((c(f"{res}_h") / (c(f"{n}_h") + k)).alias(out)).select(
+        c("dteam").alias("defteam"), "game_id", out
+    )
     return g.join(w, on=["defteam", "game_id"], how="left").with_columns(c(out).fill_null(0.0))
 
 
@@ -146,7 +168,11 @@ def raw_inputs(tg: pl.DataFrame) -> pl.DataFrame:
         pn=c("pres").is_not_null().sum().cast(pl.Float64), p_res=c("p_res").sum(),
         db_known=c("known_at").max(),
     ).rename({"posteam": "team"})  # fmt: skip
-    g = g.join(tg.select("game_id", "team", "season", "week", "kickoff", "opponent", "qb_id"), on=["game_id", "team"], how="inner")
+    g = g.join(
+        tg.select("game_id", "team", "season", "week", "kickoff", "opponent", "qb_id"),
+        on=["game_id", "team"],
+        how="inner",
+    )
     # PFR: passers' pressures and runners' yards before contact, by the team they played for
     pg = D.load("player_games")
     pf = pg.filter(c("season") >= 2018).group_by("game_id", "team").agg(
@@ -158,12 +184,18 @@ def raw_inputs(tg: pl.DataFrame) -> pl.DataFrame:
     )  # fmt: skip
     g = g.join(pf, on=["game_id", "team"], how="left")
     g = g.with_columns(pf=pl.when(c("pf_has") > 0).then(c("pf"))).with_columns(
-        car=pl.when(c("car") > 0).then(c("car")), ybc=pl.when(c("car") > 0).then(c("ybc")))
+        car=pl.when(c("car") > 0).then(c("car")), ybc=pl.when(c("car") > 0).then(c("ybc"))
+    )
     lg = g.group_by("season").agg(pf_mu=c("pf").sum() / c("n").filter(c("pf").is_not_null()).sum(),
                                   yb_mu=c("ybc").sum() / c("car").sum()).fill_nan(None)  # fmt: skip
-    last = lg.with_columns(season=c("season") + 1).rename({"pf_mu": "pf_mu_last", "yb_mu": "yb_mu_last"})
-    g = g.join(lg, on="season", how="left").join(last, on="season", how="left").with_columns(
-        pf_mu_last=c("pf_mu_last"), yb_mu_last=c("yb_mu_last"))
+    last = lg.with_columns(season=c("season") + 1).rename(
+        {"pf_mu": "pf_mu_last", "yb_mu": "yb_mu_last"}
+    )
+    g = (
+        g.join(lg, on="season", how="left")
+        .join(last, on="season", how="left")
+        .with_columns(pf_mu_last=c("pf_mu_last"), yb_mu_last=c("yb_mu_last"))
+    )
     return g
 
 
@@ -173,7 +205,8 @@ def derive(g: pl.DataFrame) -> pl.DataFrame:
     its kickoff (the future-deletion check recomputes this on truncated rows)."""
     g = g.join(_league_live(g), on=["game_id", "team"], how="left")
     g = g.with_columns(
-        pf_res=c("pf") - c("n") * c("pf_mu_live"), pf_n=pl.when(c("pf").is_not_null()).then(c("n")),
+        pf_res=c("pf") - c("n") * c("pf_mu_live"),
+        pf_n=pl.when(c("pf").is_not_null()).then(c("n")),
         yb_res=c("ybc") - c("car") * c("yb_mu_live"),
         yb_oe=c("ybc") / c("car") - c("yb_mu"),
     )
@@ -181,12 +214,18 @@ def derive(g: pl.DataFrame) -> pl.DataFrame:
     g = g.with_columns(c("sh_res").fill_null(0.0))
     g = _live_habit(g, "sh_res", "n", "db_known", K_HABIT, "sh_hab")
     gp = g.filter(c("pf_res").is_not_null())
-    gp = _live_habit(gp, "pf_res", "pf_n", "pfr_known", K_HABIT, "pf_hab").select("game_id", "team", "pf_hab")
+    gp = _live_habit(gp, "pf_res", "pf_n", "pfr_known", K_HABIT, "pf_hab").select(
+        "game_id", "team", "pf_hab"
+    )
     gy = g.filter(c("yb_res").is_not_null())
-    gy = _live_habit(gy, "yb_res", "car", "pfr_known", K_HABIT_RUN, "yb_hab").select("game_id", "team", "yb_hab")
+    gy = _live_habit(gy, "yb_res", "car", "pfr_known", K_HABIT_RUN, "yb_hab").select(
+        "game_id", "team", "yb_hab"
+    )
     g = g.join(gp, on=["game_id", "team"], how="left").join(gy, on=["game_id", "team"], how="left")
     g = _loo_habit(g, "sh_res_t", "n", "sh_loo")
-    g = _loo_habit(g.with_columns(p_res=pl.when(c("pn") > 0).then(c("p_res"))), "p_res", "pn", "p_loo")
+    g = _loo_habit(
+        g.with_columns(p_res=pl.when(c("pn") > 0).then(c("p_res"))), "p_res", "pn", "p_loo"
+    )
     gyc = g.filter(c("car").is_not_null()).with_columns(yb_r=c("ybc") - c("car") * c("yb_mu"))
     gyc = _loo_habit(gyc, "yb_r", "car", "yb_loo").select("game_id", "team", "yb_loo")
     g = g.join(gyc, on=["game_id", "team"], how="left")
@@ -201,11 +240,24 @@ def derive(g: pl.DataFrame) -> pl.DataFrame:
         sack_rate=c("sacks") / c("n"),
     )
     # the windows: the line's previous 8 known games of each live input
-    w1 = prior_window(g.with_columns(c("sh_adj").fill_null(0.0)), "team", ["sh_adj", "n"], "db_known")
-    w2 = prior_window(g.filter(c("pf_adj").is_not_null()).with_columns(pf_nn=c("pf_n")), "team", ["pf_adj", "pf_nn"], "pfr_known")
+    w1 = prior_window(
+        g.with_columns(c("sh_adj").fill_null(0.0)), "team", ["sh_adj", "n"], "db_known"
+    )
+    w2 = prior_window(
+        g.filter(c("pf_adj").is_not_null()).with_columns(pf_nn=c("pf_n")),
+        "team",
+        ["pf_adj", "pf_nn"],
+        "pfr_known",
+    )
     w3 = prior_window(g.filter(c("yb_adj").is_not_null()), "team", ["yb_adj", "car"], "pfr_known")
-    g = g.join(w1.rename({"n_prior": "sh_games", "known_max": "sh_known_max"}), on=["team", "game_id"], how="left")
-    return g.join(_on_all(g, w2, "pf"), on=["team", "game_id"], how="left").join(_on_all(g, w3, "yb"), on=["team", "game_id"], how="left")
+    g = g.join(
+        w1.rename({"n_prior": "sh_games", "known_max": "sh_known_max"}),
+        on=["team", "game_id"],
+        how="left",
+    )
+    return g.join(_on_all(g, w2, "pf"), on=["team", "game_id"], how="left").join(
+        _on_all(g, w3, "yb"), on=["team", "game_id"], how="left"
+    )
 
 
 def _on_all(g: pl.DataFrame, w: pl.DataFrame, tag: str) -> pl.DataFrame:
@@ -219,21 +271,42 @@ def fives(tg: pl.DataFrame) -> pl.DataFrame:
     together before this game (2013 on)."""
     pg = D.load("player_games").filter(c("position").is_in(list(D.OL)), c("offense_snaps") > 0)
     pg = pg.join(tg.select("game_id", "team", "kickoff"), on=["game_id", "team"], how="inner")
-    five = pg.sort(["offense_snaps", "gsis_id"], descending=[True, False]).group_by("game_id", "team", maintain_order=True).head(5)
+    five = (
+        pg.sort(["offense_snaps", "gsis_id"], descending=[True, False])
+        .group_by("game_id", "team", maintain_order=True)
+        .head(5)
+    )
     five = five.group_by("game_id", "team").agg(ids=c("gsis_id").sort(), k=pl.len(), kick=c("kickoff").first(),
                                                  sk=c("snaps_known_at").max()).filter(c("k") == 5)  # fmt: skip
-    t = tg.select("game_id", "team", "kickoff").sort("kickoff", "game_id").with_columns(i=pl.int_range(pl.len()).over("team"))
+    t = (
+        tg.select("game_id", "team", "kickoff")
+        .sort("kickoff", "game_id")
+        .with_columns(i=pl.int_range(pl.len()).over("team"))
+    )
     five = five.join(t.select("game_id", "team", "i"), on=["game_id", "team"])
-    exp = t.join(five.select("team", c("i") + 1, "ids", five_known="sk"), on=["team", "i"], how="inner")
+    exp = t.join(
+        five.select("team", c("i") + 1, "ids", five_known="sk"), on=["team", "i"], how="inner"
+    )
     exp = exp.filter(c("five_known") < c("kickoff"))
     # snaps together before this game
-    e = exp.select("game_id", "team", "kickoff", "ids").explode("ids").rename({"ids": "gsis_id", "game_id": "tgame", "kickoff": "tkick"})
+    e = (
+        exp.select("game_id", "team", "kickoff", "ids")
+        .explode("ids")
+        .rename({"ids": "gsis_id", "game_id": "tgame", "kickoff": "tkick"})
+    )
     p = pg.select("gsis_id", "team", "game_id", "kickoff", "offense_snaps", "snaps_known_at")
     j = e.join(p, on=["gsis_id", "team"], how="inner").filter(c("snaps_known_at") < c("tkick"))
-    both = j.group_by("tgame", "team", "game_id").agg(k=pl.len(), m=c("offense_snaps").min()).filter(c("k") == 5)
-    st = both.group_by("tgame", "team").agg(five_snaps=c("m").sum().cast(pl.Float64), five_games=pl.len())
+    both = (
+        j.group_by("tgame", "team", "game_id")
+        .agg(k=pl.len(), m=c("offense_snaps").min())
+        .filter(c("k") == 5)
+    )
+    st = both.group_by("tgame", "team").agg(
+        five_snaps=c("m").sum().cast(pl.Float64), five_games=pl.len()
+    )
     out = exp.select("game_id", "team", five_ids="ids", five_known="five_known").join(
-        st.rename({"tgame": "game_id"}), on=["game_id", "team"], how="left")
+        st.rename({"tgame": "game_id"}), on=["game_id", "team"], how="left"
+    )
     return out.with_columns(c("five_snaps").fill_null(0.0), c("five_games").fill_null(0))
 
 
@@ -243,7 +316,8 @@ def season_rows(g: pl.DataFrame, num: str, den: str) -> tuple[pl.DataFrame, pl.D
     gg = g.filter(c(num).is_not_null(), c(den) > 0).select("team", "season", num=c(num), den=c(den))
     s = gg.group_by("team", "season").agg(num=c("num").sum(), den=c("den").sum(), n_games=pl.len())
     s = s.with_columns(rate=c("num") / c("den")).with_columns(
-        x=c("rate") - (c("num").sum() / c("den").sum()).over("season"))
+        x=c("rate") - (c("num").sum() / c("den").sum()).over("season")
+    )
     games = gg.join(s.select("team", "season", "rate", "n_games"), on=["team", "season"])
     return s, games
 

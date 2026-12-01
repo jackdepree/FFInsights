@@ -8,6 +8,8 @@ The strength is picked walk-forward: season s's fit uses the strength with the l
 Retrospective (participation): it feeds the in-season rating only from completed seasons.
 """
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 import numpy as np
@@ -40,9 +42,13 @@ def plays() -> pl.DataFrame:
     """Dropbacks 2016 on with their poe (the target's: the defense's season habit out) and linemen."""
     d = F.dropback_frame().filter(c("pres").is_not_null(), c("passer_player_id").is_not_null())
     g = F.team_games().select("game_id", "team", "p_loo")
-    d = d.join(g.rename({"team": "posteam"}), on=["game_id", "posteam"], how="inner").with_columns(poe=c("p_res") - c("p_loo"))
+    d = d.join(g.rename({"team": "posteam"}), on=["game_id", "posteam"], how="inner").with_columns(
+        poe=c("p_res") - c("p_loo")
+    )
     lines = D.load("play_lines").rename({"team": "posteam"}).drop("season")
-    return d.join(lines, on=["game_id", "play_id", "posteam"], how="inner").select("season", "game_id", "posteam", "passer_player_id", "ids", "poe")
+    return d.join(lines, on=["game_id", "play_id", "posteam"], how="inner").select(
+        "season", "game_id", "posteam", "passer_player_id", "ids", "poe"
+    )
 
 
 def values(refresh: bool = False) -> pl.DataFrame:
@@ -71,6 +77,8 @@ def values(refresh: bool = False) -> pl.DataFrame:
         cnt = np.asarray(X.sum(0)).ravel()
         out.append(pl.DataFrame({"pid": names, "pm": 100 * m.coef_, "season": [s] * len(names),
                                  "alpha": [best] * len(names), "db_on": cnt}))  # fmt: skip
-    v = pl.concat(out).with_columns(qb=c("pid").str.starts_with("QB:"), pid=c("pid").str.replace("^QB:", ""))
+    v = pl.concat(out).with_columns(
+        qb=c("pid").str.starts_with("QB:"), pid=c("pid").str.replace("^QB:", "")
+    )
     v.write_parquet(path)
     return v

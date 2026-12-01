@@ -2,6 +2,8 @@
 seasons only), the gain with team-seasons resampled, per-season gains (W13), the shuffled copies
 (the line's values shuffled among teams in the same week) and the range score (decision 0064)."""
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 import json
@@ -91,8 +93,19 @@ def walk_coefs(X, y, w, tgt, min_rows: int = MIN_FIT) -> dict[int, np.ndarray]:
 def gain(y, w, base, model, ids, draws: int = DRAWS, seed: int = 0) -> dict:
     """1 - weighted squared error of `model` over `base`, with a 90% interval resampling `ids`."""
     y, w, base, model, ids = (np.asarray(a) for a in (y, w, base, model, ids))
-    ok = np.isfinite(base.astype(float)) & np.isfinite(model.astype(float)) & np.isfinite(y.astype(float)) & (w > 0)
-    y, w, base, model, ids = y[ok].astype(float), w[ok].astype(float), base[ok].astype(float), model[ok].astype(float), ids[ok]
+    ok = (
+        np.isfinite(base.astype(float))
+        & np.isfinite(model.astype(float))
+        & np.isfinite(y.astype(float))
+        & (w > 0)
+    )
+    y, w, base, model, ids = (
+        y[ok].astype(float),
+        w[ok].astype(float),
+        base[ok].astype(float),
+        model[ok].astype(float),
+        ids[ok],
+    )
     if len(y) == 0:
         return {"gain": np.nan, "lo": np.nan, "hi": np.nan, "n": 0}
     eb, em = w * (y - base) ** 2, w * (y - model) ** 2
@@ -101,11 +114,18 @@ def gain(y, w, base, model, ids, draws: int = DRAWS, seed: int = 0) -> dict:
     idx = rng(seed).integers(0, len(a), (draws, len(a)))
     gs = 1 - a[idx].sum(1) / b[idx].sum(1)
     lo, hi = np.percentile(gs, [5, 95])
-    return {"gain": float(1 - em.sum() / eb.sum()), "lo": float(lo), "hi": float(hi), "n": int(ok.sum())}
+    return {
+        "gain": float(1 - em.sum() / eb.sum()),
+        "lo": float(lo),
+        "hi": float(hi),
+        "n": int(ok.sum()),
+    }
 
 
 def fmt(gd: dict) -> str:
-    return f"{100 * gd['gain']:+.2f}% ({100 * gd['lo']:+.2f} to {100 * gd['hi']:+.2f}), n {gd['n']:,}"
+    return (
+        f"{100 * gd['gain']:+.2f}% ({100 * gd['lo']:+.2f} to {100 * gd['hi']:+.2f}), n {gd['n']:,}"
+    )
 
 
 def clear(gd: dict) -> bool:
@@ -122,7 +142,9 @@ def per_season(y, w, base, model, season) -> dict[int, float]:
     for t in np.unique(season):
         m = (season == t) & np.isfinite(base) & np.isfinite(model) & np.isfinite(y) & (w > 0)
         if m.sum():
-            out[int(t)] = float(1 - np.sum(w[m] * (y[m] - model[m]) ** 2) / np.sum(w[m] * (y[m] - base[m]) ** 2))
+            out[int(t)] = float(
+                1 - np.sum(w[m] * (y[m] - model[m]) ** 2) / np.sum(w[m] * (y[m] - base[m]) ** 2)
+            )
     return out
 
 

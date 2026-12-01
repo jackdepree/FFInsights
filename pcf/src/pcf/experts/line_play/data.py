@@ -9,6 +9,8 @@
 The 2025 vault stays closed: nothing here reads a season after `LAST`.
 """
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -24,7 +26,11 @@ FIRST, LAST = 2006, 2024
 SEASONS = tuple(range(FIRST, LAST + 1))
 RETRO_FIRST = 2016  # participation's first season
 OL = ("OL", "T", "G", "C", "OT", "OG", "LT", "LG", "RG", "RT")
-LIVE_INPUTS = {"play": ("pbp",), "player_game": ("roster", "snaps", "pfr"), "team_game": ("schedule", "pregame")}
+LIVE_INPUTS = {
+    "play": ("pbp",),
+    "player_game": ("roster", "snaps", "pfr"),
+    "team_game": ("schedule", "pregame"),
+}
 RETRO_INPUTS = {"play": ("participation",), "player_play": ("on_field",)}
 PBP = ["game_id", "play_id", "season", "week", "season_type", "posteam", "defteam", "down", "ydstogo", "shotgun",
        "sack", "qb_hit", "qb_dropback", "qb_spike", "passer_player_id", "known_at"]  # fmt: skip
@@ -44,7 +50,10 @@ def view(cadence: str, seasons):
 def _dropbacks(season: int) -> pl.DataFrame:
     p = view("in_season", [season]).table("play", seasons=[season])
     p = p.select([x for x in PBP if x in p.columns]).filter(
-        c("season_type") == "REG", c("qb_dropback") == 1, c("qb_spike").fill_null(0) != 1, c("posteam").is_not_null()
+        c("season_type") == "REG",
+        c("qb_dropback") == 1,
+        c("qb_spike").fill_null(0) != 1,
+        c("posteam").is_not_null(),
     )
     p = p.with_columns(
         sack=c("sack").fill_null(0).cast(pl.Float64), qb_hit=c("qb_hit").fill_null(0).cast(pl.Float64),
@@ -77,7 +86,11 @@ def build(refresh: bool = False) -> None:
     for s in range(RETRO_FIRST, LAST + 1):
         of = view("retrospective", [s]).table("player_play", seasons=[s])
         of = of.filter(c("side") == "offense", c("position").is_in(list(OL)))
-        lines.append(of.group_by("game_id", "play_id", "team").agg(ids=c("gsis_id").sort(), season=c("season").first()))
+        lines.append(
+            of.group_by("game_id", "play_id", "team").agg(
+                ids=c("gsis_id").sort(), season=c("season").first()
+            )
+        )
     pl.concat(lines).write_parquet(cache_dir() / "play_lines.parquet")
 
 

@@ -14,6 +14,8 @@ tables to `interim/line_play_build/`. The 2025 vault stays closed: no 2025 row i
     python -m pcf.experts.line_play.run history     # the saved outputs and the MLflow attempt
 """
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 import argparse
@@ -23,7 +25,22 @@ import warnings
 def main(argv: list[str] | None = None) -> None:
     warnings.filterwarnings("ignore")
     p = argparse.ArgumentParser(prog="line_play.run")
-    p.add_argument("command", choices=["data", "standin", "pass", "run", "next", "sacks", "earlier", "readings", "yardstick", "checks", "history"])
+    p.add_argument(
+        "command",
+        choices=[
+            "data",
+            "standin",
+            "pass",
+            "run",
+            "next",
+            "sacks",
+            "earlier",
+            "readings",
+            "yardstick",
+            "checks",
+            "history",
+        ],
+    )
     p.add_argument("--refresh", action="store_true")
     p.add_argument("--no-log", action="store_true")
     a = p.parse_args(argv)

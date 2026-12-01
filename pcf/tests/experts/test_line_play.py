@@ -2,6 +2,8 @@
 the gain and its interval, the copies shuffle within a week, the range score, the plus-minus design
 and the checks' code scan, on synthetic rows."""
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
@@ -66,7 +68,12 @@ def test_gain_interval_and_per_season():
     y = rng.normal(size=ids.size)
     w = np.ones(ids.size)
     gd = K.gain(y, w, np.zeros(ids.size), 0.5 * y, ids, draws=300)
-    assert gd["gain"] == pytest.approx(0.75) and gd["lo"] <= gd["gain"] <= gd["hi"] and K.clear(gd) and not K.below(gd)
+    assert (
+        gd["gain"] == pytest.approx(0.75)
+        and gd["lo"] <= gd["gain"] <= gd["hi"]
+        and K.clear(gd)
+        and not K.below(gd)
+    )
     ps = K.per_season(y, w, np.zeros(ids.size), 0.5 * y, np.repeat([2019, 2020], ids.size // 2))
     assert set(ps) == {2019, 2020}
 
@@ -77,7 +84,9 @@ def test_copies_shuffle_within_each_week_only():
     Z = K.shuffle_within(X, groups, seed=3)
     for gname in ("w1", "w2"):
         m = groups == gname
-        assert sorted(map(tuple, Z[m])) == sorted(map(tuple, X[m]))  # rows move together, within the week
+        assert sorted(map(tuple, Z[m])) == sorted(
+            map(tuple, X[m])
+        )  # rows move together, within the week
 
 
 def test_range_score_and_spread():

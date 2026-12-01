@@ -1,7 +1,7 @@
 # line-play: the earlier-seasons check (W14): the sacks-and-hits rating on 2008-2015
 
 Participation's pressure doesn't exist before 2016, so the rating is scored on its own live target (next game's sacks and QB hits over expected), and on the rest of the season, beside the same scores on the test seasons.
-Started 2026-11-30 22:26 local.
+Started 2026-11-30 22:34 local.
 
 - rung 1 against the league average, next game, 2008-2015 (earlier): +5.21% (+3.24 to +7.13), n 4,096 -> clears
     by season: 2008 +8.2%; 2009 +4.1%; 2010 +6.0%; 2011 -0.0%; 2012 +4.0%; 2013 +3.5%; 2014 +9.6%; 2015 +5.1%
@@ -15,4 +15,4 @@ Started 2026-11-30 22:26 local.
 - rung 1 against 19 copies, rest of season, 2008-2015: +15.56% (+8.21 to +22.01), n 4,096; 19 copies' best -0.01% -> counts; range score +8.08% better than the league average's range; 80% range covers 81.7%
 
 **W14:** no reversal on 2008-2015
-Ended 2026-11-30 22:26 local.
+Ended 2026-11-30 22:34 local.

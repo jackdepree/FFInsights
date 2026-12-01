@@ -36,7 +36,19 @@ NAMED = {"data.py": ("read_parquet", "load"), "common.py": ("read_text",), "chec
          "report.py": ("read_text", "read_parquet", "load"), "history.py": ("read_parquet", "load", "read_text"),
          "ladder.py": ("read_parquet", "open", "load")}  # fmt: skip
 DEFAULT = ("load", "read_parquet")
-LIVE = ("sh_adj_p8", "n_p8", "pf_adj_p8", "pf_nn_p8", "yb_adj_p8", "car_p8", "sh_hab", "pf_hab", "yb_hab", "pf_mu_live", "yb_mu_live")
+LIVE = (
+    "sh_adj_p8",
+    "n_p8",
+    "pf_adj_p8",
+    "pf_nn_p8",
+    "yb_adj_p8",
+    "car_p8",
+    "sh_hab",
+    "pf_hab",
+    "yb_hab",
+    "pf_mu_live",
+    "yb_mu_live",
+)
 WIPE = ("sh", "sacks", "sh_res", "pf", "ybc", "p_res", "sh_res_t")
 
 
@@ -51,8 +63,11 @@ def gateway_only() -> tuple[bool, str]:
         if sp or bad:
             ok = False
             flags.append(f"{f.name}: {', '.join(bad + sp)}")
-    return ok, (f"{len(files)} files; imports around the gateway or random splitters: none; {n} reads, each a named read of the "
-                "package's own cache (built through the gateway), its reports or its source" + (f"; unexpected: {'; '.join(flags)}" if flags else ""))
+    return ok, (
+        f"{len(files)} files; imports around the gateway or random splitters: none; {n} reads, each a named read of the "
+        "package's own cache (built through the gateway), its reports or its source"
+        + (f"; unexpected: {'; '.join(flags)}" if flags else "")
+    )
 
 
 def known_at() -> tuple[bool, str]:
@@ -62,33 +77,65 @@ def known_at() -> tuple[bool, str]:
         late[col] = g.filter(c(col).is_not_null(), c(col) >= c("kickoff")).height
     tg = D.load("team_games")
     late["starter named"] = tg.filter(c("pregame_known_at") > c("kickoff")).height
-    late["prior from this season"] = g.filter(c("season") == F.D.RETRO_FIRST, c("prior_p").is_not_null()).height
-    late["plus-minus from this season"] = g.filter(c("season") == F.D.RETRO_FIRST, c("five_pm").ne(0)).height
+    late["prior from this season"] = g.filter(
+        c("season") == F.D.RETRO_FIRST, c("prior_p").is_not_null()
+    ).height
+    late["plus-minus from this season"] = g.filter(
+        c("season") == F.D.RETRO_FIRST, c("five_pm").ne(0)
+    ).height
     ok = sum(late.values()) == 0
-    return ok, "rows read after their kickoff, by input: " + "; ".join(f"{k} {v}" for k, v in late.items()) + f" (of {g.height:,} team-games)"
+    return ok, "rows read after their kickoff, by input: " + "; ".join(
+        f"{k} {v}" for k, v in late.items()
+    ) + f" (of {g.height:,} team-games)"
 
 
 def future_deletion(seed: int = 0) -> tuple[bool, str]:
     tg = D.load("team_games")
     raw = F.raw_inputs(tg)
     full = F.derive(raw)
-    pool = full.filter(c("season").is_between(2018, 2024), c("week").is_between(3, 17), c("kickoff").dt.weekday() == 7)["kickoff"].dt.date().unique().sort()
-    cuts = sorted(pool[int(i)] for i in np.random.default_rng(seed).choice(pool.len(), CUTOFFS, replace=False))
+    pool = (
+        full.filter(
+            c("season").is_between(2018, 2024),
+            c("week").is_between(3, 17),
+            c("kickoff").dt.weekday() == 7,
+        )["kickoff"]
+        .dt.date()
+        .unique()
+        .sort()
+    )
+    cuts = sorted(
+        pool[int(i)] for i in np.random.default_rng(seed).choice(pool.len(), CUTOFFS, replace=False)
+    )
     bad, rows = 0, 0
     for day in cuts:
         cut = datetime(day.year, day.month, day.day, tzinfo=UTC)
         end = cut + timedelta(days=1)
         win = (c("kickoff") >= cut) & (c("kickoff") < end)
-        r = raw.filter(c("kickoff") < end).with_columns(*[pl.when(win).then(0.0).otherwise(c(x)).alias(x) for x in WIPE], n=pl.when(win).then(1.0).otherwise(c("n")))
+        r = raw.filter(c("kickoff") < end).with_columns(
+            *[pl.when(win).then(0.0).otherwise(c(x)).alias(x) for x in WIPE],
+            n=pl.when(win).then(1.0).otherwise(c("n")),
+        )
         r = r.with_columns(car=pl.when(win & c("car").is_not_null()).then(1.0).otherwise(c("car")))
         b = F.derive(r)
-        j = full.filter(win).select("game_id", "team", *LIVE).join(b.filter(win).select("game_id", "team", *LIVE), on=["game_id", "team"], suffix="_b", how="full")
+        j = (
+            full.filter(win)
+            .select("game_id", "team", *LIVE)
+            .join(
+                b.filter(win).select("game_id", "team", *LIVE),
+                on=["game_id", "team"],
+                suffix="_b",
+                how="full",
+            )
+        )
         rows += j.height
         bad += int(j["game_id"].is_null().sum() + j["game_id_b"].is_null().sum())
         for x in LIVE:
             d = (j[x].cast(pl.Float64) - j[f"{x}_b"].cast(pl.Float64)).abs()
             bad += int((d > TOL).sum()) + int((j[x].is_null() != j[f"{x}_b"].is_null()).sum())
-    return bad == 0, f"{CUTOFFS} cutoffs ({', '.join(str(x) for x in cuts)}), {rows} team-games in the windows, {bad} live values moved when the future was deleted and the window's own results wiped"
+    return (
+        bad == 0,
+        f"{CUTOFFS} cutoffs ({', '.join(str(x) for x in cuts)}), {rows} team-games in the windows, {bad} live values moved when the future was deleted and the window's own results wiped",
+    )
 
 
 def test_labels() -> tuple[bool, str]:
@@ -107,7 +154,10 @@ def test_labels() -> tuple[bool, str]:
             moved += int(np.nanmax(np.abs(base[t == T] - b[t == T])) > 1e-12)
             seen += int(np.nanmax(np.abs(base[t == T + 1] - b[t == T + 1])) > 1e-12)
             n += 1
-    return moved == 0 and seen == n, f"forecasts that moved when their own season's outcomes were shuffled: {moved} of {n}; next season's forecasts that moved (the check can see a leak): {seen} of {n}"
+    return (
+        moved == 0 and seen == n,
+        f"forecasts that moved when their own season's outcomes were shuffled: {moved} of {n}; next season's forecasts that moved (the check can see a leak): {seen} of {n}",
+    )
 
 
 def vault() -> tuple[bool, str]:
@@ -117,14 +167,27 @@ def vault() -> tuple[bool, str]:
         if "season" in df.columns:
             hi[f.stem] = int(df["season"].max())
     bad = {k: v for k, v in hi.items() if v > D.LAST}
-    return not bad, f"latest season in each of {len(hi)} cached tables: {max(hi.values())}" + (f"; after 2024: {bad}" if bad else "")
+    return not bad, f"latest season in each of {len(hi)} cached tables: {max(hi.values())}" + (
+        f"; after 2024: {bad}" if bad else ""
+    )
 
 
 def report() -> dict:
     out = K.Report("leakage")
-    out("# line-play build: the leakage checks", "", f"Started {datetime.now():%Y-%m-%d %H:%M} local.", "")
+    out(
+        "# line-play build: the leakage checks",
+        "",
+        f"Started {datetime.now():%Y-%m-%d %H:%M} local.",
+        "",
+    )
     res = {}
-    for name, fn in (("code scan", gateway_only), ("known-at", known_at), ("future deletion", future_deletion), ("test labels", test_labels), ("the vault", vault)):
+    for name, fn in (
+        ("code scan", gateway_only),
+        ("known-at", known_at),
+        ("future deletion", future_deletion),
+        ("test labels", test_labels),
+        ("the vault", vault),
+    ):
         ok, msg = fn()
         res[name] = ok
         out(f"- {name}: {msg} -> {'pass' if ok else 'FAIL'}")
