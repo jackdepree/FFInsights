@@ -1,0 +1,5 @@
+copy 0 of plain: 153 s
+copy 1 of plain: 152 s
+copy 2 of plain: 150 s
+copy 3 of plain: 150 s
+copy 4 of plain: 116 s

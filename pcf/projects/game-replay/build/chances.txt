@@ -1,0 +1,7 @@
+B7, the chances margin: each drive's expected points at its start (by 5-yard start bins, fit on earlier seasons), team minus opponent, its last 8 (pulled by 4 games); next game's home margin, walk-forward lines; squared error, gains in % (90% from season-weeks). Test 2016-2024; earlier 2010-2015 (the lines need 2 seasons).
+   the chances margin against the real margin (test): -12.27% (90% -14.72% to -9.75%) loses
+   the chances margin against the real margin (earlier): -9.95% (90% -12.91% to -7.24%) loses
+   the chances margin beside the real margin (test): -0.02% (90% -0.05% to +0.01%) ties
+   the chances margin beside the real margin (earlier): -0.10% (90% -0.30% to +0.09%) ties
+   the chances margin beside Elo (test): -0.09% (90% -0.26% to +0.08%) ties
+   r of the two last-8 inputs: 0.41
