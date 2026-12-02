@@ -132,6 +132,50 @@ The full rows, with the usual way and Claude's side bets, are in `HUNCHES.md`. T
    - **Assumes** normal noise and a smooth drift.
    - **Cost:** a session. A Kalman filter is standard in tracking, rare in football ratings.
 
-## Methods, What we expect, the noise ceiling, the success tests
+**The CEO's picks (2026-12-02):**
+- **All three methods:** "Yes, all three".
+- **The benchmark:** "team strength should be measured against the market's closing spread."
 
-*What we expect, the noise ceiling and the pass rules follow once the CEO has picked the methods.*
+H171's number and Claude's reading of H167 are still open with the CEO. The exploration tests them as written above.
+
+## What we expect (W16, written before the exploration)
+
+**Election forecasting.** A forecaster starts from fundamentals: the economy and incumbency, here the preseason prior and the parts (QB, line, front). As polls arrive, here the games, weighted by quality, the polls take over. The betting market is the prediction market that already reads both.
+
+What that predicts, in plain units:
+- **Top-down carries most of the forecast by mid-season.** The parts matter most early in the season and right after a known change.
+- **The market stays ahead of everything** by about 2-3% of the margin's squared error, as it did for game-replay (F406).
+- **The combination beats Elo alone** by about 0.5%, and closes a quarter or less of the gap to the market.
+- **Beside the market,** only the change flags might add anything (about +0.2%).
+- **The state-space model ties a well-tuned Elo** (P4: methods tie the simple version), unless the per-game noise is real.
+
+## The exploration's pass rules (written 2026-12-02, before any test)
+
+**Common to every test:**
+- **Seasons:** regular seasons 2016-2024 for top-down (Elo's and team-efficiency's walk-forward histories). For bottom-up and the combination, 2019-2024, since line-play's history starts in 2019. The 2025 vault stays closed.
+- **The target:** next game's home margin (home points less away points).
+- **The score:** the percentage change in squared error. Fits are leave-one-season-out (discovery).
+- **Intervals:** 90%, from 2,000 resamples of season-weeks. "Clear" means the interval excludes zero.
+- **The market:** the closing spread (`spread_line`), read before kickoff. Each forecast is reported two ways:
+  - its gap to the market alone;
+  - its gain beside the market (the market plus the forecast, against the market alone), with 19 copies shuffled within season-week. A gain beside the market counts only if it also beats every copy.
+
+**The noise ceiling, first:**
+- the market's own error;
+- how much of a game's margin its own EPA margin explains (hindsight);
+- split-half repeatability of the four unit ratings (odd against even games in a season);
+- fitting noise (trees over 5 seeds).
+
+**Each hunch's pass rule:**
+
+| Bet | Held if | Failed if |
+|---|---|---|
+| H166 | The combination clearly beats both top-down alone and bottom-up alone on next game's margin | Either interval includes zero or sits below it |
+| H167 (Claude's reading) | Top-down's forecast on bottom-up's has a slope of 0.8-1.2 across team-games, **and** adding top-down to bottom-up is a tie | Either part fails |
+| H168 | On games where the two differ by 3+ points, top-down's error is clearly smaller | Bottom-up's is clearly smaller. A tie is unclear |
+| H169 | In the state-space model, a per-game noise (from the game's own plays) clearly beats one noise for every game | A tie or worse |
+| H170 (as worded) | At least 3 of the 4 named changes clearly move their named unit the way the CEO said, and none clearly moves it the other way. The four: a backup QB starting (offensive passing); a new head coach (his side, F380); a starting left tackle or other offensive lineman out (offensive rushing); a starting safety or cornerback out (pass defense allowed) | Fewer than 3 clear. **Pays** if the flags clearly help next game's margin beside top-down |
+| H171 | The update that is large only when the expected and actual margins agree (and are large) clearly beats the plain update **and** I432's twin | Otherwise |
+| I432 | Updating on the expected margin beside the score margin clearly beats the score margin alone | A tie or worse |
+
+**The horizons:** the rest of the season (mean margin from weeks 6 and 10) and next season's wins are reported for top-down, bottom-up and both. No free history of win-total lines exists, so next season has no market benchmark. This is a report, not a hunch's test.
