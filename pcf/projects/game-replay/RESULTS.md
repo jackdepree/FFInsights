@@ -170,6 +170,27 @@ The shipped cone (rung 0) on 2016-2024, average miss (actual less the centre), p
 | **How to use it** | The shipped cone is a calibrated normal around Elo's centre: use it for a game's range, not as an edge (the market's cone is 2-4% better). The `engine` draws carry the replay's game-by-game shape for the game simulator to test. |
 | **Feeds** | game-simulator (the draws), outcome distributions, the market's spread and total ranges |
 
+## The CEO's spot-checks (2026-12-02)
+
+The CEO picked B8's recentred rank of 9th of 20 ("Both", with N7b's H164). The question: is that rank real, or an artefact of how the copies were made? **Run after the result** (`build/spot_b8.py`, `build/spot_b8.txt`). Two more sets of 19 copies were made of the plain shuffle, each calibrated walk-forward like the real one:
+- **set B:** the build's week scheme with new seeds;
+- **set C:** a season scheme, where every team-game's pools go to a random team-game of the same season, any week.
+
+The rank's spread resamples season-weeks (2,000 draws). Range score in points, 2016-2024:
+
+| Cone | Set A (the build's) | Set B (new seeds) | Set C (season scheme) | All 57 copies |
+|---|---|---|---|---|
+| Margin, own centre | 1 of 20 (90% 1 to 1) | 1 (1 to 1) | 1 (1 to 1) | 1 of 58 (1 to 1) |
+| Margin, recentred on rung 0 | 9 of 20 (2 to 16) | 10 (2 to 18) | 10 (2 to 18) | 27 of 58 (5 to 50) |
+| Total, own centre | 1 of 20 (1 to 1) | 1 (1 to 1) | 1 (1 to 1) | 1 of 58 (1 to 1) |
+| Total, recentred on rung 0 | 1 of 20 (1 to 8; ranked 1 in 38% of draws) | 1 (1 to 8; 45%) | 1 (1 to 7; 51%) | 1 of 58 (1 to 21; 26%) |
+
+**The answer:** the 9th-of-20 rank is real, not an artefact. A real margin shape on Elo's centre lands in the middle of the copies under both schemes and both seeds: 9, 10 and 10 of 20, and 27 of 58 pooled. Its resampled rank runs anywhere from 2 to 18, which is what no team signal looks like. The copies' scores sit within 0.02 points of each other and of the real one, so the shape is the league's, as F400 says.
+- **On its own centre**, the replay beats every copy of every set in every draw. Its team signal is real, and it lives in the centre.
+- **The recentred total is fragile:** it ranks first in all three sets on the pooled score, but first in only 26-51% of resampled draws. RESULTS called it "narrowly" and F400 a hair; this confirms that reading, and shouldn't be read as more.
+
+**What ships doesn't change:** rung 0 ships by rule k (it was never resting on B8's recentred rank), and the replay's draws stay saved unshipped. F400 stands.
+
 ## Open questions for the CEO
 
 1. **Should the game simulator start from the replay or from the simple cone?** The replay ties the simple cone here, so the simple one ships tonight (rule k), and the replay's draws are saved beside it. The simulator's build would test both on its own targets (win chance, covering, player lines), where the full shape matters more than three quantiles. Your call on which it starts from.

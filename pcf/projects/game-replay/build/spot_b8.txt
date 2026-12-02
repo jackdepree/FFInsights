@@ -1,0 +1,18 @@
+B8 spot-check (the CEO's pick, 2026-12-02; after the result): the best replay (plain) against three sets of 19 shuffled copies, each calibrated walk-forward; test seasons 2016-2024; range score (points). Rank 1 = beats every copy. The rank's 90% spread resamples season-weeks (2,000 draws).
+   A: the build's copies (pools swapped within a week); B: the same scheme, new seeds; C: pools swapped within a season, any week
+   margin (own centre), set A: real 3.441; copies 3.686 to 3.765 (mean 3.721); rank 1 of 20; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   margin (recentred centre), set A: real 3.261; copies 3.255 to 3.272 (mean 3.263); rank 9 of 20; resampled rank median 8 (90% 2 to 16); share of draws ranked 1: 4%
+   margin (own centre), set B: real 3.441; copies 3.684 to 3.748 (mean 3.718); rank 1 of 20; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   margin (recentred centre), set B: real 3.261; copies 3.254 to 3.268 (mean 3.261); rank 10 of 20; resampled rank median 10 (90% 2 to 18); share of draws ranked 1: 3%
+   margin (own centre), set C: real 3.441; copies 3.666 to 3.740 (mean 3.708); rank 1 of 20; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   margin (recentred centre), set C: real 3.261; copies 3.253 to 3.269 (mean 3.261); rank 10 of 20; resampled rank median 9 (90% 2 to 18); share of draws ranked 1: 2%
+   margin (own centre), set A+B+C: real 3.441; copies 3.666 to 3.765 (mean 3.716); rank 1 of 58; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   margin (recentred centre), set A+B+C: real 3.261; copies 3.253 to 3.272 (mean 3.262); rank 27 of 58; resampled rank median 26 (90% 5 to 50); share of draws ranked 1: 1%
+   total (own centre), set A: real 3.419; copies 3.518 to 3.582 (mean 3.548); rank 1 of 20; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   total (recentred centre), set A: real 3.404; copies 3.405 to 3.424 (mean 3.413); rank 1 of 20; resampled rank median 2 (90% 1 to 8); share of draws ranked 1: 38%
+   total (own centre), set B: real 3.419; copies 3.487 to 3.574 (mean 3.550); rank 1 of 20; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   total (recentred centre), set B: real 3.404; copies 3.406 to 3.417 (mean 3.412); rank 1 of 20; resampled rank median 2 (90% 1 to 8); share of draws ranked 1: 45%
+   total (own centre), set C: real 3.419; copies 3.509 to 3.577 (mean 3.539); rank 1 of 20; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   total (recentred centre), set C: real 3.404; copies 3.407 to 3.417 (mean 3.413); rank 1 of 20; resampled rank median 1 (90% 1 to 7); share of draws ranked 1: 51%
+   total (own centre), set A+B+C: real 3.419; copies 3.487 to 3.582 (mean 3.546); rank 1 of 58; resampled rank median 1 (90% 1 to 1); share of draws ranked 1: 100%
+   total (recentred centre), set A+B+C: real 3.404; copies 3.405 to 3.424 (mean 3.412); rank 1 of 58; resampled rank median 3 (90% 1 to 21); share of draws ranked 1: 26%

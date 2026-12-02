@@ -61,3 +61,16 @@ Every call below is a technical call (CLAUDE.md, "Technical calls and taste call
 38. **The saved draws are clipped at 0 points a side** (rule h): the shipped normal cone puts 1.5% of side draws below 0 (the replay's draws 0.3%). The history's quantiles come from the unclipped draws (every side's q10 is well above 0).
 39. **I400's remaining parts and I385 get new homes** (W17): this build tests only I400's fourth-down part (rung 4b) and doesn't forecast a team's pass rate or play mix. I400's repeat parts (down-binned tendencies, stayers against changers) and I385 (a new defensive coordinator and the faced pass rate) read the coordinator table and the calls, N7b's data, so they move to night batch N7b; I400's forecast part (the down-binned inputs on a play-mix target) has no target in any planned build and is homed with the parked `play-caller` expert.
 40. **I431's empirical quantiles aren't shipped tonight:** the total's gain sits on the tie line (+0.09%, low end +0.00%) and the earlier seasons tie; the shipped cone stays normal so its quantiles and draws agree. I431 graduates flagged small for the game simulator's build.
+
+## The CEO's spot-checks (2026-12-02)
+
+Picked by the CEO ("Both": B8's recentred rank, and N7b's H164). Run after the result, in `projects/game-replay/build/spot_b8.py` (results in `RESULTS.md`).
+
+41. **Two more sets of 19 copies of the plain shuffle, 1,000 runs each:**
+    - **set B** is the build's week scheme with new seeds (copy 100-118);
+    - **set C** gives every team-game's pools to a random team-game of the same season, any week (copy 200-218).
+    - **Why set C:** the season scheme takes more of a team's identity out than the week scheme, which keeps each copy's games in their week.
+    - **The cost:** it can hand a week-3 game the pools of a week-15 game from another team. That is later league data, never the game's own teams, and it can only make a copy look better.
+    - **Storage:** only each copy's per-game summaries are kept (`draws/spot_*.npz` in the data dir), not its draws.
+42. **The rank's spread:** season-weeks resampled (2,000 draws, seed 20261201); the real cone's and each copy's range score are recomputed on each draw. Reported as the median rank, its 90% range, and the share of draws ranked first.
+43. **Outcome:** what ships doesn't change. The recentred margin's rank is the middle of every set (9, 10, 10 of 20), so F400 stands. The recentred total's lead over its copies is fragile (ranked first in 26-51% of draws).
