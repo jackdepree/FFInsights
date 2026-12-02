@@ -1,0 +1,29 @@
+# N7b spot-check of H164 (the CEO's pick, 2026-12-02). Every check is after the result.
+
+== 1. The mirror: one side per game (seeded at random), so the leading and trailing samples share no game
+   4,927 team-games (of 9,854), one per game
+   one side: leading at the half, in-game: 2,059 team-games; win less expected by third (safest, middle, riskiest): +10.9, +4.4, -3.5 points of win chance; safest less riskiest +14.37 (90% +11.23 to +17.35)
+   one side: trailing at the half, in-game: 2,229 team-games; win less expected by third (safest, middle, riskiest): +7.7, -2.7, -7.4 points of win chance; riskiest less safest -15.04 (90% -18.35 to -11.73)
+   one side: leading at the half, habit 16: 2,227 team-games; win less expected by third (safest, middle, riskiest): -0.6, +0.2, +0.4 points of win chance; safest less riskiest -1.06 (90% -4.45 to +1.99)
+   one side: trailing at the half, habit 16: 2,235 team-games; win less expected by third (safest, middle, riskiest): -1.1, +0.6, +1.1 points of win chance; riskiest less safest +2.12 (90% -1.19 to +5.26)
+   for scale: games with the leader measured 4,089, the trailer measured 4,455, both 4,073
+   only the leader measured, in-game: 16 team-games; win less expected by third (safest, middle, riskiest): -54.7, -29.1, -60.1 points of win chance; safest less riskiest +5.36 (90% +nan to +nan)
+   only the trailer measured, in-game: 382 team-games; win less expected by third (safest, middle, riskiest): +42.0, +33.5, +21.9 points of win chance; riskiest less safest -20.07 (90% -28.34 to -11.15)
+
+== 2. The habit window: previous 8, 16 and 32 games (leading or trailing at the half, every team-game)
+   leading at the half, habit 8: 4,356 team-games; win less expected by third (safest, middle, riskiest): -0.7, +0.4, -0.4 points of win chance; safest less riskiest -0.31 (90% -2.70 to +1.86)
+   trailing at the half, habit 8: 4,480 team-games; win less expected by third (safest, middle, riskiest): +0.6, -0.7, +0.0 points of win chance; riskiest less safest -0.56 (90% -2.87 to +1.71)
+   habit 8: r with this game's second-half risk while leading +0.07 (4,821)
+   leading at the half, habit 16: 4,436 team-games; win less expected by third (safest, middle, riskiest): -1.0, +0.9, -0.2 points of win chance; safest less riskiest -0.74 (90% -2.98 to +1.41)
+   trailing at the half, habit 16: 4,493 team-games; win less expected by third (safest, middle, riskiest): -0.4, +0.0, +0.2 points of win chance; riskiest less safest +0.54 (90% -1.70 to +2.73)
+   habit 16: r with this game's second-half risk while leading +0.11 (4,908)
+   leading at the half, habit 32: 4,405 team-games; win less expected by third (safest, middle, riskiest): -0.5, +0.0, +0.1 points of win chance; safest less riskiest -0.57 (90% -2.83 to +1.59)
+   trailing at the half, habit 32: 4,447 team-games; win less expected by third (safest, middle, riskiest): -0.0, -0.0, +0.0 points of win chance; riskiest less safest +0.06 (90% -2.22 to +2.35)
+   habit 32: r with this game's second-half risk while leading +0.12 (4,864)
+
+== 3. Close games: within 8 points at the start of the fourth quarter; the fourth quarter's calls, and the 16-game habit; win less expected at the start of the fourth (refit)
+   4,860 team-games within 8 at the start of the fourth
+   close, leading at the fourth, its calls: 1,670 team-games; win less expected by third (safest, middle, riskiest): +19.1, +9.1, -3.5 points of win chance; safest less riskiest +22.63 (90% +19.00 to +26.14)
+   close, trailing at the fourth, its calls: 2,043 team-games; win less expected by third (safest, middle, riskiest): +6.8, -4.5, -8.5 points of win chance; riskiest less safest -15.32 (90% -19.31 to -11.66)
+   close, leading at the fourth, habit 16: 2,079 team-games; win less expected by third (safest, middle, riskiest): +2.2, -3.8, -0.4 points of win chance; safest less riskiest +2.61 (90% -1.30 to +6.81)
+   close, trailing at the fourth, habit 16: 2,108 team-games; win less expected by third (safest, middle, riskiest): +0.3, -0.1, +0.3 points of win chance; riskiest less safest +0.07 (90% -3.72 to +3.71)

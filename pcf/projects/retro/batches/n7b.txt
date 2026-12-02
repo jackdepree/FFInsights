@@ -1,0 +1,67 @@
+# N7b: 649,017 plays (runs, passes, kneels, sacks and scrambles; spikes out), regular seasons 2006-2024
+   the calls' risk (league sd of EPA, points; the plays): kneel 0.69 (7,404); run 0.94 (250,238); p_behind 1.20 (46,696); p_short 1.30 (175,263); dropback_noair 1.59 (56,923); p_mid 1.68 (72,889); p_deep 2.17 (39,604)
+
+== H163 (the CEO 90%): a call's risk by the score. Teams leading by 9+ against trailing by 9+, the mean risk of their calls (sd of EPA, points)
+   second half, the calls' risk: leading 1.178, trailing 1.357; trailing less leading +0.179 (90% +0.175 to +0.183); less spread when leading 13.2% (90% 12.9% to 13.5%); plays 67,233 and 96,685
+   second half, risk over the cell (the call choice, situation mix out): leading -0.097, trailing 0.061; trailing less leading +0.158 (90% +0.155 to +0.161); plays 67,233 and 96,685
+   second half, kneels out: trailing less leading +0.159 (90% +0.155 to +0.163); 11.7% less spread when leading
+   the call mix, second half (leading 9+ | trailing 9+): run: 54.7% | 24.6%; kneel: 4.5% | 0.1%; p_behind: 5.9% | 7.4%; p_short: 18.0% | 35.0%; p_mid: 7.1% | 14.1%; p_deep: 4.1% | 7.5%; dropback_noair: 5.7% | 11.3%
+   first half, the calls' risk: leading 1.255, trailing 1.286; trailing less leading +0.031 (90% +0.025 to +0.037); less spread when leading 2.4% (90% 1.9% to 2.8%); plays 24,565 and 39,507
+   first half, risk over the cell (the call choice, situation mix out): leading 0.008, trailing 0.030; trailing less leading +0.022 (90% +0.017 to +0.027); plays 24,565 and 39,507
+   by season (second half, % less spread when leading): min 11.4%, max 15.0%, every season above 0: True
+
+== H164 (the CEO 60%): playing safe when leading wins more. Team-games leading at the half; their second-half risk over the league's while leading (8+ plays); win less the expected win chance at the half (refit, halftime margin and spread)
+   leading at the half: 4,089 team-games; win less expected by third (safest, middle, riskiest): +10.9, +4.0, -2.6 points of win chance; safest less riskiest +13.54 (90% +11.48 to +15.68)
+   leading by 9+ at the half: 2,113 team-games; win less expected by third (safest, middle, riskiest): +6.2, +1.4, -3.8 points of win chance; safest less riskiest +10.04 (90% +7.76 to +12.44)
+   the inverse: trailing at the half; second-half risk over the league's while trailing (8+ plays); riskiest less safest
+   trailing at the half: 4,455 team-games; win less expected by third (safest, middle, riskiest): +6.8, -2.8, -7.5 points of win chance; riskiest less safest -14.28 (90% -16.38 to -12.07)
+
+== I266 (H164's plain twin): every team-game, its whole-game risk over the league's in the same score bin and half; win less the pregame expected win chance (the spread, refit)
+   every team-game: 9,854 team-games; win less expected by third (safest, middle, riskiest): +5.9, +1.7, -7.7 points of win chance; safest less riskiest +13.59 (90% +11.73 to +15.57)
+   the same with the halftime state taken out (win less expected at the half), as a check on the game flow:
+   every team-game, against the half: 9,854 team-games; win less expected by third (safest, middle, riskiest): +7.1, +0.5, -7.7 points of win chance; safest less riskiest +14.73 (90% +13.17 to +16.27)
+
+== H165 (the CEO 80%): the tilt follows the head coach or the coordinators. Tilt: a team-season's second-half risk over the league's when leading by 9+ less when trailing by 9+ (20+ plays each)
+   team-seasons with a tilt: 561; the tilt's sd 0.073 points (the league's leading-less-trailing gap in mean risk: -0.179)
+   all pairs: r +0.05 (90% -0.03 to +0.13), 491 pairs
+   head coach kept: r +0.08 (90% -0.01 to +0.16), 403 pairs
+   head coach changed: r -0.10 (90% -0.25 to +0.06), 88 pairs
+   OC kept (named both seasons): r +0.06 (90% -0.06 to +0.17), 265 pairs
+   OC changed (named both seasons): r +0.01 (90% -0.12 to +0.12), 172 pairs
+   head coach kept, OC changed: r +0.10 (90% -0.06 to +0.23), 106 pairs
+   head coach changed, OC kept: 9 pairs, too few
+   gap, head coach kept less changed: +0.183 (90% +0.012 to +0.339)
+   gap, OC kept less changed: +0.045 (90% -0.120 to +0.232)
+   head coach movers: 6, too few
+   OC movers (a new team the next season): r +0.01 (90% -0.23 to +0.28), 36 movers
+   consistency within a season (odd against even weeks, 10+ plays a state): r +0.12 (90% +0.02 to +0.21), 421 team-seasons
+
+== I265: both coaches' fourth-down habit (game-replay's walk-forward measure) beside the closing total on next game's total, and beside the closing spread on the absolute margin; walk-forward lines; squared error; weeks resampled
+   total (2016-2024): -0.185% (90% -0.433% to +0.060%)
+   total (2010-2015): +0.099% (90% -0.250% to +0.449%)
+   absolute margin (2016-2024): -0.020% (90% -0.160% to +0.120%)
+   absolute margin (2010-2015): -0.062% (90% -0.257% to +0.122%)
+   r of the two coaches' habit with the total's miss of the closing total: +0.016 (4,671 games)
+
+== I262: DCs who moved (2016-2024): the new team's blitz pressure rate (pressure on 5+ rushers, over the league's season rate) against his old team's, beside the new team's previous season
+   DC movers with both teams' rates: 20; blitz dropbacks a team-season, median 150
+   every team, season to season (the team's own carry): r +0.20 (90% +0.11 to +0.29), 256 pairs
+   one fit, the new team's rate on: his old team's -0.08 (90% -0.31 to +0.22); the new team's previous season +0.27 (-0.00 to +0.61); old team's less new team's -0.34 (-0.74 to +0.04)
+
+== I385: a new DC resets a defense's faced pass rate. Weeks 1-8 of t+1 from the last 8 of t (the defense's part of the faced pass rate over expected, N7's I251 form): the plain carry against a carry set to 0 when the DC changed; leave-one-season-out lines; squared error, teams resampled
+   508 pairs (184 with a new DC): DC-aware against plain +0.21% (90% -1.06% to +1.62%); on the new-DC rows +0.70%, on the kept rows -0.10%
+
+== I400's repeat parts: five tendencies season to season, within down bins (early downs 1-2, third down) against pooled; and the head coach's stayers-changers drop by bin
+   proe      pooled r +0.46 (+0.38 to +0.53); early downs r +0.45 (+0.36 to +0.51), stayers less changers +0.39; third down r +0.51 (+0.43 to +0.58), stayers less changers +0.48
+   shotgun   pooled r +0.61 (+0.55 to +0.66); early downs r +0.62 (+0.55 to +0.66), stayers less changers +0.53; third down r +0.60 (+0.50 to +0.66), stayers less changers +0.43
+   nohuddle  pooled r +0.53 (+0.40 to +0.62); early downs r +0.53 (+0.41 to +0.61), stayers less changers +0.50; third down r +0.50 (+0.32 to +0.59), stayers less changers +0.54
+   deep      pooled r +0.32 (+0.25 to +0.39); early downs r +0.30 (+0.23 to +0.36), stayers less changers +0.27; third down r +0.28 (+0.19 to +0.35), stayers less changers +0.16
+   go        pooled r +0.34 (+0.24 to +0.41); early downs r +0.26 (+0.16 to +0.34), stayers less changers +0.15; longer r +0.25 (+0.16 to +0.32), stayers less changers +0.30
+   tendencies where a down bin repeats at least as well as pooled: 3 of 5
+
+== H164 and I266, the habit form: the game's course drives the in-game risk (both directions favour safe), so each team-game takes the team's risk over the league's from its previous 16 games (plays weighted, games before this one only)
+   leading at the half, habit: 4,436 team-games; win less expected by third (safest, middle, riskiest): -1.0, +0.9, -0.2 points of win chance; safest less riskiest -0.74 (90% -2.94 to +1.32)
+   leading by 9+ at the half, habit: 2,091 team-games; win less expected by third (safest, middle, riskiest): -0.4, +1.4, -0.1 points of win chance; safest less riskiest -0.32 (90% -2.78 to +2.32)
+   trailing at the half, habit: 4,493 team-games; win less expected by third (safest, middle, riskiest): -0.4, +0.0, +0.2 points of win chance; riskiest less safest +0.54 (90% -1.74 to +2.93)
+   every team-game, habit: 9,691 team-games; win less expected by third (safest, middle, riskiest): +0.2, -0.3, -0.0 points of win chance; safest less riskiest +0.26 (90% -1.68 to +2.14)
+   does the habit carry into the game? r of the previous-16 habit with this game's second-half risk while leading: +0.11 (4,908 team-games)

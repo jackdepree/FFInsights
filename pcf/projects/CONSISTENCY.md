@@ -654,3 +654,14 @@ Team-games, regular seasons 2006-2024. Split half: a team-season's odd weeks aga
 | The chances margin (each drive's expected points at its start, team minus opponent) | 0.20 | 0.11 | weak | no: −12.3% against the real margin's last 8; ties beside it and beside Elo (F405) |
 | The replay's game-by-game width (its cone on Elo's centre) | — | — | not a team trait: it ties one width for every game (F400) | no (F400) |
 
+## Coaches and calls, second night (night batch N7b, 2026-12-02)
+
+`retro/batches/N7b.md`, `n7b.py`. Rs are teams resampled, 1,000 draws.
+
+| Measure | Split-half r | Season to season r | Verdict | Helps the target? |
+|---|---|---|---|---|
+| A team's second-half call risk over the league's, leading less trailing by 9+ (the tilt) | +0.12 (odd against even weeks) | +0.05 (+0.08 head coach kept) | noise | not tested (F410) |
+| A team's call risk over the league's, previous 16 games (the habit) | — | — (r +0.11 with the next game's risk while leading) | weak | no: win chance −0.7 points, a tie (F409) |
+| Blitz pressure rate (pressure on 5+ rushers, over the league's season rate) | — | +0.20 (+0.11 to +0.29) | weak, the team's | not a DC trait (F412) |
+| Down-binned tendencies (pass rate over expected, shotgun, no-huddle, deep share, fourth-down go; early downs and third down) | — | 0.25 to 0.62, within 0.05 of pooled (pooled 0.32 to 0.61) | consistent, no better than pooled | forecast part with `play-caller` (F410) |
+
