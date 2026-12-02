@@ -197,18 +197,36 @@
 - **Who owns a habit.** The QB, the line, the head coach, the coordinator (P1).
 - **A change shows up as a flat shift in the forecasts.** A new QB, a new head coach, a backup start (P5).
 
-Two dreams, tagged `dream, retro 7` in IDEAS.md, each with its home (W17). Retro 7's new ideas are numbered from I410, since the builds have taken blocks of numbers (I300, I340, I380, I400):
+**Eleven dreams**, tagged `dream, retro 7` in IDEAS.md, each with its home (W17, W24). The first round wrote two (I410, I411). After the CEO's question, the second round wrote nine more (I412-I420), one or more through each of W25's seven lenses (step 9). Retro 7's new ideas are numbered from I410, since the builds have taken blocks of numbers (I300, I340, I380, I400).
+
+**The first round:**
 
 | # | The dream | From | Claude's odds | Home |
 |---|---|---|---|---|
 | I410 | **The ownership map:** for every consistent team measure in CONSISTENCY.md, the season-to-season carry split at once by who stayed (head coach, offensive and defensive coordinator, QB, the line's five, the top two receivers), with the coordinator table and rosters. The output is one owner per measure, or "nobody's" (the opponents' or the league's) | F385, F391, H153, P1 | 55% that 3 or more measures have a clear owner other than the head coach. 30% that an owner-change flag (shrink the measure's prior to the league when its owner leaves) pays on 1 or more boards, about +0.3% (80% −0.2% to +1.0%) | N10 (real but unpaid), which already scores every saved measure |
 | I411 | **One shift table for every change:** a single walk-forward table of shifts by kind of change (QB, head coach, coordinator, the line's starters, a top receiver out) and games since it, with the kinds pooled toward each other, in place of a shift fit for each kind alone | I41, I54, I247, F381, F382, P2's exception | 40% it ties or beats the separate shifts on their own rows while covering more kinds of change; on every row about +0.3% (80% −0.2% to +0.8%) | `team-strength`'s build, with I41, I54 and I247 |
 
+**The second round** (2026-12-01, under W25; the full rows are in IDEAS.md):
+
+| # | The dream | Lens | Claude's odds | Home |
+|---|---|---|---|---|
+| I412 | **The bye trims the rotation for the rest of the season.** H135 showed the bye's extra snaps aren't rest, so they may be the coach settling the plan: backups stay lower after it, not only in the game back | (b) a failed bet flipped (F163, H135, I220) | 30% backups' rest-of-season share is over-forecast by 1+ point after a bye; +0.2% (80% −0.2% to +0.6%) | player-opportunity's second round |
+| I413 | **A receiver owns his target share; the play-caller, not the QB, moves it.** P1's owner question asked of players | (a) a pattern taken to players (P1) | 55% the share carries through a QB change; 35% a play-caller change hurts it more; 25% the shrink pays, +0.3% (80% −0.2% to +0.9%) | player-opportunity's second round |
+| I414 | **The referee crew owns a game's penalties.** The officials table (2015 on, known two days ahead) has never been read | (g) a free source we haven't read | 75% a crew's rate repeats (r 0.3+); 20% it pays on plays or the total, +0.1% (80% −0.1% to +0.4%) | `game-simulator`'s build |
+| I415 | **Prime-time slots as the league's own preseason forecast.** The schedule is set in spring by people who want the best games at night | (f) a long shot | 15% it's clear beside Elo's preseason; +0.2% (80% −0.1% to +0.6%) | N5 |
+| I416 | **A receiver measured on separation** (Next Gen Stats), the nearest outcome of a route, as a prior that travels to a new team | (a) the nearest-outcome bet (I99) taken to receivers | 50% it carries across a move better than yards a target; 25% it pays, +0.3% (80% −0.2% to +1.0%) | N8 |
+| I417 | **Rule changes as known breaks** in every long walk (2015, 2018, 2021, 2023, 2024), beside I226's trend | (d) an analogy from econometrics: a known regime change gets a break, not a trend | 35% at least one break is clear; +0.2% (80% −0.1% to +0.8%) | N6, with I226 |
+| I418 | **A secondary is its average** of the backs who play, as a front and a line are | (a) P15 taken to coverage | 25% it's clear on the receiving board (coverage stats are noisy); +0.2% (80% −0.2% to +0.6%) | N5, beside I227 |
+| I419 | **A head coach's efficiency arrives in his second season.** F385 read only the first season after a change | (e) a settled finding attacked (F385) | 20% the second-season carry is clearly above stayers' (a tenure condition, so P2 is against it); +0.1% (80% −0.2% to +0.5%) | `team-strength`'s build |
+| I420 | **A roster's aging as one flat team shift**: aging's curve summed over the starters, by snaps | (c) two levels joined (aging's players, the team's preseason) | 35% it's clear beside Elo's preseason; +0.3% (80% −0.1% to +1.0%) | `team-strength`'s build |
+
+**What we expect from the eleven:** about 3 pay (80% 1 to 5). That's a little under the 4-in-10 rate so far, since more dreams means some weaker ones. W25's check is that dreams pay at least half the project-born rate, about 2 in 10.
+
 **How the dreams have done** (tested so far): **4 of 10 paid**, up from 3 of 9. I189 (k from the role, retro 5's dream) graduated in N2 at +2.6%, its largest gain, though it didn't carry into player-opportunity (F357). I226 and I227 wait in N6 and N5. Four in ten is about the rate of ideas born in projects. (Corrected 2026-12-01, after the CEO's question: the first version of this line missed I189.)
 
 ### 7. New ideas and predictions
 
-**New ideas:** the two dreams (I410, I411). No other new idea came out of this retro.
+**New ideas:** the eleven dreams (I410-I420; nine of them from the second round under W25). No other new idea came out of this retro.
 
 **Predictions moved by this retro** (every other open idea's and hunch's prediction stands as last written):
 
@@ -244,6 +262,7 @@ H165's and I262's rows are on `pcf/game-script`, where they move to N7b; the new
 | W22 | **Accepted 2026-12-01.** **A batch graduate is scored beside the composite it's homed in, in the batch.** Before a graduate is sent to a build, the batch scores it beside that build's current shipped forecast (or the yardstick's), not only beside its own board. One that ties goes to the build as "flagged: ties downstream" | Of the six N2 and N12 graduates sent to player-opportunity, one carried, and one carried on carries only. Each costs a build test and a log row; scoring in the batch costs a few minutes (P14) |
 | W23 | **Rejected 2026-12-01.** **Each size bet is tagged "new information" or "method" when it's written.** W19 already shapes the range by kind; the tag makes the shape checkable | P17 has held twice, both times on tags written after the result. A tag written first lets retro 8 test it properly |
 | W24 | **Accepted 2026-12-01.** **A home must be a build or batch that hasn't run.** When an idea or hunch is homed, its home's status is checked; a home that has run gets a second night (like N7b) | H163-H165 were homed in N7 after N7 ran; I262 sat in N7's row unrun |
+| W25 | **Accepted 2026-12-01** (the CEO: "Yes I would approve to appropriately change the process to increase the number of ideas that come out of each retro (dream)"). **At least 8 dreams a retro, with no cap,** at least one through each of seven lenses: (a) a paying pattern at a new level, (b) a failed bet flipped, (c) two levels joined additively, (d) an analogy from another field, (e) a settled finding attacked, (f) a long shot under 20%, (g) a free source we haven't read. A dream with no unrun home goes to that retro's dream batch `D<N>`. **The check:** the floor stays while dreams pay at least half the project-born rate; retro 9 says whether it holds (`CLAUDE.md`, the retro's step 6) | The counts had shrunk 8, 5, 2, 2 by habit, while dreams paid 4 of 10, about the project-born rate. The lenses keep the extra dreams from all being the same kind. Claude's odds that the floor survives retro 9's check: 60% |
 
 **Questions for the CEO:**
 1. **Your conditional claims held 1 of 13, and your additive ones 10 of 12.** You keep writing both (your call, retro 6). Should Claude pair each conditional claim with its plain "what adds" twin, recorded as Claude's idea, so a failed condition still tests whether the plain part pays? Or keep them as worded?
@@ -262,6 +281,7 @@ H165's and I262's rows are on `pcf/game-script`, where they move to N7b; the new
 - **4:** **W22 and W24 are accepted** (W22 in `NIGHT_BATCHES.md`, "How a batch runs"; W24 in `CLAUDE.md`, the retro's step 1). **W23 is rejected:** sizes keep W19's shapes, and later retros tag them after the results as this one did.
 - **5:** the pace stays.
 - **7, why only two dreams?** No rule caps them. Claude followed retro 6's count, and the counts had been shrinking: 8 at retro 4, 5 at retro 5, 2 at retro 6, 2 at retro 7. The record doesn't support shrinking them: dreams paid 4 of 10, about the project-born rate. **How many ideas:** 244 on main (61 open, 75 graduated, 108 killed), plus I263-I266 on `pcf/game-script`. 17 of them are dreams.
+- **The CEO's follow-up (2026-12-01):** "Yes I would approve to appropriately change the process to increase the number of ideas that come out of each retro (dream)." **W25 is accepted** (step 9): at least 8 dreams a retro, through seven lenses. Retro 7's second round wrote nine more dreams (I412-I420, step 6), so retro 7 has eleven. No dream batch was needed: each fit an unrun build or batch.
 - **The merge:** not yet answered.
 
 ### The case against this retro
@@ -271,6 +291,7 @@ H165's and I262's rows are on `pcf/game-script`, where they move to N7b; the new
 - **game-replay's five hunches are scored from an unmerged branch.** Its build tonight could still change a reading, though all five were closed by the CEO.
 - **The explorations' non-hunch bets** (noise ceilings, the backlog ideas checked in explorations) weren't scored, only the side bets in the hunch rows. So the explorations count is smaller than it should be.
 - **The top band's 97% is mostly the builds' near-certain bets** (rung 1 beats the league, 97%; the copies, 90-97%). It says little about Claude's judgment.
+- **The second round's nine dreams were written in one sitting,** after the CEO's question. Three of them (I413, I416, I418) take patterns the first round already leaned on (P1, P15, nearest outcomes) to new levels. `team-strength`'s build and N5 now carry more ideas than before. The lenses forced variety, but a forced lens can also produce a weak dream: I415 and I419 are low on purpose.
 - **The costs charge by folder.** The post-merge fade trial ran in a build worktree and is counted apart. Retro 6's own messages before its last commit are left out here.
 
 ---
