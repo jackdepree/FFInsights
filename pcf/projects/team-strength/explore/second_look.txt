@@ -1,0 +1,41 @@
+Regular-season games 2006-2024 with plays: 4,927
+EPA margin to points: margin = +2.43 + 0.80 x EPA margin (all seasons; used only to scale the second reading)
+The resampled-plays variance of the EPA margin: median 231 (sd 15.2 points of EPA)
+
+== Tuning on 2010-2015 (plain)
+  plain: R 250 (sd 15.8), weekly drift sd 1.00, offseason pull 0.65, offseason sd 4.0; tuning miss 13.776
+  H169: R = 1.0 x plain + 0.0 x the plays' variance; tuning miss 13.776
+  I432: the EPA reading's noise 3200 (sd 56.6); tuning miss 13.775
+  H171: R 250 when the two agree and both are 10+ points, 325.0 otherwise; tuning miss 13.772
+  (H171's 'convincing' games: 38% of all)
+
+== Scored on 2016-2024, frozen settings: next game's margin
+  games: 2,367 (Elo's history: 2,367)
+  market : misses by 12.765; against the market +0.00% (90% +0.00 to +0.00); against Elo +4.24% (90% +2.69 to +5.88)
+  elo_c  : misses by 13.045; against the market -4.43% (90% -6.25 to -2.77); against Elo +0.00% (90% +0.00 to +0.00)
+  plain  : misses by 13.143; against the market -6.02% (90% -8.03 to -4.15); against Elo -1.52% (90% -2.54 to -0.57)
+  h169   : misses by 13.143; against the market -6.02% (90% -8.03 to -4.15); against Elo -1.52% (90% -2.54 to -0.57)
+  i432   : misses by 13.140; against the market -5.97% (90% -7.96 to -4.11); against Elo -1.47% (90% -2.48 to -0.51)
+  h171   : misses by 13.154; against the market -6.19% (90% -8.26 to -4.24); against Elo -1.68% (90% -2.73 to -0.68)
+
+  H169 (per-game noise) against plain: +0.00% (90% +0.00 to +0.00)
+  I432 (the EPA reading too) against plain: +0.05% (90% -0.03 to +0.12)
+  H171 (big updates only on convincing games) against plain: -0.16% (90% -0.38 to +0.06); against I432: -0.21% (90% -0.43 to +0.01)
+  The state-space model (plain) against Elo: -1.52% (90% -2.54 to -0.57)
+
+== Beside the market (19 copies shuffled within season-week)
+  plain : -0.04% (90% -0.11 to +0.03); copies' best +0.07%, beats 13 of 19
+  i432  : -0.04% (90% -0.10 to +0.02); copies' best +0.08%, beats 12 of 19
+  h169  : -0.04% (90% -0.11 to +0.03); copies' best +0.07%, beats 13 of 19
+  h171  : -0.03% (90% -0.13 to +0.06); copies' best +0.07%, beats 14 of 19
+
+== By season, against plain (H169, I432, H171)
+  2016: +0.00%, -0.21%, -0.57%
+  2017: +0.00%, +0.04%, -0.69%
+  2018: +0.00%, -0.00%, +0.21%
+  2019: +0.00%, +0.15%, +0.28%
+  2020: +0.00%, +0.16%, -0.45%
+  2021: +0.00%, -0.05%, +0.09%
+  2022: +0.00%, +0.11%, -1.09%
+  2023: +0.00%, -0.12%, +0.34%
+  2024: +0.00%, +0.33%, +0.07%

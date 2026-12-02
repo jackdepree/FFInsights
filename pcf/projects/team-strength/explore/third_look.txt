@@ -1,0 +1,32 @@
+Team-games 2016-2024 with ratings and outcomes: 4,734
+  backup   : 16.3% of team-games
+  newcoach : 5.2% of team-games
+  ol_any   : 15.5% of team-games
+  lt_out   : 2.5% of team-games
+  db_any   : 11.8% of team-games
+  OL starters out per team-game: mean 0.16; DB starters out: mean 0.12
+
+== Real? Each flag's shift of its unit's residual (EPA a play; actual less the ratings' forecast)
+  backup    -> o_pass (worse: lower): -0.0949 (90% -0.1142 to -0.0750) EPA a play
+  newcoach  -> d_all  (worse: higher allowed): +0.0183 (90% -0.0036 to +0.0400) EPA a play
+  newcoach  -> d_pass (side): +0.0365 (90% +0.0093 to +0.0635) EPA a play
+  newcoach  -> d_run  (side): +0.0109 (90% -0.0146 to +0.0353) EPA a play
+  newcoach  -> o_pass (side, his offense): -0.0090 (90% -0.0421 to +0.0244) EPA a play
+  newcoach  -> o_run  (side, his offense): -0.0191 (90% -0.0476 to +0.0081) EPA a play
+  ol_any    -> o_run  (worse: lower): -0.0144 (90% -0.0295 to +0.0004) EPA a play
+  lt_out    -> o_run  (worse: lower): -0.0213 (90% -0.0497 to +0.0068) EPA a play
+  ol_any    -> o_pass (side): -0.0390 (90% -0.0580 to -0.0198) EPA a play
+  db_any    -> d_pass (worse: higher allowed): +0.0313 (90% +0.0078 to +0.0539) EPA a play
+  db_any    -> d_run  (side): +0.0235 (90% +0.0093 to +0.0382) EPA a play
+  Dose: OL starters out 0/1/2+ and DB starters out 0/1/2+ (mean residual of the named unit)
+   ol_out: 0 +0.0023 (n 3999), 1 -0.0106 (n 697), 2+ -0.0403 (n 38)
+   db_out: 0 -0.0037 (n 4177), 1 +0.0228 (n 526), 2+ +0.1090 (n 31)
+
+== Pays? The flags beside top-down's margin forecast (home less away), next game's margin
+  d_backup  : +0.68% (90% -0.01 to +1.37)
+  d_newcoach: -0.08% (90% -0.30 to +0.12)
+  d_ol_out  : +0.01% (90% -0.13 to +0.15)
+  d_lt_out  : -0.05% (90% -0.14 to +0.04)
+  d_db_out  : -0.08% (90% -0.17 to +0.01)
+  all       : +0.52% (90% -0.23 to +1.27)
+  beside the market, the flags' part: -0.11% (90% -0.30 to +0.08); copies' best +0.06%, beats 3 of 19

@@ -1,0 +1,61 @@
+Regular-season games 2016-2024: 2,367
+The closing spread against the home margin: r +0.440 (positive: spread_line is the home side's expected margin)
+
+== The noise ceiling
+The market's miss: 12.77 points a game (root mean square); the margin's own spread 14.21
+Hindsight: the game's own EPA margin explains 89% of its margin; the closing spread explains 19% before kickoff
+  split halves within a season, offensive passing EPA a play: r 0.55 (Spearman-Brown, whole season 0.71)
+  split halves within a season, offensive rushing EPA a play: r 0.27 (Spearman-Brown, whole season 0.43)
+  split halves within a season, defensive passing EPA a play: r 0.32 (Spearman-Brown, whole season 0.48)
+  split halves within a season, defensive rushing EPA a play: r 0.25 (Spearman-Brown, whole season 0.41)
+
+== Top-down (2016-2024)
+games with Elo and team-efficiency: 2,367
+  td_elo   : misses by 13.04; against the market alone -4.43% (90% -6.25 to -2.77)
+  td_units : misses by 13.16; against the market alone -6.35% (90% -8.38 to -4.43)
+  td       : misses by 13.04; against the market alone -4.28% (90% -6.12 to -2.51)
+  Elo's raw mean: sd 5.87, r with the spread 0.881
+  The units beside Elo: +0.15% (90% -0.53 to +0.85)
+
+== Bottom-up and the combination (2019-2024, the seasons every part covers)
+games with every part: 1,087
+  fitting noise, trees over 5 seeds: root mean square 14.157 to 14.157
+  MKT : misses by 12.722; against the market alone +0.00% (90% +0.00 to +0.00); against Elo +3.86% (90% +1.65 to +5.94)
+  ELO : misses by 12.975; against the market alone -4.02% (90% -6.31 to -1.68); against Elo +0.00% (90% +0.00 to +0.00)
+  TD  : misses by 13.001; against the market alone -4.44% (90% -6.79 to -2.01); against Elo -0.40% (90% -1.29 to +0.51)
+  BU  : misses by 13.391; against the market alone -10.79% (90% -14.81 to -6.79); against Elo -6.51% (90% -10.07 to -3.00)
+  BUi : misses by 13.515; against the market alone -12.85% (90% -17.72 to -8.22); against Elo -8.49% (90% -12.66 to -4.38)
+  BUt : misses by 14.157; against the market alone -23.84% (90% -30.76 to -17.46); against Elo -19.05% (90% -25.14 to -13.19)
+  BOTH: misses by 13.111; against the market alone -6.20% (90% -9.39 to -3.00); against Elo -2.10% (90% -4.16 to +0.05)
+  the ladder: interactions against plain bottom-up -1.87% (90% -3.38 to -0.42); trees against plain -11.78% (90% -16.01 to -7.82)
+
+== H166: the combination against each alone (next game's margin)
+  against top-down alone: -1.69% (90% -3.50 to +0.23)
+  against bottom-up alone: +4.14% (90% +1.80 to +6.50)
+
+== H167: do the parts add up to the whole?
+  top-down's forecast on bottom-up's: slope 0.79 (90% 0.75 to 0.84); r 0.72, so the sum explains 52% of top-down's spread
+  adding top-down to bottom-up (BOTH against BU): +4.14% (90% +1.80 to +6.50)
+
+== H168: where the two views disagree by 3+ points, is top-down closer?
+  games: 500 of 1087
+  top-down misses by 13.02, bottom-up by 13.76, the market by 12.82
+  top-down's gain over bottom-up there: +10.50% (90% +5.10 to +15.48)
+  (at 2+ points, 670 games: +8.57% (90% +4.17 to +12.65))
+  (at 4+ points, 369 games: +12.81% (90% +6.50 to +18.84))
+
+== Beside the market (the market plus each, against the market alone; 19 copies shuffled within season-week)
+  ELO : -0.03% (90% -0.42 to +0.34); copies' best +0.15%, beats 15 of 19
+  TD  : -0.03% (90% -0.46 to +0.39); copies' best +0.07%, beats 15 of 19
+  BU  : -0.16% (90% -0.39 to +0.06); copies' best +0.13%, beats 7 of 19
+  BOTH: -0.53% (90% -0.97 to -0.12); copies' best +0.13%, beats 1 of 19
+
+== By season (squared-error gain against the market alone; TD, BU, BOTH)
+  2021: -3.81%, -14.08%, -6.99%
+  2022: -6.30%, -11.89%, -13.16%
+  2023: -5.69%, -8.37%, -5.02%
+  2024: -2.30%, -8.60%, -0.84%
+
+== Early and late (weeks 1-4 against 5 on; gain of BOTH over TD)
+  weeks 1-4: 256 games; -1.31% (90% -4.79 to +1.62); market against TD +3.87% (90% -0.37 to +8.41)
+  weeks 5+: 831 games; -1.82% (90% -4.15 to +0.28); market against TD +4.38% (90% +1.69 to +6.94)
