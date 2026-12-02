@@ -43,3 +43,4 @@
 | # | Bet | Odds | Size |
 |---|---|---|---|
 | I430 | Rung 0's total misses low when the home side is a big favourite (+1.2 points, 90% +0.3 to +2.1, in `misses.txt`): adding the size of rung 0's expected margin (its absolute value) to the total's walk-forward line clears rung 0 on the total's range score, test seasons | 30% | +0.15% (80% −0.15% to +0.5%) |
+| I431 | Rung 0's margin cone is too wide in the middle (PIT humped, chi-square 62.5; coverage 83%): its q10, q50 and q90 taken from earlier seasons' misses (empirical quantiles about the centre) beat the normal cone on the margin's range score, test seasons | 50% | +0.3% (80% −0.1% to +0.8%); on the total 30%, +0.1% (80% −0.2% to +0.4%) |
