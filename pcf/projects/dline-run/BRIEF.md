@@ -29,7 +29,16 @@ The common thread: **the outcome is set against the situation the front faced** 
 
    dline-play rates frequency only. The run rating may hurt because severity is what decides the margin, and it may belong to someone else (linebackers, safeties, the box count).
 
+## The CEO's hunches (2026-12-02, word for word)
+
+| # | The claim | The CEO's words | CEO | Claude |
+|---|---|---|---|---|
+| H172 | Plays sorted into categories (down first), each measured several ways, give stable, predictive run-defense features | "to me, I always have the instinct to break down and categorize plays and then create metrics for rates of various measures. I know my track record is not too great in this line of thinking. But to me, it accurately reflects the different styles, issues, and strengths of defenses (and of course offenses). So for example I would want to know the rush yards per down, the average gap between rush yards and yards to go for each down, the rate that a run reaches 20 yards or more on each down, the variance of rush yards per down. For that example I used rush yards binned by down and applied various units of measure. I am 30% confident that if we continue this pattern of categorization and measurement we will find stable and predictively powerful features." | 30% | 20%, about +0.3% (80% −0.5% to +1.0%) |
+| H173 | The same categories, interacted with the opposing line's, predict each run better than averaged rushing yards | "I am also 30% confident that if we follow the same categorization and measurement pattern that we can use interaction effects to compare with the opponent offensive line to predict each rush better than overall rushing yards averaged. I think the new look at d-line expert needs to focus on bottom up transformations of the data through the play by play lens." | 30% | 15%, about +0.05% a run (80% −0.2% to +0.3%) |
+| I434 | (H173's plain twin, Claude's idea) the two sides' category rates, added, beat plain yards a carry | | | 35%, about +0.1% a run (80% −0.2% to +0.4%) |
+
+**The direction:** bottom-up transformations of the play-by-play, not another team rate.
+
 ## Next
 
-1. **The CEO's hunches,** recorded word for word, each with a confidence.
-2. Then Claude's view, the expectation frame, the methods (one exploratory) and the pass rules, written before the exploration.
+Claude's view, the expectation frame, the methods (one exploratory) and the pass rules, written before the exploration.
