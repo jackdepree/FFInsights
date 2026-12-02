@@ -644,3 +644,13 @@ Season r is year t against t+1, each trait centred by season, teams resampled (`
 | The defense's part of the faced pass rate over expected and shotgun | night batch N7 (I251) | Each play less the offense's season average, by defense; last 8 games against the next season's first 8 | (within a season: F190) | 0.19 and 0.24 coach kept, 0.01 and 0.09 changed | trait of the coach (or his coordinator) and the season, weak across seasons | Within a season yes (F190) | |
 | A defense's box, blitz, rushers, man, two-high over the usual | night batch N7 (I71) | Schemes-v2's charted calls over the league's usual for the look | | 0.47, 0.49, 0.46, 0.53, 0.47 | **trait of the defense** | No on the team yards board (−0.25%) | N10's list |
 | A team's play action over expected | night batch N7 (I93) | FTN play action less a situation model's chance | | 0.59 (2022-2024, 64 pairs) | **trait of the offense** | Not tested on a board | N10's list |
+
+## The pre-game replay (game-replay's build, 2026-12-02)
+
+Team-games, regular seasons 2006-2024. Split half: a team-season's odd weeks against its even weeks; season to season: the next season, same team.
+
+| Measure | Split-half r | Season to season r | Verdict | Helps the target? |
+|---|---|---|---|---|
+| The chances margin (each drive's expected points at its start, team minus opponent) | 0.20 | 0.11 | weak | no: −12.3% against the real margin's last 8; ties beside it and beside Elo (F405) |
+| The replay's game-by-game width (its cone on Elo's centre) | — | — | not a team trait: it ties one width for every game (F400) | no (F400) |
+

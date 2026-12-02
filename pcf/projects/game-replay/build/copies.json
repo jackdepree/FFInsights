@@ -1,0 +1,26 @@
+{
+ "margin_own": {
+  "real": 3.440557934771783,
+  "copies_min": 3.6857129905471373,
+  "copies_mean": 3.7212909517949972,
+  "beats_all": true
+ },
+ "margin_recentred": {
+  "real": 3.2605767764842244,
+  "copies_min": 3.2546850372531773,
+  "copies_mean": 3.2625319238041914,
+  "beats_all": false
+ },
+ "total_own": {
+  "real": 3.41928976209818,
+  "copies_min": 3.5180318379758733,
+  "copies_mean": 3.548184075919495,
+  "beats_all": true
+ },
+ "total_recentred": {
+  "real": 3.4040168574958165,
+  "copies_min": 3.405193885503531,
+  "copies_mean": 3.412516452217799,
+  "beats_all": true
+ }
+}

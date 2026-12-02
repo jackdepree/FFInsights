@@ -5,3 +5,4 @@ B7, the chances margin: each drive's expected points at its start (by 5-yard sta
    the chances margin beside the real margin (earlier): -0.10% (90% -0.30% to +0.09%) ties
    the chances margin beside Elo (test): -0.09% (90% -0.26% to +0.08%) ties
    r of the two last-8 inputs: 0.41
+   consistency (team-seasons 2006-2024): split-half r (odd against even weeks) +0.20; season to season r +0.11; sd across team-seasons 1.31 points a game

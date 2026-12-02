@@ -1,0 +1,8 @@
+I431: rung 0 with empirical quantiles of earlier seasons' misses (q10, q50, q90 about the centre) against the normal cone; range score; test 2016-2024, earlier 2009-2015
+  margin test: +0.04% (90% -0.02% to +0.10%) ties; coverage 82.8%
+  margin earlier: -0.12% (90% -0.31% to +0.06%) ties; coverage 81.7%
+  margin: the empirical offsets in 2024: [-16.97  -0.3   17.84]; the normal's: [-17.51   0.    17.51]
+  total test: +0.09% (90% +0.00% to +0.18%) beats; coverage 80.6%
+  total earlier: -0.03% (90% -0.20% to +0.15%) ties; coverage 79.7%
+  total: the empirical offsets in 2024: [-16.75  -0.56  18.21]; the normal's: [-17.51   0.    17.51]
+  per season: margin 2016: +0.10%; margin 2017: +0.09%; margin 2018: +0.04%; margin 2019: +0.07%; margin 2020: -0.02%; margin 2021: +0.06%; margin 2022: -0.10%; margin 2023: +0.05%; margin 2024: +0.11%; total 2016: -0.12%; total 2017: +0.21%; total 2018: -0.01%; total 2019: +0.02%; total 2020: +0.24%; total 2021: +0.02%; total 2022: +0.18%; total 2023: +0.33%; total 2024: -0.10%
