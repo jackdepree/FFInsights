@@ -1,0 +1,17 @@
+== The rest of the season (mean margin of the remaining games)
+  at game 6: top-down 2016-2024, 288 team-seasons; misses by 5.51 points a game
+    the seasons every part covers (2021-2024, 128 team-seasons): TD misses by 5.40
+    bottom-up against top-down: -18.13% (90% -35.40 to -4.56); both against top-down: -11.30% (90% -19.23 to -4.44)
+  at game 10: top-down 2016-2024, 288 team-seasons; misses by 5.92 points a game
+    the seasons every part covers (2021-2024, 128 team-seasons): TD misses by 5.86
+    bottom-up against top-down: -8.96% (90% -24.76 to +3.59); both against top-down: -1.23% (90% -10.24 to +6.98)
+
+== Next season's win share
+  with line-play's run rating: next seasons 2021-2024, 128 team-seasons; misses (win share): flat 0.182, TD 0.169, BU 0.168, both 0.172
+    top-down against a flat .500: +13.42% (90% +0.70 to +24.55); bottom-up against top-down: +0.95% (90% -10.77 to +11.23); both against top-down: -3.81% (90% -10.53 to +2.30)
+  without it (reaching back further): next seasons 2019-2024, 192 team-seasons; misses (win share): flat 0.189, TD 0.172, BU 0.177, both 0.174
+    top-down against a flat .500: +17.82% (90% +8.75 to +26.21); bottom-up against top-down: -6.08% (90% -14.98 to +1.71); both against top-down: -2.75% (90% -6.06 to +0.50)
+
+== Next game's margin, bottom-up without line-play's run rating (2020-2024; matchup pressure starts 2020)
+  games: 1343; against the market: TD -3.96% (90% -6.18 to -1.76), BU -10.53% (90% -13.82 to -7.17), both -4.64% (90% -7.12 to -2.27)
+  both against top-down: -0.65% (90% -2.02 to +0.71); both against bottom-up: +5.33% (90% +3.20 to +7.38)

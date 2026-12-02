@@ -1,6 +1,6 @@
 # Brief: Team strength (`team-strength`)
 
-> **Status:** kickoff, 2026-12-02 (the CEO: "Okay, let's start the team strength expert."). The usual way, two analogies and what PCF already has are below. No recommendation yet: the CEO's hunches come next, then the methods, the frame and the pass rules. · **Layer:** composite · **Cadence:** in_season (and the preseason, if the CEO's hunches point there)
+> **Status:** kickoff, 2026-12-02 (the CEO: "Okay, let's start the team strength expert."). The CEO's scope and hunches H166-H171 came the same day, then the methods ("Yes, all three") and the benchmark (the market's closing spread). **Explored 2026-12-02** (`EXPLORATION.md`): GO by the rule; top-down wins at every horizon, bottom-up misses players, nothing adds to the market. Waiting for the CEO's direction; the brief is agreed after it. · **Layer:** composite · **Cadence:** in_season (and the preseason, if the CEO's hunches point there)
 
 ## Why now
 
