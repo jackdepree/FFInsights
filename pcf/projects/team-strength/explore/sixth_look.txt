@@ -1,0 +1,37 @@
+Plays 2012-2024: 425,443; teams 32; passers with 50+ passes 173; situation cells 229
+
+== Tuning on 2014-2015 (next game's margin)
+  ridge    100, last season's weight 0.3: misses by 13.972
+  ridge    100, last season's weight 0.6: misses by 14.026
+  ridge    400, last season's weight 0.3: misses by 13.921
+  ridge    400, last season's weight 0.6: misses by 13.960
+  ridge   1600, last season's weight 0.3: misses by 13.991
+  ridge   1600, last season's weight 0.6: misses by 13.994
+  chosen: ridge 400, weight 0.3
+
+== The mixed model, weekly refits, scored 2016-2024 against Elo and the market
+  games 2,367; misses: market 12.765, Elo 13.045, mixed 13.202, Elo + mixed 13.034
+  mixed against Elo: -2.42% (90% -3.85 to -1.09); against the market: -6.96% (90% -8.98 to -5.03)
+  Elo + mixed against Elo: +0.16% (90% -0.15 to +0.47)
+  beside the market: -0.05% (90% -0.10 to +0.00); copies' best +0.11%, beats 14 of 19
+  by season (mixed against Elo): 2016 +1.1%, 2017 -2.6%, 2018 -3.6%, 2019 +1.0%, 2020 -3.9%, 2021 -3.0%, 2022 -2.2%, 2023 -1.6%, 2024 -6.8%
+  play level: the walk-forward model explains 0.23% of a play's EPA (2016-2024)
+
+== I433: the CEO's interactions at the play level (2021-2024)
+  the line's pass x the front's pass (passes): 81,825 plays; interaction -0.0029 EPA a play per sd x sd (90% -0.0115 to +0.0048); clear: no; mains lp -0.0096, fp -0.0064, qb +0.0135
+  the line's run x the front's run (runs): 52,984 plays; interaction -0.0034 EPA a play per sd x sd (90% -0.0104 to +0.0036); clear: no; mains lr +0.0050, fru -0.0011
+  the QB's value x the front's pass (passes): 81,825 plays; interaction +0.0020 EPA a play per sd x sd (90% -0.0081 to +0.0116); clear: no; mains lp -0.0097, fp -0.0064, qb +0.0134
+  pays? the interactions beside the mixed model's margin (1087 games): +0.39% (90% -0.21 to +1.01)
+
+== The network against the mixed model (both refit every 4 weeks, 2016-2024)
+  network season 2016 done
+  network season 2017 done
+  network season 2018 done
+  network season 2019 done
+  network season 2020 done
+  network season 2021 done
+  network season 2022 done
+  network season 2023 done
+  network season 2024 done
+  misses: mixed (4-weekly) 13.273, network 13.815
+  network against the mixed model: -8.34% (90% -10.26 to -6.46)

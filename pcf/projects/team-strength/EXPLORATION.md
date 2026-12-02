@@ -144,3 +144,67 @@ H170's flags are the first slice of I411's table. None was run here beyond that.
   That's I411's shift table plus the change ideas homed here.
 - **Bottom-up waits for its missing players.** This is the CEO's VOE condition. What's missing is the receivers, backs and coverage: the parts the decision 0071 path would reopen VOE for.
 - **The market stays ahead.** Team strength is an input for the simulator and the products, not an edge on the spread.
+
+## The limits look (2026-12-02, the CEO's "1a")
+
+The pass rules are in `BRIEF.md`, "The limits look", committed (6e7a3f8) before anything ran. The scripts are `explore/fifth_look.py` (power, drop-one, each unit's forecast) and `explore/sixth_look.py` (the mixed model, I433, the network), with their outputs beside them.
+
+### The bets
+
+| Bet | Claude's odds (before) | Result | Verdict |
+|---|---|---|---|
+| A part hurts bottom-up | 35% | Dropping the front's run rating (dline-play) **helps**, +0.84% (90% +0.49 to +1.20). Dropping the backup flag: +0.39% (−0.06 to +0.84), a tie. The QB carries bottom-up: without it, −6.84% | **Held** |
+| I433: interactions are real at the play level | 55% (2 or more of 3 clear) | 0 of 3 are clear: line pass × front pass −0.0029 EPA a play (90% −0.0115 to +0.0048); line run × front run −0.0034 (−0.0104 to +0.0036); QB × front pass +0.0020 (−0.0081 to +0.0116). Pays: +0.39% beside the mixed model (−0.21 to +1.01), a tie | **Killed** |
+| The play-level model beats Elo | 30%; about +0.3% (80% −1.5% to +1.5%) | −2.42% (90% −3.85 to −1.09); it loses in 7 of 9 seasons. Elo + mixed against Elo: +0.16%, a tie. Beside the market: −0.05%, beating 14 of 19 copies | **Failed** (below my 80% range) |
+| The network beats the mixed model | 20%; about −0.5% (80% −3% to +1%) | −8.34% (90% −10.26 to −6.46) | **Failed** (below my 80% range) |
+
+### The power check: how small a gain we can see
+
+| Level | Rows | Smallest gain seen 16 times in 20 | In points a game |
+|---|---|---|---|
+| Next game's margin | 2,367 games | 1.00% | about 1.3 |
+| A unit's EPA a pass in a game | 4,734 team-games | 0.50% | about 0.65 |
+| A pass's EPA | 190,984 passes | 0.05% (the smallest tried) | about 1.1, but see below |
+
+- **The margin can't see small gains.** Everything bottom-up's parts could add sits under 1%, which our margin test misses most of the time. The unit level is twice as sensitive.
+- **The play level sees everything, and it still found nothing.** A play-level effect that is the same for all of a team's passes in a game shows up even at 0.05%. The interactions were tested there and none is clear. **So the matchup interactions aren't hidden by noise; they're small or absent.** That closes the CEO's question about whether the noisy target hid them.
+- **Caveat:** the play-level row's "points a game" isn't comparable to the others. A play-level gain is measured against a play's huge noise, so 0.05% there is a large effect per game.
+
+### Each unit's own forecast (2021-2024)
+
+| Unit | Top-down explains | Bottom-up's parts against top-down | Both against top-down |
+|---|---|---|---|
+| Passing | 6.6% of a game's EPA a pass | +1.19% (−0.18 to +2.47) | **+1.70% (+0.74 to +2.61), clear** |
+| Rushing | 2.5% of a game's EPA a run | −2.34% (−3.40 to −1.25) | −0.43% (−0.68 to −0.18) |
+
+- **Passing is where the parts know something.** The QB's value and the line's pass rating add to team-efficiency's pass ratings at the unit level, even though nothing adds on the margin.
+- **The defense rows are the same numbers.** Every game is counted from both sides, so "pass defense allowed" is the opponent's "offensive passing", row for row. The script printed four lines, but there are only two results. (A flaw in how the script set it up; the two are not independent.)
+
+### The play-level model (the CEO's mixed effects)
+
+- **The setup:** 425,443 plays (2012-2024) and 173 passers, with effects for offense and defense, each split into pass and run, and for the passer. Refit every week, tuned on 2014-2015 (ridge 400, last season's weight 0.3).
+- **Two deviations from the brief (stated):**
+  - the situation baseline used down, distance and field position only, not score or home;
+  - training reached back to 2012 so the 2016 refits had two seasons behind them.
+- **It explains 0.23% of a play's EPA.** It loses to Elo by 2.4%. The play detail doesn't make up for what Elo knows from the scoreboard (scores, the QB adjustment, a tuned regression to the mean).
+
+### The network
+
+- **The setup:** 4-number embeddings for offense × type, defense × type and the passer, plus the situation, into a 32-unit layer. Refit every 4 weeks, untuned (stated).
+- **It loses to the same-schedule mixed model by 8.3%.** It's the trees' story again: more flexibility on a noisy target fits noise.
+
+### What the limits look says (Claude's reading)
+
+1. **The constraint is the data, not the method.** Mixed effects, interactions and a network all lose or tie. The power check says the interactions would have been seen if they were there.
+2. **One upstream input hurts:** dline-play's run rating, in bottom-up. It's a candidate for dline-play's next build, not this one.
+3. **Passing is the one unit where bottom-up adds.** When VOE reopens with receivers and coverage, passing is where to look first.
+
+## Parked (2026-12-02, the CEO: "1a")
+
+`team-strength` is parked. Top-down (Elo, with team-efficiency's unit ratings as outputs) is the team view the simulator reads for now.
+
+**What would unpark it** (any one of these):
+- **VOE reopens** with receivers, backs and coverage values (decision 0071). Bottom-up then gets the players it's missing; test passing first.
+- **The game simulator needs one team view** it can't get from Elo plus team-efficiency, for example ranges on a team's strength.
+- **dline-play's run rating is fixed** and the drop-one check is rerun.
+- **The change-shift ideas homed here** (I41, I54, I247, I380-I382, I384, I411, I419, I420) are called for. They stay homed here and run when it unparks. The exploration found the known changes are the one place a gain might be: the backup QB, two or more starters out on the line or in the secondary, and a new coach's pass defense.
