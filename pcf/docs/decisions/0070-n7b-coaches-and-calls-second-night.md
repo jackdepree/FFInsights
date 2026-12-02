@@ -62,3 +62,15 @@
     - **Killed:** I266, I265, I262 and I385.
     - **I400:** its repeat parts are closed in the row, and the row stays open for `play-caller`.
 16. **Findings and logs:** F408-F412 in `FINDINGS.md`; the call-risk measures in `CONSISTENCY.md`. No new hunches, and no new ideas: H164's cleaner causal test is a question for the CEO, not an idea.
+
+## The CEO's spot-checks (2026-12-02)
+
+Picked by the CEO ("Both": H164's mirror test with the habit form, and game-replay's B8). Run after the result, in `projects/retro/batches/n7b_spot.py` (results in `N7b.md`).
+
+17. **One side per game:** each game keeps the home or the away side, chosen with seed 20261202, so the leading and trailing samples share no game. The in-game and habit forms are re-run on that half.
+18. **Habit windows:** the previous 8, 16 and 32 games. The plays floor scales with the window: 30, 60 and 120 plays while leading (or trailing).
+19. **Close games:** within 8 points at the first play of the fourth quarter.
+    - **In-game form:** the fourth quarter's own calls while leading (or trailing), 5+ plays.
+    - **Expected win chance:** refit at the start of the fourth (the margin, the spread and their product, leave one season out).
+    - **Habit form:** the 16-game habit.
+20. **Outcome:** no verdict changes. H164 stays proposed failed, and I266 stays killed.

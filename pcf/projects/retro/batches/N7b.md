@@ -127,3 +127,35 @@ All are in [decision 0070](../../../docs/decisions/0070-n7b-coaches-and-calls-se
 ## Files
 
 - `n7b.py` → `n7b.txt`, `n7b_seasons.csv` (H163, H164, I266, H165, I265, I262, I385, I400's repeat parts)
+- `n7b_spot.py` → `n7b_spot.txt`, `n7b_spot_seasons.csv` (the CEO's spot-check of H164, below)
+
+## The CEO's spot-checks (2026-12-02)
+
+The CEO picked H164's mirror test and the added habit form ("Both", with game-replay's B8). **Every check here was run after the result.** Win chance is in points; "safest less riskiest" is the safest third's win less expected, minus the riskiest third's; 90% intervals resample games.
+
+**1. Is the mirror symmetric by construction?** Partly by design: the leading and trailing samples are the two sides of the same games, and one side's win is the other's loss. But each side's risk comes from its own calls, so the mirror isn't forced. To be sure, each game kept one side only (picked at random, seeded), so the two samples share no game:
+
+| Form | Leading at the half (safest less riskiest) | Trailing at the half (riskiest less safest) |
+|---|---|---|
+| In-game, every team-game (the report) | +13.5 (+11.5 to +15.7) | −14.3 (−16.4 to −12.1) |
+| In-game, one side per game | +14.4 (+11.2 to +17.4), 2,059 | −15.0 (−18.4 to −11.7), 2,229 |
+| Habit (16 games), one side per game | −1.1 (−4.5 to +2.0), 2,227 | +2.1 (−1.2 to +5.3), 2,235 |
+
+The mirror holds on separate games, so it isn't the shared games. "Games where only one side's risk is measured" isn't a usable sample: both sides are measured in 4,073 of the 4,089 games with a leader measured, leaving 16 games with only the leader and 382 with only the trailer.
+
+**2. Does the habit's tie hold with 8 and 32 games?** Yes:
+
+| Habit window | Leading at the half | Trailing at the half | r with this game's risk while leading |
+|---|---|---|---|
+| 8 games | −0.3 (−2.7 to +1.9) | −0.6 (−2.9 to +1.7) | +0.07 |
+| 16 games (the report) | −0.7 (−3.0 to +1.4) | +0.5 (−1.7 to +2.7) | +0.11 |
+| 32 games | −0.6 (−2.8 to +1.6) | +0.1 (−2.2 to +2.4) | +0.12 |
+
+**3. Does it hold in close games** (within 8 points at the start of the fourth quarter, 4,860 team-games)? Here the expected win chance is refit at the start of the fourth.
+- **The fourth quarter's own calls** show the game's course even more strongly: leading +22.6 (+19.0 to +26.1), trailing −15.3 (−19.3 to −11.7).
+- **The 16-game habit ties:** leading +2.6 (−1.3 to +6.8), trailing +0.1 (−3.7 to +3.7).
+
+**The answer:** the reading stands, and **the proposed verdict doesn't change: H164 failed** (real: not shown; pays: no). I266 stays killed.
+- In every cut, the in-game calls point to "safe wins" from both sides, which is the game's course.
+- In every cut, a team's habit going in ties.
+- The close-game habit (+2.6) is the largest point estimate, on the H164 side. It is still a tie, on 2,079 team-games.
