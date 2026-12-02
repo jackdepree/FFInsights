@@ -978,10 +978,11 @@ projects:
     name: Team strength composite
     phase: 2
     status: idea
-    horizon: later
+    horizon: now
     cadence: [in_season]
-    depends_on: [elo, team-efficiency, qb-talent, line-play]
-    summary: One team-strength view combining the team experts.
+    depends_on: [elo, team-efficiency, qb-talent, line-play, dline-play]
+    summary: "One team-strength view combining the team experts. The CEO's pick, 2026-12-02 (\"Okay, let's start the team strength expert.\"). Kickoff in projects/team-strength/BRIEF.md: the usual way (power ratings in points against an average team, from results, opponent-adjusted efficiency and a preseason prior, with the QB as the biggest adjustment, measured against the closing spread) and two analogies (a conglomerate's sum of the parts; sensor fusion, where a known course change moves the estimate at once). Waiting for the CEO's hunches. Ten open ideas are homed here (I41, I54, I247, I380-I382, I384, I411, I419, I420)."
+    brief: projects/team-strength/BRIEF.md
 
   - id: player-opportunity
     name: Player opportunity composite
@@ -1009,7 +1010,7 @@ projects:
     status: idea
     horizon: later
     cadence: [in_season]
-    depends_on: [team-strength, player-opportunity, game-replay, pace, environment, voe-live, td-expert, stabilization, market]
+    depends_on: [team-strength, player-opportunity, game-replay, pace, environment, td-expert, stabilization, market]  # voe-live removed (decision 0071, the CEO, 2026-12-02)
     summary: Drive- or play-level simulation run thousands of times. Joint distributions for every prop, fantasy score and correlation from one engine.
 
   - id: outcome-distributions
