@@ -1,0 +1,58 @@
+== H145, step 1: the team's volume (team-games 2017-2024, each season fit on the ones before)
+  team_targets: own last-8 removes +7.02% of the league average's error; + the opponent and the line removes +8.91%
+  team_carries: own last-8 removes +4.75% of the league average's error; + the opponent and the line removes +7.83%
+  the team's plays (targets + carries): the game's total first, then the split: squared error 67.37; the offense's own forecast directly: 67.08 (-0.44% for the game-total route)
+
+== H145, step 2: players (player-games 2017-2024 with 3+ earlier games: 43,174; tests 2019-2024)
+  targets: the team-first chain (line, opponent) x his share, against his own counts: +0.33% (90% -0.09% to +0.75%)  tie  [19:-0.0 20:+0.6 21:+0.4 22:+0.3 23:-0.5 24:+1.1]
+  targets: the same, both beside his snap share (last game and last 8)  : +0.23% (90% -0.15% to +0.58%)  tie  [19:+0.0 20:+0.4 21:+0.4 22:-0.0 23:-0.4 24:+0.9]
+  targets: his own counts added beside the chain and snaps              : +0.34% (90% +0.16% to +0.53%)  counts  [19:+0.4 20:+0.3 21:+0.3 22:+0.5 23:+0.6 24:-0.0]
+  targets: the chain with the team's own last-8 only (no line, no opponent), against his counts: +0.17% (90% -0.21% to +0.59%)  tie  [19:-0.2 20:+0.5 21:+0.1 22:+0.0 23:-0.5 24:+1.1]
+  targets: the game's total first, then the split, against the team's direct forecast: -0.07% (90% -0.11% to -0.04%)  worse  [19:-0.1 20:-0.0 21:-0.1 22:-0.1 23:-0.0 24:-0.1]
+  carries: the team-first chain (line, opponent) x his share, against his own counts: +1.15% (90% +0.11% to +2.14%)  counts  [19:+2.1 20:-0.7 21:+0.2 22:+1.6 23:+3.4 24:+0.5]
+  carries: the same, both beside his snap share (last game and last 8)  : +1.30% (90% +0.27% to +2.23%)  counts  [19:+2.3 20:-0.5 21:+0.4 22:+1.7 23:+3.5 24:+0.6]
+  carries: his own counts added beside the chain and snaps              : +0.41% (90% -0.05% to +0.85%)  tie  [19:+0.3 20:+1.1 21:+0.7 22:+0.3 23:-0.6 24:+0.7]
+  carries: the chain with the team's own last-8 only (no line, no opponent), against his counts: +0.55% (90% -0.30% to +1.43%)  tie  [19:+1.8 20:-0.8 21:-0.6 22:+1.6 23:+2.1 24:-0.5]
+  carries: the game's total first, then the split, against the team's direct forecast: +0.05% (90% -0.03% to +0.14%)  tie  [19:+0.1 20:-0.0 21:+0.0 22:+0.1 23:-0.1 24:+0.2]
+  opps: the team-first chain (line, opponent) x his share, against his own counts: +0.51% (90% -0.05% to +1.08%)  tie  [19:+1.3 20:-0.2 21:-0.1 22:+0.6 23:+1.4 24:+0.3]
+  opps: the same, both beside his snap share (last game and last 8)     : +0.64% (90% +0.09% to +1.19%)  counts  [19:+1.6 20:-0.1 21:+0.2 22:+0.5 23:+1.6 24:+0.3]
+  opps: his own counts added beside the chain and snaps                 : +0.33% (90% +0.09% to +0.57%)  counts  [19:+0.0 20:+0.6 21:+0.5 22:+0.4 23:-0.1 24:+0.4]
+  opps: the chain with the team's own last-8 only (no line, no opponent), against his counts: +0.19% (90% -0.28% to +0.68%)  tie  [19:+1.1 20:-0.4 21:-0.6 22:+0.5 23:+0.7 24:-0.1]
+  opps: the game's total first, then the split, against the team's direct forecast: +0.00% (90% -0.05% to +0.05%)  tie  [19:+0.0 20:-0.0 21:-0.0 22:+0.0 23:-0.1 24:+0.1]
+
+== H148: the backcast (a model fit on the latest league week, run back over each player's last 8 games)
+  backcast fits: 156 league weeks; forecast rows with a backcast: 49,911
+  the smoother: a local-level model of each player's target and carry share (random walk + noise), ratio picked on 2016-2018
+    t_sh: noise-to-drift ratio picked per position (smaller = slower drift): RB 0.01, WR 0.03, TE 0.03
+    c_sh: noise-to-drift ratio picked per position (smaller = slower drift): RB 0.1, WR 0.01, TE 0.003
+  inputs missing (dropped): kft 16, kgt 16, kfc 16, kgc 16
+  rows with every input: 43,158
+  targets: the control (last share minus last-8 share), beside the chain, counts, snaps: +0.08% (90% +0.02% to +0.15%)  counts  [19:+0.1 20:+0.1 21:-0.0 22:-0.0 23:+0.1 24:+0.2]
+  targets: + the backcast pair (linear, latest week), beside the control: +0.20% (90% +0.10% to +0.30%)  counts  [19:+0.1 20:+0.4 21:+0.3 22:+0.2 23:-0.2 24:+0.4]
+  targets: + the backcast pair (trees, latest 4 weeks), beside the control: +0.23% (90% +0.14% to +0.33%)  counts  [19:+0.1 20:+0.4 21:+0.3 22:+0.3 23:-0.2 24:+0.4]
+  targets: + the smoother's level and gap, beside the control           : +1.78% (90% +1.50% to +2.05%)  counts  [19:+1.6 20:+2.0 21:+1.6 22:+1.8 23:+1.5 24:+2.1]
+  targets: the smoother's level in place of the last-8 share (chain x level): +1.90% (90% +1.59% to +2.22%)  counts  [19:+1.7 20:+2.2 21:+1.5 22:+1.8 23:+1.8 24:+2.4]
+  carries: the control (last share minus last-8 share), beside the chain, counts, snaps: +5.87% (90% +4.73% to +6.93%)  counts  [19:+3.8 20:+5.4 21:+6.5 22:+4.7 23:+10.1 24:+4.3]
+  carries: + the backcast pair (linear, latest week), beside the control: +0.04% (90% +0.00% to +0.08%)  counts  [19:-0.0 20:+0.0 21:+0.0 22:-0.0 23:+0.1 24:+0.1]
+  carries: + the backcast pair (trees, latest 4 weeks), beside the control: +0.04% (90% -0.01% to +0.09%)  tie  [19:-0.0 20:+0.1 21:+0.0 22:-0.1 23:+0.2 24:+0.1]
+  carries: + the smoother's level and gap, beside the control           : +1.50% (90% +0.89% to +2.12%)  counts  [19:+2.1 20:+0.4 21:+3.2 22:+1.0 23:+1.0 24:+1.1]
+  carries: the smoother's level in place of the last-8 share (chain x level): +6.68% (90% +5.67% to +7.63%)  counts  [19:+6.3 20:+5.6 21:+8.5 22:+5.4 23:+8.7 24:+5.1]
+  opps: the control (last share minus last-8 share), beside the chain, counts, snaps: +2.83% (90% +2.08% to +3.49%)  counts  [19:+1.5 20:+2.3 21:+3.6 22:+2.2 23:+5.4 24:+2.0]
+  opps: + the backcast pair (linear, latest week), beside the control   : +0.07% (90% +0.01% to +0.14%)  counts  [19:+0.1 20:+0.1 21:+0.1 22:+0.1 23:-0.2 24:+0.1]
+  opps: + the backcast pair (trees, latest 4 weeks), beside the control : +0.06% (90% +0.00% to +0.11%)  counts  [19:+0.0 20:+0.1 21:+0.1 22:+0.1 23:-0.2 24:+0.1]
+  opps: + the smoother's level and gap, beside the control              : +1.61% (90% +1.22% to +1.98%)  counts  [19:+1.6 20:+0.9 21:+2.2 22:+1.7 23:+1.3 24:+1.8]
+  opps: the smoother's level in place of the last-8 share (chain x level): +4.24% (90% +3.69% to +4.81%)  counts  [19:+3.5 20:+3.4 21:+5.4 22:+3.8 23:+5.4 24:+3.9]
+  19 copies of the linear backcast pair (shuffled among players in the same week): best -0.01%, mean -0.03%; the real pair +0.07%
+
+  the smoother against a plain recency-weighted share (an exponential moving average, its weight picked per position on 2016-2018)
+    t_sh: weight on the latest game picked per position: RB 0.2, WR 0.3, TE 0.3
+    c_sh: weight on the latest game picked per position: RB 0.45, WR 0.2, TE 0.05
+  targets: the recency-weighted share in place of the last-8 share (chain x share): -0.17% (90% -0.53% to +0.20%)  tie  [19:+0.1 20:+0.2 21:-0.4 22:-1.4 23:-0.2 24:+0.7]
+  targets: the smoother's level in place of the recency-weighted share  : +2.07% (90% +1.81% to +2.31%)  counts  [19:+1.6 20:+2.0 21:+2.0 22:+3.1 23:+2.0 24:+1.7]
+  targets: + the smoother's gap, beside its level                       : -0.01% (90% -0.05% to +0.03%)  tie  [19:+0.0 20:-0.1 21:+0.0 22:-0.0 23:+0.0 24:-0.0]
+  carries: the recency-weighted share in place of the last-8 share (chain x share): +5.74% (90% +4.36% to +7.16%)  counts  [19:+5.2 20:+3.8 21:+8.0 22:+4.6 23:+9.0 24:+3.4]
+  carries: the smoother's level in place of the recency-weighted share  : +1.00% (90% +0.37% to +1.64%)  counts  [19:+1.2 20:+1.9 21:+0.6 22:+0.9 23:-0.4 24:+1.8]
+  carries: + the smoother's gap, beside its level                       : -0.05% (90% -0.37% to +0.21%)  tie  [19:-0.3 20:-0.1 21:+0.7 22:-0.7 23:+0.0 24:-0.0]
+  opps: the recency-weighted share in place of the last-8 share (chain x share): +2.78% (90% +2.00% to +3.60%)  counts  [19:+2.2 20:+1.8 21:+4.1 22:+1.8 23:+4.3 24:+2.4]
+  opps: the smoother's level in place of the recency-weighted share     : +1.51% (90% +1.07% to +1.91%)  counts  [19:+1.3 20:+1.6 21:+1.3 22:+2.1 23:+1.1 24:+1.6]
+  opps: + the smoother's gap, beside its level                          : -0.09% (90% -0.18% to -0.02%)  worse  [19:-0.3 20:-0.1 21:+0.1 22:-0.2 23:-0.0 24:-0.0]

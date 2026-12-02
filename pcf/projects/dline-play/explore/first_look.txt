@@ -1,0 +1,46 @@
+Dropbacks with a pressure read, 2016-2024: 175,139; pressure rate 0.321, sack rate 0.064, blitz share 0.278 (rusher count on 100.0%)
+Designed runs: 115,025; stuff rate 0.191; team-games with PFR's yards before contact: 3,710 (from 2018)
+
+== The noise ceiling (team-game rates; how much of a game's squared error each forecast removes against the league's season mean) ==
+   weighted by the game's dropbacks or carries; room = the covariance of a game with its team-season's other games (the most a perfectly known defense-season removes; the raw hindsight rate is noisy and is shown too); last 8 = the previous 8 games (across seasons), pulled to the league by 400 dropbacks or 200 carries
+   pressure rate                room (the defense-season's true spread)  5.1%; the raw hindsight rate removes  -1.2%; last 8 removes   1.0% (20% of the room); split-half r 0.50 (288 team-seasons)
+   sack rate                    room (the defense-season's true spread)  1.8%; the raw hindsight rate removes  -4.5%; last 8 removes  -0.6% (-35% of the room); split-half r 0.24 (288 team-seasons)
+   stuff rate                   room (the defense-season's true spread) 10.1%; the raw hindsight rate removes   4.2%; last 8 removes   3.7% (37% of the room); split-half r 0.48 (288 team-seasons)
+   yards before contact (2018+) room (the defense-season's true spread)  2.9%; the raw hindsight rate removes  -3.4%; last 8 removes  -1.5% (-52% of the room); split-half r 0.29 (224 team-seasons)
+
+== H151: pressure on non-blitz dropbacks (under 5 rushers) against blitzes (5 or more) ==
+   per team-season: 439 non-blitz and 169 blitz dropbacks on average; pressure 0.289 against 0.407
+   season to season (256 pairs): non-blitz r 0.235, blitz r 0.192, plain r 0.278; blitz share r 0.530
+   H151 as drawn, non-blitz r minus blitz r: +0.043 (90% -0.078 to +0.163)
+   equal samples (non-blitz cut to the blitz count, mean of 20 draws): non-blitz r 0.146 (draws 0.037 to 0.224); difference from blitz r, first draw: -0.017 (90% -0.144 to +0.102)
+   split halves within a season (odd and even weeks): non-blitz r 0.344, blitz r 0.460
+   pays: the two rates apart against plain pressure rate, on next season's plain rate: -4.32% (90% -7.25% to -1.51%)
+
+== H153: who owns the sack (offense team-season = QB and line together, against the defense team-season) ==
+   per dropback, over the league's rate by season x down x distance x shotgun; an additive offense + defense fit on odd weeks and on even weeks;
+   each side's true spread = the covariance of its odd-week and even-week effects across team-seasons
+   sack   true spread (sd): offense 0.0145, defense 0.0071; offense's share of the two +0.81 (90% +0.71 to +0.90); offense minus defense variance +0.000159 (90% +0.000099 to +0.000218) (288 team-seasons)
+   pres   true spread (sd): offense 0.0405, defense 0.0258; offense's share of the two +0.71 (90% +0.63 to +0.79); offense minus defense variance +0.000974 (90% +0.000577 to +0.001354) (288 team-seasons)
+
+== H154: sacks per pressure, per player (PFR's weekly defense, 2018 on; player-seasons with 20+ pressures) ==
+   521 player-seasons; league sacks per pressure 0.271; 252 pairs with 20+ both seasons, 195 above 0.20 (77%)
+   season-to-season slope: all +0.097 (90% -0.006 to +0.197), above 0.20 +0.227 (90% +0.062 to +0.390), at or below 0.20 -0.026 (90% -0.508 to +0.456); r all 0.089
+   above 0.20: mean 0.304 -> next season 0.277; they keep 18% of their excess over the league
+   above minus below slope: +0.253 (90% -0.252 to +0.758)
+   (outside the rule) split at the league ratio (0.271): slope above +0.337 (90% +0.090 to +0.605) (124 pairs), at or below -0.079 (90% -0.311 to +0.145) (128)
+   (outside the rule) split at the top quarter (0.329): slope above +0.048 (90% -0.404 to +0.495) (62 pairs), at or below -0.098 (90% -0.260 to +0.054) (190)
+   pays (next season's sacks from his next-season pressures x the ratio): capped at 0.20 against the plain ratio -16.90% (90% -35.88% to -1.37%); for reference, the league ratio against plain +43.58% (90% +34.16% to +51.72%), a fitted pull to the league (season left out) against plain +42.22% (90% +33.37% to +50.03%)
+
+== H155: fast pressures counted as non-pressures (throws faster than the season's 10th percentile of time to throw) ==
+   10th percentile 1.67 s; the fast throws' pressure rate 0.045 against 0.296 on the rest; fast pressures are 1.3% of all pressures (sacks included)
+   season to season: trimmed r 0.287, plain r 0.278; trimmed minus plain +0.009 (90% -0.001 to +0.019)
+   split halves: trimmed r 0.494, plain r 0.498
+   pays: the trimmed rate against the plain rate, on next season's plain rate: -0.15% (90% -0.58% to +0.29%)
+
+== H156: pressure rate on throws, binned by time to throw (the season's quartiles) ==
+   league pressure rate on throws by bin: bin 0 0.083, bin 1 0.220, bin 2 0.318, bin 3 0.455
+   season to season r: plain 0.278, thr 0.248, sk 0.151, adj 0.332, b0 0.253, b1 0.254, b2 0.261, b3 0.237   (thr = plain pressure rate on throws; adj = the four bins averaged, i.e. the rate at the league's time mix)
+   binned (adj) minus plain-on-throws r: +0.084 (90% +0.036 to +0.130)
+   binned (adj) minus plain (all dropbacks) r: +0.054 (90% -0.000 to +0.108)
+   predictive, on next season's plain pressure rate: the four bins + sack rate against plain -9.54% (90% -12.78% to -6.38%); adj + sack rate against plain -0.22% (90% -2.49% to +2.17%); adj + sack rate against plain-on-throws + sack rate +2.10% (90% +0.19% to +4.11%)
+   (256 team-season pairs)

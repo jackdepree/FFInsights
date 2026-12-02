@@ -1,0 +1,8 @@
+# line-play: is each new measure consistent? (team-seasons)
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs |
+|---|---|---|---|---|
+| sacks and hits over expected (the target's measure) | 2007-2024 | 0.58 (0.73) | 0.48 | 544 |
+| sacks and hits over expected, live (the rating's input) | 2007-2024 | 0.57 (0.72) | 0.45 | 544 |
+| PFR's pressures over expected, live | 2018-2024 | 0.49 (0.66) | 0.30 | 192 |
+| yards before contact over expected, the defense out | 2018-2024 | 0.40 (0.57) | 0.41 | 192 |

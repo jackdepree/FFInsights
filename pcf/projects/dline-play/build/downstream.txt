@@ -1,0 +1,21 @@
+# dline-play downstream: the front's ratings on the yardstick (the opposing players' yards)
+
+Started 2026-12-01 06:55 local.
+
+| Board | Input | Beside | Rows | Gain (share of squared error) | 90% interval | Range score change | Copies' best | Counts |
+|---|---|---|---|---|---|---|---|---|
+| passing next | both ratings | crude | 3,413 | -0.00% | -0.16% to +0.15% | -0.25% | +0.05% | False |
+| passing next | both ratings | efficiency+participation | 3,413 | +0.51% | +0.17% to +0.90% | +0.49% | +0.62% | False |
+| passing next | pass rush alone | crude | 3,413 | +0.09% | -0.06% to +0.24% | -0.09% | +0.03% | False |
+| passing next | run defense alone | crude | 3,413 | -0.09% | -0.15% to -0.03% | -0.28% | +0.05% | False |
+
+  passing next: board rows with a front rating 100.0% (missing rows get the column's median)
+
+| rushing next | both ratings | crude | 10,207 | +0.33% | +0.20% to +0.45% | +0.13% | +0.05% | True |
+| rushing next | both ratings | efficiency+participation | 10,207 | +0.05% | -0.01% to +0.12% | -0.05% | +0.03% | False |
+| rushing next | pass rush alone | crude | 10,207 | +0.13% | +0.07% to +0.21% | +0.06% | +0.01% | True |
+| rushing next | run defense alone | crude | 10,207 | +0.27% | +0.16% to +0.38% | +0.11% | +0.04% | True |
+
+  rushing next: board rows with a front rating 100.0% (missing rows get the column's median)
+
+Ended 2026-12-01 06:56 local.

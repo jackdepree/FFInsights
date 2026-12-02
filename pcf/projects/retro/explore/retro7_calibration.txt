@@ -1,0 +1,83 @@
+THE CEO'S FIRST NUMBERS (25 hunches with a verdict)
+  all                    bets  25, held  11 (44%), average odds 54%, Brier 0.273
+  claims                 bets  18, held   7 (39%), average odds 59%, Brier 0.299
+  methods                bets   7, held   4 (57%), average odds 41%, Brier 0.206
+  additive               bets  12, held  10 (83%), average odds 56%, Brier 0.231
+  conditional            bets  13, held   1 (8%), average odds 52%, Brier 0.312
+  conditional claims     bets  11, held   1 (9%), average odds 55%, Brier 0.352
+  odds under 50%         bets  10, held   4 (40%), average odds 34%, Brier 0.225
+  odds 50-70%            bets  13, held   7 (54%), average odds 66%, Brier 0.266
+  odds 75% and up        bets   2, held   0 (0%), average odds 75%, Brier 0.562
+  second number, H162 measurable: 35%, held. Given after a result: H136 separate runs and passes (given after the fifth look's tie): 60%, failed
+  by project:
+  line-play              bets   4, held   2 (50%), average odds 43%, Brier 0.158
+  player-opportunity     bets   8, held   4 (50%), average odds 55%, Brier 0.351
+  dline-play             bets   8, held   3 (38%), average odds 50%, Brier 0.225
+  game-replay            bets   5, held   2 (40%), average odds 66%, Brier 0.319
+
+CLAUDE ON THE CEO'S CLAIMS AS WORDED (W6)
+  all                    bets  25, held  11 (44%), average odds 47%, Brier 0.218
+  additive               bets  12, held  10 (83%), average odds 57%, Brier 0.231
+  conditional            bets  13, held   1 (8%), average odds 38%, Brier 0.206
+  head to head on the same 25: CEO closer 10, Claude 15, level 0
+    H135 starters play more off a bye because they rested          cond  CEO 75%  Claude 40%  failed  -> Claude
+    H137 plus-minus finds the line's weakest link                  cond  CEO 30%  Claude 25%  failed  -> Claude
+    H138 lines together longer are better                          addi  CEO 70%  Claude 80%  held  -> Claude
+    H139 the link is within a line, not between lines              cond  CEO 30%  Claude 35%  failed  -> CEO
+    H140 the QB's pressure-to-sack against the line's pressure: tw addi  CEO 40%  Claude 50%  held  -> Claude
+    H142 designed opportunities repeat, undesigned are noise       addi  CEO 60%  Claude 65%  held  -> Claude
+    H143 ability confounds undesigned opportunity                  cond  CEO 70%  Claude 60%  failed  -> Claude
+    H144 opportunity chances, like participation's snaps           addi  CEO 30%  Claude 45%  failed  -> CEO
+    H145 team first, then the player's share                       addi  CEO 70%  Claude 60%  held  -> CEO
+    H146 the closest role takes a missing starter's snaps          cond  CEO 40%  Claude 35%  held  -> CEO
+    H147 schemes design the spread, not random opportunity         cond  CEO 70%  Claude 35%  failed  -> Claude
+    H148 the backcast                                              addi  CEO 25%  Claude 20%  held  -> CEO
+    H149 a front's pressure is its top two rushers                 addi  CEO 70%  Claude 60%  held  -> CEO
+    H150 run defense is the weakest link                           cond  CEO 60%  Claude 25%  failed  -> Claude
+    H151 non-blitz pressure is more consistent than blitz          cond  CEO 70%  Claude 80%  failed  -> CEO
+    H152 interactions on blitzes                                   cond  CEO 30%  Claude 15%  failed  -> Claude
+    H153 sacks depend on the offense as much as the defense        addi  CEO 40%  Claude 75%  held  -> Claude
+    H154 sacks per pressure don't repeat past 0.20                 cond  CEO 40%  Claude 75%  failed  -> CEO
+    H155 fast pressures are the line's blown assignments           cond  CEO 30%  Claude 20%  failed  -> Claude
+    H156 pressure binned by time to throw                          addi  CEO 60%  Claude 35%  held  -> CEO
+    H158 the replayed (earned) margin forecasts better             addi  CEO 75%  Claude 65%  failed  -> Claude
+    H159 the quarters share the day                                addi  CEO 60%  Claude 70%  held  -> Claude
+    H160 momentum after a swing                                    cond  CEO 65%  Claude 25%  failed  -> Claude
+    H161 halftime adjustments repeat with the coach                cond  CEO 60%  Claude 20%  failed  -> Claude
+    H162 coaches give up value on their calls (real)               addi  CEO 70%  Claude 55%  held  -> CEO
+
+CLAUDE'S SIDE BETS, IDEAS AND BUILD ODDS
+  all                    bets 211, held 107 (51%), average odds 49%, Brier 0.177
+  by band:
+    0% to 35%:  57 bets, came true 18%, average odds 25%
+    35% to 55%:  65 bets, came true 38%, average odds 42%
+    55% to 75%:  58 bets, came true 72%, average odds 61%
+    75% to 100%:  31 bets, came true 97%, average odds 83%
+  by source:
+  explorations           bets  19, held   7 (37%), average odds 40%, Brier 0.201
+  qb-build               bets  36, held  14 (39%), average odds 49%, Brier 0.142
+  qb-spot                bets  10, held   8 (80%), average odds 68%, Brier 0.181
+  line-build             bets  24, held  15 (62%), average odds 50%, Brier 0.159
+  dline-build            bets  25, held  12 (48%), average odds 47%, Brier 0.187
+  po-build               bets  31, held  16 (52%), average odds 49%, Brier 0.155
+  N2                     bets   7, held   3 (43%), average odds 35%, Brier 0.282
+  N12                    bets   9, held   5 (56%), average odds 55%, Brier 0.176
+  N4                     bets  30, held  14 (47%), average odds 48%, Brier 0.165
+  N7                     bets  20, held  13 (65%), average odds 50%, Brier 0.238
+  confident (70%+) and failed: 2: qb-spot spread's slope falls (70%); N7 I21 pass rate drop (75%)
+  low (35% or under) and came true: 16: H140 two parts beat the plain rate on passing yards (25%); lp B6 run next game (35%); lp B21 run rung 1 (30%); dl B10 rushing board (35%); dl B16 the front's part of the sack (30%); dl B22 trees run (25%); po I5 the miss is clear (35%); po I253 read 2 (30%); po I191 counts again (35%); N2 I189 (30%); N2 I183 (35%); N2 I203 (retro 6's 30%) (30%); N12 I215 receiving (35%); N7 I251 stayers 0.15+ higher (25%); N7 DC gap clears (30%); N7 DC slope clears beside the head coach's (30%)
+
+SIZES (W15 with W19's shapes; nominal coverage 80%)
+  153 sizes, in the range 114 (75%)
+    explorations   22 of 27
+    qb-build       23 of 28
+    qb-spot         9 of 12
+    line-build     15 of 21
+    dline-build    20 of 22
+    po-build       12 of 18
+    N2              2 of  4
+    N12             1 of  4
+    N4              8 of 11
+    N7              2 of  6
+  new     49 of 66 in the range; missed: H143 r 0 to 0.30: -0.02; H153 45-75%: 81%; lp B6 above; lp B16 above; lp B21 above; lp I300 above; dl B7 above; dl B23 above; po B1 above; po B4 above; po I138 all rows above; N12 I212 below; N12 I215 passing above; N12 I215 receiving below; N4 I41 above; N7 I21 shotgun above; N7 I71 board below
+  method  33 of 47 in the range; missed: H135 0.3-2.5 points: +0.12; H144 -0.5 to 1.5: -3.7; H158 -0.5 to 4: -0.93; lp I301 above; lp I302 below; po B5 above; po I189 below; po I257 below; N2 I189 above; N2 I173 below; N4 I148 below; N4 I240 below; N7 I88 below; N7 I93 shrink below

@@ -1,0 +1,3 @@
+  earlier: rung 2 Saturday (stand-in) against rung 1         targets : +0.42% (90% -0.15% to +0.95%) tie    [14:+0.4 15:+0.4]  n=10,928
+  earlier: rung 2 Saturday (stand-in) against rung 1         carries : +0.54% (90% -0.87% to +1.84%) tie    [14:-0.8 15:+1.8]  n=10,928
+  earlier: rung 2 Saturday (stand-in) against rung 1         opps    : +0.31% (90% -0.50% to +1.08%) tie    [14:-0.5 15:+1.1]  n=10,928

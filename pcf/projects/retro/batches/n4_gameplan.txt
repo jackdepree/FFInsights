@@ -1,0 +1,36 @@
+# H141's game-plan part and I381's first look: the play mix when the QB changes
+
+## H141 (5): backup starts against the usual starter's games, same team and season (2006-2024, 1436 backup starts)
+  every backup start:
+    pass rate over expected        -1.732 (90% -2.281 to -1.198; -0.22 of a game's sd) over 347 team-seasons CLEAR
+    air yards a pass               -0.202 (90% -0.347 to -0.044; -0.10 of a game's sd) over 347 team-seasons CLEAR
+    deep share (20+ air yards)     -0.003 (90% -0.007 to +0.001; -0.05 of a game's sd) over 347 team-seasons tie
+    shotgun                        -0.002 (90% -0.012 to +0.006; -0.01 of a game's sd) over 347 team-seasons tie
+    play action (2022-2024)        +0.001 (90% -0.013 to +0.017; +0.01 of a game's sd) over 65 team-seasons tie
+  forced starts (usual Out, Doubtful or off the roster):
+    pass rate over expected        -2.298 (90% -3.028 to -1.652; -0.30 of a game's sd) over 210 team-seasons CLEAR
+    air yards a pass               -0.196 (90% -0.400 to -0.000; -0.09 of a game's sd) over 210 team-seasons CLEAR
+    deep share (20+ air yards)     -0.002 (90% -0.009 to +0.004; -0.03 of a game's sd) over 210 team-seasons tie
+    shotgun                        +0.002 (90% -0.012 to +0.016; +0.01 of a game's sd) over 210 team-seasons tie
+    play action (2022-2024)        -0.001 (90% -0.022 to +0.020; -0.01 of a game's sd) over 48 team-seasons tie
+  planned starts:
+    pass rate over expected        -1.347 (90% -2.017 to -0.729; -0.18 of a game's sd) over 258 team-seasons CLEAR
+    air yards a pass               -0.191 (90% -0.364 to -0.023; -0.09 of a game's sd) over 258 team-seasons CLEAR
+    deep share (20+ air yards)     -0.004 (90% -0.010 to +0.000; -0.07 of a game's sd) over 258 team-seasons tie
+    shotgun                        -0.006 (90% -0.018 to +0.004; -0.03 of a game's sd) over 258 team-seasons tie
+    play action (2022-2024)        +0.004 (90% -0.012 to +0.021; +0.04 of a game's sd) over 47 team-seasons tie
+  backups seen under 100 dropbacks:
+    pass rate over expected        -2.396 (90% -3.035 to -1.731; -0.31 of a game's sd) over 265 team-seasons CLEAR
+    air yards a pass               -0.250 (90% -0.441 to -0.067; -0.12 of a game's sd) over 265 team-seasons CLEAR
+    deep share (20+ air yards)     -0.004 (90% -0.009 to +0.002; -0.06 of a game's sd) over 265 team-seasons tie
+    shotgun                        -0.003 (90% -0.015 to +0.008; -0.02 of a game's sd) over 265 team-seasons tie
+    play action (2022-2024)        +0.006 (90% -0.016 to +0.026; +0.06 of a game's sd) over 50 team-seasons tie
+  on backup starts 2016-2024 (721), r of v2's miss with the game's shift: air yards +0.048, pass rate over expected +0.092 (a reading: the shift is seen only in the game)
+
+## I381, first look: games 1-4 after an in-season change of starter against the team's games before it that season (2015-2024)
+  games 1-4 after the change against the games before it:
+    pass rate over expected        -1.527 (90% -2.194 to -0.906; -0.20 of a game's sd) over 199 team-seasons CLEAR
+    air yards a pass               -0.233 (90% -0.403 to -0.058; -0.11 of a game's sd) over 199 team-seasons CLEAR
+    deep share (20+ air yards)     -0.002 (90% -0.008 to +0.003; -0.04 of a game's sd) over 199 team-seasons tie
+    shotgun                        -0.005 (90% -0.016 to +0.006; -0.03 of a game's sd) over 199 team-seasons tie
+    play action (2022-2024)        +0.007 (90% -0.008 to +0.021; +0.07 of a game's sd) over 67 team-seasons tie

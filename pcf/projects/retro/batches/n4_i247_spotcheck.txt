@@ -1,0 +1,59 @@
+# Spot-check: I247 ties on 2010-2015 and clears on 2016-2024 (backup starts, v2's next-game forecast)
+
+## 1. v2's mean miss on backup starts by dropbacks seen (EPA a dropback over the situation; 90% weeks resampled)
+  2010-2015 (450 backup starts):
+    under 100   179 games, mean miss -0.011 (-0.045 to +0.025)
+    100-250     177 games, mean miss +0.034 (-0.005 to +0.078)
+    250-400      59 games, mean miss +0.007 (-0.068 to +0.075)
+    400+         35 games, mean miss +0.033 (-0.071 to +0.130)
+  2016-2024 (721 backup starts):
+    under 100   305 games, mean miss -0.069 (-0.097 to -0.041)
+    100-250     216 games, mean miss +0.005 (-0.025 to +0.031)
+    250-400     106 games, mean miss +0.030 (-0.017 to +0.080)
+    400+         94 games, mean miss +0.072 (+0.022 to +0.122)
+
+## 2. The offsets the walk used (the earlier seasons' mean miss in each bin, from 2007; games behind it)
+  2010: under 100 -0.072 (115); 100-250 +0.008 (83); 250-400 +0.016 (35); 400+ +0.002 (32)
+  2011: under 100 -0.075 (152); 100-250 +0.038 (111); 250-400 +0.006 (45); 400+ +0.015 (37)
+  2012: under 100 -0.068 (192); 100-250 +0.022 (137); 250-400 +0.012 (50); 400+ +0.048 (45)
+  2013: under 100 -0.061 (215); 100-250 +0.014 (157); 250-400 -0.006 (56); 400+ +0.045 (50)
+  2014: under 100 -0.050 (244); 100-250 +0.031 (189); 250-400 -0.012 (69); 400+ +0.034 (57)
+  2015: under 100 -0.046 (273); 100-250 +0.036 (214); 250-400 -0.009 (82); 400+ +0.033 (65)
+  2016: under 100 -0.035 (294); 100-250 +0.026 (260); 250-400 +0.010 (94); 400+ +0.019 (67)
+  2017: under 100 -0.038 (320); 100-250 +0.019 (272); 250-400 +0.012 (103); 400+ +0.031 (74)
+  2018: under 100 -0.050 (352); 100-250 +0.024 (298); 250-400 +0.007 (108); 400+ +0.022 (81)
+  2019: under 100 -0.054 (384); 100-250 +0.025 (321); 250-400 +0.004 (118); 400+ +0.025 (90)
+  2020: under 100 -0.054 (424); 100-250 +0.023 (340); 250-400 +0.008 (126); 400+ +0.015 (98)
+  2021: under 100 -0.058 (456); 100-250 +0.018 (366); 250-400 +0.005 (139); 400+ +0.021 (110)
+  2022: under 100 -0.057 (489); 100-250 +0.016 (388); 250-400 +0.004 (153); 400+ +0.019 (115)
+  2023: under 100 -0.057 (533); 100-250 +0.015 (412); 250-400 +0.014 (172); 400+ +0.035 (136)
+  2024: under 100 -0.052 (577); 100-250 +0.016 (446); 250-400 +0.021 (184); 400+ +0.036 (148)
+
+## 3. The gain by bin and season, each window
+  2010-2015:
+    bin under 100: -2.90% (-8.25 to +2.30), n 179 tie
+    bin 100-250: -0.96% (-3.17 to +0.75), n 177 tie
+    bin 250-400: -1.02% (-2.47 to +0.25), n 59 tie
+    bin 400+: -1.18% (-7.44 to +6.43), n 35 tie
+    by season: 2010 +2.3%; 2011 -1.0%; 2012 -1.7%; 2013 -2.4%; 2014 +0.8%; 2015 -9.2%
+  2016-2024:
+    bin under 100: +4.08% (+1.05 to +7.07), n 305 CLEAR
+    bin 100-250: +0.28% (-1.47 to +1.88), n 216 tie
+    bin 250-400: +0.51% (-0.38 to +1.58), n 106 tie
+    bin 400+: +3.31% (+0.08 to +6.70), n 94 CLEAR
+    by season: 2016 +2.5%; 2017 +4.5%; 2018 +4.8%; 2019 +2.2%; 2020 +2.2%; 2021 +0.5%; 2022 +3.2%; 2023 -0.8%; 2024 +5.0%
+
+## 4. Alternatives (backup starts)
+  four bins (graduated), 2010-2015: -1.69% (-3.76 to +0.26), n 450 tie
+  four bins (graduated), 2016-2024: +2.53% (+0.85 to +4.10), n 721 CLEAR
+  two bins: under 100, 100+, 2010-2015: -0.99% (-3.01 to +0.93), n 450 tie
+  two bins: under 100, 100+, 2016-2024: +2.50% (+0.87 to +4.08), n 721 CLEAR
+  the under-100 offset alone, 2010-2015: -1.06% (-2.95 to +0.82), n 450 tie
+  the under-100 offset alone, 2016-2024: +1.94% (+0.43 to +3.46), n 721 CLEAR
+  four bins, the walk fit from 2010 only, 2016-2024: +2.14% (+0.60 to +3.57), n 721 CLEAR
+
+## 5. What would change the answer
+  four bins, 2010-2014 (without 2015): -0.43% (-2.62 to +1.82), n 369 tie
+  2010-2015: unweighted (each game counts the same) -1.17%; dropback-weighted as scored above
+    2015: 81 backup starts; mean miss +0.025, after +0.017; under-100 games 21
+  2016-2024: unweighted (each game counts the same) +2.18%; dropback-weighted as scored above

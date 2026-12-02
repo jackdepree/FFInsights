@@ -1,0 +1,14 @@
+# line-play: run blocking on the brief's plain target (the defense's habit left in), a reading
+
+- rung 1 against the league average, next game: +2.00% (+0.62 to +3.42), n 3,198 -> clears
+    by season: 2019 +2.3%; 2020 +4.6%; 2021 +0.7%; 2022 +3.4%; 2023 +0.1%; 2024 +0.6%
+- rung 2 against the league average, next game: +2.79% (+1.09 to +4.46), n 2,686 -> clears
+    by season: 2020 +3.6%; 2021 +1.7%; 2022 +4.4%; 2023 +1.6%; 2024 +2.4%
+- rung 1 against the league average, rest of season: +10.86% (+5.48 to +15.73), n 3,198 -> clears
+    by season: 2019 +5.2%; 2020 +16.5%; 2021 +7.3%; 2022 +11.8%; 2023 +11.4%; 2024 +13.9%
+- rung 2 against the league average, rest of season: +17.32% (+8.66 to +24.92), n 2,686 -> clears
+    by season: 2020 +16.0%; 2021 +13.4%; 2022 +19.2%; 2023 +18.1%; 2024 +18.5%
+- rung 1 against the league average, next game, the build's target: +1.88% (+0.39 to +3.42), n 3,198 -> clears
+    by season: 2019 +2.2%; 2020 +5.3%; 2021 -0.1%; 2022 +3.5%; 2023 -0.2%; 2024 +0.1%
+- rung 2 against the league average, next game, the build's target: +2.67% (+0.91 to +4.31), n 2,686 -> clears
+    by season: 2020 +4.2%; 2021 +1.1%; 2022 +4.2%; 2023 +1.5%; 2024 +1.9%

@@ -5,7 +5,294 @@
 - **A pattern is a hypothesis, not a finding.** It was fitted after the fact, on a few dozen verdicts that come in clusters (one project can supply most of a pattern). It earns trust only by predicting verdicts before they're known, which is what the predictions table is for.
 - **Confidence means:** low, medium, high: roughly 60%, 75%, 90% sure the stated outcome happens. A retro scores them by counting how many in each band came true.
 - **Where things go:** new ideas go in [IDEAS.md](IDEAS.md) as Claude's (I46 on); the CEO's edits can turn one into a hunch ([HUNCHES.md](HUNCHES.md)). Accepted workflow changes go in `CLAUDE.md`.
-- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds.
+- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds. **Retro 7** ran 2026-12-01, after `qb-talent`, `line-play`, `dline-play` and `player-opportunity` (four builds: it was due after the second; the CEO: "Can we do another retro now, shouldn't it trigger after this morning's builds?"); retro 8 comes after the next two finished builds.
+
+---
+
+## Retro 7 (2026-12-01)
+
+> The CEO, 2026-12-01: "Can we do another retro now, shouldn't it trigger after this morning's builds?"
+
+**Why now:** it was overdue. Four builds have finished since retro 6: `qb-talent` (built 2026-11-29 to 30), `line-play`, `dline-play` and `player-opportunity` (all built overnight into 2026-12-01, merged that morning). W12's retro was due after the second. Four night batches ran too (N2, N12, N4, N7). Four explorations and briefs were written: line-play, player-opportunity, dline-play and `game-replay`. game-replay's are on the unmerged branch `pcf/game-script`, and its bets are scored here from that branch.
+
+**Read:** hunches H135 to H165 (H158 to H165 on `pcf/game-script`); every idea opened or closed since retro 6 (I226 to I400); findings F165 to F391; the four builds' RESULTS, ODDS and spot-check files; and the four batch reports in `retro/batches/`.
+
+**What we expected (W16):** a retro like retro 6. The CEO's conditional claims fail and the additive ones hold. Claude's side bets score about 0.18. W19's wider ranges lift size coverage toward 80%. Only what went against that is told in detail below.
+- **Against the frame:** the CEO's two 75% bets both failed (H135, H158).
+- **Against the frame:** Claude's 35-55% band came true 38%, not the 30% of the last three retros. W20's rejection ("stick with your gut") was right this round.
+
+### 1. The backlog, sorted (2026-12-01)
+
+**59 ideas are open on main**, plus I263-I265 on `pcf/game-script`. Each was checked against its home. Two homes had gone stale:
+- **N7 ran (2026-12-01, morning) before H163-H165 were homed in it.** I262 sat in N7's row but wasn't run, and I265 (on the branch) was homed there too. **They move to N7b, "Coaches and calls, second night"**, a new row on `pcf/game-script` beside game-replay's build. It reads the coordinator table already on main (`wikipedia_staff`, F391), so it needs no new source. N7b goes first in the batch order (the CEO, 2026-12-01: "I think we should test them in the 9th batch N7. Pretty please."). The branch's duplicate coordinators row in `docs/DATA_SOURCES.md` is folded into main's `wikipedia_staff` row there.
+- **`player-opportunity`'s build is done, and 11 ideas wait for its second round** (rest of season and next season, the brief's horizon call): I149, I152, I184, I203, I250, I258 and the build's I340-I342. I145 waits for the CEO's yes. **I343** was homed in "`qb-talent`'s next build", which isn't planned, so it joins the second round (that round reads qb-talent for the team's targets). The second round is a home, but it isn't scheduled yet (question 2).
+
+**Opened and closed since retro 6:**
+- **qb-talent's build:** I196, I197 and I224 killed, I198 killed as worded, I199 and I242 graduated in part, I221 graduated. I240-I247 opened.
+- **line-play's build:** I300 graduated; I301 and I302 killed. I304 opened (the CEO, after the merge; homed in N8).
+- **dline-play's build:** I260, I261 and I303 killed; I32 held in part.
+- **player-opportunity's build:** I259 and I252 graduated. I138, I183 and I191 confirmed, flagged small. I5, I220, I253 and I257 killed. I51, I189, I213, I214 and I215 not confirmed for volume. I246 void (re-homed as I343). I340-I343 opened.
+- **N2:** I183, I189 and I203 graduated; I186, I229 and I173's pooled slope killed. I250 opened.
+- **N12:** I213 (runs) and I214 graduated, I215 graduated small; I212 and I228 killed. I255 and I256 opened.
+- **N4:** I41 (flagged small), I54 and I247 graduated; I56, I68, I85, I148, I240 and I245 killed. I380-I384 opened (I383 closed "not planned": no free data).
+- **N7:** I21 graduated (a finding), I93 in part; I71, I88 and I251 (as worded) killed. I385 and I400 opened.
+- **Explorations:** the four explorations opened their own ideas, among them I257-I262 (and I263-I265 on the branch).
+- **This retro:** nothing closed. Two dreams (I410, I411) and no other new idea (steps 6 and 7).
+
+**Open hunches:**
+- **H163-H165** (the CEO's, 90%, 60% and 80%) go to N7b.
+- **H141** stays open for its game-plan part (the CEO, 2026-12-01). Part (5) held as a fact (F390). Whether it pays is I384's test, in `team-strength`.
+- **H6** waits for N10, **H18** for the contract table's join, and **H71 and H74** for a VOE look.
+
+### 2. How the predictions scored ([`retro/explore/retro7_calibration.py`](retro/explore/retro7_calibration.py), output [`.txt`](retro/explore/retro7_calibration.txt))
+
+**What's scored:** every bet written before its test since retro 6 that now has a result:
+- the four builds, qb-talent's spot-check, and the four batches with the CEO's asks;
+- 25 of the CEO's hunches (H135, H137-H140, H142-H156, H158-H162; H141 is still open and H157 was closed untested);
+- Claude's side bets in those hunch rows.
+
+"Held in part" counts as held, as before. **New this round:** each CEO claim was tagged additive or conditional by its wording, and each size was tagged "new information" or "method". Both tags were written after the results (case against).
+
+**The CEO's first numbers: 25 hunches, 11 held (44%), Brier 0.273.**
+
+| | Bets | Held | Average odds | Brier |
+|---|---|---|---|---|
+| **Retro 7: all** | 25 | 11 (44%) | 54% | **0.273** |
+| Football claims | 18 | 7 | 59% | 0.299 |
+| Methods | 7 | 4 | 41% | 0.206 |
+| **Additive** (A adds, A is X's) | 12 | **10 (83%)** | 56% | 0.231 |
+| **Conditional** (A only under B, A within B) | 13 | **1 (8%)** | 52% | 0.312 |
+| Retro 6, for comparison | 8 | 2 (25%) | 57% | 0.232 |
+
+- **P2 again, at full strength.** Twelve of the 13 conditional claims failed: the bye rest, the weakest links (lines, run defense), within a line, ability inside undesigned targets, the scheme halves, blitz against non-blitz, blitz interactions, the 0.20 threshold, the fast pressures, momentum, and halftime adjustments. Only H146 held, in part. Over retros 6 and 7, conditional claims have held 1 of 19.
+- **The additive claims held 10 of 12.** Lines that play together longer are better; designed targets repeat; team first; the top two rushers; sacks are the offense's as much as the defense's; the quarters share the day; coaches give up value on fourth downs. Your additive claims hold at about the rate of retro 5's best round.
+- **Your methods held 4 of 7**, the best round for methods yet: H140 (the two sack parts), H145 (team first), H148 (the backcast, through the simpler share per snap) and H156 (time-to-throw bins). Each held in its plainest form.
+- **By band:**
+  - Under 50%: 10 bets, 4 held.
+  - 50-70%: 13 bets, 7 held.
+  - 75%: 2 bets, both failed (H135, H158).
+- **By project:**
+  - line-play: 2 of 4.
+  - player-opportunity: 4 of 8.
+  - dline-play: 3 of 8.
+  - game-replay: 2 of 5.
+- **Running total over six retros:** claims held 36 of 62 (58%); methods 12 of 30 (40%).
+
+**Claude on the CEO's claims as worded (W6): 25 bets, average odds 47%, Brier 0.218.**
+- **Head to head:** Claude was closer on 15 of 25 and the CEO on 10.
+- **On the additive claims the two of us tie (both 0.231).** Claude's whole edge is the conditional claims (0.206 against 0.312): it bet them at 38% on average, and the CEO at 52%.
+- **The CEO was closer on** H139, H144, H145, H146, H148, H149, H151, H154, H156 and H162. On H151 and H154 Claude was the more confident one, at 80% and 75%, and was wrong.
+
+**Claude's side bets, ideas and build odds: 211 bets, 107 came true (51%) at average odds of 49%. Brier 0.177,** about retro 6's 0.180 (retro 5: 0.233; a coin: 0.250).
+
+| Claude's stated odds | Bets | Came true | Average odds |
+|---|---|---|---|
+| 0 to 35% | 57 | 18% | 25% |
+| 35 to 55% | 65 | **38%** | 42% |
+| 55 to 75% | 58 | 72% | 61% |
+| 75% and up | 31 | **97%** | 83% |
+
+- **The middle band came close this time:** 38% at 42% stated (retros 4-6: 29-30%).
+- **The top band is too timid:** 30 of 31 came true at 83% stated. The only miss was qb-talent's spread's slope.
+- **By source:** qb-talent's build was the sharpest (Brier 0.142) and N2 the worst (0.282). N2's three graduates were each bet at 30-35%.
+- **Low bets that came true:** 16 at 35% or under. Most were game-level signal underrated: line-play's run blocking next game (B6, B21), dline-play's sack part (B16), N2's graduates, and N7's coordinator bets (three of them).
+- **Two confident bets (70%+) failed:** qb-talent's spread slope falling (70%), and N7's pass rate over expected losing its carry when the coach changes (75%).
+
+**Sizes (W15, now with W19's shapes): 114 of 153 landed in Claude's 80% range (75%),** up from 55% at retro 6.
+
+| Source | In the range |
+|---|---|
+| The explorations | 22 of 27 |
+| qb-talent's build | 23 of 28 |
+| qb-talent's spot-check | 9 of 12 |
+| line-play's build | 15 of 21 |
+| dline-play's build | **20 of 22** |
+| player-opportunity's build | 12 of 18 |
+| N2 | 2 of 4 |
+| N12 | 1 of 4 |
+| N4 | 8 of 11 |
+| N7 | 2 of 6 |
+
+- **W19 worked:** coverage went from 55% to 75%, near the 80% promised. The batches are still narrow (13 of 25), the builds close (79 of 101).
+- **P17 holds again:**
+  - New information missed 17 of 66 ranges. **13 landed above**, among them run blocking, the starter's part (I300), the offense's side of the sack, participation's snap forecast in player-opportunity, I41's shift and shotgun's coach drop.
+  - Methods missed 14 of 47. **11 landed below**, among them H144's chances (−3.7%), the earned margin, the smoother (I257), k by role in player-opportunity, I148, I240, I88 and I93.
+
+**The process (W18; [`retro7_costs.py`](retro/explore/retro7_costs.py), output [`.txt`](retro/explore/retro7_costs.txt)):** since retro 6's last commit (2026-11-28, 17:13 local), in millions of cached input tokens.
+
+| Work | Messages | Cached input (M) | Output (M) |
+|---|---|---|---|
+| qb-talent's build | 258 | 59.8 | 0.32 |
+| player-opportunity's build | 175 | 41.9 | 0.24 |
+| line-play's build | 154 | 37.1 | 0.25 |
+| N2 and N12 (one night, two batches) | 166 | 33.2 | 0.17 |
+| dline-play's build | 155 | 31.5 | 0.20 |
+| Merges (the main-merge worktree) | 162 | 30.7 | 0.11 |
+| N4 and N7 (one night, two batches) | 142 | 29.6 | 0.18 |
+| game-replay's exploration and brief | 113 | 27.7 | 0.18 |
+| player-opportunity's exploration and brief | 94 | 21.8 | 0.15 |
+| dline-play's exploration and brief | 74 | 15.5 | 0.13 |
+| line-play's exploration and brief | 62 | 13.7 | 0.10 |
+| The run-prior fade trial, after the merge | 38 | 10.2 | 0.04 |
+| The main checkout | 46 | 9.7 | 0.03 |
+| Retro 7 so far | 28 | 5.2 | 0.02 |
+| The coordinator fill | 16 | 4.0 | 0.02 |
+| **All** | 1,683 | **371.6** | 2.16 |
+
+- **A build costs 30-60 million and an exploration 14-28 million.** A project runs 50-65 million end to end, below retro 6's 70-80 million. The explorations got cheaper.
+- **Merges fell from 13% to 8%** of everything (30.7 million for about eight merges, from 32.5 million for six). W21 helped. Most of the rest is the logs' row-by-row conflicts (IDEAS, FINDINGS, HUNCHES, NIGHT_BATCHES).
+- **A batch costs about 15 million**, down from N1's 20 million. Pairing two batches in a night halved the setup.
+- **The fade trial cost 10 million** and changed nothing that ships (below).
+
+**How often a result changed at a check:**
+
+| Check | Count | Changed what ships? |
+|---|---|---|
+| The CEO's spot-checks | 5 | **2 of 5.** qb-talent's backup-start miss: real in 9 of 9 seasons, and v2 ships the offset and the averaged replacement level. I247 (N4): two bins of dropbacks seen replace four. line-play's F306, dline-play's F317 and player-opportunity's team volume held unchanged |
+| The earlier-seasons check (W14, a reversal blocks) | 4 builds, 4 batches | **0 blocked.** Ties were reported: I247 on 2010-2015, qb-talent's rating, player-opportunity's stand-in seasons |
+| Re-runs | 5 | **Two moved a number, none a verdict.** game-replay's third look wasn't deterministic (H161's coach tie), so the same-coach repeat moved to +0.070; the verdict held. F391's re-run with the filled coordinator table moved in its favour (shotgun now clears too). dline-play's re-run and line-play's formatted re-run repeated every result. The run-prior fade shipped after the merge, lost 1.15% next game, and was reverted (the CEO: "let's keep the prior full season, full weight") |
+
+### 3. The ideas homed here, run
+
+**None were homed in retro 7,** so there is no quick group this time. Every open idea's home is a build or a batch (step 1), and retro 6's two dreams are in N5 and N6, which haven't run.
+
+### 4. The patterns, updated
+
+| # | Pattern | New for it | New against it, or its limit |
+|---|---|---|---|
+| P1 | "This habit is real, and it belongs to X" | **How a team plays belongs to its play-callers.** Shotgun, no-huddle and fourth-down go rate follow the head coach (F385). A defense's faced tendencies follow its defensive coordinator, not the head coach (F391). The pass rush is mostly the offense's: 81% of sack rate's true spread (H153). A backup gets a narrower plan (F390) | **How well a team plays doesn't follow the coach** (efficiency's carry doesn't drop when he leaves, F385). So P1 sorts the habit's owner; it doesn't promise the habit pays (F387) |
+| P2 | **"A matters only against B" fails** | **12 of 13 conditional claims failed** (step 2); 1 of 19 over retros 6 and 7. Claude's own conditional ideas failed too: the star out (I261), aggressiveness as a read of strength (I88), the propensity weighting (I93) | **The exception is again a bias in someone else's forecast:** after a change, the rating misses by a flat shift (I41, I54, I247). Each of those pays as one shift for the whole condition, not as an interaction |
+| P4 | **Methods tie the simple version, or lose** | Plain shrinkage beat the smoother (F357); H144's chances lost to counts; trees lost in dline-play (B22); the fading prior lost (−1.15%); the backcast paid only through the simpler share per snap (H148) | **The CEO's methods held 4 of 7,** each in its plainest form. "Simple first" picked the winner every time |
+| P5 | The gains are where history is stale or blind | After a change: I41, I54, I247 and qb-talent's backup offset, all flat shifts. The opponent's offense for the pass rush (H153) | |
+| P13 | Bodies and usage hold | Participation's snap forecast carried player-opportunity's 11% (F342) | **H135 failed:** the bye's extra snaps aren't rest (the heaviest-used starters gained no more). P13 holds for usage, not for stamina |
+| P14 | Real but small loses to the board's noise | **The batch graduates didn't carry into the composite.** Of the six N2 and N12 graduates player-opportunity tried, I252 carried and I183 carried on carries only; I189, I213, I214 and I215 didn't (F351, F356, F357). I191 adds nothing beside the per-snap rate (F355) | |
+| P15 | League-wide rates plus who is present | A front is its average, not its top two or its weakest (H149's power mean picked p 2, the average beat the top two by 8.2%; H150 failed). A line is its average too (H137) | |
+| P17 | New information overshoots its size; re-reading undershoots | **Tagged this round, and it held again:** 13 of 17 new-information misses above, 11 of 14 method misses below (step 2) | The tags were written after the results. W23 (step 9) writes them with the bet |
+
+**What the patterns say to do:**
+- **Claude's side:** a conditional claim gets Claude's low number and a twin test: does the condition add beyond the plain terms? An additive claim about who owns a habit (P1) is where the CEO's numbers have been right. On those, Claude's numbers should rise toward the CEO's rather than sit below them; on the additive claims we tied.
+- **A batch graduate isn't a composite input until it's scored beside that composite** (P14; W22 in step 9).
+- **Change rows want one flat shift**, not an interaction (P2's exception, P5). I411 (step 6) tries one table for all of them.
+
+### 5. Rehearsal
+
+**What was re-read:** F165 to F391 against each other, against game-replay's branch, and against this retro's step 2.
+
+**No new re-run, by design.** Every build ran W14's earlier-seasons check. The two findings later work leans on most were re-run this round anyway: F391 with the filled coordinator table, and I247 at the CEO's spot-check.
+
+| Finding | What later work says | Done |
+|---|---|---|
+| F386 (N7: a defense's faced tendency carries when the head coach stays) | F391: it's the defensive coordinator's. In one fit with both, the head coach adds nothing; 13 defenses that kept their DC under a new head coach carry it most | F386's row notes F391; the summary names the DC |
+| F191 (N2: k by role beats k by position, next season's rates) | F357 (player-opportunity): a k per role doesn't beat a k per position on next game's share | A limit, not a conflict (different horizon); both rows note it |
+| F195 and F198 (N12: the runs trend and the two taxes pay on their boards) | F356: neither adds to a team's targets or carries in player-opportunity | Both rows note F356; P14's new line |
+| F163 (N1: starters play more off a bye) | H135 failed: it isn't rest. I220's off-bye correction ties | Supports F163 as a fact; its cause stays open (what H135's closing said wasn't tested) |
+| F181 (qb-talent: pool two seasons, read the opponent) | F382: on backup starts the miss depends on how much we'd seen of him; two bins fix it | Supports; F181's summary now names F382's form |
+| F190 (N2: the defense's faced rate within a season) | F352: holds on 2010-2017 and in both halves; F351: helps carries, not targets | Supports; in the Teams summary |
+
+**The findings summary** (`FINDINGS.md`, "Use and ignore") hadn't read N4, N7 or player-opportunity's team rows. It now has a **Coaches and play-callers** level (F385, F387, F389, F391), and the Teams and QB rows have F351-F352, F356, F380-F382, F384, F388 and F390.
+
+### 6. Dreaming
+
+**What was read:** all the ideas (I1 to I400), the 391 findings and the 165 hunches. Two threads stood out since retro 6:
+- **Who owns a habit.** The QB, the line, the head coach, the coordinator (P1).
+- **A change shows up as a flat shift in the forecasts.** A new QB, a new head coach, a backup start (P5).
+
+**Eleven dreams**, tagged `dream, retro 7` in IDEAS.md, each with its home (W17, W24). The first round wrote two (I410, I411). After the CEO's question, the second round wrote nine more (I412-I420), one or more through each of W25's seven lenses (step 9). Retro 7's new ideas are numbered from I410, since the builds have taken blocks of numbers (I300, I340, I380, I400).
+
+**The first round:**
+
+| # | The dream | From | Claude's odds | Home |
+|---|---|---|---|---|
+| I410 | **The ownership map:** for every consistent team measure in CONSISTENCY.md, the season-to-season carry split at once by who stayed (head coach, offensive and defensive coordinator, QB, the line's five, the top two receivers), with the coordinator table and rosters. The output is one owner per measure, or "nobody's" (the opponents' or the league's) | F385, F391, H153, P1 | 55% that 3 or more measures have a clear owner other than the head coach. 30% that an owner-change flag (shrink the measure's prior to the league when its owner leaves) pays on 1 or more boards, about +0.3% (80% −0.2% to +1.0%) | N10 (real but unpaid), which already scores every saved measure |
+| I411 | **One shift table for every change:** a single walk-forward table of shifts by kind of change (QB, head coach, coordinator, the line's starters, a top receiver out) and games since it, with the kinds pooled toward each other, in place of a shift fit for each kind alone | I41, I54, I247, F381, F382, P2's exception | 40% it ties or beats the separate shifts on their own rows while covering more kinds of change; on every row about +0.3% (80% −0.2% to +0.8%) | `team-strength`'s build, with I41, I54 and I247 |
+
+**The second round** (2026-12-01, under W25; the full rows are in IDEAS.md):
+
+| # | The dream | Lens | Claude's odds | Home |
+|---|---|---|---|---|
+| I412 | **The bye trims the rotation for the rest of the season.** H135 showed the bye's extra snaps aren't rest, so they may be the coach settling the plan: backups stay lower after it, not only in the game back | (b) a failed bet flipped (F163, H135, I220) | 30% backups' rest-of-season share is over-forecast by 1+ point after a bye; +0.2% (80% −0.2% to +0.6%) | player-opportunity's second round |
+| I413 | **A receiver owns his target share; the play-caller, not the QB, moves it.** P1's owner question asked of players | (a) a pattern taken to players (P1) | 55% the share carries through a QB change; 35% a play-caller change hurts it more; 25% the shrink pays, +0.3% (80% −0.2% to +0.9%) | player-opportunity's second round |
+| I414 | **The referee crew owns a game's penalties.** The officials table (2015 on, known two days ahead) has never been read | (g) a free source we haven't read | 75% a crew's rate repeats (r 0.3+); 20% it pays on plays or the total, +0.1% (80% −0.1% to +0.4%) | `game-simulator`'s build |
+| I415 | **Prime-time slots as the league's own preseason forecast.** The schedule is set in spring by people who want the best games at night | (f) a long shot | 15% it's clear beside Elo's preseason; +0.2% (80% −0.1% to +0.6%) | N5 |
+| I416 | **A receiver measured on separation** (Next Gen Stats), the nearest outcome of a route, as a prior that travels to a new team | (a) the nearest-outcome bet (I99) taken to receivers | 50% it carries across a move better than yards a target; 25% it pays, +0.3% (80% −0.2% to +1.0%) | N8 |
+| I417 | **Rule changes as known breaks** in every long walk (2015, 2018, 2021, 2023, 2024), beside I226's trend | (d) an analogy from econometrics: a known regime change gets a break, not a trend | 35% at least one break is clear; +0.2% (80% −0.1% to +0.8%) | N6, with I226 |
+| I418 | **A secondary is its average** of the backs who play, as a front and a line are | (a) P15 taken to coverage | 25% it's clear on the receiving board (coverage stats are noisy); +0.2% (80% −0.2% to +0.6%) | N5, beside I227 |
+| I419 | **A head coach's efficiency arrives in his second season.** F385 read only the first season after a change | (e) a settled finding attacked (F385) | 20% the second-season carry is clearly above stayers' (a tenure condition, so P2 is against it); +0.1% (80% −0.2% to +0.5%) | `team-strength`'s build |
+| I420 | **A roster's aging as one flat team shift**: aging's curve summed over the starters, by snaps | (c) two levels joined (aging's players, the team's preseason) | 35% it's clear beside Elo's preseason; +0.3% (80% −0.1% to +1.0%) | `team-strength`'s build |
+
+**What we expect from the eleven:** about 3 pay (80% 1 to 5). That's a little under the 4-in-10 rate so far, since more dreams means some weaker ones. W25's check is that dreams pay at least half the project-born rate, about 2 in 10.
+
+**How the dreams have done** (tested so far): **4 of 10 paid**, up from 3 of 9. I189 (k from the role, retro 5's dream) graduated in N2 at +2.6%, its largest gain, though it didn't carry into player-opportunity (F357). I226 and I227 wait in N6 and N5. Four in ten is about the rate of ideas born in projects. (Corrected 2026-12-01, after the CEO's question: the first version of this line missed I189.)
+
+### 7. New ideas and predictions
+
+**New ideas:** the eleven dreams (I410-I420; nine of them from the second round under W25). No other new idea came out of this retro.
+
+**Predictions moved by this retro** (every other open idea's and hunch's prediction stands as last written):
+
+| Bet | Was | Now | Why |
+|---|---|---|---|
+| H165, Claude's number for the claim as worded (the risk tilt follows a head coach or coordinator) | 45% | **50%** | F385: fourth-down go rate lost its carry when the head coach left (a drop of 0.40), so aggressiveness has an owner |
+| H165, the same head coach alone | 55% | **65%** | The same |
+| I262, blitz pressure follows the coordinator | 35% | **45%** | F391: a defense's faced tendencies follow its DC. Blitz calls repeat 0.49 (F387) |
+| I385, a new DC resets the faced pass rate | 35% | 35% (unchanged) | F391 grew with the fill. But I385 is a forecast, and P14 says real carries rarely pay (F387 didn't) |
+
+H165's and I262's rows are on `pcf/game-script`, where they move to N7b; the new numbers are written there.
+
+### 8. The findings table
+
+**No new row:** this retro tested nothing. **Six rows got rehearsal notes** (step 5), and the summary gained the coaches level and the change rows.
+
+### 9. How we're working
+
+**How retro 6's accepted changes went:**
+
+| Change | How it went |
+|---|---|
+| W19, size ranges shaped by kind | **Worked:** coverage 55% → 75% |
+| W20 (rejected), shade the middle band | **The rejection was right this round:** the band came true 38% at 42% |
+| W21, merges batched | **Partly:** 13% → 8% of tokens. Merges still re-read the big logs |
+| The earlier-seasons block (reversals only) | Ran in every build and batch. Nothing reversed, so nothing was blocked |
+| Conditional bets kept (the CEO, 2026-11-28) | Kept, and 12 of 13 failed. Every failure closed a path: the weakest-link family, blitz against non-blitz, momentum, halftime adjustments. They're on record as dead ends |
+
+**Proposed now** (the CEO accepts, edits or rejects):
+
+| # | Change | Why |
+|---|---|---|
+| W22 | **Accepted 2026-12-01.** **A batch graduate is scored beside the composite it's homed in, in the batch.** Before a graduate is sent to a build, the batch scores it beside that build's current shipped forecast (or the yardstick's), not only beside its own board. One that ties goes to the build as "flagged: ties downstream" | Of the six N2 and N12 graduates sent to player-opportunity, one carried, and one carried on carries only. Each costs a build test and a log row; scoring in the batch costs a few minutes (P14) |
+| W23 | **Rejected 2026-12-01.** **Each size bet is tagged "new information" or "method" when it's written.** W19 already shapes the range by kind; the tag makes the shape checkable | P17 has held twice, both times on tags written after the result. A tag written first lets retro 8 test it properly |
+| W24 | **Accepted 2026-12-01.** **A home must be a build or batch that hasn't run.** When an idea or hunch is homed, its home's status is checked; a home that has run gets a second night (like N7b) | H163-H165 were homed in N7 after N7 ran; I262 sat in N7's row unrun |
+| W25 | **Accepted 2026-12-01** (the CEO: "Yes I would approve to appropriately change the process to increase the number of ideas that come out of each retro (dream)"). **At least 8 dreams a retro, with no cap,** at least one through each of seven lenses: (a) a paying pattern at a new level, (b) a failed bet flipped, (c) two levels joined additively, (d) an analogy from another field, (e) a settled finding attacked, (f) a long shot under 20%, (g) a free source we haven't read. A dream with no unrun home goes to that retro's dream batch `D<N>`. **The check:** the floor stays while dreams pay at least half the project-born rate; retro 9 says whether it holds (`CLAUDE.md`, the retro's step 6) | The counts had shrunk 8, 5, 2, 2 by habit, while dreams paid 4 of 10, about the project-born rate. The lenses keep the extra dreams from all being the same kind. Claude's odds that the floor survives retro 9's check: 60% |
+
+**Questions for the CEO:**
+1. **Your conditional claims held 1 of 13, and your additive ones 10 of 12.** You keep writing both (your call, retro 6). Should Claude pair each conditional claim with its plain "what adds" twin, recorded as Claude's idea, so a failed condition still tests whether the plain part pays? Or keep them as worded?
+2. **When does player-opportunity's second round run** (11 ideas: rest of season and next season)? (a) The next free night after game-replay's build; (b) after `team-strength`'s build, which also reads team volume; (c) split into a night batch now and a build later.
+3. **N7b** (H163-H165, I262, I265): tonight after game-replay's build if the night has room, or a night of its own?
+4. **W22, W23 and W24:** accept, edit or reject each.
+5. **How are we working together?** This was four builds and four batches in three days. Is the pace right? Is there anything in the reports or questions you'd like shorter, longer or different?
+
+### The CEO's answers (2026-12-01)
+
+> "1; yes. 2a. 3a, 4; w22 and w24 agreed, w23 is rejected. 5; yes the pace is right! 7; why only two ideas from the dream session? How many total ideas do you have?"
+
+- **1, conditional claims get a plain twin.** The CEO keeps the claim as worded, and Claude writes its plain twin as Claude's idea, with odds and the same home (`CLAUDE.md`, "Football claims first"). The one open conditional hunch, H164 (safer calls when leading win more), gets its twin now: **I266** (safer calls win more than expected, whatever the score), in N7b, on `pcf/game-script`. H163 (risk by the score) and H165 (who owns the habit) aren't conditional.
+- **2a:** player-opportunity's second round runs **the next free night after game-replay's build** (`NIGHT_BATCHES.md`).
+- **3a:** **N7b runs tonight after game-replay's build if the night has room**; if not, it goes first the next night, ahead of the second round.
+- **4:** **W22 and W24 are accepted** (W22 in `NIGHT_BATCHES.md`, "How a batch runs"; W24 in `CLAUDE.md`, the retro's step 1). **W23 is rejected:** sizes keep W19's shapes, and later retros tag them after the results as this one did.
+- **5:** the pace stays.
+- **7, why only two dreams?** No rule caps them. Claude followed retro 6's count, and the counts had been shrinking: 8 at retro 4, 5 at retro 5, 2 at retro 6, 2 at retro 7. The record doesn't support shrinking them: dreams paid 4 of 10, about the project-born rate. **How many ideas:** 244 on main (61 open, 75 graduated, 108 killed), plus I263-I266 on `pcf/game-script`. 17 of them are dreams.
+- **The CEO's follow-up (2026-12-01):** "Yes I would approve to appropriately change the process to increase the number of ideas that come out of each retro (dream)." **W25 is accepted** (step 9): at least 8 dreams a retro, through seven lenses. Retro 7's second round wrote nine more dreams (I412-I420, step 6), so retro 7 has eleven. No dream batch was needed: each fit an unrun build or batch.
+- **The merge:** not yet answered.
+
+### The case against this retro
+
+- **The additive and conditional tags were written by Claude after the results.** P2's "1 of 13" rests on that sorting. H146 (closest role, efficiency decides the rest) and H143 could arguably go either way. Flipping both still leaves conditional claims at 2 of 13 or fewer.
+- **qb-talent's 36 build bets were coded from RESULTS.md's list of exceptions,** not bet by bet, and the size counts (23 of 28, 9 of 12) were taken as reported.
+- **game-replay's five hunches are scored from an unmerged branch.** Its build tonight could still change a reading, though all five were closed by the CEO.
+- **The explorations' non-hunch bets** (noise ceilings, the backlog ideas checked in explorations) weren't scored, only the side bets in the hunch rows. So the explorations count is smaller than it should be.
+- **The top band's 97% is mostly the builds' near-certain bets** (rung 1 beats the league, 97%; the copies, 90-97%). It says little about Claude's judgment.
+- **The second round's nine dreams were written in one sitting,** after the CEO's question. Three of them (I413, I416, I418) take patterns the first round already leaned on (P1, P15, nearest outcomes) to new levels. `team-strength`'s build and N5 now carry more ideas than before. The lenses forced variety, but a forced lens can also produce a weak dream: I415 and I419 are low on purpose.
+- **The costs charge by folder.** The post-merge fade trial ran in a build worktree and is counted apart. Retro 6's own messages before its last commit are left out here.
 
 ---
 

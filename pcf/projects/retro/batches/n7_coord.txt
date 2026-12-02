@@ -1,0 +1,35 @@
+# I251 with coordinators: a defense's faced tendency, last 8 games of t against the first 8 of t+1
+
+## Coverage: 576 pairs (targets 2007-2024), 508 with both seasons' DC named
+  by target season: 2007 31, 2008 29, 2009 24, 2010 23, 2011 21, 2012 24, 2013 30, 2014 32, 2015 31, 2016 31, 2017 31, 2018 30, 2019 30, 2020 28, 2021 28, 2022 29, 2023 28, 2024 28
+  groups: head coach changed, DC changed: 86; head coach changed, DC kept: 13; head coach kept, DC changed: 98; head coach kept, DC kept: 311
+
+## r of the defense's part, late t against early t+1 (90%, teams resampled)
+  faced pass rate over expected:
+    HC kept, DC kept                       r +0.21 (+0.13 to +0.29), 311 pairs
+    HC kept, DC changed                    r +0.10 (-0.06 to +0.24), 98 pairs
+    HC changed, DC kept                    r +0.54 (+0.27 to +0.78), 13 pairs
+    HC changed, DC changed                 r +0.03 (-0.16 to +0.20), 86 pairs
+    DC kept (any head coach)               r +0.22 (+0.14 to +0.30), 324 pairs
+    DC changed (any head coach)            r +0.06 (-0.05 to +0.16), 184 pairs
+    HC kept (N7's stayers, these pairs)    r +0.18 (+0.11 to +0.26), 409 pairs
+    HC changed (these pairs)               r +0.09 (-0.07 to +0.24), 99 pairs
+    gap, DC kept less DC changed: +0.16 (90% +0.03 to +0.29)
+    gap within head coach kept, DC kept less changed: +0.12 (90% -0.04 to +0.28)
+    gap within DC kept, head coach kept less changed: -0.33 (90% -0.60 to -0.03)
+  faced shotgun:
+    HC kept, DC kept                       r +0.25 (+0.16 to +0.34), 311 pairs
+    HC kept, DC changed                    r +0.06 (-0.07 to +0.18), 98 pairs
+    HC changed, DC kept                    r +0.44 (-0.13 to +0.74), 13 pairs
+    HC changed, DC changed                 r +0.18 (+0.07 to +0.29), 86 pairs
+    DC kept (any head coach)               r +0.27 (+0.18 to +0.34), 324 pairs
+    DC changed (any head coach)            r +0.16 (+0.06 to +0.24), 184 pairs
+    HC kept (N7's stayers, these pairs)    r +0.21 (+0.14 to +0.28), 409 pairs
+    HC changed (these pairs)               r +0.21 (+0.10 to +0.30), 99 pairs
+    gap, DC kept less DC changed: +0.11 (90% -0.01 to +0.23)
+    gap within head coach kept, DC kept less changed: +0.19 (90% +0.05 to +0.35)
+    gap within DC kept, head coach kept less changed: -0.18 (90% -0.53 to +0.41)
+
+## Both at once: early t+1 on late t, late t x head coach kept, late t x DC kept (least squares, teams resampled)
+  faced pass rate over expected (slopes per sd of late t): base +0.2706, x head coach kept -0.1354 (-0.7642 to +0.5678), x DC kept +0.4702 (+0.0924 to +0.8601); 508 pairs
+  faced shotgun (slopes per sd of late t): base +0.0089, x head coach kept -0.0069 (-0.0140 to +0.0002), x DC kept +0.0110 (+0.0044 to +0.0177); 508 pairs

@@ -1,0 +1,13 @@
+# line-play: the live stand-ins against participation's pressure over expected (the build's first check)
+
+Started 2026-11-30 22:25 local.
+
+- sacks and QB hits over expected (play-by-play, at once): per team-season r 0.74 (0.67 to 0.79), 288 team-seasons; per team-game r 0.53 (0.51 to 0.55), 4,734 games
+- PFR's pressures over expected (8 days late): per team-season r 0.75 (0.68 to 0.80), 224 team-seasons; per team-game r 0.52 (0.49 to 0.54), 3,710 games
+- sacks alone (play-by-play): per team-season r 0.53 (0.44 to 0.61), 288 team-seasons; per team-game r 0.36 (0.34 to 0.38), 4,734 games
+
+  (r weighted by dropbacks; 90% intervals resample teams for team-seasons and team-seasons for games; 2016-2024 for play-by-play, 2018-2024 for PFR)
+  sacks and hits, 2016-2022: team-season r 0.76; team-game r 0.53
+  sacks and hits, 2023-2024: team-season r 0.69; team-game r 0.54
+
+Ended 2026-11-30 22:25 local.

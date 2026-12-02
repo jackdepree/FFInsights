@@ -391,6 +391,31 @@ def history_columns(
     return joined.select(*board.keys, *columns.values())
 
 
+LEAK_GAP = 0.05  # coverage on played and unplayed rows may differ by this much (I259)
+
+
+def coverage_check(board: Board, frame: pl.DataFrame, played: pl.DataFrame) -> dict:
+    """I259: an input whose missing rows are the games a player missed tells the board who
+    played (player-opportunity's exploration: a frame made only for games played, median-filled
+    elsewhere, looked like +2.6% on rushing and was a leak). Returns each column's share of
+    non-missing values on board rows he played (`played`: keys) and on the rest, and `leak`:
+    True when they differ by more than LEAK_GAP for any column."""
+    cols = [col for col in frame.columns if col not in board.keys]
+    rows = board.features.select(*board.keys).join(frame, on=board.keys, how="left")
+    rows = rows.join(played.select(*board.keys).with_columns(_p=pl.lit(True)), on=board.keys,
+                     how="left").with_columns(c("_p").fill_null(False))  # fmt: skip
+    out: dict = {"leak": False, "columns": {}}
+    for col in cols:
+        have = c(col).is_not_null() & ~c(col).cast(pl.Float64, strict=False).is_nan().fill_null(False)
+        a = rows.filter(c("_p")).select(have.mean()).item()
+        b = rows.filter(~c("_p")).select(have.mean()).item()
+        a, b = float(a or 0.0), float(b or 0.0)
+        out["columns"][col] = (a, b)
+        if abs(a - b) > LEAK_GAP:
+            out["leak"] = True
+    return out
+
+
 def score_input(
     board: Board,
     frame: pl.DataFrame | None,
@@ -402,6 +427,8 @@ def score_input(
     existing: Sequence[str] = (),
     copies: int = 0,
     seed: int | None = None,
+    played: pl.DataFrame | None = None,
+    allow_leak: bool = False,
 ) -> dict:
     """The one-call scorer: what the new columns in `frame` (the board's keys plus the columns,
     made before each row's moment, e.g. by `history_columns`) add to the crude forecast.
@@ -417,8 +444,20 @@ def score_input(
       largest gain (`copies_max`, to print beside every row: I69), `p`, and `counts`, the
       yardstick's rule: the 90% interval clears zero and the gain beats every copy.
     - `rows`: score only these rows (keys); every row is still fit.
+    - `played`: the board rows the player played (keys, e.g. `played_rows()`). When given, the
+      frame's coverage is compared on played and unplayed rows (I259, `coverage_check`), and an
+      input that is missing mostly on the games he missed is refused unless `allow_leak`.
     """
     frame_cols = [] if frame is None else [col for col in frame.columns if col not in board.keys]
+    check = None
+    if played is not None and frame is not None:
+        check = coverage_check(board, frame, played)
+        if check["leak"] and not allow_leak:
+            raise ValueError(
+                f"score_input: {name}'s missing rows follow who played "
+                f"(coverage played / not played: {check['columns']}); it would tell the board "
+                "who played (I259)"
+            )
     missing = set(existing) - set(board.features.columns)
     if missing:
         raise ValueError(f"score_input: columns {sorted(missing)} aren't on the board")
@@ -452,6 +491,9 @@ def score_input(
         "verdict": g.verdict, "rows": g.rows, "weeks": g.weeks,
         "made": datetime.now(UTC).date().isoformat(),
     }  # fmt: skip
+    if check is not None:
+        out["coverage"] = check["columns"]
+        out["leak"] = check["leak"]
     if copies:
         first = (get_config().seed if seed is None else seed) + 1000
         null, null_range = [], []
@@ -585,7 +627,8 @@ def allowed(history: pl.DataFrame, gateway: Gateway | None = None) -> pl.DataFra
 
 
 __all__ = [
-    "F", "Board", "Gain", "allowed", "build_board", "coefficients", "gain", "group_of",
+    "F", "Board", "Gain", "allowed", "build_board", "coefficients", "coverage_check", "gain",
+    "group_of",
     "history_columns",
     "load_board", "noise", "played_rows", "removed", "score_input", "shap_values", "shapley",
     "shuffle_within_weeks",

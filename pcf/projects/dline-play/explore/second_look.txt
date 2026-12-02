@@ -1,0 +1,50 @@
+player-games 2018-2024 with defensive snaps: 71,133
+pulls picked: pressures 100 pass snaps, stops 200 run snaps, missed tackles 1600 snaps
+pressures per pass snap, DL and OLB with 150+ pass snaps both seasons: season-to-season r 0.69 raw (1112 pairs)
+
+team-seasons 2019-2024 with a front: 192; pass-rush regulars per front 5.1
+
+== H149: the front's pressure rate from its rushers' earlier rates (team-season level, this season's pressure rate) ==
+   top1     r with the team's pressure rate +0.287, with its sack rate +0.167
+   top2     r with the team's pressure rate +0.332, with its sack rate +0.187
+   avg      r with the team's pressure rate +0.406, with its sack rate +0.212
+   weakest  r with the team's pressure rate +0.113, with its sack rate +0.133
+   H149 as worded, the top two against the top one (each alone): +3.40% (90% +0.29% to +6.30%)
+   for reference: the top two against the average -8.19% (90% -15.33% to -1.41%); the top one against the average -11.99% (90% -20.29% to -4.34%)
+
+== The power mean (exploratory): where between the weakest and the best the front sits ==
+   r with the team-season's pressure rate by p (weighted by season snap share, over the regulars):
+   p=-inf: +0.113, p=-16: +0.121, p=-8: +0.134, p=-4: +0.166, p=-2: +0.217, p=-1: +0.261, p=0: +0.312, p=1: +0.345, p=2: +0.348, p=4: +0.324, p=8: +0.301, p=16: +0.291, p=inf: +0.287
+   r with its stuff rate (run front, stops relative to the group) by p:
+   p=-inf: -0.104, p=-16: -0.086, p=-8: -0.076, p=-4: -0.081, p=-2: -0.092, p=-1: -0.100, p=0: -0.110, p=1: -0.120, p=2: -0.130, p=4: -0.145, p=8: -0.153, p=16: -0.149, p=inf: -0.140
+   pass rush, best p: p = 2; across resamples: 2 45%, 1 39%, 4 8%, inf 4%, 0 3%
+   run defense (stuff rate), best p: p = 8; across resamples: -inf 24%, inf 19%, 8 18%, 16 16%, 4 15%
+   run defense (yards before contact allowed), best p: p = inf; across resamples: inf 46%, -inf 13%, -2 7%, -4 6%, -16 5%
+   pres: the power mean with p fit inside the folds against the plain average of the regulars: -0.32% (90% -1.87% to +1.27%)
+   stuff: the power mean with p fit inside the folds against the plain average of the regulars: -4.61% (90% -8.13% to -1.45%)
+   ybc: the power mean with p fit inside the folds against the plain average of the regulars: +1.51% (90% -0.32% to +3.21%)
+
+== H150: run defense's weakest link (team-season level, this season's stuff rate and yards before contact allowed) ==
+   r_weak   r with stuff rate -0.104, with yards before contact -0.046
+   r_avg    r with stuff rate -0.155, with yards before contact -0.080
+   r_strong r with stuff rate -0.140, with yards before contact -0.093
+   m_weak   r with stuff rate +0.212, with yards before contact -0.086
+   m_avg    r with stuff rate +0.149, with yards before contact -0.015
+   (r_ = stops per run snap over the group's mean; m_ = missed tackles per snap over the group's mean, where the weakest is the highest)
+   H150 as worded, stuff: the weakest against the average (stops) -2.58% (90% -6.19% to +0.60%); the most missed tackles against the average +2.34% (90% -1.59% to +6.09%)
+   H150 as worded, ybc: the weakest against the average (stops) +0.48% (90% -1.34% to +2.37%); the most missed tackles against the average +0.43% (90% -1.47% to +2.31%)
+
+== Pays: game level, beside the team's own last 8 (weighted by dropbacks or carries; intervals resample team-seasons) ==
+   team-games: 3,198
+   H149 pays, the top two beside the last 8: +0.46% (90% +0.04% to +0.85%); the top two against the top one, both beside the last 8: +0.06% (90% -0.13% to +0.22%)
+   the average beside the last 8: +0.63% (90% +0.14% to +1.11%); on sack rate, the top two beside the last 8 sacks: +0.32% (90% +0.02% to +0.66%)
+   H150 pays, the weakest beside the last 8 stuff rate: -0.07% (90% -0.23% to +0.08%); the average beside it: -0.04% (90% -0.23% to +0.15%)
+
+== Gravity (H149's side bet): the second-best rusher's pressures per pass snap with the star on the field and without him ==
+   52 team-seasons where the star missed games (30+ pass snaps each way for the second rusher): second rusher's rate with the star 0.0515, without 0.0412
+   without minus with, weighted: -0.0098 (90% -0.0172 to -0.0023) pressures per pass snap  (gravity predicts below zero)
+
+== H152: blitz interactions (blitz dropbacks only, game level, 2019-2024) ==
+   team-games with blitzes and a front: 3,155; blitz dropbacks per game 10.3
+   bsack: the interaction lasso beside the team's last-8 blitz rates, against the last 8 alone: -0.13% (90% -0.41% to +0.16%); beats 14 of 19 shuffled copies (copies -0.66% to +0.03%)
+   bpres: the interaction lasso beside the team's last-8 blitz rates, against the last 8 alone: -0.20% (90% -0.45% to +0.05%); beats 9 of 19 shuffled copies (copies -0.51% to -0.04%)

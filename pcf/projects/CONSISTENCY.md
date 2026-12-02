@@ -533,3 +533,114 @@ Team-games, regular seasons 2006-2024. Split half: a team-season's odd weeks aga
 | A coach's fourth-down value given up a decision (version B) | 0.18 | 0.37 (0.43 with the situation mix out) | signal: the coach's | no: −0.12% beside Elo (H162) |
 | A coach's fourth-down aggressiveness (go rate over the cell's) | — | 0.66 | signal: the coach's (the known trait) | untested here (I88, I265 in N7) |
 
+## The defensive front (dline-play's exploration, 2026-11-30)
+
+Team-seasons 2016-2024 (players 2018-2024); split halves are odd against even weeks; season to season pairs a team-season with the same team's next.
+
+| Measure | Split half | Season-to-season r | Verdict | Helps its target? |
+|---|---|---|---|---|
+| A defense's pressure rate (sacks counted) | 0.50 | 0.28 | trait, but 71% of its true spread is the offense's (H153) | its last 8 adds +0.5% beside the opponent's last 8 (a tie) |
+| A defense's sack rate | 0.24 | 0.15 | weak trait; 81% the offense's | no beside the opponent |
+| A defense's stuff rate | 0.48 | | trait | its last 8 takes 37% of its 10% room |
+| Yards before contact allowed (2018+) | 0.29 | | weak trait | its last 8 loses (unpulled enough) |
+| Pressure on non-blitz dropbacks | 0.34 | 0.24 | trait | no: apart from blitz, −4.3% |
+| Pressure on blitzes (5+ rushers) | 0.46 | 0.19 | state, the scheme's within a season | no |
+| How often a defense blitzes | | 0.53 | trait, the scheme's | not tested here (schemes-v2) |
+| Pressure on throws at the league's time mix (four bins) | | 0.33 | trait; more consistent than the plain rate on throws (0.25) | +2.1% on throws; ties the plain rate with sacks |
+| Pressure with fast pressures dropped | 0.49 | 0.29 | trait, the same as plain | no |
+| A rusher's pressures per pass snap (DL, OLB, 150+ pass snaps) | | 0.69 | trait, his | the front's average of them tracks the team's rate (r 0.41) |
+| A rusher's sacks per pressure (PFR, 20+ pressures) | | 0.09 (slope 0.10) | noise: pull to the league | the pull wins 42% on next season's sacks |
+| A run defender's stops per run snap, and missed tackles per snap | | | not measured here | no: the weakest and the average both tie |
+## Line play (line-play's exploration, 2026-11-28)
+
+Team-seasons and team-games, 2016-2024 (yards before contact 2018-2024). The details are in `projects/line-play/EXPLORATION.md` and `explore/`.
+
+| Measure | Split half (a full season) | Season to season | Movers | Predicts | Verdict |
+|---|---|---|---|---|---|
+| The line's pressure over expected (the defense's habit out) | 0.59 (0.74) | 0.38 | (team) | previous 8 games: +4.5% of next game's squared error | trait, the line's |
+| The line's yards before contact a carry | 0.38 (0.55) | 0.44 | (team) | near 0 at the game level | trait, the line's (r −0.03 with its pressure: a second trait) |
+| A lineman's ridge plus-minus on pressure | | stayers 0.21 | 0.02 (479) | the five's mean +0.21% beside the line's previous 8 (a tie) | his line's, not his (agrees with F10) |
+| The QB's part of the pressure (the same ridge) | | 0.38 | | | trait, his (agrees with H82) |
+| Continuity: pair games, snaps of the same five | | | | snaps of the five +0.30% beside the previous 8 | between lines only (H139: no learning within a five) |
+
+
+## Line play, the build (line-play's build, 2026-11-30)
+
+Team-seasons, the line's own measures, from `projects/line-play/build/consistency.txt`. Split half is odd against even weeks (in brackets: stepped up to a full season); season to season is the same team's next season. Details in `projects/line-play/RESULTS.md`.
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| Sacks and QB hits over expected (season cells, the defense's habit out) | 2007-2024 | 0.58 (0.73) | 0.48 | 544 | the earlier seasons' target (F308) | trait, the line's |
+| Sacks and QB hits over expected, live (last season's cells, the opponent's habit before the game) | 2007-2024 | 0.57 (0.72) | 0.45 | 544 | +2.5% of next game's pressure error (F301) | trait, the line's; **feature candidate** (ships as the pass rating) |
+| PFR's pressures over expected, live | 2018-2024 | 0.49 (0.66) | 0.30 | 192 | nothing beside sacks and hits (F302) | trait, weaker |
+| Yards before contact over expected, the defense's habit out | 2018-2024 | 0.40 (0.57) | 0.41 | 192 | +2.7% next game, +21.5% next season (F306) | trait, the line's; **feature candidate** (ships as the run rating) |
+
+## Defensive front, the build (dline-play's build, 2026-12-01)
+
+Defense team-seasons, from `projects/dline-play/build/consistency.txt`. Split half is odd against even weeks (in brackets: stepped up to a full season); season to season is the same defense's next season. Details in `projects/dline-play/RESULTS.md`.
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| Participation's pressure allowed over expected, the offense's habit out (`fpoe`) | 2016-2024 | 0.41 (0.58) | 0.28 | 256 | next game's front rate +1.17%; not the season (F319) | trait, the defense's, weaker than the line's (0.38) |
+| Sacks and hits allowed over expected, live, the offense's habit out | 2007-2024 | 0.36 (0.53) | 0.28 | 544 | +1.07% beside the offense on next game's pressure (F313) | trait, the defense's; **feature candidate** (ships in the matchup) |
+| PFR's pressures allowed over expected, live | 2018-2024 | 0.24 (0.38) | 0.26 | 192 | nothing beside sacks and hits (F321) | trait, weak |
+| Stuffs a designed run over expected, the offense's habit out (`fst`) | 2006-2024 | 0.43 (0.60) | 0.39 | 576 | +17.6% rest of season, +11.8% next season (F317) | trait, the defense's; **feature candidate** (ships as the run rating) |
+| Stuffs over expected, live | 2007-2024 | 0.43 (0.61) | 0.33 | 544 | +3.88% next game beside the offense (F317) | trait, the defense's; **feature candidate** |
+| Yards before contact allowed over expected, live | 2018-2024 | 0.29 (0.45) | 0.02 | 192 | nothing beside the offense (F321) | within a season only; **noise** across seasons |
+## Line play, the CEO's answers (line-play, 2026-12-01)
+
+Team-seasons 2017-2024 (the starter's part needs last season's ridge), the same odd and even weeks split. Details in `projects/line-play/RESULTS.md` ("The CEO's answers").
+
+| Measure | Seasons | Split half (a full season) | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| The line's own pressure over expected (the starter's part out) | 2017-2024 | 0.53 (0.69) | 0.23 (plain pressure on the same seasons: 0.34) | 224 | forecast by the line's window, +1.78% (F325) | trait, the line's; it repeats less once the QB is out |
+| Sacks and hits over expected, live, each game's starter's part out | 2017-2024 | 0.55 (0.71) | 0.31 (plain: 0.39) | 224 | loses to the plain window (F325) | trait; a column only (`m_shq`) |
+
+## Defensive front, the CEO's answers (dline-play, 2026-12-01)
+
+Details in `projects/dline-play/RESULTS.md` ("The CEO's answers"). Neither new measure got its own consistency run, and why:
+
+| Measure | Seasons | Split half | Season to season | Pairs | Predicts | Verdict |
+|---|---|---|---|---|---|---|
+| The CEO's front effect (the front's 8-game residual less its opponents' raw allowed rates, their games not against it) | 2018-2024 | | | | ties the build's adjusted window, fitted (F329) | a variant of the build's adjusted effect (r 0.94), whose consistency is in the build's section above; not measured apart |
+| The front's schedule (its last 8 opponents' mean allowed rate) | 2018-2024 | | | | where adjusting helps a little more (F330) | not a trait of the front (it's who the schedule sent); a split, not a feature |
+## Player opportunity (player-opportunity's exploration, 2026-11-30)
+
+Player-games played, 2016-2024 (FTN's read 2022-2024). The details are in `projects/player-opportunity/EXPLORATION.md` and `explore/`.
+
+| Measure | Game to game | Split half (a season) | Season to season | Predicts | Verdict |
+|---|---|---|---|---|---|
+| Designed targets a game (the first read or a designed throw), WR+TE | 0.61 | 0.91 | | beside undesigned, +0.15% of next game's targets | trait |
+| Undesigned targets a game (second read, checkdown, scramble drill), WR+TE | 0.29 | 0.73 | | counts 0.82-0.85 of a designed target | trait, weaker |
+| Designed and undesigned targets, backs | 0.32 and 0.32 | 0.75 and 0.74 | | no gain apart | trait, no split |
+| A team's concentration of designed targets | | 0.77 (copies' best 0.33) | 0.35 | not tested | team trait |
+| A team's concentration of undesigned targets | | 0.47 (copies' best 0.29) | 0.19 | not tested | team trait, weaker |
+| Opportunities per snap: share of the team's targets over snap share, WR+TE | 0.35 | 0.75 | 0.74 | +0.77% of receiving yards beside participation (yardstick) | trait, the player's |
+| Opportunities per snap, backs: targets / carries | 0.25 / 0.70 | 0.65 / 0.93 | 0.70 / 0.85 | +1.16% of rushing yards beside participation (carries) | trait, the player's |
+| H148's backcast gap (actual minus a latest-week model's backcast) | not measured | | | the same as share per snap, nothing beside it | (its simpler cousin is the trait) |
+
+## Player opportunity, the build (player-opportunity's build, 2026-11-30)
+
+The build's new measures are mostly forecasts; the two tests where they apply:
+
+| Measure | Consistent? | Predicts | Verdict |
+|---|---|---|---|
+| Pulled opportunities per snap (targets, carries; recency weight 0.1 and 0.2) | the raw ratio is a trait (the exploration: game to game 0.35 WR+TE, 0.70 backs' carries; season to season 0.74, 0.85) | +0.46% receiving, +1.24% rushing yards beside participation (yardstick); nothing on his own volume beyond participation's snaps (F342) | trait, kept |
+| The team's forecast targets and carries (own last 8, the opponent's last 8 allowed) | not measured (a forecast) | +1.91% of players' opportunities beside rung 1 (F341) | shipped |
+| The chance he plays, recalibrated on listed rows (I138) | not measured | +0.43% every row, carried by 2022-2024 (F350) | flagged small |
+| Rookies' under-forecast (actual minus the shipped forecast) | flat across the season (+0.159 games 1-8, +0.151 after) | not yet (rookie terms tie) | a level, not a drift (F349) |
+| Off-bye snap share miss by starter and backup (I220) | 2024's corrections +0.003 and −0.015 of share | ties | noise for a correction (I220 killed) |
+
+## Coaches and calls (night batch N7, 2026-12-01)
+
+Season r is year t against t+1, each trait centred by season, teams resampled (`retro/batches/n7.py`, F385-F389).
+
+| Measure | Project | What it is | Week r | Season r | Verdict | Helps its target? | Note |
+|---|---|---|---|---|---|---|---|
+| Shotgun rate (team, regular season) | night batch N7 (I21) | Share of runs and passes from shotgun | | 0.75 coach kept, 0.22 changed (main QB kept) | **trait of the head coach** | Not tested here (schemes-v2 forecasts it) | Coach movers 0.41 |
+| No-huddle rate | night batch N7 (I21) | Share of runs and passes without a huddle | | 0.72 coach kept, 0.43 changed | **trait of the head coach** | Not tested here | Coach movers 0.54 |
+| Fourth-down go rate over expected | night batch N7 (I21) | Go for it, less the season's rate for the same distance, field position and score bucket | | 0.40 coach kept, 0.00 changed | **trait of the head coach, entirely** | No for the offense's later miss (I88) | N10's list; asked for `game-script` |
+| Pass rate over expected (nflverse `pass_oe`) | night batch N7 (I21) | Mean pass over expected on runs and passes | | 0.57 coach kept, 0.38 changed | trait, partly the coach's | Not tested here | The drop ties (+0.18) |
+| The defense's part of the faced pass rate over expected and shotgun | night batch N7 (I251) | Each play less the offense's season average, by defense; last 8 games against the next season's first 8 | (within a season: F190) | 0.19 and 0.24 coach kept, 0.01 and 0.09 changed | trait of the coach (or his coordinator) and the season, weak across seasons | Within a season yes (F190) | |
+| A defense's box, blitz, rushers, man, two-high over the usual | night batch N7 (I71) | Schemes-v2's charted calls over the league's usual for the look | | 0.47, 0.49, 0.46, 0.53, 0.47 | **trait of the defense** | No on the team yards board (−0.25%) | N10's list |
+| A team's play action over expected | night batch N7 (I93) | FTN play action less a situation model's chance | | 0.59 (2022-2024, 64 pairs) | **trait of the offense** | Not tested on a board | N10's list |
