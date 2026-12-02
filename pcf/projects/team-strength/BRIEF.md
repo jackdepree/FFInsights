@@ -79,16 +79,59 @@
 
 **VOE:** parked since 2026-11-20. It isn't needed for team-strength, and it no longer blocks the simulator (decision 0071). If this exploration finds a missing piece that VOE might hold, it says so, and the CEO decides whether to reopen it.
 
-## CEO hunches
+## What it predicts and how it's split (the CEO, 2026-12-02)
 
-*To come: the CEO's words, recorded as said, each with a confidence. Claude's odds go beside each before any test.*
+> "I think it should definitely predict, I would say, all three. So it should predict the next game margin, it should predict the rest of season, and it should predict the next season win total. I think it should definitely be an offensive rating and a defensive rating. I think it would be interesting to split it by both offensive passing, offensive rushing, defensive passing, defensive rushing. I think that would be smart."
 
-## Still to decide (taste calls, the CEO's instinct first)
+- **Three horizons:** next game's margin, the rest of the season, and next season's win total.
+- **Four unit ratings:** offensive passing, offensive rushing, defensive passing and defensive rushing. Together they make an offense rating and a defense rating, and those make the team's.
 
-- **What it predicts:** next game's margin, the rest of the season, next season (win totals), or more than one.
-- **One number or several:** one rating a team, or an offense and a defense rating (or the units' parts) that add up.
-- **What it's measured against:** Elo alone, Elo and efficiency together, or the market's closing spread.
+## CEO hunches (2026-12-02)
+
+The full rows, with the usual way and Claude's side bets, are in `HUNCHES.md`. The CEO's words are recorded there in full.
+
+| # | Hunch | The CEO's confidence | Claude, for the claim as worded |
+|---|---|---|---|
+| H166 | **Top-down and bottom-up together forecast next game's margin better than either alone** | 75% | 50%; about +0.5% of the margin's squared error (80% −0.1% to +1.5%) |
+| H167 | **The parts add up to the whole** (Claude's reading: the four bottom-up unit ratings add up to the top-down rating, slope 0.8-1.2, with nothing left over that predicts) | 30% | 25% |
+| H168 | **When the two views disagree, top-down is closer,** because we don't have VOE yet (with VOE, the CEO would lean bottom-up, for its player-by-player detail and matchups like receiver against cornerback) | 40% | 60% |
+| H169 | **A game's noisiness can weight how much it moves the estimate** | 10% | 20% |
+| H170 | **Known changes move the unit ratings:** a new QB or head coach, a backup starting, a good left tackle out (rushing worse), a safety out (pass defense worse, more big plays) | 90% | 70%; a non-QB starter beyond his unit's average, 25% |
+| H171 | **One game moves the rating little, unless it was a convincing result:** its expected margin (replayed, shuffled, EPA, first downs) was large too | "Pretty confident" (number to come) | 30% (conditional, so P2 is against it); plain twin I432 |
+
+**A method push from the CEO** (in H168's words): "a lot of previous expert outcomes should be fed into this to create interaction effects, especially when we're going from the bottom up perspective". That covers tendencies (pressure rate and run rate on first down), schemes and roles. It's in method 2 below.
+
+## Methods (draft, the CEO takes part in the choice)
+
+1. **Top-down (the usual way).**
+   - Four unit ratings from opponent-adjusted EPA (team-efficiency already makes most of them), next to Elo.
+   - A preseason starting point pulled toward average, converted to points.
+   - **Assumes** results already hold most of what the parts know.
+   - **Cost:** small. Most of it exists.
+2. **Bottom-up, with the CEO's interactions.**
+   - **Each unit from the experts that rate its parts:**
+     - offensive passing from qb-talent, line-play's pass protection and the receivers' roles;
+     - offensive rushing from line-play's run rating;
+     - defensive passing from dline-play's pressure;
+     - defensive rushing from dline-play's run defense.
+   - **On top of the parts:** pace's tendencies, the schemes, the change shifts (I411; H170) and availability.
+   - **Combined by a lasso inside the folds,** then a rung with chosen matchup interactions:
+     - the offense's pass protection against the defense's pressure;
+     - offensive passing against defensive passing.
+   - **Then trees.**
+   - **Assumes** the parts' outputs are walk-forward histories (rule e).
+   - **Cost:** a session or two. P2 says interactions have usually tied, so the lasso without them is the simple side.
+3. **Exploratory: a state-space model (the navigator, made literal).**
+   - **Each unit rating is a hidden level that drifts.**
+   - **Each game is a reading of it, with its own noise.** That noise is measured from the game itself (H169, H171), from game-replay's replayed games or from the play order shuffled.
+   - **Known changes enter as course changes** (H170). Before any game is played, they move the level at once.
+   - **It gives all three horizons from one model:**
+     - next game is the level;
+     - the rest of the season is the level carried forward with its drift;
+     - next season is the level after an offseason pull.
+   - **Assumes** normal noise and a smooth drift.
+   - **Cost:** a session. A Kalman filter is standard in tracking, rare in football ratings.
 
 ## Methods, What we expect, the noise ceiling, the success tests
 
-*After the hunches.*
+*What we expect, the noise ceiling and the pass rules follow once the CEO has picked the methods.*
