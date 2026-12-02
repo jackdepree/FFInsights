@@ -37,3 +37,9 @@
 | B17 | The shipped rung's PIT histogram (deciles) is flat within its noise (chi-square p above 0.01) on the margin | 45% | |
 
 **I385** (a new defensive coordinator resets a defense's faced pass rate): its odds stand in `IDEAS.md`. It fits only if this build forecasts a team's pass rate; the build doesn't (its targets are the margin and the total), so it's expected to be listed unrun.
+
+## Born in the build (Claude, 2026-12-02, before its test)
+
+| # | Bet | Odds | Size |
+|---|---|---|---|
+| I430 | Rung 0's total misses low when the home side is a big favourite (+1.2 points, 90% +0.3 to +2.1, in `misses.txt`): adding the size of rung 0's expected margin (its absolute value) to the total's walk-forward line clears rung 0 on the total's range score, test seasons | 30% | +0.15% (80% −0.15% to +0.5%) |
