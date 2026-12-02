@@ -74,3 +74,4 @@ Picked by the CEO ("Both": H164's mirror test with the habit form, and game-repl
     - **Expected win chance:** refit at the start of the fourth (the margin, the spread and their product, leave one season out).
     - **Habit form:** the 16-game habit.
 20. **Outcome:** no verdict changes. H164 stays proposed failed, and I266 stays killed.
+21. **The CEO closed H163-H165 as proposed** (2026-12-02: "As proposed"): H163 held; H164 and H165 failed. Real?: H163 yes, H164 no (not shown), H165 partly. Pays?: H164 no; H163 and H165 not tested.

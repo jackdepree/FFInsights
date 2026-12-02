@@ -159,3 +159,5 @@ The mirror holds on separate games, so it isn't the shared games. "Games where o
 - In every cut, the in-game calls point to "safe wins" from both sides, which is the game's course.
 - In every cut, a team's habit going in ties.
 - The close-game habit (+2.6) is the largest point estimate, on the H164 side. It is still a tie, on 2,079 team-games.
+
+**The CEO closed the three hunches as proposed** (2026-12-02: "As proposed"), after the spot-check above: H163 held; H164 and H165 failed. `HUNCHES.md`'s tally: held 73, failed 67, unclear 17, open 5.
