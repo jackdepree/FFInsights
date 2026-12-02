@@ -37,7 +37,16 @@ The common thread: **the outcome is set against the situation the front faced** 
 | H173 | The same categories, interacted with the opposing line's, predict each run better than averaged rushing yards | "I am also 30% confident that if we follow the same categorization and measurement pattern that we can use interaction effects to compare with the opponent offensive line to predict each rush better than overall rushing yards averaged. I think the new look at d-line expert needs to focus on bottom up transformations of the data through the play by play lens." | 30% | 15%, about +0.05% a run (80% −0.2% to +0.3%) |
 | I434 | (H173's plain twin, Claude's idea) the two sides' category rates, added, beat plain yards a carry | | | 35%, about +0.1% a run (80% −0.2% to +0.4%) |
 
-**The direction:** bottom-up transformations of the play-by-play, not another team rate.
+**The direction:** bottom-up transformations of the play-by-play, not another team rate. The CEO, the same day: "I think we still need to incorporate roles and archetypes into this play by play view. Plus, do we have positional data about where each lineman lines up or what gaps they cover?"
+
+**What free data has on where linemen line up** (Claude, 2026-12-02):
+- **No alignments or gap assignments.** No free source says which gap or technique each lineman plays. That takes tracking or film.
+- **Where the run went:** play-by-play's `run_location` (left, middle, right) and `run_gap` (end, tackle, guard), every season. It's the ball's gap, not each defender's.
+- **The box:** participation's `defenders_in_box` (2016-2025, after the season only) and FTN's `n_defense_box` (2022 on, about 14 days after the game, usable in season).
+- **Who was on the field:** participation's `defense_players` and `defense_positions` (after the season only), joined to roles-archetypes' role table (2016-2024, retrospective).
+- **Depth charts:** each lineman's listed spot (DE, DT, NT, OLB), daily from 2025, weekly before.
+- **The only alignment source:** the Big Data Bowl's tracking (a one-time research download, part of some 2022 season weeks). Pre-snap x, y for all 22 would give each lineman's alignment. It's a new data source, so it needs the CEO's sign-off (charter).
+- **Timing (rule m):** roles and who was on the field are known after the season only. An in-season run rating can read them only from completed seasons, as a prior. A retrospective run rating could use them in full.
 
 ## Next
 
