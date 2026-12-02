@@ -2,7 +2,9 @@
 
 > **Status:** explored 2026-12-02 (the CEO: "Yes, all three", with the market's closing spread as the benchmark). Discovery only, regular seasons 2006-2024; the 2025 vault untouched. Four looks in `explore/`, each a script with its output. Every script re-runs to the same output, checked twice; the first reruns differed (ties in snaps and row order), and both were pinned before the outputs were kept. The pass rules were written in `BRIEF.md` and committed (58ff60a) before any test.
 >
-> **GO by the rule** (there's signal: top-down forecasts each horizon well above a flat line). **But the CEO's frame holds in its plainest form: top-down wins everywhere, and nothing we have adds to the market.** Proposed verdicts: H168 held; H166, H167, H169, H170 (by its rule) and H171 failed. I432 killed. The CEO closes the hunches.
+> **GO by the rule** (there's signal: top-down forecasts each horizon well above a flat line). **But the CEO's frame holds in its plainest form: top-down wins everywhere, and nothing we have adds to the market.** Verdicts: H168 held; H166, H167, H169, H170 (by its rule) and H171 failed, closed by the CEO as proposed (2026-12-02: "3 yes you may close those hunches as proposed"). I432 killed.
+>
+> **The CEO's direction (2026-12-02):** "1a": a limits look before the build is parked (power, drop-one, a play-level mixed model and a small neural network; `limits_look.py`, below). On VOE: "2 yes we will eventually re-open the voe expert". This exploration found the missing piece decision 0071 asks for (receivers, backs and coverage), and VOE reopens later, not now.
 
 **What we expect** is in `BRIEF.md` (election forecasting). Only what went against it is explained in detail below.
 

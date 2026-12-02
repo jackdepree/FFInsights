@@ -15,3 +15,7 @@
 - VOE has had five looks. Most on-field value is the team's, QBs are the exception, and H90-H92 failed (findings F36-F38).
 - qb-talent now covers the QB's value in points.
 - Holding the simulator for an expert that may never ship would block the path to the April checkpoint: weekly fantasy projections, with ranges, working on past seasons.
+
+## Update (2026-12-02, after team-strength's exploration)
+
+Team-strength's bottom-up view lost to top-down by 6.5% on next game's margin. The parts we have (the QB, the line, the front) leave out receivers, backs, coverage and special teams. That is the missing piece this decision names. The CEO, the same day: "2 yes we will eventually re-open the voe expert." VOE stays parked for now and reopens later, by the CEO's call.

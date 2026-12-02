@@ -179,3 +179,40 @@ What that predicts, in plain units:
 | I432 | Updating on the expected margin beside the score margin clearly beats the score margin alone | A tie or worse |
 
 **The horizons:** the rest of the season (mean margin from weeks 6 and 10) and next season's wins are reported for top-down, bottom-up and both. No free history of win-total lines exists, so next season has no market benchmark. This is a report, not a hunch's test.
+
+## The limits look (pass rules written 2026-12-02, before it runs)
+
+> The CEO, 2026-12-02 (after the exploration): "we need to figure out where the constraints are. So maybe one of our past experts that we've already built is actually hurting the model ... I want to explore a lot of interactions ... I want to look at mixed effects. I want to look at neural networks." Then "1a": the limits look first, then park.
+
+**1. The power check (a report).**
+- At three levels, the smallest gain our test can see: next game's margin (games), a unit's EPA a play in a game (team-games), and a play's EPA (plays).
+- **How:** a synthetic input with a known true size is added to a base forecast, 20 times for each size. The smallest size whose 90% interval clears zero in 80% of the runs is reported, using the same leave-one-season-out fit and season-week resampling as the exploration.
+
+**2. The drop-one check (a test of "an upstream expert is hurting").**
+- Bottom-up, 2021-2024, is fit again with each part removed in turn: the QB's value, the backup flag, the line's pass rating, its run rating, the matchup pressure, the front's pass rating and its run rating.
+- **A part hurts** if removing it clearly improves bottom-up (interval above zero).
+- **Each unit's own forecast,** bottom-up's parts against team-efficiency's rating on that unit's EPA a play, shows which unit bottom-up misses.
+
+**3. The play-level model (the CEO's mixed effects).**
+- **The target:** each play's EPA. Runs and passes, 2016-2024.
+- **The effects:** offense and defense, each split into pass and run, plus the passer. These are ridge-shrunk effects, the same as a mixed model's random effects at a fixed variance ratio.
+- **The situation:** down, distance, field zone, score and home.
+- **Refits:** weekly, on the season so far plus the two seasons before it, down-weighted.
+- **Compressed to the game:** each side's expected EPA from its usual pass share and plays, then the margin through one slope fit on earlier seasons.
+- **The CEO's interactions are added at the play level** (2021-2024, where every rating exists):
+  - the line's pass rating × the front's pass rating, on passes;
+  - the line's run rating × the front's run rating, on runs;
+  - the QB's value × the front's pass rating, on passes.
+
+**4. A small neural network beside it.**
+- Team, unit and passer embeddings, plus the situation, predicting play EPA (torch).
+- Refit every 4 weeks. The mixed model is also scored on the same 4-week schedule, so the comparison is fair.
+
+| Bet | Claude's odds and size (before the test) | Held if |
+|---|---|---|
+| I433: the matchup interactions that failed at the game level are real at the play level | 55% | At least 2 of the 3 interactions have a clear coefficient with the football sign (90% interval from resampled season-weeks). **Pays:** they add to the play model's game margin, 15%, about +0.2% (80% −0.3% to +0.6%) |
+| The play-level model beats Elo on next game's margin (2016-2024) | 30%; about +0.3% (80% −1.5% to +1.5%) | Clearly (interval above zero). Beats the market: 3% |
+| The network beats the mixed model on next game's margin | 20%; about −0.5% (80% −3% to +1%) | Clearly, on the same 4-week refits |
+| A part hurts bottom-up (drop-one) | 35% that at least one does | Its removal clearly helps |
+
+**Then the build is parked** (the CEO, 2026-12-02), with a written list of what would unpark it.
