@@ -1,0 +1,47 @@
+Regular-season games 2006-2024: 4,927
+fumbles on runs and passes: 10,659; lost 48.0%; a lost one is worth -4.06 points against a kept one
+field goals 18,984 (made 83.9%); extra points 23,029; two-point tries 1,694; fourth-down tries 10,610; return TDs 1,758
+
+== The luck items: how much each swings a game's margin (sd, points; team-games) ==
+   fum 3.01, fg 2.07, xp 0.40, tp 0.59, f4 3.99, rtd 3.10; all together 6.53; the real margin's sd 14.85
+   r of the real margin with: the earned margin 0.898, the EPA margin 0.987; earned with EPA 0.880
+
+== Consistency (team-seasons: odd against even weeks; season to season) ==
+   margin   split-half r +0.491   season to season r +0.423
+   earned   split-half r +0.509   season to season r +0.436
+   epa_m    split-half r +0.496   season to season r +0.420
+   mluck    split-half r +0.083   season to season r +0.099
+   m_fum    split-half r -0.078   season to season r +0.042
+   m_fg     split-half r +0.106   season to season r +0.141
+   m_xp     split-half r +0.154   season to season r +0.129
+   m_tp     split-half r +0.096   season to season r +0.040
+   m_f4     split-half r +0.051   season to season r +0.006
+   m_rtd    split-half r +0.114   season to season r +0.135
+
+== H158: next game's home margin from each team's previous 8 (games 4,415, 2008-2024) ==
+   the home edge alone leaves 215.6 (sd 14.7 points); the spread removes 18.9% of it
+   the real margin's last 8 removes 12.4%; the earned 11.6%; the EPA margin 12.2%
+   H158 (luck accounting): the earned margin against the real margin: -0.93% (90% -1.56% to -0.28%)
+   the EPA margin against the real margin: -0.18% (90% -0.32% to -0.03%); the earned against the EPA margin: -0.75% (90% -1.40% to -0.08%)
+   the earned and the EPA margin together against the EPA margin alone: +0.13% (90% -0.08% to +0.35%)
+   the luck itself as an input beside the real margin (should be negative if luck doesn't repeat): +0.04% (90% -0.12% to +0.21%)
+   seasons 2008-2024: earned against real -0.93% (90% -1.56% to -0.28%)
+   seasons 2020-2024: earned against real -1.63% (90% -2.84% to -0.47%)
+
+   pays, beside Elo (2016-2024, 2,367 games): Elo alone removes 15.9%;
+   the earned margin beside Elo -0.06% (90% -0.20% to +0.07%); the real margin beside Elo -0.03% (90% -0.20% to +0.16%); the EPA margin beside Elo -0.06% (90% -0.20% to +0.08%)
+   the luck beside Elo -0.01% (90% -0.09% to +0.07%)
+   beside the closing spread (4,415 games): the earned margin -0.03% (90% -0.05% to -0.01%); the luck +0.03% (90% -0.10% to +0.15%); the EPA margin +0.01% (90% -0.06% to +0.08%)
+
+== The noise ceiling: room in next game's margin (team-games, 2008-2024) ==
+   the team-season's true level (the covariance of a game with its season's other games) holds 12.4% of a game's squared margin;
+   a game's margin is that true level plus the rest, so no rating can remove more than about this share (the opponent's level adds about as much again in a matchup)
+   the forecasts above, for scale: the real margin's last 8 removes 12.4%, Elo 15.9%, the spread 18.9%
+
+== Each luck item alone: the margin without it, against the real margin (next game's margin, last 8) ==
+   without fum : -0.14% (90% -0.44% to +0.15%)
+   without fg  : +0.01% (90% -0.19% to +0.21%)
+   without xp  : -0.06% (90% -0.11% to -0.02%)
+   without tp  : -0.09% (90% -0.15% to -0.03%)
+   without f4  : -0.22% (90% -0.60% to +0.17%)
+   without rtd : -0.23% (90% -0.52% to +0.05%)

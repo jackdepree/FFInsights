@@ -1,0 +1,31 @@
+drives 115,349; kept at their real points (ended at the half or no snap) 9.3%
+league: a fumble is lost 48.0%; a field goal from 40 yards is made 85.5%, from 50 68.0%
+replayed 2006-2024 x 1,000 in 107 s
+
+== The replay's calibration (team-games 9,854) ==
+   mean drive points: real 21.48, replayed 21.56 (sd across teams: real 9.83, replayed 7.16)
+   r of the replayed margin with: the real margin 0.820, the earned margin 0.845, the EPA margin 0.808
+   the cone: a team's replayed points have sd 8.8; the margin's (both sides, independent) about 12.5 points
+   the real drive points land inside the replay's 10th-90th percentile 97.6% of the time (80% if the replay is calibrated)
+   seed noise (2010 and 2020, two independent sets of 1,000): r of the replayed margins 0.9986; sd of the difference 0.55 points
+
+== Consistency (team-seasons: odd against even weeks; season to season) ==
+   margin   split-half r +0.491   season to season r +0.423
+   dmargin  split-half r +0.493   season to season r +0.430
+   rmargin  split-half r +0.483   season to season r +0.381
+   rluck    split-half r +0.227   season to season r +0.288
+   (dmargin: the drives' points only; rluck: the drives' real points minus the replay's, the sequencing and bounces)
+
+== H158 with the replay: next game's home margin from each team's previous 8 (games 4,415, 2008-2024) ==
+   margin   last 8 removes 12.4%
+   rmargin  last 8 removes 11.1%
+   dmargin  last 8 removes 12.1%
+   epa_m    last 8 removes 12.2%
+   earned   last 8 removes 11.6%
+   H158 (the replay): the replayed margin against the real margin: -1.44% (90% -2.34% to -0.53%)
+   against the drives' real points (the same scope: no return or defensive scores): -1.14% (90% -1.91% to -0.34%)
+   against the EPA margin: -1.26% (90% -2.15% to -0.36%); the replayed beside the real margin: +0.17% (90% -0.08% to +0.42%)
+   the replayed beside the EPA margin: +0.23% (90% -0.05% to +0.50%)
+   seasons 2020-2024: the replayed against the real margin -1.71% (90% -3.35% to -0.16%)
+   pays, beside Elo (2016-2024, 2,367 games): the replayed margin +0.11% (90% -0.20% to +0.42%)
+   beside the closing spread (4,415 games): the replayed margin -0.03% (90% -0.09% to +0.03%)

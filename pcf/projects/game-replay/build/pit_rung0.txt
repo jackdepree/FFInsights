@@ -1,0 +1,3 @@
+The shipped cone's PIT (rung 0, normal), test seasons 2016-2024, deciles; chi-square on 9 df
+  margin: 184 201 244 277 310 263 261 213 201 213; chi-square 62.5, p 0.000; width sd 13.9 points
+  total: 204 247 283 243 243 243 234 204 210 256; chi-square 23.7, p 0.005; width sd 13.6 points

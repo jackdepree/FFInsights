@@ -1,0 +1,6 @@
+game-replay's leakage checks (decision 0069, call 32).
+PASS gateway_only: 8 files; 20 reads flagged by the scan, each a named read of the package's cache (built through the gateway), its draws or a pinned history
+PASS known_at: team games out of kickoff order in a window: 0; sampled windows whose snaps differ from a direct count of the last 8 earlier games: 0 of 200; Elo forecasts made after the kickoff: 0; league tables from earlier seasons only: True; a coach's habit reads his games with kickoff < the row's (by its filter; 9342 team-games)
+PASS future_deletion: 8 cutoffs (2016 wk 10, 2017 wk 17, 2018 wk 17, 2019 wk 5, 2019 wk 9, 2019 wk 12, 2020 wk 14, 2021 wk 13): 119 games replayed with and without everything after the cutoff; sides that moved: 0
+PASS test_labels: 2018's outcomes shuffled: 2018's calibrated cones unchanged True; later seasons' cones changed True (the check can see a leak)
+PASS vault: latest season in each cached table: {'snaps': 2024, 'drives': 2024, 'fourths': 2024, 'games': 2024}

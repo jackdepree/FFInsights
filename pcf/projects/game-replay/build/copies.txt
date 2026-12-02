@@ -1,0 +1,5 @@
+The expert's bar: the best replay (plain) against 19 shuffled copies (each team's pools given to another team playing that week), each calibrated walk-forward; test seasons 2016-2024, range score (points).
+   margin (own centre): real 3.441; copies 3.686 to 3.765 (mean 3.721); the real one ranks 1 of 20; beats all: True
+   margin (recentred centre): real 3.261; copies 3.255 to 3.272 (mean 3.263); the real one ranks 9 of 20; beats all: False
+   total (own centre): real 3.419; copies 3.518 to 3.582 (mean 3.548); the real one ranks 1 of 20; beats all: True
+   total (recentred centre): real 3.404; copies 3.405 to 3.424 (mean 3.413); the real one ranks 1 of 20; beats all: True

@@ -1,0 +1,6 @@
+plain: 4671 games x 1000 runs in 113 s
+situation: 4671 games x 1000 runs in 129 s
+coach: 4671 games x 1000 runs in 163 s
+coach_bins: 4671 games x 1000 runs in 177 s
+coach:plain: 4671 games x 1000 runs in 153 s
+coach_bins:plain: 4671 games x 1000 runs in 155 s

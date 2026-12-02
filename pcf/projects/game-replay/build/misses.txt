@@ -1,0 +1,23 @@
+Where the shipped cone (rung 0) misses, test seasons 2016-2024: average miss (actual - centre), points, 90% interval from resampled season-weeks
+  wk   weeks 1-4          margin rows   571  -0.31 (-1.09 to +0.47)
+  wk   weeks 1-4          total  rows   571  +0.70 (-0.35 to +1.68)
+  wk   weeks 5-14         margin rows  1301  +0.04 (-0.53 to +0.60)
+  wk   weeks 5-14         total  rows  1301  +0.10 (-0.40 to +0.59)
+  wk   weeks 15+          margin rows   495  +0.94 (-0.02 to +1.89)
+  wk   weeks 15+          total  rows   495  -0.06 (-1.19 to +1.01)
+  fav  close              margin rows  1352  +0.30 (-0.27 to +0.86)
+  fav  close              total  rows  1352  -0.00 (-0.63 to +0.64)
+  fav  away favoured 3+   margin rows   497  +0.14 (-0.79 to +1.08)
+  fav  away favoured 3+   total  rows   497  -0.23 (-1.15 to +0.79)
+  fav  home favoured 6+   margin rows   518  -0.27 (-1.19 to +0.65)
+  fav  home favoured 6+   total  rows   518  +1.18 (+0.26 to +2.12) <-
+  tl   middle             margin rows  1456  +0.30 (-0.25 to +0.87)
+  tl   middle             total  rows  1456  +0.53 (+0.01 to +1.09) <-
+  tl   low total 42-      margin rows   269  +0.52 (-0.66 to +1.76)
+  tl   low total 42-      total  rows   269  +0.74 (-0.78 to +2.30)
+  tl   high total 47+     margin rows   642  -0.38 (-1.28 to +0.46)
+  tl   high total 47+     total  rows   642  -0.74 (-1.72 to +0.19)
+  era  2016-2019          margin rows  1024  -0.41 (-1.00 to +0.18)
+  era  2016-2019          total  rows  1024  +0.29 (-0.39 to +0.97)
+  era  2020-2024          margin rows  1343  +0.56 (-0.07 to +1.12)
+  era  2020-2024          total  rows  1343  +0.15 (-0.40 to +0.68)

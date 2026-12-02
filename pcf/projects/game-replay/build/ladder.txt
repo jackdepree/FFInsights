@@ -1,0 +1,102 @@
+game-replay's ladder (decision 0069). Range score: mean pinball over q10, q50, q90, points. Gains: % of the base's range score, 90% intervals from resampled season-weeks.
+Games: test seasons 2016-2024 2367, earlier seasons 2009-2015 1792 (regular season; 2007-2008 are the first fits).
+
+== margin: range score (points) and the 80% band's coverage ==
+   cone                                                                      test  earlier  cover test  cover earlier
+   rung 0, the simple cone                                                  3.256    3.547       83.0%          80.8%
+   rung 1, the plain shuffle                                                3.441    3.673       81.8%          81.0%
+   rung 2, the situation replay                                             3.439    3.649       82.0%          81.3%
+   rung 3, recentred (the better replay's shape on rung 0's centre)         3.261    3.552       82.5%          82.0%
+   rung 4 (own centre), coaches' fourth-down habit, pooled                  3.435    3.670       82.2%          81.0%
+   rung 4, coaches' habit, pooled, recentred                                3.263    3.549       82.8%          81.8%
+   rung 4b (I400), coaches' habit by distance band, recentred               3.262    3.546       82.6%          82.0%
+   Elo's own quantiles                                                      3.248      nan       81.3%           nan%
+   the market (closing line, normal width)                                  3.179    3.418       82.6%          80.2%
+
+   gains against rung 0 (test 2016-2024 | earlier 2009-2015):
+   rung 1, the plain shuffle                                              -5.68% (90% -6.89% to -4.43%) | -3.56% (90% -4.66% to -2.49%)
+   rung 2, the situation replay                                           -5.62% (90% -6.75% to -4.44%) | -2.88% (90% -3.88% to -1.91%)
+   rung 3, recentred (the better replay's shape on rung 0's centre)       -0.15% (90% -0.34% to +0.03%) | -0.14% (90% -0.39% to +0.11%)
+   rung 4 (own centre), coaches' fourth-down habit, pooled                -5.50% (90% -6.76% to -4.26%) | -3.45% (90% -4.53% to -2.39%)
+   rung 4, coaches' habit, pooled, recentred                              -0.22% (90% -0.38% to -0.06%) | -0.06% (90% -0.32% to +0.19%)
+   rung 4b (I400), coaches' habit by distance band, recentred             -0.19% (90% -0.36% to -0.02%) | +0.03% (90% -0.23% to +0.31%)
+   Elo's own quantiles                                                    +0.23% (90% +0.10% to +0.36%) | n/a
+   the market (closing line, normal width)                                +2.35% (90% +1.58% to +3.13%) | +3.65% (90% +2.75% to +4.54%)
+   steps up the ladder (test | earlier):
+   rung 2 against rung 1                                                  +0.06% (90% -0.27% to +0.40%) ties | +0.66% (90% +0.24% to +1.10%) beats
+   rung 3 against rung 0                                                  -0.15% (90% -0.34% to +0.03%) ties | -0.14% (90% -0.39% to +0.11%) ties
+   rung 3 against its own-centred replay                                  +5.23% (90% +4.10% to +6.31%) beats | +3.31% (90% +2.35% to +4.32%) beats
+   rung 4 against rung 3                                                  -0.07% (90% -0.26% to +0.13%) ties | +0.08% (90% -0.15% to +0.32%) ties
+   rung 4b (I400, by band) against rung 4 (pooled)                        +0.03% (90% -0.17% to +0.24%) ties | +0.09% (90% -0.17% to +0.35%) ties
+   rung 4 own-centred against its replay                                  +0.17% (90% -0.09% to +0.42%) ties | +0.10% (90% -0.18% to +0.41%) ties
+   the best replay against Elo's own                                      -5.92% (90% -7.17% to -4.64%) loses | n/a
+   rung 3 against Elo's own                                               -0.38% (90% -0.60% to -0.16%) loses | n/a
+   rung 0 against Elo's own                                               -0.23% (90% -0.36% to -0.10%) loses | n/a
+   rung 3 against the market's cone                                       -2.56% (90% -3.41% to -1.74%) loses | -3.93% (90% -4.89% to -2.96%) loses
+   the best replay against the market's cone                              -8.22% (90% -9.58% to -6.83%) loses | -7.49% (90% -8.72% to -6.28%) loses
+   rung 0 against the market's cone                                       -2.40% (90% -3.23% to -1.60%) loses | -3.79% (90% -4.76% to -2.82%) loses
+   the replay's walk-forward terms by season (shift: points added to the replay's centre; factor: the width scale):
+     plain: 2009: +2.9, x1.18; 2012: +2.7, x1.20; 2016: +2.6, x1.16; 2020: +2.4, x1.14; 2024: +2.2, x1.12
+     plain@centre: 2009: -0.5, x1.22; 2012: -0.3, x1.18; 2016: -0.2, x1.12; 2020: -0.3, x1.08; 2024: -0.0, x1.06
+   the raw replay (plain): mean miss of its centre +2.21 points; its raw 80% band holds 76.7%; raw sd of the draws 12.7
+   PIT deciles (plain, test): 221 205 267 273 272 285 236 216 186 206; chi-square 46.5 on 9 df, p 0.000
+   PIT deciles (plain@centre, test): 184 203 236 267 309 266 247 230 195 230; chi-square 54.3 on 9 df, p 0.000
+
+== total: range score (points) and the 80% band's coverage ==
+   cone                                                                      test  earlier  cover test  cover earlier
+   rung 0, the simple cone                                                  3.409    3.370       80.5%          79.9%
+   rung 1, the plain shuffle                                                3.419    3.408       80.4%          80.3%
+   rung 2, the situation replay                                             3.421    3.395       81.5%          81.1%
+   rung 3, recentred (the better replay's shape on rung 0's centre)         3.404    3.377       79.8%          79.9%
+   rung 4 (own centre), coaches' fourth-down habit, pooled                  3.417    3.399       80.4%          80.2%
+   rung 4, coaches' habit, pooled, recentred                                3.415    3.372       79.8%          80.3%
+   rung 4b (I400), coaches' habit by distance band, recentred               3.408    3.370       79.9%          80.4%
+   Elo's own quantiles                                                      3.379      nan       80.8%           nan%
+   the market (closing line, normal width)                                  3.291    3.309       82.5%          81.0%
+
+   gains against rung 0 (test 2016-2024 | earlier 2009-2015):
+   rung 1, the plain shuffle                                              -0.30% (90% -0.88% to +0.32%) | -1.12% (90% -1.95% to -0.29%)
+   rung 2, the situation replay                                           -0.35% (90% -0.92% to +0.22%) | -0.72% (90% -1.40% to -0.03%)
+   rung 3, recentred (the better replay's shape on rung 0's centre)       +0.15% (90% -0.03% to +0.34%) | -0.20% (90% -0.40% to +0.02%)
+   rung 4 (own centre), coaches' fourth-down habit, pooled                -0.23% (90% -0.82% to +0.40%) | -0.84% (90% -1.59% to -0.09%)
+   rung 4, coaches' habit, pooled, recentred                              -0.16% (90% -0.36% to +0.03%) | -0.04% (90% -0.25% to +0.17%)
+   rung 4b (I400), coaches' habit by distance band, recentred             +0.03% (90% -0.16% to +0.22%) | +0.00% (90% -0.21% to +0.21%)
+   Elo's own quantiles                                                    +0.88% (90% +0.37% to +1.40%) | n/a
+   the market (closing line, normal width)                                +3.46% (90% +2.67% to +4.25%) | +1.82% (90% +0.99% to +2.59%)
+   steps up the ladder (test | earlier):
+   rung 2 against rung 1                                                  -0.06% (90% -0.45% to +0.32%) ties | +0.40% (90% -0.18% to +0.93%) ties
+   rung 3 against rung 0                                                  +0.15% (90% -0.03% to +0.34%) ties | -0.20% (90% -0.40% to +0.02%) ties
+   rung 3 against its own-centred replay                                  +0.45% (90% -0.14% to +1.00%) ties | +0.92% (90% +0.16% to +1.66%) beats
+   rung 4 against rung 3                                                  -0.31% (90% -0.52% to -0.11%) loses | +0.15% (90% -0.06% to +0.36%) ties
+   rung 4b (I400, by band) against rung 4 (pooled)                        +0.19% (90% +0.00% to +0.38%) beats | +0.04% (90% -0.17% to +0.24%) ties
+   rung 4 own-centred against its replay                                  +0.07% (90% -0.19% to +0.32%) ties | +0.28% (90% +0.00% to +0.54%) beats
+   the best replay against Elo's own                                      -1.18% (90% -1.92% to -0.38%) loses | n/a
+   rung 3 against Elo's own                                               -0.73% (90% -1.29% to -0.18%) loses | n/a
+   rung 0 against Elo's own                                               -0.89% (90% -1.42% to -0.37%) loses | n/a
+   rung 3 against the market's cone                                       -3.43% (90% -4.31% to -2.56%) loses | -2.05% (90% -2.92% to -1.16%) loses
+   the best replay against the market's cone                              -3.89% (90% -4.76% to -3.01%) loses | -2.99% (90% -4.08% to -1.94%) loses
+   rung 0 against the market's cone                                       -3.59% (90% -4.43% to -2.75%) loses | -1.85% (90% -2.66% to -1.00%) loses
+   the replay's walk-forward terms by season (shift: points added to the replay's centre; factor: the width scale):
+     plain: 2009: +9.0, x1.12; 2012: +8.4, x1.08; 2016: +8.6, x1.08; 2020: +8.6, x1.08; 2024: +8.7, x1.08
+     plain@centre: 2009: -0.4, x1.06; 2012: -0.0, x1.04; 2016: +0.2, x1.06; 2020: +0.2, x1.06; 2024: +0.1, x1.06
+   the raw replay (plain): mean miss of its centre +8.72 points; its raw 80% band holds 72.2%; raw sd of the draws 12.8
+   PIT deciles (plain, test): 220 211 257 245 228 233 292 222 217 242; chi-square 22.0 on 9 df, p 0.009
+   PIT deciles (plain@centre, test): 236 232 250 235 235 253 228 236 221 241; chi-square 3.4 on 9 df, p 0.945
+
+== Gains per season (W13; the whole table in gains_by_season.csv) ==
+   margin rung 1, the plain shuffle                                              -5.6 -6.7 -6.2 -4.6 -7.5 -2.9 -1.9 -3.0 -12.9
+   margin rung 2, the situation replay                                           -5.8 -6.2 -6.5 -4.9 -7.1 -2.6 -2.9 -3.0 -12.0
+   margin rung 3, recentred (the better replay's shape on rung 0's centre)       +0.2 -0.4 -0.2 +0.1 -0.2 +0.0 -0.3 -0.1 -0.5
+   margin rung 4 (own centre), coaches' fourth-down habit, pooled                -6.1 -6.3 -5.9 -4.1 -7.5 -3.0 -1.8 -2.8 -12.2
+   margin rung 4, coaches' habit, pooled, recentred                              -0.2 -0.3 -0.4 +0.1 -0.3 -0.2 -0.3 -0.1 -0.3
+   margin rung 4b (I400), coaches' habit by distance band, recentred             -0.6 -0.2 -0.8 +0.1 +0.1 +0.3 -0.1 -0.3 -0.2
+   margin Elo's own quantiles                                                    +0.6 +0.2 +0.1 +0.1 +0.2 +0.0 +0.7 +0.1 +0.2
+   margin the market (closing line, normal width)                                +2.6 +3.5 +1.0 +3.3 +1.6 +1.8 +3.1 +3.2 +1.0
+   total  rung 1, the plain shuffle                                              -0.2 +0.7 +0.9 -0.3 +0.3 -1.7 -1.3 +0.7 -1.8
+   total  rung 2, the situation replay                                           +0.7 -0.8 +0.6 -1.1 +1.0 -2.2 -0.1 +1.0 -2.2
+   total  rung 3, recentred (the better replay's shape on rung 0's centre)       +0.5 -0.1 +0.5 +0.1 +0.5 -0.3 -0.1 -0.2 +0.4
+   total  rung 4 (own centre), coaches' fourth-down habit, pooled                -1.1 +1.0 +1.3 -0.8 +0.4 -1.4 -1.1 +1.3 -1.7
+   total  rung 4, coaches' habit, pooled, recentred                              -0.6 +0.2 +0.2 -0.4 -0.2 -0.5 -0.1 -0.6 +0.6
+   total  rung 4b (I400), coaches' habit by distance band, recentred             -0.0 +0.3 +0.6 -0.1 +0.2 -0.4 -0.1 -0.2 +0.0
+   total  Elo's own quantiles                                                    +1.5 +0.0 -0.4 -0.5 +3.1 +0.9 +2.4 +0.3 +0.6
+   total  the market (closing line, normal width)                                +3.8 +2.9 +6.3 +0.7 +7.2 +3.0 +2.4 +2.1 +2.8

@@ -513,6 +513,26 @@ Per QB season with 200+ dropbacks, 2016-2024 (a stat that starts later on its ow
 | The style ability (2016-2024, loadings frozen on 2016-2017) | | 0.62 | 0.38 | 61% | (season EPA r 0.21) | trait, his; a descriptor | no (I197 killed) |
 | The play-by-play rating (walk-forward drifts) | | r 0.88 with his pulled EPA at season end | | | | — | ties rung 2 next game, worse on the rest of the season (F182) |
 
+## A game's luck, its replay, and the calls (game-replay's exploration, 2026-12-01)
+
+Team-games, regular seasons 2006-2024. Split half: a team-season's odd weeks against its even weeks; season to season: the same team (the same head coach for the coaches' rows). The details are in `projects/game-replay/EXPLORATION.md` and `explore/`.
+
+| Measure | Split-half r | Season to season r | Verdict | Helps the target? |
+|---|---|---|---|---|
+| The real margin | 0.49 | 0.42 | signal | its last 8: 12.4% of next game's margin |
+| The earned margin (luck items at league rates) | 0.51 | 0.44 | signal | no: −0.93% against the real margin; ties beside Elo (H158) |
+| The replayed margin (1,000 drive replays) | 0.48 | 0.38 | signal | no: −1.44% against the real margin; ties beside Elo (H158) |
+| A game's luck, all items | 0.08 | 0.10 | noise | no (ties as an input) |
+| Fumble recoveries | −0.08 | 0.04 | noise: pure luck | no (taking them out ties) |
+| Field goals over the make rate for their distance | 0.11 | 0.14 | weak: kicking skill (I264) | — |
+| Extra points over the rate | 0.15 | 0.13 | weak: kicking skill (I264) | — |
+| Return touchdowns over the rate | 0.11 | 0.14 | weak: return units (I264) | — |
+| Fourth-down conversions over the rate | 0.05 | 0.01 | noise | — |
+| The first quarter's EPA margin a play → the second's, beyond the ratings | (partial r within a game: 0.035) | — | weak, within a game | not a pre-game forecast (H159) |
+| The second-half edge (score, spread, first half out) | 0.005 | 0.07 (same coach), 0.02 (a change) | noise | no (H161) |
+| A coach's fourth-down value given up a decision (version B) | 0.18 | 0.37 (0.43 with the situation mix out) | signal: the coach's | no: −0.12% beside Elo (H162) |
+| A coach's fourth-down aggressiveness (go rate over the cell's) | — | 0.66 | signal: the coach's (the known trait) | untested here (I88, I265 in N7) |
+
 ## The defensive front (dline-play's exploration, 2026-11-30)
 
 Team-seasons 2016-2024 (players 2018-2024); split halves are odd against even weeks; season to season pairs a team-season with the same team's next.
@@ -624,3 +644,13 @@ Season r is year t against t+1, each trait centred by season, teams resampled (`
 | The defense's part of the faced pass rate over expected and shotgun | night batch N7 (I251) | Each play less the offense's season average, by defense; last 8 games against the next season's first 8 | (within a season: F190) | 0.19 and 0.24 coach kept, 0.01 and 0.09 changed | trait of the coach (or his coordinator) and the season, weak across seasons | Within a season yes (F190) | |
 | A defense's box, blitz, rushers, man, two-high over the usual | night batch N7 (I71) | Schemes-v2's charted calls over the league's usual for the look | | 0.47, 0.49, 0.46, 0.53, 0.47 | **trait of the defense** | No on the team yards board (−0.25%) | N10's list |
 | A team's play action over expected | night batch N7 (I93) | FTN play action less a situation model's chance | | 0.59 (2022-2024, 64 pairs) | **trait of the offense** | Not tested on a board | N10's list |
+
+## The pre-game replay (game-replay's build, 2026-12-02)
+
+Team-games, regular seasons 2006-2024. Split half: a team-season's odd weeks against its even weeks; season to season: the next season, same team.
+
+| Measure | Split-half r | Season to season r | Verdict | Helps the target? |
+|---|---|---|---|---|
+| The chances margin (each drive's expected points at its start, team minus opponent) | 0.20 | 0.11 | weak | no: −12.3% against the real margin's last 8; ties beside it and beside Elo (F405) |
+| The replay's game-by-game width (its cone on Elo's centre) | — | — | not a team trait: it ties one width for every game (F400) | no (F400) |
+

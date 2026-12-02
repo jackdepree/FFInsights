@@ -499,3 +499,11 @@
 | `player-opportunity#F355` | Usage momentum's rushing gain (+0.28%) sits in the per-snap rate (−0.13% beside it) | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
 | `player-opportunity#F356` | The season trend, the weather and schedule taxes and the QB chance add nothing to team volume | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
 | `player-opportunity#F357` | Plain shrinkage ties or beats the smoother (−0.56% for the smoother on opportunities); a k per role doesn't beat a k per position | suggestive | [RESULTS.md](player-opportunity/RESULTS.md) |
+| `game-replay#F400` | A game's spread of outcomes is about the same for every game: the replay's cone on Elo's centre ties one normal width (margin −0.15%, total +0.15%) | strong | [RESULTS.md](game-replay/RESULTS.md) |
+| `game-replay#F401` | A replay of a team's recent snaps is a much worse centre than Elo (−5.7% of the margin's range score); use a rating for the centre | strong | [RESULTS.md](game-replay/RESULTS.md) |
+| `game-replay#F402` | The replay's raw cone needs widening by about 1.1; its raw centre misses home field (+2.2) and left-out scores (−3.4 to −8.7 on the total) | strong | [RESULTS.md](game-replay/RESULTS.md) |
+| `game-replay#F403` | Situation buckets beat the plain shuffle on 2009-2015 (+0.66%), tie on 2016-2024 | suggestive | [RESULTS.md](game-replay/RESULTS.md) |
+| `game-replay#F404` | A coach's own fourth-down habit in the replay ties the league's choices; by distance band (I400) ties pooled | strong | [RESULTS.md](game-replay/RESULTS.md) |
+| `game-replay#F405` | The chances margin (field position given) is weak (0.20, 0.11) and loses 12.3% to the real margin's last 8 | strong | [RESULTS.md](game-replay/RESULTS.md) |
+| `game-replay#F406` | The market's cone beats every rung by 2-4%; Elo's own quantiles beat a normal on Elo's centre (+0.23%, +0.88%) | strong | [RESULTS.md](game-replay/RESULTS.md) |
+| `game-replay#F407` | Margins are peaked about the centre against a normal (80% band holds 83%); empirical quantiles tie (margin), help the total by a hair | suggestive | [RESULTS.md](game-replay/RESULTS.md) |

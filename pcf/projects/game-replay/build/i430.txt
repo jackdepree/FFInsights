@@ -1,0 +1,13 @@
+I430: rung 0's total line with the size of its expected margin added (walk-forward), against rung 0; range score, test 2016-2024 and earlier 2009-2015
+  test: -0.00% (90% -0.02% to +0.02%) ties
+  earlier: -0.10% (90% -0.23% to +0.02%) ties
+  the slope on |expected margin| by season (points of total a point of margin): {2009: -0.246, 2012: 0.001, 2016: 0.001, 2020: -0.022, 2024: 0.035}
+  2016: +0.02%
+  2017: -0.08%
+  2018: -0.00%
+  2019: +0.01%
+  2020: +0.07%
+  2021: -0.09%
+  2022: -0.04%
+  2023: +0.03%
+  2024: +0.09%
