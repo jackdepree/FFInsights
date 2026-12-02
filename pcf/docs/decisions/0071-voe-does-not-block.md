@@ -19,3 +19,12 @@
 ## Update (2026-12-02, after team-strength's exploration)
 
 Team-strength's bottom-up view lost to top-down by 6.5% on next game's margin. The parts we have (the QB, the line, the front) leave out receivers, backs, coverage and special teams. That is the missing piece this decision names. The CEO, the same day: "2 yes we will eventually re-open the voe expert." VOE stays parked for now and reopens later, by the CEO's call.
+
+## Update (2026-12-02, after team-strength's limits look and park)
+
+The limits look found that dline-play's run rating hurts bottom-up, and passing is the one unit where the parts add. The CEO, the same day, on VOE's shape when it reopens:
+
+> "for VOE, I think we can definitely start with the passing, but I still want VOE to be a very cohesive and broad model. It's really like my golden star, my golden vision of like what we can do with the data, kind of like map everything out, almost like using a transformer, or all we need is attention. Just give all of this mapping data into the VOE model, and maybe we find that we don't make it predict EPA per play. Maybe we have it predict something that's more stable, and maybe we just make a bunch of different smaller VOE models or experts that predict different things, like maybe pressures over expected as a model, because maybe pressures are more explainable by mappings and alignment and schemes and roles and conditions and game state and all that kind of stuff. So, and skill. And so we can explore that further."
+
+- **When VOE reopens:** passing first; the target may be something steadier than EPA a play; VOE may become a family of smaller experts, each over expected on its own outcome (pressures over expected is the CEO's example).
+- **Not decided yet:** when it reopens, and whether the next step is dline-play's run rating, untested ideas, past hunches, or the unused charting data. The CEO: "I don't know what I necessarily want to do right now."
