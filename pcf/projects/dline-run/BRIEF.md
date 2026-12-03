@@ -98,3 +98,28 @@ How much each run measure repeats within a season, by down; how much a run's yar
 | Method 3 | A report: does the distribution model's front shape repeat better than the mean (split halves), and does it beat method 2's expected success per run | |
 
 Intervals resample season-weeks (2,000 draws), as team-strength did. Discovery only; the 2025 vault stays closed.
+
+## The second round (2026-12-03, before any test)
+
+> The CEO, after the exploration: "Did you test other \"binnable\" categories like win probability or yards to go or distance from goal line? We can make bins out of almost any foundational and underlying feature of football. I would like to continue to brainstorm different ways to improve dline run ratings". Then: "I love 1, 2, 3, 4, and 5. I am 60% confident that bins will give us at least one strong predictor." "We can decide how to spot check team-strength later, not now." No Big Data Bowl.
+
+**The bets:**
+
+| # | Claim | CEO | Claude | Held if |
+|---|---|---|---|---|
+| H175 | Bins beyond down give at least one strong predictor | 60% | 20%, about +0.03% a run (80% −0.01% to +0.10%) | One bin's front rate repeats 0.5 or more (stepped up) **and** clearly adds per run (yards or success) beside the base (situation, run cell, box, both sides' plain yards a carry, dline-play's rating). **Pays:** the same add at the game (the front's run EPA allowed) |
+| I436 | (H175's plain twin) pooled bin adjustments | | 35%, about +0.02% (80% −0.01% to +0.06%) | At least one cut's front x bin adjustments survive the tuned shrinkage, repeat 0.3 or more, and clearly add per run |
+| I437 | A severity half for dline-play's run rating | | 50% no longer hurts; 15% clearly helps; about +0.1% (80% −0.6% to +0.8%) | Team-strength's bottom-up margin (2021-2024) with stuff + severity ties or beats bottom-up without a run part |
+| I438 | A shape rating | | 40%, about +0.3% at the game (80% −0.1% to +0.8%) | Clearly adds at the game beside plain yards a carry and dline-play |
+| I439 | EPA prevented, weighted by leverage | | 20%, about +0.1% (80% −0.3% to +0.4%) | Repeats better than unweighted, and clearly adds at the game |
+
+**The cuts for H175 and I436** (each tested on its own):
+- yards to go: 1-2, 3-6, 7 or more;
+- field position: backed up (own 1-20), open field, opponent's 21-40, red zone 6-20, goal to go or inside the 5;
+- win probability (the offense's, before the play): under 25%, 25-75%, over 75%;
+- the box: 6 or fewer, 7, 8 or more;
+- formation: under center, shotgun or pistol;
+- offensive personnel: one back and one tight end, two or more tight ends, other;
+- run direction: inside (middle and guard gaps) or outside.
+
+Each bin's front rate is measured four ways (yards a carry, yards less to go, success, the 20-yard rate), to date, shrunk to the league's rate in that bin. The repeat threshold is 0.5, the same as H172's. With 7 cuts x about 3 bins x 4 measures, about 80 rates are tried, so a single clear add is read against that count: it should also hold in both halves of the seasons (2016-2019, 2020-2024) to count as strong.
