@@ -64,6 +64,8 @@ The common thread: **the outcome is set against the situation the front faced** 
 
 **How "toward" is read (a technical call, for veto):** depth charts list the ends by side (LE, RE), and the play-by-play gives each run's side (left, middle, right) and gap (end, tackle, guard). The offense's left is the defense's right. A run to the end or tackle gap is "toward" that side's end and outside linebacker; a run up the middle (guard gap) is toward the interior linemen. Depth-chart sides are the listed ones, not the play's alignment (fronts flip to the strength of the formation), so this is a noisy reading, and noise pulls H174 toward zero.
 
+**The CEO's fix (2026-12-02):** "You can also use historical rushing directions on tackles to assign where a player was during the play. I think combining both the depth chart info and the tackle+rush direction will give the correct and reliable answer to where each player lines up on the defensive line. Yes you may start the exploration". Each defender's side is read from his own past tackles: the share of his run tackles (solo, assisted, for loss) on runs to the offense's left against right, and up the middle against outside, from games before this one only. It is joined with the depth chart's listed side; where the two disagree, the tackles win once he has 10 or more run tackles (a technical call, for veto). The exploration reports how often the two agree.
+
 ## What we expect (the frame, written after the hunches)
 
 **A goalkeeper behind a back four.** The front is the keeper: it owns the stuffs and the short gains (frequency). The long runs (severity) get past it and are the second level's: linebackers, safeties, the box count. So:
