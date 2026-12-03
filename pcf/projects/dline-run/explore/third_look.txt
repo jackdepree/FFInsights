@@ -1,0 +1,15 @@
+Bins (league): -99-0: 18.4%, 1-3: 37.1%, 4-9: 33.6%, 10-19: 8.4%, 20-+: 2.4%
+
+== Does a front's shape repeat? (odd against even games, stepped up to a season)
+  yards a carry 0.38; bin -99-0 0.65, bin 1-3 0.37, bin 4-9 0.47, bin 10-19 0.27, bin 20-+ 0.26
+
+  per-run frame: 112,998 runs
+
+== The distribution model (multinomial, leave-one-season-out; gain = % fall in log loss)
+  the means beside the expected run: +0.07% (90% +0.05 to +0.09)
+  the shapes beside the expected run: +0.22% (90% +0.19 to +0.26)
+  the shapes against the means: +0.15% (90% +0.12 to +0.18); both against the means: +0.14% (90% +0.11 to +0.17)
+
+== Success and yards per run (ridge, leave-one-season-out)
+  success: shapes against means +0.04% (90% +0.01 to +0.06); both against means +0.03% (90% +0.00 to +0.05)
+  yards: shapes against means +0.01% (90% -0.01 to +0.03); both against means +0.01% (90% -0.01 to +0.03)

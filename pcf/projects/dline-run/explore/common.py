@@ -85,7 +85,7 @@ def tackle_sides(r: pl.DataFrame) -> pl.DataFrame:
     # a player in two tackle columns on one play is counted once
     t =pl.concat([r.select("game_id", "play_id", "season", "week", "cell", pid=c(k)) for k in TACKLE_COLS]).drop_nulls("pid").unique(["game_id", "play_id", "pid"])
     t = t.with_columns(z=c("cell").replace_strict(cellmap, default="M"))
-    g = t.group_by("pid", "game_id", "season", "week").agg(*[(c("z") == z).sum().alias(z) for z in ["LO", "LI", "M", "RI", "RO"]]).sort("pid", "season", "week")
+    g = t.group_by("pid", "game_id", "season", "week").agg(*[(c("z") == z).sum().cast(pl.Float64).alias(z) for z in ["LO", "LI", "M", "RI", "RO"]]).sort("pid", "season", "week")
     g = g.with_columns(*[c(z).cum_sum().shift(1, fill_value=0).over("pid").alias("c" + z) for z in ["LO", "LI", "M", "RI", "RO"]])
     g = g.with_columns(tn=pl.sum_horizontal(*[c("c" + z) for z in ["LO", "LI", "M", "RI", "RO"]]))
     return g.select(gsis_id=c("pid"), game_id=c("game_id"), season=c("season"), week=c("week"), tn=c("tn"), cLO=c("cLO"), cLI=c("cLI"), cM=c("cM"), cRI=c("cRI"), cRO=c("cRO"))
@@ -102,11 +102,15 @@ def roles_prior() -> pl.DataFrame:
 
 
 def depth_sides() -> pl.DataFrame:
-    """Each game's depth-chart side for front players: +1 for the defense's right (RE, ROLB, RDT: over the
-    offense's left), -1 for its left, 0 for the middle (NT, MLB)."""
+    """Each game's depth-chart spot for front players. The depth charts from 2016 rarely list a side (DE, not LE or
+    RE), so they give inside or edge: dinside 1 for DT, NT, MLB and ILB; 0 for DE, OLB and EDGE. dside, where a side
+    is listed: +1 for the defense's right (RE, RDE, ROLB: over the offense's left), -1 for its left."""
     d = lazy(src.part("player_game", "depth")).select("gsis_id", "game_id", "season", "depth_position", "depth")
-    m = {"RE": 1, "ROLB": 1, "RDT": 1, "RILB": 1, "LE": -1, "LOLB": -1, "LDT": -1, "LILB": -1, "NT": 0, "MLB": 0, "DT": 0}
-    return d.filter(c("depth_position").is_in(list(m))).with_columns(dside=c("depth_position").replace_strict(m, default=0).cast(pl.Float64)).select("gsis_id", "game_id", "dside", "depth_position")
+    ins = {"DT": 1, "NT": 1, "MLB": 1, "ILB": 1, "DE": 0, "OLB": 0, "EDGE": 0, "LDE": 0, "RDE": 0, "LE": 0, "RE": 0, "LOLB": 0, "ROLB": 0}
+    side = {"RE": 1, "RDE": 1, "ROLB": 1, "LE": -1, "LDE": -1, "LOLB": -1}
+    d = d.filter(c("depth_position").is_in(list(ins)))
+    return d.with_columns(dinside=c("depth_position").replace_strict(ins, default=None).cast(pl.Float64),
+                          dside=c("depth_position").replace_strict(side, default=None).cast(pl.Float64)).select("gsis_id", "game_id", "dinside", "dside", "depth_position")
 
 
 def loso_fit(df: pl.DataFrame, feats: list[str], y: str, alpha: float = 1.0) -> np.ndarray:
@@ -127,6 +131,7 @@ def loso_fit(df: pl.DataFrame, feats: list[str], y: str, alpha: float = 1.0) -> 
 
 def coef_ci(df: pl.DataFrame, feats: list[str], y: str, target: str, draws: int = 1000) -> tuple[float, float, float]:
     """OLS coefficient of `target` (per sd) with a 90% interval from resampled season-weeks."""
+    feats = [f for f in feats if f == target or df[f].std() > 1e-9]  # constant columns dropped
     X = df.select(feats).to_numpy().astype(float)
     X = (X - X.mean(0)) / (X.std(0) + 1e-9)
     X = np.c_[np.ones(len(X)), X]
