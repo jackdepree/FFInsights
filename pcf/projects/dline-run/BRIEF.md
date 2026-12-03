@@ -123,3 +123,13 @@ Intervals resample season-weeks (2,000 draws), as team-strength did. Discovery o
 - run direction: inside (middle and guard gaps) or outside.
 
 Each bin's front rate is measured four ways (yards a carry, yards less to go, success, the 20-yard rate), to date, shrunk to the league's rate in that bin. The repeat threshold is 0.5, the same as H172's. With 7 cuts x about 3 bins x 4 measures, about 80 rates are tried, so a single clear add is read against that count: it should also hold in both halves of the seasons (2016-2019, 2020-2024) to count as strong.
+
+## The third round: the rusher and the schedule (2026-12-03, before any test)
+
+> The CEO: "Have we tested or included the offense's (opposing) rushing performance? If a d-line is going up against a good rusher then we would obviously expect them to preform poorly against that offense." Then: "I am 40% confident to cover the rusher as an adjustment. Test now. Close h175 as failed"
+
+| Bet | CEO | Claude | Held if |
+|---|---|---|---|
+| H176: a front's run rating should adjust for the rusher it faces | 40% | 45%, about +0.05% a run (80% −0.01% to +0.15%) | **Real:** the ball carrier's rating (his yards and success over expected to date, all earlier games, shrunk by 100 carries) clearly adds per run beside the base (the expected run, both sides' plain yards a carry, dline-play), with a gain above zero in both halves. **Pays:** the front's rating rebuilt from runs less the rusher's rating ties or beats the raw front rating at the game |
+| I440: the front's rating adjusted for its schedule | | 25%, about +0.1% at the game (80% −0.2% to +0.5%) | Clearly beats the raw rating at the game |
+| I441: the front's overall success to date at the game | | 55%, about +0.3% (80% 0% to +0.7%) | Clearly adds at the game beside plain yards a carry and dline-play; the cuts' success rates then add nothing |
