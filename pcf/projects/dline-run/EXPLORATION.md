@@ -157,3 +157,19 @@ Scripts `explore/fourth_look.py` (H175, I436-I439) and `explore/fifth_look.py` (
 - **Its success allowed to date** (0.51) is the one untested candidate, from the lead above.
 - **The categories by down, the seven other cuts, the interactions, the roles, the shape, severity and leverage** were all tried and closed (H172-H175; I434-I439).
 - **For team-strength,** the drop-one result stands: leave the run part out of the bottom-up margin. Run defense is a small share of the margin, and four seasons can't learn it.
+
+## The third round: the rusher and the schedule (2026-12-03; pass rules committed 181e241 before it ran)
+
+Script `explore/sixth_look.py`; it reran to the same output. The CEO's question: "If a d-line is going up against a good rusher then we would obviously expect them to preform poorly against that offense."
+
+| Bet | CEO / Claude | Result | Proposed |
+|---|---|---|---|
+| H176: a front's run rating should adjust for the rusher it faces | 40% / 45% | **Real:** the ball carrier's rating (his yards and success over expected to date, all earlier games, shrunk by 100 carries) adds per run beside the expected run, both sides' plain yards a carry and dline-play: yards +0.09% (90% +0.05 to +0.12), success +0.13% (+0.09 to +0.17), above zero in both halves (success +0.11% and +0.15%). **Pays:** the front's rating rebuilt from each run less the rusher's rating against the raw one, at the game: +0.03% (−0.04 to +0.09), a tie, which the rule counts. It also repeats a little better within a season: 0.52 against 0.49 | **held** (real; pays as a tie) |
+| I440: the front's rating adjusted for its schedule | Claude 25% | Against the raw rating at the game: −0.10% (−0.17 to −0.03), clearly worse. Per run: −0.00% | **killed** |
+| I441: the front's overall success to date at the game | Claude 55% | Beside plain yards a carry and dline-play: +0.25% (−0.01 to +0.51), just short. With it in, the cuts' success rates add nothing (yards to go +0.04%, the box +0.07%, run direction +0.05%, all ties) | **killed** (just short); it confirms the second round's lead was the overall success rate split up |
+
+**Claude's side bets on H176:** the rusher adds per run (60%): **won.** The adjusted front rating clearly beats the raw one at the game (15%): **lost** (a tie).
+
+**What went against the frame:** the frame said the box and the situation would explain more than any rating. They do (2.2% of yards), but **the rusher is the largest single add found in this project**, bigger than any front measure: +0.13% of a run's success error against the fronts' +0.02-0.04%. A back's yards over expected repeats 0.34 from season to season, and success over expected 0.21 (234 pairs of 100+ carries).
+
+**What this means:** the front's run rating should be measured net of who carried the ball. A run allowed to a top back says less about the front. The net rating ties the raw one at the game, and repeats slightly better, so it's the honest version at no cost. The rusher's rating belongs in any per-run forecast, which is a player-opportunity and fantasy input as much as a front one.
