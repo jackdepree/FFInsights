@@ -128,3 +128,32 @@ What matched, one line each:
 - **What pays a little:** severity at the game, and the shape per run.
 - **The roles' story is the CEO's direction, faintly.** By the labels, run defenders at the spot cut success, but by less than the number of bodies there. Placing players needs better alignment data than tackles. The free data has none, short of the Big Data Bowl the CEO set aside.
 - **A smaller fix for team-strength:** give dline-play's run output a severity half (the 20-yard rate and the spread to date, over all downs), and test it in the drop-one check again.
+
+## The second round (2026-12-03; pass rules committed 8b30349 before it ran)
+
+Scripts `explore/fourth_look.py` (H175, I436-I439) and `explore/fifth_look.py` (the obvious-input check, *added after seeing the fourth look's results, stated*).
+
+**The headline: no bin beyond down gives a strong predictor, and none of the four other ways to rate a front's run defense adds anything.** Past the stuff rate dline-play already has, a front's run defense has little left that repeats and pays.
+
+| Bet | CEO / Claude | Result | Proposed |
+|---|---|---|---|
+| H175: bins beyond down give at least one strong predictor | 60% / 20% | **None strong** of 56 tries (7 cuts × 4 measures × yards or success). No in-bin rate repeats 0.5: the best are run direction's success (0.40) and formation's and yards to go's success (0.36). 16 looked like clear adds per run, all from yards to go and field position, up to +0.35%. **The obvious-input check:** with each cut's bins in the base as plain categories, every front rate adds −0.01% to +0.01%. The "adds" were the situation (short yardage and the goal line) leaking in through the bin's league rate, not the front | **failed** |
+| I436: pooled bin adjustments | Claude 35% | Tuned on 2016-2019, four cuts shrink the adjustments away entirely. Yards to go, field position and personnel keep some, and score −0.01% to +0.00% on 2020-2024 | **killed** |
+| I437: a severity half for dline-play | Claude 50% (no longer hurts) | Against bottom-up with no run part (2021-2024): dline-play's run rating −0.84% (90% −1.22 to −0.50), with the severity half added −1.56% (−2.38 to −0.77), the severity half alone −0.76% (−1.42 to −0.07). The first round's +0.37% at the game doesn't hold on 2021-2024 alone: −0.02% (−0.35 to +0.31) | **killed** |
+| I438: a shape rating | Claude 40% | At the game, beside plain yards a carry and dline-play: +0.13% (−0.22 to +0.46), a tie | **killed** |
+| I439: EPA prevented, weighted by leverage | Claude 20% | The weighted rating repeats *less* (0.35 against 0.40), and both tie at the game (−0.02% and −0.01%) | **killed** |
+
+**What went against the frame:**
+- **Any run part hurts team-strength's bottom-up margin,** stuff or severity. The frame said a severity-aware rating would at least tie. Instead, every run input costs 0.8% to 1.6% there.
+- **The reason:** four seasons of games, eight parts already in the model, and run defense's real signal small next to a margin's noise (the power check found a margin test sees only gains of 1% or more). Each extra input is mostly fitting noise.
+
+**One lead, not tested** (a caveat, not a finding): at the game, several cuts' *success* rates added about +0.34% (yards to go +0.34%, 90% +0.01 to +0.66; the box +0.34%, +0.03 to +0.65; run direction +0.34%, +0.03 to +0.64). The game base held plain yards a carry and dline-play, but not the front's overall success rate to date. That rate repeats at 0.51 (the first look), so it is the likely carrier. A cut's success rates are its overall success rate split up.
+
+**The repeat of every in-bin rate** (stepped-up split halves, run-weighted over a cut's bins) is in `fourth_look.txt`. Most sit at 0.1-0.4. The 20-yard rate is near zero in every cut.
+
+## Where this leaves dline-run (Claude's reading)
+
+- **The front's run defense is mostly its stuff rate.** It repeats (0.65), dline-play has it, and nothing found here adds to it at the run or the game.
+- **Its success allowed to date** (0.51) is the one untested candidate, from the lead above.
+- **The categories by down, the seven other cuts, the interactions, the roles, the shape, severity and leverage** were all tried and closed (H172-H175; I434-I439).
+- **For team-strength,** the drop-one result stands: leave the run part out of the bottom-up margin. Run defense is a small share of the margin, and four seasons can't learn it.
