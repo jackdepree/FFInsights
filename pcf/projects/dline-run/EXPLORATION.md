@@ -173,3 +173,13 @@ Script `explore/sixth_look.py`; it reran to the same output. The CEO's question:
 **What went against the frame:** the frame said the box and the situation would explain more than any rating. They do (2.2% of yards), but **the rusher is the largest single add found in this project**, bigger than any front measure: +0.13% of a run's success error against the fronts' +0.02-0.04%. A back's yards over expected repeats 0.34 from season to season, and success over expected 0.21 (234 pairs of 100+ carries).
 
 **What this means:** the front's run rating should be measured net of who carried the ball. A run allowed to a top back says less about the front. The net rating ties the raw one at the game, and repeats slightly better, so it's the honest version at no cost. The rusher's rating belongs in any per-run forecast, which is a player-opportunity and fantasy input as much as a front one.
+
+## H177: the bins net of the rusher (2026-12-03; rule committed fc39a24 before it ran)
+
+Script `explore/seventh_look.py`; it reran to the same output. H176 closed **held** by the CEO ("Close h176 as held").
+
+| Bet | CEO / Claude | Result | Proposed |
+|---|---|---|---|
+| H177: binned front measures, rebuilt net of the rusher, give at least one strong predictor | 25% / 10% | **None strong** of 28 tries (7 cuts × net success or net yards × yards or success per run). The best repeat is 0.38 (net success by yards to go, formation and run direction). 10 add clearly per run beside the base, the cut's bins as categories and the rusher's rating, all tiny: +0.01% to +0.03%. Net success by formation is the steadiest: +0.02% on both targets, above zero in both halves, repeating 0.38 | **failed** |
+
+**What taking the rusher out did:** the success rates in bins repeat a little better than raw, by about 0.02 (yards to go 0.36 to 0.38, formation 0.36 to 0.38). They now add a sliver beside the situation's bins, where raw they added nothing. That's the same small gain H176 found for the overall rating, spread across the bins. It isn't enough to reach 0.5, because each bin still has too few runs a season.
