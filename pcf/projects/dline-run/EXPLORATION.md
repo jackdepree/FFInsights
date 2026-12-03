@@ -183,3 +183,16 @@ Script `explore/seventh_look.py`; it reran to the same output. H176 closed **hel
 | H177: binned front measures, rebuilt net of the rusher, give at least one strong predictor | 25% / 10% | **None strong** of 28 tries (7 cuts × net success or net yards × yards or success per run). The best repeat is 0.38 (net success by yards to go, formation and run direction). 10 add clearly per run beside the base, the cut's bins as categories and the rusher's rating, all tiny: +0.01% to +0.03%. Net success by formation is the steadiest: +0.02% on both targets, above zero in both halves, repeating 0.38 | **failed** |
 
 **What taking the rusher out did:** the success rates in bins repeat a little better than raw, by about 0.02 (yards to go 0.36 to 0.38, formation 0.36 to 0.38). They now add a sliver beside the situation's bins, where raw they added nothing. That's the same small gain H176 found for the overall rating, spread across the bins. It isn't enough to reach 0.5, because each bin still has too few runs a season.
+
+## Parked (2026-12-03): no new expert; the finding goes into dline-play
+
+> The CEO: "Yeah, so we can close H177 as failed ... do we have to build an entirely new expert? Can we park this expert and can we just revise the defensive line rushing part of the build? Like, can't we just change the expert that we already built?"
+
+- **No new expert.** dline-run is parked. What it found changes one output of dline-play, so the change is a revision of dline-play (v3), not a new model: rebuild `front_run_next_game` from runs net of the ball carrier's rating. It's **I442**, homed in night batch **N13**.
+- **Is it much work?** No: about a night. dline-play's run pipeline already exists. The rusher rating is a short function (from `explore/sixth_look.py`), to move into the package. The checks are dline-play's own plus team-strength's drop-one.
+- **The rusher's rating goes further:** into the game simulator's run draws (I443) and fantasy rushing projections (I444). player-opportunity is already done, so `fantasy-projections` is the home for the fantasy side.
+- **Findings:** F413-F419 in `FINDINGS.md`. The hunches' verdicts are in `HUNCHES.md`; the findings table holds the settled results the hunches led to, so both are kept.
+
+**What would unpark dline-run:** alignment data that places each lineman (no free source has it; the Big Data Bowl was set aside by the CEO), or the game simulator needing a run model per front beyond dline-play's.
+
+**The 0.5 bar,** for the record: the bar (H172's rule, kept for H175 and H177) is a stepped-up within-season repeat of 0.5, meaning at least half of a season's spread between fronts is real, not noise. It's the line this project used for "stable". The bins' best was 0.38-0.40. A lower bar (0.3) would have let in a dozen rates, but each still added nothing beyond the situation, so the verdicts wouldn't change.
