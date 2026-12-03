@@ -54,6 +54,8 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 **Team strength** (`team-strength`, the CEO's pick, 2026-12-02: "Okay, let's start the team strength expert."): one view of how good each team is, combining Elo, team-efficiency, qb-talent, line-play and dline-play. Kickoff in the strategy chat ([brief](../projects/team-strength/BRIEF.md)): the usual way and two analogies (a conglomerate's sum of the parts; sensor fusion). The CEO's hunches H166-H171 are in; explored the same day (GO; top-down wins at every horizon, bottom-up misses players, nothing adds to the market). The CEO's "1a": a limits look found the constraint is the data, not the method (mixed effects, interactions and a network all lose or tie), and the project is **parked** (2026-12-02) until VOE reopens or the simulator needs it. The game simulator no longer waits on in-season VOE (decision 0071).
 
+**The front's run defense** (`dline-run`, 2026-12-02 to 2026-12-03): explored and **parked**. A run is mostly noise; a front's stuff rate is its real run trait; bins by down and seven other cuts don't repeat; the ball carrier's own rating is the largest add (H176 held). No new expert: the finding goes into dline-play v3 (I442, night batch N13). Findings F413-F419.
+
 ## Later
 
 - **The remaining experts:** line play, game script, Context (retrospective), VOE (in-season), VOE (retrospective), opportunity quality, vacated opportunity, touchdowns, aging, injury & fatigue, roles & archetypes, QB talent, prospects, kicker & DST, market, crowd, news

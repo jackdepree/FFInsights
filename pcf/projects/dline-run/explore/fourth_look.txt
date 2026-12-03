@@ -1,0 +1,70 @@
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+Runs with every input: 112,998
+
+== H175: each cut's in-bin front rates
+
+  yards to go: 1-2 15%, 3-6 16%, 7+ 70%
+    yards            : repeats 0.28 (bins -0.03, -0.01, 0.42); per run: yards +0.01% (90% +0.00 to +0.02) [halves +0.012%, +0.015%]; success +0.16% (90% +0.12 to +0.20) [halves +0.165%, +0.164%]; at the game -0.38% (90% -0.70 to -0.10)
+    yards less to go : repeats 0.26 (bins -0.03, -0.03, 0.39); per run: yards +0.02% (90% +0.01 to +0.03) [halves +0.024%, +0.016%]; success +0.27% (90% +0.22 to +0.31) [halves +0.292%, +0.254%]; at the game -0.14% (90% -0.37 to +0.06)
+    success          : repeats 0.36 (bins 0.04, 0.10, 0.48); per run: yards +0.02% (90% +0.00 to +0.03) [halves +0.017%, +0.017%]; success +0.31% (90% +0.26 to +0.36) [halves +0.330%, +0.295%]; at the game +0.34% (90% +0.01 to +0.66)
+    20-yard rate     : repeats 0.17 (bins 0.22, -0.14, 0.23); per run: yards -0.00% (90% -0.00 to +0.00) [halves +0.000%, -0.001%]; success +0.03% (90% +0.01 to +0.05) [halves +0.028%, +0.027%]; at the game -0.01% (90% -0.17 to +0.16)
+
+  field position: backed up 11%, goal line 5%, open field 54%, opp 21-40 19%, red zone 12%
+    yards            : repeats 0.14 (bins -0.18, 0.04, 0.25, 0.10, 0.09); per run: yards +0.35% (90% +0.30 to +0.40) [halves +0.296%, +0.394%]; success -0.00% (90% -0.00 to +0.00) [halves -0.002%, +0.001%]; at the game -0.21% (90% -0.67 to +0.20)
+    yards less to go : repeats 0.20 (bins -0.11, 0.09, 0.31, 0.10, 0.15); per run: yards +0.06% (90% +0.04 to +0.09) [halves +0.075%, +0.050%]; success -0.00% (90% -0.00 to +0.00) [halves -0.003%, +0.000%]; at the game -0.12% (90% -0.45 to +0.19)
+    success          : repeats 0.24 (bins -0.03, -0.01, 0.35, 0.19, 0.19); per run: yards +0.05% (90% +0.03 to +0.07) [halves +0.060%, +0.051%]; success +0.01% (90% +0.00 to +0.02) [halves +0.023%, +0.004%]; at the game +0.05% (90% -0.27 to +0.36)
+    20-yard rate     : repeats nan (bins -0.19, nan, 0.17, 0.00, -0.10); per run: yards +0.14% (90% +0.10 to +0.18) [halves +0.107%, +0.168%]; success +0.01% (90% -0.00 to +0.02) [halves -0.000%, +0.013%]; at the game -0.25% (90% -0.35 to -0.15)
+
+  win probability: 25-75% 54%, <25% 16%, >75% 31%
+    yards            : repeats 0.22 (bins 0.34, 0.22, 0.03); per run: yards -0.00% (90% -0.01 to -0.00) [halves -0.002%, -0.005%]; success -0.00% (90% -0.01 to +0.00) [halves +0.002%, -0.004%]; at the game -0.17% (90% -0.33 to -0.02)
+    yards less to go : repeats 0.21 (bins 0.33, 0.27, -0.01); per run: yards -0.00% (90% -0.01 to -0.00) [halves -0.001%, -0.005%]; success -0.00% (90% -0.01 to -0.00) [halves -0.002%, -0.005%]; at the game -0.18% (90% -0.35 to -0.01)
+    success          : repeats 0.20 (bins 0.28, 0.14, 0.10); per run: yards +0.01% (90% +0.00 to +0.02) [halves +0.022%, +0.003%]; success +0.01% (90% -0.00 to +0.02) [halves +0.014%, +0.004%]; at the game +0.23% (90% -0.03 to +0.48)
+    20-yard rate     : repeats 0.09 (bins 0.27, -0.09, -0.15); per run: yards -0.00% (90% -0.00 to +0.00) [halves -0.001%, -0.001%]; success +0.00% (90% -0.00 to +0.01) [halves +0.004%, +0.001%]; at the game -0.15% (90% -0.37 to +0.07)
+
+  the box: 6 or fewer 40%, 7 38%, 8+ 21%
+    yards            : repeats 0.22 (bins 0.23, 0.29, 0.07); per run: yards -0.00% (90% -0.00 to +0.00) [halves -0.003%, +0.001%]; success -0.00% (90% -0.00 to -0.00) [halves -0.001%, -0.001%]; at the game -0.11% (90% -0.24 to +0.01)
+    yards less to go : repeats 0.22 (bins 0.12, 0.37, 0.15); per run: yards -0.00% (90% -0.00 to -0.00) [halves -0.003%, -0.002%]; success -0.00% (90% -0.00 to +0.00) [halves -0.003%, -0.000%]; at the game +0.20% (90% -0.05 to +0.46)
+    success          : repeats 0.25 (bins 0.20, 0.25, 0.32); per run: yards +0.01% (90% -0.00 to +0.02) [halves +0.011%, +0.008%]; success +0.01% (90% -0.00 to +0.01) [halves +0.002%, +0.009%]; at the game +0.34% (90% +0.03 to +0.65)
+    20-yard rate     : repeats 0.11 (bins 0.10, 0.22, -0.08); per run: yards -0.00% (90% -0.01 to +0.00) [halves -0.003%, -0.000%]; success -0.00% (90% -0.01 to +0.00) [halves -0.005%, +0.002%]; at the game +0.07% (90% -0.14 to +0.28)
+
+  formation: shotgun 41%, under center 59%
+    yards            : repeats 0.30 (bins 0.25, 0.34); per run: yards +0.01% (90% -0.00 to +0.02) [halves +0.015%, +0.004%]; success -0.00% (90% -0.00 to +0.00) [halves +0.005%, -0.004%]; at the game -0.31% (90% -0.41 to -0.22)
+    yards less to go : repeats 0.31 (bins 0.22, 0.38); per run: yards -0.00% (90% -0.00 to +0.00) [halves -0.002%, -0.001%]; success -0.00% (90% -0.00 to +0.00) [halves -0.004%, +0.000%]; at the game -0.05% (90% -0.26 to +0.14)
+    success          : repeats 0.36 (bins 0.30, 0.40); per run: yards +0.01% (90% +0.00 to +0.03) [halves +0.014%, +0.015%]; success +0.01% (90% +0.00 to +0.02) [halves +0.010%, +0.014%]; at the game +0.28% (90% -0.02 to +0.56)
+    20-yard rate     : repeats 0.22 (bins 0.12, 0.29); per run: yards -0.00% (90% -0.00 to -0.00) [halves -0.001%, -0.003%]; success +0.00% (90% -0.01 to +0.01) [halves -0.002%, +0.002%]; at the game +0.00% (90% -0.16 to +0.17)
+
+  personnel: 11 37%, 2+ TE 38%, other 25%
+    yards            : repeats 0.11 (bins 0.10, 0.16, 0.06); per run: yards +0.00% (90% -0.00 to +0.01) [halves +0.001%, +0.003%]; success +0.01% (90% -0.00 to +0.02) [halves +0.005%, +0.011%]; at the game -0.04% (90% -0.31 to +0.20)
+    yards less to go : repeats 0.21 (bins 0.19, 0.28, 0.13); per run: yards -0.00% (90% -0.00 to -0.00) [halves -0.003%, -0.002%]; success -0.00% (90% -0.00 to +0.00) [halves -0.005%, +0.001%]; at the game +0.10% (90% -0.17 to +0.36)
+    success          : repeats 0.33 (bins 0.34, 0.34, 0.29); per run: yards +0.01% (90% -0.00 to +0.02) [halves +0.010%, +0.007%]; success +0.02% (90% +0.00 to +0.03) [halves +0.020%, +0.014%]; at the game +0.31% (90% -0.05 to +0.66)
+    20-yard rate     : repeats -0.02 (bins -0.01, -0.13, 0.11); per run: yards -0.00% (90% -0.00 to -0.00) [halves -0.004%, -0.001%]; success -0.00% (90% -0.00 to -0.00) [halves -0.001%, -0.003%]; at the game -0.16% (90% -0.28 to -0.03)
+
+  run direction: inside 53%, outside 47%
+    yards            : repeats 0.27 (bins 0.31, 0.24); per run: yards +0.00% (90% -0.00 to +0.00) [halves -0.001%, +0.001%]; success -0.00% (90% -0.00 to +0.00) [halves -0.001%, -0.001%]; at the game -0.36% (90% -0.64 to -0.13)
+    yards less to go : repeats 0.37 (bins 0.47, 0.26); per run: yards -0.00% (90% -0.00 to -0.00) [halves -0.002%, -0.002%]; success +0.00% (90% -0.00 to +0.01) [halves +0.001%, +0.001%]; at the game -0.01% (90% -0.19 to +0.17)
+    success          : repeats 0.40 (bins 0.47, 0.33); per run: yards +0.00% (90% -0.00 to +0.01) [halves +0.009%, -0.004%]; success +0.01% (90% -0.00 to +0.02) [halves +0.014%, +0.003%]; at the game +0.34% (90% +0.03 to +0.64)
+    20-yard rate     : repeats 0.00 (bins -0.09, 0.11); per run: yards -0.00% (90% -0.01 to +0.00) [halves -0.003%, -0.001%]; success +0.00% (90% -0.01 to +0.01) [halves -0.006%, +0.005%]; at the game -0.11% (90% -0.26 to +0.03)
+
+  strong by the rule (repeats 0.5+, a clear add per run, above zero in both halves): none
+  clear adds per run, whatever the repeat: 16 of 56: yards to go / yards / yards (repeats 0.28), yards to go / yards / success (repeats 0.28), yards to go / yards less to go / yards (repeats 0.26), yards to go / yards less to go / success (repeats 0.26), yards to go / success / yards (repeats 0.36), yards to go / success / success (repeats 0.36), yards to go / 20-yard rate / success (repeats 0.17), field position / yards / yards (repeats 0.14), field position / yards less to go / yards (repeats 0.20), field position / success / yards (repeats 0.24), field position / success / success (repeats 0.24), field position / 20-yard rate / yards (repeats nan), win probability / success / yards (repeats 0.20), formation / success / yards (repeats 0.36), formation / success / success (repeats 0.36), personnel / success / success (repeats 0.33)
+
+== I436: pooled bin adjustments (success over expected; k tuned on 2016-2019, scored on 2020-2024)
+  yards to go    : k 1600 kept on 2016-2019; on 2020-2024 -0.00% (90% -0.01 to +0.01); the bins' success over expected repeats 0.22 (mean over bins)
+  field position : k 25 kept on 2016-2019; on 2020-2024 -0.01% (90% -0.01 to -0.00); the bins' success over expected repeats 0.14 (mean over bins)
+  win probability: no k helps on 2016-2019 (the deviations are shrunk away)
+  the box        : no k helps on 2016-2019 (the deviations are shrunk away)
+  formation      : no k helps on 2016-2019 (the deviations are shrunk away)
+  personnel      : k 25 kept on 2016-2019; on 2020-2024 -0.00% (90% -0.01 to +0.01); the bins' success over expected repeats 0.30 (mean over bins)
+  run direction  : no k helps on 2016-2019 (the deviations are shrunk away)
+
+== I437: a severity half in team-strength's bottom-up margin (2021-2024)
+  games 1087; against bottom-up without a run part: with dline-play's run rating -0.84% (90% -1.22 to -0.50); with it plus the severity half -1.56% (90% -2.38 to -0.77); the severity half alone -0.76% (90% -1.42 to -0.07)
+  at the game, 2021-2024 alone (2174 team-games): the severity half beside plain yards a carry and dline-play -0.02% (90% -0.35 to +0.31)
+
+== I438: the shape at the game (the front's run EPA allowed)
+  4,670 team-games: the shape beside plain yards a carry and dline-play +0.13% (90% -0.22 to +0.46)
+
+== I439: EPA over expected, weighted by leverage
+  repeats within a season: unweighted 0.40; leverage-weighted 0.35
+  at the game: unweighted -0.01% (90% -0.10 to +0.07); weighted -0.02% (90% -0.11 to +0.06); weighted against unweighted -0.01% (90% -0.08 to +0.05)

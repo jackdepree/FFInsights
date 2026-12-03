@@ -1,0 +1,24 @@
+Runs with every input: 112,998
+Runs 112,998; with a rusher id 100.0%
+
+== H176: the rusher's own rating (his yards and success over expected to date, all earlier games, shrunk by 100 carries)
+  a rusher's rate, season to next season (234 pairs): success over expected 0.21, yards over expected 0.34
+
+== H177: the cuts' front rates net of the rusher (112,998 runs)
+  yards to go     net success: repeats 0.38 (bins 0.07, 0.12, 0.50); per run yards +0.01% (90% +0.00 to +0.03) [halves +0.020%, +0.009%]; success +0.01% (90% +0.00 to +0.03) [halves +0.022%, +0.009%]
+  yards to go     net yards  : repeats 0.31 (bins 0.05, -0.01, 0.44); per run yards +0.00% (90% -0.00 to +0.00) [halves +0.002%, +0.000%]; success +0.00% (90% -0.00 to +0.00) [halves +0.002%, -0.001%]
+  field position  net success: repeats 0.23 (bins -0.00, 0.03, 0.32, 0.17, 0.19); per run yards +0.01% (90% -0.00 to +0.01) [halves +0.012%, +0.000%]; success +0.01% (90% -0.00 to +0.02) [halves +0.021%, -0.001%]
+  field position  net yards  : repeats 0.18 (bins -0.17, 0.19, 0.29, 0.09, 0.13); per run yards -0.00% (90% -0.00 to +0.00) [halves +0.000%, -0.003%]; success -0.00% (90% -0.00 to +0.00) [halves +0.000%, -0.002%]
+  win probability net success: repeats 0.21 (bins 0.24, 0.17, 0.18); per run yards +0.03% (90% +0.01 to +0.04) [halves +0.035%, +0.019%]; success +0.01% (90% -0.00 to +0.02) [halves +0.013%, +0.005%]
+  win probability net yards  : repeats 0.26 (bins 0.35, 0.24, 0.11); per run yards -0.00% (90% -0.00 to +0.00) [halves -0.002%, +0.001%]; success -0.00% (90% -0.01 to +0.00) [halves +0.000%, -0.002%]
+  the box         net success: repeats 0.24 (bins 0.23, 0.26, 0.24); per run yards +0.02% (90% +0.01 to +0.04) [halves +0.023%, +0.022%]; success +0.01% (90% +0.00 to +0.02) [halves +0.009%, +0.015%]
+  the box         net yards  : repeats 0.23 (bins 0.21, 0.33, 0.06); per run yards +0.00% (90% -0.00 to +0.01) [halves +0.002%, +0.004%]; success +0.00% (90% -0.00 to +0.00) [halves +0.002%, -0.000%]
+  formation       net success: repeats 0.38 (bins 0.31, 0.42); per run yards +0.02% (90% +0.01 to +0.04) [halves +0.021%, +0.025%]; success +0.02% (90% +0.01 to +0.04) [halves +0.019%, +0.024%]
+  formation       net yards  : repeats 0.35 (bins 0.26, 0.41); per run yards +0.01% (90% +0.00 to +0.02) [halves +0.016%, +0.008%]; success +0.00% (90% -0.00 to +0.01) [halves +0.004%, -0.002%]
+  personnel       net success: repeats 0.30 (bins 0.31, 0.32, 0.27); per run yards +0.01% (90% -0.00 to +0.02) [halves +0.012%, +0.005%]; success +0.01% (90% -0.00 to +0.03) [halves +0.024%, +0.004%]
+  personnel       net yards  : repeats 0.15 (bins 0.16, 0.21, 0.04); per run yards -0.00% (90% -0.00 to +0.00) [halves -0.002%, -0.000%]; success -0.00% (90% -0.00 to +0.00) [halves +0.000%, -0.001%]
+  run direction   net success: repeats 0.38 (bins 0.39, 0.38); per run yards +0.01% (90% +0.00 to +0.02) [halves +0.019%, +0.002%]; success +0.02% (90% +0.00 to +0.03) [halves +0.025%, +0.009%]
+  run direction   net yards  : repeats 0.34 (bins 0.37, 0.31); per run yards +0.00% (90% -0.00 to +0.00) [halves +0.002%, +0.001%]; success +0.00% (90% -0.00 to +0.01) [halves +0.003%, +0.000%]
+
+  strong by the rule: none
+  clear adds of any repeat: 10 of 28; the best repeat: 0.38
