@@ -1,0 +1,15 @@
+== I445: EPA WITH PRIORS AND POOLED SEASONS (the roster-change test, 2019-2024) ==
+    reference: last season's prior, offense: adds +6.87% to last season's rate (90% +1.69 to +11.79); roster sum against the season +0.45 (+0.37 to +0.53, n 256); plays by players with a value 85%
+    reference: last season's prior, defense: adds -4.68% to last season's rate (90% -11.38 to +1.65); roster sum against the season +0.27 (+0.18 to +0.37, n 256); plays by players with a value 87%
+    reference: last season's prior: mean of the two sides +1.10%; values season to season (300+ plays both; priors inflate this) +0.61 (+0.59 to +0.62, n 5307)
+    group prior, offense: adds +6.73% to last season's rate (90% +1.68 to +12.29); roster sum against the season +0.45 (+0.37 to +0.53, n 256); plays by players with a value 85%
+    group prior, defense: adds -4.90% to last season's rate (90% -11.70 to +1.65); roster sum against the season +0.27 (+0.18 to +0.37, n 256); plays by players with a value 87%
+    group prior: mean of the two sides +0.92%; values season to season (300+ plays both; priors inflate this) +0.61 (+0.59 to +0.62, n 5307)
+    pooled three seasons, offense: adds +9.88% to last season's rate (90% +4.06 to +16.39); roster sum against the season +0.47 (+0.38 to +0.54, n 256); plays by players with a value 85%
+    pooled three seasons, defense: adds -5.99% to last season's rate (90% -11.30 to -1.07); roster sum against the season +0.26 (+0.17 to +0.36, n 256); plays by players with a value 87%
+    pooled three seasons: mean of the two sides +1.95%; values season to season (300+ plays both; priors inflate this) +0.80 (+0.80 to +0.81, n 5307)
+    both, offense: adds +9.65% to last season's rate (90% +3.93 to +15.59); roster sum against the season +0.47 (+0.38 to +0.54, n 256); plays by players with a value 85%
+    both, defense: adds -6.22% to last season's rate (90% -11.89 to -0.90); roster sum against the season +0.26 (+0.17 to +0.36, n 256); plays by players with a value 87%
+    both: mean of the two sides +1.71%; values season to season (300+ plays both; priors inflate this) +0.80 (+0.80 to +0.81, n 5307)
+
+  best arm: pooled three seasons, +0.85 points over the reference (pass needs +2 and no side's interval wholly below zero)

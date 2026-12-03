@@ -618,3 +618,24 @@ Arms (each changes one thing, then both):
 - **both.**
 
 **Pass rule:** I445 holds if the best arm's mean gain over offense and defense is at least 2 points above the reference's, and neither side's 90% interval sits wholly below zero. Odds: I445 in `IDEAS.md` (30%).
+
+## Sixth look, I445: the results ([`explore/sixth_look.py`](explore/sixth_look.py), output [`sixth_look.txt`](explore/sixth_look.txt))
+
+The reference reproduced the first look exactly (offense +6.87%, defense −4.68%).
+
+| Arm | Offense | Defense | Mean | Against the reference |
+|---|---|---|---|---|
+| Reference: last season's prior | +6.87% (+1.69 to +11.79) | −4.68% (−11.38 to +1.65) | +1.10% | |
+| Group prior | +6.73% | −4.90% | +0.92% | −0.18 |
+| Pooled three seasons | **+9.88%** (+4.06 to +16.39) | −5.99% (**−11.30 to −1.07**) | +1.95% | +0.85 |
+| Both | +9.65% | −6.22% (−11.89 to −0.90) | +1.71% | +0.61 |
+
+**I445 failed by its rule:** the best arm gains 0.85 points (2 needed), and its defense interval sits wholly below zero.
+
+**What it says:**
+- **Pooling seasons helps offense by 3 points:** offensive player values carry more signal than a season shows.
+- **Pooling makes defense worse.** Defensive plus-minus values hurt the roster-change test in every arm. Defense's per-play credit is the hardest part of VOE: more seasons give the noise more weight, not less.
+- **The group prior changes nothing:** new players' snaps are too few to move a team's sum.
+- The values repeat more when pooled (0.80 against 0.61), but that is the shared seasons, not skill.
+
+The noise wall stands for EPA with priors: the outcome itself has to change. Next by cost is the CEO's H178 with I446 (smoothed or built EPA), which waits for the CEO's odds; then I447.
