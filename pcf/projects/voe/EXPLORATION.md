@@ -639,3 +639,12 @@ The reference reproduced the first look exactly (offense +6.87%, defense −4.68
 - The values repeat more when pooled (0.80 against 0.61), but that is the shared seasons, not skill.
 
 The noise wall stands for EPA with priors: the outcome itself has to change. Next by cost is the CEO's H178 with I446 (smoothed or built EPA), which waits for the CEO's odds; then I447.
+
+## Sixth look, H178 and I446: a smoothed and a built outcome (written before the run, 2026-12-03; the CEO's odds on H178: 40%)
+
+Same harness and reference as I445 (raw EPA with last season's prior: offense +6.87%, defense −4.68%, mean +1.10%). Only the play's outcome changes; the situation's expectation is subtracted as before.
+
+- **H178, smoothed EPA:** each play's EPA replaced by its expected value given parts credited to a group: for passes, sack, QB hit (the pressure stand-in; FTN's pressure isn't in this checkout's tables), interception, completion, air yards, yards after the catch and first down; for runs, yards gained and first down. Fumbles lost and the touchdown-versus-a-yard-short bounce are left out, as luck. Gradient boosting with the situation, fit on the other seasons (no season scores its own plays).
+- **I446, the built outcome:** a linear index of process parts only, weighted by how each moves EPA (fit on the other seasons): sack, QB hit, interception, completion over expected (completion less its probability), air yards on completions, and rushing yards capped at 10 (breakaways tamed).
+
+**Pass rules.** Each holds if its mean gain over offense and defense is at least 1 point above the reference's and neither side's 90% interval sits wholly below zero. A side check: a team's season rate on each outcome, odd weeks against even weeks, against raw EPA's (Claude's 70% that the smoothed outcome repeats better).
