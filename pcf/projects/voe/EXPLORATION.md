@@ -648,3 +648,20 @@ Same harness and reference as I445 (raw EPA with last season's prior: offense +6
 - **I446, the built outcome:** a linear index of process parts only, weighted by how each moves EPA (fit on the other seasons): sack, QB hit, interception, completion over expected (completion less its probability), air yards on completions, and rushing yards capped at 10 (breakaways tamed).
 
 **Pass rules.** Each holds if its mean gain over offense and defense is at least 1 point above the reference's and neither side's 90% interval sits wholly below zero. A side check: a team's season rate on each outcome, odd weeks against even weeks, against raw EPA's (Claude's 70% that the smoothed outcome repeats better).
+
+## Sixth look, H178 and I446: the results ([`explore/seventh_look.py`](explore/seventh_look.py), output [`seventh_look.txt`](explore/seventh_look.txt))
+
+One change made while running, stated: the first look's `plays()` keeps 2016-2024 only, so the situation model for the new outcomes is fit on the other seasons, not the six before. The raw reference is the first look's, unchanged.
+
+| Outcome | Its correlation with EPA | Offense | Defense | Mean | Against raw EPA | Team repeat, odd and even weeks (offense, defense) |
+|---|---|---|---|---|---|---|
+| Raw EPA (reference) | 1 | +6.87% | −4.68% | +1.10% | | 0.57, 0.29 |
+| **H178, smoothed EPA** | 0.94 | **+8.77%** (+3.08 to +14.45) | −4.19% (−10.85 to +2.07) | +2.29% | **+1.19** | 0.59, 0.33 |
+| I446, built outcome | 0.77 | +5.40% | −5.57% (−9.77 to −1.25) | −0.08% | −1.18 | 0.57, 0.34 |
+
+- **H178 clears its pass rule, narrowly** (+1.19 points against +1 needed; defense's interval reaches above zero). It's the CEO's to close. Both sides improve: offense by 1.9 points and defense by 0.5. A team's smoothed rate also repeats a little better (0.59 and 0.33, against 0.57 and 0.29), so Claude's side bet holds weakly.
+- **I446 failed:** the built outcome loses 1.18 points, and its defense sits wholly below zero. Throwing out yards (keeping only completion over expected and capped runs) throws out real value. Killed.
+
+**The case against H178:** the margin is 0.19 points over the bar, inside every interval. Defense is still negative. The smoothing model was fit on the other seasons, later ones included: a mild look-ahead that the build would remove by fitting on earlier seasons only.
+
+**What it says:** removing the luck inside a play (fumbles lost, the touchdown bounce) while keeping the yards helps a little. Rebuilding the play from process parts alone hurts. The noise to remove is the bounce, not the yards.
