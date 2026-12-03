@@ -603,3 +603,18 @@ The squared gap over the eight groups is 44% smaller with replacement level. Val
    - quasi-random absences as instruments (I97);
    - the sorting test (I98);
    - values on each job's nearest outcome (I99): a pass rusher's pressures, a lineman's pass block, a receiver's separation, composed upward.
+
+# Sixth look: the reopening's outcomes, cheapest first (written before the run, 2026-12-03)
+
+The CEO, 2026-12-03: "I like your three outcomes proposed. Test the cheapest one first and proceed from there to the next cheapest test." The dossier ([`DOSSIER.md`](DOSSIER.md)) is the starting point. Order by cost: I445 (EPA with priors and pooled seasons) → I446 with the CEO's H178 (a smoothed or built outcome; waits for the CEO's odds on H178) → I447 (each job's nearest outcome).
+
+## I445: EPA with priors and pooled seasons
+
+The harness is the first look's, unchanged: EPA over the situation's expectation, plus-minus by ridge (alpha 10000), and the roster-change test (each team-season's players' values from last season, weighted by this season's snaps, beside last season's team rate; 2019-2024; 90% intervals by team bootstrap). The reference is the first look's plus-minus with half of last season's value as the prior (offense +6.87%, defense −4.68%, mean +1.10%).
+
+Arms (each changes one thing, then both):
+- **group prior:** a player with no value last season starts at his position group's mean value from last season instead of zero.
+- **pooled:** each fit uses three seasons, weighted 1, 0.5 and 0.25 back, still carrying last season's prior.
+- **both.**
+
+**Pass rule:** I445 holds if the best arm's mean gain over offense and defense is at least 2 points above the reference's, and neither side's 90% interval sits wholly below zero. Odds: I445 in `IDEAS.md` (30%).
