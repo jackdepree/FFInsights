@@ -48,6 +48,51 @@ The common thread: **the outcome is set against the situation the front faced** 
 - **The only alignment source:** the Big Data Bowl's tracking (a one-time research download, part of some 2022 season weeks). Pre-snap x, y for all 22 would give each lineman's alignment. It's a new data source, so it needs the CEO's sign-off (charter).
 - **Timing (rule m):** roles and who was on the field are known after the season only. An in-season run rating can read them only from completed seasons, as a prior. A retrospective run rating could use them in full.
 
-## Next
+## The CEO's answers (2026-12-02)
 
-Claude's view, the expectation frame, the methods (one exploratory) and the pass rules, written before the exploration.
+> I think the in-season expert can use our participation expert model that outputs probabilities for each player on each play too. So I think this expert should be both within and between seasons. No need to download the big data bowl stats. Do all three methods. I am 40% confident that there is a consistent interaction effect between the roles and archetypes values for each player and the measurements for the binned rushes based on gaps and direction of the run. We can find that when a run goes toward a defender that specializes in run defense that the run is less likely to succeed when compared to a run that went towards a player that specializes in pass rush.
+
+- **Both cadences:** an in-season run rating (who was on the field from participation-live's chances, known the morning after; roles from completed seasons) and a between-seasons one (participation and the role table in full). Two experts or two variants, per rule m.
+- **No Big Data Bowl.**
+- **All three methods** (below).
+- **H174 (40%):** a run toward a run-defense specialist succeeds less than one toward a pass-rush specialist.
+
+| # | The claim | CEO | Claude |
+|---|---|---|---|
+| H174 | A run toward a run specialist succeeds less than one toward a pass-rush specialist | 40% | 25%, about 2 points of success rate (80% −1 to +5) |
+| I435 | (H174's plain twin, Claude's idea) more run specialists on the field lower run success, whatever the direction | | 45%, about 1.5 points per sd (80% 0 to 4) |
+
+**How "toward" is read (a technical call, for veto):** depth charts list the ends by side (LE, RE), and the play-by-play gives each run's side (left, middle, right) and gap (end, tackle, guard). The offense's left is the defense's right. A run to the end or tackle gap is "toward" that side's end and outside linebacker; a run up the middle (guard gap) is toward the interior linemen. Depth-chart sides are the listed ones, not the play's alignment (fronts flip to the strength of the formation), so this is a noisy reading, and noise pulls H174 toward zero.
+
+## What we expect (the frame, written after the hunches)
+
+**A goalkeeper behind a back four.** The front is the keeper: it owns the stuffs and the short gains (frequency). The long runs (severity) get past it and are the second level's: linebackers, safeties, the box count. So:
+- yards under expected per run will repeat less than stuffs did (a front's stuff rate is mostly its own; yards carry the back seven's noise);
+- the box count and the situation will explain more of a run than any front rating (the offense picks its runs against light boxes);
+- dline-play's run rating hurt bottom-up because stuffs aren't what decides the margin; a severity-aware rating should at least tie, not hurt;
+- roles will matter more on the field than by direction: who is out there (I435) more than where the run went (H174), since the listed side is a noisy guess.
+
+## Methods (the CEO, 2026-12-02: "Do all three methods")
+
+1. **The ladder (H172, H173, I434).** Designed runs (no scrambles or kneels), 2016-2024. Each defense's and offense's rates by down: yards a carry, yards less the yards to go, the 20-yard rate, the spread of yards. Season to date, shrunk to the league; walk-forward. Each measure's consistency (split halves, odd against even games, stepped up to a season) and its add beside dline-play's rating and each side's plain yards a carry. Then H173: front × line interactions in the same bins.
+2. **Expected yards first (H174, I435).** Each run's expected yards and success from its situation: down, distance, field position, score and time, the box (participation after the season; FTN's box in season from 2022), the run's side and gap. The front's rating is then yards and success under expected. Roles join here: the run-specialist weight of who was on the field (participation-live's chances in season, participation after it; the role table from completed seasons in season), and of the defender the run went toward.
+3. **Exploratory: each run's whole distribution.** One ordered model gives each run's chances of a loss or no gain, 1-3 yards, 4-9, 10-19 and 20 or more, with each front's shape (frequency and severity apart). It assumes a front's shape repeats better than its average. Cost: a session; ordered logistic, walk-forward.
+
+**The target for "pays":** each run's success (EPA above zero) and yards, per run; and, at the game, the front's run EPA allowed (team-strength's unit check). The yardstick beside both: dline-play's `front_run_next_game` and each side's plain yards a carry. A tie goes to the simpler (rule k): plain yards a carry.
+
+## The noise ceiling (first)
+
+How much each run measure repeats within a season, by down; how much a run's yards a hindsight model with the box and the situation explains; the shuffled-copies size.
+
+## Pass rules (written 2026-12-02, before any test)
+
+| Bet | Held if | Pays if |
+|---|---|---|
+| H172 (CEO 30%, Claude 20%) | At least one category measure repeats (stepped-up split halves 0.5 or more) **and** clearly adds (90% interval above zero) to the front's run forecast beside dline-play's rating and plain yards a carry | The same add, on run EPA allowed at the game |
+| H173 (CEO 30%, Claude 15%) | A front × line interaction in the bins is clear and beats the additive forecast per run | Clearly, per run |
+| I434 (Claude 35%) | Both sides' bin rates, added, beat each side's plain yards a carry per run, clearly | The same |
+| H174 (CEO 40%, Claude 25%) | The run-specialist weight of the defender the run went toward lowers success, clearly, beside the on-field weight (I435), and has the same sign in 2016-2019 and 2020-2024 | It adds to the expected-yards forecast per run, clearly |
+| I435 (Claude 45%) | The on-field run-specialist weight lowers success, clearly, beside the box and the situation | The same |
+| Method 3 | A report: does the distribution model's front shape repeat better than the mean (split halves), and does it beat method 2's expected success per run | |
+
+Intervals resample season-weeks (2,000 draws), as team-strength did. Discovery only; the 2025 vault stays closed.
