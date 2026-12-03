@@ -133,3 +133,11 @@ Each bin's front rate is measured four ways (yards a carry, yards less to go, su
 | H176: a front's run rating should adjust for the rusher it faces | 40% | 45%, about +0.05% a run (80% −0.01% to +0.15%) | **Real:** the ball carrier's rating (his yards and success over expected to date, all earlier games, shrunk by 100 carries) clearly adds per run beside the base (the expected run, both sides' plain yards a carry, dline-play), with a gain above zero in both halves. **Pays:** the front's rating rebuilt from runs less the rusher's rating ties or beats the raw front rating at the game |
 | I440: the front's rating adjusted for its schedule | | 25%, about +0.1% at the game (80% −0.2% to +0.5%) | Clearly beats the raw rating at the game |
 | I441: the front's overall success to date at the game | | 55%, about +0.3% (80% 0% to +0.7%) | Clearly adds at the game beside plain yards a carry and dline-play; the cuts' success rates then add nothing |
+
+## H177: the bins net of the rusher (2026-12-03, before any test)
+
+> The CEO: "So does that mean the combination of our binned measures and the rusher's yards over expected will create a stronger method of binned measures when accounting for the rusher?" ... "I am 25% confident for this new hunch, please test now."
+
+| Bet | CEO | Claude | Held if |
+|---|---|---|---|
+| H177 | 25% | 10%, about +0.01% a run (80% −0.01% to +0.04%) | One of the seven cuts' front rates, rebuilt from runs net of the rusher (success over expected less his rating; yards over expected less his), repeats 0.5 or more and clearly adds per run beside the base, the cut's bins as plain categories and the rusher's rating, above zero in both halves |
