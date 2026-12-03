@@ -1,0 +1,48 @@
+Designed runs 2016-2024: 113,757; a defense faces 395 a season
+  by down: 1 221, 2 130, 3 38, 4 7
+
+== The noise ceiling
+  a run's yards: mean 4.31, sd 6.29; success 0.403; 20+ yards 0.0243
+  how much each defense measure repeats within a season (odd against even games, stepped up to a season):
+    all downs:   stuff 0.65, succ 0.51, ypc 0.38, gap 0.44, r20 0.26, var 0.06
+    down 1:      succ 0.36, ypc 0.32, gap 0.28, r20 0.20, var 0.04
+    down 2:      succ 0.35, ypc 0.08, gap 0.28, r20 -0.14, var -0.30
+    down 3:      succ 0.14, ypc -0.05, gap 0.12, r20 0.12, var 0.07
+    the offense, all downs: succ 0.54, ypc 0.54
+
+  per-run frame: 112,998 runs with every input (dline-play's rating joins 99.3%)
+
+== How much of a run the situation and the plain rates explain (leave-one-season-out)
+  yards, situation: explains 1.37%
+  yards, + both plain yards a carry + dline-play: explains 1.54%
+  success, situation: explains 4.34%
+  success, + both plain yards a carry + dline-play: explains 4.48%
+
+== H172: the defense's measures in the run's down, beside the base
+  all four: yards +0.02% (90% +0.00 to +0.04); success +0.02% (90% +0.00 to +0.04)
+  d_ypc alone: yards -0.00% (90% -0.01 to +0.00); success +0.00% (90% -0.00 to +0.01)
+  d_gap alone: yards -0.00% (90% -0.01 to +0.00); success +0.01% (90% -0.00 to +0.02)
+  d_r20 alone: yards -0.00% (90% -0.00 to -0.00); success -0.00% (90% -0.01 to -0.00)
+  d_var alone: yards +0.01% (90% -0.00 to +0.02); success +0.00% (90% -0.00 to +0.01)
+  the same measures over all downs (not by down): yards +0.01% (90% -0.00 to +0.02); success +0.01% (90% -0.00 to +0.03)
+    yards per sd of d_ypc: +0.124 (90% +0.066 to +0.177)
+    yards per sd of d_gap: -0.124 (90% -0.299 to +0.046)
+    yards per sd of d_r20: +0.038 (90% -0.010 to +0.085)
+    yards per sd of d_var: -0.145 (90% -0.188 to -0.103)
+
+== I434: both sides' down measures, added, against both sides' plain yards a carry
+  replacing: yards +0.00% (90% -0.04 to +0.05); success +0.00% (90% -0.04 to +0.04)
+  added to the plain rates: yards +0.04% (90% +0.02 to +0.07); success +0.04% (90% +0.02 to +0.07)
+
+== H173: front x offense interactions in the down
+  the four products, 2016-2024: yards -0.00% (90% -0.01 to +0.01); success -0.00% (90% -0.01 to +0.01)
+    yards per sd of x_ypc: +0.027 (90% -0.035 to +0.086)
+    yards per sd of x_gap: -0.171 (90% -0.287 to -0.052)
+    yards per sd of x_r20: -0.001 (90% -0.043 to +0.046)
+    yards per sd of x_var: +0.015 (90% -0.022 to +0.056)
+  the defense's down yards x line-play's run rating, 2021-2024 (52,533 runs): yards -0.00% (90% -0.00 to +0.00); success -0.00% (90% -0.01 to +0.01)
+    yards per sd x sd: +0.001 (90% -0.053 to +0.047)
+
+== Pays at the game (H172): the front's run EPA allowed a run, team-games
+  4,702 team-games; the measures beside plain yards a carry and dline-play: +0.37% (90% +0.06 to +0.69)
+  dline-play's run rating beside plain yards a carry: +0.03% (90% -0.16 to +0.22)
