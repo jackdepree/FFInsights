@@ -682,3 +682,31 @@ Each player is valued on the plays credited to him, per snap at his job, shrunk 
 Each job's roster sum (this season's snap shares times last season's values) enters the roster-change test as its own column beside last season's rate, fit on earlier seasons only (2019-2024).
 
 **Pass rule:** I447 holds if its mean gain over offense and defense is at least 1 point above smoothed plus-minus's (+2.29%) and neither side's 90% interval sits wholly below zero. Claude's odds stay as written (40%, against I445's best arm); against the new reference, Claude's 30%.
+
+## Sixth look, I447: the results ([`explore/eighth_look.py`](explore/eighth_look.py), output [`eighth_look.txt`](explore/eighth_look.txt))
+
+| Job | Values season to season |
+|---|---|
+| QB (smoothed EPA a dropback) | 0.43 |
+| Backs (smoothed EPA a carry) | 0.45 |
+| Receivers (smoothed EPA a target) | 0.38 |
+| Pass rush (sacks and hits a pass snap) | **0.75** |
+| Coverage (passes defended and picks a pass snap) | 0.50 |
+| Run defense (tackles for loss a run snap) | 0.56 |
+
+| Roster-change test | Offense | Defense | Mean |
+|---|---|---|---|
+| Raw plus-minus | +6.87% | −4.68% | +1.10% |
+| Smoothed plus-minus (H178) | **+8.77%** | −4.19% | +2.29% |
+| **I447, jobs composed upward** | +7.03% (+2.20 to +11.76) | **+2.45%** (−1.52 to +6.50) | **+4.74%** |
+
+**I447 holds by its rule:** +2.45 points over smoothed plus-minus (1 needed), and neither side sits wholly below zero. Graduated.
+
+**What it says:**
+- **Defense is solved first by crediting jobs.** It's the first time in six looks that defensive values carry to the next season's team positively. The six-month wall was plus-minus spreading defensive credit across 11 players; sacks, hits, deflections and tackles for loss name the player.
+- **Offense is still better by smoothed plus-minus** (+8.77% against +7.03%): offensive play involves the whole unit, and plus-minus picks up the linemen that job credit can't.
+- Pass rush is the most repeatable job value in VOE so far (0.75).
+
+**The case against:** three columns per side against one; with about 30 teams a season, extra columns can fit noise, though each is fit on earlier seasons only and scored held out. Defense's interval still reaches below zero. The credits are box-score counts (sacks, hits, deflections), so this is partly a box-score prior, as RAPM's practitioners use.
+
+New idea from it: I448, the hybrid (smoothed plus-minus on offense, jobs on defense, or both together).
