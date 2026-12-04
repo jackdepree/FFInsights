@@ -514,6 +514,19 @@ Team-strength's missing units; player opportunity and fantasy (who is good at hi
 3. The earlier-seasons check, then the vault.
 4. RESULTS.md, findings, registry.
 
-## Open for the CEO
+## The CEO's answers (2026-12-04)
 
-See the closing questions in the reopening's chat; answers go here when given.
+- **What VOE is for: everything.** "I would want VOE to be like our internal benchmark for almost everything ... our North Star, our foundation ... the center of our connectome." A strong feature for team forecasts, player rankings that tell a story, and fantasy and betting inputs, unless it proves inconsistent, unreliable or weak. So the build reports VOE on every downstream board it can reach (team-strength, player opportunity, the yardstick), not one ship gate.
+- **Each lineman, not just the unit.** "I still want to attempt to do it for each lineman. And if there's constraints, I want you to tell me." The method the CEO describes (H180): the learned play model, each player simulated on and off the field, on both the realized and the expected outcome (the old VOE's four cells). The unit value is split among the five, allocated by roles (more to a run-blocking lineman on runs), and a stand-in gets the value of the plays he plays, not the starter.
+- **Units: expected points.** Every job metric (a pressure, a deflection, yards after the catch over expected) is converted to its expected-points value a play. Win probability added (or its sign) is acceptable; wins are not used now: "football is a game of points".
+- **Both cadences.** Between seasons from participation (who was on the field); within the season, the same values spread over each player's on-field probability from participation-live: noisier and smoother, but live.
+- **Roles and archetypes throughout:** job metrics are chosen per role, not per position label ("the roles and archetypes describe individual players better than a standard position label").
+- **Defense is the weakest link, coverage most of all.** The CEO's hunches on coverage: H179 (targets against a defender, against the receiver's usual share), H181 (the ball's destination as the defense's error).
+- **The brief as drafted:** "I think you did a great job with the agreement/brief."
+
+## Constraints the CEO asked to hear
+
+1. **Free data doesn't name the covering defender.** Play-by-play names the targeted receiver and, on a deflection or pick, the defender; participation names who was on the field, not who covered whom. H179 needs a stand-in: the receiver's target share while each defender is on the field against his share otherwise (a plus-minus on target share), with roles for alignment (slot or outside, box or deep safety).
+2. **Linemen play together about 95% of snaps** (L2, L3). On-off comparisons for a lineman lean on the few plays a backup plays: injuries, rotations, blowouts. Values for each lineman will be wide; the stand-in plays are the information.
+3. **The four-cell knockout was tried before** (the first and second looks: slots and knockout added nothing beside the plus-minus sum, H75). What's new now is the job outcomes and roles as inputs; the build tests whether that changes it.
+4. **Converting job metrics to points** needs each metric's expected-points value from a model of the play; the conversion itself adds noise and must be checked against the unconverted version.
