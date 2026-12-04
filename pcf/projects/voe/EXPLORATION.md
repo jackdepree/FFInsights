@@ -710,3 +710,7 @@ Each job's roster sum (this season's snap shares times last season's values) ent
 **The case against:** three columns per side against one; with about 30 teams a season, extra columns can fit noise, though each is fit on earlier seasons only and scored held out. Defense's interval still reaches below zero. The credits are box-score counts (sacks, hits, deflections), so this is partly a box-score prior, as RAPM's practitioners use.
 
 New idea from it: I448, the hybrid (smoothed plus-minus on offense, jobs on defense, or both together).
+
+## Sixth look, I448: the hybrid (written before the run, 2026-12-03; the CEO: "Yes please try the hybrid")
+
+Each side gets I447's job sums plus the smoothed plus-minus roster sum as one more column, in the same roster-change test. **Pass rule:** I448 holds if its mean gain is at least 1 point above I447's (+4.74%) and neither side's 90% interval sits wholly below zero. Odds in `IDEAS.md` (55%).
