@@ -603,3 +603,180 @@ The squared gap over the eight groups is 44% smaller with replacement level. Val
    - quasi-random absences as instruments (I97);
    - the sorting test (I98);
    - values on each job's nearest outcome (I99): a pass rusher's pressures, a lineman's pass block, a receiver's separation, composed upward.
+
+# Sixth look: the reopening's outcomes, cheapest first (written before the run, 2026-12-03)
+
+The CEO, 2026-12-03: "I like your three outcomes proposed. Test the cheapest one first and proceed from there to the next cheapest test." The dossier ([`DOSSIER.md`](DOSSIER.md)) is the starting point. Order by cost: I445 (EPA with priors and pooled seasons) → I446 with the CEO's H178 (a smoothed or built outcome; waits for the CEO's odds on H178) → I447 (each job's nearest outcome).
+
+## I445: EPA with priors and pooled seasons
+
+The harness is the first look's, unchanged: EPA over the situation's expectation, plus-minus by ridge (alpha 10000), and the roster-change test (each team-season's players' values from last season, weighted by this season's snaps, beside last season's team rate; 2019-2024; 90% intervals by team bootstrap). The reference is the first look's plus-minus with half of last season's value as the prior (offense +6.87%, defense −4.68%, mean +1.10%).
+
+Arms (each changes one thing, then both):
+- **group prior:** a player with no value last season starts at his position group's mean value from last season instead of zero.
+- **pooled:** each fit uses three seasons, weighted 1, 0.5 and 0.25 back, still carrying last season's prior.
+- **both.**
+
+**Pass rule:** I445 holds if the best arm's mean gain over offense and defense is at least 2 points above the reference's, and neither side's 90% interval sits wholly below zero. Odds: I445 in `IDEAS.md` (30%).
+
+## Sixth look, I445: the results ([`explore/sixth_look.py`](explore/sixth_look.py), output [`sixth_look.txt`](explore/sixth_look.txt))
+
+The reference reproduced the first look exactly (offense +6.87%, defense −4.68%).
+
+| Arm | Offense | Defense | Mean | Against the reference |
+|---|---|---|---|---|
+| Reference: last season's prior | +6.87% (+1.69 to +11.79) | −4.68% (−11.38 to +1.65) | +1.10% | |
+| Group prior | +6.73% | −4.90% | +0.92% | −0.18 |
+| Pooled three seasons | **+9.88%** (+4.06 to +16.39) | −5.99% (**−11.30 to −1.07**) | +1.95% | +0.85 |
+| Both | +9.65% | −6.22% (−11.89 to −0.90) | +1.71% | +0.61 |
+
+**I445 failed by its rule:** the best arm gains 0.85 points (2 needed), and its defense interval sits wholly below zero.
+
+**What it says:**
+- **Pooling seasons helps offense by 3 points:** offensive player values carry more signal than a season shows.
+- **Pooling makes defense worse.** Defensive plus-minus values hurt the roster-change test in every arm. Defense's per-play credit is the hardest part of VOE: more seasons give the noise more weight, not less.
+- **The group prior changes nothing:** new players' snaps are too few to move a team's sum.
+- The values repeat more when pooled (0.80 against 0.61), but that is the shared seasons, not skill.
+
+The noise wall stands for EPA with priors: the outcome itself has to change. Next by cost is the CEO's H178 with I446 (smoothed or built EPA), which waits for the CEO's odds; then I447.
+
+## Sixth look, H178 and I446: a smoothed and a built outcome (written before the run, 2026-12-03; the CEO's odds on H178: 40%)
+
+Same harness and reference as I445 (raw EPA with last season's prior: offense +6.87%, defense −4.68%, mean +1.10%). Only the play's outcome changes; the situation's expectation is subtracted as before.
+
+- **H178, smoothed EPA:** each play's EPA replaced by its expected value given parts credited to a group: for passes, sack, QB hit (the pressure stand-in; FTN's pressure isn't in this checkout's tables), interception, completion, air yards, yards after the catch and first down; for runs, yards gained and first down. Fumbles lost and the touchdown-versus-a-yard-short bounce are left out, as luck. Gradient boosting with the situation, fit on the other seasons (no season scores its own plays).
+- **I446, the built outcome:** a linear index of process parts only, weighted by how each moves EPA (fit on the other seasons): sack, QB hit, interception, completion over expected (completion less its probability), air yards on completions, and rushing yards capped at 10 (breakaways tamed).
+
+**Pass rules.** Each holds if its mean gain over offense and defense is at least 1 point above the reference's and neither side's 90% interval sits wholly below zero. A side check: a team's season rate on each outcome, odd weeks against even weeks, against raw EPA's (Claude's 70% that the smoothed outcome repeats better).
+
+## Sixth look, H178 and I446: the results ([`explore/seventh_look.py`](explore/seventh_look.py), output [`seventh_look.txt`](explore/seventh_look.txt))
+
+One change made while running, stated: the first look's `plays()` keeps 2016-2024 only, so the situation model for the new outcomes is fit on the other seasons, not the six before. The raw reference is the first look's, unchanged.
+
+| Outcome | Its correlation with EPA | Offense | Defense | Mean | Against raw EPA | Team repeat, odd and even weeks (offense, defense) |
+|---|---|---|---|---|---|---|
+| Raw EPA (reference) | 1 | +6.87% | −4.68% | +1.10% | | 0.57, 0.29 |
+| **H178, smoothed EPA** | 0.94 | **+8.77%** (+3.08 to +14.45) | −4.19% (−10.85 to +2.07) | +2.29% | **+1.19** | 0.59, 0.33 |
+| I446, built outcome | 0.77 | +5.40% | −5.57% (−9.77 to −1.25) | −0.08% | −1.18 | 0.57, 0.34 |
+
+- **H178 clears its pass rule, narrowly** (+1.19 points against +1 needed; defense's interval reaches above zero). It's the CEO's to close. Both sides improve: offense by 1.9 points and defense by 0.5. A team's smoothed rate also repeats a little better (0.59 and 0.33, against 0.57 and 0.29), so Claude's side bet holds weakly.
+- **I446 failed:** the built outcome loses 1.18 points, and its defense sits wholly below zero. Throwing out yards (keeping only completion over expected and capped runs) throws out real value. Killed.
+
+**The case against H178:** the margin is 0.19 points over the bar, inside every interval. Defense is still negative. The smoothing model was fit on the other seasons, later ones included: a mild look-ahead that the build would remove by fitting on earlier seasons only.
+
+**What it says:** removing the luck inside a play (fumbles lost, the touchdown bounce) while keeping the yards helps a little. Rebuilding the play from process parts alone hurts. The noise to remove is the bounce, not the yards.
+
+**H178 closed as held by the CEO** (2026-12-03: "H178 is held"). Smoothed EPA is now the reference outcome.
+
+## Sixth look, I447: each job on its nearest outcome, composed upward (written before the run, 2026-12-03)
+
+Each player is valued on the plays credited to him, per snap at his job, shrunk toward zero, from last season, the way nflWAR credits only who was involved:
+- **QB:** smoothed EPA over expected on his dropbacks (shrunk by 200).
+- **Backs:** smoothed EPA over expected on his carries (shrunk by 100).
+- **Receivers:** smoothed EPA over expected on his targets (shrunk by 60).
+- **Pass rushers (any defender):** sacks (half sacks as half) and QB hits per pass snap on the field, over the league rate (shrunk by 300 snaps).
+- **Coverage (any defender):** passes defended and interceptions per pass snap, over the league rate (shrunk by 300).
+- **Run defense (any defender):** tackles for loss per run snap, over the league rate (shrunk by 300).
+- **Linemen on offense:** nothing is credited to them (L7: the team carries it).
+
+Each job's roster sum (this season's snap shares times last season's values) enters the roster-change test as its own column beside last season's rate, fit on earlier seasons only (2019-2024).
+
+**Pass rule:** I447 holds if its mean gain over offense and defense is at least 1 point above smoothed plus-minus's (+2.29%) and neither side's 90% interval sits wholly below zero. Claude's odds stay as written (40%, against I445's best arm); against the new reference, Claude's 30%.
+
+## Sixth look, I447: the results ([`explore/eighth_look.py`](explore/eighth_look.py), output [`eighth_look.txt`](explore/eighth_look.txt))
+
+| Job | Values season to season |
+|---|---|
+| QB (smoothed EPA a dropback) | 0.43 |
+| Backs (smoothed EPA a carry) | 0.45 |
+| Receivers (smoothed EPA a target) | 0.38 |
+| Pass rush (sacks and hits a pass snap) | **0.75** |
+| Coverage (passes defended and picks a pass snap) | 0.50 |
+| Run defense (tackles for loss a run snap) | 0.56 |
+
+| Roster-change test | Offense | Defense | Mean |
+|---|---|---|---|
+| Raw plus-minus | +6.87% | −4.68% | +1.10% |
+| Smoothed plus-minus (H178) | **+8.77%** | −4.19% | +2.29% |
+| **I447, jobs composed upward** | +7.03% (+2.20 to +11.76) | **+2.45%** (−1.52 to +6.50) | **+4.74%** |
+
+**I447 holds by its rule:** +2.45 points over smoothed plus-minus (1 needed), and neither side sits wholly below zero. Graduated.
+
+**What it says:**
+- **Defense is solved first by crediting jobs.** It's the first time in six looks that defensive values carry to the next season's team positively. The wall in every look was plus-minus spreading defensive credit across 11 players; sacks, hits, deflections and tackles for loss name the player.
+- **Offense is still better by smoothed plus-minus** (+8.77% against +7.03%): offensive play involves the whole unit, and plus-minus picks up the linemen that job credit can't.
+- Pass rush is the most repeatable job value in VOE so far (0.75).
+
+**The case against:** three columns per side against one; with about 30 teams a season, extra columns can fit noise, though each is fit on earlier seasons only and scored held out. Defense's interval still reaches below zero. The credits are box-score counts (sacks, hits, deflections), so this is partly a box-score prior, as RAPM's practitioners use.
+
+New idea from it: I448, the hybrid (smoothed plus-minus on offense, jobs on defense, or both together).
+
+## Sixth look, I448: the hybrid (written before the run, 2026-12-03; the CEO: "Yes please try the hybrid")
+
+Each side gets I447's job sums plus the smoothed plus-minus roster sum as one more column, in the same roster-change test. **Pass rule:** I448 holds if its mean gain is at least 1 point above I447's (+4.74%) and neither side's 90% interval sits wholly below zero. Odds in `IDEAS.md` (55%).
+
+## Sixth look, I448: the results ([`explore/ninth_look.py`](explore/ninth_look.py), output [`ninth_look.txt`](explore/ninth_look.txt))
+
+| Version | Offense | Defense | Mean |
+|---|---|---|---|
+| I447, jobs only (reproduced) | +7.03% | **+2.45%** | +4.74% |
+| **I448, jobs plus smoothed plus-minus on both sides** | **+10.06%** (+3.70 to +15.78) | −3.37% (−9.76 to +2.70) | +3.34% |
+| Side check: plus-minus on offense, jobs on defense | +8.77% | +2.45% | +5.61% |
+
+**I448 failed by its rule** (−1.39 points against I447). Killed.
+
+**What it says:** the two kinds of value split cleanly by side.
+- **Offense:** jobs and plus-minus add to each other (+10.06%, the best offense in six looks). Plus-minus carries what jobs can't credit: the linemen and the unit.
+- **Defense:** plus-minus hurts wherever it goes (−5.8 points when added to the jobs). Defensive plus-minus is noise; defense's value is in its credited jobs.
+
+The best of each side together (offense's hybrid, defense's jobs) would read about +6.26% mean, but that is picked after seeing the results. It goes in as I449, to be confirmed on seasons that didn't pick it, not claimed here.
+
+## Sixth look, I449: the earlier-seasons check (written before the run, 2026-12-03; the CEO: "Yes please test i449")
+
+I449 was picked on 2019-2024, so it's scored on **2017 and 2018** as test seasons. Too few seasons come before them to fit on earlier seasons alone, so each test season's column weights are fit on all the other seasons (2017-2024). That's a look-ahead in the weights only; the player values stay point-in-time. I447 is scored the same way beside it. **Pass rule:** I449 holds if its mean gain is at least 1 point above I447's on 2017-2018 and neither side's 90% interval sits wholly below zero. About 64 team-seasons a side, so the intervals will be wide.
+
+## Sixth look, I449: the results ([`explore/tenth_look.py`](explore/tenth_look.py), output [`tenth_look.txt`](explore/tenth_look.txt))
+
+| 2017-2018 (seasons that didn't pick it) | Offense | Defense | Mean |
+|---|---|---|---|
+| I447, jobs only | −3.06% (−18.57 to +14.02) | +1.59% (−6.07 to +8.16) | −0.73% |
+| **I449** | **+8.67%** (−7.23 to +26.60) | +1.59% | **+5.13%** |
+
+**I449 holds by its rule:** +5.86 points over I447, and neither side sits wholly below zero. Graduated, flagged as resting on two seasons with wide intervals.
+
+- **Defense's job values hold up on the seasons that didn't pick them** (+1.59%, as in 2019-2024's +2.45%). Two windows, both positive.
+- **Offense needs plus-minus:** offense's job values alone turned negative on 2017-2018 (−3.06%); with plus-minus they're +8.67%. Offense's job credit isn't enough on its own.
+
+**VOE's shape after the sixth look:** offense values from smoothed plus-minus plus credited jobs; defense values from credited jobs only (pass rush, coverage, run defense). The vault (2025) stays closed for the build.
+
+## Sixth look, I450-I454 (written before the run, 2026-12-03; the CEO: "Yes please proceed with the tests")
+
+Reference: I449 on 2019-2024 (offense: job sums plus smoothed plus-minus; defense: job sums), the roster-change test as before. Each idea changes one thing.
+
+| Idea | Change | Pass rule (against I449) |
+|---|---|---|
+| I450 | Every job value pooled over three seasons (weights 1, 0.5, 0.25) | Mean +1 point |
+| I451 | Run defense credited on stuffs (runs of 0 yards or less: solo tackles 1, assists 0.5) beside tackles for loss | Defense +1 point |
+| I452 | Offense's jobs nearer the job: QB on completion over expected a dropback; receivers on yards after the catch over expected (`xyac_mean_yardage`) a target; backs on yards over the league's mean for the down, distance band and field band, a carry | Offense +1 point |
+| I453 | The smoothing fit on earlier seasons only (2016 has none before it in this table, so it's left raw); plus-minus alone, as in H178 | Mean above raw EPA plus-minus's +1.10% |
+| I454 | Changed before the run, stated: roles' `t1_rush_per_pass` is a rate of pressure plays, not a share of snaps spent rushing, so it can't be the denominator. Instead, pass rush, coverage and run defense are each measured over the **player's position group's** rate, not the league's | Defense +1 point |
+
+Every rule also needs no side's 90% interval wholly below zero.
+
+## Sixth look, I450-I454: the results ([`explore/eleventh_look.py`](explore/eleventh_look.py), output [`eleventh_look.txt`](explore/eleventh_look.txt))
+
+| Idea | Offense | Defense | Mean | Against I449 | Verdict |
+|---|---|---|---|---|---|
+| I449 (reference) | +10.06% | +2.45% | +6.25% | | |
+| I450 pooled job values | +11.39% | +3.15% | +7.27% | mean +1.02 | **holds, barely** |
+| I451 stuffs | +10.06% | +3.17% | +6.62% | defense +0.73 | fails |
+| I452 offense's jobs nearer the job | **+11.98%** | +2.45% | +7.21% | offense +1.92 | **holds** |
+| I454 defense over the position group's rate | +10.06% | **+5.97%** (+1.83 to +10.24) | **+8.01%** | defense +3.52 | **holds** |
+| I453 smoothing on earlier seasons only (plus-minus alone) | +8.35% | −6.04% | +1.15% | against raw EPA's +1.10% | holds by the rule, but see below |
+
+- **I454 is the biggest step:** measured against his own position group, a defender's job value carries. **Defense's interval sits wholly above zero for the first time in VOE.** A corner's sack rate against the league's mixes the job with the position; against corners, it's the player.
+- **I452:** offense gains when the QB is measured on completion over expected, receivers on yards after the catch over expected and backs on yards over expected, rather than each sharing the play's EPA.
+- **I450:** pooling three seasons helps both sides a little.
+- **I451 fails:** stuffs add little beside tackles for loss.
+
+**I453 contradicts part of H178.** With the smoothing fit on earlier seasons only, smoothed plus-minus beats raw by just +0.05 points (H178's +1.19 had the look-ahead in it). Offense still gains (+8.35% against +6.87%), but defense loses (−6.04% against −4.68%). Smoothing's gain was mostly look-ahead; the build should use the earlier-seasons fit, and I449's plus-minus column should be rebuilt with it before anything ships. H178 stays as the CEO closed it, with this noted in its row.

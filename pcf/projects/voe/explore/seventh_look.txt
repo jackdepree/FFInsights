@@ -1,0 +1,24 @@
+  smoothed: correlation with the play's EPA 0.94; sd 1.290 against EPA's 1.385
+  built: correlation with the play's EPA 0.77; sd 1.069 against EPA's 1.385
+
+== TEAM REPEATS (a team's season rate on each outcome, 2016-2024) ==
+    raw EPA (reference), offense: a team's season rate, odd weeks against even +0.57 (+0.50 to +0.63, n 288)
+    raw EPA (reference), defense: a team's season rate, odd weeks against even +0.29 (+0.20 to +0.38, n 288)
+  == raw EPA (reference): the roster-change test (target: raw EPA over expected) ==
+    raw EPA (reference), offense: adds +6.87% to last season's rate (90% +1.69 to +11.79); roster sum against the season +0.45 (+0.37 to +0.53, n 256); plays by players with a value 85%
+    raw EPA (reference), defense: adds -4.68% to last season's rate (90% -11.38 to +1.65); roster sum against the season +0.27 (+0.18 to +0.37, n 256); plays by players with a value 87%
+    mean of the two sides +1.10%; values season to season (300+ plays both) +0.61 (+0.59 to +0.62, n 5307)
+    H178 smoothed EPA, offense: a team's season rate, odd weeks against even +0.59 (+0.52 to +0.65, n 288)
+    H178 smoothed EPA, defense: a team's season rate, odd weeks against even +0.33 (+0.24 to +0.42, n 288)
+  == H178 smoothed EPA: the roster-change test (target: raw EPA over expected) ==
+    H178 smoothed EPA, offense: adds +8.77% to last season's rate (90% +3.08 to +14.45); roster sum against the season +0.46 (+0.37 to +0.54, n 256); plays by players with a value 85%
+    H178 smoothed EPA, defense: adds -4.19% to last season's rate (90% -10.85 to +2.07); roster sum against the season +0.28 (+0.18 to +0.37, n 256); plays by players with a value 87%
+    mean of the two sides +2.29%; values season to season (300+ plays both) +0.63 (+0.62 to +0.64, n 5307)
+    I446 built outcome, offense: a team's season rate, odd weeks against even +0.57 (+0.50 to +0.63, n 288)
+    I446 built outcome, defense: a team's season rate, odd weeks against even +0.34 (+0.26 to +0.43, n 288)
+  == I446 built outcome: the roster-change test (target: raw EPA over expected) ==
+    I446 built outcome, offense: adds +5.40% to last season's rate (90% +0.39 to +9.65); roster sum against the season +0.42 (+0.33 to +0.50, n 256); plays by players with a value 85%
+    I446 built outcome, defense: adds -5.57% to last season's rate (90% -9.77 to -1.25); roster sum against the season +0.23 (+0.13 to +0.33, n 256); plays by players with a value 87%
+    mean of the two sides -0.08%; values season to season (300+ plays both) +0.61 (+0.60 to +0.62, n 5307)
+  H178 smoothed EPA: +1.19 points over raw EPA (pass needs +1 and no side's interval wholly below zero)
+  I446 built outcome: -1.18 points over raw EPA (pass needs +1 and no side's interval wholly below zero)

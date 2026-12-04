@@ -1,0 +1,28 @@
+== I449 (reference) ==
+    offense: adds +10.06% to last season's rate (90% +3.80 to +15.59); each job's roster sum against the season: qb +0.38 (+0.28 to +0.46, n 256), back +0.31 (+0.21 to +0.40, n 256), receiver +0.33 (+0.24 to +0.42, n 256), pm +0.46 (+0.37 to +0.54, n 256)
+    defense: adds +2.45% to last season's rate (90% -1.52 to +6.50); each job's roster sum against the season: rush +0.18 (+0.08 to +0.28, n 256), cover +0.12 (+0.02 to +0.22, n 256), run_d +0.22 (+0.11 to +0.31, n 256)
+  mean +6.25%
+== I450 (job values pooled over three seasons) ==
+    offense: adds +11.39% to last season's rate (90% +4.65 to +17.74); each job's roster sum against the season: qb +0.38 (+0.29 to +0.47, n 256), back +0.35 (+0.25 to +0.43, n 256), receiver +0.37 (+0.28 to +0.45, n 256), pm +0.46 (+0.37 to +0.54, n 256)
+    defense: adds +3.15% to last season's rate (90% -0.41 to +7.07); each job's roster sum against the season: rush +0.19 (+0.09 to +0.29, n 256), cover +0.15 (+0.05 to +0.25, n 256), run_d +0.22 (+0.12 to +0.32, n 256)
+  mean +7.27%
+  I450: mean +1.02 points (pass +1)
+== I451 (stuffs beside tackles for loss) ==
+    offense: adds +10.06% to last season's rate (90% +4.18 to +15.62); each job's roster sum against the season: qb +0.38 (+0.28 to +0.46, n 256), back +0.31 (+0.21 to +0.40, n 256), receiver +0.33 (+0.24 to +0.42, n 256), pm +0.46 (+0.37 to +0.54, n 256)
+    defense: adds +3.17% to last season's rate (90% -0.99 to +7.66); each job's roster sum against the season: rush +0.18 (+0.08 to +0.28, n 256), cover +0.12 (+0.02 to +0.22, n 256), run_d +0.22 (+0.11 to +0.31, n 256), stuff +0.03 (-0.08 to +0.13, n 256)
+  mean +6.62%
+  I451: defense +0.73 points (pass +1)
+== I452 (offense's jobs nearer the job) ==
+    offense: adds +11.98% to last season's rate (90% +5.02 to +18.90); each job's roster sum against the season: qb +0.30 (+0.20 to +0.39, n 256), back +0.29 (+0.19 to +0.38, n 256), receiver +0.33 (+0.23 to +0.42, n 256), pm +0.46 (+0.37 to +0.54, n 256)
+    defense: adds +2.45% to last season's rate (90% -1.48 to +6.68); each job's roster sum against the season: rush +0.18 (+0.08 to +0.28, n 256), cover +0.12 (+0.02 to +0.22, n 256), run_d +0.22 (+0.11 to +0.31, n 256)
+  mean +7.21%
+  I452: offense +1.92 points (pass +1)
+== I454 (defense over the position group's rate) ==
+    offense: adds +10.06% to last season's rate (90% +3.68 to +15.76); each job's roster sum against the season: qb +0.38 (+0.28 to +0.46, n 256), back +0.31 (+0.21 to +0.40, n 256), receiver +0.33 (+0.24 to +0.42, n 256), pm +0.46 (+0.37 to +0.54, n 256)
+    defense: adds +5.97% to last season's rate (90% +1.83 to +10.24); each job's roster sum against the season: rush +0.25 (+0.16 to +0.35, n 256), cover +0.08 (-0.02 to +0.19, n 256), run_d +0.28 (+0.18 to +0.37, n 256)
+  mean +8.01%
+  I454: defense +3.52 points (pass +1)
+== I453 (smoothing fit on earlier seasons only; plus-minus alone) ==
+    I453, offense: adds +8.35% to last season's rate (90% +2.58 to +14.10); roster sum against the season +0.46 (+0.37 to +0.53, n 256); plays by players with a value 85%
+    I453, defense: adds -6.04% to last season's rate (90% -13.92 to +0.83); roster sum against the season +0.29 (+0.19 to +0.38, n 256); plays by players with a value 87%
+  I453: mean +1.15% against raw EPA plus-minus's +1.10% and smoothed (other seasons) +2.29% (pass: above +1.10%)

@@ -1,0 +1,12 @@
+== I447: EACH JOB ON ITS NEAREST OUTCOME (smoothed EPA where EPA is used) ==
+  qb: players 975; value season to season +0.43 (+0.37 to +0.49, n 527)
+  back: players 3,054; value season to season +0.45 (+0.42 to +0.48, n 1750)
+  receiver: players 4,545; value season to season +0.38 (+0.35 to +0.41, n 2839)
+  rush: players 8,859; value season to season +0.75 (+0.74 to +0.76, n 5859)
+  cover: players 8,859; value season to season +0.50 (+0.49 to +0.52, n 5859)
+  run_d: players 9,006; value season to season +0.56 (+0.55 to +0.58, n 5903)
+
+  the roster-change test (target: raw EPA over expected; reference smoothed plus-minus +2.29%):
+    offense: adds +7.03% to last season's rate (90% +2.20 to +11.76); each job's roster sum against the season: qb +0.38 (+0.28 to +0.46, n 256), back +0.31 (+0.21 to +0.40, n 256), receiver +0.33 (+0.24 to +0.42, n 256)
+    defense: adds +2.45% to last season's rate (90% -1.52 to +6.50); each job's roster sum against the season: rush +0.18 (+0.08 to +0.28, n 256), cover +0.12 (+0.02 to +0.22, n 256), run_d +0.22 (+0.11 to +0.31, n 256)
+  mean of the two sides +4.74%; +2.45 points over smoothed plus-minus (pass needs +1 and no side wholly below zero)

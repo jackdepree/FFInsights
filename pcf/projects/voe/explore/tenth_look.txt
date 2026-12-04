@@ -1,0 +1,10 @@
+== I447 (jobs only), test seasons 2017-2018 ==
+    offense: adds -3.06% (90% -18.57 to +14.02; 64 team-seasons)
+    defense: adds +1.59% (90% -6.07 to +8.16; 64 team-seasons)
+  mean of the two sides -0.73%
+== I449 (offense jobs plus plus-minus, defense jobs), test seasons 2017-2018 ==
+    offense: adds +8.67% (90% -7.23 to +26.60; 64 team-seasons)
+    defense: adds +1.59% (90% -6.25 to +8.14; 64 team-seasons)
+  mean of the two sides +5.13%
+
+  I449: +5.86 points over I447 (pass needs +1 and no side wholly below zero)
