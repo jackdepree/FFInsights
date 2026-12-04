@@ -1,0 +1,8 @@
+# Hidden from Cline (see pcf/docs/EXTERNAL_RUNNER.md)
+pcf/.env
+**/.env
+old/
+pcf/data/
+pcf/.venv/
+.claude/
+mlruns/
