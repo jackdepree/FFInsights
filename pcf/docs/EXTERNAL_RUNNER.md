@@ -11,7 +11,7 @@ Read this whole file before every task.
 ## Where you work
 
 - **Your branch:** before your first card, run `git switch -c cline/<batch>` from `main` (for example `cline/n3`). Commit only to that branch. **Never push, never merge, never switch to `main`.**
-- **Your working folder:** `pcf/`. Run every command from `pcf/`.
+- **Your working folder:** `C:\Users\jacka\Documents\GitHub\FFInsights\pcf`, the main checkout only. Never `cd` into, or switch branches in, any folder under `.claude/` (those are other sessions' worktrees). Run every command from `pcf/`.
 - **The cards:** `pcf/projects/retro/cards/<batch>/<card>.md`.
 - **You may create or edit only:**
   - the script the card names, in `pcf/projects/retro/batches/`;
@@ -32,7 +32,7 @@ In a terminal, from `pcf/`:
 $env:PYTHONUTF8 = "1"; $env:MLFLOW_DISABLE_AGENT_HINT = "1"; $env:PCF_DATA_DIR = "C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data"; $env:PYTHONPATH = "src"
 ```
 
-- Python is `C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Scripts\python.exe`. Run scripts as `<python> projects/retro/batches/<script>.py > projects/retro/batches/<script>.txt`.
+- Python is `C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Scripts\python.exe`. Run scripts as `<python> projects/retro/batches/<script>.py | Out-File -Encoding utf8 projects/retro/batches/<script>.txt` (a plain `>` in PowerShell writes UTF-16, which git treats as binary).
 - Never run `pcf.exe`. Never change Windows security settings (Smart App Control).
 - Don't install packages. If an import fails, STOP (`BLOCKED: missing package X`).
 
@@ -55,7 +55,7 @@ Write `pcf/projects/retro/cards/results/<card>.md` with exactly these headings:
 ```markdown
 # <card id>: result
 Status: DONE | BLOCKED
-Commit: <short hash>
+Commit: <short hash of the commit before this card, from `git log -1 --format=%h`; never "Pending">
 ## What I ran
 <the command(s), one line each>
 ## Numbers
