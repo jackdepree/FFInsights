@@ -714,3 +714,19 @@ New idea from it: I448, the hybrid (smoothed plus-minus on offense, jobs on defe
 ## Sixth look, I448: the hybrid (written before the run, 2026-12-03; the CEO: "Yes please try the hybrid")
 
 Each side gets I447's job sums plus the smoothed plus-minus roster sum as one more column, in the same roster-change test. **Pass rule:** I448 holds if its mean gain is at least 1 point above I447's (+4.74%) and neither side's 90% interval sits wholly below zero. Odds in `IDEAS.md` (55%).
+
+## Sixth look, I448: the results ([`explore/ninth_look.py`](explore/ninth_look.py), output [`ninth_look.txt`](explore/ninth_look.txt))
+
+| Version | Offense | Defense | Mean |
+|---|---|---|---|
+| I447, jobs only (reproduced) | +7.03% | **+2.45%** | +4.74% |
+| **I448, jobs plus smoothed plus-minus on both sides** | **+10.06%** (+3.70 to +15.78) | −3.37% (−9.76 to +2.70) | +3.34% |
+| Side check: plus-minus on offense, jobs on defense | +8.77% | +2.45% | +5.61% |
+
+**I448 failed by its rule** (−1.39 points against I447). Killed.
+
+**What it says:** the two kinds of value split cleanly by side.
+- **Offense:** jobs and plus-minus add to each other (+10.06%, the best offense in six looks). Plus-minus carries what jobs can't credit: the linemen and the unit.
+- **Defense:** plus-minus hurts wherever it goes (−5.8 points when added to the jobs). Defensive plus-minus is noise; defense's value is in its credited jobs.
+
+The best of each side together (offense's hybrid, defense's jobs) would read about +6.26% mean, but that is picked after seeing the results. It goes in as I449, to be confirmed on seasons that didn't pick it, not claimed here.
