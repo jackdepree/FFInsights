@@ -437,7 +437,7 @@ Before that, the CEO asked: "What if we experimented with different ratings for 
 
 # The reopened brief (2026-12-03): VOE as credited jobs plus the unit
 
-The CEO reopened VOE on 2026-12-03 ("lets reopen the voe model expert ... what is the philosophy required to progress voe?"), asked for a dossier before any tests ([`DOSSIER.md`](DOSSIER.md)), then for the three outcomes cheapest first, and for this brief ("Can you please write the brief for voe?"). The sixth look's results are in [`EXPLORATION.md`](EXPLORATION.md), "Sixth look". **Status: a draft for the CEO to agree.**
+The CEO reopened VOE on 2026-12-03 ("lets reopen the voe model expert ... what is the philosophy required to progress voe?"), asked for a dossier before any tests ([`DOSSIER.md`](DOSSIER.md)), then for the three outcomes cheapest first, and for this brief ("Can you please write the brief for voe?"). The sixth look's results are in [`EXPLORATION.md`](EXPLORATION.md), "Sixth look". **Status: agreed** (the CEO, 2026-12-04: "yes, the brief is ready"). The CEO starts the build chat when ready.
 
 ## The usual way
 
