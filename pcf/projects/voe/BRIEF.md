@@ -524,6 +524,12 @@ Team-strength's missing units; player opportunity and fantasy (who is good at hi
 - **Defense is the weakest link, coverage most of all.** The CEO's hunches on coverage: H179 (targets against a defender, against the receiver's usual share), H181 (the ball's destination as the defense's error).
 - **The brief as drafted:** "I think you did a great job with the agreement/brief."
 
+**More from the CEO (2026-12-04):**
+- **How every metric is discovered:** "we have to look at from game to game and from team to team and from season to season and say, okay, well, if it follows the lineman and not the line, then that's good." Each candidate credit is kept by how much it follows the player across games, teams and seasons (movers).
+- **Linemen on runs:** both the lineman's run role and the run's gap and direction, with allocation splits tested (even, 50-50, 80-20): H182.
+- **Credit in proportion to ownership:** an outcome is split among the roles on the field by how much it follows each role's players (I461); a box safety's run stops by box safeties' kept share.
+- **Different job metrics within a position, chosen by role.** Roles and archetypes first; position labels second, as a check.
+
 ## Constraints the CEO asked to hear
 
 1. **Free data doesn't name the covering defender.** Play-by-play names the targeted receiver and, on a deflection or pick, the defender; participation names who was on the field, not who covered whom. H179 needs a stand-in: the receiver's target share while each defender is on the field against his share otherwise (a plus-minus on target share), with roles for alignment (slot or outside, box or deep safety).
