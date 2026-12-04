@@ -665,3 +665,20 @@ One change made while running, stated: the first look's `plays()` keeps 2016-202
 **The case against H178:** the margin is 0.19 points over the bar, inside every interval. Defense is still negative. The smoothing model was fit on the other seasons, later ones included: a mild look-ahead that the build would remove by fitting on earlier seasons only.
 
 **What it says:** removing the luck inside a play (fumbles lost, the touchdown bounce) while keeping the yards helps a little. Rebuilding the play from process parts alone hurts. The noise to remove is the bounce, not the yards.
+
+**H178 closed as held by the CEO** (2026-12-03: "H178 is held"). Smoothed EPA is now the reference outcome.
+
+## Sixth look, I447: each job on its nearest outcome, composed upward (written before the run, 2026-12-03)
+
+Each player is valued on the plays credited to him, per snap at his job, shrunk toward zero, from last season, the way nflWAR credits only who was involved:
+- **QB:** smoothed EPA over expected on his dropbacks (shrunk by 200).
+- **Backs:** smoothed EPA over expected on his carries (shrunk by 100).
+- **Receivers:** smoothed EPA over expected on his targets (shrunk by 60).
+- **Pass rushers (any defender):** sacks (half sacks as half) and QB hits per pass snap on the field, over the league rate (shrunk by 300 snaps).
+- **Coverage (any defender):** passes defended and interceptions per pass snap, over the league rate (shrunk by 300).
+- **Run defense (any defender):** tackles for loss per run snap, over the league rate (shrunk by 300).
+- **Linemen on offense:** nothing is credited to them (L7: the team carries it).
+
+Each job's roster sum (this season's snap shares times last season's values) enters the roster-change test as its own column beside last season's rate, fit on earlier seasons only (2019-2024).
+
+**Pass rule:** I447 holds if its mean gain over offense and defense is at least 1 point above smoothed plus-minus's (+2.29%) and neither side's 90% interval sits wholly below zero. Claude's odds stay as written (40%, against I445's best arm); against the new reference, Claude's 30%.
