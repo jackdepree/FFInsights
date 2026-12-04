@@ -734,3 +734,17 @@ The best of each side together (offense's hybrid, defense's jobs) would read abo
 ## Sixth look, I449: the earlier-seasons check (written before the run, 2026-12-03; the CEO: "Yes please test i449")
 
 I449 was picked on 2019-2024, so it's scored on **2017 and 2018** as test seasons. Too few seasons come before them to fit on earlier seasons alone, so each test season's column weights are fit on all the other seasons (2017-2024). That's a look-ahead in the weights only; the player values stay point-in-time. I447 is scored the same way beside it. **Pass rule:** I449 holds if its mean gain is at least 1 point above I447's on 2017-2018 and neither side's 90% interval sits wholly below zero. About 64 team-seasons a side, so the intervals will be wide.
+
+## Sixth look, I449: the results ([`explore/tenth_look.py`](explore/tenth_look.py), output [`tenth_look.txt`](explore/tenth_look.txt))
+
+| 2017-2018 (seasons that didn't pick it) | Offense | Defense | Mean |
+|---|---|---|---|
+| I447, jobs only | −3.06% (−18.57 to +14.02) | +1.59% (−6.07 to +8.16) | −0.73% |
+| **I449** | **+8.67%** (−7.23 to +26.60) | +1.59% | **+5.13%** |
+
+**I449 holds by its rule:** +5.86 points over I447, and neither side sits wholly below zero. Graduated, flagged as resting on two seasons with wide intervals.
+
+- **Defense's job values hold up on the seasons that didn't pick them** (+1.59%, as in 2019-2024's +2.45%). Two windows, both positive.
+- **Offense needs plus-minus:** offense's job values alone turned negative on 2017-2018 (−3.06%); with plus-minus they're +8.67%. Offense's job credit isn't enough on its own.
+
+**VOE's shape after the sixth look:** offense values from smoothed plus-minus plus credited jobs; defense values from credited jobs only (pass rush, coverage, run defense). The vault (2025) stays closed for the build.
