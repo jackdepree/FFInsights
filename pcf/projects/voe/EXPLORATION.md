@@ -762,3 +762,21 @@ Reference: I449 on 2019-2024 (offense: job sums plus smoothed plus-minus; defens
 | I454 | Changed before the run, stated: roles' `t1_rush_per_pass` is a rate of pressure plays, not a share of snaps spent rushing, so it can't be the denominator. Instead, pass rush, coverage and run defense are each measured over the **player's position group's** rate, not the league's | Defense +1 point |
 
 Every rule also needs no side's 90% interval wholly below zero.
+
+## Sixth look, I450-I454: the results ([`explore/eleventh_look.py`](explore/eleventh_look.py), output [`eleventh_look.txt`](explore/eleventh_look.txt))
+
+| Idea | Offense | Defense | Mean | Against I449 | Verdict |
+|---|---|---|---|---|---|
+| I449 (reference) | +10.06% | +2.45% | +6.25% | | |
+| I450 pooled job values | +11.39% | +3.15% | +7.27% | mean +1.02 | **holds, barely** |
+| I451 stuffs | +10.06% | +3.17% | +6.62% | defense +0.73 | fails |
+| I452 offense's jobs nearer the job | **+11.98%** | +2.45% | +7.21% | offense +1.92 | **holds** |
+| I454 defense over the position group's rate | +10.06% | **+5.97%** (+1.83 to +10.24) | **+8.01%** | defense +3.52 | **holds** |
+| I453 smoothing on earlier seasons only (plus-minus alone) | +8.35% | −6.04% | +1.15% | against raw EPA's +1.10% | holds by the rule, but see below |
+
+- **I454 is the biggest step:** measured against his own position group, a defender's job value carries. **Defense's interval sits wholly above zero for the first time in VOE.** A corner's sack rate against the league's mixes the job with the position; against corners, it's the player.
+- **I452:** offense gains when the QB is measured on completion over expected, receivers on yards after the catch over expected and backs on yards over expected, rather than each sharing the play's EPA.
+- **I450:** pooling three seasons helps both sides a little.
+- **I451 fails:** stuffs add little beside tackles for loss.
+
+**I453 contradicts part of H178.** With the smoothing fit on earlier seasons only, smoothed plus-minus beats raw by just +0.05 points (H178's +1.19 had the look-ahead in it). Offense still gains (+8.35% against +6.87%), but defense loses (−6.04% against −4.68%). Smoothing's gain was mostly look-ahead; the build should use the earlier-seasons fit, and I449's plus-minus column should be rebuilt with it before anything ships. H178 stays as the CEO closed it, with this noted in its row.
