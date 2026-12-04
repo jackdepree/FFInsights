@@ -432,3 +432,88 @@ Before that, the CEO asked: "What if we experimented with different ratings for 
 | L6 | **Testing used who actually played.** The roster-change test knows the season's lineups, so counting new players scores almost as well as any rating | The new-player share alone +4.6% offense, +6.6% defense (F14) | |
 | L7 | **Natural experiments are rare and tangled.** In-game injuries follow bad stretches. Whole-game absences mix injuries, benchings, rest and releases, and depend on how an absence is defined | F10, F11, F21 | |
 | L8 | **No free per-player numbers for linemen,** and the free stats for others are noisy or lean on teammates | NGS and PFR stats; OL has none (F16) | |
+
+---
+
+# The reopened brief (2026-12-03): VOE as credited jobs plus the unit
+
+The CEO reopened VOE on 2026-12-03 ("lets reopen the voe model expert ... what is the philosophy required to progress voe?"), asked for a dossier before any tests ([`DOSSIER.md`](DOSSIER.md)), then for the three outcomes cheapest first, and for this brief ("Can you please write the brief for voe?"). The sixth look's results are in [`EXPLORATION.md`](EXPLORATION.md), "Sixth look". **Status: a draft for the CEO to agree.**
+
+## The usual way
+
+WAR in football credits value to the players involved in a play (nflWAR: passer, target, rusher), or judges each player's own job (PFF's film grades), then shrinks small samples and sets replacement level by position. Basketball and hockey use plus-minus over everyone on the floor, made usable by ridge shrinkage, box-score priors and several seasons. Nobody makes plus-minus work for all 22 football players on EPA alone.
+
+## Analogies
+
+- **A relay team's split times** (the sixth look's lesson): you can time each leg (the credited job), but the handoffs (the unit) only show in the team's total. Offense needs both; defense is mostly legs.
+- **Grading on a curve within a class:** a corner's sack rate means little against the league's, a lot against other corners' (I454).
+
+## CEO hunches
+
+From the reopening: H178 (smoothing EPA with credited parts), **failed** (closed by the CEO, 2026-12-03, after I453 showed its gain was the smoothing model's look-ahead). Earlier VOE hunches and their verdicts are in the dossier. New hunches are welcome before the build.
+
+## What we expect
+
+**The frame:** VOE is a relay team's split sheet. Each player gets a time for his own leg, measured against others who run his leg; offense also keeps a unit term for the handoffs. It feeds team-strength's missing parts (receivers, backs, coverage; decision 0071's update), player opportunity and fantasy. It overlaps skill-over-expected (done), which already shrinks per-position traits; VOE should reuse those traits where they match, not rebuild them (I457).
+
+Expected: the roster-change test around +8% on both sides together (the sixth look's best parts, combined), defense positive and above zero; job values repeating 0.4 to 0.75 season to season; a small gain to team-strength's next-game margin (I459).
+
+## The noise ceiling
+
+From the first look: a team's EPA over expected repeats 0.57 (offense) and 0.29 (defense) between halves of a season; a player-season's raw on-field number is mostly dice. The build re-measures it on the new values.
+
+## The question
+
+Can VOE give each player a value, credited to his own job and measured against his position, that carries to his next team-season and adds to the team forecasts that need it?
+
+## Why it matters
+
+The CEO's golden star (decision 0071): one broad model of every player. Practically, team-strength's bottom-up view lost to top-down because it lacks receivers, backs and coverage; VOE's job values are those parts.
+
+## Terms
+
+- **Job value:** a player's rate on the outcome credited to his job (sacks and hits, passes defended, tackles for loss, completion over expected, yards after the catch over expected, yards over expected a carry), over his position group's rate, shrunk.
+- **Unit term:** smoothed plus-minus on offense, for what job credit can't reach (linemen, the handoffs).
+- **The roster-change test:** last season's values, summed over this season's roster by snap share, beside last season's team rate, forecasting this season's team EPA over expected (the first look's yardstick).
+
+## Builds on
+
+The dossier; the sixth look (I447, I449, I450, I452, I454 graduated; I445, I446, I448, I451 killed; H178 failed); F10, F20, F35, F46-F48; skill-over-expected's trait table; roles-archetypes; team-strength's bottom-up gap.
+
+## Assumptions
+
+- Box-score credit (sacks, hits, deflections, tackles for loss) names the right player most of the time. Coverage credit is the weakest: a deflection credits a defender only when the ball arrives.
+- Offensive linemen get no job value of their own (F10: their pressure numbers are the line's).
+- Participation data is post-season only, so this is `voe-retro` first; its values reach the season as priors.
+
+## Goals
+
+1. A player-season table: each player's job values with intervals, and the offense's unit term.
+2. Team roster sums that clear the roster-change test on both sides.
+3. A feature set for team-strength's bottom-up model and player opportunity.
+
+## Tests
+
+- **Ships if:** the roster-change test beats last season's rate on both sides together, with defense's interval above zero, on 2019-2024 and on the earlier-seasons check (2017-2018), and the job values beat a shuffled null.
+- **The tie rule:** a tie goes to the simpler version (jobs only, without the unit term or pooling).
+- **The vault (2025)** opens once, at the end.
+- **Downstream (I459):** the roster sums beside team-strength's unit ratings, on next game's margin; reported, not a ship gate.
+
+## Inputs and outputs
+
+In: play-by-play's credited ids, participation, roles-archetypes' groups, skill-over-expected's traits, the earlier-seasons smoothing (I453). Out: `voe-retro` player-season values with intervals; team roster sums per side.
+
+## How it will be used
+
+Team-strength's missing units; player opportunity and fantasy (who is good at his job, beyond volume); player rankings for the CEO's story-telling.
+
+## Plan
+
+1. Rebuild the sixth look's best parts in the package (I455: nearer offensive jobs, plus-minus with the earlier-seasons smoothing, defense over the position group, pooled), climbing the ladder: jobs only, then each addition.
+2. Run the backlog that fits: I455-I460.
+3. The earlier-seasons check, then the vault.
+4. RESULTS.md, findings, registry.
+
+## Open for the CEO
+
+See the closing questions in the reopening's chat; answers go here when given.
