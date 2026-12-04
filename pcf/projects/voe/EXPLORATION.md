@@ -703,7 +703,7 @@ Each job's roster sum (this season's snap shares times last season's values) ent
 **I447 holds by its rule:** +2.45 points over smoothed plus-minus (1 needed), and neither side sits wholly below zero. Graduated.
 
 **What it says:**
-- **Defense is solved first by crediting jobs.** It's the first time in six looks that defensive values carry to the next season's team positively. The six-month wall was plus-minus spreading defensive credit across 11 players; sacks, hits, deflections and tackles for loss name the player.
+- **Defense is solved first by crediting jobs.** It's the first time in six looks that defensive values carry to the next season's team positively. The wall in every look was plus-minus spreading defensive credit across 11 players; sacks, hits, deflections and tackles for loss name the player.
 - **Offense is still better by smoothed plus-minus** (+8.77% against +7.03%): offensive play involves the whole unit, and plus-minus picks up the linemen that job credit can't.
 - Pass rush is the most repeatable job value in VOE so far (0.75).
 
