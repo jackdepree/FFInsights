@@ -748,3 +748,17 @@ I449 was picked on 2019-2024, so it's scored on **2017 and 2018** as test season
 - **Offense needs plus-minus:** offense's job values alone turned negative on 2017-2018 (−3.06%); with plus-minus they're +8.67%. Offense's job credit isn't enough on its own.
 
 **VOE's shape after the sixth look:** offense values from smoothed plus-minus plus credited jobs; defense values from credited jobs only (pass rush, coverage, run defense). The vault (2025) stays closed for the build.
+
+## Sixth look, I450-I454 (written before the run, 2026-12-03; the CEO: "Yes please proceed with the tests")
+
+Reference: I449 on 2019-2024 (offense: job sums plus smoothed plus-minus; defense: job sums), the roster-change test as before. Each idea changes one thing.
+
+| Idea | Change | Pass rule (against I449) |
+|---|---|---|
+| I450 | Every job value pooled over three seasons (weights 1, 0.5, 0.25) | Mean +1 point |
+| I451 | Run defense credited on stuffs (runs of 0 yards or less: solo tackles 1, assists 0.5) beside tackles for loss | Defense +1 point |
+| I452 | Offense's jobs nearer the job: QB on completion over expected a dropback; receivers on yards after the catch over expected (`xyac_mean_yardage`) a target; backs on yards over the league's mean for the down, distance band and field band, a carry | Offense +1 point |
+| I453 | The smoothing fit on earlier seasons only (2016 has none before it in this table, so it's left raw); plus-minus alone, as in H178 | Mean above raw EPA plus-minus's +1.10% |
+| I454 | Changed before the run, stated: roles' `t1_rush_per_pass` is a rate of pressure plays, not a share of snaps spent rushing, so it can't be the denominator. Instead, pass rush, coverage and run defense are each measured over the **player's position group's** rate, not the league's | Defense +1 point |
+
+Every rule also needs no side's 90% interval wholly below zero.
