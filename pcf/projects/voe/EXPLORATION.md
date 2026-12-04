@@ -730,3 +730,7 @@ Each side gets I447's job sums plus the smoothed plus-minus roster sum as one mo
 - **Defense:** plus-minus hurts wherever it goes (−5.8 points when added to the jobs). Defensive plus-minus is noise; defense's value is in its credited jobs.
 
 The best of each side together (offense's hybrid, defense's jobs) would read about +6.26% mean, but that is picked after seeing the results. It goes in as I449, to be confirmed on seasons that didn't pick it, not claimed here.
+
+## Sixth look, I449: the earlier-seasons check (written before the run, 2026-12-03; the CEO: "Yes please test i449")
+
+I449 was picked on 2019-2024, so it's scored on **2017 and 2018** as test seasons. Too few seasons come before them to fit on earlier seasons alone, so each test season's column weights are fit on all the other seasons (2017-2024). That's a look-ahead in the weights only; the player values stay point-in-time. I447 is scored the same way beside it. **Pass rule:** I449 holds if its mean gain is at least 1 point above I447's on 2017-2018 and neither side's 90% interval sits wholly below zero. About 64 team-seasons a side, so the intervals will be wide.
