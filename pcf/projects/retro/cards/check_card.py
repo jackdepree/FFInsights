@@ -71,7 +71,8 @@ def main() -> int:
             problems.append(f"old/ is read-only: {f}")
         if f.endswith(".py") and (REPO / f).exists():
             text = (REPO / f).read_text(encoding="utf-8", errors="replace")
-            if re.search(r"2025|vault", text, re.I):
+            # range(..., 2025) stops at 2024, so it is allowed; any other 2025 or "vault" fails
+            if re.search(r"vault", text, re.I) or re.search(r"2025", re.sub(r"range\([^()]*,\s*2025\s*\)", "", text)):
                 problems.append(f"{f} mentions 2025 or a vault folder (the vault stays closed)")
             try:
                 py_compile.compile(str(REPO / f), doraise=True)

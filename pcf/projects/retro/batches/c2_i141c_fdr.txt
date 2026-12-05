@@ -1,0 +1,38 @@
+tests 35 (skipped 0); the smallest p 19 copies can give is 0.05; BH's first threshold is 0.0029
+I141a  nohuddle               rushing     gain +0.031% (+0.009% to +0.055%) copies' max +0.008% p 0.05 counts true discovery no
+I141b  def_box_oe             rushing     gain +0.104% (+0.038% to +0.170%) copies' max +0.021% p 0.05 counts true discovery no
+I141b  def_blitz_rate_oe      rushing     gain +0.138% (+0.008% to +0.264%) copies' max +0.044% p 0.05 counts true discovery no
+I141b  def_rushers_oe         rushing     gain +0.236% (+0.101% to +0.367%) copies' max +0.040% p 0.05 counts true discovery no
+I141b  def_box_oe             passing     gain +0.053% (-0.107% to +0.207%) copies' max +0.084% p 0.10 counts false discovery no
+I141b  def_man_rate_oe        rushing     gain +0.004% (-0.029% to +0.039%) copies' max +0.024% p 0.20 counts false discovery no
+I141a  shotgun                rushing     gain +0.008% (-0.021% to +0.037%) copies' max +0.018% p 0.25 counts false discovery no
+I141a  proe                   passing     gain -0.022% (-0.061% to +0.017%) copies' max +0.040% p 0.35 counts false discovery no
+I141a  go_oe                  team        gain +0.011% (-0.066% to +0.091%) copies' max +0.199% p 0.35 counts false discovery no
+I141b  def_man_rate_oe        receiving   gain -0.004% (-0.010% to +0.002%) copies' max +0.004% p 0.40 counts false discovery no
+I141a  go_oe                  rushing     gain -0.002% (-0.036% to +0.030%) copies' max +0.024% p 0.50 counts false discovery no
+I141a  go_oe                  qb_rushing  gain -0.064% (-0.394% to +0.310%) copies' max +0.053% p 0.50 counts false discovery no
+I141b  def_box_oe             receiving   gain -0.011% (-0.020% to -0.002%) copies' max +0.001% p 0.50 counts false discovery no
+I141a  nohuddle               receiving   gain -0.003% (-0.007% to +0.000%) copies' max +0.002% p 0.55 counts false discovery no
+I141a  proe                   receiving   gain -0.006% (-0.013% to +0.002%) copies' max +0.002% p 0.60 counts false discovery no
+I141a  shotgun                qb_rushing  gain -0.033% (-0.123% to +0.065%) copies' max +0.039% p 0.60 counts false discovery no
+I141a  proe                   qb_rushing  gain -0.046% (-0.135% to +0.047%) copies' max +0.009% p 0.65 counts false discovery no
+I141a  nohuddle               qb_rushing  gain -0.025% (-0.053% to +0.003%) copies' max +0.065% p 0.65 counts false discovery no
+I141b  def_two_high_rate_oe   rushing     gain -0.017% (-0.043% to +0.010%) copies' max +0.017% p 0.65 counts false discovery no
+I141a  shotgun                passing     gain -0.057% (-0.145% to +0.036%) copies' max +0.029% p 0.70 counts false discovery no
+I141a  go_oe                  receiving   gain -0.012% (-0.024% to -0.000%) copies' max +0.000% p 0.70 counts false discovery no
+I141b  def_blitz_rate_oe      passing     gain -0.026% (-0.050% to -0.002%) copies' max +0.136% p 0.70 counts false discovery no
+I141b  def_man_rate_oe        passing     gain -0.058% (-0.131% to +0.007%) copies' max +0.048% p 0.75 counts false discovery no
+I141b  def_blitz_rate_oe      receiving   gain -0.032% (-0.048% to -0.017%) copies' max +0.001% p 0.75 counts false discovery no
+I141b  def_rushers_oe         receiving   gain -0.034% (-0.048% to -0.020%) copies' max +0.010% p 0.75 counts false discovery no
+I141a  proe                   rushing     gain -0.028% (-0.057% to -0.001%) copies' max +0.041% p 0.80 counts false discovery no
+I141b  def_rushers_oe         passing     gain -0.039% (-0.067% to -0.015%) copies' max +0.087% p 0.85 counts false discovery no
+I141b  def_two_high_rate_oe   receiving   gain -0.057% (-0.108% to -0.008%) copies' max +0.014% p 0.85 counts false discovery no
+I141a  proe                   team        gain -0.107% (-0.224% to +0.018%) copies' max +0.086% p 0.90 counts false discovery no
+I141a  shotgun                team        gain -0.049% (-0.101% to +0.006%) copies' max +0.080% p 0.90 counts false discovery no
+I141a  shotgun                receiving   gain -0.025% (-0.041% to -0.009%) copies' max +0.009% p 0.95 counts false discovery no
+I141a  nohuddle               passing     gain -0.276% (-0.501% to -0.063%) copies' max +0.019% p 1.00 counts false discovery no
+I141a  go_oe                  passing     gain -0.407% (-0.706% to -0.108%) copies' max +0.084% p 1.00 counts false discovery no
+I141a  nohuddle               team        gain -0.058% (-0.110% to -0.009%) copies' max +0.082% p 1.00 counts false discovery no
+I141b  def_two_high_rate_oe   passing     gain -0.348% (-0.627% to -0.051%) copies' max +0.072% p 1.00 counts false discovery no
+discoveries: 0; discoveries that count: 0
+PASS RULE: FAIL
