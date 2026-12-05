@@ -1,0 +1,16 @@
+team-games: 4,734
+team-seasons: 256; S 2017-2024
+  fit -> 2019: B agl coef +0.0001; season gain +0.105% (n=32)
+  fit -> 2020: B agl coef +0.0000; season gain -0.820% (n=32)
+  fit -> 2021: B agl coef -0.0000; season gain -0.931% (n=32)
+  fit -> 2022: B agl coef +0.0001; season gain -2.650% (n=32)
+  fit -> 2023: B agl coef -0.0000; season gain +0.005% (n=32)
+  fit -> 2024: B agl coef -0.0000; season gain +0.006% (n=32)
+gain -0.485% (-0.865 to -0.111); test rows 192
+  2019: gain +0.105% (n=32)
+  2020: gain -0.820% (n=32)
+  2021: gain -0.931% (n=32)
+  2022: gain -2.650% (n=32)
+  2023: gain +0.005% (n=32)
+  2024: gain +0.006% (n=32)
+elapsed 1s

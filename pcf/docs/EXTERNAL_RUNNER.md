@@ -80,4 +80,4 @@ Don't interpret beyond the pass rule. Don't suggest new ideas. Claude Code does 
 
 ## When you're done
 
-Tell the CEO the branch name. The CEO gives it to Claude Code, which reviews each script and result, checks the numbers against the pass rules, logs the verdicts in the shared tables and merges.
+Switch the main folder back to the branch it was on before you started (`git switch -`, or the name you noted with `git branch --show-current` before your first card). Then tell the CEO the branch name. The CEO gives it to Claude Code, which reviews each script and result, checks the numbers against the pass rules, logs the verdicts in the shared tables and merges.
