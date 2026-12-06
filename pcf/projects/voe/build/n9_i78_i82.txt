@@ -1,0 +1,36 @@
+N9 folded into the VOE build: I77, I78, I82 (point-in-time; vault closed)
+  shipped reference offense: +11.85% (+4.9 to +18.7); earlier seasons -1.10% (-21.9 to +18.5)
+  shipped reference defense: +6.14% (+2.3 to +10.2); earlier seasons +3.91% (-6.5 to +12.0)
+
+== I78: each long absence sized on its own by synthetic control, against the player's earlier rating
+  events found (a starter with 0.5+ of his side's plays over the 6-8 games before, then under 5% for 4+ straight games): 1381; by group: DB 434, DL 219, LB 262, QB 76, RB 58, TE 93, WR 239
+  events with an earlier rating: 1290
+  all (rating z within group): 1290 events; synthetic-control loss against his earlier rating r +0.00 (-0.05 to +0.05); plain before-and-after r +0.10 (+0.06 to +0.15); the shuffled ratings' 95th percentile +0.04
+  QB: 72 events; synthetic-control loss against his earlier rating r +0.11 (-0.07 to +0.30); plain before-and-after r +0.37 (+0.20 to +0.52); the shuffled ratings' 95th percentile +0.20
+  RB: 52 events; synthetic-control loss against his earlier rating r +0.16 (-0.10 to +0.39); plain before-and-after r +0.35 (+0.09 to +0.57); the shuffled ratings' 95th percentile +0.24
+  WR: 225 events; synthetic-control loss against his earlier rating r -0.09 (-0.21 to +0.02); plain before-and-after r +0.16 (+0.04 to +0.27); the shuffled ratings' 95th percentile +0.11
+  TE: 82 events; synthetic-control loss against his earlier rating r -0.09 (-0.29 to +0.11); plain before-and-after r +0.11 (-0.11 to +0.32); the shuffled ratings' 95th percentile +0.18
+  DL: 210 events; synthetic-control loss against his earlier rating r -0.06 (-0.17 to +0.05); plain before-and-after r +0.01 (-0.11 to +0.12); the shuffled ratings' 95th percentile +0.12
+  LB: 247 events; synthetic-control loss against his earlier rating r -0.01 (-0.12 to +0.10); plain before-and-after r +0.05 (-0.05 to +0.16); the shuffled ratings' 95th percentile +0.11
+  DB: 402 events; synthetic-control loss against his earlier rating r +0.07 (-0.01 to +0.16); plain before-and-after r +0.06 (-0.02 to +0.14); the shuffled ratings' 95th percentile +0.08
+  Held-out halves (events 2017-2020 against 2021-2024), pooled:
+    2017-2020: 647 events, r -0.04
+    2021-2024: 643 events, r +0.04
+
+== I82: playing time as the coaches' read of skill (the signed snap miss)
+  player-seasons with a miss and a next-season value (100+ plays): 4485; seasons 2018-2023
+  Next season's value from his own value, with and without the snap miss (walk-forward across seasons, 90% intervals from resampling players; the shuffled copies deal the miss within season and group):
+    QB: 105 rows; gain over his own value alone -0.92% (-2.21 to +0.26); the shuffled copies' max +2.57%
+    RB: 344 rows; gain over his own value alone -0.97% (-2.13 to +0.10); the shuffled copies' max +0.64%
+    WR: 547 rows; gain over his own value alone -0.04% (-0.26 to +0.18); the shuffled copies' max +0.74%
+    TE: 326 rows; gain over his own value alone +0.66% (-0.85 to +2.12); the shuffled copies' max +0.80%
+    DL: 851 rows; gain over his own value alone +0.21% (-0.28 to +0.69); the shuffled copies' max +0.39%
+    LB: 647 rows; gain over his own value alone +0.60% (-0.39 to +1.68); the shuffled copies' max +0.17%
+    DB: 929 rows; gain over his own value alone -0.14% (-0.32 to +0.02); the shuffled copies' max +0.04%
+  The miss as a column in the shipped sum (value = his miss that season, weighted by his chance share next season):
+  i82_snapread offense: with the column +12.33% (+5.6 to +19.2); added over the shipped columns +0.48 (-1.50 to +2.34); earlier seasons -0.12 (-2.65 to +2.42); per season 2019: +3.0, 2020: +25.8, 2021: +15.8, 2022: +13.5, 2023: +13.0, 2024: +5.2
+  i82_snapread defense: with the column +5.44% (+1.2 to +9.8); added over the shipped columns -0.71 (-2.37 to +1.04); earlier seasons -3.08 (-4.50 to -1.70); per season 2019: +2.8, 2020: +10.2, 2021: -2.2, 2022: -5.1, 2023: +2.5, 2024: +16.2
+  offense 2017-2018 with the miss fit on the other seasons: added -3.84 (-6.57 to -0.78)
+  defense 2017-2018 with the miss fit on the other seasons: added -2.68 (-3.88 to -1.47)
+  offense: shuffled copies' added points: max +1.07, mean -1.58
+  defense: shuffled copies' added points: max -0.18, mean -1.46

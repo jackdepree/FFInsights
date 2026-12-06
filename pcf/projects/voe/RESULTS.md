@@ -56,6 +56,10 @@ Odds were written before the run (`HUNCHES.md`, `BUILD_BETS.md`). All four were 
 | F449 | The in-season edition (values as priors, spread over participation-live's on-field chances) keeps about two thirds: offense +6.08% (0.0 to +11.3), defense +3.77% (-0.5 to +7.5), 5.8 and 2.4 points below the true map | report "The in-season edition" | strong | 2019-2024 |
 | F450 | Targets against a defender, over the receiver's usual share, don't repeat (0.03); the depth of targets does (0.18) but isn't the defender's (movers 0.02); the zone rate repeats 0.35 and is the scheme's (movers 0.02) | report | strong | DB, LB |
 | F451 | Smoothing fit on earlier seasons only gives the same shipped result as the exploration's other-seasons fit within noise: the look-ahead wasn't carrying the job values | I453's rebuild, report ladder | suggestive | outcomes |
+| F452 | A cross-fitted on/off effect for rotating players (backs, receivers, tight ends, defensive line, linebackers) repeats 0.07 at best on EPA and adds nothing to the shipped sum (offense -0.34, defense -2.49 points); the plain on-off ties it | report `n9_i77` | strong on 2019-2024 (defense's +8.8 on 2017-2018 is one window) | rotating groups |
+| F453 | 1,381 long absences sized by synthetic control don't follow the absent player's earlier rating (QB +0.11, -0.07 to +0.30; pooled 0.00) | report `n9_i78_i82` | suggestive for QBs (72 events), strong pooled | all groups |
+| F454 | The snap miss (playing time over what share, value, health and a move predict) adds nothing to next season's value (best TE +0.66, -0.85 to +2.12) or to the shipped sum (+0.48, -0.71 points), and reverses on 2017-2018 | same | suggestive | all groups |
+| F455 | A plain before-and-after sizes QB and back absences with r +0.37 and +0.35 against the earlier rating, where synthetic control gets +0.11 and +0.16; unchecked whether it is regression to the mean (a good team's level falls back) | same | suggestive, unexplained | QB, RB |
 
 ## The ladder
 | Rung | Method | Result vs the rung below | Takeaway carried forward |
@@ -97,6 +101,7 @@ I459 (team-strength is parked), I460 (age-adjusted values), a tree-model knockou
 
 ## Don't redo
 - Linemen's credit by gap, direction or evenly on EPA: it is the line's. Reopen only with a data source that names blockers.
+- Double machine learning, synthetic control and the snap miss on VOE's data (F452-F454): all closed.
 - Plus-minus on defense and the outcome smoothing's look-ahead: both closed (F443, F451).
 - The new-player share as replacement level (I458): it is the share.
 
@@ -112,9 +117,24 @@ I459 (team-strength is parked), I460 (age-adjusted values), a tree-model knockou
 | **How to use it** | As last season's prior (`use_in`). Sum shipped jobs by snap share. Defense's rush and run_d follow the player; QB and back values describe who plays. Don't use a lineman's value as his own |
 | **Feeds** | team-strength's missing units (receivers, backs, rushers, run defense), player opportunity, fantasy projections |
 
+## N9 folded in (I77, I78, I82; the CEO's call, 2026-12-06)
+Code: `src/pcf/experts/voe/n9.py`; reports `build/n9_i77.txt`, `build/n9_i78_i82.txt`. Odds were committed first (`BUILD_BETS.md`, "N9 folded into this build"). All three are point-in-time; the 2025 vault stayed closed. **None of the three changes what ships.**
+
+| Idea | Claude's odds (before) | Result | Verdict proposed |
+|---|---|---|---|
+| I77 double machine learning for rotating players | 40% repeats 0.15+ for a group on EPA; 60% ties plain on-off; +0.3 added (80% -2 to +2.5) | On EPA the best repeat is 0.07 (TE, -0.00 to 0.15), plain 0.08 (RB); movers' share swings from -2647% to +886% (too few movers to say). Added to the shipped sum 2019-2024: offense -0.34 (-0.96 to +0.25), defense -2.49 (-8.85 to +4.23); shuffled copies' max +0.41 and +1.36. Over the plain on-off: +0.23 (-0.37 to +0.82) offense, -1.17 (-5.52 to +3.26) defense. 2017-2018: offense -0.01, defense +8.84 (+3.47 to +14.48) | **Killed as a forecast** (the plain on-off is the simpler and ties). Claude's 60% tie held; the 40% repeat missed on EPA |
+| I78 synthetic control for each long absence | 40% QB r +0.3 or more with the earlier rating (80% range -0.2 to +0.5); 15% other groups | 1,381 events (QB 76, RB 58, WR 239, TE 93, DL 219, LB 262, DB 434). Loss against earlier rating: QB +0.11 (-0.07 to +0.30), RB +0.16 (-0.10 to +0.39), all others -0.09 to +0.07; pooled 0.00 (-0.05 to +0.05); halves -0.04 and +0.04 | **Killed as worded.** The plain before-and-after does better (QB +0.37, RB +0.35) but see the new idea I488 |
+| I82 playing time as the coaches' read | 20% adds clearly for a position; +0.0 in the sum (80% -1.5 to +1.5) | Gain over his own value, walk-forward 2018-2023: no position's interval clears 0 (TE +0.66 (-0.85 to +2.12), LB +0.60 (-0.39 to +1.68), QB -0.92, RB -0.97). As a column: offense +0.48 (-1.50 to +2.34), defense -0.71 (-2.37 to +1.04); 2017-2018 offense -3.84 (-6.57 to -0.78) and defense -2.68 (-3.88 to -1.47), a reversal | **Killed** (a reversal on 2017-2018 would block it anyway) |
+
+How each was built (decision 0074): I77's cells are team-season by pass or run by down by a distance band, folded by game (4 folds), the shrunk value A/(B+300); the plain version has no cells and no cross-fit. I78's donors are other teams' same-side games on the same weeks, weights non-negative summing to one fit on the 16 games before; events are a starter with 0.5+ of his side's plays over the 6-8 games before, then under 5% for 4+ straight games (within a season). I82's miss is the snap share less a walk-forward least-squares prediction from last season's share, his value, games played (last and this season) and a team change.
+
+Where the plain version does better. The plain on-off difference on first downs repeats for backs (0.27, 0.18 to 0.35), receivers (0.18) and tight ends (0.20), and movers keep 66-70%; yet adding it to the sum loses (offense -0.78, -1.47 to -0.07). It repeats because it names a role, which the shipped sum already counts by snap share.
+
+Nothing here moves a shipped number. The case against below is unchanged except for one line (the rotating groups are untouched by VOE's sum).
+
 ## Open questions for the CEO
 1. **Should the unit term and coverage be in the shipped sums?** Why it matters: the rules (a tie goes to the simpler) leave both out, your vision wants both. Options: ship as is (published, not summed); add the unit term to offense (+0.9 on 2019-2024, +7.7 on 2017-2018); add coverage to defense (-0.2). Detail: decision 0073, one-line reversal.
 2. **Is a tie on 2017-2018 enough to ship?** The brief's test reads either as "no reversal" (met) or "defense's interval above zero there too" (not met; 64 team-seasons). The charter blocks only reversals.
 3. **Open the vault?** The brief says once, at the end. This session kept it closed.
 4. **Linemen:** accept that free data gives each lineman his line's value, or get blocker or pass-protection charting (FTN rows exist from 2022) for a second try at H180 and H182?
-5. **Does N9 (I77, I78, I82) fold into VOE** now that the first version stands?
+5. ~~Does N9 fold in?~~ Answered yes (2026-12-06): see "N9 folded in". One new open question: I488 (is I78's plain before-and-after just regression to the mean?) is cheap; run it?

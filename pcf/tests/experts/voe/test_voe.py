@@ -153,3 +153,60 @@ def test_situation_model_never_sees_the_future():
     assert not np.allclose(
         a.filter(c("season") == 2018)["x_epa"], b.filter(c("season") == 2018)["x_epa"]
     )  # and 2018 does see it
+
+
+def _n9_frames(effect: float):
+    from pcf.experts.voe import n9
+
+    rng = np.random.default_rng(1)
+    games = [f"g{i}" for i in range(40)]
+    rows, on = [], []
+    for gi, g in enumerate(games):
+        for k in range(30):
+            star = rng.random() < 0.4
+            rows.append(
+                (
+                    g,
+                    k,
+                    2020,
+                    "T",
+                    "offense",
+                    0,
+                    gi % 4,
+                    0,
+                    float(effect * star + rng.normal(0, 1)),
+                    0.0,
+                )
+            )
+            if star:
+                on.append((g, k, "offense", "star", "T", 2020))
+            if rng.random() < 0.4:
+                on.append((g, k, "offense", "dud", "T", 2020))
+    x = pl.DataFrame(
+        rows,
+        schema=["game_id", "play_id", "season", "team", "side", "cell", "fold", "dummy", "y", "f"],
+        orient="row",
+    ).drop("dummy")
+    o = pl.DataFrame(
+        on, schema=["game_id", "play_id", "side", "gsis_id", "team", "season"], orient="row"
+    )
+    rot = pl.DataFrame(
+        {
+            "team": ["T", "T"],
+            "season": [2020, 2020],
+            "side": ["offense"] * 2,
+            "gsis_id": ["star", "dud"],
+        }
+    )
+    return n9, x, o, rot
+
+
+def test_n9_dml_finds_a_planted_effect_and_not_a_null():
+    n9, x, o, rot = _n9_frames(1.0)
+    t = n9.dml(x, o, rot, "y", cross=True, cells=True).with_columns(e=c("x") / c("n"))
+    e = dict(zip(t["gsis_id"], t["e"], strict=True))
+    assert e["star"] == pytest.approx(1.0, abs=0.25)
+    assert abs(e["dud"]) < 0.25
+    n9, x, o, rot = _n9_frames(0.0)
+    t = n9.dml(x, o, rot, "y", cross=True, cells=True).with_columns(e=c("x") / c("n"))
+    assert t["e"].abs().max() < 0.25

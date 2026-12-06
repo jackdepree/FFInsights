@@ -45,6 +45,17 @@ Top summary lines to add:
 - **Team level, defense:** sum pass rush and run defense, each over the player's position group's rate: +6.14% (F440, F443). They follow the player (F441).
 - **Ignore:** a lineman's value as his own (F446); coverage targets as a defender's trait (F450); replacement level (F445).
 
+## N9 folded in (2026-12-06): IDEAS.md, NIGHT_BATCHES.md, FINDINGS.md (F452-F455 in RESULTS.md's table)
+
+| # | Result | Verdict |
+|---|---|---|
+| I77 | Cross-fitted on/off for rotating players: best repeat on EPA 0.07; added to the shipped sum -0.34 (offense) and -2.49 (defense) points; ties the plain on-off | **Killed as a forecast** (F452); the question is answered: no repeatable on-field effect beyond role. Claude's 40% repeat odds: missed; 60% ties plain: held |
+| I78 | 1,381 absences by synthetic control; QB r +0.11 (-0.07 to +0.30) against the 0.3 bar | **Killed as worded** (F453); the plain before-and-after at +0.37 leads to I488. Claude's 40% (QB): missed |
+| I82 | Snap miss: no position adds (TE +0.66, -0.85 to +2.12); sum +0.48 / -0.71; reversal on 2017-2018 | **Killed** (F454). Claude's 20%: missed (the idea row's 25%) |
+| I488 | **New (Claude, 2026-12-06; odds before): is the plain before-and-after's r +0.37 for QB and back absences regression to the mean?** Test: the same correlation after the team's pre-absence rate is partialled out, and against the same weeks of non-absent donor teams. Claude: 65% it falls under 0.2 once partialled (80% 0.0 to 0.3). Home: open (a cheap look in the next retro batch) | open |
+
+NIGHT_BATCHES.md: N9 row to read "Run 2026-12-06 inside VOE's build (the CEO's call): I77, I78, I82 all killed; one new idea (I488). About 1 of 3 paying was the bet; 0 of 3 paid."
+
 ## KNOWLEDGE.md: entries
 
 - `voe#F440` (the carried job values), `voe#F441` and `voe#F442` (who owns each job), `voe#F443` (what makes each side carry), `voe#F446` (linemen), `voe#F449` (the in-season edition keeps two thirds).

@@ -1,0 +1,50 @@
+N9 folded into the VOE build: I77, I78, I82 (point-in-time; vault closed)
+  shipped reference offense: +11.85% (+4.9 to +18.7); earlier seasons -1.10% (-21.9 to +18.5)
+  shipped reference defense: +6.14% (+2.3 to +10.2); earlier seasons +3.91% (-6.5 to +12.0)
+
+== I77: what a rotating player adds while on the field (cross-fitted on/off against the plain difference)
+  rotating player-stints: 5,674; by group: DL 1832, LB 1176, RB 873, TE 752, WR 1041
+
+  dml on EPA: repeat and share kept by group (chances 100+):
+    RB: 457 pairs (111 movers); repeat 0.00 (-0.07 to 0.08); stayers -0.00, movers 0.03; share kept -2647%
+    WR: 408 pairs (125 movers); repeat 0.05 (-0.03 to 0.12); stayers 0.07, movers 0.01; share kept 17%
+    TE: 367 pairs (106 movers); repeat 0.07 (-0.00 to 0.15); stayers 0.11, movers -0.01; share kept -13%
+    DL: 957 pairs (279 movers); repeat -0.02 (-0.06 to 0.02); stayers -0.06, movers 0.08; share kept -126%
+    LB: 459 pairs (129 movers); repeat 0.06 (-0.02 to 0.13); stayers 0.02, movers 0.17; share kept 886%
+
+  plain on EPA: repeat and share kept by group (chances 100+):
+    RB: 448 pairs (108 movers); repeat 0.08 (-0.01 to 0.15); stayers 0.09, movers 0.02; share kept 17%
+    WR: 396 pairs (120 movers); repeat 0.07 (-0.00 to 0.14); stayers 0.10, movers 0.01; share kept 9%
+    TE: 360 pairs (102 movers); repeat 0.04 (-0.05 to 0.12); stayers 0.03, movers 0.04; share kept 136%
+    DL: 936 pairs (273 movers); repeat 0.01 (-0.04 to 0.06); stayers -0.00, movers 0.03; share kept -3524%
+    LB: 430 pairs (127 movers); repeat 0.06 (-0.02 to 0.13); stayers 0.03, movers 0.11; share kept 322%
+
+  dml on first downs: repeat and share kept by group (chances 100+):
+    RB: 457 pairs (111 movers); repeat 0.09 (0.01 to 0.15); stayers 0.10, movers 0.02; share kept 21%
+    WR: 408 pairs (125 movers); repeat 0.11 (0.04 to 0.18); stayers 0.12, movers 0.09; share kept 77%
+    TE: 367 pairs (106 movers); repeat 0.07 (-0.01 to 0.16); stayers 0.12, movers -0.06; share kept -49%
+    DL: 957 pairs (279 movers); repeat 0.03 (-0.01 to 0.07); stayers 0.00, movers 0.07; share kept 1956%
+    LB: 459 pairs (129 movers); repeat 0.05 (-0.03 to 0.13); stayers 0.00, movers 0.18; share kept 17483%
+
+  plain on first downs: repeat and share kept by group (chances 100+):
+    RB: 448 pairs (108 movers); repeat 0.27 (0.18 to 0.35); stayers 0.29, movers 0.19; share kept 66%
+    WR: 396 pairs (120 movers); repeat 0.18 (0.10 to 0.24); stayers 0.19, movers 0.14; share kept 70%
+    TE: 360 pairs (102 movers); repeat 0.20 (0.11 to 0.28); stayers 0.21, movers 0.15; share kept 69%
+    DL: 936 pairs (273 movers); repeat 0.10 (0.05 to 0.14); stayers 0.12, movers 0.05; share kept 37%
+    LB: 430 pairs (127 movers); repeat 0.01 (-0.07 to 0.10); stayers -0.02, movers 0.11; share kept -537%
+
+  Added to the shipped columns (roster-change test; offense's rotating groups are RB/WR/TE, defense's DL/LB):
+  dml_epa offense: with the column +11.51% (+4.2 to +18.6); added over the shipped columns -0.34 (-0.96 to +0.25); earlier seasons -0.01 (-0.06 to +0.04); per season 2019: +3.3, 2020: +22.8, 2021: +23.4, 2022: +12.2, 2023: +8.5, 2024: +3.2
+  dml_epa defense: with the column +3.66% (-4.9 to +12.6); added over the shipped columns -2.49 (-8.85 to +4.23); earlier seasons +8.84 (+3.47 to +14.48); per season 2019: -5.7, 2020: +0.4, 2021: -6.8, 2022: +2.0, 2023: +11.3, 2024: +23.0
+  plain_epa offense: with the column +11.28% (+4.2 to +18.2); added over the shipped columns -0.57 (-1.46 to +0.25); earlier seasons +0.07 (-0.56 to +0.59); per season 2019: +2.5, 2020: +23.6, 2021: +23.2, 2022: +10.6, 2023: +8.7, 2024: +3.1
+  plain_epa defense: with the column +4.82% (-3.7 to +14.2); added over the shipped columns -1.32 (-7.75 to +5.46); earlier seasons +6.92 (+1.56 to +12.23); per season 2019: -3.0, 2020: +6.3, 2021: -10.6, 2022: -4.1, 2023: +11.5, 2024: +23.1
+  dml_fd offense: with the column +11.57% (+4.7 to +18.6); added over the shipped columns -0.28 (-0.79 to +0.18); earlier seasons -0.09 (-0.51 to +0.27); per season 2019: +3.3, 2020: +22.9, 2021: +22.5, 2022: +10.6, 2023: +10.4, 2024: +3.2
+  dml_fd defense: with the column +3.71% (-5.3 to +12.5); added over the shipped columns -2.43 (-9.58 to +4.67); earlier seasons +9.64 (+5.74 to +13.77); per season 2019: -1.7, 2020: +2.1, 2021: -10.0, 2022: +0.7, 2023: +9.8, 2024: +19.9
+  plain_fd offense: with the column +11.07% (+4.1 to +18.0); added over the shipped columns -0.78 (-1.47 to -0.07); earlier seasons -0.39 (-1.11 to +0.17); per season 2019: -0.3, 2020: +23.2, 2021: +22.5, 2022: +11.6, 2023: +10.0, 2024: +3.1
+  plain_fd defense: with the column +4.78% (-2.4 to +12.4); added over the shipped columns -1.36 (-5.78 to +3.57); earlier seasons +5.31 (+1.97 to +8.68); per season 2019: +3.9, 2020: +7.9, 2021: -10.3, 2022: -8.0, 2023: +4.5, 2024: +20.1
+  dml_epa offense: the shuffled copies' added points: max +0.41, mean -0.80 (real -0.34)
+  dml_epa defense: the shuffled copies' added points: max +1.36, mean -0.59 (real -2.49)
+  dml_fd offense: the shuffled copies' added points: max +0.64, mean -0.67 (real -0.28)
+  dml_fd defense: the shuffled copies' added points: max +1.10, mean -0.71 (real -2.43)
+  offense: cross-fitted over plain on-off, EPA, in the sum: +0.23 (-0.37 to +0.82)
+  defense: cross-fitted over plain on-off, EPA, in the sum: -1.17 (-5.52 to +3.26)
