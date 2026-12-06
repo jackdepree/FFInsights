@@ -30,8 +30,8 @@ voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes poi
     R2a + unit term over R1 jobs only, offense: +3.75 (-1.21 to +8.98) -> ties; on 2017-2018 +12.18 (+3.85 to +20.80)
     R2a + unit term over R1 jobs only, defense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
     R2b + nearer offensive jobs over R1 jobs only, offense: +0.75 (-6.34 to +7.38) -> ties; on 2017-2018 +8.37 (-2.03 to +17.33)
-    R2b + nearer offensive jobs over R1 jobs only, defense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
-    R2c + defense over the group over R1 jobs only, offense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 -0.00 (-0.00 to +0.00)
+    R2b + nearer offensive jobs over R1 jobs only, defense: -0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
+    R2c + defense over the group over R1 jobs only, offense: -0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
     R2c + defense over the group over R1 jobs only, defense: +3.53 (+1.27 to +5.99) -> beats; on 2017-2018 +2.02 (-2.26 to +5.39)
     R2d + pooled three seasons over R1 jobs only, offense: +5.44 (+1.99 to +8.86) -> beats; on 2017-2018 +3.99 (-6.40 to +13.54)
     R2d + pooled three seasons over R1 jobs only, defense: +0.70 (-0.74 to +2.31) -> ties; on 2017-2018 -1.57 (-4.38 to +1.05)
@@ -69,8 +69,8 @@ voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes poi
   defense / run_d: pooled +2.25 (-0.61 to +5.11); by season 2019 +1.2, 2020 +1.8, 2021 +3.4, 2022 +1.0, 2023 +3.1, 2024 +3.4
 
 == The shuffled null (20 shuffles; values dealt within season and position group)
-  offense: real +11.85%; null mean -2.83%, 95th percentile -0.33%, max +1.10% -> beats every shuffle
-  defense: real +6.14%; null mean -1.55%, 95th percentile +0.17%, max +0.22% -> beats every shuffle
+  offense: real +11.85%; null mean -1.51%, 95th percentile +0.94%, max +1.34% -> beats every shuffle
+  defense: real +6.14%; null mean -1.37%, 95th percentile -0.01%, max +1.36% -> beats every shuffle
 
 == H179 and H181 (stand-ins: free data names no covering defender; decision 0072 call 11)
   H179 in two forms and H181 beside the shipped defense columns, each added alone:

@@ -1,12 +1,12 @@
 # Results: VOE, value over expected (`voe`)
 
-**Date:** 2026-12-06 · **Brief:** [BRIEF.md](BRIEF.md) · **MLflow experiment:** `voe` (attempt `d0c4de97e11e47ddb781082f450f3434`) · **Champion:** none registered (the output is a values table, not a model object; decision 0072 call 24) · **Report:** [`build/report.txt`](build/report.txt), gains per season in [`build/gains_per_season.csv`](build/gains_per_season.csv)
+**Date:** 2026-12-06 · **Brief:** [BRIEF.md](BRIEF.md) · **MLflow experiment:** `voe` (attempt `c5f96e645dab4e7a9afb5ed2764c7d21`; the first attempt `d0c4de97e11e47ddb781082f450f3434` had the unit term unflagged and was replaced by this rerun, decision 0075) · **Champion:** none registered (the output is a values table, not a model object; decision 0072 call 24) · **Report:** [`build/report.txt`](build/report.txt), gains per season in [`build/gains_per_season.csv`](build/gains_per_season.csv)
 
 ## In short
 Credited job values, measured against the position group and pooled over three seasons, carry to a team's next season: a roster sum gains **+11.85% on offense (90% +4.9 to +18.7) and +6.14% on defense (+2.3 to +10.2), +9.00% both sides together (+4.4 to +13.5)** over last season's team rate on 2019-2024, and beats every one of 20 shuffled copies (their best +1.1% and +0.2%). Defense's jobs follow the player (rush repeats 0.72, movers keep 94%). The earlier seasons (2017-2018) tie without a reversal (+1.4% together, -10.0 to +11.9). All four of the CEO's open hunches (H179-H182) failed: a lineman's value, and coverage as free data can state it, are the team's.
 
 **Against the frame** (the brief's "What we expect": a relay team's split sheet): the roster-change test landed at +9.0% against the +8% expected, with defense above zero as expected, and job values repeat 0.37 to 0.72 (expected 0.4 to 0.75): all one line. What went against it, in detail:
-- **The unit term didn't earn a place in the offense sum.** The frame said offense keeps a unit term for the handoffs. On 2019-2024 it ties beside pooled jobs (+0.94 points, -3.9 to +5.8); on 2017-2018 it adds +7.7 (-0.1 to +16.3). Published, not summed (decision 0073).
+- **The unit term didn't earn a place in the offense sum by the rules; the CEO put it in anyway (decision 0075, "Spot-check" below).** The frame said offense keeps a unit term for the handoffs. On 2019-2024 it ties beside pooled jobs (+0.94 points, -3.9 to +5.8); on 2017-2018 it adds +7.7 (-0.1 to +16.3). It was first published, not summed (decision 0073); the CEO then kept it in the sums (0075).
 - **The handoffs aren't the linemen's.** The frame expected linemen to show up through the unit. Credited to each lineman (by gap and direction, or evenly), their values repeat 0.23 to 0.31 but movers keep about nothing, and adding them to offense loses 2.6 to 4.1 points (intervals below zero).
 - **Coverage adds nothing to the sum** (-0.17 beside rush and run defense) though its values are the most player-owned (movers keep 95%).
 - **QB and back values don't follow a mover** (kept 2% and -9%): they are the offense's. They carry the offense gain through who plays, and the roster-change test counts who actually played (F14's confound, checked below).
@@ -21,7 +21,7 @@ Credited job values, measured against the position group and pooled over three s
 | Calibration and range coverage | **Not done:** the 80% ranges on `points` describe a value's own uncertainty (a conservative spread), not a forecast; no coverage test was written (listed below) |
 | Leakage | Point-in-time by construction (each value uses seasons up to its own; the situation and smoothing models fit on earlier seasons; unit test plants a future shift and shows an earlier season's expectation doesn't move); `data.build` refuses 2025. The package's stacked leakage checks apply to forecasting experts and aren't run on this table |
 | Football sanity | 2024's top pass rushers Hendrickson, Bonitto, Garrett; top run defenders Garrett, Hendrickson, Greenard, Watt; QBs Lamar Jackson, Goff, Tagovailoa on top and Watson, Howell, Levis at the bottom; receivers Kittle, St. Brown, A.J. Brown. Defense has the right sign (a pass rusher above average is positive). The CEO's review is pending |
-| CEO spot-check | Pending: candidate below |
+| CEO spot-check | Done 2026-12-06 on the unit term: it repeats (a trait) but adds +0.94 (-3.94 to +5.81) beside the jobs and is the team's rating in disguise (r 0.87); kept by the CEO. See "Spot-check" |
 
 ## Hunch verdicts
 Odds were written before the run (`HUNCHES.md`, `BUILD_BETS.md`). All four were read as worded.
@@ -109,12 +109,12 @@ I459 (team-strength is parked), I460 (age-adjusted values), a tree-model knockou
 | | |
 |---|---|
 | **Inputs** | `play.pbp`, `player_play.on_field` (retrospective view), 2010-2024 plays and 2016-2024 on-field map; participation-live's history (run `6f13a569…`) for the in-season edition |
-| **Outputs** | `outputs/voe/d0c4de97e11e47ddb781082f450f3434/history.parquet`: player-season per job (qb, back, receiver, rush, cover, run_d, unit, line): `value`, `points`, `sd`, `q10`, `q90`, `chances`, `shipped`, `team`, `group`, `as_of`, `train_end`, `cadence`, `use_in` |
+| **Outputs** | `outputs/voe/c5f96e645dab4e7a9afb5ed2764c7d21/history.parquet`: player-season per job (qb, back, receiver, rush, cover, run_d, unit, line): `value`, `points`, `sd`, `q10`, `q90`, `chances`, `shipped`, `team`, `group`, `as_of`, `train_end`, `cadence`, `use_in` |
 | **Level of detail** | player-season, per job; team sums by snap share |
 | **Interval** | 2016-2024 |
 | **Cadence** | retrospective; the in-season edition spreads the same values over on-field chances |
 | **Known at** | the day after the Super Bowl, for the whole season |
-| **How to use it** | As last season's prior (`use_in`). Sum shipped jobs by snap share. Defense's rush and run_d follow the player; QB and back values describe who plays. Don't use a lineman's value as his own |
+| **How to use it** | As last season's prior (`use_in`). Sum shipped jobs by snap share. Defense's rush and run_d follow the player; QB and back values describe who plays. Don't use a lineman's value as his own. The `unit` rows are shipped (the CEO's call, 0075) but are the offense's rating carried forward, correlated 0.87 with last season's team rate: don't add them to a model that already carries it |
 | **Feeds** | team-strength's missing units (receivers, backs, rushers, run defense), player opportunity, fantasy projections |
 
 ## N9 folded in (I77, I78, I82; the CEO's call, 2026-12-06)
@@ -132,9 +132,56 @@ Where the plain version does better. The plain on-off difference on first downs 
 
 Nothing here moves a shipped number. The case against below is unchanged except for one line (the rotating groups are untouched by VOE's sum).
 
+## Spot-check: offense's unit term (the CEO's ask, 2026-12-06)
+Code: `src/pcf/experts/voe/spot.py`; report `build/spot_unit.txt`. The charter's three asks: the rows, the alternative, what would change the answer.
+
+**What it is.** A player's ridge plus-minus: for every play, the sum of the eleven offensive players' effects is fit to the play's smoothed EPA over expected, one fit a season, shrunk toward half of last season's value (ridge 10,000). The team's term is the sum, over the players it actually used, of (his snap share x his last-season term). It is in points per play (shown per 100 plays); it spreads across team-seasons with sd 2.7 points per 100 plays, against 8.5 for last season's team rate.
+
+**Verdict in one line.** The term is a real, player-owned measure, but beside the job values it adds almost nothing: it is a second copy of last season's team rating and of the QB's value. The CEO has decided to keep it in the sums (decision 0075); this section says what that costs.
+
+**1. What it carries.** Roster-change test, offense, points are of last season's error (90% from resampling teams):
+
+| | with the term | players' terms only | added |
+|---|---|---|---|
+| 2019-2024 | +12.79% (+6.1 to +19.1) | +11.85% (+4.9 to +18.7) | **+0.94 (-3.94 to +5.81)** |
+| 2017-2018 | +6.58% (-11.4 to +24.1) | -1.10% (-21.9 to +18.5) | +7.68 (-0.09 to +16.27) |
+| The term alone, no job values | +9.03% (+3.6 to +14.5) | | |
+
+It carries **7% of the with-term gain**. Both sides together: +9.47% (+5.6 to +13.5) with it, +9.00% (+4.4 to +13.5) without.
+
+| Season | with / without / added over without (90%) |
+|---|---|
+| 2019 | +13.7 / +3.0 / +10.77 (-4.09 to +28.20) |
+| 2020 | +13.2 / +23.2 / -9.97 (-28.93 to +3.92) |
+| 2021 | +32.8 / +23.4 / +9.43 (-5.16 to +20.59) |
+| 2022 | +11.3 / +11.5 / -0.21 (-13.15 to +12.25) |
+| 2023 | -2.4 / +10.6 / **-12.99 (-24.00 to -3.99)** |
+| 2024 | +13.9 / +3.2 / +10.65 (-0.79 to +18.76) |
+
+Three seasons up, three down, one season (2023) clearly below zero. Leaving one season out moves the added points between -1.39 and +4.53. **Against 20 shuffled copies** of the term the real added +0.94 is below the best copy (+1.80; mean -1.04): the term on top of the jobs does not beat its own null.
+
+**2. The rows** (team-seasons, term in points per 100 plays; last season's rate in points per 100 plays over expected):
+- Largest: SF 2024 +7.94 (rate before +16.3), KC 2019 +7.89 (+23.3), KC 2023 +7.49 (+16.5), ATL 2017 +7.48 (+18.6), BAL 2020 +7.47 (+21.8), NO 2018 +6.91 (+10.4). Football sense: all returning an elite offense (Mahomes after his MVP year, Matt Ryan after his, Lamar after his, Brees, the 2023 49ers).
+- Smallest: IND 2023 -4.56 (-16.6), LA 2017 -4.28 (-21.3), ARI 2019 -4.16 (-23.2), NYJ 2021 -4.10 (-12.2), DEN 2021 -4.09 (-8.8), CAR 2022 -3.99 (-13.4). Football sense: the worst offenses of the year before (2018 Cardinals, 2016 Rams, 2022 Colts).
+- It makes football sense, and that is the finding: **the ranking is last season's rating.** It cannot see a coach change: the Rams' 2017 term was the league's second lowest and they were +5.5 (a play-caller change), the 2019 Cardinals' -4.2 became +0.9. Players with the largest terms are Chiefs 2018 and 2022 and Ravens 2024 skill players; the smallest are Cardinals 2018, Rams 2016, Browns 2024 (gsis ids in the report; free data gives no names without a join).
+
+**3. Does it repeat?** `pcf.validation.consistency` on the on-field sum of the term: season to season r 0.58 (0.50 to 0.64), a **trait**; the team's own EPA rate repeats 0.38 (0.29 to 0.47). (Its week-to-week 1.00 is the roster staying put, not evidence.) Player level, repeat and share kept: QB 0.72 (70%), RB 0.65 (87%), WR 0.66 (77%), TE 0.63 (81%), OL 0.64 (93%). So it is consistent and follows a mover, more than any single job value does. A consistent measure is kept (the charter); the question is only whether it adds.
+
+**4. The alternative: is it the team's rating or volume in disguise?** Largely. Correlation of the term's team sum with last season's team rate **+0.87** (volume +0.10, pass rate -0.16). Added to jobs the alternatives give: the team's rate two seasons back -0.53 (-1.59 to +0.54); last season's volume and pass rate -3.39 (-5.82 to -0.99); the unit term +0.94 (-3.94 to +5.81). The term added to jobs plus volume, pass rate and the rate two seasons back: **-0.02 (-5.12 to +5.00)**: nothing left once the team's rate history is in.
+
+**5. Double counting.** Yes, on the plays that credit the QB. At player level the term and the job value agree: QB +0.88 (385 player-seasons), back +0.54, receiver +0.54. At team level the three job sums explain 67% of the term's variance, and in a pooled 2019-2024 fit adding the term cuts the QB column's weight from +0.36 to +0.27 and the back's from +0.30 to +0.26, while the weight on last season's rate swings from -0.11 to -0.32 (the term takes over its role; R2 0.274 to 0.298). The ridge shares a good QB's plays among the other ten players, so the same yards are credited to him twice (once in his job value, once split in the term). Not separated: refitting the term on plays net of the credited players' EPA, the check that would size the overlap exactly.
+
+**What would make us drop or shrink it** (named now, before any further data): any one of: (a) the term's added points on the seasons VOE has not seen (2025, when the vault opens) fall inside -2 to +2 again, or the interval sits below zero as in 2023; (b) a refit of the term on plays net of the credited QB, back and receiver (the overlap check above) loses its 2017-2018 gain; (c) a downstream model that already carries last season's team rating shows the term at coefficient zero (item 4: -0.02 now). Shrinking: weight it at a half in the sum if (a) is half met.
+
+**Does anything change what ships?** Per the CEO the term is **in the sums** (decision 0075): `shipped = true` for the `unit` rows, offense's sum is pooled QB, back, receiver plus the term (+12.79%, 90% +6.1 to +19.1). The tie rule would have left it out (+0.94, -3.94 to +5.81); the CEO overrode it knowingly. A downstream model should read the term as "the offense's rating carried forward", not as separate player value; the interface card says so.
+
+## CEO's answers, 2026-12-06 (decision 0075)
+1. Unit term: "I think we can definitely include the unit term into the total." Kept in the sums.
+2. 2017-18 tie: "I think the 2017-2018 tie is enough to ship."
+3. Vault: "Keep the vault closed."
+4. Linemen: "Yes we can accept that linemen's value is his lin's, but we will investigate this in the future outside of this build." Accepted for this build; linemen are future work outside VOE.
+5. Technical calls 0072-0074: "No vetoes."
+6. N9 folded in (answered earlier); I488 stays an open idea with odds, homed in a future batch, not run.
+
 ## Open questions for the CEO
-1. **Should the unit term and coverage be in the shipped sums?** Why it matters: the rules (a tie goes to the simpler) leave both out, your vision wants both. Options: ship as is (published, not summed); add the unit term to offense (+0.9 on 2019-2024, +7.7 on 2017-2018); add coverage to defense (-0.2). Detail: decision 0073, one-line reversal.
-2. **Is a tie on 2017-2018 enough to ship?** The brief's test reads either as "no reversal" (met) or "defense's interval above zero there too" (not met; 64 team-seasons). The charter blocks only reversals.
-3. **Open the vault?** The brief says once, at the end. This session kept it closed.
-4. **Linemen:** accept that free data gives each lineman his line's value, or get blocker or pass-protection charting (FTN rows exist from 2022) for a second try at H180 and H182?
-5. ~~Does N9 fold in?~~ Answered yes (2026-12-06): see "N9 folded in". One new open question: I488 (is I78's plain before-and-after just regression to the mean?) is cheap; run it?
+None from the build. Open for later: I488 (is the plain before-and-after absence size regression to the mean?), blocker or pass-protection charting for linemen (outside VOE), the vault, and the overlap check in the spot-check (refit the unit term on plays net of the credited QB, back and receiver).

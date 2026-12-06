@@ -82,6 +82,9 @@ SHIP_COLS = {
 }  # coverage ties without it (I482): the simpler sum ships
 
 
+UNIT_SHIPS = True  # decision 0075: the CEO keeps the offensive unit term in the sums (published `shipped = true`); the ladder's own rungs above stay as first run
+
+
 def ship_vals(inp: Inputs) -> dict[str, pl.DataFrame]:
     """The shipped columns' player values: offense's three jobs (pooled), defense's three (over the group)."""
     o, d = inp.vals(*OFF_CFG[:3]), inp.vals(*DEF_CFG[:3])

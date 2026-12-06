@@ -619,7 +619,7 @@ def history(inp: L.Inputs, ln: dict, known: pl.DataFrame) -> pl.DataFrame:
             value="pm",
             points="pm",
             sd=pl.lit(None, dtype=pl.Float64),
-            shipped=pl.lit(False),
+            shipped=pl.lit(L.UNIT_SHIPS),
         )
     )
     lv = (
