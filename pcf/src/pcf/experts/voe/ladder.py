@@ -82,7 +82,7 @@ SHIP_COLS = {
 }  # coverage ties without it (I482): the simpler sum ships
 
 
-UNIT_SHIPS = True  # decision 0075: the CEO keeps the offensive unit term in the sums (published `shipped = true`); the ladder's own rungs above stay as first run
+UNIT_SHIPS = False  # decision 0076: the CEO publishes the offensive unit term but leaves it out of the total (decision 0073 as first run; 0075 item 1 superseded)
 
 
 def ship_vals(inp: Inputs) -> dict[str, pl.DataFrame]:

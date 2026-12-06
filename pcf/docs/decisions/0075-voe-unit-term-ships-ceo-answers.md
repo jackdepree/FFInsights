@@ -1,5 +1,7 @@
 # 0075: the CEO's answers to VOE's open questions; the unit term ships
 
+> **Item 1 was superseded the same day by decision 0076** ("publish it but leave it out of the total"). Items 2-6 stand.
+
 **Date:** 2026-12-06 · **Decided by:** the CEO (answers relayed by the build chat) · **Project:** `voe`
 
 The CEO's words, quoted:
