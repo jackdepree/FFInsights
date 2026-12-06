@@ -1,0 +1,59 @@
+1. 2018 rows scored: 512 (weeks 17, teams 32); sum squared error crude 1,298,502, V 1,371,652 (-5.63%)
+   the 10 rows losing the most carry 77% of the net loss:
+shape: (10, 9)
+┌──────┬──────┬─────────┬─────────┬───┬────────────┬───────────┬─────────────┬──────────┐
+│ team ┆ week ┆ y       ┆ crude   ┆ … ┆ elo_margin ┆ tav_skill ┆ off_new_pre ┆ loss     │
+│ ---  ┆ ---  ┆ ---     ┆ ---     ┆   ┆ ---        ┆ ---       ┆ ---         ┆ ---      │
+│ str  ┆ i32  ┆ f64     ┆ f64     ┆   ┆ f64        ┆ f64       ┆ f64         ┆ f64      │
+╞══════╪══════╪═════════╪═════════╪═══╪════════════╪═══════════╪═════════════╪══════════╡
+│ IND  ┆ 13   ┆ 391.4   ┆ 342.523 ┆ … ┆ -0.087     ┆ 0.809     ┆ 0.364       ┆ 7740.729 │
+│ IND  ┆ 12   ┆ 403.667 ┆ 339.859 ┆ … ┆ 8.036      ┆ 0.827     ┆ 0.364       ┆ 6890.378 │
+│ IND  ┆ 11   ┆ 402.714 ┆ 343.076 ┆ … ┆ -0.697     ┆ 0.813     ┆ 0.364       ┆ 6670.101 │
+│ NO   ┆ 12   ┆ 309.5   ┆ 390.793 ┆ … ┆ 11.113     ┆ 0.931     ┆ 0.0         ┆ 6026.004 │
+│ IND  ┆ 8    ┆ 405.111 ┆ 346.306 ┆ … ┆ -0.312     ┆ 0.757     ┆ 0.364       ┆ 5921.183 │
+│ IND  ┆ 14   ┆ 417.0   ┆ 348.976 ┆ … ┆ -3.989     ┆ 0.802     ┆ 0.364       ┆ 5864.393 │
+│ IND  ┆ 10   ┆ 398.125 ┆ 347.376 ┆ … ┆ 1.729      ┆ 0.798     ┆ 0.364       ┆ 4786.32  │
+│ NO   ┆ 13   ┆ 307.2   ┆ 382.292 ┆ … ┆ 6.266      ┆ 0.923     ┆ 0.0         ┆ 4275.299 │
+│ PIT  ┆ 2    ┆ 408.333 ┆ 369.631 ┆ … ┆ 0.046      ┆ 0.82      ┆ 0.0         ┆ 4099.923 │
+│ LA   ┆ 13   ┆ 375.6   ┆ 403.739 ┆ … ┆ 6.117      ┆ 0.981     ┆ 0.0         ┆ 3883.579 │
+└──────┴──────┴─────────┴─────────┴───┴────────────┴───────────┴─────────────┴──────────┘
+   weeks losing the most: [{'week': 13, 'loss': 16176.701920333891}, {'week': 12, 'loss': 13006.280771197615}, {'week': 11, 'loss': 10759.92063496067}, {'week': 17, 'loss': 8797.49209615992}, {'week': 14, 'loss': 7499.47007186131}]
+   teams losing the most: [{'team': 'IND', 'loss': 42365.95686254026}, {'team': 'NO', 'loss': 30273.88895590878}, {'team': 'BUF', 'loss': 12976.40114866408}, {'team': 'SF', 'loss': 7870.145259894408}, {'team': 'TB', 'loss': 6537.110674949858}]
+   without those 10 rows: -1.35%
+   2018 y sd 52.6, tav_skill sd 0.073, off_new_pre sd 0.076
+
+2. interaction coefficients per sd of the input (the lasso's own scale; 0 = dropped), fit for each test season on the earlier seasons only
+season elo_margin_x_a   elo_own_x_av elo_own_off_x_ elo_opp_def_x_ elo_margin_x_o  elo_own_x_old elo_own_off_x_ elo_opp_def_x_
+2018          -19.241        -73.538        107.203        -31.369        -14.833        -69.343        127.755         -3.381 | alpha 0.001, kept 8 of 8
+2019            0.000         -0.346         -0.000          0.000          2.724          0.000          5.318          0.000 | alpha 0.3981, kept 3 of 8
+2020            0.000         -0.000          0.000         -0.000          0.998         -0.000          1.926         -0.000 | alpha 1, kept 2 of 8
+2021            0.000          0.000          0.000         -0.000          2.808          0.000          2.501          0.000 | alpha 1, kept 2 of 8
+2022            0.000         -0.000          0.000         -0.371          0.000          0.000          0.000         -0.000 | alpha 1, kept 1 of 8
+2023            0.000         -0.000          0.000         -0.000          0.000         -0.000          0.000         -0.000 | alpha 0.3981, kept 0 of 8
+2024            0.000          0.000          0.000         -0.000          0.000          0.000          0.000         -0.000 | alpha 1, kept 0 of 8
+
+3. gains against the crude forecast (weeks resampled)
+   2018 (scored rows 512):
+     V as walked: -5.63% (-9.12% to -2.79%)
+     P plain additive: +2.59% (+1.68% to +3.61%)
+     Elo only: +0.24% (-0.49% to +0.99%)
+     (a) V, fit through 2023 applied (leak): +11.88% (+5.71% to +19.70%)
+     (b) V shrunk, lam 0.5: -1.72% (-3.22% to -0.40%)
+     (b) V shrunk, lam 0.25: -0.49% (-1.32% to +0.33%)
+   2019 (scored rows 512):
+     V as walked: -0.10% (-2.43% to +2.08%)
+     P plain additive: +0.79% (-0.88% to +2.58%)
+     Elo only: -1.08% (-2.18% to +0.06%)
+     (a) V, fit through 2023 applied (leak): +11.00% (+7.88% to +14.05%)
+     (b) V shrunk, lam 0.5: -0.30% (-1.91% to +1.26%)
+     (b) V shrunk, lam 0.25: -0.62% (-1.92% to +0.75%)
+
+4. V shrunk (lam 0.5) on 2019-2024, against the crude forecast, with 19 copies of the 8 columns shuffled within weeks (same shrink)
+   per season, against the crude forecast: V as walked | Elo only (nothing added)
+     2019: V -0.10% | Elo only -1.08%
+     2020: V +2.54% | Elo only +2.44%
+     2021: V +3.57% | Elo only -14.54%
+     2022: V -0.96% | Elo only -0.96%
+     2023: V +5.27% | Elo only +4.50%
+     2024: V +6.13% | Elo only +6.13%
+   shrunk V: +1.36% (+0.41% to +2.29%); copies' max +1.28%
