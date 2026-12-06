@@ -86,15 +86,23 @@ def season_on_field(season: int, gateway: Gateway | None = None) -> pl.DataFrame
     return of.with_columns(group=c("position").replace_strict(GROUP_OF, default=None))
 
 
+def season_known(season: int, gateway: Gateway | None = None) -> pl.DataFrame:
+    """When the season's on-field map (and so every VOE value made from it) is known."""
+    gw = gateway or Gateway(TableSource(seasons=[season]))
+    of = gw.view(END_OF_TIME, "retrospective", INPUTS).table("player_play", seasons=[season])
+    return pl.DataFrame({"season": [season], "known_at": [of["known_at"].max()]})
+
+
 def build(seasons: Sequence[int] = PLAY_SEASONS) -> dict[str, pl.DataFrame]:
     assert max(seasons) <= 2024, "the 2025 vault is closed"
     plays = pl.concat([season_plays(s) for s in seasons], how="vertical_relaxed")
     on = pl.concat([season_on_field(s) for s in seasons if s >= SEASONS[0]])
-    return {"plays": plays, "on_field": on}
+    known = pl.concat([season_known(s) for s in seasons if s >= SEASONS[0]])
+    return {"plays": plays, "on_field": on, "known": known}
 
 
 def load(refresh: bool = False) -> dict[str, pl.DataFrame]:
-    paths = {k: cache_dir() / f"{k}.parquet" for k in ("plays", "on_field")}
+    paths = {k: cache_dir() / f"{k}.parquet" for k in ("plays", "on_field", "known")}
     if refresh or not all(p.exists() for p in paths.values()):
         for k, f in build().items():
             f.write_parquet(paths[k])

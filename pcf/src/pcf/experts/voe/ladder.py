@@ -25,6 +25,8 @@ class Inputs:
             (near, grp): V.job_tables(p, self.on, self.info, near=near, by_group=grp)
             for near in (False, True) for grp in (False, True)}  # fmt: skip
         self._cache: dict = {}
+        seen = self.info.select("gsis_id", "season", v=pl.lit(1.0))
+        self.known = rct.roster_sum(self.on, seen).select("team", "season", "side", known="roster")
 
     def vals(self, near: bool, grp: bool, pooled: bool) -> dict[str, pl.DataFrame]:
         key = (near, grp, pooled)
@@ -39,14 +41,38 @@ class Inputs:
             v["pm"] = self.pm.select("gsis_id", "season", v="pm")
         if extra:
             v.update(extra)
-        return rct.sums_of(self.on, v)
+        return rct.sums_of(self.on, v).join(self.known, on=["team", "season", "side"], how="left")
 
 
-RUNGS = {  # name: (near, group rate, pooled, unit term, offense columns, defense columns)
+Cfg = tuple  # (near jobs, over the group's rate, pooled, unit term)
+
+
+def compose(I: "Inputs", off: Cfg, de: Cfg) -> tuple[pl.DataFrame, dict[str, list[str]]]:
+    """Offense's rows from one configuration and defense's from another (each side climbs on its own)."""
+    so, sd = I.sums(*off), I.sums(*de)
+    cols = {"offense": cols_for(off[3])["offense"], "defense": list(DEF)}
+    both_ = pl.concat([so.filter(c("side") == "offense"), sd.filter(c("side") == "defense")], how="diagonal_relaxed")
+    return both_.with_columns(c("season").cast(pl.Int32)).with_columns(pl.col(pl.Float64).fill_null(0.0)), cols
+
+
+RUNGS = {  # name: (near jobs, over the group's rate, pooled, unit term)
     "R1 jobs only": (False, False, False, False),
-    "R2 + unit term": (False, False, False, True),
-    "R3 nearer jobs, over the group, pooled": (True, True, True, True),
+    "R2a + unit term": (False, False, False, True),
+    "R2b + nearer offensive jobs": (True, False, False, False),
+    "R2c + defense over the group": (False, True, False, False),
+    "R2d + pooled three seasons": (False, False, True, False),
+    "R3 all additions": (True, True, True, True),
 }
+SHIPPED = "R4 shipped"  # what beat jobs only on its own: offense on pooled jobs, defense over the position group
+OFF_CFG = (False, False, True, False)
+DEF_CFG = (False, True, False, False)
+SHIP_COLS = {"offense": list(OFF), "defense": list(DEF)}
+
+
+def ship_vals(I: "Inputs") -> dict[str, pl.DataFrame]:
+    """The shipped columns' player values: offense's three jobs (pooled), defense's three (over the group)."""
+    o, d = I.vals(*OFF_CFG[:3]), I.vals(*DEF_CFG[:3])
+    return {**{k: o[k] for k in OFF}, **{k: d[k] for k in DEF}}
 
 
 def cols_for(unit: bool, extra: list[str] | None = None) -> dict[str, list[str]]:

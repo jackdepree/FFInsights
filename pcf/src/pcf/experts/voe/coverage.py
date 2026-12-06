@@ -52,9 +52,10 @@ def defender_tables(tp: pl.DataFrame, on: pl.DataFrame, info: pl.DataFrame) -> d
     j = j.with_columns(zone=zone)
     out = {}
     for name, col in (("tgt_share", "score"), ("tgt_depth", "depth"), ("tgt_zone", "zone")):
-        lg = j.group_by("season", "group").agg(m=c(col).mean())
-        g = j.group_by("gsis_id", "season", "group").agg(s=c(col).sum(), n=pl.len().cast(pl.Float64))
-        g = g.join(lg, on=["season", "group"])
+        lg = j.group_by("season", "position").agg(m=c(col).mean())  # the zone depends on the position, so the mean does too
+        g = j.join(lg, on=["season", "position"]).group_by("gsis_id", "season").agg(
+            s=c(col).sum(), m=c("m").sum(), n=pl.len().cast(pl.Float64))
+        g = g.with_columns(m=c("m") / c("n"))
         out[name] = g.select("gsis_id", "season", x=c("s") - c("m") * c("n"), n="n")
     return out
 

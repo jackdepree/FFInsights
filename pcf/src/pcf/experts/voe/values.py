@@ -134,11 +134,14 @@ def points_per_unit(p: pl.DataFrame) -> dict[str, pl.DataFrame]:
     pa, ru = p.filter(c("pass") == 1), p.filter(c("pass") == 0)
     ru = ru.with_columns(db=c("ydstogo").clip(1, 15) // 3, fb=c("yardline_100") // 20).with_columns(
         yoe=c("yards_gained") - c("yards_gained").mean().over("season", "down", "db", "fb"))
+    def any_id(cols: list[str]) -> pl.Expr:
+        return pl.any_horizontal([c(k).is_not_null() for k in cols]).cast(pl.Float64)
+
     ev = {
         "qb": (pa, "cpoe"), "receiver": (pa, "yacoe"), "back": (ru, "yoe"),
-        "rush": (pa.with_columns(e=c("sack") + 0.5 * c("qb_hit")), "e"),
-        "cover": (pa.with_columns(e=c("interception")), "e"),
-        "run_d": (ru.with_columns(e=(c("yards_gained") <= 0).cast(pl.Float64)), "e"),
+        "rush": (pa.with_columns(e=sum(w * c(k).is_not_null().cast(pl.Float64) for k, w in zip(D.RUSH_IDS, D.RUSH_W, strict=True))), "e"),
+        "cover": (pa.with_columns(e=any_id(D.COVER_IDS)), "e"),
+        "run_d": (ru.with_columns(e=any_id(D.RUND_IDS)), "e"),
     }  # fmt: skip
     out = {}
     for job, (q, col) in ev.items():

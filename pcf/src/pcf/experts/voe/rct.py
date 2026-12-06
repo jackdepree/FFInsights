@@ -28,22 +28,33 @@ def team_rates(p: pl.DataFrame) -> pl.DataFrame:
     return pl.concat([off, de])
 
 
-def roster_sum(on: pl.DataFrame, vals: pl.DataFrame, value: str = "v") -> pl.DataFrame:
+def roster_sum(on: pl.DataFrame, vals: pl.DataFrame, value: str = "v", replacement: float | None = None,
+               weights: pl.DataFrame | None = None) -> pl.DataFrame:  # fmt: skip
     """team, season, side, roster, known: each player's value from the season before, weighted by
     his share of the team's plays in `season` (no value counts as 0)."""
-    used = on.group_by("team", "season", "side", "gsis_id").agg(n_on=pl.len())
-    tot = on.group_by("team", "season", "side").agg(n_team=c("play_id").n_unique())
+    if weights is None:  # the true on-field map (retrospective); else (live) the chances: team, season, side, gsis_id, n_on, n_team
+        used = on.group_by("team", "season", "side", "gsis_id", "group").agg(n_on=pl.len().cast(pl.Float64))
+        tot = on.group_by("team", "season", "side").agg(n_team=c("play_id").n_unique().cast(pl.Float64))
+        x = used.join(tot, on=["team", "season", "side"])
+    else:
+        x = weights
     v = vals.select("gsis_id", season=c("season") + 1, v=c(value))
-    x = used.join(tot, on=["team", "season", "side"]).join(v, on=["gsis_id", "season"], how="left")
+    x = x.join(v, on=["gsis_id", "season"], how="left")
+    if replacement is not None:  # I458: a player with no value last season starts at his group's quantile
+        q = vals.join(on.select("gsis_id", "season", "group").unique(["gsis_id", "season"]), on=["gsis_id", "season"])
+        q = q.group_by("season", "group").agg(q=c(value).quantile(replacement), k=pl.len()).filter(c("k") >= 50)
+        q = q.select(season=c("season") + 1, group="group", q="q")
+        x = x.join(q, on=["season", "group"], how="left").with_columns(v=c("v").fill_null(c("q")))
     return x.group_by("team", "season", "side").agg(
         roster=(c("n_on") / c("n_team") * c("v").fill_null(0)).sum(),
         known=(c("n_on") * c("v").is_not_null()).sum() / c("n_on").sum())  # fmt: skip
 
 
-def sums_of(on: pl.DataFrame, vals: dict[str, pl.DataFrame]) -> pl.DataFrame:
+def sums_of(on: pl.DataFrame, vals: dict[str, pl.DataFrame], replacement: float | None = None,
+            weights: pl.DataFrame | None = None) -> pl.DataFrame:  # fmt: skip
     out = None
     for name, v in vals.items():
-        rs = roster_sum(on, v).select("team", "season", "side", c("roster").alias(name))
+        rs = roster_sum(on, v, "v", replacement, weights).select("team", "season", "side", c("roster").alias(name))
         out = rs if out is None else out.join(rs, on=["team", "season", "side"], how="full", coalesce=True)
     return out
 
@@ -89,7 +100,7 @@ def table(tr: pl.DataFrame, sums: pl.DataFrame, side: str) -> pl.DataFrame:
 
 
 def gain(tr: pl.DataFrame, sums: pl.DataFrame, side: str, cols: list[str], *, kind: str = "ols",
-         seasons=TEST, others: bool = False, seed: int = 0) -> Gain:  # fmt: skip
+         seasons=TEST, others: bool = False, seed: int = 0, base: tuple[str, ...] = ()) -> Gain:  # fmt: skip
     """The columns' gain over last season's rate alone: 1 - sum(se with) / sum(se without)."""
     ds = table(tr, sums, side)
     se0, se1, keys, ss = [], [], [], []
@@ -99,8 +110,8 @@ def gain(tr: pl.DataFrame, sums: pl.DataFrame, side: str, cols: list[str], *, ki
         if b.height == 0 or a.height < 20:
             continue
         y = b["rate"].to_numpy()
-        se0.append((y - _fit_predict("ols", a, b, ["last"])) ** 2)
-        se1.append((y - _fit_predict(kind, a, b, ["last", *cols])) ** 2)
+        se0.append((y - _fit_predict("ols", a, b, ["last", *base])) ** 2)
+        se1.append((y - _fit_predict(kind, a, b, ["last", *base, *cols])) ** 2)
         keys.append(b["team"].to_numpy())
         ss.append(np.full(b.height, t))
     se0, se1, keys, ss = (np.concatenate(x) for x in (se0, se1, keys, ss))

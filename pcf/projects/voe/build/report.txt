@@ -1,0 +1,122 @@
+voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes point-in-time (situation fit on the six seasons before; smoothing on earlier seasons only)
+
+== The ladder: the roster-change test, 2019-2024 (gain over last season's team rate, 90% from teams)
+  R1 jobs only, offense: +6.41% (+1.6 to +11.7); earlier seasons 2017-2018: -5.09% (-18.3 to +9.3)
+      per season (test): 2019: +1.6, 2020: +6.3, 2021: +15.7, 2022: +14.4, 2023: +3.4, 2024: +1.2
+  R1 jobs only, defense: +2.45% (-1.4 to +6.4); earlier seasons 2017-2018: +1.59% (-6.2 to +8.3)
+      per season (test): 2019: -1.0, 2020: +2.1, 2021: -2.6, 2022: +1.3, 2023: +3.4, 2024: +11.4
+  R2a + unit term, offense: +10.16% (+4.2 to +15.7); earlier seasons 2017-2018: +7.10% (-6.7 to +22.3)
+      per season (test): 2019: +15.0, 2020: +2.5, 2021: +25.3, 2022: +16.4, 2023: -7.6, 2024: +15.3
+  R2a + unit term, defense: +2.45% (-1.4 to +6.4); earlier seasons 2017-2018: +1.59% (-6.2 to +8.3)
+      per season (test): 2019: -1.0, 2020: +2.1, 2021: -2.6, 2022: +1.3, 2023: +3.4, 2024: +11.4
+  R2b + nearer offensive jobs, offense: +7.16% (+0.1 to +13.4); earlier seasons 2017-2018: +3.28% (-6.9 to +13.7)
+      per season (test): 2019: -7.9, 2020: +4.0, 2021: +15.8, 2022: +6.9, 2023: +13.8, 2024: +9.1
+  R2b + nearer offensive jobs, defense: +2.45% (-1.4 to +6.4); earlier seasons 2017-2018: +1.59% (-6.2 to +8.3)
+      per season (test): 2019: -1.0, 2020: +2.1, 2021: -2.6, 2022: +1.3, 2023: +3.4, 2024: +11.4
+  R2c + defense over the group, offense: +6.41% (+1.6 to +11.7); earlier seasons 2017-2018: -5.09% (-18.3 to +9.3)
+      per season (test): 2019: +1.6, 2020: +6.3, 2021: +15.7, 2022: +14.4, 2023: +3.4, 2024: +1.2
+  R2c + defense over the group, defense: +5.97% (+1.8 to +10.4); earlier seasons 2017-2018: +3.61% (-6.8 to +11.4)
+      per season (test): 2019: +1.6, 2020: +9.4, 2021: -0.3, 2022: -4.1, 2023: +4.9, 2024: +18.0
+  R2d + pooled three seasons, offense: +11.85% (+4.9 to +18.7); earlier seasons 2017-2018: -1.10% (-21.9 to +18.5)
+      per season (test): 2019: +3.0, 2020: +23.2, 2021: +23.4, 2022: +11.5, 2023: +10.6, 2024: +3.2
+  R2d + pooled three seasons, defense: +3.15% (-0.4 to +6.9); earlier seasons 2017-2018: +0.02% (-7.9 to +7.3)
+      per season (test): 2019: -1.1, 2020: +3.1, 2021: -0.2, 2022: -0.3, 2023: +2.3, 2024: +14.5
+  R3 all additions, offense: +13.20% (+4.5 to +21.0); earlier seasons 2017-2018: +13.16% (-0.8 to +27.0)
+      per season (test): 2019: -0.8, 2020: +5.4, 2021: +31.7, 2022: +13.3, 2023: +10.8, 2024: +20.0
+  R3 all additions, defense: +6.42% (+2.3 to +10.9); earlier seasons 2017-2018: +1.88% (-8.8 to +10.4)
+      per season (test): 2019: +1.3, 2020: +8.6, 2021: +0.6, 2022: +2.1, 2023: +3.6, 2024: +19.8
+
+  each addition against jobs only (the brief's tie rule: a tie goes to jobs only; points of last season's error, 90% from teams):
+    R2a + unit term over R1 jobs only, offense: +3.75 (-1.21 to +8.98) -> ties; on 2017-2018 +12.18 (+3.85 to +20.80)
+    R2a + unit term over R1 jobs only, defense: +0.00 (+0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
+    R2b + nearer offensive jobs over R1 jobs only, offense: +0.75 (-6.34 to +7.38) -> ties; on 2017-2018 +8.37 (-2.03 to +17.33)
+    R2b + nearer offensive jobs over R1 jobs only, defense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
+    R2c + defense over the group over R1 jobs only, offense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
+    R2c + defense over the group over R1 jobs only, defense: +3.53 (+1.27 to +5.99) -> beats; on 2017-2018 +2.02 (-2.26 to +5.39)
+    R2d + pooled three seasons over R1 jobs only, offense: +5.44 (+1.99 to +8.86) -> beats; on 2017-2018 +3.99 (-6.40 to +13.54)
+    R2d + pooled three seasons over R1 jobs only, defense: +0.70 (-0.74 to +2.31) -> ties; on 2017-2018 -1.57 (-4.38 to +1.05)
+    R3 all additions over R1 jobs only, offense: +6.79 (-1.50 to +15.14) -> ties; on 2017-2018 +18.25 (+5.57 to +30.47)
+    R3 all additions over R1 jobs only, defense: +3.97 (+1.08 to +7.33) -> beats; on 2017-2018 +0.29 (-4.00 to +3.62)
+
+== The ladder, second step: R4 = what beat jobs only (offense pooled, defense over the group); the rest against R4
+  R4, offense: +11.85% (+4.9 to +18.7); earlier seasons -1.10% (-21.9 to +18.5); per season 2019: +3.0, 2020: +23.2, 2021: +23.4, 2022: +11.5, 2023: +10.6, 2024: +3.2
+  R4, defense: +5.97% (+1.8 to +10.4); earlier seasons +3.61% (-6.8 to +11.4); per season 2019: +1.6, 2020: +9.4, 2021: -0.3, 2022: -4.1, 2023: +4.9, 2024: +18.0
+  offense R4 + unit term: +12.79% (+6.1 to +19.1); over R4 +0.94 (-3.94 to +5.81) -> ties; earlier seasons +6.58% (-11.4 to +24.1), over R4 +7.68 (-0.09 to +16.27)
+  offense R4 + nearer jobs: +9.66% (+2.2 to +16.7); over R4 -2.20 (-9.54 to +4.97) -> ties; earlier seasons +4.49% (-10.2 to +18.8), over R4 +5.59 (-7.21 to +17.39)
+  offense R4 + unit term and nearer jobs: +13.20% (+4.5 to +21.0); over R4 +1.34 (-7.23 to +10.27) -> ties; earlier seasons +13.16% (-0.8 to +27.0), over R4 +14.26 (-1.44 to +27.91)
+  defense R4 + pooled: +6.42% (+2.3 to +10.9); over R4 +0.45 (-1.45 to +2.68) -> ties; earlier seasons +1.88% (-8.8 to +10.4), over R4 -1.73 (-4.45 to +0.90)
+
+== The new-player check: the shipped rung beyond last season's rate plus the share of plays by returning players
+  offense: the share of returning players alone +3.34% (+0.4 to +6.4); the shipped columns beyond it +10.53% (+3.2 to +17.7)
+  defense: the share of returning players alone +4.59% (-3.0 to +11.3); the shipped columns beyond it +4.57% (+0.9 to +8.2)
+
+== Rung variants on R4 (the shipped rung)
+  I480: the lasso (standardized inside each fold), offense: +11.03% (+4.7 to +17.6); against least squares -0.83 (-2.78 to +1.32)
+  I480: the lasso (standardized inside each fold), defense: +4.81% (+1.6 to +7.9); against least squares -1.16 (-3.98 to +1.64)
+  trees rung: boosted trees, depth 2, offense: +5.19% (-2.0 to +12.1); against least squares -6.66 (-12.42 to -0.87)
+  trees rung: boosted trees, depth 2, defense: -1.42% (-9.5 to +6.6); against least squares -7.39 (-14.84 to -0.37)
+  I482: defense without the coverage column: +6.14% (+2.3 to +10.2); against three columns +0.17 (-0.92 to +1.29)
+  I481: offense's plus-minus pooled over three seasons: +13.43% (+6.9 to +20.0); (the unit term, pooled) added to R4's offense; against R4 +1.58 (-3.76 to +7.04)
+
+== Gains per season: each input's gain (R3 with it less R3 without it, points of last season's error)
+  offense / qb: pooled +2.08 (+0.36 to +4.02); by season 2019 -0.1, 2020 -0.1, 2021 -0.6, 2022 +2.5, 2023 +8.4, 2024 +0.7
+  offense / back: pooled +7.54 (+1.53 to +13.58); by season 2019 +2.6, 2020 +13.6, 2021 +10.0, 2022 +5.2, 2023 +9.7, 2024 +4.5
+  offense / receiver: pooled +1.12 (-3.26 to +5.71); by season 2019 -0.5, 2020 +11.6, 2021 +6.7, 2022 +4.8, 2023 -8.9, 2024 -2.2
+  defense / rush: pooled +1.29 (-0.39 to +3.01); by season 2019 +0.5, 2020 +3.1, 2021 -2.1, 2022 -3.6, 2023 -0.3, 2024 +6.5
+  defense / cover: pooled -0.17 (-1.29 to +0.92); by season 2019 -1.2, 2020 -0.0, 2021 -1.4, 2022 +0.7, 2023 +0.3, 2024 +1.0
+  defense / run_d: pooled +2.23 (-0.84 to +5.22); by season 2019 +0.8, 2020 +1.7, 2021 +3.9, 2022 +1.2, 2023 +3.2, 2024 +3.4
+
+== The shuffled null (20 shuffles; values dealt within season and position group)
+  offense: real +11.85%; null mean -3.13%, 95th percentile +1.00%, max +2.12% -> beats every shuffle
+  defense: real +5.97%; null mean -2.28%, 95th percentile +0.76%, max +3.57% -> beats every shuffle
+
+== H179 and H181 (stand-ins: free data names no covering defender; decision 0072 call 11)
+  H179 in two forms and H181 beside the shipped defense columns, each added alone:
+    tgt_share: defense +5.23% (+1.2 to +9.4); over the shipped three -0.75 (-1.70 to +0.14); earlier seasons +3.79% (-7.1 to +12.2)
+    tgt_depth: defense +2.89% (-2.1 to +8.4); over the shipped three -3.08 (-5.38 to -1.06); earlier seasons +3.24% (-7.1 to +11.3)
+    tgt_zone: defense +2.22% (-2.2 to +6.6); over the shipped three -3.76 (-6.35 to -1.31); earlier seasons +2.44% (-8.1 to +10.6)
+
+== H182 and I456: each lineman (run credit by gap and direction; passes evenly)
+  Run credit alone, a lineman's season-to-season repeat and the share movers keep, by allocation (credited plays 40+):
+    even: 867 pairs (149 movers); repeat 0.31; stayers 0.38, movers -0.02; share kept -4% (90% -34% to 29%)
+    p50: 846 pairs (139 movers); repeat 0.28; stayers 0.34, movers -0.02; share kept -5% (90% -48% to 31%)
+    p80: 809 pairs (126 movers); repeat 0.23; stayers 0.26, movers 0.04; share kept 15% (90% -34% to 72%)
+  The line's values added to offense's shipped columns (all plays: run credit by scheme, passes evenly):
+    even: offense +9.22% (+1.6 to +16.7); over the shipped columns -2.63 (-4.03 to -1.28); earlier seasons -3.23% (-23.3 to +16.2); per season 2019: -8.5, 2020: +22.1, 2021: +21.4, 2022: +11.2, 2023: +10.0, 2024: +2.4
+    p50: offense +8.39% (+0.6 to +16.1); over the shipped columns -3.47 (-5.27 to -1.73); earlier seasons -3.35% (-23.2 to +16.2); per season 2019: -13.0, 2020: +22.3, 2021: +21.0, 2022: +10.5, 2023: +10.2, 2024: +2.4
+    p80: offense +7.74% (-0.2 to +15.7); over the shipped columns -4.11 (-6.20 to -2.01); earlier seasons -3.33% (-23.3 to +16.3); per season 2019: -16.8, 2020: +22.5, 2021: +20.8, 2022: +9.9, 2023: +10.4, 2024: +2.5
+  H180's ko_exp (the ridge play model's cell, linemen only): offense +11.68% (+5.3 to +18.3); over the shipped columns -0.18 (-2.98 to +2.53)
+  H180's ko_real (the ridge play model's cell, linemen only): offense +7.02% (-0.6 to +14.4); over the shipped columns -4.83 (-8.17 to -2.11)
+
+== Do the job values repeat, and follow the player to a new team? (season to season; share kept = movers' repeat / stayers')
+  qb: 204 pairs (33 movers); repeat 0.40 (0.29 to 0.49); stayers 0.46, movers 0.01; share kept 2%
+  back: 245 pairs (47 movers); repeat 0.47 (0.30 to 0.58); stayers 0.53, movers -0.05; share kept -9%
+  receiver: 668 pairs (104 movers); repeat 0.37 (0.28 to 0.45); stayers 0.37, movers 0.34; share kept 91%
+  rush: 1633 pairs (333 movers); repeat 0.72 (0.68 to 0.75); stayers 0.72, movers 0.68; share kept 94%
+  cover: 1633 pairs (333 movers); repeat 0.36 (0.30 to 0.41); stayers 0.36, movers 0.34; share kept 95%
+  run_d: 679 pairs (119 movers); repeat 0.55 (0.45 to 0.63); stayers 0.56, movers 0.43; share kept 77%
+  tgt_share: 2810 pairs (646 movers); repeat 0.03 (-0.01 to 0.06); stayers 0.03, movers 0.01; share kept 18%
+  tgt_depth: 2810 pairs (646 movers); repeat 0.18 (0.14 to 0.22); stayers 0.23, movers 0.02; share kept 8%
+  tgt_zone: 2810 pairs (646 movers); repeat 0.35 (0.32 to 0.39); stayers 0.46, movers 0.02; share kept 3%
+
+== The backlog: I455-I461
+  I458 replacement level (25th percentile), offense: +12.64% (+5.5 to +19.5); over the shipped +0.78 (-1.67 to +3.19)
+  I458 replacement level (25th percentile), defense: +8.29% (+4.0 to +13.2); over the shipped +2.32 (+0.65 to +3.92)
+  I461 proportional credit: a run stop (a tackle for loss) split by each position group's kept share, on the three groups that can make it:
+    DL: share kept 56% on 9 movers
+    LB: share kept 86% on 41 movers
+    DB: share kept 112% on 69 movers
+    run defense credited in proportion: defense +6.97% (+2.7 to +11.6); over equal credit +1.00 (-0.57 to +2.85)
+
+== The in-season edition: the same values spread over participation-live's on-field chances (2019-2024)
+  offense: live weights +6.08% (+0.0 to +11.3); against the true on-field map -5.77 (-11.11 to -0.57)
+  defense: live weights +2.80% (-1.7 to +7.2); against the true on-field map -3.17 (-7.07 to +0.92)
+
+== Expected-points conversion (points per unit of each job's outcome, from earlier seasons; scale only)
+  qb: 2016 +2.235, 2020 +2.286, 2024 +2.318
+  receiver: 2016 +0.100, 2020 +0.102, 2024 +0.102
+  back: 2016 +0.112, 2020 +0.112, 2024 +0.116
+  rush: 2016 -0.752, 2020 -0.791, 2024 -0.812
+  cover: 2016 -1.746, 2020 -1.779, 2024 -1.801
+  run_d: 2016 -1.104, 2020 -1.134, 2024 -1.205
+  (the roster-change test fits each column's weight, so a rescale leaves its gain unchanged; checked by construction)
