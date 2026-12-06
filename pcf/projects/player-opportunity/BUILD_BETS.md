@@ -52,3 +52,13 @@ Next season: N0 last season's opportunities per team game; N1 his last two seaso
 ## Open ideas this round considered, and the ones it won't run
 
 Run: I149, I152, I184, I203, I250, I258, I340, I341, I342, I343, I412, I413 (above). I246 runs as G6 (I343's test). Fit but not run here, with the reason, are listed in RESULTS.md. I145 waits for the CEO's yes.
+
+## Addendum, 2026-12-06 (before I191's rest-of-season run; written after the rest-of-season, next-season and next-game runs above, which it doesn't touch)
+
+I191 (usage momentum, homed here for the rest of season: the brief's second-round list) was left off the table above by mistake, and the odds below are written before it is run. Input: the change in his snap share over his last 6 games played (mean of the last 3 minus the mean of the 3 before), made before each Saturday.
+
+| # | Bet | Odds | Size |
+|---|---|---|---|
+| M1 | **I191:** the trend adds to rung 2's ROS opportunities (walk, 19 copies) | 25% | +0.2% (80% −0.2 to +0.6) |
+| M2 | I191 counts on the rushing rest board beside participation (`score_input`, 19 copies) | 40% | +0.3% (80% −0.1 to +0.9) |
+| M3 | I191 counts on the receiving rest board beside participation | 25% | +0.15% (80% −0.1 to +0.5) |

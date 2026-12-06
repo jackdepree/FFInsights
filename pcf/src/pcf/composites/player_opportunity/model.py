@@ -78,18 +78,21 @@ def walk(
     train_from: int,
     by_pos: bool = True,
     prepare: Callable[[pl.DataFrame, int], pl.DataFrame] | None = None,
+    train_where: pl.Expr | None = None,
 ) -> pl.DataFrame:
     """Walk-forward least squares by season: each test season fit on games he played in
     `train_from`..season-1, then applied to every row of the test season (played or not). Returns
     the test rows with `pred` (given he plays). `prepare(frame, season)` builds season-dependent
-    columns (the pull) from training seasons only."""
+    columns (the pull) from training seasons only. `train_where` replaces "he played" as the
+    training rows' rule (the rest-of-season forecasts train on every rostered row)."""
     out = []
+    rule = c("played") if train_where is None else train_where
     for s in test:
         part = d.filter(c("season").is_between(train_from, s))
         if prepare is not None:
             part = prepare(part, s)
         f = list(feats(s) if callable(feats) else feats)
-        tr = part.filter((c("season") < s) & c("played"))
+        tr = part.filter((c("season") < s) & rule)
         te = part.filter(c("season") == s)
         groups = ("RB", "WR", "TE") if by_pos else (None,)
         for pos in groups:

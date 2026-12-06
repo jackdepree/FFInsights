@@ -1,0 +1,26 @@
+== I340: backs' ranges by usage tier (the shipped rung 2 Saturday forecast x the chance of a snap; randomized coverage of the 80% range)
+  backs, carries , dispersion by position: coverage inclusive 87.9%, randomized 77.5%, range score 0.8438
+  backs, carries , dispersion by tier    : coverage inclusive 89.2%, randomized 79.8%, range score 0.8283
+    range score change against by-position: -1.84%
+    tier 0: randomized coverage 81.2% (n 4367)
+    tier 1: randomized coverage 79.3% (n 4367)
+    tier 2: randomized coverage 80.0% (n 4368)
+  backs, opps    , dispersion by position: coverage inclusive 87.3%, randomized 77.8%, range score 0.9949
+  backs, opps    , dispersion by tier    : coverage inclusive 88.6%, randomized 80.4%, range score 0.9792
+    range score change against by-position: -1.58%
+    tier 0: randomized coverage 81.4% (n 4367)
+    tier 1: randomized coverage 78.7% (n 4367)
+    tier 2: randomized coverage 80.9% (n 4368)
+
+== I342: rookies' level from draft capital (the shipped forecast, unconditional; rookies' rows 2019-2024)
+  rookies' rows 7312, mean miss of the shipped forecast +0.144 opportunities a game
+  a rookie level shift (position-wise constant) against the shipped forecast: +0.04% (90% -0.20% to +0.27%) 19:-0.06 20:-0.02 21:+0.06 22:+0.18 23:+0.19 24:-0.08
+  the draft-capital start against the shipped forecast (G4): +1.69% (90% +1.11% to +2.24%) 19:+1.16 20:+2.34 21:+1.00 22:+2.49 23:+1.34 24:+1.55
+  the draft-capital start against the plain rookie shift: +1.64% (90% +1.13% to +2.16%) 19:+1.21 20:+2.37 21:+0.94 22:+2.31 23:+1.15 24:+1.63
+  copies' best (19), capital moved among rookies of the same season: +0.06%
+
+== I341: the line (spread, total) beside the shipped Saturday forecast on the yardstick, beside participation
+  receiving: the line beside the shipped forecast and participation: +0.19% (90% +0.09% to +0.28%); copies' best +0.01%; range score -0.16%
+    per season: 19:+0.11 20:+0.26 21:+0.36 22:+0.20 23:+0.14 24:+0.06
+  rushing: the line beside the shipped forecast and participation: +0.15% (90% +0.03% to +0.28%); copies' best +0.01%; range score -0.18%
+    per season: 19:-0.03 20:+0.09 21:+0.23 22:-0.00 23:+0.24 24:+0.40

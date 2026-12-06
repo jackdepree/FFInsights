@@ -1,0 +1,16 @@
+2026/12/06 12:22:20 INFO mlflow.agent.hint: Load the `instrumenting-with-mlflow-tracing` skill at C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\vacated-build-2131f0\pcf\.venv\Lib\site-packages\mlflow\assistant\skills\instrumenting-with-mlflow-tracing\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+== I258: H144 with this season's role (2017-2024 plays; tests 2019-2024)
+  plays with an on-field list: 241,077; the opportunity went to an on-field RB/WR/TE on 0.972 of them (the rest dropped: QB carries kept out, mislabels)
+  carries: log score a play -0.226 against -1.593 for an even split among the on-field players (2018-2024, each season fit on the ones before)
+  targets: log score a play -1.574 against -1.605 for an even split among the on-field players (2018-2024, each season fit on the ones before)
+  player-games with chances: 39,737; expected against actual, r: targets 0.847, carries 0.993
+  forecast rows (3+ earlier games since 2018): 32,818
+  targets: summed chances in place of the counts (both beside snaps)    : -2.49% (90% -3.09% to -1.91%)  worse  [19:-3.5 20:-1.2 21:-2.5 22:-1.8 23:-3.5 24:-2.6]
+  targets: summed chances beside the counts                             : +0.51% (90% +0.35% to +0.67%)  counts  [19:+0.1 20:+0.7 21:+0.4 22:+0.8 23:+0.5 24:+0.6]
+  carries: summed chances in place of the counts (both beside snaps)    : -1.28% (90% -1.85% to -0.71%)  worse  [19:-2.2 20:-0.4 21:-1.4 22:-2.0 23:-0.3 24:-1.5]
+  carries: summed chances beside the counts                             : +0.03% (90% -0.04% to +0.09%)  tie  [19:-0.2 20:-0.0 21:-0.0 22:+0.1 23:+0.1 24:+0.1]
+  opps: summed chances in place of the counts (both beside snaps)       : -1.98% (90% -2.52% to -1.44%)  worse  [19:-2.2 20:-1.5 21:-1.9 22:-2.3 23:-1.9 24:-2.1]
+  opps: summed chances beside the counts                                : +0.30% (90% +0.20% to +0.41%)  counts  [19:+0.2 20:+0.3 21:+0.2 22:+0.4 23:+0.3 24:+0.4]
+  80% ranges for next game's targets (2019-2024): Poisson on his last-8 targets, against the chances' own variance
+    Poisson on the counts                               : covers 0.808; mean width 3.97 targets
+    the chances' variance (+ their game-to-game spread) : covers 0.870; mean width 4.71 targets

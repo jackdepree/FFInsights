@@ -1,0 +1,6 @@
+talent_epa_per_dropback 11393
+next_game_epa_per_dropback_rung2 11393
+G5 coverage check (talent-only, forward-filled to every board row): played/not {'talent': (0.9959007551240561, 0.982421875)}; leak False
+  contrast (I259 on the saved next-game forecast, rows only for games played): {'v': (0.9911542610571736, 0.0)}
+G6: passing board, next game, beside participation: +0.49% (90% -0.12% to +1.05%); copies' best +0.26%; counts False; range score neutral
+  per season: 19:-0.34 20:+2.92 21:+0.12 22:+0.92 23:+0.30 24:-1.23
