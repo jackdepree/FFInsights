@@ -1,0 +1,33 @@
+VOE inputs built: 295,328 plays; shipped offense columns ['qb', 'back', 'receiver']
+parts: line 2795 linemen-seasons, qbp 924 passer-seasons, sep 1131 receiver-seasons
+  line: 2016-2024, sd 0.601
+  qbp: 2016-2024, sd 0.536
+  sep: 2016-2024, sd 0.488
+abs term joined for 279 of 288 offense team-seasons
+
+shipped offense columns alone: +11.85% (+4.9 to +18.7); earlier seasons -1.10% (-21.9 to +18.5)
+
+== added to the shipped offense columns (points of last season's error; 90% from resampling teams)
+  + comp (the composition): +14.25% (+7.9 to +20.2); over the shipped columns +2.40 (-1.09 to +5.52); earlier seasons +3.70 (-4.00 to +10.96); per season 2019: -5.8, 2020: +27.1, 2021: +30.2, 2022: +12.3, 2023: +16.0, 2024: +8.4
+  + line: +11.78% (+5.1 to +18.5); over the shipped columns -0.08 (-1.25 to +1.07); earlier seasons -0.56 (-4.72 to +3.31); per season 2019: -0.5, 2020: +23.1, 2021: +23.7, 2022: +12.0, 2023: +12.1, 2024: +3.7
+  + qbp: +9.99% (+2.9 to +16.9); over the shipped columns -1.87 (-3.41 to -0.30); earlier seasons +0.65 (-2.28 to +3.21); per season 2019: -10.1, 2020: +23.7, 2021: +24.6, 2022: +8.5, 2023: +10.9, 2024: +5.1
+  + sep: +11.39% (+4.5 to +18.2); over the shipped columns -0.46 (-4.16 to +2.72); earlier seasons +2.20 (-0.75 to +4.65); per season 2019: +2.7, 2020: +22.6, 2021: +23.6, 2022: +12.9, 2023: +12.0, 2024: -1.1
+  + abs: +15.93% (+10.0 to +21.8); over the shipped columns +4.08 (+1.28 to +6.68); earlier seasons +0.71 (-7.76 to +10.12); per season 2019: +4.3, 2020: +22.5, 2021: +30.1, 2022: +15.6, 2023: +13.4, 2024: +12.8
+  + line + qbp + sep + abs (four columns): +13.44% (+6.8 to +19.3); over the shipped columns +1.59 (-3.90 to +6.42); earlier seasons +2.40 (-7.27 to +12.46); per season 2019: -5.2, 2020: +19.4, 2021: +29.6, 2022: +14.5, 2023: +15.8, 2024: +9.0
+
+== used alone, against the shipped sums (a negative number: the composition loses to them)
+  comp alone: +1.85% (-1.2 to +4.4); over the shipped columns -10.00 (-18.74 to -1.66); earlier seasons +4.25 (-16.19 to +26.36); per season 2019: -10.3, 2020: +2.3, 2021: +5.5, 2022: +0.7, 2023: +6.4, 2024: +4.9
+  four parts alone: +1.76% (-4.0 to +6.6); over the shipped columns -10.09 (-20.55 to -0.62); earlier seasons +1.55 (-23.45 to +28.21); per season 2019: -12.9, 2020: -2.2, 2021: +8.8, 2022: +0.6, 2023: +7.1, 2024: +7.3
+
+== shuffled null for '+ comp' (20 copies; added points over the shipped columns)
+  null mean -0.85, best +1.60, worst -3.05; the real composition +2.40
+
+== shuffled null for '+ abs' (20 copies): mean -1.39, best -0.21; the real term +4.08 (+1.28 to +6.68)
+
+== do the parts follow a mover? (repeat season to season, share kept = movers' r / stayers' r)
+  line (ridge): 1936 pairs (479 movers); repeat 0.16; stayers 0.20, movers 0.02; share kept 12%
+  qbp (ridge): 508 pairs (162 movers); repeat 0.38; stayers 0.48, movers 0.09; share kept 18%
+  sep (NGS): 671 pairs (125 movers); repeat 0.57; stayers 0.57, movers 0.54; share kept 94%
+  qb: 750 pairs (244 movers); repeat 0.75; stayers 0.75, movers 0.73; share kept 97%
+  back: 2411 pairs (704 movers); repeat 0.79; stayers 0.80, movers 0.73; share kept 92%
+  receiver: 3332 pairs (950 movers); repeat 0.74; stayers 0.75, movers 0.71; share kept 95%

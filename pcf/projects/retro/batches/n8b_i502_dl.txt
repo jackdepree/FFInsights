@@ -1,0 +1,52 @@
+== 0. the effect by era (starter missing, per man; 90% from resampling team-seasons)
+  DL made                            2016-2020: +0.42 pts (-0.62 to +1.34)
+  DL made                            2021-2024: -2.21 pts (-3.14 to -1.29)
+  OL allowed (placebo for the era)   2016-2020: +0.24 pts (-0.33 to +0.80)
+  OL allowed (placebo for the era)   2021-2024: +0.68 pts (+0.17 to +1.20)
+
+== 1. rotation: do starters rotate more in 2021-24? (usual snap share of the top 4 by snaps, relative to the busiest DL)
+  2016: usual share 0.774, starters under 0.75: 43.2% (125 starters)
+  2017: usual share 0.764, starters under 0.75: 46.1% (128 starters)
+  2018: usual share 0.782, starters under 0.75: 41.3% (126 starters)
+  2019: usual share 0.789, starters under 0.75: 35.5% (124 starters)
+  2020: usual share 0.772, starters under 0.75: 43.3% (127 starters)
+  2021: usual share 0.792, starters under 0.75: 37.6% (125 starters)
+  2022: usual share 0.790, starters under 0.75: 34.6% (127 starters)
+  2023: usual share 0.772, starters under 0.75: 43.7% (126 starters)
+  2024: usual share 0.781, starters under 0.75: 40.8% (125 starters)
+  2016-2020: a missing starter who usually plays 75%+ of the line's snaps -0.32 pts (-1.60 to +0.86); one who plays under 75% +1.51 pts (+0.01 to +2.96)
+  2016-2020: per unit of the missed men's usual share (a full-time starter = 1) +0.24 pts (-1.05 to +1.42)
+  2021-2024: a missing starter who usually plays 75%+ of the line's snaps -2.78 pts (-4.01 to -1.46); one who plays under 75% -1.35 pts (-2.83 to +0.10)
+  2021-2024: per unit of the missed men's usual share (a full-time starter = 1) -2.93 pts (-4.13 to -1.71)
+  2016-2020: starter = top 3 at 50%+ of the busiest: -0.43 pts (-1.80 to +0.80)
+  2021-2024: starter = top 3 at 50%+ of the busiest: -2.19 pts (-3.31 to -1.00)
+
+== 2. the depth chart's DL counts (club-week count of depth-team-1 players with a defensive-line label)
+  mean DL starters listed per team-week: 2016: 3.50, 2017: 3.58, 2018: 3.58, 2019: 3.49, 2020: 3.58, 2021: 3.55, 2022: 3.56, 2023: 3.48, 2024: 3.59
+  team-games with a depth-chart count: 96.9%
+  share of team-weeks listing 4+ DL starters, by season: 2016: 48%, 2017: 61%, 2018: 60%, 2019: 49%, 2020: 59%, 2021: 55%, 2022: 57%, 2023: 51%, 2024: 57%
+  2016-2020: absence when 4+ DL listed +1.02 pts (-0.50 to +2.44); when 3 or fewer -0.39 pts (-1.58 to +0.85) (176 and 179 absence games)
+  2021-2024: absence when 4+ DL listed -1.76 pts (-2.76 to -0.72); when 3 or fewer -2.53 pts (-3.81 to -1.04) (165 and 171 absence games)
+
+== 3. the team's blitz rate (participation's pass rushers on dropbacks)
+  league mean pass rushers on a dropback, by season: 2016: 4.251, 2017: 4.244, 2018: 4.231, 2019: 4.249, 2020: 4.263, 2021: 4.203, 2022: 4.233, 2023: 4.264, 2024: 4.250
+  share of dropbacks with 5+ rushers, by season: 2016: 29.6%, 2017: 28.7%, 2018: 27.1%, 2019: 29.1%, 2020: 29.6%, 2021: 26.7%, 2022: 27.4%, 2023: 25.2%, 2024: 26.4%
+  2016-2020: absence at the league's blitz rate +0.42 pts (-0.61 to +1.36); per +10 points of the team's 5+ rusher rate +0.49 pts (-0.56 to +1.76)
+    high-blitz half +0.13 pts (-1.15 to +1.44); low-blitz half +0.63 pts (-0.66 to +2.07)
+  2021-2024: absence at the league's blitz rate -2.19 pts (-3.14 to -1.19); per +10 points of the team's 5+ rusher rate -0.63 pts (-2.02 to +0.58)
+    high-blitz half -2.36 pts (-3.59 to -1.11); low-blitz half -2.09 pts (-3.31 to -0.69)
+
+== 4. all three together, 2021-2024 (the rotation-weighted absence, with the front-size and blitz interactions)
+  2016-2020: rotation-weighted absence at 3 listed and mean blitz -1.12 pts (-2.71 to +0.53); extra with 4+ listed +2.31 pts (-0.02 to +4.74); per 10 points of blitz +0.60 (-1.00 to +2.01)
+  2021-2024: rotation-weighted absence at 3 listed and mean blitz -3.55 pts (-5.06 to -1.62); extra with 4+ listed +1.38 pts (-0.98 to +3.40); per 10 points of blitz -0.67 (-2.43 to +0.98)
+
+== per season: plain starter-missing and the rotation-weighted version
+  2016: plain +0.55 (-2.56 to +3.40); weighted +0.01 (-3.66 to +3.53)
+  2017: plain -0.07 (-1.73 to +1.15); weighted -0.40 (-2.58 to +1.30)
+  2018: plain +0.27 (-3.11 to +3.30); weighted +0.11 (-3.98 to +3.99)
+  2019: plain +1.44 (-0.21 to +2.90); weighted +1.53 (-0.86 to +3.57)
+  2020: plain -0.01 (-1.64 to +1.29); weighted -0.04 (-2.22 to +1.73)
+  2021: plain -1.52 (-3.08 to +0.01); weighted -2.18 (-3.95 to -0.40)
+  2022: plain -2.93 (-5.19 to -0.87); weighted -3.22 (-5.96 to -0.55)
+  2023: plain -3.35 (-5.09 to -1.53); weighted -4.60 (-7.07 to -2.14)
+  2024: plain -1.58 (-3.36 to -0.15); weighted -2.45 (-4.74 to -0.50)

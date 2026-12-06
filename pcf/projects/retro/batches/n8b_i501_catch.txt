@@ -1,0 +1,13 @@
+== receiving board, horizon next
+- A: NGS-qualified catch rate (40+ targets): 24% of rows with a value; beside participation -0.00% (90% -0.02% to +0.01%); copies' best +0.01%; counts False
+    crude alone -0.00% (-0.02% to +0.02%); 2018 -0.01% (-0.03% to +0.01%); range score +0.03% (+0.01% to +0.04%)
+    by season: 2019 -0.00%, 2020 -0.01%, 2021 -0.01%, 2022 -0.00%, 2023 -0.00%, 2024 +0.00%  (1 of 6 positive)
+- B: every receiver, catch rate shrunk (k=20), no floor: 77% of rows with a value; beside participation -0.00% (90% -0.01% to +0.01%); copies' best +0.00%; counts False
+    crude alone -0.00% (-0.01% to +0.01%); 2018 -0.02% (-0.04% to +0.00%); range score +0.03% (+0.01% to +0.04%)
+    by season: 2019 -0.00%, 2020 +0.00%, 2021 -0.02%, 2022 -0.00%, 2023 +0.00%, 2024 +0.00%  (3 of 6 positive)
+- B40: the same source, 40+ targets only: 35% of rows with a value; beside participation +0.00% (90% -0.00% to +0.01%); copies' best +0.00%; counts False
+    crude alone +0.01% (-0.01% to +0.03%); 2018 -0.02% (-0.06% to +0.01%); range score +0.01% (-0.01% to +0.03%)
+    by season: 2019 -0.00%, 2020 +0.01%, 2021 +0.00%, 2022 -0.00%, 2023 +0.01%, 2024 +0.01%  (4 of 6 positive)
+- B raw: no shrink, no floor: 77% of rows with a value; beside participation -0.00% (90% -0.00% to +0.00%); copies' best +0.00%; counts False
+    crude alone -0.00% (-0.01% to +0.01%); 2018 -0.01% (-0.02% to +0.01%); range score +0.02% (+0.01% to +0.03%)
+    by season: 2019 -0.00%, 2020 +0.00%, 2021 -0.01%, 2022 -0.00%, 2023 +0.00%, 2024 -0.00%  (2 of 6 positive)
