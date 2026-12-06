@@ -41,7 +41,7 @@ PBP = ["game_id", "play_id", "season", "season_type", "week", "posteam", "deftea
        "two_point_attempt", "yardline_100", "down", "ydstogo", "goal_to_go", "qtr",
        "half_seconds_remaining", "score_differential", "wp", "epa", "yards_gained",
        "complete_pass", "interception", "sack", "qb_hit", "air_yards", "yards_after_catch",
-       "first_down", "cp", "xyac_mean_yardage", "run_gap", "run_location", "passer_player_id",
+       "first_down", "cp", "xyac_mean_yardage", "run_gap", "run_location", "pass_location", "pass_length", "passer_player_id",
        "rusher_player_id", "receiver_player_id", *RUSH_IDS, *COVER_IDS, *RUND_IDS, *TACKLE_IDS]  # fmt: skip
 
 
