@@ -62,3 +62,15 @@ I191 (usage momentum, homed here for the rest of season: the brief's second-roun
 | M1 | **I191:** the trend adds to rung 2's ROS opportunities (walk, 19 copies) | 25% | +0.2% (80% −0.2 to +0.6) |
 | M2 | I191 counts on the rushing rest board beside participation (`score_input`, 19 copies) | 40% | +0.3% (80% −0.1 to +0.9) |
 | M3 | I191 counts on the receiving rest board beside participation | 25% | +0.15% (80% −0.1 to +0.5) |
+
+## Addendum 2, 2026-12-06 (the CEO: "Yes please run the control first and then ship"), written before the control's run
+
+The control C: per target, least squares per position on his last-8 counts × share of recent games played, participation's rest-of-season snap share, and their ratio form (counts × rest snap share / his last-8 snap share), plus the history flag. Scored as R1 and R2 were (ROS opportunities per team game, 2019-2024, team-seasons resampled, per season; the rest boards beside participation with 19 copies; 2017-2018 earlier seasons).
+
+| # | Bet | Odds | Size |
+|---|---|---|---|
+| C1 | C ties R1 on ROS opportunities (R1's edge over C has an interval including 0) | 55% | R1 over C +0.3% (80% −0.5 to +1.2) |
+| C2 | R2 still beats C | 65% | +2.0% (80% +0.5 to +3.5) |
+| C3 | C captures at least 90% of R1's +11.6% over R0 | 70% | |
+| C4 | On the rest boards, R2 adds beside participation and C (the board's own gain over C) | 50% | receiving +0.6% (80% −0.2 to +1.5), rushing +1.5% (80% −0.3 to +3.5) |
+| S11 | The reconciliation's sign flip is mostly row weighting: it loses on low-usage rows (participation rest share under 0.3) and wins on regulars | 65% | |
