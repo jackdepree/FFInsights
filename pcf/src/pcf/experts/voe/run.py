@@ -9,6 +9,7 @@ per season, the CEO's hunches H179-H182 and the backlog's ideas, the walk-forwar
 from __future__ import annotations
 
 import argparse
+import re
 import warnings
 from pathlib import Path
 
@@ -43,7 +44,8 @@ class Report:
 
     def metric(self, name: str, value: float) -> None:
         if np.isfinite(value):
-            self.metrics[name] = float(value)
+            clean = re.sub(r"[^A-Za-z0-9_.\- /]", "", name).replace(" ", "_")
+            self.metrics[clean] = float(value)
 
 
 def pct(x: float) -> str:
@@ -123,17 +125,31 @@ def stage_two(inp: L.Inputs, base: dict, out: Report) -> dict:
         )
         out.metric(f"R4_{side}", r4[side].gain)
         out.metric(f"R4_{side}_earlier", e4[side].gain)
-    base["sums"][L.SHIPPED], base["res"][L.SHIPPED] = s4, r4
-    base["res"][L.SHIPPED + "|earlier"] = e4
+    r5 = {
+        "offense": r4["offense"],
+        "defense": rct.gain(inp.tr, s4, "defense", L.SHIP_COLS["defense"]),
+    }
+    e5 = {
+        "offense": e4["offense"],
+        "defense": rct.gain(
+            inp.tr, s4, "defense", L.SHIP_COLS["defense"], seasons=rct.EARLIER, others=True
+        ),
+    }
+    out(
+        f"  shipped (R4 with defense's coverage column dropped, I482's tie): offense {fmt(r5['offense'])}, defense {fmt(r5['defense'])}; earlier seasons {fmt(e5['offense'])}, {fmt(e5['defense'])}"
+    )
     for label, (go, gd) in {
-        "2019-2024": (r4["offense"], r4["defense"]),
-        "2017-2018 (earlier seasons)": (e4["offense"], e4["defense"]),
+        "2019-2024": (r5["offense"], r5["defense"]),
+        "2017-2018 (earlier seasons)": (e5["offense"], e5["defense"]),
     }.items():
         m, lo, hi = rct.combined(go, gd)
         out(
-            f"  R4, both sides together, {label}: mean {pct(m)} (90% {100 * lo:+.1f} to {100 * hi:+.1f})"
+            f"  shipped, both sides together, {label}: mean {pct(m)} (90% {100 * lo:+.1f} to {100 * hi:+.1f})"
         )
-        out.metric(f"R4_both_{label[:4]}", m)
+        out.metric(f"shipped_both_{label[:4]}", m)
+    base["res"]["R4"], base["res"]["R4|earlier"] = r4, e4
+    base["sums"][L.SHIPPED], base["res"][L.SHIPPED] = s4, r5
+    base["res"][L.SHIPPED + "|earlier"] = e5
     ship = {
         "offense": (off4, r4["offense"], e4["offense"]),
         "defense": (def4, r4["defense"], e4["defense"]),
@@ -194,7 +210,7 @@ def rung_variants(inp: L.Inputs, base: dict, out: Report) -> None:
             )
             out.metric(f"{kind}_{side}", g[side].gain)
     g = rct.gain(inp.tr, s, "defense", ["rush", "run_d"])
-    d, a, b = rct.versus(g, ref["defense"])
+    d, a, b = rct.versus(g, base["res"]["R4"]["defense"])
     out(
         f"  I482: defense without the coverage column: {fmt(g)}; against three columns {100 * d:+.2f} ({100 * a:+.2f} to {100 * b:+.2f})"
     )
@@ -586,7 +602,7 @@ def history(inp: L.Inputs, ln: dict, known: pl.DataFrame) -> pl.DataFrame:
                 value=c("v"),
                 points="points",
                 sd="sd",
-                shipped=pl.lit(True),
+                shipped=pl.lit(job != "cover"),
             )
         )
     pm = inp.pm.join(team, on=["gsis_id", "season"], how="left").join(
@@ -625,7 +641,11 @@ def history(inp: L.Inputs, ln: dict, known: pl.DataFrame) -> pl.DataFrame:
             shipped=pl.lit(False),
         )
     )
-    h = pl.concat(rows, how="vertical_relaxed").with_columns(c("season").cast(pl.Int32))
+    h = (
+        pl.concat(rows, how="vertical_relaxed")
+        .filter(c("season") <= 2024)
+        .with_columns(c("season").cast(pl.Int32))
+    )  # pooling pads later seasons: the vault stays closed
     h = h.join(known.select("season", as_of="known_at"), on="season", how="left")
     z = 1.2815515655446004
     return h.with_columns(

@@ -76,7 +76,10 @@ RUNGS = {  # name: (near jobs, over the group's rate, pooled, unit term)
 SHIPPED = "R4 shipped"  # what beat jobs only on its own: offense on pooled jobs, defense over the position group
 OFF_CFG = (False, False, True, False)
 DEF_CFG = (False, True, False, False)
-SHIP_COLS = {"offense": list(OFF), "defense": list(DEF)}
+SHIP_COLS = {
+    "offense": list(OFF),
+    "defense": ["rush", "run_d"],
+}  # coverage ties without it (I482): the simpler sum ships
 
 
 def ship_vals(inp: Inputs) -> dict[str, pl.DataFrame]:

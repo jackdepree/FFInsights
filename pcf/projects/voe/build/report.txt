@@ -28,10 +28,10 @@ voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes poi
 
   each addition against jobs only (the brief's tie rule: a tie goes to jobs only; points of last season's error, 90% from teams):
     R2a + unit term over R1 jobs only, offense: +3.75 (-1.21 to +8.98) -> ties; on 2017-2018 +12.18 (+3.85 to +20.80)
-    R2a + unit term over R1 jobs only, defense: -0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
+    R2a + unit term over R1 jobs only, defense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
     R2b + nearer offensive jobs over R1 jobs only, offense: +0.75 (-6.34 to +7.38) -> ties; on 2017-2018 +8.37 (-2.03 to +17.33)
-    R2b + nearer offensive jobs over R1 jobs only, defense: -0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (+0.00 to +0.00)
-    R2c + defense over the group over R1 jobs only, offense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (+0.00 to +0.00)
+    R2b + nearer offensive jobs over R1 jobs only, defense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 +0.00 (-0.00 to +0.00)
+    R2c + defense over the group over R1 jobs only, offense: +0.00 (-0.00 to +0.00) -> ties; on 2017-2018 -0.00 (-0.00 to +0.00)
     R2c + defense over the group over R1 jobs only, defense: +3.53 (+1.27 to +5.99) -> beats; on 2017-2018 +2.02 (-2.26 to +5.39)
     R2d + pooled three seasons over R1 jobs only, offense: +5.44 (+1.99 to +8.86) -> beats; on 2017-2018 +3.99 (-6.40 to +13.54)
     R2d + pooled three seasons over R1 jobs only, defense: +0.70 (-0.74 to +2.31) -> ties; on 2017-2018 -1.57 (-4.38 to +1.05)
@@ -41,8 +41,9 @@ voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes poi
 == The ladder, second step: R4 = what beat jobs only (offense pooled, defense over the group); the rest against R4
   R4, offense: +11.85% (+4.9 to +18.7); earlier seasons -1.10% (-21.9 to +18.5); per season 2019: +3.0, 2020: +23.2, 2021: +23.4, 2022: +11.5, 2023: +10.6, 2024: +3.2
   R4, defense: +5.97% (+1.8 to +10.4); earlier seasons +3.61% (-6.8 to +11.4); per season 2019: +1.6, 2020: +9.4, 2021: -0.3, 2022: -4.1, 2023: +4.9, 2024: +18.0
-  R4, both sides together, 2019-2024: mean +8.91% (90% +4.5 to +13.6)
-  R4, both sides together, 2017-2018 (earlier seasons): mean +1.26% (90% -10.2 to +12.0)
+  shipped (R4 with defense's coverage column dropped, I482's tie): offense +11.85% (+4.9 to +18.7), defense +6.14% (+2.3 to +10.2); earlier seasons -1.10% (-21.9 to +18.5), +3.91% (-6.5 to +12.0)
+  shipped, both sides together, 2019-2024: mean +9.00% (90% +4.4 to +13.5)
+  shipped, both sides together, 2017-2018 (earlier seasons): mean +1.41% (90% -10.0 to +11.9)
   offense R4 + unit term: +12.79% (+6.1 to +19.1); over R4 +0.94 (-3.94 to +5.81) -> ties; earlier seasons +6.58% (-11.4 to +24.1), over R4 +7.68 (-0.09 to +16.27)
   offense R4 + nearer jobs: +9.66% (+2.2 to +16.7); over R4 -2.20 (-9.54 to +4.97) -> ties; earlier seasons +4.49% (-10.2 to +18.8), over R4 +5.59 (-7.21 to +17.39)
   offense R4 + unit term and nearer jobs: +13.20% (+4.5 to +21.0); over R4 +1.34 (-7.23 to +10.27) -> ties; earlier seasons +13.16% (-0.8 to +27.0), over R4 +14.26 (-1.44 to +27.91)
@@ -50,13 +51,13 @@ voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes poi
 
 == The new-player check: the shipped rung beyond last season's rate plus the share of plays by returning players
   offense: the share of returning players alone +3.34% (+0.4 to +6.4); the shipped columns beyond it +10.53% (+3.2 to +17.7)
-  defense: the share of returning players alone +4.59% (-3.0 to +11.3); the shipped columns beyond it +4.57% (+0.9 to +8.2)
+  defense: the share of returning players alone +4.59% (-3.0 to +11.3); the shipped columns beyond it +4.90% (+1.2 to +8.4)
 
 == Rung variants on R4 (the shipped rung)
   I480: the lasso (standardized inside each fold), offense: +11.03% (+4.7 to +17.6); against least squares -0.83 (-2.78 to +1.32)
-  I480: the lasso (standardized inside each fold), defense: +4.81% (+1.6 to +7.9); against least squares -1.16 (-3.98 to +1.64)
+  I480: the lasso (standardized inside each fold), defense: +5.24% (+1.6 to +8.9); against least squares -0.91 (-2.23 to +0.39)
   trees rung: boosted trees, depth 2, offense: +5.19% (-2.0 to +12.1); against least squares -6.66 (-12.42 to -0.87)
-  trees rung: boosted trees, depth 2, defense: -1.42% (-9.5 to +6.6); against least squares -7.39 (-14.84 to -0.37)
+  trees rung: boosted trees, depth 2, defense: -3.22% (-10.0 to +3.5); against least squares -9.36 (-15.99 to -3.00)
   I482: defense without the coverage column: +6.14% (+2.3 to +10.2); against three columns +0.17 (-0.92 to +1.29)
   I481: offense's plus-minus pooled over three seasons: +13.43% (+6.9 to +20.0); the unit term added to R4's offense, pooled; against R4 without it +1.58 (-3.76 to +7.04)
 
@@ -64,19 +65,18 @@ voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes poi
   offense / qb: pooled +2.08 (+0.36 to +4.02); by season 2019 -0.1, 2020 -0.1, 2021 -0.6, 2022 +2.5, 2023 +8.4, 2024 +0.7
   offense / back: pooled +7.54 (+1.53 to +13.58); by season 2019 +2.6, 2020 +13.6, 2021 +10.0, 2022 +5.2, 2023 +9.7, 2024 +4.5
   offense / receiver: pooled +1.12 (-3.26 to +5.71); by season 2019 -0.5, 2020 +11.6, 2021 +6.7, 2022 +4.8, 2023 -8.9, 2024 -2.2
-  defense / rush: pooled +1.29 (-0.39 to +3.01); by season 2019 +0.5, 2020 +3.1, 2021 -2.1, 2022 -3.6, 2023 -0.3, 2024 +6.5
-  defense / cover: pooled -0.17 (-1.29 to +0.92); by season 2019 -1.2, 2020 -0.0, 2021 -1.4, 2022 +0.7, 2023 +0.3, 2024 +1.0
-  defense / run_d: pooled +2.23 (-0.84 to +5.22); by season 2019 +0.8, 2020 +1.7, 2021 +3.9, 2022 +1.2, 2023 +3.2, 2024 +3.4
+  defense / rush: pooled +1.14 (-0.50 to +2.78); by season 2019 +0.3, 2020 +3.3, 2021 -2.6, 2022 -3.9, 2023 -0.4, 2024 +6.1
+  defense / run_d: pooled +2.25 (-0.61 to +5.11); by season 2019 +1.2, 2020 +1.8, 2021 +3.4, 2022 +1.0, 2023 +3.1, 2024 +3.4
 
 == The shuffled null (20 shuffles; values dealt within season and position group)
-  offense: real +11.85%; null mean -2.63%, 95th percentile +0.71%, max +4.41% -> beats every shuffle
-  defense: real +5.97%; null mean -2.15%, 95th percentile +0.82%, max +1.82% -> beats every shuffle
+  offense: real +11.85%; null mean -2.83%, 95th percentile -0.33%, max +1.10% -> beats every shuffle
+  defense: real +6.14%; null mean -1.55%, 95th percentile +0.17%, max +0.22% -> beats every shuffle
 
 == H179 and H181 (stand-ins: free data names no covering defender; decision 0072 call 11)
   H179 in two forms and H181 beside the shipped defense columns, each added alone:
-    tgt_share: defense +5.23% (+1.2 to +9.4); over the shipped three -0.75 (-1.70 to +0.14); earlier seasons +3.79% (-7.1 to +12.2)
-    tgt_depth: defense +2.89% (-2.1 to +8.4); over the shipped three -3.08 (-5.38 to -1.06); earlier seasons +3.24% (-7.1 to +11.3)
-    tgt_zone: defense +2.22% (-2.2 to +6.6); over the shipped three -3.76 (-6.35 to -1.31); earlier seasons +2.44% (-8.1 to +10.6)
+    tgt_share: defense +5.54% (+1.7 to +9.4); over the shipped three -0.61 (-1.52 to +0.21); earlier seasons +4.13% (-6.7 to +12.5)
+    tgt_depth: defense +3.01% (-1.6 to +8.0); over the shipped three -3.13 (-5.41 to -1.11); earlier seasons +3.21% (-7.2 to +11.3)
+    tgt_zone: defense +3.11% (-1.1 to +7.4); over the shipped three -3.03 (-5.43 to -0.93); earlier seasons +2.45% (-8.1 to +11.0)
 
 == H182 and I456: each lineman (run credit by gap and direction; passes evenly)
   Run credit alone, a lineman's season-to-season repeat and the share movers keep, by allocation (credited plays 40+):
@@ -103,19 +103,19 @@ voe build: 295,328 plays, seasons 2016-2024; the 2025 vault closed; outcomes poi
 
 == The backlog: I455-I461
   I458 replacement level (25th percentile), offense: +12.64% (+5.5 to +19.5); over the shipped +0.78 (-1.67 to +3.19)
-  I458 replacement level (25th percentile), defense: +8.29% (+4.0 to +13.2); over the shipped +2.32 (+0.65 to +3.92)
+  I458 replacement level (25th percentile), defense: +8.05% (+4.1 to +12.1); over the shipped +1.91 (+0.86 to +2.98)
   I458 beyond the share of returning players, offense: -0.07 (-2.23 to +2.12)
-  I458 beyond the share of returning players, defense: +0.08 (-0.44 to +0.60)
-  I457 skill-over-expected's pressure rate and catch rate allowed as the rush and coverage values (2018 on): defense -7.50% (-21.7 to +4.6); against VOE's own -13.47 (-25.26 to -3.79) -> loses
+  I458 beyond the share of returning players, defense: -0.01 (-0.37 to +0.34)
+  I457 skill-over-expected's pressure rate and catch rate allowed as the rush and coverage values (2018 on): defense +5.03% (+0.9 to +9.0); against VOE's own -1.11 (-4.15 to +1.11) -> ties or beats: ships as the simpler path
   I461 proportional credit: a run stop (a tackle for loss) split by each position group's kept share, on the three groups that can make it:
     DL: share kept 56% on 9 movers
     LB: share kept 86% on 41 movers
     DB: share kept 112% on 69 movers
-    run defense credited in proportion: defense +6.97% (+2.7 to +11.6); over equal credit +1.00 (-0.57 to +2.85)
+    run defense credited in proportion: defense +7.02% (+3.5 to +10.9); over equal credit +0.88 (-0.69 to +2.72)
 
 == The in-season edition: the same values spread over participation-live's on-field chances (2019-2024)
   offense: live weights +6.08% (+0.0 to +11.3); against the true on-field map -5.77 (-11.11 to -0.57)
-  defense: live weights +2.80% (-1.7 to +7.2); against the true on-field map -3.17 (-7.07 to +0.92)
+  defense: live weights +3.77% (-0.5 to +7.5); against the true on-field map -2.37 (-5.06 to +0.44)
 
 == Expected-points conversion (points per unit of each job's outcome, from earlier seasons; scale only)
   qb: 2016 +2.235, 2020 +2.286, 2024 +2.318
