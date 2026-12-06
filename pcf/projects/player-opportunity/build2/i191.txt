@@ -1,0 +1,9 @@
+momentum known for 80.7% of rows (the rest are 0 with a flag)
+M1 momentum beside R2, ros_opps: +0.06% (90% -0.04% to +0.16%) 19:+0.11 20:+0.10 21:-0.11 22:+0.15 23:+0.05 24:+0.06
+M1 momentum beside R2, ros_targets: +0.12% (90% -0.03% to +0.27%) 19:+0.22 20:+0.15 21:-0.10 22:+0.37 23:-0.12 24:+0.15
+M1 momentum beside R2, ros_carries: +0.01% (90% -0.07% to +0.10%) 19:+0.00 20:+0.01 21:-0.05 22:+0.04 23:+0.04 24:+0.04
+  copies' best (19): +0.00%
+
+== the rest boards, beside participation
+  receiving: +0.00% (90% -0.01% to +0.01%); copies' best +0.02%; counts False; range neutral
+  rushing: +0.00% (90% -0.04% to +0.04%); copies' best +0.17%; counts False; range adds noise

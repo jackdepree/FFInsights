@@ -216,3 +216,172 @@ The CEO picked the composite's biggest gain: the team's volume from its own last
 ## At the merge (2026-12-01)
 
 Merged into main on the CEO's approval (2026-12-01: "I do not have any vetoes, so you can totally merge either right now or after the project. It doesn't really matter to me."). The spot-check (rung 2's team volume) held and changed nothing that ships. Conflicts with line-play and dline-play (IDEAS, FINDINGS, KNOWLEDGE, CONSISTENCY, NIGHT_BATCHES, HUNCHES) kept both sides; the hunch tally was recounted (154 hunches: CEO 70/62/17/5). Status done; the vault stays closed.
+
+
+---
+
+# The second round: rest of season and next season (2026-12-06)
+
+> Written by Claude at the round's end. Every number is from `build2/*.txt`; the odds were written first ([`BUILD_BETS.md`](BUILD_BETS.md), commit 37776f5; I191's addendum 358cddb, before its run). Technical calls: [decision 0077](../../docs/decisions/0077-player-opportunity-round-2.md), 24 calls for the CEO's veto. **Run:** `07ce31971c704fc7a97c3c75973d0475` (MLflow `player-opportunity`; not registered as champion until the merge). **Vault:** closed (nothing reads a season after 2024). **I145 not run** (the yardstick change waits for the CEO's yes).
+
+## In short
+
+- **Rest of season ships rung 2** (participation's rest-of-season snap forecast × his pulled share per snap × the team's Saturday volume forecast): it removes **11.6%** of the squared error of his last-8 counts on opportunities per team game over the rest of the season (+9.9 to +13.4, every season 2019-2024), and the team's volume adds **2.2%** more (+1.4 to +2.9). On the yardstick's rest-of-season boards, beside participation, it adds **+2.2% receiving and +3.8% rushing** (copies' best +0.01%).
+- **Next season ships rung N1, the plain one:** his last two seasons' rates, linear, **+4.1%** over last season's rate (+2.4 to +5.8, every season). Nothing built on it paid: aging's snap share as a composition (**−5.2%**), aging's shares as inputs (I203, tie), the role table's level (tie) and drift (I152, loses to the level).
+- **I149 (players add up to their team) pays on the boards and loses on its own target:** −2.4% on rest-of-season opportunities (clear below 0), +0.28% receiving and +1.38% rushing on the boards in place of rung 2. It is saved beside, not shipped.
+- **Next game, four small wins:** backs' ranges by usage tier fix coverage (I340), draft capital lifts rookies (+1.7%, I342), the line counts beside the shipped forecast on both boards (+0.2%, I341), and the chance model's summed chances add +0.3% beside the counts (I258).
+
+**Against the frame** (the restaurant's night; round 1's, extended): the night's covers × the table's booked share held again for the rest of the season (R1 +11.6%, R2 +2.2%, every season), and the walk-ins stayed out. **Against what the frame expected:** the next season doesn't repeat the night. Booking next season's tables from the floor plan (aging's snap share) and the covers loses to simply reading last year's two books (N2 −5.2%). The frame said the structure should help at a longer horizon; it doesn't, because aging's share carries the same information the last two seasons already carry (F148 again) and loses it in the product.
+
+**Scorecard:** MLflow run 07ce3197 · versions tried: R0-R3, N0-N3 and the ideas' variants (`build2/`) · **Vault:** closed.
+
+| Check (docs/VALIDATION.md) | Result |
+|---|---|
+| Signal / no noise | ROS R1 against R0 opportunities +11.60%, copies' best −137.9%; R2 against R1 +2.17%, copies' best −169.1%. Range score (opportunities): R2 < R1 < R0 for RB, WR, TE (RB 0.883, 0.892, 0.964). Next season N1 against N0 +4.08%, copies' best −122.5%; range score 0.4813 against 0.4951 |
+| Calibration and range coverage | ROS 80% ranges: R2 RB 83.6%, WR 83.0%, TE 81.8% (S9 held). Next season N1: RB 82.8%, WR 83.1%, **TE 86.2%** (N11: TE just over 85%) |
+| Leakage | `build2/leakage.txt`: participation's rest forecast stamped at or after kickoff 0 of 63,775; aging's forecasts after 1 March of the target season 0 of 25,516; role rows after it 0 of 4,806; saved histories: train_end after as_of 0, as_of at or after kickoff 0 of 447,606; every ROS state from games strictly before (round 1's tested states) |
+| Earlier seasons (W14) | **A flag on ROS R1, from the stand-in form only:** 2014-2015 (no participation forecast yet) R1 against R0 **−1.66% (−2.94 to −0.17)**, a reversal; R2 against R1 ties (−0.18%). 2017-2018, which the walk forecasts with participation's forecast: R1 **+12.39%** (+9.15 to +15.31), R2 **+1.55%** (+0.42 to +2.82). Next season, 2016-2018 trained from 2015: N1 +2.09% (−0.22 to +4.45) a tie, no reversal; N2 ties (−2.23%); N2b −1.95% (−3.95 to −0.06) reverses (it doesn't ship) |
+| Football sanity | Pending the CEO: ROS gains are largest for backs' carries on the boards, receivers gain most from the team's volume (WR +3.45%); next season's TE gain from two seasons is the largest (+7.1% over last season's rate); rookies are not rows |
+| CEO spot-check | Open (suggested below) |
+
+## The bets (odds written before any result)
+
+| # | Bet | Odds | Result | Against the range |
+|---|---|---|---|---|
+| S1 | R1 beats R0 on ROS opps, every season | 85% | **Held**: +11.60% (+9.89 to +13.36), every season +10.4 to +13.8 | Inside (+6 to +18) |
+| S2 | R2 clears R1 | 50% | **Held**: +2.17% (+1.39 to +2.93); targets +3.11%, carries +2.50%; seasons +0.6 to +4.2 | Just above (−0.3 to +2) |
+| S3 | R1/R2 count on `receiving_rest` beside participation | 55% | **Held**: R1 +1.14% (+0.87 to +1.41), R2 +2.16% (+1.86 to +2.49); copies' best +0.01% (2020 R1 −0.72%) | R2 above (+0.1 to +2.2) at the top |
+| S4 | The same on `rushing_rest` | 65% | **Held**: R1 +3.04%, R2 +3.79% (+3.09 to +4.49); copies' best +0.01% | Inside (+0.3 to +4.5) |
+| S5 | I149: reconciled beats unreconciled R2 on ROS opps | 45% | **Failed**: −2.40% (−4.14 to −0.74); targets −1.96%, carries −2.52% | Below (−0.5 to +1.5) |
+| S6 | MinT beats plain proportional scaling | 35% | **Failed (a tie by construction)**: the fitted variance has b = 0, so the two are the same forecast (+0.00%) | Inside |
+| S7 | I149 counts on the ROS receiving board | 35% | **Held**: R3 in place of R2 +0.28% (+0.10 to +0.45); rushing +1.38% (+0.59 to +2.13) (not bet) | Inside (−0.2 to +0.9) |
+| S8 | I412: backups' share over-forecast by 1+ point after a bye | 30% | **Failed, the other way:** participation under-forecasts both backups (forecast minus realised −1.98 points, −2.50 to −1.49) and starters (−1.69, −2.49 to −0.92); no backup-only effect. The step ties (+0.09%, −0.12 to +0.30; copies' best +0.01%) | Inside |
+| S9 | ROS ranges cover 75-85% per position | 55% | **Held** (RB 83.6, WR 83.0, TE 81.8) | |
+| S10 | A shipped ROS rung reverses on the earlier seasons | 10% | **Happened on 2014-2015's stand-in form** (R1 −1.66%); not on 2017-2018 (+12.4%). See the flag | |
+| N1 | N1 beats N0 | 80% | **Held**: +4.08% (+2.44 to +5.77), every season +2.1 to +5.8; targets +3.81%, carries +3.66% | Inside (+1 to +8) |
+| N2 | N2 (composition) beats N1 | 45% | **Failed**: −5.19% (−8.55 to −1.55), 5 of 6 seasons negative; N2b (N1 + the composition) +0.39% (−1.43 to +2.39), a tie (targets +1.31%, clear; carries −0.65%) | Below (−1 to +3) |
+| N3 | I203: aging's shares beside the pulled rate, beating 19 copies | 40% | **Failed**: +0.83% (−0.90 to +2.69), copies' best +0.15%; 2019-2020 −3.2% | Inside (−0.3 to +1.8) |
+| N4 | I152: role drift adds beside the level | 35% | **Failed**: −0.71% (−2.37 to +0.97); the level alone vs N1 +0.41% (a tie); copies' best −0.14% | Inside |
+| N5 | I152's gain is larger under 26 | 50% | **Held in direction, neither clear** (years in the league ≤ 2 as the proxy): +1.97% (−0.18 to +4.34) against −3.62% (−5.66 to −1.46) for 3+ years | |
+| N6 | I250: the QB room's rotation clears aging's shipped rung on 2016-2024 | 45% | **Failed**: +0.83% (−1.06 to +2.61), copies' best +0.22%; earlier seasons +3.71% (+1.12 to +6.31, copies' best +0.17%) | Inside |
+| N7 | I413 (a): the share carries through a QB change within 0.05 of r | 55% | **Held**: r 0.679 after a QB change against 0.717 with the QB staying (−0.038) | |
+| N8 | I413 (b): a play-caller change drops it more than a QB change | 35% | **Held in direction, size under the bet:** r 0.661 against 0.737 (−0.077) against −0.038: 0.039 more (80% 0 to 0.12: inside) | |
+| N9 | I413 (c): an owner-change shrink adds on next season's targets | 25% | **Failed**: targets +0.51% (−0.92 to +1.93), opps +0.23% (−1.66 to +2.07), copies' best +0.07% | Inside |
+| N10 | I184: forecast attempts in the noise term improve the range score over last season's | 45% | **Held, small:** range score +0.39% better (no interval; backs' coverage 82.8% against 78.8%) | Short of −2% (−5 to +0.5 improved) |
+| N11 | Next-season ranges cover 75-85% per position | 50% | **Failed by a hair**: TE 86.2% (RB 82.8, WR 83.1) | |
+| N12 | N2 or N3 reverses on 2015-2018 | 10% | **N2b reversed** (−1.95%, −3.95 to −0.06) on 2016-2018; N1, the shipped rung, ties | |
+| G1 | I340: a dispersion per usage tier brings backs' coverage to 75-85% | 60% | **Held**: carries 79.8% (from 77.5%), opps 80.4% (from 77.8%) randomized; every tier 79-81%; range score −1.84% and −1.58% | Inside (−3 to +0.5) |
+| G2 | I341: the line counts beside the shipped forecast | 55% | **Held on both boards**: receiving +0.19% (+0.09 to +0.28), rushing +0.15% (+0.03 to +0.28); copies' best +0.01%; its range score gets slightly worse (−0.16%, −0.18%) | Inside (−0.1 to +0.6) |
+| G3 | I341: beside opportunity-quality's `xfp_ppr` | 35% | **Held**: +0.18% (+0.08 to +0.28), +0.15% (+0.05 to +0.25) | Inside |
+| G4 | I342: draft capital clears on rookies | 40% | **Held**: +1.69% of rookies' squared error (+1.11 to +2.24), every season +1.0 to +2.5; against a plain rookie shift +1.64%; the shift alone +0.04% (a tie); copies' best +0.06% | Inside (−0.3 to +2) |
+| G5 | I343: qb-talent's QB part for every rostered QB passes the coverage check | 80% | **Held** (0.996 / 0.982; the saved next-game forecast: 0.991 / 0.000, flagged) | |
+| G6 | I343/I246: it counts on the passing board | 55% | **Failed**: +0.49% (−0.12 to +1.05), copies' best +0.26%; seasons −1.2 to +2.9 | Inside (+0.1 to +2) |
+| G7 | I258: chances with this season's role tie or beat the counts in place of them | 25% | **Failed**: opps −1.98% (−2.52 to −1.44), targets −2.49%, carries −1.28% (the exploration's last-season role: −3.7%) | |
+| G8 | I258: beside the counts they add | 30% | **Held**: opps +0.30% (+0.20 to +0.41), targets +0.51%, carries +0.03% (a tie); 80% ranges for targets cover 87.0% (Poisson: 80.8%) | Inside (−0.2 to +1.0) |
+| G9 | Every shipped rung beats its 19 copies and adds no noise | 90% | **Held** (R1, R2, N1 above) | |
+| G10 | The point-in-time checks pass | 95% | **Held** (`leakage.txt`) | |
+| M1 | I191: momentum adds to R2's ROS opps | 25% | **Failed**: +0.06% (−0.04 to +0.16), copies' best +0.00% | Inside |
+| M2 | I191 counts on the rushing rest board | 40% | **Failed**: +0.00% (−0.04 to +0.04), copies' best +0.17%, "adds noise" on the range score | |
+| M3 | I191 counts on the receiving rest board | 25% | **Failed**: +0.00% | |
+
+**Went the wrong way:** S5 and N2 (I gave the structured rungs 45%: they lose, and N2 by a lot), S8 (the effect isn't in backups: participation under-forecasts everyone after a bye), N4, N6 and G6. **Went my way and above the size:** S1 (the rest-of-season snap forecast is the whole gain, as in round 1), S2 and G4.
+
+## Hunch verdicts
+
+None of the CEO's hunches was open for this round; round 1's stand. H145 (team first) pays again at the longer horizon: the team's volume adds +2.2% on ROS opportunities and its reconciliation adds on both rest boards.
+
+## Findings
+
+| # | Finding | Evidence | Confidence | Applies to |
+|---|---|---|---|---|
+| F480 | Rest-of-season opportunities: participation's rest-of-season snap forecast × his pulled share per snap × the team's last-8 volume beats his last-8 counts by 11.6%; the team's Saturday volume forecast adds 2.2% | `ros.txt`: R1 +11.60% (+9.89 to +13.36), targets +10.23%, carries +10.66%; R2 +2.17% (+1.39 to +2.93); every season 2019-2024; RB +12.1%/+1.8%, WR +11.1%/+3.5%, TE +8.0%/+2.0%; 2017-2018 +12.4%, +1.6% | strong | RB, WR, TE, 2017-2024, rest of the regular season |
+| F481 | On the stand-in (no participation forecast), R1 loses to the counts on 2014-2015 | R1 against R0 −1.66% (−2.94 to −0.17); R2 against R1 −0.18% | strong | 2014-2015; the same finding as F343 at the longer horizon |
+| F482 | On the rest boards the shipped ROS forecast adds +2.2% to receiving yards and +3.8% to rushing yards beside participation | `ros2.txt`: R2 +2.16%, +3.79%, copies' best +0.01%; R1 +1.14%, +3.04% | strong | rest-of-season yards per game, 2019-2024 |
+| F483 | Making players add up to their team (I149) loses on rest-of-season opportunities but adds on the boards; MinT equals proportional here | opps −2.40% (−4.14 to −0.74); boards in place of R2 +0.28% (+0.10 to +0.45) receiving, +1.38% (+0.59 to +2.13) rushing; the variance fit gives b = 0 | suggestive | ROS, 2019-2024 |
+| F484 | A bye doesn't trim the rotation: participation under-forecasts the snap share of backups and starters alike after a bye, and a post-bye step ties | forecast minus realised −1.98 points (backups), −1.69 (starters); step +0.09% (−0.12 to +0.30) | suggestive | the games after the bye (I412 killed) |
+| F485 | Usage momentum (the 6-game snap-share trend) adds nothing to the rest of the season beside participation or rung 2 | ROS +0.06% (−0.04 to +0.16); boards +0.00%, +0.00% | suggestive | rest of season (I191 killed here) |
+| F486 | Next season: his last two seasons' rates, linear, beat last season's rate by 4.1% | `nextseason.txt`: N1 +4.08% (+2.44 to +5.77), every season; RB +4.2%, WR +2.9%, TE +7.1%; earlier seasons 2016-2018 +2.09% (a tie) | strong | RB, WR, TE rostered the season before, 2019-2024 |
+| F487 | Aging's snap share as a composition loses to the last two seasons; as inputs it ties; the role table's level and drift add nothing | N2 −5.19% (−8.55 to −1.55); N1b +0.83% (copies +0.15%); levels +0.41%; drift −0.71% | suggestive | next season, opportunities per game (I203, I152 killed) |
+| F488 | The role drift's sign is nominally younger-player first, but neither group clears | years in the league ≤ 2: +1.97% (−0.18 to +4.34); 3+: −3.62% (−5.66 to −1.46) | suggestive | next season, a proxy for age |
+| F489 | The QB room's rotation helps the earlier seasons and ties the test seasons | I250: 2016-2024 +0.83% (−1.06 to +2.61); 2010-2015 +3.71% (+1.12 to +6.31); copies' best +0.22%, +0.17% | suggestive | QB touch share, next season |
+| F490 | A player's target share carries across a QB change almost as well as without one, and drops more when a play-caller changes | r 0.717 (QB stayed), 0.679 (QB changed); 0.737 (OC and HC stayed), 0.661 (either changed); 1,865 stayers, 2014-2024 | suggestive | players who stayed on one team with 15+ targets; the QB label is known after the season (disclosed) |
+| F491 | An owner-change shrink doesn't help next season's forecast | I413 (c): targets +0.51% (−0.92 to +1.93), copies' best +0.07% | suggestive | next season |
+| F492 | Backs' ranges: a dispersion per usage tier brings coverage to 80% | randomized 79.8% (carries), 80.4% (opps) from 77.5% and 77.8%; range score −1.84%, −1.58% | strong | RB, next game |
+| F493 | A rookie's draft capital lifts the next-game forecast; a plain rookie shift doesn't | +1.69% (+1.11 to +2.24) on rookies' rows, every season; the shift +0.04%; copies' best +0.06% | strong | rookies, next game, 2019-2024 |
+| F494 | The line adds to yards beside the shipped volume forecast and participation, also beside opportunity-quality's xfp | receiving +0.19% (+0.09 to +0.28), rushing +0.15% (+0.03 to +0.28); beside xfp +0.18%, +0.15% | suggestive | next game, known at kickoff, after the board's Saturday moment |
+| F495 | qb-talent's talent, joined to every rostered QB (one game stale), doesn't count on the passing board | +0.49% (−0.12 to +1.05), copies' best +0.26% | suggestive | passing, next game; not qb-talent's full forecast |
+| F496 | The chance model's summed chances add a little beside the counts with this season's role, and lose in place of them | in place: opps −1.98%; beside: opps +0.30% (+0.20 to +0.41), targets +0.51%; chance-based ranges for targets cover 87% | suggestive | next game, rows with 3+ earlier games |
+
+**Rows I'd add to the shared tables** (the build chat logs them at merge): FINDINGS F480-F496 above (numbered clear of N5's F430-F433 and the VOE branch's; the build chat renumbers at the merge if needed); IDEAS closures: **I149** killed on ROS opportunities (graduated flagged as a board input: S7), **I152** killed, **I184** graduated small (ranges), **I191** killed, **I203** killed, **I250** killed for the test seasons (earlier-seasons help stays a note), **I258** graduated small (beside the counts), **I340** graduated, **I341** graduated small, **I342** graduated, **I343 and I246** killed in the form run (talent-only; the full forecast is a qb-talent session), **I412** killed, **I413** killed (its descriptive halves F490 stay); new ideas below; NIGHT_BATCHES row for `player-opportunity`: second round run; CONSISTENCY: ROS and next-season opportunity rates (r of next season's rate against last: not measured here).
+
+## The ladders
+
+| Rung | Method | Against the rung below (opportunities) | Takeaway carried |
+|---|---|---|---|
+| ROS R0 | last-8 counts × share of recent games played | | |
+| ROS R1 | participation's rest snap share × pulled share per snap × team's last-8 volume | +11.60% (+9.89 to +13.36) | the rest forecast is most of it |
+| ROS R2 | R1 with the Saturday team volume forecast | +2.17% (+1.39 to +2.93) | **ships** |
+| ROS R3 | R2 reconciled to the team (MinT = proportional) | −2.40% (−4.14 to −0.74) | beside, not shipped; pays on the boards |
+| ROS trees | not run (R3 didn't beat R2) | | |
+| Next N0 | last season's rate | | |
+| Next N1 | his last two seasons, linear | +4.08% (+2.44 to +5.77) | **ships** |
+| Next N2 | aging's snap share × rate × team volume | −5.19% (−8.55 to −1.55) | stops the ladder |
+| Next N2b / N3 | N1 plus the composition; plus roles' level and drift | +0.39% (tie); drift −0.71% | tie, then lose |
+| Next trees | not run | | |
+
+## The case against
+
+- **ROS R1's gain is participation's.** As in round 1 (F342), the product's value is the rest-of-season snap forecast, not the per-snap structure; the check against "counts plus participation's forecast" wasn't repeated for the rest of the season. On the boards the composite does add beside participation (+2.2%, +3.8%), but a plain "counts + participation's rest snap share" input may match it. **That is the first thing I'd test next.**
+- **The earlier-seasons flag is real in the one place it can be scored.** 2014-2015 can only test the stand-in, so the reversal says "don't ship the stand-in form", not "the shipped form reverses"; 2017-2018 are two seasons trained on one or two earlier ones. A suspicious reader should treat R1's 12% on 2017-2018 as the weaker of the two checks (thin training).
+- **The next season's sample is small and noisy:** about 560 players a season, 3,457 test rows; gains of 1-4% have wide intervals (N1 +2.4 to +5.8 is the narrowest result of the part). The role table starts in 2016, so every rung trains on 2017 on (2-7 seasons) and N2's loss may be partly that thin training; N2 trained from 2015 (aging's snap share exists from 2016) was −2.2% (a tie) on 2016-2018.
+- **I149's sign flips with the rows.** On every rostered row it loses (−2.4%); on the boards' rows (participation 50%+) it wins (+0.3%, +1.4%). I did not find the cause (suspects: low-usage rows where scaling adds error, κ fit on all games). Its MinT weights collapsed to proportional (b = 0), so the "two methods" are one.
+- **I413 reads labels known after the season** (who started at QB, who stayed): its descriptive finding F490 isn't a forecast input, and its shrink test (c) is an upper bound that still tied.
+- **I343 wasn't run as worded** (talent-only, one game stale) and **I258 scores on the exploration's rows**, not the build's frame. Neither verdict says anything about the full forms.
+- **Ranges for TE next season (86.2%) are slightly wide** and backs' ROS ranges were fit but not by tier (I340 was next game only).
+
+## Pitfalls
+
+- **A rest-of-season outcome must be unconditional and trained on every row.** Training only on games played (round 1's walk) would make a missed game vanish from the target.
+- **`score_input` frames must cover the board's training seasons** (2016 on) and pass I259's check; the reconciled frame missed 2016 at first and was refused (coverage 0.894 / 0.837).
+- **The variance model can collapse** (b = 0): then MinT is proportional scaling; test it before claiming two methods.
+- **A walk that scores range quantiles needs earlier seasons' forecasts too:** `range_walk` on test seasons only returned nulls for 2019.
+
+## Not looked at
+
+Trees at either horizon (no rung beat the one below); next season for rookies and for players who changed teams (the team volume is last season's team's); I149 at the next-season level; a plain "counts + participation's rest snap share" control for ROS; qb-talent's full next-game forecast on every rostered QB; the vault.
+
+## Ideas not run, with reasons
+
+I145 (the CEO's yes). Other open ideas that name this build: **I256** (waits for 2026's forecast-weather seasons: N11), **I384** (the team's pass rate after a backup start: homed in team-strength's build), **I68** (N4), **I229** (closed by N2; I250 is its follow-up, run). I246 ran as G6 (above). No other open idea fits this build's data.
+
+## New ideas (odds written now, before any test; the build chat logs them)
+
+| # | Idea | Odds and size |
+|---|---|---|
+| New 1 | **A plain control for ROS:** his last-8 counts plus participation's rest snap share as inputs, against R1 and R2 (the obvious-input check at the longer horizon) | 55% it ties R1 on ROS opps; R1's edge +0.3% (80% −0.5 to +1.2) |
+| New 2 | **I149 by row type:** reconcile only the regulars (participation 50%+) and leave low-usage rows alone | 50% it loses to R2 on all rows by less than 1%; boards +0.2% (80% −0.1 to +0.6) |
+| New 3 | **A second pull for next season's rates** (his last two seasons pulled toward his position's mean by the stabilized k, not a free linear fit) | 40% it ties N1; +0.5% (80% −0.5 to +1.5) |
+| New 4 | **Play-caller change as a next-season input** (OC or HC changed, known by 1 March) beside N1, on targets | 30% it counts; +0.4% (80% −0.3 to +1.2) |
+| New 5 | **Draft capital for next season's rookies' rows** (the first-season opportunity rate per game from pick), a new rows kind for the next-season ladder | 60% it beats the position's mean for rookies; +8% of rookies' squared error (80% +2% to +16%) |
+| New 6 | **qb-talent v3: its in-season model fit for every rostered QB game** (the fair I343) | 50% it passes the coverage check and counts on the passing board; +0.5% (80% −0.2 to +1.5) |
+
+## Interface card (added to round 1's)
+
+| | |
+|---|---|
+| **Inputs** | Round 1's rows; participation's `lasso_rest` history 2de0578d; aging's `next_share` 4118d457 and roles-archetypes 696a3f0b (next season) |
+| **Outputs** | `outputs/player-opportunity/ros/07ce3197…/history.parquet` (keys gsis_id, game_id): `ros_targets`, `ros_carries`, `ros_opps` (mean, q10-q90; per team game, unconditional), beside `*_rung1` and `*_reconciled` (means). `outputs/player-opportunity/next_season/07ce3197…/history.parquet` (keys gsis_id, season, with `input_season`): `next_targets`, `next_carries`, `next_opps`, beside `*_n0` |
+| **Level of detail** | player-game (ROS), player-season (next season) |
+| **Interval** | ROS 2018-2024 walk-forward; next season 2019-2024 (trained from 2017) |
+| **Cadence** | ROS in_season; next season retrospective (1 March) |
+| **Known at** | ROS participation's Saturday run; next season 1 March |
+| **How to use it** | ROS: the rest-of-season volume feature for fantasy and futures (unconditional: already includes the chance he misses games); next season: the opportunity prior for dynasty and drafts. **ROS ships on the CEO's go-ahead for the W14 flag (stand-in form).** Reconciled columns are for products that need players to add up to a team |
+| **Feeds** | fantasy projections, dynasty values, futures, game-simulator |
+
+## Open questions for the CEO
+
+1. **The earlier-seasons flag (W14) on ROS rung 1: ship, or hold?** On 2014-2015, where only the stand-in exists, R1 loses to the counts (−1.66%); on 2017-2018, where participation exists, it wins +12.4%. I think it should ship (the stand-in isn't what ships), but the rule says a reversal blocks without your go-ahead.
+2. **Is "I149 as a saved reading, not the shipped forecast" right?** It loses on its own target and wins on the boards; a product that needs players to add up to the team can read it. The alternative: ship it for rows with participation 50%+ only (New 2).
+3. **Next season: is plain N1 acceptable as what ships,** given that aging's share and the role table add nothing at that horizon (I203 and I152 killed)?
+4. **Spot-check, suggested: the ROS reconciliation's sign flip** (−2.4% on every row, +1.4% on the rushing board): I'd walk through one team-game's rows to find where it goes wrong, since it is the round's least explained result. Alternatives: the I342 draft-capital rows, or N2's −5.2%.
+5. **New ideas 1-6 above:** which do you want first? (Taste call: your instinct before my pick.)
