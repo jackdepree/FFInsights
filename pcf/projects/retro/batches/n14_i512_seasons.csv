@@ -1,0 +1,21 @@
+window,input,season,gain_pct,pooled_pct
+walk-forward 2021-2024 (primary),(a) own + new team's rate last season,2021,-0.8549534609024523,-1.605386736264891
+walk-forward 2021-2024 (primary),(a) own + new team's rate last season,2022,-11.436492229225625,-1.605386736264891
+walk-forward 2021-2024 (primary),(a) own + new team's rate last season,2023,0.021259389775996063,-1.605386736264891
+walk-forward 2021-2024 (primary),(a) own + new team's rate last season,2024,0.25972144516070994,-1.605386736264891
+walk-forward 2021-2024 (primary),(b) own + new team's other backs that season (ceiling),2021,4.055427674737322,2.3567310356834237
+walk-forward 2021-2024 (primary),(b) own + new team's other backs that season (ceiling),2022,-12.328163491672361,2.3567310356834237
+walk-forward 2021-2024 (primary),(b) own + new team's other backs that season (ceiling),2023,1.0630593801386312,2.3567310356834237
+walk-forward 2021-2024 (primary),(b) own + new team's other backs that season (ceiling),2024,5.612691498472355,2.3567310356834237
+leave one season out 2019-2024,(a) own + new team's rate last season,2019,1.8257281126659919,-0.44068301943609445
+leave one season out 2019-2024,(a) own + new team's rate last season,2020,-3.9833155164693324,-0.44068301943609445
+leave one season out 2019-2024,(a) own + new team's rate last season,2021,-0.49823643141699847,-0.44068301943609445
+leave one season out 2019-2024,(a) own + new team's rate last season,2022,1.037616728498958,-0.44068301943609445
+leave one season out 2019-2024,(a) own + new team's rate last season,2023,-1.1817454693352047,-0.44068301943609445
+leave one season out 2019-2024,(a) own + new team's rate last season,2024,0.25972144516070994,-0.44068301943609445
+leave one season out 2019-2024,(b) own + new team's other backs that season (ceiling),2019,3.0284234666676846,0.339497790631349
+leave one season out 2019-2024,(b) own + new team's other backs that season (ceiling),2020,-10.737966801918164,0.339497790631349
+leave one season out 2019-2024,(b) own + new team's other backs that season (ceiling),2021,7.385652224523898,0.339497790631349
+leave one season out 2019-2024,(b) own + new team's other backs that season (ceiling),2022,-21.01382492116879,0.339497790631349
+leave one season out 2019-2024,(b) own + new team's other backs that season (ceiling),2023,2.4705255020637695,0.339497790631349
+leave one season out 2019-2024,(b) own + new team's other backs that season (ceiling),2024,5.612691498472355,0.339497790631349

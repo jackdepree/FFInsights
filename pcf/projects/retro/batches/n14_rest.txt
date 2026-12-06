@@ -1,0 +1,35 @@
+== kappa
+  all: kappa before 2024: all 0.932/0.815, regulars 0.530/0.202 (targets/carries)
+  gap_reg: kappa before 2024: all 0.932/0.815, regulars 0.530/0.202 (targets/carries)
+  own_reg: kappa before 2024: all 0.932/0.815, regulars 0.530/0.202 (targets/carries)
+  gap_reg: kappa before 2024: all 0.932/0.815, regulars 0.875/0.738 (targets/carries)
+  own_reg: kappa before 2024: all 0.932/0.815, regulars 0.875/0.738 (targets/carries)
+
+== ROS opportunities per team game against R2 (gain = share of R2's squared error removed; 90% interval)
+  all rows, corrected kappa (I494)                 2019-2024, all rows           : -0.46% (-1.74% to +0.80%) 19:+0.61 20:-2.45 21:-2.32 22:+0.87 23:+0.78 24:+0.03
+  all rows, corrected kappa (I494)                 2019-2024, regulars only      : -5.00% (-7.99% to -1.87%) 19:-2.77 20:-7.52 21:-10.47 22:-5.47 23:-1.26 24:-1.63
+  all rows, corrected kappa (I494)                 2017-2018 (earlier), all rows : +2.69% (+0.52% to +5.29%) 17:+1.86 18:+3.59
+  regulars take the gap (I490, primary)            2019-2024, all rows           : -11.98% (-14.37% to -9.68%) 19:-8.73 20:-14.70 21:-18.54 22:-11.94 23:-9.74 24:-6.98
+  regulars take the gap (I490, primary)            2019-2024, regulars only      : -40.73% (-48.90% to -32.60%) 19:-31.74 20:-46.54 21:-63.61 22:-47.03 23:-35.87 24:-19.29
+  regulars take the gap (I490, primary)            2017-2018 (earlier), all rows : -8.16% (-11.77% to -5.11%) 17:-9.50 18:-6.70
+  regulars to their own share (I490, second form)  2019-2024, all rows           : -58.44% (-67.20% to -50.65%) 19:-77.42 20:-42.10 21:-48.16 22:-60.56 23:-57.14 24:-67.49
+  regulars to their own share (I490, second form)  2019-2024, regulars only      : -198.62% (-227.87% to -170.58%) 19:-281.44 20:-133.27 21:-165.24 22:-238.50 23:-210.43 24:-186.48
+  regulars to their own share (I490, second form)  2017-2018 (earlier), all rows : -54.69% (-70.26% to -41.66%) 17:-56.77 18:-52.43
+  regulars by chance of a snap take the gap (added) 2019-2024, all rows           : -1.39% (-2.92% to +0.04%) 19:-0.28 20:-3.40 21:-3.16 22:-0.74 23:+0.42 24:-0.85
+  regulars by chance of a snap take the gap (added) 2019-2024, regulars only      : -1.58% (-3.32% to +0.04%) 19:-0.33 20:-3.95 21:-3.61 22:-0.84 23:+0.47 24:-0.94
+  regulars by chance of a snap take the gap (added) 2017-2018 (earlier), all rows : +2.58% (+0.23% to +5.33%) 17:+2.44 18:+2.74
+  regulars by chance, own share (added)            2019-2024, all rows           : -4.09% (-5.51% to -2.62%) 19:-4.08 20:-5.59 21:-4.64 22:-2.84 23:-3.61 24:-3.74
+  regulars by chance, own share (added)            2019-2024, regulars only      : -4.65% (-6.31% to -2.98%) 19:-4.78 20:-6.49 21:-5.30 22:-3.22 23:-4.01 24:-4.12
+  regulars by chance, own share (added)            2017-2018 (earlier), all rows : +0.78% (-2.06% to +3.39%) 17:+1.09 18:+0.44
+
+== The rest boards, beside participation: the reconciled column in place of R2's
+  receiving all rows, corrected kappa (I494)                : +0.21% (+0.05% to +0.38%); range score +0.08%; copies' best -0.47% [19:+0.51 20:-0.42 21:+0.13 22:+0.20 23:+0.50 24:+0.40]
+  receiving regulars take the gap (I490, primary)           : -0.65% (-0.88% to -0.42%); range score -0.53%; copies' best -1.02% [19:-0.44 20:-0.56 21:-0.57 22:-1.17 23:-0.60 24:-0.64]
+  receiving regulars to their own share (I490, second form) : -1.66% (-1.98% to -1.33%); range score -1.07%; copies' best -1.56% [19:-1.64 20:-0.21 21:-2.24 22:-2.21 23:-2.44 24:-1.43]
+  receiving regulars by chance of a snap take the gap (added): +0.16% (-0.01% to +0.33%); range score +0.03%; copies' best -0.53% [19:+0.46 20:-0.41 21:+0.06 22:+0.13 23:+0.42 24:+0.35]
+  receiving regulars by chance, own share (added)           : -0.15% (-0.37% to +0.08%); range score -0.05%; copies' best -0.62% [19:+0.44 20:-0.87 21:-0.17 22:-0.14 23:-0.65 24:+0.43]
+  rushing   all rows, corrected kappa (I494)                : +1.40% (+0.65% to +2.12%); range score +1.53%; copies' best -1.32% [19:+1.15 20:+1.41 21:+1.58 22:+2.29 23:-0.96 24:+2.67]
+  rushing   regulars take the gap (I490, primary)           : -1.37% (-1.91% to -0.83%); range score -0.58%; copies' best -0.80% [19:-2.33 20:-2.39 21:-0.51 22:-3.08 23:-1.41 24:+1.23]
+  rushing   regulars to their own share (I490, second form) : -2.90% (-3.71% to -2.11%); range score -1.84%; copies' best -2.93% [19:-5.76 20:-3.56 21:-0.18 22:-5.43 23:-2.08 24:-0.87]
+  rushing   regulars by chance of a snap take the gap (added): +1.28% (+0.45% to +2.07%); range score +1.45%; copies' best -1.52% [19:+0.67 20:+1.64 21:+1.62 22:+1.95 23:-1.30 24:+2.72]
+  rushing   regulars by chance, own share (added)           : +1.17% (+0.35% to +1.96%); range score +1.45%; copies' best -1.78% [19:-1.09 20:+1.60 21:+3.33 22:+0.75 23:-0.61 24:+2.47]

@@ -1,0 +1,11 @@
+movers 73 (target seasons 2019-2024); stayers 276
+
+== walk-forward 2021-2024 (primary): n 51
+  (a) own + new team's rate last season against own alone: -1.61% (-6.21% to +2.09%) 21:-0.9 22:-11.4 23:+0.0 24:+0.3
+  (b) own + new team's other backs that season (ceiling) against own alone: +2.36% (-2.15% to +6.68%) 21:+4.1 22:-12.3 23:+1.1 24:+5.6
+  own alone against the movers' mean: +0.50% (-12.03% to +13.11%)
+
+== leave one season out 2019-2024: n 73
+  (a) own + new team's rate last season against own alone: -0.44% (-2.13% to +1.30%) 19:+1.8 20:-4.0 21:-0.5 22:+1.0 23:-1.2 24:+0.3
+  (b) own + new team's other backs that season (ceiling) against own alone: +0.34% (-7.56% to +6.69%) 19:+3.0 20:-10.7 21:+7.4 22:-21.0 23:+2.5 24:+5.6
+  own alone against the movers' mean: +4.20% (-3.54% to +13.94%)
