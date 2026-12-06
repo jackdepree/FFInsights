@@ -40,6 +40,15 @@ $env:PYTHONUTF8 = "1"; $env:MLFLOW_DISABLE_AGENT_HINT = "1"; $env:PCF_DATA_DIR =
 
 **Never read the 2025 season.** Every load must pass a `seasons=` list that stops at 2024 at most. Never write the number 2025 in a script. The checker fails any script that contains it.
 
+**Seal every script** (decision 0079). The first lines after the imports must be:
+
+```python
+from pcf.core.seal import seal
+seal()
+```
+
+After `seal()`, any read that returns a row of the sealed season (a `season` column or a `game_id` from that year) stops the script with `SealedSeason`. Filter at the read, never after it: `pl.scan_parquet(path).filter(pl.col("season") <= 2024).collect()` (write the last season as a constant, e.g. `LAST = 2024`). If a read raises `SealedSeason`, fix the read; never remove `seal()`. The checker fails any batch script without it.
+
 ## How to write the script
 
 1. Copy the pattern of `pcf/projects/retro/batches/n1_momentum.py`: a docstring with the idea, the odds and the pass rule (copied word for word from the card), then the code, then a `main()` that prints the results.

@@ -9,6 +9,8 @@ It checks, against `main`:
 - no data files (.parquet, .pkl, .feather, .npy, .npz, .db) and nothing under data/;
 - nothing in old/, src/, tests/, .env or the shared tables changed;
 - no script in the change mentions 2025 (the vault);
+- every batch script calls `seal()` from `pcf.core.seal` (decision 0079), so a read of the
+  sealed season raises at run time;
 - the card's result file exists with a Status line;
 - the card's script (if it exists) compiles.
 """
@@ -74,6 +76,11 @@ def main() -> int:
             # range(..., 2025) stops at 2024, so it is allowed; any other 2025 or "vault" fails
             if re.search(r"vault", text, re.I) or re.search(r"2025", re.sub(r"range\([^()]*,\s*2025\s*\)", "", text)):
                 problems.append(f"{f} mentions 2025 or a vault folder (the vault stays closed)")
+            sealed = re.search(r"^from pcf\.core\.seal import seal\s*$", text, re.M) and re.search(
+                r"^seal\(\)", text, re.M
+            )
+            if f.startswith("pcf/projects/retro/batches/") and not sealed:
+                problems.append(f"{f} doesn't call seal() (from pcf.core.seal import seal; seal())")
             try:
                 py_compile.compile(str(REPO / f), doraise=True)
             except py_compile.PyCompileError as e:
