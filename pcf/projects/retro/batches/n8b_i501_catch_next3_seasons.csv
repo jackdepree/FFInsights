@@ -1,0 +1,25 @@
+frame,season,gain
+A: NGS-qualified catch rate (40+ targets),2019,0.00015356117127485192
+A: NGS-qualified catch rate (40+ targets),2020,-6.6653762449409015e-6
+A: NGS-qualified catch rate (40+ targets),2021,-3.6591221450610334e-6
+A: NGS-qualified catch rate (40+ targets),2022,-0.000559836395577884
+A: NGS-qualified catch rate (40+ targets),2023,-0.00005446757083138465
+A: NGS-qualified catch rate (40+ targets),2024,-0.00011365099574889292
+"B: every receiver, catch rate shrunk (k=20), no floor",2019,0.0002221558628439091
+"B: every receiver, catch rate shrunk (k=20), no floor",2020,0.0003451782481093124
+"B: every receiver, catch rate shrunk (k=20), no floor",2021,0.000031501982028503406
+"B: every receiver, catch rate shrunk (k=20), no floor",2022,-0.00021853590999043604
+"B: every receiver, catch rate shrunk (k=20), no floor",2023,0.0000539508129085986
+"B: every receiver, catch rate shrunk (k=20), no floor",2024,0.00010723749932006754
+"B40: the same source, 40+ targets only",2019,0.00004157536916404858
+"B40: the same source, 40+ targets only",2020,0.0003606364940745843
+"B40: the same source, 40+ targets only",2021,0.0007987394427558803
+"B40: the same source, 40+ targets only",2022,-0.00042219109457142245
+"B40: the same source, 40+ targets only",2023,0.00034198909397153976
+"B40: the same source, 40+ targets only",2024,-0.00013764068848898248
+"B raw: no shrink, no floor",2019,0.00003284128704816869
+"B raw: no shrink, no floor",2020,0.00021579511396141449
+"B raw: no shrink, no floor",2021,0.00009150618622688622
+"B raw: no shrink, no floor",2022,-0.00010471567074166188
+"B raw: no shrink, no floor",2023,0.000025245547514263222
+"B raw: no shrink, no floor",2024,2.8295402434430628e-6

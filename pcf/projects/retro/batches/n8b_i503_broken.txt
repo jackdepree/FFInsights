@@ -1,0 +1,31 @@
+back-seasons 2498; seasons [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+
+=== 50+ carries both seasons: 349 pairs; 73 movers; 276 stayers
+  movers with the new team's rate from other backs known: 73
+  movers' next-season rate with his own rate last season: r +0.263 (+0.098 to +0.423)
+  movers' next-season rate with new team, other backs, same season (explains): r +0.169 (-0.040 to +0.341)
+  movers' next-season rate with new team, all backs last season (prior): r -0.039 (-0.210 to +0.133)
+  movers' next-season rate with blocking-only baseline: new team's others' yards before contact, same season: r +0.239 (+0.022 to +0.446)
+  movers' next-season rate with blocking-only baseline: new team's yards before contact last season: r +0.103 (-0.100 to +0.303)
+  gap, team's same-season team part (others) minus his own: -0.095 (-0.371 to +0.189)
+  gap, team's team prior minus his own: -0.302 (-0.522 to -0.072)
+  gap, team's blocking baseline, same season minus his own: -0.024 (-0.288 to +0.243)
+  both together ['rate0', 'o_rate1']: his own beta +0.302 (+0.148 to +0.448); the new team's beta +0.221 (+0.030 to +0.396)
+  both together ['rate0', 'prior_rate']: his own beta +0.266 (+0.094 to +0.423); the new team's beta -0.053 (-0.210 to +0.128)
+  stayers (276): own rate r +0.261; same-season others' rate r +0.235
+  per move (season left): own r / team's r 2018: +0.89/-0.29 (n=9), 2019: +0.08/-0.21 (n=13), 2020: +0.28/+0.04 (n=16), 2022: +0.29/+0.25 (n=11), 2023: +0.11/+0.53 (n=17)
+
+=== 100+ carries both seasons: 195 pairs; 36 movers; 159 stayers
+  movers with the new team's rate from other backs known: 36
+  movers' next-season rate with his own rate last season: r +0.226 (+0.006 to +0.445)
+  movers' next-season rate with new team, other backs, same season (explains): r +0.172 (-0.128 to +0.406)
+  movers' next-season rate with new team, all backs last season (prior): r -0.059 (-0.354 to +0.232)
+  movers' next-season rate with blocking-only baseline: new team's others' yards before contact, same season: r +0.415 (+0.175 to +0.603)
+  movers' next-season rate with blocking-only baseline: new team's yards before contact last season: r +0.276 (+0.007 to +0.517)
+  gap, team's same-season team part (others) minus his own: -0.054 (-0.488 to +0.372)
+  gap, team's team prior minus his own: -0.285 (-0.672 to +0.098)
+  gap, team's blocking baseline, same season minus his own: +0.188 (-0.106 to +0.489)
+  both together ['rate0', 'o_rate1']: his own beta +0.277 (+0.055 to +0.518); the new team's beta +0.232 (-0.038 to +0.455)
+  both together ['rate0', 'prior_rate']: his own beta +0.224 (+0.012 to +0.443); the new team's beta -0.046 (-0.353 to +0.243)
+  stayers (159): own rate r +0.203; same-season others' rate r +0.097
+  per move (season left): own r / team's r 2018: +0.88/-0.25 (n=8), 2023: +0.00/+0.66 (n=11)

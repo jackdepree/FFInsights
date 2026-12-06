@@ -692,3 +692,6 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | NGS average separation | player (WR, TE) | 0.58 (stayers) | 0.55 (keep 95%) | consistent, the player's |
 | Yards after contact per carry | player (RB) | 0.35 plain; 0.26-0.28 over the per-game expectation | keep about 0.62 | consistent; the expectation lowers it |
 | Broken tackles per carry | player (RB) | 0.21 plain, 0.19 over expected | 36 movers: own 0.19, new team's blocking 0.37 | consistent, owner unclear (I503) |
+| The line's ridge value (N8b) | team (OL) | 0.16 | keep 12% | weak; the line's |
+| The QB's pressure part (N8b) | player (QB) | 0.38 | keep 18% | consistent, the offense's |
+| NGS average separation (N8b, again) | player (WR, TE) | 0.57 | keep 94% | consistent, the player's |
