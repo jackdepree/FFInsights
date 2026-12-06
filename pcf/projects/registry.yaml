@@ -603,7 +603,7 @@ projects:
   - id: voe
     name: VOE, value over expected
     phase: 1
-    status: brief
+    status: building
     horizon: later
     cadence: [retrospective, in_season]  # open: the brief decides which cadence comes first (voe-retro / voe-live below)
     depends_on: [context-live, participation-late]
