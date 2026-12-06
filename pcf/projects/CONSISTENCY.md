@@ -682,3 +682,13 @@ From [`voe/RESULTS.md`](voe/RESULTS.md). Season to season, with the share kept b
 | Targets' zone rate against a defender | player | 0.35 (0.32 to 0.39) | 3% | consistent, the scheme's |
 | The unit term (offensive plus-minus, team sum by snap share) | team | 0.58 (0.50 to 0.64) | QB 70%, RB 87%, WR 77%, TE 81%, OL 93% | consistent (a trait), but last season's team rate in disguise (r 0.87); published, not summed (decision 0076) |
 | N9: cross-fitted on/off for rotating players | player | 0.07 at best (EPA) | | noise (F452) |
+
+## Nearest outcomes (night batch N8, 2026-12-06)
+
+From [`retro/batches/N8.md`](retro/batches/N8.md).
+
+| Measure | Level | Repeat (season to season) | Movers | Verdict |
+|---|---|---|---|---|
+| NGS average separation | player (WR, TE) | 0.58 (stayers) | 0.55 (keep 95%) | consistent, the player's |
+| Yards after contact per carry | player (RB) | 0.35 plain; 0.26-0.28 over the per-game expectation | keep about 0.62 | consistent; the expectation lowers it |
+| Broken tackles per carry | player (RB) | 0.21 plain, 0.19 over expected | 36 movers: own 0.19, new team's blocking 0.37 | consistent, owner unclear (I503) |

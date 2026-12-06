@@ -1,0 +1,14 @@
+
+=== offense: 4734 team-games; starters 1437; starter-misses 2403; team-games with a miss 2006; mean -0.099 pts
+  starter missing (per man): +0.489 pts of pressure rate (90% +0.117 to +0.900); shuffled null 90% -0.394 to +0.391
+  backup (rank 6-7) missing, placebo: +0.218 pts of pressure rate (90% -0.381 to +0.915); shuffled null 90% -0.645 to +0.629
+  size follows his own earlier pressure number (sign set so + means follows): +0.231 per unit of summed prior (90% +0.061 to +0.405); the flat part +0.473 pts
+  r of absence games' pressure (team-season mean out) with the missed men's mean prior: +0.045 (+ means follows), 2006 games
+  per season, starter missing: 2016: -0.02, 2017: +0.31, 2018: +0.38, 2019: +0.80, 2020: -0.12, 2021: +1.02, 2022: +0.60, 2023: +0.31, 2024: +0.77
+
+=== defense: 4734 team-games; starters 1133; starter-misses 761; team-games with a miss 709; mean -0.099 pts
+  starter missing (per man): -0.970 pts of pressure rate (90% -1.628 to -0.264); shuffled null 90% -0.687 to +0.675
+  backup (rank 6-7) missing, placebo: -0.401 pts of pressure rate (90% -1.288 to +0.388); shuffled null 90% -0.834 to +0.816
+  size follows his own earlier pressure number (sign set so + means follows): -0.848 per unit of summed prior (90% -1.771 to +0.005); the flat part -0.841 pts
+  r of absence games' pressure (team-season mean out) with the missed men's mean prior: -0.055 (+ means follows), 709 games
+  per season, starter missing: 2016: +0.55, 2017: -0.07, 2018: -1.02, 2019: +1.44, 2020: -0.01, 2021: -1.65, 2022: -2.93, 2023: -3.35, 2024: -1.58

@@ -1,0 +1,17 @@
+# Night batch N8, Nearest outcomes: the odds (written 2026-12-06, before any result)
+
+Branch `claude/n8-nearest-outcomes-6a1f6a`. Discovery only; every read stops at 2024 (the vault stays closed). Each idea's own row odds stand; this file adds the middle and 80% range in the charter's shape, and the pass rule. Ranges: a method on the same data gets a low end below zero; a new column of information gets a high end at least twice its middle.
+
+| Idea | Claim as tested | Odds | Size (middle, 80% range) |
+|---|---|---|---|
+| **I485** blocker charting | Does any registered free source name a blocker on a play? | 90% none does (FTN's columns are pocket, blitzers, rushers; no blocker id) | If blocked: nothing to size. If named after all: repeat r 0.2+, +0.5 points offense (80% −1.5 to +2.5), 25% |
+| **I81** linemen's absences on pressure | Offensive-line starter absent: his team's pressure over expected up, clear of zero (team-season fixed effect, all absences at once, shuffled null) | 70% for an offensive lineman; 50% for a defensive lineman (pressure made down); 30% that the size follows his own earlier pressure numbers at r 0.2+ | OL absence: +1.0 point of pressure rate per missing starter (80% −0.3 to +2.5). DL: −0.6 points (80% −2.0 to +0.6) |
+| **I304** line rating further off the QB | Some form of the rating cuts its correlation with the starter's part below 0.25 and ties or beats the shipped `m_sh` | 30% some form cuts r below 0.25 and ties; 70% every form that cuts r loses | −0.2% of the range score (80% −0.6% to +0.2%) |
+| **I92** expected yards after contact per game | A per-game expectation (carry situations, box count) removes a share of the spread in a back's yards after contact; the back's part repeats better than the position's average | 55% the expectation removes under 5% of spread; 25% a back's broken-tackle rate carries beyond the position average once the team's part is out | 3% of spread removed (80% 0.5% to 8%); share kept +4 points (80% −3 to +10) |
+| **I99** nearest outcome composed upward | The line's pressure value (line-play's outputs) composed with the QB's after-pressure part against plus-minus sums on the roster-change test | 35% it beats the plus-minus sums; 55% it travels with movers better than plus-minus at each non-QB position tested | +1% on the roster-change test (80% −1.5% to +4%) |
+| **I204** H80 under the pull-back | Outside linebacker kinds' effect beyond their own level survives `pcf.validation.pullback` | 40% survives (raw clear, beyond not: 45% of the rest) | Beyond-level gap 0.1 of an sd (80% −0.1 to +0.3) |
+| **I416** receiver on separation | NGS average separation carries across a move better than yards a target; as a prior it improves next season's yards a target | 45% carries better; 20% pays on yards a target | +0.3% (80% −0.2% to +1.0%) |
+
+**Pass rules:** an r, a ratio or a gap clears when its 90% interval (units resampled, 1,000 draws) sits above 0; a forecast input uses the yardstick's rule where it is on a board; otherwise its gain's 90% interval (weeks resampled) sits above 0; a tie goes to the simpler model. Gains per season are saved; the earlier-seasons check runs where the walk allows, and a reversal blocks graduation.
+
+**What we expect (W16):** nearer outcomes are cleaner but a lineman's number is his line's (F117, F446), so most of the batch ties. About 1 of 7 pays. Ideas that need data we lack (blockers, contact) are blocked, not forced.

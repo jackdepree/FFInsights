@@ -1,0 +1,28 @@
+back-games 9919; backs 498; box null share 0.00
+yac_pc  situation + box     : share of game-level variance removed (out of season) 1.87%
+yac_pc  + team's blocking   : share of game-level variance removed (out of season) 2.54%
+bt_pc   situation + box     : share of game-level variance removed (out of season) 0.38%
+bt_pc   + team's blocking   : share of game-level variance removed (out of season) 0.40%
+
+yards after contact per carry, situation + box: 349 back-seasons (>=100 carries), 194 pairs (36 movers)
+  spread (sd) of the back-season rate: plain 0.4291, over expected 0.4237: +1.3% removed
+  season-to-season r: plain +0.350 (+0.221 to +0.465); over expected +0.275 (+0.160 to +0.385); gap -0.075 (-0.105 to -0.043)
+  share kept by movers (r movers / r stayers): plain 0.62; over expected 0.64
+
+yards after contact per carry, + team's blocking: 349 back-seasons (>=100 carries), 194 pairs (36 movers)
+  spread (sd) of the back-season rate: plain 0.4291, over expected 0.4198: +2.2% removed
+  season-to-season r: plain +0.350 (+0.223 to +0.458); over expected +0.258 (+0.137 to +0.379); gap -0.092 (-0.129 to -0.055)
+  share kept by movers (r movers / r stayers): plain 0.62; over expected 0.63
+
+broken tackles per carry, situation + box: 349 back-seasons (>=100 carries), 194 pairs (36 movers)
+  spread (sd) of the back-season rate: plain 0.0298, over expected 0.0297: +0.2% removed
+  season-to-season r: plain +0.206 (+0.095 to +0.306); over expected +0.187 (+0.068 to +0.292); gap -0.019 (-0.039 to -0.000)
+  share kept by movers (r movers / r stayers): plain 1.06; over expected 1.09
+
+broken tackles per carry, + team's blocking: 349 back-seasons (>=100 carries), 194 pairs (36 movers)
+  spread (sd) of the back-season rate: plain 0.0298, over expected 0.0296: +0.4% removed
+  season-to-season r: plain +0.206 (+0.106 to +0.311); over expected +0.184 (+0.073 to +0.287); gap -0.022 (-0.042 to -0.003)
+  share kept by movers (r movers / r stayers): plain 1.06; over expected 1.05
+  movers' next-season rate over expected: with his own prior r +0.187; with the new team's blocking r +0.374 (36 movers)
+  movers' own carry 90%: -0.048 to +0.443
+  does the back's part carry at all (all pairs, over expected): r +0.184; stayers +0.178

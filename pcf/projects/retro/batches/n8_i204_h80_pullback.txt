@@ -1,0 +1,11 @@
+rows 581; OLB 284; rushers among OLB 164; coverers 68
+rushers' next-season pressure rate (label: rusher): raw +2.585 pts (+1.856 to +3.276); beyond his level -0.5171 pts (-0.8541 to -0.1968); 191 rows, 86 players -> beyond the pull-back
+rushers' next-season coverage-target rate: raw -5.104 pts (-6.317 to -3.755); beyond his level +0.7283 pts (+0.2468 to +1.23); 191 rows, 86 players -> beyond the pull-back
+coverers' next-season pressure rate (label: coverage player): raw -4.51 pts (-4.901 to -4.148); beyond his level -0.1161 pts (-0.3842 to +0.1519); 191 rows, 86 players -> the pull-back
+coverers' next-season coverage-target rate: raw +9.004 pts (+8.147 to +9.764); beyond his level +0.1864 pts (-0.4054 to +0.7905); 191 rows, 86 players -> the pull-back
+
+per season, rushers' beyond-level pressure effect (pts of pressure rate):
+  2020: n=47 rushers 28: +0.526
+  2021: n=54 rushers 36: -0.347
+  2022: n=50 rushers 27: -1.078
+  2023: n=40 rushers 17: -0.973
