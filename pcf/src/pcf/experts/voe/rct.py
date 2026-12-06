@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """The roster-change test (brief, "Terms"; the first look's yardstick, decision 0072 call 6).
 
 A team-season's EPA over expected a play (offense; defense signed) from last season's own rate,
@@ -23,8 +24,16 @@ DRAWS = 1000
 
 
 def team_rates(p: pl.DataFrame) -> pl.DataFrame:
-    off = p.group_by(team=c("posteam"), season=c("season")).agg(rate=c("resid").mean(), n=pl.len()).with_columns(side=pl.lit("offense"))
-    de = p.group_by(team=c("defteam"), season=c("season")).agg(rate=-c("resid").mean(), n=pl.len()).with_columns(side=pl.lit("defense"))
+    off = (
+        p.group_by(team=c("posteam"), season=c("season"))
+        .agg(rate=c("resid").mean(), n=pl.len())
+        .with_columns(side=pl.lit("offense"))
+    )
+    de = (
+        p.group_by(team=c("defteam"), season=c("season"))
+        .agg(rate=-c("resid").mean(), n=pl.len())
+        .with_columns(side=pl.lit("defense"))
+    )
     return pl.concat([off, de])
 
 
@@ -32,17 +41,32 @@ def roster_sum(on: pl.DataFrame, vals: pl.DataFrame, value: str = "v", replaceme
                weights: pl.DataFrame | None = None) -> pl.DataFrame:  # fmt: skip
     """team, season, side, roster, known: each player's value from the season before, weighted by
     his share of the team's plays in `season` (no value counts as 0)."""
-    if weights is None:  # the true on-field map (retrospective); else (live) the chances: team, season, side, gsis_id, n_on, n_team
-        used = on.group_by("team", "season", "side", "gsis_id", "group").agg(n_on=pl.len().cast(pl.Float64))
-        tot = on.group_by("team", "season", "side").agg(n_team=c("play_id").n_unique().cast(pl.Float64))
+    if (
+        weights is None
+    ):  # the true on-field map (retrospective); else (live) the chances: team, season, side, gsis_id, n_on, n_team
+        used = on.group_by("team", "season", "side", "gsis_id", "group").agg(
+            n_on=pl.len().cast(pl.Float64)
+        )
+        tot = on.group_by("team", "season", "side").agg(
+            n_team=c("play_id").n_unique().cast(pl.Float64)
+        )
         x = used.join(tot, on=["team", "season", "side"])
     else:
         x = weights
     v = vals.select("gsis_id", season=c("season") + 1, v=c(value))
     x = x.join(v, on=["gsis_id", "season"], how="left")
-    if replacement is not None:  # I458: a player with no value last season starts at his group's quantile
-        q = vals.join(on.select("gsis_id", "season", "group").unique(["gsis_id", "season"]), on=["gsis_id", "season"])
-        q = q.group_by("season", "group").agg(q=c(value).quantile(replacement), k=pl.len()).filter(c("k") >= 50)
+    if (
+        replacement is not None
+    ):  # I458: a player with no value last season starts at his group's quantile
+        q = vals.join(
+            on.select("gsis_id", "season", "group").unique(["gsis_id", "season"]),
+            on=["gsis_id", "season"],
+        )
+        q = (
+            q.group_by("season", "group")
+            .agg(q=c(value).quantile(replacement), k=pl.len())
+            .filter(c("k") >= 50)
+        )
         q = q.select(season=c("season") + 1, group="group", q="q")
         x = x.join(q, on=["season", "group"], how="left").with_columns(v=c("v").fill_null(c("q")))
     return x.group_by("team", "season", "side").agg(
@@ -54,8 +78,14 @@ def sums_of(on: pl.DataFrame, vals: dict[str, pl.DataFrame], replacement: float 
             weights: pl.DataFrame | None = None) -> pl.DataFrame:  # fmt: skip
     out = None
     for name, v in vals.items():
-        rs = roster_sum(on, v, "v", replacement, weights).select("team", "season", "side", c("roster").alias(name))
-        out = rs if out is None else out.join(rs, on=["team", "season", "side"], how="full", coalesce=True)
+        rs = roster_sum(on, v, "v", replacement, weights).select(
+            "team", "season", "side", c("roster").alias(name)
+        )
+        out = (
+            rs
+            if out is None
+            else out.join(rs, on=["team", "season", "side"], how="full", coalesce=True)
+        )
     return out
 
 
@@ -81,7 +111,9 @@ def _model(kind: str):
     if kind == "lasso":
         return LassoCV(cv=5, random_state=0, max_iter=20000)
     if kind == "trees":
-        return HistGradientBoostingRegressor(max_iter=60, learning_rate=0.05, max_depth=2, min_samples_leaf=10, random_state=0)
+        return HistGradientBoostingRegressor(
+            max_iter=60, learning_rate=0.05, max_depth=2, min_samples_leaf=10, random_state=0
+        )
     return LinearRegression()
 
 
@@ -94,7 +126,10 @@ def _fit_predict(kind, a, b, cols):
 
 
 def table(tr: pl.DataFrame, sums: pl.DataFrame, side: str) -> pl.DataFrame:
-    d = tr.join(tr.select("team", "side", season=c("season") + 1, last=c("rate")), on=["team", "season", "side"])
+    d = tr.join(
+        tr.select("team", "side", season=c("season") + 1, last=c("rate")),
+        on=["team", "season", "side"],
+    )
     d = d.join(sums, on=["team", "season", "side"], how="left").fill_null(0.0)
     return d.filter(c("side") == side).sort("season", "team")
 
@@ -144,7 +179,9 @@ def versus(a: Gain, b: Gain, seed: int = 0) -> tuple[float, float, float]:
     return float((b.se1.sum() - a.se1.sum()) / a.se0.sum()), float(lo), float(hi)
 
 
-def shuffled(vals: dict[str, pl.DataFrame], info: pl.DataFrame, seed: int) -> dict[str, pl.DataFrame]:
+def shuffled(
+    vals: dict[str, pl.DataFrame], info: pl.DataFrame, seed: int
+) -> dict[str, pl.DataFrame]:
     """The signal-free twin: each season's values dealt at random among the players with a value
     in that season and the same position group (counts and sizes kept)."""
     rng = np.random.default_rng(seed)
@@ -158,3 +195,21 @@ def shuffled(vals: dict[str, pl.DataFrame], info: pl.DataFrame, seed: int) -> di
             parts.append(g.with_columns(v=pl.Series(x)))
         out[name] = pl.concat(parts)
     return out
+
+
+def combined(a: Gain, b: Gain, seed: int = 0) -> tuple[float, float, float]:
+    """The mean of two sides' gains ("both sides together"), 90% from resampling teams jointly."""
+    rng = np.random.default_rng(seed)
+    teams = np.unique(np.concatenate([a.teams, b.teams]))
+    ia = {k: np.flatnonzero(a.teams == k) for k in teams}
+    ib = {k: np.flatnonzero(b.teams == k) for k in teams}
+    out = []
+    for _ in range(DRAWS):
+        pick = teams[rng.integers(0, len(teams), len(teams))]
+        pa = np.concatenate([ia[k] for k in pick])
+        pb = np.concatenate([ib[k] for k in pick])
+        out.append(
+            (1 - a.se1[pa].sum() / a.se0[pa].sum() + 1 - b.se1[pb].sum() / b.se0[pb].sum()) / 2
+        )
+    lo, hi = np.percentile(out, [5, 95])
+    return float((a.gain + b.gain) / 2), float(lo), float(hi)

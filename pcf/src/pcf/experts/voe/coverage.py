@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Coverage stand-ins (the CEO's H179, H181; decision 0072 call 11). Free data doesn't name the
 covering defender, so both are plus-minus-style rates over the defenders on the field.
 
@@ -32,7 +33,11 @@ def usual_share(p: pl.DataFrame) -> pl.DataFrame:
 
 def target_plays(p: pl.DataFrame) -> pl.DataFrame:
     t = p.filter((c("pass") == 1) & c("receiver_player_id").is_not_null()).join(
-        usual_share(p), left_on=["receiver_player_id", "season"], right_on=["gsis", "season"], how="left")
+        usual_share(p),
+        left_on=["receiver_player_id", "season"],
+        right_on=["gsis", "season"],
+        how="left",
+    )
     avg = t.group_by("season").agg(a=c("u").mean())
     t = t.join(avg, on="season").with_columns(u=c("u").fill_null(c("a")))
     zone_out = c("pass_location").is_in(["left", "right"])
@@ -41,10 +46,14 @@ def target_plays(p: pl.DataFrame) -> pl.DataFrame:
                     short_mid=((c("pass_location") == "middle") & (c("pass_length") == "short")).cast(pl.Float64))  # fmt: skip
 
 
-def defender_tables(tp: pl.DataFrame, on: pl.DataFrame, info: pl.DataFrame) -> dict[str, pl.DataFrame]:
+def defender_tables(
+    tp: pl.DataFrame, on: pl.DataFrame, info: pl.DataFrame
+) -> dict[str, pl.DataFrame]:
     """(x, n) per defender-season: each score summed over the targets he was on the field for,
     less his position group's mean score x his targets."""
-    d = on.filter(c("side") == "defense").select("game_id", "play_id", "gsis_id", "position", "season")
+    d = on.filter(c("side") == "defense").select(
+        "game_id", "play_id", "gsis_id", "position", "season"
+    )
     j = d.join(tp.drop("season"), on=["game_id", "play_id"])
     j = j.join(info.select("gsis_id", "season", "group"), on=["gsis_id", "season"], how="left")
     zone = (pl.when(c("position").is_in(["CB", "DB"])).then(c("out")).when(c("position").is_in(["FS", "SS", "S"])).then(c("deep"))
@@ -52,9 +61,14 @@ def defender_tables(tp: pl.DataFrame, on: pl.DataFrame, info: pl.DataFrame) -> d
     j = j.with_columns(zone=zone)
     out = {}
     for name, col in (("tgt_share", "score"), ("tgt_depth", "depth"), ("tgt_zone", "zone")):
-        lg = j.group_by("season", "position").agg(m=c(col).mean())  # the zone depends on the position, so the mean does too
-        g = j.join(lg, on=["season", "position"]).group_by("gsis_id", "season").agg(
-            s=c(col).sum(), m=c("m").sum(), n=pl.len().cast(pl.Float64))
+        lg = j.group_by("season", "position").agg(
+            m=c(col).mean()
+        )  # the zone depends on the position, so the mean does too
+        g = (
+            j.join(lg, on=["season", "position"])
+            .group_by("gsis_id", "season")
+            .agg(s=c(col).sum(), m=c("m").sum(), n=pl.len().cast(pl.Float64))
+        )
         g = g.with_columns(m=c("m") / c("n"))
         out[name] = g.select("gsis_id", "season", x=c("s") - c("m") * c("n"), n="n")
     return out
@@ -62,4 +76,6 @@ def defender_tables(tp: pl.DataFrame, on: pl.DataFrame, info: pl.DataFrame) -> d
 
 def values(tabs: dict[str, pl.DataFrame], sign: float = -1.0) -> dict[str, pl.DataFrame]:
     """A defender's value: minus the shrunk excess (a ball let through is a negative)."""
-    return {k: V.value(t, K_COV).select("gsis_id", "season", v=sign * c("v")) for k, t in tabs.items()}
+    return {
+        k: V.value(t, K_COV).select("gsis_id", "season", v=sign * c("v")) for k, t in tabs.items()
+    }

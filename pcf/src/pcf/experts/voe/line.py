@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Each lineman (the CEO's H180, H182, I456; decision 0072 calls 8-10).
 
 - Run credit follows the run's gap and direction to a primary spot (off left tackle: the left
@@ -11,7 +12,6 @@
 
 from __future__ import annotations
 
-import numpy as np
 import polars as pl
 
 from pcf.experts.voe import values as V
@@ -65,11 +65,15 @@ def team_of(lm: pl.DataFrame) -> pl.DataFrame:
 
 def kept_pairs(lm: pl.DataFrame, scheme: str, floor_plays: int = 200) -> pl.DataFrame:
     """Season pairs of a lineman's run credit per credited play (pcf.validation.owners' shape)."""
-    t = credited(lm, scheme, runs_only=True).filter(c("n") >= floor_plays * (0.2 if scheme == "even" else 0.2))
+    t = credited(lm, scheme, runs_only=True).filter(
+        c("n") >= floor_plays * (0.2 if scheme == "even" else 0.2)
+    )
     t = t.with_columns(rate=c("x") / c("n")).join(team_of(lm), on=["gsis_id", "season"])
     nxt = t.select("gsis_id", season=c("season") - 1, rate_n=c("rate"), team_n=c("team"))
     p = t.join(nxt, on=["gsis_id", "season"])
-    return p.select(pid="gsis_id", season="season", rate="rate", rate_n="rate_n", moved=c("team") != c("team_n"))
+    return p.select(
+        pid="gsis_id", season="season", rate="rate", rate_n="rate_n", moved=c("team") != c("team_n")
+    )
 
 
 def knockout(on: pl.DataFrame, pm: pl.DataFrame, col: str = "sresid") -> pl.DataFrame:
@@ -78,12 +82,17 @@ def knockout(on: pl.DataFrame, pm: pl.DataFrame, col: str = "sresid") -> pl.Data
     every play he is on); `ko_real` = that plus his plays' leftover (what happened less the model
     without him), shrunk by n / (n + 300)."""
     b = pm.select("gsis_id", "season", "pm")
-    x = on.select("game_id", "play_id", "gsis_id", "season", "side", col).join(b, on=["gsis_id", "season"], how="left")
+    x = on.select("game_id", "play_id", "gsis_id", "season", "side", col).join(
+        b, on=["gsis_id", "season"], how="left"
+    )
     x = x.with_columns(sg=pl.when(c("side") == "offense").then(1.0).otherwise(-1.0)).with_columns(
-        term=c("sg") * c("pm").fill_null(0.0))
+        term=c("sg") * c("pm").fill_null(0.0)
+    )
     pred = x.group_by("game_id", "play_id").agg(pred=c("term").sum(), y=c(col).first())
     pred = pred.with_columns(left=c("y") - c("y").mean().over(pl.lit(1)) - c("pred"))
-    j = x.select("game_id", "play_id", "gsis_id", "season", "sg").join(pred.select("game_id", "play_id", "left"), on=["game_id", "play_id"])
+    j = x.select("game_id", "play_id", "gsis_id", "season", "sg").join(
+        pred.select("game_id", "play_id", "left"), on=["game_id", "play_id"]
+    )
     g = j.group_by("gsis_id", "season").agg(m=(c("sg") * c("left")).mean(), n=pl.len())
     return g.join(b, on=["gsis_id", "season"]).select(
         "gsis_id", "season", ko_exp=c("pm"), ko_real=c("pm") + c("m") * c("n") / (c("n") + 300.0))  # fmt: skip

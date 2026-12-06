@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """The outcomes (decision 0072, calls 1-3): EPA over the situation's expectation, and the same on
 smoothed EPA (the play's luck-only parts replaced by their expectation), both point-in-time.
 
@@ -18,7 +19,15 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from pcf.experts.voe.data import SIT
 
 c = pl.col
-PASS_P = ["sack", "qb_hit", "interception", "complete_pass", "air_yards", "yards_after_catch", "first_down"]
+PASS_P = [
+    "sack",
+    "qb_hit",
+    "interception",
+    "complete_pass",
+    "air_yards",
+    "yards_after_catch",
+    "first_down",
+]
 RUN_P = ["yards_gained", "first_down"]
 WINDOW = 6
 

@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """The build's play table and on-field map (brief, "Inputs").
 
 Read through the gateway, a retrospective view at the end of time (participation is post-season),
@@ -60,8 +61,11 @@ def standard_teams(frame: pl.DataFrame, col: str) -> pl.DataFrame:
 def clean_plays(p: pl.DataFrame) -> pl.DataFrame:
     """Regular-season run and pass snaps with an EPA (two-point tries out), standard team ids."""
     p = p.filter(
-        (c("season_type") == "REG") & c("play_type").is_in(["run", "pass"])
-        & (c("two_point_attempt") == 0) & c("posteam").is_not_null() & c("epa").is_not_null()
+        (c("season_type") == "REG")
+        & c("play_type").is_in(["run", "pass"])
+        & (c("two_point_attempt") == 0)
+        & c("posteam").is_not_null()
+        & c("epa").is_not_null()
     ).with_columns(c("play_id").cast(pl.Int64), pass_=(c("play_type") == "pass").cast(pl.Float64))
     p = p.rename({"pass_": "pass"})
     num = ["complete_pass", "interception", "sack", "qb_hit", "air_yards", "yards_after_catch",
