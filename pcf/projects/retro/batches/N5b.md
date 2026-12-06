@@ -50,3 +50,45 @@ Findings (proposed, F430-F433): F430 series success rate adds nothing beside EPA
 ### Spot-check worth the CEO's eye
 
 I115's 2018 reversal: -5.63% (-9.12% to -2.79%) for the interaction against +2.59% for the plain version on the same season, with the same data. It decides the verdict.
+
+## Spot-check: I115's 2018 reversal (the CEO's request, 2026-12-06)
+
+Script and output: `n5b_i115_spot.py` and `.txt`. Same board, inputs and walk as the I115 run. **The verdict stays killed.** The reversal is two seasons of training overfitting eight columns, and a shrunk version doesn't rescue it.
+
+**1. The rows.** 2018 has 512 scored team-weeks (32 teams, 17 weeks). The interaction (V) removes -5.63% of the crude forecast's squared error (1,298,502 crude, 1,371,652 V). Ten rows carry 77% of the net loss, and without them V is -1.35%. IND is 7 of the 10 (weeks 8 to 14, actual about 400 yards a week where the crude forecast said about 345; V pushed the wrong way); NO has two (weeks 12, 13, actual about 308 against forecasts near 390); PIT week 2 and LA week 13 are the rest. By team IND loses 42,400 and NO 30,300 of the 73,200 net loss (58% and 41%); by week 11 to 13. The inputs on those rows are ordinary: IND tav_skill 0.76 to 0.83 with 36% new starters (Elo margin about 0 to +8), NO tav_skill 0.92 to 0.93, no new starters (Elo margin +6 to +11). The whole season's tav_skill sd is 0.073 and new-share sd 0.076, so the 8 columns are tiny nudges times Elo's scale, and 2016-2017 gave the fit almost no cross-section.
+
+**2. The fit.** Coefficients per sd (the lasso's scale) for each test season, fit on earlier seasons only:
+
+| Fit for | alpha | kept of 8 | the large ones |
+|---|---|---|---|
+| 2018 (2016-2017) | 0.001 (almost no penalty) | 8 | elo_own_off x av +107, x new +128; elo_own x av -74, x new -69; elo_opp_def x av -31; margin x av -19 |
+| 2019 | 0.40 | 3 | margin x new +2.7, own_off x new +5.3 |
+| 2020, 2021 | 1.0 | 2 | margin x new +1.0 / +2.8, own_off x new +1.9 / +2.5 |
+| 2022 | 1.0 | 1 | elo_opp_def x av -0.4 |
+| 2023, 2024 | 0.40 / 1.0 | **0** | none |
+
+With two training seasons the lasso's inside-window cross-validation picked a near-zero penalty and fit eight columns at coefficients 20 to 100 times the later folds'. That is overfitting, as suspected. But the later folds also drop the interactions (zero in 2023 and 2024, one tiny one in 2022).
+
+**3. Alternatives (gain against the crude forecast alone):**
+
+| | 2018 | 2019 |
+|---|---|---|
+| V as walked | -5.63% (-9.12% to -2.79%) | -0.10% (-2.43% to +2.08%) |
+| Elo only (nothing added) | +0.24% (-0.49% to +0.99%) | -1.08% (-2.18% to +0.06%) |
+| (a) V with the 2024 fit applied (a leak: a check, not a forecast) | +11.88% (+5.71% to +19.70%) | +11.00% (+7.88% to +14.05%) |
+| (b) V shrunk, Elo-only + 0.5 x (V - Elo-only) | -1.72% (-3.22% to -0.40%) | -0.30% (-1.91% to +1.26%) |
+| (b) V shrunk, 0.25 | -0.49% (-1.32% to +0.33%) | -0.62% (-1.92% to +0.75%) |
+| (c) P plain additive | +2.59% (+1.68% to +3.61%) | +0.79% (-0.88% to +2.58%) |
+
+Read (a) with care: the 2024 fit keeps none of the 8 columns, so its +11.9% is the later seasons' crude-plus-Elo fit applied backwards (a leak that shows how thin 2016-2017 training is), not the interaction. (b) is a post-hoc shrink of V's contribution (the lasso's own shrink can't be turned up from outside), not a refit.
+
+**4. What the pooled gain was.** Per season, V against Elo only:
+
+| Season | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|
+| V | -0.10% | +2.54% | +3.57% | -0.96% | +5.27% | +6.13% |
+| Elo only | -1.08% | +2.44% | **-14.54%** | -0.96% | +4.50% | +6.13% |
+
+In 2022 and 2024 V equals Elo only (the fit dropped every interaction), and in 2020 and 2023 it is within 0.1 and 0.8 points. So most of V's +2.81% pooled gain is **Elo's own gain beside the crude forecast** in 2023-2024, and the interactions' real contribution is 2021, where they repair Elo's -14.5% (the same 2021 lead the idea row recorded, availability R12). The shrunk V (0.5) on 2019-2024 is +1.36% (+0.41% to +2.29%) with copies' max +1.28%: it clears the copies by 0.08 points, and it does not clear 2018 or 2019.
+
+**What would change the answer.** The CEO's rule was: a shrunk interaction that clears 2018 and still clears 2019-2024 beyond its copies would flip the verdict to graduated flagged small. It doesn't: the shrunk versions are -1.72% and -0.49% on 2018 (the second a tie), -0.30% and -0.62% on 2019, and the pooled shrunk gain beats its copies by 0.08. The pooled gain also isn't the interactions' (above). **Verdict: killed.** What survives is the plain additive pair (P: +2.59% on 2018, +1.30% pooled, copies' max -0.68%), already F51-F58's reading; and a note for Elo's next build that the 2021 repair is a single-season fix to Elo's rest-of-season rating, not a general availability effect.
