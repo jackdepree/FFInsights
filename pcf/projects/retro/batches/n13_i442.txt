@@ -1,0 +1,58 @@
+pull on the offense's net stuff effect, runs, by season: 2006 nan, 2007 2.1e+11, 2008 2.1e+11, 2009 1.93e+11, 2010 1.9e+11, 2011 7.25e+03, 2012 6.1e+03, 2013 7.32e+03, 2014 3.33e+03, 2015 4.87e+03, 2016 3.56e+03, 2017 2.52e+03, 2018 1.95e+03, 2019 1.92e+03, 2020 2.11e+03, 2021 2.53e+03, 2022 2.32e+03, 2023 2.45e+03, 2024 2.47e+03
+pull on the offense's raw stuff effect, runs, by season: 2006 nan, 2007 420, 2008 420, 2009 517, 2010 545, 2011 385, 2012 410, 2013 425, 2014 455, 2015 503, 2016 496, 2017 477, 2018 431, 2019 425, 2020 435, 2021 464, 2022 481, 2023 498, 2024 490
+== front_run_next_game (target fst, weighted by designed runs): v3 against v2
+- v3 vs v2, 2018-2024: -0.11% (-0.23 to +0.01), n 3,710 -> tie
+    by season: 2018 -0.3%; 2019 +0.1%; 2020 -0.3%; 2021 +0.1%; 2022 -0.1%; 2023 -0.0%; 2024 -0.2%
+- v2 vs the league average, 2018-2024: +4.39% (+2.89 to +5.80), n 3,710 -> clears
+    by season: 2018 +4.3%; 2019 +5.8%; 2020 +8.0%; 2021 +5.0%; 2022 +4.0%; 2023 -1.6%; 2024 +5.4%
+- v3 vs the league average, 2018-2024: +4.29% (+2.81 to +5.70), n 3,710 -> clears
+    by season: 2018 +4.0%; 2019 +6.0%; 2020 +7.7%; 2021 +5.1%; 2022 +3.9%; 2023 -1.6%; 2024 +5.2%
+- v3 vs v2, 2008-2015: -0.10% (-0.21 to +0.02), n 3,584 -> tie
+    by season: 2009 -0.4%; 2010 -0.0%; 2011 +0.1%; 2012 -0.0%; 2013 -0.1%; 2014 -0.2%; 2015 +0.0%
+- v2 vs the league average, 2008-2015: +2.99% (+1.69 to +4.32), n 3,584 -> clears
+    by season: 2009 +0.6%; 2010 +1.8%; 2011 +2.4%; 2012 +4.1%; 2013 +3.3%; 2014 +4.9%; 2015 +3.8%
+- v3 vs the league average, 2008-2015: +2.90% (+1.58 to +4.26), n 3,584 -> clears
+    by season: 2009 +0.2%; 2010 +1.7%; 2011 +2.4%; 2012 +4.1%; 2013 +3.2%; 2014 +4.7%; 2015 +3.8%
+
+  shuffled copies and ranges (2018-2024):
+- v2: the front's columns vs the league average: +4.39% (+2.89 to +5.80), n 3,710; 19 copies' best +0.02% -> counts; range score +2.22% better than the base's range; 80% range covers 81.3%
+    by season: 2018 +4.3%; 2019 +5.8%; 2020 +8.0%; 2021 +5.0%; 2022 +4.0%; 2023 -1.6%; 2024 +5.4%
+- v3: the front's columns vs the league average: +4.29% (+2.81 to +5.70), n 3,710; 19 copies' best +0.02% -> counts; range score +2.15% better than the base's range; 80% range covers 81.2%
+    by season: 2018 +4.0%; 2019 +6.0%; 2020 +7.7%; 2021 +5.1%; 2022 +3.9%; 2023 -1.6%; 2024 +5.2%
+
+== the other run quantities
+- front_run_rest_of_season: net vs v2, 2018-2024: -0.54% (-1.21 to +0.14), n 3,710 -> tie
+    by season: 2018 -1.0%; 2019 +0.6%; 2020 -1.9%; 2021 -0.3%; 2022 -1.0%; 2023 +0.6%; 2024 -1.1%
+- front_run_rest_of_season: net vs v2, 2008-2015: -0.15% (-0.75 to +0.45), n 3,584 -> tie
+    by season: 2009 +0.8%; 2010 -1.2%; 2011 +1.3%; 2012 -0.5%; 2013 -0.7%; 2014 -1.2%; 2015 +0.5%
+- matchup_stuff_next_game (offense's side kept raw): net vs v2, 2018-2024: -0.09% (-0.21 to +0.03), n 3,710 -> tie
+    by season: 2018 -0.3%; 2019 +0.1%; 2020 -0.3%; 2021 +0.1%; 2022 -0.0%; 2023 -0.0%; 2024 -0.3%
+- matchup_stuff_next_game (offense's side kept raw): net vs v2, 2008-2015: -0.08% (-0.20 to +0.04), n 3,584 -> tie
+    by season: 2009 -0.4%; 2010 -0.1%; 2011 +0.1%; 2012 -0.0%; 2013 -0.1%; 2014 -0.1%; 2015 +0.1%
+- matchup stuffs, both sides net: net vs v2, 2018-2024: -0.83% (-1.18 to -0.49), n 3,710 -> below
+    by season: 2018 -2.1%; 2019 -0.9%; 2020 -0.5%; 2021 +0.3%; 2022 -0.1%; 2023 -1.2%; 2024 -1.2%
+- matchup stuffs, both sides net: net vs v2, 2008-2015: -0.93% (-1.48 to -0.38), n 3,584 -> below
+    by season: 2009 -1.1%; 2010 -3.2%; 2011 -1.7%; 2012 -0.5%; 2013 +0.7%; 2014 -0.1%; 2015 -0.5%
+- front_run_next_season: net vs raw, 2019-2024: -0.16% (-0.77 to +0.47), n 192 -> tie
+    by season: 2019 -0.8%; 2020 -2.1%; 2021 +1.5%; 2022 +0.8%; 2023 +0.4%; 2024 -0.2%
+- front_run_next_season: net vs raw, 2010-2018: -0.37% (-0.90 to +0.15), n 288 -> tie
+    by season: 2010 -0.7%; 2011 +0.1%; 2012 -0.5%; 2013 +0.3%; 2014 -1.1%; 2015 -0.5%; 2016 +0.0%; 2017 +0.1%; 2018 -1.4%
+
+  repeats within a season (split halves, stepped up): stuffs raw 0.601, net 0.597
+  season to next season: raw 0.361; net to next net 0.359
+
+== side variant (cannot ship): dline-run's form, the front's success over expected to date, net of the carrier
+- v2 + net success vs v2: +0.04% (-0.06 to +0.14), n 3,710 -> tie
+    by season: 2018 +0.1%; 2019 +0.0%; 2020 -0.0%; 2021 +0.1%; 2022 -0.0%; 2023 +0.1%; 2024 +0.0%
+- net success vs raw success (both beside v2): +0.00% (-0.02 to +0.02), n 3,710 -> tie
+    by season: 2018 +0.0%; 2019 -0.0%; 2020 -0.0%; 2021 +0.0%; 2022 -0.0%; 2023 +0.0%; 2024 -0.0%
+
+== no-noise: the yardstick's rushing board, next game (19 copies)
+- v2: +0.27% (+0.16% to +0.38%); copies' best +0.04%; counts True
+- v3: +0.28% (+0.17% to +0.39%); copies' best +0.04%; counts True
+
+== team-strength's drop-one (bottom-up margin, 2021-2024, leave one season out)
+  reproduction: v2 re-walked against the pinned history, largest gap 6.25e-17 over 7,806 rows
+- v2 against no run part (1087 games): -0.84% (90% -1.22 to -0.50); by season 2021 -0.79%, 2022 -0.50%, 2023 -0.73%, 2024 -1.33%
+- v3 against no run part (1087 games): -0.79% (90% -1.12 to -0.47); by season 2021 -0.77%, 2022 -0.55%, 2023 -0.56%, 2024 -1.28%
+- v3 against v2 (1087 games): +0.05% (90% -0.01 to +0.11); by season 2021 +0.02%, 2022 -0.05%, 2023 +0.17%, 2024 +0.05%

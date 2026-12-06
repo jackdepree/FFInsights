@@ -695,3 +695,4 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | The line's ridge value (N8b) | team (OL) | 0.16 | keep 12% | weak; the line's |
 | The QB's pressure part (N8b) | player (QB) | 0.38 | keep 18% | consistent, the offense's |
 | NGS average separation (N8b, again) | player (WR, TE) | 0.57 | keep 94% | consistent, the player's |
+| A front's stuffs net of the carrier (N13, dline-play v3) | team (DL) | 0.597 within a season, 0.359 season to season (raw: 0.601, 0.361) | n/a | consistent, the front's (no better than raw) |
