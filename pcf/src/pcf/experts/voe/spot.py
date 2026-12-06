@@ -113,7 +113,6 @@ def main() -> None:
     t = s_with.filter(c("side") == "offense").select("team", "season", "pm", "known")
     tr = inp.tr.filter(c("side") == "offense").select("team", "season", "rate", "n")
     last = tr.select("team", season=c("season") + 1, last=c("rate"))
-    pg = p.group_by(team=c("posteam"), season=c("season")).agg(pl.len())
     t = (
         t.join(tr, on=["team", "season"])
         .join(last, on=["team", "season"], how="left")
@@ -133,7 +132,6 @@ def main() -> None:
     )
     # the players behind the extremes
     play = inp.pm
-    nmap = D.load()["known"] if False else None
     best = (
         inp.on.filter(c("side") == "offense")
         .group_by("gsis_id", "season", "team")
