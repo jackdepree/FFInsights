@@ -9,7 +9,7 @@ For the build chat to review and merge into `HUNCHES.md`, `IDEAS.md`, `FINDINGS.
 | H179 | **Failed** (stand-in; no covering defender in free data) | Targets against a defender, over the receiver's usual share, repeat 0.03 (movers 0.01); their depth 0.18 (movers 0.02); added to the shipped defense: -0.61 (-1.52 to +0.21) and -3.13 (-5.41 to -1.11) points. Claude's 40% failed, the CEO's 60% failed |
 | H180 | **Failed** (the ridge play model's cells; a tree version isn't built) | The expected cell adds -0.18 (-2.98 to +2.53) points beside shipped offense, the realized cell -4.83 (-8.17 to -2.11); run credit repeats 0.31 but movers keep -4%. Claude's 25% failed, the CEO's 40% failed |
 | H181 | **Failed** | Zone rate repeats 0.35 (stayers 0.46, movers 0.02); adds -3.03 (-5.43 to -0.93). Claude's 45%, the CEO's 60%: failed |
-| H182 | **Failed** | Share kept: even -4% (-34 to 29), 50-50 -5% (-48 to 31), 80-20 +15% (-34 to 72), intervals overlap; the line columns add -2.6, -3.5, -4.1 points. Claude's 30% (it matched Claude's side bet being "no better than even": the outcome was also nothing better), the CEO's 70% failed |
+| H182 | **Failed** | Share kept: even -4% (-34 to 29), 50-50 -5% (-48 to 31), 80-20 +15% (-34 to 72), intervals overlap; the line columns add -2.6, -3.5, -4.1 points. Claude's 30% and the CEO's 70% both failed |
 
 ## IDEAS.md: closures (same commit as the result)
 
