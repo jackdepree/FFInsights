@@ -1,0 +1,6 @@
+off EPA next 3: rows 4,222: gain -0.06% (90% -0.53% to +0.44%); copies' max +0.03%; counts no; positive seasons 4/8; [17:+1.0 18:+1.6 19:-1.5 20:-2.4 21:+0.6 22:-0.1 23:+0.4 24:-0.4]
+def EPA next 3: rows 4,222: gain -0.06% (90% -0.14% to +0.02%); copies' max +0.09%; counts no; positive seasons 3/8; [17:-0.3 18:+0.2 19:+0.0 20:-0.2 21:-0.1 22:-0.1 23:-0.1 24:+0.0]
+off EPA rest: rows 4,222: gain -0.51% (90% -1.12% to +0.14%); copies' max +0.02%; counts no; positive seasons 3/8; [17:+2.8 18:-0.2 19:-1.0 20:-5.3 21:+0.1 22:-0.4 23:+0.3 24:-0.6]
+def EPA rest: rows 4,222: gain -0.18% (90% -0.45% to +0.06%); copies' max +0.10%; counts no; positive seasons 5/8; [17:-0.8 18:+0.2 19:+0.6 20:-0.5 21:+0.2 22:+0.0 23:-1.4 24:+0.1]
+pace runs: rows 4,222: gain +0.11% (90% -0.07% to +0.29%); copies' max +0.02%; counts no; positive seasons 5/8; [17:+0.0 18:+0.0 19:+0.5 20:-0.0 21:-0.2 22:-0.1 23:+0.2 24:+0.6]
+pace dropbacks: rows 4,222: gain -0.14% (90% -0.41% to +0.13%); copies' max +0.11%; counts no; positive seasons 3/8; [17:-0.3 18:-0.2 19:-0.9 20:+0.4 21:-0.4 22:-0.2 23:+0.3 24:+0.4]

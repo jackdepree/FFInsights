@@ -1,0 +1,12 @@
+team rest: Elo alone -0.86% (-2.35% to +0.55%)
+  crude + Elo + V interaction against crude: +2.81% (+1.66% to +3.99%); range +0.27% (-0.60% to +1.14%); copies' max +2.73%; counts yes
+      per season: 19:-0.1 20:+2.5 21:+3.6 22:-1.0 23:+5.3 24:+6.1
+  crude + Elo + P plain additive against crude: +1.30% (+0.23% to +2.31%); range -2.79% (-3.77% to -1.78%); copies' max -0.68%; counts yes
+      per season: 19:+0.8 20:+1.5 21:-2.2 22:-0.3 23:+3.1 24:+5.1
+  crude + Elo + V+P against crude: +1.81% (+0.64% to +2.95%); range -3.17% (-4.28% to -2.06%); copies' max +2.62%; counts no
+      per season: 19:+1.5 20:+1.5 21:-0.2 22:-0.3 23:+3.1 24:+5.1
+  2018 (earlier season), V interaction against crude: -5.63% (-9.12% to -2.79%)
+  2018 (earlier season), P plain additive against crude: +2.59% (+1.68% to +3.61%)
+  V against P: V +2.81%; P +1.30% (+0.23% to +2.31%)
+(b) Elo's wins over the rest of the season: rows 4,222: -2.86% (90% -4.02% to -1.80%)
+      per season: 17:-18.1 18:-0.4 19:+1.1 20:-1.5 21:-4.2 22:-0.3 23:-0.6 24:-0.1
