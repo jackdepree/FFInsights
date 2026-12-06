@@ -1,0 +1,23 @@
+== pressure over expected (the original): 4,734 team-games, mean 0.01 points
+  a missing DL starter, 2016-2020: +0.42 points (-0.55 to +1.37)
+  a missing DL starter, 2021-2024: -2.16 points (-3.10 to -1.28)
+  the step from 2021: -2.58 points (-3.93 to -1.32)
+  by season: 2016 +0.55, 2017 -0.07, 2018 +0.27, 2019 +1.44, 2020 -0.01, 2021 -1.52, 2022 -2.93, 2023 -3.10, 2024 -1.58
+== participation's raw pressure rate: 4,734 team-games, mean 32.09 points
+  a missing DL starter, 2016-2020: +0.47 points (-0.44 to +1.37)
+  a missing DL starter, 2021-2024: -2.07 points (-2.96 to -1.21)
+  the step from 2021: -2.53 points (-3.84 to -1.30)
+  by season: 2016 +0.55, 2017 +0.11, 2018 +0.33, 2019 +1.26, 2020 +0.14, 2021 -1.74, 2022 -2.37, 2023 -2.91, 2024 -1.55
+== sack rate: 4,734 team-games, mean 6.43 points
+  a missing DL starter, 2016-2020: -0.05 points (-0.44 to +0.30)
+  a missing DL starter, 2021-2024: -0.37 points (-0.78 to +0.05)
+  the step from 2021: -0.32 points (-0.89 to +0.22)
+  by season: 2016 +0.88, 2017 -1.15, 2018 -0.67, 2019 +0.29, 2020 +0.18, 2021 -0.72, 2022 -0.26, 2023 +0.05, 2024 -0.30
+== PFR pressures a dropback (2018 on): 3,704 team-games, mean 24.44 points
+  a missing DL starter, 2018-2020: -0.87 points (-2.01 to +0.28)
+  a missing DL starter, 2021-2024: -1.03 points (-1.95 to -0.21)
+  the step from 2021: -0.16 points (-1.57 to +1.21)
+  by season: 2018 -0.93, 2019 -0.76, 2020 -0.91, 2021 -0.70, 2022 -1.22, 2023 -1.18, 2024 -1.22
+== added after the result (not in the odds): the same games, participation's rate less PFR's, 2018 on
+  participation less PFR: the step from 2021 -2.48 points (-3.80 to -1.11); 2018-2020 gap +1.44 (+0.33 to +2.45)
+  participation less PFR x 1.35 (matched levels): the step from 2021 -2.42 points (-3.98 to -0.77); 2018-2020 gap +1.73 (+0.38 to +2.98)

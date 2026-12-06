@@ -1,0 +1,6 @@
+board keys: ['gsis_id', 'game_id']
+board rows 15,383; with a nonzero rating 95.7%; without a kickoff 0
+- beside crude: +0.09% (-0.08% to +0.25%), range score +0.16%; copies' best +0.04%; counts False; rows 10,207
+    by season: 2019 +0.27%, 2020 -0.14%, 2021 +0.20%, 2022 +0.34%, 2023 +0.12%, 2024 -0.29%
+- beside efficiency+participation: +0.04% (-0.11% to +0.18%), range score +0.08%; copies' best +0.01%; counts False; rows 10,207
+    by season: 2019 +0.03%, 2020 -0.34%, 2021 +0.32%, 2022 +0.35%, 2023 -0.10%, 2024 -0.06%
