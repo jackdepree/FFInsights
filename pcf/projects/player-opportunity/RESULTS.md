@@ -385,3 +385,52 @@ I145 (the CEO's yes). Other open ideas that name this build: **I256** (waits for
 3. **Next season: is plain N1 acceptable as what ships,** given that aging's share and the role table add nothing at that horizon (I203 and I152 killed)?
 4. **Spot-check, suggested: the ROS reconciliation's sign flip** (−2.4% on every row, +1.4% on the rushing board): I'd walk through one team-game's rows to find where it goes wrong, since it is the round's least explained result. Alternatives: the I342 draft-capital rows, or N2's −5.2%.
 5. **New ideas 1-6 above:** which do you want first? (Taste call: your instinct before my pick.)
+
+## The control and the reconciliation spot-check (2026-12-06, after the second round)
+
+The CEO's answer to the round's open question 1, relayed 2026-12-06: *"Yes please run the control first and then ship. Please spot check the reconciliation sign flip."* Odds C1-C4 and S11 are in `BUILD_BETS.md` (Addendum 2, committed before the control ran). Code `build2/control.py`, `build2/spotcheck_reconcile.py` (outputs `.txt` beside). Decision 0078.
+
+### The control: how much of R1's +11.6% is the structure?
+
+The control (C) = his last-8 counts × his share of games played, plus participation's rest snap share, plus the counts rescaled by rest share ÷ last-8 share, all in one least-squares fit (same rows, same training as R1). It has no pulled share per snap and no team volume.
+
+| Comparison (opportunities per team game, 2019-2024, 90% interval) | Gain | Verdict |
+|---|---|---|
+| C over R0 (counts) | +12.37% | more than R1's +11.60% |
+| R1 over C | −0.88% (−1.94 to +0.14) | tie (the control is at least as good) |
+| R2 over C | +1.31% (+0.32 to +2.34) | clear; targets +2.44% clear, carries +1.34% tie; WR +2.00%, TE +2.65% clear, RB tie |
+| Earlier seasons 2017-18: R1 over C / R2 over C | −0.14% tie / +1.42% (−0.28 to +3.02) tie (targets +3.18% clear) | no reversal |
+| Earlier seasons 2014-15 (stand-in rest snap): C over R0 / R1 over C | −0.10% tie / −1.56% tie | **C does not reverse** |
+| Boards, receiving: C / R1 / R2 beside participation | +1.13% / +1.14% / +2.16%; R2 beside participation **and C** +1.16% (+0.95 to +1.36) | R2 adds |
+| Boards, rushing: C / R1 / R2 | +2.15% / +3.04% / +3.79%; R2 beside participation and C +1.83% (+1.42 to +2.25) | R2 adds |
+| Copies (19 shuffles of the team-volume input) | best ≤ +0.01% | nothing from noise |
+
+**Verdicts on the odds.** C1 (C ties R1) held. C2 (R2 still beats C) held (+1.31%, I had +2.0%). C3 (C captures ≥ 90% of R1's gain) held and then some: it captures all of it (+12.37% against +11.60%). C4 (R2 adds beside participation and C on the boards) held (receiving +1.16%, rushing +1.83%, both above my 50% middles).
+
+**Plain reading.** Almost all of R1's +11.6% is participation's rest-of-season snap forecast; the structure (pulled share per snap × team volume) adds nothing to it on its own. What still adds is the team's Saturday volume forecast: R2 beats the control by +1.3%, about 60% of the +2.2% that R2 added over R1. A control plus the team volume (post hoc, not in the odds) is *worse* than R2 by −1.1% (R2 over it +1.13%, 90% +0.14 to +2.13): the structure matters once the team volume goes in.
+
+**What ships.** **R2** (decision 0078). The tie rule would have shipped the simpler control over R1; but the control loses to R2 clearly, and R2 is the shipped form already. The W14 flag was on R1 (−1.66% on 2014-15's stand-in); the control does not reverse there and R2's gain over the control is a Saturday-volume gain, so the CEO's go-ahead on the reversal is used and recorded, not needed to rescue R1. The saved history (run 07ce3197) already contains R2 as `ros_*` and R1 beside.
+
+### Spot-check: the reconciliation's sign flip
+
+*Question (I149): reconciled, the ROS forecasts lose −2.40% on opportunities, but the same forecasts gain +0.28% (receiving) and +1.38% (rushing) on the boards. Where does the sign flip?*
+
+**Two team-games, end to end (2023 week 5, targets per team game over the rest of the season; κ for targets 0.998).**
+- *LA (Rams).* Team forecast 32.5, κ × T = 32.42. The 13 rostered players' forecasts summed 39.15 (too high by 6.7); reconciling shared the cut by variance weights (WR1 8.47 → 7.02, WR2 6.80 → 5.63, TE 5.10 → 4.23 …). Their actual rest-of-season targets summed 31.08. The cut went the right way (error on the sum 8.1 → 1.3), but it fell on the regulars in proportion to size, including WR1, who was right (8.31 actual).
+- *NYJ (Jets).* Team forecast 32.8, κ × T = 32.75; forecasts summed 29.93, lifted 2.8 to 32.75 (WR1 8.08 → 8.84, a back 2.70 → 2.95). Actual sum 36.62: the lift went the right way, but the backs who actually took more (6.54 actual for one) got a fraction of it.
+
+Both look good game by game. The sign flips in aggregate because of a bias, not a weighting accident:
+
+**Where it flips.** Over all 2019-2024 team-games, the players' forecasts sum **2.23 targets per game below κ × T** on average, and the players' *actual* rest-of-season targets sum 2.19 below κ × T as well. The forecasts were right on average; the target κ × T was too high. κ (0.998 for targets) is the skill players' share of the team's targets *in that game*; the forecast target is the *rostered-at-this-game* players' share over the rest of the season, which is lower (about 0.94) because later signings, practice-squad call-ups and rookies, who are not rows yet, take part of the rest-of-season volume. So the reconciliation adds about 2.2 targets a game of mean bias to rows that already summed right. It shows in the means: regulars' mean forecast 5.59 → 6.01 against 5.70 actual; the rest 1.98 → 2.15 against 1.87.
+
+**By row (R3 against R2, opportunities, 90% interval):** rest-snap forecast ≥ 0.3 (regulars) −4.28% (−7.00 to −1.84), n 18,534, 64% of R2's squared error; ≥ 0.5: −7.68% (−11.40 to −3.90); below 0.3: +0.92% (−1.02 to +2.97), a tie. By position among regulars: RB −5.39%, WR −2.50%, TE −1.44% (tie). Per season: loses most in 2020-2021 (−5.6%, −7.2% when the alternative reconciles only regulars). Carries have their own κ (0.859): carries −4.74% on regulars, +0.70% on the rest.
+
+**Verdict on S11 (the sign flip is row weighting: loses on rest share < 0.3, wins on regulars): failed, and reversed.** The loss is on the regulars, where the weight is. I had the direction wrong; the variance weights are not the cause (a proportional version is the same, since fitted b ≈ 0).
+
+**The alternative.** Fit κ on the rows' own rest-of-season totals over the team's forecast, earlier seasons only (0.93-0.94 targets, 0.82-0.84 carries): **reconciliation then ties R2** (−0.46%, 90% −1.74 to +0.80; per season +0.61, −2.45, −2.32, +0.87, +0.78, +0.03), and beats the original reconciliation by +1.90% (+1.13 to +2.67). So the sign flips because of the κ definition; fixed, the reconciliation is neutral on ROS opportunities.
+
+**Why the boards disagree (the part I did not settle).** The boards score yards per game of players participation gives ≥ 50% of a snap, a different row set and unit, with the forecast beside participation's own; I did not re-score the boards with the corrected κ, so I cannot say whether their +0.28% and +1.38% are the same bias helping a different truth (their yard rates already include the missing late-joiner share the opportunities target lacks) or real. The regulars-only opportunity check above (−4.3% to −7.7%) points at the boards' gain being a property of those scores' row set and unit, not a reconciliation merit.
+
+**What would change the answer.** (a) A corrected-κ reconciliation re-scored on the boards: if it adds there too (> +0.3%/+1.4%), I149 would graduate for the boards product only. (b) A κ per team-season from earlier games of the same season (team-specific share). Neither changes what ships: R2 is not reconciled, the reconciliation adds nothing measured on the target this model forecasts, and the boards' gain is small and unexplained.
+
+**Rows for the shared tables (not edited here).** F497: R1's rest-of-season gain is the participation snap forecast; the control ties R1 (−0.88%), and R2 beats the control +1.31%. F498: reconciliation's sign flip is κ's definition (game share 0.998 vs rest-of-season rostered share 0.94); fixed it ties R2 (−0.46%). Idea I149 spot-checked: keep killed for ROS, reconciliation-on-the-boards (a) above is the only open thread. New idea 7: re-score the boards with the corrected κ (≈ 1 hour).

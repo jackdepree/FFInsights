@@ -1,0 +1,51 @@
+== ROS opportunities per team game, 2019-2024
+C against R0, ros_opps: +12.37% (90% +10.90% to +13.89%) 19:+11.52 20:+13.12 21:+11.88 22:+11.62 23:+13.15 24:+13.05
+C against R0, ros_targets: +10.86% (90% +9.70% to +12.08%) 19:+8.61 20:+12.05 21:+12.20 22:+13.58 23:+7.38 24:+11.21
+C against R0, ros_carries: +11.70% (90% +9.76% to +13.65%) 19:+9.41 20:+13.77 21:+11.57 22:+9.39 23:+13.70 24:+12.45
+R1 against R0, ros_opps: +11.60% (90% +9.89% to +13.36%) 19:+11.07 20:+13.84 21:+10.37 22:+10.96 23:+10.28 24:+13.19
+R1 against R0, ros_targets: +10.23% (90% +8.71% to +11.75%) 19:+10.85 20:+10.77 21:+10.68 22:+11.99 23:+7.38 24:+9.28
+R1 against R0, ros_carries: +10.66% (90% +8.29% to +13.11%) 19:+8.72 20:+15.83 21:+9.03 22:+7.97 23:+8.90 24:+13.90
+R1 against C, ros_opps: -0.88% (90% -1.94% to +0.14%) 19:-0.52 20:+0.83 21:-1.72 22:-0.75 23:-3.31 24:+0.16
+R1 against C, ros_targets: -0.70% (90% -1.77% to +0.43%) 19:+2.45 20:-1.46 21:-1.74 22:-1.84 23:-0.00 24:-2.18
+R1 against C, ros_carries: -1.19% (90% -2.76% to +0.43%) 19:-0.76 20:+2.39 21:-2.87 22:-1.57 23:-5.55 24:+1.65
+R2 against C, ros_opps: +1.31% (90% +0.32% to +2.34%) 19:+3.66 20:+1.98 21:+1.44 22:+0.24 23:-0.36 24:+0.76
+R2 against C, ros_targets: +2.44% (90% +1.51% to +3.46%) 19:+4.01 20:+1.94 21:+2.19 22:+0.89 23:+2.91 24:+2.34
+R2 against C, ros_carries: +1.34% (90% -0.16% to +2.95%) 19:+6.15 20:+2.71 21:+1.61 22:-0.26 23:-2.35 24:+0.48
+R2 against R1, ros_opps: +2.17% (90% +1.39% to +2.93%) 19:+4.15 20:+1.17 21:+3.10 22:+0.98 23:+2.85 24:+0.59
+R2 against R1, ros_targets: +3.11% (90% +2.39% to +3.81%) 19:+1.60 20:+3.35 21:+3.87 22:+2.68 23:+2.92 24:+4.42
+R2 against R1, ros_carries: +2.50% (90% +1.30% to +3.85%) 19:+6.86 20:+0.32 21:+4.36 22:+1.29 23:+3.03 24:-1.19
+C's share of R1's gain over R0: 1.067; R1's edge over C -0.88%; R2's edge over C +1.31%
+  RB: R1 over C -0.85% (-2.18%,+0.42%); R2 over C +0.97% (-0.25%,+2.29%)
+  WR: R1 over C -1.50% (-3.00%,-0.02%); R2 over C +2.00% (+0.82%,+3.26%)
+  TE: R1 over C +0.68% (-1.64%,+3.17%); R2 over C +2.65% (+0.18%,+5.20%)
+
+== earlier seasons 2017-2018 (participation exists; trained on 2016-17)
+C against R0, ros_opps: +12.51% (90% +9.83% to +15.10%) 17:+11.22 18:+13.86
+C against R0, ros_targets: +11.87% (90% +9.64% to +14.16%) 17:+12.87 18:+11.01
+C against R0, ros_carries: +11.86% (90% +8.37% to +15.38%) 17:+9.89 18:+14.06
+R1 against C, ros_opps: -0.14% (90% -1.87% to +1.56%) 17:-0.18 18:-0.09
+R1 against C, ros_targets: +1.43% (90% -0.46% to +3.34%) 17:+0.75 18:+2.00
+R1 against C, ros_carries: -1.51% (90% -4.14% to +1.03%) 17:-0.98 18:-2.13
+R2 against C, ros_opps: +1.42% (90% -0.28% to +3.02%) 17:+1.31 18:+1.53
+R2 against C, ros_targets: +3.18% (90% +1.54% to +4.87%) 17:+2.79 18:+3.51
+R2 against C, ros_carries: +0.38% (90% -2.33% to +3.07%) 17:+0.77 18:-0.07
+
+== earlier seasons 2014-2015, stand-in rest forecast (trained from 2013)
+C (stand-in) against R0, ros_opps: -0.10% (90% -0.57% to +0.36%) 14:-0.32 15:+0.13
+C (stand-in) against R0, ros_targets: -0.90% (90% -2.16% to +0.26%) 14:-1.15 15:-0.66
+C (stand-in) against R0, ros_carries: +0.43% (90% +0.02% to +0.79%) 14:+0.02 15:+0.91
+R1 (stand-in) against C, ros_opps: -1.56% (90% -2.99% to +0.05%) 14:-0.05 15:-3.15
+R1 (stand-in) against C, ros_targets: -1.19% (90% -2.51% to +0.14%) 14:+0.41 15:-2.76
+R1 (stand-in) against C, ros_carries: -1.75% (90% -3.98% to +0.73%) 14:-0.05 15:-3.72
+
+== the rest boards, beside participation (2016 trained on 2014-2015 stand-ins as for R1/R2)
+  receiving C   beside participation: +1.13% (90% +0.92% to +1.36%); copies' best +0.01%; counts True
+  receiving R1  beside participation: +1.14% (90% +0.87% to +1.41%); copies' best +0.01%; counts True
+  receiving R2  beside participation: +2.16% (90% +1.86% to +2.49%); copies' best +0.01%; counts True
+  receiving R2 beside participation and C: +1.16% (90% +0.95% to +1.36%)
+    per season: 19:+2.10 20:+0.15 21:+0.98 22:+1.23 23:+1.32 24:+1.16
+  rushing   C   beside participation: +2.15% (90% +1.64% to +2.69%); copies' best +0.00%; counts True
+  rushing   R1  beside participation: +3.04% (90% +2.48% to +3.62%); copies' best +0.01%; counts True
+  rushing   R2  beside participation: +3.79% (90% +3.09% to +4.49%); copies' best +0.01%; counts True
+  rushing   R2 beside participation and C: +1.83% (90% +1.42% to +2.25%)
+    per season: 19:+4.95 20:+1.16 21:+0.81 22:+1.88 23:+1.30 24:+1.01
