@@ -1,0 +1,4 @@
+receiving: R3 (MinT) in place of R2, beside participation: +0.28% (90% +0.10% to +0.45%); range score +0.09%
+receiving: MinT against proportional: +0.00% (90% +0.00% to +0.00%)
+rushing: R3 (MinT) in place of R2, beside participation: +1.38% (90% +0.59% to +2.13%); range score +1.60%
+rushing: MinT against proportional: +0.00% (90% +0.00% to +0.00%)

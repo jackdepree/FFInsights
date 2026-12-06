@@ -1,0 +1,5 @@
+opportunity-quality eff history: quantities ['xfp_ppr'] rows 66758
+receiving: oq quantity xfp_ppr; coverage played/not {'oq': (1.0, 1.0)}; leak False
+  the line beside the shipped forecast, opportunity-quality's yards a chance and participation: +0.18% (90% +0.08% to +0.28%); copies' best +0.01%
+rushing: oq quantity xfp_ppr; coverage played/not {'oq': (1.0, 1.0)}; leak False
+  the line beside the shipped forecast, opportunity-quality's yards a chance and participation: +0.15% (90% +0.05% to +0.25%); copies' best +0.02%

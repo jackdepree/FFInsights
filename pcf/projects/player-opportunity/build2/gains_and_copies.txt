@@ -1,0 +1,4 @@
+gains by season: 90 rows
+N1 against N0: +4.08% (+2.44% to +5.77%); copies' best (19) against N0: -122.54%
+  n0: range score 0.4951; coverage RB 82.5%, WR 81.6%, TE 85.8%
+  n1: range score 0.4813; coverage RB 82.8%, WR 83.1%, TE 86.2%

@@ -1,0 +1,8 @@
+ROS: participation's rest forecast stamped at or after kickoff: 0 of 63,775 rows; train_end after as_of: 0
+ROS: the rest-of-season outcomes use rows of games on or after the row's game only (by construction); rows with ros_ok 68,893
+next season: aging's forecasts stamped after 1 March of the target season: 0 of 25,516
+next season: role rows stamped after 1 March of the season after their input season: 0 of 4,806
+saved \ros\07ce31971c704fc7a97c3c75973d0475\history.parquet: rows 447,606, train_end after as_of: 0
+   as_of at or after kickoff: 0 of 447,606
+saved \next_season\07ce31971c704fc7a97c3c75973d0475\history.parquet: rows 20,742, train_end after as_of: 0
+the 2025 vault: no reader above reads a season after 2024 (F.LAST; the frames stop there)

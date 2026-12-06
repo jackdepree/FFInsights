@@ -1,0 +1,44 @@
+next-season rows 6,338; 2019-2024 test rows 3,457; train from 2017 (role table's first season)
+
+== The ladder on next season's opportunities per game (2019-2024, every rostered player, unconditional)
+n1 against n0, opps: +4.08% (90% +2.44% to +5.77%) 19:+3.60 20:+2.11 21:+5.83 22:+5.66 23:+4.49 24:+2.82
+n2 against n1, opps: -5.19% (90% -8.55% to -1.55%) 19:-9.25 20:-8.96 21:-0.84 22:-5.00 23:-3.70 24:-2.03
+n2b against n1, opps: +0.39% (90% -1.43% to +2.39%) 19:-5.29 20:-1.55 21:+3.75 22:+1.77 23:+1.85 24:+3.34
+n3lvl against n1, opps: +0.41% (90% -0.91% to +1.71%) 19:+2.44 20:-5.41 21:+2.62 22:+2.70 23:-1.55 24:+1.97
+n3 against n3lvl, opps: -0.71% (90% -2.37% to +0.97%) 19:-2.14 20:+0.01 21:-1.20 22:-2.69 23:+2.00 24:-0.16
+n3 against n1, opps: -0.29% (90% -2.16% to +1.57%) 19:+0.35 20:-5.40 21:+1.46 22:+0.09 23:+0.48 24:+1.81
+n2 against n0, opps: -0.91% (90% -4.40% to +3.01%) 19:-5.31 20:-6.66 21:+5.05 22:+0.95 23:+0.96 24:+0.85
+  targets: n1 against n0: +3.81% (+2.11% to +5.59%)
+  targets: n2 against n1: -3.85% (-6.31% to -1.49%)
+  targets: n2b against n1: +1.31% (+0.55% to +2.13%)
+  targets: n3 against n3lvl: -1.16% (-2.44% to +0.10%)
+  carries: n1 against n0: +3.66% (+1.95% to +5.42%)
+  carries: n2 against n1: -6.39% (-11.23% to -1.46%)
+  carries: n2b against n1: -0.65% (-3.10% to +1.98%)
+  carries: n3 against n3lvl: -0.25% (-2.50% to +1.98%)
+  RB: n1/n0 +4.15% (+2.13%,+6.26%); n2/n1 -5.11% (-9.66%,-0.41%)
+  WR: n1/n0 +2.92% (+0.40%,+5.49%); n2/n1 -5.65% (-8.97%,-2.41%)
+  TE: n1/n0 +7.11% (+4.09%,+10.02%); n2/n1 -4.68% (-9.91%,-0.06%)
+
+== I203: aging's snap and touch share added beside the pulled last two seasons (N1b against N1)
+I203 n1b against n1: +0.83% (90% -0.90% to +2.69%) 19:-3.19 20:-3.18 21:+3.61 22:+2.03 23:+3.25 24:+3.86
+  I203: copies' best (19) +0.15%
+
+== I152: role drift beside the role's level (N3 against N3lvl)
+I152 n3 against n3lvl: -0.71% (90% -2.37% to +0.97%) 19:-2.14 20:+0.01 21:-1.20 22:-2.69 23:+2.00 24:-0.16
+  the role's level against n1: +0.41% (90% -0.91% to +1.71%) 19:+2.44 20:-5.41 21:+2.62 22:+2.70 23:-1.55 24:+1.97
+  I152, years in the league <= 2: +1.97% (90% -0.18% to +4.34%) 19:-1.78 20:+1.94 21:+2.62 22:+0.36 23:+5.83 24:+2.98
+  I152, years in the league >= 3: -3.62% (90% -5.66% to -1.46%) 19:-2.63 20:-3.16 21:-5.35 22:-4.40 23:-3.92 24:-2.29
+  I152: copies' best (19) -0.14%
+
+== Ranges: 80%, next season's opportunities per game, per position; I184: the noise term from the forecast or from last season's rate
+  scale by the forecast (N1's opportunities): RB cover 82.8%; WR cover 83.1%; TE cover 86.2%; range score 0.4813
+  scale by last season's opportunities (plus the fitted z): RB cover 78.8%; WR cover 83.1%; TE cover 86.4%; range score 0.4832
+  I184: forecast attempts in the noise term against last season's: range score +0.39% better (negative = worse)
+  N3, scale by its forecast: RB cover 82.3%; WR cover 83.2%; TE cover 86.7%; range score 0.4889
+  N2, scale by its forecast: RB cover 80.1%; WR cover 84.3%; TE cover 86.0%; range score 0.5006
+
+== Earlier seasons (W14): target seasons 2016-2018 trained from 2015 (aging's snap share exists from 2016; roles from 2017 on, so only N0-N2)
+  n1 against n0: +2.09% (90% -0.22% to +4.45%) 16:+2.69 17:-1.15 18:+4.55
+  n2 against n1: -2.23% (90% -7.79% to +2.82%) 16:-13.28 17:+2.25 18:+5.10
+  n2b against n1: -1.95% (90% -3.95% to -0.06%) 16:-8.20 17:-1.68 18:+4.48

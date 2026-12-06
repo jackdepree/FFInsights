@@ -1,0 +1,70 @@
+kappa (training seasons 2016-2022): targets 0.998, carries 0.859
+
+-- 2023_05_PHI_LA, LA: team targets forecast per game 32.5; kappa x T = 32.42; players' forecasts sum 39.15 -> 32.42; their actual ROS targets per game sum 31.08
+   pos rest snap fcst     R2     R3  actual  (targets per team game over the rest of the season)
+   WR            0.89   8.47   7.02    8.31
+   WR            0.71   6.80   5.63    7.31
+   WR            0.69   5.44   4.50    2.46
+   TE            0.75   5.10   4.23    3.38
+   WR            0.71   3.88   3.21    2.15
+   RB            0.54   2.89   2.39    2.00
+   WR            0.32   1.77   1.46    0.62
+   WR            0.17   1.29   1.06    3.00
+   RB            0.16   1.07   0.89    0.15
+   TE            0.22   1.05   0.87    0.31
+   WR            0.11   0.55   0.46    0.54
+   TE            0.11   0.51   0.42    0.85
+   rows on the roster 13; with a forecast under 0.3 targets: 0 (their R2 sum 0.00, actual 0.00)
+
+-- 2023_05_NYJ_DEN, NYJ: team targets forecast per game 32.8; kappa x T = 32.75; players' forecasts sum 29.93 -> 32.75; their actual ROS targets per game sum 36.62
+   pos rest snap fcst     R2     R3  actual  (targets per team game over the rest of the season)
+   WR            0.81   8.08   8.84   10.15
+   WR            0.68   4.63   5.06    2.54
+   TE            0.62   3.81   4.17    5.31
+   RB            0.40   2.70   2.95    6.54
+   WR            0.30   1.89   2.07    0.69
+   RB            0.27   1.88   2.06    1.77
+   RB            0.32   1.54   1.69    0.92
+   TE            0.39   1.29   1.42    0.77
+   WR            0.19   1.16   1.27    1.77
+   WR            0.17   1.08   1.18    2.85
+   TE            0.31   0.98   1.07    1.54
+   RB            0.08   0.40   0.44    0.85
+   rows on the roster 15; with a forecast under 0.3 targets: 2 (their R2 sum 0.13, actual 0.69)
+
+the gap Σ players' R2 targets − κT: mean -2.23 per team-game (sd 2.57); the actual rostered players' ROS targets − κT: mean -2.19 (sd 4.19)
+
+== R3 against R2 on opportunities, by the row's usage (his rest-of-season snap forecast)
+  all rows                                : -2.40% (-4.13% to -0.78%), n 35,284, share of R2's squared error 100.0%
+  rest snap forecast >= 0.3 (regulars)    : -4.28% (-7.00% to -1.84%), n 18,534, share of R2's squared error 63.9%
+  rest snap forecast < 0.3                : +0.92% (-1.02% to +2.97%), n 16,750, share of R2's squared error 36.1%
+  rest snap forecast >= 0.5               : -7.68% (-11.40% to -3.90%), n 9,420, share of R2's squared error 29.4%
+  rest snap forecast 0.1-0.3              : +0.96% (-1.18% to +3.28%), n 13,824, share of R2's squared error 31.1%
+  rest snap forecast < 0.1                : +0.64% (-1.35% to +2.56%), n 2,926, share of R2's squared error 5.0%
+  RB regulars (>= 0.3): -5.39% (-9.27% to -1.77%), n 3,809, share of R2's squared error 41.4%
+  WR regulars (>= 0.3): -2.50% (-4.78% to -0.34%), n 9,485, share of R2's squared error 17.0%
+  TE regulars (>= 0.3): -1.44% (-4.82% to +1.62%), n 5,240, share of R2's squared error 5.4%
+  regulars: mean R2 5.593, mean R3 6.006, mean actual 5.702
+  low usage: mean R2 1.976, mean R3 2.153, mean actual 1.873
+
+alternative: reconcile only rows with a rest snap forecast >= 0.3 (the others stay at R2), against R2, all rows: -2.74% (-4.43% to -1.17%); per season 19:-0.12 20:-5.64 21:-7.15 22:-1.26 23:+0.28 24:-1.79
+
+the boards score yards per game of rows with participation's chance of a snap >= 50%: regulars. The same row set on opportunities above (>= 0.5 rest snap forecast) is the nearest check; targets and carries separately:
+  targets  rest snap >= 0.3  : -2.28% (-4.05% to -0.62%)
+  targets  rest snap < 0.3   : -0.82% (-1.73% to -0.00%)
+  carries  rest snap >= 0.3  : -4.74% (-9.12% to -0.72%)
+  carries  rest snap < 0.3   : +0.70% (-1.98% to +3.45%)
+
+== post hoc (not in the odds): the control plus the team's Saturday volume forecast (C+TV) against R2 and against C
+  C+TV against R2: -1.14% (-2.17% to -0.14%) 19:-3.77 20:-1.70 21:-1.11 22:+0.12 23:+0.44 24:-0.86
+  R2 against C+TV: +1.13% (+0.14% to +2.13%) 19:+3.63 20:+1.67 21:+1.10 22:-0.12 23:-0.45 24:+0.85
+
+== alternative: kappa from the forecast's own target (rows' rest-of-season totals over the team's forecast), earlier seasons only
+  2019: kappa targets 0.939, carries 0.841
+  2020: kappa targets 0.942, carries 0.839
+  2021: kappa targets 0.941, carries 0.826
+  2022: kappa targets 0.935, carries 0.821
+  2023: kappa targets 0.932, carries 0.820
+  2024: kappa targets 0.932, carries 0.815
+row-kappa reconciliation against R2, opportunities: -0.46% (-1.74% to +0.80%) 19:+0.61 20:-2.45 21:-2.32 22:+0.87 23:+0.78 24:+0.03
+row-kappa against the shipped-style reconciliation (R3): +1.90% (+1.13% to +2.67%)

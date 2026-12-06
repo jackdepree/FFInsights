@@ -1,0 +1,28 @@
+I149 variance weights (a, b), targets, seasons before 2024: (0.9912872957584288, 0.0)
+I149 variance weights (a, b), carries, seasons before 2024: (2.783473728873229, 0.0)
+
+== ROS ranges (80%), test seasons, per position, by rung
+  r0: RB cover 82.1% range score 0.9641; WR cover 81.1% range score 0.4437; TE cover 81.3% range score 0.2999
+  r1: RB cover 83.7% range score 0.8924; WR cover 82.8% range score 0.4151; TE cover 81.8% range score 0.2852
+  r2: RB cover 83.6% range score 0.8833; WR cover 83.0% range score 0.4080; TE cover 81.8% range score 0.2821
+
+== Earlier seasons 2014-2015 (W14), stand-in form (his own rest forecast = last-8 snap share x games played)
+  r1 vs r0: -1.66% (90% -2.94% to -0.17%) 2014:-0.37 2015:-3.02
+  r2 vs r1: -0.18% (90% -1.36% to +1.05%) 2014:-0.70 2015:+0.35
+  2017-2018 (participation's rest forecast exists; the walk forecasts these seasons before the test window):
+  r1 vs r0: +12.39% (90% +9.15% to +15.31%) 2017:+11.07 2018:+13.78
+  r2 vs r1: +1.55% (90% +0.42% to +2.82%) 2017:+1.48 2018:+1.62
+
+== I412: the bye and the rest-of-season share
+  backups: n 2405, forecast minus realised post-bye share -1.98 points of share (90% -2.50 to -1.49)
+  starters: n 1423, forecast minus realised post-bye share -1.69 points of share (90% -2.49 to -0.92)
+  the bye step beside r2: +0.09% (90% -0.12% to +0.30%) 19:+0.02 20:-0.11 21:-0.17 22:-0.06 23:+0.45 24:+0.51
+  copies' best (19): +0.01%
+
+== The yardstick, rest of season (receiving_rest, rushing_rest), beside participation, 19 copies
+  receiving R1 ROS targets                    : +1.14% (90% +0.87% to +1.41%); copies' best +0.01%; counts True; range adds value [19:+2.02 20:-0.72 21:+1.41 22:+1.36 23:+1.90 24:+0.99]
+  receiving R2 ROS targets                    : +2.16% (90% +1.86% to +2.49%); copies' best +0.01%; counts True; range adds value [19:+2.42 20:+0.21 21:+2.74 22:+2.50 23:+2.91 24:+2.38]
+  receiving R3 reconciled ROS targets (I149)  : +2.43% (90% +2.05% to +2.84%); copies' best +0.01%; counts True; range adds value [19:+3.10 20:-0.11 21:+2.70 22:+2.59 23:+3.47 24:+3.00]
+  rushing   R1 ROS carries                    : +3.04% (90% +2.48% to +3.62%); copies' best +0.01%; counts True; range adds value [19:+3.48 20:+2.76 21:+2.79 22:+5.13 23:+1.88 24:+2.19]
+  rushing   R2 ROS carries                    : +3.79% (90% +3.09% to +4.49%); copies' best +0.01%; counts True; range adds value [19:+6.74 20:+2.42 21:+3.05 22:+6.71 23:+3.36 24:+0.71]
+  rushing   R3 reconciled ROS carries (I149)  : +5.12% (90% +4.26% to +5.92%); copies' best +0.01%; counts True; range adds value [19:+8.04 20:+3.66 21:+4.39 22:+9.04 23:+2.40 24:+3.23]
