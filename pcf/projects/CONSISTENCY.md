@@ -665,3 +665,20 @@ Team-games, regular seasons 2006-2024. Split half: a team-season's odd weeks aga
 | Blitz pressure rate (pressure on 5+ rushers, over the league's season rate) | — | +0.20 (+0.11 to +0.29) | weak, the team's | not a DC trait (F412) |
 | Down-binned tendencies (pass rate over expected, shotgun, no-huddle, deep share, fourth-down go; early downs and third down) | — | 0.25 to 0.62, within 0.05 of pooled (pooled 0.32 to 0.61) | consistent, no better than pooled | forecast part with `play-caller` (F410) |
 
+## VOE, the build (voe's build, 2026-12-06)
+
+From [`voe/RESULTS.md`](voe/RESULTS.md). Season to season, with the share kept by movers.
+
+| Measure | Level | Repeat (season to season) | Movers keep | Verdict |
+|---|---|---|---|---|
+| Pass-rush value (sacks and hits over the position group) | player | 0.72 (0.68 to 0.75) | 94% | consistent, the player's |
+| Run-defense value (tackles for loss over the group) | player | 0.55 (0.45 to 0.63) | 77% | consistent, the player's |
+| Coverage value (passes defended and picks over the group) | player | 0.36 (0.30 to 0.41) | 95% | consistent, the player's; kept though it adds nothing in the sum |
+| QB value (smoothed EPA a dropback) | player | 0.40 (0.29 to 0.49) | 2% | consistent, the team's |
+| Back value (smoothed EPA a carry, QBs included) | player | 0.47 (0.30 to 0.58) | -9% | consistent, the team's |
+| Receiver value (smoothed EPA a target) | player | 0.37 (0.28 to 0.45) | 91% | consistent, mostly the player's |
+| Lineman run credit by gap (even) | player | 0.31 | -4% | consistent, the line's |
+| Target share over the receiver's usual share, against a defender | player | 0.03 (-0.01 to 0.06) | 18% | noise |
+| Targets' zone rate against a defender | player | 0.35 (0.32 to 0.39) | 3% | consistent, the scheme's |
+| The unit term (offensive plus-minus, team sum by snap share) | team | 0.58 (0.50 to 0.64) | QB 70%, RB 87%, WR 77%, TE 81%, OL 93% | consistent (a trait), but last season's team rate in disguise (r 0.87); published, not summed (decision 0076) |
+| N9: cross-fitted on/off for rotating players | player | 0.07 at best (EPA) | | noise (F452) |

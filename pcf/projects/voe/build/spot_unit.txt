@@ -1,0 +1,91 @@
+== 1. The offense gain with and without the unit term (roster-change test; points are of last season's error)
+  2019-2024: with the term +12.79% (+6.1 to +19.1); players' terms only +11.85% (+4.9 to +18.7); the term alone (no job values) +9.03% (+3.6 to +14.5)
+  the term added over players' terms only: +0.94 (-3.94 to +5.81); the term carries 7% of the with-term gain
+  2017-2018: with +6.58% (-11.4 to +24.1); without -1.10% (-21.9 to +18.5); added +7.68 (-0.09 to +16.27)
+  per season, with the term / without / added over without (90% from resampling teams):
+    2019: +13.7 / +3.0 / +10.77 (-4.09 to +28.20)
+    2020: +13.2 / +23.2 / -9.97 (-28.93 to +3.92)
+    2021: +32.8 / +23.4 / +9.43 (-5.16 to +20.59)
+    2022: +11.3 / +11.5 / -0.21 (-13.15 to +12.25)
+    2023: -2.4 / +10.6 / -12.99 (-24.00 to -3.99)
+    2024: +13.9 / +3.2 / +10.65 (-0.79 to +18.76)
+  leaving one test season out (added points over players' terms only):
+    without 2019: -0.99
+    without 2020: +2.95
+    without 2021: -0.50
+    without 2022: +1.12
+    without 2023: +4.53
+    without 2024: -1.39
+  20 shuffled copies of the term (dealt within season and group): added points max +1.57, mean -0.93; the real +0.94
+  the earlier-seasons per season: with 2017: +9.1, 2018: +4.3; without 2017: +4.0, 2018: -5.6
+  both sides together: with the term +9.47% (+5.6 to +13.5); without +9.00% (+4.4 to +13.5); defense +6.14% (+2.3 to +10.2)
+
+== 2. The rows: team-seasons with the largest unit terms (the roster's sum of last season's term x snap share; per 100 plays)
+  largest:
+    SF 2024: term +7.94 points per 100 plays (+4.73 a game); last season's EPA/play over expected +16.3, this season's +6.0; known players on the field 10.1 of 11
+    KC 2019: term +7.89 points per 100 plays (+4.45 a game); last season's EPA/play over expected +23.3, this season's +11.1; known players on the field 11.2 of 11
+    KC 2023: term +7.49 points per 100 plays (+4.64 a game); last season's EPA/play over expected +16.5, this season's +1.2; known players on the field 11.0 of 11
+    ATL 2017: term +7.48 points per 100 plays (+4.27 a game); last season's EPA/play over expected +18.6, this season's +3.9; known players on the field 10.8 of 11
+    BAL 2020: term +7.47 points per 100 plays (+4.29 a game); last season's EPA/play over expected +21.8, this season's +11.3; known players on the field 10.6 of 11
+    NO 2018: term +6.91 points per 100 plays (+4.01 a game); last season's EPA/play over expected +10.4, this season's +14.1; known players on the field 10.7 of 11
+  smallest:
+    IND 2023: term -4.56 points per 100 plays (-2.90 a game); last season's EPA/play over expected -16.6, this season's -4.3; known players on the field 9.6 of 11
+    LA 2017: term -4.28 points per 100 plays (-2.46 a game); last season's EPA/play over expected -21.3, this season's +5.5; known players on the field 10.7 of 11
+    ARI 2019: term -4.16 points per 100 plays (-2.41 a game); last season's EPA/play over expected -23.2, this season's +0.9; known players on the field 9.5 of 11
+    NYJ 2021: term -4.10 points per 100 plays (-2.47 a game); last season's EPA/play over expected -12.2, this season's -8.5; known players on the field 8.6 of 11
+    DEN 2021: term -4.09 points per 100 plays (-2.47 a game); last season's EPA/play over expected -8.8, this season's +2.0; known players on the field 11.0 of 11
+    CAR 2022: term -3.99 points per 100 plays (-2.27 a game); last season's EPA/play over expected -13.4, this season's -3.3; known players on the field 10.7 of 11
+  spread of the term across team-seasons: sd 2.69 points per 100 plays; sd of last season's rate 8.47
+  players with the biggest terms in any season (400+ plays):
+    00-0034796 BAL 2024: +1.63
+    00-0037825 BAL 2024: +1.46
+    00-0033873 KC 2022: +1.45
+    00-0032965 BAL 2024: +1.37
+    00-0035112 BAL 2024: +1.35
+    00-0030506 KC 2022: +1.32
+    00-0030506 KC 2018: +1.31
+    00-0033040 KC 2018: +1.31
+  and the smallest:
+    00-0022921 ARI 2018: -1.54
+    00-0036980 CLE 2024: -1.31
+    00-0031426 CLE 2024: -1.27
+    00-0034785 ARI 2018: -1.20
+    00-0028274 LA 2016: -1.19
+    00-0030066 NYJ 2019: -1.19
+    00-0029640 LA 2016: -1.16
+    00-0036132 NYG 2023: -1.15
+
+== 3. Does it repeat? (pcf.validation.consistency)
+  unit: week to week r 1.00 (1.00 to 1.00); season to season r 0.58 (0.50 to 0.64); 288 unit-seasons; verdict trait
+  epa_rate: week to week r 0.59 (0.52 to 0.65); season to season r 0.38 (0.29 to 0.47); 288 unit-seasons; verdict trait
+  (the weekly 'unit' is the on-field sum of this season's terms, so its week-to-week r is partly the roster staying the same: the season-to-season r and the player-level repeat below are the tests.)
+  The term's player-level repeat and share kept, by position group (200+ plays):
+    QB: 241 pairs (47 movers); repeat 0.72 (0.64 to 0.78); stayers 0.72, movers 0.50; share kept 70%
+    RB: 372 pairs (74 movers); repeat 0.65 (0.59 to 0.70); stayers 0.67, movers 0.58; share kept 87%
+    WR: 777 pairs (178 movers); repeat 0.66 (0.62 to 0.69); stayers 0.69, movers 0.53; share kept 77%
+    TE: 442 pairs (107 movers); repeat 0.63 (0.54 to 0.69); stayers 0.65, movers 0.53; share kept 81%
+    OL: 1291 pairs (262 movers); repeat 0.64 (0.61 to 0.66); stayers 0.65, movers 0.60; share kept 93%
+
+== 4. Is it the team's own rating or volume in disguise?
+  correlation of the unit-term sum with last: +0.87 (256 team-seasons)
+  correlation of the unit-term sum with vol: +0.10 (256 team-seasons)
+  correlation of the unit-term sum with pass_rate: -0.16 (256 team-seasons)
+  correlation of the unit-term sum with qb: +0.70 (256 team-seasons)
+  correlation of the unit-term sum with back: +0.50 (256 team-seasons)
+  correlation of the unit-term sum with receiver: +0.70 (256 team-seasons)
+  against last season's rate alone, the job values add +11.85% (+4.9 to +18.7)
+  jobs + the team's rate two seasons back: +11.32% (+4.2 to +18.3); over jobs only -0.53 (-1.59 to +0.54)
+  jobs + last season's volume and pass rate: +8.46% (+1.2 to +16.5); over jobs only -3.39 (-5.82 to -0.99)
+  jobs + the unit term: +12.79% (+6.1 to +19.1); over jobs only +0.94 (-3.94 to +5.81)
+  jobs + the unit term + volume and pass rate + rate two back: +7.67% (-0.2 to +15.2); over jobs only -4.18 (-9.67 to +1.28)
+  the term added to jobs + volume + pass rate + rate two back: -0.02 (-5.12 to +5.00)
+
+== 5. Does it count the same plays twice?
+  pooled fit 2019-2024, without the term: const -0.06, last -0.11, qb +0.36, back +0.30, receiver +0.07; R2 0.274
+  pooled fit 2019-2024, with the term: const -0.06, last -0.32, qb +0.27, back +0.26, receiver +0.05, pm +1.12; R2 0.298
+  correlations of the term's sum with: last +0.87, qb +0.67, back +0.54, receiver +0.68
+  player level: the term against the same player's job value (same season, both known):
+    qb (QB): 385 player-seasons; correlation +0.88
+    back (RB): 624 player-seasons; correlation +0.54
+    receiver (WR): 1240 player-seasons; correlation +0.54
+  share of the term's team-level variance the three job sums explain (2019-2024): 0.67
