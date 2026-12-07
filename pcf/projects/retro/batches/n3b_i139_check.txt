@@ -1,0 +1,12 @@
+next3: 171,124 rows; re-walk against saved: total loss differs by +0.0000%, largest forecast gap 0.00000
+    rows with a different `state`, by season: [(2020, 305), (2021, 725)]
+    rows with a different `dur`, by season: [(2020, 109), (2021, 464), (2022, 154), (2023, 17)]
+    rows with a different `last_week`, by season: [(2021, 6)]
+    rows with a different `age`, by season: []
+    rows with a different `reserve`, by season: [(2020, 305), (2021, 725)]
+rest: 171,124 rows; re-walk against saved: total loss differs by +0.0000%, largest forecast gap 0.00000
+    rows with a different `state`, by season: [(2020, 305), (2021, 725)]
+    rows with a different `dur`, by season: [(2020, 109), (2021, 464), (2022, 154), (2023, 17)]
+    rows with a different `last_week`, by season: [(2021, 6)]
+    rows with a different `age`, by season: []
+    rows with a different `reserve`, by season: [(2020, 305), (2021, 725)]
