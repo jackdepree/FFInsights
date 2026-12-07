@@ -252,3 +252,16 @@ The pass rules are in `BRIEF.md`, "The limits look", committed (6e7a3f8) before 
 ### Not run in this round (still homed here)
 
 The change-shift ideas (I380, I381, I382, I384, I411) and retro 7's dreams (I419, I420) weren't part of this round's pass rules. They stay homed in team-strength, unrun.
+
+### Closed and parked again (2026-12-07)
+
+The CEO, 2026-12-07: "Close all hunches as failed. Park team-strength again."
+
+- **H189-H192 closed failed.** I459 graduated flagged small and I594 killed (Claude's calls). Findings F585-F588.
+- **Top-down (Elo, with team-efficiency's unit ratings) stays the team view** the simulator reads.
+
+**What would unpark it now** (any one):
+- **The game simulator needs one team view** it can't get from Elo plus team-efficiency, for example ranges on a team's strength.
+- **The change-shift ideas are called for** (I41, I54, I247, I380-I382, I384, I411, I419, I420). They stay homed here, unrun.
+- **A lineup source that knows who actually plays** (inactives, snap re-allocation to backups) arrives. F587 says the injury report's value doesn't move the margin as counted; a better count of who replaces whom is the one way it might.
+- **dline-play's run rating is fixed**, closing bottom-up's last known hole (F418). VOE's +1.73% may be standing in for it.
