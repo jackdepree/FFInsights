@@ -1,0 +1,68 @@
+== I562: fourth-down go rate over expected, season to next; 352 pairs (N10b's), seasons 2013-2023
+
+  -- defensive coordinator; defensive coordinator named in both seasons: 326 pairs
+    HC kept, coordinator kept          r +0.47 (+0.32 to +0.57) slope +0.51, 196 pairs
+    HC kept, coordinator changed       r +0.36 (+0.13 to +0.55) slope +0.32, 62 pairs
+    HC changed, coordinator kept       6 pairs, too few
+    HC changed, coordinator changed    r +0.08 (-0.12 to +0.28) slope +0.08, 62 pairs
+    coordinator kept, within head coach kept                   +0.222 (90% +0.046 to +0.399)
+    coordinator kept, within head coach changed                +0.263 (90% -0.018 to +0.544)
+    THE COORDINATOR'S TERM (the two, weighted by pairs)        +0.231 (90% +0.072 to +0.390)
+    head coach kept, within coordinator changed                +0.084 (90% -0.221 to +0.390)
+    head coach kept, within coordinator kept                   +0.043 (90% -0.304 to +0.391)
+    both kept against both changed                             +0.307 (90% +0.019 to +0.594)
+
+  -- defensive coordinator; every N10b pair (an unnamed coordinator takes the head coach's flag): 352 pairs
+    HC kept, coordinator kept          r +0.49 (+0.35 to +0.60) slope +0.54, 202 pairs
+    HC kept, coordinator changed       r +0.36 (+0.15 to +0.53) slope +0.32, 75 pairs
+    HC changed, coordinator kept       6 pairs, too few
+    HC changed, coordinator changed    r +0.08 (-0.12 to +0.27) slope +0.07, 69 pairs
+    coordinator kept, within head coach kept                   +0.262 (90% +0.102 to +0.422)
+    coordinator kept, within head coach changed                +0.261 (90% -0.036 to +0.558)
+    THE COORDINATOR'S TERM (the two, weighted by pairs)        +0.262 (90% +0.116 to +0.407)
+    head coach kept, within coordinator changed                +0.119 (90% -0.167 to +0.404)
+    head coach kept, within coordinator kept                   +0.120 (90% -0.235 to +0.475)
+    both kept against both changed                             +0.381 (90% +0.109 to +0.652)
+
+  -- offensive coordinator; offensive coordinator named in both seasons: 320 pairs
+    HC kept, coordinator kept          r +0.45 (+0.31 to +0.56) slope +0.48, 174 pairs
+    HC kept, coordinator changed       r +0.43 (+0.18 to +0.60) slope +0.42, 81 pairs
+    HC changed, coordinator kept       6 pairs, too few
+    HC changed, coordinator changed    r +0.02 (-0.18 to +0.23) slope +0.02, 59 pairs
+    coordinator kept, within head coach kept                   +0.029 (90% -0.194 to +0.252)
+    coordinator kept, within head coach changed                +0.173 (90% -0.354 to +0.701)
+    THE COORDINATOR'S TERM (the two, weighted by pairs)        +0.059 (90% -0.137 to +0.254)
+    head coach kept, within coordinator changed                +0.131 (90% -0.170 to +0.433)
+    head coach kept, within coordinator kept                   -0.013 (90% -0.487 to +0.461)
+    both kept against both changed                             +0.161 (90% -0.124 to +0.445)
+
+  -- offensive coordinator; every N10b pair (an unnamed coordinator takes the head coach's flag): 352 pairs
+    HC kept, coordinator kept          r +0.47 (+0.35 to +0.57) slope +0.51, 179 pairs
+    HC kept, coordinator changed       r +0.43 (+0.20 to +0.59) slope +0.41, 98 pairs
+    HC changed, coordinator kept       6 pairs, too few
+    HC changed, coordinator changed    r +0.08 (-0.13 to +0.27) slope +0.06, 69 pairs
+    coordinator kept, within head coach kept                   +0.094 (90% -0.128 to +0.315)
+    coordinator kept, within head coach changed                +0.140 (90% -0.368 to +0.648)
+    THE COORDINATOR'S TERM (the two, weighted by pairs)        +0.104 (90% -0.087 to +0.295)
+    head coach kept, within coordinator changed                +0.141 (90% -0.151 to +0.433)
+    head coach kept, within coordinator kept                   +0.095 (90% -0.386 to +0.576)
+    both kept against both changed                             +0.235 (90% -0.021 to +0.491)
+
+  -- defensive coordinator, seasons t 2012-2017: 155 pairs
+    coordinator kept, within head coach kept                   +0.124 (90% -0.164 to +0.412)
+    coordinator kept, within head coach changed                -0.854 (90% -1.545 to -0.163)
+    THE COORDINATOR'S TERM (the two, weighted by pairs)        -0.072 (90% -0.357 to +0.213)
+    head coach kept, within coordinator changed                +0.038 (90% -0.269 to +0.346)
+    head coach kept, within coordinator kept                   +1.016 (90% +0.315 to +1.716)
+    both kept against both changed                             +0.162 (90% -0.066 to +0.390)
+
+  -- defensive coordinator, seasons t 2018-2023: 171 pairs
+    coordinator kept, within head coach kept                   +0.216 (90% -0.047 to +0.478)
+    coordinator kept, within head coach changed                +0.201 (90% -0.223 to +0.625)
+    THE COORDINATOR'S TERM (the two, weighted by pairs)        +0.212 (90% -0.038 to +0.463)
+    head coach kept, within coordinator changed                +0.176 (90% -0.312 to +0.664)
+    head coach kept, within coordinator kept                   +0.191 (90% -0.359 to +0.740)
+    both kept against both changed                             +0.392 (90% -0.153 to +0.936)
+  ADDED AFTER: coordinator's term with season t's win x last value in the fit: +0.223 (90% +0.064 to +0.381), 326 pairs
+  ADDED AFTER: coordinator's term with season t's win and dpass x last value in the fit: +0.196 (90% +0.026 to +0.366), 326 pairs
+  ADDED AFTER: season t's win share, coordinator kept +0.036, changed -0.059 (against the season's average)
