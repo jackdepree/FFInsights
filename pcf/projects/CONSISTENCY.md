@@ -714,3 +714,5 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | Average depth, deep share, catch rate, goal share, separation (N10b, ownership map) | player (receiver) | season r 0.89, 0.73, 0.51, 0.42, 0.56 | n/a | consistent; owner: the player |
 | Yards after contact, broken tackles (N10b, ownership map) | player (RB) | season r 0.26, 0.25 | n/a | consistent; owner: the player |
 | Cushion, yards before contact, QB completion over expected, QB time to throw (N10b, ownership map) | player | season r 0.42, 0.26, 0.46, 0.67 | n/a | consistent; owner: unsettled, leans team |
+| A defender's targets over his group's rate a pass snap (N17, I592) | player (DB) | 0.80 season to season (0.57 within corner, free safety, strong safety); movers keep 96% | n/a | consistent, the player's |
+| A defender's yards a target over what the throw depth gets (N17, I592) | player (DB) | no real spread between defenders | n/a | noise |

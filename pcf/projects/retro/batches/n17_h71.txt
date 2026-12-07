@@ -1,0 +1,59 @@
+295,319 plays with both elevens, 4,986 players, 2016-2024 (4s)
+  choose: epochs 3, embedding decay 0.1: 2018 standardized loss 0.99779
+  choose: epochs 3, embedding decay 0.5: 2018 standardized loss 0.99724
+  choose: epochs 3, embedding decay 2.0: 2018 standardized loss 0.99575
+  choose: epochs 8, embedding decay 0.1: 2018 standardized loss 1.03893
+  choose: epochs 8, embedding decay 0.5: 2018 standardized loss 1.02960
+  choose: epochs 8, embedding decay 2.0: 2018 standardized loss 1.01004
+  choose: epochs 20, embedding decay 0.1: 2018 standardized loss 1.19804
+  choose: epochs 20, embedding decay 0.5: 2018 standardized loss 1.12207
+  choose: epochs 20, embedding decay 2.0: 2018 standardized loss 1.03272
+chosen: epochs 3, decay 2.0 (19s)
+  seed 0 done (33s)
+  seed 1 done (48s)
+  seed 2 done (61s)
+  seed 3 done (75s)
+  seed 4 done (89s)
+
+== beside the plus-minus sums (what the embedding adds)
+  leftover: -0.004% of squared error (90% -0.027 to +0.018), 199,299 plays, 5 seeds
+      by season: 2019 -0.027, 2020 -0.030, 2021 +0.012, 2022 +0.008, 2023 +0.002, 2024 +0.010
+  sack: +0.000% of squared error (90% -0.035 to +0.036), 116,030 plays, 5 seeds
+      by season: 2019 -0.025, 2020 -0.012, 2021 +0.027, 2022 -0.011, 2023 +0.016, 2024 +0.006
+  completion: +0.005% of squared error (90% -0.044 to +0.060), 108,354 plays, 5 seeds
+      by season: 2019 -0.105, 2020 -0.016, 2021 -0.001, 2022 -0.007, 2023 +0.105, 2024 +0.054
+  air_yards: +0.205% of squared error (90% +0.126 to +0.279), 108,354 plays, 5 seeds
+      by season: 2019 +0.160, 2020 +0.107, 2021 +0.192, 2022 +0.204, 2023 +0.231, 2024 +0.336
+  yac: +0.045% of squared error (90% -0.013 to +0.105), 70,249 plays, 5 seeds
+      by season: 2019 +0.068, 2020 +0.028, 2021 +0.097, 2022 +0.058, 2023 +0.022, 2024 -0.004
+  first_down: +0.007% of squared error (90% -0.014 to +0.029), 199,299 plays, 5 seeds
+      by season: 2019 -0.044, 2020 +0.004, 2021 +0.018, 2022 +0.022, 2023 +0.033, 2024 +0.007
+
+== against no player information at all (is it real?)
+  leftover: +0.110% of squared error (90% +0.074 to +0.147), 199,299 plays, 5 seeds
+  sack: +0.068% of squared error (90% +0.020 to +0.116), 116,030 plays, 5 seeds
+  completion: +0.068% of squared error (90% +0.001 to +0.138), 108,354 plays, 5 seeds
+  air_yards: +0.200% of squared error (90% +0.122 to +0.273), 108,354 plays, 5 seeds
+  yac: +0.112% of squared error (90% +0.049 to +0.178), 70,249 plays, 5 seeds
+  first_down: +0.140% of squared error (90% +0.105 to +0.175), 199,299 plays, 5 seeds
+
+== readings: the embedding alone against plus-minus alone; plus-minus against nothing
+  leftover, embedding in place of plus-minus: -0.030% of squared error (90% -0.061 to +0.006), 199,299 plays, 5 seeds
+  leftover, plus-minus sums against nothing: +0.114% (better)
+  sack, embedding in place of plus-minus: -0.010% of squared error (90% -0.055 to +0.028), 116,030 plays, 5 seeds
+  sack, plus-minus sums against nothing: +0.068% (better)
+  completion, embedding in place of plus-minus: +0.011% of squared error (90% -0.041 to +0.066), 108,354 plays, 5 seeds
+  completion, plus-minus sums against nothing: +0.063% (better)
+  air_yards, embedding in place of plus-minus: +0.213% of squared error (90% +0.136 to +0.288), 108,354 plays, 5 seeds
+  air_yards, plus-minus sums against nothing: -0.005% (tie)
+  yac, embedding in place of plus-minus: +0.037% of squared error (90% -0.019 to +0.095), 70,249 plays, 5 seeds
+  yac, plus-minus sums against nothing: +0.067% (better)
+  first_down, embedding in place of plus-minus: -0.023% of squared error (90% -0.054 to +0.010), 199,299 plays, 5 seeds
+  first_down, plus-minus sums against nothing: +0.133% (better)
+
+== reading: boosted trees downstream (EPA leftover)
+  trees with the embedding against trees on plus-minus: +0.014% of squared error (90% -0.015 to +0.038), 199,299 plays, 5 seeds
+
+VERDICT H71 pays: no (leftover -0.004%; 1 of 5 other targets clear)
+VERDICT H71 real: yes (leftover against nothing +0.110%; 5 of 5 other targets clear)
+done (91s)

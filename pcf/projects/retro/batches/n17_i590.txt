@@ -1,0 +1,25 @@
+9 traits, 9,087 player-season rows; a role for 100.0%
+position means recomputed: largest difference from the stored ones 0.00e+00
+
+== kept share (movers' repeat over stayers'), position group -> fine role (coarse role)
+  catch_allowed    movers  172 of  721: kept   59% ->   41% (43%); repeat 0.20 -> 0.17 (0.17)
+  catch_rate       movers  113 of  547: kept   71% ->   74% (72%); repeat 0.45 -> 0.38 (0.45)
+  depth_against    movers  172 of  721: kept   64% ->   35% (37%); repeat 0.37 -> 0.24 (0.28)
+  int_rate         movers  172 of  721: kept  131% ->  134% (132%); repeat 0.27 -> 0.27 (0.27)
+  press_rate       movers  346 of 1354: kept   78% ->   70% (92%); repeat 0.57 -> 0.36 (0.74)
+  rb_bt            movers   46 of  208: kept  168% ->  182% (168%); repeat 0.22 -> 0.22 (0.22)
+  rb_multi_after   movers   59 of  271: kept   65% ->   61% (65%); repeat 0.46 -> 0.45 (0.46)
+  rb_yac           movers   46 of  208: kept  137% ->  139% (137%); repeat 0.36 -> 0.36 (0.36)
+  rush_share       movers  151 of  569: kept   54% ->   96% (102%); repeat 0.37 -> 0.24 (0.92)
+  kept share rises for 5 of 9 (coarse 4); middle change +2 points, mean +1
+
+== reading: next season's rate, role forecast against position forecast (walk-forward weights, players resampled)
+  catch_allowed    -0.51% (90% -2.19 to +1.07), tie; by season 2019 +2.0, 2020 -5.0, 2021 -2.1, 2022 +0.6, 2023 +2.6
+  catch_rate       -0.03% (90% -1.92 to +1.98), tie; by season 2018 -8.1, 2019 +0.7, 2020 +1.0, 2021 +3.6, 2022 -0.9, 2023 +2.0
+  depth_against    +1.50% (90% +0.19 to +2.83), better; by season 2019 +0.4, 2020 +1.8, 2021 -1.1, 2022 +2.0, 2023 +4.0
+  int_rate         -0.60% (90% -1.57 to +0.04), tie; by season 2019 -4.0, 2020 +0.1, 2021 -0.2, 2022 -0.0, 2023 -0.1
+  press_rate       -0.26% (90% -1.21 to +0.63), tie; by season 2019 -2.0, 2020 -0.6, 2021 +0.0, 2022 +1.6, 2023 -0.2
+  rb_bt            -1.69% (90% -4.52 to +1.06), tie; by season 2021 -3.7, 2022 -2.0, 2023 +0.1
+  rb_multi_after   -0.09% (90% -0.56 to +0.35), tie; by season 2020 +0.0, 2021 +0.2, 2022 +0.2, 2023 -0.6
+  rb_yac           -13.43% (90% -23.18 to -3.93), worse; by season 2021 -39.7, 2022 +0.1, 2023 -0.0
+  rush_share       +3.03% (90% -2.87 to +10.24), tie; by season 2020 -0.6, 2021 +5.8, 2022 +18.9, 2023 -11.2

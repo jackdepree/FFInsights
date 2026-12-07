@@ -1,0 +1,28 @@
+PFR's charting: 54,407 defender-games, 2018-2024
+
+== I418: the secondary's average on the receiving board, next game
+  pull (targets), backs: 2019 120, 2020 147, 2021 132, 2022 126, 2023 113, 2024 106; teams: 2019 4065, 2020 1172, 2021 1186, 2022 1441, 2023 1372, 2024 1163
+  3,198 defense-games; 7.8 backs expected each; secondary's average spread (sd) 0.21 yards a target; with the team's rate r = 0.63
+  the team's own rate, against the crude forecast: -0.030% of squared error (90% -0.084 to +0.025), range score +0.017% (-0.042 to +0.072), neutral; 36,125 rows
+      per season (%): 2019 +0.0, 2020 -0.3, 2021 +0.1, 2022 +0.1, 2023 +0.0, 2024 -0.1
+  the secondary beside the team's rate (the verdict): -0.029% of squared error (90% -0.056 to -0.003), range score -0.004% (-0.051 to +0.045), neutral; 36,125 rows
+      per season (%): 2019 +0.0, 2020 -0.0, 2021 -0.1, 2022 -0.0, 2023 -0.0, 2024 -0.0
+      19 copies shuffled within each week: largest +0.016%
+  VERDICT I418: does not pass
+  reading: the secondary alone, against the crude forecast: -0.048% of squared error (90% -0.095 to +0.001), range score -0.071% (-0.127 to -0.017), adds noise; 36,125 rows
+      per season (%): 2019 +0.0, 2020 -0.2, 2021 -0.1, 2022 +0.1, 2023 +0.0, 2024 -0.1
+  reading: snap-weighted secondary beside the team's rate: +0.019% of squared error (90% -0.016 to +0.054), range score -0.052% (-0.109 to +0.006), neutral; 36,125 rows
+      per season (%): 2019 +0.0, 2020 +0.2, 2021 -0.1, 2022 +0.0, 2023 -0.0, 2024 -0.0
+
+== I592: the charted coverage defender as VOE's cover job
+  targets over expected a pass snap: pull 51 chances (fit through 2023)
+  yards over expected a target: no true spread between defenders (fit through 2023), so every value is pulled to 0
+  targets over expected: repeats 0.80 (0.77 to 0.82) over 1,855 pairs; movers keep 97% (440 movers)
+  yards over expected: repeats 0.03 (-0.03 to 0.08) over 964 pairs; movers keep -213% (223 movers)
+  targets over expected within the depth chart's position (CB, FS, SS, ...): repeats 0.57 (0.52 to 0.61); movers keep 96%
+  shipped defense +6.14% (+2.3 to +10.2); with coverage +6.96% (+2.0 to +12.3)
+  over shipped, points of last season's error, 2019-2024: +0.82 (-1.94 to +3.25); harness no_noise: neutral (tie)
+      per season: 2019 +0.0, 2020 +0.9, 2021 -6.8, 2022 +12.5, 2023 +5.0, 2024 -3.3
+  VERDICT I592: does not pass
+  reading, cov_t alone beside shipped: +0.82 (-1.94 to +3.25)
+  reading, cov_y alone beside shipped: +0.00 (-0.00 to +0.00)
