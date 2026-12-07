@@ -140,6 +140,18 @@ Proposed workflow changes, for the CEO to accept, edit or reject:
 - **W27, earlier-seasons fits by default:** every fitted transform (a smoothing, a situation model, an expectation) is fit on earlier seasons only, from the first exploration (P30, H178).
 - **W28, a bar for follow-ups:** an idea born in a batch gets a home only if Claude's odds are 30%+ and it would change a shipped output. Otherwise it's closed "not planned" with its reason (P29: 0 of 15).
 - **W29, a verdict sweep:** each retro lists every hunch row with no verdict, so a closure can't slip (H172-H174 this round).
+### The CEO's answers (2026-12-06)
+
+> "I approve all workflow proposals. Those seven hunches can be closed as proposed. Yes keep the team-strength ideas parked with the expert. H71 and h74 can go with n16. One more workflow proposal is that when we kickoff an exploration I would like for you to list the data features that is available to us before I give my hunches, this will help me think of what is possible. How many ideas are closed total and how many are open? How many new ideas did you just dream of?"
+
+- **1, the seven hunches are closed as failed:** H172, H173 and H174 (dline-run's exploration; their rows now carry the test, the numbers and the verdict) and H179-H182 (VOE's build). Retro 8's scores above already counted them as failed, so nothing changes.
+- **2, team-strength's ideas stay homed in its build** (I380, I381, I382, I384, I411, I419, I420, I459), parked with the expert. They run when team-strength is reopened.
+- **4, H71 and H74 go to N16** ("Revisions", VOE's next build). The N16 row now lists them. N16 counts as accepted, since the CEO homed hunches in it.
+- **5, W26-W29 are accepted** (written into `CLAUDE.md`).
+- **W30 (the CEO's, accepted): the data menu before the hunches.** At a kickoff, after the usual way and the analogies, Claude lists the data features we have for the project: each source's tables and main columns, their years and level of detail, what's known before kickoff, and what free data can't see (W26's data wall). Then the CEO gives hunches. The menu is plain facts, not ideas, so it doesn't anchor the hunches (`CLAUDE.md`, "Starting a project", step 1).
+- **How many ideas:** 331 on this branch. **257 are closed** (96 graduated, 161 killed, five of them "not planned") and **74 are open.** Retro 7 had 244 (61 open).
+- **Dreams this retro: eight** (I540-I547), one or more through each lens, plus two retro ideas (I550, I551). The dreams so far: 8 at retro 4, 5 at retro 5, 2 at retro 6, 11 at retro 7 and 8 at retro 8, so 34 in total.
+- **Still open:** N3b and N10b (second nights for N3's and N10's rest), I418's data sign-off, and the merge.
 
 ## Retro 7 (2026-12-01)
 
