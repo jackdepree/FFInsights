@@ -82,7 +82,7 @@ None counts. Offensive holding on team yards clears zero but not the copies.
 
 **GO by the rule** (there's signal: crews' rates repeat, holding and roughing most, and the raw rate adds about 1% to a forecast of the next game's flags). **But nothing pays downstream.** The obvious-input check is already met: the two teams' own rates carry almost everything a crew adds. **What to do with it is the CEO's call** ("some experts can be useful for telling a coherent story"). Claude's read: park it like `dline-run`. Its single live use would be a small flags-a-game input to `game-simulator` (the raw crew rate, +1%), if the simulator ever forecasts penalties.
 
-## Proposed findings (written to FINDINGS.md when the CEO closes the hunches)
+## The findings (written to FINDINGS.md as F580-F584 when the CEO closed the hunches, 2026-12-07; the project parked)
 
 - A crew's flag rate is partly its own: season to season r 0.26, offensive holding 0.32, roughing 0.36, against its season's mean. DPI, personal fouls, false start and offside are mostly noise. (I414, H185)
 - A crew adds nothing to next game's total, yards a play, team yards or receivers' yards beside Elo and environment. Most category rates hurt. (H187, H188, I414, I585)

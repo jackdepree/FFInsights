@@ -1,6 +1,6 @@
 # referee-crews: what a game's crew changes
 
-> **Status:** exploring (2026-12-07). Kicked off 2026-12-07 in the strategy chat (the CEO: "Let's revisit the referee crew expert kickoff"). The usual way, the analogies and the data menu (W30) came first. The CEO's hunches H183-H188 are below, word for word. The odds for H186 and the meaning of "mixed effects" in H187 are still to come. Then the methods and the success tests.
+> **Status:** parked (2026-12-07; the CEO: "Yes we can park this expert for now"), after the exploration (EXPLORATION.md): H183-H188 closed failed; findings F580-F584. Kicked off 2026-12-07 in the strategy chat (the CEO: "Let's revisit the referee crew expert kickoff"). The usual way, the analogies and the data menu (W30) came first. The CEO's hunches H183-H188 are below, word for word. The odds for H186 and the meaning of "mixed effects" in H187 are still to come. Then the methods and the success tests.
 
 ## Why now
 
