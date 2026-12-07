@@ -1,6 +1,6 @@
 # referee-crews: what a game's crew changes
 
-> **Status:** idea, kicked off 2026-12-07 in the strategy chat (the CEO: "Let's revisit the referee crew expert kickoff"). The usual way, the analogies and the data menu (W30) came first. The CEO's hunches H183-H188 are below, word for word. The odds for H186 and the meaning of "mixed effects" in H187 are still to come. Then the methods and the success tests.
+> **Status:** exploring (2026-12-07). Kicked off 2026-12-07 in the strategy chat (the CEO: "Let's revisit the referee crew expert kickoff"). The usual way, the analogies and the data menu (W30) came first. The CEO's hunches H183-H188 are below, word for word. The odds for H186 and the meaning of "mixed effects" in H187 are still to come. Then the methods and the success tests.
 
 ## Why now
 
@@ -70,13 +70,13 @@ The results we expect, in plain units:
 - Crew inputs add 0.0% to 0.1% to next game's total or yards a play: mostly ties.
 - Reactions within a game (H183, H184, I593) are mostly null. A flag changes the next few snaps, not the defense's plan.
 
-## How to test it: three ways (football claims first; the CEO picks)
+## How to test it: three ways (the CEO picked all three, 2026-12-07: "All three methods please")
 
 1. **Simple: shrunk rates and before-and-after.** Each crew's and team's flags a drive, to date, shrunk toward the league. Consistency comes from split halves and season to season. A within-game reaction is measured as the same defense or QB after the call against before it, minus the same change in its games with no such call (a difference in differences, with score, quarter, down and distance held).
 2. **Structured: flags as offense + defense + crew.** One additive model of each drive's flags, fit on earlier games only (W27): the offense's habit, the defense's habit, the crew and home. A crew's "flags over expected" (H186) and a team's "flags over its referees" (H185) are its terms in this model. The crew's category terms (H187) and its personal-foul term (H188) go to the yardstick beside Elo and environment's total (`score_input`, 19 copies), with selection inside the folds.
 3. **Exploratory: the crew as a natural experiment.** Teams don't choose their crews, and the league assigns them. So a crew's past rate works like a coin flip that changes how many flags a game gets. Using it as an instrument (two-stage least squares) gives the causal effect of flags on the total and on defensive play, free of "bad teams draw flags and also lose". Within games, placebo events (a defensive holding call in place of a DPI or roughing) check that any reaction is about the call. **It assumes** crew assignment is unrelated to the teams' quality; the league claims this but doesn't publish its method. We check it by testing whether a crew's past rate predicts the teams' Elo (it shouldn't). **It costs** about half a session more than way 2, and the instrument may be weak, since a crew's pull is small.
 
-## Draft pass rules (agreed before any run)
+## Pass rules (committed before any run, 2026-12-07; the CEO took them with the methods)
 
 | # | Holds if | Data |
 |---|---|---|
@@ -93,4 +93,4 @@ The 2025 vault stays closed. A tie goes to the simpler (way 1). The noise ceilin
 ## Open for the CEO
 
 1. **H186's odds:** 30% (the CEO, 2026-12-07). **H187's "mixed effects":** mixed results (the CEO, "2a").
-2. **Which ways to test** (1, 2, 3, or a mix), and are the draft pass rules right?
+2. **Which ways to test:** all three (the CEO, 2026-12-07). The pass rules stand as drafted. **Extra pass rule for way 3:** the instrument counts only if the crew's past rate doesn't predict the teams' expected total or margin (balance, 90% interval covering zero) and its first stage is strong (F above 10). Otherwise way 3 is reported as uninformative and the verdicts rest on ways 1 and 2.

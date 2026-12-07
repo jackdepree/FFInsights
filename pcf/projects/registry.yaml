@@ -1178,7 +1178,7 @@ projects:
   - id: referee-crews
     name: Referee crews
     phase: 1
-    status: idea
+    status: exploring
     horizon: now
     cadence: [in_season]
     depends_on: [grain-tables]
