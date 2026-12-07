@@ -45,12 +45,13 @@ def cache_dir():
     return d
 
 
-def _season(season: int):
-    return Gateway(TableSource(seasons=[season])).view(END_OF_TIME, "in_season", INPUTS)
+def _season(season: int, at=END_OF_TIME):
+    return Gateway(TableSource(seasons=[season])).view(at, "in_season", INPUTS)
 
 
-def _one_season(season: int) -> tuple[pl.DataFrame, pl.DataFrame]:
-    v = _season(season)
+def _one_season(season: int, at=END_OF_TIME) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """A season's rostered rows and team-games, as known `at` (a live run's moment)."""
+    v = _season(season, at)
     pbp = v.table("play", seasons=[season]).filter(
         (c("season_type") == "REG") & (c("two_point_attempt").fill_null(0) == 0)
     )

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -31,7 +32,13 @@ from typing import Any
 import polars as pl
 
 from pcf.config import PCF_DIR, get_config
-from pcf.core.contract import OUTPUT_SCHEMA, SPIKE_PARTS, UTC_TIME, check_output
+from pcf.core.contract import (
+    COUNT_PARTS,
+    OUTPUT_SCHEMA,
+    SPIKE_PARTS,
+    UTC_TIME,
+    check_output,
+)
 from pcf.core.log import get_logger
 
 log = get_logger(__name__)
@@ -138,7 +145,8 @@ class Run:
         check_output(
             keep.drop([x for x in (*LEDGER_COLUMNS, *publishes) if x in keep.columns]), keys, kind
         )
-        extra = {k: v for k, v in SPIKE_PARTS.items() if k in keep.columns}
+        parts = {**SPIKE_PARTS, **COUNT_PARTS}  # a spike's two halves, or a count's spread
+        extra = {k: v for k, v in parts.items() if k in keep.columns}
         out = keep.with_columns(
             record=pl.lit(self.record),
             ledger_run=pl.lit(self.name),
@@ -221,8 +229,17 @@ def read(record: str = "live", clone: Path | None = None, counted: bool = True) 
 # ------------------------------------------------------------------------- the pcf-data clone
 
 
+GIT_TIMEOUT = 180  # seconds: a push or pull waiting on a dead network or a sign-in box
+
+
 def _git(clone: Path, *args: str) -> str:
-    out = subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True)
+    out = subprocess.run(
+        ["git", "-C", str(clone), *args],
+        capture_output=True,
+        text=True,
+        timeout=GIT_TIMEOUT,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+    )
     if out.returncode:
         raise RuntimeError(f"git {' '.join(args)} failed: {out.stderr.strip()}")
     return out.stdout.strip()
@@ -230,7 +247,8 @@ def _git(clone: Path, *args: str) -> str:
 
 def ensure_clone(clone: Path | None = None, remote: str | None = None) -> Path:
     """A sparse clone of pcf-data holding only `ledger/` and `replay/`, made if missing, and
-    brought up to date. Uses the PC's own git sign-in; no key passes through PCF."""
+    brought up to date. A clone that can't be updated now (no network) is still used: the push
+    brings it up to date. Uses the PC's own git sign-in; no key passes through PCF."""
     cfg = get_config()
     clone = clone or cfg.ledger_clone
     if not (clone / ".git").exists():
@@ -244,15 +262,22 @@ def ensure_clone(clone: Path | None = None, remote: str | None = None) -> Path:
             clone.name,
         )
         _git(clone, "sparse-checkout", "set", "ledger", "replay")
-    _git(clone, "pull", "--rebase", "--quiet")
+    try:
+        _git(clone, "pull", "--rebase", "--quiet")
+    except (RuntimeError, subprocess.TimeoutExpired) as err:
+        log.warning("could not update the pcf-data clone: %s", err)
     return clone
 
 
-def push(folder: Path, message: str, clone: Path | None = None) -> str:
-    """Commit one run's folder to pcf-data and push it. Returns the pcf-data commit."""
+def push(paths: Path | list[Path], message: str, clone: Path | None = None) -> str:
+    """Commit run folders or files to pcf-data and push them. Returns the pcf-data commit. Safe
+    to call again after a push that failed: anything already committed goes with it."""
     clone = clone or get_config().ledger_clone
-    _git(clone, "add", "--sparse", str(folder.relative_to(clone)))
-    _git(clone, "commit", "--quiet", "-m", message)
+    paths = [paths] if isinstance(paths, Path) else paths
+    names = [str(p.relative_to(clone)) for p in paths]
+    _git(clone, "add", "--sparse", *names)
+    if _git(clone, "status", "--porcelain", "--untracked-files=no", "--", *names):
+        _git(clone, "commit", "--quiet", "-m", message)
     _git(clone, "pull", "--rebase", "--quiet")
     _git(clone, "push", "--quiet")
     return _git(clone, "rev-parse", "HEAD")

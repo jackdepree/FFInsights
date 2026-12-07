@@ -106,9 +106,10 @@ def conditions(g: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def games(v: View) -> pl.DataFrame:
-    """Every regular-season game through 2024 with its conditions and lines (see the module)."""
-    g = v.table("game").filter((c("game_type") == "REG") & (c("season") <= LAST))
+def games(v: View, last: int = LAST) -> pl.DataFrame:
+    """Every regular-season game through `last` (the build: 2024) with its conditions and lines
+    (see the module)."""
+    g = v.table("game").filter((c("game_type") == "REG") & (c("season") <= last))
     g = g.with_columns(
         total=(c("home_score") + c("away_score")).cast(pl.Float64),
         margin=(c("home_score") - c("away_score")).cast(pl.Float64),

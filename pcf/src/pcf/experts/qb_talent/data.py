@@ -12,11 +12,15 @@ its cell (down x distance band x field zone x score state; decision 0055, call 3
 run** is a run (not a dropback, not a kneel) whose rusher has 50+ dropbacks that season, its EPA
 over the season's mean for all runs in the same cell.
 
-The 2025 vault stays closed: nothing here reads a season after `LAST`.
+The 2025 vault stays closed: nothing here reads a season after `LAST`. A live run moves `LAST` to
+the live season with `at_moment` (decision 0086), reading only what was known then.
 """
 
 from __future__ import annotations
 
+import contextlib
+from collections.abc import Iterator
+from datetime import datetime
 from pathlib import Path
 
 import polars as pl
@@ -43,16 +47,34 @@ PBP = ["season", "week", "game_id", "play_id", "season_type", "posteam", "deftea
        "receiver_player_id", "success", "first_down", "fumble_lost", "pass_touchdown", "shotgun",
        "no_huddle", "qb_hit", "known_at"]  # fmt: skip
 
+_at: datetime = END_OF_TIME  # the moment reads are cut at
+_live_cache: Path | None = None
+_past: dict[int, tuple] = {}  # finished seasons' plays, read once per live process
+
+
+@contextlib.contextmanager
+def at_moment(moment: datetime, season: int, folder: Path) -> Iterator[None]:
+    """Point the pipeline at a live moment: seasons through `season`, only what was known at
+    `moment`, cached in `folder` instead of the build's cache."""
+    global LAST, SEASONS, _at, _live_cache
+    kept = LAST, SEASONS, _at, _live_cache
+    LAST, SEASONS, _at, _live_cache = season, tuple(range(FIRST, season + 1)), moment, folder
+    try:
+        yield
+    finally:
+        LAST, SEASONS, _at, _live_cache = kept
+
 
 def cache_dir() -> Path:
-    p = get_config().data_dir / "interim" / "qb_talent_build"
+    p = _live_cache or get_config().data_dir / "interim" / "qb_talent_build"
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
-def view(cadence: str = "in_season", seasons=SEASONS):
+def view(cadence: str = "in_season", seasons=None):
     inputs = LIVE_INPUTS if cadence == "in_season" else RETRO_INPUTS
-    return Gateway(TableSource(seasons=list(seasons))).view(END_OF_TIME, cadence, inputs)
+    seasons = SEASONS if seasons is None else seasons
+    return Gateway(TableSource(seasons=list(seasons))).view(_at, cadence, inputs)
 
 
 def cells(d: pl.DataFrame, out: str = "epa_x") -> pl.DataFrame:
@@ -120,7 +142,12 @@ def build(refresh: bool = False) -> None:
         return
     ds, rs, ts = [], [], []
     for s in SEASONS:
-        d, r, t = _season_plays(s)
+        if _live_cache is None or s >= LAST:
+            d, r, t = _season_plays(s)
+        else:
+            if s not in _past:
+                _past[s] = _season_plays(s)
+            d, r, t = _past[s]
         ds.append(d)
         rs.append(r)
         ts.append(t)

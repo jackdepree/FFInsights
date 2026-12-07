@@ -15,24 +15,35 @@ and range coverage. Then they're set against the model's own backtest:
 
 The backtests are pinned in `BACKTESTS`, so a new experiment run never changes the yardstick.
 
-**Elo against the close** (live-experts brief, goal 3): `close_card` sets Elo's margin, total and
-win chance beside the closing line on the same games, in the measure of Elo's own results
-(elo#F2): the average miss in points for margins and totals, log loss for win chances. The close
-is nflverse's (the `game` table), known only at kickoff, so it's scored here, not forecast.
+**Against the close** (live-experts brief, goal 3): `close_card` sets Elo's margin, total and
+win chance, and environment's total, beside the closing line on the same games, in the measure of
+Elo's own results (elo#F2): the average miss in points for margins and totals, log loss for win
+chances. The close is nflverse's (the `game` table), known only at kickoff, so it's scored here,
+not forecast.
+
+**Runs missed** (live-experts round 2): `runs_card` sets the heartbeats against the schedule, so a
+run that never happened, died or lost models is counted, not just absent.
 """
 
 from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import polars as pl
 
 from pcf.baselines.market import LINES, MarketMargin, no_vig_home
 from pcf.config import get_config
-from pcf.core import ledger
+from pcf.core import heartbeat, ledger
 from pcf.core.contract import find
 from pcf.data.gateway import END_OF_TIME, Gateway
+from pcf.data.timeline.calendar import ET
+from pcf.data.timeline.moments import RUNS
 from pcf.validation import scores
+from pcf.validation.adapters.truth import PIPELINES
 from pcf.validation.backtest import targets, test_seasons
+from pcf.validation.live import last_fetch
 
 c = pl.col
 MIN_WEEKS = 4  # VALIDATION.md §9
@@ -85,12 +96,36 @@ BACKTESTS = {
     "pace/proe_2nd_season": "f0434bfc70934b56ac78aaadd26f4714",
     "pace/proe_3rd_season": "451e205504eb49daa66ed12c65fee430",
     "pace/no_huddle_season": "ba5d1ceb861241009c80e8092d8742ef",
+    # live-experts round 2: td-expert's shipped forecasts (decision 0043) and opportunity-quality's
+    # (decision 0075; the two yards forecasts' history was saved with their features' run).
+    "td-expert/skill_next_volume_trees": "7b6321a205184bd99fa03e87c78b0a4d",
+    "td-expert/skill_rest_volume+qb_rz": "0fdfa650e2d741a794da5fb779ce0cd3",
+    "td-expert/thrown_next_chances": "63479e9abfa3484795ce80d7a31051d6",
+    "td-expert/thrown_rest_volume": "eb589a2ba02e4111a69c7a6c49c31d41",
+    "td-expert/team_next_volume": "1005eb299a734dc2bd8765130f968b04",
+    "td-expert/team_next_volume+line": "e26a1d97b290431aa580b0b0f8f9804a",
+    "td-expert/team_rest_volume": "fa0a9e01d5fe4484add2e9b760512b6e",
+    "opportunity-quality/eff_trees": "3b5fd214e10d43559ad1fd21428202e8",
+    "opportunity-quality/eff_h3": "fecafffe234a43688393edba702c9853",
+    "opportunity-quality/eff_rest": "e060f2f391224b7db4a9b31d9fd8518a",
+    "opportunity-quality/eff_rec_yards": "saved-features",
+    "opportunity-quality/eff_rush_yards": "saved-features",
+    # the two yardsticks, run 2026-12-07 (season refits, 20 shuffles)
+    "td-expert/skill_next_rate": "c5cf700443344c65b6b50d6418ac2b13",
+    "opportunity-quality/last4": "1f346856387e4211bb1e1326a709d585",
+    # step 3: availability's shipped runs (decision 0047).
+    "availability/next_logit": "83fd8f3892ab42de844773a7cf3b924c",
+    "availability/next3_chain": "efc698b233b34beda884315ef070494c",
+    "availability/rest_chain": "ad99d09b6be7455d9ff545cdb8b85d67",
+    "availability/next_table": "6fc3122532ec453d8df11267690382df",
 }
-# Elo's game forecasts and the closing line each is set against (None: the no-vig moneylines).
+# The game forecasts (Elo's, and environment's total) and the closing line each is set against
+# (None: the no-vig moneylines).
 CLOSE: dict[str, str | None] = {
     "elo/margin": "spread_line",
     "elo/total": "total_line",
     "elo/win": None,
+    "environment/total": "total_line",
 }
 
 
@@ -99,12 +134,36 @@ def _expert(label: str):
     return find(project, variant or None)()
 
 
+def _outcomes(
+    label: str, gateway: Gateway, rows: pl.DataFrame
+) -> tuple[list[str], str, pl.DataFrame]:
+    """The model's keys, kind and outcomes (keys + y) for the seasons in `rows`."""
+    if label in PIPELINES:
+        p = PIPELINES[label]
+        seasons = rows["game_id"].str.slice(0, 4).cast(pl.Int32).unique().sort().to_list()
+        return p.keys, p.kind, p.truth(gateway, seasons)
+    e = _expert(label)
+    return e.keys(), e.kind, over(targets(e, gateway), data_as_of()).select(*e.keys(), "y")
+
+
+def data_as_of() -> datetime:
+    """The last download: no outcome after it can be in the data."""
+    return last_fetch() or datetime.now(UTC)
+
+
+def over(outcomes: pl.DataFrame, at: datetime) -> pl.DataFrame:
+    """Only outcomes that are over by `at`. A forecast over several games (the next 3, the rest of
+    the season) has a number as soon as its first game is played, counting the games to come as if
+    nothing happened in them; it is an outcome once its last game is known."""
+    return outcomes.filter(c("known_at") <= at)
+
+
 def _scored(rows: pl.DataFrame, label: str, gateway: Gateway) -> pl.DataFrame:
     """Rows with a known outcome, with `loss`, `readable`, `covered` and `week`."""
-    e = _expert(label)
-    y = targets(e, gateway).select(*e.keys(), "y")
-    out = scores.row_losses(rows.join(y, on=e.keys(), how="inner"), e.kind)
-    covered = (c("y") >= c("q10")) & (c("y") <= c("q90")) if e.kind == "amount" else pl.lit(None)
+    keys, kind, y = _outcomes(label, gateway, rows)
+    out = scores.row_losses(rows.join(y, on=keys, how="inner"), kind)
+    ranged = kind in ("amount", "count")
+    covered = (c("y") >= c("q10")) & (c("y") <= c("q90")) if ranged else pl.lit(None)
     return out.with_columns(
         covered=covered,
         season=c("game_id").str.slice(0, 4).cast(pl.Int32),
@@ -115,10 +174,16 @@ def _scored(rows: pl.DataFrame, label: str, gateway: Gateway) -> pl.DataFrame:
 def backtest_weeks(label: str, gateway: Gateway) -> pl.DataFrame:
     """The model's pinned backtest, 2016-2024, as one row per season and week: rows and summed
     loss."""
-    e = _expert(label)
-    path = get_config().zone("outputs") / e.id / e.variant / BACKTESTS[label] / "history.parquet"
+    outputs = get_config().zone("outputs")
     seasons = test_seasons()
-    h = _scored(pl.read_parquet(path), label, gateway).filter(c("season").is_in(seasons))
+    in_test = c("game_id").str.slice(0, 4).cast(pl.Int32).is_in(seasons)
+    if label in PIPELINES:
+        p = PIPELINES[label]
+        history = pl.read_parquet(outputs / p.history).filter(c("quantity") == p.quantity)
+    else:
+        e = _expert(label)
+        history = pl.read_parquet(outputs / e.id / e.variant / BACKTESTS[label] / "history.parquet")
+    h = _scored(history.filter(in_test), label, gateway)
     return h.group_by("season", "week").agg(rows=pl.len(), loss=c("loss").sum())
 
 
@@ -145,7 +210,7 @@ def scorecard(record: str = "live", clone=None, gateway: Gateway | None = None) 
     seed = get_config().seed
     out = []
     for (label,), part in rows.group_by("model", maintain_order=True):
-        if label not in BACKTESTS:
+        if label not in BACKTESTS and label not in PIPELINES:
             continue
         live = _scored(part, label, gateway)
         if live.is_empty():
@@ -202,7 +267,7 @@ def against_close(scored: pl.DataFrame, label: str, lines: pl.DataFrame) -> dict
         "model": label,
         "games": both.height,
         "measure": measure,
-        "elo": ours,
+        "ours": ours,
         "close": theirs,
         "behind_close": ours - theirs,
     }
@@ -224,4 +289,70 @@ def close_card(record: str = "live", clone=None, gateway: Gateway | None = None)
         row = against_close(scored, label, lines) if scored.height else None
         if row:
             out.append(row)
+    return pl.DataFrame(out)
+
+
+# A run not started within this long of its moment is still being waited for, not yet missed.
+GRACE = timedelta(hours=3)
+
+
+def scheduled(first: datetime, last: datetime) -> list[datetime]:
+    """The weekly run moments (Eastern) from `first`'s day to `last`."""
+    zone = ZoneInfo(ET)
+    day = first.astimezone(zone).date()
+    out = []
+    while day <= last.astimezone(zone).date():
+        for weekday, hour in RUNS.values():
+            if day.isoweekday() == weekday:
+                at = datetime(day.year, day.month, day.day, hour, tzinfo=zone).astimezone(UTC)
+                if at <= last:
+                    out.append(at)
+        day += timedelta(days=1)
+    return out
+
+
+def _status(beat: dict) -> str:
+    if not beat["finished"]:
+        return "died (started, never finished)"
+    if beat.get("error"):
+        return "failed"
+    if beat.get("failed") or beat.get("pushed") is False:
+        return "models failed"
+    return "nothing due" if beat.get("nothing_due") else "ran"
+
+
+def runs_card(clone=None, now: datetime | None = None, record: str = "live") -> pl.DataFrame:
+    """One row per scheduled moment since the first heartbeat: what happened, how many models were
+    written, failed or finished with no rows, and how late it started. A moment with no run
+    before the next is "missed"."""
+    beats = heartbeat.read(get_config().seasons.live, record, clone)
+    if not beats:
+        return pl.DataFrame()
+    now = now or datetime.now(UTC)
+    for b in beats:
+        b["at"] = datetime.fromisoformat(b["started"])
+    # a run can start a little early (the task's clock), so a window opens 10 minutes before
+    early = timedelta(minutes=10)
+    moments = scheduled(min(b["at"] for b in beats) - GRACE, now)
+    out = []
+    for i, moment in enumerate(moments):
+        end = moments[i + 1] if i + 1 < len(moments) else now + early
+        inside = [b for b in beats if moment - early <= b["at"] < end - early]
+        if not inside and now - moment < GRACE:
+            continue
+        # the best of the window's runs: one that finished cleanly beats one that didn't
+        order = ["ran", "nothing due", "models failed", "failed", "died (started, never finished)"]
+        best = min(inside, key=lambda b: order.index(_status(b)), default=None)
+        out.append(
+            {
+                "scheduled": moment,
+                "status": "missed" if best is None else _status(best),
+                "written": 0 if best is None else len(best.get("written") or []),
+                "failed": 0 if best is None else len(best.get("failed") or {}),
+                "no_rows": 0 if best is None else len(best.get("no_rows") or []),
+                "late_minutes": None
+                if best is None
+                else round((best["at"] - moment).total_seconds() / 60),
+            }
+        )
     return pl.DataFrame(out)

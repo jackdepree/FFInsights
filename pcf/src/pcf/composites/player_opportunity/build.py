@@ -65,6 +65,14 @@ def rows(refresh: bool = False) -> tuple[pl.DataFrame, pl.DataFrame]:
     t = F.team_games(tg)
     if path.exists() and not refresh:
         return pl.read_parquet(path), t
+    d = assemble(pg, t, participation())
+    d.write_parquet(path)
+    return d, t
+
+
+def assemble(pg: pl.DataFrame, t: pl.DataFrame, part: pl.DataFrame) -> pl.DataFrame:
+    """The rows of `rows` for any set of games, with participation's forecasts in `part` (the
+    saved histories here; a live run adds its own)."""
     st = F.states(pg)
     d = pg.join(st, on=KEYS, how="left")
     # the stand-ins (the earlier seasons, before participation's history): his share of his last 8
@@ -72,7 +80,7 @@ def rows(refresh: bool = False) -> tuple[pl.DataFrame, pl.DataFrame]:
     d = d.sort("gsis_id", "gw").with_columns(
         p_si=c("played").cast(pl.Float64).shift(1).rolling_mean(8, min_samples=1).over("gsis_id"),
     ).with_columns(p_si=c("p_si").fill_null(0.5))
-    d = d.join(participation(), on=KEYS, how="left")
+    d = d.join(part, on=KEYS, how="left")
     d = d.join(
         t.select("game_id", "team", "opponent", "team_targets_r", "team_carries_r",
                  "o_a_targets_r", "o_a_carries_r", "spread", "total_line", "rest", "home", "kickoff"),
@@ -90,8 +98,7 @@ def rows(refresh: bool = False) -> tuple[pl.DataFrame, pl.DataFrame]:
     )
     for x in ("team_targets_r", "team_carries_r", "o_a_targets_r", "o_a_carries_r"):
         d = d.with_columns(c(x).fill_null(c(x).mean().over("season")))
-    d.write_parquet(path)
-    return d, t
+    return d
 
 
 def with_team_hat(d: pl.DataFrame, t: pl.DataFrame, test: Sequence[int], extra: Sequence[str] = (),
@@ -169,14 +176,15 @@ def rung_preds(d: pl.DataFrame, rung: int, alpha: float, test: Sequence[int], tr
 
 
 def pick_alpha(d: pl.DataFrame, rung: int, alphas: Sequence[float] = F.ALPHAS,
-               team: str = "_r") -> tuple[pl.DataFrame, dict[int, dict[str, float]]]:  # fmt: skip
-    """Runs the rung for every alpha over WALK (from 2016), and for each test season picks, per
+               team: str = "_r", walk: Sequence[int] = WALK,
+               test: Sequence[int] = TEST) -> tuple[pl.DataFrame, dict[int, dict[str, float]]]:  # fmt: skip
+    """Runs the rung for every alpha over `walk` (from 2016), and for each `test` season picks, per
     target, the alpha with the lowest squared error on the walk's earlier seasons (played rows).
-    Returns the chosen forecasts for TEST and the choices."""
-    runs = {a: rung_preds(d, rung, a, WALK, 2016, team=team) for a in alphas}
+    Returns the chosen forecasts for `test` and the choices."""
+    runs = {a: rung_preds(d, rung, a, walk, 2016, team=team) for a in alphas}
     y = d.select(*KEYS, "season", "played", "targets", "carries")
     chosen, picks = [], {}
-    for s in TEST:
+    for s in test:
         picks[s] = {}
         cols = []
         for tgt in ("targets", "carries"):
