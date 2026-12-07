@@ -1,0 +1,37 @@
+input,beside,season,gain
+def_blitz,opp_ypc only,2019,0.0008724425331713137
+def_blitz,opp_ypc only,2020,0.0015583405085660695
+def_blitz,opp_ypc only,2021,0.0005166199938274607
+def_blitz,opp_ypc only,2022,0.001791522229841469
+def_blitz,opp_ypc only,2023,-0.0014249521909655005
+def_blitz,opp_ypc only,2024,0.0005452803422990593
+def_blitz,opp_ypc and experts,2019,0.0005292338910636296
+def_blitz,opp_ypc and experts,2020,0.0014322952577747738
+def_blitz,opp_ypc and experts,2021,0.0004990349707127972
+def_blitz,opp_ypc and experts,2022,0.0014975163829067384
+def_blitz,opp_ypc and experts,2023,-0.0022336407590028973
+def_blitz,opp_ypc and experts,2024,0.0005172093880654316
+def_rushers,opp_ypc only,2019,0.001588859248650265
+def_rushers,opp_ypc only,2020,0.002589212238811145
+def_rushers,opp_ypc only,2021,0.0006998716427557561
+def_rushers,opp_ypc only,2022,0.0017819234168837683
+def_rushers,opp_ypc only,2023,-0.0009759976628582745
+def_rushers,opp_ypc only,2024,0.0008252713603733586
+def_rushers,opp_ypc and experts,2019,0.0013703258821569086
+def_rushers,opp_ypc and experts,2020,0.0018657200055709477
+def_rushers,opp_ypc and experts,2021,0.0006910874545476009
+def_rushers,opp_ypc and experts,2022,0.0016737388546324006
+def_rushers,opp_ypc and experts,2023,-0.001955909796604205
+def_rushers,opp_ypc and experts,2024,0.0005835037969146306
+def_box,opp_ypc only,2019,0.00020924443328340647
+def_box,opp_ypc only,2020,0.00023876697298497174
+def_box,opp_ypc only,2021,0.0015534759069577575
+def_box,opp_ypc only,2022,0.0015378927819046373
+def_box,opp_ypc only,2023,0.0003498843039699828
+def_box,opp_ypc only,2024,0.003765648083625117
+def_box,opp_ypc and experts,2019,-4.138683822318967e-7
+def_box,opp_ypc and experts,2020,0.00013957350233184673
+def_box,opp_ypc and experts,2021,0.0008489582080277724
+def_box,opp_ypc and experts,2022,0.001043835872521548
+def_box,opp_ypc and experts,2023,3.0959843710931523e-7
+def_box,opp_ypc and experts,2024,0.0017600953168642741

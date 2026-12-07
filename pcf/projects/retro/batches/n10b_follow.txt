@@ -1,0 +1,124 @@
+  off_shotgun: week r +0.93
+  off_no_huddle: week r +0.88
+  off_pass_oe: week r +0.69
+  off_depth: week r +0.44
+  off_deep_rate: week r +0.35
+  off_tempo: week r +0.83
+  off_pace_oe: week r +0.87
+  off_plays_per_drive: week r +0.26
+  off_plays: week r +0.32
+  def_pass_oe_faced: week r +0.18
+  def_plays_allowed: week r +0.15
+  off_pass_epa: week r +0.52
+  off_rush_epa: week r +0.34
+  off_series_success: week r +0.56
+  def_pass_epa: week r +0.20
+  def_rush_epa: week r +0.15
+  def_series_success: week r +0.22
+  off_td_over_hindsight: week r +0.20
+  off_near_misses: week r +0.03
+  off_goal_pass_share: week r +0.39
+  off_scramble: week r +0.79
+  off_sack_rate: week r +0.39
+  def_sack_rate: week r +0.19
+  def_stuff_rate: week r +0.36
+  def_explosive: week r +0.24
+  off_go_oe: week r +0.28
+  off_play_action_oe: week r +0.60
+  off_fumble_luck: week r -0.08
+  off_long_td: week r +0.11
+  def_long_td: week r +0.01
+  off_return_td: week r +0.05
+  off_kicking: week r +0.07
+  off_int_rate: week r +0.20
+  def_int_rate: week r +0.11
+  off_finishing: week r +0.27
+  off_avg_wp: week r +0.38
+  qb_sack: week r +0.45
+  qb_depth: week r +0.51
+  qb_cpoe: week r +0.42
+  qb_int: week r +0.11
+  qb_time_to_throw: week r +0.73
+  qb_runs: week r +0.84
+  pl_points_oe: week r +0.18
+  pl_xfp_per_chance: week r +0.92
+  pl_yac_oe: week r +0.14
+  pl_goal_share: week r +0.27
+  pl_deep_share: week r +0.59
+  pl_adot: week r +0.83
+  pl_catch_rate: week r +0.32
+  pl_yards_per_target: week r +0.22
+  pl_yards_per_carry: week r +0.20
+  pl_separation: week r +0.45
+  pl_cushion: week r +0.33
+  pl_before_contact: week r +0.21
+  pl_after_contact: week r +0.15
+  pl_broken_tackles: week r +0.13
+  pl_onfield_proe: week r +0.67
+  pl_proe_plusminus: week r +0.64
+  pl_role_gap: week r +0.73
+  pl_trust_oe: week r +0.20
+  def_box                rushing    next experts      gain +0.039% (-0.020 to +0.095) range score +0.023% (-0.043 to +0.098) copies' max +0.006% gone
+  def_box                rushing    next opp_ypc      gain +0.064% (+0.019 to +0.107) range score -0.006% (-0.069 to +0.054) copies' max -0.008% KEEPS
+  def_box                rushing    next has_value    gain +0.106% (+0.041 to +0.170) range score -0.003% (-0.087 to +0.084) copies' max +0.006% KEEPS
+  def_pass_epa           rushing    next experts      gain +0.027% (-0.007 to +0.060) range score +0.036% (-0.011 to +0.088) copies' max +0.037% gone
+  def_pass_epa           rushing    next opp_ypc      gain -0.007% (-0.030 to +0.016) range score -0.001% (-0.052 to +0.053) copies' max +0.014% gone
+  def_rush_epa           rushing    next experts      gain +0.034% (-0.033 to +0.102) range score -0.093% (-0.170 to -0.017) copies' max +0.051% gone
+  def_rush_epa           rushing    next opp_ypc      gain -0.004% (-0.016 to +0.009) range score +0.054% (+0.021 to +0.085) copies' max +0.036% gone
+  def_rushers            rushing    next experts      gain +0.065% (-0.043 to +0.172) range score +0.004% (-0.097 to +0.103) copies' max +0.037% gone
+  def_rushers            rushing    next opp_ypc      gain +0.076% (-0.018 to +0.164) range score +0.026% (-0.071 to +0.118) copies' max +0.014% gone
+  def_rushers            rushing    next has_value    gain +0.222% (+0.074 to +0.365) range score +0.009% (-0.116 to +0.132) copies' max +0.041% KEEPS
+  def_series_success     rushing    next experts      gain +0.092% (+0.014 to +0.165) range score +0.087% (+0.015 to +0.164) copies' max +0.064% KEEPS
+  def_series_success     rushing    next opp_ypc      gain -0.039% (-0.107 to +0.022) range score +0.010% (-0.054 to +0.077) copies' max +0.045% gone
+  off_21                 rushing    next experts      gain +0.048% (-0.005 to +0.104) range score +0.073% (-0.009 to +0.164) copies' max +0.018% gone
+  off_21                 rushing    next opp_ypc      gain -0.003% (-0.076 to +0.064) range score +0.021% (-0.051 to +0.095) copies' max +0.014% gone
+  off_21                 rushing    next has_value    gain +0.069% (+0.018 to +0.119) range score +0.042% (-0.029 to +0.112) copies' max +0.044% KEEPS
+  off_21                 rushing    rest experts      gain +0.315% (+0.104 to +0.537) range score -0.016% (-0.220 to +0.195) copies' max +0.077% KEEPS
+  off_21                 rushing    rest opp_ypc      gain +0.347% (+0.243 to +0.462) range score +0.189% (+0.072 to +0.319) copies' max +0.079% KEEPS
+  off_21                 rushing    rest has_value    gain +0.178% (+0.106 to +0.255) range score +0.046% (-0.062 to +0.154) copies' max +0.157% KEEPS
+  off_avg_wp             team       next experts      gain +0.065% (-0.120 to +0.259) range score +0.189% (-0.074 to +0.444) copies' max +0.216% gone
+  off_near_misses        rushing    next experts      gain +0.008% (-0.044 to +0.061) range score +0.017% (-0.044 to +0.084) copies' max +0.014% gone
+  off_near_misses        rushing    next opp_ypc      gain +0.043% (-0.002 to +0.088) range score +0.022% (-0.053 to +0.094) copies' max +0.028% gone
+  off_pass_epa           team       next experts      gain -0.000% (-0.000 to -0.000) range score -0.000% (-0.000 to +0.000) copies' max +0.217% gone
+  off_play_action_oe     receiving  rest experts      gain +0.024% (+0.014 to +0.036) range score +0.002% (-0.010 to +0.013) copies' max +0.016% KEEPS
+  off_play_action_oe     receiving  rest has_value    gain +0.070% (+0.048 to +0.095) range score +0.017% (-0.001 to +0.034) copies' max +0.062% KEEPS
+  off_play_action_oe     team       rest experts      gain +0.346% (+0.246 to +0.464) range score +0.291% (+0.129 to +0.464) copies' max +0.267% KEEPS
+  off_play_action_oe     team       rest has_value    gain +0.423% (+0.292 to +0.573) range score +0.297% (+0.136 to +0.482) copies' max +0.397% KEEPS
+  off_plays              rushing    next experts      gain -0.062% (-0.137 to +0.015) range score -0.097% (-0.183 to -0.009) copies' max +0.063% gone
+  off_plays              rushing    next opp_ypc      gain -0.055% (-0.114 to +0.005) range score -0.177% (-0.263 to -0.092) copies' max +0.037% gone
+  pl_after_contact       rushing    next experts      gain +0.314% (+0.153 to +0.476) range score +0.293% (+0.152 to +0.435) copies' max +0.088% KEEPS
+  pl_after_contact       rushing    next opp_ypc      gain +0.304% (+0.144 to +0.465) range score +0.241% (+0.105 to +0.377) copies' max +0.035% KEEPS
+  pl_after_contact       rushing    next has_value    gain +0.139% (+0.022 to +0.252) range score +0.098% (-0.025 to +0.223) copies' max +0.023% KEEPS
+  pl_after_contact       rushing    rest experts      gain +0.587% (+0.434 to +0.747) range score +0.386% (+0.234 to +0.537) copies' max +0.474% KEEPS
+  pl_after_contact       rushing    rest opp_ypc      gain +0.627% (+0.472 to +0.788) range score +0.384% (+0.225 to +0.542) copies' max +0.430% KEEPS
+  pl_after_contact       rushing    rest has_value    gain +0.621% (+0.447 to +0.807) range score -0.142% (-0.319 to +0.046) copies' max +0.109% KEEPS
+  pl_points_oe           rushing    next experts      gain +0.067% (-0.019 to +0.163) range score +0.064% (-0.016 to +0.151) copies' max +0.032% gone
+  pl_points_oe           rushing    next opp_ypc      gain +0.075% (-0.016 to +0.174) range score +0.100% (+0.026 to +0.176) copies' max +0.030% gone
+  pl_points_oe           rushing    next has_value    gain +0.278% (+0.085 to +0.483) range score +0.262% (+0.110 to +0.417) copies' max +0.059% KEEPS
+  qb_cpoe                receiving  next experts      gain +0.016% (+0.001 to +0.032) range score +0.017% (-0.007 to +0.040) copies' max +0.002% KEEPS
+  qb_cpoe                receiving  next has_value    gain +0.042% (+0.015 to +0.068) range score +0.037% (-0.006 to +0.080) copies' max +0.010% KEEPS
+  qb_cpoe                receiving  next last_starter gain +0.018% (+0.003 to +0.032) range score +0.014% (-0.014 to +0.040) copies' max +0.003% KEEPS
+  qb_runs                qb_rushing next experts      gain +3.317% (+1.920 to +4.741) range score +0.992% (+0.198 to +1.758) copies' max +0.064% KEEPS
+  qb_runs                qb_rushing next has_value    gain +2.435% (+1.260 to +3.659) range score +0.977% (+0.293 to +1.645) copies' max +0.052% KEEPS
+  qb_runs                qb_rushing next last_starter gain +0.616% (-0.121 to +1.339) range score +0.493% (-0.084 to +1.066) copies' max +0.051% gone
+  qb_runs                qb_rushing next own_qb       gain +1.398% (+0.264 to +2.417) range score +0.681% (+0.017 to +1.320) copies' max +0.021% KEEPS
+
+== plain test's gain by season, the discoveries
+  off_plays              rushing    next 19:+0.25 20:+0.09 21:+0.08 22:+0.24 23:+0.09 24:+0.16
+  def_pass_epa           rushing    next 19:+0.03 20:+0.23 21:+0.14 22:+0.07 23:+0.24 24:+0.11
+  def_rush_epa           rushing    next 19:+0.46 20:+0.66 21:+0.07 22:+0.29 23:+0.27 24:+0.52
+  def_series_success     rushing    next 19:+0.04 20:+0.48 21:-0.07 22:+0.22 23:+0.23 24:+0.04
+  off_near_misses        rushing    next 19:+0.24 20:-0.03 21:+0.13 22:+0.03 23:+0.10 24:+0.22
+  off_21                 rushing    next 19:+0.14 20:-0.00 21:+0.14 22:+0.03 23:-0.00 24:+0.15
+  def_box                rushing    next 19:-0.13 20:+0.01 21:+0.10 22:+0.10 23:+0.14 24:+0.42
+  def_rushers            rushing    next 19:+0.25 20:+0.45 21:+0.19 22:+0.37 23:-0.19 24:+0.32
+  pl_points_oe           rushing    next 19:+0.39 20:+0.41 21:+0.19 22:+0.15 23:+0.15 24:+0.23
+  pl_after_contact       rushing    next 19:+0.34 20:+0.54 21:+0.10 22:+0.27 23:-0.04 24:-0.10
+  qb_cpoe                receiving  next 19:+0.02 20:+0.02 21:+0.05 22:+0.07 23:+0.01 24:+0.07
+  qb_runs                qb_rushing next 19:+4.57 20:+0.36 21:+4.67 22:+3.60 23:+0.82 24:+0.73
+  off_pass_epa           team       next 19:-0.29 20:+0.48 21:+0.45 22:+0.53 23:+0.26 24:+1.29
+  off_avg_wp             team       next 19:-0.08 20:+0.00 21:+0.45 22:+0.13 23:+0.50 24:+0.70
+  off_21                 rushing    rest 19:+0.24 20:+0.07 21:+0.25 22:+0.29 23:+0.04 24:+0.15
+  pl_after_contact       rushing    rest 19:+0.82 20:+1.12 21:+0.85 22:+0.10 23:-0.09 24:+0.39
+  off_play_action_oe     receiving  rest 19:-0.00 20:+0.00 21:+0.00 22:+0.00 23:+0.21 24:+0.18
+  off_play_action_oe     team       rest 19:+0.00 20:+0.00 21:+0.00 22:+0.00 23:+1.63 24:+1.07

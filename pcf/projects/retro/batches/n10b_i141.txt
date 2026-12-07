@@ -1,0 +1,796 @@
+  off_shotgun: week r +0.93
+  off_no_huddle: week r +0.88
+  off_pass_oe: week r +0.69
+  off_depth: week r +0.44
+  off_deep_rate: week r +0.35
+  off_tempo: week r +0.83
+  off_pace_oe: week r +0.87
+  off_plays_per_drive: week r +0.26
+  off_plays: week r +0.32
+  def_pass_oe_faced: week r +0.18
+  def_plays_allowed: week r +0.15
+  off_pass_epa: week r +0.52
+  off_rush_epa: week r +0.34
+  off_series_success: week r +0.56
+  def_pass_epa: week r +0.20
+  def_rush_epa: week r +0.15
+  def_series_success: week r +0.22
+  off_td_over_hindsight: week r +0.20
+  off_near_misses: week r +0.03
+  off_goal_pass_share: week r +0.39
+  off_scramble: week r +0.79
+  off_sack_rate: week r +0.39
+  def_sack_rate: week r +0.19
+  def_stuff_rate: week r +0.36
+  def_explosive: week r +0.24
+  off_go_oe: week r +0.28
+  off_play_action_oe: week r +0.60
+  off_fumble_luck: week r -0.08
+  off_long_td: week r +0.11
+  def_long_td: week r +0.01
+  off_return_td: week r +0.05
+  off_kicking: week r +0.07
+  off_int_rate: week r +0.20
+  def_int_rate: week r +0.11
+  off_finishing: week r +0.27
+  off_avg_wp: week r +0.38
+  qb_sack: week r +0.45
+  qb_depth: week r +0.51
+  qb_cpoe: week r +0.42
+  qb_int: week r +0.11
+  qb_time_to_throw: week r +0.73
+  qb_runs: week r +0.84
+  pl_points_oe: week r +0.18
+  pl_xfp_per_chance: week r +0.92
+  pl_yac_oe: week r +0.14
+  pl_goal_share: week r +0.27
+  pl_deep_share: week r +0.59
+  pl_adot: week r +0.83
+  pl_catch_rate: week r +0.32
+  pl_yards_per_target: week r +0.22
+  pl_yards_per_carry: week r +0.20
+  pl_separation: week r +0.45
+  pl_cushion: week r +0.33
+  pl_before_contact: week r +0.21
+  pl_after_contact: week r +0.15
+  pl_broken_tackles: week r +0.13
+  pl_onfield_proe: week r +0.67
+  pl_proe_plusminus: week r +0.64
+  pl_role_gap: week r +0.73
+  pl_trust_oe: week r +0.20
+
+== I141: 653 tests, 77 measures; Benjamini-Hochberg survivors 20; discoveries 18
+  off_avg_wp               team       next gain +0.290% (+0.145 to +0.445) range score +0.174% copies' max +0.261% z +3.28 p 0.00054 bh True discovery True cover 1.00 played-gap +0.00
+  def_rush_epa             rushing    next gain +0.378% (+0.179 to +0.564) range score -0.018% copies' max +0.034% z +3.25 p 0.00054 bh True discovery True cover 1.00 played-gap +0.00
+  qb_runs                  qb_rushing next gain +2.465% (+1.300 to +3.684) range score +1.010% copies' max +0.053% z +3.29 p 0.00054 bh True discovery True cover 0.94 played-gap +0.11
+  off_near_misses          rushing    next gain +0.116% (+0.052 to +0.180) range score +0.092% copies' max +0.032% z +2.95 p 0.00073 bh True discovery True cover 1.00 played-gap +0.00
+  def_rushers              rushing    next gain +0.236% (+0.101 to +0.367) range score -0.046% copies' max +0.041% z +2.93 p 0.00073 bh True discovery True cover 0.88 played-gap +0.07
+  pl_after_contact         rushing    next gain +0.187% (+0.058 to +0.325) range score +0.048% copies' max +0.029% z +2.33 p 0.00155 bh True discovery True cover 0.62 played-gap +0.12
+  pl_points_oe             rushing    next gain +0.254% (+0.076 to +0.439) range score +0.238% copies' max +0.037% z +2.41 p 0.00155 bh True discovery True cover 0.95 played-gap +0.07
+  pl_after_contact         rushing    rest gain +0.548% (+0.398 to +0.700) range score -0.087% copies' max +0.053% z +5.96 p 0.00155 bh True discovery True cover 0.62 played-gap +0.12
+  off_play_action_oe       team       rest gain +0.427% (+0.294 to +0.578) range score +0.251% copies' max +0.404% z +4.60 p 0.00161 bh True discovery True cover 0.32 played-gap +0.00
+  qb_cpoe                  receiving  next gain +0.040% (+0.014 to +0.066) range score +0.038% copies' max +0.009% z +2.57 p 0.00163 bh True discovery True cover 0.94 played-gap +0.01
+  def_box                  rushing    next gain +0.104% (+0.038 to +0.170) range score +0.001% copies' max +0.009% z +2.55 p 0.00163 bh True discovery True cover 0.88 played-gap +0.07
+  def_pass_epa             rushing    next gain +0.134% (+0.049 to +0.216) range score +0.053% copies' max +0.019% z +2.62 p 0.00163 bh True discovery True cover 1.00 played-gap +0.00
+  qb_int                   rushing    rest gain +0.000% (+0.000 to +0.000) range score -0.016% copies' max +0.013% z +4.45 p 0.00178 bh True discovery False cover 0.94 played-gap +0.01
+  off_pass_oe              receiving  rest gain +0.034% (+0.021 to +0.048) range score -0.031% copies' max +0.108% z +4.32 p 0.00178 bh True discovery False cover 1.00 played-gap +0.00
+  off_play_action_oe       receiving  rest gain +0.064% (+0.042 to +0.089) range score +0.006% copies' max +0.011% z +4.50 p 0.00178 bh True discovery True cover 0.32 played-gap +0.04
+  off_21                   rushing    rest gain +0.173% (+0.101 to +0.249) range score +0.057% copies' max +0.131% z +4.23 p 0.00178 bh True discovery True cover 0.88 played-gap +0.07
+  off_pass_epa             team       next gain +0.449% (+0.139 to +0.775) range score +0.351% copies' max +0.347% z +2.38 p 0.00200 bh True discovery True cover 1.00 played-gap +0.00
+  off_21                   rushing    next gain +0.076% (+0.022 to +0.132) range score +0.069% copies' max +0.036% z +2.29 p 0.00218 bh True discovery True cover 0.88 played-gap +0.07
+  off_plays                rushing    next gain +0.153% (+0.038 to +0.268) range score -0.003% copies' max +0.021% z +2.23 p 0.00254 bh True discovery True cover 1.00 played-gap +0.00
+  def_series_success       rushing    next gain +0.156% (+0.039 to +0.263) range score +0.019% copies' max +0.042% z +2.21 p 0.00254 bh True discovery True cover 1.00 played-gap +0.00
+  off_plays                receiving  next gain +0.037% (+0.007 to +0.069) range score +0.015% copies' max +0.007% z +2.04 p 0.00399 bh False discovery False cover 1.00 played-gap +0.00
+  qb_cpoe                  team       next gain +0.476% (+0.088 to +0.874) range score +0.061% copies' max +0.221% z +2.05 p 0.00399 bh False discovery False cover 0.94 played-gap +0.00
+  def_plays_allowed        receiving  next gain +0.029% (+0.004 to +0.055) range score -0.007% copies' max +0.006% z +1.86 p 0.00635 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            rushing    next gain +0.086% (+0.004 to +0.163) range score +0.019% copies' max +0.022% z +1.75 p 0.00835 bh False discovery False cover 1.00 played-gap +0.00
+  qb_runs                  qb_rushing rest gain +4.412% (+2.476 to +6.255) range score +1.021% copies' max +0.569% z +3.56 p 0.01070 bh False discovery False cover 0.94 played-gap +0.11
+  def_blitz                rushing    next gain +0.138% (+0.008 to +0.264) range score +0.005% copies' max +0.031% z +1.70 p 0.01071 bh False discovery False cover 0.88 played-gap +0.07
+  pl_broken_tackles        rushing    rest gain +0.162% (+0.084 to +0.241) range score +0.054% copies' max +0.038% z +3.31 p 0.01546 bh False discovery False cover 0.62 played-gap +0.12
+  off_series_success       team       next gain +0.197% (-0.011 to +0.421) range score +0.167% copies' max +0.491% z +1.54 p 0.01615 bh False discovery False cover 1.00 played-gap +0.00
+  pl_yards_per_carry       rushing    next gain +0.118% (+0.002 to +0.234) range score -0.115% copies' max +0.035% z +1.67 p 0.01855 bh False discovery False cover 0.86 played-gap +0.12
+  pl_points_oe             receiving  next gain +0.045% (-0.003 to +0.095) range score +0.001% copies' max +0.006% z +1.55 p 0.02009 bh False discovery False cover 0.95 played-gap +0.10
+  pl_yards_per_carry       rushing    rest gain +0.269% (+0.114 to +0.432) range score -0.177% copies' max +0.048% z +3.05 p 0.02009 bh False discovery False cover 0.86 played-gap +0.12
+  pl_broken_tackles        rushing    next gain +0.109% (-0.010 to +0.232) range score +0.103% copies' max +0.051% z +1.49 p 0.02164 bh False discovery False cover 0.62 played-gap +0.12
+  off_avg_wp               rushing    next gain +0.125% (-0.024 to +0.271) range score +0.000% copies' max +0.015% z +1.41 p 0.02214 bh False discovery False cover 1.00 played-gap +0.00
+  off_rush_epa             team       next gain +0.014% (-0.002 to +0.031) range score -0.071% copies' max +0.345% z +1.40 p 0.02232 bh False discovery False cover 1.00 played-gap +0.00
+  def_explosive            receiving  next gain +0.040% (-0.007 to +0.088) range score +0.005% copies' max +0.006% z +1.39 p 0.02286 bh False discovery False cover 1.00 played-gap +0.00
+  def_nickel               team       next gain +0.336% (-0.045 to +0.748) range score +0.239% copies' max +0.273% z +1.37 p 0.02468 bh False discovery False cover 0.89 played-gap +0.00
+  def_long_td              team       rest gain +0.181% (+0.079 to +0.287) range score +0.160% copies' max +0.088% z +2.90 p 0.02604 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_two_high       qb_rushing rest gain +0.407% (+0.185 to +0.656) range score +0.428% copies' max +1.060% z +2.90 p 0.02658 bh False discovery False cover 0.66 played-gap +0.08
+  pl_yards_per_target      receiving  rest gain +0.028% (+0.012 to +0.045) range score -0.026% copies' max +0.056% z +2.87 p 0.02782 bh False discovery False cover 0.86 played-gap +0.20
+  def_stuff_rate           team       next gain +0.105% (-0.024 to +0.246) range score +0.214% copies' max +0.453% z +1.33 p 0.02867 bh False discovery False cover 1.00 played-gap +0.00
+  off_near_misses          team       next gain +0.183% (-0.045 to +0.407) range score +0.255% copies' max +0.250% z +1.33 p 0.02867 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays                receiving  rest gain +0.093% (+0.038 to +0.148) range score -0.013% copies' max +0.012% z +2.79 p 0.03015 bh False discovery False cover 1.00 played-gap +0.00
+  def_pass_epa             receiving  next gain +0.041% (-0.014 to +0.094) range score +0.016% copies' max +0.001% z +1.28 p 0.03085 bh False discovery False cover 1.00 played-gap +0.00
+  pl_yac_oe                rushing    rest gain +0.120% (+0.051 to +0.199) range score -0.017% copies' max +0.061% z +2.67 p 0.03091 bh False discovery False cover 0.85 played-gap +0.16
+  off_pass_epa             team       rest gain +1.071% (+0.383 to +1.773) range score +0.580% copies' max +0.758% z +2.74 p 0.03282 bh False discovery False cover 1.00 played-gap +0.00
+  off_goal_pass_share      qb_rushing rest gain +0.378% (+0.160 to +0.626) range score +0.422% copies' max +0.643% z +2.71 p 0.03389 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             team       next gain +0.150% (-0.055 to +0.352) range score +0.006% copies' max +0.236% z +1.25 p 0.03393 bh False discovery False cover 1.00 played-gap +0.00
+  off_series_success       team       rest gain +1.199% (+0.430 to +1.985) range score -0.239% copies' max +0.441% z +2.68 p 0.03443 bh False discovery False cover 1.00 played-gap +0.00
+  off_tempo                rushing    next gain +0.008% (-0.002 to +0.017) range score +0.023% copies' max +0.015% z +1.24 p 0.03448 bh False discovery False cover 1.00 played-gap +0.00
+  off_play_action_oe       receiving  next gain +0.009% (-0.003 to +0.021) range score -0.012% copies' max +0.008% z +1.25 p 0.03448 bh False discovery False cover 0.32 played-gap +0.04
+  off_sack_rate            rushing    rest gain +0.113% (+0.043 to +0.185) range score -0.116% copies' max +0.000% z +2.60 p 0.03621 bh False discovery False cover 1.00 played-gap +0.00
+  pl_yac_oe                rushing    next gain +0.042% (-0.014 to +0.100) range score -0.013% copies' max +0.031% z +1.23 p 0.04019 bh False discovery False cover 0.85 played-gap +0.16
+  off_long_td              qb_rushing rest gain +0.617% (+0.204 to +1.050) range score +0.629% copies' max +0.522% z +2.42 p 0.04121 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            passing    next gain +0.190% (-0.082 to +0.458) range score -0.273% copies' max +0.021% z +1.18 p 0.04137 bh False discovery False cover 1.00 played-gap +0.00
+  def_explosive            passing    next gain +0.252% (-0.119 to +0.581) range score -0.204% copies' max +0.193% z +1.17 p 0.04282 bh False discovery False cover 1.00 played-gap +0.00
+  off_near_misses          qb_rushing next gain +0.047% (-0.020 to +0.116) range score +0.083% copies' max +0.198% z +1.16 p 0.04337 bh False discovery False cover 1.00 played-gap +0.00
+  off_finishing            team       next gain +0.054% (-0.027 to +0.130) range score +0.004% copies' max +0.309% z +1.16 p 0.04373 bh False discovery False cover 1.00 played-gap +0.00
+  pl_points_oe             receiving  rest gain +0.082% (+0.023 to +0.137) range score -0.061% copies' max +0.041% z +2.40 p 0.04482 bh False discovery False cover 0.95 played-gap +0.10
+  def_pass_oe_faced        rushing    next gain +0.133% (-0.063 to +0.319) range score -0.027% copies' max +0.015% z +1.12 p 0.04718 bh False discovery False cover 1.00 played-gap +0.00
+  pl_adot                  receiving  next gain +0.016% (-0.007 to +0.040) range score -0.016% copies' max +0.007% z +1.11 p 0.04791 bh False discovery False cover 0.86 played-gap +0.20
+  def_two_high             passing    rest gain +0.192% (+0.056 to +0.330) range score +0.468% copies' max +0.271% z +2.26 p 0.04816 bh False discovery False cover 0.66 played-gap +0.08
+  qb_int                   team       rest gain +0.254% (+0.090 to +0.426) range score +0.099% copies' max +0.333% z +2.21 p 0.04888 bh False discovery False cover 0.94 played-gap +0.00
+  qb_int                   team       next gain +0.179% (-0.075 to +0.449) range score +0.121% copies' max +0.055% z +1.09 p 0.05008 bh False discovery False cover 0.94 played-gap +0.00
+  pl_yards_per_target      rushing    next gain +0.041% (-0.022 to +0.105) range score -0.028% copies' max +0.030% z +1.05 p 0.05100 bh False discovery False cover 0.86 played-gap +0.16
+  def_two_high             qb_rushing rest gain +0.000% (+0.000 to +0.000) range score -0.008% copies' max +0.411% z +2.11 p 0.05458 bh False discovery False cover 0.66 played-gap +0.08
+  def_pass_oe_faced        rushing    rest gain +0.017% (+0.004 to +0.030) range score +0.033% copies' max +0.001% z +2.10 p 0.05494 bh False discovery False cover 1.00 played-gap +0.00
+  def_man                  passing    rest gain +0.133% (+0.035 to +0.239) range score +0.255% copies' max +0.273% z +2.07 p 0.05601 bh False discovery False cover 0.66 played-gap +0.08
+  def_blitz                team       rest gain +0.092% (+0.015 to +0.166) range score -0.154% copies' max +0.082% z +2.00 p 0.05780 bh False discovery False cover 0.89 played-gap +0.00
+  qb_time_to_throw         qb_rushing next gain +0.246% (-0.178 to +0.643) range score +0.105% copies' max +0.011% z +1.01 p 0.05825 bh False discovery False cover 0.88 played-gap +0.20
+  off_pace_oe              team       next gain +0.117% (-0.080 to +0.309) range score -0.004% copies' max +0.258% z +1.01 p 0.05897 bh False discovery False cover 1.00 played-gap +0.00
+  qb_sack                  team       next gain +0.261% (-0.166 to +0.702) range score +0.086% copies' max +0.031% z +0.99 p 0.06169 bh False discovery False cover 0.94 played-gap +0.00
+  pl_deep_share            receiving  next gain +0.011% (-0.009 to +0.032) range score -0.033% copies' max +0.014% z +0.92 p 0.06182 bh False discovery False cover 0.86 played-gap +0.20
+  def_int_rate             rushing    next gain +0.031% (-0.019 to +0.087) range score -0.019% copies' max +0.048% z +0.98 p 0.06206 bh False discovery False cover 1.00 played-gap +0.00
+  pl_yac_oe                receiving  rest gain +0.006% (+0.001 to +0.010) range score -0.004% copies' max +0.066% z +2.05 p 0.06337 bh False discovery False cover 0.86 played-gap +0.20
+  def_stuff_rate           receiving  rest gain +0.002% (+0.000 to +0.003) range score -0.011% copies' max +0.004% z +1.87 p 0.06618 bh False discovery False cover 1.00 played-gap +0.00
+  off_go_oe                qb_rushing next gain +0.175% (-0.110 to +0.477) range score +0.116% copies' max +0.039% z +0.95 p 0.06641 bh False discovery False cover 1.00 played-gap +0.00
+  off_no_huddle            receiving  next gain +0.006% (-0.004 to +0.016) range score -0.018% copies' max +0.006% z +0.94 p 0.06732 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays_per_drive      passing    next gain +0.014% (-0.010 to +0.037) range score -0.021% copies' max +0.099% z +0.94 p 0.06732 bh False discovery False cover 1.00 played-gap +0.00
+  off_finishing            passing    next gain +0.037% (-0.030 to +0.100) range score -0.197% copies' max +0.189% z +0.94 p 0.06768 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_blitz          passing    rest gain +0.079% (+0.010 to +0.152) range score +0.115% copies' max +0.104% z +1.82 p 0.06957 bh False discovery False cover 0.87 played-gap +0.16
+  off_faced_box            passing    rest gain +0.783% (+0.048 to +1.521) range score +1.375% copies' max +0.622% z +1.81 p 0.06975 bh False discovery False cover 0.87 played-gap +0.16
+  off_no_huddle            passing    rest gain +0.298% (+0.031 to +0.598) range score +0.084% copies' max +0.647% z +1.79 p 0.07046 bh False discovery False cover 1.00 played-gap +0.00
+  off_avg_wp               passing    next gain +0.157% (-0.132 to +0.428) range score -0.159% copies' max +0.085% z +0.91 p 0.07059 bh False discovery False cover 1.00 played-gap +0.00
+  def_dime                 qb_rushing next gain +0.092% (-0.071 to +0.265) range score +0.155% copies' max +0.076% z +0.90 p 0.07186 bh False discovery False cover 0.87 played-gap +0.16
+  off_near_misses          passing    rest gain +0.095% (+0.011 to +0.181) range score -0.143% copies' max +0.321% z +1.77 p 0.07260 bh False discovery False cover 1.00 played-gap +0.00
+  off_kicking              rushing    next gain +0.012% (-0.011 to +0.036) range score +0.030% copies' max +0.035% z +0.89 p 0.07367 bh False discovery False cover 1.00 played-gap +0.00
+  def_man                  receiving  rest gain +0.009% (+0.000 to +0.018) range score -0.001% copies' max +0.027% z +1.71 p 0.07760 bh False discovery False cover 0.68 played-gap +0.04
+  def_pass_oe_faced        team       next gain +0.097% (-0.093 to +0.285) range score +0.109% copies' max +0.249% z +0.85 p 0.07911 bh False discovery False cover 1.00 played-gap +0.00
+  off_scramble             qb_rushing rest gain +0.135% (+0.001 to +0.264) range score +0.128% copies' max +0.365% z +1.68 p 0.07974 bh False discovery False cover 1.00 played-gap +0.00
+  off_shotgun              receiving  rest gain +0.047% (+0.001 to +0.090) range score -0.037% copies' max +0.062% z +1.66 p 0.07991 bh False discovery False cover 1.00 played-gap +0.00
+  qb_cpoe                  rushing    rest gain +0.000% (+0.000 to +0.000) range score +0.000% copies' max +0.097% z +1.63 p 0.08170 bh False discovery False cover 0.94 played-gap +0.01
+  pl_yards_per_target      rushing    rest gain +0.089% (+0.006 to +0.179) range score -0.087% copies' max +0.000% z +1.71 p 0.08192 bh False discovery False cover 0.86 played-gap +0.16
+  off_plays                passing    next gain +0.012% (-0.011 to +0.037) range score +0.010% copies' max +0.108% z +0.82 p 0.08238 bh False discovery False cover 1.00 played-gap +0.00
+  off_fumble_luck          rushing    rest gain +0.006% (+0.000 to +0.012) range score +0.011% copies' max +0.029% z +1.62 p 0.08295 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_box            receiving  rest gain +0.031% (-0.002 to +0.062) range score +0.039% copies' max +0.063% z +1.62 p 0.08295 bh False discovery False cover 0.89 played-gap +0.06
+  qb_sack                  qb_rushing next gain +0.143% (-0.135 to +0.438) range score +0.291% copies' max +0.219% z +0.81 p 0.08401 bh False discovery False cover 0.94 played-gap +0.11
+  def_blitz                receiving  rest gain +0.012% (-0.001 to +0.024) range score -0.002% copies' max +0.023% z +1.57 p 0.08634 bh False discovery False cover 0.89 played-gap +0.06
+  def_rushers              team       rest gain +0.035% (-0.000 to +0.071) range score +0.038% copies' max +0.084% z +1.58 p 0.08634 bh False discovery False cover 0.89 played-gap +0.00
+  off_long_td              team       next gain +0.022% (-0.022 to +0.070) range score +0.021% copies' max +0.090% z +0.76 p 0.09091 bh False discovery False cover 1.00 played-gap +0.00
+  off_shotgun              receiving  next gain +0.013% (-0.015 to +0.041) range score -0.023% copies' max +0.008% z +0.76 p 0.09218 bh False discovery False cover 1.00 played-gap +0.00
+  off_21                   receiving  rest gain +0.012% (-0.001 to +0.026) range score -0.001% copies' max +0.016% z +1.50 p 0.09347 bh False discovery False cover 0.89 played-gap +0.06
+  def_pass_epa             passing    next gain +0.151% (-0.198 to +0.473) range score -0.278% copies' max +0.095% z +0.74 p 0.09526 bh False discovery False cover 1.00 played-gap +0.00
+  pl_catch_rate            rushing    next gain +0.015% (-0.022 to +0.050) range score +0.024% copies' max +0.027% z +0.66 p 0.09737 bh False discovery False cover 0.85 played-gap +0.16
+  qb_time_to_throw         qb_rushing rest gain +0.761% (-0.030 to +1.599) range score +0.769% copies' max +0.080% z +1.45 p 0.09740 bh False discovery False cover 0.88 played-gap +0.20
+  off_int_rate             passing    rest gain +0.249% (-0.035 to +0.524) range score +0.561% copies' max +0.696% z +1.44 p 0.09793 bh False discovery False cover 1.00 played-gap +0.00
+  off_shotgun              rushing    rest gain +0.047% (-0.005 to +0.103) range score -0.065% copies' max +0.083% z +1.44 p 0.09811 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_man            passing    rest gain +0.348% (-0.040 to +0.740) range score +1.445% copies' max +0.662% z +1.43 p 0.09811 bh False discovery False cover 0.66 played-gap +0.08
+  off_tempo                team       rest gain +0.365% (-0.060 to +0.783) range score +0.193% copies' max +0.277% z +1.43 p 0.09882 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_two_high       passing    rest gain +0.068% (-0.005 to +0.150) range score +0.415% copies' max +0.592% z +1.42 p 0.10007 bh False discovery False cover 0.66 played-gap +0.08
+  def_rushers              passing    rest gain +0.114% (-0.025 to +0.253) range score +0.047% copies' max +0.128% z +1.41 p 0.10007 bh False discovery False cover 0.87 played-gap +0.16
+  def_blitz                passing    rest gain +0.121% (-0.028 to +0.266) range score +0.142% copies' max +0.009% z +1.41 p 0.10043 bh False discovery False cover 0.87 played-gap +0.16
+  def_dime                 rushing    rest gain +0.018% (-0.003 to +0.041) range score +0.019% copies' max +0.011% z +1.40 p 0.10061 bh False discovery False cover 0.88 played-gap +0.07
+  off_pace_oe              passing    next gain +0.022% (-0.032 to +0.071) range score -0.214% copies' max +0.084% z +0.70 p 0.10089 bh False discovery False cover 1.00 played-gap +0.00
+  off_sack_rate            rushing    next gain +0.049% (-0.069 to +0.171) range score +0.005% copies' max +0.031% z +0.69 p 0.10343 bh False discovery False cover 1.00 played-gap +0.00
+  off_pistol               passing    next gain +0.059% (-0.080 to +0.209) range score -0.239% copies' max +0.045% z +0.69 p 0.10343 bh False discovery False cover 0.87 played-gap +0.16
+  pl_after_contact         receiving  rest gain +0.005% (-0.004 to +0.015) range score -0.018% copies' max +0.015% z +0.99 p 0.10355 bh False discovery False cover 0.18 played-gap +0.00
+  pl_goal_share            rushing    next gain +0.012% (-0.019 to +0.043) range score +0.043% copies' max +0.055% z +0.64 p 0.10510 bh False discovery False cover 0.90 played-gap +0.13
+  off_finishing            rushing    next gain +0.029% (-0.044 to +0.096) range score +0.006% copies' max +0.010% z +0.67 p 0.10670 bh False discovery False cover 1.00 played-gap +0.00
+  qb_depth                 qb_rushing rest gain +0.376% (-0.087 to +0.897) range score +0.566% copies' max +0.818% z +1.31 p 0.10792 bh False discovery False cover 0.94 played-gap +0.11
+  off_shotgun              rushing    next gain +0.012% (-0.017 to +0.041) range score +0.027% copies' max +0.026% z +0.65 p 0.10815 bh False discovery False cover 1.00 played-gap +0.00
+  off_tempo                team       next gain +0.044% (-0.071 to +0.150) range score +0.024% copies' max +0.054% z +0.65 p 0.10815 bh False discovery False cover 1.00 played-gap +0.00
+  pl_catch_rate            rushing    rest gain +0.034% (-0.027 to +0.099) range score -0.003% copies' max +0.211% z +0.88 p 0.10819 bh False discovery False cover 0.85 played-gap +0.16
+  qb_cpoe                  receiving  rest gain +0.021% (-0.007 to +0.047) range score +0.026% copies' max +0.010% z +1.29 p 0.11077 bh False discovery False cover 0.94 played-gap +0.01
+  def_pass_oe_faced        receiving  next gain +0.006% (-0.009 to +0.022) range score +0.013% copies' max +0.007% z +0.63 p 0.11250 bh False discovery False cover 1.00 played-gap +0.00
+  off_no_huddle            receiving  rest gain +0.010% (-0.003 to +0.024) range score -0.030% copies' max +0.024% z +1.26 p 0.11363 bh False discovery False cover 1.00 played-gap +0.00
+  pl_deep_share            rushing    next gain +0.028% (-0.047 to +0.101) range score +0.071% copies' max +0.048% z +0.60 p 0.11592 bh False discovery False cover 0.85 played-gap +0.16
+  def_pass_epa             receiving  rest gain +0.014% (-0.005 to +0.031) range score -0.042% copies' max +0.015% z +1.24 p 0.11613 bh False discovery False cover 1.00 played-gap +0.00
+  qb_cpoe                  team       rest gain +0.465% (-0.140 to +1.076) range score +0.004% copies' max +0.634% z +1.22 p 0.11809 bh False discovery False cover 0.94 played-gap +0.00
+  off_plays                passing    rest gain +0.084% (-0.027 to +0.201) range score +0.036% copies' max +0.179% z +1.20 p 0.12023 bh False discovery False cover 1.00 played-gap +0.00
+  def_series_success       receiving  next gain +0.016% (-0.034 to +0.063) range score +0.013% copies' max +0.009% z +0.56 p 0.12176 bh False discovery False cover 1.00 played-gap +0.00
+  pl_adot                  rushing    rest gain +0.004% (-0.004 to +0.014) range score -0.012% copies' max +0.101% z +0.74 p 0.12210 bh False discovery False cover 0.85 played-gap +0.16
+  off_faced_box            team       rest gain +0.441% (-0.195 to +1.065) range score +0.181% copies' max +0.167% z +1.17 p 0.12290 bh False discovery False cover 0.89 played-gap +0.00
+  def_box                  passing    next gain +0.053% (-0.107 to +0.207) range score -0.236% copies' max +0.080% z +0.56 p 0.12357 bh False discovery False cover 0.87 played-gap +0.16
+  qb_runs                  team       rest gain +0.046% (-0.016 to +0.112) range score -0.752% copies' max +0.704% z +1.16 p 0.12415 bh False discovery False cover 0.94 played-gap +0.00
+  pl_yards_per_carry       receiving  rest gain +0.003% (-0.005 to +0.011) range score -0.026% copies' max +0.034% z +0.66 p 0.12519 bh False discovery False cover 0.25 played-gap -0.01
+  def_pass_epa             team       rest gain +0.148% (-0.058 to +0.364) range score -0.032% copies' max +0.071% z +1.11 p 0.12897 bh False discovery False cover 1.00 played-gap +0.00
+  def_plays_allowed        team       next gain +0.015% (-0.033 to +0.065) range score -0.050% copies' max +0.243% z +0.52 p 0.12992 bh False discovery False cover 1.00 played-gap +0.00
+  def_rushers              rushing    rest gain +0.005% (-0.003 to +0.013) range score -0.008% copies' max +0.008% z +1.10 p 0.13057 bh False discovery False cover 0.88 played-gap +0.07
+  def_rush_epa             rushing    rest gain +0.024% (-0.011 to +0.059) range score +0.048% copies' max +0.007% z +1.09 p 0.13057 bh False discovery False cover 1.00 played-gap +0.00
+  qb_cpoe                  rushing    next gain +0.004% (-0.010 to +0.019) range score +0.031% copies' max +0.020% z +0.51 p 0.13174 bh False discovery False cover 0.94 played-gap +0.01
+  qb_depth                 team       next gain +0.147% (-0.325 to +0.634) range score +0.047% copies' max +0.097% z +0.50 p 0.13228 bh False discovery False cover 0.94 played-gap +0.00
+  off_21                   team       next gain +0.033% (-0.076 to +0.142) range score +0.113% copies' max +0.193% z +0.50 p 0.13410 bh False discovery False cover 0.89 played-gap +0.00
+  pl_cushion               receiving  rest gain +0.014% (-0.034 to +0.065) range score +0.046% copies' max +0.071% z +0.49 p 0.13447 bh False discovery False cover 0.38 played-gap +0.18
+  off_long_td              team       rest gain +0.055% (-0.029 to +0.137) range score +0.159% copies' max +0.440% z +1.06 p 0.13450 bh False discovery False cover 1.00 played-gap +0.00
+  off_pace_oe              team       rest gain +0.353% (-0.220 to +0.873) range score -0.458% copies' max +0.683% z +1.06 p 0.13450 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays                qb_rushing rest gain +0.584% (-0.268 to +1.446) range score -0.354% copies' max +0.179% z +1.06 p 0.13450 bh False discovery False cover 1.00 played-gap +0.00
+  def_stuff_rate           rushing    rest gain +0.005% (-0.002 to +0.013) range score +0.005% copies' max +0.008% z +1.04 p 0.13593 bh False discovery False cover 1.00 played-gap +0.00
+  pl_onfield_proe          receiving  rest gain +0.002% (-0.009 to +0.014) range score +0.000% copies' max +0.079% z +0.34 p 0.13756 bh False discovery False cover 0.71 played-gap +0.14
+  def_two_high             team       rest gain +0.056% (-0.034 to +0.141) range score +0.077% copies' max +0.073% z +0.99 p 0.14128 bh False discovery False cover 0.68 played-gap +0.00
+  def_rush_epa             qb_rushing next gain +0.029% (-0.081 to +0.137) range score -0.045% copies' max +0.045% z +0.45 p 0.14462 bh False discovery False cover 1.00 played-gap +0.00
+  off_fumble_luck          rushing    next gain +0.004% (-0.010 to +0.019) range score -0.003% copies' max +0.018% z +0.44 p 0.14625 bh False discovery False cover 1.00 played-gap +0.00
+  off_play_action_oe       passing    rest gain +0.057% (-0.036 to +0.152) range score +0.096% copies' max +0.138% z +0.95 p 0.14627 bh False discovery False cover 0.31 played-gap +0.01
+  off_long_td              qb_rushing next gain +0.053% (-0.140 to +0.254) range score +0.244% copies' max +0.062% z +0.43 p 0.14752 bh False discovery False cover 1.00 played-gap +0.00
+  off_pistol               team       rest gain +0.120% (-0.096 to +0.318) range score -0.319% copies' max +1.335% z +0.93 p 0.14948 bh False discovery False cover 0.89 played-gap +0.00
+  def_nickel               rushing    rest gain +0.015% (-0.011 to +0.042) range score +0.004% copies' max +0.012% z +0.93 p 0.15020 bh False discovery False cover 0.88 played-gap +0.07
+  def_sack_rate            receiving  next gain +0.010% (-0.033 to +0.051) range score -0.024% copies' max -0.002% z +0.42 p 0.15188 bh False discovery False cover 1.00 played-gap +0.00
+  pl_adot                  rushing    next gain +0.008% (-0.024 to +0.041) range score -0.076% copies' max +0.039% z +0.41 p 0.15456 bh False discovery False cover 0.85 played-gap +0.16
+  def_box                  rushing    rest gain +0.001% (-0.000 to +0.002) range score +0.004% copies' max +0.005% z +0.88 p 0.15466 bh False discovery False cover 0.88 played-gap +0.07
+  def_explosive            receiving  rest gain +0.008% (-0.007 to +0.021) range score -0.017% copies' max +0.008% z +0.87 p 0.15590 bh False discovery False cover 1.00 played-gap +0.00
+  qb_runs                  receiving  next gain +0.004% (-0.011 to +0.019) range score -0.023% copies' max +0.001% z +0.39 p 0.15732 bh False discovery False cover 0.94 played-gap +0.01
+  off_faced_man            passing    next gain +0.032% (-0.109 to +0.163) range score +0.215% copies' max +0.015% z +0.38 p 0.15968 bh False discovery False cover 0.66 played-gap +0.08
+  def_explosive            team       next gain +0.054% (-0.177 to +0.289) range score +0.210% copies' max +0.271% z +0.38 p 0.15968 bh False discovery False cover 1.00 played-gap +0.00
+  pl_yac_oe                receiving  next gain +0.002% (-0.007 to +0.011) range score -0.025% copies' max +0.021% z +0.36 p 0.16383 bh False discovery False cover 0.86 played-gap +0.20
+  pl_cushion               receiving  next gain +0.006% (-0.019 to +0.030) range score -0.000% copies' max +0.016% z +0.37 p 0.16383 bh False discovery False cover 0.38 played-gap +0.18
+  off_finishing            passing    rest gain +0.062% (-0.063 to +0.195) range score -0.367% copies' max +1.098% z +0.79 p 0.16429 bh False discovery False cover 1.00 played-gap +0.00
+  def_box                  team       rest gain +0.051% (-0.057 to +0.158) range score +0.023% copies' max +0.238% z +0.77 p 0.16679 bh False discovery False cover 0.89 played-gap +0.00
+  off_time_to_throw        rushing    next gain +0.005% (-0.019 to +0.030) range score -0.028% copies' max +0.021% z +0.34 p 0.16766 bh False discovery False cover 0.88 played-gap +0.07
+  off_go_oe                rushing    next gain +0.005% (-0.019 to +0.030) range score +0.011% copies' max +0.065% z +0.34 p 0.16930 bh False discovery False cover 1.00 played-gap +0.00
+  off_return_td            rushing    next gain +0.010% (-0.042 to +0.058) range score +0.086% copies' max +0.046% z +0.32 p 0.17238 bh False discovery False cover 1.00 played-gap +0.00
+  off_td_over_hindsight    team       next gain +0.017% (-0.080 to +0.104) range score +0.066% copies' max +0.241% z +0.30 p 0.17529 bh False discovery False cover 1.00 played-gap +0.00
+  off_rush_epa             qb_rushing next gain +0.016% (-0.071 to +0.103) range score +0.208% copies' max +0.075% z +0.30 p 0.17692 bh False discovery False cover 1.00 played-gap +0.00
+  off_shotgun              qb_rushing next gain +0.018% (-0.085 to +0.114) range score +0.019% copies' max +0.110% z +0.29 p 0.17764 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_blitz          passing    next gain +0.028% (-0.128 to +0.190) range score +0.051% copies' max +0.133% z +0.29 p 0.17910 bh False discovery False cover 0.87 played-gap +0.16
+  def_rush_epa             team       next gain +0.035% (-0.172 to +0.237) range score +0.054% copies' max +0.313% z +0.28 p 0.18127 bh False discovery False cover 1.00 played-gap +0.00
+  def_int_rate             team       next gain +0.020% (-0.108 to +0.141) range score -0.114% copies' max +0.156% z +0.26 p 0.18980 bh False discovery False cover 1.00 played-gap +0.00
+  off_pace_oe              rushing    next gain +0.011% (-0.061 to +0.077) range score +0.069% copies' max +0.026% z +0.25 p 0.19180 bh False discovery False cover 1.00 played-gap +0.00
+  def_explosive            rushing    rest gain +0.000% (-0.000 to +0.000) range score -0.004% copies' max +0.007% z +0.72 p 0.19622 bh False discovery False cover 1.00 played-gap +0.00
+  def_int_rate             rushing    rest gain +0.000% (-0.000 to +0.000) range score -0.003% copies' max +0.007% z +0.72 p 0.19622 bh False discovery False cover 1.00 played-gap +0.00
+  def_man                  rushing    rest gain +0.000% (-0.000 to +0.000) range score -0.000% copies' max +0.001% z +0.72 p 0.19622 bh False discovery False cover 0.66 played-gap +0.04
+  def_two_high             rushing    rest gain +0.000% (-0.000 to +0.000) range score -0.000% copies' max +0.008% z +0.72 p 0.19622 bh False discovery False cover 0.66 played-gap +0.04
+  qb_sack                  passing    rest gain +0.127% (-0.177 to +0.433) range score +0.092% copies' max +0.367% z +0.69 p 0.19907 bh False discovery False cover 0.94 played-gap +0.11
+  qb_runs                  team       next gain +0.003% (-0.016 to +0.022) range score -0.006% copies' max +0.295% z +0.22 p 0.19960 bh False discovery False cover 0.94 played-gap +0.00
+  off_scramble             qb_rushing next gain +0.027% (-0.178 to +0.230) range score +0.018% copies' max +0.064% z +0.22 p 0.20123 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             passing    next gain +0.007% (-0.048 to +0.058) range score +0.043% copies' max +0.060% z +0.22 p 0.20178 bh False discovery False cover 1.00 played-gap +0.00
+  off_tempo                passing    next gain +0.007% (-0.051 to +0.058) range score -0.028% copies' max +0.113% z +0.20 p 0.20577 bh False discovery False cover 1.00 played-gap +0.00
+  off_near_misses          team       rest gain +0.100% (-0.168 to +0.360) range score +0.165% copies' max +0.328% z +0.62 p 0.20781 bh False discovery False cover 1.00 played-gap +0.00
+  def_rush_epa             receiving  rest gain +0.005% (-0.007 to +0.017) range score -0.046% copies' max +0.022% z +0.61 p 0.20817 bh False discovery False cover 1.00 played-gap +0.00
+  def_series_success       passing    rest gain +0.046% (-0.080 to +0.172) range score -0.057% copies' max +0.039% z +0.60 p 0.20924 bh False discovery False cover 1.00 played-gap +0.00
+  def_explosive            team       rest gain +0.045% (-0.082 to +0.167) range score -0.133% copies' max +0.053% z +0.59 p 0.21156 bh False discovery False cover 1.00 played-gap +0.00
+  def_man                  rushing    next gain +0.004% (-0.029 to +0.039) range score +0.018% copies' max +0.019% z +0.18 p 0.21285 bh False discovery False cover 0.66 played-gap +0.04
+  pl_onfield_proe          rushing    next gain +0.002% (-0.013 to +0.015) range score +0.047% copies' max +0.068% z +0.17 p 0.21329 bh False discovery False cover 0.71 played-gap +0.12
+  off_pistol               team       next gain +0.006% (-0.051 to +0.061) range score +0.076% copies' max +0.189% z +0.17 p 0.21430 bh False discovery False cover 0.89 played-gap +0.00
+  off_scramble             passing    next gain +0.028% (-0.244 to +0.307) range score -0.051% copies' max +0.132% z +0.16 p 0.21521 bh False discovery False cover 1.00 played-gap +0.00
+  off_scramble             team       rest gain +0.026% (-0.052 to +0.101) range score -0.001% copies' max +0.339% z +0.54 p 0.21816 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_two_high       passing    next gain +0.013% (-0.138 to +0.152) range score +0.176% copies' max +0.071% z +0.15 p 0.21920 bh False discovery False cover 0.66 played-gap +0.08
+  off_time_to_throw        receiving  next gain +0.001% (-0.005 to +0.006) range score -0.008% copies' max +0.005% z +0.15 p 0.22029 bh False discovery False cover 0.89 played-gap +0.06
+  off_series_success       rushing    next gain +0.007% (-0.076 to +0.090) range score +0.023% copies' max +0.014% z +0.14 p 0.22355 bh False discovery False cover 1.00 played-gap +0.00
+  off_play_action_oe       rushing    next gain +0.006% (-0.061 to +0.070) range score +0.061% copies' max +0.014% z +0.13 p 0.22754 bh False discovery False cover 0.30 played-gap +0.04
+  pl_goal_share            receiving  next gain +0.000% (-0.006 to +0.007) range score -0.002% copies' max +0.042% z +0.09 p 0.23338 bh False discovery False cover 0.88 played-gap +0.18
+  def_nickel               passing    rest gain +0.027% (-0.080 to +0.129) range score -0.160% copies' max +0.059% z +0.43 p 0.23493 bh False discovery False cover 0.87 played-gap +0.16
+  off_goal_pass_share      passing    next gain +0.007% (-0.096 to +0.103) range score -0.378% copies' max +0.102% z +0.11 p 0.23553 bh False discovery False cover 1.00 played-gap +0.00
+  off_td_over_hindsight    qb_rushing next gain +0.013% (-0.189 to +0.235) range score +0.000% copies' max +0.065% z +0.10 p 0.24043 bh False discovery False cover 1.00 played-gap +0.00
+  pl_role_gap              rushing    next gain +0.003% (-0.068 to +0.071) range score +0.043% copies' max +0.092% z +0.08 p 0.24111 bh False discovery False cover 0.72 played-gap +0.12
+  def_series_success       passing    next gain +0.021% (-0.364 to +0.413) range score -0.079% copies' max +0.099% z +0.09 p 0.24297 bh False discovery False cover 1.00 played-gap +0.00
+  def_dime                 team       next gain +0.009% (-0.171 to +0.203) range score -0.311% copies' max +0.135% z +0.08 p 0.24406 bh False discovery False cover 0.89 played-gap +0.00
+  def_explosive            passing    rest gain +0.029% (-0.138 to +0.171) range score -0.088% copies' max +0.072% z +0.31 p 0.24848 bh False discovery False cover 1.00 played-gap +0.00
+  qb_depth                 team       rest gain +0.073% (-0.332 to +0.488) range score -1.329% copies' max +0.054% z +0.29 p 0.25169 bh False discovery False cover 0.94 played-gap +0.00
+  off_rush_epa             qb_rushing rest gain +0.021% (-0.102 to +0.142) range score +0.127% copies' max +0.550% z +0.28 p 0.25241 bh False discovery False cover 1.00 played-gap +0.00
+  def_nickel               qb_rushing rest gain +0.003% (-0.015 to +0.020) range score +0.010% copies' max +0.012% z +0.25 p 0.25526 bh False discovery False cover 0.87 played-gap +0.16
+  def_explosive            rushing    next gain +0.002% (-0.104 to +0.102) range score -0.027% copies' max +0.014% z +0.03 p 0.26093 bh False discovery False cover 1.00 played-gap +0.00
+  pl_xfp_per_chance        receiving  next gain +0.000% (-0.004 to +0.005) range score -0.014% copies' max +0.006% z +0.02 p 0.26121 bh False discovery False cover 0.88 played-gap +0.18
+  off_pass_epa             rushing    next gain +0.002% (-0.109 to +0.103) range score +0.008% copies' max +0.018% z +0.02 p 0.26456 bh False discovery False cover 1.00 played-gap +0.00
+  off_kicking              passing    next gain +0.001% (-0.050 to +0.055) range score -0.227% copies' max +0.058% z +0.02 p 0.26565 bh False discovery False cover 1.00 played-gap +0.00
+  off_11                   rushing    next gain +0.000% (-0.024 to +0.025) range score +0.016% copies' max +0.058% z +0.01 p 0.26855 bh False discovery False cover 0.88 played-gap +0.07
+  off_tempo                passing    rest gain +0.024% (-0.285 to +0.328) range score -0.030% copies' max +0.374% z +0.13 p 0.27542 bh False discovery False cover 1.00 played-gap +0.00
+  off_pistol               passing    rest gain +0.031% (-0.378 to +0.432) range score +0.062% copies' max +0.168% z +0.13 p 0.27542 bh False discovery False cover 0.87 played-gap +0.16
+  off_faced_box            qb_rushing rest gain +0.056% (-0.702 to +0.867) range score -0.242% copies' max +0.547% z +0.12 p 0.27649 bh False discovery False cover 0.87 played-gap +0.16
+  def_blitz                rushing    rest gain +0.000% (-0.004 to +0.004) range score +0.003% copies' max +0.005% z +0.11 p 0.27738 bh False discovery False cover 0.88 played-gap +0.07
+  qb_time_to_throw         passing    next gain -0.001% (-0.111 to +0.100) range score -0.321% copies' max +0.136% z -0.01 p 0.27799 bh False discovery False cover 0.88 played-gap +0.20
+  def_series_success       qb_rushing next gain -0.001% (-0.056 to +0.055) range score -0.067% copies' max +0.036% z -0.02 p 0.27962 bh False discovery False cover 1.00 played-gap +0.00
+  qb_time_to_throw         passing    rest gain +0.012% (-0.215 to +0.235) range score +0.000% copies' max +0.285% z +0.09 p 0.28077 bh False discovery False cover 0.88 played-gap +0.20
+  pl_points_oe             rushing    rest gain -0.121% (-0.366 to +0.133) range score +0.153% copies' max +0.068% z -0.81 p 0.28130 bh False discovery False cover 0.95 played-gap +0.07
+  def_dime                 rushing    next gain -0.001% (-0.040 to +0.039) range score -0.050% copies' max +0.015% z -0.02 p 0.28162 bh False discovery False cover 0.88 played-gap +0.07
+  def_nickel               qb_rushing next gain -0.003% (-0.198 to +0.191) range score +0.107% copies' max +0.060% z -0.03 p 0.28434 bh False discovery False cover 0.87 played-gap +0.16
+  off_go_oe                qb_rushing rest gain +0.006% (-0.152 to +0.172) range score -0.213% copies' max +0.528% z +0.06 p 0.28559 bh False discovery False cover 1.00 played-gap +0.00
+  off_rush_epa             receiving  rest gain +0.003% (-0.072 to +0.077) range score +0.146% copies' max +0.032% z +0.05 p 0.28666 bh False discovery False cover 1.00 played-gap +0.00
+  off_kicking              qb_rushing rest gain +0.000% (-0.011 to +0.013) range score +0.003% copies' max +0.592% z +0.05 p 0.28791 bh False discovery False cover 1.00 played-gap +0.00
+  off_pistol               rushing    next gain -0.001% (-0.033 to +0.030) range score -0.028% copies' max +0.037% z -0.04 p 0.28888 bh False discovery False cover 0.88 played-gap +0.07
+  off_12                   qb_rushing next gain -0.009% (-0.320 to +0.314) range score -0.396% copies' max +0.057% z -0.05 p 0.29124 bh False discovery False cover 0.87 played-gap +0.16
+  off_rush_epa             team       rest gain +0.002% (-0.182 to +0.174) range score -0.002% copies' max +0.143% z +0.02 p 0.29130 bh False discovery False cover 1.00 played-gap +0.00
+  def_rushers              receiving  rest gain +0.000% (-0.005 to +0.005) range score -0.019% copies' max +0.007% z +0.02 p 0.29272 bh False discovery False cover 0.89 played-gap +0.06
+  off_faced_man            qb_rushing rest gain +0.001% (-0.151 to +0.165) range score +0.106% copies' max +0.772% z +0.02 p 0.29326 bh False discovery False cover 0.66 played-gap +0.08
+  def_int_rate             receiving  rest gain +0.000% (-0.014 to +0.014) range score -0.032% copies' max +0.007% z +0.01 p 0.29379 bh False discovery False cover 1.00 played-gap +0.00
+  off_avg_wp               qb_rushing next gain -0.007% (-0.165 to +0.157) range score -0.224% copies' max +0.078% z -0.07 p 0.29868 bh False discovery False cover 1.00 played-gap +0.00
+  pl_proe_plusminus        rushing    next gain -0.002% (-0.022 to +0.017) range score +0.031% copies' max +0.087% z -0.16 p 0.29985 bh False discovery False cover 0.71 played-gap +0.12
+  off_return_td            team       next gain -0.003% (-0.078 to +0.071) range score -0.058% copies' max +0.255% z -0.08 p 0.30303 bh False discovery False cover 1.00 played-gap +0.00
+  def_stuff_rate           passing    rest gain -0.000% (-0.244 to +0.221) range score -0.335% copies' max +0.192% z -0.00 p 0.30574 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            qb_rushing rest gain +0.000% (-0.000 to +0.000) range score +0.036% copies' max +0.005% z +0.00 p 0.30574 bh False discovery False cover 1.00 played-gap +0.00
+  off_play_action_oe       qb_rushing rest gain +0.000% (-0.000 to +0.000) range score +0.000% copies' max +0.040% z +0.00 p 0.30574 bh False discovery False cover 0.31 played-gap +0.01
+  off_kicking              team       next gain -0.001% (-0.028 to +0.023) range score +0.023% copies' max +0.249% z -0.09 p 0.30811 bh False discovery False cover 1.00 played-gap +0.00
+  off_21                   team       rest gain -0.007% (-0.504 to +0.448) range score -0.346% copies' max +0.078% z -0.02 p 0.30824 bh False discovery False cover 0.89 played-gap +0.00
+  off_goal_pass_share      team       rest gain -0.001% (-0.055 to +0.051) range score -0.063% copies' max +0.254% z -0.03 p 0.30860 bh False discovery False cover 1.00 played-gap +0.00
+  def_explosive            qb_rushing rest gain -0.001% (-0.049 to +0.042) range score +0.079% copies' max +0.101% z -0.04 p 0.31092 bh False discovery False cover 1.00 played-gap +0.00
+  def_two_high             receiving  rest gain -0.000% (-0.020 to +0.019) range score +0.020% copies' max +0.020% z -0.04 p 0.31092 bh False discovery False cover 0.68 played-gap +0.04
+  off_fumble_luck          passing    rest gain -0.008% (-0.332 to +0.305) range score -0.057% copies' max +0.329% z -0.04 p 0.31145 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_oe              rushing    next gain -0.002% (-0.034 to +0.028) range score -0.026% copies' max +0.019% z -0.10 p 0.31156 bh False discovery False cover 1.00 played-gap +0.00
+  off_depth                team       next gain -0.007% (-0.107 to +0.094) range score -0.044% copies' max +0.241% z -0.12 p 0.31591 bh False discovery False cover 1.00 played-gap +0.00
+  pl_trust_oe              receiving  rest gain -0.018% (-0.050 to +0.011) range score -0.023% copies' max +0.062% z -1.01 p 0.31685 bh False discovery False cover 0.71 played-gap +0.14
+  pl_before_contact        rushing    rest gain -0.010% (-0.027 to +0.005) range score -0.045% copies' max +0.031% z -1.01 p 0.31685 bh False discovery False cover 0.62 played-gap +0.12
+  def_int_rate             passing    rest gain -0.006% (-0.103 to +0.087) range score -0.005% copies' max +0.141% z -0.11 p 0.32251 bh False discovery False cover 1.00 played-gap +0.00
+  qb_cpoe                  qb_rushing rest gain -0.000% (-0.000 to +0.000) range score -0.024% copies' max +0.746% z -0.11 p 0.32305 bh False discovery False cover 0.94 played-gap +0.11
+  off_fumble_luck          qb_rushing next gain -0.009% (-0.119 to +0.097) range score -0.134% copies' max +0.074% z -0.14 p 0.32372 bh False discovery False cover 1.00 played-gap +0.00
+  def_nickel               rushing    next gain -0.003% (-0.037 to +0.033) range score +0.004% copies' max +0.040% z -0.14 p 0.32589 bh False discovery False cover 0.88 played-gap +0.07
+  off_sack_rate            qb_rushing rest gain -0.033% (-0.428 to +0.405) range score -0.192% copies' max +0.698% z -0.13 p 0.32697 bh False discovery False cover 1.00 played-gap +0.00
+  off_heavy                team       next gain -0.008% (-0.095 to +0.078) range score -0.024% copies' max +0.285% z -0.15 p 0.32952 bh False discovery False cover 0.89 played-gap +0.00
+  def_plays_allowed        qb_rushing rest gain -0.043% (-0.442 to +0.398) range score -0.255% copies' max +0.021% z -0.17 p 0.33553 bh False discovery False cover 1.00 played-gap +0.00
+  def_box                  qb_rushing rest gain -0.043% (-0.442 to +0.398) range score -0.189% copies' max +0.017% z -0.17 p 0.33553 bh False discovery False cover 0.87 played-gap +0.16
+  off_int_rate             qb_rushing rest gain -0.043% (-0.442 to +0.398) range score -0.246% copies' max +0.544% z -0.17 p 0.33571 bh False discovery False cover 1.00 played-gap +0.00
+  off_goal_pass_share      receiving  next gain -0.002% (-0.025 to +0.018) range score -0.005% copies' max +0.006% z -0.17 p 0.33606 bh False discovery False cover 1.00 played-gap +0.00
+  off_11                   team       next gain -0.006% (-0.067 to +0.055) range score -0.102% copies' max +0.336% z -0.17 p 0.33696 bh False discovery False cover 0.89 played-gap +0.00
+  off_kicking              rushing    rest gain -0.005% (-0.052 to +0.043) range score +0.025% copies' max +0.022% z -0.18 p 0.34071 bh False discovery False cover 1.00 played-gap +0.00
+  def_long_td              qb_rushing rest gain -0.000% (-0.005 to +0.004) range score -0.023% copies' max +0.063% z -0.18 p 0.34267 bh False discovery False cover 1.00 played-gap +0.00
+  off_sack_rate            team       next gain -0.016% (-0.160 to +0.130) range score -0.110% copies' max +0.262% z -0.19 p 0.34277 bh False discovery False cover 1.00 played-gap +0.00
+  off_scramble             passing    rest gain -0.032% (-0.321 to +0.267) range score -0.149% copies' max +0.626% z -0.19 p 0.34427 bh False discovery False cover 1.00 played-gap +0.00
+  off_depth                receiving  next gain -0.001% (-0.007 to +0.005) range score -0.003% copies' max +0.005% z -0.20 p 0.34458 bh False discovery False cover 1.00 played-gap +0.00
+  off_go_oe                receiving  next gain -0.003% (-0.027 to +0.021) range score -0.013% copies' max +0.009% z -0.20 p 0.34549 bh False discovery False cover 1.00 played-gap +0.00
+  pl_goal_share            receiving  rest gain -0.008% (-0.019 to +0.003) range score -0.028% copies' max +0.122% z -1.26 p 0.34621 bh False discovery False cover 0.88 played-gap +0.18
+  off_avg_wp               team       rest gain -0.023% (-0.218 to +0.160) range score -0.303% copies' max +0.913% z -0.20 p 0.34856 bh False discovery False cover 1.00 played-gap +0.00
+  def_man                  qb_rushing next gain -0.037% (-0.319 to +0.255) range score +0.197% copies' max +0.080% z -0.22 p 0.35039 bh False discovery False cover 0.66 played-gap +0.08
+  qb_int                   passing    next gain -0.031% (-0.263 to +0.207) range score -0.109% copies' max +0.164% z -0.22 p 0.35039 bh False discovery False cover 0.94 played-gap +0.11
+  off_sack_rate            qb_rushing next gain -0.004% (-0.031 to +0.024) range score -0.080% copies' max +0.078% z -0.22 p 0.35293 bh False discovery False cover 1.00 played-gap +0.00
+  off_scramble             team       next gain -0.004% (-0.033 to +0.027) range score +0.029% copies' max +0.154% z -0.22 p 0.35311 bh False discovery False cover 1.00 played-gap +0.00
+  off_tempo                qb_rushing rest gain -0.058% (-0.454 to +0.384) range score -0.242% copies' max +0.611% z -0.23 p 0.35337 bh False discovery False cover 1.00 played-gap +0.00
+  def_int_rate             team       rest gain -0.003% (-0.024 to +0.019) range score -0.096% copies' max +0.076% z -0.23 p 0.35373 bh False discovery False cover 1.00 played-gap +0.00
+  def_plays_allowed        rushing    next gain -0.014% (-0.118 to +0.084) range score -0.019% copies' max +0.030% z -0.22 p 0.35402 bh False discovery False cover 1.00 played-gap +0.00
+  def_int_rate             receiving  next gain -0.003% (-0.024 to +0.019) range score -0.015% copies' max +0.011% z -0.23 p 0.35475 bh False discovery False cover 1.00 played-gap +0.00
+  off_12                   rushing    next gain -0.015% (-0.129 to +0.091) range score -0.041% copies' max +0.025% z -0.23 p 0.35565 bh False discovery False cover 0.88 played-gap +0.07
+  off_faced_man            team       next gain -0.006% (-0.047 to +0.035) range score -0.021% copies' max +0.428% z -0.23 p 0.35692 bh False discovery False cover 0.68 played-gap +0.00
+  off_faced_blitz          receiving  next gain -0.001% (-0.009 to +0.007) range score -0.006% copies' max +0.001% z -0.23 p 0.35692 bh False discovery False cover 0.89 played-gap +0.06
+  off_pass_epa             qb_rushing rest gain -0.009% (-0.066 to +0.048) range score -0.067% copies' max +0.541% z -0.27 p 0.36300 bh False discovery False cover 1.00 played-gap +0.00
+  def_series_success       team       rest gain -0.135% (-0.985 to +0.690) range score -0.067% copies' max +0.094% z -0.27 p 0.36372 bh False discovery False cover 1.00 played-gap +0.00
+  def_plays_allowed        rushing    rest gain -0.001% (-0.005 to +0.003) range score +0.002% copies' max +0.007% z -0.28 p 0.36425 bh False discovery False cover 1.00 played-gap +0.00
+  pl_xfp_per_chance        rushing    rest gain -0.155% (-0.344 to +0.019) range score -0.408% copies' max -0.017% z -1.41 p 0.36476 bh False discovery False cover 0.90 played-gap +0.13
+  qb_runs                  receiving  rest gain -0.004% (-0.028 to +0.020) range score -0.010% copies' max +0.051% z -0.28 p 0.36479 bh False discovery False cover 0.94 played-gap +0.01
+  off_21                   qb_rushing rest gain -0.124% (-0.811 to +0.628) range score -0.117% copies' max +1.360% z -0.28 p 0.36497 bh False discovery False cover 0.87 played-gap +0.16
+  off_depth                rushing    next gain -0.004% (-0.030 to +0.022) range score -0.051% copies' max +0.046% z -0.26 p 0.36600 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_two_high       rushing    next gain -0.018% (-0.135 to +0.102) range score +0.102% copies' max +0.033% z -0.26 p 0.36763 bh False discovery False cover 0.66 played-gap +0.04
+  pl_goal_share            rushing    rest gain -0.098% (-0.212 to +0.010) range score +0.006% copies' max +0.249% z -1.45 p 0.36785 bh False discovery False cover 0.90 played-gap +0.13
+  off_return_td            passing    next gain -0.013% (-0.097 to +0.071) range score +0.037% copies' max +0.131% z -0.26 p 0.36799 bh False discovery False cover 1.00 played-gap +0.00
+  off_td_over_hindsight    team       rest gain -0.044% (-0.292 to +0.170) range score -0.036% copies' max +0.275% z -0.31 p 0.36943 bh False discovery False cover 1.00 played-gap +0.00
+  off_rush_epa             passing    rest gain -0.035% (-0.214 to +0.153) range score +0.244% copies' max +0.374% z -0.32 p 0.37067 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays_per_drive      rushing    next gain -0.010% (-0.069 to +0.053) range score -0.055% copies' max +0.017% z -0.27 p 0.37235 bh False discovery False cover 1.00 played-gap +0.00
+  def_plays_allowed        qb_rushing next gain -0.036% (-0.243 to +0.190) range score -0.060% copies' max +0.019% z -0.27 p 0.37253 bh False discovery False cover 1.00 played-gap +0.00
+  def_series_success       receiving  rest gain -0.005% (-0.026 to +0.018) range score -0.049% copies' max +0.011% z -0.35 p 0.37549 bh False discovery False cover 1.00 played-gap +0.00
+  qb_depth                 rushing    next gain -0.003% (-0.022 to +0.016) range score -0.044% copies' max +0.074% z -0.28 p 0.37561 bh False discovery False cover 0.94 played-gap +0.01
+  off_deep_rate            qb_rushing next gain -0.017% (-0.117 to +0.081) range score +0.008% copies' max +0.164% z -0.28 p 0.37743 bh False discovery False cover 1.00 played-gap +0.00
+  def_pass_epa             qb_rushing rest gain -0.009% (-0.050 to +0.031) range score -0.012% copies' max +0.405% z -0.36 p 0.37852 bh False discovery False cover 1.00 played-gap +0.00
+  off_go_oe                team       next gain -0.016% (-0.100 to +0.071) range score -0.018% copies' max +0.289% z -0.30 p 0.38178 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_oe              team       rest gain -0.124% (-0.632 to +0.400) range score -0.086% copies' max +0.278% z -0.39 p 0.38263 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             rushing    next gain -0.003% (-0.021 to +0.016) range score +0.032% copies' max +0.011% z -0.30 p 0.38487 bh False discovery False cover 1.00 played-gap +0.00
+  qb_int                   qb_rushing rest gain -0.103% (-0.499 to +0.328) range score -0.123% copies' max +0.493% z -0.41 p 0.38798 bh False discovery False cover 0.94 played-gap +0.11
+  off_goal_pass_share      receiving  rest gain -0.005% (-0.023 to +0.014) range score -0.029% copies' max +0.046% z -0.41 p 0.38798 bh False discovery False cover 1.00 played-gap +0.00
+  off_finishing            qb_rushing next gain -0.019% (-0.119 to +0.079) range score -0.195% copies' max +0.030% z -0.32 p 0.39049 bh False discovery False cover 1.00 played-gap +0.00
+  off_td_over_hindsight    rushing    next gain -0.015% (-0.087 to +0.056) range score +0.053% copies' max +0.023% z -0.32 p 0.39321 bh False discovery False cover 1.00 played-gap +0.00
+  off_deep_rate            rushing    next gain -0.004% (-0.024 to +0.016) range score +0.040% copies' max +0.071% z -0.32 p 0.39340 bh False discovery False cover 1.00 played-gap +0.00
+  off_21                   qb_rushing next gain -0.036% (-0.211 to +0.165) range score -0.011% copies' max +0.031% z -0.33 p 0.39376 bh False discovery False cover 0.87 played-gap +0.16
+  qb_sack                  rushing    next gain -0.022% (-0.134 to +0.084) range score +0.097% copies' max +0.029% z -0.33 p 0.39467 bh False discovery False cover 0.94 played-gap +0.01
+  off_pace_oe              qb_rushing rest gain -0.195% (-0.888 to +0.549) range score -0.367% copies' max +0.767% z -0.45 p 0.39690 bh False discovery False cover 1.00 played-gap +0.00
+  off_21                   passing    next gain -0.012% (-0.066 to +0.046) range score -0.047% copies' max +0.028% z -0.34 p 0.39920 bh False discovery False cover 0.87 played-gap +0.16
+  off_td_over_hindsight    passing    next gain -0.023% (-0.135 to +0.080) range score -0.158% copies' max +0.058% z -0.34 p 0.40120 bh False discovery False cover 1.00 played-gap +0.00
+  off_series_success       passing    next gain -0.018% (-0.109 to +0.061) range score -0.295% copies' max +0.058% z -0.35 p 0.40247 bh False discovery False cover 1.00 played-gap +0.00
+  off_12                   receiving  next gain -0.002% (-0.011 to +0.007) range score -0.040% copies' max +0.003% z -0.35 p 0.40265 bh False discovery False cover 0.89 played-gap +0.06
+  off_pass_oe              receiving  next gain -0.003% (-0.016 to +0.012) range score -0.001% copies' max +0.016% z -0.35 p 0.40283 bh False discovery False cover 1.00 played-gap +0.00
+  off_play_action_oe       rushing    rest gain -0.003% (-0.015 to +0.008) range score +0.002% copies' max +0.063% z -0.48 p 0.40332 bh False discovery False cover 0.30 played-gap +0.04
+  def_stuff_rate           receiving  next gain -0.002% (-0.010 to +0.007) range score -0.003% copies' max +0.012% z -0.35 p 0.40428 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             team       rest gain -0.084% (-0.362 to +0.194) range score -0.043% copies' max +0.709% z -0.49 p 0.40510 bh False discovery False cover 1.00 played-gap +0.00
+  off_time_to_throw        team       next gain -0.035% (-0.197 to +0.123) range score -0.220% copies' max +0.095% z -0.36 p 0.40682 bh False discovery False cover 0.89 played-gap +0.00
+  def_long_td              rushing    next gain -0.006% (-0.033 to +0.021) range score -0.003% copies' max +0.026% z -0.37 p 0.40809 bh False discovery False cover 1.00 played-gap +0.00
+  qb_depth                 qb_rushing next gain -0.048% (-0.267 to +0.176) range score +0.035% copies' max +0.130% z -0.37 p 0.40954 bh False discovery False cover 0.94 played-gap +0.11
+  off_pistol               rushing    rest gain -0.056% (-0.241 to +0.120) range score -0.050% copies' max +0.002% z -0.51 p 0.41027 bh False discovery False cover 0.88 played-gap +0.07
+  pl_xfp_per_chance        rushing    next gain -0.013% (-0.054 to +0.028) range score -0.101% copies' max +0.054% z -0.51 p 0.41422 bh False discovery False cover 0.90 played-gap +0.13
+  pl_separation            receiving  rest gain -0.067% (-0.133 to -0.005) range score -0.033% copies' max -0.001% z -1.71 p 0.41731 bh False discovery False cover 0.38 played-gap +0.18
+  off_fumble_luck          receiving  rest gain -0.001% (-0.004 to +0.002) range score -0.031% copies' max +0.010% z -0.54 p 0.41830 bh False discovery False cover 1.00 played-gap +0.00
+  def_box                  qb_rushing next gain -0.041% (-0.220 to +0.131) range score -0.104% copies' max +0.032% z -0.40 p 0.41971 bh False discovery False cover 0.87 played-gap +0.16
+  off_faced_blitz          qb_rushing rest gain -0.242% (-0.930 to +0.513) range score -0.230% copies' max +0.716% z -0.56 p 0.42080 bh False discovery False cover 0.87 played-gap +0.16
+  off_series_success       qb_rushing rest gain -0.032% (-0.128 to +0.067) range score -0.191% copies' max +0.602% z -0.56 p 0.42098 bh False discovery False cover 1.00 played-gap +0.00
+  def_dime                 team       rest gain -0.086% (-0.335 to +0.154) range score -0.137% copies' max +0.061% z -0.59 p 0.42829 bh False discovery False cover 0.89 played-gap +0.00
+  off_faced_two_high       qb_rushing next gain -0.044% (-0.208 to +0.139) range score -0.084% copies' max +0.073% z -0.42 p 0.42950 bh False discovery False cover 0.66 played-gap +0.08
+  qb_sack                  qb_rushing rest gain -0.032% (-0.117 to +0.055) range score +0.220% copies' max +0.572% z -0.62 p 0.43364 bh False discovery False cover 0.94 played-gap +0.11
+  qb_depth                 receiving  rest gain -0.005% (-0.017 to +0.007) range score -0.027% copies' max +0.012% z -0.64 p 0.43685 bh False discovery False cover 0.94 played-gap +0.01
+  off_td_over_hindsight    qb_rushing rest gain -0.175% (-0.596 to +0.302) range score -0.523% copies' max +0.979% z -0.64 p 0.43721 bh False discovery False cover 1.00 played-gap +0.00
+  off_pace_oe              passing    rest gain -0.100% (-0.361 to +0.150) range score -0.479% copies' max +0.373% z -0.65 p 0.43739 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_oe              passing    rest gain -0.122% (-0.417 to +0.188) range score +0.251% copies' max +0.367% z -0.68 p 0.44363 bh False discovery False cover 1.00 played-gap +0.00
+  off_heavy                rushing    next gain -0.007% (-0.032 to +0.018) range score +0.002% copies' max +0.028% z -0.46 p 0.44711 bh False discovery False cover 0.88 played-gap +0.07
+  def_box                  passing    rest gain -0.047% (-0.158 to +0.067) range score +0.163% copies' max +0.194% z -0.70 p 0.44720 bh False discovery False cover 0.87 played-gap +0.16
+  qb_int                   rushing    next gain -0.005% (-0.021 to +0.011) range score +0.005% copies' max +0.021% z -0.47 p 0.44801 bh False discovery False cover 0.94 played-gap +0.01
+  off_faced_man            qb_rushing next gain -0.087% (-0.385 to +0.234) range score -0.066% copies' max +0.107% z -0.47 p 0.44819 bh False discovery False cover 0.66 played-gap +0.08
+  pl_proe_plusminus        receiving  rest gain -0.022% (-0.041 to -0.002) range score +0.021% copies' max +0.039% z -1.88 p 0.44822 bh False discovery False cover 0.71 played-gap +0.14
+  pl_broken_tackles        receiving  rest gain -0.002% (-0.003 to -0.000) range score -0.013% copies' max +0.014% z -1.87 p 0.44822 bh False discovery False cover 0.18 played-gap +0.00
+  qb_cpoe                  qb_rushing next gain -0.021% (-0.093 to +0.056) range score -0.101% copies' max +0.077% z -0.47 p 0.45291 bh False discovery False cover 0.94 played-gap +0.11
+  pl_proe_plusminus        receiving  next gain -0.001% (-0.005 to +0.002) range score -0.003% copies' max +0.007% z -0.63 p 0.45595 bh False discovery False cover 0.71 played-gap +0.14
+  def_box                  receiving  rest gain -0.003% (-0.008 to +0.003) range score -0.011% copies' max +0.012% z -0.75 p 0.45737 bh False discovery False cover 0.89 played-gap +0.06
+  def_dime                 qb_rushing rest gain -0.010% (-0.032 to +0.011) range score -0.008% copies' max +0.013% z -0.76 p 0.45951 bh False discovery False cover 0.87 played-gap +0.16
+  off_fumble_luck          team       next gain -0.031% (-0.134 to +0.071) range score +0.043% copies' max +0.209% z -0.49 p 0.45999 bh False discovery False cover 1.00 played-gap +0.00
+  off_go_oe                team       rest gain -0.085% (-0.273 to +0.095) range score -0.084% copies' max +0.554% z -0.77 p 0.46076 bh False discovery False cover 1.00 played-gap +0.00
+  def_explosive            qb_rushing next gain -0.063% (-0.268 to +0.155) range score -0.080% copies' max +0.175% z -0.49 p 0.46144 bh False discovery False cover 1.00 played-gap +0.00
+  qb_runs                  passing    rest gain -0.094% (-0.289 to +0.096) range score -0.485% copies' max +0.411% z -0.80 p 0.46664 bh False discovery False cover 0.94 played-gap +0.11
+  off_no_huddle            passing    next gain -0.007% (-0.027 to +0.015) range score -0.040% copies' max +0.053% z -0.52 p 0.46942 bh False discovery False cover 1.00 played-gap +0.00
+  def_man                  team       rest gain -0.056% (-0.173 to +0.055) range score +0.063% copies' max +0.199% z -0.81 p 0.46985 bh False discovery False cover 0.68 played-gap +0.00
+  off_go_oe                passing    next gain -0.030% (-0.128 to +0.064) range score +0.053% copies' max +0.127% z -0.52 p 0.47015 bh False discovery False cover 1.00 played-gap +0.00
+  def_plays_allowed        passing    next gain -0.040% (-0.168 to +0.083) range score +0.105% copies' max +0.044% z -0.54 p 0.47523 bh False discovery False cover 1.00 played-gap +0.00
+  off_goal_pass_share      team       next gain -0.011% (-0.044 to +0.019) range score +0.013% copies' max +0.214% z -0.55 p 0.47832 bh False discovery False cover 1.00 played-gap +0.00
+  off_return_td            qb_rushing rest gain -0.168% (-0.484 to +0.158) range score -0.074% copies' max +0.425% z -0.86 p 0.47842 bh False discovery False cover 1.00 played-gap +0.00
+  off_heavy                receiving  rest gain -0.011% (-0.031 to +0.009) range score -0.014% copies' max +0.034% z -0.86 p 0.47859 bh False discovery False cover 0.89 played-gap +0.06
+  def_rush_epa             passing    rest gain -0.092% (-0.268 to +0.079) range score +0.195% copies' max +0.060% z -0.87 p 0.47984 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_man            team       rest gain -0.041% (-0.123 to +0.038) range score +0.123% copies' max +0.993% z -0.87 p 0.48038 bh False discovery False cover 0.68 played-gap +0.00
+  off_avg_wp               qb_rushing rest gain -0.152% (-0.447 to +0.130) range score -0.039% copies' max +0.959% z -0.88 p 0.48216 bh False discovery False cover 1.00 played-gap +0.00
+  off_return_td            team       rest gain -0.143% (-0.429 to +0.127) range score -0.240% copies' max +0.472% z -0.90 p 0.48412 bh False discovery False cover 1.00 played-gap +0.00
+  off_series_success       qb_rushing next gain -0.021% (-0.080 to +0.042) range score +0.100% copies' max +0.009% z -0.56 p 0.48430 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays_per_drive      qb_rushing next gain -0.032% (-0.121 to +0.064) range score +0.075% copies' max +0.050% z -0.57 p 0.49011 bh False discovery False cover 1.00 played-gap +0.00
+  off_kicking              team       rest gain -0.045% (-0.129 to +0.030) range score -0.130% copies' max +0.364% z -0.93 p 0.49090 bh False discovery False cover 1.00 played-gap +0.00
+  off_play_action_oe       passing    next gain -0.020% (-0.074 to +0.036) range score +0.021% copies' max +0.041% z -0.58 p 0.49320 bh False discovery False cover 0.31 played-gap +0.01
+  pl_trust_oe              rushing    next gain -0.017% (-0.054 to +0.018) range score -0.122% copies' max +0.029% z -0.78 p 0.49459 bh False discovery False cover 0.72 played-gap +0.12
+  def_long_td              rushing    rest gain -0.003% (-0.009 to +0.003) range score -0.015% copies' max +0.008% z -0.95 p 0.49608 bh False discovery False cover 1.00 played-gap +0.00
+  def_nickel               team       rest gain -0.173% (-0.504 to +0.122) range score -0.229% copies' max +0.107% z -0.96 p 0.49625 bh False discovery False cover 0.89 played-gap +0.00
+  qb_depth                 receiving  next gain -0.003% (-0.012 to +0.006) range score +0.019% copies' max +0.013% z -0.59 p 0.49628 bh False discovery False cover 0.94 played-gap +0.01
+  off_faced_man            receiving  rest gain -0.065% (-0.181 to +0.033) range score +0.169% copies' max +0.023% z -0.98 p 0.50000 bh False discovery False cover 0.68 played-gap +0.04
+  def_pass_oe_faced        qb_rushing rest gain -0.094% (-0.252 to +0.058) range score +0.075% copies' max +0.018% z -0.99 p 0.50071 bh False discovery False cover 1.00 played-gap +0.00
+  def_pass_epa             team       next gain -0.047% (-0.178 to +0.081) range score -0.139% copies' max +0.157% z -0.60 p 0.50191 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             qb_rushing next gain -0.031% (-0.111 to +0.063) range score +0.075% copies' max +0.074% z -0.60 p 0.50227 bh False discovery False cover 1.00 played-gap +0.00
+  off_heavy                team       rest gain -0.350% (-0.966 to +0.199) range score -0.251% copies' max +1.011% z -1.02 p 0.50517 bh False discovery False cover 0.89 played-gap +0.00
+  def_pass_oe_faced        team       rest gain -0.220% (-0.613 to +0.134) range score -0.089% copies' max +0.118% z -1.02 p 0.50571 bh False discovery False cover 1.00 played-gap +0.00
+  qb_runs                  rushing    next gain -0.021% (-0.077 to +0.034) range score -0.117% copies' max +0.070% z -0.61 p 0.50590 bh False discovery False cover 0.94 played-gap +0.01
+  off_kicking              qb_rushing next gain -0.079% (-0.294 to +0.133) range score -0.094% copies' max +0.091% z -0.61 p 0.50662 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            rushing    rest gain -0.003% (-0.007 to +0.001) range score -0.031% copies' max +0.008% z -1.04 p 0.51035 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays                rushing    rest gain -0.097% (-0.259 to +0.047) range score -0.472% copies' max +0.077% z -1.04 p 0.51070 bh False discovery False cover 1.00 played-gap +0.00
+  off_finishing            rushing    rest gain -0.029% (-0.076 to +0.018) range score -0.065% copies' max +0.079% z -1.05 p 0.51213 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays_per_drive      team       rest gain -0.553% (-1.443 to +0.310) range score -0.809% copies' max +0.783% z -1.07 p 0.51605 bh False discovery False cover 1.00 played-gap +0.00
+  def_rush_epa             qb_rushing rest gain -0.103% (-0.263 to +0.054) range score +0.136% copies' max +0.003% z -1.08 p 0.51819 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_blitz          qb_rushing next gain -0.132% (-0.452 to +0.218) range score +0.172% copies' max +0.039% z -0.66 p 0.52187 bh False discovery False cover 0.87 played-gap +0.16
+  def_pass_oe_faced        qb_rushing next gain -0.027% (-0.095 to +0.044) range score -0.072% copies' max +0.077% z -0.66 p 0.52223 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_blitz          team       rest gain -0.275% (-0.682 to +0.112) range score -0.203% copies' max +1.837% z -1.14 p 0.52997 bh False discovery False cover 0.89 played-gap +0.00
+  off_11                   qb_rushing next gain -0.108% (-0.357 to +0.155) range score -0.607% copies' max +0.125% z -0.68 p 0.53221 bh False discovery False cover 0.87 played-gap +0.16
+  off_go_oe                rushing    rest gain -0.054% (-0.134 to +0.022) range score +0.065% copies' max +0.195% z -1.15 p 0.53229 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_box            team       next gain -0.105% (-0.348 to +0.142) range score +0.045% copies' max +0.134% z -0.69 p 0.53493 bh False discovery False cover 0.89 played-gap +0.00
+  off_pass_oe              qb_rushing next gain -0.050% (-0.164 to +0.073) range score +0.018% copies' max +0.040% z -0.70 p 0.53747 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays_per_drive      qb_rushing rest gain -0.069% (-0.166 to +0.026) range score +0.110% copies' max +1.436% z -1.20 p 0.54156 bh False discovery False cover 1.00 played-gap +0.00
+  def_rush_epa             team       rest gain -0.123% (-0.293 to +0.043) range score -0.317% copies' max +0.239% z -1.20 p 0.54245 bh False discovery False cover 1.00 played-gap +0.00
+  qb_sack                  team       rest gain -0.435% (-1.060 to +0.164) range score -0.243% copies' max +0.163% z -1.21 p 0.54317 bh False discovery False cover 0.94 played-gap +0.00
+  off_sack_rate            passing    rest gain -0.302% (-0.701 to +0.113) range score -0.628% copies' max +0.450% z -1.21 p 0.54388 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_two_high       rushing    rest gain -0.031% (-0.075 to +0.012) range score -0.077% copies' max +0.176% z -1.23 p 0.54709 bh False discovery False cover 0.66 played-gap +0.04
+  pl_role_gap              receiving  next gain -0.008% (-0.021 to +0.004) range score -0.001% copies' max +0.006% z -1.00 p 0.54714 bh False discovery False cover 0.71 played-gap +0.14
+  pl_after_contact         receiving  next gain -0.002% (-0.004 to +0.001) range score -0.005% copies' max +0.002% z -1.01 p 0.54714 bh False discovery False cover 0.18 played-gap +0.00
+  off_heavy                qb_rushing next gain -0.107% (-0.337 to +0.144) range score -0.456% copies' max +0.043% z -0.72 p 0.54763 bh False discovery False cover 0.87 played-gap +0.16
+  off_21                   passing    rest gain -0.133% (-0.311 to +0.040) range score -0.234% copies' max +0.460% z -1.24 p 0.54870 bh False discovery False cover 0.87 played-gap +0.16
+  off_kicking              receiving  next gain -0.003% (-0.010 to +0.004) range score -0.004% copies' max +0.020% z -0.73 p 0.55054 bh False discovery False cover 1.00 played-gap +0.00
+  def_dime                 passing    rest gain -0.055% (-0.130 to +0.015) range score -0.101% copies' max +0.173% z -1.28 p 0.55637 bh False discovery False cover 0.87 played-gap +0.16
+  off_plays_per_drive      passing    rest gain -0.253% (-0.584 to +0.056) range score +0.234% copies' max +0.427% z -1.29 p 0.55797 bh False discovery False cover 1.00 played-gap +0.00
+  off_return_td            qb_rushing next gain -0.053% (-0.169 to +0.066) range score -0.176% copies' max +0.040% z -0.75 p 0.56033 bh False discovery False cover 1.00 played-gap +0.00
+  off_depth                team       rest gain -0.191% (-0.423 to +0.042) range score -0.516% copies' max +0.105% z -1.32 p 0.56475 bh False discovery False cover 1.00 played-gap +0.00
+  off_scramble             receiving  next gain -0.001% (-0.005 to +0.002) range score +0.001% copies' max -0.000% z -0.77 p 0.56487 bh False discovery False cover 1.00 played-gap +0.00
+  qb_depth                 rushing    rest gain -0.006% (-0.013 to +0.001) range score +0.012% copies' max +0.097% z -1.33 p 0.56707 bh False discovery False cover 0.94 played-gap +0.01
+  off_go_oe                receiving  rest gain -0.031% (-0.069 to +0.007) range score +0.009% copies' max +0.015% z -1.35 p 0.57010 bh False discovery False cover 1.00 played-gap +0.00
+  def_dime                 receiving  rest gain -0.008% (-0.017 to +0.002) range score -0.047% copies' max +0.018% z -1.38 p 0.57635 bh False discovery False cover 0.89 played-gap +0.06
+  off_pistol               qb_rushing next gain -0.243% (-0.738 to +0.272) range score +0.018% copies' max +0.039% z -0.79 p 0.57848 bh False discovery False cover 0.87 played-gap +0.16
+  def_pass_oe_faced        passing    rest gain -0.104% (-0.232 to +0.018) range score +0.261% copies' max +0.113% z -1.39 p 0.57867 bh False discovery False cover 1.00 played-gap +0.00
+  off_long_td              rushing    next gain -0.006% (-0.020 to +0.006) range score -0.020% copies' max +0.018% z -0.80 p 0.57957 bh False discovery False cover 1.00 played-gap +0.00
+  def_rush_epa             receiving  next gain -0.013% (-0.040 to +0.012) range score -0.042% copies' max +0.022% z -0.81 p 0.58138 bh False discovery False cover 1.00 played-gap +0.00
+  off_near_misses          rushing    rest gain -0.124% (-0.273 to +0.018) range score -0.472% copies' max +0.042% z -1.45 p 0.58973 bh False discovery False cover 1.00 played-gap +0.00
+  off_pace_oe              receiving  next gain -0.007% (-0.021 to +0.008) range score -0.022% copies' max +0.006% z -0.85 p 0.59590 bh False discovery False cover 1.00 played-gap +0.00
+  off_no_huddle            rushing    rest gain -0.012% (-0.027 to -0.000) range score -0.014% copies' max +0.074% z -1.49 p 0.59597 bh False discovery False cover 1.00 played-gap +0.00
+  qb_depth                 passing    rest gain -0.200% (-0.434 to +0.013) range score -0.442% copies' max +0.686% z -1.49 p 0.59633 bh False discovery False cover 0.94 played-gap +0.11
+  off_plays                team       rest gain -0.238% (-0.486 to +0.005) range score -0.006% copies' max +0.185% z -1.49 p 0.59668 bh False discovery False cover 1.00 played-gap +0.00
+  pl_yards_per_target      receiving  next gain -0.022% (-0.052 to +0.010) range score -0.010% copies' max +0.013% z -1.17 p 0.59815 bh False discovery False cover 0.86 played-gap +0.20
+  off_avg_wp               passing    rest gain -0.288% (-0.612 to +0.012) range score -0.644% copies' max +0.452% z -1.51 p 0.59971 bh False discovery False cover 1.00 played-gap +0.00
+  def_stuff_rate           qb_rushing next gain -0.011% (-0.030 to +0.009) range score -0.024% copies' max +0.039% z -0.87 p 0.60261 bh False discovery False cover 1.00 played-gap +0.00
+  def_long_td              receiving  rest gain -0.003% (-0.007 to +0.000) range score -0.017% copies' max +0.008% z -1.53 p 0.60346 bh False discovery False cover 1.00 played-gap +0.00
+  pl_onfield_proe          rushing    rest gain -0.027% (-0.043 to -0.012) range score +0.002% copies' max +0.222% z -2.76 p 0.60742 bh False discovery False cover 0.71 played-gap +0.12
+  off_pace_oe              qb_rushing next gain -0.054% (-0.151 to +0.052) range score +0.011% copies' max +0.031% z -0.88 p 0.60769 bh False discovery False cover 1.00 played-gap +0.00
+  def_plays_allowed        team       rest gain -0.097% (-0.199 to +0.003) range score -0.333% copies' max +0.021% z -1.56 p 0.60899 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             receiving  rest gain -0.014% (-0.028 to +0.001) range score -0.015% copies' max +0.042% z -1.57 p 0.60935 bh False discovery False cover 1.00 played-gap +0.00
+  off_no_huddle            qb_rushing rest gain -0.170% (-0.346 to -0.000) range score +0.132% copies' max +0.360% z -1.58 p 0.61149 bh False discovery False cover 1.00 played-gap +0.00
+  def_two_high             qb_rushing next gain -0.174% (-0.482 to +0.163) range score -0.059% copies' max +0.035% z -0.90 p 0.61386 bh False discovery False cover 0.66 played-gap +0.08
+  def_plays_allowed        passing    rest gain -0.045% (-0.091 to +0.002) range score +0.106% copies' max +0.077% z -1.60 p 0.61559 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            qb_rushing next gain -0.046% (-0.127 to +0.044) range score -0.099% copies' max +0.119% z -0.91 p 0.61695 bh False discovery False cover 1.00 played-gap +0.00
+  off_deep_rate            qb_rushing rest gain -0.317% (-0.638 to -0.010) range score +0.287% copies' max +0.720% z -1.62 p 0.61951 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            passing    rest gain -0.056% (-0.112 to -0.000) range score -0.154% copies' max +0.115% z -1.63 p 0.62130 bh False discovery False cover 1.00 played-gap +0.00
+  pl_proe_plusminus        rushing    rest gain -0.094% (-0.147 to -0.041) range score +0.028% copies' max +0.286% z -2.82 p 0.62133 bh False discovery False cover 0.71 played-gap +0.12
+  def_rushers              qb_rushing next gain -0.122% (-0.336 to +0.099) range score +0.004% copies' max +0.013% z -0.92 p 0.62167 bh False discovery False cover 0.87 played-gap +0.16
+  qb_int                   qb_rushing next gain -0.058% (-0.161 to +0.045) range score +0.006% copies' max +0.035% z -0.93 p 0.62221 bh False discovery False cover 0.94 played-gap +0.11
+  def_rushers              qb_rushing rest gain -0.053% (-0.106 to +0.000) range score +0.007% copies' max +0.016% z -1.64 p 0.62255 bh False discovery False cover 0.87 played-gap +0.16
+  def_nickel               receiving  rest gain -0.007% (-0.015 to -0.000) range score -0.021% copies' max +0.010% z -1.66 p 0.62558 bh False discovery False cover 0.89 played-gap +0.06
+  def_pass_epa             rushing    rest gain -0.012% (-0.024 to -0.001) range score +0.017% copies' max +0.002% z -1.66 p 0.62594 bh False discovery False cover 1.00 played-gap +0.00
+  off_long_td              rushing    rest gain -0.008% (-0.015 to -0.001) range score -0.015% copies' max +0.120% z -1.66 p 0.62594 bh False discovery False cover 1.00 played-gap +0.00
+  off_sack_rate            passing    next gain -0.112% (-0.303 to +0.081) range score -0.241% copies' max +0.177% z -0.94 p 0.62765 bh False discovery False cover 1.00 played-gap +0.00
+  off_tempo                receiving  next gain -0.007% (-0.020 to +0.006) range score -0.020% copies' max +0.009% z -0.94 p 0.62838 bh False discovery False cover 1.00 played-gap +0.00
+  pl_trust_oe              receiving  next gain -0.009% (-0.021 to +0.002) range score -0.017% copies' max +0.003% z -1.27 p 0.62906 bh False discovery False cover 0.71 played-gap +0.14
+  off_plays_per_drive      receiving  rest gain -0.113% (-0.226 to -0.014) range score +0.122% copies' max +0.025% z -1.69 p 0.63004 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_box            qb_rushing next gain -0.164% (-0.432 to +0.147) range score -0.029% copies' max +0.184% z -0.95 p 0.63056 bh False discovery False cover 0.87 played-gap +0.16
+  def_blitz                qb_rushing rest gain -0.077% (-0.153 to -0.001) range score -0.011% copies' max +0.008% z -1.70 p 0.63057 bh False discovery False cover 0.87 played-gap +0.16
+  def_series_success       qb_rushing rest gain -0.087% (-0.179 to -0.002) range score -0.054% copies' max +0.537% z -1.71 p 0.63307 bh False discovery False cover 1.00 played-gap +0.00
+  pl_adot                  receiving  rest gain -0.029% (-0.046 to -0.012) range score -0.024% copies' max +0.062% z -2.91 p 0.63524 bh False discovery False cover 0.86 played-gap +0.20
+  off_long_td              passing    next gain -0.070% (-0.193 to +0.046) range score +0.072% copies' max +0.060% z -0.96 p 0.63673 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_blitz          team       next gain -0.055% (-0.144 to +0.040) range score +0.067% copies' max +0.275% z -0.97 p 0.63673 bh False discovery False cover 0.89 played-gap +0.00
+  off_faced_man            rushing    rest gain -0.008% (-0.016 to -0.001) range score +0.041% copies' max +0.101% z -1.75 p 0.63753 bh False discovery False cover 0.66 played-gap +0.04
+  def_pass_epa             qb_rushing next gain -0.149% (-0.393 to +0.114) range score -0.027% copies' max +0.028% z -0.97 p 0.63890 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_epa             receiving  rest gain -0.117% (-0.232 to -0.020) range score +0.148% copies' max +0.026% z -1.76 p 0.63914 bh False discovery False cover 1.00 played-gap +0.00
+  qb_sack                  rushing    rest gain -0.120% (-0.234 to -0.008) range score -0.358% copies' max +0.039% z -1.76 p 0.63932 bh False discovery False cover 0.94 played-gap +0.01
+  off_go_oe                passing    rest gain -0.185% (-0.357 to -0.025) range score -0.572% copies' max +0.319% z -1.76 p 0.63949 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            receiving  rest gain -0.009% (-0.019 to -0.001) range score -0.062% copies' max +0.010% z -1.77 p 0.64092 bh False discovery False cover 1.00 played-gap +0.00
+  off_goal_pass_share      rushing    next gain -0.030% (-0.079 to +0.021) range score +0.041% copies' max +0.030% z -0.98 p 0.64217 bh False discovery False cover 1.00 played-gap +0.00
+  off_11                   passing    rest gain -0.195% (-0.392 to -0.022) range score -0.608% copies' max +0.599% z -1.78 p 0.64324 bh False discovery False cover 0.87 played-gap +0.16
+  def_plays_allowed        receiving  rest gain -0.005% (-0.009 to -0.001) range score -0.016% copies' max +0.016% z -1.78 p 0.64502 bh False discovery False cover 1.00 played-gap +0.00
+  def_long_td              qb_rushing next gain -0.023% (-0.062 to +0.016) range score -0.095% copies' max +0.042% z -0.99 p 0.64598 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays                qb_rushing next gain -0.049% (-0.128 to +0.033) range score -0.126% copies' max +0.096% z -0.99 p 0.64634 bh False discovery False cover 1.00 played-gap +0.00
+  def_long_td              passing    rest gain -0.069% (-0.133 to -0.011) range score +0.135% copies' max +0.145% z -1.80 p 0.64699 bh False discovery False cover 1.00 played-gap +0.00
+  pl_before_contact        rushing    next gain -0.115% (-0.275 to +0.013) range score +0.084% copies' max +0.063% z -1.35 p 0.64915 bh False discovery False cover 0.62 played-gap +0.12
+  off_11                   rushing    rest gain -0.135% (-0.258 to -0.010) range score -0.019% copies' max +0.085% z -1.82 p 0.64930 bh False discovery False cover 0.88 played-gap +0.07
+  off_rush_epa             rushing    next gain -0.031% (-0.082 to +0.019) range score -0.027% copies' max +0.036% z -1.01 p 0.65179 bh False discovery False cover 1.00 played-gap +0.00
+  def_int_rate             qb_rushing rest gain -0.297% (-0.568 to -0.055) range score -0.152% copies' max +0.106% z -1.84 p 0.65287 bh False discovery False cover 1.00 played-gap +0.00
+  off_depth                receiving  rest gain -0.007% (-0.014 to -0.001) range score -0.001% copies' max +0.034% z -1.85 p 0.65519 bh False discovery False cover 1.00 played-gap +0.00
+  off_12                   passing    rest gain -0.143% (-0.270 to -0.014) range score -0.432% copies' max +0.407% z -1.86 p 0.65573 bh False discovery False cover 0.87 played-gap +0.16
+  def_two_high             rushing    next gain -0.017% (-0.043 to +0.010) range score +0.026% copies' max +0.008% z -1.03 p 0.65886 bh False discovery False cover 0.66 played-gap +0.04
+  def_pass_oe_faced        receiving  rest gain -0.012% (-0.023 to -0.002) range score -0.028% copies' max -0.001% z -1.88 p 0.66072 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_epa             passing    next gain -0.048% (-0.128 to +0.027) range score -0.009% copies' max +0.049% z -1.04 p 0.66231 bh False discovery False cover 1.00 played-gap +0.00
+  off_fumble_luck          team       rest gain -0.500% (-0.934 to -0.097) range score -1.125% copies' max +0.321% z -1.91 p 0.66393 bh False discovery False cover 1.00 played-gap +0.00
+  off_fumble_luck          passing    next gain -0.066% (-0.166 to +0.037) range score -0.099% copies' max +0.023% z -1.05 p 0.66449 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_blitz          receiving  rest gain -0.021% (-0.037 to -0.004) range score +0.004% copies' max +0.062% z -1.92 p 0.66572 bh False discovery False cover 0.89 played-gap +0.06
+  off_return_td            receiving  rest gain -0.031% (-0.056 to -0.006) range score -0.082% copies' max +0.009% z -1.94 p 0.67035 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_oe              passing    next gain -0.019% (-0.048 to +0.007) range score -0.093% copies' max +0.102% z -1.10 p 0.67719 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays_per_drive      team       next gain -0.166% (-0.420 to +0.069) range score -0.243% copies' max +0.241% z -1.10 p 0.67810 bh False discovery False cover 1.00 played-gap +0.00
+  qb_time_to_throw         rushing    next gain -0.009% (-0.022 to +0.004) range score -0.016% copies' max +0.029% z -1.11 p 0.67901 bh False discovery False cover 0.89 played-gap +0.05
+  off_pace_oe              receiving  rest gain -0.024% (-0.045 to -0.006) range score -0.100% copies' max +0.025% z -2.00 p 0.67963 bh False discovery False cover 1.00 played-gap +0.00
+  pl_xfp_per_chance        receiving  rest gain -0.016% (-0.024 to -0.008) range score -0.027% copies' max +0.012% z -3.09 p 0.68006 bh False discovery False cover 0.88 played-gap +0.18
+  def_man                  receiving  next gain -0.004% (-0.010 to +0.002) range score +0.007% copies' max +0.005% z -1.11 p 0.68263 bh False discovery False cover 0.68 played-gap +0.04
+  off_depth                qb_rushing next gain -0.067% (-0.159 to +0.033) range score +0.067% copies' max +0.244% z -1.12 p 0.68499 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            team       next gain -0.203% (-0.501 to +0.089) range score -0.201% copies' max +0.146% z -1.13 p 0.68790 bh False discovery False cover 1.00 played-gap +0.00
+  off_near_misses          qb_rushing rest gain -0.192% (-0.345 to -0.055) range score -0.151% copies' max +0.418% z -2.07 p 0.68962 bh False discovery False cover 1.00 played-gap +0.00
+  off_scramble             rushing    next gain -0.022% (-0.054 to +0.010) range score -0.051% copies' max +0.026% z -1.14 p 0.69116 bh False discovery False cover 1.00 played-gap +0.00
+  off_12                   receiving  rest gain -0.026% (-0.047 to -0.005) range score -0.013% copies' max +0.011% z -2.08 p 0.69265 bh False discovery False cover 0.89 played-gap +0.06
+  def_man                  qb_rushing rest gain -0.030% (-0.052 to -0.008) range score -0.016% copies' max +0.034% z -2.11 p 0.69675 bh False discovery False cover 0.66 played-gap +0.08
+  off_kicking              passing    rest gain -0.296% (-0.523 to -0.067) range score -0.775% copies' max +0.274% z -2.14 p 0.70175 bh False discovery False cover 1.00 played-gap +0.00
+  off_tempo                qb_rushing next gain -0.040% (-0.094 to +0.015) range score +0.102% copies' max +0.021% z -1.17 p 0.70278 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_blitz          rushing    rest gain -0.102% (-0.187 to -0.025) range score -0.070% copies' max +0.104% z -2.16 p 0.70496 bh False discovery False cover 0.88 played-gap +0.07
+  off_heavy                qb_rushing rest gain -0.800% (-1.409 to -0.174) range score -0.858% copies' max +1.224% z -2.17 p 0.70549 bh False discovery False cover 0.87 played-gap +0.16
+  off_no_huddle            rushing    next gain -0.014% (-0.034 to +0.004) range score -0.040% copies' max +0.021% z -1.18 p 0.70586 bh False discovery False cover 1.00 played-gap +0.00
+  def_sack_rate            team       rest gain -0.201% (-0.348 to -0.062) range score -0.206% copies' max +0.153% z -2.18 p 0.70692 bh False discovery False cover 1.00 played-gap +0.00
+  off_11                   receiving  rest gain -0.046% (-0.080 to -0.013) range score -0.035% copies' max +0.012% z -2.22 p 0.71423 bh False discovery False cover 0.89 played-gap +0.06
+  off_goal_pass_share      rushing    rest gain -0.021% (-0.036 to -0.006) range score -0.061% copies' max +0.005% z -2.23 p 0.71638 bh False discovery False cover 1.00 played-gap +0.00
+  off_depth                qb_rushing rest gain -0.305% (-0.521 to -0.081) range score +0.011% copies' max +0.530% z -2.25 p 0.71923 bh False discovery False cover 1.00 played-gap +0.00
+  def_int_rate             passing    next gain -0.094% (-0.213 to +0.035) range score -0.239% copies' max +0.024% z -1.22 p 0.71929 bh False discovery False cover 1.00 played-gap +0.00
+  off_deep_rate            passing    rest gain -0.522% (-0.892 to -0.129) range score +0.424% copies' max +0.356% z -2.25 p 0.71994 bh False discovery False cover 1.00 played-gap +0.00
+  off_finishing            receiving  rest gain -0.019% (-0.034 to -0.005) range score -0.041% copies' max +0.042% z -2.26 p 0.72137 bh False discovery False cover 1.00 played-gap +0.00
+  off_12                   qb_rushing rest gain -0.408% (-0.706 to -0.108) range score -0.449% copies' max +0.870% z -2.26 p 0.72244 bh False discovery False cover 0.87 played-gap +0.16
+  off_11                   qb_rushing rest gain -0.943% (-1.624 to -0.246) range score -0.736% copies' max +1.002% z -2.29 p 0.72743 bh False discovery False cover 0.87 played-gap +0.16
+  off_time_to_throw        qb_rushing next gain -0.194% (-0.451 to +0.071) range score -0.426% copies' max +0.031% z -1.27 p 0.73054 bh False discovery False cover 0.87 played-gap +0.16
+  off_finishing            qb_rushing rest gain -0.288% (-0.493 to -0.109) range score -0.171% copies' max +0.483% z -2.31 p 0.73065 bh False discovery False cover 1.00 played-gap +0.00
+  off_tempo                receiving  rest gain -0.019% (-0.033 to -0.006) range score -0.051% copies' max +0.026% z -2.32 p 0.73172 bh False discovery False cover 1.00 played-gap +0.00
+  off_11                   receiving  next gain -0.013% (-0.030 to +0.003) range score -0.023% copies' max +0.009% z -1.27 p 0.73253 bh False discovery False cover 0.89 played-gap +0.06
+  def_rush_epa             passing    next gain -0.268% (-0.617 to +0.056) range score -0.669% copies' max +0.004% z -1.28 p 0.73344 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays                team       next gain -0.020% (-0.048 to +0.005) range score -0.002% copies' max +0.309% z -1.28 p 0.73381 bh False discovery False cover 1.00 played-gap +0.00
+  off_goal_pass_share      qb_rushing next gain -0.034% (-0.079 to +0.010) range score +0.018% copies' max +0.090% z -1.29 p 0.73399 bh False discovery False cover 1.00 played-gap +0.00
+  pl_before_contact        receiving  rest gain -0.004% (-0.006 to -0.002) range score -0.019% copies' max +0.016% z -3.35 p 0.73725 bh False discovery False cover 0.18 played-gap +0.00
+  off_deep_rate            team       next gain -0.181% (-0.416 to +0.037) range score -0.154% copies' max +0.151% z -1.30 p 0.73743 bh False discovery False cover 1.00 played-gap +0.00
+  def_blitz                qb_rushing next gain -0.200% (-0.457 to +0.050) range score -0.032% copies' max +0.028% z -1.31 p 0.73852 bh False discovery False cover 0.87 played-gap +0.16
+  off_11                   team       rest gain -0.464% (-0.825 to -0.155) range score +0.012% copies' max +1.611% z -2.37 p 0.73903 bh False discovery False cover 0.89 played-gap +0.00
+  off_11                   passing    next gain -0.036% (-0.078 to +0.008) range score -0.429% copies' max +0.075% z -1.33 p 0.74324 bh False discovery False cover 0.87 played-gap +0.16
+  off_scramble             rushing    rest gain -0.073% (-0.130 to -0.026) range score -0.027% copies' max +0.034% z -2.40 p 0.74474 bh False discovery False cover 1.00 played-gap +0.00
+  off_td_over_hindsight    rushing    rest gain -0.070% (-0.115 to -0.022) range score -0.021% copies' max +0.072% z -2.41 p 0.74527 bh False discovery False cover 1.00 played-gap +0.00
+  off_12                   passing    next gain -0.124% (-0.277 to +0.022) range score +0.295% copies' max +0.159% z -1.35 p 0.74832 bh False discovery False cover 0.87 played-gap +0.16
+  off_pace_oe              rushing    rest gain -0.071% (-0.115 to -0.023) range score -0.010% copies' max +0.209% z -2.44 p 0.75062 bh False discovery False cover 1.00 played-gap +0.00
+  def_pass_oe_faced        passing    next gain -0.140% (-0.318 to +0.026) range score -0.101% copies' max +0.174% z -1.36 p 0.75104 bh False discovery False cover 1.00 played-gap +0.00
+  off_depth                rushing    rest gain -0.071% (-0.115 to -0.023) range score -0.018% copies' max +0.051% z -2.44 p 0.75169 bh False discovery False cover 1.00 played-gap +0.00
+  def_series_success       rushing    rest gain -0.071% (-0.115 to -0.023) range score -0.012% copies' max +0.008% z -2.44 p 0.75169 bh False discovery False cover 1.00 played-gap +0.00
+  def_man                  passing    next gain -0.058% (-0.131 to +0.007) range score +0.336% copies' max +0.191% z -1.36 p 0.75195 bh False discovery False cover 0.66 played-gap +0.08
+  off_play_action_oe       qb_rushing next gain -0.010% (-0.022 to +0.000) range score -0.016% copies' max +0.062% z -1.39 p 0.75776 bh False discovery False cover 0.31 played-gap +0.01
+  qb_depth                 passing    next gain -0.063% (-0.138 to +0.009) range score -0.020% copies' max +0.061% z -1.40 p 0.75812 bh False discovery False cover 0.94 played-gap +0.11
+  off_pass_oe              team       next gain -0.178% (-0.392 to +0.041) range score -0.168% copies' max +0.389% z -1.40 p 0.75830 bh False discovery False cover 1.00 played-gap +0.00
+  off_shotgun              team       next gain -0.034% (-0.074 to +0.006) range score -0.048% copies' max +0.245% z -1.41 p 0.76012 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_two_high       team       next gain -0.200% (-0.420 to +0.034) range score -0.189% copies' max +0.105% z -1.42 p 0.76211 bh False discovery False cover 0.68 played-gap +0.00
+  off_shotgun              passing    rest gain -0.305% (-0.510 to -0.109) range score -0.281% copies' max +0.769% z -2.52 p 0.76347 bh False discovery False cover 1.00 played-gap +0.00
+  def_pass_epa             passing    rest gain -0.262% (-0.441 to -0.099) range score -0.243% copies' max +0.188% z -2.53 p 0.76614 bh False discovery False cover 1.00 played-gap +0.00
+  off_shotgun              team       rest gain -0.327% (-0.580 to -0.122) range score -0.417% copies' max +1.372% z -2.53 p 0.76632 bh False discovery False cover 1.00 played-gap +0.00
+  off_return_td            passing    rest gain -0.081% (-0.137 to -0.030) range score -0.053% copies' max +0.391% z -2.56 p 0.77007 bh False discovery False cover 1.00 played-gap +0.00
+  off_heavy                passing    rest gain -0.108% (-0.177 to -0.045) range score -0.193% copies' max +0.140% z -2.56 p 0.77096 bh False discovery False cover 0.87 played-gap +0.16
+  qb_int                   receiving  rest gain -0.033% (-0.054 to -0.011) range score -0.033% copies' max +0.027% z -2.57 p 0.77203 bh False discovery False cover 0.94 played-gap +0.01
+  off_no_huddle            qb_rushing next gain -0.113% (-0.234 to +0.008) range score +0.214% copies' max +0.030% z -1.47 p 0.77300 bh False discovery False cover 1.00 played-gap +0.00
+  off_scramble             receiving  rest gain -0.008% (-0.012 to -0.003) range score -0.045% copies' max +0.062% z -2.58 p 0.77381 bh False discovery False cover 1.00 played-gap +0.00
+  def_stuff_rate           team       rest gain -0.297% (-0.508 to -0.116) range score -0.730% copies' max +0.026% z -2.59 p 0.77471 bh False discovery False cover 1.00 played-gap +0.00
+  off_finishing            receiving  next gain -0.006% (-0.013 to +0.001) range score -0.017% copies' max +0.000% z -1.48 p 0.77500 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_box            passing    next gain -0.348% (-0.744 to +0.037) range score -0.312% copies' max +0.036% z -1.48 p 0.77554 bh False discovery False cover 0.87 played-gap +0.16
+  qb_int                   passing    rest gain -0.302% (-0.490 to -0.117) range score -0.069% copies' max +0.276% z -2.63 p 0.78041 bh False discovery False cover 0.94 played-gap +0.11
+  off_goal_pass_share      passing    rest gain -0.124% (-0.204 to -0.045) range score +0.125% copies' max +0.933% z -2.63 p 0.78095 bh False discovery False cover 1.00 played-gap +0.00
+  def_stuff_rate           qb_rushing rest gain -0.116% (-0.196 to -0.045) range score -0.034% copies' max +0.014% z -2.65 p 0.78220 bh False discovery False cover 1.00 played-gap +0.00
+  off_no_huddle            team       next gain -0.019% (-0.039 to +0.001) range score -0.008% copies' max +0.231% z -1.51 p 0.78316 bh False discovery False cover 1.00 played-gap +0.00
+  qb_cpoe                  passing    next gain -0.079% (-0.163 to +0.005) range score +0.106% copies' max +0.196% z -1.52 p 0.78334 bh False discovery False cover 0.94 played-gap +0.11
+  off_td_over_hindsight    receiving  rest gain -0.035% (-0.057 to -0.012) range score -0.059% copies' max +0.012% z -2.71 p 0.78915 bh False discovery False cover 1.00 played-gap +0.00
+  off_fumble_luck          receiving  next gain -0.006% (-0.013 to +0.001) range score -0.016% copies' max +0.009% z -1.55 p 0.78969 bh False discovery False cover 1.00 played-gap +0.00
+  off_kicking              receiving  rest gain -0.016% (-0.026 to -0.007) range score -0.031% copies' max +0.045% z -2.74 p 0.79415 bh False discovery False cover 1.00 played-gap +0.00
+  pl_deep_share            receiving  rest gain -0.034% (-0.052 to -0.019) range score -0.036% copies' max +0.035% z -3.57 p 0.79444 bh False discovery False cover 0.86 played-gap +0.20
+  off_faced_man            receiving  next gain -0.014% (-0.028 to +0.001) range score -0.003% copies' max -0.001% z -1.59 p 0.79713 bh False discovery False cover 0.68 played-gap +0.04
+  off_depth                passing    next gain -0.029% (-0.060 to -0.000) range score -0.040% copies' max +0.015% z -1.59 p 0.79768 bh False discovery False cover 1.00 played-gap +0.00
+  off_avg_wp               rushing    rest gain -0.235% (-0.369 to -0.093) range score -0.323% copies' max +0.058% z -2.80 p 0.80342 bh False discovery False cover 1.00 played-gap +0.00
+  off_deep_rate            rushing    rest gain -0.021% (-0.033 to -0.009) range score -0.015% copies' max +0.078% z -2.80 p 0.80342 bh False discovery False cover 1.00 played-gap +0.00
+  off_pistol               qb_rushing rest gain -1.583% (-2.534 to -0.613) range score -0.139% copies' max +0.801% z -2.81 p 0.80396 bh False discovery False cover 0.87 played-gap +0.16
+  pl_role_gap              rushing    rest gain -0.277% (-0.411 to -0.151) range score -0.199% copies' max +0.397% z -3.68 p 0.80680 bh False discovery False cover 0.72 played-gap +0.12
+  off_faced_blitz          rushing    next gain -0.051% (-0.101 to -0.001) range score -0.015% copies' max +0.025% z -1.64 p 0.80911 bh False discovery False cover 0.88 played-gap +0.07
+  off_avg_wp               receiving  rest gain -0.042% (-0.066 to -0.017) range score -0.037% copies' max +0.064% z -2.87 p 0.81127 bh False discovery False cover 1.00 played-gap +0.00
+  pl_trust_oe              rushing    rest gain -0.572% (-0.849 to -0.325) range score -0.304% copies' max +0.014% z -3.71 p 0.81144 bh False discovery False cover 0.72 played-gap +0.12
+  off_pass_epa             qb_rushing next gain -0.037% (-0.073 to -0.002) range score +0.019% copies' max +0.022% z -1.66 p 0.81183 bh False discovery False cover 1.00 played-gap +0.00
+  qb_runs                  passing    next gain -0.038% (-0.078 to -0.002) range score -0.177% copies' max +0.209% z -1.67 p 0.81510 bh False discovery False cover 0.94 played-gap +0.11
+  qb_time_to_throw         receiving  next gain -0.003% (-0.006 to -0.000) range score -0.009% copies' max +0.006% z -1.69 p 0.81764 bh False discovery False cover 0.89 played-gap +0.06
+  off_finishing            team       rest gain -0.434% (-0.682 to -0.186) range score -0.672% copies' max +0.640% z -2.93 p 0.81877 bh False discovery False cover 1.00 played-gap +0.00
+  off_td_over_hindsight    passing    rest gain -0.156% (-0.246 to -0.063) range score -0.082% copies' max +1.232% z -2.93 p 0.81894 bh False discovery False cover 1.00 played-gap +0.00
+  def_long_td              team       next gain -0.110% (-0.215 to -0.009) range score +0.150% copies' max +0.069% z -1.72 p 0.82145 bh False discovery False cover 1.00 played-gap +0.00
+  def_blitz                passing    next gain -0.026% (-0.050 to -0.002) range score -0.017% copies' max +0.036% z -1.72 p 0.82145 bh False discovery False cover 0.87 played-gap +0.16
+  off_faced_box            rushing    rest gain -0.077% (-0.123 to -0.038) range score -0.015% copies' max +0.000% z -2.96 p 0.82323 bh False discovery False cover 0.88 played-gap +0.07
+  off_no_huddle            team       rest gain -0.597% (-0.937 to -0.279) range score +0.047% copies' max +0.551% z -2.96 p 0.82340 bh False discovery False cover 1.00 played-gap +0.00
+  off_time_to_throw        rushing    rest gain -0.068% (-0.107 to -0.031) range score +0.006% copies' max +0.010% z -2.96 p 0.82340 bh False discovery False cover 0.88 played-gap +0.07
+  def_nickel               passing    next gain -0.102% (-0.198 to -0.008) range score -0.395% copies' max +0.064% z -1.76 p 0.82979 bh False discovery False cover 0.87 played-gap +0.16
+  pl_catch_rate            receiving  next gain -0.006% (-0.010 to -0.001) range score -0.008% copies' max +0.002% z -2.15 p 0.82998 bh False discovery False cover 0.86 played-gap +0.20
+  off_12                   team       next gain -0.080% (-0.156 to -0.004) range score +0.036% copies' max +0.212% z -1.77 p 0.83179 bh False discovery False cover 0.89 played-gap +0.00
+  off_near_misses          passing    next gain -0.022% (-0.042 to -0.002) range score -0.429% copies' max +0.186% z -1.78 p 0.83234 bh False discovery False cover 1.00 played-gap +0.00
+  pl_separation            receiving  next gain -0.027% (-0.048 to -0.008) range score -0.007% copies' max +0.004% z -2.23 p 0.83617 bh False discovery False cover 0.38 played-gap +0.18
+  off_faced_two_high       team       rest gain -0.563% (-0.859 to -0.276) range score +0.236% copies' max +0.238% z -3.08 p 0.83696 bh False discovery False cover 0.68 played-gap +0.00
+  def_two_high             receiving  next gain -0.057% (-0.108 to -0.008) range score -0.067% copies' max +0.009% z -1.83 p 0.84159 bh False discovery False cover 0.68 played-gap +0.04
+  def_box                  receiving  next gain -0.011% (-0.020 to -0.002) range score -0.001% copies' max +0.005% z -1.85 p 0.84359 bh False discovery False cover 0.89 played-gap +0.06
+  off_heavy                passing    next gain -0.068% (-0.126 to -0.010) range score -0.374% copies' max +0.071% z -1.89 p 0.84758 bh False discovery False cover 0.87 played-gap +0.16
+  off_faced_man            rushing    next gain -0.036% (-0.069 to -0.006) range score +0.040% copies' max +0.015% z -1.90 p 0.84957 bh False discovery False cover 0.66 played-gap +0.04
+  def_two_high             passing    next gain -0.348% (-0.627 to -0.051) range score +0.121% copies' max +0.156% z -1.90 p 0.84994 bh False discovery False cover 0.66 played-gap +0.08
+  off_heavy                receiving  next gain -0.012% (-0.022 to -0.002) range score +0.009% copies' max +0.011% z -1.91 p 0.85084 bh False discovery False cover 0.89 played-gap +0.06
+  off_shotgun              passing    next gain -0.051% (-0.095 to -0.007) range score -0.042% copies' max +0.127% z -1.91 p 0.85139 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_box            receiving  next gain -0.026% (-0.049 to -0.003) range score +0.006% copies' max +0.006% z -1.91 p 0.85175 bh False discovery False cover 0.89 played-gap +0.06
+  qb_time_to_throw         rushing    rest gain -0.115% (-0.177 to -0.059) range score -0.057% copies' max +0.002% z -3.20 p 0.85266 bh False discovery False cover 0.89 played-gap +0.05
+  off_time_to_throw        receiving  rest gain -0.006% (-0.009 to -0.003) range score -0.037% copies' max +0.025% z -3.22 p 0.85480 bh False discovery False cover 0.89 played-gap +0.06
+  qb_time_to_throw         receiving  rest gain -0.022% (-0.034 to -0.011) range score -0.006% copies' max +0.015% z -3.23 p 0.85676 bh False discovery False cover 0.89 played-gap +0.06
+  off_series_success       receiving  rest gain -0.024% (-0.036 to -0.011) range score -0.055% copies' max +0.054% z -3.25 p 0.85801 bh False discovery False cover 1.00 played-gap +0.00
+  off_sack_rate            team       rest gain -0.707% (-1.075 to -0.357) range score -0.272% copies' max +0.242% z -3.25 p 0.85908 bh False discovery False cover 1.00 played-gap +0.00
+  off_heavy                rushing    rest gain -0.211% (-0.318 to -0.108) range score -0.050% copies' max +0.058% z -3.26 p 0.85926 bh False discovery False cover 0.88 played-gap +0.07
+  off_long_td              receiving  rest gain -0.055% (-0.083 to -0.029) range score -0.063% copies' max +0.013% z -3.26 p 0.85926 bh False discovery False cover 1.00 played-gap +0.00
+  pl_yards_per_carry       receiving  next gain -0.024% (-0.040 to -0.008) range score -0.032% copies' max +0.004% z -2.50 p 0.86090 bh False discovery False cover 0.25 played-gap -0.01
+  off_rush_epa             passing    next gain -0.203% (-0.370 to -0.031) range score -0.312% copies' max +0.090% z -2.00 p 0.86336 bh False discovery False cover 1.00 played-gap +0.00
+  off_time_to_throw        qb_rushing rest gain -1.267% (-1.913 to -0.608) range score -0.743% copies' max +0.582% z -3.29 p 0.86372 bh False discovery False cover 0.87 played-gap +0.16
+  off_time_to_throw        passing    next gain -0.077% (-0.143 to -0.015) range score -0.038% copies' max +0.077% z -2.01 p 0.86373 bh False discovery False cover 0.87 played-gap +0.16
+  off_td_over_hindsight    receiving  next gain -0.023% (-0.041 to -0.006) range score -0.000% copies' max +0.010% z -2.10 p 0.87189 bh False discovery False cover 1.00 played-gap +0.00
+  qb_runs                  rushing    rest gain -0.205% (-0.309 to -0.107) range score -0.023% copies' max +0.254% z -3.35 p 0.87389 bh False discovery False cover 0.94 played-gap +0.01
+  off_rush_epa             rushing    rest gain -0.134% (-0.198 to -0.069) range score -0.044% copies' max +0.042% z -3.36 p 0.87603 bh False discovery False cover 1.00 played-gap +0.00
+  off_avg_wp               receiving  next gain -0.052% (-0.093 to -0.012) range score +0.050% copies' max +0.012% z -2.14 p 0.87625 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             rushing    rest gain -0.215% (-0.320 to -0.114) range score +0.020% copies' max +0.108% z -3.39 p 0.88066 bh False discovery False cover 1.00 played-gap +0.00
+  off_int_rate             receiving  next gain -0.040% (-0.070 to -0.011) range score +0.078% copies' max +0.006% z -2.20 p 0.88078 bh False discovery False cover 1.00 played-gap +0.00
+  off_time_to_throw        passing    rest gain -0.581% (-0.880 to -0.304) range score +0.357% copies' max +0.580% z -3.41 p 0.88298 bh False discovery False cover 0.87 played-gap +0.16
+  off_tempo                rushing    rest gain -0.211% (-0.312 to -0.111) range score -0.016% copies' max +0.111% z -3.43 p 0.88512 bh False discovery False cover 1.00 played-gap +0.00
+  def_series_success       team       next gain -0.062% (-0.108 to -0.019) range score -0.008% copies' max +0.319% z -2.25 p 0.88695 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_epa             receiving  next gain -0.034% (-0.059 to -0.009) range score +0.031% copies' max +0.005% z -2.26 p 0.88822 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_box            rushing    next gain -0.069% (-0.122 to -0.021) range score -0.053% copies' max +0.030% z -2.28 p 0.88949 bh False discovery False cover 0.88 played-gap +0.07
+  off_play_action_oe       team       next gain -0.089% (-0.155 to -0.033) range score -0.160% copies' max +0.057% z -2.31 p 0.89367 bh False discovery False cover 0.32 played-gap +0.00
+  off_pass_oe              qb_rushing rest gain -0.820% (-1.200 to -0.463) range score -0.315% copies' max +0.707% z -3.51 p 0.89422 bh False discovery False cover 1.00 played-gap +0.00
+  qb_time_to_throw         team       next gain -0.286% (-0.485 to -0.095) range score -0.088% copies' max +0.214% z -2.47 p 0.90945 bh False discovery False cover 0.89 played-gap +0.00
+  off_faced_two_high       receiving  rest gain -0.123% (-0.174 to -0.071) range score +0.011% copies' max +0.032% z -3.66 p 0.91117 bh False discovery False cover 0.68 played-gap +0.04
+  def_int_rate             qb_rushing next gain -0.551% (-0.914 to -0.186) range score -0.291% copies' max +0.046% z -2.50 p 0.91218 bh False discovery False cover 1.00 played-gap +0.00
+  pl_broken_tackles        receiving  next gain -0.019% (-0.030 to -0.009) range score +0.002% copies' max +0.000% z -2.96 p 0.91345 bh False discovery False cover 0.18 played-gap +0.00
+  off_return_td            receiving  next gain -0.036% (-0.060 to -0.014) range score -0.016% copies' max +0.005% z -2.51 p 0.91363 bh False discovery False cover 1.00 played-gap +0.00
+  off_deep_rate            passing    next gain -0.196% (-0.325 to -0.073) range score -0.299% copies' max +0.046% z -2.53 p 0.91435 bh False discovery False cover 1.00 played-gap +0.00
+  off_plays_per_drive      receiving  next gain -0.032% (-0.053 to -0.012) range score +0.029% copies' max +0.003% z -2.52 p 0.91435 bh False discovery False cover 1.00 played-gap +0.00
+  def_rushers              passing    next gain -0.039% (-0.067 to -0.015) range score -0.006% copies' max +0.015% z -2.59 p 0.91853 bh False discovery False cover 0.87 played-gap +0.16
+  off_time_to_throw        team       rest gain -1.023% (-1.514 to -0.568) range score -1.123% copies' max +0.671% z -3.78 p 0.92258 bh False discovery False cover 0.89 played-gap +0.00
+  off_shotgun              qb_rushing rest gain -0.269% (-0.387 to -0.157) range score +0.104% copies' max +0.653% z -3.80 p 0.92383 bh False discovery False cover 1.00 played-gap +0.00
+  def_long_td              passing    next gain -0.051% (-0.081 to -0.019) range score -0.154% copies' max +0.078% z -2.68 p 0.92542 bh False discovery False cover 1.00 played-gap +0.00
+  off_pass_oe              rushing    rest gain -0.087% (-0.128 to -0.050) range score -0.018% copies' max +0.031% z -3.85 p 0.92883 bh False discovery False cover 1.00 played-gap +0.00
+  qb_sack                  passing    next gain -0.742% (-1.197 to -0.330) range score -0.427% copies' max +0.047% z -2.73 p 0.92941 bh False discovery False cover 0.94 played-gap +0.11
+  def_long_td              receiving  next gain -0.019% (-0.029 to -0.008) range score +0.003% copies' max +0.020% z -2.75 p 0.92978 bh False discovery False cover 1.00 played-gap +0.00
+  def_stuff_rate           rushing    next gain -0.041% (-0.067 to -0.018) range score +0.002% copies' max +0.025% z -2.80 p 0.93359 bh False discovery False cover 1.00 played-gap +0.00
+  pl_before_contact        receiving  next gain -0.032% (-0.049 to -0.016) range score -0.028% copies' max +0.001% z -3.19 p 0.93509 bh False discovery False cover 0.18 played-gap +0.00
+  off_deep_rate            receiving  next gain -0.020% (-0.031 to -0.009) range score -0.007% copies' max +0.008% z -2.84 p 0.93631 bh False discovery False cover 1.00 played-gap +0.00
+  off_return_td            rushing    rest gain -0.273% (-0.386 to -0.162) range score -0.124% copies' max +0.000% z -3.97 p 0.93792 bh False discovery False cover 1.00 played-gap +0.00
+  def_stuff_rate           passing    next gain -0.238% (-0.377 to -0.105) range score -0.370% copies' max +0.027% z -2.87 p 0.93812 bh False discovery False cover 1.00 played-gap +0.00
+  off_fumble_luck          qb_rushing rest gain -0.264% (-0.382 to -0.159) range score -0.065% copies' max +0.506% z -4.02 p 0.94113 bh False discovery False cover 1.00 played-gap +0.00
+  off_deep_rate            team       rest gain -2.764% (-3.823 to -1.734) range score -4.481% copies' max +0.591% z -4.03 p 0.94203 bh False discovery False cover 1.00 played-gap +0.00
+  def_dime                 passing    next gain -0.720% (-1.133 to -0.327) range score -0.110% copies' max +0.013% z -2.91 p 0.94266 bh False discovery False cover 0.87 played-gap +0.16
+  pl_onfield_proe          receiving  next gain -0.028% (-0.042 to -0.015) range score +0.013% copies' max +0.009% z -3.30 p 0.94281 bh False discovery False cover 0.71 played-gap +0.14
+  qb_sack                  receiving  next gain -0.044% (-0.069 to -0.020) range score +0.059% copies' max +0.004% z -2.93 p 0.94339 bh False discovery False cover 0.94 played-gap +0.01
+  off_long_td              receiving  next gain -0.046% (-0.072 to -0.020) range score +0.021% copies' max -0.002% z -2.94 p 0.94393 bh False discovery False cover 1.00 played-gap +0.00
+  off_series_success       receiving  next gain -0.038% (-0.059 to -0.017) range score +0.013% copies' max +0.006% z -3.02 p 0.94956 bh False discovery False cover 1.00 played-gap +0.00
+  off_series_success       passing    rest gain -0.533% (-0.741 to -0.331) range score +0.051% copies' max +0.799% z -4.19 p 0.95202 bh False discovery False cover 1.00 played-gap +0.00
+  pl_deep_share            rushing    rest gain -0.331% (-0.444 to -0.219) range score -0.133% copies' max +0.130% z -4.73 p 0.95209 bh False discovery False cover 0.85 played-gap +0.16
+  pl_catch_rate            receiving  rest gain -0.018% (-0.025 to -0.012) range score -0.021% copies' max +0.047% z -4.72 p 0.95209 bh False discovery False cover 0.86 played-gap +0.20
+  qb_int                   receiving  next gain -0.072% (-0.111 to -0.034) range score +0.075% copies' max +0.009% z -3.12 p 0.95663 bh False discovery False cover 0.94 played-gap +0.01
+  off_rush_epa             receiving  next gain -0.060% (-0.092 to -0.029) range score +0.025% copies' max +0.002% z -3.12 p 0.95663 bh False discovery False cover 1.00 played-gap +0.00
+  off_faced_two_high       receiving  next gain -0.062% (-0.094 to -0.032) range score +0.034% copies' max -0.012% z -3.22 p 0.96189 bh False discovery False cover 0.68 played-gap +0.04
+  off_depth                passing    rest gain -0.457% (-0.648 to -0.284) range score +0.343% copies' max +0.473% z -4.38 p 0.96308 bh False discovery False cover 1.00 played-gap +0.00
+  qb_sack                  receiving  rest gain -0.042% (-0.059 to -0.027) range score -0.030% copies' max +0.012% z -4.47 p 0.96682 bh False discovery False cover 0.94 played-gap +0.01
+  pl_role_gap              receiving  rest gain -0.068% (-0.093 to -0.045) range score -0.071% copies' max +0.042% z -5.09 p 0.97372 bh False discovery False cover 0.71 played-gap +0.14
+  off_21                   receiving  next gain -0.023% (-0.035 to -0.012) range score +0.009% copies' max +0.000% z -3.42 p 0.97387 bh False discovery False cover 0.89 played-gap +0.06
+  off_pistol               receiving  rest gain -0.058% (-0.077 to -0.039) range score -0.040% copies' max +0.059% z -4.62 p 0.97467 bh False discovery False cover 0.89 played-gap +0.06
+  off_near_misses          receiving  rest gain -0.030% (-0.041 to -0.020) range score -0.038% copies' max +0.028% z -4.65 p 0.97556 bh False discovery False cover 1.00 played-gap +0.00
+  def_blitz                receiving  next gain -0.032% (-0.048 to -0.017) range score +0.002% copies' max +0.013% z -3.45 p 0.97568 bh False discovery False cover 0.89 played-gap +0.06
+  off_pistol               receiving  next gain -0.045% (-0.066 to -0.024) range score +0.015% copies' max +0.006% z -3.50 p 0.97750 bh False discovery False cover 0.89 played-gap +0.06
+  off_12                   team       rest gain -0.471% (-0.660 to -0.300) range score -1.007% copies' max -0.045% z -4.74 p 0.97806 bh False discovery False cover 0.89 played-gap +0.00
+  off_pass_epa             rushing    rest gain -0.490% (-0.666 to -0.329) range score -0.178% copies' max +0.080% z -4.76 p 0.97824 bh False discovery False cover 1.00 played-gap +0.00
+  off_series_success       rushing    rest gain -0.474% (-0.634 to -0.316) range score -0.168% copies' max +0.014% z -4.93 p 0.98359 bh False discovery False cover 1.00 played-gap +0.00
+  off_sack_rate            receiving  next gain -0.050% (-0.071 to -0.027) range score +0.003% copies' max +0.001% z -3.67 p 0.98494 bh False discovery False cover 1.00 played-gap +0.00
+  off_12                   rushing    rest gain -0.688% (-0.912 to -0.475) range score -0.137% copies' max +0.191% z -5.15 p 0.98823 bh False discovery False cover 0.88 played-gap +0.07
+  off_plays_per_drive      rushing    rest gain -0.528% (-0.694 to -0.362) range score -0.263% copies' max +0.025% z -5.22 p 0.98965 bh False discovery False cover 1.00 played-gap +0.00
+  def_rushers              receiving  next gain -0.034% (-0.048 to -0.020) range score +0.007% copies' max +0.009% z -3.93 p 0.99129 bh False discovery False cover 0.89 played-gap +0.06
+  qb_cpoe                  passing    rest gain -0.503% (-0.657 to -0.365) range score -0.567% copies' max +0.252% z -5.43 p 0.99376 bh False discovery False cover 0.94 played-gap +0.11
+  off_long_td              passing    rest gain -0.824% (-1.066 to -0.590) range score -0.488% copies' max +0.322% z -5.48 p 0.99447 bh False discovery False cover 1.00 played-gap +0.00
+  off_sack_rate            receiving  rest gain -0.080% (-0.102 to -0.057) range score -0.072% copies' max +0.042% z -5.57 p 0.99501 bh False discovery False cover 1.00 played-gap +0.00
+  def_dime                 receiving  next gain -0.135% (-0.190 to -0.082) range score -0.018% copies' max +0.002% z -4.06 p 0.99528 bh False discovery False cover 0.89 played-gap +0.06
+  off_pass_epa             passing    rest gain -0.844% (-1.076 to -0.629) range score -0.493% copies' max +0.363% z -5.66 p 0.99554 bh False discovery False cover 1.00 played-gap +0.00
+  qb_time_to_throw         team       rest gain -0.593% (-0.780 to -0.424) range score -0.365% copies' max +0.223% z -5.68 p 0.99554 bh False discovery False cover 0.89 played-gap +0.00
+  off_deep_rate            receiving  rest gain -0.031% (-0.041 to -0.022) range score -0.035% copies' max +0.007% z -5.68 p 0.99554 bh False discovery False cover 1.00 played-gap +0.00
+  off_near_misses          receiving  next gain -0.057% (-0.079 to -0.035) range score +0.009% copies' max +0.006% z -4.10 p 0.99565 bh False discovery False cover 1.00 played-gap +0.00
+  def_nickel               receiving  next gain -0.080% (-0.104 to -0.056) range score -0.006% copies' max +0.012% z -5.43 p 1.00000 bh False discovery False cover 0.89 played-gap +0.06
+
+== H6: measures with week r 0.5+: 31; below: 46
+  share with a discovery: 0.5+ 0.194, below 0.196, difference -0.002 (90% -0.153 to +0.149)
+  mean z over its boards (beside the rule): 0.5+ -0.801, below -0.492, difference -0.309 (90% -0.620 to +0.003)
+    off_21                   week r +0.95 found True  mean z +0.29 tests 10
+    off_pistol               week r +0.94 found False mean z -1.04 tests 10
+    off_shotgun              week r +0.93 found False mean z -0.74 tests 10
+    def_dime                 week r +0.93 found False mean z -0.86 tests 10
+    pl_xfp_per_chance        week r +0.92 found False mean z -1.25 tests 4
+    off_heavy                week r +0.91 found False mean z -1.50 tests 10
+    off_11                   week r +0.90 found False mean z -1.39 tests 10
+    off_no_huddle            week r +0.88 found False mean z -0.67 tests 10
+    def_nickel               week r +0.87 found False mean z -0.70 tests 10
+    off_pace_oe              week r +0.87 found False mean z -0.42 tests 10
+    qb_runs                  week r +0.84 found True  mean z +0.19 tests 10
+    off_12                   week r +0.84 found False mean z -1.98 tests 10
+    pl_adot                  week r +0.83 found False mean z -0.16 tests 4
+    off_tempo                week r +0.83 found False mean z -0.44 tests 10
+    off_scramble             week r +0.79 found False mean z -0.47 tests 10
+    def_man                  week r +0.75 found False mean z -0.10 tests 9
+    pl_role_gap              week r +0.73 found False mean z -2.42 tests 4
+    def_box                  week r +0.73 found True  mean z +0.10 tests 9
+    qb_time_to_throw         week r +0.73 found False mean z -1.48 tests 10
+    off_pass_oe              week r +0.69 found False mean z -0.78 tests 10
+    def_two_high             week r +0.69 found False mean z +0.04 tests 9
+    pl_onfield_proe          week r +0.67 found False mean z -1.39 tests 4
+    def_blitz                week r +0.67 found False mean z -0.15 tests 9
+    def_rushers              week r +0.67 found True  mean z -0.23 tests 9
+    pl_proe_plusminus        week r +0.64 found False mean z -1.37 tests 4
+    off_play_action_oe       week r +0.60 found True  mean z +0.67 tests 10
+    pl_deep_share            week r +0.59 found False mean z -1.69 tests 4
+    off_time_to_throw        week r +0.56 found False mean z -1.98 tests 10
+    off_series_success       week r +0.56 found False mean z -1.25 tests 10
+    off_pass_epa             week r +0.52 found True  mean z -1.23 tests 10
+    qb_depth                 week r +0.51 found False mean z -0.40 tests 10
+    pl_separation            week r +0.45 found False mean z -1.97 tests 2
+    qb_sack                  week r +0.45 found False mean z -1.16 tests 10
+    off_depth                week r +0.44 found False mean z -1.55 tests 10
+    off_faced_box            week r +0.44 found False mean z -0.55 tests 10
+    qb_cpoe                  week r +0.42 found True  mean z +0.17 tests 10
+    off_goal_pass_share      week r +0.39 found False mean z -0.55 tests 10
+    off_sack_rate            week r +0.39 found False mean z -1.19 tests 10
+    off_avg_wp               week r +0.38 found True  mean z -0.49 tests 10
+    def_stuff_rate           week r +0.36 found False mean z -0.79 tests 10
+    off_faced_two_high       week r +0.36 found False mean z -0.88 tests 10
+    off_deep_rate            week r +0.35 found False mean z -2.37 tests 10
+    off_rush_epa             week r +0.34 found False mean z -0.77 tests 10
+    pl_cushion               week r +0.33 found False mean z +0.43 tests 2
+    pl_catch_rate            week r +0.32 found False mean z -1.33 tests 4
+    off_plays                week r +0.32 found True  mean z +0.53 tests 10
+    off_go_oe                week r +0.28 found False mean z -0.47 tests 10
+    off_finishing            week r +0.27 found False mean z -0.68 tests 10
+    pl_goal_share            week r +0.27 found False mean z -0.50 tests 4
+    off_plays_per_drive      week r +0.26 found False mean z -1.40 tests 10
+    off_faced_blitz          week r +0.24 found False mean z -0.72 tests 10
+    def_explosive            week r +0.24 found False mean z +0.49 tests 10
+    pl_yards_per_target      week r +0.22 found False mean z +1.12 tests 4
+    def_series_success       week r +0.22 found True  mean z -0.36 tests 10
+    pl_before_contact        week r +0.21 found False mean z -2.22 tests 4
+    pl_yards_per_carry       week r +0.20 found False mean z +0.72 tests 4
+    def_pass_epa             week r +0.20 found True  mean z +0.09 tests 10
+    pl_trust_oe              week r +0.20 found False mean z -1.69 tests 4
+    off_int_rate             week r +0.20 found False mean z -0.58 tests 10
+    off_td_over_hindsight    week r +0.20 found False mean z -1.14 tests 10
+    def_sack_rate            week r +0.19 found False mean z -0.53 tests 10
+    off_faced_man            week r +0.18 found False mean z -0.60 tests 10
+    def_pass_oe_faced        week r +0.18 found False mean z -0.26 tests 10
+    pl_points_oe             week r +0.18 found True  mean z +1.39 tests 4
+    def_rush_epa             week r +0.15 found True  mean z +0.04 tests 10
+    pl_after_contact         week r +0.15 found True  mean z +2.07 tests 4
+    def_plays_allowed        week r +0.15 found False mean z -0.40 tests 10
+    pl_yac_oe                week r +0.14 found False mean z +1.57 tests 4
+    pl_broken_tackles        week r +0.13 found False mean z -0.01 tests 4
+    qb_int                   week r +0.11 found False mean z -0.26 tests 10
+    def_int_rate             week r +0.11 found False mean z -0.42 tests 10
+    off_long_td              week r +0.11 found False mean z -1.04 tests 10
+    off_kicking              week r +0.07 found False mean z -0.65 tests 10
+    off_return_td            week r +0.05 found False mean z -1.35 tests 10
+    off_near_misses          week r +0.03 found True  mean z -0.62 tests 10
+    def_long_td              week r +0.01 found False mean z -1.01 tests 10
+    off_fumble_luck          week r -0.08 found False mean z -0.77 tests 10
