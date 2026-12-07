@@ -43,6 +43,7 @@ from pcf.data.timeline.moments import RUNS
 from pcf.validation import scores
 from pcf.validation.adapters.truth import PIPELINES
 from pcf.validation.backtest import targets, test_seasons
+from pcf.validation.live import last_fetch
 
 c = pl.col
 MIN_WEEKS = 4  # VALIDATION.md §9
@@ -142,7 +143,19 @@ def _outcomes(
         seasons = rows["game_id"].str.slice(0, 4).cast(pl.Int32).unique().sort().to_list()
         return p.keys, p.kind, p.truth(gateway, seasons)
     e = _expert(label)
-    return e.keys(), e.kind, targets(e, gateway).select(*e.keys(), "y")
+    return e.keys(), e.kind, over(targets(e, gateway), data_as_of()).select(*e.keys(), "y")
+
+
+def data_as_of() -> datetime:
+    """The last download: no outcome after it can be in the data."""
+    return last_fetch() or datetime.now(UTC)
+
+
+def over(outcomes: pl.DataFrame, at: datetime) -> pl.DataFrame:
+    """Only outcomes that are over by `at`. A forecast over several games (the next 3, the rest of
+    the season) has a number as soon as its first game is played, counting the games to come as if
+    nothing happened in them; it is an outcome once its last game is known."""
+    return outcomes.filter(c("known_at") <= at)
 
 
 def _scored(rows: pl.DataFrame, label: str, gateway: Gateway) -> pl.DataFrame:
