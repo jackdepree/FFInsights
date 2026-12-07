@@ -43,9 +43,42 @@
 - **Retro 7's dreams:** I419 (a head coach's efficiency arrives in his second season) and I420 (a roster's aging as a team shift).
 - **H168's note** (the CEO, 2026-12-02): "with VOE, I would lean bottom-up". The first round's H168 held for top-down *without* VOE.
 
-### The CEO's hunches for this round
+### The CEO's hunches for this round (2026-12-07, word for word)
 
-*(to come)*
+> "I am 40% confident that bottom up will now beat top down on pure sums. I am 50% confident that vow helps defenders the most. I am 60% confident that known changes matter more now that voe is fixed and included. I am 70% confident that binning voe over different roles and charters will predict future outcomes better than a sum of a team's voe. I want to explore interaction effects within and between teams and situations for voe when predicting future team level outcomes, but I am not quite sure the most appropriate methods to do so."
+
+| # | The claim | Kind | Data wall (W26) | The CEO | Claude (the exact claim first) |
+|---|---|---|---|---|---|
+| H189 | With VOE, bottom-up beats top-down on pure sums (read on next game's margin) | Claim | In season, last season's VOE over this week's lineup | 40% | 15%; about −3% against Elo (80% −6% to +1%), up from −6.5% |
+| H190 | VOE helps defenders the most (defense's sums add more than offense's) | Claim | Observable | 50% | 40% |
+| H191 | With VOE, known changes matter more (the value a change loses or gains, beside the change flags) | Claim | Who plays: availability's forecast stands in for the inactives | 60% | 35%; about +0.3% (80% −0.2% to +1.0%) |
+| H192 | VOE binned over roles and "charters" beats a team's VOE sum | Method | Observable | 70% | 30%; about +0.3% (80% −0.5% to +1.2%) |
+| I594 | (the CEO's push, Claude's idea) VOE's interactions within and between teams and situations | Method, conditional | Observable; no matchup ids (who covers whom) | | 20%; about +0.2% (80% −0.6% to +0.8%) |
+
+**I459** (VOE's sums beside the unit ratings) is the plain test under all of them, and I594's plain twin.
+
+### What we expect (W16)
+
+**A scouting report added to a scoreboard.** Elo is the scoreboard: it already knows how good a team has been. VOE is the scouting report: who is on the field this week and how good each is. A scouting report helps most when the roster changes (injuries, trades, a new season) and little when it doesn't. So VOE should narrow bottom-up's gap to top-down (−6.5%) without closing it, help most at **next season's** horizon and after **known changes**, and add little to the market at next game.
+
+The results we expect, in plain units:
+- Bottom-up with VOE about −3% against Elo on next game's margin (not a win).
+- Next season's wins: VOE adds clearly (the roster-change test is that horizon).
+- Defense and offense similar; coverage the newest piece.
+- Interactions and bins tie the sums (the first round: interactions −1.9%, I433 0 of 3).
+
+### How to test the interactions (I594): three ways (the CEO picks)
+
+1. **Simple: named matchups, written before the run.** A short list of terms, each the difference between one side's unit and the opponent's counter-unit:
+   - passing (QB plus receivers) against coverage;
+   - the line's pass value against the opponent's pass rush;
+   - backs plus the run line against run defense.
+
+   Each is also crossed with a few situations: home, rest, a dome or weather, divisional. Fit by ridge, walk-forward. **Assumes** we can name the pairs that matter. **Cost:** an hour.
+2. **Structured: every pair, through a few shared factors** (a factorization machine). Each team's VOE job values get a small set of learned "styles", and every offense-job × defense-job pair interacts through them. That learns all pairs with few numbers, shrunk toward none. **Assumes** interactions are low-rank, a few styles explaining most. **Cost:** half a session.
+3. **Exploratory: find on early seasons, confirm on later ones.** Boosted trees on all VOE jobs and situations, fit on 2016-2020. Their interaction scores (SHAP interaction values) name the top three pairs. Only those three are then tested as plain terms on 2021-2024, which the search never saw. **Assumes** a real interaction is stable across seasons. **Cost:** a session. It guards against the search's own luck: finding and testing happen on different seasons.
+
+Whatever the way, every interaction is read beside the sums (I459), and the tie goes to the sums.
 
 ## Why now
 
