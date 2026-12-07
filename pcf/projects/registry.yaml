@@ -1178,11 +1178,12 @@ projects:
   - id: referee-crews
     name: Referee crews
     phase: 1
-    status: parked
-    horizon: parking
+    status: idea
+    horizon: now
     cadence: [in_season]
     depends_on: [grain-tables]
-    summary: Penalty and flag tendencies by crew.
+    summary: "Penalty and flag tendencies by crew, and what a game's crew changes. Kicked off 2026-12-07 in the strategy chat (the CEO: \"Let's revisit the referee crew expert kickoff\"): the usual way, two analogies (baseball's umpires, graders marking exams) and the data menu (W30). The CEO's hunches H183-H188 (2026-12-07); I593 is H183's plain twin; I414 and I585 are checked here."
+    brief: projects/referee-crews/BRIEF.md
 
   - id: coverage-matchups
     name: Coverage matchups
