@@ -696,3 +696,21 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | The QB's pressure part (N8b) | player (QB) | 0.38 | keep 18% | consistent, the offense's |
 | NGS average separation (N8b, again) | player (WR, TE) | 0.57 | keep 94% | consistent, the player's |
 | A front's stuffs net of the carrier (N13, dline-play v3) | team (DL) | 0.597 within a season, 0.359 season to season (raw: 0.601, 0.361) | n/a | consistent, the front's (no better than raw) |
+| Shotgun rate (N10b, ownership map) | team | season r 0.62 | n/a | consistent; owner: the head coach |
+| 11 personnel (N10b, ownership map) | team | season r 0.58 | n/a | consistent; owner: the head coach |
+| 21 personnel (N10b, ownership map) | team | season r 0.65 | n/a | consistent; owner: the head coach and offensive coordinator |
+| Man rate (defense) (N10b, ownership map) | team | season r 0.53 | n/a | consistent; owner: the head coach |
+| Pass EPA, offense (N10b, ownership map) | team | season r 0.41 | n/a | consistent; owner: the head coach |
+| Pace over expected (N10b, ownership map) | team | season r 0.54 | n/a | consistent; owner: the offensive coordinator |
+| Tempo (N10b, ownership map) | team | season r 0.50 | n/a | consistent; owner: the offensive coordinator |
+| Sack rate, offense (N10b, ownership map) | team | season r 0.33 | n/a | consistent; owner: the offensive coordinator |
+| Blitz, pass rushers, nickel, two-high (defense) (N10b, ownership map) | team | season r 0.49, 0.46, 0.47, 0.47 | n/a | consistent; owner: the defensive coordinator |
+| Scramble rate (N10b, ownership map) | team (QB) | season r 0.57 | n/a | consistent; owner: the QB |
+| Time to throw (N10b, ownership map) | team (QB) | season r 0.47 | n/a | consistent; owner: the QB |
+| Blitz faced (N10b, ownership map) | team (QB) | season r 0.38 | n/a | consistent; owner: the QB |
+| Fourth-down go over expected (N10b, ownership map) | team | season r 0.34 | n/a | consistent; owner: unclear (a coordinator term, doubted; F385 says head coach; I562) |
+| Pistol, heavy, dime, box, no-huddle, series success, pass rate over expected, and 19 others (N10b, ownership map) | team | season r 0.21 to 0.70 | n/a | consistent; owner: no clear owner |
+| QB carry share (N10b, ownership map) | player (QB) | season r 0.89 | n/a | consistent; owner: the player (keeps 88% after a move) |
+| Average depth, deep share, catch rate, goal share, separation (N10b, ownership map) | player (receiver) | season r 0.89, 0.73, 0.51, 0.42, 0.56 | n/a | consistent; owner: the player |
+| Yards after contact, broken tackles (N10b, ownership map) | player (RB) | season r 0.26, 0.25 | n/a | consistent; owner: the player |
+| Cushion, yards before contact, QB completion over expected, QB time to throw (N10b, ownership map) | player | season r 0.42, 0.26, 0.46, 0.67 | n/a | consistent; owner: unsettled, leans team |

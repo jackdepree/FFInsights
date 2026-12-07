@@ -1,0 +1,104 @@
+== I410, team measures: 53 measured, 42 carry season to season (r 0.2+); 252 owner terms; 17 clear after Benjamini-Hochberg at 10%
+  off_pistol               season r +0.70 pairs 256 OWNER none clear :: head_coach +0.53 (+0.13 to +0.93) p 0.0168 | receivers +0.29 (-0.00 to +0.58) p 0.0528 | line +0.28 (-0.06 to +0.63) p 0.0881
+  off_21                   season r +0.65 pairs 256 OWNER head_coach+off_coord :: head_coach +0.51 (+0.21 to +0.82) p 0.0040 | off_coord +0.30 (+0.15 to +0.44) p 0.0008 | qb -0.10 (-0.23 to +0.03) p 0.9072
+  off_shotgun              season r +0.62 pairs 352 OWNER head_coach :: head_coach +0.62 (+0.42 to +0.82) p 0.0000 | off_coord +0.12 (+0.00 to +0.24) p 0.0479 | receivers +0.08 (-0.05 to +0.21) p 0.1410
+  off_11                   season r +0.58 pairs 256 OWNER head_coach :: head_coach +0.57 (+0.24 to +0.89) p 0.0030 | off_coord +0.22 (-0.11 to +0.55) p 0.1326 | qb +0.12 (-0.05 to +0.29) p 0.1201
+  off_scramble             season r +0.57 pairs 352 OWNER qb :: qb +0.38 (+0.22 to +0.54) p 0.0002 | def_coord +0.14 (-0.08 to +0.36) p 0.1438 | off_coord +0.08 (-0.10 to +0.26) p 0.2299
+  off_pace_oe              season r +0.54 pairs 352 OWNER off_coord :: off_coord +0.37 (+0.19 to +0.56) p 0.0009 | qb +0.19 (+0.02 to +0.35) p 0.0302 | head_coach +0.05 (-0.30 to +0.41) p 0.3979
+  off_heavy                season r +0.54 pairs 256 OWNER none clear :: head_coach +0.45 (+0.10 to +0.80) p 0.0187 | off_coord +0.28 (-0.01 to +0.56) p 0.0531 | qb +0.10 (-0.07 to +0.28) p 0.1604
+  def_man                  season r +0.53 pairs 192 OWNER head_coach :: head_coach +0.69 (+0.35 to +1.04) p 0.0009 | receivers +0.13 (-0.15 to +0.42) p 0.2184 | line +0.12 (-0.10 to +0.34) p 0.1753
+  def_dime                 season r +0.53 pairs 256 OWNER none clear :: def_coord +0.34 (+0.09 to +0.59) p 0.0128 | qb +0.06 (-0.20 to +0.32) p 0.3511 | line +0.05 (-0.40 to +0.50) p 0.4279
+  off_no_huddle            season r +0.51 pairs 352 OWNER none clear :: line +0.36 (-0.05 to +0.77) p 0.0720 | off_coord +0.27 (-0.07 to +0.62) p 0.0963 | head_coach +0.18 (-0.49 to +0.85) p 0.3285
+  off_tempo                season r +0.50 pairs 352 OWNER off_coord :: off_coord +0.35 (+0.18 to +0.53) p 0.0010 | head_coach +0.19 (-0.21 to +0.59) p 0.2155 | qb +0.16 (-0.03 to +0.34) p 0.0827
+  def_blitz                season r +0.49 pairs 256 OWNER def_coord :: def_coord +0.48 (+0.26 to +0.71) p 0.0005 | line +0.07 (-0.26 to +0.39) p 0.3677 | qb -0.02 (-0.18 to +0.15) p 0.5662
+  off_series_success       season r +0.49 pairs 352 OWNER none clear :: head_coach +0.30 (+0.05 to +0.55) p 0.0262 | def_coord +0.17 (-0.03 to +0.38) p 0.0773 | line +0.14 (-0.07 to +0.36) p 0.1301
+  def_two_high             season r +0.47 pairs 192 OWNER def_coord :: def_coord +0.33 (+0.14 to +0.52) p 0.0033 | qb +0.30 (+0.03 to +0.58) p 0.0365 | head_coach +0.27 (+0.03 to +0.52) p 0.0352
+  def_box                  season r +0.47 pairs 256 OWNER none clear :: line +0.43 (+0.04 to +0.82) p 0.0351 | def_coord +0.21 (-0.08 to +0.50) p 0.1098 | off_coord +0.12 (-0.10 to +0.34) p 0.1896
+  def_nickel               season r +0.47 pairs 256 OWNER def_coord :: def_coord +0.36 (+0.15 to +0.57) p 0.0029 | off_coord +0.28 (-0.08 to +0.64) p 0.1011 | qb +0.13 (-0.12 to +0.37) p 0.1981
+  off_time_to_throw        season r +0.47 pairs 256 OWNER qb :: qb +0.33 (+0.13 to +0.52) p 0.0045 | head_coach +0.24 (-0.04 to +0.53) p 0.0798 | receivers +0.20 (+0.00 to +0.40) p 0.0466
+  def_rushers              season r +0.46 pairs 256 OWNER def_coord :: def_coord +0.46 (+0.25 to +0.66) p 0.0004 | line +0.23 (-0.06 to +0.53) p 0.0968 | off_coord +0.04 (-0.18 to +0.26) p 0.3827
+  off_avg_wp               season r +0.44 pairs 352 OWNER none clear :: head_coach +0.25 (-0.01 to +0.50) p 0.0542 | line +0.09 (-0.16 to +0.33) p 0.2768 | qb +0.05 (-0.14 to +0.23) p 0.3277
+  off_pass_oe              season r +0.41 pairs 352 OWNER none clear :: def_coord +0.21 (-0.04 to +0.45) p 0.0783 | qb +0.19 (-0.00 to +0.38) p 0.0529 | head_coach +0.17 (-0.10 to +0.44) p 0.1464
+  off_pass_epa             season r +0.41 pairs 352 OWNER head_coach :: head_coach +0.46 (+0.21 to +0.72) p 0.0021 | receivers +0.02 (-0.13 to +0.18) p 0.4110 | qb -0.01 (-0.28 to +0.25) p 0.5365
+  off_faced_blitz          season r +0.38 pairs 256 OWNER qb :: qb +0.55 (+0.36 to +0.74) p 0.0000 | line +0.13 (-0.20 to +0.46) p 0.2560 | off_coord +0.11 (-0.10 to +0.31) p 0.1917
+  def_stuff_rate           season r +0.38 pairs 352 OWNER none clear :: qb +0.17 (+0.02 to +0.33) p 0.0327 | def_coord +0.14 (-0.09 to +0.36) p 0.1506 | head_coach +0.12 (-0.22 to +0.46) p 0.2784
+  off_12                   season r +0.38 pairs 256 OWNER none clear :: def_coord +0.32 (+0.08 to +0.56) p 0.0161 | head_coach +0.29 (-0.15 to +0.74) p 0.1348 | line +0.16 (-0.16 to +0.48) p 0.2017
+  off_faced_box            season r +0.38 pairs 256 OWNER none clear :: qb +0.35 (+0.03 to +0.67) p 0.0358 | head_coach +0.25 (+0.00 to +0.49) p 0.0495 | receivers +0.16 (-0.04 to +0.35) p 0.0883
+  off_goal_pass_share      season r +0.36 pairs 352 OWNER none clear :: head_coach +0.28 (+0.06 to +0.51) p 0.0209 | qb +0.24 (+0.05 to +0.43) p 0.0204 | line +0.19 (-0.09 to +0.46) p 0.1268
+  off_plays_per_drive      season r +0.34 pairs 352 OWNER none clear :: line +0.24 (+0.04 to +0.44) p 0.0265 | def_coord +0.18 (-0.02 to +0.38) p 0.0689 | head_coach +0.12 (-0.16 to +0.41) p 0.2340
+  off_go_oe                season r +0.34 pairs 352 OWNER def_coord :: def_coord +0.26 (+0.11 to +0.41) p 0.0029 | line +0.24 (-0.07 to +0.56) p 0.1006 | head_coach +0.12 (-0.15 to +0.40) p 0.2287
+  off_depth                season r +0.33 pairs 352 OWNER none clear :: head_coach +0.15 (-0.15 to +0.46) p 0.1974 | receivers +0.15 (-0.01 to +0.32) p 0.0640 | def_coord +0.12 (-0.06 to +0.30) p 0.1333
+  off_sack_rate            season r +0.33 pairs 352 OWNER off_coord :: off_coord +0.27 (+0.09 to +0.44) p 0.0067 | qb +0.24 (+0.06 to +0.43) p 0.0162 | head_coach +0.18 (-0.06 to +0.42) p 0.1109
+  off_play_action_oe       season r +0.33 pairs 64 OWNER none clear :: qb +0.44 (+0.09 to +0.78) p 0.0206 | off_coord +0.42 (+0.11 to +0.74) p 0.0150 | head_coach +0.19 (-0.15 to +0.54) p 0.1747
+  def_series_success       season r +0.33 pairs 352 OWNER none clear :: def_coord +0.26 (+0.09 to +0.43) p 0.0074 | qb +0.07 (-0.16 to +0.29) p 0.3108 | off_coord +0.00 (-0.21 to +0.22) p 0.4902
+  off_plays                season r +0.32 pairs 352 OWNER none clear :: head_coach +0.15 (-0.08 to +0.38) p 0.1432 | qb +0.08 (-0.10 to +0.27) p 0.2331 | line +0.05 (-0.20 to +0.31) p 0.3582
+  off_rush_epa             season r +0.32 pairs 352 OWNER none clear :: def_coord +0.15 (-0.00 to +0.30) p 0.0539 | qb +0.09 (-0.11 to +0.29) p 0.2239 | line +0.08 (-0.12 to +0.27) p 0.2626
+  def_pass_epa             season r +0.31 pairs 352 OWNER none clear :: def_coord +0.20 (-0.01 to +0.41) p 0.0592 | off_coord +0.05 (-0.19 to +0.28) p 0.3742 | line -0.00 (-0.17 to +0.17) p 0.5177
+  off_faced_man            season r +0.30 pairs 192 OWNER none clear :: def_coord +0.18 (-0.06 to +0.42) p 0.1067 | receivers +0.09 (-0.16 to +0.34) p 0.2778 | head_coach -0.01 (-0.33 to +0.31) p 0.5170
+  off_faced_two_high       season r +0.29 pairs 192 OWNER none clear :: off_coord +0.15 (-0.07 to +0.38) p 0.1250 | def_coord +0.13 (-0.26 to +0.53) p 0.2853 | qb +0.06 (-0.23 to +0.36) p 0.3574
+  off_deep_rate            season r +0.27 pairs 352 OWNER none clear :: head_coach +0.12 (-0.17 to +0.41) p 0.2413 | off_coord +0.09 (-0.12 to +0.30) p 0.2319 | qb +0.06 (-0.20 to +0.33) p 0.3499
+  def_explosive            season r +0.25 pairs 352 OWNER none clear :: head_coach +0.18 (-0.14 to +0.50) p 0.1734 | receivers +0.17 (-0.06 to +0.40) p 0.1145 | def_coord +0.16 (-0.03 to +0.36) p 0.0857
+  off_finishing            season r +0.25 pairs 352 OWNER none clear :: head_coach +0.21 (-0.09 to +0.51) p 0.1252 | off_coord +0.05 (-0.13 to +0.23) p 0.3225 | def_coord -0.00 (-0.22 to +0.22) p 0.5052
+  def_pass_oe_faced        season r +0.21 pairs 352 OWNER none clear :: def_coord +0.26 (+0.06 to +0.46) p 0.0185 | line +0.25 (+0.07 to +0.42) p 0.0126 | off_coord +0.12 (-0.06 to +0.30) p 0.1349
+  def_sack_rate            season r +0.21 pairs 352 OWNER none clear :: def_coord +0.19 (-0.07 to +0.44) p 0.1148 | off_coord +0.10 (-0.08 to +0.29) p 0.1782 | receivers -0.04 (-0.22 to +0.14) p 0.6411
+  def_rush_epa             season r +0.20: not mapped (under 0.2)
+  def_plays_allowed        season r +0.17: not mapped (under 0.2)
+  off_return_td            season r +0.17: not mapped (under 0.2)
+  off_td_over_hindsight    season r +0.16: not mapped (under 0.2)
+  off_int_rate             season r +0.16: not mapped (under 0.2)
+  def_int_rate             season r +0.13: not mapped (under 0.2)
+  def_long_td              season r +0.12: not mapped (under 0.2)
+  off_kicking              season r +0.09: not mapped (under 0.2)
+  off_long_td              season r +0.08: not mapped (under 0.2)
+  off_near_misses          season r +0.02: not mapped (under 0.2)
+  off_fumble_luck          season r +0.01: not mapped (under 0.2)
+  share of team-season pairs where each owner stayed: head_coach 0.78, off_coord 0.52, def_coord 0.59, qb 0.68, line 0.84, receivers 0.60
+
+== I410, player and QB measures: the movers reading (share kept = movers' repeat over stayers')
+  pl_points_oe           repeat +0.24 (+0.19 to +0.29) pairs 2205 movers 461 kept +52% (+16 to +92) -> unsettled, leans player
+  pl_xfp_per_chance      repeat +0.96 (+0.95 to +0.96) pairs 2361 movers 519 kept +98% (+97 to +99) -> player
+  pl_yac_oe              repeat +0.27 (+0.23 to +0.32) pairs 2363 movers 516 kept +66% (+38 to +96) -> unsettled, leans player
+  pl_goal_share          repeat +0.42 (+0.38 to +0.45) pairs 2361 movers 519 kept +68% (+53 to +85) -> player
+  pl_deep_share          repeat +0.73 (+0.71 to +0.75) pairs 2363 movers 516 kept +87% (+81 to +94) -> player
+  pl_adot                repeat +0.89 (+0.88 to +0.91) pairs 2363 movers 516 kept +94% (+92 to +97) -> player
+  pl_catch_rate          repeat +0.51 (+0.48 to +0.54) pairs 2363 movers 516 kept +85% (+72 to +96) -> player
+  pl_yards_per_target    repeat +0.37 (+0.33 to +0.41) pairs 2146 movers 453 kept +60% (+40 to +80) -> unsettled, leans player
+  pl_yards_per_carry     repeat +0.16 (+0.08 to +0.24) pairs 647 movers 141 kept +54% (-41 to +175) -> does not carry (under 0.2)
+  pl_separation          repeat +0.56 (+0.50 to +0.62) pairs 569 movers 99 kept +106% (+86 to +124) -> player
+  pl_cushion             repeat +0.42 (+0.34 to +0.48) pairs 569 movers 99 kept +23% (-16 to +62) -> unsettled, leans team
+  pl_before_contact      repeat +0.26 (+0.18 to +0.33) pairs 324 movers 78 kept +38% (-21 to +107) -> unsettled, leans team
+  pl_after_contact       repeat +0.26 (+0.15 to +0.37) pairs 324 movers 78 kept +137% (+74 to +339) -> player
+  pl_broken_tackles      repeat +0.25 (+0.15 to +0.34) pairs 324 movers 78 kept +167% (+85 to +462) -> player
+  pl_onfield_proe        repeat +0.49 (+0.44 to +0.54) pairs 1466 movers 337 kept +52% (+35 to +70) -> unsettled, leans player
+  pl_proe_plusminus      repeat +0.62 (+0.58 to +0.65) pairs 1324 movers 320 kept +93% (+82 to +103) -> player
+  pl_role_gap            repeat +0.62 (+0.57 to +0.65) pairs 1406 movers 321 kept +73% (+61 to +86) -> player
+  pl_trust_oe            repeat +0.12 (+0.07 to +0.17) pairs 1406 movers 321 kept +42% (-29 to +136) -> does not carry (under 0.2)
+  qb_sack                repeat +0.53 (+0.41 to +0.62) pairs 294 movers 38 kept +71% (+15 to +118) -> unsettled, leans player
+  qb_depth               repeat +0.46 (+0.33 to +0.57) pairs 294 movers 38 kept +80% (+21 to +141) -> unsettled, leans player
+  qb_cpoe                repeat +0.46 (+0.36 to +0.54) pairs 294 movers 38 kept +28% (-15 to +71) -> unsettled, leans team
+  qb_int                 repeat +0.22 (+0.09 to +0.34) pairs 294 movers 38 kept -40% (-216 to +69) -> unsettled, leans team
+  qb_time_to_throw       repeat +0.67 (+0.56 to +0.75) pairs 175 movers 22 kept +30% (-37 to +77) -> unsettled, leans team
+  qb_runs                repeat +0.89 (+0.83 to +0.92) pairs 296 movers 37 kept +88% (+75 to +99) -> player
+
+== I410, the owner-change flag: 17 measure-owner pairs on 10 boards
+  tests 170; Benjamini-Hochberg survivors 0; discoveries 0
+  off_shotgun|head_coach             receiving  rest gain +0.065% (+0.043 to +0.086) copies' max +0.065% p 0.0056 discovery False
+  off_go_oe|def_coord                passing    next gain +0.335% (+0.115 to +0.567) copies' max +0.490% p 0.0080 discovery False
+  off_sack_rate|off_coord            rushing    rest gain +0.000% (+0.000 to +0.000) copies' max +0.021% p 0.0118 discovery False
+  off_11|head_coach                  qb_rushing next gain +0.044% (+0.005 to +0.084) copies' max +0.115% p 0.0235 discovery False
+  off_pass_epa|head_coach            qb_rushing next gain +0.091% (-0.003 to +0.183) copies' max +0.167% p 0.0353 discovery False
+  off_11|head_coach                  rushing    rest gain +0.022% (+0.011 to +0.033) copies' max +0.127% p 0.0396 discovery False
+  off_go_oe|def_coord                team       next gain +0.087% (-0.012 to +0.185) copies' max +0.098% p 0.0415 discovery False
+  off_go_oe|def_coord                team       rest gain +0.455% (+0.236 to +0.684) copies' max +0.673% p 0.0470 discovery False
+  off_tempo|off_coord                rushing    rest gain +0.118% (+0.059 to +0.185) copies' max +0.201% p 0.0489 discovery False
+  off_sack_rate|off_coord            rushing    next gain +0.025% (-0.005 to +0.058) copies' max +0.041% p 0.0545 discovery False
+  def_man|head_coach                 team       next gain +0.092% (-0.028 to +0.210) copies' max +0.106% p 0.0613 discovery False
+  off_scramble|qb                    qb_rushing next gain +0.106% (-0.041 to +0.255) copies' max +0.294% p 0.0662 discovery False
+  def_nickel|def_coord               passing    rest gain +0.133% (+0.045 to +0.223) copies' max +0.232% p 0.0829 discovery False
+  off_time_to_throw|qb               rushing    rest gain +0.009% (+0.003 to +0.015) copies' max +0.037% p 0.0873 discovery False
+  off_shotgun|head_coach             team       rest gain +0.289% (+0.087 to +0.500) copies' max +1.263% p 0.0947 discovery False
+  off_21|head_coach                  team       next gain +0.252% (-0.175 to +0.725) copies' max +0.035% p 0.1027 discovery False
+  def_rushers|def_coord              team       rest gain +0.025% (+0.006 to +0.045) copies' max +0.204% p 0.1027 discovery False
+  def_man|head_coach                 team       rest gain +0.160% (+0.035 to +0.292) copies' max +0.205% p 0.1089 discovery False
+  def_man|head_coach                 qb_rushing next gain +0.012% (-0.011 to +0.038) copies' max +0.071% p 0.1132 discovery False
+  def_rushers|def_coord              receiving  rest gain +0.008% (+0.001 to +0.016) copies' max +0.006% p 0.1287 discovery False

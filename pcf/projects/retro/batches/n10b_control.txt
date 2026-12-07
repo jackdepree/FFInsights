@@ -1,0 +1,18 @@
+rushing: gain by noise multiplier 2: +0.234%, 3: +0.087%, 4: +0.036%, 6: -0.005%, 8: -0.018%, 12: -0.036%, 16: -0.038%, 24: -0.037%, 32: -0.036%
+rushing done
+receiving: gain by noise multiplier 2: +1.836%, 3: +0.965%, 4: +0.607%, 6: +0.318%, 8: +0.205%, 12: +0.119%, 16: +0.084%, 24: +0.045%, 32: +0.032%
+receiving done
+team: gain by noise multiplier 2: +1.814%, 3: +0.878%, 4: +0.534%, 6: +0.175%, 8: +0.082%, 12: +0.011%, 16: -0.026%, 24: -0.059%, 32: -0.074%
+team done
+
+tests 49
+  receiving  plant_0.1  gain +0.119% (+0.065 to +0.172) z +3.62 p 0.0040 copies' max +0.013% discovery True
+  receiving  plant_0.25 gain +0.205% (+0.134 to +0.275) z +4.72 p 0.0040 copies' max +0.013% discovery True
+  receiving  plant_0.5  gain +0.607% (+0.481 to +0.730) z +7.98 p 0.0040 copies' max +0.014% discovery True
+  rushing    plant_0.1  gain +0.087% (-0.060 to +0.234) z +0.97 p 0.0920 copies' max +0.016% discovery False
+  rushing    plant_0.25 gain +0.234% (+0.053 to +0.419) z +2.12 p 0.0044 copies' max +0.015% discovery True
+  rushing    plant_0.5  gain +0.234% (+0.053 to +0.419) z +2.12 p 0.0044 copies' max +0.015% discovery True
+  team       plant_0.1  gain +0.082% (-0.118 to +0.294) z +0.67 p 0.1606 copies' max +0.220% discovery False
+  team       plant_0.25 gain +0.175% (-0.061 to +0.426) z +1.19 p 0.0526 copies' max +0.205% discovery False
+  team       plant_0.5  gain +0.534% (+0.191 to +0.890) z +2.55 p 0.0015 copies' max +0.191% discovery True
+noise traits: 40; discoveries 0; share with p <= 0.05: 0.050

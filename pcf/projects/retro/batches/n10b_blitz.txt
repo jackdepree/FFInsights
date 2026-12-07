@@ -1,0 +1,6 @@
+def_blitz    opp_ypc only         gain +0.068% (-0.008 to +0.142) copies' max +0.023%
+def_blitz    opp_ypc and experts  gain +0.043% (-0.037 to +0.119) copies' max +0.013%
+def_rushers  opp_ypc only         gain +0.111% (+0.020 to +0.203) copies' max +0.004%
+def_rushers  opp_ypc and experts  gain +0.076% (-0.018 to +0.164) copies' max +0.014%
+def_box      opp_ypc only         gain +0.129% (+0.008 to +0.255) copies' max -0.008%
+def_box      opp_ypc and experts  gain +0.064% (+0.019 to +0.107) copies' max -0.008%
