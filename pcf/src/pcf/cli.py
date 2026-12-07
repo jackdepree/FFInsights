@@ -179,9 +179,14 @@ def ledger(args: argparse.Namespace) -> None:
         import polars as pl
 
         from pcf.config import get_config
-        from pcf.validation.ledger_score import close_card, scorecard
+        from pcf.validation.ledger_score import close_card, runs_card, scorecard
 
         record = "replay" if args.replay else "live"
+        runs = runs_card() if record == "live" else pl.DataFrame()
+        if not runs.is_empty():
+            with pl.Config(tbl_rows=80, tbl_width_chars=120):
+                print("Scheduled runs since the first heartbeat")
+                print(runs)
         card = scorecard(record)
         if card.is_empty():
             print(f"nothing scored yet in the {record} record")

@@ -8,25 +8,33 @@ outcomes known by then. So the model is refit each run, not once a season (brief
 A game is due when its prediction moment (decision 0010) has passed and it hasn't kicked off. So
 the Thursday noon run forecasts Thursday's and Friday's games, and Saturday noon the rest of the
 week. A run with nothing due writes nothing.
+
+Every model runs as its own process with a time limit (`pcf.core.jobs`, `pcf.validation.job`), a
+few at a time: one that crashes or hangs is recorded and the rest still reach the ledger. Only this
+process writes to the ledger. Every run leaves a heartbeat (`pcf.core.heartbeat`), even one that
+fails or has nothing due (live-experts round 2, decision 0084).
 """
 
 from __future__ import annotations
 
+import json
+import sys
 import time
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
 import polars as pl
 
 from pcf.config import get_config
-from pcf.core import ledger
-from pcf.core.contract import Expert, find
+from pcf.core import heartbeat, jobs, ledger
+from pcf.core.contract import Expert
 from pcf.core.log import get_logger
 from pcf.data.gateway import Gateway
 from pcf.data.timeline.calendar import ET
-from pcf.data.timeline.moments import game_moments
+from pcf.data.timeline.moments import RUNS, game_moments
 from pcf.validation.backtest import HALF_LIFE, feature_history, fit_at, standard, targets
 from pcf.validation.inputs import input_check
 from pcf.validation.splits import Step, steps
@@ -99,6 +107,56 @@ STEP_COLUMNS = ("step", "step_season", "step_week", "as_of")
 CHECK_SEASONS = 3
 # How long a failed refresh waits before its one retry.
 RETRY_SECONDS = 60
+# Models run as separate processes, this many at a time (decision 0084: this PC has 16 logical
+# cores and 16 GB).
+WORKERS = 4
+JOB = (sys.executable, "-m", "pcf.validation.job")  # one model's process
+# The whole set of models stops here, so the run still closes and pushes what it has before Task
+# Scheduler's 3-hour limit.
+DEADLINE_MINUTES = 150
+# One time limit per job: 3 times what it took in a trial, and at least 5 minutes (brief, round 2,
+# call 2). By job name, or by project for all its variants.
+LIMIT_FACTOR = 3
+MIN_LIMIT = 300.0
+# Measured 2026-12-07 with four at once on this PC (alone, participation takes about 260 s).
+TRIAL_SECONDS: dict[str, float] = {
+    "participation": 660,
+    "team-efficiency": 350,
+    "elo": 80,
+    "pace": 40,
+    "schemes-v2": 31,
+}
+# Experts whose forecasts come from their own walk-forward pipeline, not the Expert contract: job
+# name → the module with `forecast(gateway, now, run_id)` and `replay(gateway, weeks, started,
+# run_id)`, each returning a list of `Output`s (decision 0085).
+ADAPTERS: dict[str, str] = {}
+# What each job needs at its peak, GB, by job name or project (measured by the jobs themselves:
+# the "peak memory" line in each job's log). Another job starts only if this much is free.
+MEMORY_GB: dict[str, float] = {
+    "participation": 2.4,
+    "participation/trees_week": 3.2,
+    "participation/active": 3.2,
+    "participation/last_game": 1.1,
+    "team-efficiency": 1.3,
+    "elo": 0.9,
+    "pace": 0.7,
+    "schemes-v2": 0.5,
+}
+DEFAULT_MEMORY_GB = 1.0
+PEAK = "peak memory GB"
+
+
+@dataclass
+class Output:
+    """One model's rows from one job, with what the ledger needs to write them."""
+
+    model: str  # the ledger's name for it, `project/variant`
+    rows: pl.DataFrame  # standard output plus kickoff
+    keys: list[str]
+    kind: str = "amount"
+    publishes: tuple[str, ...] = ()
+    checks: pl.DataFrame | None = None  # the input check
+    seconds: dict[str, float] | None = None
 
 
 @dataclass
@@ -289,6 +347,184 @@ def wait_for_injuries(
     }
 
 
+# ------------------------------------------------------------------------------- one model's job
+
+
+def job_names(models: list[tuple[str, str]] | None = None) -> list[str]:
+    """What a run does, in order: every expert in `MODELS`, then every adapter. Given `models`,
+    only those; a pair `(name, "")` names an adapter."""
+    if models is None:
+        return [f"{p}/{v}" for p, v in MODELS] + list(ADAPTERS)
+    return [f"{p}/{v}" if v else p for p, v in models]
+
+
+def limit_seconds(name: str) -> float:
+    trial_time = TRIAL_SECONDS.get(name, TRIAL_SECONDS.get(name.partition("/")[0], 0))
+    return max(MIN_LIMIT, LIMIT_FACTOR * trial_time)
+
+
+def memory_gb(name: str) -> float:
+    return MEMORY_GB.get(name, MEMORY_GB.get(name.partition("/")[0], DEFAULT_MEMORY_GB))
+
+
+def peak_of(log_file: Path) -> float | None:
+    """The peak memory a finished job reported."""
+    for line in reversed(jobs.tail(log_file).splitlines()):
+        if line.startswith(PEAK):
+            return float(line.removeprefix(PEAK))
+    return None
+
+
+def expert_forecast(expert: Expert, gateway: Gateway, now: datetime, run_id: str) -> list[Output]:
+    f = forecast(expert, gateway, now, run_id)
+    if f is None:
+        return []
+    return [
+        Output(
+            expert.label(),
+            f.rows,
+            expert.keys(),
+            expert.kind,
+            expert.publishes,
+            f.checks,
+            f.seconds,
+        )
+    ]
+
+
+def replay_moments(gateway: Gateway, run: str, weeks: list[int], before: datetime) -> list:
+    """The moments of the live season's played games in `weeks`."""
+    season = get_config().seasons.live
+    return (
+        game_moments(gateway.calendar, run)
+        .filter((c("season") == season) & c("week").is_in(weeks) & (c("kickoff") <= before))
+        .select("moment")
+        .unique()
+        .sort("moment")["moment"]
+        .to_list()
+    )
+
+
+def expert_replay(
+    expert: Expert, gateway: Gateway, weeks: list[int], started: datetime, run_id: str
+) -> list[Output]:
+    moments = replay_moments(gateway, expert.run, weeks, started)
+    if not moments:
+        return []
+    t = time.perf_counter()
+    feats = feature_history(expert, gateway, steps_so_far(expert, gateway, moments[-1]))
+    rows = []
+    for moment in moments:
+        f = forecast(expert, gateway, moment, run_id, feats)
+        if f is not None:
+            rows.append(f.rows.filter(c("as_of") == moment))
+    if not rows:
+        return []
+    return [
+        Output(
+            expert.label(),
+            pl.concat(rows),
+            expert.keys(),
+            expert.kind,
+            expert.publishes,
+            seconds={"total": time.perf_counter() - t},
+        )
+    ]
+
+
+def save_output(folder: Path, out: Output) -> None:
+    """A job's half of the handover: the rows, then the details that say they're complete."""
+    stem = folder / ledger.file_name(out.model).removesuffix(".parquet")
+    out.rows.write_parquet(stem.with_suffix(".parquet"))
+    details = {
+        "model": out.model,
+        "keys": out.keys,
+        "kind": out.kind,
+        "publishes": list(out.publishes),
+        "seconds": {k: round(v, 1) for k, v in (out.seconds or {}).items()},
+        "checks": None if out.checks is None else out.checks.to_dicts(),
+    }
+    part = stem.with_suffix(".part")
+    part.write_text(json.dumps(details, default=str), encoding="utf-8")
+    part.rename(stem.with_suffix(".out"))
+
+
+def load_outputs(folder: Path) -> list[Output]:
+    out = []
+    for path in sorted(folder.glob("*.out")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        checks = None if d["checks"] is None else pl.DataFrame(d["checks"])
+        out.append(
+            Output(
+                d["model"],
+                pl.read_parquet(path.with_suffix(".parquet")),
+                d["keys"],
+                d["kind"],
+                tuple(d["publishes"]),
+                checks,
+                d["seconds"],
+            )
+        )
+    return out
+
+
+def run_jobs(
+    names: list[str],
+    work: Path,
+    spec: dict[str, Any],
+    save,
+    plant: dict[str, str] | None = None,
+    limits: dict[str, float] | None = None,
+    workers: int = WORKERS,
+) -> tuple[dict[str, str], dict[str, float], list[str]]:
+    """Run every job in its own process and hand each finished model to `save(output)`. Returns
+    the failures (job or model → why), each job's seconds, and the jobs that finished with no
+    rows (nothing due for them, or their inputs aren't there yet). `work` keeps each job's spec, log
+    and rows. `plant` and `limits` are for the watchdog's test."""
+    todo = []
+    for name in names:
+        folder = work / name.replace("/", "__")
+        folder.mkdir(parents=True, exist_ok=True)
+        body = {**spec, "name": name, "out": str(folder), "plant": (plant or {}).get(name)}
+        path = folder / "spec.json"
+        path.write_text(json.dumps(body), encoding="utf-8")
+        command = [*JOB, str(path)]
+        limit = (limits or {}).get(name) or limit_seconds(name)
+        todo.append(jobs.Job(name, command, limit, folder / "job.log", memory_gb(name)))
+    failed: dict[str, str] = {}
+    seconds: dict[str, float] = {}
+    empty: list[str] = []
+
+    def done(result: jobs.Result) -> None:
+        name = result.job.name
+        seconds[name] = round(result.seconds, 1)
+        # a job that died partway may still have finished some of its models
+        finished = load_outputs(result.job.log.parent)
+        if result.status == jobs.OK and not finished:
+            empty.append(name)
+            log.warning("%s: finished with no rows", name)
+        for output in finished:
+            try:
+                save(output)
+            except Exception as err:  # the ledger refused one model's rows
+                log.exception("%s: could not write", output.model)
+                failed[output.model] = repr(err)
+        if result.status != jobs.OK:
+            failed[name] = f"{result.status}: {result.error}"
+            log.error("%s %s after %.0f s: %s", name, result.status, result.seconds, result.error)
+        else:
+            peak = peak_of(result.job.log)
+            log.info("%s done in %.0f s, peak %s GB", name, result.seconds, peak)
+
+    jobs.run(todo, workers, done, deadline=DEADLINE_MINUTES * 60)
+    return failed, seconds, sorted(empty)
+
+
+def work_folder(run_name: str) -> Path:
+    """Where a run's job specs, logs and rows are kept."""
+    return get_config().zone("logs") / "ledger" / "jobs" / run_name
+
+
 # ------------------------------------------------------------------------------------ one run
 
 
@@ -298,6 +534,31 @@ def trial(send: bool):
     return None if send else get_config().zone("ledger") / "trial"
 
 
+def last_fetch() -> datetime | None:
+    """When the data on disk was last downloaded, from the refresh manifest."""
+    from pcf.data.sources.store import Manifest
+
+    m = Manifest(get_config().zone("raw") / "nflverse" / "_manifest").read()
+    return None if m.is_empty() else m["run_at"].max()
+
+
+def pull_for_run(season: int, record: str, now: datetime, first_kickoff: datetime) -> dict:
+    """The run's one data pull, shared by every model. A pull that fails doesn't cost the run:
+    the models use the data already on disk, and the record says so (decision 0084)."""
+    try:
+        pulled = pull(season)
+    except Exception as err:
+        log.exception("the data pull failed; running on the data already here")
+        return {"pulled_at": last_fetch(), "pull_error": repr(err)}
+    if record == "live":
+        try:
+            pulled.update(wait_for_injuries(now, first_kickoff, season))
+        except Exception as err:
+            log.exception("waiting for the injury file failed; running without it")
+            pulled["injury_error"] = repr(err)
+    return pulled
+
+
 def run(
     record: str = "live",
     now: datetime | None = None,
@@ -305,55 +566,110 @@ def run(
     refresh: bool = True,
     send: bool = True,
     label: str | None = None,
+    test_heartbeat: bool = False,
+    plant: dict[str, str] | None = None,
+    limits: dict[str, float] | None = None,
+    workers: int = WORKERS,
 ) -> ledger.Run | None:
     """One live run: pull, forecast every model's due games, write them, push. Returns the run, or
-    None when nothing is due. A live run refuses to start from code that isn't committed."""
+    None when nothing is due. A live run refuses to start from code that isn't committed.
+
+    A heartbeat goes to pcf-data when the run starts and when it ends, however it ends. A run
+    that isn't sent keeps its heartbeat in the trial folder, unless `test_heartbeat`, which
+    pushes it under the test heartbeats. `plant` (job → "crash" or "hang") and `limits` test the
+    watchdog; a run that counts refuses them."""
+    if plant and send:
+        raise ledger.LedgerRefused("planted failures are only for a run that isn't sent")
     started = datetime.now(UTC)
     now = now or started
-    cfg = get_config()
-    season = cfg.seasons.live
+    season = get_config().seasons.live
+    label = label or now.astimezone(EASTERN).strftime("%a").lower()
+    real = record == "live" and send
+    beat = heartbeat.start(
+        season,
+        label,
+        started,
+        record="test" if test_heartbeat else "live",
+        clone=None if real or test_heartbeat else trial(False),
+        push=real or test_heartbeat,
+    )
+    summary: dict[str, Any] = {"written": [], "failed": {}}
+    try:
+        with jobs.keep_awake() as awake:
+            summary["kept_awake"] = awake
+            out = _run(
+                record,
+                now,
+                started,
+                models,
+                refresh,
+                send,
+                label,
+                summary,
+                plant=plant,
+                limits=limits,
+                workers=workers,
+            )
+    except BaseException as err:
+        beat.end(**summary, error=repr(err))
+        raise
+    beat.end(**summary, nothing_due=out is None, run=None if out is None else out.name)
+    if summary["failed"]:
+        raise RuntimeError(f"models failed: {summary['failed']}")
+    if summary.get("pushed") is False:
+        raise RuntimeError(f"{out.name} was written but could not be pushed")
+    return out
+
+
+def _run(
+    record: str,
+    now: datetime,
+    started: datetime,
+    models: list[tuple[str, str]] | None,
+    refresh: bool,
+    send: bool,
+    label: str,
+    summary: dict[str, Any],
+    **watchdog: Any,
+) -> ledger.Run | None:
+    season = get_config().seasons.live
     code = ledger.code_state()
-    if record == "live" and code["dirty"]:
+    if record == "live" and send and code["dirty"]:
         raise ledger.LedgerRefused(f"uncommitted code changes: {', '.join(code['dirty'])}")
-    experts = [find(i, v)() for i, v in models or MODELS]
     gateway = Gateway()
-    runs = {e.run for e in experts}
-    due = pl.concat([due_games(gateway, r, now) for r in runs]).unique("game_id")
+    due = pl.concat([due_games(gateway, r, now) for r in RUNS]).unique("game_id")
     if due.is_empty():
         log.info("nothing due at %s", now)
         return None
     pulled: dict[str, Any] = {"pulled_at": None}
     if refresh:
-        pulled = pull(season)
-        if record == "live":
-            pulled.update(wait_for_injuries(now, due["kickoff"].min(), season))
-        gateway = Gateway()
+        pulled = pull_for_run(season, record, now, due["kickoff"].min())
     if send:
         ledger.ensure_clone()
-    label = label or now.astimezone(EASTERN).strftime("%a").lower()
     out = ledger.open_run(
         season, label, started, code["commit"], pulled["pulled_at"], record, trial(send)
     )
-    checks, seconds, failed = {}, {}, {}
-    for expert in experts:
-        name = expert.label()
-        try:
-            f = forecast(expert, gateway, now, out.name)
-        except Exception as err:  # one model failing mustn't stop the others reaching kickoff
-            log.exception("%s failed", name)
-            failed[name] = repr(err)
-            continue
-        if f is None:
-            continue
-        out.write(name, f.rows, expert.keys(), expert.kind, publishes=expert.publishes)
-        flagged = f.checks.filter(c("flag"))
-        checks[name] = {
-            "flagged": flagged["input"].to_list(),
-            "table": f.checks.to_dicts(),
-        }
-        seconds[name] = {k: round(v, 1) for k, v in f.seconds.items()}
-        if flagged.height:
-            log.warning("%s: input check flags %s", name, flagged["input"].to_list())
+    checks: dict[str, Any] = {}
+    seconds: dict[str, Any] = {}
+    # a trial (never sent) writes as if it were its own moment, which may be past or to come
+    clock = None if send else now
+
+    def save(o: Output) -> None:
+        out.write(o.model, o.rows, o.keys, o.kind, now=clock, publishes=o.publishes)
+        summary["written"].append(o.model)
+        seconds[o.model] = o.seconds
+        if o.checks is None:
+            return
+        flagged = o.checks.filter(c("flag"))["input"].to_list()
+        checks[o.model] = {"flagged": flagged, "table": o.checks.to_dicts()}
+        if flagged:
+            log.warning("%s: input check flags %s", o.model, flagged)
+
+    names = job_names(models)
+    spec = {"mode": "forecast", "now": now.isoformat(), "run_id": out.name}
+    failed, job_seconds, empty = run_jobs(names, work_folder(out.name), spec, save, **watchdog)
+    summary["no_rows"] = empty
+    summary["failed"].update({k: v.splitlines()[0] for k, v in failed.items()})
     out.close(
         {
             "now": now.isoformat(),
@@ -362,14 +678,15 @@ def run(
             "due_games": due.sort("kickoff")["game_id"].to_list(),
             "input_check": checks,
             "seconds": seconds,
+            "job_seconds": job_seconds,
             "failed": failed,
+            "no_rows": empty,
         }
     )
     if send:
-        sha = ledger.push(out.folder, f"{record} run {out.name}")
-        log.info("pushed %s to pcf-data at %s", out.name, sha[:12])
-    if failed:
-        raise RuntimeError(f"models failed: {failed}")
+        summary["pushed"] = heartbeat.send([out.folder], f"{record} run {out.name}")
+        if summary["pushed"]:
+            log.info("pushed %s to pcf-data", out.name)
     return out
 
 
@@ -377,57 +694,48 @@ def replay(
     weeks: list[int],
     models: list[tuple[str, str]] | None = None,
     send: bool = True,
+    workers: int = WORKERS,
 ) -> ledger.Run:
     """Forecasts remade now for the live season's played `weeks`, at each game's own moment, in a
     file marked as a replay (brief, decision 2). Never counted as a record. Uses the data as it is
     now, cut at each moment by the known-at rules, as the backtest does."""
     started = datetime.now(UTC)
-    cfg = get_config()
-    season = cfg.seasons.live
+    season = get_config().seasons.live
     code = ledger.code_state()
-    experts = [find(i, v)() for i, v in models or MODELS]
-    gateway = Gateway()
     if send:
         ledger.ensure_clone()
     label = f"weeks{min(weeks)}-{max(weeks)}"
     out = ledger.open_run(season, label, started, code["commit"], started, "replay", trial(send))
     seconds = {}
-    for expert in experts:
-        moments = (
-            game_moments(gateway.calendar, expert.run)
-            .filter((c("season") == season) & c("week").is_in(weeks) & (c("kickoff") <= started))
-            .select("moment")
-            .unique()
-            .sort("moment")["moment"]
-            .to_list()
+
+    def save(o: Output) -> None:
+        out.write(o.model, o.rows, o.keys, o.kind, now=started, publishes=o.publishes)
+        seconds[o.model] = o.seconds
+
+    spec = {
+        "mode": "replay",
+        "weeks": weeks,
+        "now": started.isoformat(),
+        "run_id": out.name,
+    }
+    with jobs.keep_awake():
+        failed, job_seconds, empty = run_jobs(
+            job_names(models), work_folder(out.name), spec, save, workers=workers
         )
-        t = time.perf_counter()
-        feats = feature_history(expert, gateway, steps_so_far(expert, gateway, moments[-1]))
-        rows = []
-        for moment in moments:
-            f = forecast(expert, gateway, moment, out.name, feats)
-            if f is not None:
-                rows.append(f.rows.filter(c("as_of") == moment))
-        if not rows:
-            continue
-        out.write(
-            expert.label(),
-            pl.concat(rows),
-            expert.keys(),
-            expert.kind,
-            now=started,
-            publishes=expert.publishes,
-        )
-        seconds[expert.label()] = round(time.perf_counter() - t, 1)
     out.close(
         {
             "weeks": weeks,
             "branch": code["branch"],
             "dirty": code["dirty"],
             "seconds": seconds,
+            "job_seconds": job_seconds,
+            "failed": failed,
+            "no_rows": empty,
             "note": "A replay: remade after the games, never counted as a record.",
         }
     )
     if send:
         ledger.push(out.folder, f"replay {out.name}")
+    if failed:
+        raise RuntimeError(f"models failed: {failed}")
     return out

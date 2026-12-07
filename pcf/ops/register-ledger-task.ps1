@@ -40,7 +40,10 @@ $triggers = @(
     New-ScheduledTaskTrigger -Weekly -DaysOfWeek Thursday -At $StartDate.AddHours(12)
     New-ScheduledTaskTrigger -Weekly -DaysOfWeek Saturday -At $StartDate.AddHours(12)
 )
+# On battery too: by default a task won't start on battery and is stopped if the PC is unplugged,
+# without a word (decision 0084). The run itself asks Windows to stay awake.
 $settings = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable `
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit (New-TimeSpan -Hours 3) -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
 Register-ScheduledTask -TaskName "PCF ledger run" -Force -Action $action -Trigger $triggers `

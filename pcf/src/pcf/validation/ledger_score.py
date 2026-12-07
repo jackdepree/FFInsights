@@ -19,18 +19,26 @@ The backtests are pinned in `BACKTESTS`, so a new experiment run never changes t
 win chance beside the closing line on the same games, in the measure of Elo's own results
 (elo#F2): the average miss in points for margins and totals, log loss for win chances. The close
 is nflverse's (the `game` table), known only at kickoff, so it's scored here, not forecast.
+
+**Runs missed** (live-experts round 2): `runs_card` sets the heartbeats against the schedule, so a
+run that never happened, died or lost models is counted, not just absent.
 """
 
 from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import polars as pl
 
 from pcf.baselines.market import LINES, MarketMargin, no_vig_home
 from pcf.config import get_config
-from pcf.core import ledger
+from pcf.core import heartbeat, ledger
 from pcf.core.contract import find
 from pcf.data.gateway import END_OF_TIME, Gateway
+from pcf.data.timeline.calendar import ET
+from pcf.data.timeline.moments import RUNS
 from pcf.validation import scores
 from pcf.validation.backtest import targets, test_seasons
 
@@ -224,4 +232,70 @@ def close_card(record: str = "live", clone=None, gateway: Gateway | None = None)
         row = against_close(scored, label, lines) if scored.height else None
         if row:
             out.append(row)
+    return pl.DataFrame(out)
+
+
+# A run not started within this long of its moment is still being waited for, not yet missed.
+GRACE = timedelta(hours=3)
+
+
+def scheduled(first: datetime, last: datetime) -> list[datetime]:
+    """The weekly run moments (Eastern) from `first`'s day to `last`."""
+    zone = ZoneInfo(ET)
+    day = first.astimezone(zone).date()
+    out = []
+    while day <= last.astimezone(zone).date():
+        for weekday, hour in RUNS.values():
+            if day.isoweekday() == weekday:
+                at = datetime(day.year, day.month, day.day, hour, tzinfo=zone).astimezone(UTC)
+                if at <= last:
+                    out.append(at)
+        day += timedelta(days=1)
+    return out
+
+
+def _status(beat: dict) -> str:
+    if not beat["finished"]:
+        return "died (started, never finished)"
+    if beat.get("error"):
+        return "failed"
+    if beat.get("failed") or beat.get("pushed") is False:
+        return "models failed"
+    return "nothing due" if beat.get("nothing_due") else "ran"
+
+
+def runs_card(clone=None, now: datetime | None = None, record: str = "live") -> pl.DataFrame:
+    """One row per scheduled moment since the first heartbeat: what happened, how many models were
+    written, failed or finished with no rows, and how late it started. A moment with no run
+    before the next is "missed"."""
+    beats = heartbeat.read(get_config().seasons.live, record, clone)
+    if not beats:
+        return pl.DataFrame()
+    now = now or datetime.now(UTC)
+    for b in beats:
+        b["at"] = datetime.fromisoformat(b["started"])
+    # a run can start a little early (the task's clock), so a window opens 10 minutes before
+    early = timedelta(minutes=10)
+    moments = scheduled(min(b["at"] for b in beats) - GRACE, now)
+    out = []
+    for i, moment in enumerate(moments):
+        end = moments[i + 1] if i + 1 < len(moments) else now + early
+        inside = [b for b in beats if moment - early <= b["at"] < end - early]
+        if not inside and now - moment < GRACE:
+            continue
+        # the best of the window's runs: one that finished cleanly beats one that didn't
+        order = ["ran", "nothing due", "models failed", "failed", "died (started, never finished)"]
+        best = min(inside, key=lambda b: order.index(_status(b)), default=None)
+        out.append(
+            {
+                "scheduled": moment,
+                "status": "missed" if best is None else _status(best),
+                "written": 0 if best is None else len(best.get("written") or []),
+                "failed": 0 if best is None else len(best.get("failed") or {}),
+                "no_rows": 0 if best is None else len(best.get("no_rows") or []),
+                "late_minutes": None
+                if best is None
+                else round((best["at"] - moment).total_seconds() / 60),
+            }
+        )
     return pl.DataFrame(out)

@@ -34,14 +34,23 @@ function Show-Notice([string]$text) {
     }
 }
 
+$script:failed = @()
+
 function Step([string]$name, [scriptblock]$block) {
     # Native tools write progress and logs to stderr; in PowerShell 5.1 that mustn't count as
-    # failure. Only the exit code does.
+    # failure. Only the exit code does. Output goes to the log line by line as it comes, so a run
+    # that is killed or hangs still leaves everything it said. A failed step never stops the
+    # later ones: a run on yesterday's code beats no run.
     $ErrorActionPreference = "Continue"
     Add-Content $log ("{0:s} {1}" -f (Get-Date), $name)
-    $out = & $block 2>&1
-    $out | ForEach-Object { Add-Content $log "$_" }
-    if ($LASTEXITCODE -ne 0) { throw "$name failed (exit $LASTEXITCODE)" }
+    $global:LASTEXITCODE = 0
+    try {
+        & $block 2>&1 | ForEach-Object { Add-Content $log "$_" }
+        if ($LASTEXITCODE -ne 0) { throw "exit $LASTEXITCODE" }
+    } catch {
+        Add-Content $log ("{0:s} FAILED: {1}: {2}" -f (Get-Date), $name, $_)
+        $script:failed += $name
+    }
 }
 
 try {
@@ -52,15 +61,20 @@ try {
     Step "sync the environment" { uv sync --frozen --project $pcf --quiet }
     $env:PCF_DATA_DIR = $DataDir
     $env:PYTHONUTF8 = "1"
+    $env:PYTHONUNBUFFERED = "1"
+    $env:GIT_TERMINAL_PROMPT = "0"
     # python.exe -m, not the pcf.exe launcher: Smart App Control blocked pcf.exe on 2026-11-12.
     # The collectors already run this way.
     Step "pcf ledger run" { & (Join-Path $pcf ".venv\Scripts\python.exe") -m pcf.cli ledger run }
     # environment's wind bet as a paper bet (I211; the CEO, 2026-11-28; decision 0057, call 35):
     # after the ledger's own run, so a failure here can't cost the ledger its forecasts
     Step "pcf ledger wind-bet" { & (Join-Path $pcf ".venv\Scripts\python.exe") -m pcf.cli ledger wind-bet }
-    Add-Content $log ("{0:s} done" -f (Get-Date))
 } catch {
     Add-Content $log ("{0:s} FAILED: {1}" -f (Get-Date), $_)
-    Show-Notice "$_ Log: $log"
+    $script:failed += "the script"
+}
+if ($script:failed.Count) {
+    Show-Notice "$($script:failed -join ', ') failed. Log: $log"
     exit 1
 }
+Add-Content $log ("{0:s} done" -f (Get-Date))
