@@ -1,0 +1,24 @@
+== H191: the VOE value missing this week, beside Elo and the change flags (holds if it clearly adds)
+  games 2019-2024: 1,599; a team-game missing any shipped VOE value: 60.8%
+  the flags beside Elo (reported): -0.59% (90% -1.76 to +0.66)
+  the missing value by job, beside Elo and the flags: -1.22% (90% -2.16 to -0.34)
+  the missing value summed over jobs (reported): -0.24% (90% -0.77 to +0.31)
+  the missing value beside Elo alone (reported): -1.30% (90% -2.42 to -0.24)
+  on the 20% of games with the most value missing (320 games): -4.71% (90% -8.15 to -1.55)
+
+== H192: VOE binned by the CEO's charters, in place of the plain sums, beside bottom-up (holds if it clearly beats them)
+  plays in each bin, 2016-2024: d1 130,609, d2 98,279, d34 66,440, pass 172,880, run 122,448, wlo 70,180, wmid 155,296, whi 69,852
+  down: team-games with a bin share: 4,222
+  play type: team-games with a bin share: 4,222
+  win chance: team-games with a bin share: 4,222
+  the plain sums beside bottom-up (this look's own code; the seventh look's I459 row is the same test): +1.73% (90% +0.42 to +3.03)
+  down       bins in place of the plain sums: +0.35% (90% +0.03 to +0.67)
+     by season: 2019 +1.18%, 2020 +1.15%, 2021 -0.04%, 2022 -0.10%, 2023 -0.20%, 2024 +0.07%
+  down       bins beside the plain sums (reported): -0.10% (90% -0.98 to +0.76)
+  play type  bins in place of the plain sums: -0.52% (90% -1.08 to -0.01)
+     by season: 2019 -0.60%, 2020 -0.40%, 2021 -0.90%, 2022 -1.31%, 2023 +0.27%, 2024 -0.31%
+  play type  bins beside the plain sums (reported): -1.65% (90% -2.55 to -0.73)
+  win chance bins in place of the plain sums: -0.07% (90% -0.44 to +0.30)
+     by season: 2019 +0.12%, 2020 +0.05%, 2021 -0.75%, 2022 +0.65%, 2023 -0.59%, 2024 +0.36%
+  win chance bins beside the plain sums (reported): +0.06% (90% -0.23 to +0.37)
+  all three charters together, in place of the plain sums (reported): -1.38% (90% -2.39 to -0.32)

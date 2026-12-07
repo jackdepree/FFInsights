@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import numpy as np
 import polars as pl
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import Ridge, RidgeCV
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -120,3 +120,24 @@ def beside_market(df: pl.DataFrame, col: str, copies: int = 19, seed: int = SEED
         se = (y - loso(d2, ["spread_line", "_copy"], alpha=1e-6)) ** 2
         out.append(100 * (1 - se.sum() / se0.sum()))
     return real, out
+
+
+# ---------------------------------------------------------------- the reopened round (2026-12-07): walk-forward
+TESTS = list(range(2019, 2025))
+ALPHAS = np.logspace(-2, 4, 25)
+
+
+def wf(df: pl.DataFrame, feats: list[str], y: str = "margin", first_train: int = 2016, tests=TESTS) -> np.ndarray:
+    """Walk-forward predictions: each test season fit on the seasons before it (from first_train)."""
+    X = df.select(feats).to_numpy().astype(float)
+    Y = df[y].to_numpy().astype(float)
+    s = df["season"].to_numpy()
+    p = np.full(len(Y), np.nan)
+    for season in tests:
+        tr, te = (s < season) & (s >= first_train), s == season
+        if te.sum() == 0:
+            continue
+        m = make_pipeline(StandardScaler(), RidgeCV(alphas=ALPHAS))
+        m.fit(X[tr], Y[tr])
+        p[te] = m.predict(X[te])
+    return p
