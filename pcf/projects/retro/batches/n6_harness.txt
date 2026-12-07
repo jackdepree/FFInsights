@@ -1,0 +1,17 @@
+I62 participation-live: 5146 games, identical to the old code: True
+I62 participation-late and context-live: 5146 games, identical to the old code: True
+I45 lev added to plain snap share (range score change, % of plain's; + = worse), 2020-2024
+  seed 0 alone: +0.231% (+0.174 to +0.290): adds noise
+  seed 1 alone: +0.051% (-0.046 to +0.149): neutral
+  seed 2 alone: +0.034% (-0.050 to +0.125): neutral
+  seed 3 alone: +0.131% (+0.070 to +0.188): adds noise
+  seed 4 alone: +0.111% (+0.051 to +0.173): adds noise
+  5 seeds together: +0.112% (-0.023 to +0.255): neutral; +91% wider than one seed's
+I45 full added to plain snap share (range score change, % of plain's; + = worse), 2020-2024
+  seed 0 alone: +0.311% (+0.208 to +0.417): adds noise
+  seed 1 alone: +0.261% (+0.158 to +0.356): adds noise
+  seed 2 alone: +0.276% (+0.181 to +0.374): adds noise
+  seed 3 alone: +0.307% (+0.208 to +0.410): adds noise
+  seed 4 alone: +0.376% (+0.238 to +0.515): adds noise
+  5 seeds together: +0.306% (+0.186 to +0.452): adds noise; +23% wider than one seed's
+compare() after sorting blocks: 1 distinct interval(s) over 10 row orders

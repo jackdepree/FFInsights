@@ -23,8 +23,9 @@ import polars as pl
 from pcf.config import get_config
 from pcf.data.clean import standard
 from pcf.data.gateway import END_OF_TIME, Gateway, TableSource
-from pcf.data.timeline.moments import runs, season_ends
+from pcf.data.timeline.moments import season_ends
 from pcf.experts.participation_live import chain, grid, history, model
+from pcf.validation import postgame
 
 c = pl.col
 ID = "participation-live"
@@ -139,14 +140,7 @@ def moments(gw: Gateway) -> tuple[pl.DataFrame, dict[int, datetime]]:
     """Each game's `as_of` (the first weekly run at least a day after kickoff) and each season's
     end (`train_end` of the next season's rows)."""
     cal = gw.calendar
-    r = runs(cal).select("at").sort("at")
-    games = (
-        cal.games.select("game_id", "kickoff")
-        .with_columns(known=c("kickoff") + pl.duration(days=1))
-        .sort("known")
-    )
-    as_of = games.join_asof(r, left_on="known", right_on="at", strategy="forward")
-    return as_of.select("game_id", as_of="at"), season_ends(cal)
+    return postgame.after_game(cal, postgame.MORNING_AFTER), season_ends(cal)
 
 
 def _guess(test: pl.DataFrame, k: str, name: str, totals: bool, mix: bool) -> pl.DataFrame:

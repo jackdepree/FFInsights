@@ -102,6 +102,7 @@ Experts don't have to beat other models (rule k), but they must pass both of the
 **No noise: does it hurt what it feeds?**
 - **Each brief names one downstream target and its simple baseline** (e.g. VOE into a rolling-average fantasy-points model). The CEO approves that choice in the brief.
 - Score the baseline with and without the expert's output, using section 4.
+- **Five seeds when the baseline's fit has a seed** (the CEO, 2026-12-07: "Yes the five seed test should be required"; decision 0083): a downstream model with a random seed in its fit (for example boosted trees with early stopping on a random split) is fit with five seeds, and the verdict is read from `no_noise` on all five (`compare_seeds`, decision 0082). A fit with no seed needs one. One seed's luck can flip the verdict (F570).
 - **ECR may be that baseline** for experts that feed weekly fantasy points: "adds value" then means the expert knows something ECR doesn't (CEO, 2026-11-03). It's judged on ECR's rows only (Saturday run, Sunday and Monday games, 2022 on: baselines#F1).
 
 | Result (90% interval of the change) | Verdict |

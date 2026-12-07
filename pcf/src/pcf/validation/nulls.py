@@ -9,12 +9,13 @@ learning from something it shouldn't see.
 """
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import polars as pl
 
 from pcf.validation.backtest import Backtest, shuffle_within_steps, walk
-from pcf.validation.compare import Comparison, compare
+from pcf.validation.compare import Comparison, compare, compare_seeds
 from pcf.validation.scores import row_losses
 
 c = pl.col
@@ -78,12 +79,20 @@ NO_NOISE = {"better": "adds value", "tie": "neutral", "worse": "adds noise"}
 
 
 def no_noise(
-    with_expert: pl.DataFrame,
-    without: pl.DataFrame,
+    with_expert: pl.DataFrame | Sequence[pl.DataFrame],
+    without: pl.DataFrame | Sequence[pl.DataFrame],
     keys: list[str],
     block: str = "step",
     seed: int = 0,
 ) -> tuple[str, Comparison]:
-    """The downstream baseline scored with and without the expert. Fails only on "adds noise"."""
-    comp = compare(with_expert, without, keys, block, ("with", "without"), seed=seed)
+    """The downstream baseline scored with and without the expert. Fails only on "adds noise".
+
+    One frame each is the harness's usual test. A baseline whose fit depends on a random seed may
+    pass a list of frames each, one per seed, so the verdict counts the seed's luck too
+    (`compare_seeds`, decision 0082)."""
+    names = ("with", "without")
+    if isinstance(with_expert, pl.DataFrame):
+        comp = compare(with_expert, without, keys, block, names, seed=seed)
+    else:
+        comp = compare_seeds(with_expert, without, keys, block, names, seed=seed)
     return NO_NOISE[comp.verdict], comp

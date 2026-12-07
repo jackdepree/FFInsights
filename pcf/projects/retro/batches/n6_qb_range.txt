@@ -1,0 +1,31 @@
+2016: drift sd 0.079 EPA a dropback (earlier misses are 1.52x the range's variance)
+2017: drift sd 0.075 EPA a dropback (earlier misses are 1.47x the range's variance)
+2018: drift sd 0.072 EPA a dropback (earlier misses are 1.46x the range's variance)
+2019: drift sd 0.072 EPA a dropback (earlier misses are 1.45x the range's variance)
+2020: drift sd 0.076 EPA a dropback (earlier misses are 1.47x the range's variance)
+2021: drift sd 0.077 EPA a dropback (earlier misses are 1.47x the range's variance)
+2022: drift sd 0.080 EPA a dropback (earlier misses are 1.47x the range's variance)
+2023: drift sd 0.077 EPA a dropback (earlier misses are 1.45x the range's variance)
+2024: drift sd 0.079 EPA a dropback (earlier misses are 1.47x the range's variance)
+rows 4821 (QB games with 15+ dropbacks, 2016-2024)
+80% coverage: as shipped 75.7%, with drift 83.2%
+range score change with drift: -0.01% better (weeks: -0.22 to +0.19; seasons: -0.37 to +0.31)
+  2016: coverage 76.4% -> 86.6%
+  2017: coverage 75.8% -> 85.4%
+  2018: coverage 74.8% -> 81.5%
+  2019: coverage 75.0% -> 80.0%
+  2020: coverage 72.2% -> 81.2%
+  2021: coverage 81.2% -> 86.8%
+  2022: coverage 77.7% -> 85.1%
+  2023: coverage 74.7% -> 82.5%
+  2024: coverage 73.7% -> 79.8%
+weeks 1-6: coverage 76.5% -> 86.8% on 1693
+weeks 7-12: coverage 75.2% -> 83.0% on 1567
+weeks 13+: coverage 75.4% -> 79.6% on 1561
+
+ADDED FORM (drift matched to 80% coverage on earlier seasons): coverage 80.9%
+range score +0.18% better (weeks: +0.04 to +0.32; seasons: -0.08 to +0.40)
+  weeks 1-6: coverage 83.2%
+  weeks 7-12: coverage 81.0%
+  weeks 13+: coverage 78.3%
+  by season: 2016:84.1%, 2017:81.7%, 2018:80.5%, 2019:79.0%, 2020:78.5%, 2021:85.5%, 2022:82.4%, 2023:78.4%, 2024:77.8%

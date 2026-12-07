@@ -1,0 +1,47 @@
+I72: dropbacks charted with 0 pass rushers
+  2022: 120 of 21258 (0.6%); sacked 7.5% against 6.4%; mean box 3.2
+  2023: 83 of 21740 (0.4%); sacked 9.6% against 6.7%; mean box 3.3
+  2024: 259 of 21030 (1.2%); sacked 5.0% against 6.6%; mean box 0.7
+  rush_yards_exp: current-season training rows added, mean 7533, most 13828
+I64 rush_yards_exp (4-live-trees): weekly refit +0.086% of loss (-0.003 to +0.172); noise sd 0.065%; 2023: +0.152%, 2024: +0.024%
+  run_stuffed_prob: current-season training rows added, mean 7533, most 13828
+I64 run_stuffed_prob (1-situation-linear): weekly refit +0.057% of loss (-0.001 to +0.116); noise sd 0.078%; 2023: +0.092%, 2024: +0.021%
+  run_explosive_prob: current-season training rows added, mean 7533, most 13828
+I64 run_explosive_prob (3-live-linear): weekly refit +0.116% of loss (-0.034 to +0.271); noise sd 0.251%; 2023: +0.337%, 2024: -0.098%
+  run_success_prob: current-season training rows added, mean 7533, most 13828
+I64 run_success_prob (4-live-trees): weekly refit +0.063% of loss (-0.028 to +0.158); noise sd 0.140%; 2023: +0.177%, 2024: -0.050%
+  run_first_down_prob: current-season training rows added, mean 7533, most 13828
+I64 run_first_down_prob (1-situation-linear): weekly refit +0.151% of loss (+0.079 to +0.225); noise sd 0.069%; 2023: +0.263%, 2024: +0.043%
+  run_td_prob: current-season training rows added, mean 7533, most 13828
+I64 run_td_prob (1-situation-linear): weekly refit +0.246% of loss (+0.006 to +0.491); noise sd 0.287%; 2023: +0.432%, 2024: +0.080%
+  pressure_prob: current-season training rows added, mean 1898, most 20958
+I64 pressure_prob (3-live-linear): weekly refit +0.019% of loss (+0.000 to +0.051); noise sd 0.118%; 2024: +0.019%
+I72 pressure_prob: +0.031% of loss (-0.002 to +0.067); noise sd 0.118%; mean forecast move on the 259 odd plays 0.0218
+  sack_prob: current-season training rows added, mean 11707, most 21643
+I64 sack_prob (3-live-linear): weekly refit +0.287% of loss (+0.143 to +0.427); noise sd 0.119%; 2023: +0.335%, 2024: +0.237%
+I72 sack_prob: +0.011% of loss (-0.009 to +0.029); noise sd 0.119%; mean forecast move on the 342 odd plays 0.0030
+  time_to_throw_exp: current-season training rows added, mean 1669, most 18429
+I64 time_to_throw_exp (4-live-trees): weekly refit +0.019% of loss (+0.000 to +0.050); noise sd 0.108%; 2024: +0.019%
+I72 time_to_throw_exp: -0.010% of loss (-0.068 to +0.056); noise sd 0.108%; mean forecast move on the 206 odd plays 0.1789
+  dropback_yards_exp: current-season training rows added, mean 11707, most 21643
+I64 dropback_yards_exp (4-live-trees): weekly refit +0.084% of loss (+0.021 to +0.150); noise sd 0.056%; 2023: +0.156%, 2024: +0.009%
+I72 dropback_yards_exp: +0.006% of loss (-0.029 to +0.040); noise sd 0.056%; mean forecast move on the 342 odd plays 0.5307
+  pass_explosive_prob: current-season training rows added, mean 11707, most 21643
+I64 pass_explosive_prob (4-live-trees): weekly refit +0.098% of loss (-0.062 to +0.265); noise sd 0.120%; 2023: +0.104%, 2024: +0.092%
+I72 pass_explosive_prob: -0.073% of loss (-0.145 to -0.004); noise sd 0.120%; mean forecast move on the 342 odd plays 0.0120
+  dropback_success_prob: current-season training rows added, mean 11707, most 21643
+I64 dropback_success_prob (4-live-trees): weekly refit +0.156% of loss (+0.088 to +0.228); noise sd 0.066%; 2023: +0.232%, 2024: +0.077%
+I72 dropback_success_prob: +0.012% of loss (-0.021 to +0.047); noise sd 0.066%; mean forecast move on the 342 odd plays 0.0280
+  dropback_first_down_prob: current-season training rows added, mean 11707, most 21643
+I64 dropback_first_down_prob (4-live-trees): weekly refit +0.017% of loss (-0.047 to +0.082); noise sd 0.086%; 2023: +0.057%, 2024: -0.023%
+I72 dropback_first_down_prob: -0.056% of loss (-0.089 to -0.023); noise sd 0.086%; mean forecast move on the 342 odd plays 0.0151
+  dropback_td_prob: current-season training rows added, mean 11707, most 21643
+I64 dropback_td_prob (1-situation-linear): weekly refit -0.118% of loss (-0.218 to -0.020); noise sd 0.239%; 2023: -0.154%, 2024: -0.083%
+  air_yards_exp: current-season training rows added, mean 10302, most 19099
+I64 air_yards_exp (4-live-trees): weekly refit +0.227% of loss (+0.139 to +0.319); noise sd 0.099%; 2023: +0.416%, 2024: +0.027%
+I72 air_yards_exp: +0.017% of loss (-0.013 to +0.045); noise sd 0.099%; mean forecast move on the 272 odd plays 0.4672
+  completion_prob: current-season training rows added, mean 10302, most 19100
+I64 completion_prob (4-live-trees): weekly refit +0.115% of loss (+0.037 to +0.197); noise sd 0.119%; 2023: +0.123%, 2024: +0.107%
+I72 completion_prob: -0.033% of loss (-0.076 to +0.010); noise sd 0.119%; mean forecast move on the 272 odd plays 0.0295
+  penalty_prob: current-season training rows added, mean 20676, most 37741
+I64 penalty_prob (2-situation-trees): weekly refit +0.257% of loss (+0.153 to +0.359); noise sd 0.030%; 2023: +0.289%, 2024: +0.228%

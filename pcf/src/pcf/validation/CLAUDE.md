@@ -7,7 +7,8 @@ The validation harness (`validation-harness` project): everything that decides w
 | `splits.py` | Walk-forward steps (week, season or event). **The only splitters in PCF.** |
 | `backtest.py` | `run(expert)`: per-moment features, outcomes, then the walk. `walk` refits on rows known before each step. Vault and live seasons are refused unless opened. `write_history` |
 | `scores.py` | Pinball, log loss, Brier, MAE, points gained, rank correlation |
-| `compare.py` | "Beats": paired, resampled by whole weeks, 90% interval |
+| `compare.py` | "Beats": paired, resampled by whole weeks, 90% interval. `compare_seeds`: the same over several fitting seeds, each draw picking a seed too (decision 0082) |
+| `postgame.py` | The post-game mode, for experts that describe played games: `after_game` (each game's `as_of`) and `assert_known` for their training rows (decision 0082) |
 | `nulls.py` | Signal test (shuffled outcomes, 95 of 100 or 20 of 20) and the no-noise verdict |
 | `calibration.py` | Calibration error and slope; range coverage by group; sharpness; `spike_report` judges a spike forecast part by part (decision 0014) |
 | `leakage.py` | Checks 1-8 and 10, each with a planted leak in `tests/validation/planted.py` |
