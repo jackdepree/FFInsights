@@ -1,6 +1,51 @@
 # Brief: Team strength (`team-strength`)
 
-> **Status:** kickoff, 2026-12-02 (the CEO: "Okay, let's start the team strength expert."). The CEO's scope and hunches H166-H171 came the same day, then the methods ("Yes, all three") and the benchmark (the market's closing spread). **Explored 2026-12-02** (`EXPLORATION.md`): GO by the rule; top-down wins at every horizon, bottom-up misses players, nothing adds to the market. Waiting for the CEO's direction; the brief is agreed after it. · **Layer:** composite · **Cadence:** in_season (and the preseason, if the CEO's hunches point there)
+> **Status:** **reopened 2026-12-07** (the CEO: "Unpark team-strength too"; see "The reopened round" below). First kickoff, 2026-12-02 (the CEO: "Okay, let's start the team strength expert."). The CEO's scope and hunches H166-H171 came the same day, then the methods ("Yes, all three") and the benchmark (the market's closing spread). **Explored 2026-12-02** (`EXPLORATION.md`): GO by the rule; top-down wins at every horizon, bottom-up misses players, nothing adds to the market. Waiting for the CEO's direction; the brief is agreed after it. · **Layer:** composite · **Cadence:** in_season (and the preseason, if the CEO's hunches point there)
+
+## The reopened round (2026-12-07)
+
+> The CEO, 2026-12-07: "Unpark team-strength too." The unpark list's first trigger is met: **VOE reopened and shipped** player values for receivers, backs and coverage (`EXPLORATION.md`, "What would unpark it"). The CEO's hunches for this round come next. The data menu (W30) is below, as plain facts.
+
+### What changed since the park (2026-12-02)
+
+- **VOE shipped** (F440-F455). Every player has a value for each job: QB, back, receiver, pass rush, coverage, run defense, plus a line value and a unit plus-minus. Values are shrunk and pooled over three seasons. Defense's values are measured against the player's position group. Summed over a roster, they carry to a team's next season: offense +11.85%, defense +6.14% on the roster-change test. Defenders' values follow them when they move (pass rush keeps 94%, coverage 95%, run defense 77%). QBs' and backs' don't (2%, −9%), and receivers' do (91%).
+- **dline-play v3 tied v2** (N13, F520). The run rating that hurt bottom-up wasn't fixed, so that unpark trigger isn't met. A front's run rating still hurts bottom-up (F418).
+- **The next opponent's allowed yards a carry** graduated on rushing (I227, N5): +0.43% on the rushing board.
+- **Coaches:** defensive calls follow the defensive coordinator; pace and tempo the offensive coordinator (F565). A known owner leaving adds nothing (F566).
+- **referee-crews:** a game's crew moves nothing (F581).
+
+### The data menu (W30)
+
+**From VOE** (`outputs/voe/<run>/history.parquet`, retrospective):
+- Keyed by player, season and job. Columns: team, position group, chances, value (shrunk, per chance), points (expected points a chance), sd, 80% range, and whether it's in the shipped roster sums.
+- Covers 2016-2024 values. The roster-change test ran 2019-2024.
+- **Known the day after the Super Bowl** for the whole season. So in season, a team's VOE view is **last season's values summed over this week's expected lineup** (participation-live's chances, availability's who-plays). This season's games can't enter until the season ends.
+
+**Team-strength's existing parts** (all in season, walk-forward):
+- Elo: rating, margin, total, win chance.
+- team-efficiency: four unit ratings, opponent-adjusted.
+- qb-talent: the QB's value in points against the average backup.
+- line-play and dline-play: the line's pass and run ratings, the front's pressure and run ratings.
+- availability: who plays and games lost. participation-live: each player's chances.
+- pace, environment and game-replay's cone.
+
+**The targets:** next game's margin (2016-2024), the rest of the season, and next season's win total. The benchmark is the market's closing spread. The 2025 vault stays closed.
+
+**What free data can't see (W26):**
+- Who covers whom on a play, and who blocks whom. VOE's coverage and line values are stand-ins: on-field credit, not matchups (P28).
+- Special teams players.
+- Practice reports beyond the injury designations.
+
+### Already homed here (run in this round or its build)
+
+- **I459:** VOE's roster sums in bottom-up, beside the unit ratings, on next game's margin. This is the unpark test itself.
+- **The change shifts:** I380 (a smooth prior by how much we've seen of a backup), I381 (the scheme after a QB change), I382 (the new starter's time with the team and coach), I384 (a backup start lowers the pass rate), I411 (one shift table for every change).
+- **Retro 7's dreams:** I419 (a head coach's efficiency arrives in his second season) and I420 (a roster's aging as a team shift).
+- **H168's note** (the CEO, 2026-12-02): "with VOE, I would lean bottom-up". The first round's H168 held for top-down *without* VOE.
+
+### The CEO's hunches for this round
+
+*(to come)*
 
 ## Why now
 
