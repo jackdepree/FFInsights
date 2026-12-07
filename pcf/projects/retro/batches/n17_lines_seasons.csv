@@ -1,0 +1,58 @@
+test,season,gain
+I510b,2018,-0.8611882130374893
+I510b,2019,0.018063753053843
+I510b,2020,-0.05255286849661367
+I510b,2021,-0.023451549685837847
+I510b,2022,-0.005557091994212726
+I510b,2023,0.02199046997753973
+I510b,2024,-0.09628434784332285
+I510b|report only,2018,-0.4261474775177465
+I510b|report only,2019,-0.1601552922398719
+I510b|report only,2020,-0.13142966471042516
+I510b|report only,2021,-0.05887377354916179
+I510b|report only,2022,-0.027844219722639174
+I510b|report only,2023,0.018448640415280604
+I510b|report only,2024,-0.0883215681602545
+I510b|roster only,2018,-0.13379031638725003
+I510b|roster only,2019,-0.12148806475829055
+I510b|roster only,2020,-0.007234867456040739
+I510b|roster only,2021,-0.0034583876046934137
+I510b|roster only,2022,-0.003480540285383249
+I510b|roster only,2023,-0.004955011059371017
+I510b|roster only,2024,-0.0179837128901017
+I520|PFR vs participation|as registered,2019,0.15031345301519394
+I520|PFR vs participation|as registered,2020,-0.029283625663745205
+I520|PFR vs participation|as registered,2021,-0.14111370634775078
+I520|PFR vs participation|as registered,2022,-0.40435044925362096
+I520|PFR vs participation|as registered,2023,-0.42991640860758906
+I520|PFR vs participation|as registered,2024,0.013221901432824978
+I520|PFR vs shipped|as registered,2019,-0.017833507216202804
+I520|PFR vs shipped|as registered,2020,-0.1336267102373112
+I520|PFR vs shipped|as registered,2021,-0.14979502821481638
+I520|PFR vs shipped|as registered,2022,-0.635647166304576
+I520|PFR vs shipped|as registered,2023,-0.8061457994926746
+I520|PFR vs shipped|as registered,2024,0.17981671716084113
+I520|participation vs shipped|as registered,2019,-0.16840008821887853
+I520|participation vs shipped|as registered,2020,-0.10431253808038665
+I520|participation vs shipped|as registered,2021,-0.008669088594848162
+I520|participation vs shipped|as registered,2022,-0.23036523419155408
+I520|participation vs shipped|as registered,2023,-0.37461884300926673
+I520|participation vs shipped|as registered,2024,0.1666168456431083
+"I520|PFR vs participation|reading, count centred on earlier seasons' mean",2019,0.12472345230809534
+"I520|PFR vs participation|reading, count centred on earlier seasons' mean",2020,-0.019732060878530078
+"I520|PFR vs participation|reading, count centred on earlier seasons' mean",2021,-0.10617124178977644
+"I520|PFR vs participation|reading, count centred on earlier seasons' mean",2022,-0.21203277813319765
+"I520|PFR vs participation|reading, count centred on earlier seasons' mean",2023,-0.33796320551973125
+"I520|PFR vs participation|reading, count centred on earlier seasons' mean",2024,0.008727549777487464
+"I520|PFR vs shipped|reading, count centred on earlier seasons' mean",2019,-0.015161173179056853
+"I520|PFR vs shipped|reading, count centred on earlier seasons' mean",2020,-0.08926091002217085
+"I520|PFR vs shipped|reading, count centred on earlier seasons' mean",2021,-0.12342976116543891
+"I520|PFR vs shipped|reading, count centred on earlier seasons' mean",2022,-0.27250921668118266
+"I520|PFR vs shipped|reading, count centred on earlier seasons' mean",2023,-0.645479901939261
+"I520|PFR vs shipped|reading, count centred on earlier seasons' mean",2024,0.12573910616338058
+"I520|participation vs shipped|reading, count centred on earlier seasons' mean",2019,-0.1400593122967253
+"I520|participation vs shipped|reading, count centred on earlier seasons' mean",2020,-0.0695151323754084
+"I520|participation vs shipped|reading, count centred on earlier seasons' mean",2021,-0.01724021522508945
+"I520|participation vs shipped|reading, count centred on earlier seasons' mean",2022,-0.06034847998932502
+"I520|participation vs shipped|reading, count centred on earlier seasons' mean",2023,-0.3064809037329752
+"I520|participation vs shipped|reading, count centred on earlier seasons' mean",2024,0.11702176951907672
