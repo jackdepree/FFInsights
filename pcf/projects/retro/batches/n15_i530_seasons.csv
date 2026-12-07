@@ -1,0 +1,167 @@
+test,side,season,gain_pct,pooled_pct
+"1 own target: all rows, 4+ games left",opps,2019,0.6072473667551259,-0.45945394589474997
+"1 own target: all rows, 4+ games left",opps,2020,-2.446461938503486,-0.45945394589474997
+"1 own target: all rows, 4+ games left",opps,2021,-2.3156686540478866,-0.45945394589474997
+"1 own target: all rows, 4+ games left",opps,2022,0.8747306160099333,-0.45945394589474997
+"1 own target: all rows, 4+ games left",opps,2023,0.7831221021659562,-0.45945394589474997
+"1 own target: all rows, 4+ games left",opps,2024,0.029326922245787035,-0.45945394589474997
+"2 own rows, straight line refit of each column",opps,2019,0.2532635537695671,-0.4770918573498095
+"2 own rows, straight line refit of each column",opps,2020,-1.9453893749650453,-0.4770918573498095
+"2 own rows, straight line refit of each column",opps,2021,-1.9448213370979683,-0.4770918573498095
+"2 own rows, straight line refit of each column",opps,2022,0.723944901681528,-0.4770918573498095
+"2 own rows, straight line refit of each column",opps,2023,0.5090226858830871,-0.4770918573498095
+"2 own rows, straight line refit of each column",opps,2024,-0.19906070193478342,-0.4770918573498095
+"3 own rows, per game played",opps,2019,1.6353275423000357,2.7701908226373084
+"3 own rows, per game played",opps,2020,-0.8859327289795216,2.7701908226373084
+"3 own rows, per game played",opps,2021,3.499002421227204,2.7701908226373084
+"3 own rows, per game played",opps,2022,3.0570682206985555,2.7701908226373084
+"3 own rows, per game played",opps,2023,5.455297249410562,2.7701908226373084
+"3 own rows, per game played",opps,2024,3.9889976010027306,2.7701908226373084
+"4 own rows, per game played, refit",opps,2019,-0.35539133807453993,-1.3388087301689389
+"4 own rows, per game played, refit",opps,2020,-2.9240286292691486,-1.3388087301689389
+"4 own rows, per game played, refit",opps,2021,-2.9565068380081883,-1.3388087301689389
+"4 own rows, per game played, refit",opps,2022,-0.7149137499132374,-1.3388087301689389
+"4 own rows, per game played, refit",opps,2023,-0.7070851719535254,-1.3388087301689389
+"4 own rows, per game played, refit",opps,2024,-0.20619877943970355,-1.3388087301689389
+"1 own target: all rows, 4+ games left",carries,2019,1.2702200401389474,-0.650791329845446
+"1 own target: all rows, 4+ games left",carries,2020,-2.9984759656585647,-0.650791329845446
+"1 own target: all rows, 4+ games left",carries,2021,-4.098251660590013,-0.650791329845446
+"1 own target: all rows, 4+ games left",carries,2022,1.7240940732690224,-0.650791329845446
+"1 own target: all rows, 4+ games left",carries,2023,0.017749393707955363,-0.650791329845446
+"1 own target: all rows, 4+ games left",carries,2024,0.6566300829291771,-0.650791329845446
+"2 own rows, straight line refit of each column",carries,2019,0.6387563713532551,-0.592050231291652
+"2 own rows, straight line refit of each column",carries,2020,-1.7923569284244323,-0.592050231291652
+"2 own rows, straight line refit of each column",carries,2021,-3.473101722156491,-0.592050231291652
+"2 own rows, straight line refit of each column",carries,2022,1.2954995369244937,-0.592050231291652
+"2 own rows, straight line refit of each column",carries,2023,-0.09586241759909075,-0.592050231291652
+"2 own rows, straight line refit of each column",carries,2024,0.32722138583149984,-0.592050231291652
+"3 own rows, per game played",carries,2019,2.3091335235891686,3.331328672180678
+"3 own rows, per game played",carries,2020,0.2583488467840178,3.331328672180678
+"3 own rows, per game played",carries,2021,2.0975519552189903,3.331328672180678
+"3 own rows, per game played",carries,2022,3.749736904033263,3.331328672180678
+"3 own rows, per game played",carries,2023,6.534449738668824,3.331328672180678
+"3 own rows, per game played",carries,2024,5.217661676802054,3.331328672180678
+"4 own rows, per game played, refit",carries,2019,-0.9014002848185321,-2.26938184444454
+"4 own rows, per game played, refit",carries,2020,-3.7755311928649338,-2.26938184444454
+"4 own rows, per game played, refit",carries,2021,-5.684096511781611,-2.26938184444454
+"4 own rows, per game played, refit",carries,2022,-0.21140293129811027,-2.26938184444454
+"4 own rows, per game played, refit",carries,2023,-2.3164675397085333,-2.26938184444454
+"4 own rows, per game played, refit",carries,2024,-0.16912985427086635,-2.26938184444454
+"1 own target: all rows, 4+ games left",targets,2019,0.3282744146380634,-0.6343133149540048
+"1 own target: all rows, 4+ games left",targets,2020,-3.1198399913926256,-0.6343133149540048
+"1 own target: all rows, 4+ games left",targets,2021,-1.3872342722664577,-0.6343133149540048
+"1 own target: all rows, 4+ games left",targets,2022,-1.005411169174475,-0.6343133149540048
+"1 own target: all rows, 4+ games left",targets,2023,1.3593471498899223,-0.6343133149540048
+"1 own target: all rows, 4+ games left",targets,2024,0.14963889931112195,-0.6343133149540048
+"2 own rows, straight line refit of each column",targets,2019,0.2807333462957029,-0.6869664538449838
+"2 own rows, straight line refit of each column",targets,2020,-3.2879486599696417,-0.6869664538449838
+"2 own rows, straight line refit of each column",targets,2021,-1.4363783795020346,-0.6869664538449838
+"2 own rows, straight line refit of each column",targets,2022,-0.9212593149273918,-0.6869664538449838
+"2 own rows, straight line refit of each column",targets,2023,1.3828050713537876,-0.6869664538449838
+"2 own rows, straight line refit of each column",targets,2024,0.0056695752584157155,-0.6869664538449838
+"3 own rows, per game played",targets,2019,0.4958608275224319,0.24544155476378116
+"3 own rows, per game played",targets,2020,-4.437329908305476,0.24544155476378116
+"3 own rows, per game played",targets,2021,1.7598340978685068,0.24544155476378116
+"3 own rows, per game played",targets,2022,0.45966075152247265,0.24544155476378116
+"3 own rows, per game played",targets,2023,1.687068343847098,0.24544155476378116
+"3 own rows, per game played",targets,2024,1.6096072388386284,0.24544155476378116
+"4 own rows, per game played, refit",targets,2019,0.4363959498056791,-0.7531288630065136
+"4 own rows, per game played, refit",targets,2020,-3.372083029953332,-0.7531288630065136
+"4 own rows, per game played, refit",targets,2021,-1.9386147431610823,-0.7531288630065136
+"4 own rows, per game played, refit",targets,2022,-2.187063565573233,-0.7531288630065136
+"4 own rows, per game played, refit",targets,2023,2.075333065455498,-0.7531288630065136
+"4 own rows, per game played, refit",targets,2024,0.40462449368987574,-0.7531288630065136
+5 board rows,carries,2019,1.0856149091695633,0.8012414042813387
+5 board rows,carries,2020,-0.11021313341132988,0.8012414042813387
+5 board rows,carries,2021,-1.2044772662004988,0.8012414042813387
+5 board rows,carries,2022,2.3330423502596176,0.8012414042813387
+5 board rows,carries,2023,1.1918591148254332,0.8012414042813387
+5 board rows,carries,2024,1.6775121674200366,0.8012414042813387
+"6 board rows, refit",carries,2019,-0.39142777420448915,0.15115821008168107
+"6 board rows, refit",carries,2020,1.0053363958909323,0.15115821008168107
+"6 board rows, refit",carries,2021,-1.3136896682023558,0.15115821008168107
+"6 board rows, refit",carries,2022,1.3524511433422148,0.15115821008168107
+"6 board rows, refit",carries,2023,-0.22529481535242812,0.15115821008168107
+"6 board rows, refit",carries,2024,0.6464748301185042,0.15115821008168107
+"7 board rows, per game played",carries,2019,3.5562249927907907,5.068728213400964
+"7 board rows, per game played",carries,2020,2.461212152606662,5.068728213400964
+"7 board rows, per game played",carries,2021,4.3115691107108445,5.068728213400964
+"7 board rows, per game played",carries,2022,5.6794714787631655,5.068728213400964
+"7 board rows, per game played",carries,2023,6.035180306034249,5.068728213400964
+"7 board rows, per game played",carries,2024,8.00408101157487,5.068728213400964
+"8 board rows, per game played, refit",carries,2019,-1.5187700648778835,-0.7494515407255875
+"8 board rows, per game played, refit",carries,2020,-0.17683996324793227,-0.7494515407255875
+"8 board rows, per game played, refit",carries,2021,-1.7968143785590973,-0.7494515407255875
+"8 board rows, per game played, refit",carries,2022,0.4718563509389373,-0.7494515407255875
+"8 board rows, per game played, refit",carries,2023,-3.0193913985191223,-0.7494515407255875
+"8 board rows, per game played, refit",carries,2024,1.5818158295933582,-0.7494515407255875
+"9 board rows, refit, 4+ games left",carries,2019,-0.1317651047875401,-1.1013951891054363
+"9 board rows, refit, 4+ games left",carries,2020,-1.9944481333592723,-1.1013951891054363
+"9 board rows, refit, 4+ games left",carries,2021,-4.282543951833162,-1.1013951891054363
+"9 board rows, refit, 4+ games left",carries,2022,0.22709716061358742,-1.1013951891054363
+"9 board rows, refit, 4+ games left",carries,2023,0.13827120356303402,-1.1013951891054363
+"9 board rows, refit, 4+ games left",carries,2024,-0.10395475893032469,-1.1013951891054363
+"10 board rows, refit, 2017-2018",carries,2017,6.629008608870457,6.0184589390528735
+"10 board rows, refit, 2017-2018",carries,2018,5.265681547710532,6.0184589390528735
+"11 all RB rows (not just the board's), refit",carries,2019,0.6761732886891747,-0.5547685314125861
+"11 all RB rows (not just the board's), refit",carries,2020,-1.7872935594423378,-0.5547685314125861
+"11 all RB rows (not just the board's), refit",carries,2021,-3.4205895040489764,-0.5547685314125861
+"11 all RB rows (not just the board's), refit",carries,2022,1.4039762270812717,-0.5547685314125861
+"11 all RB rows (not just the board's), refit",carries,2023,-0.04048302135919446,-0.5547685314125861
+"11 all RB rows (not just the board's), refit",carries,2024,0.2985140868703051,-0.5547685314125861
+5 board rows,targets,2019,0.8954934727763542,-0.2801208469309646
+5 board rows,targets,2020,-2.460942565359958,-0.2801208469309646
+5 board rows,targets,2021,-0.3224022773409496,-0.2801208469309646
+5 board rows,targets,2022,-1.338495482754909,-0.2801208469309646
+5 board rows,targets,2023,0.8956982756013754,-0.2801208469309646
+5 board rows,targets,2024,0.6246972261076733,-0.2801208469309646
+"6 board rows, refit",targets,2019,0.7167813870390449,-0.513307666656071
+"6 board rows, refit",targets,2020,-2.536118219515582,-0.513307666656071
+"6 board rows, refit",targets,2021,-0.8876941541577699,-0.513307666656071
+"6 board rows, refit",targets,2022,-1.6163313629796283,-0.513307666656071
+"6 board rows, refit",targets,2023,1.023588887925242,-0.513307666656071
+"6 board rows, refit",targets,2024,0.19319752391792067,-0.513307666656071
+"7 board rows, per game played",targets,2019,1.3146497753615316,0.6075061078209876
+"7 board rows, per game played",targets,2020,-3.661842313896857,0.6075061078209876
+"7 board rows, per game played",targets,2021,2.765537409439256,0.6075061078209876
+"7 board rows, per game played",targets,2022,0.47928768468417093,0.6075061078209876
+"7 board rows, per game played",targets,2023,1.390546678849458,0.6075061078209876
+"7 board rows, per game played",targets,2024,1.571846033843216,0.6075061078209876
+"8 board rows, per game played, refit",targets,2019,0.7851663293765854,-0.8533535288821392
+"8 board rows, per game played, refit",targets,2020,-3.153582599906146,-0.8533535288821392
+"8 board rows, per game played, refit",targets,2021,-1.5645103896125612,-0.8533535288821392
+"8 board rows, per game played, refit",targets,2022,-2.572421793523061,-0.8533535288821392
+"8 board rows, per game played, refit",targets,2023,1.3348658536542324,-0.8533535288821392
+"8 board rows, per game played, refit",targets,2024,-0.08048043024786455,-0.8533535288821392
+"9 board rows, refit, 4+ games left",targets,2019,0.21819826112299268,-0.8805174898471435
+"9 board rows, refit, 4+ games left",targets,2020,-3.750645004490538,-0.8805174898471435
+"9 board rows, refit, 4+ games left",targets,2021,-1.5856544481991142,-0.8805174898471435
+"9 board rows, refit, 4+ games left",targets,2022,-1.3190215810962025,-0.8805174898471435
+"9 board rows, refit, 4+ games left",targets,2023,1.6464020363361698,-0.8805174898471435
+"9 board rows, refit, 4+ games left",targets,2024,-0.3335559924981135,-0.8805174898471435
+"10 board rows, refit, 2017-2018",targets,2017,4.24100520487637,2.7588314907829203
+"10 board rows, refit, 2017-2018",targets,2018,1.2440929629260689,2.7588314907829203
+"rushing board, outcome = carries, beside participation",carries,2019,1.9236766026688112,2.0456930135646743
+"rushing board, outcome = carries, beside participation",carries,2020,4.101683893262786,2.0456930135646743
+"rushing board, outcome = carries, beside participation",carries,2021,1.3373467082209656,2.0456930135646743
+"rushing board, outcome = carries, beside participation",carries,2022,2.155622850767658,2.0456930135646743
+"rushing board, outcome = carries, beside participation",carries,2023,0.6469418798890403,2.0456930135646743
+"rushing board, outcome = carries, beside participation",carries,2024,2.4451748431837728,2.0456930135646743
+"rushing board, outcome = carries, crude inputs only",carries,2019,1.9704869223567845,2.1680032229106314
+"rushing board, outcome = carries, crude inputs only",carries,2020,4.544799801364596,2.1680032229106314
+"rushing board, outcome = carries, crude inputs only",carries,2021,1.3864945568283549,2.1680032229106314
+"rushing board, outcome = carries, crude inputs only",carries,2022,2.101116674829029,2.1680032229106314
+"rushing board, outcome = carries, crude inputs only",carries,2023,0.9303720965835871,2.1680032229106314
+"rushing board, outcome = carries, crude inputs only",carries,2024,2.4638179948584304,2.1680032229106314
+"receiving board, outcome = targets, beside participation",targets,2019,0.9095927960482197,0.3281937559007338
+"receiving board, outcome = targets, beside participation",targets,2020,-0.8574338408260385,0.3281937559007338
+"receiving board, outcome = targets, beside participation",targets,2021,0.03789194137944207,0.3281937559007338
+"receiving board, outcome = targets, beside participation",targets,2022,0.36609679019939945,0.3281937559007338
+"receiving board, outcome = targets, beside participation",targets,2023,0.90158188986873,0.3281937559007338
+"receiving board, outcome = targets, beside participation",targets,2024,0.615493907716691,0.3281937559007338
+"receiving board, outcome = targets, crude inputs only",targets,2019,0.9505174700848884,0.22412881097214654
+"receiving board, outcome = targets, crude inputs only",targets,2020,-1.021638309099382,0.22412881097214654
+"receiving board, outcome = targets, crude inputs only",targets,2021,-0.2652047876417152,0.22412881097214654
+"receiving board, outcome = targets, crude inputs only",targets,2022,-0.13394116117115829,0.22412881097214654
+"receiving board, outcome = targets, crude inputs only",targets,2023,1.0873348198716215,0.22412881097214654
+"receiving board, outcome = targets, crude inputs only",targets,2024,0.7017772552474377,0.22412881097214654

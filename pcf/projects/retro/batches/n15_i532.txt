@@ -1,0 +1,19 @@
+rebuild against rung 2 on 5,822 QB games 2016-2024: largest |difference| 0.00000, mean 0.000000, r 1.00000
+passing board columns used: keys ['gsis_id', 'game_id']
+  board rows 5,147; with a team, opponent and kickoff 5,147
+
+2019-2024 rung 2 next game: his part plus the opponent's (I532): coverage played / not played (1.0, 1.0); leak flag False
+  rest passing board beside participation: +0.22% (-0.42% to +0.81%); copies' best +0.14%; counts False; range score +1.18%: adds value; rows 3,413
+  per season: 19:+1.46 20:+1.13 21:-0.53 22:+1.36 23:+0.17 24:-2.41
+
+2019-2024 his part alone: coverage played / not played (1.0, 1.0); leak flag False
+  rest passing board beside participation: -0.23% (-0.92% to +0.39%); copies' best +0.19%; counts False; range score +0.43%: neutral; rows 3,413
+  per season: 19:+0.61 20:+1.02 21:-1.12 22:+1.27 23:+0.27 24:-3.61
+
+2017-2018 (earlier) rung 2 next game: his part plus the opponent's (I532): coverage played / not played (1.0, 1.0); leak flag False
+  rest passing board beside participation: -0.13% (-1.77% to +1.30%); copies' best +0.21%; counts False; range score +0.10%: neutral; rows 1,058
+  per season: 17:-4.02 18:+2.92
+
+2017-2018 (earlier) his part alone: coverage played / not played (1.0, 1.0); leak flag False
+  rest passing board beside participation: +1.27% (-0.52% to +2.98%); copies' best +0.27%; counts False; range score +3.52%: adds value; rows 1,058
+  per season: 17:-4.05 18:+5.45
