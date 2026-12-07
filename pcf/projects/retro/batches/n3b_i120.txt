@@ -1,0 +1,61 @@
+rows 12,090, 2016-2024; keeper rate 0.383
+2017: non-keeper TDs a game 0.063, spread alpha 1.490 power 1.00
+2018: non-keeper TDs a game 0.087, spread alpha 1.818 power 1.00
+2019: non-keeper TDs a game 0.085, spread alpha 1.963 power 1.00
+2020: non-keeper TDs a game 0.084, spread alpha 1.941 power 1.00
+2021: non-keeper TDs a game 0.090, spread alpha 1.958 power 1.00
+2022: non-keeper TDs a game 0.094, spread alpha 1.946 power 1.00
+2023: non-keeper TDs a game 0.098, spread alpha 1.818 power 1.00
+2024: non-keeper TDs a game 0.101, spread alpha 1.870 power 1.00
+
+keeper chance, 2017-2024: log loss 0.356; slope 0.860
+
+all QB rows, 1+ (10,698 rows, happened 0.577):
+  mixture: slope 1.064, calibration error 3.81, log loss 0.4650, mean chance 0.539
+  negative binomial: slope 0.755, calibration error 2.85, log loss 0.4615, mean chance 0.590
+  negative binomial, spread by depth 1: slope 0.666, calibration error 4.21, log loss 0.4716, mean chance 0.565
+  mixture's log loss gain over negative binomial: -0.76% (90% -1.87 to +0.39)
+  mixture's log loss gain over negative binomial, spread by depth 1: +1.41% (90% +0.01 to +2.86)
+
+all QB rows, 2+ (10,698 rows, happened 0.485):
+  mixture: slope 1.129, calibration error 5.58, log loss 0.4292, mean chance 0.429
+  negative binomial: slope 0.868, calibration error 2.18, log loss 0.4133, mean chance 0.478
+  negative binomial, spread by depth 1: slope 0.776, calibration error 3.71, log loss 0.4218, mean chance 0.471
+  mixture's log loss gain over negative binomial: -3.85% (90% -4.86 to -2.79)
+  mixture's log loss gain over negative binomial, spread by depth 1: -1.75% (90% -3.06 to -0.44)
+
+depth-chart starters, 1+ (4,267 rows, happened 0.896):
+  mixture: slope 1.154, calibration error 6.37, log loss 0.2597, mean chance 0.835
+  negative binomial: slope 0.682, calibration error 2.58, log loss 0.2610, mean chance 0.916
+  negative binomial, spread by depth 1: slope 0.601, calibration error 4.16, log loss 0.2838, mean chance 0.936
+  mixture's log loss gain over negative binomial: +0.49% (90% -4.05 to +5.00)
+  mixture's log loss gain over negative binomial, spread by depth 1: +8.47% (90% +3.10 to +13.56)
+
+depth-chart starters, 2+ (4,267 rows, happened 0.846):
+  mixture: slope 1.096, calibration error 7.81, log loss 0.3281, mean chance 0.767
+  negative binomial: slope 0.776, calibration error 2.40, log loss 0.3082, mean chance 0.844
+  negative binomial, spread by depth 1: slope 0.671, calibration error 3.56, log loss 0.3220, mean chance 0.867
+  mixture's log loss gain over negative binomial: -6.46% (90% -9.75 to -3.19)
+  mixture's log loss gain over negative binomial, spread by depth 1: -1.89% (90% -6.29 to +2.34)
+
+others, 1+ (6,431 rows, happened 0.366):
+  mixture: slope 0.777, calibration error 2.45, log loss 0.6011, mean chance 0.343
+  negative binomial: slope 0.723, calibration error 3.29, log loss 0.5945, mean chance 0.373
+  negative binomial, spread by depth 1: slope 0.829, calibration error 4.85, log loss 0.5962, mean chance 0.320
+  mixture's log loss gain over negative binomial: -1.12% (90% -1.97 to -0.27)
+  mixture's log loss gain over negative binomial, spread by depth 1: -0.82% (90% -1.39 to -0.23)
+
+others, 2+ (6,431 rows, happened 0.246):
+  mixture: slope 0.978, calibration error 4.10, log loss 0.4962, mean chance 0.205
+  negative binomial: slope 0.842, calibration error 2.32, log loss 0.4830, mean chance 0.236
+  negative binomial, spread by depth 1: slope 0.951, calibration error 3.92, log loss 0.4880, mean chance 0.208
+  mixture's log loss gain over negative binomial: -2.74% (90% -3.52 to -1.95)
+  mixture's log loss gain over negative binomial, spread by depth 1: -1.69% (90% -2.22 to -1.16)
+2017: 1+ slope mixture 1.354, NB 0.965; gain over NB -0.92%, over NB by depth +6.13%
+2018: 1+ slope mixture 1.215, NB 0.835; gain over NB +2.17%, over NB by depth -0.03%
+2019: 1+ slope mixture 1.583, NB 0.912; gain over NB +5.15%, over NB by depth +7.50%
+2020: 1+ slope mixture 0.683, NB 0.543; gain over NB +0.07%, over NB by depth +1.25%
+2021: 1+ slope mixture 1.322, NB 1.140; gain over NB -11.06%, over NB by depth -8.54%
+2022: 1+ slope mixture 1.078, NB 0.728; gain over NB -0.14%, over NB by depth +5.05%
+2023: 1+ slope mixture 0.980, NB 0.763; gain over NB -2.41%, over NB by depth +0.79%
+2024: 1+ slope mixture 1.126, NB 0.874; gain over NB +1.01%, over NB by depth -0.77%
