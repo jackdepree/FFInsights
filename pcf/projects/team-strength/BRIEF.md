@@ -52,7 +52,7 @@
 | H189 | With VOE, bottom-up beats top-down on pure sums (read on next game's margin) | Claim | In season, last season's VOE over this week's lineup | 40% | 15%; about −3% against Elo (80% −6% to +1%), up from −6.5% |
 | H190 | VOE helps defenders the most (defense's sums add more than offense's) | Claim | Observable | 50% | 40% |
 | H191 | With VOE, known changes matter more (the value a change loses or gains, beside the change flags) | Claim | Who plays: availability's forecast stands in for the inactives | 60% | 35%; about +0.3% (80% −0.2% to +1.0%) |
-| H192 | VOE binned over roles and "charters" beats a team's VOE sum | Method | Observable | 70% | 30%; about +0.3% (80% −0.5% to +1.2%) |
+| H192 | VOE binned over roles and "charters" (by down, by play type, by binned win chance; the CEO, 2026-12-07) beats a team's VOE sum | Method | Observable: each bin's job values come from that bin's plays | 70% | 30%; about +0.3% (80% −0.5% to +1.2%). Against it: dline-run's bins by down and seven other cuts didn't repeat (F417) |
 | I594 | (the CEO's push, Claude's idea) VOE's interactions within and between teams and situations | Method, conditional | Observable; no matchup ids (who covers whom) | | 20%; about +0.2% (80% −0.6% to +0.8%) |
 
 **I459** (VOE's sums beside the unit ratings) is the plain test under all of them, and I594's plain twin.
@@ -67,7 +67,7 @@ The results we expect, in plain units:
 - Defense and offense similar; coverage the newest piece.
 - Interactions and bins tie the sums (the first round: interactions −1.9%, I433 0 of 3).
 
-### How to test the interactions (I594): three ways (the CEO picks)
+### How to test the interactions (I594): three ways (the CEO picked all three, 2026-12-07: "Use all three methods please")
 
 1. **Simple: named matchups, written before the run.** A short list of terms, each the difference between one side's unit and the opponent's counter-unit:
    - passing (QB plus receivers) against coverage;
@@ -79,6 +79,27 @@ The results we expect, in plain units:
 3. **Exploratory: find on early seasons, confirm on later ones.** Boosted trees on all VOE jobs and situations, fit on 2016-2020. Their interaction scores (SHAP interaction values) name the top three pairs. Only those three are then tested as plain terms on 2021-2024, which the search never saw. **Assumes** a real interaction is stable across seasons. **Cost:** a session. It guards against the search's own luck: finding and testing happen on different seasons.
 
 Whatever the way, every interaction is read beside the sums (I459), and the tie goes to the sums.
+
+### Pass rules for the reopened round (committed 2026-12-07, before any run)
+
+**The frame for every test:** regular-season games, next game's home margin. Walk-forward: each test season is fit on earlier seasons only (W27). Test seasons 2019-2024 (VOE's values start 2016, so last season's values reach games from 2017; 2017-2018 are training only). Intervals are 90%, from resampled season-weeks. A tie goes to the simpler side, named in each row.
+
+**VOE on a game:** each player's VOE value from **last season** (the shipped jobs: QB, back, receiver, pass rush, run defense; coverage, line and unit too, for H190 and H192). It's weighted by his share of the team's snaps in its previous 3 games, and players listed Out or Doubtful on this week's report are dropped. Summed by job for each side, for the home team and for the away team.
+
+**Bottom-up:** the first round's parts (qb-talent's value and backup flag, line-play, dline-play) plus VOE's sums. **Top-down:** Elo plus team-efficiency's four units. Both by ridge.
+
+| # | Holds if | The simpler side |
+|---|---|---|
+| I459 | Bottom-up plus VOE's job sums beats bottom-up alone | bottom-up alone |
+| H189 | Bottom-up plus VOE's sums (plain sums, no interactions) beats top-down | top-down |
+| H190 | Defense's VOE sums add more to bottom-up than offense's: drop-one gains, the difference's interval above zero | — |
+| H191 | The VOE value a team is missing this week (the summed last-season value of players Out or Doubtful who'd have played, less their usual backups'), beside Elo and the change flags (backup QB, new coach, line and secondary starters out), clearly adds | Elo and the flags |
+| H192 | VOE job values computed within bins (down 1, 2, 3-4; pass, run; win chance under 25%, 25-75%, over 75%), each bin's sum weighted by how often the team plays in it, beat the plain job sums beside bottom-up | the plain sums |
+| I594, way 1 | At least one named matchup (passing against the opponent's coverage, the line's pass value against the opponent's pass rush, backs plus the run line against run defense; each also crossed with home, rest, a dome and divisional games) clearly adds beside VOE's sums **and** beats its 19 shuffled copies | the sums |
+| I594, way 2 | A factorization machine (rank 2-4, offense jobs × the opponent's defense jobs) beats the plain sums | the sums |
+| I594, way 3 | The 3 strongest interaction pairs found by boosted trees on 2017-2020 (SHAP interaction values) clearly add as plain terms on 2021-2024, which the search never saw | the sums |
+
+**Secondary horizon (reported, not a pass rule):** next season's win total, from VOE's season sums against last season's wins and Elo's end-of-season rating.
 
 ## Why now
 
