@@ -4,7 +4,8 @@ watched by the live run (`pcf.validation.live.run_jobs`, decision 0084).
 The spec names the job, the mode (`forecast` or `replay`), the moment, the run's name and where to
 leave the rows. A job never writes to the ledger: it saves each model's rows and details, and the
 run writes them. An expert job is one `project/variant`; an adapter job (`live.ADAPTERS`) runs an
-expert's own pipeline and may leave several models.
+expert's own pipeline and may leave several models, and may read the rows of the jobs it needs
+(`live.NEEDS`).
 """
 
 from __future__ import annotations
@@ -30,9 +31,10 @@ def outputs(spec: dict) -> list[live.Output]:
     gateway = Gateway()
     if name in live.ADAPTERS:
         adapter = importlib.import_module(live.ADAPTERS[name])
+        needs = {n: live.load_outputs(Path(f)) for n, f in spec.get("needs", {}).items()}
         if spec["mode"] == "replay":
-            return adapter.replay(gateway, spec["weeks"], now, run_id)
-        return adapter.forecast(gateway, now, run_id)
+            return adapter.replay(gateway, spec["weeks"], now, run_id, needs)
+        return adapter.forecast(gateway, now, run_id, needs)
     project, _, variant = name.partition("/")
     expert = find(project, variant or None)()
     if spec["mode"] == "replay":

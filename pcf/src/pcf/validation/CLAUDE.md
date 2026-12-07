@@ -13,6 +13,7 @@ The validation harness (`validation-harness` project): everything that decides w
 | `calibration.py` | Calibration error and slope; range coverage by group; sharpness; `spike_report` judges a spike forecast part by part (decision 0014) |
 | `leakage.py` | Checks 1-8 and 10, each with a planted leak in `tests/validation/planted.py` |
 | `live.py` | The live run (`pcf ledger run`): the games due now, each model fit at the run's moment with the backtest's own `fit_at`, the input check, written to the ledger and pushed. `replay` remakes played weeks, marked as a replay. Each model runs in its own process (`job.py`) with a time limit, and every run leaves a heartbeat (decision 0084) |
+| `adapters/` | Live forecasts for experts that make them in their own pipeline, not the Expert contract: that pipeline's own code at the run's moment (decisions 0085-0087). `truth.py` holds their outcomes and pinned backtests for the scorecard |
 | `paper.py` | Paper bets in the ledger: environment's wind bet (`pcf ledger wind-bet`, after each scheduled ledger run), today's forecast, the frozen lean, one write-once model; `grade` scores the record (decision 0057, calls 32-36) |
 | `inputs.py` | The input check: each input's fill rates in a live run against a backtest. It catches data that never arrives, which the leakage checks can't |
 | `sanity.py` | Shared football-sanity rules and the CEO's review lists |

@@ -40,6 +40,7 @@ from pcf.data.gateway import END_OF_TIME, Gateway
 from pcf.data.timeline.calendar import ET
 from pcf.data.timeline.moments import RUNS
 from pcf.validation import scores
+from pcf.validation.adapters.truth import PIPELINES
 from pcf.validation.backtest import targets, test_seasons
 
 c = pl.col
@@ -93,6 +94,20 @@ BACKTESTS = {
     "pace/proe_2nd_season": "f0434bfc70934b56ac78aaadd26f4714",
     "pace/proe_3rd_season": "451e205504eb49daa66ed12c65fee430",
     "pace/no_huddle_season": "ba5d1ceb861241009c80e8092d8742ef",
+    # live-experts round 2: td-expert's shipped forecasts (decision 0043) and opportunity-quality's
+    # (decision 0075; the two yards forecasts' history was saved with their features' run).
+    "td-expert/skill_next_volume_trees": "7b6321a205184bd99fa03e87c78b0a4d",
+    "td-expert/skill_rest_volume+qb_rz": "0fdfa650e2d741a794da5fb779ce0cd3",
+    "td-expert/thrown_next_chances": "63479e9abfa3484795ce80d7a31051d6",
+    "td-expert/thrown_rest_volume": "eb589a2ba02e4111a69c7a6c49c31d41",
+    "td-expert/team_next_volume": "1005eb299a734dc2bd8765130f968b04",
+    "td-expert/team_next_volume+line": "e26a1d97b290431aa580b0b0f8f9804a",
+    "td-expert/team_rest_volume": "fa0a9e01d5fe4484add2e9b760512b6e",
+    "opportunity-quality/eff_trees": "3b5fd214e10d43559ad1fd21428202e8",
+    "opportunity-quality/eff_h3": "fecafffe234a43688393edba702c9853",
+    "opportunity-quality/eff_rest": "e060f2f391224b7db4a9b31d9fd8518a",
+    "opportunity-quality/eff_rec_yards": "saved-features",
+    "opportunity-quality/eff_rush_yards": "saved-features",
 }
 # Elo's game forecasts and the closing line each is set against (None: the no-vig moneylines).
 CLOSE: dict[str, str | None] = {
@@ -107,12 +122,24 @@ def _expert(label: str):
     return find(project, variant or None)()
 
 
+def _outcomes(
+    label: str, gateway: Gateway, rows: pl.DataFrame
+) -> tuple[list[str], str, pl.DataFrame]:
+    """The model's keys, kind and outcomes (keys + y) for the seasons in `rows`."""
+    if label in PIPELINES:
+        p = PIPELINES[label]
+        seasons = rows["game_id"].str.slice(0, 4).cast(pl.Int32).unique().sort().to_list()
+        return p.keys, p.kind, p.truth(gateway, seasons)
+    e = _expert(label)
+    return e.keys(), e.kind, targets(e, gateway).select(*e.keys(), "y")
+
+
 def _scored(rows: pl.DataFrame, label: str, gateway: Gateway) -> pl.DataFrame:
     """Rows with a known outcome, with `loss`, `readable`, `covered` and `week`."""
-    e = _expert(label)
-    y = targets(e, gateway).select(*e.keys(), "y")
-    out = scores.row_losses(rows.join(y, on=e.keys(), how="inner"), e.kind)
-    covered = (c("y") >= c("q10")) & (c("y") <= c("q90")) if e.kind == "amount" else pl.lit(None)
+    keys, kind, y = _outcomes(label, gateway, rows)
+    out = scores.row_losses(rows.join(y, on=keys, how="inner"), kind)
+    ranged = kind in ("amount", "count")
+    covered = (c("y") >= c("q10")) & (c("y") <= c("q90")) if ranged else pl.lit(None)
     return out.with_columns(
         covered=covered,
         season=c("game_id").str.slice(0, 4).cast(pl.Int32),
@@ -123,10 +150,16 @@ def _scored(rows: pl.DataFrame, label: str, gateway: Gateway) -> pl.DataFrame:
 def backtest_weeks(label: str, gateway: Gateway) -> pl.DataFrame:
     """The model's pinned backtest, 2016-2024, as one row per season and week: rows and summed
     loss."""
-    e = _expert(label)
-    path = get_config().zone("outputs") / e.id / e.variant / BACKTESTS[label] / "history.parquet"
+    outputs = get_config().zone("outputs")
     seasons = test_seasons()
-    h = _scored(pl.read_parquet(path), label, gateway).filter(c("season").is_in(seasons))
+    in_test = c("game_id").str.slice(0, 4).cast(pl.Int32).is_in(seasons)
+    if label in PIPELINES:
+        p = PIPELINES[label]
+        history = pl.read_parquet(outputs / p.history).filter(c("quantity") == p.quantity)
+    else:
+        e = _expert(label)
+        history = pl.read_parquet(outputs / e.id / e.variant / BACKTESTS[label] / "history.parquet")
+    h = _scored(history.filter(in_test), label, gateway)
     return h.group_by("season", "week").agg(rows=pl.len(), loss=c("loss").sum())
 
 
@@ -153,7 +186,7 @@ def scorecard(record: str = "live", clone=None, gateway: Gateway | None = None) 
     seed = get_config().seed
     out = []
     for (label,), part in rows.group_by("model", maintain_order=True):
-        if label not in BACKTESTS:
+        if label not in BACKTESTS and label not in PIPELINES:
             continue
         live = _scored(part, label, gateway)
         if live.is_empty():

@@ -38,12 +38,20 @@ def rest_snap() -> pl.DataFrame:
     return h.select(*KEYS, rest_as_of="as_of", rest_train_end="train_end", rest_snap=c("mean"))
 
 
-def with_rest(d: pl.DataFrame, t: pl.DataFrame) -> pl.DataFrame:
+def with_rest(
+    d: pl.DataFrame,
+    t: pl.DataFrame,
+    rest: pl.DataFrame | None = None,
+    schedule: pl.DataFrame | None = None,
+) -> pl.DataFrame:
     """The rows with the rest-of-season outcomes (per team game, from the player's own later
-    rows of the same season, any team) and participation's rest-of-season forecast."""
+    rows of the same season, any team) and participation's rest-of-season forecast. A live run
+    passes its own forecasts in `rest` and the whole `schedule` (its frame stops at the games
+    due, and the games left are counted from this)."""
     d = d.sort("gsis_id", "season", "gw")
     left = (
-        t.sort("team", "season", "gw")
+        (t if schedule is None else schedule)
+        .sort("team", "season", "gw")
         .select("game_id", "team", n_rem=pl.int_range(pl.len(), 0, -1).over("team", "season"))
     )
     d = d.join(left, on=["game_id", "team"], how="left")
@@ -54,7 +62,7 @@ def with_rest(d: pl.DataFrame, t: pl.DataFrame) -> pl.DataFrame:
         (c(f"ros_{k}") / c("n_rem")).alias(f"ros_{k}") for k in ("targets", "carries", "snap_share")
     )
     d = d.with_columns(ros_opps=c("ros_targets") + c("ros_carries"), ros_ok=c("n_rem") >= MIN_LEFT)
-    d = d.join(rest_snap(), on=KEYS, how="left")
+    d = d.join(rest_snap() if rest is None else rest, on=KEYS, how="left")
     return d.with_columns(
         rest_snap_f=c("rest_snap").fill_null(c("snap_r8") * c("p_si")),
         r0_frac=c("p_si"),

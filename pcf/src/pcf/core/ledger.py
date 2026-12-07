@@ -32,7 +32,13 @@ from typing import Any
 import polars as pl
 
 from pcf.config import PCF_DIR, get_config
-from pcf.core.contract import OUTPUT_SCHEMA, SPIKE_PARTS, UTC_TIME, check_output
+from pcf.core.contract import (
+    COUNT_PARTS,
+    OUTPUT_SCHEMA,
+    SPIKE_PARTS,
+    UTC_TIME,
+    check_output,
+)
 from pcf.core.log import get_logger
 
 log = get_logger(__name__)
@@ -139,7 +145,8 @@ class Run:
         check_output(
             keep.drop([x for x in (*LEDGER_COLUMNS, *publishes) if x in keep.columns]), keys, kind
         )
-        extra = {k: v for k, v in SPIKE_PARTS.items() if k in keep.columns}
+        parts = {**SPIKE_PARTS, **COUNT_PARTS}  # a spike's two halves, or a count's spread
+        extra = {k: v for k, v in parts.items() if k in keep.columns}
         out = keep.with_columns(
             record=pl.lit(self.record),
             ledger_run=pl.lit(self.name),

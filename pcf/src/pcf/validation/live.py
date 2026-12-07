@@ -100,6 +100,23 @@ MODELS: list[tuple[str, str]] = [
     ("team-efficiency", "def_rest_ridge"),
     ("team-efficiency", "off_next3_ridge"),
     ("team-efficiency", "off_rest_ridge"),
+    # live-experts round 2, step 2 (the CEO, 2026-12-07): td-expert's shipped forecasts
+    # (decision 0043) with the next game's season-to-date rate as its yardstick, then
+    # opportunity-quality's champions (decision 0075) with last-4 efficiency as its yardstick
+    ("td-expert", "skill_next_volume_trees"),
+    ("td-expert", "skill_rest_volume+qb_rz"),
+    ("td-expert", "thrown_next_chances"),
+    ("td-expert", "thrown_rest_volume"),
+    ("td-expert", "team_next_volume"),
+    ("td-expert", "team_next_volume+line"),
+    ("td-expert", "team_rest_volume"),
+    ("td-expert", "skill_next_rate"),
+    ("opportunity-quality", "eff_trees"),
+    ("opportunity-quality", "eff_h3"),
+    ("opportunity-quality", "eff_rest"),
+    ("opportunity-quality", "eff_rec_yards"),
+    ("opportunity-quality", "eff_rush_yards"),
+    ("opportunity-quality", "last4"),
 ]
 # Bookkeeping columns `feature_history` adds: not inputs.
 STEP_COLUMNS = ("step", "step_season", "step_week", "as_of")
@@ -125,11 +142,24 @@ TRIAL_SECONDS: dict[str, float] = {
     "elo": 80,
     "pace": 40,
     "schemes-v2": 31,
+    "player-opportunity": 15,
+    "qb-talent": 20,
 }
+# A replay forecasts about thirty moments in one job, so it gets its own, generous limit.
+REPLAY_LIMIT = 3 * 3600.0
 # Experts whose forecasts come from their own walk-forward pipeline, not the Expert contract: job
-# name → the module with `forecast(gateway, now, run_id)` and `replay(gateway, weeks, started,
-# run_id)`, each returning a list of `Output`s (decision 0085).
-ADAPTERS: dict[str, str] = {}
+# name → the module with `forecast(gateway, now, run_id, needs)` and `replay(gateway, weeks,
+# started, run_id, needs)`, each returning a list of `Output`s (decision 0085).
+ADAPTERS: dict[str, str] = {
+    "player-opportunity/next": "pcf.validation.adapters.po_next",
+    "player-opportunity/ros": "pcf.validation.adapters.po_ros",
+    "qb-talent/live": "pcf.validation.adapters.qb_talent",
+}
+# The jobs an adapter reads: it starts after them and gets their rows.
+NEEDS: dict[str, tuple[str, ...]] = {
+    "player-opportunity/next": ("participation/trees_week",),
+    "player-opportunity/ros": ("participation/lasso_rest",),
+}
 # What each job needs at its peak, GB, by job name or project (measured by the jobs themselves:
 # the "peak memory" line in each job's log). Another job starts only if this much is free.
 MEMORY_GB: dict[str, float] = {
@@ -141,6 +171,8 @@ MEMORY_GB: dict[str, float] = {
     "elo": 0.9,
     "pace": 0.7,
     "schemes-v2": 0.5,
+    "player-opportunity": 1.3,
+    "qb-talent": 1.2,
 }
 DEFAULT_MEMORY_GB = 1.0
 PEAK = "peak memory GB"
@@ -476,6 +508,7 @@ def run_jobs(
     plant: dict[str, str] | None = None,
     limits: dict[str, float] | None = None,
     workers: int = WORKERS,
+    deadline: float | None = DEADLINE_MINUTES * 60,
 ) -> tuple[dict[str, str], dict[str, float], list[str]]:
     """Run every job in its own process and hand each finished model to `save(output)`. Returns
     the failures (job or model → why), each job's seconds, and the jobs that finished with no
@@ -485,12 +518,16 @@ def run_jobs(
     for name in names:
         folder = work / name.replace("/", "__")
         folder.mkdir(parents=True, exist_ok=True)
+        needs = {n: str(work / n.replace("/", "__")) for n in NEEDS.get(name, ())}
         body = {**spec, "name": name, "out": str(folder), "plant": (plant or {}).get(name)}
+        body["needs"] = needs
         path = folder / "spec.json"
         path.write_text(json.dumps(body), encoding="utf-8")
         command = [*JOB, str(path)]
         limit = (limits or {}).get(name) or limit_seconds(name)
-        todo.append(jobs.Job(name, command, limit, folder / "job.log", memory_gb(name)))
+        job = jobs.Job(name, command, limit, folder / "job.log", memory_gb(name))
+        job.after = NEEDS.get(name, ())
+        todo.append(job)
     failed: dict[str, str] = {}
     seconds: dict[str, float] = {}
     empty: list[str] = []
@@ -516,7 +553,7 @@ def run_jobs(
             peak = peak_of(result.job.log)
             log.info("%s done in %.0f s, peak %s GB", name, result.seconds, peak)
 
-    jobs.run(todo, workers, done, deadline=DEADLINE_MINUTES * 60)
+    jobs.run(todo, workers, done, deadline=deadline)
     return failed, seconds, sorted(empty)
 
 
@@ -719,8 +756,15 @@ def replay(
         "run_id": out.name,
     }
     with jobs.keep_awake():
+        names = job_names(models)
         failed, job_seconds, empty = run_jobs(
-            job_names(models), work_folder(out.name), spec, save, workers=workers
+            names,
+            work_folder(out.name),
+            spec,
+            save,
+            limits={name: REPLAY_LIMIT for name in names},
+            workers=workers,
+            deadline=None,
         )
     out.close(
         {
