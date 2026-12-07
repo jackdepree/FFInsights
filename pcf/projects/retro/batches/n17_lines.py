@@ -128,6 +128,19 @@ out(f"  check: within team-season, one more lineman named out moves pressure ove
 beta, lo, hi, _ = NL.wfit(fx.with_columns(cl_all=pl.lit(1)).with_columns(team=pl.lit("all"), season=pl.lit(0)), ["xs"], nboot=1)
 out(f"  check: across all team-games (no team-season effect) {100 * beta[0]:+.2f} points")
 
+# post-hoc: the retrospective absences (N8's definition), split by whether Saturday knew
+f_all, _, ms = NL.build("offense")
+known = (
+    ms.select("gsis_id", "game_id", "team")
+    .join(roster.select("gsis_id", "game_id", "team", on=pl.lit(True)), on=["gsis_id", "game_id", "team"], how="left")
+    .join(injury, on=["gsis_id", "game_id"], how="left")
+    .with_columns(known=c("ruled").fill_null(False) | ~c("on").fill_null(False))
+)
+split = known.group_by("game_id", "team").agg(xk=c("known").sum(), xu=(~c("known")).sum())
+fs = f_all.join(split, on=["game_id", "team"], how="left").with_columns(c("xk", "xu").fill_null(0))
+beta, lo, hi, _ = NL.wfit(fs, ["xk", "xu", "xb"], nboot=1000)
+out(f"  post-hoc, N8's absences split: announced by Saturday {int(fs['xk'].sum()):,} men, {100 * beta[0]:+.2f} points ({100 * lo[0]:+.2f} to {100 * hi[0]:+.2f}); not announced {int(fs['xu'].sum()):,} men, {100 * beta[1]:+.2f} ({100 * lo[1]:+.2f} to {100 * hi[1]:+.2f})")
+
 # ---------------------------------------------------------------- I520 (i)
 out("\n== I520 (i): the absence term on PFR's pressure rate allowed, 2018-2024")
 f, _, _ = NL.build("offense")
