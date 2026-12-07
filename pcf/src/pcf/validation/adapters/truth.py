@@ -117,4 +117,5 @@ PIPELINES: dict[str, Pipeline] = {
         ["game_id", "gsis_id"], QB_RUN, "next_game_epa_per_dropback", qb_next
     ),
 }
+PIPELINES["environment/total"] = Pipeline(["game_id"], ENV_RUN, "total", game_total)
 # qb-talent/value has no outcome to score: points over a backup who didn't play.

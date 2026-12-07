@@ -201,7 +201,7 @@ def ledger(args: argparse.Namespace) -> None:
             print(card)
             if not close.is_empty():
                 close.write_parquet(folder / f"{stamp}_close.parquet")
-                print("Elo against the closing line (behind_close above 0: the close was better)")
+                print("Against the closing line (behind_close above 0: the close was better)")
                 print(close)
         print(f"saved: {path}")
         return

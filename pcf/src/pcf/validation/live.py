@@ -118,6 +118,12 @@ MODELS: list[tuple[str, str]] = [
     ("opportunity-quality", "eff_rec_yards"),
     ("opportunity-quality", "eff_rush_yards"),
     ("opportunity-quality", "last4"),
+    # step 3: availability's shipped forecasts (the chance of a health absence next game, games
+    # missed over the next 3 and the rest of the season) with its lookup table as the yardstick
+    ("availability", "next_logit"),
+    ("availability", "next3_chain"),
+    ("availability", "rest_chain"),
+    ("availability", "next_table"),
 ]
 # Bookkeeping columns `feature_history` adds: not inputs.
 STEP_COLUMNS = ("step", "step_season", "step_week", "as_of")
@@ -159,6 +165,7 @@ ADAPTERS: dict[str, str] = {
     "player-opportunity/next": "pcf.validation.adapters.po_next",
     "player-opportunity/ros": "pcf.validation.adapters.po_ros",
     "qb-talent/live": "pcf.validation.adapters.qb_talent",
+    "environment/total": "pcf.validation.adapters.environment_total",
 }
 # The models an adapter reads: it starts after the job that makes them and gets their rows.
 NEEDS: dict[str, tuple[str, ...]] = {

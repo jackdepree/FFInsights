@@ -19,6 +19,7 @@ from pcf.core.seal import seal
 from pcf.data.gateway import Gateway
 from pcf.data.timeline.moments import game_moments
 from pcf.validation import live
+from pcf.validation.adapters import environment_total as ENV
 from pcf.validation.adapters import player_opportunity as PO
 from pcf.validation.adapters import qb_talent as QB
 from pcf.validation.adapters.truth import PIPELINES
@@ -67,6 +68,9 @@ def main(weeks: list[int]) -> None:
             for out in PO.build(kind, gateway, moment, due, needs, "same"):
                 p = PIPELINES[out.model]
                 compare(out, p.history, p.quantity, ids, p.keys)
+        for out in ENV.build(gateway, moment, due, {}, "same"):
+            p = PIPELINES[out.model]
+            compare(out, p.history, p.quantity, ids, p.keys)
         for out in QB.build(gateway, moment, due, {}, "same"):
             if out.model == QB.NEXT:
                 p = PIPELINES[out.model]

@@ -55,9 +55,9 @@ def test_elo_is_set_against_the_close_on_the_same_games():
     )
     row = against_close(scored, "elo/margin", LINES)
     assert row["games"] == 2
-    assert row["elo"] == (4 + 3) / 2
+    assert row["ours"] == (4 + 3) / 2
     assert row["close"] == (1 + 1) / 2
-    assert row["behind_close"] == row["elo"] - row["close"] > 0
+    assert row["behind_close"] == row["ours"] - row["close"] > 0
 
 
 def test_a_win_chance_is_set_against_the_no_vig_moneyline():
@@ -65,4 +65,4 @@ def test_a_win_chance_is_set_against_the_no_vig_moneyline():
     row = against_close(scored, "elo/win", LINES)
     assert row["measure"] == "log loss"
     assert row["games"] == 2
-    assert row["close"] < row["elo"]  # the close leaned the right way harder in both games
+    assert row["close"] < row["ours"]  # the close leaned the right way harder in both games

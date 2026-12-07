@@ -15,10 +15,11 @@ and range coverage. Then they're set against the model's own backtest:
 
 The backtests are pinned in `BACKTESTS`, so a new experiment run never changes the yardstick.
 
-**Elo against the close** (live-experts brief, goal 3): `close_card` sets Elo's margin, total and
-win chance beside the closing line on the same games, in the measure of Elo's own results
-(elo#F2): the average miss in points for margins and totals, log loss for win chances. The close
-is nflverse's (the `game` table), known only at kickoff, so it's scored here, not forecast.
+**Against the close** (live-experts brief, goal 3): `close_card` sets Elo's margin, total and
+win chance, and environment's total, beside the closing line on the same games, in the measure of
+Elo's own results (elo#F2): the average miss in points for margins and totals, log loss for win
+chances. The close is nflverse's (the `game` table), known only at kickoff, so it's scored here,
+not forecast.
 
 **Runs missed** (live-experts round 2): `runs_card` sets the heartbeats against the schedule, so a
 run that never happened, died or lost models is counted, not just absent.
@@ -111,12 +112,19 @@ BACKTESTS = {
     # the two yardsticks, run 2026-12-07 (season refits, 20 shuffles)
     "td-expert/skill_next_rate": "c5cf700443344c65b6b50d6418ac2b13",
     "opportunity-quality/last4": "1f346856387e4211bb1e1326a709d585",
+    # step 3: availability's shipped runs (decision 0047).
+    "availability/next_logit": "83fd8f3892ab42de844773a7cf3b924c",
+    "availability/next3_chain": "efc698b233b34beda884315ef070494c",
+    "availability/rest_chain": "ad99d09b6be7455d9ff545cdb8b85d67",
+    "availability/next_table": "6fc3122532ec453d8df11267690382df",
 }
-# Elo's game forecasts and the closing line each is set against (None: the no-vig moneylines).
+# The game forecasts (Elo's, and environment's total) and the closing line each is set against
+# (None: the no-vig moneylines).
 CLOSE: dict[str, str | None] = {
     "elo/margin": "spread_line",
     "elo/total": "total_line",
     "elo/win": None,
+    "environment/total": "total_line",
 }
 
 
@@ -246,7 +254,7 @@ def against_close(scored: pl.DataFrame, label: str, lines: pl.DataFrame) -> dict
         "model": label,
         "games": both.height,
         "measure": measure,
-        "elo": ours,
+        "ours": ours,
         "close": theirs,
         "behind_close": ours - theirs,
     }
