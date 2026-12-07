@@ -1,0 +1,35 @@
+Games 2019-2024: 1,599; the base (bottom-up plus every job's VOE sum) misses by 13.450 points
+
+== Way 1: named matchups (products, home and away directions apart); holds if one clearly adds and beats 19 copies
+  pass (plain): +0.39% (90% -0.13 to +0.87)
+  pass_rest   : +0.38% (90% -0.20 to +0.99)
+  pass_dome   : +0.29% (90% -0.24 to +0.81)
+  pass_div    : +0.26% (90% -0.25 to +0.75)
+  prot (plain): +0.52% (90% +0.12 to +0.92); copies' best +0.74%, beats 12 of 19
+  prot_rest   : +0.56% (90% -0.03 to +1.13)
+  prot_dome   : +0.19% (90% -0.23 to +0.67)
+  prot_div    : +0.51% (90% +0.08 to +0.97); copies' best +0.63%, beats 17 of 19
+  run (plain): +0.63% (90% +0.27 to +1.00); copies' best +0.70%, beats 18 of 19
+  run_rest   : +0.44% (90% -0.05 to +0.91)
+  run_dome   : -0.24% (90% -0.77 to +0.29)
+  run_div    : +0.05% (90% -0.46 to +0.59)
+  clear gains: 3 of 12; clear losses: 0
+
+== Way 2: a factorization machine, offense jobs x the opposing defense's jobs; holds if it clearly beats the sums
+  rank 2                  : -0.11% (90% -1.11 to +0.90)
+  rank 3                  : -0.32% (90% -1.32 to +0.68)
+  all 12 pairs (reported) : -0.09% (90% -0.96 to +0.79)
+
+== Way 3: trees find the pairs on 2017-2020, plain products confirm on 2021-2024 (never searched)
+  trees: 100 rounds (5-fold CV on 2017-2020); the strongest pairs by mean |SHAP interaction| (points):
+    h_v_run_d x a_v_receiver: 0.287
+    h_v_back x h_v_run_d: 0.224
+    h_v_qb x h_v_run_d: 0.209
+    a_v_back x a_v_receiver: 0.207
+    h_v_receiver x a_v_qb: 0.184
+    h_v_rush x a_v_cover: 0.144
+  the 3 pairs together, 2021-2024: -0.57% (90% -1.28 to +0.12)
+    h_v_run_d x a_v_receiver alone: -0.15% (90% -0.38 to +0.08)
+    h_v_back x h_v_run_d alone: -0.41% (90% -1.09 to +0.22)
+    h_v_qb x h_v_run_d alone: -0.04% (90% -0.28 to +0.20)
+  reported: trees on the base's inputs and the situations, against the base: -0.17% (90% -1.97 to +1.55)

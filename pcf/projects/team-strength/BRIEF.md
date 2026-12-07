@@ -1,6 +1,105 @@
 # Brief: Team strength (`team-strength`)
 
-> **Status:** kickoff, 2026-12-02 (the CEO: "Okay, let's start the team strength expert."). The CEO's scope and hunches H166-H171 came the same day, then the methods ("Yes, all three") and the benchmark (the market's closing spread). **Explored 2026-12-02** (`EXPLORATION.md`): GO by the rule; top-down wins at every horizon, bottom-up misses players, nothing adds to the market. Waiting for the CEO's direction; the brief is agreed after it. · **Layer:** composite · **Cadence:** in_season (and the preseason, if the CEO's hunches point there)
+> **Status:** **reopened 2026-12-07** (the CEO: "Unpark team-strength too"; see "The reopened round" below). First kickoff, 2026-12-02 (the CEO: "Okay, let's start the team strength expert."). The CEO's scope and hunches H166-H171 came the same day, then the methods ("Yes, all three") and the benchmark (the market's closing spread). **Explored 2026-12-02** (`EXPLORATION.md`): GO by the rule; top-down wins at every horizon, bottom-up misses players, nothing adds to the market. Waiting for the CEO's direction; the brief is agreed after it. · **Layer:** composite · **Cadence:** in_season (and the preseason, if the CEO's hunches point there)
+
+## The reopened round (2026-12-07)
+
+> The CEO, 2026-12-07: "Unpark team-strength too." The unpark list's first trigger is met: **VOE reopened and shipped** player values for receivers, backs and coverage (`EXPLORATION.md`, "What would unpark it"). The CEO's hunches for this round come next. The data menu (W30) is below, as plain facts.
+
+### What changed since the park (2026-12-02)
+
+- **VOE shipped** (F440-F455). Every player has a value for each job: QB, back, receiver, pass rush, coverage, run defense, plus a line value and a unit plus-minus. Values are shrunk and pooled over three seasons. Defense's values are measured against the player's position group. Summed over a roster, they carry to a team's next season: offense +11.85%, defense +6.14% on the roster-change test. Defenders' values follow them when they move (pass rush keeps 94%, coverage 95%, run defense 77%). QBs' and backs' don't (2%, −9%), and receivers' do (91%).
+- **dline-play v3 tied v2** (N13, F520). The run rating that hurt bottom-up wasn't fixed, so that unpark trigger isn't met. A front's run rating still hurts bottom-up (F418).
+- **The next opponent's allowed yards a carry** graduated on rushing (I227, N5): +0.43% on the rushing board.
+- **Coaches:** defensive calls follow the defensive coordinator; pace and tempo the offensive coordinator (F565). A known owner leaving adds nothing (F566).
+- **referee-crews:** a game's crew moves nothing (F581).
+
+### The data menu (W30)
+
+**From VOE** (`outputs/voe/<run>/history.parquet`, retrospective):
+- Keyed by player, season and job. Columns: team, position group, chances, value (shrunk, per chance), points (expected points a chance), sd, 80% range, and whether it's in the shipped roster sums.
+- Covers 2016-2024 values. The roster-change test ran 2019-2024.
+- **Known the day after the Super Bowl** for the whole season. So in season, a team's VOE view is **last season's values summed over this week's expected lineup** (participation-live's chances, availability's who-plays). This season's games can't enter until the season ends.
+
+**Team-strength's existing parts** (all in season, walk-forward):
+- Elo: rating, margin, total, win chance.
+- team-efficiency: four unit ratings, opponent-adjusted.
+- qb-talent: the QB's value in points against the average backup.
+- line-play and dline-play: the line's pass and run ratings, the front's pressure and run ratings.
+- availability: who plays and games lost. participation-live: each player's chances.
+- pace, environment and game-replay's cone.
+
+**The targets:** next game's margin (2016-2024), the rest of the season, and next season's win total. The benchmark is the market's closing spread. The 2025 vault stays closed.
+
+**What free data can't see (W26):**
+- Who covers whom on a play, and who blocks whom. VOE's coverage and line values are stand-ins: on-field credit, not matchups (P28).
+- Special teams players.
+- Practice reports beyond the injury designations.
+
+### Already homed here (run in this round or its build)
+
+- **I459:** VOE's roster sums in bottom-up, beside the unit ratings, on next game's margin. This is the unpark test itself.
+- **The change shifts:** I380 (a smooth prior by how much we've seen of a backup), I381 (the scheme after a QB change), I382 (the new starter's time with the team and coach), I384 (a backup start lowers the pass rate), I411 (one shift table for every change).
+- **Retro 7's dreams:** I419 (a head coach's efficiency arrives in his second season) and I420 (a roster's aging as a team shift).
+- **H168's note** (the CEO, 2026-12-02): "with VOE, I would lean bottom-up". The first round's H168 held for top-down *without* VOE.
+
+### The CEO's hunches for this round (2026-12-07, word for word)
+
+> "I am 40% confident that bottom up will now beat top down on pure sums. I am 50% confident that vow helps defenders the most. I am 60% confident that known changes matter more now that voe is fixed and included. I am 70% confident that binning voe over different roles and charters will predict future outcomes better than a sum of a team's voe. I want to explore interaction effects within and between teams and situations for voe when predicting future team level outcomes, but I am not quite sure the most appropriate methods to do so."
+
+| # | The claim | Kind | Data wall (W26) | The CEO | Claude (the exact claim first) |
+|---|---|---|---|---|---|
+| H189 | With VOE, bottom-up beats top-down on pure sums (read on next game's margin) | Claim | In season, last season's VOE over this week's lineup | 40% | 15%; about −3% against Elo (80% −6% to +1%), up from −6.5% |
+| H190 | VOE helps defenders the most (defense's sums add more than offense's) | Claim | Observable | 50% | 40% |
+| H191 | With VOE, known changes matter more (the value a change loses or gains, beside the change flags) | Claim | Who plays: availability's forecast stands in for the inactives | 60% | 35%; about +0.3% (80% −0.2% to +1.0%) |
+| H192 | VOE binned over roles and "charters" (by down, by play type, by binned win chance; the CEO, 2026-12-07) beats a team's VOE sum | Method | Observable: each bin's job values come from that bin's plays | 70% | 30%; about +0.3% (80% −0.5% to +1.2%). Against it: dline-run's bins by down and seven other cuts didn't repeat (F417) |
+| I594 | (the CEO's push, Claude's idea) VOE's interactions within and between teams and situations | Method, conditional | Observable; no matchup ids (who covers whom) | | 20%; about +0.2% (80% −0.6% to +0.8%) |
+
+**I459** (VOE's sums beside the unit ratings) is the plain test under all of them, and I594's plain twin.
+
+### What we expect (W16)
+
+**A scouting report added to a scoreboard.** Elo is the scoreboard: it already knows how good a team has been. VOE is the scouting report: who is on the field this week and how good each is. A scouting report helps most when the roster changes (injuries, trades, a new season) and little when it doesn't. So VOE should narrow bottom-up's gap to top-down (−6.5%) without closing it, help most at **next season's** horizon and after **known changes**, and add little to the market at next game.
+
+The results we expect, in plain units:
+- Bottom-up with VOE about −3% against Elo on next game's margin (not a win).
+- Next season's wins: VOE adds clearly (the roster-change test is that horizon).
+- Defense and offense similar; coverage the newest piece.
+- Interactions and bins tie the sums (the first round: interactions −1.9%, I433 0 of 3).
+
+### How to test the interactions (I594): three ways (the CEO picked all three, 2026-12-07: "Use all three methods please")
+
+1. **Simple: named matchups, written before the run.** A short list of terms, each the difference between one side's unit and the opponent's counter-unit:
+   - passing (QB plus receivers) against coverage;
+   - the line's pass value against the opponent's pass rush;
+   - backs plus the run line against run defense.
+
+   Each is also crossed with a few situations: home, rest, a dome or weather, divisional. Fit by ridge, walk-forward. **Assumes** we can name the pairs that matter. **Cost:** an hour.
+2. **Structured: every pair, through a few shared factors** (a factorization machine). Each team's VOE job values get a small set of learned "styles", and every offense-job × defense-job pair interacts through them. That learns all pairs with few numbers, shrunk toward none. **Assumes** interactions are low-rank, a few styles explaining most. **Cost:** half a session.
+3. **Exploratory: find on early seasons, confirm on later ones.** Boosted trees on all VOE jobs and situations, fit on 2016-2020. Their interaction scores (SHAP interaction values) name the top three pairs. Only those three are then tested as plain terms on 2021-2024, which the search never saw. **Assumes** a real interaction is stable across seasons. **Cost:** a session. It guards against the search's own luck: finding and testing happen on different seasons.
+
+Whatever the way, every interaction is read beside the sums (I459), and the tie goes to the sums.
+
+### Pass rules for the reopened round (committed 2026-12-07, before any run)
+
+**The frame for every test:** regular-season games, next game's home margin. Walk-forward: each test season is fit on earlier seasons only (W27). Test seasons 2019-2024 (VOE's values start 2016, so last season's values reach games from 2017; 2017-2018 are training only). Intervals are 90%, from resampled season-weeks. A tie goes to the simpler side, named in each row.
+
+**VOE on a game:** each player's VOE value from **last season** (the shipped jobs: QB, back, receiver, pass rush, run defense; coverage, line and unit too, for H190 and H192). It's weighted by his share of the team's snaps in its previous 3 games, and players listed Out or Doubtful on this week's report are dropped. Summed by job for each side, for the home team and for the away team.
+
+**Bottom-up:** the first round's parts (qb-talent's value and backup flag, line-play, dline-play) plus VOE's sums. **Top-down:** Elo plus team-efficiency's four units. Both by ridge.
+
+| # | Holds if | The simpler side |
+|---|---|---|
+| I459 | Bottom-up plus VOE's job sums beats bottom-up alone | bottom-up alone |
+| H189 | Bottom-up plus VOE's sums (plain sums, no interactions) beats top-down | top-down |
+| H190 | Defense's VOE sums add more to bottom-up than offense's: drop-one gains, the difference's interval above zero | — |
+| H191 | The VOE value a team is missing this week (the summed last-season value of players Out or Doubtful who'd have played, less their usual backups'), beside Elo and the change flags (backup QB, new coach, line and secondary starters out), clearly adds | Elo and the flags |
+| H192 | VOE job values computed within bins (down 1, 2, 3-4; pass, run; win chance under 25%, 25-75%, over 75%), each bin's sum weighted by how often the team plays in it, beat the plain job sums beside bottom-up | the plain sums |
+| I594, way 1 | At least one named matchup (passing against the opponent's coverage, the line's pass value against the opponent's pass rush, backs plus the run line against run defense; each also crossed with home, rest, a dome and divisional games) clearly adds beside VOE's sums **and** beats its 19 shuffled copies | the sums |
+| I594, way 2 | A factorization machine (rank 2-4, offense jobs × the opponent's defense jobs) beats the plain sums | the sums |
+| I594, way 3 | The 3 strongest interaction pairs found by boosted trees on 2017-2020 (SHAP interaction values) clearly add as plain terms on 2021-2024, which the search never saw | the sums |
+
+**Secondary horizon (reported, not a pass rule):** next season's win total, from VOE's season sums against last season's wins and Elo's end-of-season rating.
 
 ## Why now
 

@@ -208,3 +208,60 @@ The pass rules are in `BRIEF.md`, "The limits look", committed (6e7a3f8) before 
 - **The game simulator needs one team view** it can't get from Elo plus team-efficiency, for example ranges on a team's strength.
 - **dline-play's run rating is fixed** and the drop-one check is rerun.
 - **The change-shift ideas homed here** (I41, I54, I247, I380-I382, I384, I411, I419, I420) are called for. They stay homed here and run when it unparks. The exploration found the known changes are the one place a gain might be: the backup QB, two or more starters out on the line or in the secondary, and a new coach's pass defense.
+
+## The reopened round (2026-12-07): VOE in team-strength
+
+> The CEO, 2026-12-07: "Unpark team-strength too", then H189-H192 and the interactions push (I594), and "Use all three methods please". Pass rules: `BRIEF.md`, "Pass rules for the reopened round" (committed a01bbf9 before any run). Scripts and outputs: `explore/voe_game.py`, `seventh_look.py` (I459, H189, H190, next season's wins), `eighth_look.py` (H191, H192), `ninth_look.py` (I594), each with its `.txt`.
+
+**The frame:** next game's home margin, regular seasons, walk-forward (each test season 2019-2024 fit only on the seasons before it), ridge, 90% intervals from resampled season-weeks. Scores are the percentage of squared error removed; a gain is good.
+
+**VOE on a game, as built:** each player on this week's roster gets last season's VOE value per chance for each job, times his share of his team's snaps over his previous 3 appearances (a new signing carries his old team's share). Players listed Out or Doubtful are dropped. Summed by job for each side. VOE's values from its own code on all plays match its history exactly (the eighth look's plain sums reproduce the seventh look's +1.73%).
+
+**Technical calls (stated, for veto):**
+- **line-play's run rating is missing in 2018-2020 and the matchup pressure in 2018-2019** (whole seasons). To keep the pass rules' 2019-2024 frame, those are filled at the league mean. A strict check where every part is read (tests 2022-2024, fit from 2021) is reported beside it.
+- **A missing player's backup counts as average (0).** The pass rule said "less their usual backups'"; VOE's values are against average, and re-allocating snaps to backups needs availability's who-plays, which isn't joined here. This biases H191's missing value toward zero, not away from it.
+- **Way 1's matchups enter as products, not differences.** A difference of two sums is already inside the sums' linear fit, so only a product can be an interaction.
+
+### The results
+
+| # | Holds if | Result (2019-2024 unless said) | Proposed verdict |
+|---|---|---|---|
+| I459 | Bottom-up plus VOE's job sums beats bottom-up alone | **+1.73% (+0.42 to +3.03), clear.** By season +0.09, +3.85, +4.30, −0.02, −0.16, +1.99%. Strict check (every part read, 2022-2024): −0.15% (−2.55 to +2.20) | **Graduates, flagged small** (Claude's idea; closed by Claude) |
+| H189 | Bottom-up with VOE beats top-down | **−5.73% (−8.30 to −3.29), clearly worse.** Bottom-up alone was −7.59%, so VOE closes a quarter of the gap. Every season negative (−13.1% to −2.3%). Strict check −6.82% | **Failed** (proposed; the CEO closes it) |
+| H190 | Defense's VOE adds more than offense's | Offense's drop-one gain +0.92% (−0.01 to +1.91); defense's +0.64% (−0.15 to +1.41); **defense less offense −0.28% (−1.55 to +0.89)** | **Failed** (proposed): a tie, leaning offense |
+| H191 | The VOE value missing this week adds beside Elo and the change flags | **−1.22% (−2.16 to −0.34), clearly worse.** Summed over jobs −0.24% (tie). On the 20% of games with the most missing, −4.71% | **Failed** (proposed) |
+| H192 | VOE binned by down, play type or win chance beats the plain sums | Down +0.35% (+0.03 to +0.67), but only in 2019-2020 (+1.2% each), about zero since. Play type **−0.52% (−1.08 to −0.01)**. Win chance −0.07%. All three together **−1.38% (−2.39 to −0.32)** | **Failed** (proposed): one of three charters clears, in the two seasons where bottom-up's line ratings are filled in, and none since |
+| I594, way 1 | A named matchup clearly adds **and** beats its 19 shuffled copies | 3 of 12 clear: line × pass rush +0.52% (beats 12 of 19 copies), the same in divisional games +0.51% (17 of 19), backs-plus-line × run defense +0.63% (18 of 19). None beats all 19 | Not met |
+| I594, way 2 | A factorization machine beats the sums | Rank 2 −0.11%; rank 3 −0.32%; all 12 pairs −0.09%. All ties | Not met |
+| I594, way 3 | The trees' top 3 pairs (found on 2017-2020) clearly add on 2021-2024 | Together −0.57% (−1.28 to +0.12); each alone −0.04% to −0.41%. The trees themselves −0.17% | Not met |
+| I594 | Any way holds | None does | **Killed** (Claude's idea; closed by Claude) |
+
+**Reported, not pass rules:**
+- **VOE beside top-down:** −0.53% (−1.47 to +0.36), a tie. VOE's part of bottom-up beside the market: −0.12%, beats 5 of 19 copies.
+- **Every job, coverage and line included, beside bottom-up:** +1.66% (−0.22 to +3.40), no better than the shipped five. **The QB's VOE hurts:** dropping it from the all-jobs fit helps by 0.54% (+0.21 to +0.89), since qb-talent's value already covers the QB. The backs' VOE adds the most (+0.72%, −0.13 to +1.63).
+- **Next season's win total** (team-seasons 2019-2024): Elo and last season's wins miss by 2.86 wins; adding VOE's week-1 sums, 2.81. **+3.0% (−1.6 to +7.6), a tie.**
+- **The change flags beside Elo**, walk-forward: −0.59% (−1.76 to +0.66). The first round's LOSO read was no better.
+
+### What it means (Claude's reading)
+
+1. **VOE fixes part of bottom-up, not team-strength.** It adds to the parts (+1.7%), but the parts still lose to the scoreboard by 5.7%, and beside Elo VOE adds nothing. The first round's verdict stands: **top-down is the team view.** What we expected (−3% against Elo) was too kind.
+2. **The +1.7% leans on the seasons where bottom-up is missing pieces.** Its biggest seasons are 2020-2021; in 2022-2024, with every part read, it ties. So VOE may be standing in for line-play's missing run rating more than adding new players' worth. That's why it graduates flagged small.
+3. **A lineup that's missing value doesn't move the margin the way the value says.** H191's clear loss is the surprise. Two readings: the market and coaches adjust (a missing starter's snaps go to a backup who is close to average), or our missing-value count is noisy (the snap shares behind it come from his last 3 appearances). Either way, the injury report's value isn't a free gain.
+4. **Interactions tie again,** all three ways: P2's pattern holds for VOE too. The run matchup came closest (18 of 19 copies), but the copies themselves gain up to +0.70%, so adding two product columns has a high noise floor here.
+
+### Not run in this round (still homed here)
+
+The change-shift ideas (I380, I381, I382, I384, I411) and retro 7's dreams (I419, I420) weren't part of this round's pass rules. They stay homed in team-strength, unrun.
+
+### Closed and parked again (2026-12-07)
+
+The CEO, 2026-12-07: "Close all hunches as failed. Park team-strength again."
+
+- **H189-H192 closed failed.** I459 graduated flagged small and I594 killed (Claude's calls). Findings F585-F588.
+- **Top-down (Elo, with team-efficiency's unit ratings) stays the team view** the simulator reads.
+
+**What would unpark it now** (any one):
+- **The game simulator needs one team view** it can't get from Elo plus team-efficiency, for example ranges on a team's strength.
+- **The change-shift ideas are called for** (I41, I54, I247, I380-I382, I384, I411, I419, I420). They stay homed here, unrun.
+- **A lineup source that knows who actually plays** (inactives, snap re-allocation to backups) arrives. F587 says the injury report's value doesn't move the margin as counted; a better count of who replaces whom is the one way it might.
+- **dline-play's run rating is fixed**, closing bottom-up's last known hole (F418). VOE's +1.73% may be standing in for it.

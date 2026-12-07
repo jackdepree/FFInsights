@@ -1,0 +1,54 @@
+Games with every part: 1,855 (tests 2019-2024: 1,599); bottom-up from 2018, top-down from 2016
+VOE's job sums on a team-game (shipped jobs), mean and sd: v_qb -0.010 (0.077), v_back +0.091 (0.098), v_receiver +0.371 (0.227), v_rush +0.005 (0.018), v_run_d +0.006 (0.013)
+
+== Each forecast's miss, 2019-2024 (root mean squared error, points)
+  top-down (Elo + units)          : 13.076
+  Elo alone                       : 13.100
+  bottom-up                       : 13.563
+  bottom-up + VOE (shipped)       : 13.446
+  bottom-up + VOE (all jobs)      : 13.450
+  VOE alone (shipped)             : 13.664
+  bottom-up + VOE less offense's  : 13.508
+  bottom-up + VOE less defense's  : 13.489
+  top-down + VOE (shipped)        : 13.106
+  top-down (from 2018)            : 13.071
+
+== I459: bottom-up plus VOE's job sums against bottom-up alone (holds if the interval clears zero)
+  shipped jobs: +1.73% (90% +0.42 to +3.03)
+  every job (reported): +1.66% (90% -0.22 to +3.40)
+  by season: 2019 +0.09%, 2020 +3.85%, 2021 +4.30%, 2022 -0.02%, 2023 -0.16%, 2024 +1.99%
+
+== H189: bottom-up with VOE against top-down (holds if the interval clears zero)
+  against top-down (trained from 2016): -5.73% (90% -8.30 to -3.29)
+  against top-down trained from 2018 too (same training span, reported): -5.82% (90% -8.44 to -3.25)
+  bottom-up alone against top-down (the first round's gap, walk-forward): -7.59% (90% -10.18 to -5.15)
+  against Elo alone: -5.35% (90% -8.21 to -2.71)
+  by season: 2019 -13.07%, 2020 -2.29%, 2021 -2.79%, 2022 -6.45%, 2023 -3.91%, 2024 -6.03%
+  reported: VOE beside top-down: -0.53% (90% -1.47 to +0.36)
+
+== The strict check (reported): seasons where every bottom-up part is read, tests 2022-2024 fit from 2021
+  I459, bottom-up plus VOE against bottom-up: -0.15% (90% -2.55 to +2.20)
+  H189, against top-down fit from 2016: -6.82% (90% -10.64 to -3.17); against top-down fit from 2021: -6.00% (90% -9.34 to -2.88)
+
+== H190: drop-one gains, offense's VOE and defense's (holds if defense less offense clears zero)
+  offense's VOE (qb, back, receiver): +0.92% (90% -0.01 to +1.91)
+  defense's VOE (rush, run_d):        +0.64% (90% -0.15 to +1.41)
+  defense less offense:               -0.28% (90% -1.55 to +0.89)
+    drop v_qb     from the all-jobs fit: -0.54% (90% -0.89 to -0.21)
+    drop v_back   from the all-jobs fit: +0.72% (90% -0.13 to +1.63)
+    drop v_receiver from the all-jobs fit: +0.08% (90% -0.16 to +0.31)
+    drop v_line   from the all-jobs fit: -0.29% (90% -1.33 to +0.67)
+    drop v_rush   from the all-jobs fit: +0.19% (90% -0.20 to +0.61)
+    drop v_cover  from the all-jobs fit: -0.04% (90% -0.71 to +0.64)
+    drop v_run_d  from the all-jobs fit: +0.08% (90% -0.39 to +0.58)
+
+== Reported: VOE's part beside the market (the market plus it, against the market alone; 19 shuffled copies)
+  VOE's part of bottom-up: -0.12% (90% -0.40 to +0.15); copies' best +0.44%, beats 5 of 19 (leave-one-season-out, as the first round)
+
+== Reported: next season's win total (team-seasons 2019-2024, walk-forward from 2017)
+  last wins               : misses by 2.90 wins
+  Elo                     : misses by 2.85 wins
+  Elo + last wins         : misses by 2.86 wins
+  Elo + last wins + VOE   : misses by 2.81 wins
+  VOE alone               : misses by 2.88 wins
+  VOE beside Elo and last wins: +3.02% (90% -1.60 to +7.55) (resampled teams)
