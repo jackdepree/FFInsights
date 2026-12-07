@@ -153,6 +153,15 @@ Proposed workflow changes, for the CEO to accept, edit or reject:
 - **Dreams this retro: eight** (I540-I547), one or more through each lens, plus two retro ideas (I550, I551). The dreams so far: 8 at retro 4, 5 at retro 5, 2 at retro 6, 11 at retro 7 and 8 at retro 8, so 34 in total.
 - **Still open:** N3b and N10b (second nights for N3's and N10's rest), I418's data sign-off, and the merge.
 
+### The CEO's answers (2026-12-07)
+
+> "What is the limitation of i418? Keep n3b and n10b as open for a future night to complete. Merge retro 8 into main. What can we work on next?"
+
+- **I418's limitation is noise, not the data.** It was left in N5 for a "data sign-off", but none is needed: PFR's advanced defense stats (`pfr_week_def`, targets and yards allowed by the charted coverage defender, by player and week, 2018 on) are already in `DATA_SOURCES.md` and the gateway, and earlier looks used them (CONSISTENCY.md). The real limits: a charter's call on who was responsible, weekly totals rather than plays, 2018 on, and a weak trait (catch rate allowed repeats 0.24). **Moved to N16.**
+- **P28 was stated too broadly.** Free data has no coverage defender *per play*, but PFR's charting gives one per target, summed by week. VOE's H179 test used the on-field stand-in instead. **I552** retests H179's claim with the charted numbers, in N16. H179 stays closed as the CEO closed it; I552 is Claude's idea.
+- **N3b and N10b** are added to `NIGHT_BATCHES.md` as unrun second nights.
+- **The merge:** approved.
+
 ## Retro 7 (2026-12-01)
 
 > The CEO, 2026-12-01: "Can we do another retro now, shouldn't it trigger after this morning's builds?"
