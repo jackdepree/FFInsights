@@ -1,0 +1,65 @@
+== THE FRAME == games 2,475 (2016-2024; tests 2017-2024), with Elo's and environment's saved forecasts
+  total: baseline rmse 13.405 (sd 14.008)
+  ypp: baseline rmse 0.791 (sd 0.851)
+  epa_pp: baseline rmse 0.115 (sd 0.122)
+
+== H187 / I414: THE CREW'S RATES ON THE GAME (gain in squared error over the baseline; 90% interval, weeks resampled) ==
+  target total:
+    flags_crew        -0.11% (90% -0.24 to +0.01)
+    false_start_crew  -0.36% (90% -0.68 to -0.04)
+    hold_off_crew     -0.18% (90% -0.36 to -0.01)
+    hold_def_crew     -0.11% (90% -0.25 to +0.02)
+    dpi_crew          +0.03% (90% -0.23 to +0.30)
+    opi_crew          -0.10% (90% -0.24 to +0.07)
+    rtp_crew          -0.10% (90% -0.22 to +0.02)
+    pf_crew           -0.00% (90% -0.17 to +0.17)
+    offside_crew      -0.51% (90% -0.87 to -0.14)
+    flag_run_crew     -0.24% (90% -0.45 to -0.04)
+    flag_deep_crew    +0.07% (90% -0.16 to +0.28)
+    all, lasso in the walk  +0.17% (90% -0.42 to +0.79)
+  target ypp:
+    flags_crew        -0.14% (90% -0.35 to +0.07)
+    false_start_crew  -0.18% (90% -0.49 to +0.08)
+    hold_off_crew     -0.22% (90% -0.48 to +0.02)
+    hold_def_crew     -0.08% (90% -0.17 to +0.01)
+    dpi_crew          -0.19% (90% -0.78 to +0.38)
+    opi_crew          -0.44% (90% -0.74 to -0.13)
+    rtp_crew          -0.01% (90% -0.17 to +0.13)
+    pf_crew           -0.06% (90% -0.26 to +0.14)
+    offside_crew      -0.38% (90% -0.77 to -0.00)
+    flag_run_crew     -0.09% (90% -0.22 to +0.05)
+    flag_deep_crew    -0.05% (90% -0.13 to +0.03)
+    all, lasso in the walk  +0.03% (90% -0.56 to +0.64)
+  (22 single tests: about one clears a 90% interval by chance alone)
+
+== H188: A CREW'S PERSONAL-FOUL RATE AND THE GAME'S OFFENSE (both offenses; slope per sd of the crew's rate) ==
+  ypp on pf_crew: slope +0.0079 (90% -0.0177 to +0.0332); gain -0.06% (90% -0.28 to +0.15)
+  ypp on rtp_crew: slope -0.0153 (90% -0.0399 to +0.0105); gain -0.01% (90% -0.17 to +0.13)
+  epa_pp on pf_crew: slope +0.0008 (90% -0.0031 to +0.0046); gain -0.18% (90% -0.41 to +0.03)
+  epa_pp on rtp_crew: slope -0.0028 (90% -0.0066 to +0.0010); gain -0.03% (90% -0.26 to +0.18)
+
+== WAY 3: THE CREW AS A NATURAL EXPERIMENT ==
+  balance (the crew's to-date rate per sd, on the game's expected quality; should be zero):
+    elo_total on flags_crew: -0.277 (90% -0.424 to -0.124)
+    env_total on flags_crew: -0.441 (90% -0.608 to -0.261)
+    abs_m on flags_crew: +0.135 (90% +0.015 to +0.252)
+    elo_total on pf_crew: +0.058 (90% -0.057 to +0.160)
+    env_total on pf_crew: +0.026 (90% -0.111 to +0.162)
+    abs_m on pf_crew: +0.109 (90% -0.015 to +0.230)
+    prime time (share) on flags_crew: -0.004 (90% -0.017 to +0.010)
+  first stage: the game's flags on the crew's to-date rate: +0.948 a game per unit of rate, F 49.3
+    two-stage: total per extra flags flag caused by the crew: +0.032 (90% -0.602 to +0.878)
+    two-stage: ypp per extra flags flag caused by the crew: +0.002 (90% -0.039 to +0.049)
+    two-stage: epa_pp per extra flags flag caused by the crew: +0.001 (90% -0.006 to +0.008)
+  first stage: the game's pf on the crew's to-date rate: +0.534 a game per unit of rate, F 11.1
+    two-stage: total per extra pf flag caused by the crew: +2.120 (90% -2.555 to +7.972)
+    two-stage: ypp per extra pf flag caused by the crew: +0.091 (90% -0.192 to +0.411)
+    two-stage: epa_pp per extra pf flag caused by the crew: +0.010 (90% -0.032 to +0.051)
+
+== THE YARDSTICK (score_input, 19 shuffled copies) ==
+  team next game, flags_crew: +0.054% (90% -0.006 to +0.115); copies' best +0.058%; counts False
+  team next game, pf_crew: +0.018% (90% -0.057 to +0.094); copies' best +0.530%; counts False
+  team next game, hold_off_crew: +0.071% (90% +0.013 to +0.133); copies' best +0.089%; counts False
+  receiving next game, flags_crew: -0.000% (90% -0.003 to +0.003); copies' best +0.004%; counts False
+  receiving next game, pf_crew: -0.004% (90% -0.007 to -0.000); copies' best +0.011%; counts False
+  receiving next game, hold_off_crew: -0.002% (90% -0.006 to +0.003); copies' best +0.000%; counts False

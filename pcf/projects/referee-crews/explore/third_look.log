@@ -1,0 +1,370 @@
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.185683e+03, tolerance: 2.180e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.199033e+03, tolerance: 2.180e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579782e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963374e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880471e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579791e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963395e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880530e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579795e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963335e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880546e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579783e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963127e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880518e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579784e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963260e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880464e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579760e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963364e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880544e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579254e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.961956e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880426e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.578615e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.962594e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880372e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579754e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963417e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880538e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579796e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963358e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880492e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579782e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963402e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880538e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579788e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963370e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880341e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579810e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963369e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880509e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579783e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963376e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880530e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579641e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963390e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880382e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579523e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963212e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880431e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579779e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963343e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880442e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579792e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963381e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880355e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579814e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963371e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880521e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579608e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963380e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880496e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579756e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963392e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880531e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579774e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963384e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880479e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579787e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963313e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880477e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579785e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963238e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880446e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579747e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963324e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880474e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579784e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963384e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880425e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579784e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963383e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880485e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579477e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963268e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880475e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579735e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963385e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880437e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579276e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963254e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880442e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579751e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963239e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880445e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579604e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963290e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880028e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579800e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963405e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880473e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579745e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963314e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880473e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579666e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963369e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880479e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.578866e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963352e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880344e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579792e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963376e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880483e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579819e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963365e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880457e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579653e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963293e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880514e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579743e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963186e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880499e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579704e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963337e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880416e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579793e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963407e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880527e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579782e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963338e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880553e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579768e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963231e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880498e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579710e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963378e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880498e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579775e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963408e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880555e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579304e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.961725e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880263e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579817e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963444e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880572e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579794e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963409e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880297e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579799e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963407e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880513e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579444e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963327e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880559e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579729e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963388e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880251e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579673e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963321e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880521e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579814e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963374e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880564e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579141e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.962974e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.879801e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579632e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963196e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880511e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579477e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963251e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880500e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579597e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963361e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880355e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579818e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963374e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880501e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579763e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963402e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880507e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.579767e+03, tolerance: 2.182e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.963344e+03, tolerance: 2.714e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880394e+03, tolerance: 3.511e+03
+  model = cd_fast.enet_coordinate_descent_gram(

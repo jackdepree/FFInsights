@@ -1,0 +1,36 @@
+== THE DATA ==
+  games 2,743 (2015-2024), crews (referees by name) 33, missing crew 1
+  flagged plays a game 12.47 (sd 4.17); drives a game 22.3
+  by season: 2015 13.7, 2016 13.3, 2017 13.2, 2018 13.4, 2019 13.4, 2020 11.1, 2021 11.7, 2022 11.1, 2023 11.3, 2024 12.8
+  a game, by category: false_start 2.17, hold_off 2.42, hold_def 0.77, dpi 1.02, opi 0.31, rtp 0.41, pf 1.91, offside 1.24, flag_run 1.97, flag_deep 0.11
+
+== THE NOISE CEILING (way 1) ==
+  flags       crew-season split halves +0.22 (a season +0.35); season to season +0.26 (90% +0.04 to +0.42) (141 pairs)
+  false_start crew-season split halves +0.07 (a season +0.13); season to season -0.08 (90% -0.33 to +0.18) (141 pairs)
+  hold_off    crew-season split halves +0.39 (a season +0.56); season to season +0.32 (90% +0.10 to +0.49) (141 pairs)
+  hold_def    crew-season split halves +0.11 (a season +0.19); season to season +0.22 (90% -0.00 to +0.40) (141 pairs)
+  dpi         crew-season split halves +0.05 (a season +0.09); season to season -0.06 (90% -0.20 to +0.08) (141 pairs)
+  opi         crew-season split halves +0.09 (a season +0.17); season to season +0.17 (90% -0.03 to +0.32) (141 pairs)
+  rtp         crew-season split halves +0.14 (a season +0.25); season to season +0.36 (90% +0.14 to +0.53) (141 pairs)
+  pf          crew-season split halves -0.01 (a season -0.03); season to season +0.13 (90% -0.11 to +0.33) (141 pairs)
+  offside     crew-season split halves +0.02 (a season +0.05); season to season +0.14 (90% -0.09 to +0.35) (141 pairs)
+  flag_run    crew-season split halves +0.17 (a season +0.29); season to season +0.19 (90% -0.00 to +0.37) (141 pairs)
+  flag_deep   crew-season split halves -0.02 (a season -0.05); season to season -0.05 (90% -0.18 to +0.08) (141 pairs)
+  hindsight: the crew's season mean (this game left out) removes -3.5% of a game's flags beyond the two teams' season rates (sd of that leftover 4.20 flags)
+
+== H185: A TEAM'S FLAGS A DRIVE OVER ITS REFEREES' AVERAGE (way 1, then way 2's additive model) ==
+  off: season to season raw -0.000, over the referees +0.013; difference +0.014 (90% -0.003 to +0.031)
+  off: split halves      raw +0.129, over the referees +0.150; difference +0.022 (90% +0.004 to +0.042)
+  def: season to season raw +0.352, over the referees +0.349; difference -0.003 (90% -0.019 to +0.011)
+  def: split halves      raw +0.235, over the referees +0.256; difference +0.021 (90% +0.002 to +0.040)
+  way 2 (one additive model per season: team + opponent + crew + home, per drive; the team's own term's repeat):
+    off: the team's term season to season +0.101 (90% +0.002 to +0.193)
+    def: the team's term season to season +0.253 (90% +0.142 to +0.342)
+
+== H186: THE CREW'S FLAGS OVER EXPECTED AGAINST ITS RAW RATE, ON ITS NEXT GAME (way 2) ==
+  test games 2,208 (2017-2024); flags a game sd 4.10
+  teams + crew raw over teams: +1.06% (90% -0.01 to +2.10) of the squared error
+  teams + crew over expected over teams: +0.69% (90% -0.45 to +1.74) of the squared error
+  teams + crew over expected over teams + crew raw: -0.38% (90% -0.69 to -0.07) of the squared error
+  crew over expected alone over crew raw alone: -0.42% (90% -0.78 to -0.12) of the squared error
+  crew raw against crew over expected (to date): r +0.98

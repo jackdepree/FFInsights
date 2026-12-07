@@ -1,0 +1,14 @@
+== H183 / I593: COVERAGE AFTER PASS INTERFERENCE (man or zone: participation, 2018-2024; tested 2019-2024, fit on earlier seasons) ==
+  dropbacks with man or zone 130,369; zone share 0.633
+  H183: 2nd DPI -> zone (share points): treated unit-games 310 (after minus before +0.0033); untreated 2,547 (-0.0007); difference +0.0040 (90% -0.0184 to +0.0274)
+  placebo: 2nd defensive holding -> zone (share points): treated unit-games 172 (after minus before -0.0125); untreated 2,736 (-0.0002); difference -0.0122 (90% -0.0415 to +0.0182)
+  placebo: 2nd defensive offside -> zone (share points): treated unit-games 129 (after minus before +0.0189); untreated 2,613 (-0.0023); difference +0.0212 (90% -0.0072 to +0.0497)
+  I593: each DPI so far -> zone: each flag so far moves it -0.0005 (90% -0.0089 to +0.0068) (plays 112,859)
+  placebo: each defensive holding -> zone: each flag so far moves it -0.0073 (90% -0.0170 to +0.0018) (plays 112,859)
+  side: 1st DPI -> zone (share points): treated unit-games 1,229 (after minus before +0.0008); untreated 1,747 (+0.0026); difference -0.0019 (90% -0.0155 to +0.0117)
+
+== H184: TIME TO THROW AFTER ROUGHING THE PASSER (participation, 2016-2024; tested 2017-2024, fit on earlier seasons) ==
+  dropbacks with a time to throw 161,589; mean 2.71 s
+  H184: roughing the passer -> time to throw (s): treated unit-games 796 (after minus before -0.0048); untreated 3,124 (+0.0130); difference -0.0179 (90% -0.0503 to +0.0164)
+  placebo: defensive offside -> time to throw (s): treated unit-games 925 (after minus before +0.0249); untreated 2,885 (+0.0015); difference +0.0234 (90% -0.0098 to +0.0574)
+  placebo: defensive holding -> time to throw (s): treated unit-games 1,227 (after minus before +0.0184); untreated 2,723 (+0.0147); difference +0.0037 (90% -0.0255 to +0.0319)

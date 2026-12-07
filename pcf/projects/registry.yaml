@@ -1182,7 +1182,8 @@ projects:
     horizon: parking
     cadence: [in_season]
     depends_on: [grain-tables]
-    summary: Penalty and flag tendencies by crew.
+    summary: "Penalty and flag tendencies by crew, and what a game's crew changes. Kicked off 2026-12-07 in the strategy chat (the CEO: \"Let's revisit the referee crew expert kickoff\"): the usual way, two analogies (baseball's umpires, graders marking exams) and the data menu (W30). The CEO's hunches H183-H188 (2026-12-07); I593 is H183's plain twin; I414 and I585 are checked here. All three methods (the CEO). Explored 2026-12-07 (projects/referee-crews/EXPLORATION.md, GO by the rule): a crew's flag rate repeats a little (r 0.26; offensive holding 0.32, roughing 0.36) and adds about 1% to its next game's flags, but nothing it does moves the total, yards a play, team or receiving yards, and teams don't react within games beyond placebos. H183-H188 proposed failed; I414, I585, I593 killed. Way 3: high-flag crews work lower-total games (balance fails for the overall rate). H183-H188 closed failed and the expert parked (the CEO, 2026-12-07: \"Close those hunches as failed. Yes we can park this expert for now.\"). Findings F580-F584. Live use if ever needed: the raw crew rate as a flags-a-game input to game-simulator."
+    brief: projects/referee-crews/BRIEF.md
 
   - id: coverage-matchups
     name: Coverage matchups
