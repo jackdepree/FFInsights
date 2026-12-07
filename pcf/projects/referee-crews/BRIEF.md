@@ -55,14 +55,42 @@ Analysts (Football Zebras, the betting sites, academic papers) count each refere
 | I593 | (H183's plain twin, Claude's idea) each DPI moves the coverage, no threshold | | As H183 | | 20%, about +1.5 points a call (80% −1 to +4) |
 | H184 | After roughing the passer on the defense, the QB throws faster | Claim | Time to throw: participation 2016-2024, after the season | 10% | 10%, about −0.03 s (80% −0.12 to +0.06) |
 | H185 | A team's flags a drive over its referees' average repeat better than its raw flags a drive | Method | Observable | 30% | 25%, about +0.03 of r (80% −0.02 to +0.08) |
-| H186 | Referees' flags over expected (given their teams) predict their next game's flags better than their actual flags | Method | Observable | *asked* | 40%, about 2% of the squared error (80% −1% to +6%) |
-| H187 | Category tendencies (false start, personal foul, roughing; runs, longer plays) show mixed effects on next game's total and yards a play, beside Elo | Claim | Observable, and known 2 days before kickoff | 25% | 15% that at least one category clearly adds while others don't; about +0.1% (80% −0.1% to +0.4%) |
+| H186 | Referees' flags over expected (given their teams) predict their next game's flags better than their actual flags | Method | Observable | 30% | 40%, about 2% of the squared error (80% −1% to +6%) |
+| H187 | Category tendencies (false start, personal foul, roughing; runs, longer plays) show mixed effects (mixed results: some help, some don't; the CEO, "2a") on next game's total and yards a play, beside Elo | Claim | Observable, and known 2 days before kickoff | 25% | 15% that at least one category clearly adds while others don't; about +0.1% (80% −0.1% to +0.4%) |
 | H188 | Crews that call fewer personal and aggressive fouls go with stronger defensive games | Claim | Observable | 30% | 20%, about −0.03 yards a play per sd (80% −0.10 to +0.03) |
 
 **From the backlog (checked here):** I414 (a crew's overall flag rate repeats and moves plays and the total; Claude 75% it repeats at r 0.3+, 20% it pays), which is H187's plain claim. I585 (a crew's flag rate moves receivers' yards; 10%).
 
+## What we expect (W16)
+
+**A crew is like the weather.** It is known before kickoff, it's real, and it nudges both teams the same way by a small amount. Like environment's weather tax, it should feed the totals and `game-simulator` beside Elo, not a team's strength. It overlaps environment's total and the teams' own penalty habits, and it shouldn't redo either: a crew is measured against the teams it had.
+
+The results we expect, in plain units:
+- A crew's flag rate repeats season to season at about r 0.3-0.5 (I414), less than a team's own rate does.
+- Crew inputs add 0.0% to 0.1% to next game's total or yards a play: mostly ties.
+- Reactions within a game (H183, H184, I593) are mostly null. A flag changes the next few snaps, not the defense's plan.
+
+## How to test it: three ways (football claims first; the CEO picks)
+
+1. **Simple: shrunk rates and before-and-after.** Each crew's and team's flags a drive, to date, shrunk toward the league. Consistency comes from split halves and season to season. A within-game reaction is measured as the same defense or QB after the call against before it, minus the same change in its games with no such call (a difference in differences, with score, quarter, down and distance held).
+2. **Structured: flags as offense + defense + crew.** One additive model of each drive's flags, fit on earlier games only (W27): the offense's habit, the defense's habit, the crew and home. A crew's "flags over expected" (H186) and a team's "flags over its referees" (H185) are its terms in this model. The crew's category terms (H187) and its personal-foul term (H188) go to the yardstick beside Elo and environment's total (`score_input`, 19 copies), with selection inside the folds.
+3. **Exploratory: the crew as a natural experiment.** Teams don't choose their crews, and the league assigns them. So a crew's past rate works like a coin flip that changes how many flags a game gets. Using it as an instrument (two-stage least squares) gives the causal effect of flags on the total and on defensive play, free of "bad teams draw flags and also lose". Within games, placebo events (a defensive holding call in place of a DPI or roughing) check that any reaction is about the call. **It assumes** crew assignment is unrelated to the teams' quality; the league claims this but doesn't publish its method. We check it by testing whether a crew's past rate predicts the teams' Elo (it shouldn't). **It costs** about half a session more than way 2, and the instrument may be weak, since a crew's pull is small.
+
+## Draft pass rules (agreed before any run)
+
+| # | Holds if | Data |
+|---|---|---|
+| H183 | Zone rate after a defense's 2nd DPI is above its own rate in matched situations in its other games, 90% interval above zero, and it isn't matched by placebo calls | 2018-2024 |
+| I593 | Each DPI moves the later zone rate, 90% interval above zero | 2018-2024 |
+| H184 | Time to throw after a roughing call is shorter than before it, beyond the same change in games without one, 90% interval below zero | 2016-2024 |
+| H185 | The crew-adjusted team rate's season-to-season r beats the raw rate's, with the difference's 90% interval above zero (offense and defense each) | 2015-2024 |
+| H186 | The crew's flags over expected beat its raw rate on its next game's flags (squared error), 90% interval above zero | 2016-2024 |
+| H187 | At least one category clearly adds (90% interval above zero) to next game's total or yards a play beside Elo and environment's total, and at least one doesn't | 2016-2024 |
+| H188 | The crew's personal-foul rate to date goes with lower yards a play and EPA a play for both offenses, beside the teams' expected, 90% interval clear of zero | 2016-2024 |
+
+The 2025 vault stays closed. A tie goes to the simpler (way 1). The noise ceiling comes first: how much of a game's flags and total a hindsight crew term would remove.
+
 ## Open for the CEO
 
-1. **H186's odds.**
-2. **"Mixed effects" in H187.** Does it mean the results are mixed (some categories help and some don't), or a mixed-effects model (crews as random effects beside the teams)?
-3. **Methods** (after the CEO's answers; football claims first): to be laid out with one exploratory option.
+1. **H186's odds:** 30% (the CEO, 2026-12-07). **H187's "mixed effects":** mixed results (the CEO, "2a").
+2. **Which ways to test** (1, 2, 3, or a mix), and are the draft pass rules right?
