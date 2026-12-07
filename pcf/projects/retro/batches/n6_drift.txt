@@ -1,0 +1,126 @@
+
+pace/plays_full: 4952 rows 2016-2024
+  signed miss by season (result minus forecast): 2016:-0.161, 2017:-0.117, 2018:-0.232, 2019:+0.291, 2020:-0.138, 2021:-0.147, 2022:-0.340, 2023:-0.153, 2024:+0.274
+  slope +0.0163 a season (-0.0351 to +0.0541): not clear
+  trend      vs no change -0.099% (-0.174 to -0.025)
+  last3      vs no change -0.057% (-0.128 to +0.008)
+  flat2018   vs no change -0.046% (-0.118 to +0.019)
+  break2018  vs no change -0.143% (-0.264 to -0.028); vs trend -0.044% (-0.122 to +0.021)
+  flat2021   vs no change -0.016% (-0.088 to +0.042)
+  break2021  vs no change -0.080% (-0.162 to -0.002); vs trend +0.019% (-0.000 to +0.038)
+  flat2023   vs no change -0.024% (-0.072 to +0.000)
+  break2023  vs no change -0.095% (-0.169 to -0.024); vs trend +0.004% (+0.000 to +0.012)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -0.099% (-0.174 to -0.025); vs trend +0.000% (+0.000 to +0.000)
+
+pace/dropbacks_full: 4952 rows 2016-2024
+  signed miss by season (result minus forecast): 2016:-0.199, 2017:-0.324, 2018:-0.308, 2019:+0.186, 2020:+0.074, 2021:-0.464, 2022:-0.546, 2023:-0.136, 2024:+0.466
+  slope +0.0349 a season (-0.0468 to +0.0939): not clear
+  trend      vs no change -0.167% (-0.323 to -0.015)
+  last3      vs no change -0.143% (-0.336 to +0.009)
+  flat2018   vs no change -0.063% (-0.183 to +0.045)
+  break2018  vs no change -0.238% (-0.454 to -0.015); vs trend -0.071% (-0.145 to +0.013)
+  flat2021   vs no change -0.074% (-0.277 to +0.131)
+  break2021  vs no change -0.097% (-0.253 to +0.073); vs trend +0.069% (-0.000 to +0.139)
+  flat2023   vs no change -0.032% (-0.096 to +0.000)
+  break2023  vs no change -0.132% (-0.261 to +0.001); vs trend +0.035% (+0.000 to +0.103)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -0.167% (-0.323 to -0.015); vs trend +0.000% (+0.000 to +0.000)
+
+elo/margin: 2476 rows 2016-2024
+  signed miss by season (result minus forecast): 2016:+0.849, 2017:+0.271, 2018:-0.182, 2019:-2.344, 2020:-1.130, 2021:+1.156, 2022:+1.493, 2023:+1.606, 2024:+0.212
+  slope +0.1384 a season (-0.0432 to +0.4607): not clear
+  trend      vs no change -1.302% (-3.283 to +0.341)
+  last3      vs no change -0.761% (-1.567 to +0.028)
+  flat2018   vs no change -0.523% (-1.286 to +0.212)
+  break2018  vs no change -1.091% (-2.916 to +0.681); vs trend +0.208% (-0.783 to +1.134)
+  flat2021   vs no change +0.318% (-0.212 to +0.872)
+  break2021  vs no change -0.840% (-3.018 to +0.773); vs trend +0.455% (+0.000 to +1.131)
+  flat2023   vs no change -0.189% (-0.561 to +0.000)
+  break2023  vs no change -1.444% (-3.330 to +0.221); vs trend -0.140% (-0.417 to +0.000)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -1.302% (-3.283 to +0.341); vs trend +0.000% (+0.000 to +0.000)
+
+elo/total: 2476 rows 2016-2024
+  signed miss by season (result minus forecast): 2016:+0.268, 2017:-1.499, 2018:+1.352, 2019:-0.318, 2020:+1.838, 2021:-1.910, 2022:-0.333, 2023:+0.041, 2024:+1.115
+  slope +0.0508 a season (-0.1978 to +0.2604): not clear
+  trend      vs no change -1.006% (-2.419 to +0.013)
+  last3      vs no change -0.688% (-1.329 to -0.099)
+  flat2018   vs no change -0.522% (-1.337 to +0.205)
+  break2018  vs no change -2.099% (-3.706 to -0.963); vs trend -1.083% (-3.240 to +0.942)
+  flat2021   vs no change -0.556% (-0.957 to -0.207)
+  break2021  vs no change -1.014% (-2.367 to +0.033); vs trend -0.008% (-0.250 to +0.230)
+  flat2023   vs no change +0.008% (+0.000 to +0.025)
+  break2023  vs no change -0.954% (-2.414 to +0.066); vs trend +0.051% (+0.000 to +0.151)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -1.006% (-2.419 to +0.013); vs trend +0.000% (+0.000 to +0.000)
+
+participation/trees_week: 79417 rows 2016-2024
+  signed miss by season (result minus forecast): 2016:-0.017, 2017:+0.000, 2018:-0.002, 2019:-0.002, 2020:-0.003, 2021:+0.001, 2022:-0.001, 2023:-0.004, 2024:-0.001
+  slope +0.0010 a season (-0.0004 to +0.0023): not clear
+  trend      vs no change -0.126% (-0.196 to -0.059)
+  last3      vs no change -0.008% (-0.026 to +0.010)
+  flat2018   vs no change +0.004% (-0.011 to +0.018)
+  break2018  vs no change -0.273% (-0.493 to -0.062); vs trend -0.147% (-0.310 to +0.005)
+  flat2021   vs no change -0.004% (-0.009 to +0.000)
+  break2021  vs no change -0.124% (-0.193 to -0.058); vs trend +0.002% (-0.004 to +0.009)
+  flat2023   vs no change -0.006% (-0.017 to +0.000)
+  break2023  vs no change -0.124% (-0.196 to -0.056); vs trend +0.002% (+0.000 to +0.005)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -0.126% (-0.196 to -0.059); vs trend +0.000% (+0.000 to +0.000)
+
+crude/team_next: 3198 rows 2019-2024
+  signed miss by season (result minus forecast): 2019:-4.784, 2020:-0.537, 2021:-10.690, 2022:+4.236, 2023:+1.229, 2024:+4.772
+  slope +1.9429 a season (+0.6141 to +4.2343): CLEAR
+  trend      vs no change -1.162% (-2.561 to +0.234)
+  last3      vs no change -0.606% (-0.969 to -0.244)
+  flat2018   vs no change +0.000% (+0.000 to +0.000)
+  break2018  vs no change -1.162% (-2.561 to +0.234); vs trend +0.000% (+0.000 to +0.000)
+  flat2021   vs no change -1.407% (-2.489 to -0.327)
+  break2021  vs no change -1.117% (-1.683 to -0.551); vs trend +0.044% (-1.238 to +1.330)
+  flat2023   vs no change +0.059% (+0.000 to +0.119)
+  break2023  vs no change -1.162% (-2.561 to +0.233); vs trend -0.000% (-0.000 to +0.000)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -1.162% (-2.561 to +0.234); vs trend +0.000% (+0.000 to +0.000)
+
+crude/passing_next: 3413 rows 2019-2024
+  signed miss by season (result minus forecast): 2019:-0.001, 2020:+9.310, 2021:-1.323, 2022:-5.864, 2023:+7.602, 2024:+9.252
+  slope +1.0457 a season (-2.5053 to +4.1473): not clear
+  trend      vs no change -0.503% (-1.177 to +0.181)
+  last3      vs no change -0.102% (-0.294 to +0.091)
+  flat2018   vs no change +0.000% (+0.000 to +0.000)
+  break2018  vs no change -0.503% (-1.177 to +0.181); vs trend +0.000% (+0.000 to +0.000)
+  flat2021   vs no change -0.201% (-0.524 to +0.119)
+  break2021  vs no change -0.310% (-1.241 to +0.642); vs trend +0.192% (-0.913 to +1.305)
+  flat2023   vs no change +0.319% (+0.000 to +0.645)
+  break2023  vs no change -0.375% (-1.177 to +0.439); vs trend +0.127% (+0.000 to +0.258)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -0.503% (-1.177 to +0.181); vs trend +0.000% (+0.000 to +0.000)
+
+crude/rushing_next: 10207 rows 2019-2024
+  signed miss by season (result minus forecast): 2019:+0.334, 2020:+1.075, 2021:-0.008, 2022:+0.231, 2023:-0.839, 2024:+0.724
+  slope -0.1017 a season (-0.5377 to +0.1190): not clear
+  trend      vs no change -0.081% (-0.165 to -0.001)
+  last3      vs no change -0.056% (-0.099 to -0.015)
+  flat2018   vs no change +0.000% (+0.000 to +0.000)
+  break2018  vs no change -0.081% (-0.165 to -0.001); vs trend +0.000% (+0.000 to +0.000)
+  flat2021   vs no change -0.024% (-0.040 to -0.009)
+  break2021  vs no change -0.157% (-0.247 to -0.069); vs trend -0.075% (-0.193 to +0.045)
+  flat2023   vs no change -0.084% (-0.172 to +0.000)
+  break2023  vs no change -0.107% (-0.217 to -0.001); vs trend -0.025% (-0.052 to +0.000)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -0.081% (-0.165 to -0.001); vs trend +0.000% (+0.000 to +0.000)
+
+crude/receiving_next: 36125 rows 2019-2024
+  signed miss by season (result minus forecast): 2019:+0.133, 2020:+0.214, 2021:-0.412, 2022:-0.836, 2023:-0.097, 2024:+0.537
+  slope +0.0189 a season (-0.3304 to +0.3162): not clear
+  trend      vs no change -0.098% (-0.211 to +0.015)
+  last3      vs no change -0.045% (-0.091 to +0.001)
+  flat2018   vs no change +0.000% (+0.000 to +0.000)
+  break2018  vs no change -0.098% (-0.211 to +0.015); vs trend +0.000% (+0.000 to +0.000)
+  flat2021   vs no change -0.028% (-0.105 to +0.050)
+  break2021  vs no change -0.024% (-0.092 to +0.045); vs trend +0.074% (+0.003 to +0.145)
+  flat2023   vs no change -0.007% (-0.015 to +0.000)
+  break2023  vs no change -0.069% (-0.176 to +0.037); vs trend +0.028% (+0.000 to +0.057)
+  flat2024   vs no change +0.000% (+0.000 to +0.000)
+  break2024  vs no change -0.098% (-0.211 to +0.015); vs trend +0.000% (+0.000 to +0.000)

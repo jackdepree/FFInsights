@@ -1,0 +1,30 @@
+I1: ECR's q10-q90 by the experts' spread (ecr_sd), thirds within position and rank band
+ecr_sd is in the free data: 23738 ranked player-games 2021-2024
+  2023: factors by third [1.08, 1.0, 0.97], one 1.00
+  2024: factors by third [1.07, 1.0, 0.94], one 1.00
+I1 (test 2023-2024, cuts from earlier seasons): 8613 rows
+  coverage as is, low / mid / high third: 78.2% / 81.6% / 82.6%
+  coverage one factor, low / mid / high third: 78.2% / 81.6% / 82.6%
+  coverage per third, low / mid / high third: 81.0% / 81.6% / 79.6%
+  high minus low (cover): +4.4 points (+2.7 to +6.0)
+  high minus low (cover_third): -1.5 points (-3.1 to +0.1)
+  range score, per third against one factor: -0.06% better (-0.13 to +0.01)
+  rank band 1: coverage 79.1% on 1218 rows
+  rank band 2: coverage 80.0% on 1294 rows
+
+I52: participation's range for non-starters, by their team's substitution habit
+  2017: factors by third [1.11, 1.01, 0.96], one 1.02
+  2018: factors by third [1.09, 0.98, 0.96], one 1.01
+  2019: factors by third [1.09, 0.97, 0.98], one 1.02
+  2020: factors by third [1.09, 1.01, 0.96], one 1.02
+  2021: factors by third [1.06, 1.0, 0.94], one 1.01
+  2022: factors by third [1.05, 1.01, 0.96], one 1.01
+  2023: factors by third [1.05, 0.99, 0.96], one 1.00
+  2024: factors by third [1.04, 0.99, 0.94], one 0.99
+I52 (non-starters who played, test 2017-2024): 27532 rows
+  coverage as is, low / mid / high third: 79.1% / 80.5% / 82.5%
+  coverage one factor, low / mid / high third: 79.4% / 80.7% / 82.8%
+  coverage per third, low / mid / high third: 82.1% / 80.0% / 80.6%
+  high minus low (cover): +3.4 points (+2.3 to +4.4)
+  high minus low (cover_third): -1.4 points (-2.5 to -0.4)
+  range score, per third against one factor: +0.03% better (-0.01 to +0.07)

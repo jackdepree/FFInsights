@@ -42,6 +42,7 @@ from pcf.core.log import get_logger
 from pcf.data.gateway import END_OF_TIME, Gateway, TableSource
 from pcf.experts.context_live import models, plays
 from pcf.experts.context_live.outcomes import OUTCOMES, Outcome
+from pcf.validation import postgame
 from pcf.validation.backtest import HALF_LIFE, check_seasons
 from pcf.validation.compare import Comparison, compare
 
@@ -139,9 +140,7 @@ def training_rows(data: pl.DataFrame, outcome: Outcome, season: int) -> pl.DataF
     if rows.is_empty():
         raise ValueError(f"{outcome.name}: no training rows before {season}")
     first = data.filter(c("season") == season)["as_of"].min()
-    late = rows.filter(known(rows) > first).height
-    if late:
-        raise ValueError(f"{outcome.name}: {late} training rows weren't known by {first}")
+    postgame.assert_known(rows, known(rows), first, outcome.name)
     return rows
 
 

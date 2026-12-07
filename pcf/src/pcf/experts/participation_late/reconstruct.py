@@ -16,20 +16,19 @@ that a view at the morning after doesn't yet hold the game's FTN rows.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import timedelta
 
 import polars as pl
 
 from pcf.config import get_config
 from pcf.data.gateway import END_OF_TIME, Gateway, TableSource
-from pcf.data.timeline.moments import runs
 from pcf.experts.participation_late import ftn
 from pcf.experts.participation_live import chain, grid, model
 from pcf.experts.participation_live import reconstruct as live
+from pcf.validation import postgame
 
 c = pl.col
 ID = "participation-late"
-LAG = timedelta(days=14)
+LAG = postgame.CHARTED
 INPUTS = {**live.INPUTS, "play": ("pbp", "ftn")}
 TEST_SEASONS = (2023, 2024)  # FTN starts in 2022; the 2025 vault stays closed
 
@@ -58,14 +57,7 @@ def train_frame(season: int, feats: pl.DataFrame) -> pl.DataFrame:
 
 def moments(gw: Gateway) -> pl.DataFrame:
     """Each game's late `as_of`: the first weekly run at least `LAG` after kickoff."""
-    r = runs(gw.calendar).select("at").sort("at")
-    games = (
-        gw.calendar.games.select("game_id", "kickoff")
-        .with_columns(known=c("kickoff") + LAG)
-        .sort("known")
-    )
-    out = games.join_asof(r, left_on="known", right_on="at", strategy="forward")
-    return out.select("game_id", as_of="at")
+    return postgame.after_game(gw.calendar, LAG)
 
 
 def _lineups(test: pl.DataFrame, k: str, best: bool = True) -> pl.DataFrame:
