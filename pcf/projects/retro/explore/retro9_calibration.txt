@@ -1,0 +1,30 @@
+== The CEO's hunches since retro 8 (first number, before the test) ==
+  all (H183-H192)                            n  10  held   0 (  0%)  average odds  37%  Brier 0.164
+  claim                                      n   6  held   0 (  0%)  average odds  35%  Brier 0.152
+  method                                     n   4  held   0 (  0%)  average odds  39%  Brier 0.183
+  additive                                   n   5  held   0 (  0%)  average odds  36%  Brier 0.136
+  conditional                                n   5  held   0 (  0%)  average odds  37%  Brier 0.192
+  H6 alone (2026-11-15, 'almost certainly')  n   1  held   0 (  0%)  average odds  90%  Brier 0.810
+
+== Claude's number on the same ten ==
+  all                                        n  10  held   0 (  0%)  average odds  24%  Brier 0.071
+
+== Claude's ideas closed since retro 8 (odds written first) ==
+  all                                        n  22  held  10 ( 45%)  average odds  48%  Brier 0.210
+  project                                    n  14  held   8 ( 57%)  average odds  48%  Brier 0.188
+  retro                                      n   3  held   1 ( 33%)  average odds  53%  Brier 0.285
+  dream                                      n   5  held   1 ( 20%)  average odds  45%  Brier 0.229
+  odds 0-34%                                 n   5  held   0 (  0%)  average odds  19%  Brier 0.041
+  odds 35-55%                                n  10  held   6 ( 60%)  average odds  45%  Brier 0.271
+  odds 56-100%                               n   7  held   4 ( 57%)  average odds  74%  Brier 0.245
+
+== W25's check: how often each origin pays (graduated or held in any part, of closed; answered left out) ==
+  all time:
+    project  closed 166  paid  78 ( 47%)
+    retro    closed  21  paid   9 ( 43%)
+    dream    closed  20  paid   7 ( 35%)
+  since retro 7 (2026-12-01 on):
+    project  closed  89  paid  32 ( 36%)
+    retro    closed   8  paid   2 ( 25%)
+    dream    closed  12  paid   3 ( 25%)
+  every closed dream: I410 paid, I416 paid, I227 paid, I189 paid, I188 paid, I191 paid, I146 paid, I414 killed, I585 killed, I226 killed, I417 killed, I149 killed, I152 killed, I412 killed, I413 killed, I415 killed, I147 killed, I190 killed, I187 killed, I153 killed

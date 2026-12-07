@@ -5,7 +5,192 @@
 - **A pattern is a hypothesis, not a finding.** It was fitted after the fact, on a few dozen verdicts that come in clusters (one project can supply most of a pattern). It earns trust only by predicting verdicts before they're known, which is what the predictions table is for.
 - **Confidence means:** low, medium, high: roughly 60%, 75%, 90% sure the stated outcome happens. A retro scores them by counting how many in each band came true.
 - **Where things go:** new ideas go in [IDEAS.md](IDEAS.md) as Claude's (I46 on); the CEO's edits can turn one into a hunch ([HUNCHES.md](HUNCHES.md)). Accepted workflow changes go in `CLAUDE.md`.
-- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds. **Retro 7** ran 2026-12-01, after `qb-talent`, `line-play`, `dline-play` and `player-opportunity` (four builds: it was due after the second; the CEO: "Can we do another retro now, shouldn't it trigger after this morning's builds?"); retro 8 comes after the next two finished builds.
+- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds. **Retro 7** ran 2026-12-01, after `qb-talent`, `line-play`, `dline-play` and `player-opportunity` (four builds: it was due after the second; the CEO: "Can we do another retro now, shouldn't it trigger after this morning's builds?"); retro 8 comes after the next two finished builds. **Retro 8** ran 2026-12-06, after `game-replay`, `voe` and `player-opportunity`'s second round. **Retro 9** ran 2026-12-07, called early by the CEO after four night batches (no build had finished).
+
+---
+
+## Retro 9 (2026-12-07, called early)
+
+> The CEO, 2026-12-07: "We can run retro 9 now anyway because I ran some batches of ideas last night"
+
+**Why now:** the CEO called it. By W12 it wasn't due: no build has finished since retro 8 (2026-12-06). What's new is four night batches (N3b, N6, N10b and N15, all merged 2026-12-07) and two explorations (`referee-crews`, and `team-strength`'s reopened round), both parked.
+
+**Read:**
+- hunches H183-H192, and H6 (closed in N10b);
+- every idea closed since retro 8;
+- findings F540-F588;
+- the four batch reports in `retro/batches/`;
+- the two explorations.
+
+**What we expected (W16):** retro 8 again. The CEO's methods fail and claims split; Claude's number beats the CEO's on the same claims; Claude's own ideas pay about 30% at 40% odds; batches pay about 1 in 3. Only what went against that is told in detail.
+- **Against the frame: the CEO's hunches went 0 of 11.** Claims failed as often as methods. Every one was a team- or game-level claim tested beside Elo or the market (P31).
+- **Against the frame: Claude's ideas were calibrated this time,** 10 of 22 at 48% average odds. The backlog's older ideas paid; the batch follow-ups didn't (P29 again).
+
+### 1. The backlog, sorted (2026-12-07)
+
+**57 ideas were open** before this retro. **66 are open after it**, with the nine new ones (I600-I607 and I610).
+
+**A slip, fixed:** ten of VOE's sixth-look ideas (I445-I454) were closed on 2026-12-03 but left in the Open table. This broke W9's rule that a closed row moves in the same commit. They now sit in Graduated (I447, I449, I450, I452, I453, I454) and Killed (I445, I446, I448, I451), with their results unchanged. Retro 8's count of 70 open ideas included them.
+
+**The homes (W24), checked:**
+
+| Home | Ideas | Status |
+|---|---|---|
+| `team-strength`'s build | I380, I381, I382, I384, I411, I419, I420 | Unrun. Parked again today, with no build planned. The CEO kept them there at retro 8 (question 2) |
+| N16 | I561, I562, I564, I572 | Runs tonight (the CEO, 2026-12-07) |
+| N17, Revisions | I418, I460, I470, I471, I484, I486, I487, I510, I520, I590, I592; H71, H74 | Unrun |
+| D8 | I580-I584, I586 | Unrun |
+| **D9 (new)** | I600-I607, I610 | Unrun |
+| N11, After 2026 | I6, I8, I42, I173, I211, I256, I570 | Waits for 2026's data |
+| `player-opportunity`'s next round | I531, I540, I541, I563, I591 | Unrun |
+| Other builds not yet run | career-snaps (I201, I202, I205), game-simulator (I255, I443, I521, I587), kicker-dst (I264), market (I150, I241), qb-talent (I560, I571), td-expert (I550), availability (I551), context-live (I552), opportunity-quality (I553) | Unrun |
+| `play-caller` (parked) | I400's forecast part | Unrun |
+
+**No idea needs a new home.** The batches are filling up, though. N17 holds 11 ideas and two hunches, and D8 and D9 hold 15 dreams between them. **The CEO's call** (question 3): order the nights.
+
+**The verdict sweep (W29):**
+- **H71 and H74:** open, homed in N17.
+- **H141:** open, kept by the CEO for its game-plan part.
+- **H44:** mixed, from 2026-11-14. Its row predates the verdict columns.
+- No other hunch row lacks a verdict.
+
+### 2. How the predictions scored ([`retro/explore/retro9_calibration.py`](retro/explore/retro9_calibration.py), output [`.txt`](retro/explore/retro9_calibration.txt))
+
+**The CEO: 10 hunches (H183-H192), 0 held, average odds 37%, Brier 0.164.**
+
+| | Bets | Held | Average odds | Brier |
+|---|---|---|---|---|
+| **All** | 10 | 0 | 37% | 0.164 |
+| Claims | 6 | 0 | 35% | 0.152 |
+| Methods | 4 | 0 | 39% | 0.183 |
+| Additive | 5 | 0 | 36% | 0.136 |
+| Conditional | 5 | 0 | 37% | 0.192 |
+| **Claude's number on the same 10** | 10 | 0 | 24% | **0.071** |
+
+- **H6** (2026-11-15, "almost certainly", read as 90%) failed in N10b: Brier 0.81 on its own.
+- **The CEO's numbers were lower this round** (37% against 51% at retro 8), which helped: Brier 0.164 against 0.289.
+- **Running totals over eight retros:** the CEO's claims held 39 of 78 (50%); methods 12 of 43 (28%). Conditional claims: 2 of 33 since retro 6 (1 of 19 at retros 6 and 7, 1 of 9 at retro 8, 0 of 5 now).
+
+**Claude's ideas: 22 closed, 10 paid (45%), at 48% average odds; Brier 0.210** (retro 8: 29% at 40%, 0.223).
+
+| | Closed | Paid | Average odds |
+|---|---|---|---|
+| Project-born | 14 | 8 (57%) | 48% |
+| Retro-born | 3 | 1 | 53% |
+| Dreams | 5 | 1 (I410) | 45% |
+| Odds under 35% | 5 | 0 | 19% |
+| Odds 35-55% | 10 | 6 | 45% |
+| Odds 56% and up | 7 | 4 | 74% |
+
+- **The low band is right** (0 of 5). **The middle band paid more than its odds** (6 of 10 at 45%).
+- **The high band missed three at 60-75%:** I1 (ECR disagreement widens ranges), I52 (redundant traits widen ranges) and I414 (the crew owns the penalties; the crew's rate is real but adds nothing).
+- **Batch by batch:**
+  - N3b paid 3 of 4 (I66, I103, I139).
+  - N6 graduated I45, I62, I64 and I244 in part, and killed five.
+  - N10b graduated I141 and I410 (as a map).
+  - N15 paid 0 of 3. Those were follow-ups born in N14, so P29 holds.
+
+**Sizes:**
+- **N10b's best measure landed above its range:** +1.4% against +0.35% (80% +0.15 to +1.2).
+- **I45's interval widened 91%,** against a range of 0-60%.
+- **New information over-reaches the top of the range again** (P17). In every other case with a range, the result was inside it.
+
+**W25's check, as retro 8 asked: the floor of 8 dreams a retro holds.**
+
+| Origin | Closed (all time) | Paid | Since retro 7 |
+|---|---|---|---|
+| Project | 166 | 78 (47%) | 32 of 89 (36%) |
+| Retro | 21 | 9 (43%) | 2 of 8 (25%) |
+| Dream | 20 | 7 (35%) | 3 of 12 (25%) |
+
+Dreams pay at 0.74 of the project rate all time, and 0.69 since retro 7. The rule needs half, so it passes. (The project counts include the ten VOE rows moved out of Open in step 1.) The record is small: 20 closed dreams, and 21 still open.
+
+**The process (W18; [`retro9_costs.py`](retro/explore/retro9_costs.py), output [`.txt`](retro/explore/retro9_costs.txt)):**
+- **Since retro 8:** 394 messages, 2.0M fresh tokens in, 76.5M cached and 0.43M out.
+- **The largest folders:** team-strength's reopened round (84 messages), N6 (41) and referee-crews (40).
+- **A caveat:** the strategy chat's worktrees report the main checkout's branch (`retro-8`) in some lines, so they show as "-> retro-8". The folder name is the right label.
+
+**Results that changed on a re-run:**
+- **VOE's job values reproduced exactly.** The eighth look built them again from VOE's own code on all plays, and its plain sums matched the seventh look's (+1.73%) to the second decimal.
+- **I459 changed on its strict check.** It gained +1.73% in the pass rules' frame, but tied (−0.15%) on 2022-2024, the seasons where every bottom-up part is read. It graduated flagged small, and the reason is written in the row.
+
+### 3. The ideas homed here, run
+
+None. Every open idea needs a build's code or a batch's harness (W7).
+
+### 4. The patterns, updated
+
+- **P2 (conditional claims fail): holds,** 0 of 5 this round (H183, H184, H187, H191, H192). It has now held across four retros.
+- **P31 (new): at the game margin, Elo and the market are a wall for team-level inputs.** Since retro 7, every team- or game-level input tested on next game's margin or total beside Elo or the market has tied or lost:
+  - team-strength's first round (F400s);
+  - the referee crew (F581);
+  - VOE beside top-down (F585);
+  - the missing value (F587);
+  - bins and interactions (F588).
+  
+  The gains came one level down: the unit's EPA (the limits look's passing unit), the yardstick's player boards (N10b's five measures) and VOE's roster-change test. **The consequence:** a team-level claim should also be scored below the margin, where it can pay (I610; W32).
+- **P29 (batch follow-ups rarely pay): holds,** 0 of 3 in N15 (born in N14). The older backlog paid instead: N3b 3 of 4, N6 4 of 9.
+- **P32 (new, tentative): absences are smaller than they look.** Three results point the same way:
+  - F555: a before-and-after effect is mostly the team's form regressing.
+  - F566: an owner leaving adds nothing.
+  - F587: the missing value hurts as counted.
+  
+  F381 (a new QB means 4 worse games) still stands, so the QB may be the exception. I603 tests it with a matched design.
+- **P17 (sizes): holds.** New information over-reached its range twice (N10b's best measure and I45).
+
+### 5. Rehearsal
+
+- **F587 and F555 now note each other.** Both say an absence's apparent effect is smaller than counted. No row conflicts.
+- **The findings the next work leans on most:**
+  - **VOE's values (F440):** reproduced exactly by a fresh run of VOE's code (step 2).
+  - **F418** (a run part hurts bottom-up): agrees with I459's strict check, since VOE's gain is largest where line-play's run rating is missing.
+  - **F565** (who owns which call): not re-run. It feeds I602.
+- **No other conflicts found** in F540-F588.
+
+### 6. Dreaming
+
+Eight dreams (W25), at least one through each lens. All are in `IDEAS.md` with odds and ranges:
+
+| Dream | Lens | Claim | Odds | Home |
+|---|---|---|---|---|
+| I600 | (a) | A QB's carry share against his role group (P27 on F561) | 30% | D9 |
+| I601 | (b) | H191 flipped: the replacement's value, not the loss | 20% | D9 |
+| I602 | (c) | The head coach's man rate (coach) plus the coverage value (player) on pass defense | 30% | D9 |
+| I603 | (d) | Medicine's case-crossover design: an absence matched on the team's form | 45% (QB) | D9 |
+| I604 | (d) | Inventory's safety stock: depth softens a starter's absence | 25% | D9 |
+| I605 | (e) | F585 attacked: is bottom-up's loss only the missing preseason prior? | 20% it breaks | D9 |
+| I606 | (f) | The market overreacts to injury reports | 12% | D9 |
+| I607 | (g) | ESPN's QBR (`load_espn_qbr`, unread), beside qb-talent | 25% | D9 (needs the CEO's data sign-off) |
+
+**D9,** retro 9's batch, is added to `NIGHT_BATCHES.md` (unrun).
+
+### 7. New ideas and predictions
+
+- **I610** (`retro 9`): VOE's sums and the missing value scored on the yardstick's team boards, below the margin (P31). 35%. Home: D9.
+- **Predictions for open ideas** are the odds already in their rows, written before any test. None is changed.
+- **Open hunches:** Claude's numbers stand as written (H71, H74, H141).
+
+### 8. The findings table
+
+- The batches and explorations added their rows at their merges: F540-F542 (N15), F550-F555 (N3b), F560-F566 (N10b), F570-F576 (N6), F580-F584 (referee-crews) and F585-F588 (team-strength).
+- This retro adds only the rehearsal's cross-note (step 5).
+
+### 9. How we're working
+
+Proposed workflow changes, for the CEO to accept, edit or reject:
+- **W31: a retro after two finished builds or four night batches, whichever comes first.** Most ideas now close in batches (22 since retro 8, with no build). W12's trigger let this retro come due only by the CEO's call.
+- **W32: a team-level claim gets a second outcome below the margin.** When a hunch or idea is about a team or a game, its pass rule names the margin (or total) **and** one outcome below it: a unit's EPA or a yardstick team board. Then "real, but Elo already knows it" shows up as its own result (P31: no team input has paid at the margin since retro 7).
+- **W33: the retro's sort moves closed rows.** The step-1 parse flags any row in Open whose status carries a verdict, and moves it. Ten slipped this time (I445-I454).
+
+### The CEO's answers (2026-12-07)
+
+> "So yeah, I accept all of your workflow proposals. I-607 is good for sign-off. We can totally use the QBR from ESPN. For which night after N16 we can do, I think we could do all three. I don't think they're going to take that much. We can split it up even. We could do N16 and N17 tonight. And then I think we're working together just fine. I think 10 failed hunches in a row is fine because they were all pretty low odds. I didn't think they would actually succeed. I was just kind of spitballing, trying to see if some long shots would pay off. And I think the routine is good. I think the data menu is good as of now, and I think you can merge Retro 9."
+
+- **1, W31-W33 are accepted** (written into `CLAUDE.md`).
+- **2, I607's source is signed off:** ESPN's QBR (`load_espn_qbr`) is in `DATA_SOURCES.md`, known the Tuesday after each week.
+- **3, the nights:** N16 and N17 run tonight; D8 and D9 follow on a later night.
+- **4, how we're working:** fine, says the CEO. **The ten failed hunches were long shots on purpose** ("I was just kind of spitballing"), at 37% average. Read that way, they scored well: Brier 0.164, the CEO's best yet. The routine and the data menu stay as they are.
+- **5, the merge:** approved.
 
 ---
 
