@@ -9,6 +9,138 @@
 
 ---
 
+## Retro 8 (2026-12-06)
+
+> The CEO, 2026-12-06: "Let's kickoff the next retro now"
+
+**Why now:** it was due. Three builds have finished since retro 7: `game-replay` (2026-12-02), `voe` (2026-12-06) and `player-opportunity`'s second round (2026-12-06). Two explorations parked (`team-strength`, `dline-run`), and twelve batches ran (N3, N5, N5b, N7b, N8, N8b, N9 inside VOE, N10's first slice as C2, N13, N14, C1, C2), four of them by the external runner. The referee-crews kickoff (2026-12-05) waits behind this retro.
+
+**Read:** hunches H163 to H182; every idea closed 2026-12-01 to 2026-12-06; findings F400 to F536; the three builds' RESULTS; the batch reports in `retro/batches/`.
+
+**What we expected (W16):** a retro like retro 7. Additive claims hold, conditional ones fail; Claude's number beats the CEO's on the same claims; batches pay about 1 in 3. Only what went against that is told in detail.
+- **Against the frame:** the CEO's additive claims held only 2 of 10 (retro 7: 10 of 12). The misses are methods (H166, H167, H169, H178, H180) and claims the free data can't see (H179, H181: no covering defender).
+- **Against the frame:** batches paid far less than 1 in 3: N8 0 of 7, N8b 0 of 4, N9 0 of 3, N13 a tie.
+
+### 1. The backlog, sorted (2026-12-06)
+
+**44 ideas were open** before this retro (a parse of `IDEAS.md`'s status cells), and every home was checked against W24.
+
+**Stale or doubtful homes:**
+- **Eight ideas sit in `team-strength`'s build, and team-strength is parked:** I380, I381, I382, I384, I411, I419, I420, I459. The build hasn't run, so W24 is met on paper. But no rebuild is planned. **The CEO's call** (question 2): keep them there, now that VOE's sums are the missing parts (decision 0071's update), or move them to a batch.
+- **Ten ideas sit in "next builds" that no plan schedules:** VOE's (I460, I484, I486, I487, I510a), team-efficiency's (I470), qb-talent's (I471) and line-play's (I510b, I520). **Proposed: a new batch, N16 "Revisions"** (added to `NIGHT_BATCHES.md` as proposed), with I550 from step 7.
+- **N5 has run both parts**, leaving I42 and I418. I42 waits for 2026's data: **moved to N11** ("After 2026"). I418 waits for the CEO's data sign-off (question 3).
+- **N3's rest** (I66, I103, I120, I139, I488) and **N10's rest** (I141, I410) are unrun parts of batches that ran once. Each needs a named second night, as N7b was. Proposed: N3b and N10b, run when a night has room.
+- **I400** reads "fourth-down part tested in game-replay's build". Its forecast part stays with `play-caller` (N7b's closure). No change.
+
+**Opened and closed since retro 7** (by row status; the parse finds about 90 closures):
+
+| Origin | Graduated | Killed | Paid |
+|---|---|---|---|
+| Project | 28 | 49 | 36% |
+| Retro | 2 | 3 | 40% |
+| Dream | 4 | 4 | 50% |
+
+Dreams are paying at least half as often as project ideas so far, so W25's floor holds on this early read. Retro 9 makes the call.
+
+**Open hunches:**
+- **H172, H173 and H174 have no verdict in their rows.** dline-run's exploration found all three failed (`dline-run/EXPLORATION.md`, lines 50-52), and the registry and the merge message count them closed. But no CEO close is written in the rows. **The CEO closes them** (question 1).
+- **H179-H182** carry VOE's proposed verdicts (all failed), waiting for the CEO's close (question 1).
+- **H171** has no number ("pretty confident"). It's scored apart.
+- **H6, H18, H71 and H74** stay open. H71 and H74 (VOE's latent space; other experts as similarity) were not tested by VOE's build. **Proposed home:** VOE's next build in N16, or close them as "not planned". The CEO's call.
+
+### 2. How the predictions scored ([`retro/explore/retro8_calibration.py`](retro/explore/retro8_calibration.py), output [`.txt`](retro/explore/retro8_calibration.txt))
+
+**The CEO's first numbers: 19 hunches, 3 held (16%), average odds 51%, Brier 0.289.** The seven pending the CEO's close are scored as proposed (failed).
+
+| | Bets | Held | Average odds | Brier |
+|---|---|---|---|---|
+| **All** | 19 | 3 (16%) | 51% | 0.289 |
+| Claims | 10 | 3 | 63% | 0.391 |
+| Methods | 9 | 0 | 38% | 0.176 |
+| Additive | 10 | 2 | 52% | 0.271 |
+| Conditional | 9 | 1 | 49% | 0.309 |
+| **Claude's number on the same 19** | 19 | 3 | 37% | **0.127** |
+
+- **The three that held:** H163 (leading teams call safer plays, 90%), H168 (where top-down and bottom-up disagree, top-down misses less, 40%) and H176 (adjust the front for the rusher, 40%).
+- **The two misses at 90%:** H170 (named changes move the named unit) failed by its rule, 2 of 4 named changes clear. H165 (a coach's risk habit travels, 80%) failed too.
+- **Methods: 0 of 9.** That's the lowest yet (running total: methods 12 of 39, 31%).
+- **Running total over seven retros:** claims held 39 of 72 (54%).
+
+**Claude's ideas: 34 closed rows give Claude's percentage before the test. 10 held (29%) at 40% average odds, Brier 0.223.** Claude is about 10 points too high on its own ideas, most in the 56%+ band: 2 of 5 held at 71% average.
+
+**Sizes:** of the sixth look's ten VOE ideas, 7 landed inside their 80% ranges (70%; retro 6: 55%). The three outside were all **bigger** than the range: I449 +5.86, I454 +3.52, and I448 below it at −1.39. New-information ideas still under-reach at the top (W19).
+
+**The process (W18; [`retro8_costs.py`](retro/explore/retro8_costs.py), output [`.txt`](retro/explore/retro8_costs.txt)):**
+- Since retro 7, Claude's sessions used 1,274 messages, 8.5M fresh tokens in, 262M cached and 1.4M out.
+- The largest folders were game-replay's build (141 messages), VOE's build (154), the review of the external runner's C2 (158) and player-opportunity's second round (88).
+- The external runner's own work (Cline) isn't in Claude's transcripts. Only Claude's card-writing and reviews are counted.
+
+**Results that changed on a re-run:**
+- **H178:** held by its rule, then reclosed as failed the same day. I453 refit the smoothing on earlier seasons only and the gain fell from +1.19 to +0.05 points. F451 (VOE's build) agrees: the earlier-seasons fit gives the same shipped result within noise.
+- **F510:** a 2021 shift in a DL starter's absence cost turned out to be participation's pressure flag (F522). Marked unclear (step 5).
+- **N13's v3 tied v2**, so dline-run's F416 held on a second, independent build.
+
+### 3. The ideas homed here, run
+
+None. Every quick idea in the backlog needs a build's code or walks, so it goes to its batch (W7).
+
+### 4. The patterns, updated
+
+- **P2 (conditional claims fail): holds, 1 of 9.**
+- **P27 (new): measuring against the group is the step that pays.** It held twice: VOE's defense carried only once defenders were measured against their position group (F443, +3.5 points), and draft capital fixed rookies (F533, +43%). Both replace a league average with the right comparison set. I550 tests it on every skill trait.
+- **P28 (new): claims the free data can't observe fail, whatever their odds.** H179 and H181 (no covering defender), H182 and I485 (no blocker id, F507) all failed, at 60% to 70% from the CEO. When a hunch is recorded, its data wall should be named then (W26).
+- **P29 (new): follow-up ideas born in a batch rarely pay.** N8, N8b, N9 and N13 paid 0 of 15 between them. The wins this round came from re-framing (VOE's credited jobs against the group), not from follow-ups.
+- **P30 (new): any fitted transform hides look-ahead.** H178's smoothing and VOE's situation model both needed an earlier-seasons-only fit, and the first one changed a verdict (W27).
+- **P17 (sizes):** new information still lands above the range (I449, I454).
+
+### 5. Rehearsal
+
+- **F510 marked unclear,** with F522's note. F522 already names F510.
+- **F495 and F535** now point to each other. A stale join of qb-talent doesn't count on the passing board, but a fresh forecast for every rostered QB does (+1.09%).
+- **The findings the next work leans on most were re-run independently:**
+  - **VOE's defense** (F440, F443): the strategy chat's sixth look (+5.97% defense, I454) and the build (+6.14%) agree within 0.2 points.
+  - **F10** (a lineman's pressure is his line's): confirmed again by F446.
+  - **F416** (a front's run rating net of the rusher ties the raw one): confirmed by F520.
+- **No other conflicts found** in F400-F536.
+
+### 6. Dreaming
+
+Eight dreams (W25), at least one through each lens. All are in `IDEAS.md` with odds and ranges:
+
+| Dream | Lens | Claim | Odds | Home |
+|---|---|---|---|---|
+| I540 | (a) | A team unit measured against teams with the same archetype mix | 25% | D8 |
+| I541 | (b) | The ball's destination is the DC's: the zone rate follows him | 45% | D8 |
+| I542 | (c) | Next game's pressure from the rushers' job sum plus the DC's blitz rate | 35% | D8 |
+| I543 | (d) | Keystone players: an absence costs the gap to the backup | 40% | D8 |
+| I544 | (e) | F443 attacked: is group-relative only roster mix? | 25% it breaks | D8 |
+| I545 | (f) | A crew's flag rate moves receivers' yards | 10% | `referee-crews` exploration |
+| I546 | (g) | Deadline trades as cleaner movers (`load_trades`, unread) | 30% | D8 |
+| I547 | (c) | VOE's sums beside Elo in game-replay's cone | 30% | `game-simulator` |
+
+**D8,** retro 8's dream batch, is added to `NIGHT_BATCHES.md` (unrun).
+
+### 7. New ideas and predictions
+
+- **I550** (`retro 8`): every "over expected" trait measured against its role group (P27). 40%. Home: N16.
+- **I551** (`retro 8`): VOE job values as player-opportunity's efficiency term (F36 with F440-F442). 35%. Home: player-opportunity's next round.
+- **Predictions for open ideas** are the odds already in their rows, written before any test. None is changed here.
+- **Open hunches:** Claude's numbers stand as written in their rows (H6, H18, H71, H74).
+
+### 8. The findings table
+
+- The three builds added their rows at their merges: F400-F407 (game-replay), F440-F455 (VOE) and F480-F498 (player-opportunity).
+- The batches added F408-F412, F430-F433, F500-F514, F520-F523 and F530-F536.
+- This retro adds only the rehearsal's notes (step 5).
+
+### 9. How we're working
+
+Proposed workflow changes, for the CEO to accept, edit or reject:
+- **W26, the data-wall check:** when a hunch is recorded, Claude names whether free data can observe it, and if not, the stand-in to be tested (P28: H179, H181, H182 and I485).
+- **W27, earlier-seasons fits by default:** every fitted transform (a smoothing, a situation model, an expectation) is fit on earlier seasons only, from the first exploration (P30, H178).
+- **W28, a bar for follow-ups:** an idea born in a batch gets a home only if Claude's odds are 30%+ and it would change a shipped output. Otherwise it's closed "not planned" with its reason (P29: 0 of 15).
+- **W29, a verdict sweep:** each retro lists every hunch row with no verdict, so a closure can't slip (H172-H174 this round).
+
 ## Retro 7 (2026-12-01)
 
 > The CEO, 2026-12-01: "Can we do another retro now, shouldn't it trigger after this morning's builds?"

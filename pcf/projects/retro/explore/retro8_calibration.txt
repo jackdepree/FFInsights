@@ -1,0 +1,25 @@
+== The CEO's hunches (first number, before the test) ==
+  all                                n  19  held   3 ( 16%)  average odds  51%  Brier 0.289
+  claim                              n  10  held   3 ( 30%)  average odds  63%  Brier 0.391
+  method                             n   9  held   0 (  0%)  average odds  38%  Brier 0.176
+  additive                           n  10  held   2 ( 20%)  average odds  52%  Brier 0.271
+  conditional                        n   9  held   1 ( 11%)  average odds  49%  Brier 0.309
+  pending the CEO's close (H172-174, H179-182) n   7  held   0 (  0%)  average odds  47%  Brier 0.244
+
+== Claude's number on the same claims ==
+  all                                n  19  held   3 ( 16%)  average odds  37%  Brier 0.127
+  additive                           n  10  held   2 ( 20%)  average odds  42%  Brier 0.141
+  conditional                        n   9  held   1 ( 11%)  average odds  31%  Brier 0.112
+  coin flip at 50% on all:            Brier 0.250
+
+== Claude's ideas closed 2026-12-01 to 2026-12-06 ==
+  all                                n  34  held  10 ( 29%)  average odds  40%  Brier 0.223
+  project                            n  32  held   9 ( 28%)  average odds  40%  Brier 0.220
+  retro                              n   1  held   0 (  0%)  average odds  25%  Brier 0.062
+  dream                              n   1  held   1 (100%)  average odds  30%  Brier 0.490
+  odds 0-34%                         n  11  held   2 ( 18%)  average odds  23%  Brier 0.177
+  odds 35-55%                        n  18  held   6 ( 33%)  average odds  41%  Brier 0.213
+  odds 56-100%                       n   5  held   2 ( 40%)  average odds  71%  Brier 0.362
+
+== Sizes: the sixth look's VOE ideas against their 80% ranges (by hand) ==
+  7 of 10 inside (70%); outside: I448 -1.39 (-1 to 4), I449 +5.86 (-2 to 3), I454 +3.52 (-1 to 2)
