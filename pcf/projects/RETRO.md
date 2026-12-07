@@ -182,6 +182,16 @@ Proposed workflow changes, for the CEO to accept, edit or reject:
 - **W32: a team-level claim gets a second outcome below the margin.** When a hunch or idea is about a team or a game, its pass rule names the margin (or total) **and** one outcome below it: a unit's EPA or a yardstick team board. Then "real, but Elo already knows it" shows up as its own result (P31: no team input has paid at the margin since retro 7).
 - **W33: the retro's sort moves closed rows.** The step-1 parse flags any row in Open whose status carries a verdict, and moves it. Ten slipped this time (I445-I454).
 
+### The CEO's answers (2026-12-07)
+
+> "So yeah, I accept all of your workflow proposals. I-607 is good for sign-off. We can totally use the QBR from ESPN. For which night after N16 we can do, I think we could do all three. I don't think they're going to take that much. We can split it up even. We could do N16 and N17 tonight. And then I think we're working together just fine. I think 10 failed hunches in a row is fine because they were all pretty low odds. I didn't think they would actually succeed. I was just kind of spitballing, trying to see if some long shots would pay off. And I think the routine is good. I think the data menu is good as of now, and I think you can merge Retro 9."
+
+- **1, W31-W33 are accepted** (written into `CLAUDE.md`).
+- **2, I607's source is signed off:** ESPN's QBR (`load_espn_qbr`) is in `DATA_SOURCES.md`, known the Tuesday after each week.
+- **3, the nights:** N16 and N17 run tonight; D8 and D9 follow on a later night.
+- **4, how we're working:** fine, says the CEO. **The ten failed hunches were long shots on purpose** ("I was just kind of spitballing"), at 37% average. Read that way, they scored well: Brier 0.164, the CEO's best yet. The routine and the data menu stay as they are.
+- **5, the merge:** approved.
+
 ---
 
 ## Retro 8 (2026-12-06)
