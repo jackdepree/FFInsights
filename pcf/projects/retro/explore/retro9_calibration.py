@@ -14,6 +14,7 @@ Run from pcf/:  python projects/retro/explore/retro9_calibration.py > projects/r
 """
 
 import re
+from pathlib import Path
 
 import numpy as np
 
@@ -71,7 +72,7 @@ for lo, hi in [(0, 0.35), (0.35, 0.56), (0.56, 1.01)]:
     line(f"odds {int(100 * lo)}-{int(100 * hi) - 1}%", [r for r in C if lo <= r[1] < hi], 1, 2)
 
 ideas = []
-for x in open("projects/IDEAS.md", encoding="utf-8"):
+for x in Path("projects/IDEAS.md").read_text(encoding="utf-8").splitlines():
     m = re.match(r"\| (I\d+)\w? \|", x)
     if not m:
         continue

@@ -99,11 +99,11 @@
 
 | Origin | Closed (all time) | Paid | Since retro 7 |
 |---|---|---|---|
-| Project | 156 | 72 (46%) | 26 of 79 (33%) |
+| Project | 166 | 78 (47%) | 32 of 89 (36%) |
 | Retro | 21 | 9 (43%) | 2 of 8 (25%) |
 | Dream | 20 | 7 (35%) | 3 of 12 (25%) |
 
-Dreams pay at 0.76 of the project rate, both all time and since retro 7. The rule needs half, so it passes. The record is small: 20 closed dreams, and 21 still open.
+Dreams pay at 0.74 of the project rate all time, and 0.69 since retro 7. The rule needs half, so it passes. (The project counts include the ten VOE rows moved out of Open in step 1.) The record is small: 20 closed dreams, and 21 still open.
 
 **The process (W18; [`retro9_costs.py`](retro/explore/retro9_costs.py), output [`.txt`](retro/explore/retro9_costs.txt)):**
 - **Since retro 8:** 394 messages, 2.0M fresh tokens in, 76.5M cached and 0.43M out.
