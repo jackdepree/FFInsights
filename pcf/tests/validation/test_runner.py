@@ -114,7 +114,7 @@ def test_a_model_with_no_rows_is_recorded_not_failed(trial_run, tmp_path):
 
 def test_time_limits_are_three_times_the_trial_and_at_least_five_minutes():
     assert live.limit_seconds("schemes-v2/tempo_season") == 300
-    assert live.limit_seconds("participation/trees_week") == 3 * 660
+    assert live.limit_seconds("participation") == 3 * 600
     assert live.limit_seconds("something/new") == 300
 
 

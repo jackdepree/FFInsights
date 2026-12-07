@@ -37,6 +37,7 @@ from pcf.data.timeline.calendar import ET
 from pcf.data.timeline.moments import RUNS, game_moments
 from pcf.validation.backtest import HALF_LIFE, feature_history, fit_at, standard, targets
 from pcf.validation.inputs import input_check
+from pcf.validation.share import SHARED
 from pcf.validation.splits import Step, steps
 
 log = get_logger(__name__)
@@ -135,13 +136,17 @@ DEADLINE_MINUTES = 150
 # call 2). By job name, or by project for all its variants.
 LIMIT_FACTOR = 3
 MIN_LIMIT = 300.0
-# Measured 2026-12-07 with four at once on this PC (alone, participation takes about 260 s).
+# By job, measured 2026-12-07 with four at once (a full Saturday run took 22 minutes). A shared
+# project's time is all its variants in one process.
 TRIAL_SECONDS: dict[str, float] = {
-    "participation": 660,
-    "team-efficiency": 350,
+    "participation": 600,
+    "team-efficiency": 330,
     "elo": 80,
-    "pace": 40,
-    "schemes-v2": 31,
+    "pace": 50,
+    "schemes-v2": 33,
+    "td-expert": 830,
+    "opportunity-quality": 790,
+    "availability": 580,
     "player-opportunity": 15,
     "qb-talent": 20,
 }
@@ -155,7 +160,7 @@ ADAPTERS: dict[str, str] = {
     "player-opportunity/ros": "pcf.validation.adapters.po_ros",
     "qb-talent/live": "pcf.validation.adapters.qb_talent",
 }
-# The jobs an adapter reads: it starts after them and gets their rows.
+# The models an adapter reads: it starts after the job that makes them and gets their rows.
 NEEDS: dict[str, tuple[str, ...]] = {
     "player-opportunity/next": ("participation/trees_week",),
     "player-opportunity/ros": ("participation/lasso_rest",),
@@ -163,14 +168,14 @@ NEEDS: dict[str, tuple[str, ...]] = {
 # What each job needs at its peak, GB, by job name or project (measured by the jobs themselves:
 # the "peak memory" line in each job's log). Another job starts only if this much is free.
 MEMORY_GB: dict[str, float] = {
-    "participation": 2.4,
-    "participation/trees_week": 3.2,
-    "participation/active": 3.2,
-    "participation/last_game": 1.1,
+    "participation": 3.4,
     "team-efficiency": 1.3,
     "elo": 0.9,
     "pace": 0.7,
     "schemes-v2": 0.5,
+    "td-expert": 3.4,
+    "opportunity-quality": 3.0,
+    "availability": 2.0,
     "player-opportunity": 1.3,
     "qb-talent": 1.2,
 }
@@ -382,17 +387,36 @@ def wait_for_injuries(
 # ------------------------------------------------------------------------------- one model's job
 
 
-def job_names(models: list[tuple[str, str]] | None = None) -> list[str]:
-    """What a run does, in order: every expert in `MODELS`, then every adapter. Given `models`,
-    only those; a pair `(name, "")` names an adapter."""
+def job_plan(models: list[tuple[str, str]] | None = None) -> dict[str, list[str]]:
+    """What a run does: job name → the models it makes (an adapter names its own). A project in
+    `share.SHARED` is one job for all its variants, which then build their features once; every
+    other model is a job of its own. The longest jobs go first, then adapters, which wait for
+    what they need anyway. Given `models`, only those; a pair `(name, "")` names an adapter."""
     if models is None:
-        return [f"{p}/{v}" for p, v in MODELS] + list(ADAPTERS)
-    return [f"{p}/{v}" if v else p for p, v in models]
+        models = [*MODELS, *((name, "") for name in ADAPTERS)]
+    plan: dict[str, list[str]] = {}
+    adapters: dict[str, list[str]] = {}
+    for project, variant in models:
+        if not variant:
+            adapters[project] = []
+        elif project in SHARED:
+            plan.setdefault(project, []).append(f"{project}/{variant}")
+        else:
+            plan[f"{project}/{variant}"] = [f"{project}/{variant}"]
+    longest = sorted(plan, key=lambda name: -trial_seconds(name))
+    return {**{name: plan[name] for name in longest}, **adapters}
+
+
+def job_of(model: str, plan: dict[str, list[str]]) -> str | None:
+    return next((job for job, made in plan.items() if model in made), None)
+
+
+def trial_seconds(name: str) -> float:
+    return TRIAL_SECONDS.get(name, TRIAL_SECONDS.get(name.partition("/")[0], 0))
 
 
 def limit_seconds(name: str) -> float:
-    trial_time = TRIAL_SECONDS.get(name, TRIAL_SECONDS.get(name.partition("/")[0], 0))
-    return max(MIN_LIMIT, LIMIT_FACTOR * trial_time)
+    return max(MIN_LIMIT, LIMIT_FACTOR * trial_seconds(name))
 
 
 def memory_gb(name: str) -> float:
@@ -501,7 +525,7 @@ def load_outputs(folder: Path) -> list[Output]:
 
 
 def run_jobs(
-    names: list[str],
+    plan: dict[str, list[str]],
     work: Path,
     spec: dict[str, Any],
     save,
@@ -511,22 +535,28 @@ def run_jobs(
     deadline: float | None = DEADLINE_MINUTES * 60,
 ) -> tuple[dict[str, str], dict[str, float], list[str]]:
     """Run every job in its own process and hand each finished model to `save(output)`. Returns
-    the failures (job or model → why), each job's seconds, and the jobs that finished with no
-    rows (nothing due for them, or their inputs aren't there yet). `work` keeps each job's spec, log
-    and rows. `plant` and `limits` are for the watchdog's test."""
+    the failures (model, or adapter job → why), each job's seconds, and the models that finished
+    with no rows (nothing due for them, or their inputs aren't there yet). `work` keeps each
+    job's spec, log and rows. `plant` and `limits` are for the watchdog's test."""
     todo = []
-    for name in names:
+    for name, made in plan.items():
         folder = work / name.replace("/", "__")
         folder.mkdir(parents=True, exist_ok=True)
-        needs = {n: str(work / n.replace("/", "__")) for n in NEEDS.get(name, ())}
-        body = {**spec, "name": name, "out": str(folder), "plant": (plant or {}).get(name)}
+        # a needed model → the folder of the job that makes it
+        needs = {
+            model: str(work / job.replace("/", "__"))
+            for model in NEEDS.get(name, ())
+            if (job := job_of(model, plan))
+        }
+        planted = {m: (plant or {})[m] for m in made if m in (plant or {})}
+        body = {**spec, "name": name, "models": made, "out": str(folder), "plant": planted}
         body["needs"] = needs
         path = folder / "spec.json"
         path.write_text(json.dumps(body), encoding="utf-8")
         command = [*JOB, str(path)]
         limit = (limits or {}).get(name) or limit_seconds(name)
         job = jobs.Job(name, command, limit, folder / "job.log", memory_gb(name))
-        job.after = NEEDS.get(name, ())
+        job.after = tuple(j for model in NEEDS.get(name, ()) if (j := job_of(model, plan)))
         todo.append(job)
     failed: dict[str, str] = {}
     seconds: dict[str, float] = {}
@@ -537,9 +567,9 @@ def run_jobs(
         seconds[name] = round(result.seconds, 1)
         # a job that died partway may still have finished some of its models
         finished = load_outputs(result.job.log.parent)
-        if result.status == jobs.OK and not finished:
-            empty.append(name)
-            log.warning("%s: finished with no rows", name)
+        written = {output.model for output in finished}
+        unmade = [m for m in plan[name] if m not in written] or ([] if written else [name])
+        errors = read_errors(result.job.log.parent)
         for output in finished:
             try:
                 save(output)
@@ -547,14 +577,25 @@ def run_jobs(
                 log.exception("%s: could not write", output.model)
                 failed[output.model] = repr(err)
         if result.status != jobs.OK:
-            failed[name] = f"{result.status}: {result.error}"
+            # each model the job didn't make, with its own error where it left one
+            for model in unmade:
+                failed[model] = errors.get(model, f"{result.status}: {result.error}")
             log.error("%s %s after %.0f s: %s", name, result.status, result.seconds, result.error)
         else:
+            if unmade:
+                empty.extend(unmade)
+                log.warning("%s: no rows from %s", name, ", ".join(unmade))
             peak = peak_of(result.job.log)
             log.info("%s done in %.0f s, peak %s GB", name, result.seconds, peak)
 
     jobs.run(todo, workers, done, deadline=deadline)
     return failed, seconds, sorted(empty)
+
+
+def read_errors(folder: Path) -> dict[str, str]:
+    """The models a shared job reported as crashed (`job.main`)."""
+    path = folder / "errors.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def work_folder(run_name: str) -> Path:
@@ -702,9 +743,10 @@ def _run(
         if flagged:
             log.warning("%s: input check flags %s", o.model, flagged)
 
-    names = job_names(models)
     spec = {"mode": "forecast", "now": now.isoformat(), "run_id": out.name}
-    failed, job_seconds, empty = run_jobs(names, work_folder(out.name), spec, save, **watchdog)
+    failed, job_seconds, empty = run_jobs(
+        job_plan(models), work_folder(out.name), spec, save, **watchdog
+    )
     summary["no_rows"] = empty
     summary["failed"].update({k: v.splitlines()[0] for k, v in failed.items()})
     out.close(
@@ -756,13 +798,13 @@ def replay(
         "run_id": out.name,
     }
     with jobs.keep_awake():
-        names = job_names(models)
+        plan = job_plan(models)
         failed, job_seconds, empty = run_jobs(
-            names,
+            plan,
             work_folder(out.name),
             spec,
             save,
-            limits={name: REPLAY_LIMIT for name in names},
+            limits={name: REPLAY_LIMIT for name in plan},
             workers=workers,
             deadline=None,
         )

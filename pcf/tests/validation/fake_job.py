@@ -12,9 +12,10 @@ import polars as pl
 from pcf.validation import live
 
 spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-if spec["plant"] == "crash":
+planted = spec["plant"].get(spec["name"])
+if planted == "crash":
     raise RuntimeError("planted crash")
-if spec["plant"] == "hang":
+if planted == "hang":
     time.sleep(600)
 if spec["name"].endswith("/empty"):
     sys.exit(0)

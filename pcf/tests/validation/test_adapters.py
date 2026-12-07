@@ -51,17 +51,19 @@ def test_a_job_waits_for_what_it_needs_and_is_told_where(tmp_path, monkeypatch):
     seen = []
     monkeypatch.setattr(live, "NEEDS", {"toy/b": ("toy/a",)})
     monkeypatch.setattr(jobs, "run", lambda todo, *a, **k: seen.extend(todo))
-    live.run_jobs(["toy/b", "toy/a"], tmp_path, {}, save=None)
+    live.run_jobs({"toy/b": [], "toy/a": ["toy/a"]}, tmp_path, {}, save=None)
     assert [j.after for j in seen] == [("toy/a",), ()]
     spec = json.loads((tmp_path / "toy__b" / "spec.json").read_text(encoding="utf-8"))
     assert spec["needs"] == {"toy/a": str(tmp_path / "toy__a")}
 
 
-def test_every_adapter_has_a_module_and_needs_only_listed_jobs():
-    names = live.job_names()
-    assert len(names) == len(set(names))
+def test_the_plan_makes_every_model_once_and_every_adapter_finds_its_inputs():
+    plan = live.job_plan()
+    made = [m for models in plan.values() for m in models]
+    assert sorted(made) == sorted(f"{p}/{v}" for p, v in live.MODELS)
+    assert len(plan["td-expert"]) > 1 and plan["elo/margin"] == ["elo/margin"]
     for name, needs in live.NEEDS.items():
-        assert name in live.ADAPTERS and set(needs) <= set(names)
+        assert name in live.ADAPTERS and all(live.job_of(m, plan) for m in needs)
     for module in live.ADAPTERS.values():
         m = __import__(module, fromlist=["forecast", "replay"])
         assert callable(m.forecast) and callable(m.replay)

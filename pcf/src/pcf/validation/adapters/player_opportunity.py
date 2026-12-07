@@ -221,9 +221,7 @@ def build(
     else:
         d, t = frame_at(season, moment, due, B.participation())
         rest = A.needed(needs, ROS_JOB).filter(c("as_of") == moment)
-        now = rest.select(
-            *B.KEYS, rest_as_of="as_of", rest_train_end="train_end", rest_snap="mean"
-        )
+        now = rest.select(*B.KEYS, rest_as_of="as_of", rest_train_end="train_end", rest_snap="mean")
         saved = R.rest_snap().join(now, on=B.KEYS, how="anti")
         rest = pl.concat([saved, now], how="diagonal_relaxed")
         rows = rest_of_season(d, t, season, due, rest, schedule_of(gateway, season))

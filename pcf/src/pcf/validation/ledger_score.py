@@ -108,6 +108,9 @@ BACKTESTS = {
     "opportunity-quality/eff_rest": "e060f2f391224b7db4a9b31d9fd8518a",
     "opportunity-quality/eff_rec_yards": "saved-features",
     "opportunity-quality/eff_rush_yards": "saved-features",
+    # the two yardsticks, run 2026-12-07 (season refits, 20 shuffles)
+    "td-expert/skill_next_rate": "c5cf700443344c65b6b50d6418ac2b13",
+    "opportunity-quality/last4": "1f346856387e4211bb1e1326a709d585",
 }
 # Elo's game forecasts and the closing line each is set against (None: the no-vig moneylines).
 CLOSE: dict[str, str | None] = {
