@@ -1,0 +1,42 @@
+rush_yards_exp 2023: fitted weight on the trees 0.12
+rush_yards_exp 2024: fitted weight on the trees 0.69
+
+rush_yards_exp [2023-2024 live rungs] plays 27,606; share of squared error removed (points): trees 2.427, linear 2.448, blend 2.657, fitted 2.526
+  linear minus trees: +0.02 pts (90% -0.17 to +0.20)
+  blend minus trees: +0.23 pts (90% +0.13 to +0.32)
+  fitted minus trees: +0.10 pts (90% -0.04 to +0.23)
+  top tenth by trees: actual 5.20; trees 6.09, linear 5.37, blend 5.73
+    2023: blend +0.245, linear -0.126 pts
+    2024: blend +0.216, linear +0.150 pts
+
+rush_yards_exp [earlier 2017-2022 situation rungs] plays 79,404; share of squared error removed (points): trees 1.812, linear 2.055, blend 2.083
+  linear minus trees: +0.24 pts (90% +0.14 to +0.34)
+  blend minus trees: +0.27 pts (90% +0.22 to +0.32)
+  top tenth by trees: actual 4.95; trees 5.66, linear 4.87, blend 5.27
+    2017: blend +0.630, linear +0.659 pts
+    2018: blend +0.395, linear +0.431 pts
+    2019: blend +0.304, linear +0.350 pts
+    2020: blend +0.066, linear -0.058 pts
+    2021: blend +0.086, linear -0.042 pts
+    2022: blend +0.131, linear +0.091 pts
+dropback_yards_exp 2023: fitted weight on the trees 0.36
+dropback_yards_exp 2024: fitted weight on the trees 0.57
+
+dropback_yards_exp [2023-2024 live rungs] plays 42,770; share of squared error removed (points): trees 2.216, linear 2.191, blend 2.362, fitted 2.347
+  linear minus trees: -0.02 pts (90% -0.15 to +0.11)
+  blend minus trees: +0.15 pts (90% +0.08 to +0.21)
+  fitted minus trees: +0.13 pts (90% +0.06 to +0.21)
+  top tenth by trees: actual 8.63; trees 8.89, linear 8.03, blend 8.46
+    2023: blend +0.153, linear -0.064 pts
+    2024: blend +0.138, linear +0.017 pts
+
+dropback_yards_exp [earlier 2017-2022 situation rungs] plays 125,579; share of squared error removed (points): trees 1.937, linear 2.027, blend 2.068
+  linear minus trees: +0.09 pts (90% +0.03 to +0.14)
+  blend minus trees: +0.13 pts (90% +0.10 to +0.16)
+  top tenth by trees: actual 7.64; trees 8.38, linear 7.61, blend 8.00
+    2017: blend +0.289, linear +0.251 pts
+    2018: blend +0.156, linear +0.100 pts
+    2019: blend +0.145, linear +0.139 pts
+    2020: blend +0.116, linear +0.112 pts
+    2021: blend -0.013, linear -0.135 pts
+    2022: blend +0.096, linear +0.077 pts
