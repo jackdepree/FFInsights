@@ -145,7 +145,7 @@ Built 2026-12-07 and 08, after the first three steps were merged. Not merged or 
 | Within the budget | A full run at week 13's Saturday wrote **all 90 models in 18.9 minutes**, none failed (the pull adds about a minute). The new jobs took 4 to 27 seconds each, under 2 GB each |
 | Nothing missed silently | The runner is unchanged since the planted crash and hang above; not run again |
 | Full pytest | 1063 passed |
-| The replay | Weeks 1-13, none failed, **kept on this PC, not pushed** (the ledger runs this morning). 11 of 19 can be scored; **none is worse than its backtest. 3 are below the 90% interval, that is, better than usual** (below) |
+| The replay | Weeks 1-13, none failed, **kept on this PC, not pushed** (the ledger runs this morning). 11 of 19 can be scored; **none is worse than its backtest. 5 are below the 90% interval, that is, better than usual** (below) |
 | The scorecards | `pcf ledger score` has an outcome and a pinned backtest for all 19. 8 wait: the 5 pass and pressure forecasts need participation (published after the season), and 3 rest-of-season forecasts need the season to end |
 
 **The replay's 11 scorable forecasts** (range score: the average miss of the range, lower is better)
@@ -156,17 +156,15 @@ Built 2026-12-07 and 08, after the first three steps were merged. Not merged or 
 | vacated-live carry share | **1.046** | 1.054 to 1.166 (below) | 84% | points of share |
 | vacated-live target share | 1.53 | 1.46 to 1.60 | 80% | points of share |
 | line-play run blocking | **0.252** | 0.253 to 0.287 (below) | 85% | yards a carry |
-| dline-play front run defense | 2.14 | 2.14 to 2.39 | 80% | points of stuff rate |
-| dline-play matchup stuffs | 2.10 | 2.13 to 2.36 (below, see note) | 82% | points of stuff rate |
+| dline-play front run defense | **2.140** | 2.144 to 2.385 (below) | 80% | points of stuff rate |
+| dline-play matchup stuffs | **2.10** | 2.13 to 2.36 (below) | 82% | points of stuff rate |
 | dline-play matchup sacks | 1.12 | 0.98 to 1.15 | 79% | points of sack rate |
 | game-replay home points | 2.20 | 2.17 to 2.50 | 88% | points |
 | game-replay away points | 2.47 | 2.14 to 2.59 | 78% | points |
 | game-replay margin | 3.06 | 2.97 to 3.58 | 83% | points |
 | game-replay total | 3.51 | 3.11 to 3.61 | 79% | points |
 
-**So 4 are below their interval, not 3:** snap share, carry share, run blocking and matchup stuffs. (Matchup stuffs is below by 0.03.) None is above.
-
-**Why "better than usual" isn't read as a leak, for the three checked:** the interval draws weeks from all backtest seasons, so it doesn't allow for a whole season being easier. By single season, snap share has run 3.59 to 3.99 (3.59 in 2023, 3.68 in 2024), carry share 1.046 to 1.19 (1.046 in 2024), run blocking 0.250 to 0.289. The replay sits at the easy end of each, with normal coverage. Snap share is the furthest out: 2% better than the best season. Matchup stuffs wasn't broken down by season.
+**Why "better than usual" isn't read as a leak:** the interval draws weeks from all backtest seasons, so it doesn't allow for a whole season being easier. By single season the five have run: snap share 3.59 to 3.99, carry share 1.046 to 1.19, run blocking 0.250 to 0.289, front run defense 2.12 to 2.39, matchup stuffs 2.09 to 2.36. Four of the replay's scores fall inside those. Snap share is 2% better than its best season (2023). Coverage is normal for all five.
 
 **For the CEO's eye**
 - **Three backtests drew their ranges with something known only later** (means unaffected). line-play and dline-play used the game's actual number of dropbacks or carries; vacated-live used the whole season's typical week-to-week swing. A live run uses the team's last 8 games and last season's swing instead. Live ranges are 0.89 to 1.07 of the backtest's at the middle game, up to 0.66 or 1.44 for single players or games.
@@ -195,7 +193,7 @@ Built 2026-12-07 and 08, after the first three steps were merged. Not merged or 
 - **F610:** line-play, dline-play and vacated-live backtests set their ranges with information from after the game (the game's own volume; the whole season's swing). Means unaffected.
 - **F611:** a backtest's 90% interval from resampled weeks is too narrow for season-to-season ease: vacated-live's snap share score has run 3.59 to 3.99 by season, against a 13-week interval of 3.67 to 3.90.
 - **I630** (project; Claude): re-make the three experts' ranges with only what is known before kickoff, and re-check coverage. 80% that coverage moves by under 3 points (middle 1, 80% range 0 to 3). Needs a home or closes (W17).
-- **I631** (project; Claude): draw the scorecard's interval by whole seasons as well as weeks, so "outside" means something. 70% that at least 2 of the 4 below-interval forecasts come inside. Needs a home or closes.
+- **I631** (project; Claude): draw the scorecard's interval by whole seasons as well as weeks, so "outside" means something. 70% that at least 3 of the 5 below-interval forecasts come inside. Needs a home or closes.
 
 ### Questions for the CEO
 
