@@ -1,0 +1,13 @@
+players 2019-2024 with a role from last season: 0.72
+  pl_after_contact       rushing    next experts          gain +0.156% (+0.027 to +0.292) range score +0.121% (+0.010 to +0.233) copies' max +0.079% KEEPS
+  pl_after_contact       rushing    next experts+opp_ypc  gain +0.133% (+0.009 to +0.265) range score +0.076% (-0.030 to +0.186) copies' max +0.080% KEEPS
+  pl_after_contact       rushing    next has_value        gain +0.067% (-0.038 to +0.170) range score +0.050% (-0.074 to +0.170) copies' max +0.040% gone
+  pl_after_contact       rushing    next beside_plain     gain +0.008% (-0.052 to +0.072) range score +0.011% (-0.057 to +0.085) copies' max +0.061% gone
+  pl_after_contact       rushing    rest experts          gain +0.308% (+0.190 to +0.426) range score +0.162% (+0.042 to +0.285) copies' max +0.396% gone
+  pl_after_contact       rushing    rest experts+opp_ypc  gain +0.311% (+0.199 to +0.429) range score +0.209% (+0.090 to +0.328) copies' max +0.444% gone
+  pl_after_contact       rushing    rest has_value        gain +0.418% (+0.278 to +0.568) range score -0.166% (-0.329 to +0.008) copies' max +0.237% KEEPS
+  pl_after_contact       rushing    rest beside_plain     gain -0.045% (-0.103 to +0.013) range score -0.179% (-0.270 to -0.094) copies' max +0.063% gone
+  pl_points_oe           rushing    next experts          gain +0.065% (-0.020 to +0.159) range score +0.072% (-0.016 to +0.166) copies' max +0.077% gone
+  pl_points_oe           rushing    next experts+opp_ypc  gain +0.070% (-0.024 to +0.171) range score +0.122% (+0.052 to +0.194) copies' max +0.052% gone
+  pl_points_oe           rushing    next has_value        gain +0.247% (+0.069 to +0.443) range score +0.172% (+0.028 to +0.319) copies' max +0.053% KEEPS
+  pl_points_oe           rushing    next beside_plain     gain +0.022% (-0.027 to +0.077) range score +0.072% (+0.009 to +0.144) copies' max +0.043% gone
