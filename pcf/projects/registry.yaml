@@ -962,10 +962,28 @@ projects:
     name: Market expert
     phase: 1
     status: idea
-    horizon: later
+    horizon: next
     cadence: [in_season]
     depends_on: [odds-collection, timeline]
-    summary: Implied team totals and line movement, as features.
+    summary: "Where the line is late (retro 10's pitch B, picked by the CEO 2026-12-08): the margin and total beyond the closing line around news (a QB ruled out late, wind), by an event study and the open-to-close move; also implied team totals and line movement as features. Joins F633, F636, F150, F151, I150, I241, I211 and P31. Odds at the pitch: 75% a go, 25% a pocket worth 1+ point beyond the vig."
+
+  - id: player-style
+    name: Player style
+    phase: 1
+    status: idea
+    horizon: next
+    cadence: [offseason_events, retrospective]
+    depends_on: [voe, roles-archetypes, participation, qb-talent, timeline]
+    summary: "What belongs to the player and what to his team (retro 10's pitch A, picked by the CEO 2026-12-08; kicked off first): each player's portable style and his team-dependent efficiency, split by movers (labor economics' two-way fixed effects, AKM), with style types clustered. Joins F440-F442, F591, F625, F626, F640-F644, H193, I173, I591, P33 and dreams I670-I673, I676, I678 (D10). Feeds player-opportunity for movers and rookies, fantasy-projections' offseason board and dynasty-values. Odds at the pitch: 85% a go, 35% it ships something used downstream."
+
+  - id: scorekeeper
+    name: Scorekeeper
+    phase: 1
+    status: idea
+    horizon: next
+    cadence: [retrospective, in_season]
+    depends_on: [data-layer, participation, timeline]
+    summary: "Who recorded it (retro 10's pitch C, picked by the CEO 2026-12-08): stadium, season and team effects on every charted column (pass direction, air yards, yards after the catch, QB hits, participation's pressure, coverage and time to throw, FTN), from home and road contrasts, with a measurement-error correction; ships cleaned columns and a reliability per column and season. Joins F621, F522, F510, F643, F637, I511 and P35. Odds at the pitch: 80% a go, 30% a cleaned column moves a shipped forecast 0.2%+."
 
   - id: crowd
     name: Crowd expert
