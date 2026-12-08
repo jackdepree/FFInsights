@@ -1,0 +1,61 @@
+test,season,gain
+"I582 sacks and hits, as written rushers",2019,0.8329296022924315
+"I582 sacks and hits, as written rushers",2020,1.3333205957897332
+"I582 sacks and hits, as written rushers",2021,-0.9386452145142332
+"I582 sacks and hits, as written rushers",2022,-1.2783585389188001
+"I582 sacks and hits, as written rushers",2023,0.1532455309956937
+"I582 sacks and hits, as written rushers",2024,0.23014435840197356
+"I582 sacks and hits, as written caller",2019,-0.3007853920516501
+"I582 sacks and hits, as written caller",2020,0.15936952797707127
+"I582 sacks and hits, as written caller",2021,0.10286653323865469
+"I582 sacks and hits, as written caller",2022,0.21781002915367553
+"I582 sacks and hits, as written caller",2023,0.1382817424040783
+"I582 sacks and hits, as written caller",2024,0.4144249761459329
+"I582 sacks and hits, as written both",2019,0.3997736385527251
+"I582 sacks and hits, as written both",2020,1.5933749124742436
+"I582 sacks and hits, as written both",2021,-0.7354676263963578
+"I582 sacks and hits, as written both",2022,-1.1660177518935333
+"I582 sacks and hits, as written both",2023,0.21055432162858656
+"I582 sacks and hits, as written both",2024,0.6900139705559694
+"I582 sacks and hits, league as an offset rushers",2019,0.8046382651924477
+"I582 sacks and hits, league as an offset rushers",2020,1.3339806790938713
+"I582 sacks and hits, league as an offset rushers",2021,-0.9327566114826213
+"I582 sacks and hits, league as an offset rushers",2022,-1.2954682307412702
+"I582 sacks and hits, league as an offset rushers",2023,0.1265044574929819
+"I582 sacks and hits, league as an offset rushers",2024,0.23371295985977758
+"I582 sacks and hits, league as an offset caller",2019,-0.2790669276740987
+"I582 sacks and hits, league as an offset caller",2020,0.14684647200463585
+"I582 sacks and hits, league as an offset caller",2021,0.10248085528595796
+"I582 sacks and hits, league as an offset caller",2022,0.2193641075634689
+"I582 sacks and hits, league as an offset caller",2023,0.20348550797247844
+"I582 sacks and hits, league as an offset caller",2024,0.39614311274031033
+"I582 sacks and hits, league as an offset both",2019,0.3891167102294313
+"I582 sacks and hits, league as an offset both",2020,1.5797188623194236
+"I582 sacks and hits, league as an offset both",2021,-0.7255164297442551
+"I582 sacks and hits, league as an offset both",2022,-1.1758930773977827
+"I582 sacks and hits, league as an offset both",2023,0.24804529169616396
+"I582 sacks and hits, league as an offset both",2024,0.674537837300726
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) rushers",2019,0.10224203741197035
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) rushers",2020,0.09251099013110053
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) rushers",2021,-0.19024416315041037
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) rushers",2022,-0.3804956584671171
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) rushers",2023,-0.03446782015097405
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) rushers",2024,0.20086815109923162
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) caller",2019,-1.4162846716273325
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) caller",2020,0.08609748101491288
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) caller",2021,-0.11290137336148476
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) caller",2022,0.1679796669817879
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) caller",2023,0.36797692464470844
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) caller",2024,0.07906080176834918
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) both",2019,-1.5144902399459648
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) both",2020,0.2369818988843031
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) both",2021,-0.2880605452505014
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) both",2022,-0.2152940850828733
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) both",2023,0.3377211179854678
+"I582 participation's pressure flag, offset form (side reading; its base isn't live) both",2024,0.3289285541392739
+I582 margin,2019,0.11810544136482415
+I582 margin,2020,0.4285823088792329
+I582 margin,2021,-0.2436616391673363
+I582 margin,2022,0.6041847762424557
+I582 margin,2023,-0.10252589967076897
+I582 margin,2024,0.7549963787300551

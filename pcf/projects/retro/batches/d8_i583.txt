@@ -1,0 +1,40 @@
+  points a rush event (the offense's EPA), 2020's: -0.79
+  points a cover event (the offense's EPA), 2020's: -1.78
+  points a run_d event (the offense's EPA), 2020's: -1.13
+starters 4,608 player-seasons; whole games missed 4,421
+absences with a backup knowable before kickoff: 4,398 of 4,421
+scored: 3,821 absences (starter has a value from last season); backup has one in 84%
+mean cost, EPA a play: +0.0233; in margin points +1.24
+
+== the side's EPA (the pass rule is the first row)
+  all                        n  3821: value r +0.020 (-0.009 to +0.050); gap r +0.025 (-0.005 to +0.056); gap - value +0.005 (-0.015 to +0.026)
+  pass rule (gap's r above value's, interval above 0): fail
+  QB                         n   185: value r +0.077 (-0.056 to +0.212); gap r +0.063 (-0.077 to +0.213); gap - value -0.014 (-0.086 to +0.057)
+  RB                         n   223: value r +0.018 (-0.113 to +0.141); gap r -0.020 (-0.143 to +0.104); gap - value -0.037 (-0.111 to +0.041)
+  WR                         n   695: value r +0.014 (-0.057 to +0.093); gap r -0.017 (-0.087 to +0.055); gap - value -0.031 (-0.080 to +0.014)
+  TE                         n   160: value r +0.032 (-0.103 to +0.166); gap r -0.059 (-0.191 to +0.075); gap - value -0.091 (-0.179 to -0.008)
+  DL                         n   623: value r +0.047 (-0.031 to +0.123); gap r +0.004 (-0.066 to +0.070); gap - value -0.044 (-0.086 to -0.002)
+  LB                         n   606: value r +0.025 (-0.051 to +0.099); gap r +0.040 (-0.028 to +0.100); gap - value +0.015 (-0.036 to +0.065)
+  DB                         n  1329: value r +0.055 (+0.005 to +0.106); gap r +0.054 (+0.005 to +0.104); gap - value -0.001 (-0.036 to +0.035)
+  backup with a value only   n  3214: value r +0.014 (-0.019 to +0.047); gap r +0.014 (-0.019 to +0.050); gap - value +0.000 (-0.022 to +0.024)
+  backup filled with 0       n  3821: value r +0.020 (-0.009 to +0.050); gap r +0.019 (-0.011 to +0.052); gap - value -0.001 (-0.020 to +0.019)
+  who actually took over     n  3821: value r +0.020 (-0.009 to +0.050); gap r +0.042 (+0.010 to +0.074); gap - value +0.022 (+0.004 to +0.041)
+
+== by season (the side's EPA)
+  2017                       n   380: value r +0.013 (-0.076 to +0.098); gap r -0.005 (-0.100 to +0.084); gap - value -0.019 (-0.067 to +0.036)
+  2018                       n   336: value r -0.026 (-0.114 to +0.069); gap r -0.018 (-0.092 to +0.063); gap - value +0.009 (-0.051 to +0.065)
+  2019                       n   412: value r +0.035 (-0.044 to +0.127); gap r +0.038 (-0.024 to +0.129); gap - value +0.003 (-0.039 to +0.062)
+  2020                       n   536: value r +0.026 (-0.065 to +0.127); gap r +0.015 (-0.055 to +0.089); gap - value -0.011 (-0.089 to +0.055)
+  2021                       n   634: value r +0.013 (-0.050 to +0.069); gap r +0.036 (-0.029 to +0.105); gap - value +0.023 (-0.032 to +0.086)
+  2022                       n   521: value r -0.038 (-0.135 to +0.048); gap r -0.053 (-0.137 to +0.029); gap - value -0.016 (-0.057 to +0.034)
+  2023                       n   515: value r -0.034 (-0.099 to +0.031); gap r +0.003 (-0.084 to +0.090); gap - value +0.037 (-0.030 to +0.114)
+  2024                       n   487: value r +0.139 (+0.060 to +0.234); gap r +0.147 (+0.049 to +0.252); gap - value +0.008 (-0.057 to +0.060)
+
+== second outcome: the game's margin
+  all                        n  3821: value r +0.013 (-0.015 to +0.040); gap r +0.010 (-0.019 to +0.040); gap - value -0.002 (-0.019 to +0.015)
+  QB                         n   185: value r +0.034 (-0.057 to +0.125); gap r +0.001 (-0.106 to +0.105); gap - value -0.033 (-0.092 to +0.025)
+
+== the sizes: cost per standard deviation of each (least squares, EPA a play)
+  value: +0.0038
+  gap: +0.0047
+  r of value with gap: +0.775

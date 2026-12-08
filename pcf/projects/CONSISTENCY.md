@@ -679,7 +679,7 @@ From [`voe/RESULTS.md`](voe/RESULTS.md). Season to season, with the share kept b
 | Receiver value (smoothed EPA a target) | player | 0.37 (0.28 to 0.45) | 91% | consistent, mostly the player's |
 | Lineman run credit by gap (even) | player | 0.31 | -4% | consistent, the line's |
 | Target share over the receiver's usual share, against a defender | player | 0.03 (-0.01 to 0.06) | 18% | noise |
-| Targets' zone rate against a defender | player | 0.35 (0.32 to 0.39) | 3% | consistent, the scheme's |
+| Targets' zone rate against a defender | player | 0.35 (0.32 to 0.39) | 3% | consistent, mostly the stadium scorer's (F621, D8) |
 | The unit term (offensive plus-minus, team sum by snap share) | team | 0.58 (0.50 to 0.64) | QB 70%, RB 87%, WR 77%, TE 81%, OL 93% | consistent (a trait), but last season's team rate in disguise (r 0.87); published, not summed (decision 0076) |
 | N9: cross-fitted on/off for rotating players | player | 0.07 at best (EPA) | | noise (F452) |
 
@@ -716,3 +716,5 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | Cushion, yards before contact, QB completion over expected, QB time to throw (N10b, ownership map) | player | season r 0.42, 0.26, 0.46, 0.67 | n/a | consistent; owner: unsettled, leans team |
 | A defender's targets over his group's rate a pass snap (N17, I592) | player (DB) | 0.80 season to season (0.57 within corner, free safety, strong safety); movers keep 96% | n/a | consistent, the player's |
 | A defender's yards a target over what the throw depth gets (N17, I592) | player (DB) | no real spread between defenders | n/a | noise |
+| A team's zone rate faced (D8, I581) | team | 0.41-0.49 season to season; road games only 0.15; a stadium's both defenses 0.68 | n/a | noise as a team trait: the stadium scorer's (F621) |
+| A receiver's job value, shipped EPA form (D8, I586) | player (WR) | 0.27; movers keep 22% (−29 to 77) | n/a | weak; doesn't travel (F626) |

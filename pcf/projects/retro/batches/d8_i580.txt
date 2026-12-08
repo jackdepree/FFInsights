@@ -1,0 +1,17 @@
+offense: 4,222 team-games, roles ['blocking tight end', 'deep threat', 'early-down back', 'inline tight end', 'no role', 'outside receiver', 'passing-down back', 'slot receiver']
+  share of snaps with no role last season: 0.13
+defense: 4,222 team-games, roles ['base defensive back', 'box linebacker', 'no role', 'pass rusher', 'run defender', 'slot defender']
+  share of snaps with no role last season: 0.11
+
+next game's margin, beside Elo and the two rating differences
+  relative ratings added: +0.02% (90% -0.28 to +0.28; 1,599 rows); copies' best +0.04% -> fail
+  by season (%): 2019 -0.3, 2020 +0.3, 2021 -0.6, 2022 -0.1, 2023 +0.3, 2024 +0.6
+
+offense's EPA a play, beside its rating and the opponent's defense
+  relative ratings added: -0.08% (90% -0.17 to +0.02; 3,198 rows); copies' best +0.08% -> fail
+  by season (%): 2019 -0.1, 2020 -0.1, 2021 -0.0, 2022 -0.0, 2023 -0.2, 2024 +0.0
+
+r of the relative rating with the plain rating: offense 0.959, defense 0.945
+
+the mix itself (each side's role shares, home minus away) in place of the relative ratings:
+  margin: -1.35% (90% -2.36 to -0.39; 1,599 rows)
