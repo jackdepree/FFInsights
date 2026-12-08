@@ -1,0 +1,156 @@
+player-seasons 2016-2024: 17,246; with a roles-archetypes role: 13,553
+
+== 1. every cell sorted again with effectiveness within role (season, group and fine role out; QB within position)
+air_target      WR  eff within position +0.05 -> within role +0.00 (-0.06 to +0.07): STYLE -> STYLE
+air_target      TE  eff within position +0.39 -> within role +0.38 (+0.28 to +0.48): system's -> system's
+air_target      RB  eff within position -0.23 -> within role -0.06 (-0.16 to +0.05): STYLE -> STYLE
+yac_catch       WR  eff within position +0.36 -> within role +0.39 (+0.34 to +0.45): TALENT -> TALENT
+yac_catch       TE  eff within position +0.27 -> within role +0.29 (+0.18 to +0.39): STYLE -> STYLE
+yac_catch       RB  eff within position +0.46 -> within role +0.44 (+0.36 to +0.51): TALENT -> TALENT
+yacoe_catch     WR  eff within position +0.41 -> within role +0.42 (+0.37 to +0.48): TALENT -> TALENT
+yacoe_catch     TE  eff within position +0.35 -> within role +0.36 (+0.26 to +0.46): TALENT -> TALENT
+yacoe_catch     RB  eff within position +0.41 -> within role +0.44 (+0.37 to +0.51): noise -> noise
+catch_oe        WR  eff within position +0.50 -> within role +0.52 (+0.48 to +0.56): system's -> system's
+catch_oe        TE  eff within position +0.33 -> within role +0.33 (+0.23 to +0.43): system's -> system's
+catch_oe        RB  eff within position +0.06 -> within role +0.14 (+0.06 to +0.21): noise -> noise
+screen_share    WR  eff within position +0.10 -> within role +0.14 (+0.06 to +0.20): STYLE -> STYLE
+screen_share    TE  eff within position +0.04 -> within role +0.06 (-0.05 to +0.16): STYLE -> STYLE
+screen_share    RB  eff within position +0.19 -> within role +0.16 (+0.06 to +0.26): usage/scorer -> usage/scorer
+deep_share      WR  eff within position +0.04 -> within role -0.02 (-0.08 to +0.03): STYLE -> STYLE
+deep_share      TE  eff within position +0.23 -> within role +0.24 (+0.12 to +0.35): usage/scorer -> usage/scorer
+deep_share      RB  eff within position +0.03 -> within role +0.12 (+0.02 to +0.21): usage/scorer -> usage/scorer
+qb_air          QB  eff within position +0.14 -> within role +0.14 (+0.05 to +0.23): STYLE -> STYLE
+qb_yac          QB  eff within position +0.35 -> within role +0.35 (+0.26 to +0.44): system's -> system's
+qb_yacoe        QB  eff within position +0.54 -> within role +0.54 (+0.47 to +0.61): system's -> system's
+qb_cpoe         QB  eff within position +0.72 -> within role +0.72 (+0.67 to +0.76): system's -> system's
+qb_scramble     QB  eff within position -0.01 -> within role -0.01 (-0.12 to +0.10): STYLE -> STYLE
+qb_ttt          QB  eff within position +0.10 -> within role +0.10 (-0.01 to +0.20): usage/scorer -> usage/scorer
+qb_pressure     QB  eff within position -0.27 -> within role -0.27 (-0.36 to -0.18): usage/scorer -> usage/scorer
+qb_screen       QB  eff within position -0.01 -> within role -0.01 (-0.11 to +0.09): usage/scorer -> usage/scorer
+qb_deep         QB  eff within position +0.12 -> within role +0.12 (+0.03 to +0.20): usage/scorer -> usage/scorer
+run_outside     RB  eff within position +0.17 -> within role +0.22 (+0.15 to +0.29): usage/scorer -> usage/scorer
+run_middle      RB  eff within position -0.14 -> within role -0.17 (-0.24 to -0.09): usage/scorer -> usage/scorer
+tackle_outside  DL  eff within position +0.18 -> within role +0.14 (+0.08 to +0.19): usage/scorer -> usage/scorer
+tackle_outside  LB  eff within position -0.09 -> within role -0.03 (-0.08 to +0.04): usage/scorer -> usage/scorer
+tackle_outside  DB  eff within position +0.18 -> within role +0.18 (+0.12 to +0.24): usage/scorer -> usage/scorer
+tackle_middle   DL  eff within position -0.03 -> within role +0.02 (-0.04 to +0.07): usage/scorer -> usage/scorer
+tackle_middle   LB  eff within position +0.02 -> within role +0.01 (-0.05 to +0.06): usage/scorer -> usage/scorer
+tackle_middle   DB  eff within position -0.11 -> within role -0.11 (-0.16 to -0.04): usage/scorer -> usage/scorer
+assisted_share  DL  eff within position -0.51 -> within role -0.45 (-0.48 to -0.41): TALENT -> TALENT
+assisted_share  LB  eff within position -0.28 -> within role -0.21 (-0.26 to -0.16): noise -> noise
+assisted_share  DB  eff within position -0.28 -> within role -0.28 (-0.33 to -0.24): STYLE -> STYLE
+shotgun         QB  eff within position -0.12 -> within role -0.12 (-0.23 to +0.01): usage/scorer -> usage/scorer
+shotgun         RB  eff within position -0.01 -> within role -0.41 (-0.47 to -0.35): STYLE -> TALENT  <== CHANGED
+shotgun         WR  eff within position -0.17 -> within role -0.12 (-0.19 to -0.06): usage/scorer -> usage/scorer
+shotgun         TE  eff within position +0.41 -> within role +0.13 (+0.04 to +0.21): TALENT -> STYLE  <== CHANGED
+shotgun         OL  eff within position +nan -> within role +nan (+nan to +nan): team's (no effectiveness measure) -> team's (no effectiveness measure)
+pers_11         QB  eff within position -0.14 -> within role -0.14 (-0.24 to -0.04): usage/scorer -> usage/scorer
+pers_11         RB  eff within position +0.18 -> within role -0.34 (-0.41 to -0.27): STYLE -> TALENT  <== CHANGED
+pers_11         WR  eff within position -0.13 -> within role -0.07 (-0.13 to -0.00): usage/scorer -> usage/scorer
+pers_11         TE  eff within position +0.28 -> within role -0.07 (-0.15 to +0.01): STYLE -> STYLE
+pers_11         OL  eff within position +nan -> within role +nan (+nan to +nan): team's (no effectiveness measure) -> team's (no effectiveness measure)
+pers_heavy      QB  eff within position +0.15 -> within role +0.15 (+0.04 to +0.26): usage/scorer -> usage/scorer
+pers_heavy      RB  eff within position -0.17 -> within role +0.33 (+0.24 to +0.40): STYLE -> TALENT  <== CHANGED
+pers_heavy      WR  eff within position +0.17 -> within role +0.11 (+0.05 to +0.17): usage/scorer -> usage/scorer
+pers_heavy      TE  eff within position -0.28 -> within role +0.08 (-0.01 to +0.16): STYLE -> STYLE
+pers_heavy      OL  eff within position +nan -> within role +nan (+nan to +nan): team's (no effectiveness measure) -> team's (no effectiveness measure)
+nickel_share    DL  eff within position +0.18 -> within role +0.17 (+0.13 to +0.21): usage/scorer -> usage/scorer
+nickel_share    LB  eff within position -0.08 -> within role -0.02 (-0.06 to +0.04): usage/scorer -> usage/scorer
+nickel_share    DB  eff within position -0.02 -> within role -0.01 (-0.05 to +0.02): usage/scorer -> usage/scorer
+dime_share      DL  eff within position +0.25 -> within role +0.20 (+0.16 to +0.24): usage/scorer -> usage/scorer
+dime_share      LB  eff within position +0.32 -> within role +0.15 (+0.10 to +0.20): system's -> usage/scorer  <== CHANGED
+dime_share      DB  eff within position +0.05 -> within role +0.05 (+0.01 to +0.09): usage/scorer -> usage/scorer
+field_ttt       QB  eff within position +0.09 -> within role +0.09 (-0.02 to +0.18): usage/scorer -> usage/scorer
+field_ttt       RB  eff within position -0.17 -> within role -0.10 (-0.17 to -0.02): usage/scorer -> usage/scorer
+field_ttt       WR  eff within position +0.04 -> within role +0.03 (-0.02 to +0.08): usage/scorer -> usage/scorer
+field_ttt       TE  eff within position -0.11 -> within role -0.00 (-0.07 to +0.06): usage/scorer -> usage/scorer
+field_ttt       OL  eff within position +nan -> within role +nan (+nan to +nan): team's (no effectiveness measure) -> team's (no effectiveness measure)
+field_ttt       DL  eff within position -0.01 -> within role +0.02 (-0.02 to +0.06): usage/scorer -> usage/scorer
+field_ttt       LB  eff within position +0.02 -> within role -0.01 (-0.06 to +0.05): STYLE -> STYLE
+field_ttt       DB  eff within position +0.05 -> within role +0.05 (+0.01 to +0.09): usage/scorer -> usage/scorer
+field_pressure  QB  eff within position -0.29 -> within role -0.29 (-0.37 to -0.20): usage/scorer -> usage/scorer
+field_pressure  RB  eff within position -0.24 -> within role -0.26 (-0.32 to -0.19): STYLE -> STYLE
+field_pressure  WR  eff within position -0.05 -> within role -0.04 (-0.09 to +0.02): usage/scorer -> usage/scorer
+field_pressure  TE  eff within position +0.07 -> within role +0.02 (-0.05 to +0.11): usage/scorer -> usage/scorer
+field_pressure  OL  eff within position +nan -> within role +nan (+nan to +nan): team's (no effectiveness measure) -> team's (no effectiveness measure)
+field_pressure  DL  eff within position +0.40 -> within role +0.30 (+0.26 to +0.34): system's -> system's
+field_pressure  LB  eff within position +0.20 -> within role +0.08 (+0.04 to +0.12): usage/scorer -> usage/scorer
+field_pressure  DB  eff within position +0.07 -> within role +0.07 (+0.03 to +0.10): usage/scorer -> usage/scorer
+field_man       QB  eff within position +0.13 -> within role +0.13 (+0.02 to +0.23): usage/scorer -> usage/scorer
+field_man       RB  eff within position -0.03 -> within role -0.04 (-0.12 to +0.02): usage/scorer -> usage/scorer
+field_man       WR  eff within position -0.04 -> within role -0.03 (-0.09 to +0.03): usage/scorer -> usage/scorer
+field_man       TE  eff within position +0.08 -> within role -0.00 (-0.07 to +0.07): usage/scorer -> usage/scorer
+field_man       OL  eff within position +nan -> within role +nan (+nan to +nan): team's (no effectiveness measure) -> team's (no effectiveness measure)
+field_man       DL  eff within position +0.04 -> within role -0.01 (-0.06 to +0.05): usage/scorer -> usage/scorer
+field_man       LB  eff within position +0.13 -> within role +0.06 (+0.00 to +0.11): STYLE -> STYLE
+field_man       DB  eff within position +0.04 -> within role +0.03 (-0.01 to +0.08): usage/scorer -> usage/scorer
+cells that changed sort: 5 (Claude 60% for 5+); TE shotgun: ['STYLE'] (Claude 75% it leaves talent)
+the sort, counted (within role): usage/scorer 44; STYLE 15; TALENT 8; system's 7; team's (no effectiveness measure) 6; noise 3
+
+== 2. H195: sort on seasons through 2020, forecast movers' next seasons 2021-2024
+  early sort QB: talent []; style ['qb_scramble']
+  early sort RB: talent ['shotgun', 'pers_11', 'pers_heavy']; style ['air_target']
+  early sort WR: talent ['yac_catch', 'yacoe_catch']; style ['air_target', 'screen_share', 'deep_share', 'field_pressure']
+  early sort TE: talent ['yacoe_catch', 'deep_share']; style ['yac_catch', 'shotgun']
+  early sort OL: talent []; style []
+  early sort DL: talent ['assisted_share']; style []
+  early sort LB: talent []; style ['tackle_outside', 'dime_share', 'field_man']
+  early sort DB: talent []; style ['assisted_share']
+  QB: skipped (talent 0, style 1 cells; both needed)
+  DL: skipped (talent 1, style 0 cells; both needed)
+  LB: skipped (talent 0, style 3 cells; both needed)
+  DB: skipped (talent 0, style 1 cells; both needed)
+  groups used: RB (talent ['shotgun', 'pers_11', 'pers_heavy'], style ['air_target']; train pairs 220, test movers 52) | WR (talent ['yac_catch', 'yacoe_catch'], style ['air_target', 'screen_share', 'deep_share', 'field_pressure']; train pairs 330, test movers 70) | TE (talent ['yacoe_catch', 'deep_share'], style ['yac_catch', 'shotgun']; train pairs 111, test movers 25)
+  next season's effectiveness (within role), movers 2021-2024 pooled (147 rows): talent +0.53%, style -1.69%; talent minus style +2.22 points (90% -1.24 to +5.35)
+      RB: n 52; talent +4.05%, style +4.66%
+      WR: n 70; talent -1.74%, style -5.96%
+      TE: n 25; talent +7.55%, style +13.24%
+  next season's usage, movers 2021-2024 pooled (147 rows): talent +3.52%, style -8.33%; talent minus style +11.85 points (90% -6.45 to +27.36)
+      RB: n 52; talent +6.51%, style -10.97%
+      WR: n 70; talent -3.04%, style -4.39%
+      TE: n 25; talent +6.47%, style +4.97%
+H195 as registered (talent beats style on effectiveness with the interval above 0, AND style at least as good on usage): failed
+  part 1 (effectiveness): no; part 2 (style at least as good on usage): no
+
+== 3. the obvious-input check (movers 2021-2024, 147 rows): own last effectiveness and the role table +10.98%; with talent +13.12%; talent adds +2.14 points (90% +0.15 to +4.39); Claude 30% it clearly adds
+
+== 4. play-by-play measures, 2009-2024 (more movers); kept and follows
+air_target      WR  2009-2024: movers  238, stayers +0.69, movers +0.56 (+0.48), kept   81% (69 to 92) FOLLOWS | 2016-2024 FOLLOWS (141 movers)
+air_target      TE  2009-2024: movers   80, stayers +0.58, movers +0.25 (+0.09), kept   42% (17 to 65) ------- | 2016-2024 ------- (42 movers)
+air_target      RB  2009-2024: movers   51, stayers +0.53, movers +0.45 (+0.22), kept   84% (42 to 128) FOLLOWS | 2016-2024 FOLLOWS (31 movers)
+yac_catch       WR  2009-2024: movers  238, stayers +0.43, movers +0.32 (+0.19), kept   75% (44 to 107) FOLLOWS | 2016-2024 FOLLOWS (141 movers)
+yac_catch       TE  2009-2024: movers   80, stayers +0.44, movers +0.32 (+0.07), kept   73% (19 to 114) FOLLOWS | 2016-2024 FOLLOWS (42 movers)
+yac_catch       RB  2009-2024: movers   51, stayers +0.17, movers +0.16 (-0.07), kept   99% (-52 to 295) ------- | 2016-2024 FOLLOWS (31 movers)
+yacoe_catch     WR  2009-2024: movers  238, stayers +0.29, movers +0.24 (+0.11), kept   81% (37 to 137) FOLLOWS | 2016-2024 FOLLOWS (141 movers)
+yacoe_catch     TE  2009-2024: movers   80, stayers +0.36, movers +0.21 (-0.01), kept   59% (-3 to 120) ------- | 2016-2024 FOLLOWS (42 movers)
+yacoe_catch     RB  2009-2024: movers   51, stayers +0.06, movers +0.21 (-0.02), kept  334% (-1181 to 1494) ------- | 2016-2024 ------- (31 movers)
+catch_oe        WR  2009-2024: movers  238, stayers +0.28, movers +0.08 (-0.02), kept   28% (-12 to 72) ------- | 2016-2024 ------- (141 movers)
+catch_oe        TE  2009-2024: movers   80, stayers +0.28, movers +0.06 (-0.14), kept   21% (-51 to 100) ------- | 2016-2024 ------- (42 movers)
+catch_oe        RB  2009-2024: movers   51, stayers +0.02, movers +0.13 (-0.05), kept  613% (-1800 to 1423) ------- | 2016-2024 ------- (31 movers)
+qb_air          QB  2009-2024: movers   67, stayers +0.42, movers +0.30 (+0.10), kept   72% (23 to 124) FOLLOWS | 2016-2024 FOLLOWS (43 movers)
+qb_yac          QB  2009-2024: movers   67, stayers +0.34, movers -0.02 (-0.24), kept   -4% (-77 to 79) ------- | 2016-2024 ------- (43 movers)
+qb_yacoe        QB  2009-2024: movers   67, stayers +0.32, movers -0.09 (-0.32), kept  -27% (-122 to 65) ------- | 2016-2024 ------- (43 movers)
+qb_cpoe         QB  2009-2024: movers   67, stayers +0.49, movers +0.12 (-0.13), kept   25% (-29 to 73) ------- | 2016-2024 ------- (43 movers)
+qb_scramble     QB  2009-2024: movers   67, stayers +0.82, movers +0.81 (+0.71), kept   99% (88 to 107) FOLLOWS | 2016-2024 FOLLOWS (43 movers)
+run_outside     RB  2009-2024: movers  139, stayers +0.63, movers +0.16 (+0.02), kept   25% (5 to 44) ------- | 2016-2024 ------- (84 movers)
+run_middle      RB  2009-2024: movers  139, stayers +0.65, movers +0.04 (-0.09), kept    6% (-14 to 26) ------- | 2016-2024 ------- (84 movers)
+tackle_outside  DL  2009-2024: movers  202, stayers +0.45, movers +0.20 (+0.09), kept   43% (20 to 67) ------- | 2016-2024 ------- (132 movers)
+tackle_outside  LB  2009-2024: movers  216, stayers +0.39, movers +0.20 (+0.08), kept   51% (21 to 81) FOLLOWS | 2016-2024 ------- (130 movers)
+tackle_outside  DB  2009-2024: movers  155, stayers +0.36, movers +0.16 (+0.04), kept   44% (8 to 77) ------- | 2016-2024 ------- (93 movers)
+tackle_middle   DL  2009-2024: movers  202, stayers +0.45, movers -0.09 (-0.21), kept  -20% (-47 to 6) ------- | 2016-2024 ------- (132 movers)
+tackle_middle   LB  2009-2024: movers  216, stayers +0.53, movers +0.00 (-0.11), kept    0% (-19 to 21) ------- | 2016-2024 ------- (130 movers)
+tackle_middle   DB  2009-2024: movers  155, stayers +0.45, movers +0.04 (-0.10), kept    9% (-20 to 36) ------- | 2016-2024 ------- (93 movers)
+assisted_share  DL  2009-2024: movers  290, stayers +0.46, movers +0.26 (+0.17), kept   58% (38 to 75) FOLLOWS | 2016-2024 FOLLOWS (183 movers)
+assisted_share  LB  2009-2024: movers  296, stayers +0.39, movers +0.08 (-0.02), kept   20% (-3 to 44) ------- | 2016-2024 ------- (180 movers)
+assisted_share  DB  2009-2024: movers  507, stayers +0.47, movers +0.37 (+0.30), kept   79% (65 to 93) FOLLOWS | 2016-2024 FOLLOWS (303 movers)
+
+== 5. tackle measures on road games only (his home scorer drops out)
+assisted_share  DL: pairs 679, movers 138; stayers +0.20, movers +0.16 (+0.03 to +0.27); kept 81% -------
+assisted_share  LB: pairs 720, movers 161; stayers +0.09, movers -0.03 (-0.17 to +0.10); kept -39% -------
+assisted_share  DB: pairs 1163, movers 265; stayers +0.31, movers +0.24 (+0.13 to +0.34); kept 77% FOLLOWS
+tackle_outside  DL: pairs 491, movers 94; stayers +0.27, movers +0.07 (-0.13 to +0.25); kept 25% -------
+tackle_outside  LB: pairs 546, movers 116; stayers +0.04, movers +0.12 (-0.03 to +0.26); kept 324% -------
+tackle_outside  DB: pairs 376, movers 78; stayers +0.08, movers +0.11 (-0.06 to +0.30); kept 130% -------
+tackle_middle   DL: pairs 491, movers 94; stayers +0.07, movers -0.22 (-0.36 to -0.03); kept -327% -------
+tackle_middle   LB: pairs 546, movers 116; stayers +0.16, movers +0.06 (-0.08 to +0.19); kept 39% -------
+tackle_middle   DB: pairs 376, movers 78; stayers +0.11, movers +0.24 (+0.08 to +0.40); kept 220% -------

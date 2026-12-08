@@ -57,7 +57,7 @@
 | # | Hunch | CEO | Claude | Result | Verdict (H194 and H196 closed by the CEO as proposed, 2026-12-08) |
 |---|---|---|---|---|---|
 | H194 | A defender's assisted tackle share follows him, not his team | 55% | 40% | Pooled (position and season out): stayers +0.38, movers +0.29 (+0.22 to +0.35), **kept 76%** (61 to 94); the race: own +0.29 against the new team's +0.17, difference +0.03 to +0.21. By group: DB follows (91%), DL follows (71%), LB doesn't (−11%, noise at the split-half). **The scorer:** a stadium's assisted share (every team tackling there) repeats r +0.76, a defense's road games +0.13; **on his road games only** (added after the first run, so the home scorer drops out): stayers +0.23, movers +0.16 (+0.10 to +0.22), kept 70% (39 to 103); DL 81%, DB 76%, LB −11% | **Held** (real): the player's part survives on road games, at about two thirds of the repeat; the rest is the home scorer's |
-| H195 | Follows and effective is talent; follows and not effective is style | 65% | 55% | The sort runs and splits cleanly (17 style, 6 talent). Its forecast test (talent predicts a mover's new efficiency, style his usage) is the second look | **Open**, the second look |
+| H195 | Follows and effective is talent; follows and not effective is style | 65% | 55% | The sort runs and splits cleanly (17 style, 6 talent). Second look: talent minus style on movers' next effectiveness +2.2 points (−1.2 to +5.4), style no better on usage; talent adds +2.1 points (+0.2 to +4.4) beside the obvious inputs | **Proposed: failed as worded, real in part** (the CEO closes) |
 | H196 | Separation follows a WR and goes with being effective, so it's talent | 60% | 25% (50% follows) | Follows: stayers +0.52, movers +0.58, **kept 111%** (92 to 131). Effective: raw r +0.05, depth held fixed +0.08 (+0.02 to +0.15) | **Failed as worded, real in part:** it follows, and by H195's sort it's style |
 
 **Claude's side bets** (written first):
@@ -97,3 +97,76 @@ Split-half repeat within a season (odd weeks against even weeks):
 - **Road-only tackle measures.**
 - **The play-by-play measures reaching back to 2009,** for more movers.
 - **The obvious-input check** beside roles-archetypes' role table.
+
+## The second look (2026-12-08)
+
+Pass rules and odds were committed before the run (BRIEF.md, "The second look's pass rules and odds", commit 9064010). Script: `explore/second_look.py`; output: `explore/second_look.txt` and `explore/second_look_cells.csv`. 13,553 of 17,246 player-seasons have a roles-archetypes role; the rest (QBs, OL, thin seasons) are demeaned within position.
+
+### 1. Effectiveness within role
+
+**5 cells changed sort** (Claude 60% for 5+: held). **TE shotgun left talent** for style (Claude 75%: held): its link to effectiveness fell from +0.41 to +0.13 once role is out, so the first look's case against (point 1) was right.
+
+| Cell | Within position | Within role | Sort |
+|---|---|---|---|
+| shotgun, TE | +0.41 | +0.13 | talent → style |
+| shotgun, RB | −0.01 | −0.41 | style → talent |
+| 11 personnel, RB | +0.18 | −0.34 | style → talent |
+| heavy personnel, RB | −0.17 | +0.33 | style → talent |
+| dime share, LB | +0.32 | +0.15 | system's → usage/scorer |
+
+The new count: usage/scorer 44, style 15, **talent 8**, system's 7, OL team's 6, noise 3.
+
+**Against the frame:** the three RB cells. Within a role (early-down back, passing-down back), the back who plays more of his snaps in shotgun and 11 personnel gains fewer scrimmage yards a snap. I read this as **usage, not talent**: a back on the field for passing downs touches the ball less often per snap, and the role table only splits backs coarsely. These cells pass the sort's rule but fail the football sanity check (rule h), so they're flagged, and they drag on H195's RB test below.
+
+### 2. H195's forecast test
+
+Sorted on pairs starting 2016-2019 (effectiveness through 2020). Ridge fits trained on pairs starting 2016-2019, scored on movers whose next season is 2021-2024, as the share of squared error removed.
+
+- **Only RB, WR and TE had both talent and style cells** in the early sort. QB had no talent cell; DL, LB and DB lacked one side. 147 test movers in all (RB 52, WR 70, TE 25).
+- **Next season's effectiveness:** talent +0.5%, style −1.7%; **talent minus style +2.2 points (90% −1.2 to +5.4)**. A tie. Claude's size: +3 (80% −1 to +8), in range.
+- **Next season's usage:** talent +3.5%, style −8.3%; talent minus style +11.9 points (90% −6.5 to +27.4). Style didn't beat talent on usage (Claude 70% it would: failed). The point estimate is talent's, but it's a tie.
+- By group, style beat talent on effectiveness for RB and TE; talent won only for WR (where talent is YAC and YACOE).
+
+**H195 as registered: failed.** Neither part held. **Real?** In part: see the obvious-input check. **Pays?** Not as a talent-against-style split, on 147 movers.
+
+### 3. The obvious-input check
+
+Own last effectiveness plus roles-archetypes' t0-t5: +11.0%. Adding the talent cells: +13.1%. **Talent adds +2.1 points (90% +0.2 to +4.4)**: a clear gain. Claude gave 30% it would clearly add, size +1 (80% −1 to +4), so the size landed in range and the call went against me. Two caveats: the RB "talent" cells are the suspect personnel cells above, and 147 rows is small.
+
+### 4. Play-by-play measures from 2009
+
+About 1.6 times the movers (WR 238, TE 80, RB 51, QB 67, defenders 155-507).
+
+- **QB CPOE still doesn't follow** (kept 25%, −29 to 73; Claude 65%: held). QB YAC and YACOE don't either. QB air yards and scramble rate do.
+- **Verdicts agree with 2016-2024 in 23 of 26 cells.** The three that differ:
+  - RB YAC loses "follows";
+  - TE YACOE loses "follows";
+  - LB tackle-outside gains it (kept 51%, just over the bar).
+- WR catch over expected doesn't follow either way.
+
+### 5. Tackle measures on road games only
+
+- **Assisted share survives the road for DB** (kept 77%, follows).
+- **For DL it's borderline:** movers +0.16 (+0.03 to +0.27), kept 81%, but stayers +0.20, at the bar.
+- **It fails for LB,** as before.
+- **Run-direction tackle shares don't follow on the road for any group.** Their home-game repeat was the scorer and the scheme.
+
+### The case against, second look
+
+1. **147 test movers across three groups.** The forecast test can't separate gains of a few points; every interval spans zero except the obvious-input check's.
+2. **The early sort drifts:** RB personnel became "talent" only because of the role demeaning, which I read as usage.
+3. **Ridge on 1 to 4 features per group** is a light test. A build would use more seasons of training and the walk-forward harness.
+
+### What this changes
+
+**H195** (proposed for the CEO to close): **failed as worded, real in part.**
+- Talent cells add about 2 points beside the obvious inputs.
+- The talent/style split doesn't forecast differently on movers. Style doesn't own usage.
+
+**For the brief:** the player-style table's value is as **features beside roles-archetypes** (option 1). The value is not in a talent-against-style label. The features to carry are:
+- WR YAC and YACOE;
+- QB scramble and air yards;
+- pass-catchers' depth and screen share;
+- DB and DL assisted share on road games.
+
+The RB personnel cells stay out until a finer role table exists.
