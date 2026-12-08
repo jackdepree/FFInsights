@@ -203,10 +203,10 @@ MEMORY_GB: dict[str, float] = {
     "availability": 2.0,
     "player-opportunity": 1.3,
     "qb-talent": 1.2,
-    "vacated-live": 1.4,
-    "line-play": 2.3,
-    "dline-play": 2.6,
-    "game-replay": 0.6,
+    "vacated-live": 1.0,
+    "line-play": 1.6,
+    "dline-play": 1.9,
+    "game-replay": 0.4,
 }
 DEFAULT_MEMORY_GB = 1.0
 PEAK = "peak memory GB"
