@@ -1,0 +1,21 @@
+test,season,value,unit
+PASS RULE: man rate and coverage value,2020,-2.091478710424699,gain_pct
+PASS RULE: man rate and coverage value,2021,0.6102036495968965,gain_pct
+PASS RULE: man rate and coverage value,2022,0.8734815650654704,gain_pct
+PASS RULE: man rate and coverage value,2023,0.42944911652563755,gain_pct
+PASS RULE: man rate and coverage value,2024,0.8890555177096249,gain_pct
+man rate alone,2020,-1.990342355630359,gain_pct
+man rate alone,2021,0.25575836243398875,gain_pct
+man rate alone,2022,0.23270163396241772,gain_pct
+man rate alone,2023,0.39836191817014255,gain_pct
+man rate alone,2024,0.3240670578848803,gain_pct
+coverage value alone,2020,-0.06467249471464598,gain_pct
+coverage value alone,2021,0.3597153989064461,gain_pct
+coverage value alone,2022,0.6196521881847827,gain_pct
+coverage value alone,2023,0.0620578127072835,gain_pct
+coverage value alone,2024,0.6114225964902409,gain_pct
+SECOND: man rate and coverage value beside Elo,2020,-2.5116196199095997,gain_pct
+SECOND: man rate and coverage value beside Elo,2021,0.30429239065992153,gain_pct
+SECOND: man rate and coverage value beside Elo,2022,0.2305282420182575,gain_pct
+SECOND: man rate and coverage value beside Elo,2023,0.21012997339444617,gain_pct
+SECOND: man rate and coverage value beside Elo,2024,-1.5873478641471817,gain_pct

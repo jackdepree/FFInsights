@@ -1,0 +1,37 @@
+test,season,value,unit
+PASS RULE: beside participation and qb-talent,2019,-0.5054465005160935,gain_pct
+PASS RULE: beside participation and qb-talent,2020,0.10843836295927334,gain_pct
+PASS RULE: beside participation and qb-talent,2021,0.4767047167605565,gain_pct
+PASS RULE: beside participation and qb-talent,2022,0.7370953704203487,gain_pct
+PASS RULE: beside participation and qb-talent,2023,0.4679815679612176,gain_pct
+PASS RULE: beside participation and qb-talent,2024,0.3596000913540731,gain_pct
+beside participation alone,2019,-0.49004978869868765,gain_pct
+beside participation alone,2020,2.7088066153754253,gain_pct
+beside participation alone,2021,0.7853820701879677,gain_pct
+beside participation alone,2022,1.7054671460828064,gain_pct
+beside participation alone,2023,0.6784709380125098,gain_pct
+beside participation alone,2024,0.02754233220726432,gain_pct
+beside the crude forecast,2019,-0.13545515502215721,gain_pct
+beside the crude forecast,2020,0.8766582579477378,gain_pct
+beside the crude forecast,2021,0.10107539635796359,gain_pct
+beside the crude forecast,2022,2.31151521142845,gain_pct
+beside the crude forecast,2023,1.505550124582189,gain_pct
+beside the crude forecast,2024,0.8322008736024955,gain_pct
+beside every expert and qb-talent,2019,-0.07633285103572085,gain_pct
+beside every expert and qb-talent,2020,0.1850356740308423,gain_pct
+beside every expert and qb-talent,2021,0.7421531627890943,gain_pct
+beside every expert and qb-talent,2022,0.8665215692159611,gain_pct
+beside every expert and qb-talent,2023,0.1044785831813222,gain_pct
+beside every expert and qb-talent,2024,0.46876602726769745,gain_pct
+raw QBR beside participation and qb-talent,2019,-0.33603842899094793,gain_pct
+raw QBR beside participation and qb-talent,2020,0.11160080043806087,gain_pct
+raw QBR beside participation and qb-talent,2021,0.4528247836746879,gain_pct
+raw QBR beside participation and qb-talent,2022,0.8140790004319332,gain_pct
+raw QBR beside participation and qb-talent,2023,0.2518065130398095,gain_pct
+raw QBR beside participation and qb-talent,2024,0.4033945629011715,gain_pct
+raw QBR beside every expert and qb-talent,2019,0.01227822519681565,gain_pct
+raw QBR beside every expert and qb-talent,2020,0.21573109058459217,gain_pct
+raw QBR beside every expert and qb-talent,2021,0.7035288323246514,gain_pct
+raw QBR beside every expert and qb-talent,2022,0.9869357716988048,gain_pct
+raw QBR beside every expert and qb-talent,2023,-0.18899541191630398,gain_pct
+raw QBR beside every expert and qb-talent,2024,0.5353253040006334,gain_pct

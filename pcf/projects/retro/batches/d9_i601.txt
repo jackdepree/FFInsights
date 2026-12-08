@@ -1,0 +1,20 @@
+  participation history: participation/trees_week/2abc96bcab5047f5b7d505416f538b0f
+team-games with a poured share, 2019-2024: 2323
+
+== Margin (next game, walk-forward from 2017)
+  PASS RULE: replacement value beside Elo: -1.56% (90% -2.56 to -0.60)
+      by season: 19:-3.03 20:-2.4 21:-2.51 22:+0.321 23:-1.79 24:+0.611
+  missing value beside Elo: -1.30% (90% -2.42 to -0.24)
+      by season: 19:+0.696 20:-1.02 21:-0.829 22:-3.11 23:-2.26 24:-1.65
+  replacement value beside Elo and flags: -1.20% (90% -2.03 to -0.38)
+      by season: 19:-2.01 20:-1.85 21:-2.44 22:+1.03 23:-2.09 24:+0.708
+  replacement value beside Elo and the missing value: -1.53% (90% -2.54 to -0.59)
+      by season: 19:-3.84 20:-2.69 21:-2.04 22:+1.53 23:-1.87 24:+0.323
+  participation's rise (skill) beside Elo: -0.70% (90% -1.24 to -0.14)
+      by season: 19:-1.91 20:-0.205 21:-0.867 22:-0.567 23:-0.911 24:+0.412
+
+== Second outcome: a team's offensive EPA a play, beside its rating and the opponent's defense
+  SECOND: replacement value beside the ratings: -0.17% (90% -0.54 to +0.19)
+      by season: 19:-0.225 20:-0.69 21:-0.565 22:+0.491 23:-0.343 24:+0.453
+  missing value beside the ratings: +0.06% (90% -0.31 to +0.45)
+      by season: 19:-0.459 20:-0.235 21:+0.584 22:+0.198 23:-0.49 24:+0.767

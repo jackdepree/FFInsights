@@ -1,0 +1,24 @@
+
+== QB: 485 absence games 2016-2024, 476 matched (9 with no match), 6.5 matched games each
+  form before the absence -0.054 EPA a play (all games -0.003); form gap to the matches -0.0015
+  PASS RULE: EPA a play less matched games': -0.059 (90% -0.076 to -0.041)
+      by season: 16:-0.0836 17:-0.0897 18:-0.0129 19:-0.0588 20:-0.0976 21:-0.0439 22:-0.0499 23:-0.0425 24:-0.0563
+  SECOND: margin less matched games' (points): -3.08 (90% -4.67 to -1.54)
+      by season: 16:-1.44 17:-3.38 18:+0.324 19:-4.33 20:-6.59 21:-1.92 22:-0.692 23:-1.86 24:-7.19
+  unmatched before and after (game less last-8 form): -0.040 (90% -0.055 to -0.026)
+  matched, adjusted for the opponent's defense: -0.062 (90% -0.080 to -0.045)
+  [added after] health absences only (Out, Doubtful or off the roster) (214): EPA a play -0.081 (90% -0.108 to -0.055); margin -4.38 (90% -6.56 to -2.16)
+  [added after] health, weeks 1-16 only (182): EPA a play -0.074 (90% -0.103 to -0.046); margin -4.43 (90% -6.83 to -2.02)
+  [added after] other absences (benched, rested, healthy) (262): EPA a play -0.040 (90% -0.064 to -0.017); margin -2.01 (90% -4.01 to -0.12)
+
+== lead back: 389 absence games 2016-2024, 388 matched (1 with no match), 6.9 matched games each
+  form before the absence -0.004 EPA a play (all games -0.003); form gap to the matches +0.0002
+  PASS RULE: EPA a play less matched games': -0.027 (90% -0.049 to -0.006)
+      by season: 16:-0.034 17:-0.0912 18:+0.047 19:-0.102 20:-0.0092 21:-0.0273 22:-0.0397 23:-0.0629 24:+0.0312
+  SECOND: margin less matched games' (points): -1.48 (90% -2.83 to -0.17)
+      by season: 16:-2 17:-4.22 18:+0.893 19:-0.77 20:+0.194 21:-3.03 22:+1.68 23:-3.3 24:-2.22
+  unmatched before and after (game less last-8 form): -0.030 (90% -0.049 to -0.012)
+  matched, adjusted for the opponent's defense: -0.026 (90% -0.047 to -0.006)
+  [added after] health absences only (Out, Doubtful or off the roster) (281): EPA a play -0.034 (90% -0.059 to -0.011); margin -1.47 (90% -2.95 to -0.06)
+  [added after] health, weeks 1-16 only (234): EPA a play -0.036 (90% -0.060 to -0.010); margin -1.20 (90% -2.83 to +0.32)
+  [added after] other absences (benched, rested, healthy) (107): EPA a play -0.009 (90% -0.048 to +0.029); margin -1.51 (90% -4.53 to +1.46)

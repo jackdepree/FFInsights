@@ -1,0 +1,15 @@
+k (chances) chosen on earlier seasons, by season: {2013: 50.0, 2014: 50.0, 2015: 50.0, 2016: 50.0, 2017: 50.0, 2018: 50.0, 2019: 50.0, 2020: 50.0, 2021: 50.0, 2022: 50.0, 2023: 50.0, 2024: 50.0, 2012: 50.0}
+  raw           beside crude    gain +1.351% (+0.248 to +2.363) range score +0.728% (+0.052 to +1.373) copies' max +0.160% cover 0.93
+  raw           beside experts  gain +2.478% (+1.201 to +3.689) range score +0.806% (+0.063 to +1.528) copies' max +0.154% cover 0.93
+  relative      beside crude    gain +1.081% (+0.037 to +2.110) range score +0.560% (-0.085 to +1.203) copies' max +0.073% cover 1.00
+  relative      beside experts  gain +2.482% (+1.218 to +3.681) range score +0.837% (+0.124 to +1.522) copies' max +0.094% cover 1.00
+  shrunk_level  beside crude    gain +1.554% (+0.468 to +2.546) range score +0.789% (+0.148 to +1.429) copies' max +0.063% cover 1.00
+  shrunk_level  beside experts  gain +2.655% (+1.407 to +3.834) range score +0.823% (+0.087 to +1.512) copies' max +0.079% cover 1.00
+  HEAD TO HEAD relative      over raw, beside crude    -0.273% (-0.663 to +0.139) range score -0.169% (-0.419 to +0.089) rows 3413
+      by season: 19:+0.05 20:-0.21 21:-0.45 22:+0.02 23:+0.17 24:-1.16
+  HEAD TO HEAD relative      over raw, beside experts  +0.004% (-0.391 to +0.401) range score +0.032% (-0.299 to +0.348) rows 3413
+      by season: 19:+0.20 20:+0.14 21:-0.54 22:-0.03 23:+0.82 24:-0.42
+  HEAD TO HEAD shrunk_level  over raw, beside crude    +0.206% (-0.029 to +0.444) range score +0.062% (-0.165 to +0.294) rows 3413
+      by season: 19:-0.18 20:+1.47 21:-0.29 22:+0.02 23:-0.06 24:+0.20
+  HEAD TO HEAD shrunk_level  over raw, beside experts  +0.181% (-0.024 to +0.390) range score +0.018% (-0.166 to +0.194) rows 3413
+      by season: 19:-0.07 20:+0.80 21:-0.27 22:+0.20 23:+0.16 24:+0.20

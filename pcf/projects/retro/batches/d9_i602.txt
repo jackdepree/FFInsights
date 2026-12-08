@@ -1,0 +1,16 @@
+team-games 3198; with a coach's man rate 0.80; tests [2020, 2021, 2022, 2023, 2024], fit from 2019
+man rate sd 0.0844; cover sum sd 0.0119; target sd 0.206 EPA a pass
+
+== Defense's EPA a pass allowed, next 3 games, beside team-efficiency's def_pass (team-seasons resampled)
+  PASS RULE: man rate and coverage value: +0.14% (90% -0.74 to +0.93)
+      by season: 20:-2.09 21:+0.61 22:+0.873 23:+0.429 24:+0.889
+  the same, season-weeks resampled: +0.14% (90% -0.29 to +0.56)
+  man rate alone: -0.15% (90% -0.93 to +0.52)
+      by season: 20:-1.99 21:+0.256 22:+0.233 23:+0.398 24:+0.324
+  coverage value alone: +0.31% (90% -0.10 to +0.70)
+      by season: 20:-0.0647 21:+0.36 22:+0.62 23:+0.0621 24:+0.611
+  copies' best +0.21%; the real gain +0.14% beats 18 of 19
+
+== Second outcome: the margin, beside Elo (walk-forward from 2019, season-weeks)
+  SECOND: man rate and coverage value beside Elo: -0.62% (90% -1.21 to -0.02)
+      by season: 20:-2.51 21:+0.304 22:+0.231 23:+0.21 24:-1.59

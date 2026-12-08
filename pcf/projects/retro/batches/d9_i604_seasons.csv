@@ -1,0 +1,13 @@
+test,season,value,unit
+"PASS RULE: margin against Elo, points per sd of depth",2019,0.22619318105367303,slope_per_sd
+"PASS RULE: margin against Elo, points per sd of depth",2020,0.057264105263041896,slope_per_sd
+"PASS RULE: margin against Elo, points per sd of depth",2021,0.18790303661826188,slope_per_sd
+"PASS RULE: margin against Elo, points per sd of depth",2022,1.0251362208997488,slope_per_sd
+"PASS RULE: margin against Elo, points per sd of depth",2023,-0.6312853833734505,slope_per_sd
+"PASS RULE: margin against Elo, points per sd of depth",2024,0.7158696144402797,slope_per_sd
+"SECOND: unit EPA a play against the ratings, per sd of depth",2019,-0.02108462023898657,slope_per_sd
+"SECOND: unit EPA a play against the ratings, per sd of depth",2020,-0.019396171117722634,slope_per_sd
+"SECOND: unit EPA a play against the ratings, per sd of depth",2021,0.01560289415998176,slope_per_sd
+"SECOND: unit EPA a play against the ratings, per sd of depth",2022,0.013224313680615293,slope_per_sd
+"SECOND: unit EPA a play against the ratings, per sd of depth",2023,-0.00352314329212002,slope_per_sd
+"SECOND: unit EPA a play against the ratings, per sd of depth",2024,0.01142650600994908,slope_per_sd

@@ -1,0 +1,26 @@
+
+== team yards, next (beside experts: elo, efficiency, pace, schemes)
+  VOE job sums   beside crude    +0.534% (+0.120 to +0.927) range score +0.378% (+0.027 to +0.713) copies' best +0.151% counts True rows 3198
+      by season: 19:-0.406 20:+0.557 21:+1.58 22:+0.186 23:+0.353 24:+0.883
+  VOE job sums   beside experts  +0.160% (-0.117 to +0.417) range score +0.338% (-0.038 to +0.715) copies' best +0.307% counts False rows 3198
+      by season: 19:-0.204 20:+0.351 21:+0.344 22:+0.105 23:+0.0891 24:+0.294
+  missing value  beside crude    +0.247% (+0.015 to +0.484) range score +0.028% (-0.195 to +0.254) copies' best +0.569% counts False rows 3198
+      by season: 19:-0.112 20:+0.0306 21:+0.519 22:+0.0242 23:+0.284 24:+0.69
+  missing value  beside experts  +0.283% (+0.029 to +0.554) range score +0.584% (+0.253 to +0.920) copies' best +0.334% counts False rows 3198
+      by season: 19:+0.959 20:+0.00554 21:+0.027 22:+0.00778 23:+0.307 24:+0.315
+
+== team yards, rest (beside experts: elo, efficiency, pace, schemes)
+  VOE job sums   beside crude    +0.131% (-0.347 to +0.587) range score -0.004% (-0.495 to +0.471) copies' best -0.030% counts False rows 3198
+      by season: 19:-0.587 20:+1.38 21:+1.08 22:+2.02 23:-1.17 24:-1.6
+  VOE job sums   beside experts  +0.368% (-0.214 to +0.930) range score +0.340% (-0.143 to +0.787) copies' best +0.358% counts False rows 3198
+      by season: 19:+3.23 20:+0.738 21:-0.745 22:-0.0487 23:-2.11 24:-0.114
+  missing value  beside crude    -0.072% (-0.527 to +0.393) range score -0.250% (-0.680 to +0.197) copies' best +0.722% counts False rows 3198
+      by season: 19:-1.21 20:-0.0239 21:-0.182 22:+0.148 23:+0.354 24:+0.763
+  missing value  beside experts  -0.049% (-0.457 to +0.374) range score +0.001% (-0.288 to +0.303) copies' best +1.122% counts False rows 3198
+      by season: 19:-1.19 20:-0.225 21:-0.0484 22:+0.278 23:+1.17 24:+0.319
+
+== Second outcome: the margin beside Elo (walk-forward from 2017)
+  SECOND: VOE job sums beside Elo: -0.04% (90% -1.03 to +0.92)
+      by season: 19:-3.08 20:+2.34 21:+0.401 22:+0.672 23:-0.0456 24:-0.238
+  SECOND: missing value beside Elo: -1.30% (90% -2.42 to -0.24)
+      by season: 19:+0.696 20:-1.02 21:-0.829 22:-3.11 23:-2.26 24:-1.65

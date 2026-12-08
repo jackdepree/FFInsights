@@ -1,0 +1,13 @@
+test,season,value,unit
+margin vs spread slope,2019,-0.0791691847910723,points_per_sd
+margin vs spread slope,2020,-0.8913885904372575,points_per_sd
+margin vs spread slope,2021,-0.28898800349202314,points_per_sd
+margin vs spread slope,2022,0.2664430389415302,points_per_sd
+margin vs spread slope,2023,-1.089155750732426,points_per_sd
+margin vs spread slope,2024,-0.9593681610726582,points_per_sd
+market plus missing value,2019,0.8072787407651383,gain_pct
+market plus missing value,2020,-0.7855640999933522,gain_pct
+market plus missing value,2021,-1.7092397219342859,gain_pct
+market plus missing value,2022,-1.1919786352845074,gain_pct
+market plus missing value,2023,0.19113040990853536,gain_pct
+market plus missing value,2024,-0.17496896524717975,gain_pct

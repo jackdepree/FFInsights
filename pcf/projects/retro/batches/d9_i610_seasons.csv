@@ -1,0 +1,61 @@
+test,season,value,unit
+VOE job sums|next|crude,2019,-0.4058266185006154,gain_pct
+VOE job sums|next|crude,2020,0.5573840413906073,gain_pct
+VOE job sums|next|crude,2021,1.5802739716720082,gain_pct
+VOE job sums|next|crude,2022,0.18554404900233967,gain_pct
+VOE job sums|next|crude,2023,0.3530476892100731,gain_pct
+VOE job sums|next|crude,2024,0.8833386682928102,gain_pct
+VOE job sums|next|experts,2019,-0.20402354947299806,gain_pct
+VOE job sums|next|experts,2020,0.35116915048636343,gain_pct
+VOE job sums|next|experts,2021,0.3435373163102273,gain_pct
+VOE job sums|next|experts,2022,0.10527687894735793,gain_pct
+VOE job sums|next|experts,2023,0.08910789156986176,gain_pct
+VOE job sums|next|experts,2024,0.2937295850816146,gain_pct
+missing value|next|crude,2019,-0.11156721174532258,gain_pct
+missing value|next|crude,2020,0.030614430856901187,gain_pct
+missing value|next|crude,2021,0.5190899210140931,gain_pct
+missing value|next|crude,2022,0.024154224607719765,gain_pct
+missing value|next|crude,2023,0.284205114382452,gain_pct
+missing value|next|crude,2024,0.6898913867189327,gain_pct
+missing value|next|experts,2019,0.9586357686805269,gain_pct
+missing value|next|experts,2020,0.005542117728174478,gain_pct
+missing value|next|experts,2021,0.02700397350233752,gain_pct
+missing value|next|experts,2022,0.007781501110470934,gain_pct
+missing value|next|experts,2023,0.3067124743760363,gain_pct
+missing value|next|experts,2024,0.3148224125975263,gain_pct
+VOE job sums|rest|crude,2019,-0.5874190609184815,gain_pct
+VOE job sums|rest|crude,2020,1.376720273908516,gain_pct
+VOE job sums|rest|crude,2021,1.0750866521079039,gain_pct
+VOE job sums|rest|crude,2022,2.0194106370978293,gain_pct
+VOE job sums|rest|crude,2023,-1.1698950436413114,gain_pct
+VOE job sums|rest|crude,2024,-1.6029979516887227,gain_pct
+VOE job sums|rest|experts,2019,3.2286359827300437,gain_pct
+VOE job sums|rest|experts,2020,0.7381736241249381,gain_pct
+VOE job sums|rest|experts,2021,-0.7453373626581605,gain_pct
+VOE job sums|rest|experts,2022,-0.0486784261501505,gain_pct
+VOE job sums|rest|experts,2023,-2.107812140787524,gain_pct
+VOE job sums|rest|experts,2024,-0.11382733481930529,gain_pct
+missing value|rest|crude,2019,-1.2134493731031926,gain_pct
+missing value|rest|crude,2020,-0.023893747130432352,gain_pct
+missing value|rest|crude,2021,-0.18216605981313805,gain_pct
+missing value|rest|crude,2022,0.14787884036958632,gain_pct
+missing value|rest|crude,2023,0.35447617106034723,gain_pct
+missing value|rest|crude,2024,0.7627612037261922,gain_pct
+missing value|rest|experts,2019,-1.1882288967359989,gain_pct
+missing value|rest|experts,2020,-0.22515710586430426,gain_pct
+missing value|rest|experts,2021,-0.04837837798659095,gain_pct
+missing value|rest|experts,2022,0.27805299028454966,gain_pct
+missing value|rest|experts,2023,1.1650994103172496,gain_pct
+missing value|rest|experts,2024,0.3193617035562979,gain_pct
+SECOND: VOE job sums beside Elo,2019,-3.0830514201088954,gain_pct
+SECOND: VOE job sums beside Elo,2020,2.337291956493437,gain_pct
+SECOND: VOE job sums beside Elo,2021,0.40086403440657836,gain_pct
+SECOND: VOE job sums beside Elo,2022,0.6724108846630106,gain_pct
+SECOND: VOE job sums beside Elo,2023,-0.045569252207378064,gain_pct
+SECOND: VOE job sums beside Elo,2024,-0.237787434917891,gain_pct
+SECOND: missing value beside Elo,2019,0.6962662071420933,gain_pct
+SECOND: missing value beside Elo,2020,-1.022357421809339,gain_pct
+SECOND: missing value beside Elo,2021,-0.8286169339847049,gain_pct
+SECOND: missing value beside Elo,2022,-3.1124439321672304,gain_pct
+SECOND: missing value beside Elo,2023,-2.2558853486788433,gain_pct
+SECOND: missing value beside Elo,2024,-1.6465678393290828,gain_pct
