@@ -121,3 +121,88 @@ Merging and pushing are the build chat's, on your yes: a push changes what runs 
 - **Merge:** "Merge the rounds 2's three steps into main."
 - **The scheduled task:** "Rerun the register-ledger-task.ps1 please": run by the build chat on 2026-12-07, so the run starts and keeps going on battery.
 - **environment's total:** "Yes we can drop environment's total for now": taken out of `live.ADAPTERS` (decision 0087's note); 71 models run.
+
+## Step 4: the lines, vacated shares and game ranges
+
+Built 2026-12-07 and 08, after the first three steps were merged. Not merged or pushed.
+
+**What changed**
+- **19 forecasts join the run (71 → 90).**
+  - `vacated-live`: each player's snap, target and carry share, with the change an expected absence makes (3).
+  - `line-play`: the line's pass protection and run blocking, next game and rest of season, and the team's pressure with its starting QB (5).
+  - `dline-play`: the matchup's pressure (two versions), sacks and stuffs, and the front's pass rush and run defense (7).
+  - `game-replay`: ranges for each side's points, the margin and the total (4).
+- Each runs through an **adapter** that calls the expert's own code at the run's moment (decisions [0089](../../docs/decisions/0089-line-and-dline-live.md), [0090](../../docs/decisions/0090-vacated-live.md), [0091](../../docs/decisions/0091-game-replay-ranges-live.md)). The pipelines gained parameters; their maths and saved histories are unchanged.
+- **`context-live` is left out** ([0092](../../docs/decisions/0092-context-live-stays-out.md)). It says what each play should have produced given the calls made on it, which are known about 14 days after the game. There is nothing to write before kickoff.
+- **A bug that only a live run would hit, fixed:** cut at week 2 or 3, vacated-live's walk made no forecasts at all, because no top player had yet missed a game and one part of it had no columns. The backtest walks whole seasons, so it never saw this.
+
+**Tests**
+
+| Test | Result |
+|---|---|
+| Same as the backtest (2024 week 10) | **line-play, dline-play and vacated-live: means exact** (15 forecasts; vacated also at weeks 2 and 3). **game-replay: the build's centres exactly;** its saved history differs by up to 1.1 points, the noise of its 1,000 random draws. Range widths are close, not exact (below) |
+| Before kickoff | The ledger's guards are unchanged. New tests: the result of a game due can't change its own line or defensive-line forecast |
+| Within the budget | A full run at week 13's Saturday wrote **all 90 models in 18.9 minutes**, none failed (the pull adds about a minute). The new jobs took 4 to 27 seconds each, under 2 GB each |
+| Nothing missed silently | The runner is unchanged since the planted crash and hang above; not run again |
+| Full pytest | 1063 passed |
+| The replay | Weeks 1-13, none failed, **kept on this PC, not pushed** (the ledger runs this morning). 11 of 19 can be scored; **none is worse than its backtest. 5 are below the 90% interval, that is, better than usual** (below) |
+| The scorecards | `pcf ledger score` has an outcome and a pinned backtest for all 19. 8 wait: the 5 pass and pressure forecasts need participation (published after the season), and 3 rest-of-season forecasts need the season to end |
+
+**The replay's 11 scorable forecasts** (range score: the average miss of the range, lower is better)
+
+| Forecast | 2026 replay | Backtest's 90% interval | In 80% range | Unit |
+|---|---|---|---|---|
+| vacated-live snap share | **3.52** | 3.67 to 3.90 (below) | 81% | points of share |
+| vacated-live carry share | **1.046** | 1.054 to 1.166 (below) | 84% | points of share |
+| vacated-live target share | 1.53 | 1.46 to 1.60 | 80% | points of share |
+| line-play run blocking | **0.252** | 0.253 to 0.287 (below) | 85% | yards a carry |
+| dline-play front run defense | **2.140** | 2.144 to 2.385 (below) | 80% | points of stuff rate |
+| dline-play matchup stuffs | **2.10** | 2.13 to 2.36 (below) | 82% | points of stuff rate |
+| dline-play matchup sacks | 1.12 | 0.98 to 1.15 | 79% | points of sack rate |
+| game-replay home points | 2.20 | 2.17 to 2.50 | 88% | points |
+| game-replay away points | 2.47 | 2.14 to 2.59 | 78% | points |
+| game-replay margin | 3.06 | 2.97 to 3.58 | 83% | points |
+| game-replay total | 3.51 | 3.11 to 3.61 | 79% | points |
+
+**Why "better than usual" isn't read as a leak:** the interval draws weeks from all backtest seasons, so it doesn't allow for a whole season being easier. By single season the five have run: snap share 3.59 to 3.99, carry share 1.046 to 1.19, run blocking 0.250 to 0.289, front run defense 2.12 to 2.39, matchup stuffs 2.09 to 2.36. Four of the replay's scores fall inside those. Snap share is 2% better than its best season (2023). Coverage is normal for all five.
+
+**For the CEO's eye**
+- **Three backtests drew their ranges with something known only later** (means unaffected). line-play and dline-play used the game's actual number of dropbacks or carries; vacated-live used the whole season's typical week-to-week swing. A live run uses the team's last 8 games and last season's swing instead. Live ranges are 0.89 to 1.07 of the backtest's at the middle game, up to 0.66 or 1.44 for single players or games.
+- **Some fits stop at 2024,** because a saved history they read does: the matchup pressure forecast, vacated-live's ranges and pair part, and game-replay's margin width.
+- **No playoff rows** from any of the four, and none from vacated-live in week 1.
+
+**The case against**
+- 8 of the 19 can't be checked until after the season, and they include the whole of pass protection and pass rush. A broken pass forecast could be logged for months before anyone could tell.
+- The live ranges aren't the ones that were backtested. The replay's coverage (78% to 88%) is the only evidence for them, and it covers 11 forecasts.
+- game-replay's margin is Elo's with a width, so its record mostly repeats Elo's. The build called it a calibrated range, not an edge.
+- The replay is hindsight in one way a live run isn't: it uses the QB who actually started.
+- 19 more models mean 19 more things that can fail on a Tuesday; vacated-live and game-replay also fail if availability or Elo does.
+
+**Suggested spot-check:** the Giants' backfield in week 13 (`vacated-live/carry_share`). Cam Skattebo is expected to miss, and Devin Singletary goes from 14% of carries to 56% (range 33% to 86%), against 22% for Tyrone Tracy Jr. Is a 41-point jump for one back football, or too much from a few shared games?
+
+### Technical calls for the CEO to veto
+
+7. A game not yet played takes its team's last-8 average dropbacks or carries for its range ([0089](../../docs/decisions/0089-line-and-dline-live.md)).
+8. The matchup pressure forecast is fit on 2016-2024; only the main driver columns are published ([0089](../../docs/decisions/0089-line-and-dline-live.md)).
+9. vacated-live's live season takes the last walked season's typical swing, and its pair part is 0 before anyone has missed a game ([0090](../../docs/decisions/0090-vacated-live.md)).
+10. game-replay's points are computed exactly rather than drawn 1,000 times ([0091](../../docs/decisions/0091-game-replay-ranges-live.md)).
+11. context-live stays out ([0092](../../docs/decisions/0092-context-live-stays-out.md)).
+
+### Rows for the build chat to log
+
+- **F610:** line-play, dline-play and vacated-live backtests set their ranges with information from after the game (the game's own volume; the whole season's swing). Means unaffected.
+- **F611:** a backtest's 90% interval from resampled weeks is too narrow for season-to-season ease: vacated-live's snap share score has run 3.59 to 3.99 by season, against a 13-week interval of 3.67 to 3.90.
+- **I630** (project; Claude): re-make the three experts' ranges with only what is known before kickoff, and re-check coverage. 80% that coverage moves by under 3 points (middle 1, 80% range 0 to 3). Needs a home or closes (W17).
+- **I631** (project; Claude): draw the scorecard's interval by whole seasons as well as weeks, so "outside" means something. 70% that at least 3 of the 5 below-interval forecasts come inside. Needs a home or closes.
+
+### Questions for the CEO
+
+1. Merge step 4? The push changes what runs live, so Thursday's run would be the first with 90 models.
+2. game-replay's margin mostly repeats Elo's record. Keep all four ranges, or drop the margin as you dropped environment's total?
+
+### The CEO's answers on step 4 (2026-12-08)
+
+- **Merged** (the CEO: "Merge step 4").
+- **game-replay keeps all four ranges**, the margin included (the CEO: "Keep game-replay").
+- **No spot-check** (the CEO: "No spot check").
+- I630 and I631 are homed in live-experts' next round; F610 and F611 are logged.

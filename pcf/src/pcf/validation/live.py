@@ -155,6 +155,10 @@ TRIAL_SECONDS: dict[str, float] = {
     "availability": 580,
     "player-opportunity": 15,
     "qb-talent": 20,
+    "vacated-live": 40,
+    "line-play": 15,
+    "dline-play": 20,
+    "game-replay": 5,
 }
 # A replay forecasts about thirty moments in one job, so it gets its own, generous limit.
 REPLAY_LIMIT = 3 * 3600.0
@@ -165,6 +169,12 @@ ADAPTERS: dict[str, str] = {
     "player-opportunity/next": "pcf.validation.adapters.po_next",
     "player-opportunity/ros": "pcf.validation.adapters.po_ros",
     "qb-talent/live": "pcf.validation.adapters.qb_talent",
+    # step 4 (decisions 0089-0091). context-live is left out: it describes plays after they are
+    # run, from the calls made on them, so it has nothing to write before kickoff (0092).
+    "vacated-live/live": "pcf.validation.adapters.vacated_live",
+    "line-play/live": "pcf.validation.adapters.line_play",
+    "dline-play/live": "pcf.validation.adapters.dline_play",
+    "game-replay/live": "pcf.validation.adapters.game_replay",
     # environment's total (decision 0087) is built and tested but not run: it is the line plus a
     # constant, so its record says nothing of its own (the CEO, 2026-12-07: "Yes we can drop
     # environment's total for now"). To run it, add
@@ -174,7 +184,12 @@ ADAPTERS: dict[str, str] = {
 NEEDS: dict[str, tuple[str, ...]] = {
     "player-opportunity/next": ("participation/trees_week",),
     "player-opportunity/ros": ("participation/lasso_rest",),
+    "vacated-live/live": ("availability/next_logit",),
+    "dline-play/live": ("line-play/pressure_next_game",),
+    "game-replay/live": ("elo/margin",),
 }
+# A model another job needs that an adapter makes (an adapter's models aren't in the plan).
+MAKES: dict[str, tuple[str, ...]] = {"line-play/live": ("line-play/pressure_next_game",)}
 # What each job needs at its peak, GB, by job name or project (measured by the jobs themselves:
 # the "peak memory" line in each job's log). Another job starts only if this much is free.
 MEMORY_GB: dict[str, float] = {
@@ -188,6 +203,10 @@ MEMORY_GB: dict[str, float] = {
     "availability": 2.0,
     "player-opportunity": 1.3,
     "qb-talent": 1.2,
+    "vacated-live": 1.0,
+    "line-play": 1.6,
+    "dline-play": 1.9,
+    "game-replay": 0.4,
 }
 DEFAULT_MEMORY_GB = 1.0
 PEAK = "peak memory GB"
@@ -418,7 +437,8 @@ def job_plan(models: list[tuple[str, str]] | None = None) -> dict[str, list[str]
 
 
 def job_of(model: str, plan: dict[str, list[str]]) -> str | None:
-    return next((job for job, made in plan.items() if model in made), None)
+    jobs_ = (job for job, made in plan.items() if model in made or model in MAKES.get(job, ()))
+    return next(jobs_, None)
 
 
 def trial_seconds(name: str) -> float:

@@ -19,7 +19,10 @@ The 2025 vault stays closed: nothing here reads a season after `LAST`.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
 
 import polars as pl
 
@@ -38,8 +41,26 @@ UPSTREAM = {
 }
 
 
+_at: datetime = END_OF_TIME
+_cadence = "retrospective"
+
+
+@contextmanager
+def at_moment(moment: datetime, season: int, folder: Path) -> Iterator[None]:
+    """Point the pipeline at a live moment: seasons through `season`, an in-season view of what
+    was known at `moment`, cached in `folder` instead of the build's cache."""
+    global SEASONS, _at, _cadence
+    kept = SEASONS, _at, _cadence, K.live_cache
+    SEASONS, _at, _cadence = tuple(range(K.FIRST, season + 1)), moment, "in_season"
+    K.live_cache = folder
+    try:
+        yield
+    finally:
+        SEASONS, _at, _cadence, K.live_cache = kept
+
+
 def _view(seasons: Sequence[int], inputs: dict):
-    return Gateway(TableSource(seasons=list(seasons))).view(END_OF_TIME, "retrospective", inputs)
+    return Gateway(TableSource(seasons=list(seasons))).view(_at, _cadence, inputs)
 
 
 def _cached(name: str, build, refresh: bool = False) -> pl.DataFrame:

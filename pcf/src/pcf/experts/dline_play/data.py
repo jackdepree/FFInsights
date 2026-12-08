@@ -16,6 +16,9 @@ The 2025 vault stays closed: nothing here reads a season after `LAST`.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import datetime
 from pathlib import Path
 
 import polars as pl
@@ -43,8 +46,33 @@ RUN = ["game_id", "play_id", "season", "week", "season_type", "posteam", "deftea
        "rush_attempt", "qb_scramble", "qb_kneel", "yards_gained", "known_at"]  # fmt: skip
 
 
+_live_cache: Path | None = None
+
+
+@contextmanager
+def at_moment(
+    moment: datetime,
+    season: int,
+    folder: Path,
+    due: pl.DataFrame | None = None,
+    retro_last: int | None = None,
+) -> Iterator[None]:
+    """line-play's `at_moment` with this expert's cache in `folder` too (line-play's in
+    `folder/line`, never the build's)."""
+    global _live_cache
+    kept = _live_cache
+    line = folder / "line"
+    line.mkdir(parents=True, exist_ok=True)
+    _live_cache = folder
+    try:
+        with LD.at_moment(moment, season, line, due, retro_last):
+            yield
+    finally:
+        _live_cache = kept
+
+
 def cache_dir() -> Path:
-    p = get_config().data_dir / "interim" / "dline_play_build"
+    p = _live_cache or get_config().data_dir / "interim" / "dline_play_build"
     p.mkdir(parents=True, exist_ok=True)
     return p
 
@@ -88,13 +116,13 @@ def build(refresh: bool = False) -> None:
     path = cache_dir() / "runs.parquet"
     if path.exists() and not refresh:
         return
-    pl.concat([_runs(s) for s in SEASONS], how="diagonal_relaxed").write_parquet(path)
-    pl.concat([_ttt(s) for s in range(RETRO_FIRST, LAST + 1)]).write_parquet(
+    pl.concat([_runs(s) for s in LD.SEASONS], how="diagonal_relaxed").write_parquet(path)
+    pl.concat([_ttt(s) for s in range(RETRO_FIRST, LD.RETRO_LAST + 1)]).write_parquet(
         cache_dir() / "ttt.parquet"
     )
-    v = LD.view("in_season", SEASONS)
+    v = LD.view("in_season", LD.SEASONS)
     pg = v.table("player_game").filter(
-        c("season").is_between(FIRST, LAST), c("defense_snaps").fill_null(0) > 0
+        c("season").is_between(FIRST, LD.LAST), c("defense_snaps").fill_null(0) > 0
     )
     keep = ["gsis_id", "game_id", "season", "week", "team", "position", "depth_chart_position", "defense_snaps", "snaps_known_at",
             "pfr_def_def_pressures", "pfr_def_def_sacks", "pfr_known_at"]  # fmt: skip

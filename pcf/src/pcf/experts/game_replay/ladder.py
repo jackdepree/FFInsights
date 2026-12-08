@@ -210,12 +210,18 @@ def _last8(tg: pl.DataFrame, col: str, pull: float = 0.0) -> pl.Expr:
     return (s / (n + pull)).alias(f"{col}8")
 
 
-def frame() -> pl.DataFrame:
+def frame(
+    games_: pl.DataFrame | None = None,
+    due: pl.Series | None = None,
+    elo: dict[str, pl.DataFrame] | None = None,
+) -> pl.DataFrame:
     """One row a game (2007 on): targets, the last-8 inputs, rung 0's walked centres and widths, Elo's and
-    the market's quantiles."""
+    the market's quantiles. A live run passes the games table at its moment, the games `due` (kept
+    with no result) and Elo's rows (`elo`: "margin", "total") in place of its saved history."""
+    ahead = pl.lit(False) if due is None else c("game_id").is_in(due.implode())
     g = (
-        D.load("games")
-        .filter(c("home_score").is_not_null())
+        (D.load("games") if games_ is None else games_)
+        .filter(c("home_score").is_not_null() | ahead)
         .with_columns(
             margin=(c("home_score") - c("away_score")).cast(pl.Float64),
             total=(c("home_score") + c("away_score")).cast(pl.Float64),
@@ -237,7 +243,7 @@ def frame() -> pl.DataFrame:
         from pcf.data.gateway import stored_outputs
 
         e = (
-            stored_outputs(col, 1)
+            (stored_outputs(col, 1) if elo is None else elo[q])
             .filter(c("quantity") == QTY[q])
             .select(
                 "game_id",

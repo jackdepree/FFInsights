@@ -13,6 +13,9 @@ The 2025 vault stays closed: nothing here reads a season after `LAST`.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import datetime
 from pathlib import Path
 
 import polars as pl
@@ -25,6 +28,11 @@ ID = "line-play"
 FIRST, LAST = 2006, 2024
 SEASONS = tuple(range(FIRST, LAST + 1))
 RETRO_FIRST = 2016  # participation's first season
+RETRO_LAST = LAST  # the last season whose after-the-season data is read
+# what a live run points the pipeline at (`at_moment`); the build reads everything
+DUE: pl.DataFrame | None = None  # the games due: game_id, team, qb_id
+_at: datetime = END_OF_TIME
+_live_cache: Path | None = None
 OL = ("OL", "T", "G", "C", "OT", "OG", "LT", "LG", "RG", "RT")
 LIVE_INPUTS = {
     "play": ("pbp",),
@@ -36,15 +44,38 @@ PBP = ["game_id", "play_id", "season", "week", "season_type", "posteam", "deftea
        "sack", "qb_hit", "qb_dropback", "qb_spike", "passer_player_id", "known_at"]  # fmt: skip
 
 
+@contextmanager
+def at_moment(
+    moment: datetime,
+    season: int,
+    folder: Path,
+    due: pl.DataFrame | None = None,
+    retro_last: int | None = None,
+) -> Iterator[None]:
+    """Point the pipeline at a live moment: seasons through `season`, only what was known at
+    `moment`, after-the-season data through `retro_last` (the season before), cached in `folder`
+    instead of the build's cache. `due` adds an empty row for each team-game still to be played
+    (`frame.placeholders`) and gives it the listed starter."""
+    global LAST, SEASONS, RETRO_LAST, DUE, _at, _live_cache
+    kept = LAST, SEASONS, RETRO_LAST, DUE, _at, _live_cache
+    LAST, SEASONS = season, tuple(range(FIRST, season + 1))
+    RETRO_LAST = season - 1 if retro_last is None else retro_last
+    DUE, _at, _live_cache = due, moment, folder
+    try:
+        yield
+    finally:
+        LAST, SEASONS, RETRO_LAST, DUE, _at, _live_cache = kept
+
+
 def cache_dir() -> Path:
-    p = get_config().data_dir / "interim" / "line_play_build"
+    p = _live_cache or get_config().data_dir / "interim" / "line_play_build"
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def view(cadence: str, seasons):
     inputs = LIVE_INPUTS if cadence == "in_season" else RETRO_INPUTS
-    return Gateway(TableSource(seasons=list(seasons))).view(END_OF_TIME, cadence, inputs)
+    return Gateway(TableSource(seasons=list(seasons))).view(_at, cadence, inputs)
 
 
 def _dropbacks(season: int) -> pl.DataFrame:
@@ -60,7 +91,7 @@ def _dropbacks(season: int) -> pl.DataFrame:
         down=c("down").fill_null(0).cast(pl.Int8), shotgun=c("shotgun").fill_null(0).cast(pl.Int8),
         dist=pl.when(c("ydstogo") <= 3).then(0).when(c("ydstogo") <= 7).then(1).otherwise(2).cast(pl.Int8),
     ).with_columns(sh=pl.max_horizontal("sack", "qb_hit"))  # fmt: skip
-    if season >= RETRO_FIRST:
+    if RETRO_FIRST <= season <= RETRO_LAST:
         pa = view("retrospective", [season]).table("play", seasons=[season])
         pa = pa.select("game_id", "play_id", "was_pressure", "number_of_pass_rushers")
         p = p.join(pa, on=["game_id", "play_id"], how="left")
@@ -75,15 +106,17 @@ def build(refresh: bool = False) -> None:
     pl.concat([_dropbacks(s) for s in SEASONS], how="diagonal_relaxed").write_parquet(path)
     v = view("in_season", SEASONS)
     tg = v.table("team_game").filter(c("game_type") == "REG", c("season").is_between(FIRST, LAST))
-    tg.select("game_id", "season", "week", "team", "opponent", "kickoff", "qb_id", "pregame_known_at").write_parquet(
-        cache_dir() / "team_games.parquet")  # fmt: skip
+    tg = tg.select("game_id", "season", "week", "team", "opponent", "kickoff", "qb_id", "pregame_known_at")  # fmt: skip
+    if DUE is not None:  # the listed starter for the games due
+        tg = tg.update(DUE.select("game_id", "team", "qb_id"), on=["game_id", "team"], how="left")
+    tg.write_parquet(cache_dir() / "team_games.parquet")
     pg = v.table("player_game").filter(c("season").is_between(FIRST, LAST))
     keep = ["gsis_id", "game_id", "season", "week", "team", "position", "offense_snaps", "snaps_known_at",
             "pfr_pass_times_pressured", "pfr_pass_times_sacked", "pfr_rush_carries",
             "pfr_rush_rushing_yards_before_contact", "pfr_known_at", "known_at"]  # fmt: skip
     pg.select(keep).write_parquet(cache_dir() / "player_games.parquet")
     lines = []
-    for s in range(RETRO_FIRST, LAST + 1):
+    for s in range(RETRO_FIRST, RETRO_LAST + 1):
         of = view("retrospective", [s]).table("player_play", seasons=[s])
         of = of.filter(c("side") == "offense", c("position").is_in(list(OL)))
         lines.append(

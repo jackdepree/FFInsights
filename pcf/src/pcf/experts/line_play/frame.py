@@ -159,6 +159,18 @@ def team_games(refresh: bool = False) -> pl.DataFrame:
     return g
 
 
+def placeholders(tg: pl.DataFrame, due: pl.Series) -> pl.DataFrame:
+    """An empty row for each team-game still to be played (a live run), so it gets its windows
+    like any other. Its sums are 0 and it has no known time, so it adds nothing to any window,
+    habit or league mean, its own included."""
+    t = tg.filter(c("game_id").is_in(due.implode()))
+    zeros = ("n", "sh", "sacks", "sh_res", "sh_res_t", "pn", "p_res", "pf", "car", "ybc")
+    return t.select(
+        "game_id", "team", "season", "week", "kickoff", "opponent", "qb_id",
+        c("opponent").alias("defteam"), *[pl.lit(0.0).alias(x) for x in zeros],
+    )  # fmt: skip
+
+
 def raw_inputs(tg: pl.DataFrame) -> pl.DataFrame:
     """Each team-game's own sums (play-by-play and PFR), with the season means the targets use."""
     d = dropback_frame()
@@ -186,6 +198,8 @@ def raw_inputs(tg: pl.DataFrame) -> pl.DataFrame:
     g = g.with_columns(pf=pl.when(c("pf_has") > 0).then(c("pf"))).with_columns(
         car=pl.when(c("car") > 0).then(c("car")), ybc=pl.when(c("car") > 0).then(c("ybc"))
     )
+    if D.DUE is not None:
+        g = pl.concat([g, placeholders(tg, D.DUE["game_id"])], how="diagonal_relaxed")
     lg = g.group_by("season").agg(pf_mu=c("pf").sum() / c("n").filter(c("pf").is_not_null()).sum(),
                                   yb_mu=c("ybc").sum() / c("car").sum()).fill_nan(None)  # fmt: skip
     last = lg.with_columns(season=c("season") + 1).rename(

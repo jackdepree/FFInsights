@@ -483,6 +483,18 @@ def unclaimed(f: pl.DataFrame, tops: pl.DataFrame) -> pl.DataFrame:
     )
 
 
+def history_rows(f: pl.DataFrame, measure: str) -> pl.DataFrame:
+    """One measure's saved columns from its forecasts with the swing-widened ranges (`sq*`)."""
+    h = f.select(
+        "gsis_id", "game_id", "season", "week", "team", "group",
+        quantity=pl.lit(K.QUANTITY[measure]), mean=c("f_pair"), q10="sq10", q50="sq50", q90="sq90",
+        no_change="f0", change=c("f_pair") - c("f0"), pooled_change=c("f_pool") - c("f0"),
+        expected_absent=c("e_pool"), drivers="drivers", played="played",
+    )  # fmt: skip
+    h = h.with_columns(q10=pl.min_horizontal("q10", "mean"), q90=pl.max_horizontal("q90", "mean"))
+    return h.with_columns(q50=c("q50").clip(c("q10"), c("q90")))
+
+
 def history(W: dict[str, pl.DataFrame]) -> str:
     from pcf.core import tracking
     from pcf.core.contract import UTC_TIME, check_output
@@ -501,20 +513,7 @@ def history(W: dict[str, pl.DataFrame]) -> str:
     ends = ends.with_columns(
         train_end=(c("last").shift(1).over("season") + pl.duration(hours=4)).cast(UTC_TIME)
     )
-    parts = []
-    for m in W:
-        f = forecast(m)
-        h = f.select(
-            "gsis_id", "game_id", "season", "week", "team", "group",
-            quantity=pl.lit(K.QUANTITY[m]), mean=c("f_pair"), q10="sq10", q50="sq50", q90="sq90",
-            no_change="f0", change=c("f_pair") - c("f0"), pooled_change=c("f_pool") - c("f0"),
-            expected_absent=c("e_pool"), drivers="drivers", played="played",
-        )  # fmt: skip
-        h = h.with_columns(
-            q10=pl.min_horizontal("q10", "mean"), q90=pl.max_horizontal("q90", "mean")
-        )
-        h = h.with_columns(q50=c("q50").clip(c("q10"), c("q90")))
-        parts.append(h)
+    parts = [history_rows(forecast(m), m) for m in W]
     h = pl.concat(parts).join(mom, on="game_id", how="left").join(ends.select("season", "week", "train_end"),
                                                                    on=["season", "week"], how="left")  # fmt: skip
     h = h.with_columns(train_end=pl.coalesce(c("train_end"), c("as_of") - pl.duration(days=150)))
