@@ -2,7 +2,7 @@
 
 > Retro 10's pitch A, picked by the CEO on 2026-12-08 ("I think we should go with all three, A, B, and C ... let's start with the player style brief and exploration"). Kicked off the same day. W34: the pitch gave the gap and a method; the hunches come from the CEO, here, before any research.
 
-**Status:** agreed in direction, 2026-12-08 (the CEO, after the second look: "Yes, feature table"). The no-noise target below awaits the CEO's approval · **Layer:** expert · **Cadence:** retrospective (the play-by-play measures could also run in season; see Plan)
+**Status:** agreed in direction, 2026-12-08 (the CEO, after the second look: "Yes, feature table"). No-noise target approved by the CEO, 2026-12-08 ("Approve the target"); ready for the build chat · **Layer:** expert · **Cadence:** retrospective (the play-by-play measures could also run in season; see Plan)
 
 ## The usual way
 
@@ -247,7 +247,7 @@ For each player and season, which measures of how he plays come with him to a ne
   - DB and DL: assisted share, road-read.
 
 ### Tests
-- **No-noise target (needs the CEO's approval):** movers' next-season yards in the crude yardstick (receiving yards a dropback for pass-catchers, scrimmage yards a snap for RBs, EPA a dropback for QBs), with the baseline being the player's own last season plus roles-archetypes' role table and coordinates. The table must beat a shuffled version of itself (rows permuted within position and season) and add without adding noise. Stayers are reported beside movers.
+- **No-noise target (approved by the CEO, 2026-12-08: "Approve the target"):** movers' next-season yards in the crude yardstick (receiving yards a dropback for pass-catchers, scrimmage yards a snap for RBs, EPA a dropback for QBs), with the baseline being the player's own last season plus roles-archetypes' role table and coordinates. The table must beat a shuffled version of itself (rows permuted within position and season) and add without adding noise. Stayers are reported beside movers.
 - **Success looks like:**
   - on movers in held-out seasons, the table adds to the baseline with the 90% interval above zero (the second look's +2.1 points, 90% +0.2 to +4.4, is the guide);
   - each portable measure still follows on the held-out seasons.
