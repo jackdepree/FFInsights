@@ -2,7 +2,7 @@
 
 > Retro 10's pitch A, picked by the CEO on 2026-12-08 ("I think we should go with all three, A, B, and C ... let's start with the player style brief and exploration"). Kicked off the same day. W34: the pitch gave the gap and a method; the hunches come from the CEO, here, before any research.
 
-**Status:** draft (kickoff, 2026-12-08: the usual way, analogies, the data menu; the CEO's hunches H194-H196 with odds; option 1 chosen; the first look's pass rules written before any run) · **Layer:** expert · **Cadence:** offseason_events, retrospective
+**Status:** agreed in direction, 2026-12-08 (the CEO, after the second look: "Yes, feature table"). The no-noise target below awaits the CEO's approval · **Layer:** expert · **Cadence:** retrospective (the play-by-play measures could also run in season; see Plan)
 
 ## The usual way
 
@@ -197,3 +197,72 @@ The few results we expect:
 - **Claude 65%** that QB completion over expected still doesn't follow the QB, with about twice the movers.
 
 **5. Tackle measures on road games only** (run gap of his tackles, and assisted share by group), so the home scorer drops out.
+
+## The agreed brief (2026-12-08, after the exploration)
+
+The CEO's direction, from the exploration: **player-style ships a feature table, not a talent-or-style label** ("Yes, feature table"). The label didn't forecast movers differently (H195). The measures that follow a player do add beside the obvious inputs (+2.1 points), and the CEO's own idea at kickoff was to feed roles-archetypes more coordinates.
+
+### The question
+For each player and season, which measures of how he plays come with him to a new team, and what is his value on each one, read as fairly as the data allows (shrunk for small samples, and road games only where the scorer owns the column)?
+
+### Why it matters
+- **Movers and rookies are where forecasts are weakest.** A player's portable measures say what he brings to a new team before he plays a snap there.
+- **The table feeds roles-archetypes as more coordinates,** and feeds player-opportunity and the offseason fantasy board.
+- **It names what not to carry across a move:** efficiency that belongs to the system, and the scorer's columns.
+
+### Terms (new)
+- **Follows:** a measure follows the player when stayers repeat ≥0.2, movers keep ≥50% of that repeat, and movers' 90% interval sits above 0 (the movers design, `pcf.validation.owners`).
+- **Portable measure:** one that follows, on the seasons the build trains on. Only portable measures enter the table.
+- **Road-read:** a tackle-based measure computed on road games only, so the home scorer drops out (H194).
+
+### Builds on
+| Project | What we use | Why |
+|---|---|---|
+| `roles-archetypes` | role, coarse role, t0-t5, z0-z5 (run 696a3f0b) | the obvious input; the latent space the table feeds |
+| `participation` | on-field players, formation, personnel, route, coverage | the 2016+ measures |
+| `voe` | yards and catches over expected, refit on earlier seasons (W27) | replaces nflverse's xyac and cp, which are fit on all seasons |
+| this exploration | the sort, the second look | which cells go in |
+
+**Already tried:** the talent-or-style label (H195, failed as worded); QB CPOE, YAC and YACOE as a QB's own (they don't follow, 2009-2024); run direction and run-direction tackles (the scheme's and the scorer's); formation and personnel for WR (the team's); the RB personnel cells (usage, until a finer role table exists).
+
+### Assumptions
+1. **A measure that followed movers in 2016-2020 will keep following later.** This is tested by re-running the movers design on later seasons.
+2. **Shrinking toward the position-and-role mean** by the player's sample is enough to handle thin seasons.
+3. **The road-read removes most of the scorer.** The stadium repeat (+0.76) against the road repeat (+0.13) says it does for assisted share.
+4. **The over-expected measures refit on earlier seasons keep their portability.** If they don't, they drop out.
+
+### Inputs and outputs
+- **Inputs:** play-by-play (2009 on), participation (2016 on), rosters, and roles-archetypes' history. All are known after the season (retrospective).
+- **Outputs:** one row per player and season. Each portable measure has:
+  - its raw rate and denominator;
+  - a shrunk rate with its 80% interval;
+  - its share kept across moves, by position group.
+
+  The table also carries the list of measures and which ones are portable (the cell table), versioned in the standard schema. The walk-forward history is fit on seasons before each row (rule e).
+- **The starting table** (from the exploration; the build re-runs the sort on its own training seasons):
+  - WR: depth of target, screen share, deep share, yards after the catch and over expected;
+  - TE: yards after the catch;
+  - RB: depth of target;
+  - QB: scramble rate, air yards;
+  - DB and DL: assisted share, road-read.
+
+### Tests
+- **No-noise target (needs the CEO's approval):** movers' next-season yards in the crude yardstick (receiving yards a dropback for pass-catchers, scrimmage yards a snap for RBs, EPA a dropback for QBs), with the baseline being the player's own last season plus roles-archetypes' role table and coordinates. The table must beat a shuffled version of itself (rows permuted within position and season) and add without adding noise. Stayers are reported beside movers.
+- **Success looks like:**
+  - on movers in held-out seasons, the table adds to the baseline with the 90% interval above zero (the second look's +2.1 points, 90% +0.2 to +4.4, is the guide);
+  - each portable measure still follows on the held-out seasons.
+- **Failure looks like:** no gain beside the baseline on held-out movers, or a gain carried only by the flagged RB cells. Then the table ships as a descriptive table for roles-archetypes only.
+- **Seasons:** play-by-play measures from 2009, participation measures from 2016. Walk-forward, with movers 2021-2024 held out. The 2025 vault stays sealed. The earlier-seasons check (W14) is applied where the walk reaches before 2021.
+
+### Plan (the ladder)
+1. **Baseline:** last season's raw rate.
+2. **Shrunk rate:** multi-season, weighted by sample, shrunk toward the position-and-role mean (empirical Bayes).
+3. **Linear (ridge):** the shrunk table beside the baseline, on the no-noise target.
+4. **Structured:** the table as extra coordinates in a refit of roles-archetypes' latent space, scored on the same target against roles-archetypes as it is. This is a test only. Replacing roles-archetypes' output is that expert's own call, and needs the CEO's sign-off.
+
+Time box: one build. Every open idea that fits (dreams I670-I673, I676 and I678 run in D10 first) is run or listed with its reason.
+
+### Odds (Claude, before the build)
+- 70% the table beats its shuffled null on held-out movers.
+- Size: about +2 points of error removed beside the baseline (80% between −0.5 and +5).
+- 40% the structured rung beats the ridge rung (a method on the same data, so it can lose).
