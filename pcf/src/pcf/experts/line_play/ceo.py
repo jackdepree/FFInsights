@@ -568,6 +568,31 @@ def fading() -> dict:
     return res
 
 
+# ---------------------------------------------------------------- the shipped forms alone
+def shipped(g: pl.DataFrame) -> dict[str, tuple]:
+    """The five in-season quantities as they shipped, and nothing else (no comparisons, no
+    copies): quantity -> (rows, forecast, target, weight). `g` is `columns()` from 2016. The pass
+    rating is `m_sh` with last season's QB-adjusted rating fading in (`fading`'s pick), the run
+    rating `m_yb` with last season's at full weight (call 58), and `pressure_next_game` rung 1
+    with the starter's part (I300)."""
+    nxt, chosen = fade_pick(g, ["m_sh"], "fpq", "poe_q", "pn", HALF)
+    walks = {h: L.walk(g, ["m_sh", f"fpq_{int(h)}"], "poe_rest_q", "rpn") for h in HALF}
+    tg = g["season"].to_numpy()
+    rest = np.full(g.height, np.nan)
+    for t, h in chosen.items():
+        rest[tg == t] = walks[h][tg == t]
+    run = g.filter(c("season") >= 2018, c("yb_oe").is_not_null())
+    cols = ["m_yb", "prior_yb"]
+    both = L.walk(g, ["m_sh", "qb_pm"], "poe", "pn")
+    return {
+        "line_pass_next_game": (g, nxt, "poe_q", "pn"),
+        "line_pass_rest_of_season": (g, rest, "poe_rest_q", "rpn"),
+        "pressure_next_game": (g, both, "poe", "pn"),
+        "line_run_next_game": (run, L.walk(run, cols, "yb_oe", "car"), "yb_oe", "car"),
+        "line_run_rest_of_season": (run, L.walk(run, cols, "yb_rest", "rcar"), "yb_rest", "rcar"),
+    }
+
+
 # ---------------------------------------------------------------- the between-seasons rating, QB-adjusted
 def season_q() -> tuple[pl.DataFrame, pl.DataFrame]:
     """Team-seasons with participation (2016 on): the season's pass rating with its QBs' parts out

@@ -109,6 +109,12 @@ def raw_inputs() -> pl.DataFrame:
         sk_res=pl.when(c("season") > D.FIRST).then(c("sk_res")),
         st_res=pl.when(c("season") > D.FIRST).then(c("st_res")),
     )
+    # a team-game still to be played (a live run): empty sums, so it gets its windows (n 0 only there)
+    ahead = c("n") == 0
+    g = g.with_columns(
+        pl.when(ahead).then(0.0).otherwise(c(x)).alias(x)
+        for x in ("sk_res", "sk_t", "pr_r", "r", "stuffs", "st_res", "st_tt")
+    )
     return g.rename({"defteam": "dft"})
 
 

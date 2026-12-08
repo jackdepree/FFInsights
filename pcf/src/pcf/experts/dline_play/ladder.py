@@ -247,7 +247,9 @@ def front(g: pl.DataFrame) -> pl.DataFrame:
     return fr.drop("ids", "star")
 
 
-def features(refresh: bool = False) -> pl.DataFrame:
+def features(refresh: bool = False, line: pl.DataFrame | None = None) -> pl.DataFrame:
+    """`line`: line-play's rows to use for rung 4 instead of its saved history (a live run, which
+    adds its own forecasts for the games due)."""
     path = D.cache_dir() / "features.parquet"
     if path.exists() and not refresh:
         return pl.read_parquet(path)
@@ -293,7 +295,7 @@ def features(refresh: bool = False) -> pl.DataFrame:
     # rung 3
     g = g.join(front(g), on=["game_id", "dft"], how="left")
     # rung 4: line-play's and qb-talent's saved histories (rule e)
-    lp = stored_outputs("line-play/in_season", 2).filter(
+    lp = (stored_outputs("line-play/in_season", 2) if line is None else line).filter(
         c("quantity").is_in(["pressure_next_game", "line_pass_next_game"])
     )
     lp = lp.pivot(on="quantity", index=["game_id", "team"], values="mean").rename(

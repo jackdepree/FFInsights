@@ -101,21 +101,23 @@ def add_trees(w: pl.DataFrame, seasons: Sequence[int], base: str = "f_pair") -> 
     return pl.concat(parts)
 
 
-def swing(w: pl.DataFrame) -> pl.Expr:
-    """His own swing to date, shrunk toward his group's with `SWING_K` games' weight (I14)."""
-    g = c("sd").median().over("group", "season")
+def swing(w: pl.DataFrame, typical: pl.Expr | None = None) -> pl.Expr:
+    """His own swing to date, shrunk toward his group's with `SWING_K` games' weight (I14).
+    His group's is the median over the season's rows; `typical` replaces it (a live run, whose
+    season isn't over: decision 0090)."""
+    g = c("sd").median().over("group", "season") if typical is None else typical
     return (((c("n") * c("sd") ** 2) + SWING_K * g**2) / (c("n") + SWING_K)).sqrt().clip(0.01)
 
 
 def add_ranges(w: pl.DataFrame, fcol: str, seasons: Sequence[int], by_swing: bool = False,
-               prefix: str = "") -> pl.DataFrame:  # fmt: skip
+               prefix: str = "", typical: pl.Expr | None = None) -> pl.DataFrame:  # fmt: skip
     """q10, q50, q90 around a forecast from earlier seasons' residuals, per cell (group, whether
     an absence is expected in the pool, base tercile); `by_swing` scales each residual by his own
     swing first (I14). Clipped to [0, 1]."""
     w = w.with_columns(
         cell=c("group") + "|" + (c("e_pool") > 0.02).cast(pl.Utf8) + "|"
         + c("base").cut([0.33, 0.66], labels=["l", "m", "h"]).cast(pl.Utf8),
-        sw=swing(w) if by_swing else pl.lit(1.0),
+        sw=swing(w, typical) if by_swing else pl.lit(1.0),
     )  # fmt: skip
     w = w.with_columns(z=(c("y") - c(fcol)) / c("sw"))
     parts = []

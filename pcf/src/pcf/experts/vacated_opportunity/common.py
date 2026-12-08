@@ -40,8 +40,11 @@ MEASURES = {
 QUANTITY = {"snap": "snap_share", "target": "target_share", "carry": "carry_share"}
 
 
+live_cache: Path | None = None  # set by `data.at_moment`
+
+
 def cache_dir() -> Path:
-    path = get_config().zone("interim") / "vacated_build"
+    path = live_cache or get_config().zone("interim") / "vacated_build"
     path.mkdir(parents=True, exist_ok=True)
     return path
 

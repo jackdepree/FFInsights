@@ -142,16 +142,29 @@ def shuffle_map(tg: pl.DataFrame, seed: int) -> pl.DataFrame:
 class Inputs:
     """Everything the walk reads, loaded once."""
 
-    def __init__(self):
+    def __init__(
+        self,
+        last: int = K.LAST,
+        chances_now: pl.DataFrame | None = None,
+        games: pl.Expr | None = None,
+    ):
+        """A live run passes the live season as `last`, this run's availability forecasts for the
+        games due (`chances_now`, like `data.chances`) and which team-games to keep (`games`: the
+        ones played and due, not the rest of the schedule)."""
         self.pg = D.player_games()
         tg = D.team_games()
+        if games is not None:
+            tg = tg.filter(games)
         self.tg = tg.with_columns(c("coach").fill_null(strategy="forward").over("team", "season"))
         self.rep = D.report()
         self.ros = D.on_roster()
         self.avail = D.chances()
+        if chances_now is not None:
+            saved = self.avail.join(chances_now, on=["gsis_id", "game_id"], how="anti")
+            self.avail = pl.concat([saved, chances_now], how="diagonal_relaxed")
         self.ab = R.absences(self.pg, self.tg)
         self.fb = fallback_rates(self.pg, self.tg, self.rep)
-        self.grids = {s: grid(self.pg, self.tg, s) for s in range(K.FIRST, K.LAST + 1)}
+        self.grids = {s: grid(self.pg, self.tg, s) for s in range(K.FIRST, last + 1)}
         self.tops = {}
         for s, g in self.grids.items():
             if s == K.FIRST:
@@ -281,10 +294,17 @@ def walk(inp: Inputs, measure: str, seasons: Sequence[int], smap: pl.DataFrame |
             on=["gsis_id", "game_id"],
             how="left",
         )
-        pcols = [col for col in rows.columns if col.startswith("d_pair")]
-        rows = rows.with_columns([c(p).fill_null(0.0) for p in pcols])
+        rows = fill_pair(rows, pair_grid)
         out.append(rows.with_columns(measure=pl.lit(measure), alpha=pl.lit(fits[s - 1].alpha)))
     return pl.concat(out, how="diagonal_relaxed")
+
+
+def fill_pair(rows: pl.DataFrame, pair_grid: Sequence[float]) -> pl.DataFrame:
+    """The pair part is 0 where it has nothing to say. Early in a season no top player has missed a
+    game yet, so a walk cut there has no pair columns at all (a live run, decision 0090)."""
+    names = [f"d_pair{h}_{a}" for a in pair_grid for h in ("", "h")]
+    rows = rows.with_columns(pl.lit(0.0).alias(n) for n in names if n not in rows.columns)
+    return rows.with_columns(c(n).fill_null(0.0) for n in names)
 
 
 def _shuffle_ab(ab: pl.DataFrame, smap: pl.DataFrame) -> pl.DataFrame:

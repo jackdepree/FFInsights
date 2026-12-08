@@ -19,6 +19,9 @@ here reads a season after `LAST`.
 # ruff: noqa: E501
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import datetime
 from pathlib import Path
 
 import polars as pl
@@ -40,14 +43,31 @@ SNAP = (
 ) & c("down").is_not_null()
 
 
+_at: datetime = END_OF_TIME
+_live_cache: Path | None = None
+
+
+@contextmanager
+def at_moment(moment: datetime, season: int, folder: Path) -> Iterator[None]:
+    """Point the pipeline at a live moment: seasons through `season`, only what was known at
+    `moment`, cached in `folder` instead of the build's cache."""
+    global SEASONS, _at, _live_cache
+    kept = SEASONS, _at, _live_cache
+    SEASONS, _at, _live_cache = tuple(range(FIRST, season + 1)), moment, folder
+    try:
+        yield
+    finally:
+        SEASONS, _at, _live_cache = kept
+
+
 def cache_dir() -> Path:
-    p = get_config().data_dir / "interim" / "game_replay_build"
+    p = _live_cache or get_config().data_dir / "interim" / "game_replay_build"
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def view(seasons):
-    return Gateway(TableSource(seasons=list(seasons))).view(END_OF_TIME, "in_season", INPUTS)
+    return Gateway(TableSource(seasons=list(seasons))).view(_at, "in_season", INPUTS)
 
 
 def _plays(season: int) -> pl.DataFrame:
@@ -86,6 +106,11 @@ def _fourths(p: pl.DataFrame) -> pl.DataFrame:
         made=(c("field_goal_result") == "made").cast(pl.Int8),
         neutral=((c("score_differential").abs() <= 16) & (c("game_seconds_remaining") > 300)).fill_null(False),
         coach=pl.when(c("posteam") == c("home_team")).then(c("home_coach")).otherwise(c("away_coach")))  # fmt: skip
+
+
+def games_at() -> pl.DataFrame:
+    """The games table alone (a live run needs no plays for the shipped cone)."""
+    return _games(SEASONS)
 
 
 def _games(seasons) -> pl.DataFrame:
