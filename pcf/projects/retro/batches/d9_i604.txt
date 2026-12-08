@@ -1,0 +1,26 @@
+team-game-groups 2019-2024: 12792; with a starter out 1474 ({'back': 145, 'front': 656, 'qb': 121, 'receiver': 552})
+mean margin against Elo with a starter out -1.03, all in +0.13 points
+
+== PASS RULE: margin against Elo, points per sd of depth
+  starter out: +0.32 (90% -0.18 to +0.82)
+      by season: 19:+0.226 20:+0.0573 21:+0.188 22:+1.03 23:-0.631 24:+0.716
+  copies' best +0.78; beats 11 of 19
+  every starter in (no buffer needed): -0.09 (90% -0.29 to +0.12)
+  starter out less all in: +0.41 (90% -0.15 to +0.94)
+  the literal 'second and third players', starter out: +0.09 (90% -0.50 to +0.67)
+    qb        (121): +1.85 (90% -1.14 to +4.87)
+    back      (145): +2.29 (90% +0.36 to +4.18)
+    receiver  (552): +0.29 (90% -0.53 to +1.04)
+    front     (656): -0.12 (90% -0.94 to +0.64)
+
+== SECOND: unit EPA a play against the ratings, per sd of depth
+  starter out: +0.0003 (90% -0.0078 to +0.0086)
+      by season: 19:-0.0211 20:-0.0194 21:+0.0156 22:+0.0132 23:-0.00352 24:+0.0114
+  copies' best +0.0079; beats 4 of 19
+  every starter in (no buffer needed): -0.0008 (90% -0.0043 to +0.0025)
+  starter out less all in: +0.0011 (90% -0.0076 to +0.0100)
+  the literal 'second and third players', starter out: +0.0045 (90% -0.0039 to +0.0130)
+    qb        (121): +0.0115 (90% -0.0266 to +0.0509)
+    back      (145): +0.0125 (90% -0.0231 to +0.0540)
+    receiver  (552): -0.0021 (90% -0.0147 to +0.0104)
+    front     (656): -0.0009 (90% -0.0138 to +0.0108)

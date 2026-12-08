@@ -1,0 +1,26 @@
+games 2019-2024: 1599
+  top-down                   misses by 13.076 points (root mean squared)
+  bottom-up                  misses by 13.563 points (root mean squared)
+  bottom-up + VOE            misses by 13.446 points (root mean squared)
+  bottom-up + prior          misses by 13.435 points (root mean squared)
+  bottom-up + VOE + prior    misses by 13.396 points (root mean squared)
+  prior alone                misses by 13.791 points (root mean squared)
+
+== Margin: against top-down (F585 breaks on a tie or better)
+  PASS RULE: bottom-up + VOE + prior: -4.95% (90% -7.26 to -2.84)
+      by season: 19:-8.74 20:-2.26 21:-0.294 22:-10.3 23:-2.06 24:-7.86
+  bottom-up + VOE (F585): -5.73% (90% -8.30 to -3.29)
+      by season: 19:-13.1 20:-2.29 21:-2.79 22:-6.45 23:-3.91 24:-6.03
+  bottom-up + prior: -5.57% (90% -7.78 to -3.54)
+      by season: 19:-7 20:-4.65 21:-2.54 22:-9.3 23:-1.97 24:-9.55
+  bottom-up: -7.59% (90% -10.18 to -5.15)
+      by season: 19:-13.2 20:-6.38 21:-7.41 22:-6.43 23:-3.74 24:-8.18
+  prior alone: -11.22% (90% -14.28 to -8.44)
+      by season: 19:-6.99 20:-12.6 21:-6 22:-13.4 23:-5.87 24:-25.3
+  the prior added to bottom-up + VOE: +0.73% (90% -0.16 to +1.58)
+      by season: 19:+3.82 20:+0.0293 21:+2.43 22:-3.66 23:+1.78 24:-1.73
+
+== Second outcome: a team's offensive EPA a play, bottom-up + VOE + prior against top-down
+  SECOND: against top-down: -1.64% (90% -3.53 to +0.05)
+      by season: 19:-8.48 20:-1.66 21:+3.13 22:+0.306 23:+0.232 24:-3.17
+  without the prior, against top-down: -1.75% (90% -3.68 to +0.01)

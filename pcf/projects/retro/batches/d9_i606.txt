@@ -1,0 +1,18 @@
+games 2019-2024: 1599; the gap's sd (2017-2018) 0.0780; mean margin less spread -0.16
+
+== PASS RULE: margin less the closing spread, points per sd of (home missing - away missing)
+  -0.44 (90% -0.83 to -0.02); copies' best +0.53, beats 0 of 19
+      by season: 19:-0.0792 20:-0.891 21:-0.289 22:+0.266 23:-1.09 24:-0.959
+  top fifth of gaps (321 games): the team missing more value covers 0.446 of 314, by -1.43 points on average
+  the market plus the missing value as a walk-forward forecast (from 2017):
+  market plus missing value: -0.48% (90% -1.06 to +0.11)
+      by season: 19:+0.807 20:-0.786 21:-1.71 22:-1.19 23:+0.191 24:-0.175
+
+== Second outcome: a team's offensive EPA a play against the market's expectation
+  SECOND: EPA a play per sd (own offense's missing less the opponent defense's): -0.0005 (90% -0.0066 to +0.0055) (3198 team-games)
+
+== [added after the result] the same slope on the earlier seasons and by side
+  2017-2018 (512 games): +0.66 (90% -0.20 to +1.54)
+  copies' worst over 2019-2024: -0.22; the real slope is below 19 of 19
+  miss_off alone, per sd: -0.59 (90% -1.12 to -0.03)
+  miss_def alone, per sd: -0.04 (90% -0.58 to +0.50)

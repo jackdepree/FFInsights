@@ -1,0 +1,37 @@
+test,season,value,unit
+QB: matched EPA a play,2016,-0.08360785878703007,epa_per_play
+QB: matched EPA a play,2017,-0.08966548378086771,epa_per_play
+QB: matched EPA a play,2018,-0.012918278151645262,epa_per_play
+QB: matched EPA a play,2019,-0.05879010675715198,epa_per_play
+QB: matched EPA a play,2020,-0.09756412397666825,epa_per_play
+QB: matched EPA a play,2021,-0.04388540617500998,epa_per_play
+QB: matched EPA a play,2022,-0.04989319500932534,epa_per_play
+QB: matched EPA a play,2023,-0.04246298392965792,epa_per_play
+QB: matched EPA a play,2024,-0.05631762765011,epa_per_play
+QB: matched margin,2016,-1.4387254901960786,points
+QB: matched margin,2017,-3.3811755952380955,points
+QB: matched margin,2018,0.323532668881506,points
+QB: matched margin,2019,-4.327405753968254,points
+QB: matched margin,2020,-6.592155612244897,points
+QB: matched margin,2021,-1.924957482993197,points
+QB: matched margin,2022,-0.6918027210884355,points
+QB: matched margin,2023,-1.8557445200302343,points
+QB: matched margin,2024,-7.188485221674878,points
+lead back: matched EPA a play,2016,-0.03401747618717316,epa_per_play
+lead back: matched EPA a play,2017,-0.09117870459670377,epa_per_play
+lead back: matched EPA a play,2018,0.04697783460084766,epa_per_play
+lead back: matched EPA a play,2019,-0.10151212493188051,epa_per_play
+lead back: matched EPA a play,2020,-0.009197076375635852,epa_per_play
+lead back: matched EPA a play,2021,-0.027301429747015823,epa_per_play
+lead back: matched EPA a play,2022,-0.039716569773620355,epa_per_play
+lead back: matched EPA a play,2023,-0.06292933183627898,epa_per_play
+lead back: matched EPA a play,2024,0.031190579420157953,epa_per_play
+lead back: matched margin,2016,-1.9988095238095238,points
+lead back: matched margin,2017,-4.215800865800865,points
+lead back: matched margin,2018,0.893042328042328,points
+lead back: matched margin,2019,-0.7695918367346938,points
+lead back: matched margin,2020,0.19384546271338726,points
+lead back: matched margin,2021,-3.027237274220033,points
+lead back: matched margin,2022,1.6847222222222225,points
+lead back: matched margin,2023,-3.30218715393134,points
+lead back: matched margin,2024,-2.2184656084656087,points

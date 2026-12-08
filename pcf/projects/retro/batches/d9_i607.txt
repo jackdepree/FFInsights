@@ -1,0 +1,21 @@
+QBR rows 2006-2024 regular season: 9748; matched to a gsis_id 0.970; 2018-2024 1.000
+week alignment 2016-2024: the QBR row's opponent equals the schedule's for 0.993 of rows
+qb_next: coverage on rows he played / didn't (1.0, 1.0); leak flag False
+qbr8: coverage on rows he played / didn't (0.9881337648327939, 0.947265625); leak flag False
+rows 5147; correlation of QBR with qb-talent's forecast +0.66
+
+== QBR over the previous 8 games, passing board, next game
+  PASS RULE: beside participation and qb-talent: +0.263% (+0.029 to +0.504) range score +0.076% (-0.143 to +0.290) copies' best +0.032% rows 3413
+      by season: 19:-0.51 20:+0.11 21:+0.48 22:+0.74 23:+0.47 24:+0.36
+  beside participation alone: +0.922% (+0.220 to +1.596) range score +0.403% (-0.072 to +0.859) copies' best +0.306% rows 3413
+      by season: 19:-0.49 20:+2.71 21:+0.79 22:+1.71 23:+0.68 24:+0.03
+  beside the crude forecast: +0.910% (+0.381 to +1.402) range score +0.635% (+0.219 to +1.029) copies' best +0.061% rows 3413
+      by season: 19:-0.14 20:+0.88 21:+0.10 22:+2.31 23:+1.51 24:+0.83
+  beside every expert and qb-talent: +0.366% (+0.074 to +0.652) range score +0.301% (+0.036 to +0.550) copies' best +0.039% rows 3413
+      by season: 19:-0.08 20:+0.19 21:+0.74 22:+0.87 23:+0.10 24:+0.47
+
+== [added after the result] unadjusted QBR (correlation with the adjusted input +0.983)
+  raw QBR beside participation and qb-talent: +0.273% (+0.029 to +0.518) range score +0.138% (-0.080 to +0.347) copies' best +0.042% rows 3413
+      by season: 19:-0.34 20:+0.11 21:+0.45 22:+0.81 23:+0.25 24:+0.40
+  raw QBR beside every expert and qb-talent: +0.362% (+0.051 to +0.658) range score +0.159% (-0.133 to +0.429) copies' best +0.059% rows 3413
+      by season: 19:+0.01 20:+0.22 21:+0.70 22:+0.99 23:-0.19 24:+0.54

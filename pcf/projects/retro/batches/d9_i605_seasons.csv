@@ -1,0 +1,43 @@
+test,season,value,unit
+PASS RULE: bottom-up + VOE + prior vs top-down,2019,-8.744248467886262,gain_pct
+PASS RULE: bottom-up + VOE + prior vs top-down,2020,-2.2607206247972966,gain_pct
+PASS RULE: bottom-up + VOE + prior vs top-down,2021,-0.29367231672075,gain_pct
+PASS RULE: bottom-up + VOE + prior vs top-down,2022,-10.345554758681242,gain_pct
+PASS RULE: bottom-up + VOE + prior vs top-down,2023,-2.057880135801704,gain_pct
+PASS RULE: bottom-up + VOE + prior vs top-down,2024,-7.860408461176416,gain_pct
+bottom-up + VOE (F585) vs top-down,2019,-13.068317471154156,gain_pct
+bottom-up + VOE (F585) vs top-down,2020,-2.290641913587854,gain_pct
+bottom-up + VOE (F585) vs top-down,2021,-2.791758376192144,gain_pct
+bottom-up + VOE (F585) vs top-down,2022,-6.453356712056868,gain_pct
+bottom-up + VOE (F585) vs top-down,2023,-3.906593386108592,gain_pct
+bottom-up + VOE (F585) vs top-down,2024,-6.028048312719636,gain_pct
+bottom-up + prior vs top-down,2019,-7.004911991210294,gain_pct
+bottom-up + prior vs top-down,2020,-4.645206629654863,gain_pct
+bottom-up + prior vs top-down,2021,-2.5426848162120708,gain_pct
+bottom-up + prior vs top-down,2022,-9.30484016604154,gain_pct
+bottom-up + prior vs top-down,2023,-1.9666504852185351,gain_pct
+bottom-up + prior vs top-down,2024,-9.549339990717831,gain_pct
+bottom-up vs top-down,2019,-13.166402470995564,gain_pct
+bottom-up vs top-down,2020,-6.382126482536599,gain_pct
+bottom-up vs top-down,2021,-7.408979482333766,gain_pct
+bottom-up vs top-down,2022,-6.43426496163837,gain_pct
+bottom-up vs top-down,2023,-3.7421552308874118,gain_pct
+bottom-up vs top-down,2024,-8.177957933380497,gain_pct
+prior alone vs top-down,2019,-6.99225088480393,gain_pct
+prior alone vs top-down,2020,-12.586099015612874,gain_pct
+prior alone vs top-down,2021,-6.00441880936442,gain_pct
+prior alone vs top-down,2022,-13.401378153198173,gain_pct
+prior alone vs top-down,2023,-5.872040385120547,gain_pct
+prior alone vs top-down,2024,-25.327995871784225,gain_pct
+prior added to bottom-up + VOE,2019,3.8242976458644606,gain_pct
+prior added to bottom-up + VOE,2020,0.02925124745608576,gain_pct
+prior added to bottom-up + VOE,2021,2.4302396407395066,gain_pct
+prior added to bottom-up + VOE,2022,-3.6562473620745273,gain_pct
+prior added to bottom-up + VOE,2023,1.7792068723081034,gain_pct
+prior added to bottom-up + VOE,2024,-1.7281843602858782,gain_pct
+EPA: bottom-up + VOE + prior vs top-down,2019,-8.476324543729884,gain_pct
+EPA: bottom-up + VOE + prior vs top-down,2020,-1.6646143227767807,gain_pct
+EPA: bottom-up + VOE + prior vs top-down,2021,3.128577780870223,gain_pct
+EPA: bottom-up + VOE + prior vs top-down,2022,0.3057045370684963,gain_pct
+EPA: bottom-up + VOE + prior vs top-down,2023,0.23159928504558058,gain_pct
+EPA: bottom-up + VOE + prior vs top-down,2024,-3.1720774222158576,gain_pct

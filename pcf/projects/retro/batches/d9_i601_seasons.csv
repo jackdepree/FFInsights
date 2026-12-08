@@ -1,0 +1,43 @@
+test,season,value,unit
+PASS RULE: replacement value beside Elo,2019,-3.0307875326411216,gain_pct
+PASS RULE: replacement value beside Elo,2020,-2.4021088767167464,gain_pct
+PASS RULE: replacement value beside Elo,2021,-2.5066275970980323,gain_pct
+PASS RULE: replacement value beside Elo,2022,0.32075740052684987,gain_pct
+PASS RULE: replacement value beside Elo,2023,-1.7909235776229604,gain_pct
+PASS RULE: replacement value beside Elo,2024,0.6105753883714149,gain_pct
+missing value beside Elo,2019,0.6962662071420933,gain_pct
+missing value beside Elo,2020,-1.022357421809339,gain_pct
+missing value beside Elo,2021,-0.8286169339847049,gain_pct
+missing value beside Elo,2022,-3.1124439321672304,gain_pct
+missing value beside Elo,2023,-2.2558853486788433,gain_pct
+missing value beside Elo,2024,-1.6465678393290828,gain_pct
+replacement value beside Elo and flags,2019,-2.0137098514691365,gain_pct
+replacement value beside Elo and flags,2020,-1.8481712147214946,gain_pct
+replacement value beside Elo and flags,2021,-2.440572316836609,gain_pct
+replacement value beside Elo and flags,2022,1.0331234051254246,gain_pct
+replacement value beside Elo and flags,2023,-2.08824300591659,gain_pct
+replacement value beside Elo and flags,2024,0.7080970668153608,gain_pct
+replacement value beside Elo and the missing value,2019,-3.844725266796578,gain_pct
+replacement value beside Elo and the missing value,2020,-2.6918214290754694,gain_pct
+replacement value beside Elo and the missing value,2021,-2.0395030580186546,gain_pct
+replacement value beside Elo and the missing value,2022,1.5272476788143918,gain_pct
+replacement value beside Elo and the missing value,2023,-1.8688376762670655,gain_pct
+replacement value beside Elo and the missing value,2024,0.32292290792859113,gain_pct
+participation's rise (skill) beside Elo,2019,-1.9053739008929815,gain_pct
+participation's rise (skill) beside Elo,2020,-0.2052406365339765,gain_pct
+participation's rise (skill) beside Elo,2021,-0.8665850715066314,gain_pct
+participation's rise (skill) beside Elo,2022,-0.5667198303201504,gain_pct
+participation's rise (skill) beside Elo,2023,-0.9107485481457012,gain_pct
+participation's rise (skill) beside Elo,2024,0.4118822526666399,gain_pct
+SECOND: replacement value beside the ratings,2019,-0.22451733540016505,gain_pct
+SECOND: replacement value beside the ratings,2020,-0.6900659841636791,gain_pct
+SECOND: replacement value beside the ratings,2021,-0.5648807671554845,gain_pct
+SECOND: replacement value beside the ratings,2022,0.4912111734619695,gain_pct
+SECOND: replacement value beside the ratings,2023,-0.3427392403028584,gain_pct
+SECOND: replacement value beside the ratings,2024,0.4529610130967532,gain_pct
+missing value beside the ratings,2019,-0.4586282325692581,gain_pct
+missing value beside the ratings,2020,-0.23541508192563843,gain_pct
+missing value beside the ratings,2021,0.5836526025939648,gain_pct
+missing value beside the ratings,2022,0.19835975261338623,gain_pct
+missing value beside the ratings,2023,-0.4896815263753851,gain_pct
+missing value beside the ratings,2024,0.7669881498198028,gain_pct
