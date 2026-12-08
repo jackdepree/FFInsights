@@ -1,0 +1,38 @@
+in-season trade rows with a player, 2017-2024: 191; matched to a gsis id: 191
+
+== rush (floors 200 before, 100 after; median split week 9)
+  in-season trades with a new team in the data: 57; movers clearing the floors: 35
+  stayers 2222 pairs, r +0.63
+  in-season movers 35: r +0.60, kept 96%
+  offseason movers 599: r +0.61, kept 97%
+  gap (in-season less offseason): -1 points (90% -43 to +32)
+  verdict: within 15 points
+  in-season movers by season: 2017 1, 2018 4, 2019 6, 2020 7, 2021 4, 2022 2, 2023 6, 2024 5
+
+== receiver (floors 30 before, 15 after; median split week 9)
+  in-season trades with a new team in the data: 43; movers clearing the floors: 26
+  stayers 993 pairs, r +0.27
+  in-season movers 26: r +0.30, kept 109%
+  offseason movers 214: r +0.08, kept 30%
+  gap (in-season less offseason): +79 points (90% -58 to +199)
+  verdict: outside 15 points
+  in-season movers by season: 2017 2, 2018 5, 2019 5, 2021 3, 2022 5, 2023 2, 2024 4
+
+== receiver_yac (floors 30 before, 15 after; median split week 9)
+  in-season trades with a new team in the data: 43; movers clearing the floors: 26
+  stayers 993 pairs, r +0.29
+  in-season movers 26: r +0.25, kept 83%
+  offseason movers 214: r +0.34, kept 116%
+  gap (in-season less offseason): -33 points (90% -133 to +105)
+  verdict: outside 15 points
+  in-season movers by season: 2017 2, 2018 5, 2019 5, 2021 3, 2022 5, 2023 2, 2024 4
+
+pass rule (both gaps within 15 points, 20+ movers each): not held
+
+added after the result: VOE's season-to-season mover test, offense (floors: QB 200, back 100, receiver 50)
+  nearer outcomes (the form F442 reports), qb: 204 pairs (33 movers); repeat 0.40; stayers +0.46, movers +0.01; kept 2% (90% -64 to 61)
+  nearer outcomes (the form F442 reports), back: 245 pairs (47 movers); repeat 0.47; stayers +0.53, movers -0.05; kept -9% (90% -55 to 31)
+  nearer outcomes (the form F442 reports), receiver: 668 pairs (104 movers); repeat 0.37; stayers +0.37, movers +0.34; kept 91% (90% 41 to 153)
+  EPA over expected (the shipped sum's form), qb: 204 pairs (33 movers); repeat 0.42; stayers +0.47, movers -0.01; kept -2% (90% -75 to 68)
+  EPA over expected (the shipped sum's form), back: 245 pairs (47 movers); repeat 0.58; stayers +0.65, movers -0.10; kept -15% (90% -57 to 20)
+  EPA over expected (the shipped sum's form), receiver: 668 pairs (104 movers); repeat 0.27; stayers +0.30, movers +0.07; kept 22% (90% -29 to 77)
