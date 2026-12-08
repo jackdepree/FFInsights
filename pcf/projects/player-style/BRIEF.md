@@ -2,7 +2,7 @@
 
 > Retro 10's pitch A, picked by the CEO on 2026-12-08 ("I think we should go with all three, A, B, and C ... let's start with the player style brief and exploration"). Kicked off the same day. W34: the pitch gave the gap and a method; the hunches come from the CEO, here, before any research.
 
-**Status:** draft (kickoff, 2026-12-08: the usual way, analogies, the data menu; the CEO's first hunches H194-H196 recorded, confidences asked) · **Layer:** expert · **Cadence:** offseason_events, retrospective
+**Status:** draft (kickoff, 2026-12-08: the usual way, analogies, the data menu; the CEO's hunches H194-H196 with odds; option 1 chosen; the first look's pass rules written before any run) · **Layer:** expert · **Cadence:** offseason_events, retrospective
 
 ## The usual way
 
@@ -68,11 +68,11 @@ The CEO, 2026-12-08 (word for word in [`HUNCHES.md`](../HUNCHES.md)):
 
 | # | Hunch | CEO's confidence | Claude expects | What the usual way says | How the exploration will test it |
 |---|---|---|---|---|---|
-| H194 | A defender's **assisted tackle rate** follows him, not his team | asked | 40% (team, coaching and the home scorer may own it; P35) | Tackle numbers are read as the player's | Movers against stayers; a split into player, team-season and stadium parts |
-| H195 | A measure that follows a player **and** goes with being effective is **talent**; one that follows him and doesn't is **style**; read within position | asked | 55% that the talent group predicts a mover's new-team efficiency better, and the style group his usage at least as well | Every repeating measure is a "trait" | Each portable measure placed on two axes (kept across a move; effectiveness within position), then each group's forecasts for movers |
-| H196 | **Separation** follows a receiver (60%) and goes with being effective, so it's talent | 60% (follows); the second part asked | 50% follows; 45% effective with depth held fixed | Separation is skill | NGS separation, movers against stayers; its correlation with yards a pass snap within WR, raw and depth-adjusted |
+| H194 | A defender's **assisted tackle rate** follows him, not his team | 55% | 40% (team, coaching and the home scorer may own it; P35) | Tackle numbers are read as the player's | Movers against stayers; a split into player, team-season and stadium parts |
+| H195 | A measure that follows a player **and** goes with being effective is **talent**; one that follows him and doesn't is **style**; read within position | 65% | 55% that the talent group predicts a mover's new-team efficiency better, and the style group his usage at least as well | Every repeating measure is a "trait" | Each portable measure placed on two axes (kept across a move; effectiveness within position), then each group's forecasts for movers |
+| H196 | **Separation** follows a receiver (60%) and goes with being effective, so it's talent | 60% (the CEO, 2026-12-08: "I already gave my odds"; read as the hunch as worded) | 50% follows; 45% effective with depth held fixed | Separation is skill | NGS separation, movers against stayers; its correlation with yards a pass snap within WR, raw and depth-adjusted |
 
-## How it sits beside roles-archetypes (the CEO's question, 2026-12-08; open)
+## How it sits beside roles-archetypes (the CEO's question; **option 1 chosen**, 2026-12-08: "Yeah, let's go with option 1")
 
 > The CEO: "I don't know if these should be two different experts or if they should be one and the same or if they should feed off of each other like a hierarchy ... we could use the styles expert to find the data, like find the features, find the metrics that follow players, and then say, okay, now that we have these patterns, let's feed them into the roles and archetypes as, you know, more coordinates and more like a better autoencoder or a better latent space."
 
@@ -94,4 +94,80 @@ The CEO, 2026-12-08 (word for word in [`HUNCHES.md`](../HUNCHES.md)):
 2. **One expert:** fold style and talent into roles-archetypes v2. One map, but it mixes the coach's choice (usage) with the player's own (style, talent), which are different owners. That's the split this project exists to make.
 3. **Tempting but bad: one big autoencoder over every measure now.** Its appeal is one latent space for everything. F80 already showed more reconstruction forecast worse, and it would blur the very split (player against team, style against talent) we want to read.
 
-**Claude's view: option 1,** with one change of order. roles-archetypes keeps its usage map as it is. player-style ships the sorting table and the scores. The revision of roles-archetypes comes after, as its own test. This also keeps the dependency pointing one way: roles-archetypes v2 would read player-style, and player-style reads roles-archetypes v1 only to read measures within a role.
+**Claude's view, which the CEO chose: option 1,** with one change of order. roles-archetypes keeps its usage map as it is. player-style ships the sorting table and the scores. The revision of roles-archetypes comes after, as its own test. This also keeps the dependency pointing one way: roles-archetypes v2 would read player-style, and player-style reads roles-archetypes v1 only to read measures within a role.
+
+## The measures (the CEO, 2026-12-08)
+
+> "i would like for you to explore all of these for all position groups: air yards, yards after the catch and expected yards after the catch, completion over expected, run gap, scrambles; formation and personnel; time to throw and pressure; man or zone; the targeted receiver's route only."
+
+Each measure is read for every position group it can describe. **Groups:** QB, RB, WR, TE and OL on offense; DL, LB and DB on defense, by roster position. **Seasons:** 2016-2024, the seasons participation covers; 2025 is the vault, sealed. The 2023 change in participation's labels (formation, personnel, routes) is mapped to one scheme, and every measure has each season's average taken out.
+
+| Measure | Read for | As a rate over | Floor a season |
+|---|---|---|---|
+| Air yards (depth of target or of throw) | WR, TE, RB (targeted); QB (thrown) | targets; attempts | 30 targets; 150 dropbacks |
+| Yards after the catch, and over expected (nflverse's `xyac_mean_yardage`) | WR, TE, RB; QB (his completions) | catches | as above |
+| Completion over expected (`cp`) | WR, TE, RB (catch over expected); QB | targets; attempts | as above |
+| Run gap: outside (end) share, and middle share | RB, QB (designed runs); DL, LB, DB (runs he tackled) | carries; run tackles | 50 carries; 20 run tackles |
+| Scrambles | QB | dropbacks | 150 dropbacks |
+| Formation: shotgun share (shotgun or empty) | every offensive player | his offensive snaps | 200 snaps |
+| Personnel: 11 share, heavy share (3+ backs and tight ends); defense: nickel (5 DBs) and dime (6+) shares | every offensive player; every defender | his snaps | 200 snaps |
+| Time to throw, and pressure rate | every player on the field for dropbacks (offense and defense) | dropbacks on the field | 100 dropbacks |
+| Man coverage share | every player on the field for dropbacks (2018 on) | dropbacks with a coverage label | 100 |
+| The targeted route: screen share, deep share (go, post, corner, wheel) | WR, TE, RB (his targets); QB (his throws) | targets with a route | 30 |
+| Assisted tackle share (H194) | DL, LB, DB | his tackles | 20 tackles |
+| Separation (NGS, H196) | WR, TE | targets (NGS weeks) | 30 targets |
+
+**Effective, within position** (Claude's technical call; the CEO didn't pick one):
+- WR and TE: receiving yards a pass snap on the field.
+- RB: scrimmage yards an offensive snap.
+- QB: EPA a dropback.
+- DL and LB: sacks, QB hits and tackles for loss a snap.
+- DB: interceptions and passes defensed a snap.
+- OL: no individual credit in free data, so OL measures get only the "follows" axis.
+
+## The first look's pass rules and odds (written before any run, 2026-12-08)
+
+**The noise ceiling first:** each measure's split-half repeat within a season (odd weeks against even weeks). A measure under 0.2 there can't follow anyone, and is marked noise.
+
+**"Follows the player"** uses `pcf.validation.owners`' bars, as N18 did:
+- the stayers repeat 0.2 or more;
+- movers keep half or more of that repeat;
+- movers' repeat has its 90% interval above zero.
+
+The horse race, movers only: next season's rate fit on his own last-season rate and on his new team's last-season rate for his position group, both standardized. **Owned by the player** means his own coefficient is larger, with the difference's 90% interval above zero.
+
+**"Goes with being effective":** within position, with each season's average out, the measure's correlation with that season's effectiveness is 0.3 or more in size, with its 90% interval (resampling players) clear of zero. The correlation with next season's effectiveness is reported beside it, since yards after the catch is part of yards.
+
+**The sort (H195's two-by-two):**
+- follows and effective: **talent**;
+- follows, not effective: **style**;
+- doesn't follow, effective: **the system's**;
+- doesn't follow, not effective: **usage or the scorer**.
+
+**H195's forecast test** (65% the CEO, 55% Claude) is the second look. The sort is made on season pairs ending 2020, and movers' 2021-2024 seasons are forecast. The talent group should beat the style group on next-season effectiveness, and the style group should forecast usage (depth, target share) at least as well.
+
+**Claude's odds** (each a measure in one position group, a "cell"):
+- **Share of cells that follow the player:** about 40% (80% 25% to 55%). **Share of the following cells that are effective (talent):** about 30% (80% 15% to 50%).
+- **Follows, high:**
+  - pass-catchers' depth, screen share and deep share: 85%;
+  - QB scramble rate: 85%;
+  - QB time to throw: 75%;
+  - QB pressure rate: 60%;
+  - QB completion over expected: 50%.
+- **Follows, low:**
+  - skill players' shotgun and personnel shares: 35% (the coach's);
+  - man share faced: 15% (the opponents');
+  - DBs' nickel and dime shares: 60% (a slot corner lives in nickel);
+  - RBs' outside-run share: 40% (zone or gap is the scheme's).
+- **H194, assisted tackle share follows a defender, all three groups pooled with position out:** Claude 40%, the CEO 55%. It also needs the horse race won by the player. Against it: gang tackling is coached, and the home scorer logs tackles (P35).
+- **H196 as worded** (separation follows a WR **and** goes with being effective): the CEO 60%, Claude 25% (50% follows, times about 45% effective once depth is held, plus some dependence).
+
+## What we expect (W16)
+
+**The grape and the vineyard.** How a player plays (his depth, his routes, scrambling, how fast the ball comes out) is the grape, and comes with him. Most efficiency and nearly everything the coach chooses (formation, personnel, man or zone faced) is the vineyard's, and stays.
+
+The few results we expect:
+- most pass-catcher and QB style measures follow the player;
+- most on-field context measures (formation, personnel, coverage faced, pressure on the field) belong to the team;
+- few measures land in "talent", and separation is the likeliest one;
+- player-style **overlaps roles-archetypes** on depth of target and snap shares. Those should come out as it already found (its axes keep 73-98% across a move, F77). They are a check on this look, not a finding.
