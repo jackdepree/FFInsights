@@ -86,3 +86,80 @@ Starting hash and QB location are 96% filled, and the read thrown 84%.
 - any re-charting of the same play by two sources before 2018 (PFR), or before 2022 (FTN, play level);
 - the tracking data behind participation's flags;
 - why a column's definition changed in a given season.
+
+## CEO hunches (2026-12-08, word for word)
+
+| # | Hunch | CEO | Claude (as worded) | Data wall (W26) |
+|---|---|---|---|---|
+| H197 | "I am 75% confident that we will only find three or less trends where the stadium is linked to changes in observations." | 75% | 35%; about 5 columns (80% 3 to 8) | The stat crew isn't named. The stand-in is the stadium. |
+| H198 | "I am 60% confident that we will find two or more features that show a statistically significant difference over time that can not be explained by anything else other than the observers or stat crews." | 60% | 75%; about 3 columns (80% 1 to 5) | The recorder's changes aren't logged. The stand-in is a break a second recorder or the outcome doesn't show. |
+
+The CEO: "I think this project is pretty simple and I am having a hard time thinking about any more hunches."
+
+**Why my numbers differ.** For H197, four columns already lean on the stadium in our own files or would surprise me if they didn't:
+- pass location (F621);
+- assisted tackles (H194: a stadium repeats +0.76, a defense's road games +0.13);
+- QB hits;
+- passes defensed.
+
+All four are counted by eye at the stadium. For H198, one break is already on file: participation's pressure flag in 2021 (F510, F522), which PFR's pressures don't show. So one more break would make it hold.
+
+## The columns in play
+
+Each column is read as a rate on the plays it applies to. Fifteen from play-by-play and participation:
+
+| Column | Recorded by |
+|---|---|
+| pass location: middle share | stat crew (eye) |
+| deep share | stat crew (eye) |
+| air yards | stat crew (eye) |
+| yards after the catch | stat crew (eye) |
+| run location: middle share | stat crew (eye) |
+| run gap: end share | stat crew (eye) |
+| QB hit rate | stat crew (eye) |
+| assisted share of tackles | stat crew (eye) |
+| tackles for loss on runs | stat crew (eye) |
+| passes defensed on incompletions | stat crew (eye) |
+| receiver named on incompletions | stat crew (eye) |
+| time to throw | tracking |
+| pressure | tracking and charting |
+| man share | charting |
+| defenders in the box | charting |
+
+FTN's flags (2022-2024) are read the same way, but FTN is one company charting from film, so its stadium effect should be near zero. That makes FTN a control.
+
+## Methods (football claims first; my picks, with the veto list below)
+
+1. **The stadium (H197).** For each column, one fit per season on every regular-season play: the column's rate against an offense team-season effect, a defense team-season effect and a stadium-season effect. Visiting teams pass through every stadium, so the stadium's part is separated from the teams' (the many-facet design from judging). **A column counts as stadium-linked when:**
+   - the stadium-season effects repeat from one season to the next in the same building, with r ≥ 0.2 and a 90% interval above 0 (stadiums bootstrapped);
+   - their spread is at least half the defense effects' spread.
+
+   A cheaper twin, reported beside it: the home-and-road contrast (F621's design).
+2. **Breaks over time (H198).** For each column, the league's season rate, tested for a break, against a second reading of the same thing:
+   - PFR (2018 on): pressures, hurries, drops, depth of target;
+   - NGS: air yards to 2022, time to throw;
+   - FTN (2022 on): drops, play action, screens;
+   - the outcome: sacks, yards, EPA.
+
+   **A break counts as the recorder's when:**
+   - the column moves by more than its own season-to-season spread;
+   - the second reading or the outcome doesn't move with it (its 90% interval for the change includes 0).
+
+   The stadium moves (Dallas 2009, Atlanta 2017, the Rams, the Chargers, the Raiders, and so on) give team-level breaks too: the home games change building, the road games don't.
+3. **Exploratory: errors in variables.** Each column's reliability (the share of its spread that isn't the recorder's) and how much it shrinks the slope of a model that reads it. This is reported, not a verdict.
+
+**Technical calls (veto list):**
+- seasons 2006-2024 for play-by-play columns, 2016-2024 for participation, 2022-2024 for FTN;
+- neutral-site games are dropped from the stadium fit;
+- a shared building (MetLife, SoFi) is one stadium;
+- a 90% interval by bootstrap over stadiums (H197) or over games (H198);
+- the stat crew is never named: the stadium stands in for it.
+
+## What we expect (W16)
+
+**A lab calibrating its instruments before pooling readings.** Most columns read the play. A handful, the ones a person counts by eye at the stadium, carry the stadium's lean, and a few columns jumped when their source changed. Scorekeeper should feed every expert that reads a charted column (line-play, dline-play, schemes-v2, roles-archetypes, player-style's tackle measures) a cleaned column and a reliability. It shouldn't redo referee-crews (penalties) or environment (weather, roof).
+
+The few results we expect:
+- about 5 columns stadium-linked (80% 3 to 8), with pass location and assisted tackles the clearest;
+- tracking columns (time to throw) and FTN near zero stadium effect;
+- about 3 recorder breaks (80% 1 to 5), with participation's 2021 pressure flag among them.
