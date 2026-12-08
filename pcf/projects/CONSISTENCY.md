@@ -718,3 +718,8 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | A defender's yards a target over what the throw depth gets (N17, I592) | player (DB) | no real spread between defenders | n/a | noise |
 | A team's zone rate faced (D8, I581) | team | 0.41-0.49 season to season; road games only 0.15; a stadium's both defenses 0.68 | n/a | noise as a team trait: the stadium scorer's (F621) |
 | A receiver's job value, shipped EPA form (D8, I586) | player (WR) | 0.27; movers keep 22% (−29 to 77) | n/a | weak; doesn't travel (F626) |
+| A receiver's depth of target (N18, H193) | player (WR) | stayers 0.68, movers 0.55 (82% kept) | n/a | consistent, his (F640) |
+| A receiver's yards-after-catch share (N18, H193) | player (WR) | stayers 0.59, movers 0.44 (75% kept) | n/a | consistent, his (F641) |
+| A receiver's touchdown rate a target (N18, H193) | player (WR) | stayers 0.18, movers 0.02 | n/a | noise (F642) |
+| A receiver's contested catch rate, FTN (N18, H193) | player (WR) | stayers 0.01, movers 0.11 (2022-2024, few pairs) | n/a | noise (F643) |
+| Share of a receiver's targets contested, FTN (N18) | player (WR) | stayers 0.35, movers 0.04 (35 pairs) | n/a | consistent when he stays; owner unclear |

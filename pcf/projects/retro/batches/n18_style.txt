@@ -1,0 +1,52 @@
+coverage: season, targets, share with air yards, share charted by FTN, contested share of charted
+  2006   9826 0.998 0.000 
+  2007  10443 0.996 0.000 
+  2008  10105 0.999 0.000 
+  2009  16803 0.999 0.000 
+  2010  17027 1.000 0.000 
+  2011  17194 1.000 0.000 
+  2012  17556 1.000 0.000 
+  2013  17848 1.000 0.000 
+  2014  17624 1.000 0.000 
+  2015  18078 1.000 0.000 
+  2016  18001 1.000 0.000 
+  2017  17176 1.000 0.000 
+  2018  17172 1.000 0.000 
+  2019  17143 1.000 0.000 
+  2020  17309 1.000 0.000 
+  2021  18058 1.000 0.000 
+  2022  17306 1.000 1.000 0.122
+  2023  17483 1.000 1.000 0.159
+  2024  17013 1.000 1.000 0.143
+teams in the data: 32; player-seasons with no roster position: 0 (of 3646 with 30+ targets)
+
+== wide receivers (scores the bets): 30+ targets both seasons; contested also 5+ contested targets
+adot: stayers 1125 pairs r +0.68 (+0.64 to +0.71); movers 263 pairs (177 players) r +0.55 (+0.47 to +0.63); kept 82% (90% 70 to 93); travels: YES; as much as a stayer: yes
+    means, movers: 11.189 then 11.078; stayers: 10.971 then 10.856
+yac_share: stayers 1125 pairs r +0.59 (+0.55 to +0.63); movers 263 pairs (177 players) r +0.44 (+0.34 to +0.55); kept 75% (90% 59 to 93); travels: YES; as much as a stayer: no
+    means, movers: 0.311 then 0.314; stayers: 0.339 then 0.334
+td_rate: stayers 1125 pairs r +0.18 (+0.13 to +0.23); movers 263 pairs (177 players) r +0.02 (-0.08 to +0.12); kept 11% (90% -48 to 69); travels: no; as much as a stayer: no
+    means, movers: 0.047 then 0.045; stayers: 0.055 then 0.052
+contested: stayers 119 pairs r +0.01 (-0.15 to +0.17); movers 31 pairs (27 players) r +0.11 (-0.35 to +0.44); kept 808% (90% -2040 to 1601); travels: no; as much as a stayer: no
+    means, movers: 0.494 then 0.411; stayers: 0.521 then 0.409
+contested_share (side reading, not in the bets): stayers 131 pairs r +0.35 (+0.24 to +0.46); movers 35 pairs (31 players) r +0.04 (-0.24 to +0.36); kept 13% (90% -75 to 108); travels: no; as much as a stayer: no
+    means, movers: 0.163 then 0.201; stayers: 0.171 then 0.186
+
+== WR, TE and RB together, each season's position average out (beside it)
+adot: stayers 1929 pairs r +0.66 (+0.62 to +0.69); movers 399 pairs (277 players) r +0.52 (+0.44 to +0.59); kept 79% (90% 68 to 90); travels: YES; as much as a stayer: no
+yac_share: stayers 1929 pairs r +0.53 (+0.49 to +0.57); movers 399 pairs (277 players) r +0.41 (+0.33 to +0.49); kept 78% (90% 63 to 94); travels: YES; as much as a stayer: no
+td_rate: stayers 1929 pairs r +0.19 (+0.15 to +0.23); movers 399 pairs (277 players) r +0.02 (-0.05 to +0.10); kept 12% (90% -28 to 54); travels: no; as much as a stayer: no
+contested: stayers 162 pairs r -0.04 (-0.18 to +0.12); movers 39 pairs (34 players) r -0.01 (-0.35 to +0.31); kept 32% (90% -1137 to 1249); travels: no; as much as a stayer: no
+
+== how many season pairs read movers keeping half or more (WR, pairs with 8+ movers)
+adot: 15 of 17; movers' r above 0 in 17 of 17
+yac_share: 14 of 17; movers' r above 0 in 16 of 17
+td_rate: 8 of 17; movers' r above 0 in 11 of 17
+contested: 1 of 2; movers' r above 0 in 2 of 2
+
+== added after the first run: share of incomplete passes with a named receiver
+  2006 0.00, 2007 0.00, 2008 0.00, 2009 0.96, 2010 0.96, 2011 0.97, 2012 0.97, 2013 0.96, 2014 0.96, 2015 0.97, 2016 0.95, 2017 0.95, 2018 0.91, 2019 0.88, 2020 0.88, 2021 0.89, 2022 0.88, 2023 0.86, 2024 0.86
+== added after the first run: wide receivers, 2009-2024 only
+adot: stayers 980 pairs r +0.69 (+0.65 to +0.72); movers 237 pairs (162 players) r +0.55 (+0.46 to +0.63); kept 80% (90% 67 to 91); travels: YES; as much as a stayer: no
+yac_share: stayers 980 pairs r +0.61 (+0.56 to +0.65); movers 237 pairs (162 players) r +0.43 (+0.33 to +0.54); kept 71% (90% 54 to 90); travels: YES; as much as a stayer: no
+td_rate: stayers 980 pairs r +0.18 (+0.13 to +0.23); movers 237 pairs (162 players) r -0.02 (-0.12 to +0.09); kept -11% (90% -73 to 55); travels: no; as much as a stayer: no
