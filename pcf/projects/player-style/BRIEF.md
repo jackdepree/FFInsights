@@ -2,7 +2,7 @@
 
 > Retro 10's pitch A, picked by the CEO on 2026-12-08 ("I think we should go with all three, A, B, and C ... let's start with the player style brief and exploration"). Kicked off the same day. W34: the pitch gave the gap and a method; the hunches come from the CEO, here, before any research.
 
-**Status:** draft (kickoff, 2026-12-08: the usual way, analogies and the data menu; waiting for the CEO's hunches) · **Layer:** expert · **Cadence:** offseason_events, retrospective
+**Status:** draft (kickoff, 2026-12-08: the usual way, analogies, the data menu; the CEO's first hunches H194-H196 recorded, confidences asked) · **Layer:** expert · **Cadence:** offseason_events, retrospective
 
 ## The usual way
 
@@ -64,7 +64,34 @@ Free agency signings have no exact date (the weekly roster shows the move); trad
 
 ## CEO hunches
 
-*Waiting for the CEO.*
+The CEO, 2026-12-08 (word for word in [`HUNCHES.md`](../HUNCHES.md)):
 
 | # | Hunch | CEO's confidence | Claude expects | What the usual way says | How the exploration will test it |
 |---|---|---|---|---|---|
+| H194 | A defender's **assisted tackle rate** follows him, not his team | asked | 40% (team, coaching and the home scorer may own it; P35) | Tackle numbers are read as the player's | Movers against stayers; a split into player, team-season and stadium parts |
+| H195 | A measure that follows a player **and** goes with being effective is **talent**; one that follows him and doesn't is **style**; read within position | asked | 55% that the talent group predicts a mover's new-team efficiency better, and the style group his usage at least as well | Every repeating measure is a "trait" | Each portable measure placed on two axes (kept across a move; effectiveness within position), then each group's forecasts for movers |
+| H196 | **Separation** follows a receiver (60%) and goes with being effective, so it's talent | 60% (follows); the second part asked | 50% follows; 45% effective with depth held fixed | Separation is skill | NGS separation, movers against stayers; its correlation with yards a pass snap within WR, raw and depth-adjusted |
+
+## How it sits beside roles-archetypes (the CEO's question, 2026-12-08; open)
+
+> The CEO: "I don't know if these should be two different experts or if they should be one and the same or if they should feed off of each other like a hierarchy ... we could use the styles expert to find the data, like find the features, find the metrics that follow players, and then say, okay, now that we have these patterns, let's feed them into the roles and archetypes as, you know, more coordinates and more like a better autoencoder or a better latent space."
+
+**What roles-archetypes already is:**
+- **Usage only:** what a player is asked to do (snap share, targets a pass snap, carries a run snap, target depth, run and 11-personnel tilts). That is largely the coach's choice.
+- **Its coordinates travel** with movers (73-98% kept, F77).
+- **Its six-number role table beat the coordinates** as a forecasting input (F76).
+- **An autoencoder reconstructed more and forecast worse** than PCA (F80).
+
+**The three layers the CEO's H195 implies.** For every measure, two questions: does it follow the player (kept across a move), and does it go with being effective (within position)?
+
+| | Goes with being effective | Doesn't |
+|---|---|---|
+| **Follows the player** | **Talent** (separation? H196) | **Style** (depth of target, yards-after-catch share: F640, F641) |
+| **Stays with the team** | **The system's efficiency** (a receiver's EPA a target: F626) | **Usage and the scorer** (the team's choices, the stadium's logging: F621) |
+
+**The options** (the CEO's instinct is already given above; Claude's view follows):
+1. **A hierarchy, as the CEO proposes:** player-style is the sorter. It measures every candidate measure on the two axes and ships per-player style and talent scores. A later revision of roles-archetypes reads the style columns as more coordinates, and **keeps them only if they beat today's role table** on its own tests (F80: a richer space isn't automatically a better input).
+2. **One expert:** fold style and talent into roles-archetypes v2. One map, but it mixes the coach's choice (usage) with the player's own (style, talent), which are different owners. That's the split this project exists to make.
+3. **Tempting but bad: one big autoencoder over every measure now.** Its appeal is one latent space for everything. F80 already showed more reconstruction forecast worse, and it would blur the very split (player against team, style against talent) we want to read.
+
+**Claude's view: option 1,** with one change of order. roles-archetypes keeps its usage map as it is. player-style ships the sorting table and the scores. The revision of roles-archetypes comes after, as its own test. This also keeps the dependency pointing one way: roles-archetypes v2 would read player-style, and player-style reads roles-archetypes v1 only to read measures within a role.
