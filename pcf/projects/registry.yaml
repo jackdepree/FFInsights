@@ -979,7 +979,7 @@ projects:
   - id: scorekeeper
     name: Scorekeeper
     phase: 1
-    status: idea
+    status: exploring
     horizon: next
     cadence: [retrospective, in_season]
     depends_on: [data-layer, participation, timeline]

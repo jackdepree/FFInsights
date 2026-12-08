@@ -1,0 +1,157 @@
+== 1. the stadium (H197): per season, a cell's rate (game x offense) on offense, defense and stadium effects
+st r = a stadium's effect this season against next, same building (90% over stadiums); ratio = the stadium's lasting spread / the defense's; stadium share = of a defense's season rate's spread
+counted (stadium-linked) when st r >= 0.2, its low end > 0, and ratio >= 0.5
+pass_middle        crew              2006-2024 | st r +0.72 (+0.64 to +0.77, 541 pairs) | def r +0.29 off r +0.42 | ratio 2.82 | stadium share 0.44 | LINKED | twin: stadium raw r +0.77, team road r +0.23
+pass_deep          crew              2006-2024 | st r +0.09 (+0.03 to +0.15, 541 pairs) | def r +0.26 off r +0.30 | ratio 0.53 | stadium share 0.24 | ------ | twin: stadium raw r +0.12, team road r +0.19
+air_yards          crew              2006-2024 | st r +0.07 (+0.00 to +0.14, 542 pairs) | def r +0.31 off r +0.33 | ratio 0.41 | stadium share 0.23 | ------ | twin: stadium raw r +0.22, team road r +0.21
+yac                crew              2006-2024 | st r +0.12 (+0.04 to +0.20, 542 pairs) | def r +0.20 off r +0.32 | ratio 0.76 | stadium share 0.26 | ------ | twin: stadium raw r +0.31, team road r +0.26
+run_middle         crew              2006-2024 | st r +0.91 (+0.86 to +0.94, 542 pairs) | def r +0.25 off r +0.44 | ratio 7.13 | stadium share 0.64 | LINKED | twin: stadium raw r +0.93, team road r +0.29
+run_end            crew              2006-2024 | st r +0.88 (+0.80 to +0.91, 542 pairs) | def r +0.38 off r +0.42 | ratio 4.44 | stadium share 0.51 | LINKED | twin: stadium raw r +0.90, team road r +0.26
+qb_hit             crew              2006-2024 | st r +0.27 (+0.16 to +0.35, 542 pairs) | def r +0.28 off r +0.45 | ratio 1.03 | stadium share 0.31 | LINKED | twin: stadium raw r +0.40, team road r +0.31
+assisted           crew              2006-2024 | st r +0.79 (+0.73 to +0.83, 542 pairs) | def r +0.27 off r +0.35 | ratio 4.73 | stadium share 0.70 | LINKED | twin: stadium raw r +0.83, team road r +0.25
+tfl_run            crew              2006-2024 | st r +0.04 (-0.02 to +0.10, 542 pairs) | def r +0.38 off r +0.17 | ratio 0.26 | stadium share 0.16 | ------ | twin: stadium raw r +0.27, team road r +0.33
+pd_inc             crew              2006-2024 | st r +0.22 (+0.12 to +0.29, 542 pairs) | def r +0.05 off r +0.33 | ratio 2.31 | stadium share 0.29 | LINKED | twin: stadium raw r +0.35, team road r +0.10
+rec_named_inc      crew              2009-2024 | st r +0.34 (+0.25 to +0.42, 451 pairs) | def r +0.09 off r +0.34 | ratio 2.38 | stadium share 0.36 | LINKED | twin: stadium raw r +0.41, team road r +0.11
+ttt                tracking          2016-2024 | st r +0.13 (+0.05 to +0.20, 239 pairs) | def r +0.31 off r +0.43 | ratio 0.59 | stadium share 0.22 | ------ | twin: stadium raw r +0.39, team road r +0.24
+pressure           tracking/charting 2016-2024 | st r +0.05 (-0.04 to +0.13, 239 pairs) | def r +0.24 off r +0.33 | ratio 0.42 | stadium share 0.23 | ------ | twin: stadium raw r +0.26, team road r +0.24
+man                charting          2018-2024 | st r +0.07 (-0.06 to +0.19, 179 pairs) | def r +0.50 off r +0.24 | ratio 0.17 | stadium share 0.05 | ------ | twin: stadium raw r +0.46, team road r +0.44
+box                charting          2016-2024 | st r +0.09 (-0.02 to +0.17, 239 pairs) | def r +0.43 off r +0.49 | ratio 0.22 | stadium share 0.07 | ------ | twin: stadium raw r +0.35, team road r +0.41
+ftn_play_action    FTN               2022-2024 | st r +0.05 (-0.20 to +0.27, 60 pairs) | def r +0.20 off r +0.25 | ratio 0.48 | stadium share 0.26 | ------ | twin: stadium raw r +0.39, team road r +0.29
+ftn_screen         FTN               2022-2024 | st r +0.12 (-0.02 to +0.24, 60 pairs) | def r +0.34 off r +0.01 | ratio 0.51 | stadium share 0.22 | ------ | twin: stadium raw r +0.11, team road r +0.05
+ftn_motion         FTN               2022-2024 | st r -0.03 (-0.27 to +0.20, 60 pairs) | def r -0.04 off r +0.69 | ratio inf | stadium share 0.45 | ------ | twin: stadium raw r +0.61, team road r +0.47
+ftn_out_of_pocket  FTN               2022-2024 | st r +0.06 (-0.12 to +0.22, 60 pairs) | def r +0.00 off r +0.52 | ratio 3.58 | stadium share 0.31 | ------ | twin: stadium raw r +0.51, team road r +0.33
+ftn_catchable      FTN               2022-2024 | st r +0.03 (-0.19 to +0.23, 60 pairs) | def r +0.32 off r +0.32 | ratio 0.27 | stadium share 0.25 | ------ | twin: stadium raw r +0.27, team road r +0.31
+ftn_contested      FTN               2022-2024 | st r +0.09 (-0.17 to +0.33, 60 pairs) | def r +0.13 off r +0.29 | ratio 1.05 | stadium share 0.44 | ------ | twin: stadium raw r -0.00, team road r +0.20
+ftn_drop           FTN               2022-2024 | st r +0.05 (-0.15 to +0.23, 60 pairs) | def r +0.18 off r +0.07 | ratio 0.56 | stadium share 0.51 | ------ | twin: stadium raw r +0.03, team road r +0.05
+ftn_blitzers       FTN               2022-2024 | st r -0.03 (-0.22 to +0.17, 60 pairs) | def r +0.46 off r +0.41 | ratio 0.00 | stadium share 0.05 | ------ | twin: stadium raw r +0.40, team road r +0.36
+o_epa_pass         outcome           2006-2024 | st r -0.05 (-0.12 to +0.01, 542 pairs) | def r +0.20 off r +0.45 | ratio 0.00 | stadium share 0.26 | ------ | twin: stadium raw r +0.22, team road r +0.24
+o_ypc              outcome           2006-2024 | st r +0.02 (-0.05 to +0.08, 542 pairs) | def r +0.26 off r +0.16 | ratio 0.26 | stadium share 0.24 | ------ | twin: stadium raw r +0.15, team road r +0.14
+o_neg_run          outcome           2006-2024 | st r +0.04 (-0.03 to +0.10, 542 pairs) | def r +0.38 off r +0.17 | ratio 0.23 | stadium share 0.16 | ------ | twin: stadium raw r +0.27, team road r +0.33
+o_sack             outcome           2006-2024 | st r -0.14 (-0.19 to -0.09, 542 pairs) | def r +0.10 off r +0.35 | ratio 0.00 | stadium share 0.35 | ------ | twin: stadium raw r +0.11, team road r +0.19
+o_incomplete       outcome           2006-2024 | st r +0.08 (+0.01 to +0.15, 542 pairs) | def r +0.36 off r +0.36 | ratio 0.39 | stadium share 0.19 | ------ | twin: stadium raw r +0.31, team road r +0.31
+pfr_hit            PFR (SIS film)    2018-2024 | st r -0.02 (-0.16 to +0.09, 179 pairs) | def r +0.24 off r +0.24 | ratio 0.00 | stadium share 0.18 | ------ | twin: stadium raw r +0.26, team road r +0.13
+pfr_pressure       PFR (SIS film)    2018-2024 | st r -0.03 (-0.16 to +0.07, 179 pairs) | def r +0.26 off r +0.24 | ratio 0.00 | stadium share 0.28 | ------ | twin: stadium raw r +0.09, team road r +0.07
+
+H197 count (every recorded column, outcomes left out): 7 linked of 25: ['pass_middle', 'run_middle', 'run_end', 'qb_hit', 'assisted', 'pd_inc', 'rec_named_inc']
+  the stat crew's columns: 7 of 11; tracking and charting: 0; FTN (control): 0; PFR (control): 0; outcomes (control): 0 []
+H197 as worded (three or fewer): failed
+
+== 2. breaks over time (H198): a column's league rate jumps (|change| larger than the spread of its other seasons' changes, and its own 90% interval clear of 0)
+   and the second reader (or the outcome) doesn't move with it (its change's 90% interval includes 0). Intervals: games bootstrapped.
+qb_hit         2007: 0.1140 -> 0.1061 (-7.0%; -0.0148 to -0.0015) | o_sack -0.0055 (-8.5%, -0.0103 to -0.0010) MOVED => football moved too
+qb_hit         2009: 0.1088 -> 0.1210 (+11.3%; +0.0055 to +0.0197) | o_sack +0.0015 (+2.6%, -0.0030 to +0.0061) still => RECORDER
+qb_hit         2013: 0.1223 -> 0.1290 (+5.5%; +0.0003 to +0.0131) | o_sack +0.0046 (+7.7%, +0.0000 to +0.0086) MOVED => football moved too
+qb_hit         2015: 0.1300 -> 0.1391 (+7.0%; +0.0020 to +0.0158) | o_sack -0.0028 (-4.6%, -0.0074 to +0.0014) still => RECORDER
+qb_hit         2022: 0.1378 -> 0.1441 (+4.6%; +0.0001 to +0.0132) | pfr_hit +0.0023 (+2.9%, -0.0030 to +0.0078) still; o_sack +0.0043 (+7.1%, +0.0001 to +0.0081) MOVED => RECORDER
+pressure       2018: 0.2447 -> 0.3122 (+27.6%; +0.0565 to +0.0793) | o_sack +0.0027 (+4.4%, -0.0021 to +0.0084) still => RECORDER
+air_yards      2007: 8.5368 -> 8.2620 (-3.2%; -0.5099 to -0.0406) | o_incomplete -0.0146 (-4.0%, -0.0256 to -0.0046) MOVED => football moved too
+air_yards      2010: 8.2316 -> 8.4895 (+3.1%; +0.0415 to +0.5080) | o_incomplete +0.0035 (+1.0%, -0.0056 to +0.0140) still => RECORDER
+air_yards      2013: 8.6745 -> 8.4475 (-2.6%; -0.4353 to -0.0195) | o_incomplete -0.0039 (-1.1%, -0.0132 to +0.0054) still => RECORDER
+air_yards      2020: 8.2364 -> 7.9442 (-3.5%; -0.4894 to -0.1083) | o_incomplete -0.0177 (-5.2%, -0.0250 to -0.0096) MOVED => football moved too
+pass_deep      2007: 0.1980 -> 0.1862 (-6.0%; -0.0186 to -0.0042) | o_incomplete -0.0146 (-4.0%, -0.0246 to -0.0033) MOVED => football moved too
+pass_deep      2020: 0.1867 -> 0.1775 (-4.9%; -0.0164 to -0.0011) | o_incomplete -0.0177 (-5.2%, -0.0257 to -0.0083) MOVED => football moved too
+pass_deep      2023: 0.1741 -> 0.1817 (+4.4%; +0.0006 to +0.0147) | o_incomplete -0.0034 (-1.0%, -0.0121 to +0.0060) still => RECORDER
+pass_middle    2014: 0.2374 -> 0.2252 (-5.1%; -0.0238 to -0.0008) | o_epa_pass -0.0062 (-13.2%, -0.0318 to +0.0209) still => RECORDER
+pass_middle    2021: 0.2403 -> 0.2195 (-8.7%; -0.0312 to -0.0096) | o_epa_pass -0.0326 (-46.5%, -0.0556 to -0.0076) MOVED => football moved too
+pass_middle    2023: 0.2184 -> 0.1962 (-10.1%; -0.0308 to -0.0114) | o_epa_pass -0.0083 (-93.6%, -0.0338 to +0.0140) still => RECORDER
+pass_middle    2024: 0.1962 -> 0.2199 (+12.1%; +0.0146 to +0.0329) | o_epa_pass +0.0479 (+8409.3%, +0.0271 to +0.0742) MOVED => football moved too
+yac            2008: 4.7494 -> 4.9315 (+3.8%; +0.0195 to +0.3420) | o_epa_pass +0.0031 (+15.4%, -0.0220 to +0.0284) still => RECORDER
+yac            2009: 4.9315 -> 5.2375 (+6.2%; +0.1347 to +0.4866) | o_epa_pass +0.0041 (+17.3%, -0.0225 to +0.0332) still => RECORDER
+yac            2012: 5.2038 -> 4.9799 (-4.3%; -0.3934 to -0.0694) | o_epa_pass +0.0094 (+24.3%, -0.0164 to +0.0361) still => RECORDER
+yac            2013: 4.9799 -> 5.2912 (+6.3%; +0.1556 to +0.4726) | o_epa_pass -0.0009 (-1.9%, -0.0277 to +0.0209) still => RECORDER
+yac            2016: 5.2799 -> 5.0264 (-4.8%; -0.4150 to -0.0942) | o_epa_pass +0.0066 (+12.6%, -0.0167 to +0.0292) still => RECORDER
+run_middle     2019: 0.3060 -> 0.2773 (-9.4%; -0.0507 to -0.0030) | o_ypc -0.0715 (-1.6%, -0.2256 to +0.0713) still => RECORDER
+run_middle     2023: 0.2473 -> 0.2690 (+8.8%; +0.0034 to +0.0459) | o_ypc -0.3046 (-6.9%, -0.4415 to -0.1896) MOVED => football moved too
+tfl_run        2015: 0.1030 -> 0.1104 (+7.2%; +0.0003 to +0.0154) | o_neg_run +0.0077 (+7.4%, -0.0001 to +0.0141) still => RECORDER
+tfl_run        2017: 0.1072 -> 0.1152 (+7.5%; +0.0010 to +0.0154) | o_neg_run +0.0077 (+7.2%, +0.0007 to +0.0146) MOVED => football moved too
+tfl_run        2018: 0.1152 -> 0.1025 (-11.0%; -0.0191 to -0.0058) | o_neg_run -0.0121 (-10.5%, -0.0190 to -0.0056) MOVED => football moved too
+tfl_run        2020: 0.0977 -> 0.0869 (-11.1%; -0.0173 to -0.0046) | o_neg_run -0.0104 (-10.6%, -0.0167 to -0.0037) MOVED => football moved too
+tfl_run        2023: 0.0913 -> 0.0981 (+7.5%; +0.0006 to +0.0123) | o_neg_run +0.0069 (+7.5%, -0.0001 to +0.0134) still => RECORDER
+assisted       2007: 0.2567 -> 0.2219 (-13.6%; -0.0498 to -0.0189) | o_ypc -0.0880 (-2.1%, -0.2212 to +0.0402) still => RECORDER
+assisted       2011: 0.2339 -> 0.2008 (-14.1%; -0.0480 to -0.0186) | o_ypc +0.0899 (+2.1%, -0.0461 to +0.2096) still => RECORDER
+assisted       2019: 0.2146 -> 0.2332 (+8.7%; +0.0065 to +0.0303) | o_ypc -0.0715 (-1.6%, -0.2197 to +0.0839) still => RECORDER
+assisted       2021: 0.2331 -> 0.2864 (+22.9%; +0.0458 to +0.0612) | o_ypc -0.1476 (-3.3%, -0.2627 to -0.0197) MOVED => football moved too
+pd_inc         2007: 0.3817 -> 0.3571 (-6.5%; -0.0422 to -0.0076) | o_incomplete -0.0146 (-4.0%, -0.0242 to -0.0049) MOVED => football moved too
+rec_named_inc  2018: 0.9604 -> 0.9307 (-3.1%; -0.0379 to -0.0212) | o_incomplete -0.0273 (-7.7%, -0.0359 to -0.0179) MOVED => football moved too
+rec_named_inc  2019: 0.9307 -> 0.9010 (-3.2%; -0.0396 to -0.0198) | o_incomplete +0.0145 (+4.5%, +0.0043 to +0.0237) MOVED => football moved too
+rec_named_inc  2022: 0.9099 -> 0.8912 (-2.1%; -0.0276 to -0.0090) | o_incomplete +0.0067 (+2.1%, -0.0021 to +0.0156) still => RECORDER
+ttt            2023: 2.7875 -> 2.6261 (-5.8%; -0.1876 to -0.1339) | o_sack +0.0035 (+5.4%, -0.0004 to +0.0079) still => RECORDER
+man            2023: 0.2880 -> 0.4116 (+42.9%; +0.1061 to +0.1387) | o_epa_pass -0.0083 (-93.6%, -0.0325 to +0.0166) still => RECORDER
+man            2024: 0.4116 -> 0.4832 (+17.4%; +0.0542 to +0.0889) | o_epa_pass +0.0479 (+8409.3%, +0.0234 to +0.0704) MOVED => football moved too
+box            2017: 6.3671 -> 6.4755 (+1.7%; +0.0784 to +0.1380) | o_ypc -0.1439 (-3.4%, -0.2881 to +0.0139) still => RECORDER
+box            2018: 6.4755 -> 6.3578 (-1.8%; -0.1533 to -0.0858) | o_ypc +0.3363 (+8.3%, +0.1951 to +0.4814) MOVED => football moved too
+box            2023: 6.3621 -> 6.2461 (-1.8%; -0.1611 to -0.0708) | o_ypc -0.3046 (-6.9%, -0.4183 to -0.1734) MOVED => football moved too
+box            2024: 6.2461 -> 6.0956 (-2.4%; -0.1985 to -0.1029) | o_ypc +0.1975 (+4.8%, +0.0700 to +0.3242) MOVED => football moved too
+
+H198 count (columns with at least one recorder's break, the first reader decides): 13: ['air_yards', 'assisted', 'box', 'man', 'pass_deep', 'pass_middle', 'pressure', 'qb_hit', 'rec_named_inc', 'run_middle', 'tfl_run', 'ttt', 'yac']
+H198 as worded (two or more): HELD
+league rate by season, for the columns that broke:
+  air_yards      2006:8.537 2007:8.262 2008:8.314 2009:8.232 2010:8.490 2011:8.697 2012:8.674 2013:8.448 2014:8.396 2015:8.379 2016:8.361 2017:8.357 2018:8.162 2019:8.236 2020:7.944 2021:7.785 2022:7.770 2023:7.771 2024:7.682
+  assisted       2006:0.257 2007:0.222 2008:0.235 2009:0.230 2010:0.234 2011:0.201 2012:0.205 2013:0.205 2014:0.210 2015:0.204 2016:0.208 2017:0.210 2018:0.215 2019:0.233 2020:0.233 2021:0.286 2022:0.293 2023:0.298 2024:0.304
+  box            2016:6.367 2017:6.475 2018:6.358 2019:6.326 2020:6.345 2021:6.353 2022:6.362 2023:6.246 2024:6.096
+  man            2018:0.350 2019:0.373 2020:0.345 2021:0.302 2022:0.288 2023:0.412 2024:0.483
+  pass_deep      2006:0.198 2007:0.186 2008:0.181 2009:0.184 2010:0.191 2011:0.194 2012:0.190 2013:0.188 2014:0.188 2015:0.189 2016:0.181 2017:0.186 2018:0.185 2019:0.187 2020:0.177 2021:0.174 2022:0.174 2023:0.182 2024:0.184
+  pass_middle    2006:0.247 2007:0.249 2008:0.246 2009:0.238 2010:0.234 2011:0.245 2012:0.240 2013:0.237 2014:0.225 2015:0.229 2016:0.234 2017:0.235 2018:0.235 2019:0.236 2020:0.240 2021:0.220 2022:0.218 2023:0.196 2024:0.220
+  pd_inc         2006:0.382 2007:0.357 2008:0.369 2009:0.356 2010:0.352 2011:0.343 2012:0.339 2013:0.339 2014:0.328 2015:0.336 2016:0.344 2017:0.343 2018:0.341 2019:0.336 2020:0.333 2021:0.338 2022:0.346 2023:0.357 2024:0.360
+  pressure       2016:0.247 2017:0.245 2018:0.312 2019:0.293 2020:0.291 2021:0.285 2022:0.292 2023:0.294 2024:0.309
+  qb_hit         2006:0.114 2007:0.106 2008:0.109 2009:0.121 2010:0.120 2011:0.127 2012:0.122 2013:0.129 2014:0.130 2015:0.139 2016:0.137 2017:0.143 2018:0.143 2019:0.141 2020:0.140 2021:0.138 2022:0.144 2023:0.146 2024:0.142
+  rec_named_inc  2009:0.978 2010:0.974 2011:0.979 2012:0.978 2013:0.967 2014:0.972 2015:0.974 2016:0.966 2017:0.960 2018:0.931 2019:0.901 2020:0.900 2021:0.910 2022:0.891 2023:0.881 2024:0.882
+  run_middle     2006:0.289 2007:0.283 2008:0.278 2009:0.276 2010:0.279 2011:0.258 2012:0.271 2013:0.274 2014:0.269 2015:0.265 2016:0.288 2017:0.282 2018:0.306 2019:0.277 2020:0.256 2021:0.267 2022:0.247 2023:0.269 2024:0.255
+  tfl_run        2006:0.093 2007:0.098 2008:0.095 2009:0.097 2010:0.095 2011:0.100 2012:0.104 2013:0.100 2014:0.103 2015:0.110 2016:0.107 2017:0.115 2018:0.103 2019:0.098 2020:0.087 2021:0.087 2022:0.091 2023:0.098 2024:0.095
+  ttt            2016:2.646 2017:2.700 2018:2.743 2019:2.772 2020:2.733 2021:2.770 2022:2.788 2023:2.626 2024:2.651
+  yac            2006:4.809 2007:4.749 2008:4.931 2009:5.238 2010:5.104 2011:5.204 2012:4.980 2013:5.291 2014:5.327 2015:5.280 2016:5.026 2017:5.185 2018:5.313 2019:5.203 2020:5.068 2021:5.212 2022:5.118 2023:5.226 2024:5.303
+
+== 2b. stadium moves: a team's home games minus its road games, the season after the move minus the season before (difference in differences)
+moves: ATL 2017 (ATL00->ATL97), DAL 2009 (DAL99->DAL00), IND 2008 (IND99->IND00), LA 2016 (STL00->LAX99), LA 2020 (LAX99->LAX01), LAC 2017 (SDG00->LAX97), LAC 2020 (LAX97->LAX01), LV 2020 (OAK00->VEG00), MIN 2014 (MIN00->MIN98), MIN 2016 (MIN98->MIN01), NYG 2010 (NYC00->NYC01), NYJ 2010 (NYC00->NYC01), SF 2014 (SFO00->SFO01)
+pass_middle    crew              moves 13: sum of z^2   21.4 (df 13), p 0.065 <== the move changed it
+pass_deep      crew              moves 13: sum of z^2    9.3 (df 13), p 0.753 
+air_yards      crew              moves 13: sum of z^2   14.4 (df 13), p 0.346 
+yac            crew              moves 13: sum of z^2    3.7 (df 13), p 0.994 
+run_middle     crew              moves 13: sum of z^2   20.2 (df 13), p 0.089 <== the move changed it
+run_end        crew              moves 13: sum of z^2   19.6 (df 13), p 0.105 
+qb_hit         crew              moves 13: sum of z^2   17.6 (df 13), p 0.175 
+assisted       crew              moves 13: sum of z^2   40.9 (df 13), p 0.000 <== the move changed it
+tfl_run        crew              moves 13: sum of z^2   23.2 (df 13), p 0.039 <== the move changed it
+pd_inc         crew              moves 13: sum of z^2   17.5 (df 13), p 0.177 
+rec_named_inc  crew              moves 11: sum of z^2   18.8 (df 11), p 0.066 <== the move changed it
+ttt            tracking          moves  5: sum of z^2    1.5 (df 5), p 0.917 
+pressure       tracking/charting moves  5: sum of z^2    6.0 (df 5), p 0.302 
+man            charting          moves  3: sum of z^2    2.5 (df 3), p 0.473 
+box            charting          moves  5: sum of z^2    1.8 (df 5), p 0.873 
+o_epa_pass     outcome           moves 13: sum of z^2   19.1 (df 13), p 0.119 
+o_ypc          outcome           moves 13: sum of z^2   14.6 (df 13), p 0.331 
+o_neg_run      outcome           moves 13: sum of z^2   22.3 (df 13), p 0.051 <== the move changed it
+o_sack         outcome           moves 13: sum of z^2   19.7 (df 13), p 0.103 
+o_incomplete   outcome           moves 13: sum of z^2   17.9 (df 13), p 0.162 
+
+== 3. reliability: the stadium's share of a defense-season rate's spread, and the slope a model reading it keeps (1 - share)
+assisted           crew              stadium share  0.70 -> a slope keeps about 30%
+run_middle         crew              stadium share  0.64 -> a slope keeps about 36%
+run_end            crew              stadium share  0.51 -> a slope keeps about 49%
+ftn_drop           FTN               stadium share  0.51 -> a slope keeps about 49%
+ftn_motion         FTN               stadium share  0.45 -> a slope keeps about 55%
+pass_middle        crew              stadium share  0.44 -> a slope keeps about 56%
+ftn_contested      FTN               stadium share  0.44 -> a slope keeps about 56%
+rec_named_inc      crew              stadium share  0.36 -> a slope keeps about 64%
+o_sack             outcome           stadium share  0.35 -> a slope keeps about 65%
+qb_hit             crew              stadium share  0.31 -> a slope keeps about 69%
+ftn_out_of_pocket  FTN               stadium share  0.31 -> a slope keeps about 69%
+pd_inc             crew              stadium share  0.29 -> a slope keeps about 71%
+pfr_pressure       PFR (SIS film)    stadium share  0.28 -> a slope keeps about 72%
+yac                crew              stadium share  0.26 -> a slope keeps about 74%
+ftn_play_action    FTN               stadium share  0.26 -> a slope keeps about 74%
+o_epa_pass         outcome           stadium share  0.26 -> a slope keeps about 74%
+ftn_catchable      FTN               stadium share  0.25 -> a slope keeps about 75%
+o_ypc              outcome           stadium share  0.24 -> a slope keeps about 76%
+pass_deep          crew              stadium share  0.24 -> a slope keeps about 76%
+air_yards          crew              stadium share  0.23 -> a slope keeps about 77%
+pressure           tracking/charting stadium share  0.23 -> a slope keeps about 77%
+ttt                tracking          stadium share  0.22 -> a slope keeps about 78%
+ftn_screen         FTN               stadium share  0.22 -> a slope keeps about 78%
+o_incomplete       outcome           stadium share  0.19 -> a slope keeps about 81%
+pfr_hit            PFR (SIS film)    stadium share  0.18 -> a slope keeps about 82%
+tfl_run            crew              stadium share  0.16 -> a slope keeps about 84%
+o_neg_run          outcome           stadium share  0.16 -> a slope keeps about 84%
+box                charting          stadium share  0.07 -> a slope keeps about 93%
+ftn_blitzers       FTN               stadium share  0.05 -> a slope keeps about 95%
+man                charting          stadium share  0.05 -> a slope keeps about 95%
