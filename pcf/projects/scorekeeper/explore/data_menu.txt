@@ -1,0 +1,90 @@
+== play-by-play: share of plays with the column filled, by season (regular season)
+season | pass plays | pass_location | pass_length | air_yards | receiver on incompletions | YAC on catches | run plays | run_location | run_gap (outside runs) | qb_hit flagged | stadiums
+1999 | 17,701 | 0.02 | 0.02 | 0.00 | 0.94 | 0.04 | 13,071 | 0.96 | 1.00 | 0.059 | 30
+2000 | 17,229 | 0.00 | 0.00 | 0.00 | 0.95 | 0.00 | 13,381 | 0.95 | 1.00 | 0.059 | 30
+2001 | 17,389 | 0.00 | 0.00 | 0.00 | 0.95 | 0.00 | 13,539 | 0.96 | 1.00 | 0.058 | 30
+2002 | 18,452 | 0.00 | 0.00 | 0.00 | 0.95 | 0.00 | 13,879 | 0.97 | 1.00 | 0.053 | 31
+2003 | 17,561 | 0.00 | 0.00 | 0.00 | 0.01 | 0.00 | 14,207 | 0.98 | 1.00 | 0.000 | 31
+2004 | 17,531 | 0.00 | 0.00 | 0.00 | 0.01 | 0.00 | 14,075 | 0.98 | 1.00 | 0.000 | 31
+2005 | 17,621 | 0.00 | 0.00 | 0.00 | 0.01 | 0.00 | 14,012 | 0.98 | 1.00 | 0.000 | 33
+2006 | 17,492 | 0.87 | 0.87 | 0.93 | 0.01 | 1.00 | 14,054 | 0.98 | 1.00 | 0.117 | 31
+2007 | 18,077 | 0.91 | 0.91 | 0.93 | 0.01 | 0.99 | 13,636 | 0.98 | 1.00 | 0.109 | 32
+2008 | 17,533 | 0.93 | 0.93 | 0.94 | 0.01 | 1.00 | 13,734 | 0.99 | 1.00 | 0.111 | 33
+2009 | 18,087 | 0.93 | 0.93 | 0.94 | 0.98 | 1.00 | 13,725 | 0.99 | 1.00 | 0.124 | 33
+2010 | 18,365 | 0.93 | 0.93 | 0.94 | 0.97 | 1.00 | 13,560 | 0.99 | 1.00 | 0.124 | 34
+2011 | 18,552 | 0.93 | 0.93 | 0.93 | 0.98 | 1.00 | 13,614 | 0.99 | 1.00 | 0.131 | 33
+2012 | 18,920 | 0.94 | 0.94 | 0.94 | 0.98 | 1.00 | 13,548 | 0.99 | 1.00 | 0.126 | 33
+2013 | 19,421 | 0.93 | 0.93 | 0.93 | 0.97 | 1.00 | 13,481 | 0.99 | 1.00 | 0.133 | 33
+2014 | 19,059 | 0.93 | 0.93 | 0.93 | 0.97 | 1.00 | 13,302 | 0.99 | 1.00 | 0.135 | 32
+2015 | 19,507 | 0.93 | 0.93 | 0.94 | 0.97 | 1.00 | 13,086 | 0.99 | 1.00 | 0.144 | 32
+2016 | 19,422 | 0.94 | 0.94 | 0.94 | 0.97 | 1.00 | 12,970 | 0.99 | 1.00 | 0.141 | 34
+2017 | 18,692 | 0.93 | 0.93 | 0.93 | 0.96 | 1.00 | 13,378 | 0.99 | 1.00 | 0.148 | 34
+2018 | 18,973 | 0.93 | 0.93 | 0.93 | 0.93 | 1.00 | 12,908 | 0.99 | 1.00 | 0.148 | 32
+2019 | 19,139 | 0.93 | 0.93 | 0.93 | 0.90 | 1.00 | 13,019 | 0.99 | 1.00 | 0.145 | 34
+2020 | 19,161 | 0.94 | 0.94 | 0.94 | 0.90 | 1.00 | 13,414 | 0.99 | 1.00 | 0.146 | 30
+2021 | 19,998 | 0.93 | 0.93 | 0.93 | 0.91 | 1.00 | 14,141 | 0.99 | 1.00 | 0.143 | 31
+2022 | 19,394 | 0.93 | 0.93 | 0.93 | 0.89 | 1.00 | 14,374 | 0.99 | 1.00 | 0.150 | 34
+2023 | 19,740 | 0.92 | 0.92 | 0.92 | 0.88 | 1.00 | 14,223 | 0.99 | 1.00 | 0.153 | 33
+2024 | 19,153 | 0.93 | 0.93 | 0.93 | 0.88 | 1.00 | 14,317 | 0.99 | 1.00 | 0.149 | 34
+
+== games and stadiums, 1999-2024: games 6,692; stadium ids 62; neutral-site games 59
+team-seasons whose home games were in 2+ stadiums: 6 of 829
+stadiums with 40+ games (games, seasons, first-last, home teams):
+  PHO99  Sun Devil Stadium: 56 games, 1999-2005, ARI/LAC
+  PHO00  University of Phoenix Stadium: 156 games, 2006-2024, ARI/SF
+  ATL97  Mercedes-Benz Stadium: 65 games, 2017-2024, ATL
+  ATL00  Georgia Dome: 143 games, 1999-2016, ATL
+  BAL00  M&T Bank Stadium: 210 games, 1999-2024, BAL
+  BUF00  Ralph Wilson Stadium: 201 games, 1999-2024, BUF
+  DET00  Ford Field: 189 games, 2002-2024, BUF/DET/MIN
+  CAR00  Bank of America Stadium: 209 games, 1999-2024, CAR
+  CHI98  Soldier Field: 201 games, 1999-2024, CHI
+  CIN00  Paul Brown Stadium: 200 games, 2000-2024, CIN
+  CLE00  Cleveland Browns Stadium: 209 games, 1999-2024, CLE
+  DAL99  Texas Stadium: 80 games, 1999-2008, DAL
+  DAL00  AT&T Stadium: 130 games, 2009-2024, DAL
+  DEN00  Invesco Field at Mile High: 194 games, 2001-2024, DEN
+  GNB00  Lambeau Field: 209 games, 1999-2024, GB
+  HOU00  Reliant Stadium: 186 games, 2002-2024, HOU
+  IND99  RCA Dome: 72 games, 1999-2007, IND
+  IND00  Lucas Oil Stadium: 138 games, 2008-2024, IND
+  JAX00  Alltel Stadium: 200 games, 1999-2024, JAX/NO
+  KAN00  Arrowhead Stadium: 207 games, 1999-2024, KC
+  STL00  Edward Jones Dome: 134 games, 1999-2015, LA
+  LAX01  SoFi Stadium: 84 games, 2020-2024, LA/LAC
+  SDG00  Qualcomm Stadium: 143 games, 1999-2016, LAC
+  VEG00  Allegiant Stadium: 42 games, 2020-2024, LV
+  OAK00  Oakland-Alameda County Coliseum: 163 games, 1999-2019, LV
+  MIA00  Hard Rock Stadium: 206 games, 1999-2024, MIA
+  MIN00  Hubert H. Humphrey Metrodome: 117 games, 1999-2013, MIN
+  MIN01  U.S. Bank Stadium: 73 games, 2016-2024, MIN
+  BOS00  Gillette Stadium: 185 games, 2002-2024, NE
+  NOR00  Mercedes-Benz Superdome: 199 games, 1999-2024, NO
+  NYC00  Giants Stadium: 177 games, 1999-2009, NO/NYG/NYJ
+  NYC01  MetLife Stadium: 244 games, 2010-2024, NYG/NYJ
+  PHI00  Lincoln Financial Field: 177 games, 2003-2024, PHI
+  PIT00  Heinz Field: 194 games, 2001-2024, PIT
+  SEA00  CenturyLink Field: 186 games, 2002-2024, SEA
+  SFO01  Levi's Stadium: 87 games, 2014-2024, SF
+  SFO00  3Com Park: 119 games, 1999-2013, SF
+  TAM00  Raymond James Stadium: 206 games, 1999-2024, TB
+  NAS00  Nissan Stadium: 209 games, 1999-2024, TEN
+  WAS00  FedExField: 210 games, 1999-2024, WAS
+stadiums shared by 2+ home teams: 13 (Allianz Arena, Tottenham Stadium, MetLife Stadium, SoFi Stadium, Ford Field, Twickenham Stadium, Alltel Stadium, Giants Stadium, Sun Devil Stadium, Deutsche Bank Park, University of Phoenix Stadium, Azteca Stadium, Wembley Stadium)
+
+== participation on pass plays: share filled by season ('' counts as empty)
+season | time_to_throw | was_pressure | route | defense_man_zone_type | defense_coverage_type | defenders_in_box | number_of_pass_rushers | ngs_air_yards | offense_formation | offense_personnel
+2016 | 0.94 | 0.94 | 0.92 | 0.00 | 0.00 | 1.00 | 1.00 | 0.94 | 0.99 | 1.00
+2017 | 0.93 | 0.93 | 0.92 | 0.00 | 0.00 | 1.00 | 1.00 | 0.93 | 0.99 | 1.00
+2018 | 0.93 | 0.93 | 0.90 | 0.92 | 0.92 | 1.00 | 0.99 | 0.93 | 0.99 | 1.00
+2019 | 0.93 | 0.93 | 0.89 | 0.93 | 0.93 | 1.00 | 1.00 | 0.90 | 1.00 | 1.00
+2020 | 0.94 | 0.94 | 0.90 | 0.93 | 0.93 | 1.00 | 1.00 | 0.90 | 1.00 | 1.00
+2021 | 0.93 | 0.93 | 0.90 | 0.93 | 0.93 | 1.00 | 0.99 | 0.90 | 0.99 | 1.00
+2022 | 0.93 | 0.93 | 0.89 | 0.93 | 0.93 | 1.00 | 1.00 | 0.89 | 1.00 | 1.00
+2023 | 0.93 | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00
+2024 | 0.93 | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00
+
+== FTN charting, 2022-2024: plays 137,899 (2022 41,643, 2023 48,225, 2024 48,031); share filled:
+  starting_hash 0.96; qb_location 0.96; is_motion 1.00; is_play_action 1.00; is_screen_pass 1.00; is_rpo 1.00; is_qb_out_of_pocket 1.00; is_interception_worthy 1.00; is_throw_away 1.00; read_thrown 0.84; is_catchable_ball 1.00; is_contested_ball 1.00; is_created_reception 1.00; is_drop 1.00; n_blitzers 1.00; n_pass_rushers 0.99; n_defense_box 1.00
+
+== officials, 2015-2024: games about 2,744; officials 304; positions ['AL', 'Alternate', 'Alternate 1', 'Alternate 10', 'Alternate 101', 'Alternate 102', 'Alternate 103', 'Alternate 104', 'Alternate 105', 'Alternate 106', 'Alternate 107', 'Alternate 11', 'Alternate 110', 'Alternate 111', 'Alternate 113', 'Alternate 114', 'Alternate 115', 'Alternate 117', 'Alternate 118', 'Alternate 119', 'Alternate 12', 'Alternate 120', 'Alternate 121', 'Alternate 122', 'Alternate 124', 'Alternate 125', 'Alternate 126', 'Alternate 127', 'Alternate 128', 'Alternate 129', 'Alternate 13', 'Alternate 130', 'Alternate 131', 'Alternate 133', 'Alternate 14', 'Alternate 15', 'Alternate 16', 'Alternate 18', 'Alternate 19', 'Alternate 2', 'Alternate 20', 'Alternate 21', 'Alternate 22', 'Alternate 24', 'Alternate 25', 'Alternate 26', 'Alternate 27', 'Alternate 28', 'Alternate 29', 'Alternate 3', 'Alternate 30', 'Alternate 31', 'Alternate 32', 'Alternate 33', 'Alternate 34', 'Alternate 35', 'Alternate 36', 'Alternate 37', 'Alternate 38', 'Alternate 39', 'Alternate 4', 'Alternate 40', 'Alternate 41', 'Alternate 42', 'Alternate 43', 'Alternate 44', 'Alternate 45', 'Alternate 46', 'Alternate 47', 'Alternate 49', 'Alternate 5', 'Alternate 51', 'Alternate 52', 'Alternate 53', 'Alternate 54', 'Alternate 55', 'Alternate 56', 'Alternate 57', 'Alternate 58', 'Alternate 59', 'Alternate 6', 'Alternate 60', 'Alternate 61', 'Alternate 62', 'Alternate 63', 'Alternate 65', 'Alternate 67', 'Alternate 68', 'Alternate 7', 'Alternate 70', 'Alternate 72', 'Alternate 73', 'Alternate 75', 'Alternate 76', 'Alternate 77', 'Alternate 78', 'Alternate 79', 'Alternate 8', 'Alternate 80', 'Alternate 81', 'Alternate 82', 'Alternate 83', 'Alternate 84', 'Alternate 85', 'Alternate 86', 'Alternate 88', 'Alternate 9', 'Alternate 90', 'Alternate 92', 'Alternate 93', 'Alternate 95', 'Alternate 96', 'Alternate 97', 'Alternate 98', 'Alternate Replay Official', 'Back Judge', 'Down Judge', 'Field Judge', 'Head Linesman', 'Line Judge', 'RA', 'Referee', 'Replay Official', 'Side Judge', 'Umpire']
