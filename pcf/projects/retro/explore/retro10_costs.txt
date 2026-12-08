@@ -1,0 +1,113 @@
+
+EVERYTHING
+folder (-> branch when a folder held a second build)     messages  fresh in (M)  cached in (M)  output (M)  dates
+main checkout                                                5688          27.7         1218.6        7.04  2026-10-28 to 2026-12-08
+td-expert                                                     367           0.9           90.1        0.37  2026-11-24 to 2026-11-24
+availability-build                                            374           1.0           89.0        0.36  2026-11-25 to 2026-11-25
+stabilization-build                                           377           1.1           87.7        0.38  2026-11-26 to 2026-11-26
+main-merge                                                    448           2.0           84.3        0.27  2026-11-24 to 2026-12-08
+main-merge -> voe-analogies                                   358           2.1           72.5        0.20  2026-11-24 to 2026-12-05
+opportunity-quality                                           303           1.1           68.1        0.30  2026-11-22 to 2026-11-22
+context-live                                                  276           1.0           63.8        0.27  2026-11-17 to 2026-11-19
+vacated-build -> qb-talent-build                              258           0.9           59.8        0.32  2026-11-30 to 2026-11-30
+skill-over-expected-build                                     248           1.0           58.4        0.26  2026-11-26 to 2026-11-26
+crude-forecaster                                              241           0.9           54.1        0.23  2026-11-17 to 2026-11-19
+stabilization-build -> aging-build                            220           0.9           48.5        0.25  2026-11-28 to 2026-11-28
+context-retro                                                 228           1.0           48.2        0.22  2026-11-22 to 2026-11-22
+vacated-build -> live-experts-round-2                         189           0.7           46.2        0.20  2026-12-07 to 2026-12-07
+stabilization-build -> player-opportunity-build               175           0.9           41.9        0.24  2026-12-01 to 2026-12-01
+roles-archetypes-build                                        193           0.7           42.0        0.26  2026-11-25 to 2026-11-25
+main-merge -> cline/c2                                        226           1.1           40.8        0.16  2026-12-05 to 2026-12-08
+skill-over-expected-build -> environment-build                166           0.8           40.2        0.21  2026-11-28 to 2026-11-28
+skill-over-expected-build -> line-play-build                  154           0.6           37.1        0.25  2026-12-01 to 2026-12-01
+vacated-build                                                 156           0.7           34.8        0.22  2026-11-26 to 2026-11-26
+qb-talent                                                     155           0.6           33.9        0.28  2026-11-27 to 2026-11-28
+stabilization-build -> game-replay-build                      141           0.3           33.5        0.15  2026-12-02 to 2026-12-02
+skill-over-expected-build -> batch-n2-n12                     166           0.6           33.2        0.17  2026-11-30 to 2026-11-30
+yardstick-batch                                               157           0.5           32.8        0.18  2026-11-23 to 2026-11-23
+skill-over-expected-build -> voe-build                        154           0.7           32.0        0.20  2026-12-06 to 2026-12-06
+skill-over-expected-build -> dline-play-build                 155           1.0           31.5        0.20  2026-12-01 to 2026-12-01
+game-script -> voe-analogies                                  122           0.3           30.3        0.19  2026-12-01 to 2026-12-01
+stabilization-build -> batch-n4-n7                            142           0.8           29.6        0.18  2026-12-01 to 2026-12-01
+roles-archetypes                                              119           0.4           28.5        0.20  2026-11-24 to 2026-11-24
+retro-5 -> aging                                              118           0.5           25.3        0.15  2026-11-27 to 2026-11-27
+merge-main                                                    129           0.6           23.7        0.17  2026-11-22 to 2026-11-24
+environment                                                    98           0.3           23.4        0.16  2026-11-27 to 2026-11-27
+player-opportunity -> voe-analogies                            94           0.4           21.8        0.15  2026-11-30 to 2026-11-30
+retro-4                                                        93           0.4           20.3        0.14  2026-11-25 to 2026-11-25
+vacated-build -> batch-n1-participation-v2                    104           0.3           20.2        0.09  2026-11-28 to 2026-11-28
+aging                                                          88           0.5           19.7        0.15  2026-11-25 to 2026-11-27
+vacated-build -> player-opportunity-round2                     88           0.4           19.8        0.15  2026-12-06 to 2026-12-06
+team-strength                                                  83           0.5           19.4        0.14  2026-12-02 to 2026-12-02
+merge-main -> voe-analogies                                    94           0.3           17.9        0.05  2026-11-22 to 2026-11-24
+retro-7 -> voe-analogies                                       88           0.3           17.6        0.11  2026-12-01 to 2026-12-02
+dline-run -> voe-analogies                                     59           0.9           16.8        0.09  2026-12-03 to 2026-12-03
+vacated-build -> live-experts-round-2-step-4                   76           0.6           15.8        0.11  2026-12-08 to 2026-12-08
+stabilization                                                  73           0.5           15.8        0.15  2026-11-25 to 2026-11-25
+team-strength-reopen -> retro-8                                84           0.4           15.6        0.08  2026-12-07 to 2026-12-07
+dline-play -> voe-analogies                                    74           0.3           15.5        0.13  2026-11-30 to 2026-12-01
+retro-6                                                        65           0.2           13.2        0.06  2026-11-28 to 2026-11-28
+skill-over-expected-build -> funny-dhawan                      61           0.6           12.7        0.11  2026-12-07 to 2026-12-07
+main-merge -> retro-8                                          48           0.1           13.1        0.03  2026-12-07 to 2026-12-07
+stabilization-build -> batch-n7b                               68           0.3           12.7        0.08  2026-12-02 to 2026-12-02
+retro-9 -> retro-8                                             40           0.1           11.4        0.04  2026-12-07 to 2026-12-07
+vacated-opportunity                                            48           0.2           11.1        0.10  2026-11-24 to 2026-11-25
+merge-main -> retro-3                                          59           0.3           10.9        0.07  2026-11-23 to 2026-11-23
+n8b-nearest-outcomes                                           54           0.2           10.3        0.06  2026-12-06 to 2026-12-06
+retro-8 -> cline/c2                                            46           0.2           10.2        0.04  2026-12-06 to 2026-12-07
+skill-over-expected-build -> line-run-prior-fade               38           0.1           10.2        0.04  2026-12-01 to 2026-12-01
+referee-crews -> retro-8                                       40           0.1           10.1        0.06  2026-12-07 to 2026-12-07
+n6-harness-and-ranges -> focused-joliot                        40           0.3            9.0        0.05  2026-12-07 to 2026-12-08
+skill-over-expected-build -> night-batch-d8                    39           0.3            8.7        0.08  2026-12-08 to 2026-12-08
+n6-harness-and-ranges                                          41           0.2            8.6        0.05  2026-12-07 to 2026-12-07
+voe-reopen -> voe-analogies                                    53           0.2            8.5        0.06  2026-12-03 to 2026-12-04
+vacated-build -> n10-rest-real-but-unpaid                      36           0.3            8.1        0.06  2026-12-07 to 2026-12-07
+aging-brief                                                    32           0.2            8.1        0.05  2026-11-27 to 2026-11-27
+stabilization-build -> n5-rest                                 48           0.3            7.3        0.05  2026-12-06 to 2026-12-06
+line-play -> voe-analogies                                     30           0.1            7.5        0.04  2026-11-30 to 2026-12-01
+n8-nearest-outcomes                                            47           0.1            6.5        0.05  2026-12-06 to 2026-12-06
+n6-harness-and-ranges -> night-batch-d9                        30           0.3            6.2        0.07  2026-12-08 to 2026-12-08
+line-play                                                      32           0.1            6.2        0.06  2026-11-29 to 2026-11-29
+dline-run -> team-strength                                     33           0.1            6.0        0.04  2026-12-02 to 2026-12-03
+skill-over-expected-build -> n3-rest-saved-walks               30           0.2            5.3        0.04  2026-12-07 to 2026-12-07
+vacated-opportunity -> voe-analogies                           30           0.1            4.6        0.03  2026-11-25 to 2026-11-25
+n13-dline-play-v3                                              22           0.2            4.2        0.04  2026-12-06 to 2026-12-06
+td-expert -> voe-analogies                                     18           0.0            4.0        0.00  2026-11-24 to 2026-11-24
+stabilization-build -> coordinators-fill                       16           0.0            4.0        0.02  2026-12-01 to 2026-12-01
+n14-opportunity-follow-ups                                     16           0.2            3.2        0.04  2026-12-06 to 2026-12-06
+main-merge -> team-strength                                    21           0.1            3.0        0.01  2026-12-02 to 2026-12-02
+backlog-homes                                                  17           0.1            2.7        0.02  2026-11-27 to 2026-11-27
+main-merge -> external-runner                                  19           0.1            2.5        0.01  2026-12-04 to 2026-12-04
+skill-over-expected-build -> cline/c2                          11           0.1            2.2        0.01  2026-12-06 to 2026-12-06
+night-batch-n18                                                15           0.1            1.9        0.02  2026-12-08 to 2026-12-08
+stabilization-build -> n15-opportunity-loose-ends              13           0.1            1.6        0.02  2026-12-07 to 2026-12-07
+retro-8                                                        11           0.1            1.5        0.01  2026-12-07 to 2026-12-07
+retro-10                                                       11           0.1            1.5        0.00  2026-12-08 to 2026-12-08
+voe-reopen                                                      7           0.2            1.4        0.01  2026-12-04 to 2026-12-04
+main-merge -> voe-reopen                                        6           0.0            1.4        0.00  2026-12-04 to 2026-12-04
+retro-5 -> voe-analogies                                        6           0.0            1.3        0.01  2026-11-27 to 2026-11-27
+external-runner -> voe-analogies                                8           0.1            1.1        0.01  2026-12-04 to 2026-12-04
+c2-cards                                                        3           0.0            0.6        0.00  2026-12-05 to 2026-12-05
+c1-cards                                                        3           0.0            0.5        0.00  2026-12-05 to 2026-12-05
+n5-cards -> voe-analogies                                       3           0.0            0.5        0.00  2026-12-05 to 2026-12-05
+external-runner                                                 3           0.0            0.4        0.00  2026-12-04 to 2026-12-04
+vacated-build -> cline/c2                                       1           0.0            0.2        0.00  2026-12-08 to 2026-12-08
+all                                                         14717          66.3         3186.3       17.50
+
+SINCE RETRO 9 (2026-12-07T18:20 on)
+folder (-> branch when a folder held a second build)     messages  fresh in (M)  cached in (M)  output (M)  dates
+vacated-build -> live-experts-round-2                         189           0.7           46.2        0.20  2026-12-07 to 2026-12-07
+main-merge                                                    104           0.3           20.3        0.06  2026-12-07 to 2026-12-08
+vacated-build -> live-experts-round-2-step-4                   76           0.6           15.8        0.11  2026-12-08 to 2026-12-08
+skill-over-expected-build -> funny-dhawan                      61           0.6           12.7        0.11  2026-12-07 to 2026-12-07
+n6-harness-and-ranges -> focused-joliot                        40           0.3            9.0        0.05  2026-12-07 to 2026-12-08
+skill-over-expected-build -> night-batch-d8                    39           0.3            8.7        0.08  2026-12-08 to 2026-12-08
+main-merge -> cline/c2                                         59           0.2            8.7        0.04  2026-12-08 to 2026-12-08
+main-merge -> retro-8                                          21           0.0            7.1        0.01  2026-12-07 to 2026-12-07
+n6-harness-and-ranges -> night-batch-d9                        30           0.3            6.2        0.07  2026-12-08 to 2026-12-08
+main checkout                                                  22           0.5            4.7        0.01  2026-12-07 to 2026-12-08
+night-batch-n18                                                15           0.1            1.9        0.02  2026-12-08 to 2026-12-08
+retro-10                                                       11           0.1            1.5        0.00  2026-12-08 to 2026-12-08
+retro-9 -> retro-8                                              1           0.0            0.3        0.00  2026-12-07 to 2026-12-07
+vacated-build -> cline/c2                                       1           0.0            0.2        0.00  2026-12-08 to 2026-12-08
+all                                                           669           4.0          143.5        0.78

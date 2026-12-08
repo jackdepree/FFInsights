@@ -1,0 +1,37 @@
+== The CEO's hunches since retro 9 (first number, before the test; in part = 0.5) ==
+  all (H71, H74, H193)                       n   3  held  2.0 ( 67%)  average odds  50%  Brier 0.197
+
+== Claude's number on the same three ==
+  all                                        n   3  held  2.0 ( 67%)  average odds  28%  Brier 0.234
+
+== Claude's side bets on H193 ==
+  all four                                   n   4  held  2.0 ( 50%)  average odds  55%  Brier 0.056
+
+== Claude's ideas closed since retro 9 (odds written first; the bet's own event) ==
+  all                                        n  30  held  5.0 ( 17%)  average odds  37%  Brier 0.166
+  project                                    n  12  held  2.0 ( 17%)  average odds  49%  Brier 0.203
+  retro                                      n   3  held  1.0 ( 33%)  average odds  35%  Brier 0.191
+  dream                                      n  15  held  2.0 ( 13%)  average odds  29%  Brier 0.131
+  odds 0-34%                                 n  13  held  1.0 (  8%)  average odds  25%  Brier 0.102
+  odds 35-55%                                n  14  held  3.0 ( 21%)  average odds  42%  Brier 0.192
+  odds 56-100%                               n   3  held  1.0 ( 33%)  average odds  72%  Brier 0.321
+  batch N16                                  n   4  held  0.0 (  0%)  average odds  45%  Brier 0.236
+  batch N17                                  n  11  held  3.0 ( 27%)  average odds  45%  Brier 0.182
+  batch D8                                   n   6  held  0.0 (  0%)  average odds  33%  Brier 0.117
+  batch D9                                   n   9  held  2.0 ( 22%)  average odds  27%  Brier 0.147
+
+== W25's check: how often each origin pays (graduated or held in any part, of closed; answered left out) ==
+  all time:
+    project  closed 186  paid  82 ( 44%)
+    retro    closed  24  paid   9 ( 38%)
+    dream    closed  35  paid  10 ( 29%)
+  since retro 7 (2026-12-01 on):
+    project  closed 109  paid  36 ( 33%)
+    retro    closed  11  paid   2 ( 18%)
+    dream    closed  27  paid   6 ( 22%)
+  since retro 9 (2026-12-07 on):
+    project  closed  23  paid   5 ( 22%)
+    retro    closed   3  paid   0 (  0%)
+    dream    closed  17  paid   3 ( 18%)
+
+== Open table: 44 rows ==

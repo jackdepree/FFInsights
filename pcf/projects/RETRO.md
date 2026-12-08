@@ -5,7 +5,331 @@
 - **A pattern is a hypothesis, not a finding.** It was fitted after the fact, on a few dozen verdicts that come in clusters (one project can supply most of a pattern). It earns trust only by predicting verdicts before they're known, which is what the predictions table is for.
 - **Confidence means:** low, medium, high: roughly 60%, 75%, 90% sure the stated outcome happens. A retro scores them by counting how many in each band came true.
 - **Where things go:** new ideas go in [IDEAS.md](IDEAS.md) as Claude's (I46 on); the CEO's edits can turn one into a hunch ([HUNCHES.md](HUNCHES.md)). Accepted workflow changes go in `CLAUDE.md`.
-- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds. **Retro 7** ran 2026-12-01, after `qb-talent`, `line-play`, `dline-play` and `player-opportunity` (four builds: it was due after the second; the CEO: "Can we do another retro now, shouldn't it trigger after this morning's builds?"); retro 8 comes after the next two finished builds. **Retro 8** ran 2026-12-06, after `game-replay`, `voe` and `player-opportunity`'s second round. **Retro 9** ran 2026-12-07, called early by the CEO after four night batches (no build had finished).
+- **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds. **Retro 7** ran 2026-12-01, after `qb-talent`, `line-play`, `dline-play` and `player-opportunity` (four builds: it was due after the second; the CEO: "Can we do another retro now, shouldn't it trigger after this morning's builds?"); retro 8 comes after the next two finished builds. **Retro 8** ran 2026-12-06, after `game-replay`, `voe` and `player-opportunity`'s second round. **Retro 9** ran 2026-12-07, called early by the CEO after four night batches (no build had finished). **Retro 10** ran 2026-12-08, due by W31 after five night batches; it trialled the CEO's new step, pitches for new experts (W34).
+
+---
+
+## Retro 10 (2026-12-08)
+
+> The CEO, 2026-12-08: "Retro 10 now please. I would like to add another step to the retros ... if you included a step where you brainstormed like 3 options for new projects or new experts that kind of piece together a bunch of ideas, a bunch of findings, a bunch of hunches, and some interesting causal methods, then I think I can say, hey, number 1 and number 2 are really good. Let's add those to our roadmap, and we can then build them later."
+
+**Why now:** W31 made it due. Five night batches have run since retro 9: N16, N17, D8, D9 and N18. No build finished. live-experts' round 2 merged its steps 1-4 and is still building.
+
+**Read:**
+- hunches H71, H74 and H193;
+- every idea closed since retro 9;
+- findings F590-F644;
+- the five batch reports in `retro/batches/`.
+
+**What we expected (W16):** retro 9 again. P31 holds; dreams pay about a quarter; Claude's ideas pay near their odds. Only what went against that is told in detail.
+- **Against the frame: Claude's ideas paid 5 of 30 at 37% average odds.** Claude was overconfident by about half. Two batches paid nothing (N16 and D8). N17's revisions of shipped experts shipped none (P34).
+- **Against the frame: the CEO's three hunches scored 2 of 3**, with H74 and H193 held in part.
+
+### 1. The backlog, sorted (2026-12-08)
+
+**44 ideas were open** before this retro. **53 are open after it**, with the nine dreams (I670-I678). W33's parse flags no closed row left in Open.
+
+**The homes (W24), checked:**
+
+| Home | Ideas | Status |
+|---|---|---|
+| **D10 (new)** | I670-I678 | Unrun |
+| `qb-talent`'s next build | I560, I565, I571, I650 (and I471, graduated into it) | Unrun, not scheduled |
+| `player-opportunity`'s next round | I531, I540, I541, I563, I591 | Unrun, not scheduled |
+| `team-strength`'s build | I380, I381, I382, I384, I411, I419, I420 | **Parked again on 2026-12-07, with no build planned.** The CEO's call (question 3) |
+| `game-simulator` | I255, I443, I521, I587 | Not kicked off |
+| N11, After 2026 | I6, I8, I42, I173, I211, I256, I570 | Waits for 2026's data |
+| Other next builds | voe (I510a, I613), line-play (I611), context-live (I552, I612), availability (I551), td-expert (I550), opportunity-quality (I553), live-experts' next round (I630, I631) | Unrun |
+| Other builds not yet kicked off | career-snaps (I201, I202, I205), kicker-dst (I264), market (I150, I241), play-caller (I400's forecast part) | Unrun |
+
+**A crowd in next builds:** 24 of the 44 sit in the next builds of experts already shipped, and none of those builds is scheduled. N17 was retro 8's answer to the same crowd, and its 11 revisions shipped nothing (P34). So the two biggest piles become their own builds only when a product needs them. `qb-talent`'s and `player-opportunity`'s next rounds are what fantasy projections would call first.
+
+**The verdict sweep (W29):**
+- **H141:** open, kept by the CEO for its game-plan part.
+- **H44:** mixed, from 2026-11-14. Its row predates the verdict columns.
+- H71, H74 and H193 were closed by the CEO (2026-12-07 and 2026-12-08). No other hunch row lacks a verdict.
+
+### 2. How the predictions scored ([`retro/explore/retro10_calibration.py`](retro/explore/retro10_calibration.py), output [`.txt`](retro/explore/retro10_calibration.txt))
+
+**The CEO: 3 hunches, 2 held (H74 and H193 in part, scored 0.5 each), average odds 50%, Brier 0.197.**
+
+| | Bets | Held | Average odds | Brier |
+|---|---|---|---|---|
+| **The CEO** (H71 30%, H74 40%, H193 80%) | 3 | 2.0 | 50% | 0.197 |
+| **Claude's number on the same 3** | 3 | 2.0 | 28% | 0.234 |
+| Claude's side bets on H193 | 4 | 2 | 55% | 0.056 |
+
+- **H71 held: real, doesn't pay.** Beside no player information, the learned space improves every play outcome. It adds nothing beside the plus-minus sums, except on the depth of a throw (F594).
+- **H74 held in part.** At 1,000 matches, 3 of 4 outcomes improve. A straight-line fit does as well.
+- **H193 held in part.** Depth of target and yards-after-catch share travel with a receiver. Touchdown rate and contested catch rate don't repeat even for receivers who stay (F640-F643).
+- **The CEO beat Claude's number this time,** on three bets. Both H71 and H74 were methods, and Claude had marked them down for that (P4). Both proved real and didn't pay, which is P4's own prediction, so each of us was half right.
+- **Running totals over nine retros:**
+  - the CEO's claims: 39.5 of 79 (50%);
+  - the CEO's methods: 13.5 of 45 (30%).
+
+**Claude's ideas: 30 bets closed, 5 paid (17%), at 37% average odds; Brier 0.166** (retro 9: 45% at 48%, 0.210). These are scored on the bet's own event, not on whether the row graduated: I562, I572 and I584 graduated as checks while their bets failed.
+
+| | Closed | Paid | Average odds |
+|---|---|---|---|
+| Project-born | 12 | 2 (I471, I520) | 49% |
+| Retro-born | 3 | 1 (I590, by the letter) | 35% |
+| Dreams | 15 | 2 (I603, I607) | 29% |
+| Odds under 35% | 13 | 1 | 25% |
+| Odds 35-55% | 14 | 3 | 42% |
+| Odds 56% and up | 3 | 1 | 72% |
+| By batch | N16 0 of 4; N17 3 of 11; D8 0 of 6; D9 2 of 9 | | |
+
+- **The middle band paid half its odds** (21% at 42%). Retro 9's paid more than its odds (60% at 45%). Over both retros: 15 of 52 (29%) at 42%.
+- **What failed:**
+  - N17's revisions of shipped experts: I460, I470, I484, I486 and I487;
+  - D8's and D9's team-level dreams: I580, I582, I601, I602, I604, I606 and I610 (P31).
+- **What paid:**
+  - a new source (I607, ESPN's QBR);
+  - a matched design on a new question (I603);
+  - a simplification (I471);
+  - a description of the past (I520).
+
+  None of them was a new method on an old column (P34).
+
+**Sizes: 35 of 43 results landed inside their 80% ranges (81%).** That is the best yet (retro 6: 55%). Seven of the eight misses were **below** the range: team inputs at the margin (I601, I602), VOE's revisions (I460, I486), I583 and I606. The eighth was I586's receivers, outside. The ranges are honest now; the middles of the team bets are still too kind.
+
+**W25's check: the floor of 8 dreams a retro holds.**
+
+| Origin | Closed (all time) | Paid | Since retro 7 | Since retro 9 |
+|---|---|---|---|---|
+| Project | 186 | 82 (44%) | 36 of 109 (33%) | 5 of 23 (22%) |
+| Retro | 24 | 9 (38%) | 2 of 11 (18%) | 0 of 3 |
+| Dream | 35 | 10 (29%) | 6 of 27 (22%) | 3 of 17 (18%) |
+
+These counts come from the rows' status: a graduated check counts as paid, and rows closed "not planned" count as unpaid. Dreams pay at 0.66 of the project rate all time, 0.67 since retro 7 and 0.80 since retro 9. The rule needs half, so it holds. **Every origin is falling:** project-born ideas paid 47% all time at retro 9, and 22% since.
+
+**The process (W18; [`retro10_costs.py`](retro/explore/retro10_costs.py), output [`.txt`](retro/explore/retro10_costs.txt)):**
+- **Since retro 9:** 669 messages, 4.0M fresh tokens in, 143.5M cached and 0.78M out. That is 1.7 times retro 9's period, in one day.
+- **live-experts' round 2 took 40% of the messages** (265; folder `vacated-build`).
+- **The merge folder took 184** (27%). It holds this chat's live-record setup and the merges of six branches, so not all of it is merging.
+- **The batches:** N17 61, D8 39, D9 30, N16 40 and N18 15.
+
+**Results that changed on a re-run or a check:**
+- **H74's first run leaked:** the sack outcome "gained" 16% because blank columns gave the answer away. It was caught and fixed before the verdict.
+- **I581's pass rule was changed after its result.** The report says so: as written it passed; as the idea meant it, it failed.
+- **N18 found that 2006-2008 has no receiver on incompletions.** The clean 2009-2024 reading gave the same four verdicts.
+
+### 3. The ideas homed here, run
+
+None. Every open idea needs a build's code or a batch's harness (W7).
+
+### 4. The patterns, updated
+
+- **P31 (Elo and the market are a wall at the margin): holds, stronger.** Seven more team or game inputs tied or lost at the margin (I580, I582, I601, I602, I604, I606, I610), and I605's second outcome tied. Since retro 7, none has paid.
+- **P32 (absences are smaller than they look): revised.** Two results reshape it:
+  - The starting QB is the exception, and a large one. Matched on the team's form, his absence costs 0.059 EPA a play and 3.1 points; the plain before-and-after **understates** it (F633).
+  - A lineman's absence moves pressure only when nobody announced it (F590).
+
+  So P32 now reads: **absences anyone can see coming are smaller than they look, except the starting QB's.**
+- **P33 (new): style travels, efficiency doesn't.** Measures of how a player plays follow him to a new team:
+  - a receiver's depth of target, kept 82% (F640);
+  - his yards-after-catch share, kept 75% (F641);
+  - a defender's share of targets, kept 96% (F591).
+
+  Measures of how well it turned out don't follow him:
+  - a receiver's shipped EPA value, kept 22% (F626);
+  - a QB's and a back's value, kept 2% and −9% (F442);
+  - touchdown rate (F642);
+  - contested catch rate (F643).
+
+  **Defense breaks the split:** its job values travel too (F441: pass rush 94%, coverage 95%). So P33 is an offense pattern so far: on offense, the result depends on the teammates, while a pass rush wins or loses one on one.
+
+  **It predicts:** I670 and I678 hold (QB and back style travel); I671 holds (the new QB owns part of a receiver's efficiency).
+- **P34 (new): the old columns on the old targets are running dry.** The record:
+  - ideas' pay rate fell retro by retro (project-born 47% all time, 33% since retro 7, 22% since retro 9);
+  - N17's 11 revisions of shipped experts shipped none;
+  - what paid this round was new information (QBR), a new design (I603's matching) or a simplification.
+
+  P17 said new information over-reaches its range. P34 is its mirror: same-data methods now under-reach.
+
+  **It predicts:** at retro 11, ideas that bring a new source, a new outcome or a new design (a mover, a match, a different target) pay at least twice as often as new features or methods on columns we already use. Retro 11 tags each closed idea one way or the other and checks. This pattern is also the record's case for the CEO's new step (step 7): the next gains are more likely at the level of a new expert or a new target than in another feature.
+- **P35 (new, tentative): a charted column can belong to whoever recorded it.** The evidence:
+  - the pass direction is the stadium scorer's (a stadium repeats r +0.68, a defense on the road +0.15; F621);
+  - participation's pressure flag shifted in 2021 (F522);
+  - contested catches don't repeat for anyone (F643).
+
+  Before a charted column is read as a team's or a player's trait, its home and road split is a cheap check.
+- **P29 (batch follow-ups rarely pay): not tested.** Every closed follow-up this round (I640-I642, I651, I652, I660-I662) was closed "not planned" under W28 without a run.
+
+### 5. Rehearsal
+
+**Conflicts found:** three pairs that later results contradicted. Each was already cross-noted at its batch's merge, so nothing new is marked unclear.
+- **F555 against F633:** the before-and-after overstates a team's absence effect in general, and understates the QB's.
+- **F442 against F626:** the receiver's 91% kept is the yards-after-catch form.
+- **F514 against F590:** the lineman term lives in unannounced absences.
+
+**Re-runs:** none here. The three findings the pitches below lean on each carry a second reading inside their batch:
+- F640 on 2009-2024;
+- F621 on road games;
+- F633 on health absences.
+
+**F601** (the fourth-down coordinator term) stays unclear, as its row says.
+
+### 6. Dreaming
+
+Nine dreams (W25), at least one through each lens. All are in `IDEAS.md` with odds and ranges. Six lean on P33, deliberately: they are cheap tests of the strongest new pattern, and they double as the go test for pitch A below.
+
+| Dream | Lens | Claim | Odds | Home |
+|---|---|---|---|---|
+| I670 | (a) | A QB's style travels; his efficiency doesn't | 50% | D10 |
+| I671 | (b) | F626 flipped: the new QB owns a moved receiver's efficiency | 45% | D10 |
+| I672 | (c) | A mover's depth of target is his own plus his new QB's, added | 60% | D10 |
+| I673 | (d) | Labor economics' movers design (AKM) splits a receiver's value into his and his team's | 40% | D10 |
+| I674 | (e) | F633 attacked: is the QB's cost other injuries riding along? | 20% it breaks | D10 |
+| I675 | (f) | Touchdown rate is noise, except a big receiver's in the red zone | 15% | D10 |
+| I676 | (g) | Combine speed and size set a rookie's style (`load_combine`, unread so far) | 60% | D10 |
+| I677 | (b) | F590 flipped: teams plan around an announced lineman absence | 40% | D10 |
+| I678 | (a) | A back's receiving style travels; his rushing efficiency doesn't | 55% | D10 |
+
+**D10,** retro 10's batch, is added to `NIGHT_BATCHES.md` (unrun). `load_combine` is already in `DATA_SOURCES.md` (known the day after the combine), so it needs no new sign-off.
+
+### 7. Pitches: new experts (the CEO's new step, run here as a trial; W34 below)
+
+Each pitch joins findings, hunches and ideas into one expert. Each names the gap it fills, a causal or exploratory method, what it would feed, and its odds. Following "Brainstorm, then build", the three strong pitches come with one tempting but bad one. **The pitches are a taste call, so they are unranked:** the CEO's instinct comes first (question 2).
+
+**What separates good from bad here (P34):** a good pitch brings something the models haven't seen:
+- a natural experiment (movers);
+- a new target (the line itself);
+- a new variable (who recorded the stat).
+
+A bad pitch brings a new method to the same columns.
+
+#### A. `player-style`: what belongs to the player, and what to the team
+
+- **The gap.** We can't say which part of a player's numbers will come with him to a new team. VOE's value doesn't travel for QBs, backs or (as shipped) receivers (F442, F626). Style does (F640, F641, F591; P33). Every free-agency and trade projection, every dynasty value and every rookie projection is a question about this split.
+- **What it joins:**
+  - findings F440-F442, F591, F626, F640-F644 and F625;
+  - the CEO's H193 (held in part);
+  - ideas I173 (movers' pull) and I591 (job values as opportunity's efficiency term);
+  - dreams I670-I673, I676 and I678.
+- **The method.**
+  - **Causal:** labor economics' two-way fixed-effects design (AKM). Each player-season's stat is split into a player effect and a team-season effect, identified by players who move, and shrunk.
+  - **Exploratory:** the player effects for every stat form a style vector, which is clustered into types. A type is a portable label (a "deep separator", a "YAC slot") that roles-archetypes doesn't give.
+- **Data:** play-by-play (2006 on), participation's routes and alignment (2016 on), NGS, the combine and the trades file. All are free and all are already read except the combine.
+- **It feeds:**
+  - `player-opportunity` for movers and rookies;
+  - `fantasy-projections`' offseason board and `dynasty-values`;
+  - qb-talent, for a new QB's receivers (I671).
+- **Cadence:** `offseason_events` (free agency, trades, the draft) and `retrospective`.
+- **What we expect:** like splitting a wage into the worker's part and the firm's part: most of a receiver's efficiency will turn out to be his team's, and most of his style his own.
+- **The odds:**
+  - 85% the exploration is a go (F640 and F641 already show signal);
+  - 35% it ships something a downstream forecast uses, since F644 found style alone adds nothing to a mover's targets. D10 runs first and is the cheap prior.
+- **The cost:** an exploration and one build.
+- **The case against:**
+  - movers are few (about 15-25 receivers a season, and fewer QBs);
+  - the split assumes a player's effect doesn't change with his team, and fit is exactly what that leaves out.
+
+#### B. `market`: where the line is slow
+
+- **The gap.** PCF's first success test is beating the closing line, and no expert targets the line itself. P31 says our team inputs can't beat Elo or the market at the margin. So this flips the question: not "can we out-forecast the line?" but "where is the line late?"
+- **What it joins:**
+  - findings F633 (a QB's absence costs 3.1 points, matched), F636 (no overreaction to missing value), F150 and F151 (the wind tax beats the close) and P31;
+  - ideas I150 (the move from open to close as a target), I241 (the market under-reacts to a QB change by our value, 0.22 points a point) and I211 (the wind bet, live, already being recorded);
+  - the CEO's success test (closing line value).
+- **The method.**
+  - **Causal:** an event study around news: injury reports, inactives and weather updates. The question is how the line moves in the hours after, and whether the game's result keeps moving the same way (finance's drift after earnings news).
+  - **Exploratory:** the margin beyond the closing spread as the target, with our experts' disagreement with the line as the only inputs.
+- **Data:**
+  - closing spreads and totals in nflverse's schedules (1999 on);
+  - our collected lines with times (odds-collection, from November 2026);
+  - injury report times (`date_modified`);
+  - the weather forecasts environment archives.
+- **It feeds:** the betting products (props, futures, a weekly card), and the CLV scorecard directly.
+- **Cadence:** `in_season`.
+- **What we expect:** like post-earnings drift. The market is right on average, with a few small, slow pockets around specific news (a QB ruled out late, wind), worth well under a point.
+- **The odds:**
+  - 75% the exploration is a go;
+  - 25% it finds a pocket worth 1+ point that holds on held-out seasons beyond the vig.
+- **The cost:** the exploration takes a session on closing lines alone. The timing work waits for a season of our own collected lines.
+- **The case against:**
+  - P31 is a wall we've hit more than a dozen times since retro 7;
+  - the vig eats small edges;
+  - our timed lines cover about 10 weeks so far.
+
+#### C. `scorekeeper`: who recorded it
+
+- **The gap.** Some charted columns describe the recorder, not the play (P35). Every expert that reads a charted column may be fitting a stadium or a season. Nothing measures that today.
+- **What it joins:**
+  - findings F621 (the pass direction is the stadium's scorer), F522 and F510 (participation's 2021 pressure shift), F643 (contested catches don't repeat) and F637 (ESPN restates QBR);
+  - idea I511;
+  - N18's data limit (no receiver on 2006-2008 incompletions).
+- **The method.**
+  - **Causal:** a home and road contrast. The same team is recorded by different scorers on the road; the same stadium's scorer records different teams. Each charted column gets a stadium effect, a season effect and a team effect, like baseball's official-scorer studies and the NBA's home-scorekeeper bias in assists and blocks.
+  - **Exploratory:** a measurement-error correction (errors-in-variables) that says how much each shipped expert's slope is attenuated by the recorder's noise.
+- **Data:** play-by-play's charted columns (direction, air yards, yards after the catch, QB hits), participation (pressure, coverage, time to throw) and FTN. All are free and already read.
+- **It feeds:** every expert that reads a charted column (context, line-play, dline-play, schemes, roles), as a cleaned column plus a reliability score per column and season.
+- **Cadence:** `retrospective`, then `in_season` once the stadium effects are known.
+- **What we expect:** like a lab calibrating each instrument before pooling readings. Most columns will be clean, and a few will be mostly the instrument.
+- **The odds:**
+  - 80% the exploration is a go (at least three charted columns with a stadium effect as large as the team's);
+  - 30% a cleaned column moves a shipped forecast by 0.2%+, since most targets (yards, points) aren't charted.
+- **The cost:** an exploration and a light build.
+- **The case against:** it's plumbing. Its value is fewer false findings, which no forecast board shows.
+
+#### The tempting but bad one: an end-to-end model of all 22 players
+
+- **Why it tempts.** H71's learned space was real (F594). One deep model on every play would replace a dozen experts.
+- **Why it's bad:**
+  - It brings no new information. P4 says methods on the same columns tie.
+  - H71 itself added −0.004% beside the plus-minus sums.
+  - About 300,000 plays is thin for it.
+  - It would dissolve the expert layer that makes findings traceable.
+
+  It's the pattern P34 warns about, at full scale.
+
+### 8. New ideas and predictions
+
+- **No new step-7 ideas:** the pitches are this retro's new ideas at the expert level. P34's test (above) is retro 11's job.
+- **Predictions for open ideas** are the odds already in their rows, written before any test. None is changed.
+- **Open hunch:** H141 stands as written.
+
+### 9. The findings table
+
+- The batches added their rows at their merges:
+  - F590-F595 (N17);
+  - F600-F603 (N16);
+  - F610 and F611 (live-experts);
+  - F620-F627 (D8);
+  - F630-F638 (D9);
+  - F640-F644 (N18).
+- This retro adds no rows. Step 5's cross-notes were already in place.
+
+### 10. How we're working
+
+Proposed workflow changes, for the CEO to accept, edit or reject:
+
+**W34: pitches, a new retro step** (the CEO's proposal, written up). After dreaming, Claude writes **at least three pitches** for new experts or projects, plus one tempting but bad one. Each pitch:
+- joins findings, hunches and ideas the logs already hold;
+- names the gap it fills (what we can't say today);
+- brings a causal or exploratory method;
+- says what it would feed and its cadence;
+- carries odds of a go and odds it ships something used downstream.
+
+At least one pitch brings a source, a target or a design we haven't used (P34). The pitches come unranked (a taste call), and the CEO picks.
+
+**What happens to a pick:**
+- It enters the registry as `idea`, and the roadmap as "next".
+- It then goes through the normal kickoff: the usual way, analogies, the data menu, then the CEO's hunches. The pitch never replaces the kickoff, so it doesn't anchor the hunches. A pitch names gaps and methods, never hunches.
+- A pick's dreams and ideas go in the retro's dream batch, so its go test runs cheaply first.
+
+**What happens to a pass:** a pitch not picked is written in the retro with its reason, and can come back.
+
+**How pitches are scored:** each retro scores the past pitches as picked, explored (go or no-go) and shipped downstream, so we learn whether pitches beat projects chosen the old way.
+
+**The new step numbers:** steps 7-9 become 8-10, as in this retro.
+
+### The case against this retro
+
+- **The ideas' 17% is one bad day, not a trend.** Retro 9 paid 45%. 30 bets have a wide interval (about 6% to 33%). P34 rests on the trend across retros as much as on this round.
+- **Scoring by the bet's event, not the row's status, is new this retro.** On status, 7 of the 30 rows graduated (I471, I520, I562, I572, I584, I603, I607), which reads 23%. Either way it is well under the odds.
+- **"In part" scored 0.5 is a choice.** Scored as held, the CEO goes 3 of 3; scored as failed (H193 as worded), 1 of 3.
+- **The pitches were written by Claude from the logs Claude keeps.** They lean toward what the record can already see. Pitch B and the bad pitch are the counterweight, since one targets something the record can't score yet.
 
 ---
 
