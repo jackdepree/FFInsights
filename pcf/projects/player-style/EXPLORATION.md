@@ -54,10 +54,10 @@
 
 ## The hunches
 
-| # | Hunch | CEO | Claude | Result | Verdict (H194 and H196 closed by the CEO as proposed, 2026-12-08) |
+| # | Hunch | CEO | Claude | Result | Verdict (H194, H195 and H196 closed by the CEO as proposed, 2026-12-08) |
 |---|---|---|---|---|---|
 | H194 | A defender's assisted tackle share follows him, not his team | 55% | 40% | Pooled (position and season out): stayers +0.38, movers +0.29 (+0.22 to +0.35), **kept 76%** (61 to 94); the race: own +0.29 against the new team's +0.17, difference +0.03 to +0.21. By group: DB follows (91%), DL follows (71%), LB doesn't (−11%, noise at the split-half). **The scorer:** a stadium's assisted share (every team tackling there) repeats r +0.76, a defense's road games +0.13; **on his road games only** (added after the first run, so the home scorer drops out): stayers +0.23, movers +0.16 (+0.10 to +0.22), kept 70% (39 to 103); DL 81%, DB 76%, LB −11% | **Held** (real): the player's part survives on road games, at about two thirds of the repeat; the rest is the home scorer's |
-| H195 | Follows and effective is talent; follows and not effective is style | 65% | 55% | The sort runs and splits cleanly (17 style, 6 talent). Second look: talent minus style on movers' next effectiveness +2.2 points (−1.2 to +5.4), style no better on usage; talent adds +2.1 points (+0.2 to +4.4) beside the obvious inputs | **Proposed: failed as worded, real in part** (the CEO closes) |
+| H195 | Follows and effective is talent; follows and not effective is style | 65% | 55% | The sort runs and splits cleanly (17 style, 6 talent). Second look: talent minus style on movers' next effectiveness +2.2 points (−1.2 to +5.4), style no better on usage; talent adds +2.1 points (+0.2 to +4.4) beside the obvious inputs | **Failed as worded, real in part** (closed by the CEO, 2026-12-08) |
 | H196 | Separation follows a WR and goes with being effective, so it's talent | 60% | 25% (50% follows) | Follows: stayers +0.52, movers +0.58, **kept 111%** (92 to 131). Effective: raw r +0.05, depth held fixed +0.08 (+0.02 to +0.15) | **Failed as worded, real in part:** it follows, and by H195's sort it's style |
 
 **Claude's side bets** (written first):
@@ -159,7 +159,7 @@ About 1.6 times the movers (WR 238, TE 80, RB 51, QB 67, defenders 155-507).
 
 ### What this changes
 
-**H195** (proposed for the CEO to close): **failed as worded, real in part.**
+**H195** (closed by the CEO as proposed): **failed as worded, real in part.**
 - Talent cells add about 2 points beside the obvious inputs.
 - The talent/style split doesn't forecast differently on movers. Style doesn't own usage.
 
