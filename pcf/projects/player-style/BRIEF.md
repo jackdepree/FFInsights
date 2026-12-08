@@ -171,3 +171,29 @@ The few results we expect:
 - most on-field context measures (formation, personnel, coverage faced, pressure on the field) belong to the team;
 - few measures land in "talent", and separation is the likeliest one;
 - player-style **overlaps roles-archetypes** on depth of target and snap shares. Those should come out as it already found (its axes keep 73-98% across a move, F77). They are a check on this look, not a finding.
+
+## The second look's pass rules and odds (written before any run, 2026-12-08; the CEO: "Run the second look")
+
+**1. Effectiveness within role.** The first look's case against showed that "effective" rewarded role: a receiving tight end in shotgun scored as talent. Here effectiveness is read with each season, position group **and** roles-archetypes' fine role averaged out (its walk-forward history, run `696a3f0b`; QB has no role there, so QB stays within position). Every cell is sorted again.
+- **Claude:** 60% that 5 or more cells change their sort; 75% that TE shotgun share leaves talent.
+
+**2. H195's forecast test** (the CEO 65%, Claude 55%).
+- **The sort uses only seasons through 2020:** season pairs starting 2016-2019, effectiveness within role.
+- **Fitting:** in each position group that has both talent and style cells, two ridge fits on every player pair starting 2016-2019. One uses the group's talent measures (last season), the other its style measures. Each predicts next season's effectiveness (within role) and next season's usage.
+- **Usage:**
+  - pass-catchers: targets a pass snap on the field;
+  - RB: touches an offensive snap;
+  - QB: none (no usage target here);
+  - defenders: tackles a snap.
+- **Scoring:** movers whose next season is 2021-2024, as the share of squared error removed against zero (each season's average out), with a 90% interval from resampling players.
+- **H195 holds** when both are true, pooled over the groups:
+  - on effectiveness, the talent fit beats the style fit, with the difference's interval above zero;
+  - on usage, the style fit's gain is at least the talent fit's (point estimate).
+- **Size:** talent minus style on effectiveness, about +3 points of squared error removed (80% −1 to +8). **Claude 70%** that style forecasts usage at least as well.
+
+**3. The obvious-input check** (reported, not a verdict): beside his own last-season effectiveness and the role table (`t0`-`t5`), does the talent group still add to movers' next-season effectiveness? **Claude 30%** it clearly adds; about +1% (80% −1% to +4%).
+
+**4. Play-by-play measures from 2009.** Depth, yards after the catch and over expected, catch and completion over expected, scrambles, run gap and the tackle measures, with movers counted from 2009. Participation's measures stay 2016 on.
+- **Claude 65%** that QB completion over expected still doesn't follow the QB, with about twice the movers.
+
+**5. Tackle measures on road games only** (run gap of his tackles, and assisted share by group), so the home scorer drops out.
