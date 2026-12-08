@@ -54,7 +54,7 @@
 
 ## The hunches
 
-| # | Hunch | CEO | Claude | Result | Verdict (proposed; the CEO closes) |
+| # | Hunch | CEO | Claude | Result | Verdict (H194 and H196 closed by the CEO as proposed, 2026-12-08) |
 |---|---|---|---|---|---|
 | H194 | A defender's assisted tackle share follows him, not his team | 55% | 40% | Pooled (position and season out): stayers +0.38, movers +0.29 (+0.22 to +0.35), **kept 76%** (61 to 94); the race: own +0.29 against the new team's +0.17, difference +0.03 to +0.21. By group: DB follows (91%), DL follows (71%), LB doesn't (−11%, noise at the split-half). **The scorer:** a stadium's assisted share (every team tackling there) repeats r +0.76, a defense's road games +0.13; **on his road games only** (added after the first run, so the home scorer drops out): stayers +0.23, movers +0.16 (+0.10 to +0.22), kept 70% (39 to 103); DL 81%, DB 76%, LB −11% | **Held** (real): the player's part survives on road games, at about two thirds of the repeat; the rest is the home scorer's |
 | H195 | Follows and effective is talent; follows and not effective is style | 65% | 55% | The sort runs and splits cleanly (17 style, 6 talent). Its forecast test (talent predicts a mover's new efficiency, style his usage) is the second look | **Open**, the second look |
