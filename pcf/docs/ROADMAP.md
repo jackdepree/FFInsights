@@ -56,6 +56,11 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 **The front's run defense** (`dline-run`, 2026-12-02 to 2026-12-03): explored and **parked**. A run is mostly noise; a front's stuff rate is its real run trait; bins by down and seven other cuts don't repeat; the ball carrier's own rating is the largest add (H176 held). No new expert: the finding goes into dline-play v3 (I442, night batch N13). Findings F413-F419.
 
+**Retro 10's three pitches** (the CEO's picks, 2026-12-08: "I like all three pitches. I think we should go with all three, A, B, and C"; W34): each goes through the normal kickoff.
+- **Player style** (`player-style`, kicked off first, 2026-12-08): what belongs to the player and what to his team, split by players who move. It feeds movers', rookies' and dynasty projections.
+- **Market** (`market`): where the closing line is late around news, aimed at the closing-line-value test.
+- **Scorekeeper** (`scorekeeper`): who recorded each charted stat, with the stadium's and season's effects taken out of the columns every expert reads.
+
 ## Later
 
 - **The remaining experts:** line play, game script, Context (retrospective), VOE (in-season), VOE (retrospective), opportunity quality, vacated opportunity, touchdowns, aging, injury & fatigue, roles & archetypes, QB talent, prospects, kicker & DST, market, crowd, news

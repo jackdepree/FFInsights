@@ -324,6 +324,16 @@ At least one pitch brings a source, a target or a design we haven't used (P34). 
 
 **The new step numbers:** steps 7-9 become 8-10, as in this retro.
 
+### The CEO's answers (2026-12-08)
+
+> "Yeah, so the new workflow 34 is great. I like how you added those two guards. I like all three pitches. I think we should go with all three, A, B, and C. Team strengths 7 parked ideas. We should keep them because team strength, we can always reopen it in the future, and I think we will eventually. We just need, better features and a better understanding of how to shift that expert. And D10, yeah, we can run it tonight. Everything that gets run in the nighttime, I will always just tell you when to do it, so you don't need to do anything about it. Like, you don't have to ask me if it'll run or not, because I can handle that. And then yeah, you can merge Retro 10 into main, and then let's start with the player style brief and exploration after you merge."
+
+- **1, W34 is accepted** with its two guards (written into `CLAUDE.md` as the retro's step 7; the old steps 7-9 are now 8-10).
+- **2, all three pitches are picked:** `player-style`, `market` and `scorekeeper` enter the registry and the roadmap as next. **The pitch record starts:** 3 of 3 picked (the bad one passed, as meant). `player-style` is kicked off first (the CEO: "let's start with the player style brief and exploration").
+- **3, team-strength's seven ideas stay homed in its build** (I380-I384, I411, I419, I420): it will be reopened "eventually", once better features say how to shift it.
+- **4, D10 runs tonight.** **When batches run is the CEO's call from now on, and Claude doesn't ask:** "Everything that gets run in the nighttime, I will always just tell you when to do it."
+- **5, the merge:** approved.
+
 ### The case against this retro
 
 - **The ideas' 17% is one bad day, not a trend.** Retro 9 paid 45%. 30 bets have a wide interval (about 6% to 33%). P34 rests on the trend across retros as much as on this round.
