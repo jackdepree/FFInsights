@@ -1,0 +1,74 @@
+players 2019-2024 with a role from last season: 0.72
+
+== I564: 68 tests, 18 measures; Benjamini-Hochberg survivors 0; discoveries 0
+  pl_points_oe           rushing    next within role +0.223% (+0.058 to +0.394) range score +0.193% copies' max +0.042% p 0.00208 bh False discovery False | plain +0.254% discovery True
+  pl_after_contact       rushing    rest within role +0.320% (+0.207 to +0.430) range score -0.166% copies' max +0.094% p 0.00356 bh False discovery False | plain +0.548% discovery True
+  pl_after_contact       rushing    next within role +0.146% (+0.028 to +0.260) range score +0.165% copies' max +0.078% p 0.00505 bh False discovery False | plain +0.187% discovery True
+  pl_yac_oe              receiving  rest within role +0.011% (+0.006 to +0.016) range score +0.008% copies' max +0.064% p 0.01040 bh False discovery False | plain +0.006% discovery False
+  pl_onfield_proe        rushing    rest within role +0.121% (+0.059 to +0.185) range score -0.100% copies' max +0.476% p 0.01901 bh False discovery False | plain -0.027% discovery False
+  pl_proe_plusminus      rushing    rest within role +0.096% (+0.041 to +0.157) range score -0.126% copies' max +0.329% p 0.02911 bh False discovery False | plain -0.094% discovery False
+  pl_yards_per_target    rushing    next within role +0.055% (-0.016 to +0.128) range score +0.000% copies' max +0.071% p 0.03326 bh False discovery False | plain +0.041% discovery False
+  pl_onfield_proe        receiving  rest within role +0.020% (+0.007 to +0.034) range score -0.033% copies' max +0.052% p 0.03475 bh False discovery False | plain +0.002% discovery False
+  pl_yards_per_carry     rushing    next within role +0.059% (-0.026 to +0.139) range score -0.044% copies' max +0.057% p 0.03683 bh False discovery False | plain +0.118% discovery False
+  pl_broken_tackles      rushing    rest within role +0.066% (+0.022 to +0.108) range score +0.029% copies' max +0.289% p 0.03713 bh False discovery False | plain +0.162% discovery False
+  pl_yards_per_target    rushing    rest within role +0.133% (+0.044 to +0.228) range score -0.064% copies' max +0.184% p 0.03772 bh False discovery False | plain +0.089% discovery False
+  pl_yac_oe              rushing    next within role +0.046% (-0.020 to +0.112) range score -0.023% copies' max +0.077% p 0.03950 bh False discovery False | plain +0.042% discovery False
+  pl_yac_oe              receiving  next within role +0.006% (-0.002 to +0.015) range score -0.021% copies' max +0.013% p 0.04010 bh False discovery False | plain +0.002% discovery False
+  pl_yac_oe              rushing    rest within role +0.108% (+0.037 to +0.189) range score -0.029% copies' max +0.223% p 0.04158 bh False discovery False | plain +0.120% discovery False
+  pl_yards_per_carry     receiving  rest within role +0.010% (+0.003 to +0.017) range score -0.022% copies' max +0.022% p 0.04693 bh False discovery False | plain +0.003% discovery False
+  pl_points_oe           receiving  rest within role +0.067% (+0.012 to +0.120) range score -0.048% copies' max +0.076% p 0.05049 bh False discovery False | plain +0.082% discovery False
+  pl_after_contact       receiving  rest within role +0.012% (+0.001 to +0.023) range score +0.008% copies' max +0.036% p 0.05673 bh False discovery False | plain +0.005% discovery False
+  pl_before_contact      rushing    next within role +0.042% (-0.033 to +0.115) range score +0.133% copies' max +0.109% p 0.05940 bh False discovery False | plain -0.115% discovery False
+  pl_yards_per_target    receiving  rest within role +0.018% (+0.001 to +0.035) range score -0.016% copies' max +0.158% p 0.06237 bh False discovery False | plain +0.028% discovery False
+  pl_points_oe           receiving  next within role +0.022% (-0.025 to +0.072) range score +0.018% copies' max +0.011% p 0.08049 bh False discovery False | plain +0.045% discovery False
+  pl_deep_share          rushing    rest within role +0.094% (-0.010 to +0.197) range score -0.099% copies' max +0.421% p 0.08227 bh False discovery False | plain -0.331% discovery False
+  pl_cushion             receiving  next within role +0.006% (-0.007 to +0.019) range score -0.008% copies' max +0.010% p 0.08257 bh False discovery False | plain +0.006% discovery False
+  pl_broken_tackles      rushing    next within role +0.043% (-0.052 to +0.137) range score +0.044% copies' max +0.055% p 0.08405 bh False discovery False | plain +0.109% discovery False
+  pl_deep_share          rushing    next within role +0.034% (-0.045 to +0.114) range score +0.043% copies' max +0.073% p 0.09415 bh False discovery False | plain +0.028% discovery False
+  pl_goal_share          rushing    next within role +0.009% (-0.013 to +0.032) range score +0.038% copies' max +0.062% p 0.09860 bh False discovery False | plain +0.012% discovery False
+  pl_points_oe           rushing    rest within role +0.106% (-0.049 to +0.267) range score +0.217% copies' max +0.217% p 0.10573 bh False discovery False | plain -0.121% discovery False
+  pl_onfield_proe        rushing    next within role +0.007% (-0.013 to +0.029) range score +0.026% copies' max +0.067% p 0.11732 bh False discovery False | plain +0.002% discovery False
+  pl_proe_plusminus      rushing    next within role +0.007% (-0.015 to +0.028) range score -0.045% copies' max +0.118% p 0.12296 bh False discovery False | plain -0.002% discovery False
+  pl_cushion             receiving  rest within role +0.011% (-0.024 to +0.047) range score +0.008% copies' max +0.225% p 0.14969 bh False discovery False | plain +0.014% discovery False
+  pl_yards_per_carry     rushing    rest within role +0.010% (-0.090 to +0.108) range score -0.030% copies' max +0.323% p 0.17612 bh False discovery False | plain +0.269% discovery False
+  pl_before_contact      receiving  rest within role -0.000% (-0.002 to +0.001) range score -0.010% copies' max +0.033% p 0.21770 bh False discovery False | plain -0.004% discovery False
+  pl_role_gap            rushing    rest within role -0.059% (-0.260 to +0.127) range score -0.257% copies' max +0.217% p 0.24592 bh False discovery False | plain -0.277% discovery False
+  pl_adot                rushing    rest within role -0.015% (-0.053 to +0.025) range score +0.032% copies' max +0.127% p 0.25898 bh False discovery False | plain +0.004% discovery False
+  pl_broken_tackles      receiving  rest within role -0.001% (-0.003 to +0.001) range score -0.006% copies' max +0.033% p 0.29255 bh False discovery False | plain -0.002% discovery False
+  pl_separation          receiving  rest within role -0.029% (-0.075 to +0.018) range score -0.075% copies' max +0.136% p 0.31601 bh False discovery False | plain -0.067% discovery False
+  pl_role_gap            rushing    next within role -0.015% (-0.127 to +0.092) range score -0.020% copies' max +0.035% p 0.32195 bh False discovery False | plain +0.003% discovery False
+  pl_trust_oe            receiving  rest within role -0.019% (-0.048 to +0.009) range score -0.032% copies' max +0.057% p 0.32729 bh False discovery False | plain -0.018% discovery False
+  pl_xfp_per_chance      receiving  rest within role -0.015% (-0.030 to -0.002) range score -0.035% copies' max +0.106% p 0.42026 bh False discovery False | plain -0.016% discovery False
+  pl_goal_share          receiving  rest within role -0.008% (-0.015 to -0.001) range score -0.029% copies' max +0.066% p 0.45293 bh False discovery False | plain -0.008% discovery False
+  pl_xfp_per_chance      receiving  next within role -0.002% (-0.006 to +0.002) range score -0.010% copies' max +0.008% p 0.46065 bh False discovery False | plain +0.000% discovery False
+  pl_trust_oe            rushing    next within role -0.018% (-0.064 to +0.026) range score -0.078% copies' max +0.046% p 0.46451 bh False discovery False | plain -0.017% discovery False
+  pl_deep_share          receiving  next within role -0.004% (-0.014 to +0.006) range score -0.021% copies' max +0.038% p 0.47015 bh False discovery False | plain +0.011% discovery False
+  pl_goal_share          rushing    rest within role -0.061% (-0.112 to -0.010) range score +0.011% copies' max +0.089% p 0.47253 bh False discovery False | plain -0.098% discovery False
+  pl_goal_share          receiving  next within role -0.002% (-0.005 to +0.002) range score +0.004% copies' max +0.014% p 0.48738 bh False discovery False | plain +0.000% discovery False
+  pl_adot                rushing    next within role -0.005% (-0.016 to +0.005) range score +0.005% copies' max +0.089% p 0.50965 bh False discovery False | plain +0.008% discovery False
+  pl_after_contact       receiving  next within role -0.002% (-0.005 to +0.002) range score -0.009% copies' max +0.009% p 0.51084 bh False discovery False | plain -0.002% discovery False
+  pl_adot                receiving  next within role -0.007% (-0.022 to +0.007) range score -0.020% copies' max +0.030% p 0.51589 bh False discovery False | plain +0.016% discovery False
+  pl_xfp_per_chance      rushing    rest within role -0.012% (-0.022 to -0.003) range score -0.006% copies' max +0.123% p 0.53252 bh False discovery False | plain -0.155% discovery False
+  pl_proe_plusminus      receiving  rest within role -0.066% (-0.108 to -0.026) range score -0.028% copies' max +0.085% p 0.59400 bh False discovery False | plain -0.022% discovery False
+  pl_trust_oe            receiving  next within role -0.008% (-0.019 to +0.003) range score -0.009% copies' max +0.009% p 0.61152 bh False discovery False | plain -0.009% discovery False
+  pl_role_gap            receiving  next within role -0.009% (-0.021 to +0.003) range score -0.029% copies' max +0.007% p 0.62459 bh False discovery False | plain -0.008% discovery False
+  pl_catch_rate          rushing    next within role -0.015% (-0.034 to +0.003) range score +0.004% copies' max +0.080% p 0.63320 bh False discovery False | plain +0.015% discovery False
+  pl_catch_rate          rushing    rest within role -0.047% (-0.075 to -0.023) range score -0.004% copies' max +0.162% p 0.65875 bh False discovery False | plain +0.034% discovery False
+  pl_catch_rate          receiving  rest within role -0.034% (-0.053 to -0.016) range score -0.033% copies' max +0.116% p 0.67686 bh False discovery False | plain -0.018% discovery False
+  pl_before_contact      rushing    rest within role -0.259% (-0.407 to -0.136) range score -0.170% copies' max +0.152% p 0.69973 bh False discovery False | plain -0.010% discovery False
+  pl_trust_oe            rushing    rest within role -0.524% (-0.816 to -0.264) range score -0.332% copies' max +0.207% p 0.70953 bh False discovery False | plain -0.572% discovery False
+  pl_yards_per_target    receiving  next within role -0.031% (-0.062 to +0.001) range score +0.002% copies' max +0.031% p 0.70953 bh False discovery False | plain -0.022% discovery False
+  pl_proe_plusminus      receiving  next within role -0.003% (-0.007 to -0.000) range score -0.014% copies' max +0.004% p 0.71132 bh False discovery False | plain -0.001% discovery False
+  pl_onfield_proe        receiving  next within role -0.002% (-0.004 to -0.000) range score +0.001% copies' max +0.022% p 0.72379 bh False discovery False | plain -0.028% discovery False
+  pl_yards_per_carry     receiving  next within role -0.019% (-0.036 to -0.003) range score -0.017% copies' max +0.006% p 0.75646 bh False discovery False | plain -0.024% discovery False
+  pl_xfp_per_chance      rushing    next within role -0.002% (-0.003 to -0.000) range score -0.002% copies' max +0.063% p 0.77606 bh False discovery False | plain -0.013% discovery False
+  pl_role_gap            receiving  rest within role -0.091% (-0.133 to -0.053) range score -0.085% copies' max +0.075% p 0.81913 bh False discovery False | plain -0.068% discovery False
+  pl_before_contact      receiving  next within role -0.030% (-0.048 to -0.013) range score -0.009% copies' max +0.004% p 0.86486 bh False discovery False | plain -0.032% discovery False
+  pl_broken_tackles      receiving  next within role -0.019% (-0.029 to -0.008) range score -0.002% copies' max +0.003% p 0.86932 bh False discovery False | plain -0.019% discovery False
+  pl_deep_share          receiving  rest within role -0.103% (-0.147 to -0.065) range score -0.006% copies' max +0.067% p 0.89872 bh False discovery False | plain -0.034% discovery False
+  pl_separation          receiving  next within role -0.028% (-0.042 to -0.013) range score -0.013% copies' max +0.014% p 0.90734 bh False discovery False | plain -0.027% discovery False
+  pl_catch_rate          receiving  next within role -0.029% (-0.042 to -0.016) range score -0.013% copies' max +0.016% p 0.96109 bh False discovery False | plain -0.006% discovery False
+  pl_adot                receiving  rest within role -0.067% (-0.090 to -0.048) range score -0.035% copies' max +0.148% p 0.98723 bh False discovery False | plain -0.029% discovery False
+
+== each discovery checked
+  nothing to check (no discoveries)

@@ -1,0 +1,54 @@
+
+== snap-leverage, next 3 games' snap share (no noise): lev against plain (range score or the harness's loss, % of the base's; + = worse). Shipped: adds noise
+  seed 0 alone: +0.231% (+0.174 to +0.290): adds noise
+  seed 1 alone: +0.051% (-0.046 to +0.149): neutral
+  seed 2 alone: +0.034% (-0.050 to +0.125): neutral
+  seed 3 alone: +0.131% (+0.070 to +0.188): adds noise
+  seed 4 alone: +0.111% (+0.051 to +0.173): adds noise
+  5 seeds together: +0.112% (-0.023 to +0.255), 120809 rows: neutral
+  by season (seeds' mean): 20:-0.21 21:+0.26 22:+0.38 23:+0.07 24:+0.03
+
+== snap-leverage, next 3 games' snap share (no noise): full against plain (range score or the harness's loss, % of the base's; + = worse). Shipped: adds noise
+  seed 0 alone: +0.311% (+0.208 to +0.417): adds noise
+  seed 1 alone: +0.261% (+0.158 to +0.356): adds noise
+  seed 2 alone: +0.276% (+0.181 to +0.374): adds noise
+  seed 3 alone: +0.307% (+0.208 to +0.410): adds noise
+  seed 4 alone: +0.376% (+0.238 to +0.515): adds noise
+  5 seeds together: +0.306% (+0.186 to +0.452), 120809 rows: adds noise
+  by season (seeds' mean): 20:+0.79 21:+0.22 22:+0.42 23:+0.19 24:-0.08
+
+== td-expert, players' next-game touchdowns: volume_trees against volume (range score or the harness's loss, % of the base's; + = worse). Shipped: trees beat volume by 0.57% (adds value)
+  seed 0 alone: -0.569% (-0.745 to -0.388): adds value
+  seed 1 alone: -0.547% (-0.733 to -0.357): adds value
+  seed 2 alone: -0.494% (-0.675 to -0.306): adds value
+  seed 3 alone: -0.551% (-0.738 to -0.373): adds value
+  seed 4 alone: -0.551% (-0.735 to -0.351): adds value
+  5 seeds together: -0.542% (-0.729 to -0.339), 59819 rows: adds value
+  by season (seeds' mean): 16:-0.31 17:-0.33 18:-0.46 19:-0.37 20:-0.61 21:-0.64 22:-0.84 23:-0.31 24:-0.95
+
+== opportunity-quality, next game's expected points: eff_trees against eff (range score or the harness's loss, % of the base's; + = worse). Shipped: trees beat the lasso by 1.8% (adds value)
+  seed 0 alone: -1.827% (-2.124 to -1.537): adds value
+  seed 1 alone: -1.845% (-2.158 to -1.536): adds value
+  seed 2 alone: -1.719% (-2.013 to -1.425): adds value
+  seed 3 alone: -1.859% (-2.158 to -1.566): adds value
+  seed 4 alone: -1.927% (-2.227 to -1.633): adds value
+  5 seeds together: -1.835% (-2.152 to -1.499), 66758 rows: adds value
+  by season (seeds' mean): 16:-1.18 17:-1.97 18:-2.47 19:-1.43 20:-1.84 21:-2.04 22:-2.01 23:-2.06 24:-1.53
+
+== participation, next game's snap share: trees_week against trees_top (range score or the harness's loss, % of the base's; + = worse). Shipped: trees_week beats trees_top, -0.032 of 3.585 (adds value)
+  seed 0 alone: -0.911% (-1.135 to -0.687): adds value
+  seed 1 alone: -0.936% (-1.140 to -0.718): adds value
+  seed 2 alone: -0.991% (-1.216 to -0.762): adds value
+  seed 3 alone: -0.936% (-1.145 to -0.714): adds value
+  seed 4 alone: -0.942% (-1.173 to -0.712): adds value
+  5 seeds together: -0.943% (-1.174 to -0.717), 79417 rows: adds value
+  by season (seeds' mean): 16:-0.42 17:-0.93 18:-1.31 19:-1.21 20:-1.08 21:-0.71 22:-0.68 23:-1.42 24:-0.78
+
+== participation, next game's snap share: trees_week against lasso (range score or the harness's loss, % of the base's; + = worse). Shipped: trees beat the lasso (adds value)
+  seed 0 alone: -3.117% (-3.753 to -2.524): adds value
+  seed 1 alone: -3.066% (-3.701 to -2.488): adds value
+  seed 2 alone: -3.159% (-3.802 to -2.556): adds value
+  seed 3 alone: -3.147% (-3.781 to -2.534): adds value
+  seed 4 alone: -3.162% (-3.814 to -2.560): adds value
+  5 seeds together: -3.130% (-3.772 to -2.511), 79417 rows: adds value
+  by season (seeds' mean): 16:-0.48 17:-3.06 18:-2.99 19:-3.07 20:-4.02 21:-3.02 22:-2.77 23:-4.42 24:-4.25

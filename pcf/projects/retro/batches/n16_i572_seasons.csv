@@ -1,0 +1,47 @@
+test,new,base,season,change
+"snap-leverage, next 3 games' snap share (no noise)",lev,plain,2020,-0.002105283195349683
+"snap-leverage, next 3 games' snap share (no noise)",lev,plain,2021,0.0025948698443140072
+"snap-leverage, next 3 games' snap share (no noise)",lev,plain,2022,0.003849895926176705
+"snap-leverage, next 3 games' snap share (no noise)",lev,plain,2023,0.0007301941531782319
+"snap-leverage, next 3 games' snap share (no noise)",lev,plain,2024,0.0003090296161900374
+"snap-leverage, next 3 games' snap share (no noise)",full,plain,2020,0.007872467083084488
+"snap-leverage, next 3 games' snap share (no noise)",full,plain,2021,0.0021854819438131613
+"snap-leverage, next 3 games' snap share (no noise)",full,plain,2022,0.004243028272053362
+"snap-leverage, next 3 games' snap share (no noise)",full,plain,2023,0.001949649008392429
+"snap-leverage, next 3 games' snap share (no noise)",full,plain,2024,-0.0007692948300135783
+"td-expert, players' next-game touchdowns",volume_trees,volume,2016,-0.0031078353539680135
+"td-expert, players' next-game touchdowns",volume_trees,volume,2017,-0.003346305794230164
+"td-expert, players' next-game touchdowns",volume_trees,volume,2018,-0.004590489319177294
+"td-expert, players' next-game touchdowns",volume_trees,volume,2019,-0.0037024861977408953
+"td-expert, players' next-game touchdowns",volume_trees,volume,2020,-0.006100475023338126
+"td-expert, players' next-game touchdowns",volume_trees,volume,2021,-0.006387337843617025
+"td-expert, players' next-game touchdowns",volume_trees,volume,2022,-0.008434304160889462
+"td-expert, players' next-game touchdowns",volume_trees,volume,2023,-0.003115915075899922
+"td-expert, players' next-game touchdowns",volume_trees,volume,2024,-0.009487397373179274
+"opportunity-quality, next game's expected points",eff_trees,eff,2016,-0.011787965216806962
+"opportunity-quality, next game's expected points",eff_trees,eff,2017,-0.019730969817527887
+"opportunity-quality, next game's expected points",eff_trees,eff,2018,-0.02470878789297406
+"opportunity-quality, next game's expected points",eff_trees,eff,2019,-0.014286771699318601
+"opportunity-quality, next game's expected points",eff_trees,eff,2020,-0.018438487251523104
+"opportunity-quality, next game's expected points",eff_trees,eff,2021,-0.020356512614645682
+"opportunity-quality, next game's expected points",eff_trees,eff,2022,-0.020140372912987224
+"opportunity-quality, next game's expected points",eff_trees,eff,2023,-0.02060747432609953
+"opportunity-quality, next game's expected points",eff_trees,eff,2024,-0.015333425090383445
+"participation, next game's snap share",trees_week,trees_top,2016,-0.004182063666196334
+"participation, next game's snap share",trees_week,trees_top,2017,-0.009305537329228519
+"participation, next game's snap share",trees_week,trees_top,2018,-0.01305781071768779
+"participation, next game's snap share",trees_week,trees_top,2019,-0.012085549155917908
+"participation, next game's snap share",trees_week,trees_top,2020,-0.01077646587962009
+"participation, next game's snap share",trees_week,trees_top,2021,-0.0071060440984394456
+"participation, next game's snap share",trees_week,trees_top,2022,-0.0068394482739756015
+"participation, next game's snap share",trees_week,trees_top,2023,-0.014160616308384787
+"participation, next game's snap share",trees_week,trees_top,2024,-0.007803827011473174
+"participation, next game's snap share",trees_week,lasso,2016,-0.0047642326775863
+"participation, next game's snap share",trees_week,lasso,2017,-0.030599552719464417
+"participation, next game's snap share",trees_week,lasso,2018,-0.029894316544680288
+"participation, next game's snap share",trees_week,lasso,2019,-0.03065387296797466
+"participation, next game's snap share",trees_week,lasso,2020,-0.040213759778840785
+"participation, next game's snap share",trees_week,lasso,2021,-0.030172680623382277
+"participation, next game's snap share",trees_week,lasso,2022,-0.027685846227342957
+"participation, next game's snap share",trees_week,lasso,2023,-0.04417368022695119
+"participation, next game's snap share",trees_week,lasso,2024,-0.04253581430839888

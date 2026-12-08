@@ -708,7 +708,7 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | Scramble rate (N10b, ownership map) | team (QB) | season r 0.57 | n/a | consistent; owner: the QB |
 | Time to throw (N10b, ownership map) | team (QB) | season r 0.47 | n/a | consistent; owner: the QB |
 | Blitz faced (N10b, ownership map) | team (QB) | season r 0.38 | n/a | consistent; owner: the QB |
-| Fourth-down go over expected (N10b, ownership map) | team | season r 0.34 | n/a | consistent; owner: unclear (a coordinator term, doubted; F385 says head coach; I562) |
+| Fourth-down go over expected (N10b, ownership map) | team | season r 0.34 | n/a | consistent; owner: unclear (needs head coach and defensive coordinator both kept; a coordinator term with no football reason, I562, F601) |
 | Pistol, heavy, dime, box, no-huddle, series success, pass rate over expected, and 19 others (N10b, ownership map) | team | season r 0.21 to 0.70 | n/a | consistent; owner: no clear owner |
 | QB carry share (N10b, ownership map) | player (QB) | season r 0.89 | n/a | consistent; owner: the player (keeps 88% after a move) |
 | Average depth, deep share, catch rate, goal share, separation (N10b, ownership map) | player (receiver) | season r 0.89, 0.73, 0.51, 0.42, 0.56 | n/a | consistent; owner: the player |

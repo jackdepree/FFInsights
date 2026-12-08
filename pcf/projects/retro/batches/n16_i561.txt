@@ -1,0 +1,45 @@
+stabilization's saved k by season: {2019: 176.2361328160938, 2020: 123.01211094765395, 2021: 151.37473629788508, 2022: 148.10007240281362, 2023: 157.93260531393736, 2024: 170.83805539603674}
+
+== rushing next
+  plain             beside crude            gain +0.187% (+0.058 to +0.325) range score +0.048% copies' max +0.029% cover 0.62
+  plain             beside experts+opp_ypc  gain +0.304% (+0.144 to +0.465) range score +0.241% copies' max +0.035% cover 0.62
+  pulled            beside crude            gain +0.283% (+0.038 to +0.539) range score +0.178% copies' max +0.030% cover 0.72
+  pulled            beside experts+opp_ypc  gain +0.450% (+0.162 to +0.750) range score +0.256% copies' max +0.068% cover 0.72
+  pulled_same_rows  beside crude            gain +0.333% (+0.064 to +0.610) range score +0.260% copies' max +0.040% cover 0.62
+  pulled_same_rows  beside experts+opp_ypc  gain +0.461% (+0.125 to +0.804) range score +0.179% copies' max +0.084% cover 0.62
+  pulled_walk_k     beside crude            gain +0.299% (+0.043 to +0.562) range score +0.162% copies' max +0.031% cover 0.72
+  pulled_walk_k     beside experts+opp_ypc  gain +0.451% (+0.158 to +0.759) range score +0.234% copies' max +0.052% cover 0.72
+  HEAD TO HEAD pulled            over plain, beside crude            +0.096% (-0.047 to +0.248) range score +0.130% (-0.003 to +0.270)
+      by season: 19:+0.22 20:+0.37 21:-0.03 22:+0.04 23:+0.07 24:-0.08
+  HEAD TO HEAD pulled            over plain, beside experts+opp_ypc  +0.147% (-0.053 to +0.353) range score +0.015% (-0.123 to +0.164)
+      by season: 19:+0.54 20:+0.45 21:-0.23 22:+0.03 23:+0.27 24:-0.17
+  HEAD TO HEAD pulled_same_rows  over plain, beside crude            +0.146% (-0.025 to +0.323) range score +0.212% (+0.063 to +0.372)
+      by season: 19:+0.38 20:+0.50 21:-0.05 22:+0.11 23:-0.04 24:-0.03
+  HEAD TO HEAD pulled_same_rows  over plain, beside experts+opp_ypc  +0.158% (-0.050 to +0.378) range score -0.062% (-0.235 to +0.116)
+      by season: 19:+0.31 20:+0.52 21:-0.07 22:+0.10 23:+0.15 24:-0.07
+  HEAD TO HEAD pulled_walk_k     over plain, beside crude            +0.111% (-0.041 to +0.274) range score +0.114% (-0.016 to +0.256)
+      by season: 19:+0.22 20:+0.47 21:-0.04 22:+0.03 23:+0.07 24:-0.08
+  HEAD TO HEAD pulled_walk_k     over plain, beside experts+opp_ypc  +0.148% (-0.058 to +0.360) range score -0.007% (-0.141 to +0.143)
+      by season: 19:+0.53 20:+0.47 21:-0.23 22:+0.03 23:+0.28 24:-0.16
+
+== rushing rest
+  plain             beside crude            gain +0.548% (+0.398 to +0.700) range score -0.087% copies' max +0.053% cover 0.62
+  plain             beside experts+opp_ypc  gain +0.627% (+0.472 to +0.788) range score +0.384% copies' max +0.430% cover 0.62
+  pulled            beside crude            gain +0.547% (+0.285 to +0.821) range score +0.006% copies' max +0.056% cover 0.72
+  pulled            beside experts+opp_ypc  gain +0.531% (+0.261 to +0.825) range score +0.361% copies' max +0.046% cover 0.72
+  pulled_same_rows  beside crude            gain +0.546% (+0.292 to +0.812) range score +0.120% copies' max +0.115% cover 0.62
+  pulled_same_rows  beside experts+opp_ypc  gain +0.600% (+0.332 to +0.897) range score +0.403% copies' max +0.202% cover 0.62
+  pulled_walk_k     beside crude            gain +0.581% (+0.301 to +0.874) range score -0.049% copies' max +0.040% cover 0.72
+  pulled_walk_k     beside experts+opp_ypc  gain +0.564% (+0.274 to +0.877) range score +0.307% copies' max +0.045% cover 0.72
+  HEAD TO HEAD pulled            over plain, beside crude            -0.001% (-0.159 to +0.159) range score +0.094% (-0.034 to +0.227)
+      by season: 19:+0.17 20:+1.00 21:-0.36 22:-0.50 23:-0.08 24:-0.26
+  HEAD TO HEAD pulled            over plain, beside experts+opp_ypc  -0.096% (-0.288 to +0.097) range score -0.023% (-0.156 to +0.121)
+      by season: 19:-0.28 20:+1.03 21:+0.08 22:-0.54 23:-0.59 24:-0.40
+  HEAD TO HEAD pulled_same_rows  over plain, beside crude            -0.002% (-0.153 to +0.151) range score +0.207% (+0.079 to +0.342)
+      by season: 19:+0.01 20:+1.03 21:-0.14 22:-0.61 23:-0.18 24:-0.18
+  HEAD TO HEAD pulled_same_rows  over plain, beside experts+opp_ypc  -0.027% (-0.210 to +0.164) range score +0.019% (-0.107 to +0.161)
+      by season: 19:-0.28 20:+1.03 21:+0.26 22:-0.64 23:-0.67 24:-0.02
+  HEAD TO HEAD pulled_walk_k     over plain, beside crude            +0.033% (-0.149 to +0.217) range score +0.038% (-0.104 to +0.187)
+      by season: 19:+0.21 20:+1.32 21:-0.38 22:-0.54 23:-0.10 24:-0.33
+  HEAD TO HEAD pulled_walk_k     over plain, beside experts+opp_ypc  -0.063% (-0.275 to +0.151) range score -0.077% (-0.219 to +0.075)
+      by season: 19:-0.28 20:+1.36 21:+0.06 22:-0.57 23:-0.61 24:-0.48
