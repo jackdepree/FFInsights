@@ -961,7 +961,7 @@ projects:
   - id: market
     name: Market expert
     phase: 1
-    status: idea
+    status: exploring
     horizon: next
     cadence: [in_season]
     depends_on: [odds-collection, timeline]

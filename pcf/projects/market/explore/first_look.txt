@@ -1,0 +1,50 @@
+team-games 1999-2024 with a closing spread: 13,272 (6,636 games, neutral sites out); with Elo: 4,656
+
+== the noise ceiling: the margin beyond the closing spread
+sd 13.21 points; mean +0.000; home side covers 0.475 (pushes 0.028)
+a team's split-half repeat within a season (odd weeks against even): r -0.015 (829 team-seasons)
+Elo's seasons: 2016-2024. Elo against the close: the margin's squared error, Elo 169.1 against the close 162.4; r(spread, Elo) +0.890
+
+== H199: popular teams (top 8 by national prime-time games the season before)
+most often popular (seasons in the top 8, as a stand-in): DAL 24, GB 19, PHI 14, CHI 12, PIT 12, DEN 11, NE 11, NYG 10, LA 9, IND 9, SF 7, KC 7
+games popular against unpopular: 2424; the popular side's margin beyond the spread +0.13 (-0.32 to +0.54); covers 0.487
+with Elo's edge on the spread held fixed: popular +0.68 (+0.02 to +1.44) points (PASS RULE: below 0, interval below 0; Claude 25%, about -0.4)
+second outcome, the margin beyond Elo: popular +0.47 (-0.30 to +1.18)
+  2016-2019: popular +0.51 (-0.64 to +1.65)
+  2020-2024: popular +0.78 (-0.17 to +1.66)
+
+== H200 and I679: the last game's margin beyond the spread, and the next
+I679 (every game, 12,443 team-games): next margin beyond the spread per point of the last -0.0065 (-0.0218 to +0.0082) (Claude 25% below 0; about -0.03)
+H200 (after a 14+ point miss either way, 3,533 team-games): slope -0.0066 (-0.0206 to +0.0092); the swing back, in points +0.09 (-0.29 to +0.46) (PASS RULE: slope below 0, interval below 0; Claude 25%, about 0.5)
+  after a big cover (1766): next margin beyond the spread +0.13 (-0.35 to +0.65); covers 0.490
+  after a big miss (1767): next margin beyond the spread +0.31 (-0.14 to +0.78); covers 0.513
+second outcome, the margin beyond Elo after a 14+ point miss: slope -0.0248 (-0.0539 to +0.0021)
+the Elo part: after a big cover, next margin beyond Elo, split by the big game's turnover margin
+  won the turnovers by 2+ (284): margin beyond Elo -0.12 (-1.48 to +1.06); beyond the spread +0.38 (-0.77 to +1.56)
+  didn't (270): margin beyond Elo +0.21 (-1.02 to +1.38); beyond the spread +0.37 (-0.80 to +1.56)
+
+== H201: the last game's turnover margin (takeaways less giveaways) and the next margin beyond the spread
+12,437 team-games: per turnover of margin +0.033 (-0.094 to +0.164) points, with the last result held fixed (PASS RULE: below 0, interval below 0; Claude 35%)
+  alone: -0.005 (-0.105 to +0.092)
+teams +3 or better last game (1240): next margin beyond the spread +0.08 (-0.55 to +0.69), covers 0.484 (Claude about -0.5)
+teams -3 or worse (1240): +0.24 (-0.34 to +0.80), covers 0.498
+second outcome, the margin beyond Elo: per turnover +0.187 (-0.017 to +0.401)
+the line itself: the change in a team's spread from last game to this one, per turnover of last game's margin -0.429 (-0.499 to -0.359), per point beyond last spread +0.097 (+0.087 to +0.109) (opponents differ, so it's rough)
+  1999-2011: per turnover -0.083 (-0.255 to +0.088)
+  2012-2024: per turnover +0.169 (-0.018 to +0.337)
+
+== H202: VOE's value of the players out (Out or Doubtful), 2016-2024; game level, home side
+games 2328; lineup edge sd 0.0637; its worth in margin, fit on 2016-2018: -3.9 points a unit (-0.25 a sd)
+margin beyond the spread per sd of the home lineup edge, 2016-2024: +0.24 (-0.06 to +0.55) (PASS RULE: above 0, interval above 0; Claude 25%)
+  2016-2018: -0.49 (-1.21 to +0.22)
+  2019-2024: +0.38 (+0.02 to +0.70)
+second outcome, beyond Elo: +0.38 (+0.06 to +0.69)
+games where the lineup edge is worth 1.5+ points (10): the side with the edge covers 0.400 of 10, by +1.75 (-9.36 to +7.75) points (Claude about 53%)
+side bet, QB changes (375 games with a QB's value out): per sd of the QB edge -0.56 (-1.76 to +0.59) (Claude 35%)
+side bet, defenders returning (1091 team-games with defensive value back): margin beyond the spread per sd returned -0.45 (-1.07 to +0.20) (Claude 10%)
+
+== exploratory: ESPN BET's opening and closing lines, 2023-2024 (discovery only; also I150)
+games matched with an open and a close: 443; the spread moved in 0.77 of them, |move| mean 1.22 points
+  does the move follow the lineup news? r(move, home lineup edge) +0.319
+  drift: margin beyond the close per point of the move +0.524 (+0.007 to +0.946) (above 0 = the line moved too little)
+  totals: 443 games; drift per point of the total's move +0.410 (-0.255 to +1.142)
