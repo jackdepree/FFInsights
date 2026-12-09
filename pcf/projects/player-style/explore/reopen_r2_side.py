@@ -1,3 +1,5 @@
+"""R2 side check (run after I708's rule): the mover's own rate beside roles-archetypes' table. Run from pcf/."""
+# ruff: noqa: B023, SIM115, E402, E501, E702, I001
 import sys
 sys.path.insert(0, "projects/player-style/explore")
 import reopen as R
