@@ -57,7 +57,7 @@ Method: one fit per season, with every regular-season cell (a game and an offens
 
 **The pair that settles it is QB hits.** The stat crew's QB hits lean on the stadium (+0.27), while PFR's QB hits on the same plays, charted from film, don't (−0.02).
 
-**Verdict (proposed; the CEO closes): failed as worded.** Seven, not three or fewer.
+**Verdict: failed as worded** (closed by the CEO as proposed, 2026-12-08). Seven, not three or fewer.
 - **Real?** No as worded: seven, not three or fewer. But the lean is confined: 18 of 25 recorded columns aren't linked, and all seven linked columns are counted by eye at the stadium.
 - **Pays?** Not tested here. That's the build's question.
 - My odds: 35% for three or fewer, size 5 (80% 3 to 8). The count of 7 is in my range.
@@ -88,7 +88,7 @@ Games are bootstrapped.
 - tracking and charting columns don't change with a move;
 - with 20 tests at 0.10, two would pass by chance, and six did.
 
-**Verdict (proposed; the CEO closes): held.** By the rule as written: 13 columns. With a tight control: 5 or 6.
+**Verdict: held** (closed by the CEO as proposed, 2026-12-08). By the rule as written: 13 columns. With a tight control: 5 or 6.
 - **Real?** Yes.
 - **Pays?** Not tested here.
 - My odds: 75%, size 3 (80% 1 to 5). The rule's count (13) is outside my range; the strict count (5 to 6) is at its edge.
