@@ -178,3 +178,30 @@ R5, R3 and R2 each passed their committed rule, and none adds clearly beside rol
   - fold the leftover cells into roles-archetypes' next revision as its missing columns, and close player-style as a separate forecaster;
   - keep player-style as a descriptive expert, the "coherent story" kind, whose table explains rather than forecasts;
   - run R1 and R4 first.
+
+**R4, the context taken out of each cell (I707): not promising; killed.** This ran on the CEO's request, 2026-12-09 ("can you test R4"). Script `explore/reopen.py r4`, output `explore/reopen_r4.txt` and `reopen_r4_cells.csv`.
+- **The method:**
+  - On every target, the passer's own lean is taken out. The lean is his rate on his other receivers that season, leave-receiver-out, shrunk with 50 targets toward the league's season mean.
+  - It applies to the six pass-catcher measures: depth, yards after the catch, YAC over expected, catch over expected, screen share and deep share.
+  - The defensive and on-field cells can't be treated this way and stay unchanged.
+- **Results:**
+  - **One of the 10 failed cells comes back:** RB depth, where movers keep 141% (lower bound +0.26). The rule needed 2.
+  - **Cells following on held-out pairs:** 7 of 18 raw against 6 of 18 context-free.
+  - **Small sharpening where style was already strong:** WR depth movers +0.62 → +0.68, WR deep share +0.53 → +0.57.
+  - **Target:** the context-free table +0.38 (−1.19 to +2.11), beating 18 of 19 copies; against the raw table +0.00.
+- **Reading:** the passer isn't what breaks a style when a player moves. This agrees with R3: a new QB doesn't reset it either.
+
+## 9. The CEO's direction (2026-12-09)
+
+The CEO, verbatim: "What if we folded these leftover measures into roles and archetypes, and we stop it from being a forecaster? And what if we use this as a descriptive expert, like an exploratory expert that is just like, it's not even an expert, it's more of just a project, an exploratory project that looks at these measures, these consistencies, these predictions, see if there's any validity, see if there's any real football happening, and we can build off of it from other experts like the roles and archetypes. So like what we learn from here, we will apply in the roles and archetypes expert. So it's not really like feeding in outputs like directly, but just taking the knowledge and adjusting roles and archetypes."
+
+**What changes:**
+- **Player-style is an exploratory project, not a forecaster.** No new forecasting runs. The registry note says so.
+- **The table it shipped (a4b17b67) stays readable**, so nothing downstream breaks. It is no longer revised as a forecaster.
+- **Its knowledge goes into roles-archetypes, not its outputs.** Roles-archetypes recomputes any measure it takes inside its own walk-forward (rule e holds without a cross-project feed). The fold is idea I709, homed to a roles-archetypes v2 revision, to open on the CEO's go.
+- **What the fold carries:** the leftover cells, plus the four findings:
+  1. style belongs to the player against his QB, his play-caller and his passer's lean (R3, R4);
+  2. usage follows the player, and the new team's habits predict nothing (R2);
+  3. depth and target share are already in roles (the R2 side check);
+  4. a learned compression only rediscovers depth (R5).
+- **Still open, homed here:** R1 (I706). Its question, whether a narrower table forecasts better, matters less now that the project isn't a forecaster. Claude would close it as not planned at the next retro unless the CEO wants it run.

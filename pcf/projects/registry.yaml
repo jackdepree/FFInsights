@@ -970,7 +970,7 @@ projects:
   - id: player-style
     name: Player style
     phase: 1
-    status: exploring  # reopened by the CEO, 2026-12-09 (projects/player-style/REOPEN.md); the shipped table a4b17b67 stays until revised
+    status: exploring  # reopened by the CEO, 2026-12-09; then made an exploratory project, not a forecaster (the CEO, 2026-12-09, REOPEN.md §9): its findings go into roles-archetypes (I709), the shipped table a4b17b67 stays readable, no new forecasting runs
     horizon: next
     cadence: [offseason_events, retrospective]
     depends_on: [voe, roles-archetypes, participation, qb-talent, timeline]

@@ -368,6 +368,122 @@ def r2(F):
     return verdict
 
 
+# ================================================================ R4: the context taken out of each cell (I707)
+R4_PAIRS = [("r_air", "r_air_n"), ("r_yac", "r_yac_n"), ("r_yacoe", "r_yacoe_n"), ("r_coe", "r_coe_n"), ("r_screen", "r_rt_n"), ("r_deep", "r_rt_n")]
+R4_K = 50.0  # targets of prior weight on the league's season mean, in each passer's leave-receiver-out context
+
+
+def r4_targets(season: int) -> pl.DataFrame:
+    """One season's targets with passer and receiver, the same flags as `data.events` (the refit cp and xyac)."""
+    from pcf.experts.player_style import expected
+
+    j = D.plays(season)
+    ex = expected.season_expected(season)
+    if ex is None:
+        j = j.with_columns(cp=pl.lit(None, pl.Float64), xyac_mean_yardage=pl.lit(None, pl.Float64))
+    else:
+        j = j.join(ex, on=["game_id", "play_id"], how="left").with_columns(cp=c("cp_refit"), xyac_mean_yardage=c("xyac_refit")).drop("cp_refit", "xyac_refit")
+    caught = c("complete_pass") == 1
+    yac_ok = caught & c("yards_after_catch").is_not_null()
+    yacoe_ok = yac_ok & c("xyac_mean_yardage").is_not_null()
+    return j.filter((c("pass_attempt") == 1) & (c("sack") == 0) & c("receiver_player_id").is_not_null() & c("passer_player_id").is_not_null()).select(
+        "game_id", "season", gsis_id="receiver_player_id", passer="passer_player_id",
+        r_air=c("air_yards").fill_null(0.0), r_air_n=c("air_yards").is_not_null().cast(pl.Float64),
+        r_yac=pl.when(caught).then(c("yards_after_catch")).otherwise(None).fill_null(0.0), r_yac_n=yac_ok.cast(pl.Float64),
+        r_yacoe=pl.when(yacoe_ok).then(c("yards_after_catch") - c("xyac_mean_yardage")).otherwise(0.0), r_yacoe_n=yacoe_ok.cast(pl.Float64),
+        r_coe=pl.when(c("cp").is_not_null()).then(caught.cast(pl.Float64) - c("cp")).otherwise(0.0), r_coe_n=c("cp").is_not_null().cast(pl.Float64),
+        r_rt_n="rt_n", r_screen="screen", r_deep="deep")  # fmt: skip
+
+
+def r4_context_free(g: pl.DataFrame) -> pl.DataFrame:
+    """The player-game sums with each pass-catcher numerator replaced by its context-free version: on
+    every target, the passer's own lean that season (his other receivers' rate, shrunk to the league's
+    season mean, minus that mean) is taken out. Leave-receiver-out, same season: a retrospective
+    measure, like the table itself."""
+    cache = D.cache_dir() / "reopen_r4_targets.parquet"
+    if cache.exists():
+        t = pl.read_parquet(cache)
+    else:
+        t = pl.concat([r4_targets(y) for y in range(2009, 2025)], how="diagonal_relaxed")
+        t.write_parquet(cache)
+    t = t.with_columns(c("season").cast(pl.Int32))
+    adj = []
+    for num, den in R4_PAIRS:
+        P = t.group_by("passer", "season").agg(Pn=c(num).sum(), Pd=c(den).sum())
+        R = t.group_by("passer", "gsis_id", "season").agg(Rn=c(num).sum(), Rd=c(den).sum())
+        mu = t.group_by("season").agg(mu=c(num).sum() / c(den).sum())
+        x = R.join(P, on=["passer", "season"]).join(mu, on="season").with_columns(
+            ctx=((c("Pn") - c("Rn")) + R4_K * c("mu")) / ((c("Pd") - c("Rd")) + R4_K) - c("mu"))
+        adj.append(x.select("passer", "gsis_id", "season", **{f"{num}__ctx": "ctx"}))
+    t2 = t
+    for a in adj:
+        t2 = t2.join(a, on=["passer", "gsis_id", "season"], how="left")
+    t2 = t2.with_columns(*[(c(num) - c(den) * c(f"{num}__ctx").fill_null(0.0)).alias(f"{num}__cf") for num, den in R4_PAIRS])
+    pg = t2.group_by("gsis_id", "game_id").agg(*[c(f"{num}__cf").sum() for num, _ in R4_PAIRS], *[(c(num).sum()).alias(f"{num}__raw") for num, _ in R4_PAIRS])
+    g2 = g.join(pg, on=["gsis_id", "game_id"], how="left")
+    # only the passer-attributed part is swapped (targets without a passer id keep their raw sum)
+    return g2.with_columns(*[(c(num) - c(f"{num}__raw").fill_null(0.0) + c(f"{num}__cf").fill_null(0.0)).alias(num) for num, _ in R4_PAIRS]).drop(
+        [f"{num}__cf" for num, _ in R4_PAIRS] + [f"{num}__raw" for num, _ in R4_PAIRS])
+
+
+def r4(F):
+    out("== R4 (I707): the pass-catcher cells with the passer's lean taken out (each target, leave-receiver-out, the passer-season's rate on his other receivers, shrunk with 50 targets to the league's mean)")
+    out("  (only the six pass-catcher measures can be context-freed this way: depth, yards after the catch, YAC over expected, catch over expected, screen and deep share; the defensive and on-field cells are unchanged)")
+    g2 = r4_context_free(F["g"])
+    rh = F["rh"]
+    rfull = rh.sort(["gsis_id", "season", "snaps"], descending=[False, False, True]).unique(["gsis_id", "season"], keep="first", maintain_order=True)
+    s2 = C.season_sums(g2, D.positions(), rfull.select("gsis_id", c("season").cast(pl.Int32), "role"))
+    hh2 = C.halves(g2)
+    PCM = ["air_target", "yac_catch", "yacoe_catch", "catch_oe", "screen_share", "deep_share"]
+    cells = [(m, gp) for m, gp in CELLS if m in PCM]
+    tab2 = {k: C.pairs(C.cell_rows(s2, *k)) for k in cells}
+    p20 = set(F["p20"])
+    failed = [k for k in F["p20"] if not C.follows(F["tables"][k].filter(c("season") + 1 >= 2021), draws=500)["follows"]]
+    out("  per cell: stayers' repeat, movers' repeat and share kept, raw then context-free; training pairs (next season through 2020) | held-out (2021-2024)")
+    rows = []
+    for k in cells:
+        r = {"measure": k[0], "group": k[1], "in_list": k in p20, "failed": k in failed}
+        for tag, tb in (("raw", F["tables"][k]), ("cf", tab2[k])):
+            a, b = C.follows(tb.filter(c("season") + 1 <= 2020), draws=300), C.follows(tb.filter(c("season") + 1 >= 2021), draws=500)
+            r.update({f"{tag}_tr_kept": a["kept"], f"{tag}_tr_f": a["follows"], f"{tag}_ho_st": b["stayers"], f"{tag}_ho_mv": b["movers_r"], f"{tag}_ho_kept": b["kept"], f"{tag}_ho_lo": b["mv_lo"], f"{tag}_ho_f": b["follows"]})
+        rows.append(r)
+        out(f"    {k[0]:13} {k[1]:3}{' *' if r['in_list'] else '  '}{' (failed re-check)' if r['failed'] else '                  '} raw: train kept {100 * r['raw_tr_kept']:5.0f}% {'F' if r['raw_tr_f'] else '-'} | held-out stay {r['raw_ho_st']:+.2f} move {r['raw_ho_mv']:+.2f} kept {100 * r['raw_ho_kept']:5.0f}% {'F' if r['raw_ho_f'] else '-'}"
+            f"  ||  context-free: train kept {100 * r['cf_tr_kept']:5.0f}% {'F' if r['cf_tr_f'] else '-'} | held-out stay {r['cf_ho_st']:+.2f} move {r['cf_ho_mv']:+.2f} (lo {r['cf_ho_lo']:+.2f}) kept {100 * r['cf_ho_kept']:5.0f}% {'F' if r['cf_ho_f'] else '-'}")
+    t = pl.DataFrame(rows)
+    t.write_csv(HERE / "reopen_r4_cells.csv")
+    rescued = t.filter(c("failed") & c("cf_ho_f"))
+    out(f"  failed cells (of {len(failed)}) that follow on held-out pairs once context-free: {rescued.height}: {', '.join(f'{a} {b}' for a, b in rescued.select('measure', 'group').iter_rows())}")
+    out(f"  pass-catcher cells following on held-out pairs: raw {int(t['raw_ho_f'].sum())} of {t.height}, context-free {int(t['cf_ho_f'].sum())} of {t.height}")
+    out(f"  mean share kept by movers on held-out pairs: raw {100 * t['raw_ho_kept'].fill_nan(None).mean():.0f}%, context-free {100 * t['cf_ho_kept'].fill_nan(None).mean():.0f}%; mean stayers' repeat raw {t['raw_ho_st'].fill_nan(None).mean():+.2f}, context-free {t['cf_ho_st'].fill_nan(None).mean():+.2f}")
+
+    # the target walk: the context-free table on its own 2020 list, beside the baseline, against the raw table
+    tables2 = dict(F["tables"])
+    tables2.update(tab2)
+    p20cf = [k for k, p in tables2.items() if C.follows(p.filter(c("season") + 1 <= 2020))["follows"]]
+    out(f"\n  the 2020 list once context-free: {len(p20cf)} cells (raw {len(F['p20'])}); added {sorted(set(p20cf) - p20)}; lost {sorted(p20 - set(p20cf))}")
+    tcf = S.table(s2, hh2, 0.5, range(2010, 2025))
+    p = F["pairs"]
+    dr, dc = base_designs(p, F["tshr"], F["p20"]), base_designs(p, tcf, p20cf)
+    pred = T.walk(p, {"base": dr["base"], "raw": dr["shr"], "cf": dc["shr"]}, TESTS)
+    mv = pred.filter(c("moved"))
+    out("  the target walk (movers' next-season yards; tests 2021-2024):")
+    gr, gc, gcr = T.gains(mv, "raw", "base"), T.gains(mv, "cf", "base"), T.gains(mv, "cf", "raw")
+    out(f"    raw table (the build's rung 3): {fmt(gr)}")
+    out(f"    context-free table: {fmt(gc)}")
+    out(f"    context-free against raw: {fmt(gcr)}")
+
+    def run_copy(seed):
+        sh = L.shuffled_ids(tcf, seed)
+        pr = T.walk(p, {"base": dr["base"], "cf": base_designs(p, sh, p20cf)["shr"]}, TESTS).filter(c("moved"))
+        return T.gains(pr, "cf", "base", draws=10)["gain"]
+
+    allc = null(gc["gain"], run_copy, "shuffled null for the context-free table")
+    clear = gc["lo"] > 0 and allc
+    verdict = rescued.height >= 2 or clear
+    out(f"\nR4 PROMISING: {verdict} (failed cells rescued: {rescued.height}, the rule needs 2; a clear gain beating every copy: {clear})")
+    return verdict
+
+
 if __name__ == "__main__":
     which = sys.argv[1]
     F = frames()
