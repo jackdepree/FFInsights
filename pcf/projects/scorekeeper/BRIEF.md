@@ -2,7 +2,7 @@
 
 > Retro 10's pitch C, picked by the CEO on 2026-12-08 ("I think we should go with all three, A, B, and C"). Kicked off the same day, after player-style's brief (the CEO: "Scorekeeper"). W34: the pitch gave the gap and a method; the hunches come from the CEO, here, before any research.
 
-**Status:** agreed in direction, 2026-12-08 (the CEO, after the second look: "I like the full cleaning expert option"). The no-noise target below awaits the CEO's approval · **Layer:** expert · **Cadence:** retrospective, then in_season (the stadium effects fit on completed seasons are known before kickoff)
+**Status:** agreed in direction, 2026-12-08 (the CEO, after the second look: "I like the full cleaning expert option"). No-noise target approved by the CEO, 2026-12-08 ("Yes I approve the road-only rate as the scorekeeper no noise target"); ready for the build chat · **Layer:** expert · **Cadence:** retrospective, then in_season (the stadium effects fit on completed seasons are known before kickoff)
 
 ## The usual way
 
@@ -240,7 +240,7 @@ For each charted column, how much of what the play-by-play says is the stadium's
   The walk-forward history uses only seasons before each row.
 
 ### Tests
-- **No-noise target (needs the CEO's approval):** a team's next-season road-only rate on each cleaned column. It's recorded by many crews, so no one crew's lean is in it. The cleaned team-season rate must:
+- **No-noise target (approved by the CEO, 2026-12-08):** a team's next-season road-only rate on each cleaned column. It's recorded by many crews, so no one crew's lean is in it. The cleaned team-season rate must:
   - beat a shuffled version (crew effects assigned to random stadiums);
   - beat the plain rate (90% interval above 0) on the strong four;
   - tie or beat the CEO's road-weighted rate.
