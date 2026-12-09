@@ -4,7 +4,7 @@
 
 ## In short
 
-- **All four hunches failed as registered,** and so did my plain twin (I679). The closing line takes popularity, last week's result and turnovers about right. The market is the strong expert we expected.
+- **All four hunches failed as registered** (closed by the CEO, 2026-12-08), and so did my plain twin (I679). The closing line takes popularity, last week's result and turnovers about right. The market is the strong expert we expected.
 - **The line already discounts turnovers.** With the result held fixed, a team's next spread drops 0.43 points per turnover it won last game, and the result then lands where the line says (+0.03 a turnover, a tie). That's why H201 failed: the market does what the hunch hoped someone would do.
 - **Two leads, both thin:**
   - **VOE's lineup news** (H202) leans the CEO's way in 2019-2024: +0.38 points per sd beyond the spread (+0.02 to +0.70), and +0.38 beyond Elo. It flips in 2016-2018, as F636 found.
@@ -35,7 +35,7 @@ There is no room a team trait can claim. Any lean has to come from news or timin
 
 ## The hunches
 
-| # | Hunch | CEO | Claude | Result | Verdict (proposed; the CEO closes) |
+| # | Hunch | CEO | Claude | Result | Verdict (closed by the CEO, 2026-12-08) |
 |---|---|---|---|---|---|
 | H199 | Popular teams get lines shaded toward them | 30% | 25% | Popular against unpopular, 2000-2024: **+0.19 points** (−0.26 to +0.64), covers 49.4%. With Elo's edge fixed, 2016-2024: **+0.84** (+0.13 to +1.57), the other way. Beyond Elo: +0.47 (−0.30 to +1.18) | **Failed.** If anything the other way, likely the stand-in |
 | H200 | After a blowout, the next line leans on recency; Elo overrates a turnover-built win | 25% | 25% | After a 14+ point miss: slope **−0.007** a point (−0.021 to +0.009); swing back +0.09 points. Beyond Elo: −0.025 (−0.054 to +0.002). After a big cover, winning the turnovers by 2+ changes nothing (−0.12 beyond Elo, against +0.21) | **Failed** |
