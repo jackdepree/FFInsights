@@ -17,6 +17,8 @@ Ship: `outputs/player-style/a4b17b67.../history.parquet` (26,022 rows, 4,080 pla
 2. **The over-expected measures lose their portability once refit on earlier seasons** (W27, assumption 4). WR yards after the catch keeps 43% across a move on the held-out seasons, yards after the catch over expected 51% (interval touches zero), catch over expected −17%. The brief said these drop out if they don't hold; the shipped list keeps them in the table by the training-seasons sort, and the held-out re-check flags them.
 3. **The shrunk intervals are too narrow for next season.** B15: 40% (bet 70-90%). They are intervals for the true rate this season, so next season's own noise isn't in them.
 
+**Tests:** the full suite passes (1,071 passed, 192 deselected by the repo's default markers, 5 min), including the 8 new `tests/experts/test_player_style.py` tests.
+
 ## The bets against the results
 
 | # | Bet | Odds | Result |
