@@ -1,0 +1,115 @@
+test,season,gain
+"WR depth: round + forty, height, weight",2013,35.73385986020621
+"WR depth: round + forty, height, weight",2014,34.242911059132716
+"WR depth: round + forty, height, weight",2015,29.797519535703486
+"WR depth: round + forty, height, weight",2016,5.344230595679522
+"WR depth: round + forty, height, weight",2017,61.7725030345335
+"WR depth: round + forty, height, weight",2018,-7.714363890338571
+"WR depth: round + forty, height, weight",2019,37.4395092748966
+"WR depth: round + forty, height, weight",2020,10.899217600064848
+"WR depth: round + forty, height, weight",2021,9.174149975798906
+"WR depth: round + forty, height, weight",2022,52.891552064512325
+"WR depth: round + forty, height, weight",2023,6.889421104723425
+"WR depth: round + forty, height, weight",2024,-53.61403837616279
+WR depth: overall pick as base,2013,35.28379957278438
+WR depth: overall pick as base,2014,34.11712871992798
+WR depth: overall pick as base,2015,30.393593945653528
+WR depth: overall pick as base,2016,5.856933521606744
+WR depth: overall pick as base,2017,60.11048752904495
+WR depth: overall pick as base,2018,-6.429395345419797
+WR depth: overall pick as base,2019,38.67317008492839
+WR depth: overall pick as base,2020,11.478021225645518
+WR depth: overall pick as base,2021,8.76409713735552
+WR depth: overall pick as base,2022,52.48359024462391
+WR depth: overall pick as base,2023,6.617557262967688
+WR depth: overall pick as base,2024,-55.50240287829431
+WR depth: the forty alone beside round,2013,16.323265408094546
+WR depth: the forty alone beside round,2014,8.209097806673704
+WR depth: the forty alone beside round,2015,-1.0363223214139738
+WR depth: the forty alone beside round,2016,15.712438237406124
+WR depth: the forty alone beside round,2017,24.36470982423431
+WR depth: the forty alone beside round,2018,-3.130262844143328
+WR depth: the forty alone beside round,2019,22.176989633571807
+WR depth: the forty alone beside round,2020,11.057712926260644
+WR depth: the forty alone beside round,2021,-22.934873446768766
+WR depth: the forty alone beside round,2022,18.207929841511415
+WR depth: the forty alone beside round,2023,13.782176460617968
+WR depth: the forty alone beside round,2024,-51.92209755320689
+WR depth: ht alone beside round (added after the first run),2013,7.374818006836903
+WR depth: ht alone beside round (added after the first run),2014,12.645406710247231
+WR depth: ht alone beside round (added after the first run),2015,25.030453057567946
+WR depth: ht alone beside round (added after the first run),2016,-8.696113679624418
+WR depth: ht alone beside round (added after the first run),2017,31.096724264439292
+WR depth: ht alone beside round (added after the first run),2018,12.10018704021768
+WR depth: ht alone beside round (added after the first run),2019,17.206566606498818
+WR depth: ht alone beside round (added after the first run),2020,-5.0363183419245505
+WR depth: ht alone beside round (added after the first run),2021,23.22493608388333
+WR depth: ht alone beside round (added after the first run),2022,24.302191057851985
+WR depth: ht alone beside round (added after the first run),2023,-18.71551399334097
+WR depth: ht alone beside round (added after the first run),2024,32.359262192029114
+WR depth: wt alone beside round (added after the first run),2013,-0.010772177494233759
+WR depth: wt alone beside round (added after the first run),2014,1.201777531950321
+WR depth: wt alone beside round (added after the first run),2015,5.928128069017468
+WR depth: wt alone beside round (added after the first run),2016,-2.4274189913892075
+WR depth: wt alone beside round (added after the first run),2017,6.766310532938691
+WR depth: wt alone beside round (added after the first run),2018,4.299539595563539
+WR depth: wt alone beside round (added after the first run),2019,5.567277033188933
+WR depth: wt alone beside round (added after the first run),2020,-6.7174241684545555
+WR depth: wt alone beside round (added after the first run),2021,5.462573550022531
+WR depth: wt alone beside round (added after the first run),2022,-5.135560098161807
+WR depth: wt alone beside round (added after the first run),2023,-8.465868025133272
+WR depth: wt alone beside round (added after the first run),2024,5.889526064666562
+WR depth: round alone vs the mean (obvious input),2013,3.3718447162720877
+WR depth: round alone vs the mean (obvious input),2014,-16.097467130140863
+WR depth: round alone vs the mean (obvious input),2015,11.442956460245302
+WR depth: round alone vs the mean (obvious input),2016,-8.404255085300694
+WR depth: round alone vs the mean (obvious input),2017,-1.7667951075090116
+WR depth: round alone vs the mean (obvious input),2018,-8.109985464084946
+WR depth: round alone vs the mean (obvious input),2019,4.059369726274953
+WR depth: round alone vs the mean (obvious input),2020,2.7561207454063097
+WR depth: round alone vs the mean (obvious input),2021,-6.175514368463464
+WR depth: round alone vs the mean (obvious input),2022,1.4522516594176915
+WR depth: round alone vs the mean (obvious input),2023,0.557051473504433
+WR depth: round alone vs the mean (obvious input),2024,8.094811173298522
+"WR YAC share: round + forty, height, weight",2013,-3.945743242900379
+"WR YAC share: round + forty, height, weight",2014,20.719285987208448
+"WR YAC share: round + forty, height, weight",2015,1.9206895750024322
+"WR YAC share: round + forty, height, weight",2016,-29.16821882934928
+"WR YAC share: round + forty, height, weight",2017,30.421879444748434
+"WR YAC share: round + forty, height, weight",2018,-18.253623249540762
+"WR YAC share: round + forty, height, weight",2019,23.153213745498004
+"WR YAC share: round + forty, height, weight",2020,1.140944597855298
+"WR YAC share: round + forty, height, weight",2021,21.934630610896612
+"WR YAC share: round + forty, height, weight",2022,38.923566380314945
+"WR YAC share: round + forty, height, weight",2023,-7.299630455813877
+"WR YAC share: round + forty, height, weight",2024,-36.518190136083305
+"TE depth: round + forty, height, weight",2018,-38.373788933024876
+"TE depth: round + forty, height, weight",2019,25.285700348741603
+"TE depth: round + forty, height, weight",2020,-104.94462954610992
+"TE depth: round + forty, height, weight",2021,-33.64781130440883
+"TE depth: round + forty, height, weight",2022,-11.036403028428921
+"TE depth: round + forty, height, weight",2023,-5.952971158182341
+"TE depth: round + forty, height, weight",2024,11.374167043241744
+"TE YAC share: round + forty, height, weight",2018,-50.79664917712747
+"TE YAC share: round + forty, height, weight",2019,-69.27059257157285
+"TE YAC share: round + forty, height, weight",2020,-115.21399844372122
+"TE YAC share: round + forty, height, weight",2021,-53.628481961648845
+"TE YAC share: round + forty, height, weight",2022,21.92841954262601
+"TE YAC share: round + forty, height, weight",2023,-33.29221838480758
+"TE YAC share: round + forty, height, weight",2024,-20.15792911705536
+"RB depth: round + forty, height, weight",2017,-12.05284088946108
+"RB depth: round + forty, height, weight",2018,33.66363310663283
+"RB depth: round + forty, height, weight",2019,-11.396139935371185
+"RB depth: round + forty, height, weight",2020,-9.671478529065404
+"RB depth: round + forty, height, weight",2021,-1.0027426887985413
+"RB depth: round + forty, height, weight",2022,-6.60029947128109
+"RB depth: round + forty, height, weight",2023,1.4515413643714559
+"RB depth: round + forty, height, weight",2024,-61.874860052938295
+"RB YAC share: round + forty, height, weight",2017,-17.869443380534623
+"RB YAC share: round + forty, height, weight",2018,7.891965576344884
+"RB YAC share: round + forty, height, weight",2019,-13.887646490121309
+"RB YAC share: round + forty, height, weight",2020,-0.35072999265661764
+"RB YAC share: round + forty, height, weight",2021,-33.83295526572751
+"RB YAC share: round + forty, height, weight",2022,-5.847797317091685
+"RB YAC share: round + forty, height, weight",2023,1.6816175415148682
+"RB YAC share: round + forty, height, weight",2024,-59.02812869566185

@@ -1,0 +1,26 @@
+WR/TE pairs 886; movers 181; movers with no rated new QB (league mean used): 36
+
+== movers, target: next season's yards a target (PASS RULE: QB term clearly adds)
+  yards a target: own last value + new QB's rating: 129 rows, gain +0.51% (90% -2.70 to +3.46)
+      by season: 19:+0.9 20:+7.1 21:+7.3 22:-11.7 23:+2.0 24:+0.3
+      19 shuffled copies: best +2.74%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+
+== beside: EPA a target as target and base
+  EPA a target: own last EPA a target + rating: 129 rows, gain -0.45% (90% -2.13 to +1.06)
+      by season: 19:-0.8 20:-4.6 21:+0.4 22:-4.0 23:-0.1 24:+3.9
+      19 shuffled copies: best +2.45%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+
+== beside: the QB term alone (no own value)
+  yards a target: rating alone vs league mean: 129 rows, gain +0.48% (90% -3.67 to +4.17)
+      by season: 19:+2.8 20:+8.5 21:+10.3 22:-15.4 23:+1.7 24:-1.2
+      clear (interval above 0, beats the copies): no
+
+== contrast: stayers (same team), does his QB's rating add
+  stayers, yards a target: own + rating: 538 rows, gain +0.38% (90% -0.27 to +1.08)
+      by season: 19:+0.1 20:+0.6 21:+1.8 22:-2.1 23:-0.2 24:+1.5
+      19 shuffled copies: best +0.87%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+
+PASS RULE: no (gain +0.51%, 80% bet +1.5% from -0.5 to +4)

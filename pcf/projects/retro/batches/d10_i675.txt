@@ -1,0 +1,15 @@
+WR/TE with 8+ red-zone targets both seasons, 2009-2024: 858 pairs; big 461, the rest 397; big share of players 152 / 280
+mean red-zone targets a season: big 13.8, rest 13.1; touchdown rate: big 0.278, rest 0.243
+
+big group: 461 pairs, r +0.095 (90% +0.013 to +0.168)
+the rest: 397 pairs, r +0.012 (90% -0.059 to +0.079)
+difference (big minus rest): +0.083 (90% -0.026 to +0.180)
+season pairs with 8+ in each group: 15; big r above the rest's in 10
+
+== beside: stayers only
+big 395 pairs r +0.092 (+0.001 to +0.177); rest 337 pairs r +0.003 (-0.081 to +0.082)
+== beside: the cut at 6'3" only, and 215 lb only
+6'3"+ only: in 388 r +0.100 (+0.010 to +0.183); out 470 r +0.028 (-0.042 to +0.092)
+215 lb+ only: in 414 r +0.104 (+0.022 to +0.184); out 444 r +0.007 (-0.060 to +0.073)
+
+PASS RULE (big r 0.25+, interval above 0, the rest not): no

@@ -1,0 +1,17 @@
+QB absence games 2016-2024: 485; with 1+ other starter missing: 367 (76%); mean others missing 1.38 (non-absence games 1.21)
+  VOE value of backs and receivers missing, absence games +0.037 (other games +0.021)
+
+== matched on form as in D9: 476 of 485 matched
+  D9's form, reproduced: EPA a play -0.059 (90% -0.076 to -0.041); margin -3.08 (90% -4.67 to -1.54)
+  others missing: absence games 1.39; difference to matches +0.17; VOE missing difference +0.013
+== form (a): the cost at equal others missing (intercept of the difference on others-missing difference)
+  PASS RULE EPA a play: -0.056 (90% -0.074 to -0.038); slope check, margin: -2.79 (90% -4.36 to -1.32)
+  with the VOE value missing as the control instead: EPA -0.056 (90% -0.074 to -0.039); margin -2.88 (90% -4.45 to -1.35)
+      by season: 16:-0.0836 17:-0.0897 18:-0.0129 19:-0.0588 20:-0.0976 21:-0.0439 22:-0.0499 23:-0.0425 24:-0.0563
+      by season: 16:-0.0836 17:-0.0717 18:-0.0137 19:-0.0504 20:-0.0935 21:-0.044 22:-0.0524 23:-0.0383 24:-0.056
+== form (b): matches also within 1 of the absence game's others missing
+  446 matched: EPA a play -0.048 (90% -0.065 to -0.031); margin -2.03 (90% -3.60 to -0.50)
+== form (c): only absences with no other starter missing
+  114 absences: EPA a play -0.044 (90% -0.081 to -0.009); margin -2.78 (90% -5.67 to +0.00)
+
+BREAK RULE: EPA holds (adjusted cost -0.056, bet: breaks above -0.03 with the interval including 0); margin holds (-2.79, bet: breaks above -1.5)

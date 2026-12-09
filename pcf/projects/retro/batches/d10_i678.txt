@@ -1,0 +1,16 @@
+RB-seasons with snaps: 1479; 100+ snaps: 914; plays with participation / all snap plays: 331399
+targets_per_pass_snap: stayers 434 pairs r +0.59 (+0.50 to +0.65); movers 126 pairs (90 players) r +0.35 (+0.21 to +0.47); kept 60% (90% 37 to 83); travels: YES; as much as a stayer: no
+adot: stayers 363 pairs r +0.52 (+0.36 to +0.64); movers 100 pairs (74 players) r +0.20 (+0.04 to +0.36); kept 39% (90% 8 to 75); travels: no; as much as a stayer: no
+yac_share: stayers 363 pairs r +0.45 (+0.29 to +0.57); movers 100 pairs (74 players) r +0.11 (-0.07 to +0.27); kept 24% (90% -19 to 66); travels: no; as much as a stayer: no
+yards_per_carry: stayers 323 pairs r +0.26 (+0.15 to +0.37); movers 93 pairs (65 players) r +0.07 (-0.09 to +0.21); kept 25% (90% -38 to 88); travels: no; as much as a stayer: no
+yards_before_contact: stayers 236 pairs r +0.32 (+0.22 to +0.41); movers 77 pairs (55 players) r +0.10 (-0.05 to +0.26); kept 31% (90% -18 to 89); travels: no; as much as a stayer: no
+  targets_per_pass_snap: season pairs with 8+ movers 8; movers keep half or more in 4; movers' r above 0 in 7
+  adot: season pairs with 8+ movers 8; movers keep half or more in 2; movers' r above 0 in 6
+  yac_share: season pairs with 8+ movers 8; movers keep half or more in 2; movers' r above 0 in 6
+  yards_per_carry: season pairs with 8+ movers 7; movers keep half or more in 1; movers' r above 0 in 4
+  yards_before_contact: season pairs with 8+ movers 6; movers keep half or more in 2; movers' r above 0 in 3
+
+PASS RULE: targets a pass snap passes at 70%+ kept: no; yards a carry kept under 40%: YES (25%); both: no
+SIDE adot passes at 70%+: no
+SIDE yac_share passes at 70%+: no
+SIDE yards before contact kept under 40%: YES (31%)
