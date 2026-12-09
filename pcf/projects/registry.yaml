@@ -970,7 +970,7 @@ projects:
   - id: player-style
     name: Player style
     phase: 1
-    status: validating
+    status: exploring  # reopened by the CEO, 2026-12-09 (projects/player-style/REOPEN.md); the shipped table a4b17b67 stays until revised
     horizon: next
     cadence: [offseason_events, retrospective]
     depends_on: [voe, roles-archetypes, participation, qb-talent, timeline]
