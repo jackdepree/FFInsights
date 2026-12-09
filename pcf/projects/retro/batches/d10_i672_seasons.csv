@@ -1,37 +1,37 @@
 test,season,gain
-depth: own last depth + new QB's last depth,2013,-0.11519275036202536
-depth: own last depth + new QB's last depth,2014,0.01462726276236781
+depth: own last depth + new QB's last depth,2013,-0.11519275036191434
+depth: own last depth + new QB's last depth,2014,0.014627262762156867
 depth: own last depth + new QB's last depth,2015,-0.020943330651834735
-depth: own last depth + new QB's last depth,2016,0.2317678547582025
-depth: own last depth + new QB's last depth,2017,-0.937357158851615
+depth: own last depth + new QB's last depth,2016,0.2317678547582691
+depth: own last depth + new QB's last depth,2017,-0.9373571588513929
 depth: own last depth + new QB's last depth,2018,0.44174032947318365
-depth: own last depth + new QB's last depth,2019,4.2884130382253804
-depth: own last depth + new QB's last depth,2020,-0.19911537726797768
-depth: own last depth + new QB's last depth,2021,-1.6215804029511727
-depth: own last depth + new QB's last depth,2022,0.505734942067293
-depth: own last depth + new QB's last depth,2023,2.199150569158781
-depth: own last depth + new QB's last depth,2024,-3.0132218142412404
-depth 2013-2018,2013,-0.11519275036202536
-depth 2013-2018,2014,0.01462726276236781
+depth: own last depth + new QB's last depth,2019,4.288413038225302
+depth: own last depth + new QB's last depth,2020,-0.19911537726824413
+depth: own last depth + new QB's last depth,2021,-1.6215804029510839
+depth: own last depth + new QB's last depth,2022,0.5057349420673929
+depth: own last depth + new QB's last depth,2023,2.1991505691588142
+depth: own last depth + new QB's last depth,2024,-3.013221814241329
+depth 2013-2018,2013,-0.11519275036191434
+depth 2013-2018,2014,0.014627262762156867
 depth 2013-2018,2015,-0.020943330651834735
-depth 2013-2018,2016,0.2317678547582025
-depth 2013-2018,2017,-0.937357158851615
+depth 2013-2018,2016,0.2317678547582691
+depth 2013-2018,2017,-0.9373571588513929
 depth 2013-2018,2018,0.44174032947318365
-depth 2019-2024,2019,4.2884130382253804
-depth 2019-2024,2020,-0.19911537726797768
-depth 2019-2024,2021,-1.6215804029511727
-depth 2019-2024,2022,0.505734942067293
-depth 2019-2024,2023,2.199150569158781
-depth 2019-2024,2024,-3.0132218142412404
-stayers depth: own + his QB's last depth,2013,-0.8619692373580845
-stayers depth: own + his QB's last depth,2014,-0.6012663719111133
-stayers depth: own + his QB's last depth,2015,3.5851696226431806
-stayers depth: own + his QB's last depth,2016,-3.2957947950135846
-stayers depth: own + his QB's last depth,2017,1.0438016091340763
-stayers depth: own + his QB's last depth,2018,0.961553864984166
-stayers depth: own + his QB's last depth,2019,5.596622492378723
-stayers depth: own + his QB's last depth,2020,-2.6606731255232052
-stayers depth: own + his QB's last depth,2021,-1.2499318014230099
-stayers depth: own + his QB's last depth,2022,-4.051503985968807
-stayers depth: own + his QB's last depth,2023,1.4136179060986853
-stayers depth: own + his QB's last depth,2024,-1.4629266634108795
+depth 2019-2024,2019,4.288413038225302
+depth 2019-2024,2020,-0.19911537726824413
+depth 2019-2024,2021,-1.6215804029510839
+depth 2019-2024,2022,0.5057349420673929
+depth 2019-2024,2023,2.1991505691588142
+depth 2019-2024,2024,-3.013221814241329
+stayers depth: own + his QB's last depth,2013,-0.8619692373580623
+stayers depth: own + his QB's last depth,2014,-0.6012663719113354
+stayers depth: own + his QB's last depth,2015,3.585169622643092
+stayers depth: own + his QB's last depth,2016,-3.2957947950136735
+stayers depth: own + his QB's last depth,2017,1.0438016091340874
+stayers depth: own + his QB's last depth,2018,0.9615538649841548
+stayers depth: own + his QB's last depth,2019,5.596622492378733
+stayers depth: own + his QB's last depth,2020,-2.6606731255228944
+stayers depth: own + his QB's last depth,2021,-1.249931801423032
+stayers depth: own + his QB's last depth,2022,-4.051503985968741
+stayers depth: own + his QB's last depth,2023,1.4136179060987297
+stayers depth: own + his QB's last depth,2024,-1.4629266634107907

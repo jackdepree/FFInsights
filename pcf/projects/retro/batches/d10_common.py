@@ -134,6 +134,7 @@ def shuffled(df: pl.DataFrame, cols: list[str], seed: int) -> pl.DataFrame:
 
 def score(out: Out, label: str, df: pl.DataFrame, y: str, base: list[str], new: list[str], tests: range, copies: bool = True) -> dict:
     """What `new` adds to `base` out of sample; the 19-copy null; per-season gains saved."""
+    df = df.sort("pid", "season")  # a fixed row order, so the shuffled copies repeat run to run
     pb, pn = walk(df, y, base, tests), walk(df, y, base + new, tests)
     ok = np.isfinite(pb) & np.isfinite(pn)
     yy = df[y].to_numpy()[ok]

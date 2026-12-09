@@ -1,25 +1,25 @@
 test,season,gain
-yards a target: own last value + new QB's rating,2019,0.918339891989095
-yards a target: own last value + new QB's rating,2020,7.130833964739692
-yards a target: own last value + new QB's rating,2021,7.349327425719254
-yards a target: own last value + new QB's rating,2022,-11.674753404293337
+yards a target: own last value + new QB's rating,2019,0.9183398919890728
+yards a target: own last value + new QB's rating,2020,7.130833964739647
+yards a target: own last value + new QB's rating,2021,7.349327425719232
+yards a target: own last value + new QB's rating,2022,-11.674753404293359
 yards a target: own last value + new QB's rating,2023,1.9763707874298042
-yards a target: own last value + new QB's rating,2024,0.2998173763981038
+yards a target: own last value + new QB's rating,2024,0.29981737639840356
 EPA a target: own last EPA a target + rating,2019,-0.7921343467952813
-EPA a target: own last EPA a target + rating,2020,-4.604419627357759
-EPA a target: own last EPA a target + rating,2021,0.41560994219701497
-EPA a target: own last EPA a target + rating,2022,-3.9835822215782413
+EPA a target: own last EPA a target + rating,2020,-4.6044196273577365
+EPA a target: own last EPA a target + rating,2021,0.41560994219702607
+EPA a target: own last EPA a target + rating,2022,-3.9835822215782857
 EPA a target: own last EPA a target + rating,2023,-0.061380130235866304
-EPA a target: own last EPA a target + rating,2024,3.9493578508256744
-yards a target: rating alone vs league mean,2019,2.757613477017784
+EPA a target: own last EPA a target + rating,2024,3.9493578508256855
+yards a target: rating alone vs league mean,2019,2.757613477017762
 yards a target: rating alone vs league mean,2020,8.522006357498913
-yards a target: rating alone vs league mean,2021,10.308677122058974
-yards a target: rating alone vs league mean,2022,-15.426733197035535
-yards a target: rating alone vs league mean,2023,1.693535001429114
+yards a target: rating alone vs league mean,2021,10.308677122058963
+yards a target: rating alone vs league mean,2022,-15.426733197035558
+yards a target: rating alone vs league mean,2023,1.6935350014290917
 yards a target: rating alone vs league mean,2024,-1.155063066574935
-"stayers, yards a target: own + rating",2019,0.08283615369687469
-"stayers, yards a target: own + rating",2020,0.640907571074889
-"stayers, yards a target: own + rating",2021,1.8498762040734418
-"stayers, yards a target: own + rating",2022,-2.0750218474411275
-"stayers, yards a target: own + rating",2023,-0.21694497499464838
-"stayers, yards a target: own + rating",2024,1.4865989779179967
+"stayers, yards a target: own + rating",2019,0.08283615369696351
+"stayers, yards a target: own + rating",2020,0.6409075710748335
+"stayers, yards a target: own + rating",2021,1.849876204073464
+"stayers, yards a target: own + rating",2022,-2.075021847441172
+"stayers, yards a target: own + rating",2023,-0.21694497499462617
+"stayers, yards a target: own + rating",2024,1.486598977918041
