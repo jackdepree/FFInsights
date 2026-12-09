@@ -723,3 +723,11 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | A receiver's touchdown rate a target (N18, H193) | player (WR) | stayers 0.18, movers 0.02 | n/a | noise (F642) |
 | A receiver's contested catch rate, FTN (N18, H193) | player (WR) | stayers 0.01, movers 0.11 (2022-2024, few pairs) | n/a | noise (F643) |
 | Share of a receiver's targets contested, FTN (N18) | player (WR) | stayers 0.35, movers 0.04 (35 pairs) | n/a | consistent when he stays; owner unclear |
+
+## The market's second look (market's exploration, 2026-12-08)
+
+| Measure | Level | Repeat (season to season) | Movers | Verdict |
+|---|---|---|---|---|
+| A referee's penalties a game, against the league that season (I685) | referee | r +0.30 (283 referee pairs, 8+ games each, 2006-2024) | n/a | consistent, a referee's trait; adds nothing to the closing total (−0.09 points a sd, a tie) |
+| A referee's home-minus-away penalty yards a game (I685) | referee | r +0.04 | n/a | noise |
+| A team's margin beyond the closing spread, odd weeks against even (market's first look) | team | r −0.015 within a season (829 team-seasons) | n/a | noise |

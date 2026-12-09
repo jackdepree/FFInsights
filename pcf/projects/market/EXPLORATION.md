@@ -76,3 +76,54 @@ What a brief would aim at:
 - **scoring on our collected 2026 lines** (FanDuel, timed), which the live ledger already records.
 
 **What's not worth building:** popularity, recency and turnover adjustments. The market prices them.
+
+## Second look: eight more places the line might be wrong (2026-12-08)
+
+> The CEO asked for more ways the market might misprice games ("Yes please run all eight tests, no hunches from me"). These are Claude's ideas, I680-I688, with odds written before the run (commit 75240ba). Script: `explore/second_look.py`; output: `explore/second_look.txt`.
+
+**In short: 1 of 9 held, and it's fading.** Late-season motivation graduates, flagged: it was clear in 2002-2012 and is a tie since. Everything else is a tie. A lasso over all 27 inputs kept none in any season. The closing line is as efficient as the first look suggested; the expectation frame held.
+
+| # | Where the line might be wrong | Claude | Result | Verdict |
+|---|---|---|---|---|
+| I680 | **Books disagree** (2022-2023, ~11 books a game, 532 games) | 30% | When a book sits 1+ point off the median, the result moves **−0.05 a point toward it** (−0.37 to +0.32), 375 games. No book's own lean pays | Killed |
+| I681 | **The spread and the moneyline disagree** (2013-2024) | 20% | **+0.30 of a win per unit of the gap** (−0.24 to +0.86): leans toward the moneyline, a tie | Killed |
+| I682 | **Spread size and home underdogs** (1999-2024) | 20% | Home underdogs **−0.08 points** (−0.51 to +0.33) | Killed |
+| I683 | **Travel, body clock and rest** | 25% | All ties, pooled. West-coast teams in 1 pm Eastern games: **+1.77 points for the home side in 1999-2011, −2.08 in 2012-2024** (−3.90 to −0.35) | Killed |
+| I684 | **Late-season motivation** (the last four weeks, 2002-2024) | 30% | **−0.99 points** per side with nothing to play for (−1.80 to −0.21); eliminated teams **−1.15** (−1.95 to −0.38). 2002-2012: −1.74; 2013-2024: −0.46 (tie); beyond Elo (2016-2024): +0.16 | **Graduated, flagged fading** |
+| I685 | **Referees** (2007-2024) | 15% sides, 25% totals | Sides **−0.14 a sd** (−0.43 to +0.18); totals **−0.09 a sd** (−0.45 to +0.28). A referee's penalty rate repeats (r +0.30); his home edge doesn't (+0.04) | Killed |
+| I686 | **The early-season hangover** (weeks 1-4, 2017-2024) | 30% | **+0.44 a sd** (−0.27 to +1.09), the right way; weeks 5-8 +0.20 | Killed |
+| I687 | **Totals from pace and our ratings** (2016-2024) | 25% | Pace **−0.47 a sd**, offense −0.20: both the wrong way | Killed |
+| I688 | **A sweep with a null** (27 inputs, tests 2019-2024) | 20% | The lasso **kept no input** in any season; it beat 12 of 19 shuffled copies | Killed |
+
+**My calibration:** I gave these 15-30% each, about 2.2 expected to hold out of 9. One held.
+
+### What went against the frame
+
+- **The west-coast 1 pm game flipped.** It was the textbook body-clock edge to 2011, nearly clear (+1.77, −0.06 to +3.71). Since 2012 it has run the other way, clearly (−2.08). The likeliest story is that the line learned it and now overcorrects. That's the same shape as I684: an old edge fading, here past zero. It is discovery only: it's one factor of five, split after the fact.
+- **Bad defenses come in under the total** (unplanned): −0.82 points a sd of both teams' defense ratings (−1.32 to −0.31). This may be the line overreacting to bad defenses. It was one of three terms and not in the pass rule, so it is discovery only.
+- **Favourites beat the close a little,** +0.09 points a point of spread (+0.01 to +0.16). That is the favourite-longshot bias run backwards, as the frame said, but small. **Beyond Elo, home underdogs miss by −0.93:** Elo's home edge is too big for them. That's a note for Elo, not for the market.
+
+### Late-season motivation (I684), in detail
+
+- **How it's built:** standings are rebuilt from results before each of the last four weeks. A team is "eliminated" when its most possible wins can't reach the conference's last playoff seed's current wins or its division leader's. This ignores tiebreakers, so it is loose: a few teams flagged were still alive on paper. "Clinched" means it has won its division.
+- **What it found:** eliminated teams missed the close by about a point. Division winners were a tie (−0.41).
+- **Why it's flagged fading:**
+  - the effect is −1.74 in 2002-2012, −0.46 in 2013-2024, −0.13 in 2016-2024;
+  - beyond Elo it is +0.16.
+
+  Like the west-coast game, the line seems to have caught up. Under the one-season rule it stays graduated, flagged, and the next build that uses it confirms it.
+
+### The case against the second look
+
+1. **Nine tests, so one clear interval is about what chance gives.** The pass rules were set before the run, but I684's clear result fades exactly where a real, still-live edge shouldn't.
+2. **The books test had 2022-2023, not 2023-2024 as written** (ESPN kept only ESPN BET's line in 2024). Several "books" are one book's state copies (Caesars), so the median is less of a consensus than 11 sounds. A sharp book (Pinnacle, Circa) isn't in the free data.
+3. **Short weeks were barely tested:** only 9 games had one team on a short week and not the other.
+4. **The ratings and Elo cover 2016-2024 only,** so I686, I687 and the sweep test 6-9 seasons.
+
+### What this changes
+
+Nothing in the go. **The market is the efficient benchmark:** across 13 tests over the two looks, the only clear results were an edge that has faded and the open-to-close drift. That narrows what a brief can aim at:
+- **the line's move and lineup news** (the first look's drift);
+- **the late-season motivation flag as a small input,** to be confirmed on 2025+ lines.
+
+What not to build: books, moneyline gaps, spread buckets, travel, referees, pace on totals, or a kitchen-sink model on public inputs.
