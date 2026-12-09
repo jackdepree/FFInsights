@@ -723,3 +723,8 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | A receiver's touchdown rate a target (N18, H193) | player (WR) | stayers 0.18, movers 0.02 | n/a | noise (F642) |
 | A receiver's contested catch rate, FTN (N18, H193) | player (WR) | stayers 0.01, movers 0.11 (2022-2024, few pairs) | n/a | noise (F643) |
 | Share of a receiver's targets contested, FTN (N18) | player (WR) | stayers 0.35, movers 0.04 (35 pairs) | n/a | consistent when he stays; owner unclear |
+| A QB's depth of target (D10, I670) | player (QB) | stayers 0.42, movers 0.33 (79% kept, 51 pairs) | n/a | consistent, his (F650) |
+| A QB's scramble rate (D10, I670) | player (QB) | stayers 0.81, movers 0.83 (102% kept) | n/a | consistent, his (F650) |
+| A QB's time to throw (D10, I670) | player (QB) | stayers 0.68, movers 0.16 (23% kept) | n/a | consistent, the offense's (F650) |
+| A QB's sack rate a dropback (D10, I670) | player (QB) | stayers 0.48, movers 0.26 (54% kept) | n/a | consistent, owner split (F650) |
+| A back's targets a pass snap (D10, I678) | player (RB) | stayers 0.59, movers keep 60% (37 to 83) | n/a | consistent, mostly his (F657) |

@@ -1,0 +1,33 @@
+team-games 2016-2024 with 15+ timed dropbacks: 4717; with 1+ OL starter Out: 950; 2+: 100
+
+== time to throw (seconds): 950 flagged games in 241 team-seasons
+  flagged less the same team-season's other games: -0.024 (90% -0.042 to -0.007)
+      by season: 16:-0.0192 17:+0.00719 18:-0.0125 19:-0.0584 20:-0.00859 21:-0.0353 22:-0.0421 23:-0.0532 24:+0.000118
+    exactly 1 out (850): -0.019 (90% -0.038 to -0.001)
+    2+ out (100): -0.069 (90% -0.112 to -0.025)
+  19 copies of the flag shuffled within team-season: mean difference ranges -0.020 to +0.021; observed -0.024 is below all
+
+== quick-pass share (time to throw under 2.5s; share, x100 below): 950 flagged games in 241 team-seasons
+  flagged less the same team-season's other games: +0.0125 (90% +0.0049 to +0.0203)
+      by season: 16:+0.0133 17:+0.0115 18:+0.018 19:+0.0256 20:+0.00484 21:+0.0119 22:+0.0121 23:+0.0199 24:-0.00781
+    exactly 1 out (850): +0.0107 (90% +0.0023 to +0.0187)
+    2+ out (100): +0.0283 (90% +0.0099 to +0.0462)
+  19 copies of the flag shuffled within team-season: mean difference ranges -0.0094 to +0.0076; observed +0.0125 is above all
+
+== EPA a dropback: 950 flagged games in 241 team-seasons
+  flagged less the same team-season's other games: -0.006 (90% -0.023 to +0.012)
+      by season: 16:-0.0171 17:+0.0128 18:-0.0242 19:-0.00639 20:-0.0256 21:+0.0171 22:+0.0175 23:-0.0169 24:-0.00917
+    exactly 1 out (850): -0.007 (90% -0.024 to +0.011)
+    2+ out (100): +0.006 (90% -0.037 to +0.048)
+  19 copies of the flag shuffled within team-season: mean difference ranges -0.022 to +0.021; observed -0.006 is inside
+
+== margin less Elo's forecast (points): 950 flagged games in 241 team-seasons
+  flagged less the same team-season's other games: -0.35 (90% -1.26 to +0.56)
+      by season: 16:-1.73 17:+0.433 18:-1.22 19:-0.331 20:-2.76 21:+0.442 22:+2.44 23:+0.0729 24:-0.581
+    exactly 1 out (850): -0.40 (90% -1.37 to +0.56)
+    2+ out (100): +0.08 (90% -2.24 to +2.42)
+  19 copies of the flag shuffled within team-season: mean difference ranges -0.48 to +2.00; observed -0.35 is inside
+
+PASS RULE (time to throw interval below 0): YES (-0.024 s, bet -0.04 from -0.10 to +0.01)
+SIDE (quick-pass share rises, interval above 0): YES (+1.25 points, bet +1.0 from -1.0 to +3.0)
+SECOND (margin vs Elo or EPA a dropback clearly negative): margin no, EPA no

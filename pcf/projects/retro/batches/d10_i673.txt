@@ -1,0 +1,18 @@
+
+== penalty main (150, 300): pairs 1676, movers 315, season pairs 2009-2023 (WR and TE, 30+ targets both seasons; effect fit on seasons up to the move)
+player effect: stayers 1361 pairs r +0.27 (+0.22 to +0.32); movers 315 pairs (213 players) r +0.10 (+0.00 to +0.19); kept 36% (90% 2 to 77); travels: no; as much as a stayer: no
+raw EPA a target (shipped form), same rows: stayers 1361 pairs r +0.25 (+0.20 to +0.31); movers 315 pairs (213 players) r +0.05 (-0.04 to +0.14); kept 21% (90% -16 to 59); travels: no; as much as a stayer: no
+
+== penalty lighter (75, 150): pairs 1676, movers 315, season pairs 2009-2023 (WR and TE, 30+ targets both seasons; effect fit on seasons up to the move)
+player effect: stayers 1361 pairs r +0.26 (+0.20 to +0.32); movers 315 pairs (213 players) r +0.09 (-0.01 to +0.18); kept 34% (90% -1 to 78); travels: no; as much as a stayer: no
+raw EPA a target (shipped form), same rows: stayers 1361 pairs r +0.25 (+0.20 to +0.31); movers 315 pairs (213 players) r +0.05 (-0.04 to +0.14); kept 21% (90% -16 to 59); travels: no; as much as a stayer: no
+
+== penalty heavier (300, 600): pairs 1676, movers 315, season pairs 2009-2023 (WR and TE, 30+ targets both seasons; effect fit on seasons up to the move)
+player effect: stayers 1361 pairs r +0.28 (+0.22 to +0.33); movers 315 pairs (213 players) r +0.11 (+0.01 to +0.20); kept 39% (90% 4 to 77); travels: no; as much as a stayer: no
+raw EPA a target (shipped form), same rows: stayers 1361 pairs r +0.25 (+0.20 to +0.31); movers 315 pairs (213 players) r +0.05 (-0.04 to +0.14); kept 21% (90% -16 to 59); travels: no; as much as a stayer: no
+akm: season pairs with 8+ movers 15; movers keep half or more in 8; movers' r above 0 in 10
+epat: season pairs with 8+ movers 15; movers keep half or more in 8; movers' r above 0 in 10
+
+PASS RULE (kept 50%+, movers' interval above 0, kept above the raw value's): no
+  player effect kept 36% (90% 2 to 77); raw kept 21% (90% -16 to 59)
+  tie rule: an interval including the other's value reads 'not shown to keep more'

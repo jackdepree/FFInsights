@@ -1,0 +1,25 @@
+WR pairs 1217; movers 237; movers with no QB depth (league mean used): 41
+
+== movers, target: next season's depth of target (PASS RULE: QB term clearly adds), test 2013-2024
+  depth: own last depth + new QB's last depth: 194 rows, gain +0.23% (90% -0.79 to +1.26)
+      by season: 13:-0.1 14:+0.0 15:-0.0 16:+0.2 17:-0.9 18:+0.4 19:+4.3 20:-0.2 21:-1.6 22:+0.5 23:+2.2 24:-3.0
+      19 shuffled copies: best +0.14%; observed beats all: True
+      clear (interval above 0, beats the copies): no
+
+== beside: test 2013-2018
+  depth 2013-2018: 98 rows, gain -0.05% (90% -0.55 to +0.44)
+      by season: 13:-0.1 14:+0.0 15:-0.0 16:+0.2 17:-0.9 18:+0.4
+      clear (interval above 0, beats the copies): no
+
+== beside: test 2019-2024
+  depth 2019-2024: 96 rows, gain +0.53% (90% -1.71 to +2.55)
+      by season: 19:+4.3 20:-0.2 21:-1.6 22:+0.5 23:+2.2 24:-3.0
+      clear (interval above 0, beats the copies): no
+
+== contrast: stayers
+  stayers depth: own + his QB's last depth: 775 rows, gain +0.06% (90% -1.36 to +1.38)
+      by season: 13:-0.9 14:-0.6 15:+3.6 16:-3.3 17:+1.0 18:+1.0 19:+5.6 20:-2.7 21:-1.2 22:-4.1 23:+1.4 24:-1.5
+      19 shuffled copies: best +0.17%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+
+PASS RULE: no (gain +0.23%, bet +6% from +1 to +15)

@@ -970,7 +970,7 @@ projects:
   - id: player-style
     name: Player style
     phase: 1
-    status: idea
+    status: brief
     horizon: next
     cadence: [offseason_events, retrospective]
     depends_on: [voe, roles-archetypes, participation, qb-talent, timeline]

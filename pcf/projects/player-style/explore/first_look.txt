@@ -1,0 +1,124 @@
+plays joined to participation, 2016-2024 regular season: 295,314; per season 2016 32287, 2017 31982, 2018 31751, 2019 32045, 2020 32444, 2021 33985, 2022 33649, 2023 33836, 2024 33335
+player-seasons with a position group: 17,246; by group DB 3513, DL 2839, LB 2482, OL 2879, QB 704, RB 1476, TE 1215, WR 2138
+
+== every cell: measure x position group
+split = split-half r (noise ceiling); st/mv = stayers'/movers' repeat; kept; race = own vs new team's last (std coef); eff = r with same-season effectiveness (next season's in brackets)
+air_target      WR  split +0.64 | st +0.68 mv +0.60 (+0.49) n_mv  141 kept   89% (74 to 102) FOLLOWS | race own +0.60 team +0.07 diff (+0.39 to +0.65) OWN | eff +0.05 (-0.01 to +0.12) [+0.01] => STYLE
+air_target      TE  split +0.53 | st +0.67 mv +0.25 (-0.01) n_mv   42 kept   37% (-4 to 69) ------- | race own +0.23 team -0.10 diff (+0.04 to +0.50) OWN | eff +0.39 (+0.29 to +0.48) [+0.27] => system's
+air_target      RB  split +0.53 | st +0.45 mv +0.49 (+0.18) n_mv   31 kept  109% (32 to 191) FOLLOWS | race own +0.51 team +0.08 diff (-0.14 to +0.94) --- | eff -0.23 (-0.37 to -0.08) [-0.16] => STYLE
+yac_catch       WR  split +0.38 | st +0.47 mv +0.36 (+0.19) n_mv  141 kept   77% (42 to 124) FOLLOWS | race own +0.37 team +0.02 diff (+0.14 to +0.53) OWN | eff +0.36 (+0.31 to +0.42) [+0.13] => TALENT
+yac_catch       TE  split +0.34 | st +0.44 mv +0.58 (+0.34) n_mv   42 kept  132% (84 to 194) FOLLOWS | race own +0.59 team +0.05 diff (+0.16 to +0.74) OWN | eff +0.27 (+0.15 to +0.37) [+0.20] => STYLE
+yac_catch       RB  split +0.21 | st +0.22 mv +0.29 (+0.00) n_mv   31 kept  130% (-4 to 506) FOLLOWS | race own +0.19 team +0.06 diff (-0.66 to +0.67) --- | eff +0.46 (+0.38 to +0.53) [+0.27] => TALENT
+yacoe_catch     WR  split +0.23 | st +0.32 mv +0.27 (+0.11) n_mv  141 kept   82% (32 to 176) FOLLOWS | race own +0.25 team -0.10 diff (+0.16 to +0.53) OWN | eff +0.41 (+0.36 to +0.47) [+0.15] => TALENT
+yacoe_catch     TE  split +0.26 | st +0.34 mv +0.46 (+0.23) n_mv   42 kept  134% (69 to 243) FOLLOWS | race own +0.49 team +0.01 diff (+0.15 to +0.67) OWN | eff +0.35 (+0.23 to +0.45) [+0.26] => TALENT
+yacoe_catch     RB  split +0.14 | st +0.12 mv +0.28 (+0.01) n_mv   31 kept  245% (-545 to 1643) ------- | race own +0.21 team +0.17 diff (-0.75 to +0.51) --- | eff +0.41 (+0.34 to +0.47) [+0.22] => noise
+catch_oe        WR  split +0.16 | st +0.26 mv +0.03 (-0.09) n_mv  141 kept   13% (-41 to 64) ------- | race own +0.03 team +0.16 diff (-0.30 to +0.05) --- | eff +0.50 (+0.47 to +0.54) [+0.11] => system's
+catch_oe        TE  split +0.19 | st +0.29 mv +0.05 (-0.24) n_mv   42 kept   17% (-79 to 127) ------- | race own +0.00 team +0.33 diff (-0.69 to -0.01) --- | eff +0.33 (+0.22 to +0.42) [+0.15] => system's
+catch_oe        RB  split +0.02 | st -0.04 mv +0.08 (-0.21) n_mv   31 kept -218% (-1374 to 1153) ------- | race own -0.07 team +0.29 diff (-0.75 to +0.00) --- | eff +0.06 (-0.02 to +0.14) [-0.10] => noise
+screen_share    WR  split +0.60 | st +0.54 mv +0.42 (+0.26) n_mv  141 kept   79% (48 to 110) FOLLOWS | race own +0.46 team +0.29 diff (-0.02 to +0.34) --- | eff +0.10 (+0.04 to +0.17) [+0.05] => STYLE
+screen_share    TE  split +0.41 | st +0.52 mv +0.51 (+0.20) n_mv   42 kept   97% (45 to 127) FOLLOWS | race own +0.49 team -0.34 diff (+0.61 to +0.94) OWN | eff +0.04 (-0.06 to +0.14) [+0.07] => STYLE
+screen_share    RB  split +0.35 | st +0.21 mv +0.23 (-0.00) n_mv   31 kept  110% (-3 to 347) ------- | race own +0.09 team +0.08 diff (-0.35 to +0.39) --- | eff +0.19 (+0.08 to +0.30) [+0.08] => usage/scorer
+deep_share      WR  split +0.53 | st +0.61 mv +0.50 (+0.40) n_mv  141 kept   82% (66 to 101) FOLLOWS | race own +0.51 team +0.00 diff (+0.35 to +0.67) OWN | eff +0.04 (-0.02 to +0.10) [+0.04] => STYLE
+deep_share      TE  split +0.43 | st +0.52 mv +0.22 (+0.02) n_mv   42 kept   43% (5 to 84) ------- | race own +0.15 team -0.22 diff (+0.16 to +0.55) OWN | eff +0.23 (+0.11 to +0.35) [+0.06] => usage/scorer
+deep_share      RB  split +0.23 | st +0.21 mv +0.13 (-0.20) n_mv   31 kept   59% (-113 to 295) ------- | race own +0.12 team +0.08 diff (-0.50 to +0.65) --- | eff +0.03 (-0.09 to +0.14) [-0.05] => usage/scorer
+qb_air          QB  split +0.49 | st +0.44 mv +0.34 (+0.09) n_mv   43 kept   77% (22 to 132) FOLLOWS | race own +0.32 team +0.16 diff (-0.24 to +0.47) --- | eff +0.14 (+0.05 to +0.23) [-0.01] => STYLE
+qb_yac          QB  split +0.34 | st +0.48 mv -0.00 (-0.26) n_mv   43 kept   -1% (-49 to 75) ------- | race own -0.01 team -0.00 diff (-0.34 to +0.40) --- | eff +0.35 (+0.26 to +0.44) [+0.26] => system's
+qb_yacoe        QB  split +0.32 | st +0.45 mv -0.07 (-0.31) n_mv   43 kept  -15% (-71 to 54) ------- | race own -0.09 team +0.04 diff (-0.46 to +0.23) --- | eff +0.54 (+0.46 to +0.62) [+0.32] => system's
+qb_cpoe         QB  split +0.37 | st +0.38 mv +0.04 (-0.24) n_mv   43 kept   10% (-69 to 85) ------- | race own -0.01 team +0.15 diff (-0.55 to +0.25) --- | eff +0.72 (+0.68 to +0.77) [+0.31] => system's
+qb_scramble     QB  split +0.71 | st +0.79 mv +0.78 (+0.62) n_mv   43 kept   98% (81 to 112) FOLLOWS | race own +0.82 team +0.07 diff (+0.55 to +0.91) OWN | eff -0.01 (-0.12 to +0.10) [-0.02] => STYLE
+qb_ttt          QB  split +0.69 | st +0.68 mv +0.25 (-0.08) n_mv   43 kept   37% (-14 to 77) ------- | race own +0.27 team +0.26 diff (-0.33 to +0.34) --- | eff +0.10 (-0.01 to +0.20) [+0.00] => usage/scorer
+qb_pressure     QB  split +0.56 | st +0.54 mv +0.12 (-0.15) n_mv   43 kept   22% (-24 to 73) ------- | race own +0.11 team +0.14 diff (-0.36 to +0.23) --- | eff -0.27 (-0.36 to -0.18) [-0.12] => usage/scorer
+qb_screen       QB  split +0.43 | st +0.33 mv +0.10 (-0.14) n_mv   43 kept   32% (-46 to 114) ------- | race own +0.05 team +0.39 diff (-0.72 to +0.13) --- | eff -0.01 (-0.10 to +0.08) [+0.00] => usage/scorer
+qb_deep         QB  split +0.47 | st +0.41 mv +0.29 (-0.00) n_mv   43 kept   69% (2 to 134) ------- | race own +0.26 team +0.26 diff (-0.41 to +0.43) --- | eff +0.12 (+0.03 to +0.20) [-0.02] => usage/scorer
+run_outside     RB  split +0.58 | st +0.56 mv +0.12 (-0.08) n_mv   84 kept   22% (-14 to 55) ------- | race own +0.17 team +0.31 diff (-0.38 to +0.08) --- | eff +0.17 (+0.10 to +0.24) [+0.06] => usage/scorer
+run_middle      RB  split +0.49 | st +0.60 mv +0.02 (-0.10) n_mv   84 kept    4% (-17 to 27) ------- | race own -0.06 team +0.58 diff (-0.82 to -0.40) --- | eff -0.14 (-0.21 to -0.06) [-0.08] => usage/scorer
+tackle_outside  DL  split +0.24 | st +0.45 mv +0.16 (+0.03) n_mv  132 kept   35% (5 to 68) ------- | race own +0.18 team +0.22 diff (-0.25 to +0.17) --- | eff +0.18 (+0.13 to +0.24) [+0.16] => usage/scorer
+tackle_outside  LB  split +0.21 | st +0.29 mv +0.14 (-0.01) n_mv  130 kept   49% (-0 to 104) ------- | race own +0.16 team +0.35 diff (-0.39 to -0.00) --- | eff -0.09 (-0.15 to -0.02) [-0.09] => usage/scorer
+tackle_outside  DB  split +0.24 | st +0.36 mv +0.17 (+0.02) n_mv   93 kept   48% (10 to 91) ------- | race own +0.16 team +0.32 diff (-0.33 to +0.00) --- | eff +0.18 (+0.12 to +0.24) [+0.07] => usage/scorer
+tackle_middle   DL  split +0.20 | st +0.42 mv -0.14 (-0.29) n_mv  132 kept  -32% (-68 to 6) ------- | race own -0.16 team +0.44 diff (-0.75 to -0.44) --- | eff -0.03 (-0.09 to +0.03) [+0.00] => usage/scorer
+tackle_middle   LB  split +0.21 | st +0.52 mv -0.04 (-0.18) n_mv  130 kept   -7% (-34 to 23) ------- | race own +0.03 team +0.54 diff (-0.66 to -0.35) --- | eff +0.02 (-0.05 to +0.09) [-0.03] => usage/scorer
+tackle_middle   DB  split +0.23 | st +0.46 mv +0.12 (-0.06) n_mv   93 kept   27% (-14 to 62) ------- | race own +0.20 team +0.40 diff (-0.42 to +0.06) --- | eff -0.11 (-0.17 to -0.06) [-0.09] => usage/scorer
+assisted_share  DL  split +0.22 | st +0.42 mv +0.30 (+0.16) n_mv  183 kept   71% (40 to 97) FOLLOWS | race own +0.31 team +0.07 diff (+0.04 to +0.42) OWN | eff -0.51 (-0.55 to -0.47) [-0.36] => TALENT
+assisted_share  LB  split +0.17 | st +0.19 mv -0.02 (-0.15) n_mv  180 kept  -11% (-90 to 63) ------- | race own -0.02 team +0.24 diff (-0.42 to -0.09) --- | eff -0.28 (-0.33 to -0.23) [-0.13] => noise
+assisted_share  DB  split +0.31 | st +0.43 mv +0.40 (+0.31) n_mv  303 kept   91% (72 to 114) FOLLOWS | race own +0.39 team +0.17 diff (+0.10 to +0.33) OWN | eff -0.28 (-0.32 to -0.24) [-0.13] => STYLE
+shotgun         QB  split +0.78 | st +0.70 mv -0.00 (-0.26) n_mv   47 kept   -0% (-36 to 39) ------- | race own +0.05 team +0.25 diff (-0.54 to +0.17) --- | eff -0.12 (-0.25 to +0.00) [-0.04] => usage/scorer
+shotgun         RB  split +0.94 | st +0.81 mv +0.66 (+0.51) n_mv   73 kept   81% (65 to 96) FOLLOWS | race own +0.54 team +0.27 diff (+0.02 to +0.49) OWN | eff -0.01 (-0.18 to +0.14) [+0.04] => STYLE
+shotgun         WR  split +0.84 | st +0.71 mv +0.15 (+0.04) n_mv  182 kept   21% (7 to 36) ------- | race own +0.10 team +0.50 diff (-0.58 to -0.21) --- | eff -0.17 (-0.23 to -0.11) [-0.04] => usage/scorer
+shotgun         TE  split +0.92 | st +0.74 mv +0.62 (+0.50) n_mv  104 kept   83% (66 to 97) FOLLOWS | race own +0.61 team +0.20 diff (+0.26 to +0.55) OWN | eff +0.41 (+0.34 to +0.48) [+0.33] => TALENT
+shotgun         OL  split +0.79 | st +0.68 mv +0.12 (+0.01) n_mv  263 kept   18% (2 to 34) ------- | race own +0.11 team +0.46 diff (-0.49 to -0.22) --- | eff +nan (+nan to +nan) [+nan] => team's (no effectiveness measure)
+pers_11         QB  split +0.86 | st +0.64 mv +0.04 (-0.13) n_mv   47 kept    7% (-19 to 33) ------- | race own +0.03 team +0.17 diff (-0.56 to +0.24) --- | eff -0.14 (-0.24 to -0.06) [-0.01] => usage/scorer
+pers_11         RB  split +0.93 | st +0.76 mv +0.55 (+0.36) n_mv   73 kept   72% (49 to 97) FOLLOWS | race own +0.42 team +0.14 diff (-0.03 to +0.58) --- | eff +0.18 (-0.02 to +0.33) [+0.21] => STYLE
+pers_11         WR  split +0.88 | st +0.57 mv +0.11 (-0.02) n_mv  182 kept   19% (-3 to 46) ------- | race own +0.12 team +0.25 diff (-0.30 to +0.07) --- | eff -0.13 (-0.20 to -0.07) [-0.04] => usage/scorer
+pers_11         TE  split +0.93 | st +0.59 mv +0.36 (+0.23) n_mv  104 kept   62% (37 to 87) FOLLOWS | race own +0.37 team +0.25 diff (-0.11 to +0.35) --- | eff +0.28 (+0.21 to +0.35) [+0.23] => STYLE
+pers_11         OL  split +0.84 | st +0.55 mv -0.00 (-0.09) n_mv  263 kept   -1% (-17 to 16) ------- | race own -0.03 team +0.56 diff (-0.70 to -0.46) --- | eff +nan (+nan to +nan) [+nan] => team's (no effectiveness measure)
+pers_heavy      QB  split +0.86 | st +0.56 mv -0.01 (-0.17) n_mv   47 kept   -2% (-31 to 33) ------- | race own -0.02 team +0.19 diff (-0.72 to +0.25) --- | eff +0.15 (+0.04 to +0.25) [+0.01] => usage/scorer
+pers_heavy      RB  split +0.93 | st +0.75 mv +0.54 (+0.34) n_mv   73 kept   71% (46 to 98) FOLLOWS | race own +0.40 team +0.16 diff (-0.01 to +0.46) --- | eff -0.17 (-0.32 to +0.03) [-0.22] => STYLE
+pers_heavy      WR  split +0.89 | st +0.58 mv +0.08 (-0.04) n_mv  182 kept   14% (-7 to 39) ------- | race own +0.09 team +0.21 diff (-0.29 to +0.08) --- | eff +0.17 (+0.11 to +0.23) [+0.10] => usage/scorer
+pers_heavy      TE  split +0.93 | st +0.56 mv +0.36 (+0.22) n_mv  104 kept   64% (39 to 90) FOLLOWS | race own +0.36 team +0.30 diff (-0.20 to +0.29) --- | eff -0.28 (-0.35 to -0.20) [-0.22] => STYLE
+pers_heavy      OL  split +0.85 | st +0.51 mv -0.03 (-0.11) n_mv  263 kept   -6% (-21 to 12) ------- | race own -0.02 team +0.51 diff (-0.65 to -0.40) --- | eff +nan (+nan to +nan) [+nan] => team's (no effectiveness measure)
+nickel_share    DL  split +0.85 | st +0.55 mv +0.04 (-0.08) n_mv  275 kept    7% (-14 to 29) ------- | race own +0.02 team +0.42 diff (-0.54 to -0.24) --- | eff +0.18 (+0.13 to +0.22) [+0.16] => usage/scorer
+nickel_share    LB  split +0.86 | st +0.53 mv +0.18 (+0.04) n_mv  175 kept   35% (8 to 60) ------- | race own +0.18 team +0.26 diff (-0.27 to +0.09) --- | eff -0.08 (-0.13 to -0.02) [-0.18] => usage/scorer
+nickel_share    DB  split +0.86 | st +0.60 mv +0.13 (+0.03) n_mv  329 kept   22% (4 to 39) ------- | race own +0.15 team +0.39 diff (-0.37 to -0.11) --- | eff -0.02 (-0.06 to +0.02) [-0.00] => usage/scorer
+dime_share      DL  split +0.93 | st +0.61 mv +0.11 (-0.00) n_mv  275 kept   18% (-2 to 39) ------- | race own +0.09 team +0.38 diff (-0.45 to -0.11) --- | eff +0.25 (+0.20 to +0.29) [+0.20] => usage/scorer
+dime_share      LB  split +0.92 | st +0.66 mv +0.27 (+0.11) n_mv  175 kept   41% (17 to 64) ------- | race own +0.26 team +0.42 diff (-0.39 to +0.04) --- | eff +0.32 (+0.26 to +0.37) [+0.33] => system's
+dime_share      DB  split +0.91 | st +0.66 mv -0.01 (-0.10) n_mv  329 kept   -2% (-17 to 12) ------- | race own +0.03 team +0.50 diff (-0.57 to -0.38) --- | eff +0.05 (+0.01 to +0.09) [+0.01] => usage/scorer
+field_ttt       QB  split +0.66 | st +0.68 mv +0.18 (-0.12) n_mv   53 kept   27% (-21 to 68) ------- | race own +0.20 team +0.25 diff (-0.33 to +0.28) --- | eff +0.09 (-0.01 to +0.19) [+0.08] => usage/scorer
+field_ttt       RB  split +0.57 | st +0.48 mv +0.10 (-0.07) n_mv   90 kept   21% (-14 to 57) ------- | race own +0.01 team +0.44 diff (-0.67 to -0.18) --- | eff -0.17 (-0.26 to -0.07) [-0.13] => usage/scorer
+field_ttt       WR  split +0.60 | st +0.47 mv +0.07 (-0.06) n_mv  201 kept   16% (-12 to 44) ------- | race own +0.08 team +0.36 diff (-0.49 to -0.10) --- | eff +0.04 (-0.01 to +0.09) [+0.00] => usage/scorer
+field_ttt       TE  split +0.63 | st +0.40 mv +0.04 (-0.12) n_mv  104 kept   10% (-34 to 46) ------- | race own +0.08 team +0.42 diff (-0.55 to -0.13) --- | eff -0.11 (-0.18 to -0.03) [-0.07] => usage/scorer
+field_ttt       OL  split +0.64 | st +0.45 mv -0.00 (-0.09) n_mv  285 kept   -0% (-20 to 19) ------- | race own +0.04 team +0.42 diff (-0.49 to -0.27) --- | eff +nan (+nan to +nan) [+nan] => team's (no effectiveness measure)
+field_ttt       DL  split +0.23 | st +0.28 mv +0.01 (-0.09) n_mv  288 kept    3% (-38 to 42) ------- | race own -0.00 team +0.24 diff (-0.39 to -0.10) --- | eff -0.01 (-0.05 to +0.03) [-0.01] => usage/scorer
+field_ttt       LB  split +0.23 | st +0.24 mv +0.15 (+0.03) n_mv  187 kept   63% (14 to 129) FOLLOWS | race own +0.10 team +0.34 diff (-0.43 to -0.05) --- | eff +0.02 (-0.03 to +0.07) [+0.02] => STYLE
+field_ttt       DB  split +0.20 | st +0.32 mv +0.09 (+0.01) n_mv  372 kept   29% (2 to 56) ------- | race own +0.12 team +0.32 diff (-0.31 to -0.09) --- | eff +0.05 (+0.01 to +0.09) [+0.01] => usage/scorer
+field_pressure  QB  split +0.51 | st +0.51 mv +0.02 (-0.20) n_mv   53 kept    4% (-48 to 59) ------- | race own +0.03 team +0.20 diff (-0.50 to +0.12) --- | eff -0.29 (-0.37 to -0.20) [-0.01] => usage/scorer
+field_pressure  RB  split +0.45 | st +0.38 mv +0.20 (+0.03) n_mv   90 kept   53% (10 to 98) FOLLOWS | race own +0.22 team +0.12 diff (-0.15 to +0.35) --- | eff -0.24 (-0.32 to -0.16) [-0.14] => STYLE
+field_pressure  WR  split +0.43 | st +0.28 mv +0.07 (-0.08) n_mv  201 kept   25% (-27 to 76) ------- | race own +0.08 team +0.21 diff (-0.30 to +0.03) --- | eff -0.05 (-0.10 to +0.01) [-0.02] => usage/scorer
+field_pressure  TE  split +0.41 | st +0.31 mv -0.06 (-0.27) n_mv  104 kept  -18% (-93 to 48) ------- | race own -0.05 team +0.07 diff (-0.41 to +0.17) --- | eff +0.07 (+0.01 to +0.14) [+0.04] => usage/scorer
+field_pressure  OL  split +0.45 | st +0.31 mv +0.05 (-0.06) n_mv  285 kept   18% (-17 to 57) ------- | race own +0.08 team +0.31 diff (-0.35 to -0.09) --- | eff +nan (+nan to +nan) [+nan] => team's (no effectiveness measure)
+field_pressure  DL  split +0.29 | st +0.32 mv +0.06 (-0.04) n_mv  288 kept   20% (-16 to 54) ------- | race own +0.09 team +0.20 diff (-0.24 to -0.00) --- | eff +0.40 (+0.36 to +0.43) [+0.29] => system's
+field_pressure  LB  split +0.25 | st +0.24 mv +0.07 (-0.03) n_mv  187 kept   31% (-14 to 79) ------- | race own +0.08 team +0.27 diff (-0.34 to -0.04) --- | eff +0.20 (+0.15 to +0.24) [+0.12] => usage/scorer
+field_pressure  DB  split +0.21 | st +0.20 mv +0.05 (-0.03) n_mv  372 kept   25% (-17 to 72) ------- | race own +0.08 team +0.21 diff (-0.23 to -0.02) --- | eff +0.07 (+0.03 to +0.10) [+0.04] => usage/scorer
+field_man       QB  split +0.21 | st +0.24 mv +0.04 (-0.13) n_mv   40 kept   18% (-71 to 169) ------- | race own +0.03 team +0.36 diff (-0.60 to +0.00) --- | eff +0.13 (+0.03 to +0.24) [-0.03] => usage/scorer
+field_man       RB  split +0.22 | st +0.35 mv +0.08 (-0.09) n_mv   72 kept   23% (-23 to 70) ------- | race own +0.05 team +0.20 diff (-0.42 to +0.17) --- | eff -0.03 (-0.13 to +0.06) [-0.03] => usage/scorer
+field_man       WR  split +0.21 | st +0.26 mv +0.10 (-0.01) n_mv  138 kept   39% (-6 to 87) ------- | race own +0.09 team +0.40 diff (-0.48 to -0.16) --- | eff -0.04 (-0.10 to +0.02) [-0.07] => usage/scorer
+field_man       TE  split +0.19 | st +0.38 mv +0.10 (-0.06) n_mv   76 kept   27% (-22 to 68) ------- | race own +0.07 team +0.44 diff (-0.55 to -0.20) --- | eff +0.08 (+0.00 to +0.15) [+0.06] => usage/scorer
+field_man       OL  split +0.18 | st +0.27 mv +0.03 (-0.08) n_mv  201 kept   11% (-33 to 55) ------- | race own +0.04 team +0.37 diff (-0.49 to -0.17) --- | eff +nan (+nan to +nan) [+nan] => team's (no effectiveness measure)
+field_man       DL  split +0.71 | st +0.50 mv +0.18 (+0.05) n_mv  212 kept   36% (11 to 61) ------- | race own +0.13 team +0.42 diff (-0.41 to -0.15) --- | eff +0.04 (-0.01 to +0.08) [+0.06] => usage/scorer
+field_man       LB  split +0.71 | st +0.56 mv +0.35 (+0.21) n_mv  154 kept   62% (36 to 83) FOLLOWS | race own +0.26 team +0.39 diff (-0.31 to +0.08) --- | eff +0.13 (+0.07 to +0.19) [+0.13] => STYLE
+field_man       DB  split +0.69 | st +0.56 mv +0.09 (-0.02) n_mv  275 kept   16% (-4 to 34) ------- | race own +0.09 team +0.40 diff (-0.43 to -0.18) --- | eff +0.04 (-0.01 to +0.08) [+0.02] => usage/scorer
+
+== the sort, counted
+  usage/scorer: 43
+  STYLE: 17
+  system's: 8
+  team's (no effectiveness measure): 6
+  TALENT: 6
+  noise: 3
+cells that follow the player: 23 of 80 non-noise (29%; Claude's bet about 40%, 80% 25-55%)
+following cells that go with being effective (talent): 6 of 23 (26%; bet about 30%, 80% 15-50%)
+cells the player owns in the horse race: 14 of 83
+  QB: qb_air STYLE; qb_yac system's; qb_yacoe system's; qb_cpoe system's; qb_scramble STYLE; qb_ttt usage/scorer; qb_pressure usage/scorer; qb_screen usage/scorer; qb_deep usage/scorer; shotgun usage/scorer; pers_11 usage/scorer; pers_heavy usage/scorer; field_ttt usage/scorer; field_pressure usage/scorer; field_man usage/scorer
+  RB: air_target STYLE; yac_catch TALENT; yacoe_catch noise; catch_oe noise; screen_share usage/scorer; deep_share usage/scorer; run_outside usage/scorer; run_middle usage/scorer; shotgun STYLE; pers_11 STYLE; pers_heavy STYLE; field_ttt usage/scorer; field_pressure STYLE; field_man usage/scorer
+  WR: air_target STYLE; yac_catch TALENT; yacoe_catch TALENT; catch_oe system's; screen_share STYLE; deep_share STYLE; shotgun usage/scorer; pers_11 usage/scorer; pers_heavy usage/scorer; field_ttt usage/scorer; field_pressure usage/scorer; field_man usage/scorer
+  TE: air_target system's; yac_catch STYLE; yacoe_catch TALENT; catch_oe system's; screen_share STYLE; deep_share usage/scorer; shotgun TALENT; pers_11 STYLE; pers_heavy STYLE; field_ttt usage/scorer; field_pressure usage/scorer; field_man usage/scorer
+  OL: shotgun team's (no effectiveness measure); pers_11 team's (no effectiveness measure); pers_heavy team's (no effectiveness measure); field_ttt team's (no effectiveness measure); field_pressure team's (no effectiveness measure); field_man team's (no effectiveness measure)
+  DL: tackle_outside usage/scorer; tackle_middle usage/scorer; assisted_share TALENT; nickel_share usage/scorer; dime_share usage/scorer; field_ttt usage/scorer; field_pressure system's; field_man usage/scorer
+  LB: tackle_outside usage/scorer; tackle_middle usage/scorer; assisted_share noise; nickel_share usage/scorer; dime_share system's; field_ttt STYLE; field_pressure usage/scorer; field_man STYLE
+  DB: tackle_outside usage/scorer; tackle_middle usage/scorer; assisted_share STYLE; nickel_share usage/scorer; dime_share usage/scorer; field_ttt usage/scorer; field_pressure usage/scorer; field_man usage/scorer
+
+== H194: assisted tackle share, all defenders pooled (position and season average out)
+pairs 2990, movers 695; stayers r +0.38, movers r +0.29 (90% +0.22 to +0.35); kept 76% (61 to 94); follows: True
+race (movers): own +0.29, new team's last +0.17; own minus team 90% +0.03 to +0.21; owned by the player: True
+H194 as registered (follows AND the race won by the player): HELD
+the scorer (P35): a stadium's assisted share, all teams tackling there, repeats r +0.76 season to season (254 pairs); a defense's on the road r +0.13 (256)
+added after the first run, road games only (12+ road tackles both seasons): pairs 2612, movers 582; stayers +0.23, movers +0.16 (90% +0.10 to +0.22); kept 70% (39 to 103)
+    DL: pairs 706, movers 146; stayers +0.23, movers +0.18; kept 81%
+    LB: pairs 745, movers 172; stayers +0.09, movers -0.01; kept -11%
+    DB: pairs 1161, movers 264; stayers +0.32, movers +0.24; kept 76%
+
+== H196: NGS separation (target-weighted over NGS weeks), WR and TE
+WR: 905 player-seasons; pairs 558, movers 112; stayers +0.52, movers +0.58 (90% +0.47 to +0.67); kept 111% (92 to 131); follows: True
+    with yards a pass snap: raw r +0.05 (-0.02 to +0.12); depth held fixed r +0.08 (+0.02 to +0.15); separation with depth r -0.51; effective (depth fixed): False
+H196 as worded (follows AND effective, WR): failed; follows part held
+TE: 289 player-seasons; pairs 160, movers 26; stayers +0.37, movers +0.45 (90% +0.13 to +0.68); kept 121% (31 to 233); follows: True
+    with yards a pass snap: raw r -0.12 (-0.22 to -0.03); depth held fixed r +0.06 (-0.03 to +0.15); separation with depth r -0.44; effective (depth fixed): False
