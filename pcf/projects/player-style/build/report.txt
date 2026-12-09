@@ -1,0 +1,175 @@
+player-style build: 270,258 player-game rows, seasons 2009-2024 (participation's measures 2016 on; over-expected measures refit on earlier seasons, 2011 on); 27,741 player-seasons; the 2025 vault closed
+
+== The sort, walk-forward: for each season S the cells that follow the player, from pairs whose next season is S or earlier
+  82 candidate cells (RB personnel cells out); portable as of 2020 (the training seasons): 17; as of 2024: 20
+  air_target       WR  pairs   892 movers  167 stayers +0.70 movers +0.52 (lo +0.40) kept    75% PORTABLE  (starting table)
+  air_target       TE  pairs   335 movers   54 stayers +0.57 movers +0.21 (lo -0.00) kept    37% --------
+  air_target       RB  pairs   269 movers   33 stayers +0.57 movers +0.45 (lo +0.18) kept    79% PORTABLE  (starting table)
+  yac_catch        WR  pairs   892 movers  167 stayers +0.37 movers +0.35 (lo +0.20) kept    93% PORTABLE  (starting table)
+  yac_catch        TE  pairs   335 movers   54 stayers +0.45 movers +0.14 (lo -0.08) kept    31% --------  (starting table)
+  yac_catch        RB  pairs   269 movers   33 stayers +0.13 movers +0.02 (lo -0.19) kept    14% --------
+  yacoe_catch      WR  pairs   726 movers  139 stayers +0.24 movers +0.24 (lo +0.07) kept   100% PORTABLE  (starting table)
+  yacoe_catch      TE  pairs   270 movers   45 stayers +0.36 movers +0.02 (lo -0.20) kept     5% --------
+  yacoe_catch      RB  pairs   223 movers   30 stayers -0.00 movers +0.07 (lo -0.11) kept -3523% --------
+  catch_oe         WR  pairs   726 movers  139 stayers +0.28 movers +0.21 (lo +0.08) kept    76% PORTABLE
+  catch_oe         TE  pairs   270 movers   45 stayers +0.27 movers +0.23 (lo -0.05) kept    84% --------
+  catch_oe         RB  pairs   223 movers   30 stayers +0.07 movers +0.18 (lo -0.06) kept   251% --------
+  screen_share     WR  pairs   328 movers   70 stayers +0.47 movers +0.55 (lo +0.36) kept   117% PORTABLE  (starting table)
+  screen_share     TE  pairs   109 movers   16 stayers +0.46 movers +0.43 (lo -0.12) kept    92% --------
+  screen_share     RB  pairs   107 movers   13 stayers +0.21 movers +0.23 (lo -0.18) kept   113% --------
+  deep_share       WR  pairs   328 movers   70 stayers +0.67 movers +0.45 (lo +0.30) kept    68% PORTABLE  (starting table)
+  deep_share       TE  pairs   109 movers   16 stayers +0.61 movers +0.31 (lo +0.09) kept    51% PORTABLE
+  deep_share       RB  pairs   107 movers   13 stayers +0.29 movers -0.10 (lo -0.40) kept   -35% --------
+  qb_air           QB  pairs   317 movers   43 stayers +0.43 movers +0.24 (lo -0.02) kept    57% --------  (starting table)
+  qb_yac           QB  pairs   317 movers   43 stayers +0.29 movers +0.01 (lo -0.25) kept     4% --------
+  qb_yacoe         QB  pairs   260 movers   33 stayers +0.28 movers -0.41 (lo -0.69) kept  -146% --------
+  qb_cpoe          QB  pairs   260 movers   33 stayers +0.52 movers -0.07 (lo -0.37) kept   -14% --------
+  qb_scramble      QB  pairs   317 movers   43 stayers +0.83 movers +0.81 (lo +0.69) kept    98% PORTABLE  (starting table)
+  qb_ttt           QB  pairs   114 movers   19 stayers +0.59 movers +0.12 (lo -0.21) kept    21% --------
+  qb_pressure      QB  pairs   114 movers   19 stayers +0.46 movers -0.14 (lo -0.50) kept   -30% --------
+  qb_screen        QB  pairs   114 movers   19 stayers +0.37 movers +0.00 (lo -0.31) kept     1% --------
+  qb_deep          QB  pairs   114 movers   19 stayers +0.42 movers +0.28 (lo -0.12) kept    68% --------
+  run_outside      RB  pairs   509 movers   91 stayers +0.66 movers +0.15 (lo -0.01) kept    23% --------
+  run_outside      QB  pairs    11 movers    0 stayers +nan movers +nan (lo +nan) kept   nan% --------
+  run_middle       RB  pairs   509 movers   91 stayers +0.65 movers +0.11 (lo -0.06) kept    17% --------
+  run_middle       QB  pairs    11 movers    0 stayers +nan movers +nan (lo +nan) kept   nan% --------
+  assisted_road    DL  pairs   914 movers  148 stayers +0.25 movers +0.19 (lo +0.06) kept    75% PORTABLE  (starting table)
+  assisted_road    LB  pairs   991 movers  172 stayers +0.15 movers +0.02 (lo -0.08) kept    13% --------
+  assisted_road    DB  pairs  1515 movers  315 stayers +0.34 movers +0.29 (lo +0.18) kept    85% PORTABLE  (starting table)
+  tackle_out_road  DL  pairs   639 movers   94 stayers +0.24 movers +0.20 (lo +0.04) kept    86% PORTABLE
+  tackle_out_road  LB  pairs   769 movers  120 stayers +0.12 movers +0.11 (lo -0.05) kept    91% --------
+  tackle_out_road  DB  pairs   456 movers   81 stayers +0.21 movers +0.06 (lo -0.12) kept    29% --------
+  tackle_mid_road  DL  pairs   639 movers   94 stayers +0.06 movers -0.22 (lo -0.35) kept  -383% --------
+  tackle_mid_road  LB  pairs   769 movers  120 stayers +0.16 movers +0.16 (lo +0.04) kept   102% --------
+  tackle_mid_road  DB  pairs   456 movers   81 stayers +0.14 movers +0.04 (lo -0.15) kept    26% --------
+  shotgun          QB  pairs   118 movers   21 stayers +0.67 movers -0.03 (lo -0.40) kept    -5% --------
+  shotgun          WR  pairs   385 movers   87 stayers +0.69 movers +0.15 (lo +0.00) kept    22% --------
+  shotgun          TE  pairs   207 movers   50 stayers +0.78 movers +0.48 (lo +0.25) kept    61% PORTABLE
+  shotgun          OL  pairs   651 movers  133 stayers +0.66 movers +0.30 (lo +0.17) kept    46% --------
+  pers_11          QB  pairs   118 movers   21 stayers +0.58 movers +0.15 (lo -0.12) kept    26% --------
+  pers_11          WR  pairs   385 movers   87 stayers +0.54 movers +0.19 (lo -0.02) kept    35% --------
+  pers_11          TE  pairs   207 movers   50 stayers +0.64 movers +0.20 (lo -0.04) kept    31% --------
+  pers_11          OL  pairs   651 movers  133 stayers +0.53 movers +0.01 (lo -0.10) kept     2% --------
+  pers_heavy       QB  pairs   118 movers   21 stayers +0.50 movers +0.02 (lo -0.28) kept     4% --------
+  pers_heavy       WR  pairs   385 movers   87 stayers +0.59 movers +0.12 (lo -0.13) kept    20% --------
+  pers_heavy       TE  pairs   207 movers   50 stayers +0.60 movers +0.23 (lo +0.01) kept    38% --------
+  pers_heavy       OL  pairs   651 movers  133 stayers +0.52 movers -0.01 (lo -0.14) kept    -1% --------
+  nickel_share     DL  pairs   562 movers  126 stayers +0.59 movers +0.04 (lo -0.15) kept     6% --------
+  nickel_share     LB  pairs   388 movers   70 stayers +0.58 movers +0.21 (lo +0.01) kept    36% --------
+  nickel_share     DB  pairs   679 movers  162 stayers +0.68 movers +0.11 (lo -0.04) kept    16% --------
+  dime_share       DL  pairs   562 movers  126 stayers +0.64 movers +0.04 (lo -0.09) kept     6% --------
+  dime_share       LB  pairs   388 movers   70 stayers +0.70 movers +0.45 (lo +0.25) kept    65% PORTABLE
+  dime_share       DB  pairs   679 movers  162 stayers +0.72 movers -0.02 (lo -0.15) kept    -3% --------
+  field_ttt        QB  pairs   127 movers   26 stayers +0.60 movers +0.19 (lo -0.25) kept    33% --------
+  field_ttt        RB  pairs   196 movers   41 stayers +0.42 movers +0.10 (lo -0.10) kept    23% --------
+  field_ttt        WR  pairs   413 movers   94 stayers +0.42 movers +0.19 (lo -0.01) kept    46% --------
+  field_ttt        TE  pairs   208 movers   51 stayers +0.40 movers -0.09 (lo -0.29) kept   -24% --------
+  field_ttt        OL  pairs   683 movers  145 stayers +0.47 movers +0.07 (lo -0.05) kept    15% --------
+  field_ttt        DL  pairs   593 movers  136 stayers +0.21 movers -0.06 (lo -0.19) kept   -30% --------
+  field_ttt        LB  pairs   392 movers   73 stayers +0.22 movers +0.16 (lo -0.05) kept    75% --------
+  field_ttt        DB  pairs   725 movers  179 stayers +0.28 movers +0.02 (lo -0.10) kept     9% --------
+  field_pressure   QB  pairs   127 movers   26 stayers +0.42 movers +0.08 (lo -0.20) kept    20% --------
+  field_pressure   RB  pairs   196 movers   41 stayers +0.31 movers +0.15 (lo -0.05) kept    50% --------
+  field_pressure   WR  pairs   413 movers   94 stayers +0.27 movers +0.25 (lo +0.05) kept    92% PORTABLE
+  field_pressure   TE  pairs   208 movers   51 stayers +0.25 movers +0.20 (lo -0.02) kept    80% --------
+  field_pressure   OL  pairs   683 movers  145 stayers +0.26 movers +0.04 (lo -0.11) kept    16% --------
+  field_pressure   DL  pairs   593 movers  136 stayers +0.27 movers +0.03 (lo -0.09) kept    11% --------
+  field_pressure   LB  pairs   392 movers   73 stayers +0.29 movers +0.18 (lo +0.00) kept    61% PORTABLE
+  field_pressure   DB  pairs   725 movers  179 stayers +0.19 movers +0.03 (lo -0.10) kept    15% --------
+  field_man        QB  pairs    62 movers   13 stayers +0.36 movers +0.18 (lo -0.30) kept    48% --------
+  field_man        RB  pairs    96 movers   23 stayers +0.36 movers +0.15 (lo -0.20) kept    42% --------
+  field_man        WR  pairs   196 movers   32 stayers +0.34 movers +0.07 (lo -0.24) kept    20% --------
+  field_man        TE  pairs   103 movers   27 stayers +0.41 movers +0.17 (lo -0.10) kept    43% --------
+  field_man        OL  pairs   317 movers   64 stayers +0.36 movers -0.02 (lo -0.19) kept    -6% --------
+  field_man        DL  pairs   289 movers   66 stayers +0.62 movers +0.29 (lo +0.05) kept    46% --------
+  field_man        LB  pairs   192 movers   41 stayers +0.68 movers +0.46 (lo +0.22) kept    67% PORTABLE
+  field_man        DB  pairs   355 movers   90 stayers +0.68 movers -0.02 (lo -0.20) kept    -3% --------
+  B7: starting cells kept as portable as of 2020: 9 of 11 (bet: 8+ of the 10-11 listed); lost: [('qb_air', 'QB'), ('yac_catch', 'TE')]
+  B8: portable cells outside the starting table: 8: [('catch_oe', 'WR'), ('deep_share', 'TE'), ('tackle_out_road', 'DL'), ('shotgun', 'TE'), ('dime_share', 'LB'), ('field_pressure', 'WR'), ('field_pressure', 'LB'), ('field_man', 'LB')]
+
+== Rung 2: the shrunk rate, one season against three (decay 0.5), forecasting each measure's own next season (pairs with next season 2021-2024, the 2020 cell list)
+  one-season shrunk against raw: +24.7% of weighted squared error (90% +20.0 to +29.2; 6155 cell-rows)
+  three-season shrunk against raw: +30.9% of weighted squared error (90% +26.1 to +35.4; 6155 cell-rows)
+  three-season shrunk against the position-and-role mean: +33.7% of weighted squared error (90% +24.1 to +41.3; 6155 cell-rows)
+  three seasons against one: +8.3% of weighted squared error (90% +4.9 to +11.1; 6155 cell-rows)
+  shipped variant: three seasons (decay 0.5) (a tie goes to one season)
+    air_target       WR  rows  366: against raw  +29.3% (+22.4 to +36.8); against the role mean  +37.7% (+27.7 to +45.5)
+    air_target       RB  rows  134: against raw  +35.3% (+16.0 to +46.0); against the role mean  +24.5% (-16.5 to +52.6)
+    yac_catch        WR  rows  366: against raw  +32.1% (+24.1 to +39.3); against the role mean  +31.3% (+14.4 to +47.8)
+    yacoe_catch      WR  rows  366: against raw  +40.1% (+33.9 to +45.8); against the role mean  +20.4% (+4.4 to +33.0)
+    catch_oe         WR  rows  366: against raw  +46.2% (+40.1 to +51.2); against the role mean  +10.6% (+3.6 to +18.0)
+    screen_share     WR  rows  366: against raw  +22.8% (+14.6 to +30.6); against the role mean  +19.5% (+7.0 to +29.7)
+    deep_share       WR  rows  366: against raw  +30.4% (+25.8 to +35.3); against the role mean  +26.8% (+15.0 to +38.2)
+    deep_share       TE  rows  146: against raw  +43.2% (+35.4 to +50.2); against the role mean   +9.0% (-5.7 to +25.1)
+    qb_scramble      QB  rows  126: against raw  +23.0% (+15.5 to +31.4); against the role mean  +62.1% (+46.7 to +72.2)
+    assisted_road    DL  rows  451: against raw  +49.2% (+45.3 to +52.6); against the role mean   +2.8% (-1.7 to +7.4)
+    assisted_road    DB  rows  654: against raw  +40.2% (+36.8 to +44.0); against the role mean  +11.2% (+6.4 to +15.3)
+    tackle_out_road  DL  rows  358: against raw  +46.8% (+37.4 to +55.1); against the role mean   +3.4% (+0.5 to +6.8)
+    shotgun          TE  rows  251: against raw   +8.4% (+1.4 to +15.3); against the role mean  +31.0% (+17.5 to +45.0)
+    dime_share       LB  rows  447: against raw  +12.3% (+7.4 to +16.4); against the role mean  -18.5% (-41.9 to -0.2)
+    field_pressure   WR  rows  453: against raw  +33.4% (+29.8 to +37.1); against the role mean   -9.5% (-17.2 to -0.9)
+    field_pressure   LB  rows  473: against raw  +42.8% (+38.2 to +46.7); against the role mean   -8.1% (-13.8 to -1.8)
+    field_man        LB  rows  466: against raw  +19.9% (+16.1 to +24.0); against the role mean   +0.8% (-10.0 to +12.1)
+  B4: shrunk clearly beats raw in 17 of 17 cells; B5: clearly beats the role mean in 10 of 17
+
+== The no-noise target: movers' next-season yards in the crude yardstick's units, test seasons 2021-2024; 1557 pairs 2016-2024 (QB 230, RB 441, TE 233, WR 653); the 2020 cell list
+  held-out rows: 171 movers, 616 stayers
+  rung 1, last season's raw rates beside the baseline against the baseline, movers: +0.26 points (90% -1.07 to +1.82; 171 rows)
+  rung 1, last season's raw rates beside the baseline against the baseline, stayers: -0.31 points (90% -0.91 to +0.35; 616 rows)
+  rung 3, ridge on the shrunk table beside the baseline against the baseline, movers: +0.37 points (90% -0.96 to +1.88; 171 rows)
+  rung 3, ridge on the shrunk table beside the baseline against the baseline, stayers: +0.29 points (90% -0.46 to +1.07; 616 rows)
+  roles-archetypes' space refit without the table (control) against the baseline, movers: +0.00 points (90% +0.00 to +0.00; 171 rows)
+  roles-archetypes' space refit without the table (control) against the baseline, stayers: +0.00 points (90% +0.00 to +0.00; 616 rows)
+  rung 4, the table as extra coordinates in the refit space against the baseline, movers: +1.27 points (90% -0.97 to +3.71; 171 rows)
+  rung 4, the table as extra coordinates in the refit space against the baseline, stayers: +0.13 points (90% -0.94 to +1.27; 616 rows)
+  baseline's share of the movers' squared error removed: 12.5%
+  rung 4 against rung 3, movers: +0.90 points (90% -0.85 to +2.57; 171 rows); rung 4 against the refit without the table, movers: +1.27 points (90% -0.97 to +3.71; 171 rows); rung 4 against the shipped roles-archetypes (the baseline), movers: +1.27 points (90% -0.97 to +3.71; 171 rows)
+  rung 3 (shrunk) against rung 1 (raw), movers: +0.12 points (90% -0.93 to +1.15; 171 rows)
+
+  gains by group and by season, movers (rung 3; rung 4 beside)
+    WR: rung 3 +1.42 points (90% -1.44 to +4.50; 70 rows); rung 4 +2.37 points (90% -2.71 to +7.95; 70 rows)
+    TE: rung 3 +0.25 points (90% -5.09 to +4.87; 25 rows); rung 4 -1.96 points (90% -6.95 to +3.38; 25 rows)
+    RB: rung 3 -0.40 points (90% -1.39 to +0.63; 52 rows); rung 4 +1.09 points (90% -0.88 to +3.29; 52 rows)
+    QB: rung 3 -0.76 points (90% -2.21 to +2.59; 24 rows); rung 4 +0.00 points (90% +0.00 to +0.00; 24 rows)
+    2021: 45 movers; rung 3 +0.18 (-1.54 to +3.30); rung 4 +2.33 (-0.77 to +6.49)
+    2022: 39 movers; rung 3 -0.11 (-2.14 to +2.88); rung 4 -2.12 (-6.66 to +3.11)
+    2023: 43 movers; rung 3 -0.18 (-4.77 to +4.40); rung 4 +0.31 (-4.81 to +5.50)
+    2024: 44 movers; rung 3 +1.51 (-1.34 to +4.99); rung 4 +4.54 (+1.18 to +8.96)
+  seasons where rung 3 is above zero: 2 of 4
+  without the RB group (the brief's flag): rung 3 +0.75 points (90% -1.15 to +2.99; 119 rows); rung 4 +1.36 points (90% -1.69 to +5.20; 119 rows)
+
+  shuffled null: 19 copies (a player's table handed to another player of his group and season, in training and test rows), each through the same walk; the real gain must be above zero and beat every copy
+  shr: real +0.37; copies -0.68, -0.48, -0.36, -0.28, +1.53 (top 5 of 19); beats 18 of 19; counts: False
+  struct: real +1.27; copies -0.07, -0.06, +0.14, +0.33, +1.10 (top 5 of 19); beats 19 of 19; counts: False
+  absolute error on movers: baseline 0.7348, with the table 0.7268 (+1.09%)
+
+== The earlier-seasons check (W14): movers whose next season is 2019 or 2020, each season's cell list from the sort through the season before, training pairs from 2016
+  rung 3 against the baseline: -1.68 points (90% -5.88 to +2.92; 68 rows); rung 4: +1.03 points (90% -3.67 to +5.94; 68 rows); reverses (interval wholly below zero): rung 3 False, rung 4 False
+
+== Does each portable cell (the 2020 list) still follow on the held-out pairs (next season 2021-2024)?
+  air_target       WR  movers   70 stayers +0.66 movers +0.62 (lo +0.46) kept    94% follows
+  air_target       RB  movers   18 stayers +0.44 movers +0.44 (lo -0.03) kept   100% does not
+  yac_catch        WR  movers   70 stayers +0.56 movers +0.25 (lo +0.02) kept    43% does not
+  yacoe_catch      WR  movers   70 stayers +0.37 movers +0.19 (lo -0.01) kept    51% does not
+  catch_oe         WR  movers   70 stayers +0.29 movers -0.05 (lo -0.25) kept   -17% does not
+  screen_share     WR  movers   70 stayers +0.58 movers +0.31 (lo +0.03) kept    54% follows
+  deep_share       WR  movers   70 stayers +0.54 movers +0.53 (lo +0.37) kept    97% follows
+  deep_share       TE  movers   25 stayers +0.43 movers +0.24 (lo -0.20) kept    55% does not
+  qb_scramble      QB  movers   24 stayers +0.80 movers +0.79 (lo +0.54) kept    99% follows
+  assisted_road    DL  movers   76 stayers +0.20 movers +0.08 (lo -0.08) kept    40% does not
+  assisted_road    DB  movers  131 stayers +0.29 movers +0.27 (lo +0.12) kept    95% follows
+  tackle_out_road  DL  movers   59 stayers +0.23 movers +0.08 (lo -0.17) kept    35% does not
+  shotgun          TE  movers   54 stayers +0.70 movers +0.72 (lo +0.62) kept   103% follows
+  dime_share       LB  movers  105 stayers +0.60 movers +0.02 (lo -0.17) kept     4% does not
+  field_pressure   WR  movers  107 stayers +0.29 movers -0.09 (lo -0.26) kept   -33% does not
+  field_pressure   LB  movers  114 stayers +0.17 movers +0.01 (lo -0.12) kept     8% does not
+  field_man        LB  movers  113 stayers +0.47 movers +0.29 (lo +0.13) kept    62% follows
+  B9/B10: 7 of 17 still follow (41%)
+
+== B15: the 80% interval on a shrunk rate holds next season's measured (season-mean-adjusted) rate in 40% of held-out rows (an interval for the true rate, so next season's own noise is not in it)
+
+== B14, the crude yardstick (receiving, rest of season, beside participation): last season's shrunk table for 10 pass-catcher cells as extra columns; 19 copies shuffled within season
+  adds -0.20% of the squared error (90% -0.33 to -0.08); range score -0.03%; copies' best +0.06%; neutral; counts: False (36125 rows)
+
+== The table: 26,022 rows, 4,080 players, seasons 2010-2024; 20 portable cells as of 2024
+  cells as of 2024: air_target WR; air_target RB; yac_catch WR; yac_catch TE; yacoe_catch WR; catch_oe WR; screen_share WR; screen_share TE; deep_share WR; qb_air QB; qb_scramble QB; assisted_road DL; assisted_road DB; tackle_out_road DL; shotgun TE; pers_11 TE; pers_heavy TE; field_ttt LB; field_pressure RB; field_man LB

@@ -970,11 +970,23 @@ projects:
   - id: player-style
     name: Player style
     phase: 1
-    status: brief
+    status: validating
     horizon: next
     cadence: [offseason_events, retrospective]
     depends_on: [voe, roles-archetypes, participation, qb-talent, timeline]
+    history_runs:  # the walk-forward table downstream models read (decision 0037)
+      table: {1: a4b17b674f4246958f1e28077f274d10}
     summary: "What belongs to the player and what to his team (retro 10's pitch A, picked by the CEO 2026-12-08; kicked off first): each player's portable style and his team-dependent efficiency, split by movers (labor economics' two-way fixed effects, AKM), with style types clustered. Joins F440-F442, F591, F625, F626, F640-F644, H193, I173, I591, P33 and dreams I670-I673, I676, I678 (D10). Feeds player-opportunity for movers and rookies, fantasy-projections' offseason board and dynasty-values. Odds at the pitch: 85% a go, 35% it ships something used downstream."
+    interface:
+      inputs: "play.pbp and play.participation, player_game.roster (retrospective view), 2009-2024 (participation's measures 2016 on); roles-archetypes' history (run 696a3f0b) for the role and the baseline; the 2025 vault closed"
+      outputs: "outputs/player-style/<run_id>/history.parquet: keyed gsis_id, season, measure, group; team, role, chances, raw (rate), mu, k, reliability, shrunk with shrunk_lo and shrunk_hi (80%), shrunk_c, share_kept and movers_behind and stayers_repeat (the cell's movers design through that season), as_of, train_end, cadence. Only cells that follow the player by the sort through that season. cells.parquet: the 2024 sort of all 82 cells"
+      grain: player-season, per portable measure and position group
+      interval: seasons 2010-2024 (play-by-play measures 2009 on, over-expected 2011 on, participation's 2016 on)
+      cadence: retrospective
+      known_at: the day after the Super Bowl, for the whole season
+      model: "empirical Bayes, three seasons (decay 0.5), one k per cell; no model registered. Held-out: the table adds +0.37 points beside the baseline on movers 2021-2024 (rung 3, 90% -0.96 to +1.88), +1.27 (-0.97 to +3.71) as extra coordinates in a refit of roles-archetypes' space; neither clears zero or counts against its shuffled copies. Ships as a descriptive table."
+      how_to_use: "As portable style features: read shrunk (with its interval), not raw. Only the cells that still follow on held-out seasons (WR depth, screen and deep share; QB scramble rate; DB road assisted share; TE shotgun share; LB man share on the field) are worth carrying. Do not expect a forecast gain on movers beside the player's own last season and roles-archetypes (RESULTS). Train only on this walk-forward history (rule e)"
+      feeds: roles-archetypes (a later revision tests the coordinates), player-opportunity, fantasy-projections offseason board
 
   - id: scorekeeper
     name: Scorekeeper
