@@ -58,3 +58,64 @@ Plain facts: what we have, its years and level of detail, and when it's known. N
 - the money and ticket splits (who bet what);
 - limits and the books' own power ratings;
 - the time a piece of news reached the market, as opposed to the time a report file changed.
+
+## CEO hunches (2026-12-08, word for word)
+
+The CEO asked for prompts first ("Can you help me with ideas for hunches?"). Claude gave ten open questions with no side taken. The claims, sides and confidences below are the CEO's.
+
+| # | Hunch | CEO | Claude (as worded) | Data wall (W26) |
+|---|---|---|---|---|
+| H199 | "I am 30% confident that popular teams have a line that favors them more often than the unpopular teams." | 30% | 25%; about −0.4 points a game for popular teams (80% −1.2 to +0.3) | Popularity isn't in free data. The stand-in is the previous season's national TV games, from the schedule. |
+| H200 | "I am 25% confident that after large victories and defeats the next game line is skewed toward recency bias, yet elo may not see the large victory as impressive especially if there were a lot of turnovers." | 25% | 25%; about 0.5 points of swing-back (80% −0.3 to +1.5) | Observable: closing lines and results. |
+| H201 | "I am 60% confident that recent games with many turnovers are weighed too heavily in the next game's line." | 60% | 35%; a team +3 or better on turnovers covers by about −0.5 next (80% −1.5 to +0.4) | Observable: turnovers in play-by-play from 1999. |
+| H202 | "I would hope that voe carries information that the market incorrectly calculates like a backup qb starting or a strong defensive player returning from injury, so I am only 20% confident." | 20% | 25%; disagreements of 1.5+ points cover about 53% (80% 48% to 58%). Side bets: QB changes 35%, a defender returning 10% | Who plays is known from the injury report and inactives (availability). VOE comes from its walk-forward history. |
+
+**Claude's plain twin** (a conditional claim gets one): **I679.** Does the line overreact to the last game at all, with no size condition? 25%.
+
+**Why my numbers sit where they do:**
+- **H201 is the one I'd most like to be wrong about.** Turnovers are mostly luck, and the betting literature says the market already discounts them. Still, the CEO's 60% is the highest odds on the board, so it's a real disagreement.
+- **H202 has a head start:** I241 found the market moves the spread 0.55 per point of QB value while the margin moves 0.80.
+- **H199's stand-in is weak.** National TV games are partly a reward for being good, so the test must hold team quality fixed (Elo).
+
+## Methods (football claims first; my picks, with the veto list below)
+
+Every test reads the **margin beyond the closing spread** (the team's margin plus its spread) as the target. **The second outcome** (W32) is the **margin beyond Elo's forecast**. It tells "the line is wrong" apart from "the line and Elo are both wrong". Intervals are 90%, from a bootstrap over games (a game's two teams move together). Seasons are 1999-2024, with spread prices from 2007, and the 2025 vault stays sealed.
+
+1. **H199, the popular side.**
+   - **The stand-in:** each team's count of national TV games (Thursday, Sunday and Monday night, and the late national Sunday window) in the previous season's schedule. The top 8 are "popular".
+   - **The test:** their margin beyond the spread against the rest, with Elo's rating difference held fixed.
+   - **Holds when** the popular teams' margin is lower with its interval below 0.
+2. **H200 and I679, recency.**
+   - **The tests:** the next game's margin beyond the spread, on the last game's margin beyond the spread. H200 uses only games after a 14+ point miss (either way); I679 uses every game.
+   - **H200 holds when** the slope is below 0 with its interval below 0.
+   - **The Elo part:** the same on the margin beyond Elo, with the blowout split by its turnover margin.
+3. **H201, turnovers.**
+   - **The test:** the next game's margin beyond the spread, on the last game's turnover margin (giveaways against takeaways), with the last game's margin beyond the spread held fixed. The second control keeps H201 apart from H200.
+   - **Holds when** the slope is below 0 with its interval below 0.
+4. **H202, VOE's lineup news.**
+   - **The input:** the VOE value of who plays against who usually plays, for each team and game (availability's who-plays, VOE's walk-forward values).
+   - **The test:** the margin beyond the spread on the difference between the two teams.
+   - **Holds when** the slope is above 0 with its interval above 0. The cover rate where VOE and the line disagree by 1.5+ points is reported against 52.4% (−110).
+   - **Side bets:** QB changes, and defensive starters returning.
+5. **Exploratory: the line's own move as an event study** (2023-2024, about 476 games with ESPN BET's open and close).
+   - **Does the move from open to close follow the week's news?** The news is injuries ruled out (by VOE value) and the wind forecast.
+   - **Does the result keep going the same way after the close?** That would be drift, finance's under-reaction.
+   - **This is small and discovery only.** It also tests I150 (the open-to-close move as a target), from the backlog.
+
+**The backlog look** (before the run): I150, I241 and I211 fit. I150 is method 5, I241 is H202's QB side bet, and I211 (the live wind bet) is scored after 2026, not here.
+
+**Technical calls (veto list):**
+- the margin beyond the closing spread as the target, because nflverse's close is one consensus with no named book;
+- a game's two rows are bootstrapped together;
+- popularity's stand-in is the previous season's national TV games;
+- a "large" result is 14+ points beyond the spread;
+- a cover at −110 is the bar (52.4%).
+
+## What we expect (W16)
+
+**The favourite-longshot bias, run backwards.** The racing crowd leans the same wrong way for decades, but the NFL market is deeper, and its books set the price, not the crowd. We expect:
+- most of these leans to be smaller than the vig: margins beyond the spread within ±0.5 points, cover rates within 50-54%;
+- the market to take turnovers and last week's result about right;
+- the one place with a head start to be QB lineup news (I241).
+
+The noise ceiling comes first. The margin beyond the spread has an sd of 13.2 points, and the line already removes everything the season's information can. So the room is tiny, and any gain is read against it.
