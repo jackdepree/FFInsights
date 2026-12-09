@@ -2,7 +2,7 @@
 
 > Retro 10's pitch C, picked by the CEO on 2026-12-08 ("I think we should go with all three, A, B, and C"). Kicked off the same day, after player-style's brief (the CEO: "Scorekeeper"). W34: the pitch gave the gap and a method; the hunches come from the CEO, here, before any research.
 
-**Status:** draft (kickoff, 2026-12-08: the usual way, analogies, the data menu; waiting for the CEO's hunches) · **Layer:** expert · **Cadence:** retrospective, then in_season (from the pitch)
+**Status:** agreed in direction, 2026-12-08 (the CEO, after the second look: "I like the full cleaning expert option"). The no-noise target below awaits the CEO's approval · **Layer:** expert · **Cadence:** retrospective, then in_season (the stadium effects fit on completed seasons are known before kickoff)
 
 ## The usual way
 
@@ -186,3 +186,79 @@ The CEO added a method: "I think we could also weigh road games heavier than hom
    - On the seven linked columns: Claude 80% road-weighted beats plain (interval above 0) on at least 3 of the 4 strong ones; 50% road-only beats road-weighted; 55% cleaned is at least as good as road-weighted.
    - On the unlinked columns (air yards, depth, YAC, tackles for loss): 70% plain ties or wins, since road games halve the sample.
    - Size on the strong columns: road-weighted r about +0.10 over plain (80% +0.03 to +0.20).
+
+## The agreed brief (2026-12-08, after the exploration)
+
+The CEO's direction: **the full cleaning expert** ("I like the full cleaning expert option"). It ships three things:
+- a cleaned value on every play for the crew's columns;
+- a reliability for each column and season;
+- the recorder-break table.
+
+The CEO's road-weighting rule stays beside it, as the simple baseline it must match.
+
+### The question
+For each charted column, how much of what the play-by-play says is the stadium's stat crew, and what would the column read with the crew taken out?
+
+### Why it matters
+- **The crew's columns are read as football today.** Run location and gap, pass location and assisted tackles feed line-play, dline-play, dline-run, context, schemes-v2 and player-style. Each of them fits part of a stadium today.
+- **A model reading the raw columns keeps only 30-56% of its slope** on the strong four.
+- **The break table stops season shifts from being read as football:** pressure in 2018, man coverage in 2023, assisted tackles in 2021.
+
+### Terms (new)
+- **Crew effect:** a stadium's lean on a column in a season. It's the mean of its home team's home-minus-road differences on offense and on defense (the second look's design), so the home team's own scheme cancels.
+- **Cleaned column:** the play's value less its stadium's crew effect, fit on earlier seasons only (W27) and shrunk toward 0 by the seasons behind it.
+- **Reliability:** the share of a team-season rate's spread that isn't the crew's.
+- **Recorder break:** a season where a column's league rate jumps and a second reader or the outcome doesn't (H198's rule, read with a tight control).
+- **Road-weighted rate:** the CEO's rule, road games weighted three to one.
+
+### Builds on
+| Source | What we use | Why |
+|---|---|---|
+| this exploration | the seven linked columns; the crew design; the breaks | what to clean, and how |
+| F621, H194 | pass location and assisted share as the stadium's | the first two cases |
+| PFR, FTN, outcomes | second readers | the break table's controls |
+| `environment` | roof and surface | to check what the crew effect isn't |
+
+**Already tried:**
+- the three-family ridge fit, which gave sacks a negative stadium repeat (replaced by the crew design);
+- the road-only rate, which loses half the sample on clean columns.
+
+### Assumptions
+1. **A crew's lean is stable within a building across seasons.** The strong four repeat +0.70 to +0.83. A crew change shows as a break, and the build checks stadium-season residuals for them.
+2. **The home team's scheme cancels in home-minus-road.** The offense and defense differences agree at +0.69 to +0.88 on the strong four, which a scheme can't do.
+3. **The weaker three (QB hits, passes defensed, receivers named) are partly the crew's.** They're cleaned only if cleaning beats leaving them raw on the target. Otherwise they ship raw, with their reliability.
+4. **Shared buildings** (MetLife, SoFi) have one crew. The build checks the two tenants' effects against each other.
+
+### Inputs and outputs
+- **Inputs:** play-by-play 2006 on (participation and FTN only for the break table's controls), PFR 2018 on. All are known the day after a game. The crew effects come from completed seasons, so the in-season version knows them before kickoff.
+- **Outputs, versioned:**
+  - per play: the cleaned value of each cleaned column;
+  - per stadium and season: the crew effect with its 80% interval;
+  - per column and season: the reliability;
+  - one break table (column, season, size, second reader, verdict).
+
+  The walk-forward history uses only seasons before each row.
+
+### Tests
+- **No-noise target (needs the CEO's approval):** a team's next-season road-only rate on each cleaned column. It's recorded by many crews, so no one crew's lean is in it. The cleaned team-season rate must:
+  - beat a shuffled version (crew effects assigned to random stadiums);
+  - beat the plain rate (90% interval above 0) on the strong four;
+  - tie or beat the CEO's road-weighted rate.
+- **Downstream, reported:** the yardstick (crude-forecaster yards) with cleaned against raw columns feeding one play-level reader (line-play's run direction). The pitch's odds: 30% for +0.2% or more.
+- **Success looks like:** the strong four beat plain and tie or beat road ×3. The reliability and break tables match the exploration (assisted share, run location and gap the lowest reliability; pressure 2018 and man 2023 in the break table).
+- **Failure looks like:** cleaning loses to road ×3. Then the rule ships with the break table, and cleaning is parked.
+- **Seasons:** walk-forward from 2009 (three seasons of crew history); 2021-2024 held out; the 2025 vault stays sealed; the earlier-seasons check (W14) on 2009-2020.
+
+### Plan (the ladder)
+1. **Baseline:** the plain rate.
+2. **The CEO's rule:** road ×3. This is the simple bar.
+3. **Crew effect from the last three seasons,** shrunk (the second look's version).
+4. **Crew effect from a shrinkage model:** stadium, season and break terms, with crew changes allowed at breaks.
+
+Each rung reports gains per season (W13). The time box is one build. Open ideas that fit are run or listed: none today.
+
+### Odds (Claude, before the build)
+- 75% cleaned beats plain on 3+ of the strong four.
+- 50% rung 4 beats road ×3 with its interval above 0. It's a method on the same data, so it can lose.
+- Size: rung 4 over road ×3, about +0.02 in r (80% −0.02 to +0.06).
+- 30% the downstream yardstick gains +0.2% or more.
