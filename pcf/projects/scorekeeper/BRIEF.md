@@ -163,3 +163,26 @@ The few results we expect:
 - about 5 columns stadium-linked (80% 3 to 8), with pass location and assisted tackles the clearest;
 - tracking columns (time to throw) and FTN near zero stadium effect;
 - about 3 recorder breaks (80% 1 to 5), with participation's 2021 pressure flag among them.
+
+## The second look's pass rules and odds (written before any run, 2026-12-08; the CEO: "Yes please run the second look")
+
+The CEO added a method: "I think we could also weigh road games heavier than home games when calculating schemes." It's tested in part 3 as the CEO's method, beside the plain and cleaned versions. It's a method, not a football claim, so it carries my odds only, and the CEO may add a confidence.
+
+1. **The crew or the home team's scheme.** For each team-season and each column, four season-demeaned rates:
+   - its offense at home;
+   - its offense on the road;
+   - its defense at home;
+   - its defense on the road.
+
+   A crew lean shows in both of the team's home-minus-road differences, offense and defense, because the crew counts both sides. A home team's scheme travels to its road games, so it cancels in each difference. **Crew's when** the offense and defense differences correlate across team-seasons, r ≥0.3 with the 90% interval (over teams) above 0. Claude 85% for each of run location, run gap, assisted share and pass location; 55% for each of QB hits, passes defensed and receivers named.
+2. **The refit with the stadium effect alone.** The crew effect is the mean of the two differences. It's scored for its repeat into the next season in the same building, and the sack rate is read again. Claude 75% that sacks' repeat is within ±0.1 (the first look's −0.14 was the three-family fit).
+3. **Schemes from road games (the CEO's method).** A team's scheme rate for a season is read four ways:
+   - plain: all games equal;
+   - road-weighted: road games ×3, about 75% of the weight;
+   - road only;
+   - cleaned: all games, less the stadium's effect fit on earlier seasons (W27).
+
+   Each is scored by its r with the same team's **next-season road-only rate**. That's a target many crews record, so no single crew's lean sits in it. The comparison is the difference in r from plain, with a 90% interval over teams (bootstrap).
+   - On the seven linked columns: Claude 80% road-weighted beats plain (interval above 0) on at least 3 of the 4 strong ones; 50% road-only beats road-weighted; 55% cleaned is at least as good as road-weighted.
+   - On the unlinked columns (air yards, depth, YAC, tackles for loss): 70% plain ties or wins, since road games halve the sample.
+   - Size on the strong columns: road-weighted r about +0.10 over plain (80% +0.03 to +0.20).
