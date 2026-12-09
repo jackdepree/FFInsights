@@ -1,0 +1,34 @@
+frames: 27,741 player-seasons; 2020 cell list 17 cells; target pairs 1,557
+== R5 (I704): a learned style from each pass-catcher's targets (play-by-play 2009-2024; fit on seasons through 2020)
+  autoencoder seed 0: held-out reconstruction 54.0% of the variance
+  autoencoder seed 1: held-out reconstruction 47.9% of the variance
+  autoencoder seed 2: held-out reconstruction 50.4% of the variance
+  PCA (3 axes): held-out reconstruction 49.4%; its loadings (largest two per axis): pc0: d0 +0.46, d3 -0.45; pc1: dn3 +0.48, mid +0.45; pc2: left +0.68, right -0.38
+  each axis by group: stayers' repeat, movers' repeat, share kept; training pairs (next season through 2020), then held-out (2021-2024); largest |r| with a hand cell or roles' depth
+    WR ae0: train stay +0.54 move +0.25 kept   47% - | held-out stay +0.45 move +0.41 (lo +0.21) kept   92% F | max |r| 0.55 (air_target)
+    WR ae1: train stay +0.44 move +0.30 kept   67% F | held-out stay +0.53 move +0.21 (lo -0.00) kept   39% - | max |r| 0.68 (roles depth)
+    WR ae2: train stay +0.55 move +0.41 kept   74% F | held-out stay +0.47 move +0.53 (lo +0.37) kept  113% F | max |r| 0.73 (roles depth)
+    WR pc0: train stay +0.54 move +0.37 kept   69% F | held-out stay +0.55 move +0.33 (lo +0.16) kept   60% F | max |r| 0.79 (roles depth)
+    WR pc1: train stay +0.50 move +0.36 kept   72% F | held-out stay +0.36 move +0.23 (lo -0.06) kept   65% - | max |r| 0.54 (air_target)
+    WR pc2: train stay +0.32 move +0.29 kept   90% F | held-out stay +0.37 move +0.03 (lo -0.15) kept    9% - | max |r| 0.21 (screen_share)
+    TE ae0: train stay +0.39 move +0.19 kept   50% - | held-out stay +0.46 move +0.20 (lo -0.17) kept   44% - | max |r| 0.18 (yac_catch)
+    TE ae1: train stay +0.43 move +0.10 kept   25% - | held-out stay +0.57 move +0.60 (lo +0.27) kept  105% F | max |r| 0.77 (roles depth)
+    TE ae2: train stay +0.37 move +0.01 kept    2% - | held-out stay +0.52 move -0.03 (lo -0.29) kept   -5% - | max |r| 0.42 (roles depth)
+    TE pc0: train stay +0.51 move +0.09 kept   18% - | held-out stay +0.64 move +0.35 (lo +0.03) kept   54% F | max |r| 0.80 (roles depth)
+    TE pc1: train stay +0.44 move +0.13 kept   29% - | held-out stay +0.64 move +0.24 (lo -0.11) kept   37% - | max |r| 0.25 (screen_share)
+    TE pc2: train stay +0.11 move +0.13 kept  114% - | held-out stay +0.24 move +0.23 (lo -0.23) kept   99% - | max |r| 0.07 (screen_share)
+    RB ae0: train stay +0.29 move -0.00 kept   -0% - | held-out stay +0.21 move -0.19 (lo -0.53) kept  -90% - | max |r| 0.42 (roles depth)
+    RB ae1: train stay +0.53 move +0.37 kept   70% F | held-out stay +0.50 move +0.57 (lo +0.33) kept  115% F | max |r| 0.70 (air_target)
+    RB ae2: train stay +0.43 move +0.27 kept   62% - | held-out stay +0.29 move +0.11 (lo -0.27) kept   39% - | max |r| 0.39 (roles depth)
+    RB pc0: train stay +0.53 move +0.35 kept   66% F | held-out stay +0.41 move +0.41 (lo +0.08) kept  100% F | max |r| 0.58 (air_target)  <- NEW PORTABLE AXIS
+    RB pc1: train stay +0.57 move +0.23 kept   41% - | held-out stay +0.44 move +0.47 (lo +0.08) kept  108% F | max |r| 0.37 (roles depth)
+    RB pc2: train stay +0.28 move +0.33 kept  116% F | held-out stay +0.13 move +0.11 (lo -0.16) kept   90% - | max |r| 0.15 (screen_share)
+  the target walk (movers' next-season yards; tests 2021-2024), the baseline plus each block:
+  ae block, movers: +0.33 points (90% -1.87 to +2.27; n 171)
+  ae block, stayers: -0.73 points (90% -1.47 to -0.01; n 616)
+  pca block, movers: +1.14 points (90% -1.66 to +3.88; n 171)
+  pca block, stayers: -0.26 points (90% -1.16 to +0.56; n 616)
+  shuffled null for the pca block: real +1.14; copies' best +2.63, median +0.66; beats 16 of 19
+  autoencoder against PCA on movers: -0.81 points (a tie goes to PCA)
+
+R5 PROMISING: True (a new portable axis: True; a clear target gain beating every copy: False)

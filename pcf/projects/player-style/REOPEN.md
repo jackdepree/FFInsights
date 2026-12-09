@@ -99,3 +99,23 @@ These are methods and designs, not football claims, so they don't stand in for y
 ## 6. What stays as built
 
 The shipped table (run `a4b17b67`), its shrinkage (+30.9%) and the stable core (F661) stay. The reopening revises it; it doesn't throw it away.
+
+## 7. Results, R5 first (2026-12-09; odds and rules in IDEAS I704-I708, commit 7071293, before the run)
+
+**R5, a learned style (I704): promising by the rule, but thin.** Script `explore/reopen.py r5`, output `explore/reopen_r5.txt`.
+- The input: each pass-catcher's season of targets (30+), as 13 shares (depth bins, field side, down, shotgun, red zone), from 2009-2024 play-by-play. The autoencoder and PCA were each fit on seasons through 2020 and compressed the shares to 3 numbers.
+- **Reconstruction** on 2021-2024: the autoencoder kept 48-54% of the variance (it varied by seed), and PCA kept 49%. The net learned nothing PCA didn't.
+- **Does an axis follow the player?** Of 18 axis-by-group tests, the one that passed the full rule was **RB pc0** (catches behind the line against downfield):
+  - movers kept 66% on training pairs and 100% on held-out pairs;
+  - the held-out lower bound was +0.08, so it barely passed;
+  - its largest overlap with a hand measure was r 0.58 (air_target), under the 0.7 bar.
+- **Near misses:** WR ae2 followed on both sets (movers kept 74% and 113%) but overlapped roles' depth at r 0.73, just over the bar. RB ae1 followed on both but overlapped air_target at r 0.70.
+- **Target gain** on held-out movers (171):
+  - PCA block +1.14 points (−1.66 to +3.88), beating 16 of 19 shuffled copies;
+  - autoencoder block +0.33 (−1.87 to +2.27).
+  - Neither counts. The autoencoder lost to PCA by 0.81, so a tie or loss goes to PCA.
+- **Reading:**
+  - The pass came from the follow rule, not the forecast.
+  - With 18 tries, one narrow pass is close to what chance alone would give.
+  - What's real is that the learned axes mostly rediscover depth, which roles-archetypes already holds. The one new thing is an RB's receiving style, which the hand cells don't cover well.
+  - The rule says stop at the first promising direction. Given how thin this pass is, the CEO decides whether to stop or go on to R3.
