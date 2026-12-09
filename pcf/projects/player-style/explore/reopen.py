@@ -186,7 +186,7 @@ def r5(F):
 
     def run_copy(seed):
         sb = shuffle_block(blk.select("gsis_id", "season", *cols_), F["s"], seed)
-        pr = T.walk(p, {"base": base_designs(p, F["tshr"], [])["base"], win: block_design(p, sb, cols_)}, TESTS).filter(c("moved"))
+        pr = T.walk(p, {"base": base_designs(p, F["tshr"], [])["base"], win: block_design(p, sb, cols_)}, TESTS).filter(c("moved"))  # noqa: B023
         return T.gains(pr, win, "base", draws=10)["gain"]
 
     allc = null(res[win]["movers"]["gain"], run_copy, f"shuffled null for the {win} block")
@@ -298,6 +298,73 @@ def r3(F):
     clear = gn["lo"] > 0 and allc
     verdict = clear or rescued.height > 0
     out(f"\nR3 PROMISING: {verdict} (a clear gain on the enlarged set beating every copy: {clear}; failed cells rescued: {rescued.height})")
+    return verdict
+
+
+# ================================================================ R2: the target is the mover's usage on his new team (I708)
+R2_MEASURES = {  # name -> numerator, denominator, first season, floor (targets)
+    "air_target": ("r_air", "r_air_n", 2009),
+    "screen_share": ("r_screen", "r_rt_n", 2016),
+    "tgt_per_db": ("targets", "db", 2016),  # targets a dropback on the field: the stand-in for target share a route (no routes-run count in free data)
+}
+
+
+def r2(F):
+    out("== R2 (I708): next season's usage of a pass-catcher on his (new) team: depth of target, screen share, targets a dropback on the field")
+    out("  (a deviation from the idea's wording: free data has no routes-run count, so 'target share a route' is targets per dropback while on the field, 2016 on)")
+    s = F["s"].filter(c("group").is_in(PC))
+    verdicts = []
+    for m, (num, den, first) in R2_MEASURES.items():
+        a = s.filter((c("season") >= first) & (c(den) > 0))
+        a = a.with_columns(rate=c(num) / c(den))
+        team = a.group_by("team", "season", "group").agg(t_rate=c(num).sum() / c(den).sum())
+        team = team.with_columns(t_c=c("t_rate") - c("t_rate").mean().over("season", "group"))
+        pl_ = a.filter(c("targets") >= 30).with_columns(own=c("rate") - c("rate").mean().over("season", "group"))
+        nx = pl_.select("gsis_id", season=c("season") - 1, y=c("own"), team_n=c("team"))
+        p = pl_.select("gsis_id", "season", "team", "group", "own").join(nx, on=["gsis_id", "season"])
+        # the new team's own rate for the group in season S (known before season S+1)
+        p = p.join(team.select(team_n="team", season="season", group="group", tnew="t_c"), on=["team_n", "season", "group"], how="left")
+        p = p.with_columns(moved=(c("team") != c("team_n")).fill_null(False), y_t=c("season") + 1, tnew=c("tnew").fill_null(0.0))
+        p = p.with_columns(mt=c("moved").cast(pl.Float64))
+        if m in {x for x, _ in CELLS}:  # the shrunk rate where the build's table has the cell
+            sh = F["tshr"].filter(c("measure") == m).select("gsis_id", "season", "group", shr="shrunk_c")
+            p = p.join(sh, on=["gsis_id", "season", "group"], how="left").with_columns(own=pl.coalesce("shr", "own")).drop("shr")
+        p = p.sort("group", "gsis_id", "season")
+
+        def mk(cols, pp):
+            def f(grp):
+                q = pp.filter(c("group") == grp).with_columns(own_m=c("own") * c("mt"), t_m=c("tnew") * c("mt"))
+                return q.select(cols).to_numpy()
+            return f
+
+        team_cols, both_cols, own_cols = ["tnew", "mt", "t_m"], ["tnew", "mt", "t_m", "own", "own_m"], ["own", "mt", "own_m"]
+        pred = T.walk(p, {"team": mk(team_cols, p), "both": mk(both_cols, p), "own": mk(own_cols, p)}, TESTS)
+        mv = pred.filter(c("moved"))
+        gb = T.gains(mv, "both", "team")
+        go = T.gains(mv, "both", "own")
+        out(f"\n  {m}: {p.height:,} pairs ({int(p['moved'].sum())} movers); held-out movers {mv.height}")
+        out(f"    the new team's rate alone removes {gb['share_base']:.1f}% of the movers' squared error; the mover's own rate alone {go['share_base']:.1f}%; both {gb['share_model']:.1f}%")
+        out(f"    the mover's rate beside the new team's: {fmt(gb)}")
+        out(f"    the new team's rate beside the mover's: {fmt(go)}")
+        st = pred.filter(~c("moved"))
+        out(f"    (stayers, for scale: own rate alone {T.gains(st, 'both', 'own')['share_base']:.1f}%)")
+
+        def run_copy(seed, p=p):
+            rng = np.random.default_rng(seed)
+            own = p["own"].to_numpy().copy()
+            for idx in p.with_row_index().group_by("group", "season").agg(c("index"))["index"].to_list():
+                i = np.array(idx)
+                own[i] = own[i][rng.permutation(len(i))]
+            q = p.with_columns(own=pl.Series(own))
+            pr = T.walk(q, {"team": mk(team_cols, q), "both": mk(both_cols, q)}, TESTS).filter(c("moved"))  # noqa: B023
+            return T.gains(pr, "both", "team", draws=10)["gain"]
+
+        allc = null(gb["gain"], run_copy, f"shuffled null ({m}, the mover's rate shuffled among his group and season)")
+        ok = gb["lo"] > 0 and allc
+        verdicts.append(ok)
+        out(f"    passes: {ok}")
+    verdict = sum(verdicts) >= 2
+    out(f"\nR2 PROMISING: {verdict} ({sum(verdicts)} of 3 measures pass)")
     return verdict
 
 

@@ -1,0 +1,29 @@
+frames: 27,741 player-seasons; 2020 cell list 17 cells; target pairs 1,557
+== R2 (I708): next season's usage of a pass-catcher on his (new) team: depth of target, screen share, targets a dropback on the field
+  (a deviation from the idea's wording: free data has no routes-run count, so 'target share a route' is targets per dropback while on the field, 2016 on)
+
+  air_target: 2,056 pairs (368 movers); held-out movers 113
+    the new team's rate alone removes -2.0% of the movers' squared error; the mover's own rate alone 31.7%; both 30.4%
+    the mover's rate beside the new team's: +32.36 points (90% +19.22 to +43.67; n 113)
+    the new team's rate beside the mover's: -1.37 points (90% -6.12 to +2.60; n 113)
+    (stayers, for scale: own rate alone 41.6%)
+  shuffled null (air_target, the mover's rate shuffled among his group and season): real +32.36; copies' best +1.51, median -0.04; beats 19 of 19
+    passes: True
+
+  screen_share: 1,100 pairs (212 movers); held-out movers 113
+    the new team's rate alone removes 7.5% of the movers' squared error; the mover's own rate alone 17.6%; both 21.7%
+    the mover's rate beside the new team's: +14.18 points (90% -5.56 to +26.49; n 113)
+    the new team's rate beside the mover's: +4.08 points (90% -1.52 to +8.67; n 113)
+    (stayers, for scale: own rate alone 25.5%)
+  shuffled null (screen_share, the mover's rate shuffled among his group and season): real +14.18; copies' best +0.57, median -1.90; beats 19 of 19
+    passes: False
+
+  tgt_per_db: 1,100 pairs (212 movers); held-out movers 113
+    the new team's rate alone removes -4.0% of the movers' squared error; the mover's own rate alone 20.0%; both 19.1%
+    the mover's rate beside the new team's: +23.09 points (90% +11.81 to +33.85; n 113)
+    the new team's rate beside the mover's: -0.93 points (90% -4.44 to +2.01; n 113)
+    (stayers, for scale: own rate alone 39.4%)
+  shuffled null (tgt_per_db, the mover's rate shuffled among his group and season): real +23.09; copies' best +0.58, median -2.40; beats 19 of 19
+    passes: True
+
+R2 PROMISING: True (2 of 3 measures pass)

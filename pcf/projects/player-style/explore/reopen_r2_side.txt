@@ -1,0 +1,7 @@
+== R2 side check (after the pass rule): the mover's own rate beside roles-archetypes' table (t0-t5, z0-z5) and the new team's rate
+  air_target: held-out movers 113; roles + new team remove 26.3%; plus the mover's own rate 28.1%; gain +1.86 points (90% -1.63 to +6.23; n 113)
+    shuffled null (air_target): real +1.86; copies' best +2.93, median -1.00; beats 18 of 19
+  screen_share: held-out movers 113; roles + new team remove 19.2%; plus the mover's own rate 21.8%; gain +2.60 points (90% -7.49 to +9.44; n 113)
+    shuffled null (screen_share): real +2.60; copies' best +0.18, median -1.78; beats 19 of 19
+  tgt_per_db: held-out movers 113; roles + new team remove 21.3%; plus the mover's own rate 19.5%; gain -1.88 points (90% -5.17 to +1.93; n 113)
+    shuffled null (tgt_per_db): real -1.88; copies' best +1.30, median -1.46; beats 7 of 19

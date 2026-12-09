@@ -139,3 +139,42 @@ The shipped table (run `a4b17b67`), its shrinkage (+30.9%) and the stable core (
   - What breaks a style when a player changes teams is something else the new team brings, such as teammates, target competition or role.
   - That points at R2 (usage on the new team) and at a roster-competition design, more than at more context designs.
   - The rescue clause was written before the run, and it passed as written. In hindsight it was too easy, and that is noted for the retro's scoring.
+
+**R2, the target is the mover's usage on his new team (I708): promising, and the clearest of the three, but roles-archetypes already carries most of it.** This ran on the CEO's go, 2026-12-09 ("Please continue with r2"), ahead of R1. Script `explore/reopen.py r2`, output `explore/reopen_r2.txt`; the side check is in `reopen_r2_side.txt`.
+- **The target:** next season's rate for pass-catchers (WR, TE, RB, 30+ targets) on whatever team they play for.
+  - The measures are depth of target, screen share, and targets a dropback while on the field. That last one stands in for target share a route, since free data has no routes-run count.
+  - The tests are walk-forward, 2021-2024, with 113 held-out movers per measure.
+- **Against the pass rule:** the comparison is the new team's own rate against the new team's rate plus the mover's own.
+
+  | measure | the new team's rate alone | the mover's own alone | the mover's rate added | copies beaten |
+  |---|---|---|---|---|
+  | depth of target | −2.0% | 31.7% | **+32.4 points** (+19.2 to +43.7) | 19 of 19 |
+  | targets a dropback | −4.0% | 20.0% | **+23.1** (+11.8 to +33.9) | 19 of 19 |
+  | screen share | 7.5% | 17.6% | +14.2 (−5.6 to +26.5) | 19 of 19 |
+
+  Two of three pass, so R2 is promising.
+- **The football finding:** the player brings his usage, and the new team's habits don't impose theirs.
+  - A team that threw deep last season tells you nothing about how deep its new receiver will be targeted. His own last season tells you about a third of it.
+  - Movers keep 76% of the stayers' predictability on depth, and about half on target rate.
+- **The side check, run after the rule:** the mover's own rate beside roles-archetypes' table (which already holds depth, t3, and target share, t1) and the new team's rate:
+  - depth +1.86 (−1.63 to +6.23), beating 18 of 19 copies;
+  - screen share +2.60 (−7.49 to +9.44), beating 19 of 19;
+  - targets a dropback −1.88.
+  - All three are ties.
+  - **So the usage that style predicts is real, and roles-archetypes already delivers it.** Screen share is the one place style leans past roles, and it isn't clear.
+
+## 8. Where the reopening stands (2026-12-09)
+
+R5, R3 and R2 each passed their committed rule, and none adds clearly beside roles-archetypes. Together they say one thing:
+- **Style is real and belongs to the player.** It survives a new QB, a new play-caller and, for usage, a new team.
+- **Most of what is portable, roles-archetypes already holds:** depth and target share.
+- **The leftovers are small:**
+  - screen share for WRs and RBs;
+  - an RB's receiving style (behind the line or downfield);
+  - QB scramble rate and QB depth;
+  - a few defensive cells roles-archetypes doesn't cover, such as DB road assisted tackles and LB man share.
+- **Not run:** R1 (the narrow table, I706) and R4 (context taken out, I707). Both stay open with this reopening as their home.
+- **Choices for the CEO:**
+  - fold the leftover cells into roles-archetypes' next revision as its missing columns, and close player-style as a separate forecaster;
+  - keep player-style as a descriptive expert, the "coherent story" kind, whose table explains rather than forecasts;
+  - run R1 and R4 first.
