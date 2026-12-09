@@ -1,0 +1,101 @@
+frames: 27,741 player-seasons; 2020 cell list 17 cells; target pairs 1,557
+== R3 (I705): the context changes while the player stays; each cell's repeat across each change, against unchanged stayers
+  team-seasons with a new main QB the next season: 174 of 480; with a new head coach or play-caller: 303 of 576
+  the 2020 list: 17 cells; 10 failed the held-out movers re-check: air_target RB, yac_catch WR, yacoe_catch WR, catch_oe WR, deep_share TE, assisted_road DL, tackle_out_road DL, dime_share LB, field_pressure WR, field_pressure LB
+  per cell (held-out pairs 2021-2024): changers n, share of the stayers' repeat kept, F if it follows; a new QB | a new coach or play-caller | a mid-season trade (against same-season halves)
+    assisted_road    DB  *  190   147% - |  240   166% - |   10   -27% -
+    dime_share       DB     218    57% F |  270    80% F |   12   -58% -
+    field_man        DB     227   121% F |  281   105% F |   14    14% -
+    field_pressure   DB     234   142% F |  284    67% F |   14    -5% -
+    field_ttt        DB     234   102% F |  284    79% F |   14   -52% -
+    nickel_share     DB     218    59% F |  270    84% F |   12    16% -
+    tackle_mid_road  DB      69   -25% - |   73     7% - |    2   nan% -
+    tackle_out_road  DB      69   -61% - |   73    59% - |    2   nan% -
+    assisted_road    DL  *  117    76% F |  150    89% F |    4   nan% -  <- FAILED the movers re-check, follows in 2+ context designs
+    dime_share       DL     178    55% F |  229    77% F |   13     1% -
+    field_man        DL     178    94% F |  229    89% F |   16     6% -
+    field_pressure   DL     181   122% F |  232   107% F |   16   111% -
+    field_ttt        DL     181    77% F |  232    90% F |   16  -209% -
+    nickel_share     DL     178    48% - |  229    64% F |   13   -74% -
+    tackle_mid_road  DL      90     8% - |  110   -18% - |    3   nan% -
+    tackle_out_road  DL  *   90    25% - |  110    51% - |    3   nan% -
+    assisted_road    LB     112   115% - |  137   247% - |   13   337% -
+    dime_share       LB  *  104   104% F |  149   119% F |   14    57% F  <- FAILED the movers re-check, follows in 2+ context designs
+    field_man        LB  *  109   121% F |  155   102% F |   16   -42% -
+    field_pressure   LB  *  113   105% F |  158    33% - |   16  -115% -
+    field_ttt        LB     113    86% F |  158   129% F |   16  -374% -
+    nickel_share     LB     104    72% F |  149    96% F |   14    21% -
+    tackle_mid_road  LB      82   265% - |  101   206% - |    8   -33% -
+    tackle_out_road  LB      82    29% - |  101   -17% - |    8  5474% -
+    field_man        OL     224   162% - |  255   101% - |    2   nan% -
+    field_pressure   OL     228    62% F |  261    71% F |    3   nan% -
+    field_ttt        OL     228    35% - |  261    62% F |    3   nan% -
+    pers_11          OL     218    58% F |  250    57% F |    2   nan% -
+    pers_heavy       OL     218    49% - |  250    41% - |    2   nan% -
+    shotgun          OL     218    74% F |  250    70% F |    2   nan% -
+    field_man        QB      20   -55% - |   49    53% - |    2   nan% -
+    field_pressure   QB      21    90% F |   49    90% F |    2   nan% -
+    field_ttt        QB      21    71% F |   49    85% F |    2   nan% -
+    pers_11          QB      18    91% F |   47    87% F |    2   nan% -
+    pers_heavy       QB      18    98% F |   47    77% F |    2   nan% -
+    qb_air           QB      16    53% - |   47    55% F |    2   nan% -
+    qb_cpoe          QB      16    -1% - |   47    66% F |    2   nan% -
+    qb_deep          QB      16    51% - |   47    52% F |    2   nan% -
+    qb_pressure      QB      16    99% F |   47    94% F |    2   nan% -
+    qb_scramble      QB  *   16   110% F |   47   108% F |    2   nan% -
+    qb_screen        QB      16   -47% - |   47    18% - |    2   nan% -
+    qb_ttt           QB      16    82% F |   47    88% F |    2   nan% -
+    qb_yac           QB      16   135% - |   47   167% F |    2   nan% -
+    qb_yacoe         QB      16   119% - |   47   144% F |    2   nan% -
+    run_middle       QB       1   nan% - |    5   nan% - |    0   nan% -
+    run_outside      QB       1   nan% - |    5   nan% - |    0   nan% -
+    shotgun          QB      18    73% F |   47    80% F |    2   nan% -
+    air_target       RB  *   38    77% F |   47    77% F |    1   nan% -  <- FAILED the movers re-check, follows in 2+ context designs
+    catch_oe         RB      38    25% - |   47     5% - |    1   nan% -
+    deep_share       RB      38  -416% - |   47  -150% - |    1   nan% -
+    field_man        RB      66    54% F |   75    70% F |    6   nan% -
+    field_pressure   RB      68    81% F |   84    62% F |    7   nan% -
+    field_ttt        RB      68    48% - |   84    72% F |    7   nan% -
+    run_middle       RB      65   102% F |   76    66% F |    7   nan% -
+    run_outside      RB      65   129% F |   76   117% F |    7   nan% -
+    screen_share     RB      38    51% - |   47    40% - |    1   nan% -
+    yac_catch        RB      38   367% - |   47   327% - |    1   nan% -
+    yacoe_catch      RB      38  -286% - |   47  -303% - |    1   nan% -
+    air_target       TE      39    88% F |   54    82% F |    2   nan% -
+    catch_oe         TE      39 -3141% - |   54 -1434% - |    2   nan% -
+    deep_share       TE  *   39    50% F |   54    38% - |    2   nan% -
+    field_man        TE      71   137% F |   87   115% F |    4   nan% -
+    field_pressure   TE      72    55% F |   88    73% F |    4   nan% -
+    field_ttt        TE      72    58% F |   88    75% F |    4   nan% -
+    pers_11          TE      73    94% F |   90    81% F |    3   nan% -
+    pers_heavy       TE      73    88% F |   90    77% F |    3   nan% -
+    screen_share     TE      39    77% F |   54    93% F |    2   nan% -
+    shotgun          TE  *   73    81% F |   90    87% F |    3   nan% -
+    yac_catch        TE      39    43% - |   54    51% F |    2   nan% -
+    yacoe_catch      TE      39    28% - |   54    29% - |    2   nan% -
+    air_target       WR  *   95    82% F |  123    83% F |    9    85% F
+    catch_oe         WR  *   95   112% - |  123   258% - |    9   452% -
+    deep_share       WR  *   95    62% F |  123    71% F |    9    24% -
+    field_man        WR     120   105% F |  149    53% F |   14    -3% -
+    field_pressure   WR  *  121    48% - |  153    73% F |   14   -10% -
+    field_ttt        WR     121    46% - |  153    75% F |   14    68% F
+    pers_11          WR     113    67% F |  143    76% F |   12     4% -
+    pers_heavy       WR     113    69% F |  143    70% F |   12    -0% -
+    screen_share     WR  *   95    89% F |  123    75% F |    9   -16% -
+    shotgun          WR     113    86% F |  143    79% F |   12    51% F
+    yac_catch        WR  *   95   110% F |  123   103% F |    9   109% -  <- FAILED the movers re-check, follows in 2+ context designs
+    yacoe_catch      WR  *   95   109% F |  123    90% F |    9   161% -  <- FAILED the movers re-check, follows in 2+ context designs
+  a new QB: cells following on training pairs 54 of 82; held-out 49 (of the 2020 list: 13 of 17)
+  a new coach or play-caller: cells following on training pairs 60 of 82; held-out 58 (of the 2020 list: 12 of 17)
+  a mid-season trade: cells following on training pairs 3 of 82; held-out 4 (of the 2020 list: 2 of 17)
+  cells that failed the movers re-check and follow in 2+ context designs (held-out): 5
+
+  the target walk (the build's rung 3: the 2020 list's shrunk table beside the baseline), next-season yards, tests 2021-2024:
+    the enlarged set (movers plus context-changers): +0.53 points (90% -0.26 to +1.40; n 591)
+    movers: +0.37 points (90% -0.96 to +1.88; n 171)
+    stayers with a new QB: +0.80 points (90% -0.94 to +2.62; n 221)
+    stayers with a new coach or play-caller: +0.59 points (90% -0.78 to +1.76; n 313)
+    unchanged stayers: -0.20 points (90% -1.24 to +0.90; n 196)
+  shuffled null on the enlarged set: real +0.53; copies' best +0.68, median -0.61; beats 18 of 19
+
+R3 PROMISING: True (a clear gain on the enlarged set beating every copy: False; failed cells rescued: 5)

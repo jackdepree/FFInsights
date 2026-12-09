@@ -197,6 +197,110 @@ def r5(F):
     return verdict
 
 
+# ================================================================ R3: the context moves, the player stays (I705)
+def context_flags(s: pl.DataFrame) -> pl.DataFrame:
+    """Per team and season S: did the main QB change from S to S+1 (qb_new), and did the opening head
+    coach or play-caller (the opening offensive coordinator, else the head coach) change (coach_new)."""
+    from pcf.data.sources import wikipedia_staff as W
+
+    qb = (s.filter((c("group") == "QB") & c("team").is_not_null()).sort(["team", "season", "dropbacks"], descending=[False, False, True])
+          .unique(["team", "season"], keep="first", maintain_order=True).select("team", "season", qb="gsis_id"))  # fmt: skip
+    qb = qb.join(qb.select("team", season=c("season") - 1, qb_n="qb"), on=["team", "season"]).with_columns(qb_new=c("qb") != c("qb_n"))
+    w = W.table().select("team", c("season").cast(pl.Int32), "hc_open", call=pl.coalesce("oc_open", "hc_open"))
+    w = w.join(w.select("team", season=c("season") - 1, hc_n="hc_open", call_n="call"), on=["team", "season"])
+    w = w.with_columns(coach_new=(c("hc_open") != c("hc_n")) | (c("call") != c("call_n")))
+    return qb.select("team", c("season").cast(pl.Int32), "qb_new").join(w.select("team", "season", "coach_new"), on=["team", "season"], how="full", coalesce=True)
+
+
+def midseason_pairs(g: pl.DataFrame, s: pl.DataFrame, m: str, grp: str) -> pl.DataFrame:
+    """Players on two teams within a season: the rate on the first team (by first week) against the
+    rate on the second, each over half the measure's floor; centred by season. Stayers: the same
+    season's odd- and even-week halves of players on one team (the build's halves), same half floor."""
+    from pcf.experts.player_style.measures import FIRST_PART, FIRST_PBP, MEASURES
+
+    num, den, _, fcol, floor, part = MEASURES[m]
+    first = FIRST_PART if part else FIRST_PBP
+    skip = ("gsis_id", "game_id", "season", "week", "team", "half")
+    sums = [k for k in g.columns if k not in skip]
+    pt = g.filter(c("team").is_not_null()).group_by("gsis_id", "season", "team").agg(*[c(k).sum() for k in sums], wk=c("week").min())
+    pt = pt.join(s.select("gsis_id", "season", "group"), on=["gsis_id", "season"]).filter(
+        (c("group") == grp) & (c("season") >= first) & (c(fcol) >= floor / 2) & (c(den) > 0)).with_columns(rate=c(num) / c(den))
+    two = pt.sort("wk").group_by("gsis_id", "season").agg(c("rate").first().alias("rate"), c("rate").last().alias("rate_n"), n=pl.len()).filter(c("n") == 2)
+    return two.select("gsis_id", "season", "rate", "rate_n")
+
+
+def r3(F):
+    out("== R3 (I705): the context changes while the player stays; each cell's repeat across each change, against unchanged stayers")
+    s, g = F["s"], F["g"]
+    ctx = context_flags(s)
+    out(f"  team-seasons with a new main QB the next season: {int(ctx['qb_new'].sum())} of {ctx['qb_new'].count()}; with a new head coach or play-caller: {int(ctx['coach_new'].sum())} of {ctx['coach_new'].count()}")
+    hh = F["hh"].join(s.select("gsis_id", "season", "group"), on=["gsis_id", "season"])
+    held = {(r["measure"], r["group"]): C.follows(p.filter(c("season") + 1 >= 2021), draws=500)["follows"] for (r, p) in
+            ((r, F["tables"][(r["measure"], r["group"])]) for r in F["sort20"].filter(c("follows")).iter_rows(named=True))}
+    failed = [k for k, v in held.items() if not v]
+    out(f"  the 2020 list: {len(held)} cells; {len(failed)} failed the held-out movers re-check: {', '.join(f'{m} {gp}' for m, gp in failed)}")
+    rows = []
+    for (m, gp), p in F["tables"].items():
+        st = p.filter(~c("moved")).join(ctx, on=["team", "season"], how="left").with_columns(c("qb_new").fill_null(False), c("coach_new").fill_null(False))
+        base = st.filter(~c("qb_new") & ~c("coach_new"))
+        res = {}
+        for name, flag in (("qb", "qb_new"), ("coach", "coach_new")):
+            d = pl.concat([base.with_columns(moved=pl.lit(False)), st.filter(c(flag)).with_columns(moved=pl.lit(True))]).select("gsis_id", "season", "rate", "rate_n", "moved")
+            res[name] = (C.follows(d.filter(c("season") + 1 <= 2020), draws=300), C.follows(d.filter(c("season") + 1 >= 2021), draws=300))
+        mp = midseason_pairs(g, s, m, gp)
+        from pcf.experts.player_style.measures import MEASURES
+        num, den, _, fcol, floor, _ = MEASURES[m]
+        hv = hh.filter((c("group") == gp) & (c(fcol) >= floor / 2) & (c(den) > 0)).with_columns(r=c(num) / c(den))
+        hv = hv.group_by("gsis_id", "season").agg(c("r").sort_by("half").first().alias("rate"), c("r").sort_by("half").last().alias("rate_n"), n=pl.len()).filter(c("n") == 2)
+        hv = hv.join(mp.select("gsis_id", "season"), on=["gsis_id", "season"], how="anti")
+        d = pl.concat([hv.select("gsis_id", "season", "rate", "rate_n", moved=pl.lit(False)), mp.with_columns(moved=pl.lit(True))])
+        d = d.with_columns(c("rate") - c("rate").mean().over("season"), c("rate_n") - c("rate_n").mean().over("season"))
+        res["mid"] = (C.follows(d.filter(c("season") <= 2020), draws=300), C.follows(d.filter(c("season") >= 2021), draws=300))
+        rows.append({"measure": m, "group": gp, "in_list": (m, gp) in held, "failed_recheck": (m, gp) in failed,
+                     **{f"{k}_{w}_{x}": res[k][i][x] for k in res for i, w in enumerate(("tr", "ho")) for x in ("movers", "kept", "mv_lo", "follows")}})
+    t = pl.DataFrame(rows)
+    t.write_csv(HERE / "reopen_r3_cells.csv")
+    out("  per cell (held-out pairs 2021-2024): changers n, share of the stayers' repeat kept, F if it follows; a new QB | a new coach or play-caller | a mid-season trade (against same-season halves)")
+    for r in t.sort("group", "measure").iter_rows(named=True):
+        nho = sum(r[f"{k}_ho_follows"] for k in ("qb", "coach", "mid"))
+        tag = "  <- FAILED the movers re-check, follows in 2+ context designs" if r["failed_recheck"] and nho >= 2 else ""
+        out(f"    {r['measure']:16} {r['group']:3}{' *' if r['in_list'] else '  '} " + " | ".join(
+            f"{r[f'{k}_ho_movers']:4d} {100 * r[f'{k}_ho_kept'] if r[f'{k}_ho_kept'] == r[f'{k}_ho_kept'] else float('nan'):5.0f}% {'F' if r[f'{k}_ho_follows'] else '-'}" for k in ("qb", "coach", "mid")) + tag)
+    for k, lab in (("qb", "a new QB"), ("coach", "a new coach or play-caller"), ("mid", "a mid-season trade")):
+        tr_, ho_ = int(t[f"{k}_tr_follows"].sum()), int(t[f"{k}_ho_follows"].sum())
+        ho_l = int(t.filter(c("in_list"))[f"{k}_ho_follows"].sum())
+        out(f"  {lab}: cells following on training pairs {tr_} of {t.height}; held-out {ho_} (of the 2020 list: {ho_l} of {len(held)})")
+    rescued = t.filter(c("failed_recheck") & ((c("qb_ho_follows").cast(pl.Int8) + c("coach_ho_follows").cast(pl.Int8) + c("mid_ho_follows").cast(pl.Int8)) >= 2))
+    out(f"  cells that failed the movers re-check and follow in 2+ context designs (held-out): {rescued.height}")
+
+    # the target walk, scored on the enlarged held-out set (movers plus stayers whose QB or coach changed)
+    p = F["pairs"].join(ctx, on=["team", "season"], how="left").with_columns(c("qb_new").fill_null(False), c("coach_new").fill_null(False))
+    p = p.with_columns(ctx=c("moved") | c("qb_new") | c("coach_new"))
+    d = base_designs(p, F["tshr"], F["p20"])
+    pred = T.walk(p, {"base": d["base"], "shr": d["shr"]}, TESTS)
+    flags = p.filter(c("y_t").is_in(list(TESTS))).select("gsis_id", "group", "y_t", "ctx", "qb_new", "coach_new")
+    pred = pred.join(flags, on=["gsis_id", "group", "y_t"], how="left")
+    out("\n  the target walk (the build's rung 3: the 2020 list's shrunk table beside the baseline), next-season yards, tests 2021-2024:")
+    en = pred.filter(c("ctx"))
+    gn = T.gains(en, "shr", "base")
+    out(f"    the enlarged set (movers plus context-changers): {fmt(gn)}")
+    for lab, q in (("movers", pred.filter(c("moved"))), ("stayers with a new QB", pred.filter(~c("moved") & c("qb_new"))),
+                   ("stayers with a new coach or play-caller", pred.filter(~c("moved") & c("coach_new"))), ("unchanged stayers", pred.filter(~c("ctx")))):
+        out(f"    {lab}: {fmt(T.gains(q, 'shr', 'base'))}")
+
+    def run_copy(seed):
+        sh = L.shuffled_ids(F["tshr"], seed)
+        dd = base_designs(p, sh, F["p20"])
+        pr = T.walk(p, {"base": dd["base"], "shr": dd["shr"]}, TESTS).join(flags, on=["gsis_id", "group", "y_t"], how="left").filter(c("ctx"))
+        return T.gains(pr, "shr", "base", draws=10)["gain"]
+
+    allc = null(gn["gain"], run_copy, "shuffled null on the enlarged set")
+    clear = gn["lo"] > 0 and allc
+    verdict = clear or rescued.height > 0
+    out(f"\nR3 PROMISING: {verdict} (a clear gain on the enlarged set beating every copy: {clear}; failed cells rescued: {rescued.height})")
+    return verdict
+
+
 if __name__ == "__main__":
     which = sys.argv[1]
     F = frames()

@@ -119,3 +119,23 @@ The shipped table (run `a4b17b67`), its shrinkage (+30.9%) and the stable core (
   - With 18 tries, one narrow pass is close to what chance alone would give.
   - What's real is that the learned axes mostly rediscover depth, which roles-archetypes already holds. The one new thing is an RB's receiving style, which the hand cells don't cover well.
   - The rule says stop at the first promising direction. Given how thin this pass is, the CEO decides whether to stop or go on to R3.
+
+**R3, the context moves while the player stays (I705): promising by the rule, but the rule turned out lenient.** Script `explore/reopen.py r3`, output `explore/reopen_r3.txt` and `reopen_r3_cells.csv`.
+- **The designs:**
+  - stayers whose team's main QB changed the next season (174 of 480 team-seasons);
+  - stayers whose opening head coach or play-caller changed (303 of 576; play-caller is the opening offensive coordinator, else the head coach, from Wikipedia staff);
+  - players traded within a season, comparing the rate on the first team with the second, against the same season's odd and even halves.
+- **A new QB or a new play-caller barely dents style.**
+  - On held-out pairs, 49 of 82 cells keep half or more of their repeat through a new QB, and 58 of 82 through a new coach. By comparison, 7 of 17 held for movers.
+  - The rule's rescue clause fires for 5 of the 10 cells that failed the movers re-check: WR yards after the catch and YAC over expected, RB depth, DL road assisted tackles and LB dime share.
+  - But passing these designs is far easier than moving teams, so the rescue mostly says what doesn't break style.
+- **Mid-season trades are too few:** 16 or fewer per cell. Only 4 cells follow, so this design is inconclusive.
+- **Target gain**, the build's rung 3 scored on the enlarged held-out set (movers plus context-changers, 591 rows):
+  - +0.53 points (−0.26 to +1.40), beating 18 of 19 shuffled copies. Not clear.
+  - The interval is 58% as wide as the movers-only one, close to the halving the idea expected.
+  - By subset: stayers with a new QB +0.80 (−0.94 to +2.62); with a new coach +0.59 (−0.78 to +1.76); movers +0.37; unchanged stayers −0.20.
+- **Reading:**
+  - Style belongs to the player as against his QB and his play-caller: neither one resets it.
+  - What breaks a style when a player changes teams is something else the new team brings, such as teammates, target competition or role.
+  - That points at R2 (usage on the new team) and at a roster-competition design, more than at more context designs.
+  - The rescue clause was written before the run, and it passed as written. In hindsight it was too easy, and that is noted for the retro's scoring.
