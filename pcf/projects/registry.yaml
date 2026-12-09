@@ -961,11 +961,11 @@ projects:
   - id: market
     name: Market expert
     phase: 1
-    status: exploring
-    horizon: next
+    status: parked
+    horizon: parking
     cadence: [in_season]
     depends_on: [odds-collection, timeline]
-    summary: "Where the line is late (retro 10's pitch B, picked by the CEO 2026-12-08): the margin and total beyond the closing line around news (a QB ruled out late, wind), by an event study and the open-to-close move; also implied team totals and line movement as features. Joins F633, F636, F150, F151, I150, I241, I211 and P31. Odds at the pitch: 75% a go, 25% a pocket worth 1+ point beyond the vig."
+    summary: "Where the line is late (retro 10's pitch B, picked by the CEO 2026-12-08): the margin and total beyond the closing line around news (a QB ruled out late, wind), by an event study and the open-to-close move; also implied team totals and line movement as features. Joins F633, F636, F150, F151, I150, I241, I211 and P31. Odds at the pitch: 75% a go, 25% a pocket worth 1+ point beyond the vig. Explored 2026-12-08 (two looks, 13 tests; go, narrowly: the drift after the line moves and a fading late-season edge survive). Parked by the CEO, 2026-12-08 (aim: the line's move plus lineup news; no build until stronger evidence, e.g. a season of our own timed lines)."
 
   - id: player-style
     name: Player style

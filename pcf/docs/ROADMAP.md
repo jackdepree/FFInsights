@@ -58,7 +58,7 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 **Retro 10's three pitches** (the CEO's picks, 2026-12-08: "I like all three pitches. I think we should go with all three, A, B, and C"; W34): each goes through the normal kickoff.
 - **Player style** (`player-style`, kicked off first, 2026-12-08): what belongs to the player and what to his team, split by players who move. It feeds movers', rookies' and dynasty projections.
-- **Market** (`market`): where the closing line is late around news, aimed at the closing-line-value test.
+- **Market** (`market`): where the closing line is late around news. Explored 2026-12-08 (two looks, 13 tests: the closing line is efficient; the drift after the line moves and a fading late-season edge survive). **Parked** by the CEO the same day: aim at the line's move plus lineup news, no build until stronger evidence (a season of our own timed lines).
 - **Scorekeeper** (`scorekeeper`): who recorded each charted stat, with the stadium's and season's effects taken out of the columns every expert reads.
 
 ## Later

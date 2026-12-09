@@ -119,3 +119,12 @@ Every test reads the **margin beyond the closing spread** (the team's margin plu
 - the one place with a head start to be QB lineup news (I241).
 
 The noise ceiling comes first. The margin beyond the spread has an sd of 13.2 points, and the line already removes everything the season's information can. So the room is tiny, and any gain is read against it.
+
+## Direction, and parked (the CEO, 2026-12-08)
+
+> "The market expert should aim at the line's move plus lineup news. We can always adjust in the future. But I think we might need to park it and avoid a build until we find stronger evidence and direction."
+
+- **The aim:** the move from the opening to the closing line, with VOE's lineup news beside it. The late-season motivation flag (I684, fading) may come along as a small input.
+- **Parked; no build** until there is stronger evidence. The two looks (EXPLORATION.md) found only two survivors in 13 tests: the drift after the line moves (443 games, one book, an interval barely clear of 0) and a fading late-season edge.
+- **What would reopen it:** a season of our own timed lines (odds-collection, 2026 on, scored once the 2026 season is unsealed), so the move and the drift can be tested on lines we know the timing of. Free open lines before 2023 don't exist, so nothing else can settle it sooner.
+- **Ideas homed here:** I150 (the move as a target) and I241 (QB changes by our value) wait with it; I211 (the wind bet, live) keeps its own home.
