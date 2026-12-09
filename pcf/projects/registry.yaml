@@ -889,6 +889,15 @@ projects:
       how_to_use: "As a forecasting input, the role table (t*_): it beats position labels and the coordinates and counts on both yardstick boards, also without his own rates; it is also the space for like-for-like comparables and a receiver's route mix. The coordinates (z*) are the shared map (description, the space to read other measures within), and an input for receiving only, never for rushing. coarse freely; the fine role ships as a lean, read with sure (the CEO, 2026-11-25; it flips 16%, the front 26-34%; 0.9+ holds 96%); for rushing the two fine back roles count on their own. Under 200 snaps, read shrink_w. Offense's z4 and z5 drift in meaning across versions; oz2 (red zone) is noise."
       feeds: "skill-over-expected (the role table, I113), vacated-offseason (like-for-like on the role table, H101 and I136; the vacancy blend, I122), VOE (role credit, H108), availability (deep-target receivers), crude-forecaster (the role table), contract-motivation (the passing-down share for DL and OLB, I43), a later rookies' expert (I132)"
 
+  - id: roles-archetypes-v2
+    name: Roles and archetypes v2
+    phase: 1
+    status: idea
+    horizon: next
+    cadence: [retrospective]
+    depends_on: [roles-archetypes, participation]
+    summary: "A revision of roles-archetypes, kicked off 2026-12-09 on the CEO's go (\"Okay, yeah, we can kick off the roles archetypes v2 revision now\"). It is where player-style's knowledge lands (the CEO, 2026-12-09: player-style is exploratory, and what it learns is applied here; I709). Kickoff in projects/roles-archetypes-v2/BRIEF.md: the usual way, two analogies and the data menu are written; waiting for the CEO's hunches. v1 (history run 696a3f0b) stays the shipped history until v2 beats it."
+
   - id: schemes-v2
     name: Schemes v2
     phase: 1
