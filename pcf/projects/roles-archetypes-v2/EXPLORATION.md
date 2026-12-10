@@ -210,3 +210,54 @@ The second outcome below the margin (receivers' game yards on the yardstick) was
   - Team-change kept rises for most types, and the **receiving back held** under the corners (movers keep 1.02, interval 0.18 to 0.82).
   - With adjusted columns, the RB group also splits in three by BIC, so this agrees with the correction above.
   - But within-season consistency falls slightly, and the box safety (mixture) and the run stopper (corners) drop out. Read plainly: adjusting for the situation removes the team's play-calling from a role. That helps it travel, but it costs some of what made it repeat within a team.
+
+## Third look: spot-checks and carry-over, between and within teams (2026-12-10)
+
+> The CEO, 2026-12-10: "can you please spot check and even explore more options for those interactions and carry over between and within teams?" Ideas I716–I721, with odds and pass rules, were committed before the run (6672e49). Code: [`explore/third_look.py`](explore/third_look.py), [`explore/spot_rb.py`](explore/spot_rb.py). Numbers: [`explore/third_look.txt`](explore/third_look.txt), [`explore/spot_rb.txt`](explore/spot_rb.txt).
+
+### In short
+
+The strongest new reading: **a back's job splits in two.**
+- **The player's:** how often he's on the field for passes, and how often he's targeted when he is. Both follow him to a new team.
+- **The team's:** how often he carries when he's on the field for runs. Movers keep **none** of it (stayers repeat 0.55, movers 0.00).
+- **QBs:** sack rate and scrambling follow the player, but depth of throw and time to throw don't, measured as rates.
+- **Interactions:** still nothing pays. That now includes the run game (I721).
+
+| Idea | Question | Result | Verdict (my odds) |
+|---|---|---|---|
+| **I716** | Does the chance of a pass raise movers' own agreement, or only the ratio? | Movers' median 0.28 → 0.36 (+0.08); stayers 0.50 → 0.51; new staff 0.45 → 0.43 | **held** (45%) |
+| **I717** | Do backs' rates follow them? | Targets a pass snap follows (kept 0.56); pass-snap share follows (0.92; adjusted 0.96); short-yardage share doesn't (kept 0.60, lower bound −0.01); carries a run snap doesn't (kept 0.00) | **held** (55%) |
+| **I720** | Do a QB's depth and time to throw follow him as rates? | Depth: kept 0.52, lower bound −0.02 (just misses). Time to throw: kept 0.26. Sack rate follows (0.53). Runs a pass attempt follow (1.01) | **failed** (55%) |
+| **I718** | Do teams refill a departed receiving back? | Losers' change in RB targets a dropback minus keepers': +0.003 (−0.011 to +0.017) | **failed** (50%) |
+| **I719** | Do teams refill a departed blocking TE? | TEs a run: −0.029 (−0.088 to +0.030); the expected sign, but wide | **failed** (35%) |
+| **I721** | Offense × defense run roles on runs | Named pair −0.007%, every pair −0.004%, rank 2 −0.006%; all below shuffled copies | **failed** (12%) |
+
+### What went against the frame
+
+- **Carries are the team's, not the back's (I717).** I expected carries a run snap to follow movers at least weakly. It's the cleanest "team's" rate in the project: stayers repeat 0.55, movers 0.00.
+  - Read plainly, how a back is used in the run game (the split of carries when he's on the field) is the depth chart and the scheme.
+  - Whether he's on the field for passes, and targeted there, is him.
+  - This sharpens H209: the coach owns the carries, and the player owns the passing-down job.
+- **Time to throw is the team's, as a rate (I720).** Stayers repeat 0.68, movers 0.18.
+  - This conflicts with the CEO's H203 reading, and partly with player-style, where QB depth followed movers. Here depth just misses (lower bound −0.02, 45 movers).
+  - Time to throw likely carries the offensive line and the play design. Depth stays a lean, not a finding.
+- **The H212 gain is real, but it lives in a few types (I716).** Most of movers' rise comes from three: the receiving back under the corners (0.23 → 0.53), the run stopper under the mixture (0.24 → 0.36), and the TE pass catcher (0.28 → 0.35).
+  - The run stopper under rules falls (0.28 → 0.17).
+  - So the chance of a pass is worth using for back and DL roles, not across the board.
+- **Teams don't visibly refill roles (I718, I719).** Losing a receiving back doesn't lower the team's RB targets. That fits "the player's": the next back in also catches what the scheme throws him. Only about 40–60 departures, though.
+- **The CEO's slot-versus-safe-corner pair (H210):** no reading here changes it.
+
+### Spot-check: the receiving backs who moved, by name
+
+13 receiving backs (three-group mixture) changed teams between 2016 and 2024.
+- **7 kept the label at the new team (54%)**, against 63% of stayers. The movers keep most of the stayers' rate, which matches "kept 0.78–1.04".
+- **The names read right.** McCaffrey (CAR → SF), McKissic (DET → WAS), Drake (MIA → ARI) and Perine (DEN → KC) kept the role.
+- **Swift (DET → PHI) lost it:** targets a pass snap fell 0.27 → 0.15 in a run-heavy Eagles offense. That's the team pulling the rate down, as I717 says it can.
+- **Short-yardage backs:** all three who moved lost the role (Murray, Sanders, Hunt). But only 2 of 7 stayers kept it, so it is unstable even without a move.
+- **The flaw the spot-check shows:** the label is a coarse cut of a continuous rate. Duke Johnson and Montgomery barely changed their rates but crossed the line. **v2 should carry the rates (targets a pass snap, pass-snap share) beside the labels**, as player-style did.
+
+### The case against
+
+- **Small groups of movers:** 45 QB movers, 69–87 RB movers, and 38–56 team departures. Intervals are wide, so "doesn't follow" is often "can't tell".
+- **The pass-snap-share result may be the depth chart's echo.** A starter stays a starter on his new team. It isn't adjusted for his new team's other backs.
+- **I716 reads medians across type-method rows that share players.** The rows aren't independent.

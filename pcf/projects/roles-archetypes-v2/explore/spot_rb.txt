@@ -1,0 +1,19 @@
+receiving backs who moved (13); kept the role at the new team: 7 (54%); stayers kept it 63% (n 54)
+  2018->2019 Duke Johnson: CLE -> HOU; kept False; targets a pass snap 0.174 -> 0.162; short-yardage share 0.05 -> 0.10
+  2018->2019 Kenyan Drake: MIA -> ARI; kept True; targets a pass snap 0.215 -> 0.188; short-yardage share 0.08 -> 0.15
+  2019->2020 J.D. McKissic: DET -> WAS; kept True; targets a pass snap 0.246 -> 0.238; short-yardage share 0.13 -> 0.18
+  2019->2020 David Johnson: ARI -> HOU; kept False; targets a pass snap 0.168 -> 0.124; short-yardage share 0.15 -> 0.16
+  2019->2020 Dion Lewis: TEN -> NYG; kept True; targets a pass snap 0.116 -> 0.120; short-yardage share 0.06 -> 0.24
+  2020->2021 Rex Burkhead: NE -> HOU; kept True; targets a pass snap 0.206 -> 0.138; short-yardage share 0.10 -> 0.21
+  2021->2022 Christian McCaffrey: CAR -> SF; kept True; targets a pass snap 0.295 -> 0.241; short-yardage share 0.11 -> 0.15
+  2021->2022 Zack Moss: BUF -> IND; kept False; targets a pass snap 0.148 -> 0.095; short-yardage share 0.11 -> 0.09
+  2021->2022 Chase Edmonds: ARI -> MIA; kept True; targets a pass snap 0.177 -> 0.128; short-yardage share 0.14 -> 0.12
+  2022->2023 Devin Singletary: BUF -> HOU; kept False; targets a pass snap 0.118 -> 0.109; short-yardage share 0.18 -> 0.11
+  2022->2023 D'Andre Swift: DET -> PHI; kept False; targets a pass snap 0.270 -> 0.153; short-yardage share 0.07 -> 0.07
+  2022->2023 David Montgomery: CHI -> DET; kept False; targets a pass snap 0.127 -> 0.116; short-yardage share 0.12 -> 0.16
+  2023->2024 Samaje Perine: DEN -> KC; kept True; targets a pass snap 0.211 -> 0.147; short-yardage share 0.09 -> 0.25
+
+short-yardage backs who moved (3); kept the role at the new team: 0 (0%); stayers kept it 29% (n 7)
+  2021->2022 Latavius Murray: BAL -> DEN; kept False; targets a pass snap 0.066 -> 0.151; short-yardage share 0.24 -> 0.16
+  2022->2023 Miles Sanders: PHI -> CAR; kept False; targets a pass snap 0.085 -> 0.165; short-yardage share 0.12 -> 0.14
+  2023->2024 Kareem Hunt: CLE -> KC; kept False; targets a pass snap 0.123 -> 0.135; short-yardage share 0.25 -> 0.15
