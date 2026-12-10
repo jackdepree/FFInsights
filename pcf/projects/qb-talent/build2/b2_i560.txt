@@ -1,0 +1,12 @@
+board rows 5147; with qb-talent's designed runs 1.000
+carry share coverage 0.915
+
+== I560 beside crude + qb-talent's designed runs: five-seed gain +1.025% (+0.143 to +1.857); range score +0.719% (+0.097 to +1.315); single seeds [1.03, 1.03, 1.03, 1.03, 1.03]; rows 3413
+     by season: 19:+1.58 20:-0.79 21:+3.99 22:-0.15 23:+0.70 24:+1.07  (positive in 4 of 6)
+     19 shuffled copies (seed 1): best +0.199%, mean -0.008%
+
+== I560 beside every expert + qb-talent's designed runs: five-seed gain +1.646% (+0.683 to +2.568); range score +0.862% (+0.251 to +1.457); single seeds [1.65, 1.65, 1.65, 1.65, 1.65]; rows 3413
+     by season: 19:+3.91 20:-0.24 21:+2.23 22:+1.27 23:+1.25 24:+1.98  (positive in 5 of 6)
+
+  reference (seed 1): the share beside the crude alone +1.398% (+0.264 to +2.417); qb-talent's designed runs beside the crude alone +0.474% (-0.796 to +1.780)
+  correlation of the share with qb-talent's designed runs a game: +0.85
