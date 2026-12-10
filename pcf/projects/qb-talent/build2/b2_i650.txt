@@ -1,0 +1,24 @@
+rows 12014; scored 10027; with QBR before the game 9454 (0.943)
+
+== I650: next-game EPA a dropback, base = rung 2 + backup-start offset (the shipped forecast)
+  A: + QBR8 (pool, opp, QBR): test -0.07% (-0.33 to +0.19), n 4821; earlier 2010-15 +0.22% (-0.08 to +0.49), n 3122
+      by season: 2010 +0.3%; 2011 +0.5%; 2012 +0.3%; 2013 -0.1%; 2014 -0.2%; 2015 +0.5%; 2016 -0.0%; 2017 -0.1%; 2018 +0.2%; 2019 -0.1%; 2020 -0.4%; 2021 +0.5%; 2022 +0.2%; 2023 -0.9%; 2024 -0.0%
+      positive in 3 of 9 test seasons
+  B: QBR8 in place of his pool (opp, QBR): test -2.30% (-3.18 to -1.47), n 4821; earlier 2010-15 -1.60% (-2.77 to -0.47), n 3122
+      by season: 2010 -0.3%; 2011 -4.8%; 2012 -0.3%; 2013 -3.9%; 2014 -2.0%; 2015 +1.2%; 2016 -2.6%; 2017 -1.3%; 2018 -1.5%; 2019 -2.0%; 2020 -3.4%; 2021 -0.6%; 2022 -1.0%; 2023 -5.0%; 2024 -3.1%
+  C: + QBR8 raw: test -0.04% (-0.23 to +0.15), n 4821; earlier 2010-15 +0.10% (-0.10 to +0.28), n 3122
+      by season: 2010 +0.2%; 2011 +0.3%; 2012 +0.1%; 2013 -0.1%; 2014 -0.2%; 2015 +0.4%; 2016 -0.1%; 2017 -0.0%; 2018 +0.1%; 2019 -0.1%; 2020 -0.2%; 2021 +0.4%; 2022 +0.3%; 2023 -0.7%; 2024 +0.1%
+  D: + QBR8 and a had-QBR flag: test -0.23% (-0.54 to +0.07), n 4821; earlier 2010-15 +0.14% (-0.20 to +0.45), n 3122
+      by season: 2010 +0.1%; 2011 +0.5%; 2012 +0.4%; 2013 -0.1%; 2014 -0.2%; 2015 +0.1%; 2016 +0.1%; 2017 -0.4%; 2018 +0.5%; 2019 -0.1%; 2020 -0.4%; 2021 +0.3%; 2022 -0.3%; 2023 -1.3%; 2024 -0.4%
+
+== shuffled copies of QBR (design A), test seasons
+  copies' gains: best +0.04%, mean -0.01%, worst -0.05%; real design A -0.07%
+
+== obvious-input check: QBR8 alone against his pooled EPA rate alone (test seasons)
+  QBR8 alone vs pool alone: -2.26% (-3.12 to -1.45), n 4821 (positive = QBR alone is better)
+  correlation of QBR8 with his pooled rate (rows with QBR): +0.73
+  QBR games behind 1-3: design A +0.21% (-1.76 to +2.09), n 270
+  QBR games behind 4-7: design A +0.49% (-0.64 to +1.70), n 287
+  QBR games behind 8-8: design A -0.13% (-0.37 to +0.12), n 4158
+
+  2024 fit slopes (pool, opp, QBR per 10 points): [0.8978 1.8625 0.0162]
