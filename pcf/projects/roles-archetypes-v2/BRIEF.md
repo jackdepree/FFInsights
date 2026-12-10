@@ -2,7 +2,7 @@
 
 > Kickoff opened 2026-12-09, on the CEO's go ("Okay, yeah, we can kick off the roles archetypes v2 revision now"). This is a revision of the finished [`roles-archetypes`](../roles-archetypes/RESULTS.md) (done 2026-11-25, history run `696a3f0b`). It is where player-style's findings land: the CEO made player-style an exploratory project whose knowledge goes into this expert, not its outputs ([player-style REOPEN.md §9](../player-style/REOPEN.md), I709).
 
-**Status:** exploration run 2026-12-10 ([EXPLORATION.md](EXPLORATION.md), go); the CEO set the vision (a position-less embedding with whose-is-it inside); the fourth look tested the four directions; the build design is drafted, waiting on two CEO calls · **Layer:** expert · **Cadence:** retrospective (as v1)
+**Status:** exploration run 2026-12-10 ([EXPLORATION.md](EXPLORATION.md), go); the CEO set the vision (a position-less embedding with whose-is-it inside); the fourth look tested the four directions; the brief is agreed (the CEO's calls answered); ready for the build, which the CEO schedules · **Layer:** expert · **Cadence:** retrospective (as v1)
 
 ## Where this starts from
 
@@ -168,9 +168,9 @@ The CEO, 2026-12-10: "Please try all three methods. I mean by find is that the r
 
 - **I709** (Claude, 35%): fold player-style's leftovers into the role space, on its own walk-forward. Its odds were written 2026-12-09 in [`IDEAS.md`](../IDEAS.md). The cells it lists stay in `IDEAS.md` until the hunches are in, so they don't anchor them.
 
-## The build: question, design and tests (draft, 2026-12-10)
+## The build: question, design and tests (agreed 2026-12-10)
 
-*Drafted from the CEO's vision and the four looks ([EXPLORATION.md](EXPLORATION.md)). Two calls are still the CEO's, below; the rest are Claude's technical calls (veto list).*
+*From the CEO's vision and the four looks ([EXPLORATION.md](EXPLORATION.md)). The CEO's two calls are answered below; the rest are Claude's technical calls (veto list).*
 
 **The question.** Can one position-less embedding place every player (all nine positions) on a few continuous codes, where:
 - zero means the code doesn't apply or the player is neutral;
@@ -204,6 +204,6 @@ The CEO, 2026-12-10: "Please try all three methods. I mean by find is that the r
 
 **Not in v2's core:** matchup interactions. They failed 6 of 6 (H210, H211, I721, I726, H213, the named pair) and stay a downstream test.
 
-**The CEO's open calls** (asked 2026-12-10):
-- (a) If the autoencoder only ties PCA at the build, does the simpler one ship (rule k), or does the vision keep the autoencoder?
-- (b) Is the gate (applies plus value) the right reading of "0 means it does not apply or is neutral"?
+**The CEO's calls** (answered 2026-12-10):
+- (a) **A tie with PCA ships the simpler model.** The CEO: "If autoencoder ties pca then choose the simpler model."
+- (b) **The gate is the reading of zero.** The CEO: "Your gate for the zero means it doesn't apply is good with me."
