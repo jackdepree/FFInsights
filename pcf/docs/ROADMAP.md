@@ -62,6 +62,9 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 - **Market** (`market`): where the closing line is late around news, aimed at the closing-line-value test.
 - **Scorekeeper** (`scorekeeper`): who recorded each charted stat, with the stadium's and season's effects taken out of the columns every expert reads.
 
+**Retro 11's pick** (the CEO, 2026-12-10: "The next kickoff that I would like to do is draft slot causes"):
+- **Draft slot** (`draft-slot`): what a draft pick causes, by the discontinuity at the round boundaries. Kickoff next.
+
 ## Later
 
 - **The remaining experts:** line play, game script, Context (retrospective), VOE (in-season), VOE (retrospective), opportunity quality, vacated opportunity, touchdowns, aging, injury & fatigue, roles & archetypes, QB talent, prospects, kicker & DST, market, crowd, news

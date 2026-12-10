@@ -1006,6 +1006,15 @@ projects:
     depends_on: [data-layer, participation, timeline]
     summary: "Who recorded it (retro 10's pitch C, picked by the CEO 2026-12-08): stadium, season and team effects on every charted column (pass direction, air yards, yards after the catch, QB hits, participation's pressure, coverage and time to throw, FTN), from home and road contrasts, with a measurement-error correction; ships cleaned columns and a reliability per column and season. Joins F621, F522, F510, F643, F637, I511 and P35. Odds at the pitch: 80% a go, 30% a cleaned column moves a shipped forecast 0.2%+."
 
+  - id: draft-slot
+    name: Draft slot
+    phase: 1
+    status: idea
+    horizon: next
+    cadence: [offseason_events]
+    depends_on: [data-layer, timeline, aging]
+    summary: "What a draft pick causes (retro 11's pitch B, from docs/COMPLEX_METHODS.md; picked by the CEO 2026-12-10: 'The next kickoff that I would like to do is draft slot causes'): whether a player's snaps and second contract come from his play or from where he was picked, by a regression discontinuity at the round boundaries with placebo cutoffs. Feeds prospects, player-opportunity and dynasty values. Kickoff next."
+
   - id: crowd
     name: Crowd expert
     phase: 1

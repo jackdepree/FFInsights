@@ -146,6 +146,7 @@ Both kinds go in [`projects/CONSISTENCY.md`](projects/CONSISTENCY.md):
 - Claude commits freely on branches.
 - The CEO reviews, and the branch merges to `main` only with the CEO's approval.
 - **Merges are batched** (retro 6, W21, accepted 2026-11-28): a build merges `main` into its branch once, just before its own merge, not after every other merge. The strategy chat doesn't merge `main` into a branch it isn't building. (Merges were 13% of all tokens between retros 5 and 6.)
+- **New ids start above every open branch** (retro 11, W36, accepted 2026-12-10): before a retro, batch or build writes new I-, F- or H-numbers, it reads the highest on every unmerged branch, and any a branch's RESULTS.md reserves, and starts above them, so two rows never share a number at merge.
 - `main` always works.
 - Claude never pushes to `main` on its own.
 

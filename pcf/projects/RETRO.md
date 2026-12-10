@@ -244,6 +244,16 @@ Proposed workflow changes, for the CEO to accept, edit or reject:
 
 **A question, not a proposal:** Claude's ideas paid about 60% of their odds for two retros running. Retro 6's W20 (shade the odds) was rejected for good reason. Claude's plan is to keep its gut call and say so when a low-odds idea is written only to close a question.
 
+### The CEO's answers (2026-12-10)
+
+> "So I reject workflow 35, but I accept workflow 36. The next kickoff that I would like to do is draft slot causes. I sign off on next-gen stats receiving data. That's great. As long as it's free and as long as we can access it consistently, we can totally use it. You basically have to sign off no matter what."
+
+- **W35 is rejected.** Interaction claims keep the usual tests (and the plain twin when conditional); no selection check is required first. I733 stays in D11 as a dream.
+- **W36 is accepted** (written into `CLAUDE.md`, under Git): new I-, F- and H-numbers start above the highest on any unmerged branch, and above any a branch's RESULTS.md reserves.
+- **Pitch B is picked: the draft-slot discontinuity**, what a draft pick causes. It enters the registry as `draft-slot` (`idea`, horizon next) and the roadmap as next, and goes through the kickoff (W34's first guard). The pitch record: retro 11's seven pitches, 1 picked (B); A, C-G and the bad one not picked this time, and can come back.
+- **NGS receiving is signed off** (`load_nextgen_stats`, receiving: separation, cushion and the rest), free and refreshed weekly. Recorded in `DATA_SOURCES.md`. I700 (separation as a style measure) loses its block and moves to N20, as a rate in v2's position-less frame.
+- **Merge and push:** not asked for; the branch waits.
+
 ---
 
 ## Retro 10 (2026-12-08)
