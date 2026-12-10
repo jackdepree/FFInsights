@@ -1,0 +1,13 @@
+QB mixture H203 pocket short-quick (0 in 2024): 
+QB mixture H203 deep-risky (0 in 2024): 
+QB mixture H203 scrambler (6 in 2024): Jayden Daniels, Josh Allen, Lamar Jackson, Jalen Hurts, Anthony Richardson, Justin Fields
+QB archetypes H203 pocket short-quick (34 in 2024): Joe Burrow, Patrick Mahomes, Baker Mayfield, Geno Smith, Bo Nix, Aaron Rodgers, Kyler Murray, Jayden Daniels, Jared Goff, Matthew Stafford
+QB archetypes H203 deep-risky (10 in 2024): Caleb Williams, Sam Darnold, C.J. Stroud, Justin Herbert, Josh Allen, Lamar Jackson, Jalen Hurts, Will Levis, Anthony Richardson, Justin Fields
+QB archetypes H203 scrambler (10 in 2024): Caleb Williams, Sam Darnold, C.J. Stroud, Justin Herbert, Josh Allen, Lamar Jackson, Jalen Hurts, Will Levis, Anthony Richardson, Justin Fields
+RB archetypes H204 catching (17 in 2024): Alvin Kamara, Rachaad White, Javonte Williams, Zach Charbonnet, Jerome Ford, Jaylen Warren, Austin Ekeler, Ameer Abdullah, Justice Hill, Tyjae Spears
+RB archetypes H204 short-yardage (0 in 2024): 
+S archetypes H205 deep ball-hawk (0 in 2024): 
+S archetypes H205 box stopper (69 in 2024): Nick Cross, Jessie Bates, Trevon Moehrig, Budda Baker, Julian Love, Quentin Lake, Kevin Byard, Kyle Hamilton, Jeremy Chinn, Donovan Wilson
+IDL archetypes H207 run stopper (62 in 2024): Daniel Ekuale, Maliek Collins, T'Vondre Sweat, Davon Godchaux, Kenny Clark, Javon Kinlaw, Keeanu Benton, Rakeem Nunez-Roches, Dalvin Tomlinson, John Jenkins
+CB mixture H208 boom-or-bust (56 in 2024): Michael Jackson, Alontae Taylor, Zyon McCollum, Jaylon Johnson, Cam Taylor-Britt, Jack Jones, Jaycee Horn, Jalen Ramsey, Derek Stingley Jr., Trent McDuffie
+CB mixture H208 safe (77 in 2024): Jaylon Jones, Devon Witherspoon, A.J. Terrell, Byron Murphy, Kenny Moore, Keisean Nixon, Mike Sainristil, Christian Gonzalez, Joey Porter, Deommodore Lenoir

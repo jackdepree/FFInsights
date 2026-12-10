@@ -2,7 +2,7 @@
 
 > Kickoff opened 2026-12-09, on the CEO's go ("Okay, yeah, we can kick off the roles archetypes v2 revision now"). This is a revision of the finished [`roles-archetypes`](../roles-archetypes/RESULTS.md) (done 2026-11-25, history run `696a3f0b`). It is where player-style's findings land: the CEO made player-style an exploratory project whose knowledge goes into this expert, not its outputs ([player-style REOPEN.md §9](../player-style/REOPEN.md), I709).
 
-**Status:** kickoff (hunches H203–H208 in, 2026-12-10; the pass rule, method and QB target wait for the CEO) · **Layer:** expert · **Cadence:** retrospective (as v1)
+**Status:** exploration run 2026-12-10 ([EXPLORATION.md](EXPLORATION.md), go); waiting for the CEO to close the hunches and set the direction · **Layer:** expert · **Cadence:** retrospective (as v1)
 
 ## Where this starts from
 
