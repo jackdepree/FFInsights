@@ -1,0 +1,41 @@
+2016: drift sd A 0.066; B1 0.062/0.074/0.063 (early/mid/late); B2 0.107 x games left/17
+2017: drift sd A 0.063; B1 0.060/0.066/0.066 (early/mid/late); B2 0.103 x games left/17
+2018: drift sd A 0.062; B1 0.058/0.065/0.065 (early/mid/late); B2 0.099 x games left/17
+2019: drift sd A 0.061; B1 0.057/0.065/0.067 (early/mid/late); B2 0.099 x games left/17
+2020: drift sd A 0.062; B1 0.057/0.066/0.067 (early/mid/late); B2 0.101 x games left/17
+2021: drift sd A 0.063; B1 0.057/0.067/0.067 (early/mid/late); B2 0.102 x games left/17
+2022: drift sd A 0.059; B1 0.051/0.067/0.070 (early/mid/late); B2 0.096 x games left/17
+2023: drift sd A 0.058; B1 0.050/0.066/0.067 (early/mid/late); B2 0.093 x games left/17
+2024: drift sd A 0.059; B1 0.050/0.066/0.070 (early/mid/late); B2 0.093 x games left/17
+
+rows: test 4821 (2016-2024), earlier-seasons check 2079 (2012-2015, fits from 2007)
+
+== 80% coverage of the rest-of-season range, test seasons, by thirds of games left
+  form                       11+ games left   6-10 games left    1-5 games left  all
+  shipped                             76.5%             74.9%             75.6%  75.7%
+  A constant drift                    83.3%             80.5%             78.2%  80.9%
+  B1 drift per third                  82.7%             81.2%             78.5%  81.0%
+  B2 drift ~ games left               86.8%             78.9%             75.8%  81.1%
+  rows per third: 1888, 1466, 1467
+
+== range score, test seasons (positive = the new form's range is better)
+  A constant drift over shipped: range score +0.18% (weeks +0.04 to +0.32; seasons -0.08 to +0.40)
+  B1 drift per third over shipped: range score +0.21% (weeks +0.07 to +0.35; seasons -0.03 to +0.42)
+  B2 drift ~ games left over shipped: range score -0.25% (weeks -0.43 to -0.06; seasons -0.63 to +0.06)
+  B1 drift per third over A (THE I571 PASS TEST): range score +0.03% (weeks +0.00 to +0.06; seasons -0.01 to +0.07)
+  B2 drift ~ games left over A (THE I571 PASS TEST): range score -0.42% (weeks -0.53 to -0.32; seasons -0.58 to -0.29)
+
+== earlier seasons 2012-2015
+  B1 drift per third over A: range score -0.04% (weeks -0.09 to +0.01; seasons -0.07 to -0.01)
+  B2 drift ~ games left over A: range score -0.27% (weeks -0.39 to -0.15; seasons -0.39 to -0.15)
+
+== by season: range score gain of B1 / B2 over A (%), coverage of A / B1 / B2
+  2016: B1 -0.12, B2 -0.41; coverage 84.1 / 84.3 / 83.3
+  2017: B1 +0.02, B2 -0.32; coverage 81.7 / 81.7 / 82.5
+  2018: B1 +0.03, B2 -0.39; coverage 80.5 / 80.7 / 80.0
+  2019: B1 -0.01, B2 -0.08; coverage 79.0 / 78.6 / 79.0
+  2020: B1 +0.06, B2 -0.58; coverage 78.5 / 78.5 / 78.9
+  2021: B1 +0.17, B2 -0.99; coverage 85.5 / 85.5 / 85.3
+  2022: B1 +0.01, B2 -0.31; coverage 82.4 / 82.4 / 83.2
+  2023: B1 +0.10, B2 -0.56; coverage 78.4 / 78.8 / 79.7
+  2024: B1 -0.01, B2 -0.16; coverage 77.8 / 78.0 / 77.7

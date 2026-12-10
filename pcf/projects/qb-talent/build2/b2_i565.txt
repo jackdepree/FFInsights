@@ -1,0 +1,24 @@
+dropbacks 371357; mean |epa_x pinned - epa_x season-so-far| = 0.0952 EPA a play; mean difference -0.0035
+scored games (both walks) 10027
+
+== next: the saved forecast (rung 2) re-walked against the season so far
+  |rung 2 pinned - rung 2 re-walked|: median 0.0089, 90th pct 0.0257 EPA a dropback (live-experts round 2 saw a median 0.008 live vs backtest)
+  re-walked rung 2 over pinned rung 2, scored on the pinned target (whole-season cell means), test 2016-2024: +0.04% (-0.26 to +0.33), n 4821
+      by season: 2016 +0.3%; 2017 -0.3%; 2018 +0.0%; 2019 +0.5%; 2020 +0.1%; 2021 +1.0%; 2022 -0.7%; 2023 -0.6%; 2024 -0.0%
+  re-walked rung 2 over pinned rung 2, scored on the pinned target (whole-season cell means), earlier 2010-2015: +0.15% (-0.08 to +0.38), n 3122
+  re-walked rung 2 over pinned rung 2, scored on the re-walked target (season-so-far cell means), test 2016-2024: +0.60% (+0.29 to +0.90), n 4821
+      by season: 2016 +0.3%; 2017 +0.7%; 2018 -0.1%; 2019 +0.4%; 2020 +0.0%; 2021 +2.7%; 2022 +0.7%; 2023 -0.5%; 2024 +0.9%
+  re-walked rung 2 over pinned rung 2, scored on the re-walked target (season-so-far cell means), earlier 2010-2015: +0.25% (+0.01 to +0.48), n 3122
+
+== rest: the saved forecast (rung 2) re-walked against the season so far
+  |rung 2 pinned - rung 2 re-walked|: median 0.0070, 90th pct 0.0190 EPA a dropback (live-experts round 2 saw a median 0.008 live vs backtest)
+  re-walked rung 2 over pinned rung 2, scored on the pinned target (whole-season cell means), test 2016-2024: -0.39% (-0.82 to +0.03), n 4821
+  re-walked rung 2 over pinned rung 2, scored on the pinned target (whole-season cell means), earlier 2010-2015: -0.36% (-0.82 to +0.11), n 3122
+  re-walked rung 2 over pinned rung 2, scored on the re-walked target (season-so-far cell means), test 2016-2024: +1.00% (+0.53 to +1.49), n 4821
+  re-walked rung 2 over pinned rung 2, scored on the re-walked target (season-so-far cell means), earlier 2010-2015: -0.21% (-0.69 to +0.25), n 3122
+
+== the ladder's verdicts, pinned against re-walked (each scored on its own target; next game, test seasons)
+  pinned: rung 2 over rung 1 +2.34% (+1.74 to +2.98), n 4821; rung 3 over rung 2 +0.55% (-0.07 to +1.14), n 4821
+      mean forecast +0.0163; mean target +0.0056
+  re-walked: rung 2 over rung 1 +2.41% (+1.76 to +3.08), n 4821; rung 3 over rung 2 +0.65% (+0.03 to +1.23), n 4821
+      mean forecast +0.0093; mean target +0.0007
