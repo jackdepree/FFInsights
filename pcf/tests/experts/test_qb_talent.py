@@ -143,3 +143,24 @@ def test_backup_offset_and_replacement_read_earlier_seasons_only():
     rp = V.averaged_replacement(sb, [2010, 2012], first=2010)
     assert np.isnan(rp[2010])
     assert rp[2012] == pytest.approx(-0.15)  # backups only, dropback-weighted
+
+
+def test_carry_share_reads_earlier_games_only():
+    from pcf.experts.qb_talent import share as S
+
+    n = 12
+    g = pl.DataFrame({
+        "id": ["a"] * n, "season": [2020] * n, "week": list(range(1, n + 1)),
+        "carries": [5.0] * n, "chances": [40.0] * n,
+    })
+    r = S.carry_share_before(g)
+    assert r["carry_share"][:4].is_null().all()  # under 4 games behind: no share
+    assert r["carry_share"][4] == pytest.approx(5 / 40) and r["games_behind"][4] == 4
+    g2 = g.with_columns(carries=pl.when(c("week") == 8).then(40.0).otherwise(c("carries")))
+    r2 = S.carry_share_before(g2)
+    assert r2["carry_share"][7] == pytest.approx(r["carry_share"][7])  # his own game doesn't count in his row
+    assert r2["carry_share"][8] > r["carry_share"][8]  # but the next row sees it
+    # a season boundary and a second QB do not mix
+    g3 = pl.concat([g, g.with_columns(id=pl.lit("b"), carries=1.0)])
+    r3 = S.carry_share_before(g3).filter(c("id") == "b")
+    assert r3["carry_share"][6] == pytest.approx(1 / 40)
