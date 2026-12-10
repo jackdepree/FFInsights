@@ -125,6 +125,25 @@ The CEO, 2026-12-10: "Please try all three methods. I mean by find is that the r
 - **Least likely:** a boom-or-bust corner that holds between halves.
 - **On the yardstick:** a tie on yards is most likely (I709: 80%).
 
+## Second round of hunches (2026-12-10, after the exploration)
+
+*The CEO's words, as said; odds written before any test. Full rows are in [`HUNCHES.md`](../HUNCHES.md).*
+
+| # | Hunch | CEO | Claude | Data wall | Pass rule (Claude's draft, for the CEO) |
+|---|---|---|---|---|---|
+| H210 | "I am 10% confident that when we combine roles between offense and defense that we will find significant results in the difference between outcomes. I mean that we can look at interaction effects between offense and defense to show some combinations observe heightened or lowered performance outcomes. An example would be that a slot wide receiver (based on roles coordinates of high yards after the catch and short time to throw) plays well against a safe cornerback." | 10% | 8%; about +0.2% of EPA a target's squared error (80% −0.3% to +0.8%) | who covered whom isn't seen; stand-in: the targeted receiver's role against the share of the defense's on-field corners in each H208 type (2018 on) | On targeted plays, an interaction block (receiver role × corner-type share) is added beside the main effects: the receiver's own rates, the defense's season pass rating, and the situation. Its held-out gain needs an interval above zero, and it must beat 19 copies with roles shuffled within season. Second outcome below the margin (W32): receivers' game yards on the yardstick |
+| H211 | "I am 25% confident that interaction effects within an offense or within a defense with observe significant performance outcomes for rushing or passing splits. An example would be two defensive linemen that are specialized in run defense will perform better against the run but will perform worse against the pass by pressuring less." | 25% | 15% | observable (participation lists the players on the field; H207 labels them) | A pair term (two or more of a type on the field together) is added beyond the linear count of that type, with the situation, the chance of a pass and both teams' season ratings held fixed. It holds on either the run split (EPA a run) or the pass split (pressure rate, EPA a dropback) with a held-out interval above zero, and beats 19 copies. The CEO's example comes first; the offense twin (two blocking TEs) is reported beside it |
+| H212 | "Another hunch I have is that if we include the chance of pass for each play then the roles and archetypes become stronger and clearer, I am 30% confident." | 30% | 35%; median halves kappa about +0.03 (80% −0.04 to +0.10) | observable; the chance of a pass is refit on earlier seasons (W27), not nflverse's `xpass` | The usage columns (run-snap share, pass-snap share, third-down share, sub-package share) are replaced by situation-adjusted ones: his share minus what the chance of a pass on his team's plays predicts. Rerun the first look. **Stronger:** the types that use those columns (RB catching, TE, interior DL, box safety) raise their median halves kappa and median team-change kept. **Clearer:** the mixture's average membership certainty rises. And no held type is lost |
+
+**Plain twins** (the charter: an interaction or conditional claim gets one, as Claude's idea, with the same home):
+- **I714** (H211's twin, 50%): run stoppers on the field, counted, with no pair term.
+- **I715** (H210's twin, 20%): the defense's corner mix, on its own.
+
+**Methods for H210 and H211** (Claude, for the CEO to pick from; one is exploratory):
+1. **Plain interaction terms.** A play-level regression: main effects plus the named role-pair terms, walk-forward, with a shuffled-role null. It is the cheapest and wins a tie. It assumes we already know which pairs matter: the CEO's examples.
+2. **Every pair, shrunk.** All role-by-role cells at once, each pulled hard toward zero (ridge). A few real pairs can then show without picking them in advance. It costs little more, and it needs the shuffled copies to read honestly, since many cells mean many chances.
+3. **A matchup matrix (exploratory).** It comes from recommender systems: each offensive role and each defensive role gets a short learned vector, and their product predicts the play's result beyond the main effects, the way a film recommender learns which viewers like which films. It finds pairings nobody named. It assumes matchups are low-rank (a few hidden traits) and costs minutes. It's the easiest to fool, so it gets the same 19 copies.
+
 ## Ideas carried in
 
 - **I709** (Claude, 35%): fold player-style's leftovers into the role space, on its own walk-forward. Its odds were written 2026-12-09 in [`IDEAS.md`](../IDEAS.md). The cells it lists stay in `IDEAS.md` until the hunches are in, so they don't anchor them.
