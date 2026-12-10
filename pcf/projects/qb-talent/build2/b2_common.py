@@ -72,3 +72,10 @@ def qbr_before(rows: pl.DataFrame, qbr: pl.DataFrame, col: str = "qbr", window: 
             out[i] = float(np.average(vv[m], weights=pp[m]))
             cnt[i] = float(m.sum())
     return out, cnt
+
+
+def seed_mean(preds: list[pl.DataFrame], keys: list[str]) -> pl.DataFrame:
+    """Forecasts averaged over seeds (decision 0083: the verdict is read from the five seeds together)."""
+    p = pl.concat(preds)
+    cols = [x for x in ("mean", "q10", "q50", "q90") if x in p.columns]
+    return p.group_by(keys, maintain_order=True).agg([*[c(x).mean() for x in cols], c("y").first(), *[c(x).first() for x in p.columns if x not in (*keys, *cols, "y")]])
