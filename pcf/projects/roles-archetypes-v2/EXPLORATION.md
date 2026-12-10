@@ -261,3 +261,57 @@ The strongest new reading: **a back's job splits in two.**
 - **Small groups of movers:** 45 QB movers, 69–87 RB movers, and 38–56 team departures. Intervals are wide, so "doesn't follow" is often "can't tell".
 - **The pass-snap-share result may be the depth chart's echo.** A starter stays a starter on his new team. It isn't adjusted for his new team's other backs.
 - **I716 reads medians across type-method rows that share players.** The rows aren't independent.
+
+## Fourth look: the CEO's vision and the four directions (2026-12-10)
+
+> The CEO, 2026-12-10: "my vision is the embedding because I want the data to be indiscriminate between positions and therefore position-less; the way it carries position-full information is with the whose-it-is idea within the embedding ... If you approve of my vision can you then do some exploratory tests to verify those four directions". Odds and pass rules were committed before the run (8f7ca7c); the calls are in BRIEF.md, "The CEO's vision".
+>
+> Code: [`explore/fourth_look.py`](explore/fourth_look.py), side checks [`explore/fourth_side.py`](explore/fourth_side.py), and the named-pair rerun [`explore/fourth_te.py`](explore/fourth_te.py).
+>
+> Numbers: [`fourth_look.txt`](explore/fourth_look.txt), [`fourth_side.txt`](explore/fourth_side.txt), [`fourth_te.txt`](explore/fourth_te.txt).
+
+**Data:** 10,265 player-seasons (200+ snaps, 2016–2024, all nine positions, linemen included), each with the same 25 per-snap rates and no position input.
+
+### Verdicts
+
+| # | Direction | Result | Verdict (my odds) |
+|---|---|---|---|
+| I723 | 1. The position-less autoencoder | **First run:** 4 of 8 codes never switched on (dead ReLU units). Of the 4 alive, 2 repeat and all 4 follow movers. **Refit side check** (lighter penalty, best of 3 seeds): 8 alive, 5 repeat, 7 follow. That narrowly misses the 2/3 bar. NMF: 4 repeat, 5 follow (of 6 alive). PCA: 5 repeat, 7 follow (of 8) | **failed** (55%); the refit **ties PCA** |
+| I724 | 2. The rates card, as the bar | The embedding's share of codes that follow (100% first run, 88% refit) is at least the raw rates' share (72%: 18 of 25) | **held** (50%) |
+| I725 | 3. Whose-is-it (player + team-season) | The player owns 0.38–0.60 of each code (median 0.47–0.52), the team-season 0.02–0.09; the rest is noise. NMF's codes and the raw rates give the same picture: team-season at most 0.17 (nickel share), 0.13 (heavy-set share) | **failed** (60%) |
+| I726 | 4. Matchups on the codes | Every pair and rank 2, on EPA a dropback and EPA a run: −0.0002% to −0.0085%, all below the shuffled copies | **failed** (8%) |
+| I722 | H213's plain twin: run-and-rush linebackers alone | −0.019% on EPA a TE target (−0.045 to +0.009) | **failed** (20%) |
+| H213 | Almost all offense × defense interactions, plus the TE × linebacker pair | No member passes. The named pair is **negative**: −0.059% (98% −0.103 to −0.020) | **failed** by its pass rule (CEO 25%, Claude 10%; the CEO closes) |
+
+### Things that went against the frame
+
+- **The codes find position without being told.** Fitted on rates alone, the codes recover the depth-chart position for 84–89% of 2021–2024 player-seasons. So the CEO's idea works: position-less inputs still carry position-full information.
+- **"Zero means it doesn't apply" didn't come out of a single non-negative code.**
+  - A strong sparsity penalty killed half the codes.
+  - A light one left every code slightly on for nearly everyone (active for 72–99% of players).
+  - NMF came closest: its receiver code is on for WR, TE and RB only, its carries code for RB and QB, and its front-seven code for DL and LB.
+  - So the build needs a **gate**: one part says whether a code applies to the player (an exposure share, zero when it doesn't), and the other says where he sits when it does. That keeps the two meanings of zero apart: "doesn't apply" and "neutral".
+- **The team-season barely owns anything. That is a design lesson, not a "no".**
+  - The coach's choices found earlier are mostly **splits inside a team**: who gets the carries, or the third-down snaps. A split inside a team doesn't move the team's average, so a player + team-season model puts it into the noise term.
+  - The movers numbers show where it lives. For the heavy-set share, stayers repeat 0.56 and movers 0.26; for the nickel share, 0.60 and 0.27. The gap, about 0.3, is a **match** (player × team) share.
+  - So whose-is-it needs **three** parts: the player, the team, and the match. The match is where the coach's allocation sits.
+- **The CEO's named pair runs backwards, even in raw means.**
+  - Pass-catching TEs average +0.24 to +0.25 EPA a target against coverage or middle linebackers, and +0.17 against run-and-rush linebackers.
+  - A likely reason: run-and-rush linebackers blitz, and pressure lowers EPA before the matchup matters.
+  - A confound: a linebacker who draws many coverage targets is often one QBs pick on, so "coverage linebacker" partly means "weak in coverage".
+- **Interactions are now 0 for 6:** H210, H211, I721, I726, H213 and the named pair. In free data, roles add as main effects and don't interact. The case against: we can't see who covered whom, and the linebacker score is coarse.
+
+### Faults found and fixed (disclosed)
+
+- **The autoencoder's dead codes:** fixed in the side check. The verdict stays on the pre-registered run, and the refit is reported beside it.
+- **The linebacker score was 0/0 for 2016–2017,** because PFR's coverage data starts in 2018. This turned the first run's named pair into NaN. It was rerun on plays from 2019 on.
+- **I725's "holds" on the raw rates is an artifact.** The QB rows (220, a tiny connected set) give shares above 1, so they're ignored. Without them, the raw rates' team-season shares are 0.02–0.17.
+- **Carries disagree between two tests.** Pooled over QB, RB and WR here, carries follow players who change teams (the QBs' designed runs carry it). Among RBs alone (I717) they don't. The RB result stands for backs.
+
+### What this means for the build
+
+The CEO's vision holds up at the core. But the build has four things to prove, not one:
+1. **The gate:** an "applies" share plus a value where it applies, so that zero means "doesn't apply".
+2. **Beat the simpler embedding.** Today the autoencoder **ties PCA**, and charter rule k gives a tie to the simpler model, so the build must beat PCA and NMF on held-out repeat and movers, or the simpler one ships.
+3. **Whose-is-it with three parts** (player, team, match), shown per code and per player. The player's part is the portable number downstream models want.
+4. **Matchups stay a downstream test, not part of v2's core:** six nulls so far.

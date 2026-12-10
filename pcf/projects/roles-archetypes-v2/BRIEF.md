@@ -2,7 +2,7 @@
 
 > Kickoff opened 2026-12-09, on the CEO's go ("Okay, yeah, we can kick off the roles archetypes v2 revision now"). This is a revision of the finished [`roles-archetypes`](../roles-archetypes/RESULTS.md) (done 2026-11-25, history run `696a3f0b`). It is where player-style's findings land: the CEO made player-style an exploratory project whose knowledge goes into this expert, not its outputs ([player-style REOPEN.md §9](../player-style/REOPEN.md), I709).
 
-**Status:** exploration run 2026-12-10 ([EXPLORATION.md](EXPLORATION.md), go); the CEO set the vision (a position-less embedding with whose-is-it inside), and the fourth look tests the four directions before the brief is agreed · **Layer:** expert · **Cadence:** retrospective (as v1)
+**Status:** exploration run 2026-12-10 ([EXPLORATION.md](EXPLORATION.md), go); the CEO set the vision (a position-less embedding with whose-is-it inside); the fourth look tested the four directions; the build design is drafted, waiting on two CEO calls · **Layer:** expert · **Cadence:** retrospective (as v1)
 
 ## Where this starts from
 
@@ -168,6 +168,42 @@ The CEO, 2026-12-10: "Please try all three methods. I mean by find is that the r
 
 - **I709** (Claude, 35%): fold player-style's leftovers into the role space, on its own walk-forward. Its odds were written 2026-12-09 in [`IDEAS.md`](../IDEAS.md). The cells it lists stay in `IDEAS.md` until the hunches are in, so they don't anchor them.
 
-## The noise ceiling · The question · Tests
+## The build: question, design and tests (draft, 2026-12-10)
 
-*Written after the CEO answers the open questions (pass rule, method, QB target).*
+*Drafted from the CEO's vision and the four looks ([EXPLORATION.md](EXPLORATION.md)). Two calls are still the CEO's, below; the rest are Claude's technical calls (veto list).*
+
+**The question.** Can one position-less embedding place every player (all nine positions) on a few continuous codes, where:
+- zero means the code doesn't apply or the player is neutral;
+- each code is split into the player's own part, the team's part and the player-on-this-team (match) part;
+- the player's part repeats and travels with him?
+
+**Noise ceiling** (from the looks):
+- Season-level codes repeat between halves at r 0.35–0.78.
+- The AKM noise term holds 0.36–0.60 of each code's variance. That is the room left for any owner.
+- Autoencoder seed noise: codes match across seeds at r 0.35–0.91.
+
+**Design** (Claude's calls):
+1. **Inputs:** the 25 per-snap rates of the fourth look, plus the chance-of-a-pass adjusted usage for backs and the defensive line (I716). Each player-season and each odd/even half is shrunk toward zero by its exposure.
+2. **The gate:** for each code, an **applies** share (exposure to the events that code reads, zero when none) and a **value** where it applies. The value is a signed code, centred on the players it applies to.
+3. **The ladder:** PCA → NMF → autoencoder (ReLU gate with a sparsity penalty, several seeds, best of 3 on the fit seasons only). A tie goes to the simpler rung (rule k). The autoencoder ships only if it beats both on:
+   - held-out halves repeat;
+   - movers follow;
+   - recovering position, which is reported, not a bar.
+4. **Whose-is-it in three parts:** player + team-season + match (player x team), fit by movers and stayers.
+   - The match share is stayers' repeat minus movers' repeat.
+   - Bias is corrected by odd and even weeks.
+   - Each player gets their own part with an interval: the portable number.
+5. **Walk-forward and point-in-time:** fit on seasons before each target season. Retrospective cadence, as v1.
+
+**Tests (the build passes if all hold):**
+- At least 2/3 of the active codes repeat (halves r >= 0.5).
+- At least half follow movers.
+- The chosen rung beats 19 shuffled copies.
+- The player's part predicts movers' next-season codes better than the raw codes do.
+- Downstream: the yardstick (crude forecaster) gain over v1's role table, with the tie to v1.
+
+**Not in v2's core:** matchup interactions. They failed 6 of 6 (H210, H211, I721, I726, H213, the named pair) and stay a downstream test.
+
+**The CEO's open calls** (asked 2026-12-10):
+- (a) If the autoencoder only ties PCA at the build, does the simpler one ship (rule k), or does the vision keep the autoencoder?
+- (b) Is the gate (applies plus value) the right reading of "0 means it does not apply or is neutral"?

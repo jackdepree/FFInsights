@@ -1,0 +1,95 @@
+# roles-archetypes-v2 fourth look: the CEO's vision
+player-seasons with 200+ snaps, 2016-2024: 10265 (CB 1262, DL 1832, LB 1337, OL 1999, QB 385, RB 631, S 870, TE 703, WR 1246); 25 position-less rates
+
+## I723 and I724: the embeddings' codes, and the raw rates as the bar
+
+### autoencoder (fit share of variance kept 0.93)
+  au0: active 0.0% -> inactive code
+  au1: active 0.0% -> inactive code
+  au2: active 0.0% -> inactive code
+  au3: active 53% (RB 98%, QB 96%, CB 91%, S 90%, LB 59%, TE 60%, WR 50%, DL 35%); reads as carries +0.90, short-yardage carries +0.89, rushing yards +0.89; halves r 0.24; movers: stayers 0.47, movers 0.25 (n 1224), kept 0.52, lower 0.13 -> follows
+  au4: active 93% (CB 100%, S 100%, LB 100%, DL 100%, OL 100%, RB 88%, WR 87%, TE 91%); reads as pass tackles +0.88, yards at a pass tackle +0.84, coverage targets +0.79; halves r 0.40; movers: stayers 0.47, movers 0.33 (n 1440), kept 0.71, lower 0.28 -> follows
+  au5: active 0.0% -> inactive code
+  au6: active 94% (QB 100%, DL 100%, WR 100%, RB 91%, OL 99%, LB 88%, S 98%, TE 84%, CB 76%); reads as dropbacks +0.91, air yards thrown +0.90, deep throws +0.89; halves r 0.67; movers: stayers 0.65, movers 0.54 (n 1487), kept 0.83, lower 0.49 -> follows
+  au7: active 97% (RB 100%, WR 100%, TE 100%, OL 100%, CB 100%, S 99%, QB 90%, LB 94%, DL 91%); reads as targets +0.81, receiving yards +0.76, air yards caught at +0.60; halves r 0.60; movers: stayers 0.62, movers 0.48 (n 1487), kept 0.78, lower 0.42 -> follows
+  => 4 active codes: 2 repeat (halves r >= 0.5), 4 follow movers; the depth-chart position recovered from the codes on 2021-2024: 84%
+
+### NMF (fit share of variance kept 0.87)
+  NM0: active 100% (OL 100%, CB 100%, S 100%, WR 100%, DL 100%, RB 98%, LB 98%, TE 99%, QB 100%); reads as pass-snap share +0.71, nickel-or-more share +0.67, third-down share +0.66; halves r 0.76; movers: stayers 0.62, movers 0.45 (n 1487), kept 0.72, lower 0.40 -> follows
+  NM1: active 3.8% -> inactive code
+  NM2: active 3.7% -> inactive code
+  NM3: active 8% (RB 97%, QB 40%, WR 7%); reads as carries +0.95, rushing yards +0.91, short-yardage carries +0.88; halves r 0.62; movers: stayers 0.78, movers 0.54 (n 119), kept 0.69, lower 0.21 -> follows
+  NM4: active 98% (TE 100%, RB 97%, OL 99%, LB 99%, DL 100%, S 99%, QB 97%, CB 96%, WR 91%); reads as heavy-set share +0.97, run stops +0.01, goal-line carries +0.00; halves r 0.78; movers: stayers 0.57, movers 0.27 (n 1487), kept 0.47, lower 0.22 -> does not follow
+  NM5: active 23% (WR 100%, TE 99%, RB 67%); reads as air yards caught at +0.94, receiving yards +0.81, targets +0.67; halves r 0.62; movers: stayers 0.69, movers 0.53 (n 358), kept 0.77, lower 0.45 -> follows
+  NM6: active 41% (DL 100%, LB 100%, S 80%, CB 27%); reads as run stops +0.78, pressures +0.76, run tackles +0.41; halves r 0.32; movers: stayers 0.46, movers 0.38 (n 819), kept 0.84, lower 0.32 -> follows
+  NM7: active 38% (CB 100%, S 100%, LB 85%, DL 33%); reads as yards at a pass tackle +0.82, pass tackles +0.81, coverage targets +0.72; halves r 0.28; movers: stayers 0.51, movers 0.44 (n 819), kept 0.85, lower 0.37 -> follows
+  => 6 active codes: 4 repeat (halves r >= 0.5), 5 follow movers; the depth-chart position recovered from the codes on 2021-2024: 80%
+
+### PCA (fit share of variance kept 0.90)
+  PC0: active 100% (QB 100%, RB 100%, WR 100%, TE 100%, OL 100%, DL 100%, LB 100%, S 100%, CB 100%); reads as dropbacks +0.71, air yards thrown +0.70, deep throws +0.69; halves r 0.50; movers: stayers 0.56, movers 0.41 (n 1487), kept 0.74, lower 0.35 -> follows
+  PC1: active 100% (RB 100%, WR 100%, TE 100%, OL 100%, DL 100%, LB 100%, S 100%, CB 100%, QB 100%); reads as targets +0.67, receiving yards +0.63, air yards caught at +0.49; halves r 0.59; movers: stayers 0.59, movers 0.43 (n 1487), kept 0.72, lower 0.35 -> follows
+  PC2: active 100% (RB 100%, DL 100%, LB 100%, TE 100%, OL 100%, QB 100%, S 100%, CB 100%, WR 100%); reads as heavy-set share +0.79, run stops +0.33, run tackles +0.23; halves r 0.81; movers: stayers 0.64, movers 0.47 (n 1487), kept 0.73, lower 0.42 -> follows
+  PC3: active 100% (RB 100%, CB 100%, S 100%, QB 100%, LB 100%, DL 100%, OL 100%, TE 100%, WR 100%); reads as short-yardage carries +0.70, carries +0.69, rushing yards +0.68; halves r 0.58; movers: stayers 0.66, movers 0.46 (n 1487), kept 0.69, lower 0.33 -> follows
+  PC4: active 100% (DL 100%, RB 100%, LB 100%, OL 100%, QB 100%, S 100%, WR 100%, CB 100%, TE 100%); reads as pressures +0.70, run stops +0.47, third-down share +0.32; halves r 0.68; movers: stayers 0.66, movers 0.53 (n 1487), kept 0.80, lower 0.48 -> follows
+  PC5: active 100% (WR 100%, LB 100%, DL 100%, QB 100%, TE 100%, S 100%, RB 100%, CB 100%, OL 100%); reads as run stops +0.52, run tackles +0.50, air yards caught at +0.46; halves r 0.48; movers: stayers 0.56, movers 0.41 (n 1487), kept 0.73, lower 0.36 -> follows
+  PC6: active 100% (LB 100%, CB 100%, OL 100%, WR 100%, S 100%, QB 100%, RB 100%, TE 100%, DL 100%); reads as coverage targets +0.37, pass tackles +0.29, yards at a pass tackle +0.24; halves r 0.22; movers: stayers 0.30, movers 0.18 (n 1487), kept 0.61, lower 0.12 -> follows
+  PC7: active 100% (TE 100%, LB 100%, S 100%, RB 100%, CB 100%, QB 100%, OL 100%, WR 100%, DL 100%); reads as third-down share +0.50, heavy-set share +0.30, pass-snap share +0.23; halves r 0.62; movers: stayers 0.49, movers 0.17 (n 1487), kept 0.34, lower 0.12 -> does not follow
+  => 8 active codes: 5 repeat (halves r >= 0.5), 7 follow movers; the depth-chart position recovered from the codes on 2021-2024: 86%
+
+autoencoder seed noise: each code's best match in a second seed, r = 0.00, 0.00, 0.00, 0.75, 0.71, 0.00, 0.91, 0.77
+
+### the 25 raw rates (I724's bar)
+  pass-snap share (CB, DL, LB, OL, QB, RB, S, TE, WR): stayers 0.58, movers 0.44 (n 1487), kept 0.76, lower 0.40 -> follows
+  third-down share (CB, DL, LB, OL, QB, RB, S, TE, WR): stayers 0.66, movers 0.49 (n 1487), kept 0.73, lower 0.44 -> follows
+  heavy-set share (CB, DL, LB, OL, QB, RB, S, TE, WR): stayers 0.56, movers 0.26 (n 1487), kept 0.46, lower 0.20 -> does not follow
+  nickel-or-more share (CB, DL, LB, OL, QB, RB, S, TE, WR): stayers 0.60, movers 0.27 (n 1487), kept 0.45, lower 0.22 -> does not follow
+  dropbacks (QB): stayers 0.91, movers 0.65 (n 47), kept 0.72, lower 0.55 -> follows
+  scrambles (QB): stayers 0.77, movers 0.76 (n 47), kept 0.98, lower 0.64 -> follows
+  sacks taken (QB): stayers 0.47, movers 0.23 (n 47), kept 0.49, lower -0.02 -> does not follow
+  air yards thrown (QB): stayers 0.44, movers 0.25 (n 47), kept 0.57, lower 0.10 -> follows
+  deep throws (QB): stayers 0.36, movers 0.26 (n 47), kept 0.72, lower -0.04 -> does not follow
+  interceptions thrown (QB): stayers 0.17, movers 0.01 (n 47), kept 0.06, lower -0.17 -> does not follow
+  targets (RB, TE, WR): stayers 0.67, movers 0.49 (n 358), kept 0.73, lower 0.41 -> follows
+  air yards caught at (RB, TE, WR): stayers 0.68, movers 0.53 (n 358), kept 0.77, lower 0.45 -> follows
+  receiving yards (RB, TE, WR): stayers 0.60, movers 0.41 (n 358), kept 0.68, lower 0.32 -> follows
+  carries (QB, RB, WR): stayers 0.91, movers 0.84 (n 301), kept 0.92, lower 0.65 -> follows
+  short-yardage carries (QB, RB): stayers 0.59, movers 0.28 (n 119), kept 0.47, lower 0.03 -> does not follow
+  goal-line carries (QB, RB): stayers 0.32, movers 0.19 (n 119), kept 0.59, lower 0.01 -> follows
+  rushing yards (QB, RB, WR): stayers 0.77, movers 0.55 (n 301), kept 0.72, lower 0.23 -> follows
+  run tackles (CB, DL, LB, S): stayers 0.54, movers 0.47 (n 819), kept 0.88, lower 0.43 -> follows
+  run stops (CB, DL, LB, S): stayers 0.38, movers 0.31 (n 819), kept 0.81, lower 0.24 -> follows
+  pass tackles (CB, DL, LB, S): stayers 0.59, movers 0.53 (n 819), kept 0.90, lower 0.47 -> follows
+  yards at a pass tackle (CB, DL, LB, S): stayers 0.46, movers 0.38 (n 819), kept 0.83, lower 0.32 -> follows
+  pressures (CB, DL, LB, S): stayers 0.62, movers 0.55 (n 819), kept 0.89, lower 0.50 -> follows
+  passes defended (CB, DL, LB, S): stayers 0.23, movers 0.16 (n 819), kept 0.69, lower 0.09 -> follows
+  coverage targets (CB, DL, LB, S): stayers 0.54, movers 0.51 (n 819), kept 0.94, lower 0.45 -> follows
+  interceptions (CB, LB, S): stayers 0.14, movers 0.05 (n 506), kept 0.33, lower -0.03 -> does not follow
+  autoencoder: 4 of 4 active codes follow (100%); 2 repeat
+  NMF: 5 of 6 active codes follow (83%); 4 repeat
+  PCA: 7 of 8 active codes follow (88%); 5 repeat
+  raw rates: 72% follow
+=> I723 fails (autoencoder: 2 of 4 repeat, 4 follow); side bet, the autoencoder beats NMF by 2+ codes that follow: no (a tie goes to NMF)
+=> I724 (the embedding at least matches the raw rates' share) HOLDS
+
+## I725: whose is it? Each autoencoder code split into player + team-season (AKM, movers identify it; shares bias-corrected by odd- and even-week fits)
+| code | rows | movers' share of rows | player share | team-season share | sorting (2 cov) | noise and the rest |
+|---|---|---|---|---|---|---|
+| au3 | 8266 | 26% | 0.42 | 0.02 | -0.01 | 0.57 |
+| au4 | 9880 | 26% | 0.43 | 0.02 | -0.02 | 0.57 |
+| au6 | 10265 | 26% | 0.60 | 0.05 | -0.02 | 0.36 |
+| au7 | 10265 | 26% | 0.60 | 0.02 | -0.02 | 0.39 |
+=> I725 fails: median player share 0.52, median team-season share 0.02
+
+## I726 and H213: matchups on the position-less codes (previous season's codes summed on the field), test 2021-2024
+  EPA a dropback · every pair, shrunk: -0.0002% of squared error (90% -0.0010 to +0.0007; 98% -0.0014 to +0.0008); copies' best +0.0016% (n 81818)
+  EPA a dropback · matchup matrix (rank 2): -0.0002% of squared error (90% -0.0010 to +0.0006; 98% -0.0014 to +0.0009); copies' best +0.0011% (n 81818)
+  EPA a run · every pair, shrunk: -0.0038% of squared error (90% -0.0130 to +0.0050; 98% -0.0159 to +0.0099); copies' best +0.0077% (n 52991)
+  EPA a run · matchup matrix (rank 2): -0.0085% of squared error (90% -0.0185 to -0.0001; 98% -0.0207 to +0.0060); copies' best +0.0059% (n 52991)
+=> I726 fails
+
+  the named pair: pass-catching TEs against run-and-rush linebackers (EPA a TE target)
+  TE targets with a prior-season TE rate: 22154
+  I722 linebackers' run-and-rush score alone: +nan% (90% +nan to +nan); copies' best +nan% -> fails
+  H213 (a) named pair: +nan% (90% +nan to +nan; 98% +nan to +nan); copies' best +nan%
+  read (raw means): other TE vs coverage LBs: +0.191 (n 2464); other TE vs middle LBs: +0.180 (n 3231); other TE vs no known LB: +0.171 (n 350); other TE vs run-and-rush LBs: +0.176 (n 4506); pass-catching TE vs coverage LBs: +0.238 (n 2882); pass-catching TE vs middle LBs: +0.254 (n 3359); pass-catching TE vs no known LB: +0.082 (n 402); pass-catching TE vs run-and-rush LBs: +0.199 (n 4960)
+=> H213 (clarified, five members) fails: EPA a dropback · every pair, shrunk -0.0002% (98% lower -0.0014, copies' best +0.0016); EPA a dropback · matchup matrix (rank 2) -0.0002% (98% lower -0.0014, copies' best +0.0011); EPA a run · every pair, shrunk -0.0038% (98% lower -0.0159, copies' best +0.0077); EPA a run · matchup matrix (rank 2) -0.0085% (98% lower -0.0207, copies' best +0.0059); H213 (a) named pair +nan% (98% lower +nan, copies' best +nan)

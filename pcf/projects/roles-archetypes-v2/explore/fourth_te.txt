@@ -1,0 +1,8 @@
+# fourth look: the named pair and I722, rerun after the fix (TE targets 2019-2024, test 2021-2024)
+
+  the named pair: pass-catching TEs against run-and-rush linebackers (EPA a TE target)
+  TE targets with a prior-season TE rate: 17128
+  I722 linebackers' run-and-rush score alone: -0.0186% (90% -0.0452 to +0.0093); copies' best +0.0226% -> fails
+  H213 (a) named pair: -0.0587% (90% -0.0900 to -0.0285; 98% -0.1026 to -0.0203); copies' best +0.0200%
+  read (raw means): other TE vs coverage LBs: +0.191 (n 2464); other TE vs middle LBs: +0.180 (n 3231); other TE vs no known LB: +0.181 (n 299); other TE vs run-and-rush LBs: +0.157 (n 2233); pass-catching TE vs coverage LBs: +0.238 (n 2882); pass-catching TE vs middle LBs: +0.254 (n 3359); pass-catching TE vs no known LB: +0.132 (n 340); pass-catching TE vs run-and-rush LBs: +0.166 (n 2320)
+=> H213 (clarified, five members) fails: EPA a dropback · every pair, shrunk -0.0002% (98% lower -0.0014, copies' best +0.0016); EPA a dropback · matchup matrix (rank 2) -0.0002% (98% lower -0.0014, copies' best +0.0011); EPA a run · every pair, shrunk -0.0038% (98% lower -0.0159, copies' best +0.0077); EPA a run · matchup matrix (rank 2) -0.0085% (98% lower -0.0207, copies' best +0.0059); H213 (a) named pair -0.0587% (98% lower -0.1026, copies' best +0.0200)
