@@ -2,7 +2,7 @@
 
 > Kickoff opened 2026-12-09, on the CEO's go ("Okay, yeah, we can kick off the roles archetypes v2 revision now"). This is a revision of the finished [`roles-archetypes`](../roles-archetypes/RESULTS.md) (done 2026-11-25, history run `696a3f0b`). It is where player-style's findings land: the CEO made player-style an exploratory project whose knowledge goes into this expert, not its outputs ([player-style REOPEN.md §9](../player-style/REOPEN.md), I709).
 
-**Status:** exploration run 2026-12-10 ([EXPLORATION.md](EXPLORATION.md), go); waiting for the CEO to close the hunches and set the direction · **Layer:** expert · **Cadence:** retrospective (as v1)
+**Status:** exploration run 2026-12-10 ([EXPLORATION.md](EXPLORATION.md), go); the CEO set the vision (a position-less embedding with whose-is-it inside), and the fourth look tests the four directions before the brief is agreed · **Layer:** expert · **Cadence:** retrospective (as v1)
 
 ## Where this starts from
 
@@ -143,6 +143,26 @@ The CEO, 2026-12-10: "Please try all three methods. I mean by find is that the r
 1. **Plain interaction terms.** A play-level regression: main effects plus the named role-pair terms, walk-forward, with a shuffled-role null. It is the cheapest and wins a tie. It assumes we already know which pairs matter: the CEO's examples.
 2. **Every pair, shrunk.** All role-by-role cells at once, each pulled hard toward zero (ridge). A few real pairs can then show without picking them in advance. It costs little more, and it needs the shuffled copies to read honestly, since many cells mean many chances.
 3. **A matchup matrix (exploratory).** It comes from recommender systems: each offensive role and each defensive role gets a short learned vector, and their product predicts the play's result beyond the main effects, the way a film recommender learns which viewers like which films. It finds pairings nobody named. It assumes matchups are low-rank (a few hidden traits) and costs minutes. It's the easiest to fool, so it gets the same 19 copies.
+
+## The CEO's vision for v2 (2026-12-10), and the fourth look
+
+> The CEO, 2026-12-10: "I like all of those options for the direction of v2, my vision is the embedding because I want the data to be indiscriminate between positions and therefore position-less; the way it carries position-full information is with the whose-it-is idea within the embedding that shows each individual player's role and archetype on a continuous scale where 0 means that it either does not apply to them or that they are truly neutral. I know that my vision is expensive but I think this roles and archetypes project can be very powerful for downstream models and investigation. What do you think of my vision? If you approve of my vision can you then do some exploratory tests to verify those four directions and then we will be done with the brief and exploration and the build will be ready for later"
+
+- **The four directions** (offered 2026-12-10):
+  1. a position-less embedding (an autoencoder);
+  2. a rates card, the simple baseline;
+  3. a whose-is-it split of each coordinate into the player's part and the team's part;
+  4. a matchup model on the embedding.
+- **The fourth look tests all four** before the brief is agreed. Ideas I723-I726 and H213 carry the odds and pass rules ([`IDEAS.md`](../IDEAS.md), [`HUNCHES.md`](../HUNCHES.md)), written before the run.
+- **Claude's technical calls for the fourth look** (veto list):
+  - **Inputs:** every player with 200+ snaps in a season, at any position, gets the same 24 columns of per-snap rates (zero where an event can't happen to him).
+  - **Scaling:** columns are divided by their spread but **not centred**, so zero stays zero.
+  - **The "0 means doesn't apply" property** comes from non-negative codes: the autoencoder's middle layer is a ReLU with a sparsity penalty, and NMF is the simpler twin. PCA is the classic baseline; its signed codes can't hold that meaning.
+  - **Eight codes.**
+  - **Fit seasons:** fit on 2016-2020, placed on 2016-2024.
+  - **Positions are never inputs.** The depth chart's position is used only to read the codes and to centre the within-position checks.
+  - **Whose-is-it** uses the labour economists' worker-and-firm decomposition (AKM): each code = player + team-season + noise, identified by movers. The variance shares are bias-corrected by fitting on odd and even weeks and taking their covariance. The team-season holds the coach-season too; coaches aren't split out here.
+  - **Matchups** use the previous season's codes summed on the field on each side.
 
 ## Ideas carried in
 
