@@ -1,0 +1,10 @@
+(1) RB carries a run snap
+  80+ run snaps: stayers 0.55, movers 0.00 (n 69), kept 0.00, lower -0.19 -> does not follow
+  150+ run snaps: stayers 0.63, movers 0.15 (n 33), kept 0.24, lower -0.10 -> does not follow
+  250+ run snaps: stayers nan, movers nan (n 6), kept nan, lower nan -> does not follow
+(2) QB depth of throw (air yards an attempt)
+  120+ throws with air yards: stayers 0.44, movers 0.23 (n 45), kept 0.52, lower -0.02 -> does not follow
+  200+ throws with air yards: stayers 0.45, movers 0.36 (n 30), kept 0.80, lower 0.04 -> follows
+  300+ throws with air yards: stayers 0.52, movers 0.31 (n 20), kept 0.60, lower -0.23 -> does not follow
+  200+, 2016-2020 pairs: stayers 0.46, movers 0.17 (n 11), kept 0.36, lower -0.67 -> does not follow
+  200+, 2020-2024 pairs: stayers 0.44, movers 0.45 (n 19), kept 1.03, lower 0.06 -> follows

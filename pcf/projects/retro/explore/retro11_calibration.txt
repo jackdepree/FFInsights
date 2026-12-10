@@ -1,0 +1,59 @@
+== The CEO's hunches since retro 10 (first number, before the test; in part = 0.5) ==
+  all                                          n  19  held  5.0 ( 26%)  average odds  47%  Brier 0.181
+  claims                                       n  18  held  5.0 ( 28%)  average odds  48%  Brier 0.186
+  methods                                      n   1  held  0.0 (  0%)  average odds  30%  Brier 0.090
+  conditional                                  n   5  held  0.5 ( 10%)  average odds  22%  Brier 0.052
+  additive                                     n  14  held  4.5 ( 32%)  average odds  56%  Brier 0.227
+  player-style kickoff (H194-H196)             n   3  held  1.0 ( 33%)  average odds  60%  Brier 0.328
+  scorekeeper and market (H197-H202)           n   6  held  1.0 ( 17%)  average odds  45%  Brier 0.212
+  roles-archetypes-v2 (H203-H213)              n  10  held  3.0 ( 30%)  average odds  45%  Brier 0.118
+
+== Claude's number on the same hunches ==
+  all (with H209)                              n  20  held  6.0 ( 30%)  average odds  43%  Brier 0.126
+  the 19 with CEO odds                         n  19  held  5.0 ( 26%)  average odds  42%  Brier 0.128
+
+== Claude's ideas closed since retro 10 (odds written first; the bet's own event) ==
+  all                                          n  40  held  9.0 ( 22%)  average odds  37%  Brier 0.159
+  project                                      n  31  held  7.0 ( 23%)  average odds  35%  Brier 0.145
+  dream                                        n   9  held  2.0 ( 22%)  average odds  43%  Brier 0.206
+  odds 0-34%                                   n  20  held  1.0 (  5%)  average odds  22%  Brier 0.073
+  odds 35-55%                                  n  15  held  5.0 ( 33%)  average odds  48%  Brier 0.251
+  odds 56-100%                                 n   5  held  3.0 ( 60%)  average odds  62%  Brier 0.226
+  D10                                          n   9  held  2.0 ( 22%)  average odds  43%  Brier 0.206
+  market                                       n  10  held  1.0 ( 10%)  average odds  25%  Brier 0.102
+  qb-talent 2                                  n   4  held  2.0 ( 50%)  average odds  48%  Brier 0.171
+  player-style reopening                       n   4  held  1.0 ( 25%)  average odds  34%  Brier 0.088
+  roles-v2 exploration                         n  13  held  3.0 ( 23%)  average odds  40%  Brier 0.188
+
+== P34's prediction: new source, outcome or design against new features or methods on old columns ==
+  new                                          n  27  held  6.0 ( 22%)  average odds  38%  Brier 0.175
+  old                                          n  13  held  3.0 ( 23%)  average odds  33%  Brier 0.125
+  new, without market's (all new by its outcome) n  17  held  5.0 ( 29%)  average odds  46%  Brier 0.219
+
+== The builds' own bets ==
+  player-style (B1-B15)                        n  14  held  6.0 ( 43%)  average odds  57%  Brier 0.205
+  roles-archetypes-v2 (T1-T5 and others)       n   7  held  5.0 ( 71%)  average odds  57%  Brier 0.219
+  both                                         n  21  held 11.0 ( 52%)  average odds  57%  Brier 0.210
+
+== Sizes inside their 80% ranges ==
+  D10 x9                                   8 of 9
+  qb-talent 2 x4                           4 of 4
+  roles-v2 exploration (I716-I726) x12     10 of 12
+  roles-v2 build x7                        5 of 7
+  player-style build x2                    1 of 2
+  all: 28 of 34 (82%); misses: I672 below, I724 raw rates' share above, I725 team share below, v2 T4 above, v2 autoencoder player share below, player-style B4 above
+
+== W25's check: how often each origin pays (main's IDEAS.md; graduated or held = paid; answered left out) ==
+  all time:
+    project  closed 235  paid  87 ( 37%)
+    retro    closed  28  paid   9 ( 32%)
+    dream    closed  44  paid  12 ( 27%)
+  since retro 7 (2026-12-01 on):
+    project  closed 137  paid  43 ( 31%)
+    retro    closed  11  paid   2 ( 18%)
+    dream    closed  36  paid   8 ( 22%)
+  since retro 10 (2026-12-08 on):
+    project  closed  31  paid   7 ( 23%)
+    dream    closed   9  paid   2 ( 22%)
+
+== Open table: 47 rows ==

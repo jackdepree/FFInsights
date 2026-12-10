@@ -9,6 +9,243 @@
 
 ---
 
+## Retro 11 (2026-12-10)
+
+> The CEO, 2026-12-10, on what to work on next: "do we have a retro that's due, or should we work on something else?" Then: "Do this task here: 'Retro 11'".
+
+**Why now:** the builds rule made it due. Two builds finished since retro 10: `player-style` (merged 7d14a67, then reopened as an exploratory project) and qb-talent's second build (merged 0ae6537). roles-archetypes v2's build also finished, on its own branch (validating, unmerged). Night batch D10 ran.
+
+**Read:**
+- hunches H194-H213 (H197-H202 live on the unmerged `pcf/scorekeeper` and `pcf/market` branches) and H214 (open, on `pcf/scheme-ambiguity`);
+- every idea closed since retro 10;
+- findings F650-F673;
+- D10's report, player-style's RESULTS.md and REOPEN.md, qb-talent's RESULTS2.md, roles-archetypes v2's EXPLORATION.md and its build's RESULTS.md and BUILD_BETS.md, and [`docs/COMPLEX_METHODS.md`](../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`).
+
+**What we expected (W16):** retro 10 again. Claude's ideas pay about half their odds; P33 (style travels) predicts the movers results; P34 predicts new sources, outcomes and designs pay at least twice as often as new methods on old columns. Only what went against that is told in detail.
+- **Against the frame: P34's first forward test failed.** New source, outcome or design paid 6 of 27 (22%); new features or methods on old columns paid 3 of 13 (23%). Even without market's ten (all new by their outcome, the line), new paid 29%: not twice.
+- **Against the frame: the CEO's hunches paid 5 of 19** (26%, at 47% average odds), the lowest rate yet. Two thirds of the misses were roles-archetypes' archetype counts and the market's line.
+
+### 1. The backlog, sorted (2026-12-10)
+
+**47 ideas were open** before this retro. **52 are open after it:** eight dreams (I731-I738) in, three closed "not planned" (I701, I703, I706). W33's parse flags no closed row left in Open. Four more (I727-I730) are written in the v2 build's RESULTS.md and enter IDEAS.md at its merge; this retro numbered its dreams from I731 so the two don't collide.
+
+**The homes (W24), checked:**
+
+| Home | Ideas | Status |
+|---|---|---|
+| **D11 (new)** | I731-I738 | Unrun; I731-I737 need the v2 build's history, so D11 runs after that branch merges |
+| **N20, roles v2's follow-ups (new)** | I709, I690 (re-homed here), and the build's I727-I730 at its merge | Unrun |
+| N19, scheme ambiguity (on `pcf/scheme-ambiguity`) | H214 | Unrun, unmerged |
+| `player-opportunity`'s next round | I531, I540, I541, I563, I591, I710 | Unrun, not scheduled |
+| `team-strength`'s build | I380, I381, I382, I384, I411, I419, I420 | Parked; kept by the CEO (retro 10) |
+| `game-simulator` | I255, I443, I521, I587 | Not kicked off |
+| N11, After 2026 | I6, I8, I42, I173, I211, I256, I570 | Waits for 2026's data |
+| Other next builds | voe (I510a, I613), line-play (I611), context-live (I552, I612), availability (I551), td-expert (I550), opportunity-quality (I553), live-experts (I630, I631) | Unrun |
+| Other builds not kicked off | career-snaps (I201, I202, I205), kicker-dst (I264), market (I150, I241; parked by the CEO), play-caller (I400's forecast part) | Unrun |
+| Waiting on the CEO | I700 (NGS separation as a style cell: needs the sign-off to read NGS receiving) | Question 3 |
+
+**Closed here, not planned:**
+- **I701** (the seven stable cells as the table): its home, roles-archetypes v2, was built on a position-less frame of 25 rates, not player-style's cells. I709 in N20 keeps the part that still matters.
+- **I703** (widen player-style's interval): player-style is no longer a forecaster (the CEO, 2026-12-09), so its interval feeds nothing.
+- **I706** (R1, a narrow table): REOPEN.md §9 proposed closing it here, for the same reason.
+
+**Re-homed:** I690 and I709 from player-style's next revision and v2's build (both now run without them) to N20.
+
+**The verdict sweep (W29):**
+- **H214:** open, recorded 2026-12-10, homed in N19.
+- **H141:** open, kept by the CEO for its game-plan part.
+- **H44:** mixed, from 2026-11-14 (predates the verdict columns).
+- H194-H213 all closed by the CEO. No other hunch row lacks a verdict.
+
+### 2. How the predictions scored ([`retro/explore/retro11_calibration.py`](retro/explore/retro11_calibration.py), output [`.txt`](retro/explore/retro11_calibration.txt))
+
+**The CEO: 19 hunches with odds, 5 held (in part scored 0.5), average odds 47%, Brier 0.181.** Claude's number on the same 19: 5 held at 42%, Brier 0.128.
+
+| | Bets | Held | Average odds | Brier |
+|---|---|---|---|---|
+| **The CEO**, all | 19 | 5.0 | 47% | 0.181 |
+| Claims | 18 | 5.0 | 48% | 0.186 |
+| Methods (H212) | 1 | 0 | 30% | 0.090 |
+| Conditional (H200, H208, H210, H211, H213) | 5 | 0.5 | 22% | 0.052 |
+| Additive | 14 | 4.5 | 56% | 0.227 |
+| player-style's kickoff (H194-H196) | 3 | 1 | 60% | 0.328 |
+| scorekeeper and market (H197-H202) | 6 | 1 | 45% | 0.212 |
+| roles-archetypes v2 (H203-H213) | 10 | 3 | 45% | 0.118 |
+| **Claude's number on the same 19** | 19 | 5.0 | 42% | 0.128 |
+
+- **The CEO's odds were well placed on the conditional claims** (22% average, 0.5 held) and too high on the additive ones (56%, 32% held). The additive misses were the archetype counts (H203, H204: three QB types and two RB types, 40% and 60%) and the market's line (H201, 60%): claims about how many kinds there are, and about the line, not about who owns a trait.
+- **What held:** H194 (assisted tackles follow the defender), H198 (two+ charted columns shift with the recorders), H206 (two TE roles), H207 (run-stopping interior linemen), H209 (coach's roles and player's roles); H205 and H208 in part.
+- **Claude beat the CEO's Brier on this set** (0.128 against 0.181), mostly by marking down H197 (35% against 75%) and H201 (35% against 60%). Retro 10 went the other way on three bets. Over both, neither of us is ahead by much.
+- **Running totals over ten retros:**
+  - the CEO's claims: 44.5 of 97 (46%);
+  - the CEO's methods: 13.5 of 46 (29%).
+
+**Claude's ideas: 40 bets closed, 9 paid (22%), at 37% average odds; Brier 0.159** (retro 10: 17% at 37%, 0.166). Scored on the bet's own event: I704 and I705 graduated as findings while their "promising" bets failed (0); I565 bet on a tie and tied (1). Ten rows closed "not planned" without a run are left out (I660-I662, I691-I693, I702, I711-I713).
+
+| | Closed | Paid | Average odds |
+|---|---|---|---|
+| Project-born | 31 | 7 | 35% |
+| Dreams (D10) | 9 | 2 (I676, I677) | 43% |
+| Odds under 35% | 20 | 1 (I684) | 22% |
+| Odds 35-55% | 15 | 5 | 48% |
+| Odds 56% and up | 5 | 3 | 62% |
+| By home | market 1 of 10; qb-talent 2, 2 of 4; player-style's reopening 1 of 4; roles v2's exploration 3 of 13; D10 2 of 9 | | |
+
+- **Overconfident by about 40% for the second retro running** (22% at 37%; retro 10: 17% at 37%). The low band is where it shows: 1 of 20 at 22%. The 56%+ band is about right (3 of 5 at 62%).
+- **What paid:** a new source (I676, the combine), a flipped failure (I677, teams plan around announced absences), the chance-of-a-pass adjustment (I716) and AKM (I717) in the v2 looks, the embedding following movers (I724), a QB's carry share (I560), a tie that tied (I565), the mover's usage target (I708) and I684 (fading).
+- **What failed:** every market idea but one (P31), the autoencoder against PCA (I723, P4), and every interaction (I721, I722, I726; new P36).
+
+**The builds' own bets: 11 of 21 (52%) at 57%; Brier 0.210.** player-style 6 of 14 (it bet on a forecaster; F663, F664 say it isn't one); roles v2 5 of 7 (T1-T4 passed; T5 lost as bet; the autoencoder won the rung at 20%; the gate missed, the QB code hidden by the 5% rule).
+
+**Sizes: 28 of 34 inside their 80% ranges (82%).** Ranges are honest for a third retro. The misses: I672 below; I724's raw rates and v2's T4 above; I725's team share, the autoencoder's player share and player-style's B4 against the range.
+
+**W25's check: the floor of 8 dreams holds.**
+
+| Origin | Closed (all time) | Paid | Since retro 7 | Since retro 10 |
+|---|---|---|---|---|
+| Project | 235 | 87 (37%) | 43 of 137 (31%) | 7 of 31 (23%) |
+| Retro | 28 | 9 (32%) | 2 of 11 (18%) | none closed |
+| Dream | 44 | 12 (27%) | 8 of 36 (22%) | 2 of 9 (22%) |
+
+Dreams pay 0.73 of the project rate all time, 0.71 since retro 7 and 0.96 since retro 10. The rule needs half. Every origin keeps falling.
+
+**The process (W18; [`retro11_costs.py`](retro/explore/retro11_costs.py), output [`.txt`](retro/explore/retro11_costs.txt)):**
+- **Since retro 10 (two days):** 799 messages, 3.6M fresh tokens in, 179.0M cached and 0.99M out. 1.2 times retro 10's period.
+- **The strategy chat's roles work took the most:** 204 messages in the `player-style-reopen` folder (the reopening, v2's kickoff and its four looks), plus 75 in the merge folder.
+- **Builds:** player-style 79, roles v2 63, qb-talent's second 56. **Pitch explorations:** player-style 88, market 74, scorekeeper 51. D10 43. This retro 17 so far.
+
+**Results that changed on a re-run or a check:**
+- **The fourth look's autoencoder had 4 of 8 codes dead.** A disclosed refit brought all 8 alive and tied PCA; the pre-registered verdict (I723 failed) stands.
+- **The linebacker score was blank for 2016-2017** (coverage charting starts in 2018), which changed the named-pair number; re-run from 2018 (fourth_te).
+- **I725's "holds" on raw rates was an artifact** of a tiny QB connected set (shares above 1); disclosed and ignored.
+- **The v2 build's ladder turned on seed noise:** the autoencoder beat PCA by the margin rule but ties it in codes (I729 tests an ensemble).
+- **Rehearsal (step 5) moved F650 to unclear** for QB depth.
+
+### 3. The ideas homed here, run
+
+None. Every open idea needs a build's code or a batch's harness (W7).
+
+### 4. The patterns, updated
+
+- **P33 (style travels, efficiency doesn't): holds, with a size.** The v2 build's split puts the player at about 0.46 of a code, the team-season at 0.06-0.11 and the player x team match at +0.09 to +0.23 (PCA). The embedding follows movers at least as often as the raw rates (I724, 72%). D10 extended it to QB scrambles (99% kept) and backs' targets a pass snap (60%: under the bar, but real). **The edge of it:** QB depth of throw sits on the line (step 5), and a back's carries a run snap never follow (0.00 at 80+ run snaps, 0.24 at 150+). Rushing volume is the team's allocation.
+- **P34 (new sources, outcomes and designs pay twice as often): failed its first test.** 22% against 23%. The record now says: **nothing on old targets pays much, whatever the source** (every origin is falling), and new *targets* (the line) hit P31's wall. P34 is kept as a hypothesis only in its narrow form, the one retro 10 actually saw: new information (QBR, the combine) on a player target. That form went 1 of 1 this round (I676).
+- **P31 (Elo and the market are a wall at the margin): holds, stronger.** market's exploration: 1 of 10 ideas paid (I684, fading), H199-H202 failed. The CEO parked it.
+- **P4 (methods tie the simple version): holds.** The autoencoder ties PCA in codes (I723, the v2 build), H212's chance-of-a-pass method failed as a method (its column paid as I716, an input).
+- **P36 (new): interactions are 0 for 6.** H210, H211, H213, I721, I726 and the named pair all sit at or below their shuffled copies. The team's part sits in the player x team match term, not in offense x defense pairs (F674). **What it predicts:** the next offense x defense interaction fails too, unless it's tested where the matchup can't be avoided. **The reading worth testing** (I733): the defense picks its personnel against the offense, so bad matchups rarely happen on the field. If I733 holds, the CEO's matchup intuition is right about football and wrong only about where it shows.
+- **P35 (a charted column can belong to its recorder): held its first forward test.** H198 held (two+ charted columns shift with the recorders); H197's "three or fewer lean on the stadium" failed as worded.
+
+### 5. Rehearsal ([`retro/explore/retro11_rehearsal.py`](retro/explore/retro11_rehearsal.py), output [`.txt`](retro/explore/retro11_rehearsal.txt))
+
+**One conflict:** F650 says a QB's depth of target travels (79% kept); I720 found depth of throw just missed as a rate (kept 0.52, lower bound -0.02). **Re-run at other floors and eras:**
+
+| Floor (throws with air yards) | Movers | Kept | Lower bound | Follows? |
+|---|---|---|---|---|
+| 120+ | 45 | 0.52 | -0.02 | no |
+| 200+ | 30 | 0.80 | +0.04 | yes |
+| 300+ | 20 | 0.60 | -0.23 | no |
+| 200+, 2016-2020 pairs | 11 | 0.36 | -0.67 | no |
+| 200+, 2020-2024 pairs | 19 | 1.03 | +0.06 | yes |
+
+**F650 is marked unclear for QB depth** (its row now says so); its scramble rate (99%) is untouched. The point is likely right (about two thirds kept), but 20-45 movers can't settle it, and the earlier era says much less.
+
+**A second re-run, a back's carries a run snap** (F657 and I717 lean on it): 80+ run snaps keep 0.00 (69 movers), 150+ keep 0.24 (33, lower -0.10), 250+ too few. It doesn't follow at any floor. F657 stands.
+
+### 6. Dreaming
+
+Eight dreams (W25), at least one through each lens. All are in `IDEAS.md` with odds and ranges, homed in **D11** (`NIGHT_BATCHES.md`, unrun). Four use the v2 codes, deliberately: they are the cheapest way to see whether the new map earns its place downstream.
+
+| Dream | Lens | Claim | Odds | Expected size (80% range) |
+|---|---|---|---|---|
+| I731 | (c) | The team-season part of the v2 codes follows the play-caller who moves | 35% | kept 40% (0% to 80%) |
+| I732 | (a) | I676 taken to every position: the combine sets every rookie's first codes | 55% | +12% of the squared error (+3% to +30%) |
+| I733 | (b) | Interactions flipped: the defense chooses away from the matchup (its personnel follows the offense's codes) | 60% | +2.5 points of nickel share per sd (+0.5 to +6) |
+| I734 | (c) | A scrambler's sacks and his line's rating, added | 45% | +3% (-1% to +8%) |
+| I735 | (d) | Ecology's niche overlap: a mover's target share falls with how much his codes overlap the room's | 35% | -1.5 points per sd (-4 to 0) |
+| I736 | (e) | F640 attacked: do receivers move to teams that already throw deep? | 20% it breaks | kept 70% (50% to 85%) |
+| I737 | (f) | Peer effects: a stayer's code drifts toward his new teammates' | 12% | slope +0.05 (-0.02 to +0.12) |
+| I738 | (g) | `load_contracts` (listed, never read): guaranteed money left keeps a player on the field | 40% | +1.5% (+0.3% to +4%) |
+
+`load_contracts` is already in `DATA_SOURCES.md` (OverTheCap via nflverse, with the snapshot caveat), so I738 needs no new sign-off.
+
+### 7. Pitches: new experts
+
+**First, retro 10's pitches, scored** (W34's second guard):
+
+| Pitch | Picked | Explored | Built | Used downstream | The odds then |
+|---|---|---|---|---|---|
+| A. `player-style` | yes | go | yes, a descriptive table (a4b17b67) | **no**: neutral on movers' yards and slightly harmful on the receiving board (F663, F664); now an exploratory project feeding roles v2 | go 85% (right); used 35% (not so far) |
+| B. `market` | yes | yes, then parked by the CEO | no | no | go 75% (parked: a no-go for now); a pocket 25% (none found) |
+| C. `scorekeeper` | yes | go | no; brief ready, no-noise target approved | not yet | go 80% (right); used 30% (pending) |
+
+**The record: 3 of 3 picked, 2 go, 1 built, 0 used downstream.** Too early to say pitches beat projects chosen the old way; the honest read is that all three were picked at once, so the CEO's pick didn't filter. The bad one (the end-to-end model) was passed over, as meant.
+
+**This retro's pitches.** The four from [`docs/COMPLEX_METHODS.md`](../docs/COMPLEX_METHODS.md) (written 2026-12-09 at the CEO's request, on `pcf/complex-methods`, not yet picked) carry over unchanged and are summarized here; three new ones follow. All are unranked (a taste call: question 1).
+
+**Carried from COMPLEX_METHODS.md** (full text there):
+- **A. PCF WAR:** every player in points and wins, through a team model, validated by knockouts (the matched-absence design must find the team losing about what the player was worth), movers and unannounced absences; two of three designs must agree. Go 70%; used 40%.
+- **B. The draft-slot discontinuity:** what a draft pick causes (round 1's last picks against round 2's first), over years 1-4, with placebo cutoffs. Go 65%; used 35%.
+- **C. Coaching choices as treatments:** fourth-down and two-point matching, wind as an instrument for the pass rate, coordinator changes as event studies. Go 60%; used 25%.
+- **D. One learned expectation for every play:** a neural net on 874,000 plays, judged downstream (does every over-expected measure repeat and forecast better?). Go 55%; used 20%.
+
+#### E. `allocation`: who gets the pie on a new team (new)
+
+- **The gap.** The v2 build found the team's part lives in the **match** of player and team (+0.09 to +0.23 of a code; short-yardage carries +0.33), and a back's carries never follow him. We can't say where a mover or rookie slots into his new team's shares, and that is most of a fantasy offseason.
+- **What it joins:** the v2 split (I717, I724, I725, the build), F2 (a mover's backfield split is the new backfield's), F657, P33, P36, player-opportunity's rookie rows (I493), I531 (vacated opportunity), I735 (niche overlap, D11).
+- **The method.**
+  - **Causal:** movers as the natural experiment, with the shares inside a team-game forced to sum to one (a multinomial share model: each player's code against the team's usage profile).
+  - **Exploratory:** economics' two-sided matching (Choo and Siow's marriage-market model), or a recommender's matrix factorization of player codes x team profiles, held out on movers.
+- **It feeds:** `player-opportunity` (movers and rookies), fantasy's offseason board, dynasty values. **Cadence:** `offseason_events`, then `in_season` as the shares settle.
+- **What we expect:** like a team's salary cap: the total is fixed, so a new arrival's share is someone else's loss, and the fit decides who loses.
+- **The odds:** go 75% (the match term is already measured); used downstream 30% (player-opportunity's vacated and reconciliation work already covers much of it).
+- **The case against:** the match term is the noisiest part of the split, and allocation may be mostly the depth chart, which we see only after the fact.
+
+#### F. `referee-crews`, reopened as an instrument (new; a source we haven't read)
+
+- **The gap.** Crews are assigned, not chosen, two days before kickoff, and a crew's penalty rate repeats (r +0.30, COMPLEX_METHODS §1). Nothing in PCF reads `load_officials`. We can't say what penalties cause: drives extended, pass rate, totals, props.
+- **What it joins:** the parked `referee-crews` project, I414 and I585 (its old ideas), P31 (needs a second outcome below the margin, W32), P35 (the recorder's share of a column).
+- **The method.** **Causal:** the crew as an instrument for a game's penalties (an instrument's textbook case: assignment is near random). **Exploratory:** a crew's style vector (holding, pass interference, roughing) clustered into types, like the v2 codes for officials.
+- **It feeds:** totals and props (a crew that flags pass interference may lift passing yards), the game simulator's penalty draws. **Cadence:** `in_season` (known two days before).
+- **The odds:** go 65%; used downstream 15% (P31: the market may already price crews).
+- **The case against:** the effect per game is likely small (a few penalty yards), and the market watches crews.
+
+#### G. `money`: what a contract causes (new; a source we haven't read)
+
+- **The gap.** We can't say whether a veteran plays because he's good or because he's paid. B asks it of draft picks; this asks it of every veteran contract, with the year guarantees run out as the event.
+- **What it joins:** the parked `contract-motivation` project, aging (F140), availability, player-opportunity, I738 (D11), B (the same sunk-cost question; B and G could share one kickoff).
+- **The method.** **Causal:** an event study around the guarantee cliff (the season a player's remaining guarantees reach zero, when cutting him becomes cheap), difference-in-differences against players of the same age and snaps whose cliff is later. **Exploratory:** a survival model of being released, with dead money as a covariate.
+- **It feeds:** dynasty values, player-opportunity's next-season shares, career-snaps. **Cadence:** `offseason_events`.
+- **The odds:** go 55%; used downstream 20%.
+- **The case against:** `load_contracts` gives only the year signed and is a snapshot (`DATA_SOURCES.md`), so restructures and cuts before a season can leak; a clean history may need the snapshot's own dates.
+
+#### The tempting but bad one: a matchup engine for every offense x defense pair
+
+- **Why it tempts.** The CEO's matchup intuition is strong and football-true on film; every broadcast talks about matchups; the v2 codes make every pair computable.
+- **Why it's bad now:** P36. Six tests, every pair and rank-2 versions included, found nothing beyond main effects. A project built on it would be a method on old columns (P4) resting on 0 for 6. **The right first step is I733 (D11):** if the defense chooses the matchups away, the engine's target is the defense's choice, not the play's outcome, and that would be a different, better pitch.
+
+### 8. New ideas and predictions
+
+- **No new step-8 ideas:** the dreams and pitches carry this retro's new ideas.
+- **Predictions for open ideas** are the odds already in their rows. None is changed.
+- **Open hunches:** H214 stands as written (the CEO 25%, Claude 35%; N19). H141 stands.
+
+### 9. The findings table
+
+- Rows added at their merges since retro 10: F650-F657 (D10), F660-F667 (player-style's build), F670-F673 (qb-talent's second build).
+- **This retro adds F674** (offense x defense role interactions add nothing beyond main effects: six tests, P36) and **marks F650 unclear for QB depth** (step 5).
+- roles-archetypes v2's build adds its rows at its own merge.
+
+### 10. How we're working
+
+Proposed workflow changes, for the CEO to accept, edit or reject:
+
+**W35: an interaction claim gets a selection check first.** Before an offense x defense (or any player x player) interaction is tested on outcomes, a cheap check asks whether one side chooses the matchup away: does the defense's personnel follow the offense's? If it does, the interaction is tested where it can't be avoided (a mismatch the defense couldn't fix: hurry-up, injuries mid-drive), or on the defense's choice itself. **Why:** P36, 0 for 6, and the likeliest reason is selection, not that matchups don't matter. The CEO's claim stays as worded; this adds a twin, like the plain twin for conditional claims.
+
+**W36: new ids are checked against open branches.** Before a retro or a build writes new I-, F- or H-numbers, it reads the highest number on every unmerged branch (and any reserved in a branch's RESULTS.md), and starts above it. **Why:** this retro found I727-I730 reserved in the v2 build's RESULTS.md, unmerged; writing dreams from I727 would have made two different ideas with the same number at merge time.
+
+**A question, not a proposal:** Claude's ideas paid about 60% of their odds for two retros running. Retro 6's W20 (shade the odds) was rejected for good reason. Claude's plan is to keep its gut call and say so when a low-odds idea is written only to close a question.
+
+---
+
 ## Retro 10 (2026-12-08)
 
 > The CEO, 2026-12-08: "Retro 10 now please. I would like to add another step to the retros ... if you included a step where you brainstormed like 3 options for new projects or new experts that kind of piece together a bunch of ideas, a bunch of findings, a bunch of hunches, and some interesting causal methods, then I think I can say, hey, number 1 and number 2 are really good. Let's add those to our roadmap, and we can then build them later."
