@@ -85,6 +85,25 @@ No hunch is conditional, so none gets a plain twin. H208's flags part is scored 
 
 **Pays** is reported beside it: does the label add to next season's forecast for its group (see the questions to the CEO), beyond the player's own rates?
 
+### The CEO's answers (2026-12-10), and the pass rule they set
+
+The CEO, 2026-12-10: "Please try all three methods. I mean by find is that the roles are consistent and resistant to changing teams or coaching changes, I think some roles are directly dictated by coaches through their schemes and substitution decisions and some archetypes are independent of situation because that is how the player plays football and they focus on doing what they are good at. I think all types should be tested on future rates like sacks and scrambles and interception rates. Please proceed with the exploration"
+
+- **Methods:** all three, side by side. A hunch holds if at least one method passes every step. The report names the simplest method that passes; with three tries, the simplest passing one is what ships (rule k).
+- **The pass rule (replaces the draft).** For each named type, all of:
+  1. **Found and matches:** the type shows up as a group in the clustering, fit on earlier seasons. Its members differ from the rest of the position by at least half a standard deviation on the hunch's named columns, in the stated direction, and make up at least 5% of player-seasons.
+  2. **Consistent:** a player's membership in the first half of a season agrees with the second half (chance-corrected agreement, kappa) more than in all 19 copies with the second halves shuffled among players. Test seasons only.
+  3. **Resists a team change:** season to season, players who changed teams keep the membership. Three conditions: stayers' agreement is at least 0.2; movers keep at least half of it; and the movers' 90% interval (resampling players) sits above zero. These are the same bars as player-style's movers design.
+  4. **Resists a coaching change:** the same three conditions, for players who stayed on a team whose head coach or coordinator for their side changed, against those whose staff stayed the same. Coaches come from the Wikipedia staff table; a team-season with no name for the coach is left out.
+- **Pays (reported beside it, not part of held):** next season's rates for the group, beyond the player's own current rates. Each group is tested on rates like the CEO's examples:
+  - QB: sack rate, scramble rate, interception rate.
+  - RB: targets a pass snap, carries a run snap, short-yardage share.
+  - TE: targets a pass snap, run-snap share.
+  - S: interceptions and passes defended a pass snap, run tackles a run snap, interceptions a pass snap.
+  - Interior DL: sacks and hits a pass snap, run tackles a run snap.
+  - CB: interceptions and passes defended a target, yards a completion allowed, coverage penalties a pass snap.
+- **New hunch, H209:** some roles are set by coaches and some belong to the player. The CEO gave it with the pass rule; its odds are to come and will be scored apart, since the exploration's movers and coaching tables show its answer.
+
 ## Methods
 
 *Claude, after the hunches. The CEO takes part in the choice.*
