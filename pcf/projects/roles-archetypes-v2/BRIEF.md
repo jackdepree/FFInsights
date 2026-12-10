@@ -2,7 +2,7 @@
 
 > Kickoff opened 2026-12-09, on the CEO's go ("Okay, yeah, we can kick off the roles archetypes v2 revision now"). This is a revision of the finished [`roles-archetypes`](../roles-archetypes/RESULTS.md) (done 2026-11-25, history run `696a3f0b`). It is where player-style's findings land: the CEO made player-style an exploratory project whose knowledge goes into this expert, not its outputs ([player-style REOPEN.md §9](../player-style/REOPEN.md), I709).
 
-**Status:** kickoff (step 1 written; waiting for the CEO's hunches) · **Layer:** expert · **Cadence:** retrospective (as v1)
+**Status:** kickoff (hunches H203–H208 in, 2026-12-10; the pass rule, method and QB target wait for the CEO) · **Layer:** expert · **Cadence:** retrospective (as v1)
 
 ## Where this starts from
 
@@ -69,12 +69,47 @@ Charting services (PFF, Sports Info Solutions, Next Gen Stats) describe a player
 
 | # | Hunch | CEO's confidence | Claude expects | Data wall | How the exploration will test it |
 |---|---|---|---|---|---|
-| | *(waiting for the CEO)* | | | | |
+| H203 | "I am 40% confident that if we fit a cluster analysis on the coordinates for quarterbacks then we will find at least three archetypes as the following: a pocket passer that throws short and quick and avoids sacks, a deep passer that takes risks for big gains and big sacks, and a scrambler that runs a quarter of the times they throw." | 40% | 40% as worded. Scrambler alone 75% (about 10% of QB-seasons, 80% 5–18%; runs about 0.22 a pass attempt, 0.15–0.32). Short-quick against deep-sacked may be one slope, not two groups (50%) | observable | a new QB side: depth, time to throw, sack rate, scrambles and designed runs a dropback |
+| H204 | "I am 60% confident that we will find at least two archetypes of running backs where one specializes in catching and pass blocking and the other focuses on short yards to go for small but important gains." | 60% | 60%. Catching side about 25% of RB-seasons (near v1's passing-down back); short-yardage side about 10% (4–18%), may blur into the early-down back | blocking not observable; stand-in: on the field for dropbacks without a target | RB profile plus carries at 2 or less to go and at the goal line |
+| H205 | "I am 90% confident that we can find at least two roles for safeties where one plays deep and searches for interceptions and the other plays in the box and around the field and searches for short yardage stops." | 90% | 85%. Deep group about 40% of S-seasons; interceptions barely repeat, so they're reported beside the role, not used to define it | alignment not observable; stand-ins: tackle depth, run or pass tackles, PFR depth of target allowed (2018 on), interceptions and passes defended | S profile |
+| H206 | "I am 90% confident that we will find at least two roles for tight ends where one is a run blocker and the other is a pass catcher." | 90% | 92% (v1 already finds the blocking tight end). Blocking group about 35% of TE-seasons (25–45%) | blocking not observable; stand-in: run tilt and few targets a pass snap | TE profile |
+| H207 | "I am 55% confident that we can find interior defensive lineman that specialize in run stopping rather than being utilized as a swiss knife." | 55% | 65%. Base-down nose tackles: about 20% of interior DL-seasons (10–30%). Also answers the CEO's open v1 note | alignment and gap not observable; stand-ins: run tilt, run tackles at or behind the line, pressures, hits, sacks | interior DL profile (DT and NT on the field) |
+| H208 | "I am 25% confident that we will be able to find roles for cornerbacks that describe which ones play for big plays and also give up big gains compared to those that play for safety and give up consistent but small gains, I think this will align with flags and fouls too." | 25% | 20% as worded (corners' coverage numbers barely repeat). If found, 40% the boom-or-bust group draws more interference and holding flags a coverage snap; about 15% of CB-seasons | who covered whom: PFR's charting only, 2018 on (six fit seasons); flags from play-by-play | CB profile plus penalties |
+
+No hunch is conditional, so none gets a plain twin. H208's flags part is scored on its own beside the main claim.
+
+**The pass rule, for every hunch (Claude's draft, for the CEO):** a hunch **holds** when all three hold:
+1. **Found:** a clustering of its group's season profiles (shrunk rates, fit on earlier seasons) gives the clusters it names.
+2. **Matches:** each named cluster differs from the others by at least half a standard deviation on the columns the hunch names, in the direction it says, and holds at least 5% of the group's player-seasons.
+3. **Repeats:** a player's cluster in the first half of a season matches the second half more often than in all 19 shuffled copies.
+
+**Pays** is reported beside it: does the label add to next season's forecast for its group (see the questions to the CEO), beyond the player's own rates?
+
+## Methods
+
+*Claude, after the hunches. The CEO takes part in the choice.*
+
+1. **Rules on a few columns** (v1's way): explicit cuts, frozen on early seasons, such as "carries at 2 or less to go above X". It is the simplest, so it wins a tie. It assumes we already know which columns matter.
+2. **A mixture model** (the usual way): Gaussian clusters on each group's standardized profile, with the number of clusters picked by BIC. It costs minutes. It assumes roles are blobs; a smooth slope gets chopped into pieces anyway, which is why the repeat test matters.
+3. **Archetypal analysis** (exploratory): it finds a few "pure types" at the corners of the data and describes every player as a mix of them. It fits the CEO's language directly: a specialist sits near a corner, a swiss knife in the middle (H207). It costs minutes. It assumes the corners are real players, so outliers must be shrunk first, or they become the corners.
+
+## What we expect
+
+*Claude, after the hunches (W16).*
+
+**The analogy:** the field guide that adds song. Most players stay where v1 put them. The new value is where usage looked alike but play differs: the QB side (all new), interior linemen, and corners. v2 feeds the same consumers as v1 (skill-over-expected, vacated-offseason, crude-forecaster, availability). It overlaps v1's table and shouldn't redo it: TE (H206) and the passing-down back (H204) are checks that v2 keeps what v1 found.
+
+**Expected results:**
+- **Found easily:** TE and safety splits.
+- **Likely:** a run-stopping interior lineman and a scrambling QB.
+- **Doubtful:** a short-yardage back as its own group, and QBs splitting into short-quick against deep-sacked rather than one slope.
+- **Least likely:** a boom-or-bust corner that holds between halves.
+- **On the yardstick:** a tie on yards is most likely (I709: 80%).
 
 ## Ideas carried in
 
 - **I709** (Claude, 35%): fold player-style's leftovers into the role space, on its own walk-forward. Its odds were written 2026-12-09 in [`IDEAS.md`](../IDEAS.md). The cells it lists stay in `IDEAS.md` until the hunches are in, so they don't anchor them.
 
-## Methods · What we expect · The noise ceiling · The question · Tests
+## The noise ceiling · The question · Tests
 
-*Written after the hunches (the charter's order).*
+*Written after the CEO answers the open questions (pass rule, method, QB target).*

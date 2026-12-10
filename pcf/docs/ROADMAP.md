@@ -58,7 +58,7 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 **Retro 10's three pitches** (the CEO's picks, 2026-12-08: "I like all three pitches. I think we should go with all three, A, B, and C"; W34): each goes through the normal kickoff.
 - **Player style** (`player-style`, kicked off first, 2026-12-08): what belongs to the player and what to his team, split by players who move. It feeds movers', rookies' and dynasty projections.
-- **Roles and archetypes v2** (`roles-archetypes-v2`, kicked off 2026-12-09): the revision where player-style's findings land (I709). Kickoff written; waiting for the CEO's hunches.
+- **Roles and archetypes v2** (`roles-archetypes-v2`, kicked off 2026-12-09): the revision where player-style's findings land (I709). Hunches H203-H208 in (2026-12-10).
 - **Market** (`market`): where the closing line is late around news, aimed at the closing-line-value test.
 - **Scorekeeper** (`scorekeeper`): who recorded each charted stat, with the stadium's and season's effects taken out of the columns every expert reads.
 

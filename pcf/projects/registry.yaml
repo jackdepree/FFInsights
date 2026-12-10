@@ -896,7 +896,7 @@ projects:
     horizon: next
     cadence: [retrospective]
     depends_on: [roles-archetypes, participation]
-    summary: "A revision of roles-archetypes, kicked off 2026-12-09 on the CEO's go (\"Okay, yeah, we can kick off the roles archetypes v2 revision now\"). It is where player-style's knowledge lands (the CEO, 2026-12-09: player-style is exploratory, and what it learns is applied here; I709). Kickoff in projects/roles-archetypes-v2/BRIEF.md: the usual way, two analogies and the data menu are written; waiting for the CEO's hunches. v1 (history run 696a3f0b) stays the shipped history until v2 beats it."
+    summary: "A revision of roles-archetypes, kicked off 2026-12-09 on the CEO's go (\"Okay, yeah, we can kick off the roles archetypes v2 revision now\"). It is where player-style's knowledge lands (the CEO, 2026-12-09: player-style is exploratory, and what it learns is applied here; I709). Kickoff in projects/roles-archetypes-v2/BRIEF.md: the usual way, two analogies and the data menu are written. The CEO's hunches H203-H208 are in (2026-12-10): three QB archetypes (40%), two RB archetypes (60%), two safety roles (90%), two TE roles (90%), run-stopping interior linemen (55%), boom-or-bust corners with flags (25%). Pass rule, method and QB target wait for the CEO. v1 (history run 696a3f0b) stays the shipped history until v2 beats it."
 
   - id: schemes-v2
     name: Schemes v2
