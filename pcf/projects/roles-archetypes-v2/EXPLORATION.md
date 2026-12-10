@@ -139,3 +139,74 @@ My test, written before the run, was: at least one type survives a team change, 
 - TE's blocker and catcher (already in v1).
 
 Corners' split is the weakest and would ship only as a lean.
+
+---
+
+## Correction to the first look: RBs have three groups, and the receiving back is the player's (2026-12-10)
+
+- **What I found while running the second look:** the mixture's number of groups depended on the order of the rows (polars doesn't keep a fixed order).
+  - For RBs, BIC chose three groups in 9 of 10 shuffled row orders with 20 restarts, and in 5 of 10 with the original 5 restarts.
+  - Every other position chose two every time.
+  - The script now sorts the rows and uses 20 restarts, so runs repeat exactly. The rerun first look gives the same verdict table as before for every hunch.
+- **With RBs' preferred three groups** (side check, [`explore/rb_k3.txt`](explore/rb_k3.txt)), the reading changes:
+  - **The receiving back holds every step** under the mixture and the corners. Its halves agreement is 0.51–0.55, movers keep 0.78–1.04 (interval 0.12 to 0.71 at worst), and it survives a coaching change.
+  - **The short-yardage back appears** as its own small group: 5% of RB-seasons, with short-yardage and goal-line shares about 2–3 SD high. It is consistent within a season (kappa 0.23–0.38), but **breaks on both a team change and a coaching change**: movers' and new-staff agreement is about zero.
+- **What this changes:**
+  - **H204's verdict stands.** It still failed, because the short-yardage type fails steps 3 and 4. But its reading flips: the receiving back is the player's, and the short-yardage back is the team's.
+  - **H209 still holds**, with the columns re-sorted:
+    - The player's: TE, box safety, interior run stopper, CB (weak), **receiving back**.
+    - The team's (survives neither change, or not a team change): **short-yardage back**, and the QB depth slope (which survives coaching changes but not team changes).
+    - The coach's alone: still none.
+  - The second look's labels used the two-group RB fit; only H211's offense side reads them.
+
+## Second look: H210, H211, H212 and the plain twins (2026-12-10)
+
+> The CEO, 2026-12-10: "Close other hunches as proposed, then please use all three methods to test the next hunches." Pass rules and odds were written before the run (3d79904). Code: [`explore/second_look.py`](explore/second_look.py), [`explore/h212.py`](explore/h212.py). Numbers: [`explore/second_look.txt`](explore/second_look.txt), [`explore/h212.txt`](explore/h212.txt).
+
+### In short
+
+All three hunches and both plain twins **failed** by their pass rules.
+- **H210 and H211:** none of the three methods found an interaction that adds to a play's outcome on held-out seasons. Every gain is within ±0.03% of the squared error and below the best shuffled copy.
+- **H212:** the chance of a pass made roles **more portable** (team-change kept, median 0.62 → 0.73) but **slightly less consistent** within a season (0.46 → 0.43), and no clearer (mixture certainty 0.903 → 0.901). Two held types were lost.
+
+### How it was run
+
+- **The chance of a pass** is refit each season on the three seasons before (gradient boosting on down, distance, field position, score, time and win probability; W27). Its mean is 0.614 against 0.612 actual, with a Brier of 0.180.
+- **Player labels** are the held types, frozen on the early seasons and read from the player's **previous** season, so no label uses the play's own season. Which method labels which type:
+  - TE: rules.
+  - Interior DL, CB, S: the mixture.
+  - RB: the corners.
+  - Receivers: v1's named roles.
+- **Each test has two stages:**
+  - **Stage 1:** situation, the chance of a pass, both teams' prior-season EPA, the receiver's prior EPA a target, counts of each position on the field, and the types on the field as main effects.
+  - **Stage 2:** the interaction block, fit on stage 1's misses, three ways:
+    1. the named pairs;
+    2. every pair, shrunk (ridge, its strength picked on the last training season);
+    3. a rank-2 matchup matrix taken from (2).
+- **Walk-forward:** test seasons 2021–2024 for H210 (targets from 2019, since CB labels start 2018) and 2020–2024 for H211.
+- **Intervals and null:** 90% intervals resample games; 19 copies shuffle the labels within season and position.
+
+### Results
+
+| Test | Outcome | 1 named pairs | 2 every pair, shrunk | 3 matchup matrix | Verdict |
+|---|---|---|---|---|---|
+| **I715** corner mix alone | EPA a target | −0.011% (−0.026 to +0.004) | | | **failed** |
+| **H210** receiver role × corner types | EPA a target | −0.004% (−0.007 to −0.001) | −0.002% (−0.009 to +0.007) | −0.001% (−0.008 to +0.006) | **failed** |
+| **I714** run stoppers counted | EPA a run | −0.002% (−0.009 to +0.005) | | | **failed** |
+| | pressure | −0.003% (−0.006 to −0.001) | | | |
+| | EPA a dropback | −0.001% (−0.002 to +0.000) | | | |
+| **H211** pairs within a unit | EPA a run | two+ run stoppers +0.002% (−0.000 to +0.003); two+ blocking TEs −0.024% | −0.007% | −0.008% | **failed** |
+| | pressure | −0.002%; TEs +0.003% | −0.008% | −0.006% | |
+| | EPA a dropback | −0.001%; TEs −0.004% | −0.006% | −0.003% | |
+
+The second outcome below the margin (receivers' game yards on the yardstick) was gated on a play-level pass, so it wasn't run.
+
+### What went against the frame
+
+- **Matched:** everything was expected to fail, and did. My odds were 8%, 15%, 35%, 50% and 20%.
+- **The CEO's example pair (H210) runs the other way, slightly.** Slot receivers' EPA a target is +0.22 with no safe corner on the field, +0.18 with one, +0.21 with two, and +0.06 with three (567 targets). There's no sign that slots feast on safe corners.
+- **I714 has the expected sign but no held-out value.** One more run stopper on the field means −0.0075 EPA a run, with the situation and the chance of a pass held fixed. But the situation and team priors already carry it: run stoppers come on when a run is likely.
+- **H212 is mixed: the chance of a pass makes roles travel better.**
+  - Team-change kept rises for most types, and the **receiving back held** under the corners (movers keep 1.02, interval 0.18 to 0.82).
+  - With adjusted columns, the RB group also splits in three by BIC, so this agrees with the correction above.
+  - But within-season consistency falls slightly, and the box safety (mixture) and the run stopper (corners) drop out. Read plainly: adjusting for the situation removes the team's play-calling from a role. That helps it travel, but it costs some of what made it repeat within a team.

@@ -168,12 +168,12 @@ def fit_methods(Xfit, raw_fit, feats, types, seed=0, k_force=None):
         return o
     res["rules"] = (rules, {"k": None})
     # mixture: k by BIC (2-6)
-    fits = [GaussianMixture(k, covariance_type="full", n_init=5, random_state=seed).fit(Xfit) for k in range(2, 7)]
+    fits = [GaussianMixture(k, covariance_type="full", n_init=20, random_state=seed).fit(Xfit) for k in range(2, 7)]
     gm = min(fits, key=lambda m: m.bic(Xfit)) if k_force is None else fits[k_force - 2]
     k = gm.n_components
     lab = gm.predict(Xfit)
     match = _match(Xfit, lab, k, names, types)
-    res["mixture"] = (lambda X, raw, gm=gm, match=match: {t: np.isin(gm.predict(X), cl) for t, cl in match.items()}, {"k": k, "match": match})
+    res["mixture"] = (lambda X, raw, gm=gm, match=match: {t: np.isin(gm.predict(X), cl) for t, cl in match.items()}, {"k": k, "match": match, "gm": gm})
     # archetypal analysis: same k; a player belongs to an archetype when its weight is 0.5+
     Z = aa_fit(Xfit, k, seed=seed)
     wfit = aa_weights(Z, Xfit)
@@ -242,7 +242,7 @@ def run_group(grp, s, h, staff, k_force=None):
     sg = s.filter((c("group") == grp) & (c(fcol) >= floor) & c("season").is_in(list(fit) + list(test)))
     for f, (n, d) in feats.items():
         sg = sg.filter(c(d) > 0)
-    P = profiles(sg, grp, sp)
+    P = profiles(sg, grp, sp).sort(["gsis_id", "season"])  # a fixed row order: the mixture's k depended on it (RB, 2026-12-10)
     fitP = P.filter(c("season").is_in(list(fit)))
     raw_fit = fitP.select(names).to_numpy()
     mu, sd = raw_fit.mean(0), raw_fit.std(0)

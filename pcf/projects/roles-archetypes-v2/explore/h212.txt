@@ -1,0 +1,373 @@
+# H212: raw usage columns against situation-adjusted ones (the chance of a pass, refit on the three seasons before)
+
+| type | method | halves kappa raw -> adjusted | team kept raw -> adjusted | held raw -> adjusted |
+|---|---|---|---|---|
+| H204 catching | rules | 0.27 -> 0.38 | 0.16 -> 0.18 | False -> False |
+| H204 catching | mixture | nan -> 0.51 | nan -> 0.41 | False -> False |
+| H204 catching | archetypes | 0.56 -> 0.66 | 0.40 -> 1.02 | False -> True |
+| H206 run blocker | rules | 0.46 -> 0.42 | 1.22 -> 1.25 | True -> True |
+| H206 pass catcher | rules | 0.63 -> 0.52 | 0.57 -> 0.64 | True -> True |
+| H206 run blocker | mixture | 0.75 -> 0.76 | 0.82 -> 0.95 | True -> True |
+| H206 pass catcher | mixture | 0.75 -> 0.76 | 0.82 -> 0.95 | True -> True |
+| H206 run blocker | archetypes | 0.77 -> 0.79 | 0.71 -> 0.73 | True -> True |
+| H206 pass catcher | archetypes | 0.77 -> 0.79 | 0.71 -> 0.73 | True -> True |
+| H207 run stopper | rules | 0.14 -> -0.01 | 0.84 -> 0.78 | False -> False |
+| H207 run stopper | mixture | 0.40 -> 0.39 | 0.55 -> 0.70 | True -> True |
+| H207 run stopper | archetypes | 0.47 -> nan | 0.55 -> nan | True -> False |
+| H205 box stopper | rules | 0.23 -> 0.23 | 0.42 -> 0.42 | False -> False |
+| H205 box stopper | mixture | 0.21 -> 0.23 | 0.61 -> 0.45 | True -> False |
+| H205 box stopper | archetypes | 0.41 -> 0.43 | 0.62 -> 0.62 | True -> True |
+
+types found both ways: 13
+stronger: median halves kappa 0.461 -> 0.426; median team-change kept 0.622 -> 0.733
+clearer: mixture membership certainty (fit seasons) RB 0.961 -> 0.944; TE 0.929 -> 0.941; IDL 0.881 -> 0.881; S 0.840 -> 0.839; average 0.903 -> 0.901
+held types lost: H207 run stopper (archetypes), H205 box stopper (mixture); gained: H204 catching (archetypes)
+=> H212 fails by its pass rule
+
+## detail (the adjusted run's log)
+
+## RB
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  tgt r=0.58 rel=0.74; pass_tilt r=0.89 rel=0.94; third r=0.92 rel=0.95; carry r=0.83 rel=0.91; short r=0.71 rel=0.83; goal r=0.53 rel=0.70
+player-seasons: fit 320 (2016-2020), test 259; floor snaps >= 200
+
+### RB · rules
+  H204 catching: share 17.8%; gaps (SD) tgt +1.47, pass_tilt +1.41 -> found True
+      halves kappa 0.27 vs copies max 0.17 (n 259) -> consistent True
+      team change: stayers 0.55 (n 269), movers 0.09 (n 69), kept 0.16, movers 90% -0.11 to 0.41 -> False
+      coach change: same staff 0.73 (n 121), new staff 0.40 (n 107), kept 0.56, 90% 0.25 to 0.56 -> True
+      => not held by rules
+  H204 short-yardage: share 20.6%; gaps (SD) short +1.48, goal +1.59 -> found True
+      halves kappa 0.14 vs copies max 0.14 (n 259) -> consistent False
+      team change: stayers 0.09 (n 269), movers 0.12 (n 69), kept 1.42, movers 90% -0.09 to 0.33 -> False
+      coach change: same staff 0.20 (n 121), new staff 0.11 (n 107), kept 0.55, 90% -0.06 to 0.27 -> False
+      => not held by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: tgt -2.1% (-3.9 to -0.4; n 343); carry +0.4% (-1.2 to +2.7; n 241); short -0.2% (-2.0 to +1.7; n 348)
+
+### RB · mixture (k = 2 by BIC)
+  matched clusters: H204 catching: none; H204 short-yardage: none
+  H204 catching: share 0.0%; gaps (SD) tgt +nan, pass_tilt +nan -> found False
+      halves kappa nan vs copies max nan (n 259) -> consistent False
+      team change: stayers nan (n 269), movers nan (n 69), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 121), new staff nan (n 107), kept nan, 90% nan to nan -> False
+      => not held by mixture
+  H204 short-yardage: share 0.0%; gaps (SD) short +nan, goal +nan -> found False
+      halves kappa nan vs copies max nan (n 259) -> consistent False
+      team change: stayers nan (n 269), movers nan (n 69), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 121), new staff nan (n 107), kept nan, 90% nan to nan -> False
+      => not held by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: tgt +0.0% (+0.0 to +0.0; n 343); carry +0.0% (-0.0 to +0.0; n 241); short +0.0% (-0.0 to +0.0; n 348)
+
+### RB · archetypes (k = 2 by BIC)
+  corners (standardized): [tgt +1.3, pass_tilt +2.1, third +2.0, carry -0.6, short -0.1, goal -0.5] | [tgt -1.0, pass_tilt -1.6, third -1.5, carry +0.5, short +0.1, goal +0.4]
+  matched clusters: H204 catching: [0]; H204 short-yardage: none
+  H204 catching: share 33.4%; gaps (SD) tgt +1.03, pass_tilt +1.54 -> found True
+      halves kappa 0.56 vs copies max 0.08 (n 259) -> consistent True
+      team change: stayers 0.59 (n 269), movers 0.23 (n 69), kept 0.40, movers 90% -0.01 to 0.51 -> False
+      coach change: same staff 0.70 (n 121), new staff 0.48 (n 107), kept 0.68, 90% 0.33 to 0.62 -> True
+      => not held by archetypes
+  H204 short-yardage: share 0.0%; gaps (SD) short +nan, goal +nan -> found False
+      halves kappa nan vs copies max nan (n 259) -> consistent False
+      team change: stayers nan (n 269), movers nan (n 69), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 121), new staff nan (n 107), kept nan, 90% nan to nan -> False
+      => not held by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: tgt -0.5% (-1.4 to +0.6; n 343); carry -0.7% (-2.1 to +0.5; n 241); short -0.3% (-0.9 to +0.4; n 348)
+
+## TE
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  run_tilt r=0.86 rel=0.93; tgt r=0.68 rel=0.81; heavy r=0.93 rel=0.95; adot r=0.43 rel=0.60
+player-seasons: fit 380 (2016-2020), test 323; floor snaps >= 200
+
+### TE · rules
+  H206 run blocker: share 23.4%; gaps (SD) run_tilt +1.49, tgt -1.45 -> found True
+      halves kappa 0.46 vs copies max 0.13 (n 323) -> consistent True
+      team change: stayers 0.39 (n 333), movers 0.48 (n 104), kept 1.22, movers 90% 0.28 to 0.67 -> True
+      coach change: same staff 0.37 (n 157), new staff 0.33 (n 124), kept 0.91, 90% 0.16 to 0.49 -> True
+      => HELD by rules
+  H206 pass catcher: share 22.4%; gaps (SD) tgt +1.49, run_tilt -1.42 -> found True
+      halves kappa 0.63 vs copies max 0.08 (n 323) -> consistent True
+      team change: stayers 0.50 (n 333), movers 0.28 (n 104), kept 0.57, movers 90% 0.07 to 0.45 -> True
+      coach change: same staff 0.54 (n 157), new staff 0.41 (n 124), kept 0.76, 90% 0.26 to 0.56 -> True
+      => HELD by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: tgt -2.0% (-4.0 to -0.1; n 381); run_tilt -1.8% (-3.3 to -0.7; n 385)
+
+### TE · mixture (k = 2 by BIC)
+  matched clusters: H206 run blocker: [0]; H206 pass catcher: [1]
+  H206 run blocker: share 46.3%; gaps (SD) run_tilt +1.47, tgt -1.36 -> found True
+      halves kappa 0.75 vs copies max 0.06 (n 323) -> consistent True
+      team change: stayers 0.64 (n 333), movers 0.52 (n 104), kept 0.82, movers 90% 0.35 to 0.67 -> True
+      coach change: same staff 0.65 (n 157), new staff 0.63 (n 124), kept 0.97, 90% 0.49 to 0.75 -> True
+      => HELD by mixture
+  H206 pass catcher: share 53.7%; gaps (SD) tgt +1.36, run_tilt -1.47 -> found True
+      halves kappa 0.75 vs copies max 0.08 (n 323) -> consistent True
+      team change: stayers 0.64 (n 333), movers 0.52 (n 104), kept 0.82, movers 90% 0.35 to 0.67 -> True
+      coach change: same staff 0.65 (n 157), new staff 0.63 (n 124), kept 0.97, 90% 0.49 to 0.75 -> True
+      => HELD by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: tgt -0.7% (-2.2 to +1.0; n 381); run_tilt -1.1% (-2.3 to -0.1; n 385)
+
+### TE · archetypes (k = 2 by BIC)
+  corners (standardized): [run_tilt +1.7, tgt -1.4, heavy +1.5, adot -1.0] | [run_tilt -1.7, tgt +1.4, heavy -1.5, adot +1.0]
+  matched clusters: H206 run blocker: [0]; H206 pass catcher: [1]
+  H206 run blocker: share 48.2%; gaps (SD) run_tilt +1.55, tgt -1.26 -> found True
+      halves kappa 0.77 vs copies max 0.05 (n 323) -> consistent True
+      team change: stayers 0.71 (n 333), movers 0.50 (n 104), kept 0.71, movers 90% 0.34 to 0.65 -> True
+      coach change: same staff 0.79 (n 157), new staff 0.63 (n 124), kept 0.80, 90% 0.52 to 0.73 -> True
+      => HELD by archetypes
+  H206 pass catcher: share 51.8%; gaps (SD) tgt +1.26, run_tilt -1.55 -> found True
+      halves kappa 0.77 vs copies max 0.08 (n 323) -> consistent True
+      team change: stayers 0.71 (n 333), movers 0.50 (n 104), kept 0.71, movers 90% 0.34 to 0.65 -> True
+      coach change: same staff 0.79 (n 157), new staff 0.63 (n 124), kept 0.80, 90% 0.52 to 0.73 -> True
+      => HELD by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: tgt -0.5% (-1.5 to +0.7; n 381); run_tilt -0.1% (-0.6 to +0.4; n 385)
+
+## IDL
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  run_tilt r=0.70 rel=0.82; sub r=0.81 rel=0.90; rush r=0.33 rel=0.50; run_tk r=0.42 rel=0.59; stop r=0.31 rel=0.48
+player-seasons: fit 486 (2016-2020), test 449; floor snaps >= 200
+
+### IDL · rules
+  H207 run stopper: share 12.6%; gaps (SD) run_tilt +1.35, sub -1.43, rush -1.02 -> found True
+      halves kappa 0.14 vs copies max 0.14 (n 449) -> consistent False
+      team change: stayers 0.33 (n 438), movers 0.28 (n 125), kept 0.84, movers 90% 0.07 to 0.47 -> True
+      coach change: same staff 0.29 (n 226), new staff 0.45 (n 142), kept 1.55, 90% 0.23 to 0.63 -> True
+      => not held by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: rush -0.3% (-0.9 to +0.2; n 519); run_tk -1.9% (-2.8 to -0.8; n 515)
+
+### IDL · mixture (k = 2 by BIC)
+  matched clusters: H207 run stopper: [0]
+  H207 run stopper: share 61.3%; gaps (SD) run_tilt +0.95, sub -0.83, rush -1.20 -> found True
+      halves kappa 0.40 vs copies max 0.09 (n 449) -> consistent True
+      team change: stayers 0.43 (n 438), movers 0.24 (n 125), kept 0.55, movers 90% 0.09 to 0.37 -> True
+      coach change: same staff 0.38 (n 226), new staff 0.47 (n 142), kept 1.22, 90% 0.33 to 0.59 -> True
+      => HELD by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: rush -0.3% (-0.7 to +0.2; n 519); run_tk -0.6% (-1.4 to +0.1; n 515)
+
+### IDL · archetypes (k = 2 by BIC)
+  corners (standardized): [run_tilt +1.3, sub -1.3, rush -1.2, run_tk -1.0, stop -1.1] | [run_tilt -1.8, sub +1.6, rush +1.6, run_tk +1.4, stop +1.4]
+  matched clusters: H207 run stopper: [0]
+  H207 run stopper: share 64.6%; gaps (SD) run_tilt +1.09, sub -0.98, rush -1.09 -> found True
+      halves kappa 0.47 vs copies max 0.08 (n 449) -> consistent True
+      team change: stayers 0.41 (n 438), movers 0.22 (n 125), kept 0.55, movers 90% 0.08 to 0.37 -> True
+      coach change: same staff 0.43 (n 226), new staff 0.34 (n 142), kept 0.79, 90% 0.21 to 0.45 -> True
+      => HELD by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: rush +0.2% (-0.2 to +0.6; n 519); run_tk -0.1% (-0.3 to +0.2; n 515)
+
+## S
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  tdepth r=0.40 rel=0.57; run_tk r=0.40 rel=0.58; stop r=0.34 rel=0.51; ball r=0.11 rel=0.20; sub r=0.78 rel=0.87
+player-seasons: fit 446 (2016-2020), test 412; floor snaps >= 200
+
+### S · rules
+  H205 deep ball-hawk: share 12.8%; gaps (SD) tdepth +1.20, ball +1.23 -> found True
+      halves kappa 0.18 vs copies max 0.09 (n 412) -> consistent True
+      team change: stayers 0.06 (n 413), movers 0.11 (n 122), kept 1.79, movers 90% -0.10 to 0.28 -> False
+      coach change: same staff 0.10 (n 219), new staff 0.03 (n 130), kept 0.35, 90% -0.11 to 0.20 -> False
+      => not held by rules
+  H205 box stopper: share 24.4%; gaps (SD) run_tk +1.61, stop +1.60 -> found True
+      halves kappa 0.23 vs copies max 0.08 (n 412) -> consistent True
+      team change: stayers 0.38 (n 413), movers 0.16 (n 122), kept 0.42, movers 90% -0.02 to 0.34 -> False
+      coach change: same staff 0.44 (n 219), new staff 0.15 (n 130), kept 0.34, 90% 0.01 to 0.28 -> False
+      => not held by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: ball -0.4% (-1.0 to +0.2; n 461); run_tk -0.3% (-1.1 to +0.6; n 467); int -0.5% (-1.0 to +0.0; n 461)
+
+### S · mixture (k = 2 by BIC)
+  matched clusters: H205 deep ball-hawk: none; H205 box stopper: [0]
+  H205 deep ball-hawk: share 0.0%; gaps (SD) tdepth +nan, ball +nan -> found False
+      halves kappa nan vs copies max nan (n 412) -> consistent False
+      team change: stayers nan (n 413), movers nan (n 122), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 219), new staff nan (n 130), kept nan, 90% nan to nan -> False
+      => not held by mixture
+  H205 box stopper: share 46.6%; gaps (SD) run_tk +1.11, stop +1.30 -> found True
+      halves kappa 0.21 vs copies max 0.14 (n 412) -> consistent True
+      team change: stayers 0.32 (n 413), movers 0.20 (n 122), kept 0.61, movers 90% 0.03 to 0.36 -> True
+      coach change: same staff 0.33 (n 219), new staff 0.33 (n 130), kept 1.00, 90% 0.20 to 0.45 -> True
+      => HELD by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: ball +0.0% (-1.2 to +1.2; n 461); run_tk -0.2% (-1.3 to +0.9; n 467); int -0.5% (-2.0 to +1.2; n 461)
+
+### S · archetypes (k = 2 by BIC)
+  corners (standardized): [tdepth -1.6, run_tk +2.2, stop +2.3, ball -0.3, sub +0.3] | [tdepth +1.4, run_tk -1.9, stop -1.9, ball +0.3, sub -0.3]
+  matched clusters: H205 deep ball-hawk: none; H205 box stopper: [0]
+  H205 deep ball-hawk: share 0.0%; gaps (SD) tdepth +nan, ball +nan -> found False
+      halves kappa nan vs copies max nan (n 412) -> consistent False
+      team change: stayers nan (n 413), movers nan (n 122), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 219), new staff nan (n 130), kept nan, 90% nan to nan -> False
+      => not held by archetypes
+  H205 box stopper: share 43.0%; gaps (SD) run_tk +1.41, stop +1.46 -> found True
+      halves kappa 0.41 vs copies max 0.13 (n 412) -> consistent True
+      team change: stayers 0.41 (n 413), movers 0.25 (n 122), kept 0.62, movers 90% 0.11 to 0.40 -> True
+      coach change: same staff 0.45 (n 219), new staff 0.41 (n 130), kept 0.90, 90% 0.25 to 0.55 -> True
+      => HELD by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: ball -0.1% (-1.5 to +1.2; n 461); run_tk -0.1% (-0.6 to +0.4; n 467); int -0.3% (-1.8 to +1.1; n 461)
+
+## RB
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  tgt r=0.58 rel=0.74; pass_tilt r=0.84 rel=0.91; third r=0.92 rel=0.95; carry r=0.83 rel=0.91; short r=0.71 rel=0.83; goal r=0.53 rel=0.70
+player-seasons: fit 320 (2016-2020), test 259; floor snaps >= 200
+
+### RB · rules
+  H204 catching: share 18.8%; gaps (SD) tgt +1.56, pass_tilt +1.41 -> found True
+      halves kappa 0.38 vs copies max 0.10 (n 259) -> consistent True
+      team change: stayers 0.48 (n 269), movers 0.09 (n 69), kept 0.18, movers 90% -0.12 to 0.41 -> False
+      coach change: same staff 0.69 (n 121), new staff 0.29 (n 107), kept 0.42, 90% 0.08 to 0.49 -> False
+      => not held by rules
+  H204 short-yardage: share 20.6%; gaps (SD) short +1.48, goal +1.59 -> found True
+      halves kappa 0.14 vs copies max 0.14 (n 259) -> consistent False
+      team change: stayers 0.09 (n 269), movers 0.12 (n 69), kept 1.42, movers 90% -0.09 to 0.33 -> False
+      coach change: same staff 0.20 (n 121), new staff 0.11 (n 107), kept 0.55, 90% -0.06 to 0.27 -> False
+      => not held by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: tgt -4.2% (-6.4 to -2.3; n 343); carry -0.8% (-2.3 to +0.6; n 241); short -0.5% (-2.7 to +1.6; n 348)
+
+### RB · mixture (k = 3 by BIC)
+  matched clusters: H204 catching: [1]; H204 short-yardage: none
+  H204 catching: share 21.2%; gaps (SD) tgt +0.73, pass_tilt +1.19 -> found True
+      halves kappa 0.51 vs copies max 0.10 (n 259) -> consistent True
+      team change: stayers 0.54 (n 269), movers 0.22 (n 69), kept 0.41, movers 90% -0.01 to 0.43 -> False
+      coach change: same staff 0.68 (n 121), new staff 0.41 (n 107), kept 0.60, 90% 0.21 to 0.58 -> True
+      => not held by mixture
+  H204 short-yardage: share 0.0%; gaps (SD) short +nan, goal +nan -> found False
+      halves kappa nan vs copies max nan (n 259) -> consistent False
+      team change: stayers nan (n 269), movers nan (n 69), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 121), new staff nan (n 107), kept nan, 90% nan to nan -> False
+      => not held by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: tgt +1.0% (-1.1 to +2.8; n 343); carry -0.6% (-3.8 to +2.1; n 241); short -2.4% (-5.0 to -0.1; n 348)
+
+### RB · archetypes (k = 3 by BIC)
+  corners (standardized): [tgt +1.3, pass_tilt +2.0, third +2.0, carry -0.4, short -0.9, goal -1.2] | [tgt -0.5, pass_tilt +0.7, third +1.2, carry -2.2, short +3.8, goal +3.3] | [tgt -0.5, pass_tilt -1.5, third -1.4, carry +0.6, short -0.8, goal -0.4]
+  matched clusters: H204 catching: [0]; H204 short-yardage: [1]
+  H204 catching: share 22.2%; gaps (SD) tgt +1.15, pass_tilt +1.72 -> found True
+      halves kappa 0.66 vs copies max 0.12 (n 259) -> consistent True
+      team change: stayers 0.52 (n 269), movers 0.53 (n 69), kept 1.02, movers 90% 0.18 to 0.82 -> True
+      coach change: same staff 0.69 (n 121), new staff 0.42 (n 107), kept 0.61, 90% 0.22 to 0.59 -> True
+      => HELD by archetypes
+  H204 short-yardage: share 5.0%; gaps (SD) short +2.78, goal +1.76 -> found True
+      halves kappa 0.49 vs copies max 0.10 (n 259) -> consistent True
+      team change: stayers 0.25 (n 269), movers -0.02 (n 69), kept -0.09, movers 90% -0.04 to 0.00 -> False
+      coach change: same staff 0.48 (n 121), new staff -0.02 (n 107), kept -0.03, 90% -0.03 to 0.00 -> False
+      => not held by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: tgt -1.9% (-3.0 to -1.0; n 343); carry -0.7% (-3.2 to +1.5; n 241); short -1.0% (-2.6 to +0.4; n 348)
+
+## TE
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  run_tilt r=0.80 rel=0.89; tgt r=0.68 rel=0.81; heavy r=0.93 rel=0.95; adot r=0.43 rel=0.60
+player-seasons: fit 380 (2016-2020), test 323; floor snaps >= 200
+
+### TE · rules
+  H206 run blocker: share 22.9%; gaps (SD) run_tilt +1.52, tgt -1.41 -> found True
+      halves kappa 0.42 vs copies max 0.09 (n 323) -> consistent True
+      team change: stayers 0.42 (n 333), movers 0.53 (n 104), kept 1.25, movers 90% 0.36 to 0.70 -> True
+      coach change: same staff 0.23 (n 157), new staff 0.53 (n 124), kept 2.32, 90% 0.34 to 0.68 -> True
+      => HELD by rules
+  H206 pass catcher: share 22.1%; gaps (SD) tgt +1.61, run_tilt -1.39 -> found True
+      halves kappa 0.52 vs copies max 0.07 (n 323) -> consistent True
+      team change: stayers 0.55 (n 333), movers 0.35 (n 104), kept 0.64, movers 90% 0.15 to 0.53 -> True
+      coach change: same staff 0.63 (n 157), new staff 0.41 (n 124), kept 0.66, 90% 0.25 to 0.56 -> True
+      => HELD by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: tgt -1.3% (-3.2 to +0.2; n 381); run_tilt -2.9% (-4.5 to -1.4; n 385)
+
+### TE · mixture (k = 2 by BIC)
+  matched clusters: H206 run blocker: [0]; H206 pass catcher: [1]
+  H206 run blocker: share 41.1%; gaps (SD) run_tilt +1.54, tgt -1.27 -> found True
+      halves kappa 0.76 vs copies max 0.07 (n 323) -> consistent True
+      team change: stayers 0.60 (n 333), movers 0.57 (n 104), kept 0.95, movers 90% 0.43 to 0.71 -> True
+      coach change: same staff 0.63 (n 157), new staff 0.63 (n 124), kept 1.00, 90% 0.48 to 0.76 -> True
+      => HELD by mixture
+  H206 pass catcher: share 58.9%; gaps (SD) tgt +1.27, run_tilt -1.54 -> found True
+      halves kappa 0.76 vs copies max 0.11 (n 323) -> consistent True
+      team change: stayers 0.60 (n 333), movers 0.57 (n 104), kept 0.95, movers 90% 0.43 to 0.71 -> True
+      coach change: same staff 0.63 (n 157), new staff 0.63 (n 124), kept 1.00, 90% 0.48 to 0.76 -> True
+      => HELD by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: tgt +0.5% (-0.5 to +1.4; n 381); run_tilt -1.2% (-2.4 to -0.1; n 385)
+
+### TE · archetypes (k = 2 by BIC)
+  corners (standardized): [run_tilt +1.8, tgt -1.5, heavy +1.5, adot -1.0] | [run_tilt -1.8, tgt +1.4, heavy -1.5, adot +1.0]
+  matched clusters: H206 run blocker: [0]; H206 pass catcher: [1]
+  H206 run blocker: share 47.9%; gaps (SD) run_tilt +1.58, tgt -1.26 -> found True
+      halves kappa 0.79 vs copies max 0.07 (n 323) -> consistent True
+      team change: stayers 0.69 (n 333), movers 0.50 (n 104), kept 0.73, movers 90% 0.35 to 0.64 -> True
+      coach change: same staff 0.71 (n 157), new staff 0.70 (n 124), kept 0.98, 90% 0.59 to 0.79 -> True
+      => HELD by archetypes
+  H206 pass catcher: share 52.1%; gaps (SD) tgt +1.26, run_tilt -1.58 -> found True
+      halves kappa 0.79 vs copies max 0.10 (n 323) -> consistent True
+      team change: stayers 0.69 (n 333), movers 0.50 (n 104), kept 0.73, movers 90% 0.35 to 0.64 -> True
+      coach change: same staff 0.71 (n 157), new staff 0.70 (n 124), kept 0.98, 90% 0.59 to 0.79 -> True
+      => HELD by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: tgt -0.2% (-1.7 to +1.3; n 381); run_tilt +0.0% (-0.8 to +0.8; n 385)
+
+## IDL
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  run_tilt r=0.72 rel=0.84; sub r=0.79 rel=0.88; rush r=0.33 rel=0.50; run_tk r=0.42 rel=0.59; stop r=0.31 rel=0.48
+player-seasons: fit 486 (2016-2020), test 449; floor snaps >= 200
+
+### IDL · rules
+  H207 run stopper: share 9.7%; gaps (SD) run_tilt +1.21, sub -1.68, rush -0.97 -> found True
+      halves kappa -0.01 vs copies max 0.19 (n 449) -> consistent False
+      team change: stayers 0.22 (n 438), movers 0.17 (n 125), kept 0.78, movers 90% -0.03 to 0.33 -> False
+      coach change: same staff 0.11 (n 226), new staff 0.43 (n 142), kept 3.96, 90% 0.16 to 0.64 -> False
+      => not held by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: rush -0.3% (-0.8 to +0.2; n 519); run_tk -3.0% (-4.5 to -1.4; n 515)
+
+### IDL · mixture (k = 2 by BIC)
+  matched clusters: H207 run stopper: [1]
+  H207 run stopper: share 59.7%; gaps (SD) run_tilt +1.15, sub -0.57, rush -1.17 -> found True
+      halves kappa 0.39 vs copies max 0.06 (n 449) -> consistent True
+      team change: stayers 0.51 (n 438), movers 0.36 (n 125), kept 0.70, movers 90% 0.23 to 0.47 -> True
+      coach change: same staff 0.46 (n 226), new staff 0.52 (n 142), kept 1.13, 90% 0.41 to 0.64 -> True
+      => HELD by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: rush -0.3% (-1.0 to +0.3; n 519); run_tk -0.3% (-0.7 to +0.0; n 515)
+
+### IDL · archetypes (k = 2 by BIC)
+  corners (standardized): [run_tilt +0.2, sub -0.5, rush -0.6, run_tk -1.9, stop -1.9] | [run_tilt -0.3, sub +0.8, rush +0.9, run_tk +2.9, stop +3.0]
+  matched clusters: H207 run stopper: none
+  H207 run stopper: share 0.0%; gaps (SD) run_tilt +nan, sub +nan, rush +nan -> found False
+      halves kappa nan vs copies max nan (n 449) -> consistent False
+      team change: stayers nan (n 438), movers nan (n 125), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 226), new staff nan (n 142), kept nan, 90% nan to nan -> False
+      => not held by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: rush +0.0% (-0.0 to +0.0; n 519); run_tk -0.0% (-0.0 to +0.0; n 515)
+
+## S
+noise ceiling, split-half reliability of each feature (fit seasons; r between odd and even weeks, and the season's reliability):
+  tdepth r=0.40 rel=0.57; run_tk r=0.40 rel=0.58; stop r=0.34 rel=0.51; ball r=0.11 rel=0.20; sub r=0.76 rel=0.86
+player-seasons: fit 446 (2016-2020), test 412; floor snaps >= 200
+
+### S · rules
+  H205 deep ball-hawk: share 12.8%; gaps (SD) tdepth +1.20, ball +1.23 -> found True
+      halves kappa 0.18 vs copies max 0.09 (n 412) -> consistent True
+      team change: stayers 0.06 (n 413), movers 0.11 (n 122), kept 1.79, movers 90% -0.10 to 0.28 -> False
+      coach change: same staff 0.10 (n 219), new staff 0.03 (n 130), kept 0.35, 90% -0.11 to 0.20 -> False
+      => not held by rules
+  H205 box stopper: share 24.4%; gaps (SD) run_tk +1.61, stop +1.60 -> found True
+      halves kappa 0.23 vs copies max 0.08 (n 412) -> consistent True
+      team change: stayers 0.38 (n 413), movers 0.16 (n 122), kept 0.42, movers 90% -0.02 to 0.34 -> False
+      coach change: same staff 0.44 (n 219), new staff 0.15 (n 130), kept 0.34, 90% 0.01 to 0.28 -> False
+      => not held by rules
+  pays (rules): next season's rates, the types beside his own shrunk profile: ball -0.4% (-1.0 to +0.2; n 461); run_tk -0.3% (-1.1 to +0.6; n 467); int -0.5% (-1.0 to +0.0; n 461)
+
+### S · mixture (k = 2 by BIC)
+  matched clusters: H205 deep ball-hawk: none; H205 box stopper: [1]
+  H205 deep ball-hawk: share 0.0%; gaps (SD) tdepth +nan, ball +nan -> found False
+      halves kappa nan vs copies max nan (n 412) -> consistent False
+      team change: stayers nan (n 413), movers nan (n 122), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 219), new staff nan (n 130), kept nan, 90% nan to nan -> False
+      => not held by mixture
+  H205 box stopper: share 48.9%; gaps (SD) run_tk +1.10, stop +1.27 -> found True
+      halves kappa 0.23 vs copies max 0.16 (n 412) -> consistent True
+      team change: stayers 0.33 (n 413), movers 0.15 (n 122), kept 0.45, movers 90% -0.03 to 0.30 -> False
+      coach change: same staff 0.37 (n 219), new staff 0.30 (n 130), kept 0.80, 90% 0.15 to 0.44 -> True
+      => not held by mixture
+  pays (mixture): next season's rates, the types beside his own shrunk profile: ball -0.0% (-0.8 to +0.6; n 461); run_tk -0.2% (-1.2 to +0.7; n 467); int -0.2% (-1.3 to +0.7; n 461)
+
+### S · archetypes (k = 2 by BIC)
+  corners (standardized): [tdepth -1.6, run_tk +2.1, stop +2.3, ball -0.4, sub +0.4] | [tdepth +1.4, run_tk -1.9, stop -1.9, ball +0.3, sub -0.4]
+  matched clusters: H205 deep ball-hawk: none; H205 box stopper: [0]
+  H205 deep ball-hawk: share 0.0%; gaps (SD) tdepth +nan, ball +nan -> found False
+      halves kappa nan vs copies max nan (n 412) -> consistent False
+      team change: stayers nan (n 413), movers nan (n 122), kept nan, movers 90% nan to nan -> False
+      coach change: same staff nan (n 219), new staff nan (n 130), kept nan, 90% nan to nan -> False
+      => not held by archetypes
+  H205 box stopper: share 42.8%; gaps (SD) run_tk +1.41, stop +1.46 -> found True
+      halves kappa 0.43 vs copies max 0.12 (n 412) -> consistent True
+      team change: stayers 0.41 (n 413), movers 0.25 (n 122), kept 0.62, movers 90% 0.10 to 0.38 -> True
+      coach change: same staff 0.45 (n 219), new staff 0.38 (n 130), kept 0.84, 90% 0.23 to 0.51 -> True
+      => HELD by archetypes
+  pays (archetypes): next season's rates, the types beside his own shrunk profile: ball -0.0% (-1.1 to +0.9; n 461); run_tk +0.1% (-0.3 to +0.6; n 467); int -0.1% (-1.4 to +1.1; n 461)

@@ -1,0 +1,37 @@
+# roles-archetypes-v2 second look
+refit chance of a pass: mean 0.614 against actual 0.612; Brier 0.1795
+labels (player-seasons): CB_boom 376, CB_safe 564, IDL_knife 428, IDL_run 507, RB_catch 185, RB_other 394, S_box 441, S_deep 417, TE_block 165, TE_catch 156, TE_mid 382
+
+## H210 (offense x defense) and I715 (the corner mix on its own): EPA a target, 2019-2024, test 2021-2024
+targeted plays with a prior-season receiver role: 88569; roles: blocking tight end, deep threat, early-down back, inline tight end, outside receiver, passing-down back, slot receiver
+  I715 · corner mix (I715): -0.011% of squared error (90% -0.026 to +0.004); copies' best +0.015% -> fails (n 59615)
+  H210 · 1 named pairs (slot x safe, slot x boom): -0.004% of squared error (90% -0.007 to -0.001); copies' best +0.002% -> fails (n 59615)
+  H210 · 2 every pair, shrunk: -0.002% of squared error (90% -0.009 to +0.007); copies' best +0.011% -> fails (n 59615)
+  H210 · 3 matchup matrix (rank 2): -0.001% of squared error (90% -0.008 to +0.006); copies' best +0.005% -> fails (n 59615)
+  read: slot receivers' EPA a target by safe corners on the field: 0 safe: +0.224 (n 3189); 1 safe: +0.177 (n 4021); 2 safe: +0.209 (n 2617); 3 safe: +0.057 (n 567)
+
+## H211 (within a unit) and I714 (run stoppers counted): 2017-2024, test 2020-2024
+
+### run EPA (n 102423)
+  I714 · run stoppers counted (I714): -0.002% of squared error (90% -0.009 to +0.005); copies' best +0.010% -> fails (n 65503)
+  read: one more run stopper on the field (all seasons, with the base held fixed): -0.0075 epa
+  H211 · 1 named pair: two+ run stoppers: +0.002% of squared error (90% -0.000 to +0.003); copies' best +0.002% -> fails (n 65503)
+  H211 · 1b offense twin: two+ blocking TEs: -0.024% of squared error (90% -0.042 to -0.009); copies' best +0.005% -> fails (n 65503)
+  H211 · 2 every pair within a unit, shrunk: -0.007% of squared error (90% -0.015 to +0.002); copies' best +0.003% -> fails (n 65503)
+  H211 · 3 matchup matrix within a unit (rank 2): -0.008% of squared error (90% -0.015 to -0.001); copies' best -0.001% -> fails (n 65503)
+
+### pressure (n 148197)
+  I714 · run stoppers counted (I714): -0.003% of squared error (90% -0.006 to -0.001); copies' best +0.000% -> fails (n 95396)
+  read: one more run stopper on the field (all seasons, with the base held fixed): -0.0000 press
+  H211 · 1 named pair: two+ run stoppers: -0.002% of squared error (90% -0.004 to -0.000); copies' best +0.004% -> fails (n 95396)
+  H211 · 1b offense twin: two+ blocking TEs: +0.003% of squared error (90% -0.004 to +0.009); copies' best +0.011% -> fails (n 95396)
+  H211 · 2 every pair within a unit, shrunk: -0.008% of squared error (90% -0.019 to +0.004); copies' best +0.015% -> fails (n 95396)
+  H211 · 3 matchup matrix within a unit (rank 2): -0.006% of squared error (90% -0.016 to +0.004); copies' best +0.010% -> fails (n 95396)
+
+### dropback EPA (n 160614)
+  I714 · run stoppers counted (I714): -0.001% of squared error (90% -0.002 to +0.000); copies' best +0.004% -> fails (n 101750)
+  read: one more run stopper on the field (all seasons, with the base held fixed): -0.0019 epa
+  H211 · 1 named pair: two+ run stoppers: -0.001% of squared error (90% -0.002 to -0.001); copies' best +0.002% -> fails (n 101750)
+  H211 · 1b offense twin: two+ blocking TEs: -0.004% of squared error (90% -0.009 to -0.000); copies' best +0.004% -> fails (n 101750)
+  H211 · 2 every pair within a unit, shrunk: -0.006% of squared error (90% -0.013 to -0.000); copies' best +0.001% -> fails (n 101750)
+  H211 · 3 matchup matrix within a unit (rank 2): -0.003% of squared error (90% -0.009 to +0.003); copies' best +0.007% -> fails (n 101750)

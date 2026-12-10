@@ -1,0 +1,25 @@
+### RB · mixture (k = 3 forced)
+  matched clusters: H204 catching: [0]; H204 short-yardage: [1]
+  H204 catching: share 18.8%; gaps (SD) tgt +1.15, pass_tilt +1.43 -> found True
+      halves kappa 0.51 vs copies max 0.07 (n 259) -> consistent True
+      team change: stayers 0.44 (n 269), movers 0.46 (n 69), kept 1.04, movers 90% 0.23 to 0.65 -> True
+      coach change: same staff 0.52 (n 121), new staff 0.42 (n 107), kept 0.79, 90% 0.21 to 0.59 -> True
+      => HELD by mixture
+  H204 short-yardage: share 5.6%; gaps (SD) short +1.84, goal +1.38 -> found True
+      halves kappa 0.23 vs copies max 0.14 (n 259) -> consistent True
+      team change: stayers 0.23 (n 269), movers -0.05 (n 69), kept -0.23, movers 90% -0.09 to 0.00 -> False
+      coach change: same staff 0.22 (n 121), new staff 0.32 (n 107), kept 1.41, 90% -0.03 to 0.80 -> False
+      => not held by mixture
+### RB · archetypes (k = 3 forced)
+  corners (standardized): [tgt +1.3, pass_tilt +1.8, third +1.9, carry -0.4, short -0.8, goal -1.1] | [tgt -0.4, pass_tilt +0.4, third +1.3, carry -2.4, short +3.8, goal +3.3] | [tgt -0.7, pass_tilt -1.4, third -1.5, carry +0.6, short -0.8, goal -0.3]
+  matched clusters: H204 catching: [0]; H204 short-yardage: [1]
+  H204 catching: share 24.7%; gaps (SD) tgt +1.05, pass_tilt +1.57 -> found True
+      halves kappa 0.55 vs copies max 0.12 (n 259) -> consistent True
+      team change: stayers 0.53 (n 269), movers 0.42 (n 69), kept 0.78, movers 90% 0.12 to 0.71 -> True
+      coach change: same staff 0.73 (n 121), new staff 0.41 (n 107), kept 0.56, 90% 0.20 to 0.58 -> True
+      => HELD by archetypes
+  H204 short-yardage: share 4.7%; gaps (SD) short +2.80, goal +1.81 -> found False
+      halves kappa 0.38 vs copies max 0.25 (n 259) -> consistent True
+      team change: stayers 0.12 (n 269), movers -0.04 (n 69), kept -0.33, movers 90% -0.08 to 0.00 -> False
+      coach change: same staff 0.26 (n 121), new staff -0.02 (n 107), kept -0.06, 90% -0.03 to 0.00 -> False
+      => not held by archetypes
