@@ -1,0 +1,24 @@
+plays 1999-2024: 1,230,843; regular season 1,178,716
+
+== Fourth downs (regular season; pass, run, punt or field goal; penalties-only plays excluded) ==
+total 98,443; per season about 3,786
+go rate by season: {2001: 0.122, 2004: 0.128, 2007: 0.141, 2010: 0.125, 2013: 0.119, 2016: 0.128, 2019: 0.162, 2022: 0.188, 2024: 0.2}
+4th and 1-2 between the 30s, before the last 10 minutes: 7,799 plays; go rate 0.35 (1999-2008 0.29, 2018-2024 0.50)
+go attempts: 13,888; converted 0.50; win probability (wp) present on 1.00
+
+== Two-point tries ==
+total 2,235 (1999-2024); 2015-2024 1,194 (the extra point moved back in 2015); success 0.47
+per season: {2001: 90, 2004: 74, 2007: 57, 2010: 50, 2013: 69, 2016: 105, 2019: 113, 2022: 119, 2024: 135}
+
+== Pass rate and weather ==
+pass or run plays: 872,817; xpass (nflverse's expected pass rate) present from 2001
+games 6,692; outdoors or open roof 5,051; with pbp wind 4,803 (last season with wind: 2024)
+  pbp wind among outdoor games: median 8.0, 90th percentile 15.0 mph; 15+ mph games 630
+  open_meteo archive files: 5268 ; forecast files: 584
+
+== Coaches ==
+head coaches named in pbp: 168 (1999-2024)
+staff table: 608 team-seasons, 2006-2024; columns ['team', 'season', 'hc_open', 'oc_open', 'dc_open', 'hc_changed', 'oc_changed', 'dc_changed', 'head_coach', 'oc', 'dc', 'oc_final']
+  hc: changed between seasons 125 times; changed mid-season 46 team-seasons; null 0
+  oc: changed between seasons 182 times; changed mid-season 14 team-seasons; null 91
+  dc: changed between seasons 153 times; changed mid-season 8 team-seasons; null 92

@@ -1015,6 +1015,15 @@ projects:
     depends_on: [data-layer, timeline, aging]
     summary: "What a draft pick causes (retro 11's pitch B, from docs/COMPLEX_METHODS.md; picked by the CEO 2026-12-10: 'The next kickoff that I would like to do is draft slot causes'): whether a player's snaps and second contract come from his play or from where he was picked, by a regression discontinuity at the round boundaries with placebo cutoffs. Feeds prospects, player-opportunity and dynasty values. Kickoff next."
 
+  - id: coaching-choices
+    name: Coaching choices
+    phase: 1
+    status: idea  # kickoff opened 2026-12-11: the usual way, analogies, the data menu; the CEO's hunches next
+    horizon: next
+    cadence: [retrospective, in_season]
+    depends_on: [data-layer, timeline, environment, game-script]
+    summary: "What a play-caller's decisions cause (retro 11's pitch C, from docs/COMPLEX_METHODS.md; picked by the CEO 2026-12-11: 'Let's do coaching choices now'). Fourth downs, two-point tries, the pass rate and coaching changes as treatments. Brief: projects/coaching-choices/BRIEF.md"
+
   - id: crowd
     name: Crowd expert
     phase: 1
