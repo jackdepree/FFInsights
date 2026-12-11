@@ -1009,7 +1009,7 @@ projects:
   - id: draft-slot
     name: Draft slot
     phase: 1
-    status: brief  # conditional brief 2026-12-11 (the CEO): the build opens with I744 (contract vacancy); if it fails, a rookie usage prior. Two looks: H216, H217, H220 held; H215, H218, H221 failed; H219 in part
+    status: brief  # agreed 2026-12-11 (the CEO: "Yes I agree to the brief"); conditional: the build opens with I744 (contract vacancy); if it fails, a rookie usage prior. Two looks: H216, H217, H220 held; H215, H218, H221 failed; H219 in part
     horizon: next
     cadence: [offseason_events]
     depends_on: [data-layer, timeline, aging]

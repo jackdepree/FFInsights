@@ -1,6 +1,6 @@
 # Draft slot: what a draft pick causes
 
-> **Status: brief written 2026-12-11 on the CEO's direction, conditional.** Kickoff 2026-12-10 (retro 11's pitch B); hunches H215-H221, all closed; two looks ([EXPLORATION.md](EXPLORATION.md)). The CEO, 2026-12-11: "I think we should always explore causality, but if i744 fails then we will back-fall this expert to a rookie usage prior as the direction for the build, so keep the brief conditional." **The build opens with the causal gate (I744); its result picks between the two directions in "The build" below.**
+> **Status: brief agreed 2026-12-11 (the CEO: "Yes I agree to the brief"), including the no-noise target; conditional.** Kickoff 2026-12-10 (retro 11's pitch B); hunches H215-H221, all closed; two looks ([EXPLORATION.md](EXPLORATION.md)). The CEO, 2026-12-11: "I think we should always explore causality, but if i744 fails then we will back-fall this expert to a rookie usage prior as the direction for the build, so keep the brief conditional." **The build opens with the causal gate (I744); its result picks between the two directions in "The build" below.**
 
 ## The usual way
 
