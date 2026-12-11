@@ -1,0 +1,72 @@
+== Data ==
+rookies, classes 2014-2024, with a vacancy: 2814 (no team match for 0)
+vacancy benchmarks (median usage of each coarse group's top-N): {'OL': 0.89, 'DL': 0.56, 'ST': 0.32, 'DB': 0.78, 'WR': 0.66, 'TE': 0.67, 'RB': 0.53, 'LB': 0.81, 'QB': 0.91}
+strict vacancy by group (mean, sd): {'QB': (0.14, 0.18), 'RB': (0.12, 0.15), 'WR': (0.12, 0.08), 'TE': (0.1, 0.13), 'OL': (0.11, 0.06), 'DL': (0.11, 0.09), 'LB': (0.09, 0.1), 'DB': (0.11, 0.06), 'ST': (0.1, 0.09)}
+strict against returning-only vacancy: r 0.43
+
+== I742 (vacancy beside pick and position) and H221 (draft capital x vacancy) ==
+career year 1 (n 2814; test 1037):
+  I742 vacancy beside pick and position: -0.00% (90% -0.21 to +0.21); copies' max +0.03%; slope +0.058 of a starter's usage per unit of vacancy
+  H221 log pick x vacancy beside both: +0.17% (90% -0.02 to +0.38); copies' max +0.09%; interaction +0.094 (negative = vacancy matters more for higher picks)
+    vacancy's effect at pick 5: -0.209 per unit of vacancy
+    vacancy's effect at pick 32: -0.034 per unit of vacancy
+    vacancy's effect at pick 100: +0.073 per unit of vacancy
+    vacancy's effect at pick 200: +0.138 per unit of vacancy
+  I742 FAILS by its rule; H221 FAILS by its rule
+career year 2 (n 2557; test 780):
+  I742 vacancy beside pick and position: +0.01% (90% +0.00 to +0.02); copies' max +0.22%; slope -0.074 of a starter's usage per unit of vacancy
+  H221 log pick x vacancy beside both: +0.12% (90% -0.08 to +0.34); copies' max +0.18%; interaction +0.088 (negative = vacancy matters more for higher picks)
+    vacancy's effect at pick 5: -0.324 per unit of vacancy
+    vacancy's effect at pick 32: -0.161 per unit of vacancy
+    vacancy's effect at pick 100: -0.061 per unit of vacancy
+    vacancy's effect at pick 200: -0.001 per unit of vacancy
+the CEO's example, rookies picked in round 1-2, relative rookie usage by the room they joined (strict vacancy, thirds within group):
+shape: (3, 4)
+┌──────────┬─────┬──────────┬──────────┐
+│ room     ┆ n   ┆ rel      ┆ vac      │
+│ ---      ┆ --- ┆ ---      ┆ ---      │
+│ str      ┆ u32 ┆ f64      ┆ f64      │
+╞══════════╪═════╪══════════╪══════════╡
+│ 1 full   ┆ 235 ┆ 0.690609 ┆ 0.030435 │
+│ 2 middle ┆ 230 ┆ 0.745265 ┆ 0.105145 │
+│ 3 empty  ┆ 237 ┆ 0.789837 ┆ 0.225281 │
+└──────────┴─────┴──────────┴──────────┘
+  tight ends from rounds 1-3 (n 59): usage in the fullest third 0.60, emptiest third 0.54
+  later rounds (4-7), the same split: full third 0.21, empty third 0.25
+read: the returning-only vacancy (flagged: post-draft cuts can follow the pick), year 1:
+  vac: -0.00% (90% -0.21 to +0.21)
+  vac_back: +0.24% (90% -1.09 to +1.59)
+
+== I743: do teams spend early picks where the room is empty? ==
+team-class-group cells: 3168; share with a round 1-3 pick 0.317
+  slope: +2.8 points of probability per sd of vacancy (90% +1.5 to +4.2); copies' max +1.5
+    QB  +6.3 points per sd (base rate 0.17)
+    RB  +5.2 points per sd (base rate 0.21)
+    WR  +3.2 points per sd (base rate 0.41)
+    TE  -0.1 points per sd (base rate 0.16)
+    OL  +6.5 points per sd (base rate 0.53)
+    DL  +0.4 points per sd (base rate 0.50)
+    LB  +2.9 points per sd (base rate 0.35)
+    DB  +1.0 points per sd (base rate 0.52)
+    ST  -0.2 points per sd (base rate 0.01)
+  I743 HOLDS by its rule
+
+== I741: the same team's round-1 and round-2 picks, residual from the pick curve ==
+  year 1: round 2 minus round 1, same team and draft: +0.139 (90% +0.088 to +0.190), 259 team-drafts; copies' max |mean| 0.079
+  year 2: round 2 minus round 1, same team and draft: +0.144 (90% +0.079 to +0.204), 235 team-drafts; copies' max |mean| 0.099
+  year 3: round 2 minus round 1, same team and draft: +0.140 (90% +0.072 to +0.211), 211 team-drafts; copies' max |mean| 0.088
+  I741 HOLDS by its rule
+  year 4: round 2 minus round 1, same team and draft: +0.129 (90% +0.051 to +0.207), 192 team-drafts; copies' max |mean| 0.102
+
+== Side readings ==
+I741 against a flexible pick curve (means by bins of 8 picks, plus position levels) instead of log pick:
+  year 1: -0.010 (90% -0.062 to +0.040)
+  year 3: -0.015 (90% -0.079 to +0.054)
+  log-curve residual by round, year 1: {1: -0.048, 2: 0.101, 3: 0.04, 4: 0.014, 5: -0.002, 6: -0.042, 7: -0.052}
+  log-curve residual by round, year 3: {1: -0.056, 2: 0.102, 3: 0.036, 4: 0.035, 5: 0.02, 6: -0.057, 7: -0.072}
+vacancy counting players who left for another team as gone (free agency and trades, mostly before the draft; flagged: some are cuts after it):
+  mean 0.22, sd 0.18; r with strict 0.49
+  vacancy (left) beside pick and position: +0.18% (90% -0.80 to +1.16); slope +0.131
+  x log pick beside both: +0.25% (90% -0.30 to +0.82); interaction +0.069; effect at pick 5 -0.058, at pick 100 +0.150
+rounds 1-2, rookie usage on vacancy thirds with pick and position held (strict vacancy):
+  emptiest third minus fullest: +0.073 (90% +0.019 to +0.127), n 702

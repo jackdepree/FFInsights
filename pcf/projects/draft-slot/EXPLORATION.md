@@ -68,3 +68,46 @@ Open ideas that fit this data: **I531** (the drafting team's vacated opportuniti
 ## New idea
 
 - **I741** (Claude, 45%): late first-round picks lose snaps to early second-rounders by year three, beyond the teams' records. Test it within team: the same teams' round-1 and round-2 picks in the same drafts, years 1-4, so team quality is held fixed. Home: draft-slot's brief.
+
+---
+
+## Second look: the causal question, pushed further (2026-12-10)
+
+> The CEO, 2026-12-10: "Can you please explore the causal question further? Ask me questions if you need guidance or more vision. I think this expert should be a causal estimator by using draft capital to infer team's intent and to infer future usage outcomes." Script [`explore/second_look.py`](explore/second_look.py), output [`explore/second_look.txt`](explore/second_look.txt). Bets and pass rules committed first (ec75e6f).
+
+**What we expected:** the room a rookie joins matters, mostly additively (I742, 75%); the interaction is a coin flip at best (H221: the CEO 40%, Claude 35%); teams draft into need (I743, 80%); the round-line gap in years 3-4 is partly the team (I741, 45%).
+
+**What went against it:**
+1. **The room adds nothing to the forecast once the pick is known.** Vacancy beside pick and position: +0.00% held out (90% -0.22% to +0.22%). Counting players who left for another team as gone (the better measure, flagged because some left after the draft): +0.18% (-0.80% to +1.16%). Both ties.
+2. **The interaction runs the other way from H221.** In every version, vacancy matters *less* for high picks: at pick 5 an empty room changes nothing (-0.06 to -0.20 of a starter's usage per unit of vacancy, noise), and at pick 100 to 200 it helps (+0.08 to +0.15). **A top pick plays wherever he lands; a late pick needs an open spot.** The held-out gain is +0.16% (-0.01% to +0.36%), inside the noise. The CEO's tight-end example points the same way, on 59 players: rounds 1-3 tight ends into the fullest rooms played *more* (0.60) than into the emptiest (0.54).
+3. **The round-line gap of the first look was the team, and a curve that's the wrong shape.** Inside the same team and draft, a round-2 pick out-plays the log-pick curve by +0.14 against the round-1 pick (I741 holds by its letter). But the log curve itself undershoots every round-2 pick (+0.10) and overshoots round 1 (-0.05). With a flexible curve (means by bins of 8 picks), the same team's round-2 pick plays exactly as expected (-0.015 in year 3, -0.08 to +0.05). With the team held fixed, there's no jump at the line in any year.
+
+**What matched (one line each):**
+- **Teams draft into need, modestly (I743 held):** +2.8 points of probability of a round 1-3 pick per sd of vacancy (+1.5 to +4.2), beyond 19 copies (max +1.8). By group: OL +6.5, QB +6.3, RB +5.0, WR and LB +3.2; tight ends and the defensive line don't follow need at all (-0.1, +0.4).
+- **Inside the early rounds, the room shows in the raw usage:** rounds 1-2 rookies into the emptiest third of rooms play +0.07 of a starter's usage more than into the fullest, with pick and position held (+0.02 to +0.13). That is a real, small difference, but it adds nothing to a held-out forecast.
+
+### Verdicts
+
+| | Claim | The CEO | Claude | Verdict |
+|---|---|---|---|---|
+| **H221** | Draft capital x vacancy: a high pick into a full room plays less | 40% | 35% | **Failed** by its rule (proposed; the CEO closes): +0.16% (-0.01 to +0.36), copies' max +0.09%, and the sign is reversed (vacancy matters less for high picks) |
+| **I742** | Vacancy on its own, beside pick and position | | 75% | **Failed:** +0.00% (-0.22 to +0.22); size below the range (+1% to +7%) |
+| **I743** | Teams spend early picks where the room is empty | | 80% | **Held:** +2.8 points per sd (+1.5 to +4.2); size inside |
+| **I741** | Late first-rounders lose snaps to early second-rounders, beyond the teams | | 45% | **Held by its letter, killed in substance:** +0.14 on the log curve, -0.015 on a flexible one. The gap is the curve's shape |
+
+### What this says about the CEO's vision
+
+- **Draft capital does read the team's intent, in two ways.** Where a team spends its pick says where it has a need (I743), and how high it picks says how much it plans to play him (the pick explains 41% of rookie usage, the first look). **Once the pick is known, the room adds nothing:** the team has already priced the room into where it picked. That's the causal reading the data supports: the pick is the team's statement of intent, and the roster doesn't add to it.
+- **A causal estimator in the strict sense** (what the pick *causes*, beyond the player's quality) **has nothing to estimate at the round line:** the line moves the team, not the usage, and with the team held fixed there's no jump. Free data can't separate quality from the team's commitment any other way we've found.
+- **The useful product is a rookie usage prior:** pick on a flexible curve, position, career year, and the position's growth (tight ends, linemen, edge rushers and linebackers grow into their slots). The log curve shouldn't be used: it misses round 2 by a tenth of a starter's usage.
+
+### The case against
+
+- **Vacancy is measured by usage, not quality.** A "strong" incumbent in the CEO's sense (a Pro Bowl tight end) and a healthy average one look the same. Free data's quality measures (VOE's job values, qb-talent) exist for some positions and weren't read here.
+- **The best vacancy measure leaks a little:** "left for another team" includes some cuts after the draft. It still found nothing, so the leak would only have helped the bet.
+- **The strict measure barely varies:** last season's snaps always got played by someone, so a room looks full unless departures are counted. That made I742's and H221's strict tests weak. The departures version is the fairer one, and it agrees.
+- **Contracts weren't read.** An incumbent whose contract ran out is a departure known before the draft, the cleanest measure available (I744).
+
+### New idea
+
+- **I744** (Claude, 30%): vacancy from contracts, known before the draft: an incumbent whose contract expired after the season counts as gone unless he re-signs before the draft year (`load_contracts`, already in DATA_SOURCES.md). Does it add to rookie usage beside pick and position? Home: draft-slot's brief.
