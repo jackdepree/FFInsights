@@ -1,6 +1,6 @@
 # Coaching choices: what a play-caller's decisions cause
 
-> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-11 (H222-H224, below and in `HUNCHES.md`). All three methods approved (the CEO, 2026-12-11: "Test all three"); **the first look is done** ([EXPLORATION.md](EXPLORATION.md)): go. **The brief is drafted below (2026-12-11), conditional on the causal gate (I752); it waits for the CEO's agreement.**
+> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-11 (H222-H224, below and in `HUNCHES.md`). All three methods approved (the CEO, 2026-12-11: "Test all three"); **the first look is done** ([EXPLORATION.md](EXPLORATION.md)): go. **The brief is agreed (the CEO, 2026-12-11: "Yes, I agreed to the brief"), including the no-noise target; conditional on the causal gate (I752).**
 
 ## The usual way
 
