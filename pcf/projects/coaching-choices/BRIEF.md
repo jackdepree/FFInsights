@@ -52,7 +52,7 @@ Counts are from [`explore/data_menu.txt`](explore/data_menu.txt) (2024 and befor
 
 **The CEO's directions (2026-12-11):**
 - **Both units:** H222's tests run on head coaches and on offensive coordinators (the staff table, 2006-2024); defensive calls on defensive coordinators.
-- **Defense too: blitz and man or zone coverage.** Claude's I747 (40%) tests whether a defensive coordinator's calls are readable, with H222's measure, and whether a readable defense gives up more.
+- **Defense too: blitz and man or zone coverage.** It stays Claude's idea, not a hunch (the CEO, 2026-12-11: "Your idea only"). I747 (40%) tests whether a defensive coordinator's calls are readable, with H222's measure, and whether a readable defense gives up more.
 
 **The data menu, defensive calls** (added 2026-12-11, [`explore/data_menu.txt`](explore/data_menu.txt)):
 
