@@ -22,3 +22,17 @@ staff table: 608 team-seasons, 2006-2024; columns ['team', 'season', 'hc_open', 
   hc: changed between seasons 125 times; changed mid-season 46 team-seasons; null 0
   oc: changed between seasons 182 times; changed mid-season 14 team-seasons; null 91
   dc: changed between seasons 153 times; changed mid-season 8 team-seasons; null 92
+
+== Defensive calls (added 2026-12-11 at the CEO's ask) ==
+  participation 2016: plays 48,434; pass rushers 0.42; man/zone 0.00; coverage 0.00
+  participation 2017: plays 47,998; pass rushers 0.41; man/zone 0.00; coverage 0.00
+  participation 2018: plays 47,875; pass rushers 0.43; man/zone 0.38; coverage 0.38
+  participation 2019: plays 48,034; pass rushers 0.43; man/zone 0.38; coverage 0.38
+  participation 2020: plays 48,513; pass rushers 0.44; man/zone 0.39; coverage 0.39
+  participation 2021: plays 50,714; pass rushers 0.43; man/zone 0.39; coverage 0.39
+  participation 2022: plays 50,150; pass rushers 0.43; man/zone 0.38; coverage 0.38
+  participation 2023: plays 46,168; pass rushers 0.97; man/zone 1.00; coverage 0.50
+  participation 2024: plays 45,919; pass rushers 1.00; man/zone 1.00; coverage 0.49
+  man/zone values: [{'defense_man_zone_type': None, 'count': 247336}, {'defense_man_zone_type': 'ZONE_COVERAGE', 'count': 87853}, {'defense_man_zone_type': 'MAN_COVERAGE', 'count': 51867}, {'defense_man_zone_type': '', 'count': 46749}]
+  coverage values: [{'defense_coverage_type': None, 'count': 294085}, {'defense_coverage_type': 'COVER_1', 'count': 40784}, {'defense_coverage_type': 'COVER_3', 'count': 38139}, {'defense_coverage_type': 'COVER_2', 'count': 20743}, {'defense_coverage_type': 'COVER_4', 'count': 16997}, {'defense_coverage_type': 'COVER_6', 'count': 9007}, {'defense_coverage_type': 'COVER_0', 'count': 5998}, {'defense_coverage_type': '2_MAN', 'count': 5085}, {'defense_coverage_type': 'COMBO', 'count': 1669}]
+  FTN charting 2022-2024: plays 137,899; blitzers charted 1.00; share of charted plays with 1+ blitzer 0.13

@@ -38,15 +38,29 @@ Counts are from [`explore/data_menu.txt`](explore/data_menu.txt) (2024 and befor
 
 > "I am 40% confident that some coaches are predictable and some coaches are unpredictable on whether or not they go for it and on whether or not the play is pass or run. I would like for this expert's foundation to be a simple model that predicts the variance of win percent on each play; we might already have this. This model will take the down, expected points, time left, score differential, timeouts left, and win percentage to then predict the average variance on the win percent change on a given play. This model will be used to select the sample for the expert, or at least this model will weigh those snaps more heavily when they go for it more often. I am 25% confident that this win percent variance model will create a foundation for a feature that is more stable than simply fourth down go for it percent from season to season or team to team on the coach level. I also want to explore the change in win percent on conditions if the given play succeeds, I am not sure how exactly to explore this idea. My idea is that we can create conditions on success and on pass/rush choices to determine the estimated win percent change or to estimate the win percent variance for those upcoming next few plays. Please ask me more questions as you explore."
 >
+> The CEO, the same day: "h224; 25% i think we can run tests on both the head coach and the offensive coordinator. i would also want to explore defensive play calls like blitzing and zone/man coverage."
+>
 > H224 sharpened, the same day: "I wonder if we use the leverage model to predict the upcoming plays on assumed conditions then if we check if increasing win percent variance is more likely to lead to a win or if decreasing future win percent variance increases win likelihood."
 
 | # | The claim | The CEO | Claude (as worded) | Data wall |
 |---|---|---|---|---|
 | **H222** | Some coaches are predictable and some aren't, on going for it and on pass or run | 40% | 20% (both choices; pass-or-run holds 60%, fourth downs hold 25%) | Observable; who calls the plays isn't |
 | **H223** | A feature built on the win-chance-variance model is more stable than the plain fourth-down go rate, season to season and team to team | 25% | 20% | Observable |
-| **H224** | Conditioning on success and on pass or run estimates the win-chance change, or its variance, over the next few plays. **Sharpened:** do choices that raise future win-chance variance (or lower it) lead to more wins? | asked | 35% (either direction); I746, the conditional bold-play version, 30% | Observable |
+| **H224** | Conditioning on success and on pass or run estimates the win-chance change, or its variance, over the next few plays. **Sharpened:** do choices that raise future win-chance variance (or lower it) lead to more wins? | 25% | 35% (either direction); I746, the conditional bold-play version, 30% | Observable |
 
 **The foundation already exists.** `play.leverage` (the snap-leverage project) is the CEO's model: the expected squared change in win chance on a snap, from the situation before it (quarter, clock, score, down, distance, field position, both teams' timeouts, the win chance). It's fit on earlier seasons only, and tracks the real swing at r 0.54-0.58 in every held-out season. It uses down, distance and field position in place of expected points, which is built from them (a technical call). This expert reads it; it doesn't rebuild it.
+
+**The CEO's directions (2026-12-11):**
+- **Both units:** H222's tests run on head coaches and on offensive coordinators (the staff table, 2006-2024); defensive calls on defensive coordinators.
+- **Defense too: blitz and man or zone coverage.** Claude's I747 (40%) tests whether a defensive coordinator's calls are readable, with H222's measure, and whether a readable defense gives up more.
+
+**The data menu, defensive calls** (added 2026-12-11, [`explore/data_menu.txt`](explore/data_menu.txt)):
+
+| Source | What it has | Years | Known |
+|---|---|---|---|
+| **Participation** (nflverse, from NGS) | Pass rushers on most dropbacks (2016 on); man or zone and the coverage shell (cover 0, 1, 2, 3, 4, 6...) on most dropbacks (2018 on: 88,000 zone and 52,000 man plays labelled); defenders in the box, defensive personnel | 2016-2024, play | After the season |
+| **FTN charting** | Blitzers and pass rushers on every play (13% of plays have a blitzer) | 2022-2024, play | Weekly, after the game |
+| **What PCF already knows** | A defense's call levels (box, blitz, rushers, man, two-high) are consistent traits but don't move next game's yards (F387); they follow the defensive coordinator (F565); the zone rate is the scheme's and doesn't clearly follow a coordinator to a new team (F622) | | |
 
 ## The football claims first, then the methods (2-3 ways, one exploratory)
 
