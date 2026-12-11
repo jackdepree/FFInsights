@@ -63,7 +63,7 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 - **Scorekeeper** (`scorekeeper`): who recorded each charted stat, with the stadium's and season's effects taken out of the columns every expert reads.
 
 **Retro 11's pick** (the CEO, 2026-12-10: "The next kickoff that I would like to do is draft slot causes"):
-- **Draft slot** (`draft-slot`): what a draft pick causes. Kickoff 2026-12-10 (H215-H220); first look the same day ([exploration](../projects/draft-slot/EXPLORATION.md)): go. Pick and position explain 41% of rookie usage; no jump at the round line in rookie year; the direction is the CEO's call.
+- **Draft slot** (`draft-slot`): what a draft pick causes. Kickoff 2026-12-10 (H215-H220); first look the same day ([exploration](../projects/draft-slot/EXPLORATION.md)): go. Pick and position explain 41% of rookie usage; no jump at the round line in rookie year. Second look: the room adds nothing beside the pick; teams draft into need. **Brief written 2026-12-11, conditional:** the build opens with a causal gate (I744, vacancy from contracts); if it fails, the build is a rookie usage prior.
 
 ## Later
 

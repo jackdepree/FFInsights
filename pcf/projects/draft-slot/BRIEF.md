@@ -1,6 +1,6 @@
 # Draft slot: what a draft pick causes
 
-> **Status:** kickoff opened 2026-12-10 (retro 11's pitch B, picked by the CEO: "The next kickoff that I would like to do is draft slot causes"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-10 (H215-H220, below and in `HUNCHES.md`). All three methods approved (the CEO, 2026-12-10: "Please start to test all three"); **the first look is done** ([EXPLORATION.md](EXPLORATION.md)): go, and the direction is the CEO's call. The pitch itself is in [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md), §5 B.
+> **Status: brief written 2026-12-11 on the CEO's direction, conditional.** Kickoff 2026-12-10 (retro 11's pitch B); hunches H215-H221, all closed; two looks ([EXPLORATION.md](EXPLORATION.md)). The CEO, 2026-12-11: "I think we should always explore causality, but if i744 fails then we will back-fall this expert to a rookie usage prior as the direction for the build, so keep the brief conditional." **The build opens with the causal gate (I744); its result picks between the two directions in "The build" below.**
 
 ## The usual way
 
@@ -61,3 +61,85 @@ Claude's lean: all three, in that order, since the curve is cheap and the other 
 - A jump at a round line is small, about 2 points at the round 1/2 line, and likely inside the noise (H215).
 
 **How it sits with the other experts:** it feeds `prospects` (still an idea), `player-opportunity`'s rookie rows (I493 already uses draft round) and dynasty values; it overlaps aging (years in the league is aging's clock) and should not redo aging's survival curves, only add the pick's effect beside them.
+
+---
+
+## The noise ceiling
+
+From the first look: rookie usage is 97% reliable within a season (odd weeks against even, r 0.95). Pick and position explain 41% of relative rookie usage held out (2021-2024 classes, fit on 2013-2020), position alone 4%. A forecast moves by 0.02 when the training rows are resampled, against the target's spread of 0.40. **So about 55% of the variance is real and unexplained by the draft:** the room for anything this expert adds.
+
+## The question
+
+How much will a drafted player play in each of his first four seasons, and how much of that is the team's intent, shown by where it picked him and what it had at his position?
+
+## Why it matters
+
+Every rookie and second-year projection (redraft, dynasty, best ball) starts from draft capital, and PCF has no versioned rookie prior: `player-opportunity`'s rookie rows read only the draft round (I493). A calibrated prior with ranges, by position and career year, is what dynasty values and the offseason board need first.
+
+## Terms
+
+- **Standard:** draft pick, round, snap share ([GLOSSARY](../../docs/GLOSSARY.md)).
+- **Usage:** a player's share of his team's regular-season snaps on his side (offense, defense; special teams for K, P, LS), over the season's games; 0 when he has no snaps (cut, inactive, hurt all year).
+- **Relative usage:** usage over the median usage of his position group's starters (QB 0.91, OL 0.86, DB 0.73, LB 0.71, edge 0.66, TE 0.65, WR 0.63, interior DL 0.54, RB 0.52, specialists 0.32), capped at 1.5. It puts every position on one scale: 1.0 is a typical starter.
+- **Vacancy:** how much of his group's starting usage his new team didn't have locked in before the draft (the second look). **Contract vacancy** (I744) counts an incumbent as gone if his contract ran out after the season and he didn't re-sign with the team.
+- **Career year:** 1 is the draft season.
+- **The flexible pick curve:** usage by bins of 8 picks (or a monotone spline), never log pick alone, which undershoots every round-2 pick by about 0.10 (the second look).
+
+## Builds on
+
+| Project | What we use | Why |
+|---|---|---|
+| `participation` (snap counts) | season snap shares | the target |
+| `timeline` | the draft's known-at (the day after the draft) | point-in-time |
+| `aging` | years in the league as the clock (F140) | career years 2-4; don't redo aging's survival curves |
+| `player-opportunity` | its rookie rows (I493, decision 0081) | the yardstick downstream |
+| `roles-archetypes` v2 | not read | a rookie has no codes yet (D11's I732 tries the combine) |
+
+**Already tried (the two looks):** a jump at the round line (none, and the line swaps the team); the 2011 wage scale (no change in the line's jump); vacancy beside the pick (adds nothing, both measures); draft capital x vacancy (no, and reversed: a top pick plays wherever he lands); the within-team round comparison (a curve artifact). **Don't redo them.**
+
+## Assumptions
+
+- The draft table's positions are the player's real group (rosters mislabel the front seven; flagged where they disagree).
+- Usage is mostly the team's choice; injuries count as unused, which the team didn't choose (a stated limitation, and a possible split with `availability` later).
+- Contract rows give only the year signed: a re-signing in the draft year counts as before the draft, though some come after (I744's leak, flagged).
+
+## Goals
+
+1. **The causal gate:** does a pre-draft vacancy from contracts add to rookie usage beside the pick (I744)?
+2. **The prior:** expected usage and relative usage for every drafted player in career years 1-4, with 80% ranges, at the draft.
+3. **The team-intent table (descriptive, either way):** for each pick, the room at his position before the draft and how far the pick followed need (I743's finding), so a user can see what the team was saying.
+
+## The build
+
+**Step 1, the causal gate (I744, run first, odds and rule as written in `IDEAS.md`):** contract vacancy beside log pick and position on relative rookie usage, fit 2014-2020, held out 2021-2024; holds if its gain's 90% interval is above zero and it beats 19 shuffled copies.
+
+- **If I744 holds: the causal direction.** The expert is the prior below **plus** contract vacancy as an input, and a second, causal reading: the effect of an open room on usage by pick (the second look's direction: it should matter for later picks), estimated within team-drafts and checked against the copies. The team-intent table carries it.
+- **If I744 fails: the rookie usage prior** (the CEO's fallback). The prior below, with the team-intent table as a description and no vacancy input.
+
+**The prior's ladder (rule k; a tie goes to the simpler rung):**
+1. Baseline: mean relative usage by position group and career year.
+2. Linear: log pick, position levels, career year.
+3. Structured: the flexible pick curve by career year, position x pick slopes (H217) and position growth by career year (H219, I739), shrunk toward the pooled curve.
+4. Trees: gradient boosting on pick, round, position, career year (and contract vacancy if step 1 holds).
+
+The rungs' takeaways carry up: the flexible curve from rung 3; position slopes are real (+2.1%); the room adds nothing beside the pick unless I744 says so.
+
+## Tests
+
+- **Success:** the chosen rung beats the baseline and 19 shuffled copies (pick shuffled within position and class) on held-out classes 2021-2024, career year 1 (years 2-4 reported; year 4 has two test classes); 80% ranges cover 75-85%; the earlier-seasons check on classes 2017-2020 doesn't reverse.
+- **Failure:** no rung beats the linear one (the linear prior ships), or ranges cover outside 70-90%.
+- **No-noise target (the CEO approves):** next season's relative usage for drafted players in career years 1-4, against the baseline (position x career-year mean). **Downstream:** `player-opportunity`'s rookie rows, the prior against draft round alone, on its rookie board.
+- **Seasons:** classes 2013-2024 (snap counts start in 2013); the 2025 vault stays sealed.
+
+## Inputs and outputs
+
+- **Inputs:** the draft table (known the day after the draft); snap counts (the target); contracts (I744; our snapshot date, year signed only); rosters and snap counts of the season before (vacancy).
+- **Outputs:** per drafted player and career year 1-4: expected usage and relative usage, an 80% range, and (if step 1 holds) the vacancy term; the team-intent row per pick. A walk-forward history by draft class (each class predicted from earlier classes only), versioned.
+
+## How it will be used
+
+`player-opportunity`'s rookie rows, `prospects`, `dynasty-values` and the offseason board. **Cadence:** `offseason_events` (the draft), updated once a year.
+
+## Plan
+
+One build session: step 1 (the gate, about an hour), then the ladder. Build bets and odds are written in the build's `BUILD_BETS.md` before any run.
