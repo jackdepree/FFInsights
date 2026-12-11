@@ -1,6 +1,6 @@
 # Coaching choices: what a play-caller's decisions cause
 
-> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-11 (H222-H224, below and in `HUNCHES.md`). All three methods approved (the CEO, 2026-12-11: "Test all three"); **the first look is done** ([EXPLORATION.md](EXPLORATION.md)): go.
+> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-11 (H222-H224, below and in `HUNCHES.md`). All three methods approved (the CEO, 2026-12-11: "Test all three"); **the first look is done** ([EXPLORATION.md](EXPLORATION.md)): go. **The brief is drafted below (2026-12-11), conditional on the causal gate (I752); it waits for the CEO's agreement.**
 
 ## The usual way
 
@@ -87,8 +87,95 @@ Counts are from [`explore/data_menu.txt`](explore/data_menu.txt) (2024 and befor
 - **The causal checks:** the head-coach change is the natural experiment (the first look's whose-trait test); the CEO's coordinator-to-head-coach path adds movers (I749). A coach's decision value is causal by construction only if the execution model is right, so it gets the movers' check too.
 
 **2. Looking ahead: coach matchups** (cadence `in_season`).
-- **The plain twin first** (P36: interactions have gone 0 for 7): does each coach's card, added side by side, move the margin beyond the spread or the total beyond the closing total? Then the CEO's combination (aggressive and unreadable against safe and readable) as an interaction on top (I751).
+- **The plain twin first** (P36: interactions went 0 for 6 at retro 11, and H221 and I746 failed since): does each coach's card, added side by side, move the margin beyond the spread or the total beyond the closing total? Then the CEO's combination (aggressive and unreadable against safe and readable) as an interaction on top (I751).
 - **Below the margin (W32):** the pass rate and plays in the game, and fourth-down attempts, which a matchup should move even when the margin doesn't.
 - **What we expect:** the market prices coaches (P31), so the margin is a high bar; the calls themselves (how many fourth downs he goes for, how often he passes) are where a matchup should show.
 
 **What it feeds:** the game simulator's calling policy (I748: each coach's own policy), `play-caller` (parked; this expert would replace it), totals and props through the play-volume side.
+
+## The CEO's answers (2026-12-11, word for word)
+
+> "I still want to use coaches and their coordinators as treatments for this frame. Yes I would like to grade the decision rather than the result; we can simulate trees of outcomes to grade decisions made by coaches. The matchup can be a hunch yes, I will give it 15% confidence. I think that the goal should be from bottom up, assess the efficiency and ambiguity of the calls. If we can appropriately assess the calls, then we should necessarily be able to find margin beyond the spread, or at least closer to the spread."
+
+- **Coaches and coordinators are the treatments.** The frame is causal: a change of head coach or coordinator is the treatment, the team's calls (and then its efficiency) the outcome (I752, the build's first step).
+- **Grade the decision, by simulating trees of outcomes.** Each fourth-down call (and later, each pass-or-run call) is priced by simulating what happens next with league-average execution, to the end of the drive, scored by the win chance (I750).
+- **The matchup is the CEO's hunch H225 (15%; Claude 10%), with I751 as its plain twin.**
+- **Bottom up:** the calls' efficiency and readability ("ambiguity") first; the margin beyond the spread, or a forecast closer to the spread, follows from them.
+
+---
+
+## The question
+
+Which calls belong to which coach (how aggressive, how readable, how good his decisions are with an average team), what a coaching change does to a team's calls, and what two coaches' calls mean for a game between them.
+
+## Why it matters
+
+Coaches are the one part of a team that changes overnight (a hiring, a firing), and PCF reads them only as habits (`tendencies`). The game simulator needs a calling policy for each coach; betting needs to know whether a coach's calls are worth points the market misses; and a coaching change is the offseason's biggest unknown for fantasy volume.
+
+## Terms
+
+- **Standard:** win chance (win probability), EPA, go rate, pass rate over expected ([GLOSSARY](../../docs/GLOSSARY.md)).
+- **Situation model:** the chance of a call (pass, go) from the situation alone (quarter, clock, score, down, distance, field position, timeouts, the win chance), fit on earlier seasons.
+- **Surprise (readability):** how far a coach's calls stray from the situation model after his own average; low = easy to read. A trait of the head coach (the first look).
+- **Decision value:** the win chance of the call he made, minus the best alternative's (or the league's usual call), each priced by simulating the tree of outcomes with league-average execution.
+- **Coach card:** a coach's aggressiveness, readability and decision value, from his earlier seasons, shrunk toward the league for small samples.
+- **Treatment:** a change of head coach or coordinator; the newcomer's card from his earlier job is the treatment's expected effect.
+
+## Builds on
+
+| Project | What we use | Why |
+|---|---|---|
+| `snap-leverage` | `play.leverage` (the CEO's win-chance-variance model) | weights, high-stakes cuts |
+| `tendencies` | team habits per game | the levels this expert shouldn't redo |
+| `pace` | expected pass model conventions (earlier-season fits) | the situation model's training rule |
+| `game-script` | the chance of leading or trailing | the game's course, held fixed |
+| `environment` | weather taxes | wind and cold change the calls |
+| Wikipedia staff (data) | head coach and coordinators by team-season | the treatment |
+
+**Already tried (the first look):** a leverage-weighted go rate (less stable than the plain one, H223); a choice's future swing as a win signal (H224); bold play (I746); readability as an EPA cost (I745). **Don't redo them.** The first look's shuffled copies kept the trait: **every readability test uses signal-free copies** (calls drawn from the situation model with the coach's own average).
+
+## Assumptions
+
+- The situation model sees what matters to the call; what it misses that belongs to the roster (the quarterback, personnel) is checked by the whose-trait test (same team, new coach).
+- The head coach is the unit; who called plays isn't known, so coordinators are read beside him.
+- League-average execution is the right yardstick for "the call, not the talent" (the card also shows it with the team's own execution).
+- Coaching changes are close to a coin flip for the calls once the team's last season is held (they aren't for results: bad teams fire coaches), so the treatment is read on the calls first.
+
+## Goals
+
+1. **The causal gate:** coaches and coordinators as treatments: does a team's call profile move to the newcomer's card (I752)?
+2. **The coach card:** aggressiveness, readability and decision value for every head coach and coordinator, by season, with ranges (I750, I749).
+3. **The calling policy:** each coach's own bend of the situation model, for the game simulator (I748).
+4. **Matchups:** the plain twin (I751), then the CEO's H225; the calls first, then the margin.
+
+## The build
+
+**Step 1, the causal gate (I752).** If it holds, the expert is **causal**: cards are the treatment effects, and a new coach's card predicts his new team's calls from day one. **If it fails** (the calls don't follow the newcomer), the expert falls back to a **descriptive coach card** read from the team's own seasons (the always-explore-causality rule: the fallback only after the gate fails).
+
+**The ladder, for the calling policy (rule k; a tie goes to the simpler rung):**
+1. Baseline: the league situation model plus the coach's average.
+2. Linear: plus his bend (a logistic with coach-specific slopes on score, clock and field position, shrunk).
+3. Structured: a hierarchical model (coach within league, coordinators beside), carried to a new team.
+4. Trees: the situation model with the coach's card as inputs.
+
+**Decision value** is built once, as a simulator of the next plays (league outcome models, earlier seasons), not climbed.
+
+## Tests
+
+- **Success:** the calling policy beats the baseline and 19 signal-free copies on held-out seasons (2019-2024; fit before); the card's traits repeat beyond signal-free copies; the earlier-seasons check (2010-2018) doesn't reverse.
+- **Failure:** no rung beats the baseline (the coach's average alone ships), or the gate fails and the card is descriptive only.
+- **No-noise target (the CEO approves):** next season's pass-or-run and go-or-kick calls, held-out log loss, against the league situation model plus the coach's average. **Downstream:** the matchup's calls (fourth-down attempts, pass rate, plays), then the margin beyond the spread.
+- **Seasons:** 2002-2024 (2006 on for coordinators); the 2025 vault stays sealed.
+
+## Inputs and outputs
+
+- **Inputs:** play by play (situations and calls, known after each play); the staff table (opening staff known by week 1, mid-season changes from their date); `play.leverage`; `game-script`, `environment` and `tendencies` outputs as the situation.
+- **Outputs:** per coach-season: aggressiveness, readability, decision value, each with an 80% range; per coach: the calling policy (a versioned model); per game: the matchup's expected calls. A walk-forward history (each season from earlier ones only).
+
+## How it will be used
+
+The game simulator's calling policy; `play-caller` (parked; this replaces it); totals and props through the calls; the offseason board after hirings. **Cadence:** `retrospective` (cards), `offseason_events` (hirings), `in_season` (matchups, cards updated weekly with shrinkage).
+
+## Plan
+
+One build session: step 1 (the gate), the card, the calling policy's ladder, then matchups (H225, I751). Build bets in the build's `BUILD_BETS.md` before any run.
