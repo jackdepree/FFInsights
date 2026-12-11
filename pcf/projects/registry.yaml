@@ -1009,7 +1009,7 @@ projects:
   - id: draft-slot
     name: Draft slot
     phase: 1
-    status: idea
+    status: exploring  # first look 2026-12-10: go; H216, H217, H220 held, H215, H218 failed, H219 in part (projects/draft-slot/EXPLORATION.md)
     horizon: next
     cadence: [offseason_events]
     depends_on: [data-layer, timeline, aging]

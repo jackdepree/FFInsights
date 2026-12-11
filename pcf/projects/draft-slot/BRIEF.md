@@ -1,6 +1,6 @@
 # Draft slot: what a draft pick causes
 
-> **Status:** kickoff opened 2026-12-10 (retro 11's pitch B, picked by the CEO: "The next kickoff that I would like to do is draft slot causes"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-10 (H215-H220, below and in `HUNCHES.md`). **Next: agree the method and the tests**, then the exploration. The pitch itself is in [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md), §5 B.
+> **Status:** kickoff opened 2026-12-10 (retro 11's pitch B, picked by the CEO: "The next kickoff that I would like to do is draft slot causes"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-10 (H215-H220, below and in `HUNCHES.md`). All three methods approved (the CEO, 2026-12-10: "Please start to test all three"); **the first look is done** ([EXPLORATION.md](EXPLORATION.md)): go, and the direction is the CEO's call. The pitch itself is in [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md), §5 B.
 
 ## The usual way
 
