@@ -1,6 +1,6 @@
 # Coaching choices: what a play-caller's decisions cause
 
-> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. **Next: the CEO's hunches**, recorded here word for word.
+> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-11 (H222-H224, below and in `HUNCHES.md`). **Next: the CEO's odds and claim for H224, and the method choice.**
 
 ## The usual way
 
@@ -33,3 +33,25 @@ Counts are from [`explore/data_menu.txt`](explore/data_menu.txt) (2024 and befor
 - **The coach's reasons:** injuries he knew about, the game plan, what he thought of the opponent.
 - **A fourth-down bot's own recommendations** for past plays: nflverse's play by play doesn't carry them; they'd be rebuilt from its win-probability model.
 - **The win-probability model's own fit:** it's trained on the same plays, including the choices coaches made, so its verdict on a rare choice rests on few plays like it.
+
+## The CEO's hunches (2026-12-11, word for word)
+
+> "I am 40% confident that some coaches are predictable and some coaches are unpredictable on whether or not they go for it and on whether or not the play is pass or run. I would like for this expert's foundation to be a simple model that predicts the variance of win percent on each play; we might already have this. This model will take the down, expected points, time left, score differential, timeouts left, and win percentage to then predict the average variance on the win percent change on a given play. This model will be used to select the sample for the expert, or at least this model will weigh those snaps more heavily when they go for it more often. I am 25% confident that this win percent variance model will create a foundation for a feature that is more stable than simply fourth down go for it percent from season to season or team to team on the coach level. I also want to explore the change in win percent on conditions if the given play succeeds, I am not sure how exactly to explore this idea. My idea is that we can create conditions on success and on pass/rush choices to determine the estimated win percent change or to estimate the win percent variance for those upcoming next few plays. Please ask me more questions as you explore."
+
+| # | The claim | The CEO | Claude (as worded) | Data wall |
+|---|---|---|---|---|
+| **H222** | Some coaches are predictable and some aren't, on going for it and on pass or run | 40% | 20% (both choices; pass-or-run holds 60%, fourth downs hold 25%) | Observable; who calls the plays isn't |
+| **H223** | A feature built on the win-chance-variance model is more stable than the plain fourth-down go rate, season to season and team to team | 25% | 20% | Observable |
+| **H224** | Conditioning on success and on pass or run estimates the win-chance change, or its variance, over the next few plays | asked | waits for the wording | Observable |
+
+**The foundation already exists.** `play.leverage` (the snap-leverage project) is the CEO's model: the expected squared change in win chance on a snap, from the situation before it (quarter, clock, score, down, distance, field position, both teams' timeouts, the win chance). It's fit on earlier seasons only, and tracks the real swing at r 0.54-0.58 in every held-out season. It uses down, distance and field position in place of expected points, which is built from them (a technical call). This expert reads it; it doesn't rebuild it.
+
+## The football claims first, then the methods (2-3 ways, one exploratory)
+
+1. **Situation models, then each coach's residual (the usual way).** The chance of going for it and of passing, from the situation, fit on earlier seasons; each coach's average (aggressiveness) and his surprise (how far his calls stray from his own average in a given spot), with shrinkage for small samples. Assumes the situation model sees what the coach sees; costs a session.
+2. **Leverage-weighted (the CEO's foundation).** The same choices, each weighted by `play.leverage`, or the sample cut to high-stakes snaps; and for H224, each snap's stakes split into the win chance if it succeeds and if it fails. Assumes the win-chance model is right in rare spots (it's fit on what coaches chose, so its verdict on rare calls rests on few plays like them).
+3. **Exploratory: game theory's mixed strategies (I745).** In a zero-sum game the best play-caller is unpredictable in a precise sense: his pass and his run should be worth the same in each spot, and a readable caller should be punished. Tests whether predictability costs EPA (the "pays?" side of H222). Assumes defenses adjust within a season; the data can't see the defense's call, only its result.
+
+## What we expect (W16)
+
+**A poker player's tell.** Some players are readable, and the trait is real, but it only costs them against opponents who adjust. We expect play-callers to differ in how readable their pass-or-run calls are, a little, and the trait to repeat weakly (the sample is big enough); fourth downs to be too few a season to show a readable coach apart from luck; the plain go rate to stay more stable than a weighted one, because it carries the team's situation (bad teams trail and go); and readability to cost little or nothing in EPA, because a defense's adjustment is small. It would feed `play-caller` (parked) and the game simulator's calling policy, overlap `tendencies` (team habits) and `game-script` (leading or trailing), and shouldn't redo either: their outputs are the situation it holds fixed.
