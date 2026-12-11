@@ -1,6 +1,6 @@
 # Coaching choices: what a play-caller's decisions cause
 
-> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-11 (H222-H224, below and in `HUNCHES.md`). **Next: the CEO's odds and claim for H224, and the method choice.**
+> **Status:** kickoff opened 2026-12-11 (retro 11's pitch C, from `docs/COMPLEX_METHODS.md`, picked by the CEO: "Let's do coaching choices now"). Step 1 of the kickoff is below: the usual way, two analogies and the data menu. The CEO's hunches came 2026-12-11 (H222-H224, below and in `HUNCHES.md`). All three methods approved (the CEO, 2026-12-11: "Test all three"); **the first look is done** ([EXPLORATION.md](EXPLORATION.md)): go.
 
 ## The usual way
 

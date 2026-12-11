@@ -1018,7 +1018,7 @@ projects:
   - id: coaching-choices
     name: Coaching choices
     phase: 1
-    status: idea  # kickoff opened 2026-12-11: the usual way, analogies, the data menu; the CEO's hunches next
+    status: exploring  # first look 2026-12-11: go; pass-or-run readability is a strong head-coach trait (H222 held with signal-free copies, failed by the letter); H223, H224 failed
     horizon: next
     cadence: [retrospective, in_season]
     depends_on: [data-layer, timeline, environment, game-script]

@@ -1,0 +1,70 @@
+== Data ==
+regular-season plays with a win chance 1999-2024: 1,171,857; pass-or-run snaps (downs 1-3) with a fit 729,944; fourth downs with a fit 86,971 (2002 on)
+
+== Noise ceiling ==
+pass or run: held-out log loss 0.535 against the training rate's 0.673 (21% removed); AUC 0.785
+go or kick: held-out log loss 0.182 against the training rate's 0.410 (56% removed); AUC 0.949
+pass or run: a head coach's surprise, odd weeks against even, r +0.53 over 739 coach-seasons (whole-season reliability +0.70 by Spearman-Brown)
+go or kick: a head coach's surprise, odd weeks against even, r +0.10 over 732 coach-seasons (whole-season reliability +0.18 by Spearman-Brown)
+fitting noise (2015, three resampled fits): the pass chance moves by sd 0.024; a coach's surprise agrees across fits at r +0.99, +0.98
+
+== H222: predictable and unpredictable coaches ==
+pass or run, HC: 741 coach-seasons, 557 consecutive pairs; surprise sd 25.5 thousandths of a nat a call; repeats r +0.57 (90% +0.52 to +0.61); copies' max +0.58
+pass or run, OC: 503 coach-seasons, 276 consecutive pairs; surprise sd 25.2 thousandths of a nat a call; repeats r +0.56 (90% +0.48 to +0.63); copies' max +0.56
+  pass or run FAILS (bar: either unit's interval above zero and r above both units' copies' max +0.58)
+go or kick, HC: 737 coach-seasons, 554 consecutive pairs; surprise sd 43.3 thousandths of a nat a call; repeats r +0.11 (90% +0.05 to +0.18); copies' max +0.12
+go or kick, OC: 503 coach-seasons, 276 consecutive pairs; surprise sd 42.1 thousandths of a nat a call; repeats r +0.10 (90% +0.02 to +0.19); copies' max +0.14
+  go or kick FAILS (bar: either unit's interval above zero and r above both units' copies' max +0.14)
+H222 as worded (both choices): FAILS
+head coaches with 5+ seasons, pass or run, easiest to read (lowest surprise): [('Norv Turner', -40.3), ('Jason Garrett', -35.2), ('Mike Smith', -34.8), ('Jon Gruden', -31.5), ('Bruce Arians', -31.1)]
+  hardest to read: [('Mike McCarthy', 13.5), ('Bill Belichick', 17.1), ('Herm Edwards', 17.2), ('Mike Holmgren', 27.4), ('Adam Gase', 31.5)]
+
+== H223: a leverage-weighted fourth-down measure against the plain go rate ==
+  plain: repeats r +0.52 over 554 pairs
+  goe  : repeats r +0.46 over 554 pairs
+  wgoe : repeats r +0.42 over 554 pairs
+  hgoe : repeats r +0.10 over 554 pairs
+  weighted minus plain: -0.10 (90% -0.16 to -0.04); H223 FAILS
+  team to team (a head coach on a new team the next season, 11 pairs): plain r -0.29, weighted -0.36, unweighted over expected -0.42
+  the plain go rate's link to the game's course: r +0.30 with the share of his fourth downs played while trailing
+
+== H224 and I746: choices that add (or remove) future swing ==
+next snap's swing, pass minus run: mean -0.0012 (sd 0.0020); go minus kick: mean +0.0008 (sd 0.0014); the average snap's swing 0.0355
+H224 variance choice beside the pregame win chance (fit 2006-2018, held out 2019-2024): -0.04% of held-out log loss (90% -0.13 to +0.05); copies' max +0.04%; slopes [0.042]
+  H224 FAILS by its rule
+  read: beside the pass and go rates over expected: +0.05% of held-out log loss (90% -0.16 to +0.26); copies' max +0.07%; slopes [-0.012, -0.089, -0.048]
+  below the margin (W32), margin beyond the spread, points per sd: +0.185 (90% +0.014 to +0.368); beside the pass and go rates over expected -0.121 (-0.376 to +0.175)
+  below the margin (W32), offense EPA a snap per sd: -0.022 (90% -0.025 to -0.020); beside the pass and go rates over expected -0.010 (-0.014 to -0.006)
+I746 sign-matched (adding swing when behind, removing it when ahead): -0.09% of held-out log loss (90% -0.25 to +0.07); copies' max +0.04%; slopes [0.058]
+  the halves' slopes in one model: behind +0.094, ahead -0.021; I746 FAILS by its rule
+
+== I745: does a readable play-caller lose EPA? ==
+next season's EPA a snap on this season's surprise, beside this season's EPA (team-strength's adjusted level replaced by the offense's own EPA: disclosed): +0.0027 per sd (90% -0.0025 to +0.0077); copies' max +0.0052; same-season r +0.05
+  I745 FAILS by its rule
+
+== I747: readable defenses (defensive coordinators) ==
+man coverage: 112,859 dropbacks with a fit, 2019-2024; held-out log loss 0.605 against the rate's 0.662; AUC 0.683
+  defensive coordinators: 168 coordinator-seasons, 87 pairs; surprise repeats r +0.18 (90% +0.00 to +0.33); copies' max +0.21; FAILS
+  read: next season's EPA allowed a dropback on this season's surprise, beside this season's: +0.0111 per sd (90% -0.0048 to +0.0276); positive = a harder-to-read defense allows more
+5+ pass rushers: 159,758 dropbacks with a fit, 2017-2024; held-out log loss 0.556 against the rate's 0.587; AUC 0.653
+  defensive coordinators: 226 coordinator-seasons, 128 pairs; surprise repeats r +0.27 (90% +0.16 to +0.38); copies' max +0.34; FAILS
+  read: next season's EPA allowed a dropback on this season's surprise, beside this season's: +0.0015 per sd (90% -0.0132 to +0.0173); positive = a harder-to-read defense allows more
+
+== Side readings (added after the first run) ==
+The pass rules' copies shuffled choices within a coach-season's tenths of the situation model's chance, which keeps how a
+coach's rate bends across those tenths: the very trait H222 asks about. A signal-free copy draws every choice from the
+situation model with the coach's own average (the coach exactly as readable as the model says). Both are reported.
+pass or run, HC: real r +0.57, surprise sd 25.5; model-drawn copies' max r +0.08, their surprise sd 12.9
+pass or run, OC: real r +0.56, surprise sd 25.2; model-drawn copies' max r +0.15, their surprise sd 12.6
+go or kick, HC: real r +0.11, surprise sd 43.3; model-drawn copies' max r +0.07, their surprise sd 38.7
+go or kick, OC: real r +0.10, surprise sd 42.1; model-drawn copies' max r +0.06, their surprise sd 38.6
+man coverage, DC: real r +0.18, surprise sd 28.8; model-drawn copies' max r +0.23, their surprise sd 12.7
+5+ pass rushers, DC: real r +0.27, surprise sd 14.0; model-drawn copies' max r +0.14, their surprise sd 9.0
+
+Whose trait is the pass-or-run surprise? Consecutive seasons, by what changed:
+  same team, same HC: r +0.56 (90% +0.51 to +0.61), 546 pairs
+  same team, new HC: r +0.06 (90% -0.06 to +0.18), 168 pairs
+  same HC, new team: r +0.65 (90% +0.14 to +0.89), 11 pairs
+  same team, same OC: r +0.59 (90% +0.52 to +0.65), 247 pairs
+  same team, new OC: r +0.32 (90% +0.19 to +0.45), 168 pairs
+  same OC, new team: r +0.39 (90% +0.02 to +0.69), 29 pairs
