@@ -729,3 +729,4 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | A QB's sack rate a dropback (D10, I670) | player (QB) | stayers 0.48, movers 0.26 (54% kept) | n/a | consistent, owner split (F650) |
 | A back's targets a pass snap (D10, I678) | player (RB) | stayers 0.59, movers keep 60% (37 to 83) | n/a | consistent, mostly his (F657) |
 | player-style's 17 portable cells (player-style build) | player | stayers, movers and share kept per cell in `player-style/build/sort_walk.csv` (as of 2020 and 2024) | n/a | 7 of 17 still follow on 2021-2024 (F661) |
+| roles-archetypes v2's eight codes (PCA, shipped) | player (all positions) | halves r median 0.56 (4 of 6 active codes >= 0.5); 3 of 6 follow movers; player share about 0.46 within position | n/a | consistent, mostly his; carries are the team's match (F681, F683) |

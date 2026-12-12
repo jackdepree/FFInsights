@@ -1,0 +1,91 @@
+roles-archetypes-v2 build: 10,265 player-seasons with 200+ snaps, 2016-2024 (the 2025 vault untouched); 29 position-less rates; chance of a pass refit on the three seasons before: mean 0.614
+  CB 1262, DL 1832, LB 1337, OL 1999, QB 385, RB 631, S 870, TE 703, WR 1246
+
+== The ladder, frozen on 2016-2020, scored on 2021-2024
+  autoencoder seed 0: kept 0.93 of the fit's variance; 3 active codes; fit seasons' median halves r 0.522
+  autoencoder seed 1: kept 0.92 of the fit's variance; 3 active codes; fit seasons' median halves r 0.453
+  autoencoder seed 2: kept 0.93 of the fit's variance; 4 active codes; fit seasons' median halves r 0.654
+  -> seed 2 chosen (fit seasons only)
+
+### PCA (keeps 0.84 of the fit's variance)
+  code 2: applies to 100%; reads pass-snap share +0.88, nickel-or-more share +0.83, heavy-set share +0.82; halves r 0.79; season to season r 0.57; stayers 0.63, movers 0.42 (n 789), kept 0.67, lower 0.35 -> follows
+  code 3: applies to 6%; reads short-yardage carries +0.73, carries +0.73, rushing yards +0.72; halves r 0.43; season to season r 0.19; stayers 0.26, movers -0.12 (n 37), kept -0.45, lower -0.42 -> does not follow
+  code 4: applies to 50%; reads pressures +0.67, run stops +0.45, air yards caught at +0.41; halves r 0.59; season to season r 0.60; stayers 0.63, movers 0.51 (n 401), kept 0.81, lower 0.43 -> follows
+  code 5: applies to 62%; reads run stops +0.50, run tackles +0.45, receiving yards +0.41; halves r 0.53; season to season r 0.47; stayers 0.49, movers 0.38 (n 460), kept 0.78, lower 0.30 -> follows
+  code 6: applies to 87%; reads pass share above chance +0.56, sub-package above chance +0.50, run share above chance +0.39; halves r 0.48; season to season r 0.34; stayers 0.41, movers 0.10 (n 671), kept 0.25, lower 0.04 -> does not follow
+  code 7: applies to 100%; reads third-down share +0.53, sub-package above chance +0.44, pass share above chance +0.39; halves r 0.67; season to season r 0.52; stayers 0.60, movers 0.27 (n 789), kept 0.45, lower 0.21 -> does not follow
+  => 6 active codes: 4 repeat (halves r >= 0.5), 3 follow movers; median halves r 0.562; position recovered 84% (reported)
+
+### NMF (keeps 0.80 of the fit's variance)
+  code 0: applies to 100%; reads pass share above chance +0.86, pass-snap share +0.43, nickel-or-more share +0.28; halves r 0.54; season to season r 0.40; stayers 0.49, movers 0.11 (n 789), kept 0.22, lower 0.04 -> does not follow
+  code 2: applies to 100%; reads heavy-set share +0.81, run share above chance +0.69, sub-package below chance +0.63; halves r 0.74; season to season r 0.50; stayers 0.56, movers 0.31 (n 789), kept 0.55, lower 0.23 -> follows
+  code 3: applies to 8%; reads carries +0.98, rushing yards +0.98, short-yardage carries +0.98; halves r 0.57; season to season r 0.40; stayers 0.47, movers 0.05 (n 43), kept 0.11, lower -0.25 -> does not follow
+  code 4: applies to 51%; reads yards at a pass tackle +0.93, pass tackles +0.93, passes defended +0.84; halves r 0.49; season to season r 0.55; stayers 0.57, movers 0.50 (n 444), kept 0.87, lower 0.42 -> follows
+  code 5: applies to 25%; reads air yards caught at +0.98, receiving yards +0.96, targets +0.92; halves r 0.75; season to season r 0.69; stayers 0.72, movers 0.57 (n 181), kept 0.80, lower 0.46 -> follows
+  code 6: applies to 51%; reads run stops +0.92, pressures +0.85, run tackles +0.81; halves r 0.43; season to season r 0.49; stayers 0.50, movers 0.41 (n 444), kept 0.82, lower 0.33 -> follows
+  code 7: applies to 100%; reads sub-package above chance +0.68, third-down share +0.60, nickel-or-more share +0.46; halves r 0.62; season to season r 0.46; stayers 0.53, movers 0.25 (n 789), kept 0.47, lower 0.17 -> does not follow
+  => 7 active codes: 5 repeat (halves r >= 0.5), 4 follow movers; median halves r 0.571; position recovered 80% (reported)
+
+### autoencoder (keeps 0.93 of the fit's variance)
+  code 2: applies to 9%; reads carries +0.81, rushing yards +0.80, short-yardage carries +0.80; halves r 0.61; season to season r 0.54; stayers 0.60, movers 0.31 (n 44), kept 0.51, lower 0.08 -> follows
+  code 3: applies to 5%; reads interceptions +0.67, passes defended +0.62, yards at a pass tackle +0.62; halves r 0.35; season to season r 0.53; stayers 0.60, movers -0.31 (n 22), kept -0.51, lower -0.64 -> does not follow
+  code 4: applies to 51%; reads run tackles +0.73, pass tackles +0.67, run stops +0.63; halves r 0.55; season to season r 0.42; stayers 0.43, movers 0.34 (n 444), kept 0.78, lower 0.26 -> follows
+  code 5: applies to 9%; reads carries +0.67, short-yardage carries +0.67, rushing yards +0.66; halves r 0.63; season to season r 0.47; stayers 0.52, movers 0.21 (n 45), kept 0.40, lower -0.04 -> does not follow
+  code 6: applies to 25%; reads air yards caught at +0.75, receiving yards +0.69, targets +0.67; halves r 0.78; season to season r 0.64; stayers 0.69, movers 0.49 (n 184), kept 0.71, lower 0.39 -> follows
+  => 5 active codes: 4 repeat (halves r >= 0.5), 3 follow movers; median halves r 0.606; position recovered 85% (reported)
+
+(sensitivity run: the rung is forced to PCA; the rule's choice was autoencoder)
+
+== Rung chosen: PCA (rule: higher by 0.03 on halves repeat and no worse on movers, else the simpler; PCA 0.562/0.50, NMF 0.571/0.57, autoencoder 0.606/0.60; H/F)
+== T1: 4 of 6 active codes repeat -> PASSES
+== T2: 3 of 6 follow movers -> PASSES
+
+== T3: the chosen rung (PCA) against 19 shuffled copies (each rate moved to another player of the same season and position, rung refit): median season-to-season r of the codes: real 0.496; copies' best 0.028 -> PASSES
+  code 2: player share 0.535962541952824 team-season share 0.0983518941012539
+  code 3: player share 0.5441298750029293 team-season share 0.22370363738986482
+  code 4: player share 0.4551956613432319 team-season share 0.06511582978385133
+  code 5: player share 0.45713107408684894 team-season share 0.1132321422765268
+  code 6: player share 0.21876037252748498 team-season share 0.2220994754489318
+  code 7: player share 0.4693676242748011 team-season share 0.10348466494518513
+
+== T4: the player's part against the raw last-season code, for movers' next-season code (centred in position, in sds; 3129 mover-code pairs, 588 movers): squared error +34.7% lower (90% +31.4 to +37.9) -> PASSES
+  by code: c2 +30.2% (n 789), c3 +58.2% (n 37), c4 +24.3% (n 401), c5 +23.0% (n 354), c6 +41.8% (n 759), c7 +36.1% (n 789)
+
+== Whose is it (code = player + team-season + match), through 2024, within position
+| code | reads | player share | team-season share | stayers' repeat | movers' repeat | match share |
+|---|---|---|---|---|---|---|
+| 2 | pass-snap share +0.87, nickel-or-more share +0.81, heavy-set share +0.79 | 0.54 | 0.10 | 0.63 | 0.42 | +0.20 |
+| 3 | short-yardage carries +0.75, carries +0.74, rushing yards +0.73 | 0.54 | 0.22 | 0.34 | 0.01 | +0.33 |
+| 4 | pressures +0.67, run stops +0.46, air yards caught at +0.42 | 0.46 | 0.07 | 0.61 | 0.52 | +0.09 |
+| 5 | run stops +0.53, run tackles +0.48, receiving yards +0.44 | 0.46 | 0.11 | 0.54 | 0.41 | +0.14 |
+| 6 | pass share above chance +0.67, run share above chance +0.48, sub-package above chance +0.30 | 0.22 | 0.22 | 0.40 | 0.09 | +0.32 |
+| 7 | sub-package above chance +0.70, third-down share +0.49, sub-package below chance +0.30 | 0.47 | 0.10 | 0.61 | 0.35 | +0.26 |
+  medians: player 0.46, team-season 0.11, match +0.23
+
+history: 10,265 rows
+
+== T5: the yardstick (crude forecaster, rest-of-season boards, beside participation). v1's role table against v2's columns; v2 beats v1 only if its lower bound clears v1's point gain; otherwise a tie, and the tie goes to v1
+  receiving v1 role table : +0.34% of the squared error (90% +0.17 to +0.51); range score +0.20%; adds value
+  receiving v2 codes      : +0.16% of the squared error (90% -0.08 to +0.40); range score -0.12%; copies' best -0.16%; neutral
+    -> receiving: tie (v1) (v2 +0.16% against v1 +0.34%)
+  rushing   v1 role table : +0.74% of the squared error (90% +0.53 to +0.97); range score +0.44%; adds value
+  rushing   v2 codes      : +0.20% of the squared error (90% -0.08 to +0.46); range score -0.35%; copies' best -0.46%; adds noise
+    -> rushing: v2 loses to v1 (v2 +0.20% against v1 +0.74%)
+
+== Verdicts: T1 PASS; T2 PASS; T3 PASS; T4 PASS; T5 receiving: tie (v1), rushing: v2 loses to v1
+
+== Sanity: each active code's top and bottom 8 in 2024 (names)
+  code 1 (dropbacks +0.71, air yards thrown +0.71, deep throws +0.70) top: Cooper Rush (QB DAL), Matthew Stafford (QB LA), Aidan O'Connell (QB LV), Joe Burrow (QB CIN), Jared Goff (QB DET), Daniel Jones (QB NYG), Josh Allen (QB BUF), Jalen Hurts (QB PHI)
+  code 1 bottom: Will Levis (QB TEN), Anthony Richardson (QB IND), Drake Maye (QB NE), Brock Purdy (QB SF), Caleb Williams (QB CHI), Jameis Winston (QB CLE), Jayden Daniels (QB WAS), Trevor Lawrence (QB JAX)
+  code 2 (pass-snap share +0.87, nickel-or-more share +0.81, heavy-set share +0.79) top: Adam Prentice (RB NO), Charlie Kolar (TE BAL), Marcedes Lewis (TE CHI), Patrick Ricard (RB BAL), Derrick Henry (RB BAL), Jack Sanborn (LB CHI), MyCole Pruitt (TE PIT), Scott Matlock (RB LAC)
+  code 2 bottom: Mike Gesicki (TE CIN), Dare Ogunbowale (RB HOU), Tee Higgins (WR CIN), Tyler Lockett (WR SEA), Khalil Shakir (WR BUF), T.J. Hockenson (TE MIN), Jihad Ward (LB MIN), Nico Collins (WR HOU)
+  code 3 (short-yardage carries +0.75, carries +0.74, rushing yards +0.73) top: Roschon Johnson (RB CHI), David Montgomery (RB DET), Zack Moss (RB CIN), Trey Sermon (RB IND), Zach Charbonnet (RB SEA), Chuba Hubbard (RB CAR), Kyren Williams (RB LA), Kareem Hunt (RB KC)
+  code 3 bottom: Deebo Samuel Sr. (WR SF), Lamar Jackson (QB BAL), Taysom Hill (TE NO), Daniel Jones (QB NYG), Jayden Daniels (QB WAS), Justice Hill (RB BAL), Anthony Richardson (QB IND), Josh Allen (QB BUF)
+  code 4 (pressures +0.67, run stops +0.46, air yards caught at +0.42) top: Paulson Adebo (CB NO), Jack Sanborn (LB CHI), Jaylon Carlies (LB IND), Caelen Carson (CB DAL), Tyrique Stevenson (CB CHI), Mike Jackson (CB CAR), Kerby Joseph (S DET), Byron Murphy (CB MIN)
+  code 4 bottom: Leonard Williams (DL SEA), Patrick Jones II (LB MIN), Dexter Lawrence (DL NYG), Odafe Oweh (LB BAL), Zach Allen (DL DEN), Von Miller (DL BUF), John Franklin-Myers (DL DEN), Will Anderson Jr. (DL HOU)
+  code 5 (run stops +0.53, run tackles +0.48, receiving yards +0.44) top: Nico Collins (WR HOU), Edgerrin Cooper (LB GB), Justin Jefferson (WR MIN), Puka Nacua (WR LA), Rashid Shaheed (WR NO), Ivan Pace Jr. (LB MIN), Jack Campbell (LB DET), Grant Stuard (LB IND)
+  code 5 bottom: Calen Bullock (S HOU), Beanie Bishop Jr. (CB PIT), Noah Igbinoghene (CB WAS), Samuel Womack (CB IND), Quinyon Mitchell (CB PHI), Jarrian Jones (CB JAX), Jaylon Johnson (CB CHI), Derek Stingley Jr. (CB HOU)
+  code 6 (pass share above chance +0.67, run share above chance +0.48, sub-package above chance +0.30) top: Malik Willis (QB GB), A.J. Brown (WR PHI), Charlie Woerner (TE ATL), Drake London (WR ATL), Anthony Richardson (QB IND), Josh Downs (WR IND), Michael Pittman (WR IND), Adonai Mitchell (WR IND)
+  code 6 bottom: Cody Ford (OL CIN), Orlando Brown (OL CIN), Ted Karras (OL CIN), Alex Cappa (OL CIN), D.J. Reader (DL DET), Mike Gesicki (TE CIN), Cordell Volson (OL CIN), Dalton Risner (OL MIN)
+  code 7 (sub-package above chance +0.70, third-down share +0.49, sub-package below chance +0.30) top: Roschon Johnson (RB CHI), Dare Ogunbowale (RB HOU), Xavier Thomas (LB ARI), Ty Johnson (RB BUF), Samaje Perine (RB KC), Jihad Ward (LB MIN), Carl Lawson (DL DAL), Jaylen Warren (RB PIT)
+  code 7 bottom: Kareem Hunt (RB KC), Raekwon McMillan (LB NE), Isiah Pacheco (RB KC), Johnathan Hankins (DL SEA), Austin Johnson (DL BUF), Erick All (TE CIN), Jaylen Harrell (LB TEN), Noah Gray (TE KC)
