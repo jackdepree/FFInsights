@@ -1,4 +1,4 @@
-# Batch C3 (two small follow-ups on receivers' depth of target): task cards for the external runner
+# Batch C3 (four small tests: receivers' depth of target, and v2's codes): task cards for the external runner
 
 Follow `pcf/docs/EXTERNAL_RUNNER.md`; read all of it first. Written by Claude Code (the build chat), 2026-12-12.
 
@@ -9,19 +9,23 @@ Follow `pcf/docs/EXTERNAL_RUNNER.md`; read all of it first. Written by Claude Co
 
 Do the cards in this order, one at a time:
 
-1. `I736.md`: do receivers move to teams that already throw deep? This is the easier card.
+1. `I736.md`: do receivers move to teams that already throw deep? This is the easiest card.
 2. `I690.md`: a rookie receiver's early-season depth, pulled toward a combine-based guess.
+3. `I732.md`: does the combine set every rookie's starting codes (roles-archetypes v2)?
+4. `I737.md`: does a player's code drift toward the teammates who arrived?
 
-Each card starts from a copy of a script already on `main` and changes only what the card says.
+Cards 1 and 2 start from scripts already on `main`. Cards 3 and 4 read one saved file, roles-archetypes v2's history (merged 2026-12-12), and reuse `d10_common.py`'s helpers.
 
 ## What this batch is for
 
-**The goal.** Both ideas test one fact we rely on: a wide receiver's **depth of target** (average air yards per target, `adot`) belongs to the player.
+**The goal.** Cards 1 and 2 test one fact we rely on: a wide receiver's **depth of target** (average air yards per target, `adot`) belongs to the player.
 - N18 found that it travels when he changes teams (F640: movers keep 82% of stayers' repeat).
 - D10 found that a rookie's combine height, weight and forty predict it (F655).
 - I736 attacks the first finding. I690 tries to use the second one in season.
 
-**Why a weak model can do it.** Each card copies a short script that already runs on `main` and adds one step. The numbers it must reproduce first are written in the card, so a wrong copy shows up before any new number is read.
+Cards 3 and 4 are retro 11's dreams about roles-archetypes v2's codes (numbers that describe how a player is used, at any position): whether the combine predicts a rookie's codes (I732), and whether a player drifts toward teammates who arrive (I737, a long shot at 12%).
+
+**Why a weak model can do it.** Each card reuses short, tested code and adds one step. The numbers it must reproduce first are written in the card, so a wrong copy shows up before any new number is read.
 
 ## Assumptions
 
@@ -57,6 +61,6 @@ For each card:
 
 A card that FAILs its pass rule is still a success: a failed idea is a closed path. Only a BLOCKED card is unfinished.
 
-When both cards are done or blocked, switch back to the branch you wrote down, and tell the CEO: "Batch C3 is on branch `cline/c3`."
+When all four cards are done or blocked, switch back to the branch you wrote down, and tell the CEO: "Batch C3 is on branch `cline/c3`."
 
 **Never read a folder or file whose name contains `vault`, and never load the 2025 season.** Data: `C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data` (read only).
