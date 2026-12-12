@@ -119,7 +119,7 @@ My bets: player 0.48 (0.40-0.58), team-season 0.05 (0.01-0.12), match 0.10 (0.03
 
 ## At the merge (2026-12-12)
 
-The CEO approved the merge (the CEO, 2026-12-12: "if we haven't merged them, then we should merge them now") without picking a rung, so the brief's own call (a) decides it: "If autoencoder ties pca then choose the simpler model." The two rungs tie in codes (4 repeat and 3 follow movers each) and the autoencoder's margin on the median (+0.044) sits inside its three seeds' spread (0.45-0.65), so **PCA ships** (history `823d8d59`). The autoencoder's history (`ad3a22c3`) stays saved as the alternative. The CEO can reverse this at any time; nothing downstream reads either yet.
+The CEO approved the merge (the CEO, 2026-12-12: "if we haven't merged them, then we should merge them now") without picking a rung, so the brief's own call (a) decides it: "If autoencoder ties pca then choose the simpler model." The two rungs tie in codes (4 repeat and 3 follow movers each) and the autoencoder's margin on the median (+0.044) sits inside its three seeds' spread (0.45-0.65), so **PCA ships** (history `823d8d59`). The autoencoder's history (`ad3a22c3`) stays saved as the alternative. The CEO can reverse this at any time; nothing downstream reads either yet. The CEO confirmed it on 2026-12-12: "Keep PCA".
 
 The other questions, as merged:
 - **Question 2:** v2 ships as the position-less map, the gate and the portable player's part; v1's role table stays the forecasting input. I730 (v1 and v2 together) tests whether the part adds beside v1, in night batch N20.
