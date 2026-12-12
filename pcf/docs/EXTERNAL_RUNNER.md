@@ -32,7 +32,9 @@ In a terminal, from `pcf/`:
 $env:PYTHONUTF8 = "1"; $env:MLFLOW_DISABLE_AGENT_HINT = "1"; $env:PCF_DATA_DIR = "C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data"; $env:PYTHONPATH = "src"
 ```
 
-- Python is `C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Scripts\python.exe`. Run scripts as `<python> projects/retro/batches/<script>.py | Out-File -Encoding utf8 projects/retro/batches/<script>.txt` (a plain `>` in PowerShell writes UTF-16, which git treats as binary).
+- Python is `C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Scripts\python.exe`.
+- **A script that uses `Out(...)`** (from `n17_common` or `d10_common`) writes its own `.txt` when it calls `out.save()`. Run it plainly, as `<python> projects/retro/batches/<script>.py`, and don't pipe it: piping writes the same file twice and raises an error (batch C3).
+- **Any other script:** run it as `<python> projects/retro/batches/<script>.py | Out-File -Encoding utf8 projects/retro/batches/<script>.txt`. A plain `>` in PowerShell writes UTF-16, which git treats as binary.
 - Never run `pcf.exe`. Never change Windows security settings (Smart App Control).
 - Don't install packages. If an import fails, STOP (`BLOCKED: missing package X`).
 
