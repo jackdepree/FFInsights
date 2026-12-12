@@ -1,0 +1,12 @@
+coach pairs: offense 148 pairs 23 movers; defense 162 pairs 21 movers
+stacked rows: 1860
+pooled: pairs 1860, movers 264, stayers r +0.394, movers r +0.161, kept 0.408 (90% 0.022 to 0.798)
+offense: pairs 888, movers 138, stayers r +0.357, movers r +0.108, kept 0.303 (90% -0.649 to 0.958)
+defense: pairs 972, movers 126, stayers r +0.422, movers r +0.182, kept 0.432 (90% 0.060 to 0.950)
+v2: pairs 310, movers 44, stayers r +0.465, movers r +0.222, kept 0.478 (90% 0.017 to 0.907)
+v3: pairs 310, movers 44, stayers r +0.014, movers r -0.308, kept -22.324 (90% -40.881 to 39.573)
+v4: pairs 310, movers 44, stayers r +0.402, movers r +0.349, kept 0.866 (90% 0.395 to 1.976)
+v5: pairs 310, movers 44, stayers r +0.346, movers r +0.201, kept 0.581 (90% -0.220 to 1.601)
+v6: pairs 310, movers 44, stayers r +0.467, movers r +0.184, kept 0.395 (90% -0.354 to 1.135)
+v7: pairs 310, movers 44, stayers r +0.465, movers r +0.161, kept 0.346 (90% -0.249 to 0.902)
+PASS RULE (kept 0.40+ and 90% low end above 0): YES (kept 0.408, 90% 0.022 to 0.798)
