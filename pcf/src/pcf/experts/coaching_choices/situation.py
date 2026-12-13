@@ -33,20 +33,20 @@ def log_loss(y, p):
     return -(y * np.log(p) + (1 - y) * np.log(1 - p))
 
 
-def walk(df: pl.DataFrame) -> pl.DataFrame:
+def walk(df: pl.DataFrame, min_prior: int = MIN_PRIOR, feats=SITUATION) -> pl.DataFrame:
     """`df` (a `y` and the situation) with `p` from earlier seasons; seasons without enough
     history are dropped."""
     have = sorted(df["season"].unique().to_list())
     out = []
     for s in have:
         train = [t for t in have if t < s][-MAX_PRIOR:]
-        if len(train) < MIN_PRIOR:
+        if len(train) < min_prior:
             continue
         t, v = df.filter(c("season").is_in(train)), df.filter(c("season") == s)
         m = HistGradientBoostingClassifier(**TREES).fit(
-            t.select(SITUATION).to_numpy(), t["y"].to_numpy()
+            t.select(feats).to_numpy(), t["y"].to_numpy()
         )
-        p = np.clip(m.predict_proba(v.select(SITUATION).to_numpy())[:, 1], 1e-4, 1 - 1e-4)
+        p = np.clip(m.predict_proba(v.select(feats).to_numpy())[:, 1], 1e-4, 1 - 1e-4)
         out.append(v.with_columns(p=pl.Series(p)))
     return pl.concat(out)
 

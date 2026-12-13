@@ -6,14 +6,17 @@ team-season with a mid-season change has no coordinator here (decision 0097, cal
 
 from __future__ import annotations
 
+import pickle
 import re
 import unicodedata
 from datetime import UTC, datetime
 
+import numpy as np
 import polars as pl
 
 from pcf.config import get_config
 from pcf.data.gateway import Gateway, TableSource
+from pcf.data.tables import leverage as LV
 
 c = pl.col
 ID = "coaching-choices"
@@ -68,6 +71,24 @@ def plays(seasons=range(FIRST, LAST + 1)) -> pl.DataFrame:
         )
         .sort("season", "game_id", "play_id")
     )
+
+
+def swing(d: pl.DataFrame) -> pl.DataFrame:
+    """`d` with `stakes`: `play.leverage`'s spread of win chance (`wpa_sd`) on every row, punts and
+    field goals included (the part itself holds scrimmage snaps only). Each season uses the
+    fit the leverage build cached for it, made on earlier seasons."""
+    out = []
+    for s in sorted(d["season"].unique().to_list()):
+        v = d.filter(c("season") == s)
+        path = get_config().zone("interim") / "leverage" / f"season={s}" / LV.CACHE_FILE
+        sd = np.full(v.height, np.nan)
+        if path.exists():
+            with path.open("rb") as fh:
+                fitted = pickle.load(fh)["fitted"]  # PCF's own interim file
+            LV.check_fit(fitted, s)
+            sd = np.sqrt(np.clip(fitted["model"].predict(v.select(LV.X).to_numpy()), 1e-8, None))
+        out.append(v.with_columns(stakes=pl.Series(sd).fill_nan(None)))
+    return pl.concat(out)
 
 
 def staff() -> pl.DataFrame:
