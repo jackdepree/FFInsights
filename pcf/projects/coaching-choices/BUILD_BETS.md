@@ -32,3 +32,12 @@ Written 2026-12-13, before any run of the build. Claude's gut odds. The odds alr
 
 - **Run here:** I748, I749, I750, I751, I752 (named by the brief), and I400's forecast part (left with `play-caller`, which this expert replaces).
 - **Not run:** I93 (a call's effect given when it's chosen: play action and blitzes, not this build's choices); I381, I382, I384, I411, I419 (homed in `team-strength`'s build, which hasn't run); I264 (`kicker-dst`).
+
+## Added after the gate, before the card and the ladder ran (decision 0097, call 8)
+
+The gate had been read: it failed (readability gap -0.13, aggressiveness -0.04). These bets come after that result, and before any ladder run.
+
+| Bet | Claim | Odds | Middle (80% range) |
+|---|---|---|---|
+| Key | the coach's average beats the team's own earlier seasons at rung 1, pass or run, 2019-2024 | 40% | +0.0% of log loss (-0.3% to +0.3%) |
+| Key | the same, go or kick | 35% | -0.1% (-0.6% to +0.3%) |
