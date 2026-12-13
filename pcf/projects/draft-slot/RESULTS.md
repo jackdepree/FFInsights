@@ -45,7 +45,7 @@ Rung 2's gain over the log-pick line is uneven by class (2021 +0.6%, 2022 +0.4%,
 | Leakage | each class reads only what was known at its draft; a test changes later seasons and the training rows stay identical; code scan clean |
 | Vault | 2025 not read for any fit or score |
 
-Judged the spike way (decision 0014): 19% of rows are exactly 0, so the range is judged on rows above 0 and the chance of being above 0 separately.
+Judged the spike way (decision 0014): 14% of the 2021-2024 rookie rows are exactly 0, so the range is judged on rows above 0 and the chance of being above 0 separately.
 
 ## Downstream (the no-noise check)
 
