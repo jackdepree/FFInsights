@@ -1022,11 +1022,20 @@ projects:
   - id: draft-slot
     name: Draft slot
     phase: 1
-    status: brief  # agreed 2026-12-11 (the CEO: "Yes I agree to the brief"); conditional: the build opens with I744 (contract vacancy); if it fails, a rookie usage prior. Two looks: H216, H217, H220 held; H215, H218, H221 failed; H219 in part
+    status: validating  # built 2026-12-13 (RESULTS.md): I744 failed, so the rookie usage prior. The CEO, 2026-12-13: ship it flagged (the chance of any snap is 4.3 points off, bar 3; I760), no vetoes, the vault stays closed, spot-check H217 (SPOT_CHECK.md: held in part). Awaiting the merge
     horizon: next
     cadence: [offseason_events]
-    depends_on: [data-layer, timeline, aging]
+    depends_on: [data-layer, grain-tables, timeline]
+    history_runs: {1: 0b4d92fc2cae489d9260494c2e330d9e}
     summary: "What a draft pick causes (retro 11's pitch B, from docs/COMPLEX_METHODS.md; picked by the CEO 2026-12-10: 'The next kickoff that I would like to do is draft slot causes'): whether a player's snaps and second contract come from his play or from where he was picked, by a regression discontinuity at the round boundaries with placebo cutoffs. Feeds prospects, player-opportunity and dynasty values. Kickoff next."
+    interface:
+      inputs: "draft_pick.pick, contract.signed, player_game (roster, snaps, stats)"
+      outputs: "outputs/draft-slot/<run_id>/: history.parquet (classes 2014-2024), live.parquet (class 2026), team_intent.parquet; draft_slot_rel_usage and draft_slot_usage with mean, q10, q50, q90 and spike parts"
+      grain: "drafted player x career year 1-4"
+      cadence: "offseason_events (yearly, after the draft)"
+      known_at: "the day after the draft"
+      use: "a rookie and early-career snap prior with ranges; for RB, WR and TE opportunities the pick alone is as good"
+      feeds: "player-opportunity (rookie rows), prospects, dynasty-values, the offseason board"
 
   - id: coaching-choices
     name: Coaching choices

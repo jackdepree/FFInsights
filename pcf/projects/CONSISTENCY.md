@@ -730,6 +730,8 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | A back's targets a pass snap (D10, I678) | player (RB) | stayers 0.59, movers keep 60% (37 to 83) | n/a | consistent, mostly his (F657) |
 | player-style's 17 portable cells (player-style build) | player | stayers, movers and share kept per cell in `player-style/build/sort_walk.csv` (as of 2020 and 2024) | n/a | 7 of 17 still follow on 2021-2024 (F661) |
 | roles-archetypes v2's eight codes (PCA, shipped) | player (all positions) | halves r median 0.56 (4 of 6 active codes >= 0.5); 3 of 6 follow movers; player share about 0.46 within position | n/a | consistent, mostly his; carries are the team's match (F681, F683) |
+| A room's contract vacancy before the draft (draft-slot) | team room (position group) | season to season r 0.20 (0.14 to 0.27), 1,216 rooms | n/a | weak: rooms turn over; adds little beside the pick (F702) |
+| A team's rookie usage above the draft-slot prior (draft-slot) | team | class to class r 0.07 (−0.03 to 0.15); halves of a class 0.05 (−0.04 to 0.14) | n/a | noise: not the team's trait (F706) |
 
 **Coach cards** (coaching-choices' build, 2026-12-13): per head coach and season; week r is odd against even weeks, season r is to the coach's next season (567 pairs), against the best of 19 signal-free copies.
 
