@@ -98,7 +98,7 @@ All ten landed inside their 80% ranges (the ranges were probably wide).
 | F700 | Pick, position and career year remove 39.9% of the squared error of a position-by-year average of rookie usage (2021-2024; 39.9% on 2017-2020), and 31%, 27% and 28% in years 2-4 | strong | every drafted player, 2014-2024 |
 | F701 | The pick curve bends and positions grow differently: a flexible curve beats log pick by 3.2% (4.8% earlier); trees add nothing over it | strong | same |
 | F702 | Contract vacancy known before the draft adds +0.44% (-0.08 to +0.98) beside pick and position: not clearly anything | suggestive (no effect) | rookies 2021-2024 |
-| F703 | Position x pick slopes add nothing once the curve bends by career year and positions grow (+0.01%) | suggestive | same |
+| F703 | Position x pick slopes add nothing once the curve bends by career year and positions grow (+0.01%); the spot-check found the bend alone takes it ([SPOT_CHECK.md](SPOT_CHECK.md)) | strong | same |
 | F704 | Beside log pick, the prior adds nothing to rookies' opportunities per game (RB, WR, TE: -1.1%, -3.1 to +0.9) | strong | RB, WR, TE rookies |
 | F705 | The share of drafted rookies who get any snap rose: 81% (2017-2020) to 86% (2021-2024) | suggestive | all positions |
 | F706 | A team playing its rookies more than the prior says doesn't repeat class to class (r 0.07, -0.03 to 0.15) or between halves of a class (0.05): it isn't the team's trait | strong | teams 2014-2024 |
@@ -151,7 +151,14 @@ Not a player-game model, so the miss lenses don't apply. By group (year 1, 2021-
 | **How to use it** | a rookie and early-career snap prior with ranges. For RB, WR and TE opportunities, the pick alone is as good |
 | **Feeds** | `player-opportunity`'s rookie rows, `prospects`, `dynasty-values`, the offseason board |
 
-## Open questions for the CEO
+## The CEO's answers (2026-12-13)
+
+1. **Ship it, flagged:** "1; ship it flagged". The prior ships with the calibration miss for the chance of any snap (4.3 points against a bar of 3) flagged in the registry and here; I760 tests the fix.
+2. **The vault stays closed:** "2; keep the vault closed". No 2025 class forecasts until the vault opens.
+3. **H217 is held in part** ("belt in part" [held in part]), and the CEO's spot-check is H217: [SPOT_CHECK.md](SPOT_CHECK.md). One bent curve takes the slope effect; the CEO's round-1 receivers hold in the rows.
+4. **No vetoes** on decision 0096's calls: "5; no vetoes from me".
+
+## Open questions for the CEO (as asked at the build)
 
 1. **Ship it as the prior?** It passed the brief's success tests and missed the general calibration bar for the chance of any snap (4.3 against 3). My lean: ship, with that flagged.
 2. **The 2025 class:** its year 2-4 forecasts need the 2025 draft rows read. Do you want that, or does the vault stay whole until February?

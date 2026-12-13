@@ -1022,7 +1022,7 @@ projects:
   - id: draft-slot
     name: Draft slot
     phase: 1
-    status: validating  # built 2026-12-13 (RESULTS.md): I744 failed, so the rookie usage prior; awaiting the CEO's review
+    status: validating  # built 2026-12-13 (RESULTS.md): I744 failed, so the rookie usage prior. The CEO, 2026-12-13: ship it flagged (the chance of any snap is 4.3 points off, bar 3; I760), no vetoes, the vault stays closed, spot-check H217 (SPOT_CHECK.md: held in part). Awaiting the merge
     horizon: next
     cadence: [offseason_events]
     depends_on: [data-layer, grain-tables, timeline]
