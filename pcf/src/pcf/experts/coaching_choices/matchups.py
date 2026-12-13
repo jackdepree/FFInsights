@@ -1,6 +1,7 @@
 """Coach matchups: the two head coaches' cards from earlier seasons against the game (I751, the
 plain twin), then the CEO's combination beside them (H225; decision 0097, call 7)."""
 
+# ruff: noqa: E501
 from __future__ import annotations
 
 import numpy as np
@@ -43,8 +44,10 @@ def with_cards(g: pl.DataFrame, hist: pl.DataFrame, person) -> pl.DataFrame:
     pass rate over expected, in sds) and readability, z-scored on the fit seasons. A coach with
     no card sits at the league average (0)."""
     # against the league of its own time, so a league-wide trend isn't read as the coach
-    wide = hist.filter(c("measure").is_in(CARD)).with_columns(mean=c("mean") - c("league")).pivot(
-        on="measure", index=["season", "unit"], values="mean", aggregate_function="first"
+    wide = (
+        hist.filter(c("measure").is_in(CARD))
+        .with_columns(mean=c("mean") - c("league"))
+        .pivot(on="measure", index=["season", "unit"], values="mean", aggregate_function="first")
     )
     seen = hist.filter((c("measure") == "go_rate") & c("seen")).select("season", "unit").unique()
     wide = wide.join(seen.with_columns(_seen=pl.lit(True)), on=["season", "unit"], how="left")
@@ -131,10 +134,12 @@ def expected_calls(g: pl.DataFrame) -> pl.DataFrame:
             continue
         cols = {}
         for target in ("fourth_goes", "proe", "plays"):
+
             def mat(d, cols_=[*base, f"last_{target}", *TWIN]):  # noqa: B006
                 return np.column_stack(
                     [np.ones(d.height)] + [d[k].to_numpy().astype(float) for k in cols_]
                 )
+
             b = np.linalg.lstsq(mat(tr), tr[target].to_numpy().astype(float), rcond=None)[0]
             err = tr[target].to_numpy() - mat(tr) @ b
             mean = mat(te) @ b

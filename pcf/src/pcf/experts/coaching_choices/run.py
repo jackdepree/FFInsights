@@ -4,19 +4,24 @@
 
 Outputs land in `outputs/coaching-choices/<run_id>/`."""
 
+# ruff: noqa: E501
 from __future__ import annotations
 
+import pickle
 import time
 
 import numpy as np
 import polars as pl
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
 from pcf.config import get_config
 from pcf.core import tracking
 from pcf.core.seal import seal
-from pcf.experts.coaching_choices import card, gate, ladder as L, matchups as M, sim
+from pcf.experts.coaching_choices import card, gate, sim
 from pcf.experts.coaching_choices import data as D
+from pcf.experts.coaching_choices import ladder as L
+from pcf.experts.coaching_choices import matchups as M
 from pcf.experts.coaching_choices import situation as S
 from pcf.validation.calibration import probability_report
 
@@ -73,8 +78,10 @@ def rushers(p: pl.DataFrame, st: pl.DataFrame) -> pl.DataFrame:
 def dc_read(db: pl.DataFrame, rng) -> dict:
     team = S.profile(db, "dteam").rename({"unit": "dteam"})
     person = S.profile(db, "dc").filter(c("n") >= 200)
-    key = db.sort("season", "week").group_by("dteam", "season", maintain_order=True).agg(
-        dc=c("dc").first()
+    key = (
+        db.sort("season", "week")
+        .group_by("dteam", "season", maintain_order=True)
+        .agg(dc=c("dc").first())
     )
     ev = key.join(key.with_columns(season=c("season") + 1), on=["dteam", "season"], suffix="_prev")
     ev = ev.filter(c("dc") != c("dc_prev"))
@@ -107,7 +114,11 @@ def path_pairs(pr: pl.DataFrame, y=None) -> tuple[np.ndarray, np.ndarray, int]:
         }  # fmt: skip
     hc = {(u, s): v for u, s, v in tabs["hc"].select("unit", "season", "surprise").iter_rows()}
     before, after, n_oc = [], [], 0
-    for (u, s), v in sorted({(u, s): v for u, s, v in tabs["oc"].select("unit", "season", "surprise").iter_rows()}.items()):
+    for (u, s), v in sorted(
+        {
+            (u, s): v for u, s, v in tabs["oc"].select("unit", "season", "surprise").iter_rows()
+        }.items()
+    ):
         first = min((t for (w, t) in hc if w == u), default=None)
         if first is None or not 0 < first - s <= 3 or team["hc"][u, first] == team["oc"][u, s]:
             continue
@@ -156,9 +167,13 @@ def climb(d: pl.DataFrame, name: str, rng) -> dict:
     by_key = {k: L.gain_point(f, p0, preds[f"1-{k}"], np.isin(f.season, earlier))
               for k in frames}  # fmt: skip
     key = max(by_key, key=by_key.get)
-    log(f"rung 1 key, chosen on 2010-2018: {key} ({', '.join(f'{k} {v:+.3f}%' for k, v in by_key.items())})")
-    log(f"team-keyed against coach-keyed rung 1, held out: {fmt(L.gain(f, preds['1-hc'], preds['1-team'], held))}"
-        f" (positive: the team's own seasons forecast better)")
+    log(
+        f"rung 1 key, chosen on 2010-2018: {key} ({', '.join(f'{k} {v:+.3f}%' for k, v in by_key.items())})"
+    )
+    log(
+        f"team-keyed against coach-keyed rung 1, held out: {fmt(L.gain(f, preds['1-hc'], preds['1-team'], held))}"
+        f" (positive: the team's own seasons forecast better)"
+    )
     out["key"] = key
     f = frames[key]
     rung1 = preds[f"1-{key}"]
@@ -189,7 +204,10 @@ def climb(d: pl.DataFrame, name: str, rng) -> dict:
     # how much of rung 1 is only the league having moved: one league-wide average, same method
     lf = L.Frame(d.with_columns(league=pl.lit("league")), "league")
     drift, _ = L.walk(lf, "mean", seasons)
-    out["rungs"]["league-drift vs league"] = (L.gain(f, p0, drift, held), L.gain(f, p0, drift, earlier))
+    out["rungs"]["league-drift vs league"] = (
+        L.gain(f, p0, drift, held),
+        L.gain(f, p0, drift, earlier),
+    )
     for r in dict.fromkeys(("1", shipped)):
         out["rungs"][f"{r} vs league-drift"] = (
             L.gain(f, drift, pred[r], held), L.gain(f, drift, pred[r], earlier)
@@ -198,8 +216,10 @@ def climb(d: pl.DataFrame, name: str, rng) -> dict:
     out["vs_league"] = (L.gain(f, p0, final, held), L.gain(f, p0, final, earlier))
     for r, (g_h, g_e) in out["rungs"].items():
         log(f"  {r:22} held 2019-2024 {fmt(g_h)}; earlier 2010-2018 {fmt(g_e)}")
-    log(f"  shipped: rung {shipped}; against the league model {fmt(out['vs_league'][0])} held, "
-        f"{fmt(out['vs_league'][1])} earlier")
+    log(
+        f"  shipped: rung {shipped}; against the league model {fmt(out['vs_league'][0])} held, "
+        f"{fmt(out['vs_league'][1])} earlier"
+    )
     for label, base, new in (("1 vs league", p0, rung1), ("2 vs 1", rung1, preds["2"]),
                              ("3 vs 1", rung1, preds["3"]), ("4 vs 1", rung1, preds["4"]),
                              ("bins vs 1", rung1, preds["bins"]), ("shipped vs league", p0, final),
@@ -239,9 +259,7 @@ def climb(d: pl.DataFrame, name: str, rng) -> dict:
             log(f"  copies, {k}: best {max(v):+.3f}%")
     out["copies"] = {k: max(v) for k, v in copies.items() if v}
     m = np.isin(f.season, held)
-    out["calibration"] = probability_report(
-        pl.DataFrame({"mean": final[m], "y": f.y[m]})
-    )
+    out["calibration"] = probability_report(pl.DataFrame({"mean": final[m], "y": f.y[m]}))
     log(f"  calibration of the shipped forecast, held out: {out['calibration']}")
     out["final"] = final
     out["hyper"] = hypers
@@ -269,6 +287,33 @@ def policy(res: dict) -> pl.DataFrame:
     )  # fmt: skip
 
 
+def stamp(t: pl.DataFrame, season: pl.Expr, month: int = 3) -> pl.DataFrame:
+    """`as_of`, `train_end` and `cadence` for a table whose rows are made after `season`."""
+    made = pl.datetime(season, month, 1, time_zone="UTC")
+    return t.with_columns(as_of=made, train_end=made, cadence=pl.lit("retrospective"))
+
+
+def league_models(pr: pl.DataFrame, f4: pl.DataFrame) -> dict:
+    """The league situation models the policy's effects sit on, for the season after the data."""
+    out = {}
+    for name, d in (("pass or run", pr), ("go or kick", f4)):
+        t = d.filter(c("season") > d["season"].max() - S.MAX_PRIOR)
+        out[name] = HistGradientBoostingClassifier(**S.TREES).fit(
+            t.select(D.SITUATION).to_numpy(), t["y"].to_numpy()
+        )
+    return out
+
+
+def save(folder, hist, cards, pol, pr, f4) -> None:
+    """The versioned outputs. The season's actual value never leaves with its forecast."""
+    last = int(pr["season"].max())
+    hist.drop("actual", strict=False).write_parquet(folder / "history.parquet")
+    stamp(cards, c("season") + 1).write_parquet(folder / "cards.parquet")
+    stamp(pol, pl.lit(last + 1)).write_parquet(folder / "policy.parquet")
+    with (folder / "league_models.pkl").open("wb") as fh:
+        pickle.dump(league_models(pr, f4), fh)
+
+
 def main() -> None:
     seal()
     t0 = time.time()
@@ -277,22 +322,30 @@ def main() -> None:
     p = D.swing(D.plays())
     pr, f4 = D.calls(p, st)
     pr, f4 = S.walk(pr), S.walk(f4)
-    say(f"data: {p.height:,} plays 1999-2024; {pr.height:,} pass-or-run and {f4.height:,} fourth-down calls with a situation fit (2002 on)")
+    say(
+        f"data: {p.height:,} plays 1999-2024; {pr.height:,} pass-or-run and {f4.height:,} fourth-down calls with a situation fit (2002 on)"
+    )
 
     # step 1: the gate
     o = gate.run(pr, f4)
     say("\n== Step 1, the causal gate I752 ==")
     for k in ("all", "hc", "oc"):
         for m, v in o[k].items():
-            say(f"  {k:3} {m:15}: n {v['n']}, newcomer's card r {v['r_new']:+.3f}, team's last season r {v['r_own']:+.3f}, gap {v['gap']:+.3f} ({v['lo']:+.3f} to {v['hi']:+.3f})"
-                + (f"; copies' best {v['copies_max']:+.3f}" if "copies_max" in v else ""))
+            say(
+                f"  {k:3} {m:15}: n {v['n']}, newcomer's card r {v['r_new']:+.3f}, team's last season r {v['r_own']:+.3f}, gap {v['gap']:+.3f} ({v['lo']:+.3f} to {v['hi']:+.3f})"
+                + (f"; copies' best {v['copies_max']:+.3f}" if "copies_max" in v else "")
+            )
     say(f"  GATE {'HOLDS' if o['holds'] else 'FAILS'}")
     say(f"  change from last season in sds (mean absolute; n): {o['did']}")
     eff = efficiency_read(o, pr, rng)
-    say(f"  efficiency beside it: newcomer r {eff['r_new']:+.3f}, own r {eff['r_own']:+.3f}, gap {eff['gap']:+.3f} ({eff['lo']:+.3f} to {eff['hi']:+.3f}), n {eff['n']}")
+    say(
+        f"  efficiency beside it: newcomer r {eff['r_new']:+.3f}, own r {eff['r_own']:+.3f}, gap {eff['gap']:+.3f} ({eff['lo']:+.3f} to {eff['hi']:+.3f}), n {eff['n']}"
+    )
     db = rushers(p, st)
     for m, v in dc_read(db, rng).items():
-        say(f"  defensive coordinators (5+ rushers), {m}: n {v['n']}, newcomer r {v['r_new']:+.3f}, own r {v['r_own']:+.3f}, gap {v['gap']:+.3f} ({v['lo']:+.3f} to {v['hi']:+.3f})")
+        say(
+            f"  defensive coordinators (5+ rushers), {m}: n {v['n']}, newcomer r {v['r_new']:+.3f}, own r {v['r_own']:+.3f}, gap {v['gap']:+.3f} ({v['lo']:+.3f} to {v['hi']:+.3f})"
+        )
 
     # the coach card
     say(f"\n== The coach card ({time.time() - t0:.0f}s) ==")
@@ -301,19 +354,33 @@ def main() -> None:
     q = p.select("game_id", "play_id", "stakes")
     hs = f4.join(q, on=["game_id", "play_id"], how="left")
     cut = float(hs.filter(c("season") <= 2018)["stakes"].quantile(0.8))
-    say(f"decision value per call (win-chance points): mean {100 * f4['dv'].mean():+.3f}, left on the table {100 * f4['left'].mean():+.3f}")
+    say(
+        f"decision value per call (win-chance points): mean {100 * f4['dv'].mean():+.3f}, left on the table {100 * f4['left'].mean():+.3f}"
+    )
     hi = hs.filter(c("stakes") >= cut)
-    say(f"  on high-stakes fourth downs (play.leverage, top fifth of 2002-2018): {100 * hi['dv'].mean():+.3f} and {100 * hi['left'].mean():+.3f} over {hi.height:,} calls")
+    say(
+        f"  on high-stakes fourth downs (play.leverage, top fifth of 2002-2018): {100 * hi['dv'].mean():+.3f} and {100 * hi['left'].mean():+.3f} over {hi.height:,} calls"
+    )
     rep = card.repeats(pr, f4, "hc")
     for m, v in rep.items():
-        say(f"  head coach {m:18}: repeats r {v['r']:+.2f} ({v['lo']:+.2f} to {v['hi']:+.2f}), {v['pairs']} pairs; odd-even weeks {v['split_half']:+.2f}"
-            + (f"; copies' best {v['copies_max']:+.2f}; {'beats' if v['beats'] else 'does not beat'} them" if "copies_max" in v else ""))
+        say(
+            f"  head coach {m:18}: repeats r {v['r']:+.2f} ({v['lo']:+.2f} to {v['hi']:+.2f}), {v['pairs']} pairs; odd-even weeks {v['split_half']:+.2f}"
+            + (
+                f"; copies' best {v['copies_max']:+.2f}; {'beats' if v['beats'] else 'does not beat'} them"
+                if "copies_max" in v
+                else ""
+            )
+        )
     t = card.table(pr, f4, "hc")
     t = t.with_columns([(c(m) - c(m).mean().over("season")).alias(m) for m in card.MEASURES])
     for m in ("go_rate", "goe", "proe", "readability", "dv"):
         a_, b_ = card.pairs(t, m)
-        say(f"  head coach {m:12} with each season's league level removed: repeats r {np.corrcoef(a_, b_)[0, 1]:+.2f}")
-    say(f"  decision value's link to go rate over expected, same coach-season: r {np.corrcoef(t['dv'], t['goe'])[0, 1]:+.2f}")
+        say(
+            f"  head coach {m:12} with each season's league level removed: repeats r {np.corrcoef(a_, b_)[0, 1]:+.2f}"
+        )
+    say(
+        f"  decision value's link to go rate over expected, same coach-season: r {np.corrcoef(t['dv'], t['goe'])[0, 1]:+.2f}"
+    )
     stint = card.shrink(card.table(card.stint(pr), card.stint(f4), "unit", mins=(100, 15)))
     stint = stint.with_columns(role=pl.lit("hc"), team=c("unit").str.split("|").list.get(0),
                                coach=c("unit").str.split("|").list.get(1))  # fmt: skip
@@ -336,14 +403,20 @@ def main() -> None:
         [card.history(card.table(pr, f4, k), base_keys.with_columns(unit=c(k)), k, window=1)
          for k in ("team", "hc")]
     )  # fmt: skip
-    for k, tag, hh in [(k, tag, hh) for tag, hh in (("3-season league", hist), ("last-season league", one)) for k in ("team", "hc")]:
+    for k, tag, hh in [
+        (k, tag, hh)
+        for tag, hh in (("3-season league", hist), ("last-season league", one))
+        for k in ("team", "hc")
+    ]:
         for m in ("go_rate", "goe", "proe", "readability", "dv"):
             h = hh.filter((c("key_kind") == k) & (c("measure") == m) & c("actual").is_not_null()
                             & c("q10").is_not_null() & c("season").is_in(list(L.HELD)))  # fmt: skip
             e1 = (h["actual"] - h["mean"]).abs().mean()
             e0 = (h["actual"] - h["league"]).abs().mean()
             cov = ((h["actual"] >= h["q10"]) & (h["actual"] <= h["q90"])).mean()
-            say(f"  {tag:18} {k:4} {m:12} 2019-2024: absolute miss {e1:.4f} against the league's {e0:.4f} ({100 * (1 - e1 / e0):+.0f}%); 80% range holds {100 * cov:.0f}% of {h.height}")
+            say(
+                f"  {tag:18} {k:4} {m:12} 2019-2024: absolute miss {e1:.4f} against the league's {e0:.4f} ({100 * (1 - e1 / e0):+.0f}%); 80% range holds {100 * cov:.0f}% of {h.height}"
+            )
 
     # the ladder
     say(f"\n== The calling policy's ladder ({time.time() - t0:.0f}s) ==")
@@ -363,7 +436,9 @@ def main() -> None:
 
     # matchups, last
     say(f"\n== Matchups ({time.time() - t0:.0f}s) ==")
-    g = M.league_level(M.with_cards(M.games(p, pr, f4), hist.filter(c("key_kind") == "hc"), D.person))
+    g = M.league_level(
+        M.with_cards(M.games(p, pr, f4), hist.filter(c("key_kind") == "hc"), D.person)
+    )
     say(f"games 2006-2024: {g.height}; held out 2019-2024: {g.filter(c('season') > 2018).height}")
     tests = {}
     calls_base = ["abs_spread", "total_line"]
@@ -380,13 +455,22 @@ def main() -> None:
             base = [*base, f"last_{target}"]
         v = M.test(g, target, base, add)
         tests[label] = v
-        say(f"  {label:36}: {fmt(v)} of squared error; copies' best {v['copies_max']:+.2f}%; slopes {[round(x, 3) for x in v['slopes']]}; {'HOLDS' if v['holds'] else 'fails'}")
-        say("      per season " + " ".join(f"{s % 100:02d}:{x:+.2f}" for s, x in v["per_season"].items()))
+        say(
+            f"  {label:36}: {fmt(v)} of squared error; copies' best {v['copies_max']:+.2f}%; slopes {[round(x, 3) for x in v['slopes']]}; {'HOLDS' if v['holds'] else 'fails'}"
+        )
+        say(
+            "      per season "
+            + " ".join(f"{s % 100:02d}:{x:+.2f}" for s, x in v["per_season"].items())
+        )
     # read, not required: without the market, do the cards move a forecast toward the spread?
     v = M.test(g, "spread_line", [], M.TWIN)
-    say(f"  read: the cards' forecast of the spread itself: {fmt(v)} of squared error; copies' best {v['copies_max']:+.2f}%")
+    say(
+        f"  read: the cards' forecast of the spread itself: {fmt(v)} of squared error; copies' best {v['copies_max']:+.2f}%"
+    )
     # I750 pays: decision value beside the market's pregame win chance
-    dv = hist.filter((c("key_kind") == "hc") & (c("measure") == "dv")).select("season", "unit", dv="mean")
+    dv = hist.filter((c("key_kind") == "hc") & (c("measure") == "dv")).select(
+        "season", "unit", dv="mean"
+    )
     w = g.filter(c("home_score") != c("away_score")).drop_nulls("pwp")
     for side in ("home", "away"):
         w = w.with_columns(unit=c(f"{side}_coach").map_elements(D.person, return_dtype=pl.String)).join(
@@ -404,9 +488,15 @@ def main() -> None:
         loss.append(S.log_loss(y.astype(float), m.predict_proba(x)[:, 1]))
     held = ~train
     _, idx = np.unique(season[held] * 100 + week[held], return_inverse=True)
-    lo, hi_ = M.block_interval(np.bincount(idx, (loss[0] - loss[1])[held]), np.bincount(idx).astype(float), 2000, 0)
+    lo, hi_ = M.block_interval(
+        np.bincount(idx, (loss[0] - loss[1])[held]), np.bincount(idx).astype(float), 2000, 0
+    )
     ref = loss[0][held].mean()
-    pays = {"pct": 100 * (loss[0] - loss[1])[held].mean() / ref, "lo": 100 * lo / ref, "hi": 100 * hi_ / ref}
+    pays = {
+        "pct": 100 * (loss[0] - loss[1])[held].mean() / ref,
+        "lo": 100 * lo / ref,
+        "hi": 100 * hi_ / ref,
+    }
     say(f"  I750 pays: home win beside the market's pregame chance, log loss {fmt(pays)}")
 
     # leakage: later seasons deleted, the earlier forecasts don't move
@@ -419,9 +509,15 @@ def main() -> None:
     )
     h_cut = card.history(
         card.table(pr.filter(c("season") <= cut_s), f4.filter(c("season") <= cut_s), "team"),
-        base_keys.filter(c("season") <= cut_s).with_columns(unit=c("team")), "team")
+        base_keys.filter(c("season") <= cut_s).with_columns(unit=c("team")),
+        "team",
+    )
     a = h_cut.filter(c("season") == cut_s).sort("team", "measure")["mean"].to_numpy()
-    b = hist.filter((c("season") == cut_s) & (c("key_kind") == "team")).sort("team", "measure")["mean"].to_numpy()
+    b = (
+        hist.filter((c("season") == cut_s) & (c("key_kind") == "team"))
+        .sort("team", "measure")["mean"]
+        .to_numpy()
+    )
     same_h = np.allclose(a, b, equal_nan=True)
     res = ladders["pass or run"]
     f = res["frame"]
@@ -459,10 +555,8 @@ def main() -> None:
                     rung.takeaways(TAKEAWAYS.get(label.split(" ")[0], "read beside the ladder"))
         folder = get_config().zone("outputs") / D.ID / run.info.run_id
         folder.mkdir(parents=True, exist_ok=True)
-        hist.write_parquet(folder / "history.parquet")
-        cards.write_parquet(folder / "cards.parquet")
-        pol.write_parquet(folder / "policy.parquet")
-        matchup.write_parquet(folder / "matchups.parquet")
+        save(folder, hist, cards, pol, pr, f4)
+        stamp(matchup, c("season"), 9).write_parquet(folder / "matchups.parquet")
         gains.write_parquet(folder / "gains.parquet")
         graded.write_parquet(folder / "decisions.parquet")
         tracking.log_checks(checks)

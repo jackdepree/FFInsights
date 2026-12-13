@@ -36,8 +36,10 @@ def design(d: pl.DataFrame, kind: str) -> np.ndarray:
         down = np.clip(d["down"].to_numpy().astype(int), 1, 4)
         dist = np.digitize(d["ydstogo"].to_numpy(), [3.5, 7.5])
         four = bool((down == 4).all())
-        cell = np.digitize(d["ydstogo"].to_numpy(), [1.5, 3.5, 6.5]) if four else (
-            (down - 1) * 3 + dist
+        cell = (
+            np.digitize(d["ydstogo"].to_numpy(), [1.5, 3.5, 6.5])
+            if four
+            else ((down - 1) * 3 + dist)
         )
         return np.column_stack([one] + [(cell == k).astype(float) for k in range(4 if four else 9)])
     raise ValueError(kind)
@@ -102,7 +104,9 @@ def predict(f: Frame, s: int, kind: str, decay: float, lam0: float, lams: float,
         one = np.ones((tr.sum(), 1))
         for _ in range(3):
             off_g = np.einsum("ij,ij->i", x[tr], beta[g])
-            gamma = fit_effects(one, f.z[tr] + off_g, y[tr], o, n, np.array([lam0]), w * (o != f.unknown))
+            gamma = fit_effects(
+                one, f.z[tr] + off_g, y[tr], o, n, np.array([lam0]), w * (o != f.unknown)
+            )
             off_o = gamma[o, 0]
             beta = fit_effects(x[tr], f.z[tr] + off_o, y[tr], g, n, lam, w)
     eff = beta[f.g[te]]
@@ -171,8 +175,10 @@ def card_features(f: Frame, seasons, decay: float = 0.8) -> np.ndarray:
                            np.array([30.0, 100.0, 100.0, 100.0]), w)  # fmt: skip
         oc = fit_effects(np.ones((tr.sum(), 1)), f.z[tr], f.y[tr], f.o[tr], f.n_units,
                          np.array([30.0]), w)  # fmt: skip
-        past = prof.filter(c("season") < s).group_by("unit").agg(
-            v=(c("surprise") * c("n")).sum() / c("n").sum()
+        past = (
+            prof.filter(c("season") < s)
+            .group_by("unit")
+            .agg(v=(c("surprise") * c("n")).sum() / c("n").sum())
         )
         surprise = dict(zip(past["unit"].to_list(), past["v"].to_list(), strict=True))
         calls = np.bincount(f.g[tr], minlength=f.n_units)

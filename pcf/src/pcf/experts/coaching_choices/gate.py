@@ -63,9 +63,11 @@ def frame(pr, f4, y_pr=None, y_f4=None) -> pl.DataFrame:
     """Every team-season from 2006 with a last season: its profile now and before, the kind of
     change (null: none) and the newcomer's earlier card."""
     t = _by_person(pr, f4, y_pr, y_f4)
-    now = t["pr_team"].select(
-        team="unit", season="season", proe="oe", readability="surprise"
-    ).join(t["f4_team"].select(team="unit", season="season", goe="oe"), on=["team", "season"])
+    now = (
+        t["pr_team"]
+        .select(team="unit", season="season", proe="oe", readability="surprise")
+        .join(t["f4_team"].select(team="unit", season="season", goe="oe"), on=["team", "season"])
+    )
     ev = _events(_key(pr))
     card = _newcomer_card(ev, t["pr"]).rename({"oe": "new_proe", "surprise": "new_readability"})
     goe = _newcomer_card(ev, t["f4"]).select("team", "season", new_goe="oe")
@@ -130,8 +132,11 @@ def run(pr: pl.DataFrame, f4: pl.DataFrame, seed: int = 752) -> dict:
     for _ in range(COPIES):
         e = changed(frame(pr, f4, S.draw(pr, "hc", rng), None))
         copies["readability"].append(
-            _gap(e["readability"].to_numpy(), e["readability_own"].to_numpy(),
-                 e["new_readability"].to_numpy())  # fmt: skip
+            _gap(
+                e["readability"].to_numpy(),
+                e["readability_own"].to_numpy(),
+                e["new_readability"].to_numpy(),
+            )  # fmt: skip
         )
         season = ev["season"].to_numpy()
         new = ev["new_aggressiveness"].to_numpy().copy()

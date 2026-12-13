@@ -16,7 +16,16 @@ from pcf.experts.coaching_choices import situation as S
 c = pl.col
 Z80 = 1.2816
 COPIES = 19
-MEASURES = ("go_rate", "goe", "proe", "readability", "fourth_readability", "dv", "dv_left", "dv_own")
+MEASURES = (
+    "go_rate",
+    "goe",
+    "proe",
+    "readability",
+    "fourth_readability",
+    "dv",
+    "dv_left",
+    "dv_own",
+)
 # measure -> which signal-free copy tests its repeat
 COPY_OF = {"goe": "league", "proe": "league", "go_rate": "league", "dv": "league",
            "readability": "own", "fourth_readability": "own"}  # fmt: skip
@@ -151,7 +160,9 @@ def repeats(pr, f4, unit: str, seed: int = 750, draws: int = 2000) -> dict[str, 
     return out
 
 
-def history(cards: pl.DataFrame, keys: pl.DataFrame, key_kind: str, window: int = 3) -> pl.DataFrame:
+def history(
+    cards: pl.DataFrame, keys: pl.DataFrame, key_kind: str, window: int = 3
+) -> pl.DataFrame:
     """The walk-forward forecast of each measure for season s from the key's earlier seasons.
 
     `cards`: (unit, season, measures) keyed as `key_kind` (a team or a coach); `keys`: (season,
@@ -181,8 +192,9 @@ def history(cards: pl.DataFrame, keys: pl.DataFrame, key_kind: str, window: int 
             mu = float(league[m].drop_nulls().mean())
             x = d[m].to_numpy().astype(float) - mu
             if fitted[m]:
-                fx, fy = np.concatenate([f[0] for f in fitted[m]]), np.concatenate(
-                    [f[1] for f in fitted[m]]
+                fx, fy = (
+                    np.concatenate([f[0] for f in fitted[m]]),
+                    np.concatenate([f[1] for f in fitted[m]]),
                 )
                 slope = float(np.clip(fx @ fy / max(fx @ fx, 1e-12), 0, 1))
             else:

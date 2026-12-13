@@ -21,7 +21,7 @@ STATE = ["diff", "seconds", "half_seconds", "yardline", "down", "togo", "to_off"
 PLAY_SECONDS = 7.0
 QUANTILES = (0.1, 0.3, 0.5, 0.7, 0.9)  # five equally likely outcomes per branch
 MAX_KICK = 64
-WP_TREES = {"max_iter": 250, "learning_rate": 0.08, "max_leaf_nodes": 63, "min_samples_leaf": 500,
+WP_TREES = {"max_iter": 100, "learning_rate": 0.05, "max_leaf_nodes": 15, "min_samples_leaf": 2000,
             "random_state": 0}  # fmt: skip
 
 

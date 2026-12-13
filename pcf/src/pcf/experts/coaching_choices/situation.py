@@ -97,9 +97,9 @@ def draw(df: pl.DataFrame, unit: str | None, rng: np.random.Generator) -> np.nda
     own average (exactly as readable as the model says); without, no coach effect at all."""
     p = df["p"].to_numpy()
     if unit is not None:
-        key = df.select(
-            k=c(unit).fill_null("?") + "|" + c("season").cast(pl.String)
-        )["k"].to_numpy()
+        key = df.select(k=c(unit).fill_null("?") + "|" + c("season").cast(pl.String))[
+            "k"
+        ].to_numpy()
         _, g = np.unique(key, return_inverse=True)
         z = logit(p)
         p = expit(z + intercepts(z, df["y"].to_numpy(), g, g.max() + 1)[g])

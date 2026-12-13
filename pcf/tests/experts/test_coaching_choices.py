@@ -44,8 +44,9 @@ def test_fit_effects_recovers_each_units_lean():
 
 
 def test_a_change_of_possession_flips_the_state():
-    st = {k: np.array([v]) for k, v in {"diff": 3.0, "seconds": 100.0, "half_seconds": 100.0,
-          "yardline": 40.0, "down": 4.0, "togo": 2.0, "to_off": 1.0, "to_def": 3.0}.items()}  # fmt: skip
+    start = {"diff": 3.0, "seconds": 100.0, "half_seconds": 100.0, "yardline": 40.0, "down": 4.0,
+             "togo": 2.0, "to_off": 1.0, "to_def": 3.0}  # fmt: skip
+    st = {k: np.array([v]) for k, v in start.items()}
     s = sim._after(st, keep=False, yardline=60.0, points=3.0)
     assert s["diff"][0] == -6.0
     assert (s["to_off"][0], s["to_def"][0]) == (3.0, 1.0)
