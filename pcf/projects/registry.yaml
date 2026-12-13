@@ -1031,11 +1031,22 @@ projects:
   - id: coaching-choices
     name: Coaching choices
     phase: 1
-    status: brief  # agreed 2026-12-11 (the CEO: "Yes, I agreed to the brief"); conditional on the causal gate I752; first look 2026-12-11: go; pass-or-run readability is a strong head-coach trait (H222 held with signal-free copies, failed by the letter); H223, H224 failed
+    status: validating  # built 2026-12-13: the causal gate I752 failed, so a descriptive coach card; awaiting the CEO's spot-check and merge
     horizon: next
-    cadence: [retrospective, in_season]
-    depends_on: [data-layer, timeline, environment, game-script]
+    cadence: [retrospective, offseason_events]
+    depends_on: [data-layer, timeline, snap-leverage]
     summary: "What a play-caller's decisions cause (retro 11's pitch C, from docs/COMPLEX_METHODS.md; picked by the CEO 2026-12-11: 'Let's do coaching choices now'). Fourth downs, two-point tries, the pass rate and coaching changes as treatments. Brief: projects/coaching-choices/BRIEF.md"
+    history_runs: {1: 2f4aaa9eb54740dbbf18842de6ef5631}  # outputs/coaching-choices/<run>/history.parquet (decision 0037)
+    interface:
+      inputs: "play.pbp, play.participation (defense, 2016 on) and game.schedule, 1999-2024; the coordinators table; play.leverage's cached fits; the 2025 vault closed"
+      outputs: "outputs/coaching-choices/<run_id>/: history.parquet (walk-forward: season, team, hc, unit, measure, mean, q10, q50, q90, key_kind team or hc), cards.parquet, policy.parquet with league_models.pkl, decisions.parquet, matchups.parquet (not a validated forecast), gains.parquet"
+      grain: team-season forecast; coach-season card; fourth-down decisions per play
+      interval: seasons 2005-2024 (cards 2002 on); once a season
+      cadence: retrospective, offseason_events
+      known_at: "a card: March after its season; a forecast row: September of its season"
+      model: "no champion. Calling policy held out 2019-2024 against the league situation model: pass or run +0.32% of log loss (coach slopes), go or kick +2.56% (team average; +1.69% of it the league's trend)"
+      how_to_use: "Descriptive, not causal (I752 failed). For a new head coach read the team rows. Trust the 80% ranges of pass rate over expected and readability only (the go measures run narrow). Train only on history.parquet (rule e)"
+      feeds: game-simulator (calling policy), the offseason board
 
   - id: crowd
     name: Crowd expert
@@ -1243,7 +1254,7 @@ projects:
     horizon: parking
     cadence: [in_season]
     depends_on: [pace]
-    summary: 4th-down aggressiveness and pass rate tied to the coach, following him across teams.
+    summary: "4th-down aggressiveness and pass rate tied to the coach, following him across teams. Replaced by coaching-choices (brief agreed 2026-12-11)."
 
   - id: referee-crews
     name: Referee crews

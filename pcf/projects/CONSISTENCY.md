@@ -730,3 +730,14 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | A back's targets a pass snap (D10, I678) | player (RB) | stayers 0.59, movers keep 60% (37 to 83) | n/a | consistent, mostly his (F657) |
 | player-style's 17 portable cells (player-style build) | player | stayers, movers and share kept per cell in `player-style/build/sort_walk.csv` (as of 2020 and 2024) | n/a | 7 of 17 still follow on 2021-2024 (F661) |
 | roles-archetypes v2's eight codes (PCA, shipped) | player (all positions) | halves r median 0.56 (4 of 6 active codes >= 0.5); 3 of 6 follow movers; player share about 0.46 within position | n/a | consistent, mostly his; carries are the team's match (F681, F683) |
+
+**Coach cards** (coaching-choices' build, 2026-12-13): per head coach and season; week r is odd against even weeks, season r is to the coach's next season (567 pairs), against the best of 19 signal-free copies.
+
+| Measure | Project | What it is | Week r | Season r | Verdict | Helps its target? | Note |
+|---|---|---|---|---|---|---|---|
+| Pass rate over expected (coach) | coaching-choices | Calls over the league situation model, downs 1-3 | 0.77 | 0.55 (copies 0.06) | trait | Yes, the policy | Same with the league level removed |
+| Readability, pass or run | coaching-choices | Log loss after his own average, less the expected | 0.52 | 0.56 (copies 0.06) | trait | Describes | |
+| Go rate (plain) | coaching-choices | Share of fourth downs gone for | 0.34 | 0.53 (copies 0.39) | trait | Yes, the policy | 0.33 with the league level removed |
+| Go rate over expected | coaching-choices | Against the situation model | 0.34 | 0.46 (copies 0.12) | trait | Yes | |
+| Decision value | coaching-choices | Win chance of his calls over the league's usual, a game | 0.20 | 0.27 (copies 0.09) | weak trait | No (results, tie) | r +0.50 with go over expected |
+| Readability, fourth down | coaching-choices | The same on go or kick | 0.06 | 0.12 (copies 0.10) | noise | No | |

@@ -28,6 +28,25 @@ Written 2026-12-13, before any run of the build. Claude's gut odds. The odds alr
 | I751, below the margin | on a game's pass rate over expected | 97% | +8% (+4% to +14%) |
 | Earlier seasons | the shipped rung reverses on 2010-2018 | 4% | |
 
+## Scored (2026-12-13, after the build)
+
+| Bet | Odds | Result |
+|---|---|---|
+| I752 as run | 40% | failed |
+| I752 readability / aggressiveness | 60% / 50% | -0.13 (below range) / -0.04 (inside) |
+| Head coaches, readability gap above zero | 70% | +0.12: held on the point, interval includes zero (inside) |
+| Card: PROE / go over expected / readability | 95 / 95 / 97% | held: r +0.55 / +0.46 / +0.56, all inside |
+| I750 repeats / pays | 55% / 10% | held +0.27 (inside) / failed +0.11% (inside) |
+| Rung 1 beats league | 97% | held, +0.24% (below range) |
+| Rung 2: pass or run / go or kick | 70% / 20% | held +0.08% (inside) / failed -0.06% (inside) |
+| Rung 3 / rung 4 ship | 35% / 25% | failed / failed (inside) |
+| I400 | 55% | held +0.23% (inside) |
+| I749 | 55% | held, r +0.33 (inside) |
+| H225 | 10% | failed -0.27% (below range) |
+| I751 margin / fourth downs / pass rate | 10 / 75 / 97% | failed +0.15% (inside) / failed -0.72% (below) / failed -0.88% (below) |
+| Shipped rung reverses on 2010-2018 | 4% | no |
+| Coach beats team at rung 1: pass or run / go or kick | 40% / 35% | failed -0.06% (inside) / failed -0.37% (inside) |
+
 ## Backlog ideas that fit (every build runs them)
 
 - **Run here:** I748, I749, I750, I751, I752 (named by the brief), and I400's forecast part (left with `play-caller`, which this expert replaces).

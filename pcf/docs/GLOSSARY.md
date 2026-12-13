@@ -293,3 +293,7 @@
 | **Job value** | A player's credited outcome for his job (QB: smoothed EPA a dropback; back: a carry; receiver: a target; pass rush: sacks and hits; run defense: tackles for loss; coverage: passes defended and picks), measured against his position group's rate and pooled over three seasons | voe RESULTS.md |
 | **The shipped sum (VOE)** | A team's roster sum of last season's job values by snap share: offense pooled QB, back and receiver; defense pass rush and run defense | voe RESULTS.md, decision 0076 |
 | **Unit term (VOE)** | Offensive plus-minus: a ridge fit of each play's smoothed EPA over expected on the eleven offensive players, summed for a team by snap share. Published, not summed: it is last season's team rating carried forward | voe RESULTS.md, decision 0076 |
+| **Situation model** | The league's chance of a call (pass, or go on fourth down) from the situation alone, fit on earlier seasons | coaching-choices BRIEF |
+| **Readability** (surprise) | How far a unit's calls stray from the situation model after its own average; low is easy to read | coaching-choices RESULTS |
+| **Decision value** | The win chance of the call made minus the league's usual call there, each priced with league-average execution | coaching-choices RESULTS |
+| **Coach card** | A coach's aggressiveness, readability and decision value by season, with 80% ranges | coaching-choices RESULTS |

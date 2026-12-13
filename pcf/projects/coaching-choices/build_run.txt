@@ -13,48 +13,48 @@ data: 1,171,875 plays 1999-2024; 730,280 pass-or-run and 87,394 fourth-down call
   defensive coordinators (5+ rushers), readability: n 19, newcomer r +0.371, own r +0.074, gap +0.297 (-0.118 to +0.842)
   defensive coordinators (5+ rushers), aggressiveness: n 19, newcomer r +0.404, own r +0.276, gap +0.128 (-0.593 to +0.654)
 
-== The coach card (102s) ==
-decision value per call (win-chance points): mean +0.072, left on the table -1.514
-  on high-stakes fourth downs (play.leverage, top fifth of 2002-2018): +0.213 and -1.908 over 18,358 calls
+== The coach card (98s) ==
+decision value per call (win-chance points): mean +0.051, left on the table -0.690
+  on high-stakes fourth downs (play.leverage, top fifth of 2002-2018): +0.142 and -0.959 over 18,358 calls
   head coach go_rate           : repeats r +0.53 (+0.47 to +0.58), 567 pairs; odd-even weeks +0.34; copies' best +0.39; beats them
   head coach goe               : repeats r +0.46 (+0.39 to +0.52), 567 pairs; odd-even weeks +0.34; copies' best +0.12; beats them
   head coach proe              : repeats r +0.55 (+0.49 to +0.60), 567 pairs; odd-even weeks +0.77; copies' best +0.06; beats them
   head coach readability       : repeats r +0.56 (+0.51 to +0.61), 567 pairs; odd-even weeks +0.52; copies' best +0.06; beats them
   head coach fourth_readability: repeats r +0.12 (+0.06 to +0.18), 567 pairs; odd-even weeks +0.06; copies' best +0.10; beats them
-  head coach dv                : repeats r +0.22 (+0.15 to +0.29), 567 pairs; odd-even weeks +0.09; copies' best +0.05; beats them
-  head coach dv_left           : repeats r +0.14 (+0.07 to +0.20), 567 pairs; odd-even weeks +0.19
-  head coach dv_own            : repeats r +0.23 (+0.16 to +0.30), 567 pairs; odd-even weeks +0.11
+  head coach dv                : repeats r +0.27 (+0.20 to +0.34), 567 pairs; odd-even weeks +0.20; copies' best +0.09; beats them
+  head coach dv_left           : repeats r +0.30 (+0.24 to +0.36), 567 pairs; odd-even weeks +0.21
+  head coach dv_own            : repeats r +0.29 (+0.22 to +0.36), 567 pairs; odd-even weeks +0.22
   head coach go_rate      with each season's league level removed: repeats r +0.33
   head coach goe          with each season's league level removed: repeats r +0.42
   head coach proe         with each season's league level removed: repeats r +0.55
   head coach readability  with each season's league level removed: repeats r +0.55
-  head coach dv           with each season's league level removed: repeats r +0.20
-  decision value's link to go rate over expected, same coach-season: r +0.40
+  head coach dv           with each season's league level removed: repeats r +0.24
+  decision value's link to go rate over expected, same coach-season: r +0.50
 
-== The walk-forward card (201s) ==
+== The walk-forward card (172s) ==
   3-season league    team go_rate      2019-2024: absolute miss 0.0394 against the league's 0.0445 (+11%); 80% range holds 71% of 192
   3-season league    team goe          2019-2024: absolute miss 0.0289 against the league's 0.0330 (+12%); 80% range holds 62% of 192
   3-season league    team proe         2019-2024: absolute miss 0.0306 against the league's 0.0371 (+17%); 80% range holds 81% of 192
   3-season league    team readability  2019-2024: absolute miss 0.0188 against the league's 0.0210 (+10%); 80% range holds 77% of 192
-  3-season league    team dv           2019-2024: absolute miss 0.0096 against the league's 0.0098 (+2%); 80% range holds 66% of 192
+  3-season league    team dv           2019-2024: absolute miss 0.0060 against the league's 0.0064 (+6%); 80% range holds 74% of 192
   3-season league    hc   go_rate      2019-2024: absolute miss 0.0411 against the league's 0.0456 (+10%); 80% range holds 70% of 191
   3-season league    hc   goe          2019-2024: absolute miss 0.0298 against the league's 0.0333 (+10%); 80% range holds 63% of 191
   3-season league    hc   proe         2019-2024: absolute miss 0.0313 against the league's 0.0361 (+13%); 80% range holds 81% of 191
   3-season league    hc   readability  2019-2024: absolute miss 0.0187 against the league's 0.0212 (+12%); 80% range holds 79% of 191
-  3-season league    hc   dv           2019-2024: absolute miss 0.0097 against the league's 0.0101 (+3%); 80% range holds 65% of 191
+  3-season league    hc   dv           2019-2024: absolute miss 0.0063 against the league's 0.0067 (+6%); 80% range holds 74% of 191
   last-season league team go_rate      2019-2024: absolute miss 0.0381 against the league's 0.0425 (+10%); 80% range holds 70% of 192
   last-season league team goe          2019-2024: absolute miss 0.0280 against the league's 0.0313 (+10%); 80% range holds 65% of 192
   last-season league team proe         2019-2024: absolute miss 0.0306 against the league's 0.0370 (+17%); 80% range holds 83% of 192
   last-season league team readability  2019-2024: absolute miss 0.0190 against the league's 0.0212 (+10%); 80% range holds 76% of 192
-  last-season league team dv           2019-2024: absolute miss 0.0094 against the league's 0.0097 (+3%); 80% range holds 68% of 192
+  last-season league team dv           2019-2024: absolute miss 0.0059 against the league's 0.0063 (+7%); 80% range holds 75% of 192
   last-season league hc   go_rate      2019-2024: absolute miss 0.0395 against the league's 0.0435 (+9%); 80% range holds 69% of 191
   last-season league hc   goe          2019-2024: absolute miss 0.0284 against the league's 0.0313 (+9%); 80% range holds 66% of 191
   last-season league hc   proe         2019-2024: absolute miss 0.0315 against the league's 0.0364 (+13%); 80% range holds 82% of 191
   last-season league hc   readability  2019-2024: absolute miss 0.0186 against the league's 0.0214 (+13%); 80% range holds 77% of 191
-  last-season league hc   dv           2019-2024: absolute miss 0.0095 against the league's 0.0100 (+4%); 80% range holds 69% of 191
+  last-season league hc   dv           2019-2024: absolute miss 0.0062 against the league's 0.0066 (+6%); 80% range holds 74% of 191
 
-== The calling policy's ladder (206s) ==
--- pass or run (2206s)
+== The calling policy's ladder (177s) ==
+-- pass or run (2238s)
 rung 1 key, chosen on 2010-2018: hc (hc +0.303%, team +0.258%)
 team-keyed against coach-keyed rung 1, held out: +0.06% (+0.02 to +0.10) (positive: the team's own seasons forecast better)
   rung 3 clears 2019-2024 but reverses on 2010-2018: blocked (charter, W14)
@@ -88,7 +88,7 @@ team-keyed against coach-keyed rung 1, held out: +0.06% (+0.02 to +0.10) (positi
 │ 7   ┆ 18784 ┆ 0.747461  ┆ 0.748563 │
 │ 8   ┆ 17232 ┆ 0.85045   ┆ 0.847377 │
 │ 9   ┆ 36625 ┆ 0.956958  ┆ 0.956778 │
-└─────┴───────┴───────────┴──────────┘, 'error': 0.5098300757257861, 'slope': 1.0017778941926765, 'passed': True}
+└─────┴───────┴───────────┴──────────┘, 'error': 0.5098300757257855, 'slope': 1.0017778941926765, 'passed': True}
   gains per season (% of the lower side's log loss):
     1 vs league       10:+0.68 11:+0.68 12:+0.03 13:+0.35 14:+0.32 15:+0.28 16:+0.24 17:-0.01 18:+0.14 19:+0.16 20:+0.00 21:+0.51 22:+0.41 23:+0.21 24:+0.12
     2 vs 1            10:-0.04 11:+0.09 12:+0.06 13:+0.11 14:+0.07 15:+0.15 16:+0.04 17:+0.02 18:+0.04 19:+0.07 20:+0.33 21:+0.01 22:+0.12 23:-0.01 24:-0.02
@@ -97,7 +97,7 @@ team-keyed against coach-keyed rung 1, held out: +0.06% (+0.02 to +0.10) (positi
     bins vs 1         10:+0.18 11:+0.03 12:+0.11 13:+0.05 14:+0.11 15:+0.15 16:+0.11 17:+0.12 18:+0.14 19:+0.17 20:+0.37 21:+0.31 22:+0.30 23:+0.13 24:+0.11
     shipped vs league 10:+0.64 11:+0.78 12:+0.10 13:+0.46 14:+0.39 15:+0.43 16:+0.29 17:+0.02 18:+0.18 19:+0.23 20:+0.33 21:+0.53 22:+0.52 23:+0.20 24:+0.10
     shipped vs drift  10:+0.58 11:+0.72 12:-0.02 13:+0.33 14:+0.34 15:+0.39 16:+0.29 17:+0.07 18:+0.16 19:+0.22 20:+0.30 21:+0.54 22:+0.58 23:+0.20 24:+0.09
--- go or kick (2288s)
+-- go or kick (2318s)
 rung 1 key, chosen on 2010-2018: team (hc +0.209%, team +0.248%)
 team-keyed against coach-keyed rung 1, held out: +0.37% (+0.14 to +0.62) (positive: the team's own seasons forecast better)
   1-hc vs league         held 2019-2024 +2.20% (+1.70 to +2.69); earlier 2010-2018 +0.21% (+0.05 to +0.38)
@@ -128,7 +128,7 @@ team-keyed against coach-keyed rung 1, held out: +0.37% (+0.14 to +0.62) (positi
 │ 7   ┆ 572   ┆ 0.752832  ┆ 0.762238  │
 │ 8   ┆ 788   ┆ 0.854916  ┆ 0.861675  │
 │ 9   ┆ 1417  ┆ 0.951163  ┆ 0.964008  │
-└─────┴───────┴───────────┴───────────┘, 'error': 0.779108350610735, 'slope': 0.9887165202031324, 'passed': True}
+└─────┴───────┴───────────┴───────────┘, 'error': 0.7791083506107337, 'slope': 0.9887165202031324, 'passed': True}
   gains per season (% of the lower side's log loss):
     1 vs league       10:+0.86 11:-0.63 12:+0.09 13:+0.09 14:-0.07 15:+0.07 16:-0.09 17:+0.38 18:+1.40 19:+2.84 20:+4.18 21:+4.36 22:+0.72 23:+2.06 24:+1.05
     2 vs 1            10:-0.01 11:-0.02 12:-0.11 13:+0.03 14:+0.73 15:+0.50 16:+0.44 17:+0.15 18:-0.23 19:+0.00 20:+0.11 21:-0.53 22:+0.00 23:+0.05 24:+0.08
@@ -138,10 +138,10 @@ team-keyed against coach-keyed rung 1, held out: +0.37% (+0.14 to +0.62) (positi
     shipped vs league 10:+0.86 11:-0.63 12:+0.09 13:+0.09 14:-0.07 15:+0.07 16:-0.09 17:+0.38 18:+1.40 19:+2.84 20:+4.18 21:+4.36 22:+0.72 23:+2.06 24:+1.05
     shipped vs drift  10:+1.36 11:-0.31 12:-0.03 13:+0.27 14:-0.12 15:-0.03 16:-0.53 17:+0.18 18:+0.10 19:-0.16 20:-0.34 21:-1.23 22:+4.30 23:+1.79 24:+0.81
 
-== I749: coordinator to head coach (2288s) ==
+== I749: coordinator to head coach (2318s) ==
   {'r': 0.3289830114049729, 'lo': 0.06729957279428017, 'hi': 0.545720217337342, 'n': 57, 'n_oc': 29, 'copies_max': 0.22049491478514896, 'holds': True}
 
-== Matchups (2339s) ==
+== Matchups (2367s) ==
 games 2006-2024: 4927; held out 2019-2024: 1599
   I751 cards on margin_res            : +0.15% (-0.03 to +0.33) of squared error; copies' best +0.16%; slopes [0.259, 0.172, -0.073, -0.135]; fails
       per season 19:+0.09 20:+0.09 21:+0.11 22:+0.14 23:+0.13 24:+0.36
@@ -166,9 +166,9 @@ games 2006-2024: 4927; held out 2019-2024: 1599
   H225 combo_literal on margin_res    : -0.02% (-0.13 to +0.09) of squared error; copies' best +0.24%; slopes [0.118]; fails
       per season 19:-0.02 20:+0.03 21:-0.12 22:+0.31 23:-0.16 24:-0.04
   read: the cards' forecast of the spread itself: +0.88% (+0.28 to +1.49) of squared error; copies' best +0.31%
-  I750 pays: home win beside the market's pregame chance, log loss +0.07% (-0.04 to +0.18)
+  I750 pays: home win beside the market's pregame chance, log loss +0.11% (-0.14 to +0.35)
 
 == Leakage checks ==
   {'situation_future_deletion': True, 'card_future_deletion': True, 'policy_test_label_perturbation': True}
 
-run 96c54ad8fddf4d7787127b3649fdd9bf; outputs in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\outputs\coaching-choices\96c54ad8fddf4d7787127b3649fdd9bf (2355s)
+run 2f4aaa9eb54740dbbf18842de6ef5631; outputs in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\outputs\coaching-choices\2f4aaa9eb54740dbbf18842de6ef5631 (2387s)
