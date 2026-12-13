@@ -1057,6 +1057,15 @@ projects:
       how_to_use: "Descriptive, not causal (I752 failed). For a new head coach read the team rows. Trust the 80% ranges of pass rate over expected and readability only (the go measures run narrow). Train only on history.parquet (rule e)"
       feeds: game-simulator (calling policy), the offseason board
 
+  - id: war
+    name: PCF WAR (wins above replacement)
+    phase: 2
+    status: idea  # picked by the CEO 2026-12-13 at retro 12; the kickoff comes next
+    horizon: next
+    cadence: [retrospective, in_season]
+    depends_on: [voe, qb-talent, line-play, dline-play, availability]
+    summary: "What every player is worth, in points and wins, in one currency across positions (the CEO, 2026-12-13: \"the next thing that I want to work on is the wins above replacement model\"). Pitch A of docs/COMPLEX_METHODS.md (pcf/complex-methods): credited values turned into points through a team model, checked by knockouts (the matched-absence design should find a team losing about what a missing player was worth), movers and unannounced absences; two of three designs must agree. Joins VOE's job values (F440-F443), qb-talent's points, the line ratings, availability, I603/F633 and replacement level (F445). Go 70%; used downstream 40%."
+
   - id: known-truths
     name: Known truths (positive controls)
     phase: 1

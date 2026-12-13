@@ -170,6 +170,19 @@ Train an agent on 1.2 million plays to learn the best call in every situation, a
 - Two of two causal gates failed. The always-explore-causality rule worked as designed (each brief fell back cleanly), but P37 says gates on the obvious treatments will keep failing. Should the next causal gate be chosen where assignment is near random (rules, weather, referees)?
 - Hunches H223 and H224 have waited two days for a close. Should a proposed verdict close itself after the next reply, unless the CEO says otherwise?
 
+### The CEO's answers (2026-12-13)
+
+> "1 yes close as proposed. 2; yes I approve of both. 3; yes wait for the money expert. 4; the next thing that I want to work on is the wins above replacement model. 5; yes. 6; yes merge retro 12 into main"
+
+- **H223 and H224 closed failed**, as proposed.
+- **W37 (a planted-effect check for every new null) and W38 (increment bets start shrunk) are accepted**, written into `CLAUDE.md`.
+- **H18 waits for the `money` expert** (pitch G); it has no other home.
+- **The pick: PCF WAR** (pitch A, from `docs/COMPLEX_METHODS.md` on `pcf/complex-methods`): what every player is worth in points and wins, checked by knockouts. It enters the registry as `war` (`idea`, horizon next) and the roadmap, and goes through the kickoff (W34's first guard). Retro 12's pitches H, I, J and the bad one, and the older D-G, are not picked; they can come back. `known-truths` stays next.
+- **W39 is accepted** (the fifth question): a proposed hunch verdict closes itself after the CEO's next reply unless the CEO objects (`CLAUDE.md`, the hunch scoreboard).
+- **Merge:** retro 12 merges into main (the CEO's yes). Not pushed.
+
+---
+
 ## Retro 11 (2026-12-10)
 
 > The CEO, 2026-12-10, on what to work on next: "do we have a retro that's due, or should we work on something else?" Then: "Do this task here: 'Retro 11'".
