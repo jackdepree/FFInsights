@@ -9,6 +9,167 @@
 
 ---
 
+## Retro 12 (2026-12-13)
+
+**Why now:** the builds rule. Three builds finished since retro 11: `roles-archetypes-v2` (merged 436ca0a, 2026-12-12; its own bets were scored at retro 11), `draft-slot` (merged f87eea6) and `coaching-choices` (merged 522ff70); batches C3 and C4 ran (2026-12-12). The CEO, 2026-12-13: "Yes, start retro 12 now".
+
+**Read:** H215-H225; the 21 ideas closed since retro 11; both builds' `BUILD_BETS.md`, `RESULTS.md` and spot-checks; C3 and C4; F680-F728. Scripts in [`retro/explore/`](retro/explore/): `retro12_calibration`, `retro12_costs`, `retro12_rehearsal` (each `.py` and `.txt`).
+
+**What we expected (W16):** retro 11 again: Claude's ideas pay about half their odds; P36 says interactions fail; and the two new things since, pre-registered causal gates (the CEO's always-explore-causality rule), were untested ground.
+
+### 1. The backlog, sorted (2026-12-13)
+
+**53 ideas were open** before this retro; **59 after it**: eight dreams in (I784-I791, D12), two closed "not planned" (I150, I241). W33's parse flags nothing.
+
+**The homes (W24), checked.** Every home is an unrun build or batch except two:
+- **`team-strength` is parked**, so its build isn't a home: **I380, I381, I382, I384, I411, I419, I420 re-homed to a new night batch, N21 (changes: a new QB or a new coach)**. They share the change frames (N4's shift tables, the staff table, now the coach card). Back to `team-strength` if the CEO unparks it.
+- **Market's exploration ran** (on `pcf/market`, which the CEO parked): **I150 and I241 closed, not planned**; reopen with `market`.
+
+**Where the open ideas wait:** the game simulator's build 9 (I255, I443, I521, I587, I780-I783: the largest queue, and a pitch below), `player-opportunity`'s next round 7, N11 (after 2026) 7, N21 7, N20 6, D12 8, D11 3, `career-snaps` 3, other experts' next builds 9.
+
+**The verdict sweep (W29):**
+- **H223 and H224** (coaching-choices' first look): proposed failed, **waiting for the CEO's close**.
+- **H214** (schemes blur positions): unrun, homed in N19 on the unmerged `pcf/scheme-ambiguity`.
+- **H141**: the CEO keeps it open for the game-plan part.
+- **H18** (schemes predict who teams sign): open since retro 4 with **no unrun home**; it fits pitch G (`money`) if that's picked. The CEO's to home or close.
+
+### 2. How the predictions scored ([`retro12_calibration.txt`](retro/explore/retro12_calibration.txt))
+
+**The CEO: 11 hunches, 4 held, at 39% average odds; Brier 0.226** (retro 11: 5 of 19 at 47%, 0.181). Claude's number on the same 11: 44%, Brier 0.165.
+- **Draft-slot (H215-H221): 3 of 7 at 46%.** The big misses were confident: H219 at 60% (tight ends grow into their slot: real in part, failed as worded) and H215 at 40% (a jump at the round line). H220 at 90% held.
+- **Coaching (H222-H225): 1 of 4 at 26%, Brier 0.127.** Low odds, and right to be low; H222 (40%) held.
+- **Conditional claims: 1 of 4** (H217 held at the exploration and then shrank to nothing at the build, B8 +0.01%).
+
+**Claude's ideas: 8 of 21 paid (38%) at 47%; Brier 0.183.**
+- **Below 35%: 0 of 6 at 22%.** The low bets are honest.
+- **35-55%: 5.5 of 10 at 46%.** Right.
+- **56% and up: 2.5 of 5 at 77%.** Overconfident: I742 (75%, the room adds to the pick), I752 (65%, the causal gate) and I748 (70%, held in part).
+- **Dreams 2 of 5 (40%) against project ideas 6 of 16 (38%).** W25's floor holds (dreams at least half as often).
+
+**The builds' own bets: 12.5 of 28 (45%) at 63%; Brier 0.159.** Bets at 90%+: 8 of 9 (I751's 97% on the pass rate missed: the coach cards don't forecast a game's calls beyond the league's level). Coaching-choices' bets ran hot: 7.5 of 19 at 61%.
+
+**Sizes: 47 of 57 inside their 80% ranges (82%)**, the fourth retro running near 80%. Misses: seven below (I752 readability, rung 1, H225, I751 twice, I742, I746, I732) and two above (I740, H222's pass or run).
+
+**P34 (new sources, outcomes and designs pay more): failed again.** New 4.5 of 14 (32%), old 3.5 of 7 (50%). Retired as a pattern (below).
+
+**The process (W18; [`retro12_costs.txt`](retro/explore/retro12_costs.txt)).** Since retro 11: 433 messages, 3.7M fresh input tokens, 94M cached, 0.6M output. By folder: this strategy chat (two kickoffs, two explorations, the brief) about 32M; the two builds about 30M; **merges about 26M (27%)**, the third retro running near a quarter. The folder labels misfile some lines (the main checkout's branch, `cline/c2`, leaks into others), so these are rough.
+
+**Results that changed on a check or a re-run: five, in two builds.**
+1. **H217:** +2.1% at the exploration, +0.01% at the build, held in part at the CEO's spot-check.
+2. **H222:** failed by its pass rule's letter, held with signal-free copies (the copies kept the trait).
+3. **I752:** the build read it as "the newcomer's card doesn't say what changes" (F720); the spot-check found re-hired head coaches carry theirs (+0.43, +0.56).
+4. **Draft-slot's share of zero rows**, corrected after the first write-up (23b787c).
+5. **F726** didn't reproduce at this retro's rehearsal (below).
+
+### 3. The ideas homed here, run
+
+None (W7: every open idea needs a build's code or a batch's harness).
+
+### 4. The patterns, updated
+
+- **P36 (interactions): 0 for 9 at the bar that counts.** Since retro 11: H221 (draft capital x vacancy, the sign reversed), I746 (bold play), H225 (the coach matchup); and H217's position x pick slopes vanished at the build (+2.1% to +0.01%). **It predicts** the next interaction fails too; W35's selection check stands.
+- **P37 (new): pre-registered causal gates fail on free data, because the obvious input already prices the treatment.** The pick prices the room (H221, I742, I744); the team's last season prices the newcomer (I752). Two of two gates failed; of the explorations' causal tests, 1 of 6 held (I743, and it's descriptive: need predicts picks). What survives is a narrower, cleaner group: re-hired head coaches bring their habits (the spot-check). **It predicts** a causal gate passes only where the treatment is assigned outside the obvious input's reach: rule changes, weather, referee assignments, the schedule. That is the known-truths project's ground, and pitch F's.
+- **P38 (new): traits keep; increments shrink.** Levels and repeats found at an exploration hold at the build (the pick and position explain 41% of held-out rookie usage at the exploration; the build gains 39.9% over the position average; readability r +0.57, then +0.56). Increments beside a strong baseline lose most of their size: H217 +2.1% to +0.01%; I748 bet +0.3%, got +0.08%; rung 1 bet +0.6%, got +0.24%. **It predicts** an exploration increment under +1% beside a strong baseline arrives at a build under +0.3% (W38 below).
+- **P39 (new, about method): two null-design faults in two retros.** C2's 19 copies could never pass Benjamini-Hochberg; H222's copies shuffled within situation bins and kept the trait; and F728's trend trap made a coach trait look 11% better. A shuffled null can keep the signal it's meant to erase. **It predicts** the next new null has a fault unless it's tried on a planted effect first (W37 below; the known-truths project).
+- **P33 (style travels, efficiency doesn't): holds.** F687 (a receiver's depth of target is his, not sorting), readability follows the head coach (H222, F721), F691 (a defensive coordinator carries his side's team part).
+- **P31 (Elo and the market are a wall at the margin): holds.** H224, H225, I750's "pays" and I751's margin all tie or fail.
+- **P34: retired.** It failed both forward tests (22% against 23% at retro 11; 32% against 50% here).
+- **Claude's calibration:** honest below 35%, overconfident above 55% (2.5 of 5 at 77%) for the second retro running.
+
+### 5. Rehearsal ([`retro12_rehearsal.py`](retro/explore/retro12_rehearsal.py), output [`.txt`](retro/explore/retro12_rehearsal.txt))
+
+**One conflict:** F726 (readability follows a man from coordinator to head coach on another team, r +0.33, copies +0.22, 57 pairs) against the I752 spot-check (34 head coaches whose card came from coordinator jobs carry nothing once the new team's past is held, +0.03). **Re-run in the first look's frame:**
+
+| Who | n | r (90%) | Newcomer, team's past held (90%) | Team's past | Signal-free copies' best |
+|---|---|---|---|---|---|
+| Coordinator, then head coach on another team | 32 | +0.08 (-0.22 to +0.40) | -0.03 (-0.30 to +0.30) | +0.27 | r +0.22, weight +0.22 |
+| Re-hired head coaches | 27 | +0.52 (+0.21 to +0.75) | +0.54 (+0.19 to +0.81) | -0.20 | r +0.51, weight +0.51 |
+
+**F726 is marked unclear** (its row says why): the coordinator path doesn't reproduce, and the spot-check agrees. A coordinator's calls belonged partly to his head coach. **The re-hired head coaches point the same way as the spot-check** (+0.54 against +0.43), but 27 coaches can't clear signal-free copies (+0.51), so F720's note now says the lead is still a lead. D12's I791 tests it as a forecast.
+
+### 6. Dreaming
+
+Eight dreams (W25), at least one through each lens; all in `IDEAS.md` with odds and ranges, homed in **D12**:
+
+| # | Lens | Dream | Odds | Middle (80% range) |
+|---|---|---|---|---|
+| I784 | (a) | Readability of the whole game plan: personnel, formation, motion, play action | 50% | r +0.35 (+0.10 to +0.55) |
+| I785 | (b) | H224 flipped: the game's swing is set before kickoff (spread and total) | 65% | r +0.30 (+0.15 to +0.45) |
+| I786 | (c) | The coach's pass lean beside the rookie prior (coach and player levels, added) | 30% | +1% (-0.5% to +3%) |
+| I787 | (d) | A coach's repertoire narrows with tenure (chess openings; dose-response) | 35% | -1.5 thousandths a year (-4 to +1) |
+| I788 | (e) | F721 attacked: pass lean is partly the quarterback's | 30% it breaks | kept 70% (40% to 95%) |
+| I789 | (f) | Unreadable coaches win the close ones | 8% | +1 point per sd (-2 to +4) |
+| I790 | (g) | `load_officials`: a crew's flag rates move passing yards (pitch F's go test) | 25% | +0.3% (-0.2% to +1.0%) |
+| I791 | (b) | I752 flipped: a re-hired head coach's old card as a day-one prior | 50% | +0.15% (-0.05% to +0.4%) |
+
+### 7. Pitches: new experts
+
+**First, retro 11's pitches, scored** (W34's second guard):
+
+| Pitch | Picked | Explored | Built | Used downstream | The odds then |
+|---|---|---|---|---|---|
+| B. `draft-slot` | yes | go | yes: the rookie usage prior (the causal gate I744 failed), ships flagged | not yet: `player-opportunity`'s next round reads it (I760) | go 65% (right); used 35% (pending) |
+| C. coaching choices | yes | go | yes: a descriptive coach card (the gate I752 failed) | not yet: the game simulator would read its calling policy | go 60% (right); used 25% (pending) |
+| A, D, E, F, G and the bad one | no | | | | |
+
+**The record over retros 10 and 11: 5 of 10 picked, 4 go, 3 built, 0 used downstream yet.** Picking filters now (2 of 7 at retro 11). Nothing a pitch built has fed another model yet; the game simulator is where three of them would land.
+
+**Known truths** (`known-truths`) is the CEO's own idea, not a pitch (2026-12-12; a project 2026-12-13), and goes to its kickoff after this retro. From here it's scored beside the pitches as "the CEO's".
+
+**Still open, unchanged (one line each; full text at retro 11):** A, PCF WAR; D, one learned expectation for every play; **E, allocation** (now with two inputs it lacked: draft-slot's rookie prior and the coach card); F, referee crews as an instrument (D12's I790 is its cheap go test); G, money (H18 fits it).
+
+**This retro's pitches** (unranked: a taste call):
+
+#### H. `game-simulator` v0: one engine for every joint outcome (a design and a target we haven't used)
+
+- **The gap.** Every forecast PCF makes is one number at a time. Props, same-game parlays, DFS stacks and fantasy ranges need the joint distribution: if the QB throws for 350, the receivers' yards move with him. Nothing in PCF can say that.
+- **What it joins:** nine ideas waiting for it (I255, I443, I521, I587, I780-I783); the coach's calling policy (F723); the rookie prior (F700); decision value's one-step simulator (F722); pace, environment, game-script; P38 (levels keep, so a simulator built from levels should hold up).
+- **The method.** **Causal and exploratory:** a drive-level Monte Carlo: each call from the coach's policy, each outcome from league outcome models fit on earlier seasons, thousands of games per matchup. Validated by **calibration against the market** (P31 says matching the closing total and props is the bar, not beating them) and by **known-truths' positive controls** (simulate the 2015 extra-point move and check it shows).
+- **It feeds:** props, DFS, fantasy ranges, betting correlations. **Cadence:** `in_season`.
+- **What we expect:** like a flight simulator: no single part is new, but only the whole tells you how the parts move together.
+- **The odds:** go 75% (the inputs exist); used downstream 50%.
+- **The case against:** errors compound over a drive; a simulator that matches the market adds nothing new on its own, and its value lies in the correlations, which are hard to validate.
+
+#### I. `play-caller`: who calls the plays (a design we haven't used: a latent class)
+
+- **The gap.** The coach card is keyed to the head coach, but coordinator cards don't carry to new jobs (the spot-check; F726, now unclear), which says a coordinator's calls were partly his head coach's. We can't say who calls the plays, and free data never states it.
+- **What it joins:** H222, F721, F691, F726, I731, I749, the spot-check; `play-caller` (parked) and the coach card.
+- **The method.** **Causal:** mid-season coordinator and head-coach changes (the staff table dates them) as natural experiments: whose history does the offense's readability and pass lean jump toward? **Exploratory:** a latent-class model per team-season (the head coach calls, or the coordinator does), fit on the two men's histories, checked on the few public cases the CEO knows.
+- **It feeds:** the coach card's key, the simulator's calling policy. **Cadence:** `retrospective`.
+- **The odds:** go 55%; used downstream 25%.
+- **The case against:** mid-season changes are few, and two noisy traits may not separate two people.
+
+#### J. `end-game`: the decisions in the last two minutes (a target we haven't used)
+
+- **The gap.** Decision value (F722) covers fourth downs. The clock decisions (timeouts, kneels, the two-minute drill, going for two late) are where the win chance moves most per call, and nothing grades them.
+- **What it joins:** the CEO's "grade the decision, not the result" and "simulate trees of outcomes" (coaching-choices); `play.leverage`; F722; H162 (fourth downs real and measurable).
+- **The method.** The simulator's trees (pitch H's engine) price each late-game option with league-average execution; the coach's decision value over the last two minutes repeats or doesn't. **Exploratory:** reinforcement learning's value of a state, estimated from the play-by-play, as a check on the simulator.
+- **It feeds:** the coach card, live betting's late lines (a non-goal for now), the simulator. **Cadence:** `retrospective`.
+- **The odds:** go 55%; used downstream 15%.
+- **The case against:** few late-game decisions a season per coach; decision value already repeats only weakly (r +0.27).
+
+#### The tempting but bad one: an offline reinforcement-learning play-caller
+
+Train an agent on 1.2 million plays to learn the best call in every situation, and grade every coach against it. **Why it's bad now:** P37 and P36 together. The data only shows the calls coaches chose, in the spots they chose them; an agent learned from it inherits that confounding and has no way to see a call nobody makes. It would be a method on old columns (P4) claiming to answer a causal question the gates just failed twice. The CEO's simulated trees (J) ask the same question with league-average execution stated outright.
+
+### 8. New ideas and predictions
+
+- **No new step-8 ideas:** the dreams and pitches carry this retro's ideas. Every open idea and hunch carries its odds in its own row.
+
+### 9. The findings table
+
+- **F726 marked unclear** (step 5); **F720's note** updated. The builds added F700-F728 at their done steps; nothing else settled here.
+
+### 10. How we're working
+
+**W37: a planted-effect check for every new null.** Before a test's shuffled copies (or any new null) are trusted, they're run once on the real data with a known fake effect planted in it (a coach made 5% more aggressive, a receiver given a fixed extra share), and must find it at about its size, and find nothing when nothing's planted. It costs minutes; it would have caught both of P39's faults. Until the known-truths project ships a shared tool for it, each test plants its own.
+
+**W38: an exploration's increment goes into the build's bets shrunk.** When a build bets on an increment its exploration measured beside a strong baseline, the bet's middle starts at a fifth of the exploration's size (P38), unless the build says why not.
+
+**Questions, not proposals:**
+- Two of two causal gates failed. The always-explore-causality rule worked as designed (each brief fell back cleanly), but P37 says gates on the obvious treatments will keep failing. Should the next causal gate be chosen where assignment is near random (rules, weather, referees)?
+- Hunches H223 and H224 have waited two days for a close. Should a proposed verdict close itself after the next reply, unless the CEO says otherwise?
+
 ## Retro 11 (2026-12-10)
 
 > The CEO, 2026-12-10, on what to work on next: "do we have a retro that's due, or should we work on something else?" Then: "Do this task here: 'Retro 11'".

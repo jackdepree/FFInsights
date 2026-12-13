@@ -1,0 +1,109 @@
+== The CEO's hunches since retro 11 ==
+  all                                            n  11  held  4.0 ( 36%)  average odds  39%  Brier 0.226
+  claims                                         n  10  held  4.0 ( 40%)  average odds  40%  Brier 0.243
+  conditional                                    n   4  held  1.0 ( 25%)  average odds  34%  Brier 0.296
+  additive                                       n   7  held  3.0 ( 43%)  average odds  41%  Brier 0.186
+  draft-slot (H215-H221)                         n   7  held  3.0 ( 43%)  average odds  46%  Brier 0.283
+  coaching-choices (H222-H225)                   n   4  held  1.0 ( 25%)  average odds  26%  Brier 0.127
+
+== Claude's number on the same hunches ==
+  all                                            n  11  held  4.0 ( 36%)  average odds  44%  Brier 0.165
+  conditional                                    n   4  held  1.0 ( 25%)  average odds  43%  Brier 0.206
+
+== Claude's ideas closed since retro 11 ==
+  all                                            n  21  held  8.0 ( 38%)  average odds  47%  Brier 0.183
+  project                                        n  16  held  6.0 ( 38%)  average odds  51%  Brier 0.173
+  dream                                          n   5  held  2.0 ( 40%)  average odds  33%  Brier 0.216
+  odds 0-34%                                     n   6  held  0.0 (  0%)  average odds  22%  Brier 0.053
+  odds 35-55%                                    n  10  held  5.5 ( 55%)  average odds  46%  Brier 0.246
+  odds 56-100%                                   n   5  held  2.5 ( 50%)  average odds  77%  Brier 0.213
+  draft-slot exploration                         n   5  held  3.0 ( 60%)  average odds  68%  Brier 0.222
+  draft-slot build                               n   2  held  0.0 (  0%)  average odds  35%  Brier 0.125
+  coaching exploration                           n   3  held  0.5 ( 17%)  average odds  32%  Brier 0.054
+  coaching build                                 n   5  held  2.5 ( 50%)  average odds  51%  Brier 0.188
+  C3                                             n   4  held  0.0 (  0%)  average odds  36%  Brier 0.165
+  C4                                             n   2  held  2.0 (100%)  average odds  40%  Brier 0.363
+
+== P34: new source, outcome or design against old columns ==
+  new                                            n  14  held  4.5 ( 32%)  average odds  47%  Brier 0.216
+  old                                            n   7  held  3.5 ( 50%)  average odds  47%  Brier 0.117
+
+== The builds' own bets ==
+  draft-slot                                     n   9  held  5.0 ( 56%)  average odds  68%  Brier 0.146
+  coaching-choices                               n  19  held  7.5 ( 39%)  average odds  61%  Brier 0.165
+  both                                           n  28  held 12.5 ( 45%)  average odds  63%  Brier 0.159
+  bets at 90%+                                   n   9  held  8.0 ( 89%)  average odds  97%  Brier 0.106
+
+== Sizes inside their 80% ranges ==
+  draft-slot build (B1-B9, I531)           10 of 10
+  coaching build                           16 of 21
+  explorations' ideas and hunches          17 of 21
+  C3 and C4                                4 of 5
+  all: 47 of 57 (82%); misses: I752 readability below, rung 1 below, H225 below, I751 fourth downs below, I751 pass rate below, I740 above, I742 below, I746 below, H222 pass-or-run above, I732 below
+
+== W25's check: how often each origin pays (graduated or held = paid) ==
+  all time:
+    project  closed 255  paid  95 ( 37%)
+    retro    closed  28  paid   9 ( 32%)
+    dream    closed  49  paid  14 ( 29%)
+  since retro 10 (2026-12-08 on):
+    project  closed  51  paid  15 ( 29%)
+    dream    closed  14  paid   4 ( 29%)
+  since retro 11 (2026-12-11 on):
+    project  closed  12  paid   5 ( 42%)
+    dream    closed   5  paid   2 ( 40%)
+
+== Open table: 53 rows ==
+  I264   **Home: the `kicker-dst` build** (`NIGHT_BATCHES.md`) · open
+  I256   **Home: night batch N11, After 2026** (`NIGHT_BATCHES.md`) · open · player-opportunity's build (2026-11-30, I2
+  I255   **Home: `game-simulator`'s build** (it reads both pace and environment: the registry's `depends_on`; N12, 2026
+  I411   **Home: `team-strength`'s build** (with I41, I54, I247; W17, retro 7, `NIGHT_BATCHES.md`) · open
+  I419   **Home: `team-strength`'s build** (W17, retro 7, `NIGHT_BATCHES.md`) · open
+  I420   **Home: `team-strength`'s build** (W17, retro 7, `NIGHT_BATCHES.md`) · open
+  I587   **Home: `game-simulator`'s build** (unrun) · open
+  I591   **Home: `player-opportunity`'s next round** (unrun, with I531) · open
+  I201   **Home: `career-snaps`'s build** · open
+  I202   **Home: `career-snaps`'s build** · open
+  I205   **Home: `career-snaps`'s build** (draft capital is its input) · open
+  I6     **Home: night batch N11, After 2026 (February 2027)** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open
+  I8     **Home: night batch N11, After 2026 (February 2027)** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open
+  I42    **Home: night batch N11, After 2026 (re-homed at retro 8: N5 ran both parts; I42 needs 2026's data)** (W17, 20
+  I150   **Home: market's exploration** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open: the betting cousin's exploration 
+  I173   **Home: night batch N11, After 2026** (re-homed by N2, 2026-11-29: edge pressure's new-team gain needs 2025-20
+  I211   **Home: night batch N11, After 2026 (February 2027)** (`NIGHT_BATCHES.md`) · open · **set up 2026-11-28** (the
+  I241   **Home: market's exploration** (with I150) · open
+  I380   **Home: `team-strength`'s build** (with I247, which it would replace; since the spot-check, 2026-12-01, agains
+  I381   **Home: `team-strength`'s build** (with I54) · open
+  I382   **Home: `team-strength`'s build** (with I54) · open
+  I384   **Home: `team-strength`'s build** (with I54, I381; it may move to pace or `player-opportunity` if the build sa
+  I443   **Home: `game-simulator`** (W17) · open
+  I510   **Home: (a) `voe`'s next build; (b) `line-play`'s next build** · open · **(b) killed, (a) held** (night batch 
+  I521   **Home: `game-simulator` (with I443)** · open
+  I540   **Home: `player-opportunity`'s next round** · open
+  I541   **Home: `player-opportunity`'s next round** · open
+  I550   **Home: `td-expert`'s next build** · open
+  I551   **Home: `availability`'s next build** · open
+  I552   **Home: `context-live`'s next build** · open
+  I553   **Home: `opportunity-quality`'s next build (with I103's hold)** · open
+  I570   **Home: night batch N11** (the CEO's no to weekly refits, 2026-12-07, stands until this says otherwise) · open
+  I563   **Home: `player-opportunity`'s next round** · open
+  I611   **Home: `line-play`'s next build (before I510a is adopted)** · open
+  I612   **Home: `context-live`'s next build** · open
+  I613   **Home: `voe`'s next build** · open
+  I630   **Home: `live-experts`' next round** · open
+  I631   **Home: `live-experts`' next round** · open
+  I700   **Home: night batch N20, roles v2's follow-ups** (re-homed at retro 11: the CEO signed off NGS receiving, 2026
+  I709   **Home: night batch N20, roles v2's follow-ups** (re-homed at retro 11: the v2 build ran without it; N20 check
+  I710   **Home: `player-opportunity`'s next round** (the CEO, 2026-12-10: "the carry share can stay as code until play
+  I733   **Home: night batch D11** (W24, unrun) · open
+  I735   **Home: night batch D11** (W24, unrun) · open
+  I738   **Home: night batch D11** (W24, unrun) · open
+  I727   **Home: night batch N20, roles v2's follow-ups** · open
+  I728   **Home: night batch N20, roles v2's follow-ups** · open
+  I729   **Home: night batch N20, roles v2's follow-ups** · open
+  I730   **Home: night batch N20, roles v2's follow-ups** · open
+  I760   **Home: `player-opportunity`'s next round (the prior's first reader, with the rookie rows)** · open
+  I780   **Home: `game-simulator`'s build** (unrun) · open
+  I781   **Home: `game-simulator`'s build** (unrun) · open
+  I782   **Home: `game-simulator`'s build** (unrun) · open
+  I783   **Home: `game-simulator`'s build** (unrun) · open

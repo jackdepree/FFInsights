@@ -1,0 +1,3 @@
+(1)-(2) coordinator to head coach on another team: n 32; r +0.08 (90% -0.22 to +0.40); with the new team's past held (32 with a past): newcomer -0.03 (90% -0.30 to +0.30), team's past +0.27
+(3) re-hired head coaches: n 27; r +0.52 (90% +0.21 to +0.75); with the new team's past held (27 with a past): newcomer +0.54 (90% +0.19 to +0.81), team's past -0.20
+signal-free copies' best: coordinator path r +0.22, newcomer weight +0.22; re-hired r +0.51, weight +0.51
