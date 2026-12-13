@@ -1040,7 +1040,7 @@ projects:
   - id: coaching-choices
     name: Coaching choices
     phase: 1
-    status: validating  # built 2026-12-13: the causal gate I752 failed, so a descriptive coach card; awaiting the CEO's spot-check and merge
+    status: validating  # built 2026-12-13: the causal gate I752 failed, so a descriptive coach card; the CEO's answers 2026-12-13 (H225 closed failed, descriptive for now, no vetoes, spot-check I752 done: re-hired head coaches carry their habits, a lead; I782, I783 to game-simulator). Awaiting the merge
     horizon: next
     cadence: [retrospective, offseason_events]
     depends_on: [data-layer, timeline, snap-leverage]

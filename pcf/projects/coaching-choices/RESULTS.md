@@ -20,8 +20,8 @@ The card itself is a real, repeating description of head coaches (pass rate over
 | Calibration | Pass or run and go or kick pass (error under 1 point, slope 1.00 and 0.99). Simulator: win chance slope 1.01, conversion 0.91, field goals 0.97 |
 | Range coverage (80% ranges, 2019-2024) | Pass rate over expected 81-82%, readability 77-79%: pass. **Fail:** go rate 70-71%, go rate over expected 62-63%, decision value 74% |
 | Leakage | Later seasons deleted, the situation chances and card forecasts don't move; test labels scrambled, the policy doesn't move. 2025 never read |
-| Football sanity | Passes (below). CEO review: not yet |
-| CEO spot-check | Not yet |
+| Football sanity | Passes (below). CEO review: fourth-down grading questioned (answer 4; I783) |
+| CEO spot-check | I752, done 2026-12-13 ([SPOT_CHECK.md](SPOT_CHECK.md)): the gate stays failed; re-hired head coaches carry their habits (a lead) |
 
 ## The gate (I752)
 
@@ -34,7 +34,7 @@ Across 132 changes (77 head coach, 55 offensive coordinator), 2006-2024. "Gap" i
 | Readability, head coaches only | +0.28 | +0.16 | +0.12 (-0.11 to +0.34) |
 | Readability, coordinators only | +0.00 | +0.48 | -0.47 (-0.72 to -0.14) |
 
-A changed team does move more than an unchanged one (readability: 1.02 league sds after a new head coach, 0.74 with none), so something changes; the newcomer's old card just doesn't say what. Efficiency doesn't follow either (-0.14). Defensive coordinators (5+ rushers, 19 changes) lean the CEO's way but are far too few (readability gap +0.30, -0.12 to +0.84).
+A changed team does move more than an unchanged one (readability: 1.02 league sds after a new head coach, 0.74 with none), so something changes; the newcomer's old card doesn't win the race against the team's past. (The spot-check, [SPOT_CHECK.md](SPOT_CHECK.md), finds that with the team's past held fixed, a head coach's earlier head-coaching card does carry; coordinator-era cards don't.) Efficiency doesn't follow either (-0.14). Defensive coordinators (5+ rushers, 19 changes) lean the CEO's way but are far too few (readability gap +0.30, -0.12 to +0.84).
 
 ## Hunch verdicts (proposed; the CEO closes)
 
@@ -148,7 +148,16 @@ All seasons and the matchup tests are in `gains.parquet` and [build_run.txt](bui
 | **How to use it** | Description and a small input to a calling policy. For a **new** head coach use the `team` rows, not the coach's own. Trust the ranges for pass rate over expected and readability only |
 | **Feeds** | `game-simulator` (calling policy); the offseason board |
 
-## Open questions for the CEO
+## The CEO's answers (2026-12-13)
+
+1. **H225 closed as failed** ("1; yes").
+2. **Coaches stay descriptive for now** ("I think we can keep it as descriptive for now, add a note for future exploration"). **Note for future exploration:** a retry of the treatment frame with play-caller labels (who calls plays each season, a new source by hand or from Wikipedia, needs the CEO's sign-off), and the spot-check's lead that a head coach's earlier head-coaching card carries while coordinator-era cards don't (I782).
+3. **A new head coach in the simulator** ("the game simulator should lean towards the new coaches tendencies but should also be aware of the team's past tendencies before the new coach"): a blend of the coach's card and the team's past, leaning on the coach. The spot-check says the lean fits a coach whose card was built as a head coach; for a first-time head coach the team's past should weigh more. Tested in `game-simulator`'s build as I782.
+4. **The fourth-down grading** ("that seems pretty early, it would depend on a lot of other conditions like score differential and offensive success"): the simulator already carries the score and the clock; it prices every call with league-average execution, so a weak offense going on 4th and 1 deep in its own half is graded as an average one. I783 prices calls with the offense's own conversion chance, in `game-simulator`'s build. Until then, read decision value as "the call, for an average offense".
+5. **No vetoes** on decision 0097's calls.
+6. **Spot-check: I752** ([SPOT_CHECK.md](SPOT_CHECK.md)). I752 stays killed by its pre-registered race, but the build's reading was too strong: with the team's past held fixed, a head coach with an earlier head-coach card carries his habits (n 43, a lead); coordinator-era cards don't. F720 and F725 are reworded; nothing shipped changes.
+
+## Open questions for the CEO (answered above)
 
 1. **Close H225 as failed?**
 2. **The gate failed pooled, but head-coach changes alone lean your way.** Do you want a retry that needs play-caller labels (a new source: who calls plays each season, by hand or from Wikipedia pages), or leave coaches as description?
