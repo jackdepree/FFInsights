@@ -35,7 +35,13 @@ class Step:
         self.train_end = view.table("player_game", seasons=[min(cls - 1, D.LAST)])["known_at"].max()
         # The test rows' outcomes come from a later view; they're for scoring only
         truth = D.player_seasons(every)
-        test = D.career_rows(drafted.filter(c("cls") == cls), truth, self.bench, last=last)
+        test = D.career_rows(drafted.filter(c("cls") == cls), truth, self.bench, last=cls + 3)
+        # forecast only career years the training rows hold; a season after `last` has no outcome
+        test = test.filter(c("k") <= train["k"].max())
+        seen = c("season") <= last
+        test = test.with_columns(
+            rel=pl.when(seen).then(c("rel")), u=pl.when(seen).then(c("u"))
+        )
         if vacancy:
             contracts = view.table("contract")
             vacs = pl.concat(
@@ -87,11 +93,12 @@ def ranges(pred: pl.DataFrame, past: pl.DataFrame) -> pl.DataFrame:
         near = pool[np.argsort(np.abs(pp[pool] - p), kind="stable")[:NEIGHBOURS]]
         y = py[near]
         some = y[y > 0] if (y > 0).any() else np.zeros(1)
-        cols["p_nonzero"].append(float((y > 0).mean()))
+        share = float(max((y > 0).mean(), 1 / NEIGHBOURS))  # never 0: mean = share x if-nonzero
+        cols["p_nonzero"].append(share)
         for q, name in ((0.1, "q10"), (0.5, "q50"), (0.9, "q90")):
             cols[name].append(float(np.quantile(y, q)))
             cols[f"if_nonzero_{name}"].append(float(np.quantile(some, q)))
-        cols["if_nonzero_mean"].append(float(p / max((y > 0).mean(), 0.05)))
+        cols["if_nonzero_mean"].append(float(p / share))
     return pred.with_columns(pl.Series(k, v, dtype=pl.Float64) for k, v in cols.items())
 
 

@@ -1,0 +1,114 @@
+== Gate I744: contract vacancy beside log pick and position (fit 2014-2020, test 2021-2024)
+  gain +0.44% (90% -0.08 to +0.98); copies' max +0.15%; slope +0.078 per unit of vacancy; train 1783, test 1037; vacancy mean 0.21 sd 0.16; by class 2021 +0.61%, 2022 +0.14%, 2023 +1.17%, 2024 -0.10%
+  I744 FAILS: the build is the rookie usage prior (the fallback)
+
+== The ladder (squared error of relative usage removed, walk-forward by class)
+  1-linear over 0-baseline, classes 2021-2024, year 1 (n 1037): +37.93% (90% +33.59 to +41.98)
+  2-structured over 1-linear, classes 2021-2024, year 1 (n 1037): +3.24% (90% +1.05 to +5.39)
+  3-trees over 2-structured, classes 2021-2024, year 1 (n 1037): -0.08% (90% -1.47 to +1.42)
+  the ladder ships 2-structured
+  over the baseline:
+  1-linear over 0-baseline, classes 2021-2024, year 1 (n 1037): +37.93% (90% +33.59 to +41.98)
+  1-linear over 0-baseline, classes 2021-2024, year 2 (n 780): +28.09% (90% +23.60 to +32.58)
+  1-linear over 0-baseline, classes 2021-2024, year 3 (n 521): +23.90% (90% +17.94 to +29.83)
+  1-linear over 0-baseline, classes 2021-2024, year 4 (n 259): +23.16% (90% +14.58 to +31.56)
+  2-structured over 0-baseline, classes 2021-2024, year 1 (n 1037): +39.94% (90% +35.30 to +44.09)
+  2-structured over 0-baseline, classes 2021-2024, year 2 (n 780): +30.60% (90% +25.44 to +35.58)
+  2-structured over 0-baseline, classes 2021-2024, year 3 (n 521): +27.13% (90% +20.92 to +33.27)
+  2-structured over 0-baseline, classes 2021-2024, year 4 (n 259): +27.57% (90% +19.93 to +35.28)
+  3-trees over 0-baseline, classes 2021-2024, year 1 (n 1037): +39.89% (90% +35.27 to +44.09)
+  3-trees over 0-baseline, classes 2021-2024, year 2 (n 780): +29.85% (90% +24.91 to +34.77)
+  3-trees over 0-baseline, classes 2021-2024, year 3 (n 521): +25.66% (90% +19.13 to +32.00)
+  3-trees over 0-baseline, classes 2021-2024, year 4 (n 259): +26.43% (90% +17.57 to +34.94)
+
+== The earlier-seasons check (classes 2017-2020)
+  2-structured over 0-baseline, classes 2017-2020, year 1 (n 1018): +39.88% (90% +35.52 to +43.94)
+  2-structured over 1-linear, classes 2017-2020, year 1 (n 1018): +4.79% (90% +2.67 to +6.90)
+  2-structured over 0-baseline, classes 2017-2020, year 2 (n 1018): +31.42% (90% +26.98 to +35.76)
+  2-structured over 0-baseline, classes 2017-2020, year 3 (n 1018): +27.70% (90% +23.28 to +32.03)
+
+== Takeaways tested
+  B8 position x pick slopes, classes 2021-2024, year 1 (n 1037): +0.01% (90% -0.80 to +0.72)
+
+== The shipped rung against 19 shuffled-pick copies (pick shuffled within group and class)
+  real +39.94% over the baseline; copies' best +0.17%, mean -0.62%: beats all 19: True
+
+== Ranges (from past out-of-sample forecasts near the same value; decision 0096)
+  test 2021-2024, year 1: chance of usage calibration error 4.3 points, slope 1.02; q10-q90 holds 79.3% of rows with usage (891), 47% above q50, width 0.79; blended (zeros included) 87.2%
+    chance of usage: forecast 0.817, actual 0.859; 4: 0.49/1.00 (5), 5: 0.56/0.68 (117), 6: 0.65/0.67 (155), 7: 0.75/0.82 (115), 8: 0.87/0.91 (202), 9: 0.94/0.96 (443)
+    group=DB: 74% of 196 (under 200, not judged)
+    group=EDGE: 90% of 79 (under 200, not judged)
+    group=IDL: 81% of 99 (under 200, not judged)
+    group=LB: 80% of 69 (under 200, not judged)
+    group=OL: 74% of 155 (under 200, not judged)
+    group=QB: 84% of 32 (under 200, not judged)
+    group=RB: 78% of 72 (under 200, not judged)
+    group=ST: 82% of 17 (under 200, not judged)
+    group=TE: 90% of 52 (under 200, not judged)
+    group=WR: 80% of 120 (under 200, not judged)
+    cls=2021: 78% of 230
+    cls=2022: 77% of 224
+    cls=2023: 81% of 222
+    cls=2024: 81% of 215
+    range score over the baseline: +25.65% (90% +22.58 to +28.57); q50's mean absolute error 0.225 against 0.328
+  earlier 2017-2020, year 1: chance of usage calibration error 2.2 points, slope 1.05; q10-q90 holds 80.7% of rows with usage (825), 48% above q50, width 0.81; blended (zeros included) 86.8%
+    chance of usage: forecast 0.788, actual 0.810; 4: 0.49/0.54 (35), 5: 0.56/0.60 (148), 6: 0.62/0.63 (142), 7: 0.75/0.81 (67), 8: 0.87/0.88 (290), 9: 0.93/0.94 (336)
+    group=DB: 73% of 177 (under 200, not judged)
+    group=EDGE: 87% of 92 (under 200, not judged)
+    group=IDL: 88% of 72 (under 200, not judged)
+    group=LB: 79% of 92 (under 200, not judged)
+    group=OL: 76% of 112 (under 200, not judged)
+    group=QB: 79% of 28 (under 200, not judged)
+    group=RB: 86% of 77 (under 200, not judged)
+    group=ST: 86% of 21 (under 200, not judged)
+    group=TE: 89% of 47 (under 200, not judged)
+    group=WR: 82% of 107 (under 200, not judged)
+    cls=2017: 83% of 198 (under 200, not judged)
+    cls=2018: 81% of 203
+    cls=2019: 78% of 205
+    cls=2020: 81% of 219
+    range score over the baseline: +25.49% (90% +22.67 to +28.19); q50's mean absolute error 0.226 against 0.329
+  year 2: q10-q90 holds 76.3% of rows with usage (650); chance error 3.3 points
+  year 3: q10-q90 holds 78.8% of rows with usage (396); chance error 3.3 points
+  year 4: q10-q90 holds 75.4% of rows with usage (167); chance error 4.8 points
+
+== Football sanity
+  forecasts outside 0-1.5 or out of order: 0
+  2024 class: 0 of 257 picks forecast more than 0.02 above the pick before them at their position
+  top 20 of the 2024 class (rel. usage forecast, actual): WR #4 ARI 1.10/1.24; WR #6 NYG 1.05/1.27; WR #9 CHI 1.00/1.32; ST #122 CHI 0.98/0.99; OL #5 LAC 0.94/1.10; OL #7 TEN 0.91/1.17; IDL #15 IND 0.89/1.02; IDL #16 SEA 0.88/0.74; QB #1 CHI 0.86/1.09; OL #11 NYJ 0.86/0.57; IDL #19 LA 0.85/1.38; ST #203 MIN 0.85/1.01; WR #23 JAX 0.85/1.26; ST #209 LA 0.85/0.55; ST #212 JAX 0.84/0.92; OL #14 NO 0.83/1.15; TE #13 LV 0.82/1.31; WR #28 KC 0.82/1.02; LB #17 MIN 0.82/0.37; QB #2 WAS 0.80/1.00
+  bottom 20 of the 2024 class (rel. usage forecast, actual): DB #257 NYJ 0.11/0.00; OL #239 NO 0.11/0.00; WR #253 LAC 0.11/0.00; OL #248 KC 0.11/0.06; OL #249 HOU 0.10/0.00; OL #254 LA 0.10/0.00; OL #256 DEN 0.10/0.00; QB #150 NO 0.09/0.40; EDGE #214 CIN 0.08/0.11; LB #206 CLE 0.08/0.07; EDGE #236 JAX 0.06/0.16; EDGE #238 HOU 0.06/0.03; EDGE #243 CLE 0.06/0.18; EDGE #252 TEN 0.05/0.40; QB #171 NYJ 0.05/0.00; LB #240 CAR 0.03/0.00; LB #251 SF 0.02/0.06; QB #193 NE 0.00/0.06; QB #218 BAL 0.00/0.00; QB #245 GB 0.00/0.00
+    QB   2024 class mean forecast 0.42, actual 0.41 (11)
+    RB   2024 class mean forecast 0.33, actual 0.27 (19)
+    WR   2024 class mean forecast 0.47, actual 0.48 (35)
+    TE   2024 class mean forecast 0.38, actual 0.50 (12)
+    OL   2024 class mean forecast 0.40, actual 0.38 (55)
+    IDL  2024 class mean forecast 0.46, actual 0.45 (29)
+    EDGE 2024 class mean forecast 0.24, actual 0.23 (14)
+    LB   2024 class mean forecast 0.31, actual 0.27 (21)
+    DB   2024 class mean forecast 0.36, actual 0.41 (57)
+    ST   2024 class mean forecast 0.88, actual 0.87 (4)
+  curve at the draft, as the newest step would forecast year 1 (relative usage):
+    QB   #1: 0.86>0.82  #16: 0.62>0.57  #40: 0.48>0.44  #80: 0.30>0.27  #160: 0.07>0.05  #240: 0.00>0.00
+    RB   #1: 1.38>1.38  #16: 0.95>0.96  #40: 0.75>0.77  #80: 0.53>0.55  #160: 0.26>0.28  #240: 0.09>0.09
+    WR   #1: 1.28>1.28  #16: 0.92>0.92  #40: 0.74>0.75  #80: 0.53>0.55  #160: 0.27>0.30  #240: 0.12>0.11
+    TE   #1: 1.04>1.14  #16: 0.80>0.90  #40: 0.67>0.77  #80: 0.49>0.60  #160: 0.26>0.38  #240: 0.13>0.22
+    OL   #1: 1.09>1.14  #16: 0.82>0.87  #40: 0.67>0.73  #80: 0.49>0.55  #160: 0.25>0.32  #240: 0.11>0.15
+    IDL  #1: 1.19>1.28  #16: 0.88>0.97  #40: 0.72>0.81  #80: 0.53>0.63  #160: 0.28>0.39  #240: 0.14>0.21
+    EDGE #1: 0.86>0.92  #16: 0.68>0.74  #40: 0.56>0.63  #80: 0.40>0.48  #160: 0.19>0.27  #240: 0.06>0.11
+    LB   #1: 1.19>1.24  #16: 0.83>0.89  #40: 0.65>0.72  #80: 0.44>0.52  #160: 0.19>0.27  #240: 0.03>0.08
+    DB   #1: 1.09>1.13  #16: 0.83>0.87  #40: 0.68>0.73  #80: 0.50>0.56  #160: 0.27>0.33  #240: 0.13>0.16
+    ST   #1: 1.18>1.07  #16: 1.22>1.11  #40: 1.18>1.08  #80: 1.07>0.98  #160: 0.92>0.83  #240: 0.82>0.70
+
+== Downstream: rookie opportunities per team game (RB, WR, TE), classes 2019-2024
+  B9 prior beside draft round, 2019-2024 (n 402): +2.64% (90% -3.58 to +8.09); copies' best +0.50%
+  B9 prior beside draft round, 2016-2018 (n 211): +6.36% (90% +0.10 to +13.28)
+  prior beside draft capital (N14's form), 2019-2024 (n 402): -1.14% (90% -3.06 to +0.91); copies' best +0.65%
+  prior beside draft capital (N14's form), 2016-2018 (n 211): +0.05% (90% -4.59 to +4.15)
+  I531 vacated opportunities beside draft capital, 2019-2024 (n 402): +0.70% (90% -0.90 to +2.24); copies' best +1.25%
+  I531 vacated opportunities beside draft capital, 2016-2018 (n 211): -1.76% (90% -4.49 to +0.79)
+
+== Team intent (description only): picks by how empty the room was at the draft
+  round 1-3 picks: mean room z +0.16 (0 is an average room); all picks +0.11
+
+outputs: history 19,494 rows, live (2026 class) 2,056
+saved to C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\outputs\draft-slot\0b4d92fc2cae489d9260494c2e330d9e (run 0b4d92fc2cae489d9260494c2e330d9e)

@@ -1,0 +1,94 @@
+input,career_year,class,rows,gain_pct
+I744 contract vacancy,1,2021,0,0.6112111818520338
+I744 contract vacancy,1,2022,0,0.14253025895352156
+I744 contract vacancy,1,2023,0,1.1672628513005878
+I744 contract vacancy,1,2024,0,-0.10039221926234632
+1-linear over 0-baseline,1,2021,259,37.140808024861535
+1-linear over 0-baseline,1,2022,262,32.99999503654577
+1-linear over 0-baseline,1,2023,259,38.41463712130373
+1-linear over 0-baseline,1,2024,257,43.29139889516429
+2-structured over 1-linear,1,2021,259,0.5694867538227788
+2-structured over 1-linear,1,2022,262,0.43874835283596036
+2-structured over 1-linear,1,2023,259,8.763020345890638
+2-structured over 1-linear,1,2024,257,3.821698287352393
+3-trees over 2-structured,1,2021,259,0.7249887478738559
+3-trees over 2-structured,1,2022,262,3.662516723488196
+3-trees over 2-structured,1,2023,259,-4.6355425882540935
+3-trees over 2-structured,1,2024,257,-1.1730036478613481
+1-linear over 0-baseline,1,2021,259,37.140808024861535
+1-linear over 0-baseline,1,2022,262,32.99999503654577
+1-linear over 0-baseline,1,2023,259,38.41463712130373
+1-linear over 0-baseline,1,2024,257,43.29139889516429
+1-linear over 0-baseline,2,2021,259,26.104194549897073
+1-linear over 0-baseline,2,2022,262,23.275773681624013
+1-linear over 0-baseline,2,2023,259,35.100459176294166
+1-linear over 0-baseline,3,2021,259,26.826231172261284
+1-linear over 0-baseline,3,2022,262,20.870287036345402
+1-linear over 0-baseline,4,2021,259,23.163719382345537
+2-structured over 0-baseline,1,2021,259,37.498782796719986
+2-structured over 0-baseline,1,2022,262,33.29395645472294
+2-structured over 0-baseline,1,2023,259,43.81137500045447
+2-structured over 0-baseline,1,2024,257,45.45863053236929
+2-structured over 0-baseline,2,2021,259,29.22217872582046
+2-structured over 0-baseline,2,2022,262,23.740608688452603
+2-structured over 0-baseline,2,2023,259,39.139561705771165
+2-structured over 0-baseline,3,2021,259,31.59380163994785
+2-structured over 0-baseline,3,2022,262,22.526938472869872
+2-structured over 0-baseline,4,2021,259,27.565978613132668
+3-trees over 0-baseline,1,2021,259,37.95190958872796
+3-trees over 0-baseline,1,2022,262,35.73707645514603
+3-trees over 0-baseline,1,2023,259,41.20672735884615
+3-trees over 0-baseline,1,2024,257,44.818858278920445
+3-trees over 0-baseline,2,2021,259,29.45177539520968
+3-trees over 0-baseline,2,2022,262,23.799908314645567
+3-trees over 0-baseline,2,2023,259,36.59755487613594
+3-trees over 0-baseline,3,2021,259,29.590786870270303
+3-trees over 0-baseline,3,2022,262,21.60257157688935
+3-trees over 0-baseline,4,2021,259,26.43346697587976
+2-structured over 0-baseline,1,2017,253,35.926303962644255
+2-structured over 0-baseline,1,2018,256,45.90390147520493
+2-structured over 0-baseline,1,2019,254,36.99951021880354
+2-structured over 0-baseline,1,2020,255,40.16602926274895
+2-structured over 1-linear,1,2017,253,5.597005863109173
+2-structured over 1-linear,1,2018,256,2.2233241419114314
+2-structured over 1-linear,1,2019,254,6.4864733592443375
+2-structured over 1-linear,1,2020,255,4.470264809282698
+2-structured over 0-baseline,2,2017,253,33.18378828234459
+2-structured over 0-baseline,2,2018,256,41.72471746697604
+2-structured over 0-baseline,2,2019,254,31.765019301962838
+2-structured over 0-baseline,2,2020,255,18.62984324072009
+2-structured over 0-baseline,3,2017,253,32.0588681018499
+2-structured over 0-baseline,3,2018,256,22.85447590992964
+2-structured over 0-baseline,3,2019,254,33.18271392462145
+2-structured over 0-baseline,3,2020,255,21.703973925751185
+B8 position x pick slopes,1,2021,259,0.3738658199805345
+B8 position x pick slopes,1,2022,262,-1.2704006804428403
+B8 position x pick slopes,1,2023,259,1.1171054678242642
+B8 position x pick slopes,1,2024,257,0.062029182101297486
+B9 prior beside draft round,1,2019,0,-8.954520471859805
+B9 prior beside draft round,1,2020,0,9.1756224769862
+B9 prior beside draft round,1,2021,0,9.397605568219557
+B9 prior beside draft round,1,2022,0,1.3535934341558198
+B9 prior beside draft round,1,2023,0,3.7015220101393242
+B9 prior beside draft round,1,2024,0,-0.6991444565041416
+B9 prior beside draft round,1,2016,0,0.6251193886566142
+B9 prior beside draft round,1,2017,0,3.6061182300995975
+B9 prior beside draft round,1,2018,0,17.046964537510966
+prior beside draft capital (N14's form),1,2019,0,3.690401785807107
+prior beside draft capital (N14's form),1,2020,0,4.093027820068562
+prior beside draft capital (N14's form),1,2021,0,-5.1277825067289395
+prior beside draft capital (N14's form),1,2022,0,-2.5858948337241117
+prior beside draft capital (N14's form),1,2023,0,5.072746180571164
+prior beside draft capital (N14's form),1,2024,0,-5.195333468436125
+prior beside draft capital (N14's form),1,2016,0,-2.806428366930458
+prior beside draft capital (N14's form),1,2017,0,7.037601950106975
+prior beside draft capital (N14's form),1,2018,0,-8.438629217751203
+I531 vacated opportunities beside draft capital,1,2019,0,-0.06253901157811104
+I531 vacated opportunities beside draft capital,1,2020,0,-0.5275147793297519
+I531 vacated opportunities beside draft capital,1,2021,0,0.37342529276055414
+I531 vacated opportunities beside draft capital,1,2022,0,2.714787902473381
+I531 vacated opportunities beside draft capital,1,2023,0,-0.359891552360736
+I531 vacated opportunities beside draft capital,1,2024,0,0.8997134628313197
+I531 vacated opportunities beside draft capital,1,2016,0,-1.7033733373950755
+I531 vacated opportunities beside draft capital,1,2017,0,-2.0159460580879474
+I531 vacated opportunities beside draft capital,1,2018,0,-1.3564655854096497
