@@ -160,6 +160,9 @@ TABLES: dict[str, Table] = {
         # Every player on a team's 53-man roster or a health reserve list, per team-game, 2016 on
         # (availability, decision 0047). Known at the start of the week, like player_game's spine.
         Table("roster_week", (_PLAYER, _GAME), ("status",)),
+        # One row per draft pick and per contract (draft-slot, decision 0096)
+        Table("draft_pick", (_SEASON, ("pick", pl.Int32)), ("pick",)),
+        Table("contract", (("contract_id", pl.Int32),), ("signed",)),
     ]
 }
 
