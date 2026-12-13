@@ -64,6 +64,7 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 **Retro 11's pick** (the CEO, 2026-12-10: "The next kickoff that I would like to do is draft slot causes"):
 - **Draft slot** (`draft-slot`): what a draft pick causes. Kickoff 2026-12-10 (H215-H220); first look the same day ([exploration](../projects/draft-slot/EXPLORATION.md)): go. Pick and position explain 41% of rookie usage; no jump at the round line in rookie year. Second look: the room adds nothing beside the pick; teams draft into need. **Brief written 2026-12-11, conditional:** the build opens with a causal gate (I744, vacancy from contracts); if it fails, the build is a rookie usage prior.
+  - **Built 2026-12-13** (validating; [results](../projects/draft-slot/RESULTS.md)): the causal gate I744 failed (+0.44%, zero inside the interval), so it is the rookie usage prior: +39.9% over the position average on rookie usage, 80% ranges hold 79%, the chance of any snap off by 4.3 points. Awaiting the CEO's review and merge.
 - **Coaching choices** (`coaching-choices`): what a play-caller's decisions cause (retro 11's pitch C; the CEO, 2026-12-11: "Let's do coaching choices now"). Brief agreed 2026-12-11 ([brief](../projects/coaching-choices/BRIEF.md)): a coach card and calling policy, conditional on coaches as treatments (I752); matchups (H225) last.
 
 ## Later

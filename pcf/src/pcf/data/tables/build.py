@@ -25,6 +25,7 @@ from pcf.data.sources.nflverse import DATASETS, files, scan
 from pcf.data.tables import availability, efficiency, leverage, opportunity, pace, touchdowns
 from pcf.data.tables.charted import PARTICIPATION_COLUMNS, charted_rows
 from pcf.data.tables.charted import PBP_COLUMNS as CHARTED_PBP
+from pcf.data.tables.draft import contract_rows, draft_pick_rows
 from pcf.data.tables.frames import on_spine
 from pcf.data.tables.games import game_parts, opener_lines, openers_rows, team_game_parts
 from pcf.data.tables.player_game import DAILY_CHARTS_FROM, player_game_parts
@@ -589,10 +590,27 @@ PER_SEASON: dict[str, tuple[str, Builder]] = {
     "player_season": ("participation", build_player_season),
     "roster_week": ("weekly_rosters", build_roster_week),
 }
+def build_draft_pick(seasons: Sequence[int], cal: Calendar, root: Path | None) -> None:
+    rows = draft_pick_rows(scan("draft_picks").collect(), cal)
+    write_parts({"pick": rows.filter(pl.col("season").is_in(list(seasons)))}, "draft_pick",
+                seasons, root)  # fmt: skip
+
+
+def build_contract(seasons: Sequence[int], cal: Calendar, root: Path | None) -> None:
+    rows = contract_rows(scan("contracts").collect(), cal)
+    write_parts({"signed": rows.filter(pl.col("season").is_in(list(seasons)))}, "contract",
+                seasons, root)  # fmt: skip
+
+
+# One file for every season: the dataset, its season column, and a builder for all seasons at once
+ONE_FILE = {
+    "draft_pick": ("draft_picks", "season", build_draft_pick),
+    "contract": ("contracts", "year_signed", build_contract),
+}
 ALL_SEASONS = {"game", "team_game"}
 TABLE_ORDER = [
     "game", "team_game", "team_season", "play", "player_play", "player_game", "player_season",
-    "roster_week",
+    "roster_week", "draft_pick", "contract",
 ]  # fmt: skip
 
 
@@ -614,6 +632,16 @@ def build(
     schedules = _schedules()
     cal = calendar(schedules)
     for name in names:
+        if name in ONE_FILE:
+            dataset, column, builder = ONE_FILE[name]
+            found = scan(dataset).select(pl.col(column).cast(pl.Int32).unique()).collect()
+            chosen = sorted(
+                s for s in found[column].drop_nulls() if s > 0
+                and (seasons is None or s in seasons)
+            )  # fmt: skip
+            builder(chosen, cal, root)
+            log.info("%s: %d seasons built", name, len(chosen))
+            continue
         source = "schedules" if name in ALL_SEASONS else PER_SEASON[name][0]
         have = (
             schedules["season"].unique().to_list()
