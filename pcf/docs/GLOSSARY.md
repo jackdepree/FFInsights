@@ -296,3 +296,7 @@
 | **Relative usage** | A player's share of his team's season snaps on his side, over the median of his position group's drafted starters (1.0 is a typical starter), capped at 1.5 | draft-slot (decision 0096) |
 | **Contract vacancy** | How much of a position group's starting usage the team didn't have locked in before the draft, counting a player whose contract ran out and who didn't re-sign | draft-slot RESULTS.md |
 | **Rookie usage prior** | Expected relative usage in career years 1-4 from pick, position and career year, with ranges | draft-slot RESULTS.md |
+| **Situation model** | The league's chance of a call (pass, or go on fourth down) from the situation alone, fit on earlier seasons | coaching-choices BRIEF |
+| **Readability** (surprise) | How far a unit's calls stray from the situation model after its own average; low is easy to read | coaching-choices RESULTS |
+| **Decision value** | The win chance of the call made minus the league's usual call there, each priced with league-average execution | coaching-choices RESULTS |
+| **Coach card** | A coach's aggressiveness, readability and decision value by season, with 80% ranges | coaching-choices RESULTS |
