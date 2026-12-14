@@ -264,3 +264,23 @@ The CEO, 2026-12-14: "Yes run the third look now please."
 No role-aware plan existed in WAR. The latent model already learns how each group pushes on each outcome (the loadings); a role-aware model changes what the groups are. Logged as I803 for the fourth look, not added to the third look's run, whose plan was committed before it started.
 
 **The CEO's odds on the roles hunch (2026-12-14, word for word):** "I am 30% confident in my new roles hunch. I think option b - exploratory positionless - is best fit for this hunch." It becomes **H238** (version (b), soft roles from roles v2's gate), CEO 30%, Claude 22%; I803 (fixed roles from roles v1) is its plain twin, and wins a tie.
+
+## The fourth look: distributional WAR (option A), with roles (draft design, before the CEO's hunches)
+
+**The CEO's pick (2026-12-14, word for word):**
+
+> "Yes, I like to run the roles looked. We don't have to run the roles look right now. We can run it in the next option or the next look. So we've already looked at the Bayesian latent model, but now I think we should look at the distributional WAR impact. So I think when we're looking at the distributional war, I think that's when we should incorporate the roles idea. Or if you just want to fit a simple neural net just with the roles incorporated with the VOE, you could do that. But I think it would be, our time would be better spent if we continued down option A."
+
+H233-H237 closed as proposed under W39 (this reply raised no objection). H238 (soft roles) and its twin I803 (fixed roles) are re-homed here, their pass rules rewritten for this design before any run. The CEO's other option (a simple net on VOE with roles) is noted, not planned.
+
+**What the first three looks teach this one:** at the play level, once the team, the situation and the personnel have their share, players get almost nothing (the first look's plus-minus, the third look's latent model). VOE carries because it credits each play to the player whose job it was, against an expectation, then pools. So distributional WAR keeps VOE's skeleton and changes what is measured: **the tails instead of the mean**, and **roles instead of positions** for the comparison.
+
+**The design:**
+1. **Two tails a play:** an explosive play and a disaster. A disaster is a sack, an interception, a fumble lost or a big loss. Where each tail starts is the CEO's call (question 2).
+2. **Expected tails:** each play's chance of an explosive and of a disaster, from the situation and the throw or run (down, distance, field, depth of target, pressure where charted), fit on earlier seasons only (W27).
+3. **Credited by job, like VOE:** the QB, the target, the ball carrier, the pass rushers and the coverage on the play each get his share of explosive and disaster beyond expected. **Upside** = explosives added a play; **downside** = disasters avoided a play.
+4. **Compared by role (H238):** each player's expectation and replacement level are set against the players most like him by roles v2's gate (soft roles) instead of his position. The twin (I803) uses roles v1's fixed role, and the position version is the simplest baseline.
+5. **To points and wins:** each tail's worth in EPA (a disaster costs about -3, an explosive about +2.5), so upside + downside is a points number. The new part: **variance.** A team's chance to win depends on its margin's spread, not only its mean, so a player who raises the spread is worth more to an underdog than a favorite. The wins number reads both.
+6. **Checked by:** the gut checks that worked (W37 planted effects, the s against s+3 carry, absences with the fake-date placebo, specialists) and the roster-sum forecast of next season's explosive and disaster rates.
+
+**Assumes:** tails are a player's own trait apart from his mean (a boom-or-bust receiver, a careful QB). **Can't see:** the coverage call, who blocked whom. **Simpler version:** VOE's means alone (the second look), which a tie favors.
