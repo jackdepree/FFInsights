@@ -1,6 +1,6 @@
 # PCF WAR: what every player is worth, in points and wins
 
-> **Status: kickoff 2026-12-13** (retro 12's pick; the CEO: "the next thing that I want to work on is the wins above replacement model"). Pitch A of [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`, unmerged). Next: the CEO's hunches, word for word, with odds.
+> **Status: kickoff 2026-12-13** (retro 12's pick; the CEO: "the next thing that I want to work on is the wins above replacement model"). Pitch A of [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`, unmerged). The CEO's hunches recorded 2026-12-13 (H226, H227); three more wait for odds.
 
 ## The usual way
 
@@ -29,3 +29,34 @@ Every public WAR model works the same way. It credits each play's value (EPA or 
 | **Findings already settled** | | | The roster-change test (F440: credited values carry to the next season +9.00%); defense follows the player, QBs and backs don't (F441, F442); a starting QB's matched absence costs 3.1 points (F633); replacement level only counts who is new (F445); unannounced lineman absences move pressure, announced ones don't (F590) | |
 
 **What free data can't see:** tracking (who got open, which block won), film grades (PFF's whole edge on linemen and defenders), the defender in coverage on most plays (F450), why a player was out (rest, injury severity, benching), and live participation (who was on the field arrives after the season).
+
+## The CEO's hunches (2026-12-13, word for word)
+
+> "I think it should cover all positions, and explain or account for limitations in the outputs. I am 40% confident that we will find a higher percent of players/roles/positions that carry from team to team and season to season and that the metric will reflect future performance of the team. It would be interesting to have two measures. One measure is a pure delta from an individual and his team performance and local coordinate roles on his team's performance. The second measure would be a delta measure against an individual and the opposing team's counterpoint position. This way we have one measure that shows if a player is better than his team mates and the other will show if he is better than his opponents. We can mix and match these two measures to make a balanced plus minus stat. I think a resounding passing rule would be if the sum or aggregation of this output method is better as a bottom-up forecaster than the top-down forecaster, this rule would show true value and progress in our overall mission. I am 20% confident that wins and points will be found to associate strongly with all players because there is such a strong dependence on each teammate. Absences should confirm most of our findings. Like always, I want to explore interaction effects and possibly even interaction effects of interactions. What are your thoughts? Please ask more questions"
+
+| Hunch | The claim | The CEO | Claude, as worded | The test, in one line |
+|---|---|---|---|---|
+| H226 | More positions carry (team to team, season to season), and the sum forecasts the team | 40% | 20% | 6 of 8 position groups repeat and follow movers; the roster sum beats last season's team rate (margin and unit EPA) |
+| H227 | Wins and points tie to every player | 20% | 10% (if it means "value is mostly the team's": 70%) | All 8 groups' sums add to the next season's margin |
+
+**Waiting for the CEO's odds** (not hunches until they have one):
+- **The pass rule as a bet:** the bottom-up sum beats the top-down forecaster. Which top-down forecaster is still the CEO's call: last season's team rate (VOE already beat it, +9.00%), Elo, or the closing spread (P31: nothing on team inputs has beaten Elo or the market at the margin since retro 7). Claude: 70%, 15% and 3% against those three.
+- **Absences confirm most findings.** Claude: 25%. A starting QB's matched absence is clean (3.1 points, F633); a lead back's is flagged (1.5) and other single absences are small beside game noise. Unannounced linemen are the cleanest non-QB design (F590).
+- **Interactions, and interactions of interactions.** Claude: 10% that a named pair adds beside the two players' own values; 3% for a three-way term. P36: interactions are 0 for 9.
+
+## The CEO's design: two measures, mixed (2026-12-13)
+
+1. **The teammate delta:** a player's results against his own team's players in the same or nearby roles ("local coordinate roles"). It says whether he's better than his teammates.
+2. **The opponent delta:** a player's results against the opposing team's counterpart. It says whether he's better than his opponents.
+3. **A balanced plus-minus** mixes the two.
+
+**Claude's read (assumptions first, then two more ways to build it):**
+- **Assumes:** a player's role has a teammate who does the same job when he's off the field (true for receivers, backs, defensive linemen and defensive backs who rotate; weak for a QB, a center or a left tackle who plays every snap). **Data wall:** free data never says which defender covered which receiver or which lineman blocked which rusher (F450). The counterpart can only be the opposing **group** on the field (his receivers against their defensive backs), from participation (2016-2025, retrospective only).
+- **Advantage:** the teammate delta removes the scheme and the QB without modeling them (hockey's "relative to teammates" numbers do this); the opponent delta is strength of schedule at the player level.
+- **Simpler version:** VOE's job values already measure a player against his position's league rate; adding a team-season effect is the cheap teammate delta.
+- **Way 2, the usual way:** regularized adjusted plus-minus over all 22 players on every play. One ridge regression gives both measures at once: a player is credited only beyond his teammates, against the eleven he faced.
+- **Way 3, exploratory: Shapley values** (cooperative game theory: the fair split of a team's points among the players who made them). A team model forecasts a play's EPA from who is on the field; each player's value is his average contribution over every order the players could join in. It builds in interactions of any order, which is the CEO's interaction wish, and the sum adds up to the team exactly, which is the bottom-up pass rule. It costs compute (approximated by sampling) and needs a team model that knows who is on the field.
+
+## What we expect (W16)
+
+Like a stock's return split into the market's part and its own (alpha and beta): most of a player's result is his team's and his opponent's (beta), and WAR is the small alpha left over. We expect defenders' and receivers' alpha to travel, QBs' to be large but tangled with the team, linemen's to show only as a unit's share, and the sum to beat last season's team rate but not the market.
