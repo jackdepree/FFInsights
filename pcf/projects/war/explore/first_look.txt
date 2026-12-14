@@ -1,0 +1,106 @@
+pass and run plays with who was on the field, 2016-2024: 295,306
+player-plays: 6,496,600; with a position 100.0%
+
+== The shrinkage, chosen on odd weeks scoring even weeks (share of a play's EPA variance explained) ==
+  lambda    300: -0.5789% -0.5423%
+  lambda   1000: -0.0471% -0.0965%
+  lambda   3000: +0.1262% +0.0679%
+  lambda  10000: +0.1324% +0.0990%
+  lambda  30000: +0.0710% +0.0573%
+  chosen: 10000
+player-seasons valued: 19,145; with 200+ plays: 10,266
+
+== W37: a planted effect must come back (2019; 40 offensive players with 300+ plays given +0.05 EPA a play) ==
+  trial 1, lambda 10000: planted come back at +0.0009 (2% of 0.05; 90% of players +0.0004 to +0.0013); unplanted -0.0001
+  trial 1, lambda 3000: planted come back at +0.0019 (4% of 0.05; 90% of players +0.0008 to +0.0033); unplanted -0.0002
+  trial 1, lambda 1000: planted come back at +0.0035 (7% of 0.05; 90% of players +0.0012 to +0.0085); unplanted -0.0003
+  trial 1, lambda 300: planted come back at +0.0063 (13% of 0.05; 90% of players +0.0014 to +0.0169); unplanted -0.0004
+  trial 1, lambda 100: planted come back at +0.0095 (19% of 0.05; 90% of players +0.0016 to +0.0257); unplanted -0.0004
+  trial 2, lambda 10000: planted come back at +0.0009 (2% of 0.05; 90% of players +0.0006 to +0.0012); unplanted -0.0001
+  trial 3, lambda 10000: planted come back at +0.0009 (2% of 0.05; 90% of players +0.0005 to +0.0013); unplanted +0.0001
+
+== The noise ceiling ==
+  a team's margin a game repeats season to season: r +0.42 (256 pairs); so last season explains 18% of the next
+  a team's offense EPA a play repeats season to season: r +0.39 (256 pairs); so last season explains 15% of the next
+  a team's defense EPA a play allowed repeats season to season: r +0.25 (256 pairs); so last season explains 6% of the next
+  points a win costs (season wins on season point margin): 35.5 points
+  split-half repeat of a player's value (odd weeks against even, players with 100+ plays in each half), and the stabilization point K:
+    QB: halves r +0.55 -> full season +0.71 at 748 plays; K = 309 plays
+    RB: halves r +0.42 -> full season +0.59 at 442 plays; K = 311 plays
+    WR: halves r +0.45 -> full season +0.62 at 582 plays; K = 354 plays
+    TE: halves r +0.40 -> full season +0.57 at 502 plays; K = 371 plays
+    OL: halves r +0.53 -> full season +0.69 at 740 plays; K = 327 plays
+    DL: halves r +0.18 -> full season +0.31 at 493 plays; K = 1,086 plays
+    LB: halves r +0.20 -> full season +0.34 at 611 plays; K = 1,209 plays
+    DB: halves r +0.20 -> full season +0.33 at 660 plays; K = 1,334 plays
+
+== The headline, 2023 (points over replacement from his own plays; wins = points / 35.5; grade = chance his number holds) ==
+  QB: Brock Purdy +11 pts, +0.3 wins, grade 74%; Josh Allen +10 pts, +0.3 wins, grade 78%; Tua Tagovailoa +10 pts, +0.3 wins, grade 76%; Dak Prescott +10 pts, +0.3 wins, grade 77%; Jared Goff +9 pts, +0.3 wins, grade 78%
+  RB: Christian McCaffrey +7 pts, +0.2 wins, grade 71%; Kyren Williams +6 pts, +0.2 wins, grade 68%; Tony Pollard +6 pts, +0.2 wins, grade 72%; Travis Etienne +5 pts, +0.1 wins, grade 72%; Raheem Mostert +4 pts, +0.1 wins, grade 63%
+  WR: CeeDee Lamb +9 pts, +0.3 wins, grade 73%; Brandon Aiyuk +9 pts, +0.2 wins, grade 68%; Deebo Samuel +7 pts, +0.2 wins, grade 66%; DeVonta Smith +7 pts, +0.2 wins, grade 74%; Gabe Davis +7 pts, +0.2 wins, grade 72%
+  TE: George Kittle +9 pts, +0.3 wins, grade 70%; Jake Ferguson +7 pts, +0.2 wins, grade 69%; Durham Smythe +6 pts, +0.2 wins, grade 67%; Sam LaPorta +6 pts, +0.2 wins, grade 71%; Dallas Goedert +5 pts, +0.1 wins, grade 68%
+  OL: Jake Brendel +12 pts, +0.3 wins, grade 75%; Colton McKivitz +12 pts, +0.3 wins, grade 75%; O'Cyrus Torrence +10 pts, +0.3 wins, grade 77%; Spencer Brown +10 pts, +0.3 wins, grade 77%; Connor McGovern +10 pts, +0.3 wins, grade 77%
+  DL: Myles Garrett +7 pts, +0.2 wins, grade 41%; Justin Madubuike +5 pts, +0.1 wins, grade 40%; Michael Danna +5 pts, +0.1 wins, grade 39%; Quinnen Williams +4 pts, +0.1 wins, grade 40%; Ed Oliver +4 pts, +0.1 wins, grade 38%
+  LB: Quincy Williams +8 pts, +0.2 wins, grade 46%; Patrick Queen +6 pts, +0.2 wins, grade 47%; Roquan Smith +6 pts, +0.2 wins, grade 45%; C.J. Mosley +6 pts, +0.2 wins, grade 47%; Jadeveon Clowney +5 pts, +0.1 wins, grade 34%
+  DB: Brandon Stephens +7 pts, +0.2 wins, grade 43%; Tony Adams +7 pts, +0.2 wins, grade 39%; Kyle Hamilton +7 pts, +0.2 wins, grade 40%; Martin Emerson +7 pts, +0.2 wins, grade 38%; Geno Stone +7 pts, +0.2 wins, grade 40%
+  spread of points over replacement (players with 200+ plays): DB sd 2, top tenth +4; DL sd 1, top tenth +2; LB sd 2, top tenth +3; OL sd 3, top tenth +6; QB sd 3, top tenth +8; RB sd 1, top tenth +2; TE sd 2, top tenth +3; WR sd 2, top tenth +4
+
+== H226: does each group's value repeat and follow movers? (season s to s+1, 200+ plays both) ==
+  QB: n 241 (47 movers); repeat r +0.45 (+0.37 to +0.53), copies' best +0.14; stayers +0.45, movers -0.03, kept -6% (-73% to 62%) -> no
+  RB: n 371 (73 movers); repeat r +0.26 (+0.18 to +0.34), copies' best +0.08; stayers +0.29, movers +0.12, kept 42% (-16% to 108%) -> no
+  WR: n 782 (182 movers); repeat r +0.32 (+0.27 to +0.37), copies' best +0.06; stayers +0.38, movers +0.08, kept 22% (-8% to 55%) -> no
+  TE: n 438 (104 movers); repeat r +0.24 (+0.16 to +0.32), copies' best +0.10; stayers +0.30, movers -0.03, kept -11% (-57% to 35%) -> no
+  OL: n 1292 (263 movers); repeat r +0.32 (+0.28 to +0.36), copies' best +0.06; stayers +0.37, movers +0.09, kept 24% (-1% to 51%) -> no
+  DL: n 1198 (294 movers); repeat r +0.15 (+0.10 to +0.20), copies' best +0.06; stayers +0.17, movers +0.07, kept 43% (-22% to 122%) -> no
+  LB: n 839 (191 movers); repeat r +0.20 (+0.15 to +0.26), copies' best +0.07; stayers +0.24, movers +0.07, kept 31% (-25% to 86%) -> no
+  DB: n 1364 (331 movers); repeat r +0.18 (+0.13 to +0.23), copies' best +0.04; stayers +0.21, movers +0.02, kept 11% (-37% to 59%) -> no
+  groups that carry: 0 of 8 (the claim needs 6; VOE's record 4 of 6)
+  the obvious input (plays on the field): value's r with plays, by group: QB +0.43; RB +0.12; WR +0.11; TE +0.14; OL +0.15; DL +0.10; LB +0.06; DB +0.09
+
+== H227: is a starter's value (from the season before, centred on the position's mean) above his backup's? ==
+  pairs 11,750: starter above backup 56% (90% 55% to 56%); shuffled labels' best 55%; the claim needs 90%
+    QB: 88 pairs, 58%
+    RB: 375 pairs, 56%
+    WR: 1,109 pairs, 59%
+    TE: 371 pairs, 55%
+    OL: 2,491 pairs, 55%
+    DL: 2,617 pairs, 57%
+    LB: 1,428 pairs, 56%
+    DB: 3,271 pairs, 54%
+
+== H228 and H231: the coming roster's summed value (week-1 roster, values and usage from the season before) ==
+  team-seasons with a roster sum and a last season: 254 (2017-2024)
+  margin a game: the roster sum beside last season's rate, walk-forward 2019-2024: +1.0% of squared error (90% -3.0% to +4.7%); shuffled sums' best +0.8%
+  offense EPA a play: the roster sum beside last season's rate, walk-forward 2019-2024: +1.7% of squared error (90% -6.1% to +9.0%); shuffled sums' best +2.3%
+  defense EPA a play allowed: the roster sum beside last season's rate, walk-forward 2019-2024: -2.3% of squared error (90% -9.2% to +3.9%); shuffled sums' best -0.1%
+  H228 by its rule (all three intervals above zero): fails
+  H231: the eight groups' sums entered together on the next season's margin a game (2017-2024, clusters by team):
+    QB: +130.3 points a game per EPA a play of summed value (90% -188.7 to +421.4)
+    RB: +109.1 points a game per EPA a play of summed value (90% -332.2 to +516.0)
+    WR: +155.8 points a game per EPA a play of summed value (90% -7.6 to +316.0)
+    TE: +171.8 points a game per EPA a play of summed value (90% -132.3 to +404.2)
+    OL: +54.5 points a game per EPA a play of summed value (90% -13.4 to +137.1)
+    DL: -132.0 points a game per EPA a play of summed value (90% -333.2 to +55.4)
+    LB: +37.4 points a game per EPA a play of summed value (90% -174.3 to +238.6)
+    DB: +180.3 points a game per EPA a play of summed value (90% +67.4 to +296.1)
+    groups with an interval above zero: 1 of 8 (the claim needs 8)
+
+== Specialists: the gut check (kicks valued in points over expected, EPA on the kick) ==
+  kickers: points over expected a season repeat r +0.11 (204 pairs); spread sd 7.7 points a season
+  punters: points over expected a season repeat r +0.21 (208 pairs); spread sd 8.3 points a season
+  last season's team kicker's points a game -> next season's margin: +0.06 a point (90% -1.27 to +1.38); punter +0.39 (-0.92 to +1.68)
+  the gut check: a kick's point can't be worth more than a point next season (the coefficient should sit between 0 and its repeat r)
+
+== H229: does a missing starter cost his team what his value says? (same team-season, his share of the 3 games before) ==
+  team-games 2017-2024: 8,444; with a starter out: 3,075 (4,193 absences, 309 QBs)
+  all positions, both sides: slope +3.76 EPA a play lost per EPA a play of missing value (90% +2.52 to +5.00); the claim needs above zero and 0.5-2.0
+  without games missing a QB: slope +2.94 EPA a play lost per EPA a play of missing value (90% +1.34 to +4.38); the claim needs above zero and 0.5-2.0
+  defense only: slope +3.42 EPA a play lost per EPA a play of missing value (90% +0.90 to +5.81); the claim needs above zero and 0.5-2.0
+  H229 by its rule: fails
+
+== H230: the CEO's four pairs, beside every group's own on-field value (fit 2017-2020, test 2021-2024; values from the season before) ==
+  QB x receivers: +0.0008% of a play's squared error (90% -0.0011% to +0.0026%); shuffled partners' best +0.0015% -> no
+  receivers x coverage: +0.0002% of a play's squared error (90% -0.0021% to +0.0024%); shuffled partners' best +0.0021% -> no
+  backs x the line: +0.0024% of a play's squared error (90% +0.0000% to +0.0046%); shuffled partners' best +0.0018% -> adds
+  the line x the line: +0.0003% of a play's squared error (90% -0.0006% to +0.0012%); shuffled partners' best +0.0026% -> no
+  for scale: the groups' own values explain +0.139% of a held-out play's squared error

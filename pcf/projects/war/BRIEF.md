@@ -70,6 +70,14 @@ Like a stock's return split into the market's part and its own (alpha and beta):
 - **Special teams as the gut check** (the CEO: "to ensure we are not overfitting"). A kicker's kicks can only be worth what their expected points say. If WAR gives a specialist more wins than his kicks could produce, or gives anyone credit on plays he wasn't on the field for, the model is fitting noise. With W37's planted effects (a fake player given a known value must come back at about that value), this is the overfitting check.
 - **A reliability grade** for each position and role, and for each player. A role's grade comes from how well its values repeat and follow movers (H226's measures). A player's grade comes from his interval's width, set by his snaps and how often he shares the field with the same teammates.
 
+**The CEO's third answers (2026-12-14, word for word):**
+
+> "Yes please run the first look now. I think the reliability grade can be whatever you think is appropriate. The reliability grade could be something like a chance of regression or chance of stabilization rather than a through f letter grades. I think war's headline number could be a mix of both. War's headline can report a points number that comes from the individual's plays and impact, then the wins number would be a scaled version of the points number to show the strength of the team or possibly the observation of chances to win each past and future game. I would still love for you to explore neural nets and strong causal frameworks or techniques, but we can wait for after the first exploration if you'd like. Thank you!"
+
+- **The reliability grade is a chance of stabilization** (Claude's call, as the CEO left it open): baseball's stabilization point. For each role, the number of plays K at which a player's value is half signal and half noise (from the split-half repeat). A player's grade is plays / (plays + K): the share of his number expected to hold next season; one minus it is his chance of regression toward his role's mean.
+- **The headline is points, with wins as its scaled twin:** points over replacement from the player's own plays, and wins = points / the points a win costs (fitted on team-seasons), so a team's summed wins read as its strength and, game by game, as a change in its chance to win.
+- **Neural nets and stronger causal designs wait for the second look** (the CEO's offer), with the Shapley way: they need the first look's values and the planted check first.
+
 ## The exploration plan (draft)
 
 1. **The noise ceiling first:** how much a team's next season repeats with itself, the split-half repeat of a player's value by position, and the seed and row-order noise.
