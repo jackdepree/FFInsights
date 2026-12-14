@@ -1,0 +1,85 @@
+plays 295,306; dropbacks 180,599, targets 156,653, designed runs 114,707
+  line epa: explosive 4.5% of plays (mean EPA +2.84), disaster 2.8% (-3.59), middle -0.02
+  line yards: explosive 6.0% of plays (mean EPA +2.13), disaster 5.6% (-2.18), middle +0.00
+
+################ the epa line ################
+a tail's worth: explosive +2.86 EPA, disaster +3.57 (against a middle play)
+stabilization points (plays a value is half signal), by group: QB up 718 / down 10,510; RB up 1,025 / down 968; WR up 10,000,000 / down 39,701; TE up 370 / down 10,000,000; OL up 10,000,000 / down 3,180; DL up 601 / down 10,000,000; LB up 482 / down 10,000,000; DB up 4,103 / down 20,265
+
+== Distributional WAR, 2023 (tail points over replacement; upside / downside points; volatility a play) ==
+  QB: Brock Purdy (SF) +23 (+17/+0, vol +0.007); Dak Prescott (DAL) +23 (+16/-0, vol +0.005); Jalen Hurts (PHI) +15 (+9/-1, vol +0.004); Jordan Love (GB) +14 (+7/+1, vol +0.001); Josh Allen (BUF) +13 (+7/-1, vol +0.003)
+  RB: Breece Hall (NYJ) +6 (+4/+2, vol +0.003); Derrick Henry (TEN) +6 (+3/+2, vol +0.001); James Conner (ARI) +4 (+1/+2, vol -0.001); Travis Etienne (JAX) +4 (+1/+2, vol -0.000); Alvin Kamara (NO) +3 (+0/+3, vol -0.003)
+  WR: Adam Thielen (CAR) +0 (+0/+0, vol -0.000); Mike Evans (TB) +0 (+0/+0, vol +0.000); Ja'Marr Chase (CIN) +0 (-0/+0, vol -0.000); Romeo Doubs (GB) +0 (+0/+0, vol -0.000); Nico Collins (HOU) +0 (+0/+0, vol +0.000)
+  TE: David Njoku (CLE) +4 (+4/-0, vol +0.023); Jake Ferguson (DAL) +3 (+3/-0, vol +0.014); George Kittle (SF) +3 (+3/+0, vol +0.011); Dallas Goedert (PHI) +2 (+2/-0, vol +0.014); Sam LaPorta (DET) +2 (+2/-0, vol +0.008)
+  OL: Drew Dalman (ATL) +6 (-0/+4, vol -0.001); Andrew Wylie (WAS) +6 (+0/+4, vol -0.000); Lane Johnson (PHI) +6 (-0/+3, vol -0.000); Jonah Jackson (DET) +5 (+0/+3, vol +0.000); Spencer Burford (SF) +5 (+0/+3, vol -0.000)
+  DL: Trey Hendrickson (CIN) +27 (+23/+0, vol +0.003); Khalil Mack (LAC) +25 (+21/-0, vol +0.002); Myles Garrett (CLE) +20 (+16/+0, vol +0.002); Maxx Crosby (LV) +19 (+14/+0, vol +0.001); Montez Sweat (CHI) +18 (+14/+0, vol +0.001)
+  LB: T.J. Watt (PIT) +32 (+28/-0, vol +0.005); Josh Allen (JAX) +31 (+27/-0, vol +0.005); Danielle Hunter (MIN) +25 (+21/+0, vol +0.002); Bradley Chubb (MIA) +23 (+19/+0, vol +0.003); Micah Parsons (DAL) +21 (+17/+0, vol +0.002)
+  DB: Antoine Winfield Jr. (TB) +6 (+6/-0, vol +0.000); Daron Bland (DAL) +4 (+3/+0, vol +0.000); Kyle Hamilton (BAL) +4 (+2/+1, vol -0.000); Jessie Bates (ATL) +3 (+3/-0, vol +0.000); Trent McDuffie (KC) +3 (+2/-0, vol +0.000)
+  spread of points (200+ plays): DB 1 (up 1, down 0); DL 5 (up 4, down 0); LB 6 (up 6, down 0); OL 1 (up 0, down 1); QB 9 (up 8, down 1); RB 2 (up 1, down 1); TE 1 (up 1, down 0); WR 0 (up 0, down 0)
+
+== Carry, s against s+3 (the first look's rule) ==
+  tail value (up + down): 4 of 8 | QB r +0.13 kept 310%; RB r +0.23 kept 204%*; WR r +0.04 kept 94%; TE r +0.14 kept 87%; OL r +0.03 kept 16%; DL r +0.48 kept 92%*; LB r +0.48 kept 73%*; DB r +0.14 kept 103%*
+  upside: 4 of 8 | QB r +0.12 kept 335%; RB r +0.29 kept 102%*; WR r -0.04 kept -55%; TE r +0.14 kept 87%; OL r +0.02 kept -47%; DL r +0.48 kept 92%*; LB r +0.48 kept 73%*; DB r +0.14 kept 64%*
+  downside: 0 of 8 | QB r +0.10 kept 421%; RB r +0.10 kept nan%; WR r +0.00 kept -36%; TE r +0.12 kept 284%; OL r +0.03 kept 16%; DL r +0.02 kept nan%; LB r +0.06 kept 4375%; DB r +0.04 kept nan%
+  tail value beyond VOE's mean: 3 of 8 | QB r +0.13 kept 298%; RB r +0.22 kept 206%*; WR r +0.04 kept 97%; TE r +0.06 kept nan%; OL r +0.03 kept 16%; DL r +0.17 kept 142%*; LB r +0.31 kept 44%; DB r +0.16 kept 128%*
+  roster tail sum beyond last season's rate and VOE's sum, offense explosive rate: -1.6% (-3.8% to +0.2%)
+  roster tail sum beyond last season's rate and VOE's sum, offense disaster rate: +0.3% (-1.0% to +1.5%)
+  roster tail sum beyond last season's rate and VOE's sum, explosives allowed: -1.4% (-5.6% to +2.6%)
+  roster tail sum beyond last season's rate and VOE's sum, disasters forced: -0.2% (-2.6% to +2.1%)
+  roster tail sum beyond last season's rate and VOE's sum, offense EPA a play (W32): -0.9% (-1.9% to -0.0%)
+  roster tail sum beyond last season's rate and VOE's sum, defense EPA a play (W32): -0.3% (-1.4% to +0.8%)
+  H239: (a) beyond-the-mean carries in 3 of 8 (at most 2: no); (b) the tail sum adds nothing to the four tail rates (yes) -> fails
+  H242, pooled (3,329 pairs): downside r +0.05, upside r +0.42; difference -0.37 (90% -0.45 to -0.28) -> fails
+  H241, volatility beyond the mean, s against s+1: QB +0.03; RB -0.00; WR -0.05; TE +0.13; OL -0.09; DL +0.02; LB +0.11; DB +0.05; defense minus offense +0.03 (90% -0.05 to +0.10) -> fails
+  roles (carry of the tail value by position group, and the four tail-rate forecasts against the position version, pooled):
+      fixed roles: 4 of 8 | QB r +0.13 kept 285%; RB r +0.23 kept 235%*; WR r -0.50 kept -768%; TE r +0.14 kept 91%; OL r +0.04 kept 16%; DL r +0.27 kept 118%*; LB r +0.25 kept 50%*; DB r +0.13 kept 95%*
+    fixed: +0 groups against positions; forecasts +0.1% (-12.7% to +11.2%) -> fails (I803)
+      soft roles: 5 of 8 | QB r +0.12 kept 476%*; RB r +0.20 kept 176%*; WR r -0.13 kept nan%; TE r +0.14 kept 93%; OL r +0.03 kept 17%; DL r +0.49 kept 91%*; LB r +0.47 kept 78%*; DB r +0.11 kept 130%*
+    soft: +1 groups against positions; forecasts +0.1% (-12.4% to +11.1%) -> fails (H238)
+
+== H240 and I805: calm plays against volatile plays ==
+  5,376 player-seasons: next season's volatile-play tail rate against the calm-play value r -0.063, the volatile-play value r +0.020; difference -0.083 (90% -0.123 to -0.040); copies' best +0.033
+  H240 -> fails
+  I805: the volatile-play tail rate repeats s to s+1 at r +0.028 (90% +0.001 to +0.053); copies' best +0.031 -> fails
+
+== I804: near-misses ==
+  425 pairs (QBs' and receivers' credited plays): near-miss rate repeats r +0.48, the real tail rate +0.25; difference +0.23 (90% +0.11 to +0.34)
+  adding the near-miss rate to the real one, next season's real tail rate (fit 2016-2020 pairs, test later): +1.7% (-2.8% to +5.9%)
+  I804 -> fails
+
+== W37: 40 receivers with 60+ targets in four or more seasons; 5% of their non-explosive targets made explosive, every season ==
+  the raw upside rate moves +0.042 (the plant 0.05 times the non-explosive share); 83% of it
+    upside carry with the plant: 7 of 8 | QB r +0.20 kept 108%*; RB r +0.39 kept 109%*; WR r +0.39 kept 97%*; TE r +0.43 kept 82%*; OL r -0.02 kept -365%; DL r +0.48 kept 92%*; LB r +0.48 kept 73%*; DB r +0.14 kept 64%*
+
+== Absences (tail value a play over replacement, the season before) and check 4 ==
+  tail value, real: slope +1.57 (90% +0.53 to +2.55); 4,186 absences
+  tail value, fake dates: slope +0.58 (90% -0.42 to +1.62); 3,504 absences
+  real minus fake +0.99 (90% -0.39 to +2.39)
+  check 4, defense tail sum -> offense: +0.01 sd per sd (90% -0.09 to +0.11)
+  check 4, offense tail sum -> defense: -0.07 sd per sd (90% -0.18 to +0.04)
+
+################ the yards line ################
+a tail's worth: explosive +2.13 EPA, disaster +2.18 (against a middle play)
+stabilization points (plays a value is half signal), by group: QB up 867 / down 622; RB up 528 / down 2,223; WR up 378 / down 6,103; TE up 485 / down 10,000,000; OL up 4,780 / down 6,220; DL up 601 / down 5,666; LB up 482 / down 3,546; DB up 4,103 / down 3,130
+
+== Carry, s against s+3 (the first look's rule) ==
+  tail value (up + down): 3 of 8 | QB r +0.31 kept 361%*; RB r +0.15 kept 37%; WR r +0.18 kept 44%; TE r +0.29 kept 38%; OL r +0.02 kept nan%; DL r +0.48 kept 87%*; LB r +0.44 kept 71%*; DB r +0.05 kept nan%
+  upside: 3 of 8 | QB r +0.10 kept 549%; RB r +0.14 kept 33%; WR r +0.18 kept 43%; TE r +0.29 kept 38%; OL r +0.04 kept nan%; DL r +0.48 kept 92%*; LB r +0.48 kept 73%*; DB r +0.14 kept 64%*
+  downside: 2 of 8 | QB r +0.40 kept 238%*; RB r +0.26 kept 47%; WR r -0.05 kept nan%; TE r +0.07 kept nan%; OL r +0.07 kept 459%; DL r +0.11 kept 124%*; LB r -0.04 kept nan%; DB r +0.01 kept nan%
+  tail value beyond VOE's mean: 3 of 8 | QB r +0.31 kept 395%*; RB r +0.14 kept 32%; WR r +0.16 kept 54%*; TE r +0.09 kept -2%; OL r +0.02 kept nan%; DL r +0.15 kept 155%*; LB r +0.23 kept 41%; DB r +0.04 kept nan%
+  roster tail sum beyond last season's rate and VOE's sum, offense explosive rate: -0.2% (-0.6% to +0.3%)
+  roster tail sum beyond last season's rate and VOE's sum, offense disaster rate: -0.2% (-1.6% to +1.0%)
+  roster tail sum beyond last season's rate and VOE's sum, explosives allowed: -1.8% (-3.3% to -0.4%)
+  roster tail sum beyond last season's rate and VOE's sum, disasters forced: -0.2% (-3.8% to +3.3%)
+  roster tail sum beyond last season's rate and VOE's sum, offense EPA a play (W32): -0.6% (-1.8% to +0.5%)
+  roster tail sum beyond last season's rate and VOE's sum, defense EPA a play (W32): -0.8% (-2.4% to +0.7%)
+  H239: (a) beyond-the-mean carries in 3 of 8 (at most 2: no); (b) the tail sum adds nothing to the four tail rates (yes) -> fails
+  H242, pooled (3,329 pairs): downside r +0.30, upside r +0.39; difference -0.08 (90% -0.22 to +0.03) -> fails
+  H241, volatility beyond the mean, s against s+1: QB +0.28; RB -0.03; WR +0.08; TE +0.11; OL -0.01; DL +0.02; LB +0.16; DB +0.02; defense minus offense -0.05 (90% -0.12 to +0.02) -> fails
+  roles (carry of the tail value by position group, and the four tail-rate forecasts against the position version, pooled):
+      fixed roles: 3 of 8 | QB r +0.31 kept 359%*; RB r +0.14 kept 38%; WR r +0.16 kept 34%; TE r +0.26 kept 59%*; OL r +0.02 kept nan%; DL r +0.23 kept 136%*; LB r +0.15 kept 47%; DB r +0.04 kept nan%
+    fixed: +0 groups against positions; forecasts -0.1% (-12.3% to +10.0%) -> fails (I803)
+      soft roles: 3 of 8 | QB r +0.32 kept 368%*; RB r +0.11 kept 7%; WR r +0.17 kept 45%; TE r +0.27 kept 31%; OL r +0.01 kept nan%; DL r +0.49 kept 87%*; LB r +0.43 kept 75%*; DB r +0.07 kept nan%
+    soft: +0 groups against positions; forecasts -0.2% (-12.3% to +9.8%) -> fails (H238)
+
+Done.

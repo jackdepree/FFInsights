@@ -182,3 +182,61 @@ Fitted on half a season, the 22 players' abilities don't predict the other half'
 3. **Pass skill repeats, run skill hardly does** (H236), in line with F657.
 4. **The Elo's in-season learning helps forecast the next game,** but that's the team, not the players.
 5. **H238 (roles) now starts from a model that ties having no players.** It can still win if roles sharpen the loadings, but the room is small.
+
+---
+
+# The fourth look: distributional WAR (option A), with roles (2026-12-14)
+
+The plan, technical calls and expectations were committed before the run (6e4de80, [`BRIEF.md`](BRIEF.md), "The fourth look's plan"). Script: [`explore/fourth_look.py`](explore/fourth_look.py); output: [`explore/fourth_look.txt`](explore/fourth_look.txt). Two lines were scored: the **EPA line** (explosive = EPA +2 or more, 4.5% of plays; disaster = EPA -2 or less, 2.8%) and the **yardage line** (20+ yards, 6.0%; a sack, interception or lost fumble, 5.6%).
+
+**What we expected, in one line:** tails are a noisier slice of the same skill VOE already measures; whatever repeats in them is a habit VOE half-knows (a QB's sack rate, a pass rusher's sacks).
+
+**Two fixes during the run** (both before any result was read): a filter applied after its columns were dropped (a crash), and the absence placebo was called without its fake-dates switch in the first full run, so "real" and "fake" came out identical. Only the absence numbers changed when it was fixed; the bootstrap reseeded, which moved the soft- and fixed-role counts by one group each (H238 and I803 fail either way).
+
+## The headline: tails repeat where there's a named event, and add nothing at the team level
+
+- **What carries** (s against s+3, the first look's rule): the tail value in 4 of 8 groups (RB, DL, LB, DB), against VOE's 6. **Upside carries in 4; downside in 0** on the EPA line. DL and LB upside repeats at r +0.48: that is sacks.
+- **Beyond the mean** it still carries in 3 of 8 (RB, DL, DB). So a player trait in the tails exists beyond VOE's mean, mostly pass rushers'.
+- **It doesn't pay.** The coming roster's tail sum adds nothing to next season's team explosive or disaster rates beyond last season's rate and VOE's roster sum (four gains between -1.6% and +0.3%, every interval reaching zero), and slightly hurts the team's EPA a play (-0.9%, -2.0% to -0.0%).
+- **Volatility isn't a trait:** its repeat beyond the mean is near zero in every group (-0.09 to +0.13), on both sides of the ball.
+
+## The hunches (proposed; each closes under W39 after the CEO's next reply unless the CEO objects)
+
+| Hunch | The claim | The CEO | Claude | Result | Verdict |
+|---|---|---|---|---|---|
+| H238 | Soft roles beat positions | 30% | 22% | +1 group carries (5 of 8 against 4), but the forecasts tie: +0.1% (-12.4% to +11.1%) | **Failed** |
+| H239 | Nothing beyond the latent model; the mean reflects a player better than his tails | 60% | 45% | (a) beyond-the-mean carries in **3** of 8 (needed at most 2); (b) **held**: the tail sum adds nothing to team tail rates | **Failed by part (a)**; part (b) held |
+| H240 | Calm-play values reveal the extreme plays | 10% | 25% | Calm-play r **-0.063** against volatile-play +0.020; -0.083 (-0.123 to -0.040) | **Failed** |
+| H241 | The defense has more boom-or-bust players | 50% | 30% | Defense minus offense +0.03 (-0.05 to +0.10); no group above +0.13 | **Failed** |
+| H242 | Avoiding disasters carries better than upside | 60% | 55% | **Reversed:** downside r +0.05, upside +0.42; -0.37 (-0.45 to -0.28) | **Failed** |
+
+**H239 in plain words:** the CEO's spirit held (tails don't help forecast teams), but the letter failed because pass rushers' and backs' tails do repeat beyond their mean.
+
+**H242's caveat:** the crediting isn't symmetric. A defender's upside is a named event (his own sack or interception), while his downside is only a share of the explosives allowed while he's on the field, which barely moves. On offense, where both tails are credited the same way, upside still repeats as well or better (RB +0.29 against +0.10), with one exception: **QBs' downside on the yardage line (sacks, interceptions, fumbles) repeats at r +0.40** at s+3, against their upside +0.10. That is the known sack-rate habit, and the one place the CEO's claim shows.
+
+## The ideas (closed)
+
+- **I803 killed:** fixed roles carry in the same 4 groups as positions; the forecasts tie (+0.1%).
+- **I804 killed, half held:** the near-miss rate (QB hits and pressures without a sack, fumbles the offense kept, deep targets) **repeats better** than the real tail rate (r +0.48 against +0.25, +0.23 (+0.11 to +0.34)), but doesn't improve next season's real tail rate (+1.7%, -2.7% to +5.7%). A consistent measure that doesn't pay.
+- **I805 killed:** the volatile-play tail rate repeats at r +0.028, below the copies' best (+0.031).
+
+## The checks against what we expected
+
+| Check | Expected | Result |
+|---|---|---|
+| W37, the planted receivers | Raw finds about 95%; shrunk about 50% | Raw finds **89%**. The shrunk share wasn't computed; instead the carry test finds the plant: WR upside carry goes from r -0.04 to **+0.40**, TE +0.14 to +0.36. **Deviation:** 40 receivers with 60+ targets in 4+ seasons, planted every season (the carry test needs it in both seasons), not 30 in 2019 |
+| Stabilization points | QB downside about 500; receiver upside about 150; defender upside about 400 | **QB downside 10,500** (EPA line; 622 on the yardage line); **WR upside never stabilizes** (no split-half signal; TE 370); DL 601, LB 482 |
+| Absences, real minus fake | About 0 (-0.5 to +0.5) | **+0.99** (-0.39 to +2.39): real +1.57 (+0.53 to +2.55), fake +0.58. The middle is outside the range, the interval reaches zero |
+| Check 4, the wrong side | A tie | A tie (+0.01, -0.07, both across zero) |
+| The 2023 board | QBs widest; sack- and interception-avoiding QBs lead the downside | QBs widest (sd 9 points against LB 6). **But QB downside shrinks to about zero for everyone**, and **every WR reads 0** (upside never stabilizes). Pass rushers lead the board (Watt +32, Josh Allen (JAX) +31, Hendrickson +27) |
+| The yardage line | The same verdicts | The same verdicts for every hunch and idea it scored |
+
+**Why the stabilization points came out so far from expected:** the EPA line's disaster is rarer (2.8%) than the yardage line's, and a QB's EPA disasters are mostly interceptions, which barely repeat. The yardage line, with sacks in it, stabilizes at 622 dropbacks, near the expectation. Receivers' explosive EPA over expected (given air yards) has no split-half signal at all: once the depth of the throw is known, the catch-and-run tail is luck.
+
+## What this look says
+
+1. **Distributional WAR doesn't add to VOE-WAR.** Tails repeat only where there's a named event (sacks for pass rushers and QBs, backs' long runs), and even those add nothing to the team's next season.
+2. **Volatility isn't a player trait** on either side of the ball (H241, I805), and the calm plays don't help read the wild ones (H240).
+3. **Roles don't sharpen anything** here (H238, I803), the second look in a row they tie positions.
+4. **One measure to keep:** the near-miss rate repeats about twice as well as the real tail rate (I804). It doesn't pay here, but it is a consistent player measure (QB hits and pressures taken, deep targets drawn) for a later project.
+5. **The volatility column can still sit beside WAR** as the CEO asked, labelled as descriptive: it describes a season and doesn't predict the next.
