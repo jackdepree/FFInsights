@@ -516,3 +516,24 @@ The CEO, 2026-12-14: "Run it now".
 | **S** | In-game knockouts (H247): starters who leave mid-game, before against after | 25% |
 | **T** | Line and QB by proxies (I811, I812): lineman slot credit from run side and pressure; a QB's process numbers (time to throw, pressure-to-sack, throws over expected) | 30% |
 | *bad* | Train the credit rule to maximize carry directly, with no budget: it would carry and mean nothing | |
+
+## The sixth look: plan, technical calls and pass rules (2026-12-14, written before any run)
+
+**The CEO, word for word:** "H248; 40%. Q first, then we can try the other one r,s, and t"
+
+**Order:** Q, then R, S, T, run step to step.
+
+**Q, the learned credit engine (I810).** Technical calls (Claude's):
+- **Roles on each play** (about 34): QB on a dropback / on a run / as the rusher; RB, WR and TE as the target, as a non-target on a dropback, as the rusher, as a non-rusher on a run; OL on a dropback, on a run at his side of the gap (his weekly depth-chart slot: left runs LT and LG, middle LG, C and RG, right RG and RT), on a run away from it, or slot unknown; DL, LB and DB by pass or run and by whether the play names him (tackle, assist, pass defensed, sack, hit, interception, tackle for loss, forced fumble).
+- **The model (value decomposition):** a play's EPA (less the season mean) = the sum over the 22 of (role baseline b_r + sign x w_r x his skill theta). Offense signs +1, defense -1. w (role weights) and b (role baselines) are fit on the 3 seasons before (2016 on itself, W27), by alternating ridge for theta (lambda 10,000, the first look's) and least squares for w, three rounds. Then each season's theta is fit by ridge with w and b fixed.
+- **Earned credit (the CEO's design):** each player's credit on a play = b_r + w_r x theta, plus the play's leftover split across all 22 by |w_r|, so the credits sum to the play's EPA. A player-season's WAR rate = credit a play, centered by season and group.
+- **Pass rule (I810, as logged):** it carries at s against s+3 (the first look's rule) in 7+ of 8 groups, and beats VOE-WAR's carry (VOE credited, centered) in QB and WR: the r difference on the same pairs, 90% interval (resampled by player) above zero.
+- **Reported, unscored:** the skill part alone (b + w theta, no leftover); the learned role weights (football sanity: the QB's dropback weight should be the largest); split halves (odd against even weeks) for 2018 and 2022 as the noise ceiling.
+- **W37:** plant +0.05 EPA a play on 30 random receivers' on-field plays in 2018; the engine must recover most of it in their skill part, and nothing with no plant. And w fixed at 1 (no learning) as the signal-free twin of the learning.
+- **Expected (Claude):** carries in 6 of 8; QB r near VOE's, WR a little below; diff in QB +0.00 (80% -0.08 to +0.06). Learned weights: QB dropback largest, targets next, OL and coverage small.
+
+**R, matchup opponents (H248, the CEO 40%).** Pass rule, written now: each play's EPA adjusted by the opposing unit's quality on the field (the mean of the on-field defenders' VOE values that season, by group: coverage = DBs, front = DL and LB, whole = all 11), with the adjustment's slope fit on earlier seasons. A receiver's value = his targets' adjusted EPA a target; a QB's = his dropbacks' adjusted EPA a dropback. **Holds if both:** (a) receivers (WR and TE pooled): coverage-adjusted carries better than whole-defense-adjusted, and (b) QBs: whole-defense-adjusted carries better than coverage-adjusted; each r difference at s against s+3 with its 90% interval (resampled by player) above zero. Claude's expected size: each difference +0.01 (80% -0.02 to +0.04).
+
+**S, in-game knockouts (H247, the CEO 25%).** As H247's pass rule. Technical calls: a regular (60%+ of his unit's plays in his last 3 games and 60%+ before leaving) whose last play comes before the 4th quarter with 10+ of his unit's plays after; the unit's EPA a play after minus before, adjusted for win probability and score by a linear fit on earlier seasons; cost per point of his predicted loss (E, the fifth look's, over the backups who took his plays a play); placebo: the same split point in his full games. Compared with the fifth look's missed-game injury net slope (+0.07 a game, rescaled to a play).
+
+**T, line and QB by proxies (I811, I812).** As logged. I811's run expectation is the fifth look's walk-forward linear fit for EPA on runs; slot credit = a lineman's runs toward his slot minus runs away, EPA over expected a run, 50+ runs each. I812's points: team-season offense EPA a dropback on the QB's time to throw, sacks per pressure and CPOE, fit on earlier seasons.
