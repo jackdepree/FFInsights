@@ -301,3 +301,75 @@ The plan, technical calls and expectations were committed before the run (247bcf
 2. **The sizes stay about a fifth of the values** whichever design: E, F or VOE-WAR. The fifth is likely real (backups fill in, and the team adjusts), and it's the number WAR's points should be scaled by, if anything.
 3. **F is the board to keep:** it adds up to the team, carries like VOE, and reads right. E is worth a column for groups where backups play (receivers, tight ends, defenders), not for QBs.
 4. **Kept for later:** a lineman's flag rate is his own trait (r +0.22 at s+3), and players' form drops before they sit (H245, coach's decisions -0.49 sd), a usable warning sign for availability.
+
+---
+
+# The sixth look: the learned credit engine, then matchups, in-game knockouts and proxies (Q, R, S, T) (2026-12-14)
+
+The plan and pass rules were committed before any run (90b107d, [`BRIEF.md`](BRIEF.md)). The CEO's order: "Q first, then we can try the other one r,s, and t". Scripts and outputs: [`explore/sixth_look_q.py`](explore/sixth_look_q.py) ([`.txt`](explore/sixth_look_q.txt)), [`_r`](explore/sixth_look_r.py) ([`.txt`](explore/sixth_look_r.txt)), [`_s`](explore/sixth_look_s.py) ([`.txt`](explore/sixth_look_s.txt)), [`_t`](explore/sixth_look_t.py) ([`.txt`](explore/sixth_look_t.txt)).
+
+**Calls added after 90b107d but before the runs they touch:** S counts only exits with the game in doubt (win probability 0.1-0.9) so starters pulled in blowouts don't count, leaves linemen out (VOE credits them nothing), and treats the missed-game slope's interval as normal and independent (its resamples weren't saved). Q's W37 check on the no-learning twin, and a volume check, were appended after reading Q's first run; no earlier number changed except a ridge-solver wobble (QB's difference against VOE +0.100 then +0.095).
+
+**What we expected, in one line:** like teaching a referee to split the credit on each play by watching thousands of plays: it should learn that the QB and the target matter most, and carry about as well as VOE.
+
+## Q, the learned credit engine (I810): fails, and it can't see a player
+
+| | Carries in | QB | RB | WR | TE | OL | DL | LB | DB |
+|---|---|---|---|---|---|---|---|---|---|
+| Q, earned credit (the CEO's design) | **4 of 8** | +0.36 | +0.52 | +0.36* | +0.44* | +0.23 | +0.15* | +0.08* | -0.04 |
+| No learning (all weights 1) | 5 of 8 | +0.34* | +0.53 | +0.54* | +0.56* | +0.17 | +0.33* | +0.17* | -0.01 |
+| VOE credited (the base) | 6 of 8 | +0.26* | +0.26* | +0.34* | +0.54 | -0.04 | +0.54* | +0.53* | +0.17* |
+
+r at s against s+3; * = passes the first look's rule (above its interval and 19 shuffles, movers keep half).
+
+- **Against VOE, same pairs:** QB +0.10 (-0.27 to +0.36), WR +0.02 (-0.08 to +0.11): neither clear, so **I810 fails** (it needed 7 of 8 and both clear). It's clearly better than VOE for backs (+0.26) and linemen (+0.27), and clearly worse for all three defensive groups (-0.21 to -0.45).
+- **The planted check (W37) fails, and that's the main finding.** A planted +0.05 EPA a play on 30 receivers shows up as 2% of the plant in the skill part and 4% in earned credit; with no learning, 4% and 8%. One season of plays with ridge at lambda 10,000 shrinks each player's skill to almost nothing. So the engine's "credit" is the **role's average** (a target is worth +0.76 EPA, a non-target route +0.20) plus a slice of the play's leftover. That is **usage and team context, not the player**. It carries because usage carries (backs' and receivers' roles are steady), which is the risk named in the plan.
+- **The learned weights aren't football:** the largest weights go to roles with a few hundred plays (a defender lined up on offense, a TE carry). The QB's dropback weight is near the smallest (+0.22). Linemen away from the run come out negative (-2.87). The weights barely repeat between seasons (r -0.11 to +0.50).
+- **Split halves (the noise ceiling):** earned credit repeats within a season at +0.78 to +0.90 for QB, TE and RB, +0.62 to +0.77 for WR, and +0.17 to +0.49 for the defense and linemen.
+- **The 2023 board** (earned over the group's average, points): Tyreek Hill +110, CeeDee Lamb +108, Derrick Henry +85, Keenan Allen +84, Travis Kelce +83. Bottom: fullbacks (Ricard -85, Ingold -76, Juszczyk -76). **A sanity flag:** no QB in the top 12, and fullbacks at the bottom because their role averages are low. This is the usage effect, not value.
+
+## R, matchup opponents (H248): fails, because the opponent barely moves anyone
+
+- **Receivers (311 pairs, 50+ targets):** coverage-adjusted minus whole-adjusted -0.006 (-0.016 to +0.004). **Fails** part (a).
+- **QBs (110 pairs):** whole-adjusted minus coverage-adjusted +0.019 (-0.016 to +0.052). The direction is the CEO's, but it isn't clear, so part (b) fails too. Whole-adjusted against raw: +0.035 (-0.007 to +0.076), the largest move in R, and still not clear.
+- **Why it can't matter much:** the adjustment moves a receiver's EPA a target by an sd of 0.0095 against a spread of 0.18 between receivers (a QB's by 0.015 against 0.10). Over a season the mix of opponents evens out, as F320 found for teams. The planted check passed (a planted -0.30 slope was recovered as -0.30).
+
+## S, in-game knockouts (H247): fails; the interval is too wide, and QB exits are benchings
+
+- 988 regulars left before the 4th quarter with the game in doubt (2017-2024; DB 423, WR 152, LB 160, QB 83, DL 84, TE 51, RB 35). A backup was found for 60%.
+- **Points lost per point predicted:** real +0.24 (-0.19 to +0.66), placebo splits -0.07; **net +0.31 (-0.17 to +0.80).** That's four times the missed-game net (+0.07), but the difference of +0.24 (-0.27 to +0.77) isn't clear, so **H247 fails** by its rule.
+- **The QB surprise:** the offense gets *better* after the starting QB leaves mid-game (-0.073 EPA a play drop, i.e. +0.073 better; 83 exits; placebo +0.011). That's the in-game version of the fifth look's slump: a QB pulled mid-game was usually having a bad day (benched, or hurt after a bad stretch), and his backup regresses to the mean.
+- W37 passed: a planted drop of exactly the predicted loss moved the slope by +1.00. A single shuffle gave -0.32, inside the slope's own noise (about ±0.4).
+
+## T, the line and the QB by proxies (I811, I812): both fail
+
+- **I811, lineman slot credit** (runs toward his depth-chart slot minus runs away, EPA over expected): r -0.01 (-0.08 to +0.06) at s against s+3 (505 pairs), and +0.01 at s against s+1. **No trait.** The planted check passed (+0.10 planted, +0.100 found), so the method sees an effect when one exists; the run side just doesn't carry one.
+- **I812, QB process WAR** (time to throw, sacks per pressure, CPOE as points): carries r +0.145 against VOE's +0.166 on the same 110 QB pairs. Difference -0.02 (-0.33 to +0.30): **fails**. The pieces carry on their own: time to throw r +0.43 (a style), CPOE +0.24. Sacks per pressure didn't compute (empty seasons). Process and VOE agree at r +0.42 in the same season.
+
+## The hunches (proposed; each closes under W39 after the CEO's next reply unless the CEO objects)
+
+| Hunch | Proposed | The numbers |
+|---|---|---|
+| **H247** in-game knockouts size a player better than missed games (the CEO 25%, Claude 25%) | **failed**, leaning the CEO's way | net +0.31 against missed games' +0.07; difference +0.24 (-0.27 to +0.77). Claude's expected +0.10 (80% -0.15 to +0.35): inside |
+| **H248** groups face their opposite group; the QB the whole defense (the CEO 40%, Claude 20%) | **failed** | receivers -0.006 (-0.016 to +0.004); QBs +0.019 (-0.016 to +0.052). The adjustment moves players by about a twentieth of their spread. Claude's expected +0.01 (80% -0.02 to +0.04): both inside |
+
+## The ideas (closed)
+
+- **I810** the learned credit engine: **killed**. Carries in 4 of 8; it fails the planted check (2-4% of a planted effect); its credit is role usage plus a slice of the leftover.
+- **I811** lineman slot credit: **killed**. r -0.01.
+- **I812** QB process WAR: **killed**. Ties VOE (-0.02, -0.33 to +0.30).
+- **I813** luck as the leftover that doesn't repeat: **closed, not run**. It needed an engine that sees players. Q's leftover is nearly the whole play, so "luck" would be nearly everything.
+
+## The checks against what we expected
+
+- Q carries in 4, not 6. The weights aren't the expected football (QB largest), and the reason is the planted check: the engine doesn't see players at one season's ridge.
+- R and T landed inside their expected ranges (ties).
+- S's net was larger than expected (+0.31 against +0.10), but its interval is wide.
+
+## What this look says
+
+1. **Splitting credit inside a play needs a player signal first.** One season of plays can't support a learned split on top of each player's skill. The roles soak up everything, and the result measures usage. This is the same wall as the first look's plus-minus. A learned engine would need either many seasons pooled (true talent, direction M) or the player's own events as its input (VOE's way).
+2. **Usage carries, skill doesn't, at this grain.** The engine's best groups (backs +0.52, linemen +0.23, both better than VOE) are where role usage is steadiest.
+3. **The opponent is noise at the season level,** for matchups as much as for teams (F320 again).
+4. **Mid-game exits are their own selection:** QBs pulled mid-game were having bad days, so even the in-game knockout isn't a clean experiment for QBs. For the other groups it's pointing the CEO's way (net +0.31), but 988 exits aren't enough to separate it from missed games.
+5. **Linemen still have no individual trait** beyond flags (fifth look): the run side carries none.

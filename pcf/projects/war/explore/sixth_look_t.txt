@@ -1,0 +1,12 @@
+== I811: each lineman's slot credit (runs toward his slot minus runs away, EPA over expected a run) ==
+  lineman run snaps with a slot: 572,863; toward his slot 45%
+  carry s against s+3: r -0.010 (90% -0.080 to +0.060), 505 pairs; best of 19 shuffled +0.068; stayers +0.025, movers -0.056 (kept -222%) -> I811 fails
+  (unscored) s against s+1: r +0.010, 948 pairs; slot credit sd 0.106 EPA a run
+  W37: +0.10 planted on runs toward 30 random linemen (2018): their credit moves +0.100, others +0.000
+
+== I812: QB process WAR (time to throw, sacks per pressure, CPOE), points from a team-season fit on earlier seasons ==
+  dropbacks with time to throw 89%, with pressure 92%, with CPOE 87%
+  fit on 2016-2023: ttt -0.006; sp -0.177; cpoe +0.022 EPA a dropback per unit
+  carry s against s+3 (110 QB pairs, 200+ dropbacks): process r +0.145, VOE r +0.166; difference -0.021 (90% -0.331 to +0.298) -> I812 fails
+  (unscored) each piece's own carry: ttt r +0.43; sp r +nan; cpoe r +0.24
+  (unscored) process against VOE, same season: r +0.42

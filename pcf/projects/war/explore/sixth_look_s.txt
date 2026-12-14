@@ -1,0 +1,9 @@
+== S: in-game knockouts (H247) ==
+  regulars who left before the 4th quarter with the game in doubt, 2017-2024: 988; by group: DB 423; DL 84; LB 160; QB 83; RB 35; TE 51; WR 152
+  events with a predicted loss: real 988, placebo splits 5,327; predicted loss a play, mean +0.0109 EPA; backups found 60%
+  the unit's drop a play after he leaves: mean -0.0083 EPA (placebo splits +0.0009)
+  points lost per point predicted: real +0.24 (-0.19 to +0.66), placebo -0.07 (-0.30 to +0.15); net +0.31 (-0.17 to +0.80)
+  against missed games (the fifth look's injuries, net +0.07, 90% -0.09 to +0.27): difference +0.24 (90% -0.27 to +0.77) -> H247 fails
+  by group (net, unscored): QB (83) +0.66; RB (35) -1.85; WR (152) +0.08; TE (51) -0.53; DL (84) +2.80; LB (160) +0.73; DB (423) +3.72
+  QB only, unit's drop when the starter leaves: -0.073 EPA a play (83 events); placebo +0.011
+  W37: planting a drop of exactly the predicted loss moves the slope by +1.00 (should be +1.00); predicted loss shuffled across events: -0.32 (should be about 0)
