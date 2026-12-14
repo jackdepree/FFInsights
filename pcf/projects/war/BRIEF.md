@@ -305,3 +305,39 @@ The CEO's reply is recorded word for word in the hunch rows H239-H242 (`HUNCHES.
 **The CEO's full reply (2026-12-14, word for word):**
 
 > "I'm going to say that I'm pretty confident, probably 60% confident that this model isn't going to find anything more than the latent Bayesian model was able to find. I think the latent Bayesian model, I think we can revisit that in the future, but for this distributional model, I personally don't think that the tails reflect a player's own trait or a player's own ability. I think the average is probably going to be able to reflect that better. I think the plays that are more predictable can be extrapolated to possibly show differences in the extreme observations. So I think that would be interesting. Like maybe take out, we could probably do some stratification. I don't know how that would work causally, but maybe we could stratify the data. So we could force some sampling bias. So train a model on plays that are very predictable and low variance, and then fit that model on the plays that were actually observed to be very high variance and see if there's any difference there. I think that could work. I would give that maybe a 10% chance of working. I think the positions that actually have real boom or bust are mostly the defense. I think the defense thrives off of, exploiting weaknesses in the offense and trying to take advantage of mistakes made by the offense, whereas the offense is really trying to be methodical, trying to be careful, trying to be constructive. They have to work on a lot of communication. They have to do a lot of preparation, planning, practice, where the defense is much more physical. They're much more reactive. They're much more opportunistic. So I would be 50% confident that the defense has more boom or bust players. I think avoiding disasters is a very interesting idea. I think that follows kind of my logic of the average plays being more predictable. So I think avoiding disasters will carry stronger than the upside. I'm about 60% confident in that case. I think we could use a couple different lines for how to define a tail. So I think the standard yardage plays are really good because they're really easy to understand. Everyone kind of does them in their own ways. So passes, I would say passes and rushes that are more than 20 yards counts as an explosive play. I would say a sack counts as an explosive play. An interception, a fumble. And then I think we could even label potential explosive plays or potential disasters. Like we could say, oh, what was the depth of target? Was it a 40-yard depth of target? Well, that was a pretty big sway, like if he would have caught that, that would have been a huge play for the offense. Or like maybe the quarterback got hit on that play, or there was a pressure, or maybe there was a blitz and the quarterback got hit in that play. That could have been a sack. That would have been a really big thing, or stuff like that. Or maybe there was a fumble, but the offense recovered it. Oh, that would have been a really big play, if not for this luck. So we could even label those plays, and we could measure how much they have impact and what's the average, and trying to account for the average and stuff like that. But I think EPA cutoffs are probably the best to define where a tail is. So I would say like an EPA, every time EPA increases by, I would say, like 2 points. I mean, you could find the standard deviation, but I would guess like it's about 2 points would be the cutoff for a tail. I think war should stay as one context-free number. We can definitely explore that idea of having a player's value depend on whether his team is favored. I think that's a really good idea, but I think we should lean towards it being a context-free number and include the variance reported beside it."
+
+## The fourth look's plan (written 2026-12-14, before any run)
+
+The CEO, 2026-12-14: "Run it now".
+
+**Technical calls (Claude's, for the CEO's veto list):**
+1. **Who is credited:**
+   - **QB:** his dropbacks (passes, sacks, scrambles).
+   - **Target:** his targets. **Ball carrier:** his designed runs.
+   - **Defenders, upside:** their named disasters forced per play on the field (a sack, half a sack, an interception, a forced fumble the defense recovers).
+   - **Defenders, downside:** explosives allowed while on the field, against their own team-season's rate (with or without; free data can't name the beaten defender).
+   - **Linemen (OL):** both tails while on the field, against their team-season's rate. A starter who plays every snap reads near zero: the data wall, stated.
+2. **Expected tails:** a logistic model for each job (dropback, target, run) on the situation (down, distance, field, score, clock, win chance, shotgun; air yards for targets), fit on earlier seasons only (2016 on itself, W27).
+3. **Values:**
+   - Upside = explosives over expected a credited play; downside = disasters avoided below expected.
+   - Each is shrunk by its own stabilization point (K from odd/even weeks: value × n/(n+K)), the reliability grade's method.
+   - **Points:** times the tail's worth (mean EPA of a tail play against a middle one), over replacement (the 25th percentile of the group's per-play value at 100-400 plays), wins at 35.5.
+   - **Volatility** (reported beside WAR, not in it): explosives plus disasters over expected, how often his plays land in a tail.
+4. **"Beyond the mean"** (H239, H241): a value's residual on VOE's credited rate within group.
+5. **Roles** (H238, I803):
+   - **Soft roles:** a player's comparison group is the kernel-weighted mix of same-side players by distance in roles v2's gate (a0-a7, bandwidth the median distance).
+   - **Fixed roles:** roles v1's fine role; QBs and OL keep their position (neither roles expert covers them).
+   - The comparison group sets the centering, the defenders' expected upside rate and the replacement level. Carry is counted by position group in all three versions.
+6. **H240's split:** a play's predicted spread (how far EPA strays from expected, a linear fit of the absolute miss on the same features, earlier seasons). Calm = below the job's median; volatile = its top tenth. Calm and volatile values = EPA over expected on those plays.
+7. **W37:** on 30 receivers with 60+ targets in 2019, 5% of their non-explosive targets are turned into explosives; the upside value must find it.
+
+**Expectations:**
+
+| Check | Expected |
+|---|---|
+| W37, the planted receivers | Raw upside finds about 95% of the plant; shrunk about 50% (80% 25% to 75%) |
+| Stabilization points | A QB's downside about 500 dropbacks; a receiver's upside about 150 targets; a defender's upside about 400 plays on the field |
+| Absences (tail value), real minus the fake-date placebo | About 0 (80% -0.5 to +0.5) |
+| Check 4, the wrong side | A tie |
+| The 2023 board | QBs have the widest spread; sack- and interception-avoiding QBs lead the downside |
+| The yardage line (20+ yards; sacks, interceptions, fumbles) | The same verdicts as the EPA line |
