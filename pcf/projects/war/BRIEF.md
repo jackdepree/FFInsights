@@ -85,3 +85,35 @@ Like a stock's return split into the market's part and its own (alpha and beta):
 3. **W37's planted check** before any null is trusted: a fake player given +0.05 EPA a play must come back at about that size, and at zero when nothing is planted.
 4. **The hunches in order:** H226 (carry), H227 (starters and backups), H231 and H228 (the sums), H229 (absences), H230 (pairs) last, since it needs the main values first.
 5. **The obvious-input check:** every value beside snaps and draft capital, the inputs most likely to carry it already.
+
+## After the first look (2026-12-14)
+
+**The CEO, word for word:**
+
+> "What can we learn from the voe expert? What can we learn from the six tries that it took us to build voe successfully? I think using voe's outputs is a great start. What are some other statistical gut-checks or causal gates or experiments can we deploy (similar to w37 and the special teams designation) to uncover real patterns and real limitations? I would be interested to see a neural net fitted on voe values, I am 10% confident that the model can predict the play's epa or success outcome better than noise by more than 5%. This hunch might be worded improperly but I am hoping to see voe's values show interactions and predictive importance for predicting play outcomes on a basic level."
+
+**What VOE's six tries teach WAR** (the full case study: `docs/COMPLEX_METHODS.md` §3, on `pcf/complex-methods`):
+- **The first look re-ran VOE's first try and got VOE's first answer.** A plus-minus over everyone on the field gave movers 0.03 in 2026-11 (VOE) and 11-43% now. The lesson was on file; the first look tested the CEO's two-measure design the obvious way first, and W37 caught the leak cheaply.
+- **Five method changes on the same design failed; the design changes won.** The wins were: credit only the player involved, on the outcome nearest his job (sacks and pressures for a rusher, yards over expected for a carrier), against his own position group (a control group), over three seasons.
+- **The guards made it trustworthy:** a pass rule before each run, one change a rung, seasons that didn't pick it, an earlier-seasons refit (it caught a look-ahead), shuffled copies.
+- **The heavy estimators came last and lost** (double machine learning, synthetic control, a small net on season rows). PCF's causal results all came from designs that compare like with like: movers, matching on form, before-and-after with a control.
+- **What VOE couldn't do is WAR's job now:** offensive linemen (a unit, F446), tight ends, coverage (real but adds nothing), a single scale across positions, and sizes checked by knockouts.
+
+**The second look starts from VOE's credited jobs** (the CEO: "I think using voe's outputs is a great start"): VOE's values as the base and the plus-minus's prior (I792), sizes set by absences (I793), three seasons pooled (I794), and the CEO's net on VOE's values (H232, I795, I796).
+
+**The gut-check menu** (Claude's draft; W37 and the specialists are already in):
+
+| # | Check | What it catches | Kind |
+|---|---|---|---|
+| 1 | **A fake league:** simulate a season with known player values on the real lineups and the real noise, then refit | Whether the method can recover sizes at all, before any real result is read (W37 at full scale) | Positive control |
+| 2 | **Planted interactions:** plant a known QB x receiver effect, see if H230's test finds it | Whether "no interaction" means none, or a test that can't see one | Positive control |
+| 3 | **Planted team effect:** give a whole team +0.05 and check the players don't absorb it | The leak the first look found | Negative control |
+| 4 | **Wrong-side outcomes:** a defender's value must not forecast his own offense's EPA | Values that are really the team | Negative control |
+| 5 | **Time runs one way:** next season's value must not explain this season's team better than this season's own | Look-ahead and team drift dressed as skill | Placebo |
+| 6 | **Known truths:** QBs must have the widest spread; famous moves (a top QB to a new team) must move the new team the right way | A broken scale | Positive control |
+| 7 | **The books balance:** a team's summed WAR plus replacement must come close to its actual margin | Credit created or lost in the split | Accounting |
+| 8 | **Two designs must agree:** absences and movers give the same size within their intervals | A number one design invented | Causal gate |
+| 9 | **Unannounced absences as the gate:** a lineman ruled out late (F590) is a knockout no one planned for | Selection in planned absences | Causal gate |
+| 10 | **Specialists as the floor:** a kicker's WAR can't exceed what his kicks are worth | Overfitting (the CEO's check) | Negative control |
+
+**The tempting but bad one:** tune the shrinkage until the leaderboard looks like PFF's or the consensus. It feels like a sanity check, but it bakes in the answer we're trying to test: a value tuned to agree with the consensus can never beat it.
