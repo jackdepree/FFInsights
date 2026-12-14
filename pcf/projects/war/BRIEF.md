@@ -450,3 +450,36 @@ The CEO, 2026-12-14: "Run it now".
 | H246, lineman repeat with flags against without | +0.07 (80% -0.02 to +0.15) |
 | Suspensions of regulars, 2017-2024 | 60 to 120 |
 | Shuffled predicted loss (W37 for D) | Slope near zero |
+
+## After the fifth look: the CEO's answers and a new round of directions (2026-12-14)
+
+**The CEO, word for word:**
+
+> "Yeah, I think that the team slump before he sits story matches what I see in football. A lot of times a player will be playing worse and then they will get benched, or a lot of times they'll be playing worse and they'll get hurt. Probably because they were compensating for a minor injury, which became a major injury. I think I would trust a knockout inside of a game rather than a missed game, because with a missed game, you missed the entire matchup, the team versus team. Whereas if you look at a knockout within a game, you can see the team against the team based on the quarters or the half or before and after, like you say. I think awards points should stay as each player's own value, but we can definitely report the fifth reported beside it. I think we can explore some more of your earlier ideas. So you listed earlier the process war, like the soccer's expected goals, value players on steady process stats, and then grade them for each person and then convert them into points. That's similar to VOE, but I would want to still expand on VOE. I don't want to just replicate VOE. Can you think of any other methodologies that we can kind of explore to measure war? Like, do we try to smooth out some outcomes so that like we get rid of some noise? Because I know noise is a really big issue when we're on the play-to-play level. Should we try and look at opponent strength more and try and weight the values based on like opponent strength? You know, if you're going up against a really good opponent and you play poorly, that doesn't actually mean you are playing really bad. You're kind of playing average. I'm trying to think of some other ideas, but can you give me some questions so we can kind of find some good ideas to go down, some new directions to explore? Because I still feel like we're not totally settled on a really good methodology for the wins above replacement."
+
+**Decisions recorded:**
+- **WAR's points stay each player's own value;** the team-impact fifth (what his absence costs, about a fifth of his value in every design so far) is reported beside it.
+- **In-game knockouts are trusted over missed games** (the same matchup before and after he leaves). Not yet a hunch: no confidence given.
+
+**What VOE already does, so a new direction doesn't redo it:** each offensive play's EPA is already smoothed (replaced by its expectation given the parts credited to his job); defenders are already compared within their position group; three seasons are already pooled. VOE does **not** adjust for the opponent, split credit inside a play, age a player, or use process stats it doesn't credit (separation, time to throw, near misses).
+
+**Directions (unranked; Claude's odds that each carries in 7+ groups or sizes a knockout better than VOE-WAR):**
+
+| # | Direction | The method | What it leans on | Odds | Limits Claude sees |
+|---|---|---|---|---|---|
+| **K** | **In-game knockouts** | A starter who leaves mid-game: his unit's plays before against after, same game, same opponent, the score and clock controlled; the backup who came in is named by participation | F633, the fifth look's slump, participation | 30% | Leaving mid-game is rare for most positions; the game state changes after an injury (a team behind passes more); the injury play itself |
+| **L** | **Opponent-adjusted WAR** (the CEO's) | Each play's expectation includes the opposing unit's strength, solved for both sides together (college football's adjusted ratings): a QB's bad day against the best defense counts as average | F320 (an opponent-adjusted team window tied raw), F588 | 20% | Over a season every team faces a similar mix; the adjustment may move few players |
+| **M** | **True-talent WAR** (baseball's Marcel) | A player's value as a weighted mix of his last three seasons, pulled to his position by its stabilization point and aged by aging's curve: next season's WAR, not last season's | F443, I794, stabilization, aging | 40% | It's a forecast, not a record of what he did; rookies lean on the draft-slot prior |
+| **N** | **Credit split inside a play** | A play's EPA shared among QB, receiver, line and coverage by how much each one's part moves its expected result (Shapley over the play's parts) | check 7 (offense credited 75%, defense 49%) | 20% | Needs a model of the play's parts that free data only half sees (no separation before 2016, no block wins) |
+| **O** | **Process WAR, beyond VOE** (soccer's expected goals) | The steady things VOE doesn't use: targets earned and separation, pressures created and allowed, time to throw, near misses (I804), broken tackles, each over expected and turned into points by a team-season fit | I804, F9, F22, F119, NGS, FTN | 30% | Next Gen Stats and FTN cover only some seasons and players; process stats are partly the scheme's |
+| **P** | **Luck stripped out** (the CEO's smoothing) | Beyond VOE's smoothing: the parts no player controls replaced by their averages (a fumble's bounce, a dropped interception, a field goal's leg on a drive), and each outcome weighted by how well it repeats | VOE's smoothing, I804, stabilization | 25% | Free data marks few luck events; weighting by repeat may just rebuild VOE |
+
+**The tempting but bad one:** drop the positions that won't carry (linemen, coverage) from WAR. It makes the board look cleaner, but WAR must cover every position (the CEO, 2026-12-13), and the noisy positions are where a team's blind spots are.
+
+**Claude's questions for the CEO** (football first, to find the hunches):
+1. **On a completed pass, who earned it?** Split 100% between the QB, the receiver, the line and the coverage.
+2. **Which part of a play is luck?** What happens on a field that no player controls, and should WAR ignore it?
+3. **Opponents:** does a player play differently against a strong opponent, or only look worse? Should the adjustment be by the opposing unit, or the man across from him?
+4. **What is WAR about:** what he did this season, or who he is (his true talent across seasons)?
+5. **In-game knockouts:** your confidence that they size a player better than missed games?
+6. **Which position's WAR do you trust least now,** and what would convince you?
