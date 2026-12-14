@@ -117,3 +117,29 @@ Like a stock's return split into the market's part and its own (alpha and beta):
 | 10 | **Specialists as the floor:** a kicker's WAR can't exceed what his kicks are worth | Overfitting (the CEO's check) | Negative control |
 
 **The tempting but bad one:** tune the shrinkage until the leaderboard looks like PFF's or the consensus. It feels like a sanity check, but it bakes in the answer we're trying to test: a value tuned to agree with the consensus can never beat it.
+
+## The second look's plan (2026-12-14, written before it ran)
+
+**The CEO, word for word:**
+
+> "Yes please run all ten checks. Can you score h232 at the 2.5% bar instead of the 5% bar? The oline and tight ends should receive a share of the unit's value. We also need to learn from voe in a way that moves farther away from voe. The voe model was a success, but we need to extrapolate and accomplish something statistically different than voe."
+
+- **H232's bar moves to 2.5%** (the CEO's edit before any run). The CEO's 10% is read as kept for the new bar; Claude's number for 2.5% is **2%**. If the CEO meant another confidence, it is marked as given after the result and scored apart.
+- **Linemen and tight ends get a share of the unit's value.** WAR v0 = each player's credited VOE jobs (QB, back, receiver, pass rush, run defense, and coverage, which VOE published but didn't sum) **plus his share of the unit**: the team-season's EPA beyond its credited jobs, split over everyone on the field by plays. So a lineman's WAR is his line's result, shared; a receiver gets his own job plus his slice. Points over replacement (the 25th percentile of each group's low-snap players), wins at 35.5 points.
+- **All ten checks run**, on the values each can reach. The VOE pipeline isn't refit here, so the planted checks (1-3) test the plus-minus family (first look's, prior-informed I792, three seasons I794), and the rest test WAR v0.
+- **"Statistically different from VOE"** is the third look's question; options come with this look's results.
+
+**What each check is expected to show (Claude, before the run):**
+
+| # | Check | Expected | Would worry us |
+|---|---|---|---|
+| 1 | Fake league (2019 lineups, known values, real noise) | The plain plus-minus recovers under 20% of true sizes, ranks players r 0.2-0.4; a VOE-like prior roughly doubles the rank | A plus-minus that recovers sizes well (then the first look's leak is something else) |
+| 2 | Planted QB x receivers interaction, H230's test | Found only when large (0.02+ EPA per sd squared) | Never found even when large: H230's "no" means nothing |
+| 3 | Planted team effect (+0.05 for three teams) | The plus-minus hands all of it to the players; a prior keeps it partly in the residual | — |
+| 4 | Wrong side: defense's WAR forecasting its own offense | A tie (interval spans zero) | A clear effect: the values carry the team |
+| 5 | Fake dates: each absence moved to a game the player played | Slope near zero | A slope like the real one: the absence test measures form, not the player |
+| 6 | Known truths: QBs widest spread, most of the top 20; a QB change moves the offense the way the QB values differ | Both hold; slope 0.3-1.0 | QBs not on top |
+| 7 | The books: credited jobs alone against the team's EPA | Credited jobs explain about half a team-season's offense, less on defense | — |
+| 8 | Two designs agree: the absence slope against the QB-change slope | Overlapping intervals | Sizes far apart |
+| 9 | Unannounced absences (not listed Out or Doubtful) against announced | Unannounced costs more per WAR point (F590) | — |
+| 10 | Specialists through the same shrinkage | Kickers' K is large, their WAR small, no kicker above a top QB | A kicker in the top 20 |
