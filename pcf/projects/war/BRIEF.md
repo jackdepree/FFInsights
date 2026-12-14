@@ -212,3 +212,17 @@ The CEO: "we need to extrapolate and accomplish something statistically differen
 - **The weights could absorb what should be ability:** if a position's weight on an outcome is near zero, every player at that position looks the same on it.
 - **Box-score names are uneven:** sacks name the rusher, but no one names the lineman who allowed it. The lineman's ability comes only from being on the field when sacks did or didn't happen.
 - **Points come late:** abilities are fitted on outcomes, not points, so the conversion to points can misstate sizes (the second look's problem) even if the abilities rank players well.
+
+## The CEO's hunches for the third look (2026-12-14, word for word)
+
+> "I am 20% confident that linemen will finally have reliable individual scores. I am 60% confident that penalties will help the measurement of linemen. I am 40% confident that the sizes will match the absences costs. I am 70% confident that passing carries better than running ability. I think that defenders will gain the most over VOE, I am 45% confident. Is this model a elo-like calculation on the individual player level? If not, then I think that would also be an interesting exploration."
+
+| Hunch | The claim | The CEO | Claude, as worded | The test, in one line |
+|---|---|---|---|---|
+| H233 | Linemen get reliable individual scores | 20% | 25% | OL ability carries at s against s+3 and stabilizes within about two seasons |
+| H234 | Penalties help measure linemen | 60% | 40% | OL's split-half repeat is higher with the penalty items than without |
+| H235 | The sizes match absences | 40% | 20% | The absence slope minus the fake-date slope lands in 0.5-2.0 |
+| H236 | Pass ability carries better than run ability | 70% | 70% | Pass ability's repeat at s against s+3 beats run ability's, pooled |
+| H237 | Defenders gain the most over VOE | 45% | 20% | The largest gain in repeat over VOE is a defensive group's |
+
+**Is it Elo at the player level?** Not quite. Elo updates one game at a time, in date order, by how surprising the result was. The latent model fits every play at once, which makes it Elo's batch cousin (the Bradley-Terry model, and item response theory). With the season-to-season drift it sits between the two. **The sequential version is its own idea (I802):** a TrueSkill-style rating, Microsoft's rating for players on Xbox teams, where each play's surprise moves the ratings of the 22 players on it, each by how uncertain his rating is. It runs beside the batch model in the third look. One limit: who was on the field arrives only after the season (L6), so a live version would have to spread a game's surprise over its snap counts.
