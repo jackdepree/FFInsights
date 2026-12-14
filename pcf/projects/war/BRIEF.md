@@ -226,3 +226,33 @@ The CEO: "we need to extrapolate and accomplish something statistically differen
 | H237 | Defenders gain the most over VOE | 45% | 20% | The largest gain in repeat over VOE is a defensive group's |
 
 **Is it Elo at the player level?** Not quite. Elo updates one game at a time, in date order, by how surprising the result was. The latent model fits every play at once, which makes it Elo's batch cousin (the Bradley-Terry model, and item response theory). With the season-to-season drift it sits between the two. **The sequential version is its own idea (I802):** a TrueSkill-style rating, Microsoft's rating for players on Xbox teams, where each play's surprise moves the ratings of the 22 players on it, each by how uncertain his rating is. It runs beside the batch model in the third look. One limit: who was on the field arrives only after the season (L6), so a live version would have to spread a game's surprise over its snap counts.
+
+## The third look's plan (written 2026-12-14, before any run)
+
+The CEO, 2026-12-14: "Yes run the third look now please."
+
+**Technical calls (Claude's, for the CEO's veto list):**
+1. **Abilities are fitted season by season for every test** (no drift). Drift links a player's seasons, so it would inflate every carry test the way three-season pooling did (I794). The loadings, the situation baselines and the team terms are shared across seasons. The drift version waits for the build.
+2. **Points come only from the outcomes that end a play:** sack, interception, completion, yards after the catch over expected, run yards, and flags. Pressure, QB hits and stuffs inform the abilities but carry no points of their own, so nothing is counted twice. Each outcome's worth is its mean EPA difference on 2016-2024 plays.
+3. **Signs:** a group's ability and its loadings can flip sign together, so every comparison is made in points a play, which doesn't flip.
+4. **W27:** the loadings and baselines are fitted on all seasons. As a check, the model is refitted on 2016-2020 only and its 2017-2020 values compared with the full fit's; r above .9 means the shared parts don't leak.
+5. **Penalties** use every play with participation, including the plays a flag wiped out (`no_play`); a pre-snap flag uses the average of the player's pass and run abilities.
+6. **Priors:** abilities N(0, 1); team terms N(0, 0.3²) on the logit or standardized scale, fixed rather than learned (learned variances collapse in this kind of fit).
+7. **The fake league** (checks 1 and 3) simulates every outcome from the fitted model on 2018-2020's real lineups, with true abilities drawn at the spread the real fit found. That spread is shrunk, so the test is a little harder than the truth.
+8. **I802, the Elo:** a Kalman filter over plays in date order (TrueSkill with a bell-curve outcome). Each play's EPA beyond the situation moves the 22 players' and both team-season units' ratings. Ratings are reset each season for the carry test, and carried with drift for the next-game test.
+
+**Expectations, checks 1-10 for the latent model:**
+
+| # | Check | Expected |
+|---|---|---|
+| 1 | Fake league | I798: the median group recovers 45% of its size, rank r .55 |
+| 2 | Planted interaction | Not rerun: it tested the interaction test, not a set of values |
+| 3 | Planted team effect | I799: players absorb 8% (80% 2% to 20%) |
+| 4 | Wrong side | A tie |
+| 5 | Fake absence dates | Still about half the real slope: it's the design's leak, not the values' |
+| 6 | Known truths | QBs fall from 17.6 to about 12 of the top 20 (80% 6 to 17); a QB change moves the offense +0.3 per point of difference (80% 0 to 0.8) |
+| 7 | The books | Players' points account for 40% of the team-season total (80% 20% to 70%); the team terms take the rest |
+| 8 | Two designs agree | Overlap |
+| 9 | Unannounced against announced | No difference |
+| 10 | Specialists | Not rerun: kickers and punters aren't in the model |
+| W27 | Shared-parts look-ahead | r above .9 |
