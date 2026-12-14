@@ -175,3 +175,40 @@ The CEO: "we need to extrapolate and accomplish something statistically differen
 - **Checked by:** all ten checks again; the bets are I797-I801 in `IDEAS.md`, with odds written before any run.
 
 **Assumes:** outcomes the box score names (sacks, hits, pressure) reflect the players on the field in proportion to their abilities. **Can't see:** who blocked whom, the coverage call. **Simpler version:** one ability per player, one item (EPA): that is the first look's plus-minus, which failed.
+
+**The CEO's design answers (2026-12-14, word for word):**
+
+> "The penalties should definitely count as outcomes. Penalties should be negative for the player called and positive for the opposing group. For example a cornerback could be called for pass interference so now the wide receiver group should be positively credited. Yes each player should get a pass and a run ability. I think we should only use coaching and schemes as a control of team effects to discover player values. Before I give my hunches, can you explain how the data flows within this proposed latent-ability model? Your explanation will help me understand and will help me create proper hunches."
+
+- **Penalties are outcomes.** 29,460 regular-season penalties 2016-2024, 93% naming a player; the most common are offensive holding (5,746) and false starts (5,157), so linemen get about 1,200 named events a season. A flag counts against the player called and for the opposing group on the field (a cornerback's pass interference credits the receivers). Plays wiped out by a penalty (`no_play`) enter for this item only.
+- **Two abilities per player:** pass and run.
+- **The team-season term is a control only:** it soaks up scheme and coaching so they don't land on players, and isn't reported as WAR.
+- **Technical call (Claude's; the CEO left question 5 open):** a player's abilities may drift from season to season (a random walk with a small step, learned from the data), so aging and role changes show, while each season still borrows from his others. Fixed three-season windows inflated repeats in the second look.
+
+## How the data flows (written for the CEO's hunches)
+
+**In one line:** every play asks several yes-or-no questions (a sack? a completion? a flag?), each answer is predicted from the situation plus the abilities of the 22 players on the field, and the abilities are whatever values make all those predictions match what happened, across every play at once.
+
+**1. What goes in, per play.** Who was on the field (22 players and their positions), the situation (down, distance, field position, score, clock), and what happened: sack, QB hit, pressure, completion, interception, yards after the catch over expected, rushing yards over expected, a stuff, and any flag with the player called.
+
+**2. The starting point: the situation.** From earlier seasons, each outcome gets a baseline chance in each situation. A sack on 3rd and 8 near midfield happens about 9% of the time whoever plays.
+
+**3. The players nudge the baseline.** Each player carries two numbers, a pass ability and a run ability, starting at his position's average. On a pass play, the chance of a sack is the baseline, pushed up by the rushers' pass abilities and down by the linemen's and the QB's. **How hard each position pushes on each outcome** (the weights) is learned too: rushers may push hard on sacks and little on completions, linemen the reverse of rushers on sacks, receivers mostly on completions and yards after the catch.
+
+**4. The team terms nudge too.** Each team-season gets its own small push on each outcome, on both sides. A scheme that throws quick passes (fewer sacks, whoever the linemen are) shows up here, so it isn't credited to the linemen.
+
+**5. Penalties are a two-sided question.** For each player on the field, "is he flagged on this play?" His own ability lowers his chance (a disciplined, skilled defender holds less); the opposing group's ability raises it (receivers who win draw interference). A cornerback's flag therefore counts against him and for the receivers, as the CEO asked.
+
+**6. The fit.** The model compares its predicted chances with what happened, on all 300,000 plays and every question at once, and moves every ability, weight and team term until the predictions match best. One play moves a player's ability only a little; a season of plays moves it a lot. **A player with few plays stays near his position's average** (the pooling), and his interval stays wide.
+
+**7. Seasons talk to each other.** A player's ability this season starts from last season's and may drift. A good season after three average ones moves him only part of the way.
+
+**8. What comes out.** For each player-season: a pass ability and a run ability, each with an interval. **Points:** each ability times how much it changes each outcome, times what each outcome is worth in expected points (a sack about -2, a completion about +1, a flag its yards), times his plays. Then over replacement, and wins at 35.5 points. **The reliability grade** is the interval: a narrow one means his number is mostly him.
+
+**A worked play.** 3rd and 8, Buffalo's ball. The baseline sack chance is 9%. Their linemen are good in pass protection (down 2 points), the edge rusher across from them is elite (up 3), and Buffalo's scheme gets the ball out fast (the team term, down 1): predicted 9%. The rusher gets the sack. Every pass ability on the field moves a hair: the rusher's up, the five linemen's down a little, the QB's down a hair, the team term a hair. Across a season of such plays, the moves add up to his ability.
+
+**Where it can go wrong** (what the hunches can bet on):
+- **Linemen move together:** five linemen are almost always on the field together, so the model may not tell them apart (the first look's leak). The penalties and the team term are its two ways out.
+- **The weights could absorb what should be ability:** if a position's weight on an outcome is near zero, every player at that position looks the same on it.
+- **Box-score names are uneven:** sacks name the rusher, but no one names the lineman who allowed it. The lineman's ability comes only from being on the field when sacks did or didn't happen.
+- **Points come late:** abilities are fitted on outcomes, not points, so the conversion to points can misstate sizes (the second look's problem) even if the abilities rank players well.
