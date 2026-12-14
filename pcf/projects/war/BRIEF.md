@@ -420,3 +420,33 @@ The CEO, 2026-12-14: "Run it now".
 2. **WAR's zero:** is a 0 the average player at his position (so half the league is negative), or a freely available backup (so only the worst starters are negative)?
 3. **A late scratch:** a regular not listed Out on the final report who then doesn't play. Should a coach's decision (a healthy scratch, a benching) count as a late scratch too, or stay apart?
 4. **H246 is close to H234,** which failed (penalties made linemen's split halves worse). Keep it as worded, with flags as their own column in the lineman's number rather than mixed into his blocking?
+
+## The fifth look's plan (written 2026-12-14, before any run)
+
+**The CEO's confidences** (2026-12-14, word for word): "h243; 50%, h244; 20%, h245; 45%, h246; 50%". The CEO's other three questions (WAR's zero, a coach's scratch, H246's flags column) weren't answered, so Claude takes them as technical calls the CEO can veto: **both zeros are reported** (the average at his position and the replacement level); **coach's decisions stay apart** as their own kind (a regular inactive with no injury listing), and H244's late scratch is a regular listed Questionable (or with no listing) who then sits; **flags are their own column** in the lineman's number.
+
+**Technical calls (Claude's, for the CEO's veto list):**
+1. **The kinds of absence** (a regular: 60%+ of his unit's plays in his last 3 games, past week 3, missing a game of his team-season): **suspension** (SUS on that week's roster); **injury** (Out or Doubtful on the final report, or on reserve: RES, PUP); **late scratch** (listed Questionable, then sits); **coach's decision** (no listing, inactive or not on the field); the rest (not with the team and the like) are reported as other.
+2. **E, value over his backup:** VOE's credited value a play (`rate_own`) for him against his backups', the play-weighted rate of the same team-season's group teammates who took more plays in the games he missed (where he missed none, the teammates in his group below him in plays). The gap times his plays a game is what the unit loses a game when he's out, in points.
+3. **F, top-down:** each unit-season's EPA above the league average is split so it sums exactly: a player's rate = the unit's level a player-play plus his credited rate less the unit's play-weighted mean. F over replacement (the 25th percentile at 100-400 plays) is F's knockout prediction; F's absence prediction against his actual backup equals E's (the unit level cancels), so F is tested on carry and on the replacement version.
+4. **D, the knockout test:** each team-game's unit EPA (points, sign by side), less its team-season mean, regressed on the summed predicted loss of its absent regulars (less its team-season mean) and the unit's form (mean EPA of its 3 previous games), slope in points lost per point predicted. One slope per kind and per group. **The placebo:** each absence moved to the game before, which he played; its slope is subtracted. Resampled by game.
+5. **H243's carry model:** rushing yards of a designed run on the situation, shotgun, run gap and location, and men in the box (participation), linear, fit on earlier seasons (2016 on itself). nflverse's `xpass` is left out: it's fit on every season (W27) and the situation already carries it. **Data wall:** yards before contact per carry isn't free (PFR's is per game), so the model can't condition on it.
+6. **H245's dip:** on offense's credited jobs only (QB dropbacks, targets, designed runs): EPA over expected a play (fit on earlier seasons) in his last 3 games before the absence against his season's rate without them. Defenders have no per-play credited value in free data, a data wall.
+7. **H246's lineman number:** his share of the line = the line's EPA a play while he's on the field against his team-season's, pooled over his last three seasons, times his plays; plus his own accepted offensive flags (the `penalty_player_id`) over the group's rate, times a flag's cost (the mean EPA of those plays against the league's). Carry at s against s+3, OL only.
+8. **W37:** for H243, the starter's carries planted +0.3 yards each must move the starter-wins share by about what the noise allows, and labels shuffled within team-season must give about 50%. For D, a fake predicted loss (shuffled across absences) must give a slope near zero.
+
+**Expectations:**
+
+| Check | Expected |
+|---|---|
+| H243, the starter wins | 58% of team-seasons (80% 50% to 66%) |
+| E's knockout slope, all kinds pooled (I806) | 0.6 (80% 0.2 to 1.1), above VOE-WAR's |
+| VOE-WAR's slope on the same absences | About 0.2 (the second look's 0.21) |
+| F's slope over replacement (I808) | 0.45 (80% 0.1 to 0.9) |
+| Placebo slopes | Suspensions near zero (I807); injuries about half their real slope (check 5) |
+| By group | QBs clearly above zero (F633); backs and receivers small; linemen only as a unit |
+| H244, injuries and suspensions minus late scratches | +0.2 (80% -0.3 to +0.6) |
+| H245's dips | Late scratch -0.15 sd, injury -0.10 sd |
+| H246, lineman repeat with flags against without | +0.07 (80% -0.02 to +0.15) |
+| Suspensions of regulars, 2017-2024 | 60 to 120 |
+| Shuffled predicted loss (W37 for D) | Slope near zero |
