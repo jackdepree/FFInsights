@@ -156,3 +156,22 @@ The CEO: "we need to extrapolate and accomplish something statistically differen
 | **D. Causal WAR by knockouts** | Credit becomes intervention | Value defined as the team's change when the player is removed, from absences (with check 5's placebo subtracted) and team changes together, VOE only as the prior | Sizes that mean team impact by construction | 20% |
 
 **The tempting but bad one:** a large neural net with one learned vector per player, on every play. It would memorize the teams (check 3 says a third of a team effect already leaks into players with a ridge) and the net in this look lost to the situation alone.
+
+**The CEO's pick (2026-12-14, word for word):**
+
+> "I love your proposed directions. I think we should start with c, the joint latent ability model. We can revisit the other after. Any more questions for me?"
+
+## The third look: a joint latent-ability model (draft design, before the CEO's hunches)
+
+**The football claim it tests:** a player has a few abilities that show up across many outcomes, not one number per job. A pass rusher's ability shows in sacks, hits, hurries and the QB's throw time; a lineman's in the same outcomes from the other side.
+
+**The design** (item response theory's frame: a play is a test, each outcome an item):
+- **Items:** on a pass play, sack, QB hit, pressure (participation, 2016 on), completion, interception, yards after the catch over expected; on a run, rushing yards over expected, a stuff (no gain), a missed tackle (FTN, 2022 on, a side check).
+- **Abilities:** each player has two (pass and run), on his side of the ball. Each item's link to an ability depends on the player's position (a lineman's pass ability loads on sacks and pressure, a receiver's on completion and yards after the catch), learned from the data.
+- **A team-season term on every item:** scheme, coaching and the rest of the roster get their own share, so it doesn't leak into players (check 3).
+- **Pooling:** each ability starts from the player's position mean and moves with his plays; several seasons enter at once with a season-to-season drift, so a player's two seasons share information without being one number.
+- **Fit:** in PyTorch (installed; no new library), the most likely values first, then an approximate posterior for the intervals. The interval gives the reliability grade directly.
+- **To points:** each item's expected-points value from earlier seasons (a sack costs about 2 points of EPA), so an ability becomes points a play, then points and wins over replacement as before.
+- **Checked by:** all ten checks again; the bets are I797-I801 in `IDEAS.md`, with odds written before any run.
+
+**Assumes:** outcomes the box score names (sacks, hits, pressure) reflect the players on the field in proportion to their abilities. **Can't see:** who blocked whom, the coverage call. **Simpler version:** one ability per player, one item (EPA): that is the first look's plus-minus, which failed.
