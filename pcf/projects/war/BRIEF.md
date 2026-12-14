@@ -341,3 +341,50 @@ The CEO, 2026-12-14: "Run it now".
 | Check 4, the wrong side | A tie |
 | The 2023 board | QBs have the widest spread; sack- and interception-avoiding QBs lead the downside |
 | The yardage line (20+ yards; sacks, interceptions, fumbles) | The same verdicts as the EPA line |
+
+## After the fourth look: the CEO wants more looks (2026-12-14)
+
+**The CEO, word for word:**
+
+> "No, I don't want to write the brief just yet. I still want to do more looks. I think we're learning a lot. ... this expert is super important for the rest of the project. I think this is one of the most vital projects that we can do. So I want to keep pushing this. ... can you look back at all of our hunches that we've made, all of our ideas, all of our findings, even outside of this project, right? Especially from VOE, especially from other projects, like what can we leverage? ... I think we could definitely do the causal war by knockouts. The value defined as what the team loses when the player is removed. I think that's great because that's like obviously there's a causal gate. There's obviously a treatment there. ... What other methodologies can you think of? And then once you give me a list, I can maybe help and add on, or I can choose some more. And especially if you have questions ... what questions do you have for me?"
+
+### What we know that WAR can lean on (four looks plus the rest of PCF)
+
+| What we know | Where from | What it means for WAR |
+|---|---|---|
+| VOE's credited jobs rank players and follow them (6 of 8 groups) | second look, F440-F443 | **Ranks are solved; sizes aren't.** A point of VOE-WAR is 0.04-0.57 points to the team |
+| A plus-minus with a good prior recovers sizes; without one it can't | second look check 1 | Whatever we build, the prior does the work: build the best prior, let the data nudge it |
+| Matched on the team's recent form, a QB's absence costs 3.1 points (0.059 EPA a play); the plain before-and-after understates it | F633 (D9) | **A knockout design that already worked**, for QBs. The form match is what check 5's placebo was missing |
+| A QB is worth +4.6 points a game over the average backup start; the closing spread moves 0.65 per point of it | F184, F185 (qb-talent) | A QB WAR in points already exists, checked against the market |
+| A starting lineman's absence costs +0.49 points of pressure; unannounced ones +0.85 | F500, F590 | Linemen have a knockout signal where they have no individual one |
+| Pooled over three seasons, the plus-minus is the first lineman value that follows the man (r +0.25) | second look, I794 | Linemen need pooling, not a better model |
+| Absences partly measure the team's form (the fake-date placebo is half the real slope) | second look check 5; fourth look | Every knockout needs a form control |
+| A third of a team effect leaks into players in a plus-minus | second look check 3 | Top-down splitting avoids the leak; bottom-up fights it |
+| Who takes a missing player's share is known (vacated-opportunity) | F100-F108 | The knockout's real counterfactual is **his actual backup**, not a "replacement level" |
+| Players add nothing to a play's outcome once the team, situation and personnel are known (held out) | third look | Play-level models are closed with free data; seasons and games are where the signal is |
+| Tails repeat only for named events; near-misses repeat twice as well as the tails | fourth look, I804 | Process stats (pressures, hits, deep targets) are steadier than results (F9, F22, F68 agree) |
+| Bottom-up team forecasts lose to top-down (Elo plus team efficiency) at the game | F585 | A WAR that sums to the team should start from the team rating that wins, and split it down |
+| The Elo's in-season learning forecasts the next game (+4.0%) | third look, I802 | A form control that updates every game is ready |
+
+### Directions (unranked; Claude's odds that each gives sizes that pass a knockout and carry in 6+ groups)
+
+| # | Direction | The method | What it leans on | Odds | Limits Claude sees |
+|---|---|---|---|---|---|
+| **D** | **Knockouts with a form control** (the CEO's) | Every absence of a regular, matched to the same team's games with the same recent form (F633's design, with the Elo as form); value = what the team loses, less what his backup brings. Players miss too few games for their own number, so the knockouts set **each group's scale** (points per unit of VOE) and VOE keeps the ranks | F633, F500, F590, I802, VOE | 35% | Absences aren't random (a player hurt for weeks before he sits; resting starters late); stars miss few games; the placebo must sit near zero first |
+| **E** | **Depth-chart WAR** | Value over **his actual backup** on his team, not a league replacement level: (his VOE − the man who took his snaps) × his snaps; the knockout checks it | vacated-opportunity, participation, H227 | 30% | A great backup makes a starter "worth less" (true for that team, odd for a ranking); backups' values are noisy (few snaps) |
+| **F** | **Top-down WAR** | Start from the team rating that forecasts (Elo plus unit efficiency), split it into units (pass and run, both sides), then into players by VOE shares. The books balance by construction; no team effect leaks | F585, check 3, check 7, I802 | 30% | The split inside a unit is only as good as VOE's shares; linemen still get only a unit share |
+| **G** | **Process WAR** (soccer's expected goals) | Value players on the steadier process stats (pressures, hits, separation, deep targets, broken tackles, near-misses), and map process to points with a team-season fit | I804, F9, F22, F68, stabilization | 30% | Process stats are partly the scheme's (F18: rush share is the scheme's); FTN charting only from 2022 |
+| **H** | **The market as a lab** | When a player is ruled out, how far does the closing spread sit from what the teams' ratings say? The market's price of each position, as a check on our sizes, never as the target | F185 (0.65 for QBs), odds_api, schedules' spread_line | 20% for non-QBs | History is closing spreads only (no look-ahead line); the market may barely price non-QBs; it's the consensus we want to beat |
+| **I** | **Linemen as a unit, split** | A ridge over the five on the line, pooled over three seasons, on the line's pressure and stuff over expected, with knockouts (F500) as the size | I794, F10, F114, F500 | 25% | Five men who play every snap together can't be told apart; only injuries break them up |
+| **J** | **Movers as two-sided knockouts** | A player who changes teams is an absence for one team and an arrival for the other; both changes, against form, must agree on his size | check 8, F442, F626 | 15% | QB changes moved the offense +0.04 per point; most values don't travel |
+
+**Pairs that fit together:** D gives the sizes, E the counterfactual, F the totals; D + E + F is one design (team rating split down, each player's share checked by what is lost when he's out). G and I are alternatives for the positions D can't see (linemen, defensive backs).
+
+**The tempting but bad one:** fit WAR so it matches contracts (OverTheCap's pay) or a public grade. Pay is the league's consensus, and a value tuned to agree with it can never tell us something the league doesn't know.
+
+**Claude's questions for the CEO:**
+1. **What should a WAR point mean** (a taste call): the points the team loses when he's out *this week* (so a starter with a good backup is worth less), or the points he adds over a freely available player (the same everywhere)? D and E answer the first; F and the current WAR the second.
+2. **Which absences are clean knockouts** (a football call)? Suspensions, late-week scratches, a player hurt in the first quarter, a rested starter? Which ones would you trust most, and which least?
+3. **May the market check our sizes** (direction H), knowing we mean to beat it?
+4. **For linemen,** is a unit share enough (each lineman gets part of the line's value), or must each have his own number even if it's mostly noise?
+5. **Leverage-weighted WAR (option B) stays off the list:** clutch failed every time we tested it (F3). Does that match your instinct, or do you want it back?
