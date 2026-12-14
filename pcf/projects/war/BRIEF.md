@@ -537,3 +537,40 @@ The CEO, 2026-12-14: "Run it now".
 **S, in-game knockouts (H247, the CEO 25%).** As H247's pass rule. Technical calls: a regular (60%+ of his unit's plays in his last 3 games and 60%+ before leaving) whose last play comes before the 4th quarter with 10+ of his unit's plays after; the unit's EPA a play after minus before, adjusted for win probability and score by a linear fit on earlier seasons; cost per point of his predicted loss (E, the fifth look's, over the backups who took his plays a play); placebo: the same split point in his full games. Compared with the fifth look's missed-game injury net slope (+0.07 a game, rescaled to a play).
 
 **T, line and QB by proxies (I811, I812).** As logged. I811's run expectation is the fifth look's walk-forward linear fit for EPA on runs; slot credit = a lineman's runs toward his slot minus runs away, EPA over expected a run, 50+ runs each. I812's points: team-season offense EPA a dropback on the QB's time to throw, sacks per pressure and CPOE, fit on earlier seasons.
+
+
+## After the sixth look: the CEO's restructure question (2026-12-14)
+
+**The CEO, word for word:**
+
+> "Can we restructure my credit engine? Is there a way to symbolically create a reinforcement learning engine? The rl engine doesn't make actions, instead it makes decisions on how to distribute credit. The engine should learn based on roles and situation and play calls that a given play outcome should be attributed positively to some players and negatively to others. But if you think that is a dead end, then how else can we restructure the data transformations to create a stable war value? What if we take a step back and review all of our findings and closed ideas and hunches? Is there any way we can create a causal loop with multiple assumptions to then measure the expectation against the observation? Do we have opportunity to create synthetic data?"
+
+**Claude's read: the engine isn't a dead end, but Q built it the wrong way round.** Q gave every player his own skill number (theta) and let the roles scale it; one season can't support that, so theta shrank to nothing and the roles' averages became the credit (the planted check found 2-4%). The CEO's version is different and can work: **the engine is a policy whose decision is the split.** Its state is the play (roles, situation, the play call), its decision is how the play's EPA is divided among the 22 (positive to some, negative to others, summing to the play), and it has **no per-player numbers at all**. A player's WAR is simply the sum of what the policy gave him.
+
+**The reward is the whole design.** Rewarding carry teaches it to pay for usage (the tempting but bad one, again). The reward that only skill can earn is **transfer**: when a player changes teams, the credit he earned at the old team should predict how his new team's unit changes, beyond what his usage predicts. A split that hands a receiver credit that was really his QB's will fail on every receiver who moves.
+
+**Symbolic:** the policy is written as a few readable rules (for example: "on a completed pass, the receiver's share grows with yards after the catch and shrinks with the QB's throw over expected"), searched by evolution or policy gradient over a small grammar of role, situation and play-call terms. Few parameters keeps it stable (Q's 33 free weights didn't repeat), and the CEO can read and veto each rule.
+
+**What we've learned that any WAR must reproduce (the review the CEO asked for):**
+- Knockouts cost about **a fifth** of a player's value in every design (fourth and fifth looks); in-game exits about a third, not clear (S).
+- Players **slump before** they sit (H245), and QBs pulled mid-game were having bad days (S).
+- **Usage carries, one-season skill barely does** (Q); VOE's credited value carries in 6-7 of 8.
+- Linemen: **flags are their only individual trait** (r +0.22, H246); the run side carries nothing (I811).
+- **Opponents are noise at the season level** (F320, H248).
+- Tails repeat only for named events; **near-misses repeat** better than the real thing (I804); volatility isn't a trait (H241).
+- Roles tie positions (H238, I803); time to throw is a style (r +0.43, I812).
+
+**Play calls in free data:** shotgun, no huddle, play action and pass depth and side (pbp, all seasons); offense formation, personnel, coverage type and man or zone (participation, coverage 2018 on); play action, RPO, screens and motion (FTN charting, 2022 on).
+
+**Directions (unranked; the CEO picks):**
+
+| | Direction | The method | Odds |
+|---|---|---|---|
+| **U** | **The credit policy** (the CEO's engine, restructured; I814) | A symbolic split rule over role, situation and play call, no per-player numbers; learned on the reward of transfer (movers' earned credit predicting their new unit's change beyond usage) | 20% |
+| **V** | **A synthetic league** (I815) | Build a fake league from our findings: players with known true talent, positions that matter as much as we've measured, usage, luck, slumps and knockouts. Tune its assumptions until its observable numbers match the real ones (carry by group, split halves, the knockout fifth). Then score every WAR method on how well it finds the known truth. Physics calls this calibrating a simulator; statistics calls it approximate Bayesian computation | 50% that a matched league can be built; it's the test bench, not a WAR |
+| **W** | **The causal loop** (I816) | One model of how talent becomes outcomes, with its assumptions written down (talent times usage, plus team, plus luck); each assumption predicts something we've measured (carry, the knockout fifth, the slump), and the model is kept only if its expectations match all the observations at once | 25% |
+| **M** | True-talent WAR (from the earlier list) | Three seasons pooled, pulled toward the position by stabilization, aged | 40% |
+
+**V is the bench for U, W and M:** it gives each the planted check at full scale (a whole league whose truth we know), so a method that can't find a known talent is cut before it meets real data.
+
+**The tempting but bad one:** synthetic plays from a generative model (a GAN or diffusion model) trained on our own plays, to "add data". It learns only from the plays we have, so it adds no information; any WAR fit on it inherits the same wall, just hidden.
