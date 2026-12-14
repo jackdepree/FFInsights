@@ -262,3 +262,5 @@ The CEO, 2026-12-14: "Yes run the third look now please."
 > "I would also be curious if we can incorporate the roles rather than the positions as mappings. We can let the model learn the relationships between roles and the outcomes too, just a thought. Let me know what you think or if we already have plans for a "role-aware" model in WAR."
 
 No role-aware plan existed in WAR. The latent model already learns how each group pushes on each outcome (the loadings); a role-aware model changes what the groups are. Logged as I803 for the fourth look, not added to the third look's run, whose plan was committed before it started.
+
+**The CEO's odds on the roles hunch (2026-12-14, word for word):** "I am 30% confident in my new roles hunch. I think option b - exploratory positionless - is best fit for this hunch." It becomes **H238** (version (b), soft roles from roles v2's gate), CEO 30%, Claude 22%; I803 (fixed roles from roles v1) is its plain twin, and wins a tie.
