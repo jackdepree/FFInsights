@@ -240,3 +240,64 @@ The plan, technical calls and expectations were committed before the run (6e4de8
 3. **Roles don't sharpen anything** here (H238, I803), the second look in a row they tie positions.
 4. **One measure to keep:** the near-miss rate repeats about twice as well as the real tail rate (I804). It doesn't pay here, but it is a consistent player measure (QB hits and pressures taken, deep targets drawn) for a later project.
 5. **The volatility column can still sit beside WAR** as the CEO asked, labelled as descriptive: it describes a season and doesn't predict the next.
+
+---
+
+# The fifth look: knockouts plus backups plus top-down (D + E + F) (2026-12-14)
+
+The plan, technical calls and expectations were committed before the run (247bcf3, [`BRIEF.md`](BRIEF.md)). Script: [`explore/fifth_look.py`](explore/fifth_look.py); output: [`explore/fifth_look.txt`](explore/fifth_look.txt).
+
+**Four fixes during the run, all before the affected result was scored:** a NaN that escaped a null fill (E's backup rate), the injuries files' season type (the second look's bug again), the vault seal stopping a read that reached 2025 (fixed to read 2016-2024 only: the seal worked), and **flags counted only on pass and run plays**: holding and false starts are logged as "no play", so the first run read a median of 0 flags a lineman. H246 was rescored on every play. **Two additions after reading the run, labelled in the script:** points lost per absence by group (to read the slopes), and an unscored sensitivity whose fake game is one he played in full. One small instability: when two backs tie in carries, which one is the lead back can change between runs (H243 moved by 0.01 yards; its share didn't change).
+
+**What we expected, in one line:** like a sports doctor's return-to-play notes: absences show what each player was doing, QBs clearly.
+
+## The headline: the game before an absence is as bad as the absence
+
+- **A QB's absence costs his team +2.08 points** (+1.28 to +3.01), form controlled, about F633's 3.1. **But the game before it costs +3.00**, and it still costs +2.97 when he played all of that game. The same holds for linemen (+0.70 against +0.95), linebackers and defensive backs.
+- **Why:** teams slump *before* a player sits. Before an injury his own play is already down (-0.23 sd, H245), and before a coach's decision it's way down (-0.49 sd). The placebo we use to clean absences isn't a placebo: the "before" game is when he was hurt or playing badly.
+- **So every knockout slope is small net of its placebo:** E +0.04, VOE-WAR +0.06, F +0.07 points a point (about +0.16 to +0.22 with the full-game placebo, unscored). That matches the second look: a point of value shows up as about a fifth of a point when he's gone.
+- **Only tight ends cost clearly more than their game before** (+1.90 net, +0.05 to +3.70), 147 absences.
+
+## The values
+
+- **F, top-down** (the team's EPA split among the unit, plus his credited value over his unit's mean): carries in 6 of 8, as VOE does; **its board reads right** (2023: Allen +179 over replacement, Mahomes +173, Lamb +102, Kelce +58, McCaffrey +59, Watt +40, Garrett +29, Hamilton +24; linemen up to +22).
+- **E, over his own backup:** carries in 5 of 8 but **not QBs** (r -0.01: a starting QB's backups barely play, so the comparison has nothing to stand on) **nor backs**.
+- **Where zero sits, from the 2023 board** (300+ plays): with zero at the average player, 33% to 54% of players are negative; with zero at replacement, 8% (WR) to 27% (DL, DB).
+
+## The hunches (proposed; each closes under W39 after the CEO's next reply unless the CEO objects)
+
+| Hunch | The claim | The CEO | Claude | Result | Verdict |
+|---|---|---|---|---|---|
+| H243 | A starter beats his own backup under the same conditions; the reverse is rare | 50% | 35% | 56% of 259 team-seasons (51% to 60%); gap +0.18 yards a carry (+0.09 to +0.26) | **Failed**: starters are better, but backups win 44% of the time |
+| H244 | Suspensions and injuries are clean knockouts; late scratches the least | 20% | 30% | +0.13 (-0.29 to +0.46); only 26 suspensions | **Failed** (suspensions too few to read) |
+| H245 | Players play worse before a late scratch, somewhat before an injury | 45% | 40% | Injury -0.23 sd (held); late -0.12 (not clear, and smaller); coach's decision -0.49 | **Failed by its letter**; the injury part held |
+| H246 | Each lineman his own number; flags help | 50% | 40% | Repeat +0.13 with flags, +0.10 without; +0.03 (-0.01 to +0.08). **Flags alone carry** (r +0.22, kept 54%) | **Failed**; a lineman's flags are his own trait |
+
+## The ideas (closed)
+
+- **I806 killed:** E sizes absences no better than VOE-WAR (+0.04 against 0.5-1.5).
+- **I807 killed:** 26 suspensions of regulars in eight seasons; nothing to read.
+- **I808 killed:** F carries like VOE, but its absence slope is VOE-WAR's.
+
+## The checks against what we expected
+
+| Check | Expected | Result |
+|---|---|---|
+| H243's share | 58% (50% to 66%) | 56%: in range |
+| E's net slope (I806) | 0.6 (0.2 to 1.1) | **+0.04**: far below |
+| VOE-WAR's slope | About 0.2 | Real +0.15, net +0.06 |
+| F's net slope (I808) | 0.45 (0.1 to 0.9) | **+0.07**: below |
+| Placebos | Suspensions near zero; injuries half their real slope | Suspensions unreadable; injuries +0.05 against +0.12 real, as expected. **For QBs the placebo is larger than the real cost** |
+| By group | QBs clearly above zero | QBs' absence costs +2.08 points, but their game before +3.00 |
+| H244's difference | +0.2 (-0.3 to +0.6) | +0.13: in range |
+| H245's dips | Late -0.15, injury -0.10 sd | Late -0.12, **injury -0.23** (larger than expected) |
+| H246's difference | +0.07 (-0.02 to +0.15) | +0.03: in range |
+| Suspensions of regulars | 60 to 120 | **26** |
+| W37: shuffled predicted loss | Near zero | +0.02: passes. H243's shuffled labels 50%, the +0.3-yard plant 73%: passes |
+
+## What this look says
+
+1. **Absences can't be the clean knockout in game-level data.** The team is already worse in the game before, because the player was hurt or playing badly. Subtracting that game takes out part of the real effect with the noise. F633's form match and our placebo answer different questions, and neither isolates the player.
+2. **The sizes stay about a fifth of the values** whichever design: E, F or VOE-WAR. The fifth is likely real (backups fill in, and the team adjusts), and it's the number WAR's points should be scaled by, if anything.
+3. **F is the board to keep:** it adds up to the team, carries like VOE, and reads right. E is worth a column for groups where backups play (receivers, tight ends, defenders), not for QBs.
+4. **Kept for later:** a lineman's flag rate is his own trait (r +0.22 at s+3), and players' form drops before they sit (H245, coach's decisions -0.49 sd), a usable warning sign for availability.

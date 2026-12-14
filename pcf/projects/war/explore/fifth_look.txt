@@ -1,0 +1,97 @@
+== H243: a lead back against his own top backup, rushing yards over expected a carry, same team-season ==
+  real: starter higher in 56% of 259 team-seasons (90% 51% to 60%); starter +0.05 yards a carry, backup -0.13
+  H243 (two thirds or more, interval above one half) -> fails
+  the gap a carry: mean +0.18 yards (90% +0.09 to +0.26); by season: 2016 50%; 2017 48%; 2018 70%; 2019 44%; 2020 59%; 2021 45%; 2022 55%; 2023 63%; 2024 66%
+  W37: labels shuffled within team-season give 50% (should be about 50%); with every starter's carries planted +0.3 yards: 73%
+
+== H246: each lineman's own number, with and without his flags ==
+  a flag's cost -0.68 EPA; flags a lineman-season: median 4
+  without flags: 1 of 1 | OL r +0.10 kept 99%*
+  with flags: 1 of 1 | OL r +0.13 kept 80%*
+  flags alone: 1 of 1 | OL r +0.22 kept 54%*
+  repeat with flags +0.132, without +0.101; difference +0.031 (90% -0.010 to +0.079)
+  H246 (carries with flags, and the repeat higher, interval above zero) -> fails
+
+== Carry, s against s+3 (the first look's rule) ==
+  VOE credited (the base): 7 of 8 | QB r +0.26 kept 69%*; RB r +0.26 kept 162%*; WR r +0.34 kept 156%*; TE r +0.54 kept 48%; OL r +0.13 kept 80%*; DL r +0.54 kept 90%*; LB r +0.53 kept 93%*; DB r +0.17 kept 81%*
+  E, over his backup, a play: 5 of 8 | QB r -0.01 kept nan%; RB r +0.03 kept nan%; WR r +0.18 kept 112%*; TE r +0.44 kept 55%*; OL r +0.06 kept 49%; DL r +0.51 kept 82%*; LB r +0.46 kept 96%*; DB r +0.17 kept 67%*
+  F, top-down, a play: 6 of 8 | QB r +0.25 kept 62%*; RB r +0.28 kept 147%*; WR r +0.30 kept 175%*; TE r +0.53 kept 47%; OL r +0.07 kept -2%; DL r +0.40 kept 75%*; LB r +0.38 kept 93%*; DB r +0.14 kept 96%*
+
+== The 2023 board: F (top-down) in points over the average at his position and over replacement; E over his own backup ==
+  QB: Josh Allen (BUF) +179 rep / +128 avg / E +235; Patrick Mahomes (KC) +173 rep / +126 avg / E +140; Dak Prescott (DAL) +160 rep / +110 avg / E +150; Brock Purdy (SF) +150 rep / +107 avg / E +152
+  RB: Christian McCaffrey (SF) +59 rep / +50 avg / E +30; Kyren Williams (LA) +40 rep / +32 avg / E +40; James Cook (BUF) +39 rep / +32 avg / E +24; James Conner (ARI) +37 rep / +31 avg / E +31
+  WR: CeeDee Lamb (DAL) +102 rep / +86 avg / E +88; Tyreek Hill (MIA) +91 rep / +80 avg / E +73; Amon-Ra St. Brown (DET) +84 rep / +68 avg / E +60; A.J. Brown (PHI) +76 rep / +60 avg / E +70
+  TE: Travis Kelce (KC) +58 rep / +52 avg / E +62; George Kittle (SF) +52 rep / +45 avg / E +53; Mark Andrews (BAL) +34 rep / +30 avg / E +28; T.J. Hockenson (MIN) +30 rep / +23 avg / E +29
+  OL: David Andrews (NE) +22 rep / +15 avg / E +5; Bradley Bozeman (CAR) +21 rep / +14 avg / E +12; Will Hernandez (ARI) +21 rep / +14 avg / E +9; Cole Strange (NE) +17 rep / +14 avg / E +13
+  DL: Myles Garrett (CLE) +29 rep / +24 avg / E +15; Maxx Crosby (LV) +29 rep / +22 avg / E +20; Khalil Mack (LAC) +27 rep / +21 avg / E +28; Nick Bosa (SF) +26 rep / +20 avg / E +18
+  LB: T.J. Watt (PIT) +40 rep / +34 avg / E +30; Micah Parsons (DAL) +29 rep / +24 avg / E +27; Josh Allen (JAX) +26 rep / +21 avg / E +16; Danielle Hunter (MIN) +24 rep / +18 avg / E +19
+  DB: Kyle Hamilton (BAL) +24 rep / +21 avg / E +13; Charvarius Ward (SF) +24 rep / +20 avg / E +19; Daron Bland (DAL) +23 rep / +19 avg / E +19; Paulson Adebo (NO) +18 rep / +14 avg / E +6
+  share of 300+ play players below zero: DB 52% (average zero) / 27% (replacement zero); DL 54% (average zero) / 27% (replacement zero); LB 47% (average zero) / 20% (replacement zero); OL 42% (average zero) / 14% (replacement zero); QB 33% (average zero) / 14% (replacement zero); RB 33% (average zero) / 24% (replacement zero); TE 35% (average zero) / 13% (replacement zero); WR 36% (average zero) / 8% (replacement zero)
+
+== D: absences of regulars, by kind ==
+  absences 2017-2024: injury 2,795; coach 974; late 927; other 52; suspension 26
+  suspensions by group: DB 9; DL 2; LB 6; OL 4; RB 2; TE 1; WR 2
+  predicted loss a game, mean: E +0.33, VOE-WAR +0.51, F +0.54 points; absences with a backup found: 82%
+  E, over his backup (I806): real +0.10 (90% -0.02 to +0.25), fake dates +0.06 (-0.00 to +0.17); real minus fake +0.04 (-0.12 to +0.20)
+  VOE-WAR, over replacement: real +0.15 (90% -0.00 to +0.35), fake dates +0.09 (+0.02 to +0.20); real minus fake +0.06 (-0.11 to +0.25)
+  F, top-down over replacement (I808): real +0.16 (90% +0.02 to +0.36), fake dates +0.09 (+0.03 to +0.19); real minus fake +0.07 (-0.11 to +0.26)
+  W37: E's predicted loss shuffled across absences: slope +0.02 (90% -0.05 to +0.13); should be about zero
+  E against VOE-WAR, the unit's points a game: error -0.03% (90% -0.10% to +0.04%) lower with E
+  I806 (E's net slope inside 0.5-1.5, interval above zero, and E's error lower) -> fails
+  I808: F's net slope +0.07 against VOE-WAR's +0.06; nearer 1 by +0.00 (90% -0.25 to +0.28); F carries in 6 of 8 -> fails
+
+== D by kind (E's predicted loss split by the kind of absence) ==
+  injury: real +0.12 (90% +0.02 to +0.25), fake +0.05 (-0.08 to +0.18); net +0.07 (-0.09 to +0.27)
+  suspension: real +0.04 (90% -6.25 to +3.44), fake -1.83 (-6.72 to +2.14); net +1.87 (-5.60 to +8.39)
+  late: real -0.02 (90% -0.16 to +0.35), fake +0.04 (-0.03 to +0.30); net -0.06 (-0.37 to +0.32)
+  coach: real +0.33 (90% +0.10 to +0.56), fake +0.18 (-0.03 to +0.41); net +0.15 (-0.17 to +0.47)
+  other: real +0.07 (90% -3.28 to +0.96), fake +0.41 (-0.43 to +4.66); net -0.33 (-6.24 to +1.02)
+  H244: injuries and suspensions net +0.08, late scratches net -0.06; difference +0.13 (90% -0.29 to +0.46) -> fails
+  I807: suspensions' fake slope -1.83 (-6.72 to +2.14), injuries' +0.05 -> fails
+
+== D by group (E's predicted loss, all kinds) ==
+  QB (359 absences): real +0.03 (-0.09 to +0.23), fake +0.06; net -0.04 (-0.23 to +0.17)
+  RB (97 absences): real -0.40 (-1.10 to +0.41), fake +0.23; net -0.62 (-1.78 to +0.65)
+  WR (454 absences): real +0.31 (+0.19 to +0.66), fake +0.09; net +0.22 (-0.05 to +0.58)
+  TE (147 absences): real +0.41 (-0.31 to +1.35), fake -0.22; net +0.63 (-0.35 to +1.76)
+  OL (1,558 absences): real +0.62 (-0.25 to +1.45), fake +0.20; net +0.42 (-0.83 to +1.73)
+  DL (270 absences): real -0.86 (-3.06 to +1.05), fake -0.59; net -0.27 (-3.14 to +1.93)
+  LB (494 absences): real -0.55 (-2.61 to +1.25), fake -1.79; net +1.24 (-1.38 to +4.09)
+  DB (1,395 absences): real +1.29 (+0.06 to +2.48), fake +0.57; net +0.72 (-0.95 to +2.42)
+
+== H245: offense's credited value a play in the 3 games before an absence, against his season without them ==
+  injury (335 absences): -0.225 sd (90% -0.409 to -0.052); -0.028 EPA a play
+  suspension: 3 absences (too few)
+  late (112 absences): -0.118 sd (90% -0.376 to +0.116); -0.013 EPA a play
+  coach (142 absences): -0.489 sd (90% -0.727 to -0.239); -0.059 EPA a play
+  other: 6 absences (too few)
+  late minus injury +0.107 sd (90% -0.201 to +0.392); H245 (both dips below zero, the late dip larger) -> fails
+
+Done.
+
+== Points lost per absence (a count of absent regulars by group, form controlled, net of fake dates) against E's mean prediction ==
+  QB: an absence costs +2.08 points (90% +1.28 to +3.01), fake +3.00; net -0.91 (-2.21 to +0.29); E predicted +1.88
+  RB: an absence costs -0.75 points (90% -2.43 to +0.91), fake -0.66; net -0.09 (-2.52 to +2.14); E predicted +0.65
+  WR: an absence costs +0.86 points (90% +0.09 to +1.59), fake +0.94; net -0.08 (-1.18 to +0.98); E predicted +0.86
+  TE: an absence costs +1.84 points (90% +0.56 to +3.06), fake -0.06; net +1.90 (+0.05 to +3.70); E predicted +0.74
+  OL: an absence costs +0.70 points (90% +0.27 to +1.13), fake +0.95; net -0.25 (-0.89 to +0.34); E predicted +0.08
+  DL: an absence costs -0.88 points (90% -1.96 to +0.03), fake -0.78; net -0.10 (-1.65 to +1.41); E predicted +0.30
+  LB: an absence costs +0.95 points (90% +0.23 to +1.76), fake +0.99; net -0.04 (-1.21 to +1.10); E predicted +0.04
+  DB: an absence costs +0.43 points (90% -0.00 to +0.86), fake +1.36; net -0.93 (-1.61 to -0.29); E predicted +0.09
+Done (extra).
+
+== Sensitivity (unscored): the fake game played in full (60%+ of plays) ==
+  2,734 absences of 4,774 keep a full previous game
+  QB: an absence costs +2.52 points (+1.34 to +3.73), fake +2.97; net -0.45 (-2.08 to +1.18)
+  RB: an absence costs -0.52 points (-2.51 to +1.64), fake -2.03; net +1.51 (-1.43 to +4.60)
+  WR: an absence costs +1.32 points (+0.27 to +2.29), fake +0.89; net +0.43 (-0.98 to +1.82)
+  TE: an absence costs +1.72 points (+0.26 to +3.12), fake -0.07; net +1.79 (-0.40 to +4.09)
+  OL: an absence costs +0.58 points (+0.04 to +1.15), fake +1.05; net -0.47 (-1.33 to +0.34)
+  DL: an absence costs -1.12 points (-2.49 to +0.21), fake -0.88; net -0.24 (-1.94 to +1.69)
+  LB: an absence costs +0.70 points (-0.25 to +1.63), fake +1.09; net -0.39 (-1.72 to +1.21)
+  DB: an absence costs +0.52 points (-0.13 to +1.04), fake +1.39; net -0.87 (-1.87 to -0.06)
+  E slope: real +0.22, fake +0.06; net +0.16 (+0.02 to +0.33)
+  VOE-WAR slope: real +0.31, fake +0.09; net +0.22 (+0.05 to +0.39)
+  F slope: real +0.31, fake +0.09; net +0.22 (+0.06 to +0.40)
+  H244's split: injuries and suspensions net +0.14 (-0.04 to +0.39), late net +0.15 (-0.23 to +0.47)
+Done (sensitivity).
