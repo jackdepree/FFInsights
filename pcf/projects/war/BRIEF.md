@@ -256,3 +256,9 @@ The CEO, 2026-12-14: "Yes run the third look now please."
 | 9 | Unannounced against announced | No difference |
 | 10 | Specialists | Not rerun: kickers and punters aren't in the model |
 | W27 | Shared-parts look-ahead | r above .9 |
+
+**The CEO, during the third look's run (2026-12-14, word for word):**
+
+> "I would also be curious if we can incorporate the roles rather than the positions as mappings. We can let the model learn the relationships between roles and the outcomes too, just a thought. Let me know what you think or if we already have plans for a "role-aware" model in WAR."
+
+No role-aware plan existed in WAR. The latent model already learns how each group pushes on each outcome (the loadings); a role-aware model changes what the groups are. Logged as I803 for the fourth look, not added to the third look's run, whose plan was committed before it started.
