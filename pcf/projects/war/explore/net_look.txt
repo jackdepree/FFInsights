@@ -1,0 +1,21 @@
+plays: fit 128,218 (2017-2020), test 134,805 (2021-2024)
+
+== EPA (squared error, held out 2021-2024) ==
+  the situation alone: 1.31198; the net with VOE values: 1.31749; the linear model with them: 1.31123
+  copies (values shuffled): mean 1.32280, best 1.31452
+  the values' gain over the situation alone: -0.420% (90% -0.648% to -0.240%)
+  H232: the net against the best copy: -0.226% (90% -0.441% to -0.056%); the CEO's bar 2.5% -> fails
+  I795: the net against the copies' mean: +0.401% (90% +0.281% to +0.505%); beats all 19: False -> fails
+  I796: the net against the linear model, same inputs: -0.477% (90% -0.699% to -0.312%) -> fails
+  importance (error added when a group's values are shuffled): WR +0.124%; TE +0.070%; DL +0.060%; RB +0.048%; LB +0.043%; QB +0.039%; OL +0.039%; DB +0.001%
+
+== success (log loss, held out 2021-2024) ==
+  the situation alone: 0.67330; the net with VOE values: 0.67513; the linear model with them: 0.67682
+  copies (values shuffled): mean 0.67683, best 0.67516
+  the values' gain over the situation alone: -0.271% (90% -0.389% to -0.179%)
+  H232: the net against the best copy: +0.005% (90% -0.109% to +0.100%); the CEO's bar 2.5% -> fails
+  I795: the net against the copies' mean: +0.252% (90% +0.149% to +0.337%); beats all 19: True -> holds
+  I796: the net against the linear model, same inputs: +0.250% (90% +0.130% to +0.350%) -> holds
+  importance (error added when a group's values are shuffled): WR +0.192%; QB +0.063%; DL +0.057%; TE +0.032%; LB +0.027%; RB +0.022%; DB +0.000%; OL -0.095%
+
+Done.

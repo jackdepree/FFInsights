@@ -46,3 +46,70 @@ New ideas, each homed in war's second look (odds in `IDEAS.md`):
 - **I794, three seasons pooled** with a player's movers as the only thing separating him from his teammates (F443: pooling made VOE's offense carry).
 
 The CEO's neural nets and stronger causal designs fit here too: Shapley values over a team model of who's on the field, and unannounced absences (F590) as the knockout that teams couldn't plan for.
+
+---
+
+# WAR: second look (2026-12-14)
+
+> Scripts [`explore/second_look.py`](explore/second_look.py) (output [`.txt`](explore/second_look.txt)), [`explore/net_look.py`](explore/net_look.py) (output [`.txt`](explore/net_look.txt)), shared pieces in [`explore/common.py`](explore/common.py). The plan and each check's expected result were committed before the run (8899b51, `BRIEF.md`). Two crashes on the way (a column type in the injury files, a renamed argument in the net library) were fixed and rerun; no result was seen before them.
+
+## WAR v0: VOE's credited jobs plus a share of the unit
+
+**The leaderboard passes the football read now** (2023): QBs Allen +179 points, Mahomes +173, Prescott +160; receivers Lamb +102, Hill +91; tight ends Kelce +58, Kittle +52; McCaffrey +59; Watt +40, Garrett and Crosby +29; Hamilton +24. Linemen top out at +9: their WAR is only their share of the unit.
+
+**But its sizes are too large as team impact.** Three designs say so:
+
+| Design | Points lost per point of WAR | Reads |
+|---|---|---|
+| The books: credited jobs against the team's own EPA | 0.57 on offense, 2.11 on defense | Offense's credit is too big, defense's too small |
+| A starter out (all positions) | **0.21** (+0.06 to +0.39) | About a fifth |
+| A QB change (60 team-seasons) | 0.04 (-0.06 to +0.27) | A new QB barely moves the offense by the values (F442 again) |
+
+**And the absence design itself leaks (check 5).** With each absence moved to the game before, which the player played, the slope is still **+0.12** (+0.05 to +0.25), more than half the real one. Part of what absences measure is the team's form around an absence, not the missing player. Every absence result in PCF (F633 included) should be read against this placebo from now on.
+
+**Does the unit share help?** No: WAR v0's roster sums forecast slightly worse than the credited jobs alone (margin -2.0%, -4.9 to +0.6). The unit share is real accounting, and for forecasting it is noise.
+
+**F440 doesn't reproduce in a pregame version.** With a week-1 roster and last season's playing time, VOE's own values tie last season's team rate (offense +2.3%, -2.7 to +7.0; margin -0.2%). F440's +9.00% weights each player by his actual share of next season's plays. Which difference carries the gap isn't checked; F440's row now says so.
+
+## Carry, done honestly
+
+The first version of this table compared pooled values in back-to-back seasons, which share two of their three seasons, so their repeat was inflated (8 of 8 for the three-season plus-minus). **With no shared seasons (s against s+3):**
+
+| Values | Groups that carry | Notes |
+|---|---|---|
+| The plain plus-minus (first look) | 2 of 8 | |
+| VOE credited only | 6 of 8 | Not OL, not TE (kept 48%) |
+| WAR v0 | 6 of 8 | The same: the unit share doesn't carry |
+| I792, VOE as the plus-minus's prior | 6 of 8 | Identical to VOE: the data barely moves the prior |
+| I794, three seasons pooled | 5 of 8 | **The first value where linemen carry** (r +0.25, movers kept 104%) |
+
+## The ten checks
+
+| # | Check | Expected | Result | Read |
+|---|---|---|---|---|
+| 1 | Fake league | Under 20% of sizes back; a prior roughly doubles the rank | One season: **1-9% of sizes**, rank r -0.0 to +0.46. Lambda 300: sizes 16-87% but WR negative. Three seasons: 3-10%, rank +0.13 to +0.62. **A prior as noisy as the truth: 94-128% of sizes, rank +0.68 to +0.80** | As expected. The plus-minus can rank a little and can't size; a good prior fixes both, so the prior is what matters |
+| 2 | Planted QB x receivers interaction | Found only when large | Missed at 0.005, 0.01, 0.02 EPA per sd squared; **found at 0.05** (+0.09%, +0.06 to +0.13) | H230's "no" only rules out large interactions; the test is blind to small ones |
+| 3 | Planted team effect | The plus-minus hands it to players | Players absorb **37%** of it (plain and with the prior) | A third of any team effect turns into player value |
+| 4 | Wrong side | A tie | Ties everywhere (-0.02 to +0.06 sd per sd, every interval spans zero) | Passes: the values don't carry the other unit |
+| 5 | Fake dates for absences | Near zero | **+0.12 (+0.05 to +0.25)**, real +0.21 | **Fails: absences partly measure form** |
+| 6 | Known truths | QBs on top; a QB change moves the offense | QBs **17.6 of each season's top 20**; a QB change: +0.04 (-0.06 to +0.27) | QB spread right; the QB-change truth doesn't show |
+| 7 | The books | Credited jobs about half of offense | **75% of offense** (slope 0.57), **49% of defense** (slope 2.11); the plain plus-minus adds up to 41% of its team | Offense's credit is too big, defense's too small |
+| 8 | Two designs agree | Overlap | QB absences +0.13 (-0.03 to +0.45), QB changes +0.04 (-0.06 to +0.27): **overlap, both near zero** | They agree that QB values are far too large as team impact |
+| 9 | Unannounced against announced | Unannounced costs more | Announced +0.29 (+0.13 to +0.64), unannounced +0.16 (-0.01 to +0.43) | The opposite of expected, inside the noise; F590's lineman result doesn't generalize |
+| 10 | Specialists | Small, no kicker on top | Kickers K = 138 kicks, top shrunk +8 points a season; punters +6.5; none near a top QB (+213) | Passes |
+
+## H232 and the net (I795, I796)
+
+**H232 fails** (proposed; closes under W39 unless the CEO objects): against the best shuffled copy the net is -0.23% on EPA (-0.44 to -0.06) and +0.005% on success (-0.11 to +0.10), against the CEO's 2.5% bar. The CEO 10%, Claude 2%.
+
+- **I795 held on success:** real values beat all 19 shuffled copies, +0.25% of log loss (+0.15 to +0.34). On EPA they beat the copies' mean (+0.40%) but not every copy: one net's random start matters as much as the values.
+- **The catch:** adding the values, real or shuffled, makes the net **worse** than the net on the situation alone (-0.42% EPA, -0.27% success). Eight more inputs cost more than they bring.
+- **Importance:** receivers' values matter most on both outcomes (+0.12% EPA, +0.19% success when shuffled); the QB's less than expected (+0.04%, +0.06%).
+- **I796 killed in substance:** the net beats a logistic model on success only because the situation is curved; on EPA the linear model wins (-0.48%).
+
+## What this look says
+
+1. **VOE's credited values rank players well and carry for 6 of 8 groups, but their sizes aren't team impact.** Three designs put a point of WAR at 0.04 to 0.57 points to the team.
+2. **The tools that check sizes are weaker than we thought:** absences leak form (check 5), the plus-minus leaks team effects onto players (check 3, 37%), and interaction tests are blind below 0.05 EPA per sd squared (check 2).
+3. **Linemen and tight ends are where VOE stops:** the unit share doesn't carry, and only the pooled plus-minus gives linemen a value that follows them.
+4. **The prior is what matters** (check 1): a plus-minus with a good prior recovers sizes; VOE isn't a good enough prior to move it.

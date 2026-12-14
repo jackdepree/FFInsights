@@ -143,3 +143,16 @@ Like a stock's return split into the market's part and its own (alpha and beta):
 | 8 | Two designs agree: the absence slope against the QB-change slope | Overlapping intervals | Sizes far apart |
 | 9 | Unannounced absences (not listed Out or Doubtful) against announced | Unannounced costs more per WAR point (F590) | — |
 | 10 | Specialists through the same shrinkage | Kickers' K is large, their WAR small, no kicker above a top QB | A kicker in the top 20 |
+
+## The third look: statistically different from VOE (options for the CEO, 2026-12-14)
+
+The CEO: "we need to extrapolate and accomplish something statistically different than voe." VOE is a mean, credited per job, compared within a position group, in least squares. Each option below changes at least two of those. Unranked; the CEO's instinct first.
+
+| Option | What changes | The method | What it would show | Odds it carries in 6+ groups and sizes agree with absences |
+|---|---|---|---|---|
+| **A. Distributional WAR** | The mean becomes the shape | Each player's effect on the tails: explosive plays and disasters over expected (quantile or distributional regression of the play) | Players who change a team's variance, not its average: the CEO's leverage and variance interest | 25% |
+| **B. Leverage-weighted WAR** | Points become win probability | Each credited play weighted by its leverage (coaching-choices' `play.leverage`), the wins number fitted directly, not points / 35.5 | Who plays well when it matters; the clutch question asked with a real model | 15% |
+| **C. A joint latent-ability model** | Least squares per job becomes one generative model | A hierarchical Bayesian model (item response theory's frame): every play outcome (completion, yards, sack, pressure, missed tackle) is a test item; players have a few latent abilities, pooled by position and team | One model for all positions; a full posterior gives the reliability grade directly; linemen get abilities from sacks and run stuffs they're on the field for | 30% |
+| **D. Causal WAR by knockouts** | Credit becomes intervention | Value defined as the team's change when the player is removed, from absences (with check 5's placebo subtracted) and team changes together, VOE only as the prior | Sizes that mean team impact by construction | 20% |
+
+**The tempting but bad one:** a large neural net with one learned vector per player, on every play. It would memorize the teams (check 3 says a third of a team effect already leaks into players with a ridge) and the net in this look lost to the situation alone.
