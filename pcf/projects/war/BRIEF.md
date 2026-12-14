@@ -284,3 +284,20 @@ H233-H237 closed as proposed under W39 (this reply raised no objection). H238 (s
 6. **Checked by:** the gut checks that worked (W37 planted effects, the s against s+3 carry, absences with the fake-date placebo, specialists) and the roster-sum forecast of next season's explosive and disaster rates.
 
 **Assumes:** tails are a player's own trait apart from his mean (a boom-or-bust receiver, a careful QB). **Can't see:** the coverage call, who blocked whom. **Simpler version:** VOE's means alone (the second look), which a tie favors.
+
+## The CEO's hunches and answers for the fourth look (2026-12-14)
+
+The CEO's reply is recorded word for word in the hunch rows H239-H242 (`HUNCHES.md`); the design answers:
+
+- **Tails by EPA (the main line):** "EPA cutoffs are probably the best to define where a tail is ... about 2 points would be the cutoff." An explosive is EPA +2 or more (4.5% of plays, 2016-2024), a disaster -2 or less (2.8%); EPA's sd is 1.16.
+- **The yardage line beside it:** "passes and rushes that are more than 20 yards counts as an explosive play ... a sack ... An interception, a fumble" (a sack, an interception or a fumble is the defense's explosive and the offense's disaster).
+- **Near-misses as their own label** (I804): deep targets, QB hits and pressures without a sack, fumbles the offense recovered.
+- **WAR stays one context-free number,** with the variance reported beside it: "I think we should lean towards it being a context-free number and include the variance reported beside it." Value by whether the team is favored stays a later exploration.
+
+| Hunch | The claim | The CEO | Claude |
+|---|---|---|---|
+| H239 | Finds nothing more than the latent model; the average beats the tails | 60% | 45% |
+| H240 | Calm-play values reveal differences in extreme plays | 10% | 25% |
+| H241 | The defense has more boom-or-bust players | 50% | 30% |
+| H242 | Avoiding disasters carries better than explosives | 60% | 55% |
+| H238 | Roles beat positions as the comparison (re-homed) | 30% | 22% |
