@@ -113,3 +113,72 @@ The first version of this table compared pooled values in back-to-back seasons, 
 2. **The tools that check sizes are weaker than we thought:** absences leak form (check 5), the plus-minus leaks team effects onto players (check 3, 37%), and interaction tests are blind below 0.05 EPA per sd squared (check 2).
 3. **Linemen and tight ends are where VOE stops:** the unit share doesn't carry, and only the pooled plus-minus gives linemen a value that follows them.
 4. **The prior is what matters** (check 1): a plus-minus with a good prior recovers sizes; VOE isn't a good enough prior to move it.
+
+---
+
+# WAR: third look, the joint latent-ability model (2026-12-14)
+
+> Scripts [`explore/latent.py`](explore/latent.py) (the model), [`explore/elo.py`](explore/elo.py) (I802), [`explore/third_look.py`](explore/third_look.py) (output [`.txt`](explore/third_look.txt)), [`explore/third_look_tuning.py`](explore/third_look_tuning.py) ([`.txt`](explore/third_look_tuning.txt)) and [`explore/third_look_extra.py`](explore/third_look_extra.py) ([`.txt`](explore/third_look_extra.txt)). The plan, the technical calls and each check's expected result were committed before the run (94ce6ed).
+
+## What changed from the plan, and why (all before any check's result)
+
+1. **The model's scale was degenerate as planned.** With free loadings and abilities N(0, 1), the fit made the loadings large and the abilities small, which weakens the prior to almost nothing: a 2023 smoke test put centers at +480 points. Fixed by giving each group's loadings length one and the abilities a prior sd chosen on held-out weeks. Each group's average ability now lives in the baseline, and the personnel (how many of each group are on the field) entered the situation.
+2. **The team terms' prior went from 0.3 to 1.0.** A looser control takes more of the team.
+3. **The prior was chosen against a fitted model with no players** (2022-2023, fit on odd weeks, scored on even). This is the look's first result.
+4. **A fault in the flag points** (a group with no flag record in a half-season blanked every flag value) broke H233 and H234's split halves in the main run. They were rerun after the fix in `third_look_extra.py`; nothing else used the halves.
+
+## The headline: player abilities add nothing on held-out weeks
+
+| Prior sd | Play outcomes (held-out log loss against no players; lower is better) | Flags |
+|---|---|---|
+| 0.003 | +12.3 | -4.1 |
+| **0.01 (chosen)** | +28.6 | **-29.3** |
+| 0.03 | +20.1 | +758.8 |
+| 0.1 (the sensitivity) | +72.8 | +2,851 |
+
+Fitted on half a season, the 22 players' abilities don't predict the other half's sacks, completions, interceptions, yards or stuffs better than the situation, the personnel and the two team-season terms. Only flags gain, and only at a tight prior. At the chosen prior every ability shrinks almost to zero: the 2023 WAR board is flags alone (linemen on top, QBs at 0). The looser 0.1 prior gives a board that reads like football (Hurts, Geno Smith, Lamar Jackson; Kelce, McBride; Donald, Mack) but predicts held-out weeks worse.
+
+**What it means:** within a season, a play-level model that gives the team and the scheme their full share leaves almost nothing to individuals at this level of detail. This is the first look's plus-minus result again, now with every outcome and a learned structure. VOE's values carry because they are built per job against an expectation, then pooled.
+
+## The hunches (proposed; each closes under W39 after the CEO's next reply unless the CEO objects)
+
+| Hunch | The claim | The CEO | Claude | Result | Verdict |
+|---|---|---|---|---|---|
+| H233 | Linemen get reliable individual scores | 20% | 25% | Pass ability carries faintly (r +0.09, kept 93%); stabilization point about **52,000 plays** | **Failed** |
+| H234 | Penalties help measure linemen | 60% | 40% | Linemen's halves repeat **falls** with penalties: +0.01 against +0.17; -0.16 (-0.27 to -0.03) | **Failed** |
+| H235 | The sizes match absences | 40% | 20% | Real slope +0.30 is below the fake-date placebo +0.73; difference -0.43 (-0.97 to +0.10) | **Failed** |
+| H236 | Pass ability carries better than run | 70% | 70% | Pass r +0.21 against run +0.05; +0.16 (+0.11 to +0.21) | **Held** |
+| H237 | Defenders gain the most over VOE | 45% | 20% | DB's gain is the largest (+0.17; OL +0.13), but the latent model loses to VOE in the other 6 groups | **Held by its letter, flagged** |
+
+## The ideas (closed)
+
+- **I797 killed:** 2 of 8 groups carry (OL, DB), against VOE's 6.
+- **I798 killed:** the fake league recovers a median 39% with rank r +0.08. The truths were drawn at the real fit's near-zero spread, so mostly this says there's little to find.
+- **I799 killed in substance:** 0% of a planted team effect leaks, but only because there's nothing to leak into.
+- **I800 killed** (as H235).
+- **I801 killed:** TE doesn't carry; the pregame roster sum loses to VOE's (margin -1.6%, -5.4 to +2.2; offense -4.4%).
+- **I802 held, flagged small:** the Elo carries in 2 of 8 groups (QB, RB), the same count as the latent model. Its ratings just before a game forecast the offense's EPA a play better than the season-start ratings, +4.0% (+1.5 to +6.4). **Flag:** most of that is likely the in-season team unit learning, and a planted +0.10 EPA a play on 30 players comes back at only 2%.
+
+## The checks against what we expected
+
+| # | Expected | Result |
+|---|---|---|
+| 1 | I798: 45% of sizes, r .55 | 39%, r +0.08 (weak test: see I798) |
+| 2 | Not rerun | Not rerun |
+| 3 | 8% absorbed | 0% (nothing to absorb) |
+| 4 | A tie | A tie (+0.02 both ways, intervals across zero) |
+| 5 | About half the real slope | **Larger than the real slope** (+0.73 against +0.30): with values this small, absences measure form |
+| 6 | QBs about 12 of the top 20; a QB change +0.3 | **QBs 0 of 20** (OL 180 of 180, from flags); the QB-change slope +71 per unit is the tiny values' scale, not a size |
+| 7 | 40% of the team total | **1%** |
+| 8 | Overlap | Overlap (both large for the same reason as check 6) |
+| 9 | No difference | Announced +0.80 (+0.02 to +1.48), unannounced +0.01: the reverse of the second look's, inside the noise again |
+| 10 | Not rerun | Not rerun |
+| W27 | r above .9 | **r +0.956**: the shared parts don't leak |
+
+## What this look says
+
+1. **The play-level road is closed for individuals, at least with free data.** Two designs, a plus-minus (first look) and a joint latent model (this look), give players almost nothing once the team, the situation and the personnel have their share. VOE remains the measure that carries.
+2. **Penalties are real signal, but about flags, not linemen.** They are the one outcome where players beat no-players on held-out weeks, and they make linemen noisier.
+3. **Pass skill repeats, run skill hardly does** (H236), in line with F657.
+4. **The Elo's in-season learning helps forecast the next game,** but that's the team, not the players.
+5. **H238 (roles) now starts from a model that ties having no players.** It can still win if roles sharpen the loadings, but the room is small.
