@@ -1,6 +1,6 @@
 # PCF WAR: what every player is worth, in points and wins
 
-> **Status: kickoff 2026-12-13** (retro 12's pick; the CEO: "the next thing that I want to work on is the wins above replacement model"). Pitch A of [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`, unmerged). The CEO's hunches recorded 2026-12-13 (H226, H227); three more wait for odds.
+> **Status: kickoff 2026-12-13** (retro 12's pick; the CEO: "the next thing that I want to work on is the wins above replacement model"). Pitch A of [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`, unmerged). Hunches H226-H231 recorded 2026-12-13 and 2026-12-14, with odds; the draft brief's outputs and exploration plan below.
 
 ## The usual way
 
@@ -37,12 +37,15 @@ Every public WAR model works the same way. It credits each play's value (EPA or 
 | Hunch | The claim | The CEO | Claude, as worded | The test, in one line |
 |---|---|---|---|---|
 | H226 | More positions carry (team to team, season to season), and the sum forecasts the team | 40% | 20% | 6 of 8 position groups repeat and follow movers; the roster sum beats last season's team rate (margin and unit EPA) |
-| H227 | Wins and points tie to every player | 20% | 10% (if it means "value is mostly the team's": 70%) | All 8 groups' sums add to the next season's margin |
+| H227 | Value is shared, so almost all starters beat their backups (the CEO's meaning, 2026-12-14) | 20% | 30% | The starter's value is above his backup's in 90%+ of pairs, values shrunk to the position mean |
+| H228 | The bottom-up sum beats last season's team rate | 20% | 70% | Summed WAR on the coming roster beats the team's last-season rate, margin and unit EPA |
+| H229 | Absences confirm the values | 30% | 25% | Matched-absence cost on WAR: slope above zero and inside 0.5-2.0 |
+| H230 | Interactions add (QB and receivers, receivers and coverage, backs and the line, the line and the line) | 10% | 12% | One of four named pair terms beats the players' own values and 19 shuffled copies |
+| H231 | Every group adds to wins | 50% | 10% | All 8 groups' sums add to the next season's margin |
 
-**Waiting for the CEO's odds** (not hunches until they have one):
-- **The pass rule as a bet:** the bottom-up sum beats the top-down forecaster. Which top-down forecaster is still the CEO's call: last season's team rate (VOE already beat it, +9.00%), Elo, or the closing spread (P31: nothing on team inputs has beaten Elo or the market at the margin since retro 7). Claude: 70%, 15% and 3% against those three.
-- **Absences confirm most findings.** Claude: 25%. A starting QB's matched absence is clean (3.1 points, F633); a lead back's is flagged (1.5) and other single absences are small beside game noise. Unannounced linemen are the cleanest non-QB design (F590).
-- **Interactions, and interactions of interactions.** Claude: 10% that a named pair adds beside the two players' own values; 3% for a three-way term. P36: interactions are 0 for 9.
+**The CEO's second answers (2026-12-14, word for word):**
+
+> "I think the bottom up forecaster should beat last season's team rate. I am 20% confident that the bottom up forecaster can win. I am 30% confident that absences will confirm outputs. I am 10% confident that interactions will add information. I meant that value is mostly shared between teammates, meaning that almost all starters are necessarily better than the backups for h227. I am 50% confident that every group adds to wins. The pairs that are most obvious are qb and receivers, receivers against coverage, rushers and offensive lines, offensive lines against defensive lines. Yes I think we can include kicker and punters too, it would be helpful to use special teams as a gut check to ensure we are not overfitting. I think the outputs should show a reliability grade for positions/roles and possibly even individuals."
 
 ## The CEO's design: two measures, mixed (2026-12-13)
 
@@ -60,3 +63,17 @@ Every public WAR model works the same way. It credits each play's value (EPA or 
 ## What we expect (W16)
 
 Like a stock's return split into the market's part and its own (alpha and beta): most of a player's result is his team's and his opponent's (beta), and WAR is the small alpha left over. We expect defenders' and receivers' alpha to travel, QBs' to be large but tangled with the team, linemen's to show only as a unit's share, and the sum to beat last season's team rate but not the market.
+
+## The outputs (the CEO, 2026-12-14)
+
+- **Every position, specialists included.** Kickers and punters are valued on their own plays (field goals and punts over expected, from earlier-season models).
+- **Special teams as the gut check** (the CEO: "to ensure we are not overfitting"). A kicker's kicks can only be worth what their expected points say. If WAR gives a specialist more wins than his kicks could produce, or gives anyone credit on plays he wasn't on the field for, the model is fitting noise. With W37's planted effects (a fake player given a known value must come back at about that value), this is the overfitting check.
+- **A reliability grade** for each position and role, and for each player. A role's grade comes from how well its values repeat and follow movers (H226's measures). A player's grade comes from his interval's width, set by his snaps and how often he shares the field with the same teammates.
+
+## The exploration plan (draft)
+
+1. **The noise ceiling first:** how much a team's next season repeats with itself, the split-half repeat of a player's value by position, and the seed and row-order noise.
+2. **Three ways, side by side:** (a) the simple way: VOE's job values plus a team-season effect (the teammate delta); (b) shrunk plus-minus over all 22 on every play, with the opposing group in the fit (both deltas at once); (c) exploratory: Shapley values from a team model of a play's EPA given who is on the field (interactions built in, sums to the team exactly). Fit on earlier seasons only (W27).
+3. **W37's planted check** before any null is trusted: a fake player given +0.05 EPA a play must come back at about that size, and at zero when nothing is planted.
+4. **The hunches in order:** H226 (carry), H227 (starters and backups), H231 and H228 (the sums), H229 (absences), H230 (pairs) last, since it needs the main values first.
+5. **The obvious-input check:** every value beside snaps and draft capital, the inputs most likely to carry it already.
