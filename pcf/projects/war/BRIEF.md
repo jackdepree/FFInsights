@@ -483,3 +483,36 @@ The CEO, 2026-12-14: "Run it now".
 4. **What is WAR about:** what he did this season, or who he is (his true talent across seasons)?
 5. **In-game knockouts:** your confidence that they size a player better than missed games?
 6. **Which position's WAR do you trust least now,** and what would convince you?
+
+
+## The CEO's answers to the six questions (2026-12-14)
+
+**The CEO, word for word:**
+
+> "Would it be possible to set up a reinforcement learning engine that learns to assign credit to the correct roles? The reinforcement engine would attribute credit of a play towards the players on the play based on the role coordinates. Then the output would be a sum of earned credit and we would measure the carry from team to team and season to season. I am not sure what part of a play is luck. We might have to revisit the leverage expert to enhance our luck rating for each play. I think opposing teams mostly only interact with the opposing group of specialty, so the cornerbacks only interact with the opposing wide receivers, and the quarterback is unique because they play differently based on the entire opposing defense. War is about the productivity within a season, however it should carry from season to season. I am 25% confident that in game knockouts are better than missed games. I trust the offensive line and the quarterbacks values of war the least. Mainly because they have such high rates of collinearity because they always play together. But I think we need to rely on proxy's of success outcomes."
+
+**Decisions recorded:**
+- **WAR measures productivity within a season, and must carry** from season to season and team to team (carry stays the test, not the target).
+- **Opponents interact by matchup:** a group faces its opposite group (corners against receivers); the QB faces the whole defense. Recorded as hunch H248, confidence asked.
+- **In-game knockouts beat missed games:** hunch H247, the CEO 25%.
+- **Least trusted:** the offensive line and the QB, because they always play together (collinearity); lean on proxies of success outcomes.
+- **Luck:** not known yet; the CEO suggests revisiting the leverage expert for a luck rating per play.
+
+**Claude's read of the learned credit engine (the CEO's method, I810).** It can be built on free data, with three adjustments:
+1. **Not reinforcement learning in the strict sense.** RL learns by acting; we only watch finished plays. What fits is RL's own answer to credit among teammates, *value decomposition* (multi-agent RL's VDN): a play's EPA is the sum of each player's learned share, each share a function of his role on the play and his skill, fit on all plays at once.
+2. **"Role coordinates" are coarse in free data:** no x/y (no tracking). The roles we can see: position; each lineman's slot (LT, LG, C, RG, RT) from the weekly depth charts (2016 on, already in our nflverse download); each receiver's route and pressure on pass plays (participation, 2016 on, about all dropbacks); coverage type (2018 on); box count and rushers; run gap and location; pass depth and side.
+3. **Trained on play outcomes, scored on carry.** Training the credit rule to maximize carry directly is the tempting but bad version: it learns to reward whatever is steady (snap counts, a QB's identity), not value. The shares must sum to the play's EPA (a budget), and carry is measured on seasons it never saw.
+
+**What it can't fix:** five linemen who always play together can't be told apart by outcomes alone, by any method. Only variation separates them: substitutions (knockouts), the side of the run (a run through the left B gap leans on LT and LG), and proxies (flags, pressure on plays with a lineman's slot nearest the rush). That is the CEO's "proxies of success outcomes".
+
+**Luck, Claude's view:** the leverage expert measures how much is at stake on a play, not how lucky it was. A luck rating can come from the engine itself: the part of a play's EPA no role explains, kept as luck only if it doesn't repeat for any player or team (I813).
+
+**Sixth look options (the CEO picks; unranked):**
+
+| | Option | Odds it carries in 7+ groups or beats VOE-WAR |
+|---|---|---|
+| **Q** | The learned credit engine (I810): shares by role, summed to WAR, carry at s against s+3 and across team changes | 20% |
+| **R** | Matchup opponent adjustment (H248): receivers against the coverage they faced, QBs against the whole defense, linemen against the front | 20% |
+| **S** | In-game knockouts (H247): starters who leave mid-game, before against after | 25% |
+| **T** | Line and QB by proxies (I811, I812): lineman slot credit from run side and pressure; a QB's process numbers (time to throw, pressure-to-sack, throws over expected) | 30% |
+| *bad* | Train the credit rule to maximize carry directly, with no budget: it would carry and mean nothing | |
