@@ -1060,7 +1060,7 @@ projects:
   - id: war
     name: PCF WAR (wins above replacement)
     phase: 2
-    status: validating  # built 2026-12-14; second round the same day: the board sized (I831), contracts kept out (RESULTS.md, decision 0098); the merge pending
+    status: done  # built 2026-12-14; the board sized (I831), contracts kept out (decision 0098); the CEO's answers and merge 2026-12-15 (OL flagged, vault closed, full bundle, no vetoes); the pass split follows
     horizon: next
     cadence: [retrospective, in_season]
     depends_on: [voe, qb-talent, line-play, dline-play, availability, elo]

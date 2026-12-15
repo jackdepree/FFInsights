@@ -173,7 +173,14 @@ Open ideas that fit and were not run: I510(a) (a lineman-absence column in VOE's
 
 Since then: I831 ran (the board above), and the contract prior lost to the group mean, so no contract enters WAR in any form. Still open: the 2025 vault, the ladder's tie rule (the full bundle against parts that clear alone), vetoes on decision 0098, and the merge.
 
-## Open questions for the CEO
-1. **The season value's passes:** leave both the passer and the receiver with the whole play, or split it?
-2. **The offensive line:** show it flagged, or take it off the board until a reader removes the team?
-3. **The vault:** open 2025 once now on the shipped forecast, or keep it for later?
+## The CEO's answers (2026-12-15)
+
+The CEO, 2026-12-15: "I think we should keep offensive linemen in the board for now. I think we should split pass value between receivers and quarterbacks. Keep the 2025 vault closed. We can ship the full bundle as built. No vetoes from me. Merge war now"
+
+1. **The offensive line stays on the board, flagged** (73% of its spread is between teams; a reader that removes the team is future work).
+2. **Passes are split between the passer and the receiver in the season value.** Not in this merge: it follows on its own branch, and changes the season value only (the forward value, the multipliers and the gated bundle don't read it).
+3. **The 2025 vault stays closed.**
+4. **The full bundle ships as built** (the tie rule: gate WAR alone ties VOE; the bundle clears).
+5. **No vetoes** on decision 0098 or the second round's calls (hits in the season value, passes kept whole until the split).
+6. **Merged** 2026-12-15.
+
