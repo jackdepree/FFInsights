@@ -761,3 +761,5 @@ Stabilization of each group's reader (player-seasons before 2024): K is the play
 | DL and LB | hits or sacks a pass snap | 159 | 0.48 | trait |
 
 The line's plus-minus, whose it is (2024 board): 73% of the spread of linemen's values is between teams (teams shuffled: 95th percentile 20%), against 14% for defensive linemen. The team's, not the player's (F745).
+
+A head coach's whole game plan (night batch D12, I784, F842): the share of his snaps in personnel 11 repeats at r +0.54 and in shotgun at +0.75 (surprise over what the league would call, 2019-2024, 126 season pairs; signal-free copies' best +0.18 and +0.16); motion +0.41 and play action +0.50 on 25 pairs. The coach's, not the team's: with the same coach.

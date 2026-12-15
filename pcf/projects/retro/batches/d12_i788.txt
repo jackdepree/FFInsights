@@ -1,0 +1,12 @@
+I788 start 14:25
+pass rate over expected: same-QB r +0.593 (308 pairs), new-QB r +0.346 (168 pairs); difference -0.247 (90% -0.380 to -0.111); kept 58% (90% 37% to 80%)
+readability (second outcome): same-QB r +0.562 (308 pairs), new-QB r +0.480 (168 pairs); difference -0.082 (90% -0.205 to +0.041); kept 85% (90% 65% to 108%)
+  second season 2006-2012: same +0.648 (111), new +0.335 (66), kept 52%
+  second season 2013-2018: same +0.470 (103), new +0.410 (46), kept 87%
+  second season 2019-2024: same +0.605 (94), new +0.313 (56), kept 52%
+19 league copies (no coach effect): new-QB minus same-QB r ranges -0.137 to +0.094
+  planted (lean wholly the coach's): same-QB r +0.940, new-QB r +0.923, kept 98%
+  planted (lean wholly the QB's): same-QB r +0.920, new-QB r -0.011, kept -1%
+
+PASS RULE (F721 breaks: difference's 90% interval below 0 AND kept under 50%): F721 HOLDS
+I788 end 14:25

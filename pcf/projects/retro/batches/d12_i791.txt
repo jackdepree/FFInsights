@@ -1,0 +1,14 @@
+I791 start 14:26
+re-hired head coaches (first stint season with the team; earlier head-coach season elsewhere within 4 years): 34
+first-4-game rows: 8317 calls over 135 games, 34 coach-stints
+log loss a call: league model alone 0.5272; + team's last season 0.5316; + old card 0.5297; average of both 0.5278
+A (old card) over B (team's last season): +0.371% (90% -0.568 to +1.310)
+average over B: +0.716% (90% +0.229 to +1.236); A over the league model alone: -0.473% (90% -1.054 to +0.127); B over the league model alone: -0.847% (90% -1.608 to -0.132)
+  2006-2015: A over B +0.650% on 4641 calls, 19 stints
+  2016-2024: A over B +0.015% on 3676 calls, 15 stints
+stint-level r of the first 4 games' pass rate over expected with the old card's intercept +0.194, with the team's +0.059 (34 stints)
+  planted (old card true): A over B +1.779% (90% +1.236 to +2.372)
+  planted (team's past true): A over B -1.899% (90% -2.476 to -1.331)
+
+PASS RULE (A over B with a 90% interval above 0): no
+I791 end 14:26

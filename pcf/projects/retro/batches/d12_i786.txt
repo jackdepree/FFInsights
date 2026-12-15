@@ -1,0 +1,40 @@
+I786 start 14:28
+draft-slot history files: 1
+rookie WR/TE rows 514; with a head-coach lean 514; lean seen from earlier seasons 424
+mean prior 0.253, mean actual 0.269; residual sd 0.193; lean sd 22.1 thousandths of pass rate; lean beside the prior's residual r -0.012
+  residual on lean and lean x TE: 188 rows, gain -0.52% (90% -1.34 to +0.25); held-out r of the new fit -0.083, of the base -0.109
+      by season: 21:-2.1 22:-0.3 23:-0.8 24:+1.1
+      19 shuffled copies: best +1.06%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+  residual on lean alone: 188 rows, gain -0.34% (90% -0.90 to +0.23); held-out r of the new fit -0.103, of the base -0.109
+      by season: 21:-0.6 22:-0.7 23:-0.1 24:+0.1
+      19 shuffled copies: best +0.87%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+  WR: 360 rows, lean beside residual r +0.012
+  TE: 154 rows, lean beside residual r -0.088
+  planted-effect check (W37):
+    [planted]   planted: 188 rows, gain -1.92% (90% -5.31 to +1.48); held-out r of the new fit -0.008, of the base -0.047
+    [planted]       by season: 21:+4.9 22:-5.7 23:-6.7 24:-0.3
+    [planted]       19 shuffled copies: best +0.83%; observed beats all: False
+    [planted]       clear (interval above 0, beats the copies): no
+    -> planted: gain -1.92%, clear False
+    [noise only]   noise only: 188 rows, gain -0.83% (90% -2.18 to +0.38); held-out r of the new fit -0.034, of the base -0.054
+    [noise only]       by season: 21:-0.7 22:-2.1 23:+2.4 24:-2.7
+    [noise only]       19 shuffled copies: best +0.96%; observed beats all: False
+    [noise only]       clear (interval above 0, beats the copies): no
+    -> noise only: gain -0.83%, clear False
+  the same at 0.35 sd (the test has 188 held-out rows, so a small plant is hard to see):
+  planted-effect check (W37):
+    [planted]   planted: 188 rows, gain +3.92% (90% -3.54 to +11.40); held-out r of the new fit +0.218, of the base -0.040
+    [planted]       by season: 21:+16.6 22:-4.8 23:-7.1 24:+8.6
+    [planted]       19 shuffled copies: best +0.63%; observed beats all: True
+    [planted]       clear (interval above 0, beats the copies): no
+    -> planted: gain +3.92%, clear False
+    [noise only]   noise only: 188 rows, gain -0.83% (90% -2.18 to +0.38); held-out r of the new fit -0.034, of the base -0.054
+    [noise only]       by season: 21:-0.7 22:-2.1 23:+2.4 24:-2.7
+    [noise only]       19 shuffled copies: best +0.96%; observed beats all: False
+    [noise only]       clear (interval above 0, beats the copies): no
+    -> noise only: gain -0.83%, clear False
+
+PASS RULE (squared error falls, 90% interval above 0, above the best copy): no
+I786 end 14:28

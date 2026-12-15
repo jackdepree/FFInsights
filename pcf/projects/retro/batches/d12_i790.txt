@@ -1,0 +1,36 @@
+I790 start 14:34
+games with a referee, odds-line and play data: 6037 (2001-2024); referees 80
+games 2016-2024 with a crew seen 16+ games before: 2175 of 2367; crew rate sd 0.194 flags a game (mean flags a game 1.81); passing yards a game 489 (sd 114)
+crew rate beside the game's own flags: r +0.039; beside passing yards: r +0.003
+a referee's flag rate, season to next season (season mean removed; 10+ games both): 223 pairs, r +0.055 (90% -0.062 to +0.172)
+  referee repeat, total penalties a game: 223 pairs, r +0.230 (90% +0.121 to +0.337)
+  referee repeat, pass-interference and defensive-holding flags: 223 pairs, r +0.055 (90% -0.058 to +0.165)
+
+== passing yards a game on the closing total, plus the crew's rate (fit 2016-2020, held out 2021-2024)
+  crew rate (the idea): 1047 rows, gain -0.29% (90% -0.59 to -0.01); held-out r of the new fit +0.352, of the base +0.355
+      by season: 21:-0.3 22:-0.5 23:+0.0 24:-0.4
+      19 shuffled copies: best +0.51%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+  slope: -17.1 passing yards per extra flag a game; per sd of the crew rate -3.3 yards (of 489)
+
+== second outcome (W32): the game's total penalties on the crew's earlier total-penalty rate
+  crew penalty rate: 1047 rows, gain +0.17% (90% -1.01 to +1.35); held-out r of the new fit +0.089, of the base +0.050
+      by season: 21:+2.0 22:+1.0 23:-1.9 24:-0.2
+      19 shuffled copies: best +0.21%; observed beats all: False
+      clear (interval above 0, beats the copies): no
+
+== the obvious input: the crew's rate beside passing yards on the total alone is the base above; planted-effect check:
+  planted-effect check (W37):
+    [planted]   planted: 1047 rows, gain +3.27% (90% +1.64 to +4.82); held-out r of the new fit +0.174, of the base +0.032
+    [planted]       by season: 21:+4.9 22:+4.1 23:+0.7 24:+3.5
+    [planted]       19 shuffled copies: best +0.52%; observed beats all: True
+    [planted]       clear (interval above 0, beats the copies): YES
+    -> planted: gain +3.27%, clear True
+    [noise only]   noise only: 1047 rows, gain +0.01% (90% -0.02 to +0.05); held-out r of the new fit +0.032, of the base +0.031
+    [noise only]       by season: 21:+0.0 22:+0.0 23:-0.0 24:+0.0
+    [noise only]       19 shuffled copies: best +0.53%; observed beats all: False
+    [noise only]       clear (interval above 0, beats the copies): no
+    -> noise only: gain +0.01%, clear False
+
+PASS RULE (squared error falls, 90% interval above 0, above the best copy): no
+I790 end 14:34

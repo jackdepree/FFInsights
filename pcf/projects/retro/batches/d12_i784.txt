@@ -1,0 +1,37 @@
+I784 start 14:31
+
+== personnel (11 vs other): 203 unit-seasons, 126 season pairs (2019-2024)
+  surprise repeat: r +0.541 (90% +0.391 to +0.662); copies' best +0.184; odd-even weeks r +0.760
+  pass-or-run-style check on pass lean (oe) repeat for the same calls: r +0.734
+  coach moved teams: only 3 pairs
+  PASS (personnel (11 vs other)): YES
+
+== formation (shotgun/pistol): 203 unit-seasons, 126 season pairs (2019-2024)
+  surprise repeat: r +0.751 (90% +0.654 to +0.828); copies' best +0.155; odd-even weeks r +0.869
+  pass-or-run-style check on pass lean (oe) repeat for the same calls: r +0.838
+  coach moved teams: only 3 pairs
+  PASS (formation (shotgun/pistol)): YES
+
+== motion: 67 unit-seasons, 25 season pairs (2023-2024)
+  surprise repeat: r +0.414 (90% +0.053 to +0.735); copies' best +0.258; odd-even weeks r +0.715
+  pass-or-run-style check on pass lean (oe) repeat for the same calls: r +0.816
+  coach moved teams: only 0 pairs
+  PASS (motion): YES
+
+== play action (on passes): 67 unit-seasons, 25 season pairs (2023-2024)
+  surprise repeat: r +0.500 (90% +0.292 to +0.695); copies' best +0.278; odd-even weeks r +0.380
+  pass-or-run-style check on pass lean (oe) repeat for the same calls: r +0.278
+  coach moved teams: only 0 pairs
+  PASS (play action (on passes)): YES
+
+planted-effect check (W37), formation: each unit's calls drawn from the model sharpened (x1.4) or flattened (x0.6)
+  planted: r +0.939 (90% +0.927 to +0.952)
+  nothing planted (calls drawn from the model): r -0.038 (90% -0.175 to +0.097)
+  the copies (as in the test) reach at most +0.168
+  seed check, p11: observed r +0.541; best of 19 copies over 5 seed sets +0.148 to +0.197; observed above all five: True
+  seed check, shotgun: observed r +0.751; best of 19 copies over 5 seed sets +0.151 to +0.271; observed above all five: True
+  seed check, motion: observed r +0.414; best of 19 copies over 5 seed sets +0.278 to +0.471; observed above all five: False
+  seed check, pa: observed r +0.500; best of 19 copies over 5 seed sets +0.295 to +0.352; observed above all five: True
+
+PASS RULE: 4 of 4 call types pass (idea passes at 2+): YES
+I784 end 14:33

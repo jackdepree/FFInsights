@@ -1,0 +1,13 @@
+I787 start 14:23
+units: 269; first seasons from 1999
+unit-seasons used 560, units with 2+ seasons 122, tenure 1 to 24
+within-unit slope of readability on tenure year: -0.46 thousandths a year (90% -1.50 to +0.23)
+19 signal-free copies' slopes: most negative -0.42, most positive +0.33, mean -0.06
+readability (season level removed) tenure years 1-3: +0.69 thousandths (312 unit-seasons); years 4+: -0.95 (248)
+  seasons 2006-2011: slope -1.56 (161 unit-seasons)
+  seasons 2012-2017: slope -0.52 (174 unit-seasons)
+  seasons 2018-2024: slope -1.56 (202 unit-seasons)
+planted-effect check (W37): calls sharpened 4% a tenure year -> slope -3.37; nothing planted -> +0.47; copies' range -0.42 to +0.33
+
+PASS RULE (slope below 0, 90% interval below 0, below every copy): no
+I787 end 14:24
