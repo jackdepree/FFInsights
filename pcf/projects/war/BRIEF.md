@@ -643,3 +643,19 @@ They're tuned on a 6 x 5 grid (impact level against persistence), each group tak
 | I823 | **Teams know what their players are worth** | contracts and draft capital carry talent that one season's production misses; a WAR with that prior reads talent better | observable: contracts and draft picks are in the nflverse download (a data addition to WAR needs the CEO's sign-off) | 40% | 15% |
 
 **The tempting but bad one:** "great players play great in big moments". It feels true, but clutch tests have failed here before (F3, I809's warning): it's real in memory, and noise in the data.
+
+## The CEO's football claims (2026-12-14), recorded before any test
+
+**The CEO, word for word:** "I am 20% confident that because the qb is essentially the commander of the offense, that he will play better with players that he has a long history with. This will obviously have sampling bias, but I think the qb must trust their playmakers. I am 30% confident that opposing coaches change the usage of their players to counter the opposing team's start players. One example would be an island of coverage where no first reads are set towards a star cornerback. I am 40% confident that a receiver's performance value above his peers on his own team carries more than his own straight performance value. I am 70% confident that pass rushers can only show their talent when the rest of the defense holds their own weight. So, a weak coverage defense will look like a weak pass rush too. Pass rushers will truly distinguish themselves as good or terrible when they are given adequate time to reach the qb. I am 25% confident that run blocking performance carries between seasons/teams/changes when we use run location. I think that if we credit run epa to the side of the line that the run went towards then that value above the line's average will carry better for individual linemen. I wonder if we can estimate where cornerbacks are on the field by both past plays and routes where they are named the tackler and by process of elimination when there is a tackle by their team mate cornerback. What do you think of my hunches?"
+
+| # | Claim | CEO | Claude | Data wall | Overlaps |
+|---|---|---|---|---|---|
+| H249 | A QB plays better with playmakers he has a long history with | 20% | 20% | observable (pairs from 2016) | I819 |
+| H250 | Opposing coaches change usage to counter stars | 30% | 45% | partly: needs H254 for the corner's side | I822 |
+| H251 | A receiver's value above his teammates carries more than his own | 40% | 35% | observable | I819 |
+| H252 | Pass rushers show talent only when the coverage holds and they get time | 70% | 25% | partly: time to throw per play, hits and sacks name the rusher | I820; plain twin I824 (55%) |
+| H253 | Run blocking carries when run EPA is credited to the run's side, over the line's average | 25% | 10% | observable | I811 (killed, r -0.01) |
+| H254 | Corners' sides estimated from named plays and by elimination (a method) | asked | 55% it works | partly | serves H250, I822 |
+
+Pass rules are in each row of `HUNCHES.md`. Every claim's pays test is the same: improve on VOE as an input at the gate, given who plays, then the weekly gate with lineups known before each game (the gate's flag).
+
