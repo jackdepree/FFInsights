@@ -90,3 +90,21 @@ The teacher, the part that knows the outcome, is what helps: it strips luck the 
 ## Go / no-go
 
 **Go.** There's signal everywhere it was expected, and the misses say something real. Two things this exploration found need the CEO's direction: whether known-truths ships the planted-effect tool as `pcf.validation.plant` (W37 asks for one), and whether the next look explains I839's disagreement between our matched absence and the market.
+
+## The next look: can more data, or more of the same data, teach skill? (2026-12-15, I849-I853)
+
+The CEO asked whether synthetic data, bootstrapping, duplicated plays with known changes, ensembles or a sampling-bias fix could let a model learn the noise of EPA. All five ran on I845's fake league (real lineups, outcomes shuffled, skill planted in yards), odds committed first (a2bf071). Scripts: `explore/nextlook.py` and its check, `explore/nextlook_check.py`. The league was rebuilt with new random draws, so its baselines read 50% (raw EPA) and 71% (the teacher's read) instead of 53% and 74%; every comparison below is within this run.
+
+| Idea | What we tried | Result | Verdict |
+|---|---|---|---|
+| I849 | One net learns four outcomes at once (teacher's read, yards, success, turnover) | 49% (r +0.73) against the ridge's 71% (r +0.78); beats the same net on one target (38%) | killed |
+| I850 | Each play copied with another play's situation, target re-read by the EP model | Recovery up (ridge 71% → 79%) but plain duplicates do the same (81%); rank r falls 0.782 → 0.774 | killed (artifact) |
+| I851 | 50 bagged ridges; 10 bagged nets | Ridge unchanged; bagged nets 88% but rank r +0.625 against the ridge's +0.782 | killed |
+| I852 | +1.5 yards planted on garbage-time plays | Naive credit moves 10% of a skill sd (bar 20%); a garbage-time control removes 54% and all of the tie to garbage share | killed by its letter; the control works |
+| I853 | The learning curve, 2016-2024 | Follows Spearman-Brown; half a true difference shows after ~2,000 plays at 0.04 EPA, 161 at 0.08, 46 at 0.14 (teacher's read) | graduated |
+
+**What this says against the frame.** We expected cleaner targets and more plays to be the only things that help, and that's what happened. The surprise is how easily the other tricks look like gains: copies, duplicates and bootstraps all raised "share recovered" by 8 to 50 points without adding any information. Each one either loosened the ridge's shrinkage (doubled rows act like a smaller penalty) or let an early-stopped net train longer (duplicated rows leak into its validation split). Rank r, which shrinkage can't move, fell every time. **The lesson for every later skill model: score recovery with rank r beside the slope, and give each variant its own tuned shrinkage**, or a free gain appears.
+
+**Is EPA too noisy to ever learn?** No, but it can't be learned from one play. One play's EPA has an sd of 1.2, and a large true difference between players is 0.08 EPA a play. Skill shows up in the sum: n plays give a reliability of n/(n+k). Here k is about 160 plays for a 0.08 difference read from the teacher's target, and about 2,000 for a 0.04 difference. Removing turnover luck from the target cuts the plays needed 3 to 4 times. That is worth more than any of the modelling tricks above.
+
+**The case against.** The fake league is the methods' friendly case: skill is planted in yards only, and the same everywhere on the field. On real plays, completion and pressure may carry skill of their own (which would help I849), and garbage time may change how players play (I852's bias would then be bigger than a flat +1.5 yards). The nets are small (32 hidden units, scikit-learn); a larger net with embeddings might do better, but nothing here suggests it beats the ridge on information.
