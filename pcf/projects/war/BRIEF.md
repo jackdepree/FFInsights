@@ -698,3 +698,33 @@ The weekly gate (lineups known before each game) is in the hard half too.
 
 Pays expected size for any reader: partial r +0.02 (80% -0.04 to +0.08).
 
+
+## The claims look, hard half: plan, technical calls and pass rules (2026-12-14, written before any run)
+
+**The CEO, word for word:** "Start the hard second half please". H249, H251 and H253 closed as failed under W39 with that reply. The order is the one proposed: H252 and H254 first, then H250's side version, I817, I818, I821, I822, then the week-by-week gate. I823 waits for the CEO's sign-off on contract data.
+
+**Technical calls:**
+1. **H252, time to throw:** participation leaves it blank on about 97% of sacks (checked on 2023), so a sack counts as a long play (2.5s+): the sacks it is known for average 3.4s. Seasons where time to throw is missing are left out of (a) and reported.
+2. **H252, coverage:** the team's coverage quality is I824's (last season's DB values on this season's DB shares); rusher-seasons split at its median by season.
+3. **H254, the estimator:** a corner-season's left share = (his named plays on the offense's left + his teammate corners' named plays on the right) / all those named plays on the left or right. Named = solo tackle, assisted tackle, or pass defended, on throws with a pass_location. Corners: depth-chart CB. Starters: 400+ plays on the field.
+4. **H250, side version:** a defense's top corner (as in the cheap half) with a side (H254's share 70%+) and an ordinary starting corner with a side are compared: the share of the offense's left-or-right throws that go to the corner's side that game, less that offense's season share to that side.
+5. **I817:** the QB's projection is gate WAR's QB reader on his s+1 share; run EPA a play is the offense's on designed runs.
+6. **I818, chances:** targets a route-play for WR and TE (on-field dropbacks), carries an on-field run for RB, centered by season, group and team (the team's own volume held).
+7. **I821:** starters are a team-season's five linemen with the most plays; a starter is missing in a game his team played when he has no plays in it. Game EPA a play is held to its team-season mean (team-season fixed effects).
+8. **I822:** a corner's side from H254; his avoidance = the share of the opponent's left-or-right throws to his side in his games, less 50%. If H254 fails, I822 is run on the plain stand-in in its row (targets to his group's area on and off the field) and says so.
+9. **The week-by-week gate:** each game's unit value a play (offense EPA a play; defense minus it), 2017-2024. Base: the unit's last-season value, its season-to-date value before the game (last season's for week 1) and VOE's projection. Projections use last season's rates on the players who played that game (the lineup, which the inactive list fixes before kickoff), weighted by their share of the unit's plays in the team's earlier games that season (last season's share in week 1; 0 for a player with none). Partial r resampled by team.
+
+**Pass rules and odds:**
+
+| # | Holds if | Claude holds | Expected size (middle, 80%) | Claude pays |
+|---|---|---|---|---|
+| H252 | as its row: (a) long-play rate carries s to s+1 better than all-play rate; (b) carry better in the better-coverage half; both r differences' intervals above zero | 25% | +0.05 r (-0.05 to +0.15) | 10% |
+| H254 | as its row: most outside starters 70%+ on one side, beating 19 shuffles of names within team and game, and a planted side recovered 80%+ | 55% | 60% of starters at 70%+ (40% to 75%) | (through H250 and I822) |
+| H250 side | the top corner's side gets a smaller share than an ordinary corner's side: difference's interval (resampled by defense) below zero | 30% | -2 points (-6 to +1) | (weekly gate) |
+| I817 | the QB's projection predicts the offense's next-season run EPA a play beyond its last run EPA and the RB and OL projections: partial r interval above zero | 45% | +0.10 (0 to +0.20) | 20%: the QB's projection beyond the gate's best, +0.03 (-0.04 to +0.10) |
+| I818 | chances a snap at s predict EPA a chance at s+1 beyond EPA a chance at s: partial r interval (resampled by player) above zero | 45% | +0.05 (-0.02 to +0.12) | 15% |
+| I821 | games missing a starting lineman have a lower offense EPA a play: interval below zero; the side bet: the weakest starter's value (the lowest of the five's gate OL values) adds beyond their mean | 35% | -0.02 EPA a play (-0.05 to +0.01) | 10%: the weakest-link projection beyond the gate's best |
+| I822 | a corner's avoidance repeats s to s+1: carry r interval above zero | 30% | +0.10 (-0.05 to +0.25) | 5% |
+| Weekly gate | gate WAR's projection adds to the base at the game level: partial r interval above zero; I820's rushers on defense reported the same way | 30% (gate WAR); 55% (I820) | +0.03 (-0.01 to +0.07); I820 +0.04 (0 to +0.08) | it is the pays test |
+
+Pays for each reader claim is as in the cheap half: beyond the unit's last value, VOE's and gate WAR's projections, pre-kickoff shares reported.
