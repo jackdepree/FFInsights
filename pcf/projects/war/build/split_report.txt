@@ -1,0 +1,80 @@
+shares (season, a, rQ, rR):
+shape: (9, 4)
+┌────────┬──────────┬──────────┬──────────┐
+│ season ┆ a        ┆ rQ       ┆ rR       │
+│ ---    ┆ ---      ┆ ---      ┆ ---      │
+│ i32    ┆ f64      ┆ f64      ┆ f64      │
+╞════════╪══════════╪══════════╪══════════╡
+│ 2016   ┆ 0.5      ┆ null     ┆ null     │
+│ 2017   ┆ 0.5      ┆ null     ┆ null     │
+│ 2018   ┆ 0.5      ┆ null     ┆ null     │
+│ 2019   ┆ 0.77321  ┆ 0.414556 ┆ 0.121593 │
+│ 2020   ┆ 0.672503 ┆ 0.411539 ┆ 0.200412 │
+│ 2021   ┆ 0.646992 ┆ 0.466412 ┆ 0.254481 │
+│ 2022   ┆ 0.651829 ┆ 0.497552 ┆ 0.265765 │
+│ 2023   ┆ 0.628995 ┆ 0.452416 ┆ 0.266853 │
+│ 2024   ┆ 0.62205  ┆ 0.447613 ┆ 0.271964 │
+└────────┴──────────┴──────────┴──────────┘
+repeat QB: pairs 453, fixed r 0.246, repeat-share r 0.264, gain +0.017 (90% -0.006 to +0.030)
+repeat WR: pairs 1258, fixed r 0.056, repeat-share r 0.059, gain +0.003 (90% -0.014 to +0.018)
+repeat TE: pairs 706, fixed r 0.115, repeat-share r 0.126, gain +0.010 (90% -0.017 to +0.029)
+QB: n 46, sd whole 2.03 -> split 1.20; mean +1.93 -> +1.08; total +89.0 -> +49.8
+WR: n 140, sd whole 0.51 -> split 0.26; mean +0.18 -> +0.09; total +24.7 -> +12.3
+TE: n 80, sd whole 0.36 -> split 0.18; mean +0.12 -> +0.06; total +9.5 -> +4.8
+RB: n 67, sd whole 0.61 -> split 0.61; mean +0.46 -> +0.46; total +30.8 -> +30.8
+QB: rank r whole vs split 0.968
+shape: (8, 7)
+┌─────────────────┬──────┬───────────┬────────────┬──────────────────┬─────────────┬─────────┐
+│ name            ┆ team ┆ war_whole ┆ war_season ┆ war_split_repeat ┆ war_forward ┆ voe_war │
+│ ---             ┆ ---  ┆ ---       ┆ ---        ┆ ---              ┆ ---         ┆ ---     │
+│ str             ┆ str  ┆ f64       ┆ f64        ┆ f64              ┆ f64         ┆ f64     │
+╞═════════════════╪══════╪═══════════╪════════════╪══════════════════╪═════════════╪═════════╡
+│ Lamar Jackson   ┆ BAL  ┆ 6.67      ┆ 3.81       ┆ 4.33             ┆ 1.72        ┆ 4.20    │
+│ Jared Goff      ┆ DET  ┆ 6.57      ┆ 3.66       ┆ 4.17             ┆ 1.70        ┆ 3.89    │
+│ Josh Allen      ┆ BUF  ┆ 5.54      ┆ 3.41       ┆ 3.76             ┆ 1.43        ┆ 4.13    │
+│ Baker Mayfield  ┆ TB   ┆ 5.40      ┆ 3.16       ┆ 3.49             ┆ 1.39        ┆ 1.48    │
+│ Joe Burrow      ┆ CIN  ┆ 5.59      ┆ 2.79       ┆ 3.23             ┆ 1.44        ┆ 1.43    │
+│ Patrick Mahomes ┆ KC   ┆ 4.33      ┆ 2.67       ┆ 2.86             ┆ 1.12        ┆ 1.92    │
+│ Brock Purdy     ┆ SF   ┆ 4.09      ┆ 2.42       ┆ 2.65             ┆ 1.06        ┆ 2.54    │
+│ Tua Tagovailoa  ┆ MIA  ┆ 3.99      ┆ 2.28       ┆ 2.55             ┆ 1.03        ┆ 2.46    │
+└─────────────────┴──────┴───────────┴────────────┴──────────────────┴─────────────┴─────────┘
+WR: rank r whole vs split 1.000
+shape: (10, 7)
+┌───────────────────┬──────┬───────────┬────────────┬──────────────────┬─────────────┬─────────┐
+│ name              ┆ team ┆ war_whole ┆ war_season ┆ war_split_repeat ┆ war_forward ┆ voe_war │
+│ ---               ┆ ---  ┆ ---       ┆ ---        ┆ ---              ┆ ---         ┆ ---     │
+│ str               ┆ str  ┆ f64       ┆ f64        ┆ f64              ┆ f64         ┆ f64     │
+╞═══════════════════╪══════╪═══════════╪════════════╪══════════════════╪═════════════╪═════════╡
+│ Amon-Ra St. Brown ┆ DET  ┆ 2.06      ┆ 1.03       ┆ 0.78             ┆ 0.17        ┆ 3.00    │
+│ Terry McLaurin    ┆ WAS  ┆ 1.48      ┆ 0.74       ┆ 0.56             ┆ 0.12        ┆ 1.57    │
+│ Ja'Marr Chase     ┆ CIN  ┆ 1.37      ┆ 0.69       ┆ 0.52             ┆ 0.11        ┆ 1.96    │
+│ Ladd McConkey     ┆ LAC  ┆ 1.31      ┆ 0.65       ┆ 0.49             ┆ 0.11        ┆ 1.01    │
+│ A.J. Brown        ┆ PHI  ┆ 1.29      ┆ 0.65       ┆ 0.49             ┆ 0.11        ┆ 2.20    │
+│ DeVonta Smith     ┆ PHI  ┆ 1.22      ┆ 0.61       ┆ 0.46             ┆ 0.10        ┆ 1.67    │
+│ Tee Higgins       ┆ CIN  ┆ 1.12      ┆ 0.56       ┆ 0.42             ┆ 0.09        ┆ 1.40    │
+│ Justin Jefferson  ┆ MIN  ┆ 1.11      ┆ 0.55       ┆ 0.42             ┆ 0.09        ┆ 2.01    │
+│ Puka Nacua        ┆ LA   ┆ 1.02      ┆ 0.51       ┆ 0.38             ┆ 0.08        ┆ 1.65    │
+│ Rashod Bateman    ┆ BAL  ┆ 0.94      ┆ 0.47       ┆ 0.35             ┆ 0.08        ┆ 0.69    │
+└───────────────────┴──────┴───────────┴────────────┴──────────────────┴─────────────┴─────────┘
+TE: rank r whole vs split 1.000
+shape: (10, 7)
+┌────────────────┬──────┬───────────┬────────────┬──────────────────┬─────────────┬─────────┐
+│ name           ┆ team ┆ war_whole ┆ war_season ┆ war_split_repeat ┆ war_forward ┆ voe_war │
+│ ---            ┆ ---  ┆ ---       ┆ ---        ┆ ---              ┆ ---         ┆ ---     │
+│ str            ┆ str  ┆ f64       ┆ f64        ┆ f64              ┆ f64         ┆ f64     │
+╞════════════════╪══════╪═══════════╪════════════╪══════════════════╪═════════════╪═════════╡
+│ George Kittle  ┆ SF   ┆ 1.51      ┆ 0.76       ┆ 0.57             ┆ 0.93        ┆ 1.91    │
+│ Jonnu Smith    ┆ MIA  ┆ 1.22      ┆ 0.61       ┆ 0.46             ┆ 0.74        ┆ 1.20    │
+│ Mark Andrews   ┆ BAL  ┆ 1.12      ┆ 0.56       ┆ 0.42             ┆ 0.68        ┆ 1.19    │
+│ Trey McBride   ┆ ARI  ┆ 0.78      ┆ 0.39       ┆ 0.29             ┆ 0.47        ┆ 1.01    │
+│ Tucker Kraft   ┆ GB   ┆ 0.73      ┆ 0.36       ┆ 0.27             ┆ 0.45        ┆ 0.76    │
+│ Pat Freiermuth ┆ PIT  ┆ 0.69      ┆ 0.34       ┆ 0.26             ┆ 0.42        ┆ 0.77    │
+│ Mike Gesicki   ┆ CIN  ┆ 0.61      ┆ 0.30       ┆ 0.23             ┆ 0.37        ┆ 0.63    │
+│ Cole Kmet      ┆ CHI  ┆ 0.56      ┆ 0.28       ┆ 0.21             ┆ 0.34        ┆ 0.68    │
+│ Sam LaPorta    ┆ DET  ┆ 0.54      ┆ 0.27       ┆ 0.20             ┆ 0.33        ┆ 0.75    │
+│ Isaiah Likely  ┆ BAL  ┆ 0.54      ┆ 0.27       ┆ 0.20             ┆ 0.33        ┆ 0.58    │
+└────────────────┴──────┴───────────┴────────────┴──────────────────┴─────────────┴─────────┘
+top 10 by split season value: Lamar Jackson (QB) 3.81, Jared Goff (QB) 3.66, Josh Allen (QB) 3.41, Baker Mayfield (QB) 3.16, Joe Burrow (QB) 2.79, Patrick Mahomes (QB) 2.67, Derrick Henry (RB) 2.56, Saquon Barkley (RB) 2.46, Brock Purdy (QB) 2.42, Tua Tagovailoa (QB) 2.28
+top 10 before: Lamar Jackson (QB) 6.67, Jared Goff (QB) 6.57, Joe Burrow (QB) 5.59, Josh Allen (QB) 5.54, Baker Mayfield (QB) 5.40, Patrick Mahomes (QB) 4.33, Brock Purdy (QB) 4.09, Tua Tagovailoa (QB) 3.99, Justin Herbert (QB) 3.86, Jayden Daniels (QB) 3.54
+biggest movers up: Andy Dalton (QB) +100, Anthony Richardson (QB) +99, Cooper Rush (QB) +53, Jameis Winston (QB) +28, Mason Rudolph (QB) +21, Dak Prescott (QB) +19, Aidan O'Connell (QB) +11, Mac Jones (QB) +10
+biggest movers down: Caleb Williams (QB) -155, Drake Maye (QB) -106, Gardner Minshew (QB) -72, Tyler Huntley (QB) -43, Daniel Jones (QB) -25, Russell Wilson (QB) -16, Justin Fields (QB) -11, Jacoby Brissett (QB) -11

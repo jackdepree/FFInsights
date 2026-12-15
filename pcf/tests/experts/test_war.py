@@ -10,7 +10,7 @@ from pcf.experts.war import data as D
 from pcf.experts.war import gate as T
 from pcf.experts.war import project as P
 from pcf.experts.war import ratings as R
-from pcf.experts.war import sizing
+from pcf.experts.war import sizing, split
 
 c = pl.col
 
@@ -224,3 +224,46 @@ def test_a_missed_game_is_found_and_only_for_a_regular():
     )
     got = sizing.absences(on, plays)
     assert got.select("pid", "game_id").rows() == [("star", "g5")]
+
+
+def test_a_split_pass_gives_the_passer_a_share_and_the_receiver_the_rest_and_sacks_stay_whole():
+    rows = []
+    for i in range(3):  # three passers each throw 60 targeted passes to their own receiver
+        for k in range(60):
+            rows.append((f"q{i}", f"r{i}", 1.0 + i, 1, k))
+        for k in range(60, 70):  # and take 10 sacks: no receiver
+            rows.append((f"q{i}", None, -1.0, 1, k))
+    plays = pl.DataFrame(
+        rows,
+        schema=["passer_player_id", "receiver_player_id", "epa", "qb_dropback", "k"],
+        orient="row",
+    ).with_columns(season=pl.lit(2024, pl.Int32))
+    meta = (
+        pl.DataFrame(
+            {
+                "pid": [f"q{i}" for i in range(3)] + [f"r{i}" for i in range(3)],
+                "season": [2024] * 6,
+                "side": ["o"] * 6,
+                "grp": ["QB"] * 3 + ["WR"] * 3,
+                "n": [70] * 3 + [60] * 3,
+            }
+        )
+        .with_columns(c=pl.col("season").cast(pl.Int32))
+        .drop("season")
+        .rename({"c": "season"})
+    )
+    full = split.split_rates(plays, meta, 1.0).filter(pl.col("grp") == "QB").sort("pid")
+    half = split.split_rates(plays, meta, 0.5).sort("pid")
+    # a receiver's credit is the rest of the pass: a share of 1 leaves a receiver nothing
+    assert (
+        split.split_rates(plays, meta, 1.0).filter(pl.col("grp") == "WR")["rate_split"].abs().max()
+        < 1e-9
+    )
+    # the passer's spread across passers falls by the targeted share of his plays (60 of 70)
+    qb_half = half.filter(pl.col("grp") == "QB")["rate_split"].to_numpy()
+    spread_full = np.ptp(full["rate_split"].to_numpy())
+    assert np.ptp(qb_half) == pytest.approx(spread_full * 0.5, rel=1e-6)
+    wr = half.filter(pl.col("grp") == "WR").sort("pid")["rate_split"].to_numpy()
+    assert np.ptp(wr) == pytest.approx(
+        0.5 * 60 / 60 * 1.0 * 2, rel=1e-6
+    )  # epa 1..3 halved, 60 of 60 plays

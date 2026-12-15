@@ -184,3 +184,27 @@ The CEO, 2026-12-15: "I think we should keep offensive linemen in the board for 
 5. **No vetoes** on decision 0098 or the second round's calls (hits in the season value, passes kept whole until the split).
 6. **Merged** 2026-12-15.
 
+
+## Third round: passes split between passer and receiver (2026-12-15, decision 0099)
+The CEO: "I think we should split pass value between receivers and quarterbacks". Bets first: BUILD_BETS.md (third round). Season value only; the forward value, the multipliers and the gated bundle are unchanged (nothing found that says the split should feed them: a receiver's split rating is a pure rescale, so the multiplier would refit to the same thing).
+
+**The split.** A targeted dropback's EPA is shared 50/50 between the passer and the targeted receiver; sacks and throwaways stay the passer's, rushes the runner's. **50/50 wins, by the tie rule:** share by repeat (a = 0.62 to the passer: passers repeat at r 0.45, receivers at 0.27, earlier seasons only) repeats a little better (QB r 0.264 against 0.246, gain +0.017, 90% -0.006 to +0.030; WR +0.003; TE +0.010), but every interval holds zero. Its season value stays beside the board as `war_split_repeat`.
+
+**Who moved (2024 season value, wins).**
+| | before | after (50/50) | spread (sd) before / after |
+|---|---|---|---|
+| QB | mean +1.93, total +89 | mean +1.08, total +50 | 2.03 / 1.20 |
+| WR | mean +0.18, total +25 | mean +0.09, total +12 | 0.51 / 0.26 |
+| TE | mean +0.12, total +9.5 | mean +0.06, total +4.8 | 0.36 / 0.18 |
+| RB | +0.46 | unchanged | 0.61 / 0.61 |
+
+Receivers' values fall by exactly half (their order is unchanged, rank r 1.000: a halved rate and a halved replacement). Quarterbacks fall by about 44%, not 50%, because sacks and throwaways stay whole (rank r with the old order 0.968).
+- **Top QBs, before to after:** Jackson 6.67 to 3.81, Goff 6.57 to 3.66, Burrow 5.59 to 2.79, Allen 5.54 to 3.41, Mayfield 5.40 to 3.16, Mahomes 4.33 to 2.67, Purdy 4.09 to 2.42. Allen passes Burrow (Burrow's credit was more pass than sack).
+- **Top WRs, before to after:** St. Brown 2.06 to 1.03, McLaurin 1.48 to 0.74, Chase 1.37 to 0.69, McConkey 1.31 to 0.65, A.J. Brown 1.29 to 0.65, Smith 1.22 to 0.61. **TEs:** Kittle 1.51 to 0.76, Jonnu Smith 1.22 to 0.61, Andrews 1.12 to 0.56.
+- **Biggest movers inside the QBs (board rank):** Dalton, Richardson, Cooper Rush, Winston rise (their losses halve); Caleb Williams (-155 places), Drake Maye (-106), Minshew fall, since their sacks stay whole while their passes halve.
+
+**Football sanity check.** QBs still hold the top: 8 of the top 10 by season value (before: 10 of 10); Henry (2.56) and Barkley (2.46) now sit above Purdy and Tua, because backs aren't split (a defensible result: a back's rushing credit is all his own, but a run's credit also owes the line). The top QB (3.81) is still more than three times the top receiver (1.03). No lineman, kicker or defender moved. Receivers are now worth less than before beside backs, and the board's receivers (St. Brown 1.03) still sit below VOE's wins for them (3.00). (VOE's column was not re-checked for how it credits a pass; the gap to it is not a result of this round.)
+
+**Against my bets:** QB falls (98%) held at 44%, inside the 30% to 55% range; receivers fell by 50%, inside 25% to 55%; QBs still at the top (90%) held; QB sd above 1.0 held at 1.20 (range 0.8 to 1.6, middle 1.2); at least 4 QBs in the top 10 held (8); the share differing from 0.5 by more than 0.1 held (0.62); the repeat share beating 50/50 with an interval above zero (25%) did not.
+
+**Vetoable calls:** 50/50 shipped over the repeat share (tie rule); sacks stay the passer's whole; a pass is split only when a receiver is targeted; the saved history keeps the old whole credit (new `split` step rebuilds the board, no new run). The yaml is unchanged.
