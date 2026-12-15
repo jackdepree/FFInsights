@@ -574,3 +574,29 @@ The CEO, 2026-12-14: "Run it now".
 **V is the bench for U, W and M:** it gives each the planted check at full scale (a whole league whose truth we know), so a method that can't find a known talent is cut before it meets real data.
 
 **The tempting but bad one:** synthetic plays from a generative model (a GAN or diffusion model) trained on our own plays, to "add data". It learns only from the plays we have, so it adds no information; any WAR fit on it inherits the same wall, just hidden.
+
+## The seventh look: plan, technical calls and pass rules (2026-12-14, written before any run)
+
+**The CEO, word for word:** "Please run all of those three proposed methods"
+
+**Order:** V (the bench) first, then W (the same simulator with the slump added), then U (trained on real plays, and scored on the bench too). One script: [`explore/seventh_look.py`](explore/seventh_look.py).
+
+**Simple stats that can be computed the same way on real and synthetic plays:** QB = EPA a dropback as the passer; RB = EPA a carry; WR and TE = EPA a target (50+ events a season); OL, DL, LB, DB = on minus off (his unit's value a play with him on the field minus without; 100+ plays on and 50+ off). Each is measured two ways: split halves (odd against even weeks) and carry at s against s+3. Real intervals are 90%, resampled by player.
+
+**V, the synthetic league (I815).** It keeps the real plays' skeleton (who was on the field, in which role, every situation) and replaces each play's EPA with: the sum over the 22 of sign x impact x talent, plus luck (the real EPA shuffled within the season, scaled so the total spread matches the real one). The parameters:
+- **Talent:** normal with sd 1, carried between seasons at persistence rho_g.
+- **Impact:** a_named[g] when the player is the passer, the rusher or the target; a_on[g] for every other play he's on.
+
+They're tuned on a 6 x 5 grid (impact level against persistence), each group taking the cell nearest its real split-half r and carry r. **The knockout fifth (same on both):** the unit's game value (demeaned within team-season) on the absent offensive regulars' predicted loss (last season's simple stat over the 25th percentile, times his usual events a game), with form (the last 3 games) controlled. **Holds if,** with no slump: the tuned league's carry lands inside the real 90% interval in 6+ of 8 groups, and its knockout slope inside the real slope's 90% interval. Claude's expected: carry yes (it's what it's tuned on, but split halves and carry are tuned together, so they can conflict); the knockout slope higher than real (no slump).
+
+**W, the causal loop (I816).** The same league, plus a slump: a regular's talent drops d sd on his plays in the 3 games before an absence (d in 0, 0.25, 0.5, 1). **The slump statistic (same on both):** offensive regulars' simple stat in the 3 games before an absence, against the rest of their season, in sd of the group. **Holds if** one d puts the slump statistic, the knockout slope and carry (6+ of 8 groups) all inside the real intervals at once. Claude's expected: a d near 0.25-0.5 matches the slump; the knockout slope then drops toward the real one.
+
+**U, the credit policy (I814).**
+- **The split:** each side's players split the play: offense players share +EPA and defense players share -EPA, each side's shares summing to 1. The shares are a softmax of a small rule: role terms (passer, target, rusher, lineman, other offense, named defender, DL, LB, DB) plus play-call and situation terms (pass or run, shotgun, a deep throw of 15+ air yards, third or fourth down).
+- **Learning:** about 20 numbers, learned by a (1+10) evolution strategy over 30 generations.
+- **The reward is transfer:** across team-season units, the change in the unit's value a play from s to s+1 is correlated with (arrivals' credit rate x their new share) minus (departures' credit rate x their old share). Learning uses the transitions 2016-17 to 2019-20; scoring uses 2020-21 to 2023-24.
+- **Symbolic:** rules with |weight| under 0.1 are set to zero and the rest reported as rules.
+- **Holds if** (I814, as logged): it carries in 7+ of 8 at s against s+3; it recovers 50%+ of planted talent in the synthetic league (the slope of its credit a play on the true contribution a play, all groups pooled); and its test-transfer r beats VOE's credited value, the difference's 90% interval (resampled by unit) above zero.
+- **Claude's expected:** carries in 5-6; recovery 10-30% (a split spreads a player's effect over his side); transfer +0.03 over VOE (80% -0.05 to +0.10).
+
+**The bench (unscored, reported):** on the tuned league, each method's r with the true talent by group: the simple stats, one-season ridge plus-minus, three seasons pooled (M's core) and U.
