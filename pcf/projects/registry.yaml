@@ -1081,11 +1081,12 @@ projects:
   - id: known-truths
     name: Known truths (positive controls)
     phase: 1
-    status: idea  # picked by the CEO 2026-12-13; the kickoff comes after retro 12
+    status: parked  # picked by the CEO 2026-12-13; kickoff and three looks 2026-12-15 (EXPLORATION.md); parked 2026-12-15 (the CEO: "I think we can close the known truths project for now. I think we did a lot."); RESULTS.md written, F748-F756; I848 homed to N21
     horizon: next
     cadence: [retrospective]
     depends_on: [data-layer]
     summary: "An experiment (the CEO's idea, 2026-12-12: can a system rediscover something we know to be true, with the causal data removed and adjacent data in its place?). Positive controls and planted effects of known size, so every causal design is checked where the answer is known (LaLonde, 1986). The CEO, 2026-12-13: 'I think this would be its own project as an experiment where we can have a set goal, but then along the way we can create hunches and ideas along the way.'"
+    brief: projects/known-truths/BRIEF.md
 
   - id: crowd
     name: Crowd expert

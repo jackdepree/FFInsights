@@ -1,0 +1,47 @@
+lineup plays by season: {2016: 28104, 2017: 31945, 2018: 29253, 2019: 30031, 2020: 32408, 2021: 33959, 2022: 33616, 2023: 33811, 2024: 33311}
+
+fake league 2018-2020: 91,692 plays, 2,810 players, 1589 scored (300+ snaps); planted sd 0.6 yards = 0.079 EPA a play  [1s]
+  baselines (as in I845): ridge on raw EPA 50% (r +0.74), alpha 300; ridge on the teacher's read 71% (r +0.78), alpha 100
+
+== I849: a multi-task student (one net, five-ish outcomes: the teacher's read, yards, success, turnover), knockout credit on the teacher's-read head, 3 seeds  [3s]
+   note: skill is planted in yards only, so success carries it and turnover doesn't (turnovers stay luck, as in I845)
+  seed 0: multi-task 49% (r +0.72); single-task net 38% (r +0.68)  [49s]
+  seed 1: multi-task 49% (r +0.73); single-task net 37% (r +0.68)  [94s]
+  seed 2: multi-task 48% (r +0.73); single-task net 38% (r +0.68)  [140s]
+  seeds averaged: multi-task 49%, single-task net 38%, teacher-read ridge 71%; multi-task minus ridge -22.7 points (90% -24.1 to -21.4)
+  I849 pass rule (5+ points above the teacher-read ridge, interval above zero): FAIL
+
+== I850: augmentation with known changes (each play copied with another play's down, distance and yard line; target re-read by the EP model)  [140s]
+   left-right mirroring can't be done: free participation data has no alignment side for the 22 players
+  ridge on the teacher's read: 71% without copies, 79% with (+7.8 points, 90% +6.8 to +8.7)
+  single-task net (2 seeds): 38% without copies, 85% with (+47.3 points)
+  I850 pass rule (recovery up 3+ points): PASS
+
+== I851: a bagged ensemble (50 bootstrap ridge fits; 10 bootstrap nets), averaged  [355s]
+  ridge on the teacher's read: single 71%, bagged 71% (-0.1 points); ridge on raw EPA: single 50%, bagged 50%
+  nets: single (best seed) 38%, 10 bagged 88%  [896s]
+  I851 pass rule (bagged 3+ points above the single best fit's 71%): PASS
+
+== I852: a planted selection bias (garbage time: 4th quarter down 17+, or 2nd half down 24+; the offense gets +1.5 yards a play there)  [896s]
+  garbage-time plays 7.7%; scored players' garbage share from 3.0% to 15.0% (5th to 95th)
+  no bias planted: recovered naive 71%, with a garbage-time control 71%, garbage plays dropped 70%
+  bias planted: recovered naive 71%, with a garbage-time control 71%, garbage plays dropped 70%
+  bias (sd of the change in credit from the planted effect, share of the true skill sd): naive 10%; with the control 4%; dropped 18%
+  bias tied to garbage share: r(naive change, garbage share) +0.52; with the control -0.06
+  W37 null: with nothing planted, the control moves credit by 1% of a skill sd
+  I852 pass rule (naive bias 20%+ of a skill sd, the control removes 80%+): naive 10%, removed 54%: FAIL
+
+== I853: the learning curve (all lineup seasons 2016-2024, ridge, recovery by players' snap counts, planted sizes 0.3, 0.6, 1.2 yards)  [898s]
+  size 0.3 yd (0.042 EPA), raw EPA, alpha 1000: plays for 50% recovered 2,095; fit's worst miss 10 points (outside 10)
+     by snaps: 85: 8%, 201: 14%, 378: 24%, 660: 33%, 1,083: 38%, 1,744: 42%, 2,837: 54%, 4,680: 59%
+  size 0.3 yd (0.042 EPA), teacher's read, alpha 1000: plays for 50% recovered 2,038; fit's worst miss 10 points (within 10)
+     by snaps: 85: 8%, 201: 15%, 378: 24%, 660: 33%, 1,083: 38%, 1,744: 43%, 2,837: 54%, 4,680: 60%
+  size 0.6 yd (0.077 EPA), raw EPA, alpha 300: plays for 50% recovered 556; fit's worst miss 11 points (outside 10)
+     by snaps: 85: 19%, 201: 35%, 378: 46%, 660: 53%, 1,083: 63%, 1,744: 75%, 2,837: 73%, 4,680: 79%
+  size 0.6 yd (0.077 EPA), teacher's read, alpha 100: plays for 50% recovered 161; fit's worst miss 9 points (within 10)
+     by snaps: 85: 38%, 201: 61%, 378: 69%, 660: 75%, 1,083: 82%, 1,744: 92%, 2,837: 86%, 4,680: 92%
+  size 1.2 yd (0.139 EPA), raw EPA, alpha 100: plays for 50% recovered 193; fit's worst miss 10 points (outside 10)
+     by snaps: 85: 39%, 201: 57%, 378: 65%, 660: 72%, 1,083: 78%, 1,744: 84%, 2,837: 87%, 4,680: 86%
+  size 1.2 yd (0.139 EPA), teacher's read, alpha 30: plays for 50% recovered 46; fit's worst miss 6 points (within 10)
+     by snaps: 85: 69%, 201: 83%, 378: 84%, 660: 87%, 1,083: 90%, 1,744: 95%, 2,837: 96%, 4,680: 95%
+done [928s]

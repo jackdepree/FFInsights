@@ -1,0 +1,130 @@
+real lineup plays 2016-2024: 286,438  [1s]
+
+== I854: the two-way model on known truth (harder fake league: real 2018-2020 lineups, outcomes shuffled, player skill sd 0.6 yd and offense and defense team-season effects sd 0.8 yd planted)  [1s]
+   deviation: skill is planted in yards only; completion and pressure can't be planted in a league of whole shuffled plays without inventing play mechanics
+  players (300+ snaps, n 1589): rank r player-only ridge +0.686 (alpha 300), two-way +0.679 (alpha 300)
+  team-season effects: offense rank r +0.496, defense +0.533 (n 96)
+  W37: with no team effect planted, two-way vs player-only credit moves 22.6% of a skill sd; rank r +0.745 → +0.709
+  I854 pass rule (players within 0.02 of player-only, team effects rank r 0.7+, W37 move under 5%): FAIL
+
+== I855: few movers, a blurry split (leak of a team's planted effect into its players' credit, by how many movers connect the team)  [7s]
+  tercile 0 (movers 6-18): -12% of a team effect leaks into its players
+  tercile 1 (movers 17-20): 27% of a team effect leaks into its players
+  tercile 2 (movers 19-24): -10% of a team effect leaks into its players
+  bottom minus top tercile: -2 points (90% -38 to +32)
+  I855 pass rule (bottom tercile leaks more, interval above zero): FAIL
+
+== I860's W37 (a planted sorting, rho 0.3) and I870 (do RB and OL teammates' errors trade off?)  [7s]
+  planted rho 0.3, off: true sorting r +0.291, recovered from the two-way model +0.080
+  planted rho 0.3, def: true sorting r +0.276, recovered from the two-way model +0.119
+  planted rho 0.0, off: true sorting r -0.014, recovered from the two-way model -0.009
+  planted rho 0.0, def: true sorting r +0.058, recovered from the two-way model +0.061
+  I870 (fake league, where truth is known): team-seasons' RB error against OL error r -0.242 (90% -0.413 to -0.075), n 96
+
+== The two-way model on real plays, 2016-2024 pooled (players constant across seasons, team-seasons apart)  [10s]
+  alpha 10000; players with columns: offense 2,040, defense 2,108; team-seasons 288  [15s]
+
+== I867: offense team effects with and without the defense's team-seasons  [15s]
+  r +0.989; the defense's share of the offense effects' variance 2.2%
+  I867 pass rule (r 0.90 or less): FAIL
+
+== I863: the QB as his own player effect, or left in the team  [18s]
+  WR (n 386): variance with the QB separated vs left in the team -1.9% (90% -2.3 to -1.5); r between the two +1.000
+  OL (n 562): variance with the QB separated vs left in the team -2.6% (90% -3.2 to -2.1); r between the two +1.000
+  TE (n 221): variance with the QB separated vs left in the team -1.3% (90% -1.9 to -0.7); r between the two +1.000
+  RB (n 228): variance with the QB separated vs left in the team -0.9% (90% -1.2 to -0.6); r between the two +1.000
+  I863 pass rule (WR variance falls 15%+ with the QB separated, interval below zero): FAIL
+
+== I864: does limited mobility inflate variance? raw variance against the split-half covariance (odd and even games fit apart)  [21s]
+  near-unpenalized (alpha 1), off players (n 1511): raw variance 1.23e-02, split-half covariance 2.91e-04: raw overstates by +4114% (90% -5509 to +6276)
+  near-unpenalized (alpha 1), def players (n 1554): raw variance 4.52e-03, split-half covariance -2.63e-04: raw overstates by -1818% (90% -7792 to +8081)
+  the ridge (alpha 10000), off players (n 1511): raw variance 1.20e-05, split-half covariance 4.69e-06: raw overstates by +155% (90% +125 to +198)
+  the ridge (alpha 10000), def players (n 1554): raw variance 9.21e-06, split-half covariance 1.74e-06: raw overstates by +428% (90% +281 to +767)
+  I864 pass rule (unpenalized raw variance overstates by 10%+, offense, interval above zero): FAIL
+
+== I860: good players on good teams? (sorting on real plays)  [42s]
+  off (n 1511): r(player effect, his team-seasons' mean effect) +0.247 (90% +0.213 to +0.282)
+  def (n 1554): r(player effect, his team-seasons' mean effect) +0.156 (90% +0.121 to +0.191)
+  note: on the fake league above, the two-way model's bias on sorting with nothing planted is the yardstick for these numbers
+
+== I869: sorting on rookie contracts (years 1-3 of drafted players) against veteran movers (year 5+, new team)  [43s]
+  rookie contracts: n 2709, sorting r +0.177 (offense +0.233, defense +0.139)
+  veteran movers: n 994, sorting r +0.111 (offense +0.119, defense +0.160)
+  rookie minus veteran: +0.066 (90% +0.004 to +0.128)
+  I869 pass rule (rookie sorting 0.05+ below veterans', interval below zero): FAIL
+
+== I859: the coach as the firm (net team-season effect, offense minus defense allowed; coaches who changed teams)  [43s]
+  coach moves: 10; carry r of the net effect (last season at the old team → first at the new) +0.262; 19 shuffled copies top +0.636
+  I859 pass rule (carry r 0.2+, above all 19 shuffles): FAIL
+
+== I871: what the team effect is made of (offense team-season effects against pass rate over expected; play action and motion from FTN 2022-2024)  [43s]
+  PROE, 2016-2024 (n 288): held-out R² 10.4%; 19 shuffles top -0.1%
+  PROE + play action + motion, 2022-2024 (n 96): held-out R² 7.5%; 19 shuffles top 2.2%
+  I871 pass rule (behaviours explain 20%+ held out, above shuffles; read on the FTN seasons): FAIL
+
+== Per-season models: player-only (as I847) and two-way (each player against his own team); one alpha for every season (carry depends on it: a check showed 0.20, 0.41 and 0.50 at 1000, 3000, 10000)  [43s]
+  check at alpha 1000: movers +0.078 → -0.005; stayers +0.120 → +0.012  [49s]
+  check at alpha 10000: movers +0.136 → +0.057; stayers +0.334 → +0.080  [55s]
+
+== I856 and I857: carry, season s against s+1, 500+ snaps both (player-only against two-way), alpha 3000  [61s]
+  movers (n 586): player-only +0.130, two-way +0.016; difference -0.113 (90% -0.181 to -0.047)
+  stayers (n 2615): player-only +0.254, two-way +0.030; difference -0.224 (90% -0.258 to -0.193)
+  I856 pass rule (movers carry more from the two-way model, interval above zero): FAIL
+  I857: stayers +0.254 → +0.030; 180% of the gap to the movers' +0.130 closed. Pass rule (half or more): PASS
+
+== I858 (and I870's second half): team share of credit by position group (player-only credit at alpha 3000, 300+ snaps, intraclass correlation over team-seasons)  [61s]
+  QB (n 335, team-seasons 282): intraclass r -39% (90% -74% to -10%); shuffled teams 1%
+  RB (n 435, team-seasons 276): intraclass r -21% (90% -36% to -4%); shuffled teams -1%
+  WR (n 988, team-seasons 282): intraclass r 42% (90% 35% to 48%); shuffled teams -0%
+  TE (n 542, team-seasons 280): intraclass r 5% (90% -7% to 16%); shuffled teams -2%
+  OL (n 1725, team-seasons 284): intraclass r 60% (90% 56% to 64%); shuffled teams -1%
+  DL (n 1396, team-seasons 287): intraclass r 15% (90% 11% to 20%); shuffled teams 0%
+  LB (n 1155, team-seasons 287): intraclass r 23% (90% 17% to 28%); shuffled teams -0%
+  DB (n 1799, team-seasons 287): intraclass r 38% (90% 34% to 43%); shuffled teams -0%
+  order: OL, WR, DB, LB, DL, TE, RB, QB
+  I858 pass rule (OL largest, its interval clear of the next group's): PASS
+  I870 second half (RB the lowest team share): no, RB ranks 7 of 8
+
+== I866: rookies start shrunk? Day 1-2 picks' two-way credit in year 1 against year 3 (300+ snaps both)  [64s]
+  Day 1-2 picks (rounds 1-2): n 248; year 1 mean +0.0004, year 3 +0.0011; year 3 minus year 1 +0.0008 (90% +0.0001 to +0.0015); sd year 1 0.0048, year 3 0.0045
+  later picks (rounds 3-7): n 189; year 1 mean +0.0008, year 3 +0.0010; year 3 minus year 1 +0.0002 (90% -0.0007 to +0.0010); sd year 1 0.0054, year 3 0.0044
+  I866 pass rule (year 1 below year 3 by 15%+ of year 3, interval above zero): PASS
+
+== I868: snaps against the size of a player's effect, within groups, against the fake league's same-snaps null  [64s]
+  QB: real r(snaps, |effect|) -0.020, fake league with no link +0.150
+  TE: real r(snaps, |effect|) +0.081, fake league with no link +0.147
+  OL: real r(snaps, |effect|) +0.051, fake league with no link +0.097
+  WR: real r(snaps, |effect|) +0.096, fake league with no link +0.181
+  RB: real r(snaps, |effect|) +0.105, fake league with no link +0.189
+  LB: real r(snaps, |effect|) +0.090, fake league with no link +0.165
+  DL: real r(snaps, |effect|) +0.006, fake league with no link +0.216
+  DB: real r(snaps, |effect|) +0.016, fake league with no link +0.097
+  mean over groups: real +0.053, null +0.155; difference -0.102 (groups above the null 0 of 8)
+  I868 pass rule (real beats the null, interval above zero): FAIL (90% -0.135 to -0.074)
+
+== I865: team effects in weeks with 2+ of the 11 most-used offensive starters missing, against full weeks (per-season two-way, offense team columns split)  [67s]
+  2016: 23% of plays in weeks with 2+ starters missing  [67s]
+  2017: 30% of plays in weeks with 2+ starters missing  [68s]
+  2018: 31% of plays in weeks with 2+ starters missing  [69s]
+  2019: 32% of plays in weeks with 2+ starters missing  [69s]
+  2020: 31% of plays in weeks with 2+ starters missing  [70s]
+  2021: 38% of plays in weeks with 2+ starters missing  [71s]
+  2022: 34% of plays in weeks with 2+ starters missing  [72s]
+  2023: 35% of plays in weeks with 2+ starters missing  [72s]
+  2024: 35% of plays in weeks with 2+ starters missing  [73s]
+  team-seasons 269: full weeks against starter-missing weeks r +0.363 (90% +0.256 to +0.457); random weeks of the same count r +0.393
+  I865 pass rule (r 0.60+, interval clear of the random-weeks r): FAIL
+
+== I861: arrivals minus departures forecast next season's offense (walk-forward: the two-way model fit on 2016..s only)  [73s]
+  fit through 2017  [74s]
+  fit through 2018  [75s]
+  fit through 2019  [77s]
+  fit through 2020  [79s]
+  fit through 2021  [82s]
+  fit through 2022  [85s]
+  fit through 2023  [88s]
+  team-seasons 224: offense arrivals minus departures, partial r with next season's offense EPA a play beside this season's +0.136 (90% +0.026 to +0.272)
+  W32 second outcome: both sides' net, partial r with next season's margin a game beside this season's +0.174 (90% +0.058 to +0.291)
+  I861 pass rule (partial r 0.05+, interval above zero): PASS
+  point-in-time note: who arrived and left is read from next season's participation, a stand-in for the preseason roster
+done [88s]

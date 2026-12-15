@@ -1,0 +1,34 @@
+== H255: pass rate and its changes give away the score (second half, score hidden) ==
+plays: train 253,281 (1999-2014), test 163,866 (2015-2024); room: the margin's sd 12.98 points
+  beside the clock and spread: error cut +18.1% (90% +16.7% to +19.5%)
+  rmse: baseline 11.93, with pass rate 10.80 points
+  by season: 2015: +18.3%  2016: +21.0%  2017: +22.0%  2018: +19.7%  2019: +17.6%  2020: +17.1%  2021: +19.1%  2022: +16.3%  2023: +14.8%  2024: +14.7%
+  second outcome, who leads (non-tied plays): baseline 66.0%, with pass rate 72.5%, gain +6.5% (90% +5.7% to +7.4%)
+  quarter 3: error cut +5.6%
+  quarter 4: error cut +27.2%
+  H255 pass rule (cut 5%+, interval above zero): PASS
+  side: without the clock, beside the spread alone: error cut +15.9% (90% +14.4% to +17.3%)
+
+== H256: depth of target gives away the yards to go (distance hidden) ==
+targeted passes: train 154,526 (2006-2014), test 179,832; room: yards to go sd 4.01
+  beside the down alone: error cut +2.7% (90% +2.5% to +2.9%)
+  down 1: error cut +1.3%  (r air yards with yards to go +0.03, n 67,641)
+  down 2: error cut +0.4%  (r air yards with yards to go +0.02, n 61,131)
+  down 3: error cut +4.3%  (r air yards with yards to go +0.06, n 47,362)
+  down 4: error cut +16.8%  (r air yards with yards to go +0.42, n 3,698)
+  by season: 2015: +3.1%  2016: +3.4%  2017: +2.8%  2018: +2.5%  2019: +3.6%  2020: +3.9%  2021: +2.5%  2022: +1.8%  2023: +1.8%  2024: +1.8%
+  H256 pass rule (cut 5%+, interval above zero): FAIL
+
+== H257: the calls give away the down, the distance and the score (situation hidden) ==
+plays: train 287,660 (2006-2014), test 327,815; inputs: this call and the 3 before (pass, shotgun, no-huddle), the game's pass rate so far and over the last 8
+  down: accuracy 56.3% against 44.2% for always 'down 1': +12.1% points (90% +11.9% to +12.3%)
+    true down 1: called right 70.2%
+    true down 2: called right 47.3%
+    true down 3: called right 46.5%
+    true down 4: called right 0.0%
+  ydstogo beside its mean: error cut +5.5% (90% +5.3% to +5.6%)
+  score_differential beside its mean: error cut +13.5% (90% +12.6% to +14.5%)
+  H257 pass rule (all three 5%+, intervals above zero): PASS (3 of 3)
+  side, with personnel and formation (2016-2020 fit, 2021-2024 scored, 134,805 plays):
+    calls only: down accuracy 55.5% (always 'down 1': 43.8%); ydstogo cut +6.3%; score_differential cut +14.5%
+    calls + personnel + formation: down accuracy 56.4% (always 'down 1': 43.8%); ydstogo cut +7.0%; score_differential cut +14.4%

@@ -1,0 +1,4 @@
+real lineup plays 2016-2024: 286,438  [1s]
+  movers who followed his head coach: n 0, carry r +nan (90% +nan to +nan)
+  movers who new head coach: n 586, carry r +0.130 (90% +0.059 to +0.200)
+  I862 as written (held-out error with a player × coach term) can't be run: the term is the player × team-season unless the coach moves too; this is the stand-in
