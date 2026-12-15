@@ -1,0 +1,234 @@
+war build, seasons 2016-2024 (the 2025 vault closed)
+read 2016
+read 2017
+read 2018
+read 2019
+read 2020
+read 2021
+read 2022
+read 2023
+read 2024
+ratings fit
+unit-games 8,444
+
+== the ladder at the weekly gate (rung 0: VOE's projection over last value and season to date) ==
+  rung0_voe (n 8,444): partial r +0.045 (90% +0.028 to +0.070) -> PASSES; test 2020-24 +0.066 (90% +0.040 to +0.103); earlier 2017-19 +0.024 (90% -0.003 to +0.070)
+    by season 2017 +0.013, 2018 -0.010, 2019 +0.034, 2020 +0.067, 2021 +0.124, 2022 +0.064, 2023 +0.118, 2024 +0.021
+    walk-forward squared error removed +0.222% (90% +0.035 to +0.390)
+  rung1_gate_war (n 8,444): partial r +0.069 (90% +0.049 to +0.087) -> PASSES; test 2020-24 +0.048 (90% +0.027 to +0.068); earlier 2017-19 +0.086 (90% +0.049 to +0.121)
+    by season 2017 +0.017, 2018 +0.133, 2019 +0.034, 2020 +0.068, 2021 +0.084, 2022 +0.032, 2023 +0.045, 2024 +0.022
+    walk-forward squared error removed +0.291% (90% -0.051 to +0.641)
+    offense alone: +0.091 (90% +0.066 to +0.116)
+    defense alone: +0.053 (90% +0.025 to +0.081)
+    weeks 1-4: +0.029 (90% -0.011 to +0.061)
+    weeks 5-18: +0.071 (90% +0.050 to +0.093)
+  rung2_i820 (n 4,222): partial r +0.039 (90% +0.016 to +0.064) -> PASSES; test 2020-24 +0.043 (90% +0.022 to +0.065); earlier 2017-19 +0.039 (90% -0.012 to +0.095)
+    by season 2017 +0.083, 2018 -0.007, 2019 +0.053, 2020 +0.064, 2021 -0.027, 2022 +0.071, 2023 -0.013, 2024 +0.084
+    walk-forward squared error removed -0.029% (90% -0.364 to +0.284)
+
+-- rung 3: I826, in-season updating by stabilization (weeks 5 on)
+    stabilization K DB: 1127 (split-half r +0.20, 2223 pairs, 279 a half)
+    stabilization K DL: 798 (split-half r +0.21, 1961 pairs, 208 a half)
+    stabilization K LB: 1040 (split-half r +0.19, 1531 pairs, 246 a half)
+    stabilization K OL: 326 (split-half r +0.50, 1999 pairs, 324 a half)
+    stabilization K QB: 244 (split-half r +0.45, 376 pairs, 196 a half)
+    stabilization K RB: 316 (split-half r +0.20, 464 pairs, 81 a half)
+    stabilization K TE: 171 (split-half r +0.21, 146 pairs, 47 a half)
+    stabilization K WR: 416 (split-half r +0.11, 499 pairs, 53 a half)
+    stabilization K hits: 159 (split-half r +0.48, 3139 pairs, 146 a half)
+  rung3_i826 (n 6,412): partial r +0.057 (90% +0.031 to +0.078) -> PASSES; test 2020-24 +0.066 (90% +0.026 to +0.090); earlier 2017-19 +0.051 (90% +0.017 to +0.086)
+    by season 2017 +0.084, 2018 +0.035, 2019 +0.034, 2020 +0.022, 2021 +0.015, 2022 +0.038, 2023 +0.061, 2024 +0.122
+    walk-forward squared error removed -0.269% (90% -1.488 to +0.609)
+    (reported) updated hits beyond the same, defense: +0.025 (90% -0.004 to +0.050)
+
+-- rung 4: I827, a learned blend per group (earlier seasons only, 2018 on)
+  rung4_i827 (n 7,420): partial r +0.002 (90% -0.013 to +0.029) -> fails; test 2020-24 -0.013 (90% -0.032 to +0.016); earlier 2017-19 -0.004 (90% -0.034 to +0.060)
+    by season 2018 -0.011, 2019 +0.034, 2020 -0.032, 2021 +0.035, 2022 +0.006, 2023 +0.003, 2024 -0.043
+    walk-forward squared error removed +0.001% (90% -0.061 to +0.097)
+
+-- rung 5: I825, pressure plus-minus for the line
+  pressure plus-minus: 166,416 dropbacks, seasons 2016-2024
+  I825 holds: carry s to s+1, OL (1291 pairs): EPA plus-minus r +0.311, pressure +0.245; difference -0.066 (90% -0.131 to +0.005)
+  I825 holds: carry s to s+1, DL (1169 pairs): EPA plus-minus r +0.158, pressure +0.298; difference +0.141 (90% +0.072 to +0.209)
+  I825 holds: carry s to s+1, OL and DL (2460 pairs): EPA plus-minus r +0.265, pressure +0.260; difference -0.005 (90% -0.055 to +0.047)
+  rung5_i825 (n 8,444): partial r +0.014 (90% -0.002 to +0.030) -> fails; test 2020-24 +0.023 (90% -0.001 to +0.046); earlier 2017-19 +0.006 (90% -0.017 to +0.033)
+    by season 2017 +0.057, 2018 -0.009, 2019 -0.020, 2020 +0.027, 2021 +0.006, 2022 +0.048, 2023 +0.070, 2024 -0.011
+    walk-forward squared error removed -0.219% (90% -0.448 to -0.041)
+
+shipped columns: ['uv0', 'std', 'Pv', 'Pg', 'P820', 'Pgu']
+
+== the shipped forecast against VOE's alone (walk-forward, 2018-2024) ==
+  gate WAR: squared error +0.291% lower (90% -0.051 to +0.641); mean absolute error 0.1606 -> 0.1604 EPA a play
+  + rushers: squared error +0.417% lower (90% +0.018 to +0.828); mean absolute error 0.1606 -> 0.1603 EPA a play
+  shipped: squared error +0.887% lower (90% +0.387 to +1.364); mean absolute error 0.1606 -> 0.1600 EPA a play
+
+== the side rungs ==
+  I828: 4,289 player-seasons given a draft-slot prior
+  i828_all_weeks (n 8,444): partial r +0.022 (90% +0.001 to +0.046) -> PASSES; test 2020-24 +0.044 (90% +0.013 to +0.073); earlier 2017-19 +0.005 (90% -0.019 to +0.033)
+    by season 2017 +nan, 2018 +0.009, 2019 +0.038, 2020 +0.080, 2021 +0.037, 2022 +0.073, 2023 +0.003, 2024 +0.048
+    walk-forward squared error removed +0.013% (90% -0.059 to +0.084)
+  i828_weeks_1_8 (n 3,880): partial r +0.009 (90% -0.018 to +0.041) -> fails; test 2020-24 +0.072 (90% +0.030 to +0.117); earlier 2017-19 -0.026 (90% -0.059 to +0.009)
+    by season 2017 +0.000, 2018 -0.041, 2019 +0.016, 2020 +0.064, 2021 +0.053, 2022 +0.062, 2023 +0.077, 2024 +0.119
+    walk-forward squared error removed -0.204% (90% -0.418 to -0.015)
+  I823 snapshot check: share of lineup weight with no contract signed by last season: 2017 12.6%, 2018 10.3%, 2019 10.1%, 2020 9.5%, 2021 9.2%, 2022 9.9%, 2023 9.0%, 2024 9.1%
+    -> passes
+  i823_contracts (n 8,444): partial r +0.040 (90% +0.023 to +0.057) -> PASSES; test 2020-24 +0.055 (90% +0.035 to +0.077); earlier 2017-19 +0.032 (90% +0.000 to +0.061)
+    by season 2017 +0.061, 2018 +0.013, 2019 +0.035, 2020 +0.065, 2021 +0.078, 2022 +0.064, 2023 +0.040, 2024 +0.063
+    walk-forward squared error removed +0.010% (90% -0.251 to +0.262)
+  i809_leverage (n 8,444): partial r +0.005 (90% -0.015 to +0.024) -> fails; test 2020-24 +0.003 (90% -0.022 to +0.029); earlier 2017-19 +0.002 (90% -0.029 to +0.030)
+    by season 2017 -0.015, 2018 +0.037, 2019 -0.026, 2020 -0.016, 2021 -0.012, 2022 +0.034, 2023 -0.010, 2024 +0.028
+    walk-forward squared error removed +0.022% (90% -0.059 to +0.137)
+
+== I830: snap-count shares against participation shares ==
+  participation shares: +0.069 (90% +0.049 to +0.087); snap counts: +0.069 (90% +0.049 to +0.087); difference -0.000 -> holds
+
+== the lineup: the ACT rule against who played ==
+  lineup rule (roster ACT): share of the snaps actually played by listed players 2016 95.7%, 2017 95.7%, 2018 95.7%, 2019 95.9%, 2020 95.2%, 2021 95.5%, 2022 95.4%, 2023 95.4%, 2024 95.5%
+    listed players who played on offense or defense: 75.0%
+  gate WAR with the lineup that actually played (the ceiling): +0.074 (90% +0.053 to +0.094)
+
+== signal, planted effect, future deletion ==
+  Pg shuffled within week and side, 100 times: largest +0.033; real +0.069 beats 100
+  W37: planted +0.1 sd of the projection -> +0.135 (about real + 0.1)
+  future deletion (2022, weeks 1, 5, 12): largest change in a projection 0.00e+00 -> pass
+
+== calibration of the weekly forecast (shipped columns) ==
+  unit-game ranges: q10-q90 holds 79.1%, above q50 49.4%, width 0.504 EPA a play -> passes
+shape: (11, 6)
+┌────────┬───────┬──────┬──────────┬────────┬──────┐
+│ group  ┆ value ┆ rows ┆ inside   ┆ judged ┆ ok   │
+│ ---    ┆ ---   ┆ ---  ┆ ---      ┆ ---    ┆ ---  │
+│ str    ┆ str   ┆ u32  ┆ f64      ┆ bool   ┆ bool │
+╞════════╪═══════╪══════╪══════════╪════════╪══════╡
+│ side   ┆ d     ┆ 3710 ┆ 0.784906 ┆ true   ┆ true │
+│ side   ┆ o     ┆ 3710 ┆ 0.797574 ┆ true   ┆ true │
+│ season ┆ 2018  ┆ 1024 ┆ 0.77832  ┆ true   ┆ true │
+│ season ┆ 2019  ┆ 1024 ┆ 0.792969 ┆ true   ┆ true │
+│ season ┆ 2020  ┆ 1024 ┆ 0.782227 ┆ true   ┆ true │
+│ …      ┆ …     ┆ …    ┆ …        ┆ …      ┆ …    │
+│ season ┆ 2022  ┆ 1084 ┆ 0.847786 ┆ true   ┆ true │
+│ season ┆ 2023  ┆ 1088 ┆ 0.787684 ┆ true   ┆ true │
+│ season ┆ 2024  ┆ 1088 ┆ 0.762868 ┆ true   ┆ true │
+│ wk     ┆ 1-4   ┆ 1780 ┆ 0.785393 ┆ true   ┆ true │
+│ wk     ┆ 5+    ┆ 5640 ┆ 0.793085 ┆ true   ┆ true │
+└────────┴───────┴──────┴──────────┴────────┴──────┘
+
+== the margin above (I829) ==
+  2,111 games: corr(edge, margin) +0.250; corr(spread, margin) -0.443; corr(elo, margin) +0.404
+  edge beyond elo: partial r +0.051 (90% +0.011 to +0.091)
+  edge beyond elo and spread: partial r +0.010 (90% -0.030 to +0.048)
+
+== the board (ratings) ==
+  next-season rate ranges (5,750 pairs 2019-2024): q10-q90 holds 78.7%, above q50 50.6% -> passes
+shape: (13, 6)
+┌────────┬───────┬──────┬──────────┬────────┬──────┐
+│ group  ┆ value ┆ rows ┆ inside   ┆ judged ┆ ok   │
+│ ---    ┆ ---   ┆ ---  ┆ ---      ┆ ---    ┆ ---  │
+│ str    ┆ str   ┆ u32  ┆ f64      ┆ bool   ┆ bool │
+╞════════╪═══════╪══════╪══════════╪════════╪══════╡
+│ grp    ┆ DB    ┆ 1161 ┆ 0.797588 ┆ true   ┆ true │
+│ grp    ┆ DL    ┆ 1021 ┆ 0.782566 ┆ true   ┆ true │
+│ grp    ┆ LB    ┆ 805  ┆ 0.828571 ┆ true   ┆ true │
+│ grp    ┆ OL    ┆ 1066 ┆ 0.757036 ┆ true   ┆ true │
+│ grp    ┆ QB    ┆ 218  ┆ 0.807339 ┆ true   ┆ true │
+│ …      ┆ …     ┆ …    ┆ …        ┆ …      ┆ …    │
+│ season ┆ 2019  ┆ 1123 ┆ 0.748887 ┆ true   ┆ true │
+│ season ┆ 2020  ┆ 1171 ┆ 0.777968 ┆ true   ┆ true │
+│ season ┆ 2021  ┆ 1150 ┆ 0.81913  ┆ true   ┆ true │
+│ season ┆ 2022  ┆ 1156 ┆ 0.791522 ┆ true   ┆ true │
+│ season ┆ 2023  ┆ 1150 ┆ 0.795652 ┆ true   ┆ true │
+└────────┴───────┴──────┴──────────┴────────┴──────┘
+  points a win costs (team-seasons before 2024): 35.9
+  2024 board: 1154 players with 200+ plays, 225 where WAR and VOE disagree by 40+ percentile points
+  top 15 by WAR:
+shape: (15, 11)
+┌──────────────────┬─────┬──────┬──────┬────────┬──────┬─────────┬───────┬───────────┬──────────┬──────────┐
+│ name             ┆ grp ┆ team ┆ n    ┆ points ┆ war  ┆ voe_war ┆ grade ┆ next_rate ┆ next_q10 ┆ next_q90 │
+│ ---              ┆ --- ┆ ---  ┆ ---  ┆ ---    ┆ ---  ┆ ---     ┆ ---   ┆ ---       ┆ ---      ┆ ---      │
+│ str              ┆ str ┆ str  ┆ u32  ┆ f64    ┆ f64  ┆ f64     ┆ f64   ┆ f64       ┆ f64      ┆ f64      │
+╞══════════════════╪═════╪══════╪══════╪════════╪══════╪═════════╪═══════╪═══════════╪══════════╪══════════╡
+│ Lamar Jackson    ┆ QB  ┆ BAL  ┆ 1003 ┆ 239.73 ┆ 6.68 ┆ 4.20    ┆ 0.67  ┆ 0.12      ┆ 0.05     ┆ 0.24     │
+│ Jared Goff       ┆ QB  ┆ DET  ┆ 1066 ┆ 235.78 ┆ 6.57 ┆ 3.89    ┆ 0.70  ┆ 0.11      ┆ 0.04     ┆ 0.23     │
+│ Joe Burrow       ┆ QB  ┆ CIN  ┆ 1063 ┆ 200.80 ┆ 5.59 ┆ 1.43    ┆ 0.74  ┆ 0.09      ┆ 0.03     ┆ 0.21     │
+│ Josh Allen       ┆ QB  ┆ BUF  ┆ 899  ┆ 199.02 ┆ 5.54 ┆ 4.13    ┆ 0.67  ┆ 0.11      ┆ 0.04     ┆ 0.22     │
+│ Baker Mayfield   ┆ QB  ┆ TB   ┆ 1066 ┆ 193.89 ┆ 5.40 ┆ 1.48    ┆ 0.71  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
+│ Patrick Mahomes  ┆ QB  ┆ KC   ┆ 1027 ┆ 155.56 ┆ 4.33 ┆ 1.92    ┆ 0.72  ┆ 0.06      ┆ -0.00    ┆ 0.18     │
+│ Brock Purdy      ┆ QB  ┆ SF   ┆ 886  ┆ 146.87 ┆ 4.09 ┆ 2.55    ┆ 0.66  ┆ 0.07      ┆ 0.00     ┆ 0.19     │
+│ Tua Tagovailoa   ┆ QB  ┆ MIA  ┆ 673  ┆ 143.30 ┆ 3.99 ┆ 2.46    ┆ 0.63  ┆ 0.10      ┆ 0.03     ┆ 0.21     │
+│ Justin Herbert   ┆ QB  ┆ LAC  ┆ 969  ┆ 138.71 ┆ 3.86 ┆ 1.03    ┆ 0.69  ┆ 0.06      ┆ -0.01    ┆ 0.17     │
+│ Jayden Daniels   ┆ QB  ┆ WAS  ┆ 995  ┆ 127.24 ┆ 3.54 ┆ 0.84    ┆ 0.68  ┆ 0.04      ┆ -0.02    ┆ 0.16     │
+│ Kyler Murray     ┆ QB  ┆ ARI  ┆ 996  ┆ 124.73 ┆ 3.47 ┆ 0.73    ┆ 0.70  ┆ 0.04      ┆ -0.02    ┆ 0.16     │
+│ Sam Darnold      ┆ QB  ┆ MIN  ┆ 1024 ┆ 120.60 ┆ 3.36 ┆ 0.85    ┆ 0.71  ┆ 0.04      ┆ -0.03    ┆ 0.16     │
+│ Jordan Love      ┆ QB  ┆ GB   ┆ 814  ┆ 111.80 ┆ 3.11 ┆ 1.81    ┆ 0.64  ┆ 0.05      ┆ -0.02    ┆ 0.17     │
+│ Matthew Stafford ┆ QB  ┆ LA   ┆ 958  ┆ 110.88 ┆ 3.09 ┆ 0.57    ┆ 0.69  ┆ 0.04      ┆ -0.03    ┆ 0.15     │
+│ Bo Nix           ┆ QB  ┆ DEN  ┆ 1025 ┆ 101.61 ┆ 2.83 ┆ 0.12    ┆ 0.71  ┆ 0.03      ┆ -0.04    ┆ 0.14     │
+└──────────────────┴─────┴──────┴──────┴────────┴──────┴─────────┴───────┴───────────┴──────────┴──────────┘
+  the biggest disagreements (WAR above VOE, then below):
+shape: (8, 11)
+┌─────────────────┬─────┬──────┬──────┬────────┬──────┬─────────┬───────┬───────────┬──────────┬──────────┐
+│ name            ┆ grp ┆ team ┆ n    ┆ points ┆ war  ┆ voe_war ┆ grade ┆ next_rate ┆ next_q10 ┆ next_q90 │
+│ ---             ┆ --- ┆ ---  ┆ ---  ┆ ---    ┆ ---  ┆ ---     ┆ ---   ┆ ---       ┆ ---      ┆ ---      │
+│ str             ┆ str ┆ str  ┆ u32  ┆ f64    ┆ f64  ┆ f64     ┆ f64   ┆ f64       ┆ f64      ┆ f64      │
+╞═════════════════╪═════╪══════╪══════╪════════╪══════╪═════════╪═══════╪═══════════╪══════════╪══════════╡
+│ P.J. Locke      ┆ DB  ┆ DEN  ┆ 932  ┆ 13.04  ┆ 0.36 ┆ -0.22   ┆ 0.45  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
+│ Penei Sewell    ┆ OL  ┆ DET  ┆ 1095 ┆ 12.25  ┆ 0.34 ┆ -0.00   ┆ 0.77  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
+│ Jordan Poyer    ┆ DB  ┆ MIA  ┆ 903  ┆ 8.21   ┆ 0.23 ┆ -0.23   ┆ 0.44  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
+│ Roquan Smith    ┆ LB  ┆ BAL  ┆ 925  ┆ 9.23   ┆ 0.26 ┆ -0.11   ┆ 0.47  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
+│ Levi Onwuzurike ┆ DL  ┆ DET  ┆ 588  ┆ 4.88   ┆ 0.14 ┆ -0.04   ┆ 0.42  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
+│ Ernest Jones    ┆ LB  ┆ SEA  ┆ 921  ┆ 6.78   ┆ 0.19 ┆ -0.10   ┆ 0.47  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
+│ Taylor Decker   ┆ OL  ┆ DET  ┆ 856  ┆ 10.01  ┆ 0.28 ┆ -0.00   ┆ 0.72  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
+│ Ben Bredeson    ┆ OL  ┆ TB   ┆ 1069 ┆ 10.00  ┆ 0.28 ┆ -0.00   ┆ 0.77  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
+└─────────────────┴─────┴──────┴──────┴────────┴──────┴─────────┴───────┴───────────┴──────────┴──────────┘
+shape: (8, 11)
+┌──────────────────┬─────┬──────┬──────┬────────┬───────┬─────────┬───────┬───────────┬──────────┬──────────┐
+│ name             ┆ grp ┆ team ┆ n    ┆ points ┆ war   ┆ voe_war ┆ grade ┆ next_rate ┆ next_q10 ┆ next_q90 │
+│ ---              ┆ --- ┆ ---  ┆ ---  ┆ ---    ┆ ---   ┆ ---     ┆ ---   ┆ ---       ┆ ---      ┆ ---      │
+│ str              ┆ str ┆ str  ┆ u32  ┆ f64    ┆ f64   ┆ f64     ┆ f64   ┆ f64       ┆ f64      ┆ f64      │
+╞══════════════════╪═════╪══════╪══════╪════════╪═══════╪═════════╪═══════╪═══════════╪══════════╪══════════╡
+│ Mike Jackson     ┆ DB  ┆ CAR  ┆ 1118 ┆ -10.31 ┆ -0.29 ┆ 0.32    ┆ 0.50  ┆ -0.01     ┆ -0.01    ┆ -0.00    │
+│ Brian Burns      ┆ LB  ┆ NYG  ┆ 815  ┆ -3.65  ┆ -0.10 ┆ 0.60    ┆ 0.44  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
+│ Kerby Joseph     ┆ DB  ┆ DET  ┆ 999  ┆ -2.00  ┆ -0.06 ┆ 0.34    ┆ 0.47  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
+│ Josh Hines-Allen ┆ DL  ┆ JAX  ┆ 750  ┆ -2.92  ┆ -0.08 ┆ 0.26    ┆ 0.48  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
+│ Amani Hooker     ┆ DB  ┆ TEN  ┆ 798  ┆ -2.67  ┆ -0.07 ┆ 0.28    ┆ 0.41  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
+│ Travon Walker    ┆ DL  ┆ JAX  ┆ 832  ┆ -4.00  ┆ -0.11 ┆ 0.23    ┆ 0.51  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
+│ Maxx Crosby      ┆ DL  ┆ LV   ┆ 708  ┆ -1.03  ┆ -0.03 ┆ 0.48    ┆ 0.47  ┆ -0.00     ┆ -0.00    ┆ 0.00     │
+│ Jaycee Horn      ┆ DB  ┆ CAR  ┆ 963  ┆ -1.69  ┆ -0.05 ┆ 0.30    ┆ 0.46  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
+└──────────────────┴─────┴──────┴──────┴────────┴───────┴─────────┴───────┴───────────┴──────────┴──────────┘
+  spread of WAR by group (sd of wins): QB 2.03, RB 0.61, WR 0.51, TE 0.36, OL 0.12, DB 0.09, LB 0.07, DL 0.04
+  special teams gut check (points over expected, from their own kicks):
+shape: (8, 6)
+┌─────────────────┬─────┬────────┬──────┬─────────┬────────┐
+│ name            ┆ grp ┆ points ┆ wins ┆ chances ┆ worth  │
+│ ---             ┆ --- ┆ ---    ┆ ---  ┆ ---     ┆ ---    │
+│ str             ┆ str ┆ f64    ┆ f64  ┆ i32     ┆ f64    │
+╞═════════════════╪═════╪════════╪══════╪═════════╪════════╡
+│ Corliss Waitman ┆ P   ┆ 24.88  ┆ 0.69 ┆ 65      ┆ 49.98  │
+│ Chris Boswell   ┆ K   ┆ 19.13  ┆ 0.53 ┆ 79      ┆ 167.00 │
+│ Logan Cooke     ┆ P   ┆ 16.46  ┆ 0.46 ┆ 68      ┆ 37.76  │
+│ Brandon Aubrey  ┆ K   ┆ 15.70  ┆ 0.44 ┆ 77      ┆ 171.00 │
+│ Tommy Townsend  ┆ P   ┆ 15.02  ┆ 0.42 ┆ 77      ┆ 50.24  │
+│ Cameron Dicker  ┆ K   ┆ 12.27  ┆ 0.34 ┆ 78      ┆ 162.00 │
+│ Jason Sanders   ┆ K   ┆ 11.86  ┆ 0.33 ┆ 69      ┆ 151.00 │
+│ Wil Lutz        ┆ K   ┆ 11.42  ┆ 0.32 ┆ 80      ┆ 148.00 │
+└─────────────────┴─────┴────────┴──────┴─────────┴────────┘
+  top specialist 0.69 wins against the top QB's 6.68; specialists credited more than their kicks could be worth: 0
+
+== stabilization (share of a rating expected to hold) ==
+shape: (9, 6)
+┌────────┬──────┬──────────┬────────────┬─────────────┬───────┐
+│ season ┆ grp  ┆ r        ┆ n_half     ┆ k           ┆ pairs │
+│ ---    ┆ ---  ┆ ---      ┆ ---        ┆ ---         ┆ ---   │
+│ i32    ┆ str  ┆ f64      ┆ f64        ┆ f64         ┆ i64   │
+╞════════╪══════╪══════════╪════════════╪═════════════╪═══════╡
+│ 2024   ┆ DB   ┆ 0.198507 ┆ 279.045884 ┆ 1126.679653 ┆ 2223  │
+│ 2024   ┆ DL   ┆ 0.206973 ┆ 208.207802 ┆ 797.760184  ┆ 1961  │
+│ 2024   ┆ LB   ┆ 0.191413 ┆ 246.190398 ┆ 1039.980598 ┆ 1531  │
+│ 2024   ┆ OL   ┆ 0.498304 ┆ 323.79965  ┆ 326.003674  ┆ 1999  │
+│ 2024   ┆ QB   ┆ 0.445572 ┆ 195.944149 ┆ 243.814809  ┆ 376   │
+│ 2024   ┆ RB   ┆ 0.204598 ┆ 81.355603  ┆ 316.281603  ┆ 464   │
+│ 2024   ┆ TE   ┆ 0.214144 ┆ 46.547945  ┆ 170.819518  ┆ 146   │
+│ 2024   ┆ WR   ┆ 0.113503 ┆ 53.228457  ┆ 415.734364  ┆ 499   │
+│ 2024   ┆ hits ┆ 0.478869 ┆ 146.117394 ┆ 159.012975  ┆ 3139  │
+└────────┴──────┴──────────┴────────────┴─────────────┴───────┘
+
+outputs: history 15,916 rows, units 7,420 rows, run 444ec3e9924441e6a97a2185018d9083

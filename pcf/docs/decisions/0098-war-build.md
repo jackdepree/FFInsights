@@ -9,7 +9,14 @@
 5. **Shares from snap counts** (I830): a player's offense or defense snaps over his team's, in the team's earlier games that season; week 1, his share with his main team last season; 0 with none. No renormalising over the lineup.
 6. **The expected lineup** (live): every player on that week's roster with status `ACT` (game-day inactives are `INA`, known before kickoff). Reported beside the players who actually played.
 7. **A rung passes** on the partial r rule in BUILD_BETS.md; a walk-forward fit (earlier seasons only) and its squared error are reported beside it. Rung 4's column is the blend's walk-forward forecast (earlier seasons only, from 2018).
-8. **In-season updating (rung 3)** uses only what's live: raw EPA a touch (QB, RB, WR, TE) and hits or sacks a defensive snap (DL, LB); OL, DB and the plus-minus parts keep last season's rate, since participation is post-season. K (the stabilization point) is fit on earlier seasons with `pcf.validation.stabilize`.
+8. **In-season updating (rung 3)** uses only what's live: raw EPA a touch (QB, RB, WR, TE) and hits or sacks a defensive snap (DL, LB); OL, DB and the plus-minus parts keep last season's rate, since participation is post-season. K (the stabilization point) is fit on earlier seasons with a split-half of earlier seasons' plays in `pcf.experts.war.ratings` (`stabilize` shrinks rates toward a position, a different job).
 9. **Rookie prior (I828):** the mean first-season rate of earlier seasons' players in the same group and draft round (undrafted its own bucket).
 10. **Contract prior (I823):** the percentile, within group and signing year, of the yearly value of the latest contract signed in season s-1 or earlier. It fails its snapshot check, and doesn't ship, if players with no contract row hold more than 20% of a test season's lineup snaps, or that share falls more than 10 points from the first test season to the last.
 11. **Test seasons** 2020-2024, **earlier seasons** 2017-2019 (W14); intervals resample teams (a game's margin resamples weeks).
+
+## Added during the build
+- `pcf.data.gateway.stored_outputs` (shared): a pinned variant saved under its parent's folder (`voe/job_values` in `outputs/voe/<run_id>`) is read from there.
+- Two bugs found and fixed before any number was used: the touch rate summed EPA where it should average it (the first run is void); touches are counted only on plays with on-field lists, like their denominator.
+- Rung 3's column is the updated gate column; the updated hits are reported beside it.
+- A side rung that passes (contracts) is saved as a column and not summed into the shipped forecast; whether it joins WAR is the CEO's call.
+

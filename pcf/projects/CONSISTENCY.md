@@ -743,3 +743,19 @@ From [`retro/batches/N8.md`](retro/batches/N8.md).
 | Go rate over expected | coaching-choices | Against the situation model | 0.34 | 0.46 (copies 0.12) | trait | Yes | |
 | Decision value | coaching-choices | Win chance of his calls over the league's usual, a game | 0.20 | 0.27 (copies 0.09) | weak trait | No (results, tie) | r +0.50 with go over expected |
 | Readability, fourth down | coaching-choices | The same on go or kick | 0.06 | 0.12 (copies 0.10) | noise | No | |
+
+## WAR, the build (war's build, 2026-12-14)
+
+Stabilization of each group's reader (player-seasons before 2024): K is the plays at which half the rate is expected to hold; r is between random halves of a season.
+
+| Group | Measure | K (plays) | Split-half r | Verdict |
+|---|---|---|---|---|
+| QB | EPA a dropback | 244 | 0.45 | trait |
+| OL | plus-minus | 326 | 0.50 | trait |
+| TE | EPA a touch | 171 | 0.21 | weak trait |
+| RB | EPA a touch | 316 | 0.20 | weak trait |
+| WR | EPA a touch | 416 | 0.11 | weak trait |
+| DL | plus-minus | 798 | 0.21 | weak trait |
+| LB | plus-minus | 1,040 | 0.19 | weak trait |
+| DB | plus-minus | 1,127 | 0.20 | weak trait |
+| DL and LB | hits or sacks a pass snap | 159 | 0.48 | trait |

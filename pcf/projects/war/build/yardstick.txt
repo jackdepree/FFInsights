@@ -1,0 +1,6 @@
+team yards, voe projection, beside crude (3,198 rows): +0.704% (90% +0.267 to +1.131); copies' best +0.240%; counts True
+team yards, voe projection, beside elo+efficiency (3,198 rows): +0.197% (90% -0.306 to +0.662); copies' best +0.151%; counts False
+team yards, gate war + rushers, beside crude (3,198 rows): +1.014% (90% +0.205 to +1.847); copies' best +0.203%; counts True
+team yards, gate war + rushers, beside elo+efficiency (3,198 rows): +0.384% (90% -0.268 to +1.043); copies' best +0.210%; counts False
+team yards, voe and war, beside crude (3,198 rows): +1.286% (90% +0.352 to +2.243); copies' best +0.193%; counts True
+team yards, voe and war, beside elo+efficiency (3,198 rows): +0.016% (90% -0.838 to +0.880); copies' best +0.181%; counts False
