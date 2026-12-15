@@ -1,6 +1,6 @@
 # Brief: Expectation audit (`expectation-audit`)
 
-> **Status: draft, kickoff 2026-12-15.** Written in the build chat: the CEO, 2026-12-15, "I deleted the strategy chat ... So this chat is the correct place for this exploration and brief". The CEO's confidences, 2026-12-15: "H260; 25%. H261; 35% but do not download big bowl data so if that is a roadblock then we can scrap h261". Exploration started the same day ("Please proceed").
+> **Status: draft, kickoff 2026-12-15.** Written in the build chat: the CEO, 2026-12-15, "I deleted the strategy chat ... So this chat is the correct place for this exploration and brief". The CEO's confidences, 2026-12-15: "H260; 25%. H261; 35% but do not download big bowl data so if that is a roadblock then we can scrap h261". First look done the same day ([EXPLORATION.md](EXPLORATION.md), GO); the build section below is for the CEO to agree.
 
 ## The usual way
 nflfastR's authors fit expected points, win chance, completion chance, expected YAC and the pass chance with xgboost, test them by holding out one season at a time, and then ship one model fit on every season (through 2019). That is right for describing the past and a leak for a forecaster: a 2015 play is scored by a model that saw 2016 to 2019. The usual audit (quant finance's point-in-time discipline) lists every input, asks what data it was fit on, checks whether it fits better on exactly those seasons, and rebuilds the leaky ones walk-forward, then checks whether anything downstream changes. The usual finding: the leak moves levels and calibration more than rankings (pace#F13: `xpass` ran 1 to 2 points high, rankings r 0.988).
@@ -67,6 +67,13 @@ Live-now: next-day play-by-play has the situation, shotgun and no-huddle, but mo
 
 ## The noise ceiling
 *The exploration fills this in first.*
+
+## The build (drafted from the first look, for the CEO to agree)
+1. **xYAC point-in-time:** rebuild expected YAC walk-forward and swap it into opportunity, qb-talent and stabilization; rerun each one's shipped check (I875's downstream half).
+2. **The `xpass` leftovers:** tendencies and stabilization move off nflverse's `xpass`; I878 (a recentred nflverse `xpass`) decides which replacement.
+3. **EP, WP, CP:** keep nflverse's unless a consumer's rerun moves beyond its noise. The tie goes to the simpler, keeping nflverse's.
+4. **H260 and I873 on the yardstick,** at the play level and summed by game.
+5. **Live-now:** I877 first; if lagged call rates keep under a third of the calls' gain, live-now is dropped, since it would be the situation-only model already shipped.
 
 ## Open questions for the CEO
 1. Confidences for H260 and H261.

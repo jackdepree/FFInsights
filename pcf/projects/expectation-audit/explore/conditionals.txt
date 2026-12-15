@@ -1,0 +1,35 @@
+{'outcome': 'rush yards', 'event': 'dir_l+dir_r+gap_end+gap_tackle+gap_guard', 'seasons': '[2023, 2024]', 'n': 20247, 'r2_before': np.float64(0.017026381313099637), 'r2_given': np.float64(0.01754417324261015), 'seed_noise': np.float64(0.0009116275564824833), 'in_band': np.False_}
+{'outcome': 'run success', 'event': 'dir_l+dir_r+gap_end+gap_tackle+gap_guard', 'seasons': '[2023, 2024]', 'n': 20247, 'r2_before': np.float64(0.04183000213220511), 'r2_given': np.float64(0.045281913842449395), 'seed_noise': np.float64(0.00044768582219893754), 'in_band': np.False_}
+{'outcome': 'dropback yards', 'event': 'oop', 'seasons': '[2023, 2024]', 'n': 42770, 'r2_before': np.float64(0.022220991405013435), 'r2_given': np.float64(0.023407380490111596), 'seed_noise': np.float64(8.856393733306102e-05), 'in_band': np.False_}
+{'outcome': 'dropback yards', 'event': 'pressure', 'seasons': '[2024]', 'n': 21030, 'r2_before': np.float64(0.022416710573846865), 'r2_given': np.float64(0.0678672112160782), 'seed_noise': np.float64(0.002318054788729042), 'in_band': np.False_}
+{'outcome': 'dropback yards', 'event': 'pressure+oop', 'seasons': '[2024]', 'n': 21030, 'r2_before': np.float64(0.022416710573846865), 'r2_given': np.float64(0.06957068342286354), 'seed_noise': np.float64(0.0004466255419167902), 'in_band': np.False_}
+{'outcome': 'sack', 'event': 'pressure', 'seasons': '[2024]', 'n': 21030, 'r2_before': np.float64(0.012547003194122497), 'r2_given': np.float64(0.17368770249742138), 'seed_noise': np.float64(0.002067905712314972), 'in_band': np.False_}
+{'outcome': 'sack', 'event': 'pressure+oop', 'seasons': '[2024]', 'n': 21030, 'r2_before': np.float64(0.012547003194122497), 'r2_given': np.float64(0.1815868842007562), 'seed_noise': np.float64(0.0020749112247220934), 'in_band': np.False_}
+{'outcome': 'completion', 'event': 'oop', 'seasons': '[2023, 2024]', 'n': 37690, 'r2_before': np.float64(0.03829974550804205), 'r2_given': np.float64(0.04957006319449897), 'seed_noise': np.float64(0.00016054374994998996), 'in_band': np.False_}
+{'outcome': 'completion', 'event': 'contested', 'seasons': '[2023, 2024]', 'n': 37690, 'r2_before': np.float64(0.03829974550804205), 'r2_given': np.float64(0.04917955260050055), 'seed_noise': np.float64(0.000804191256986905), 'in_band': np.False_}
+{'outcome': 'completion', 'event': 'pressure+oop+contested', 'seasons': '[2024]', 'n': 18505, 'r2_before': np.float64(0.03793559521068979), 'r2_given': np.float64(0.10715296489251536), 'seed_noise': np.float64(0.0006544505534696082), 'in_band': np.False_}
+{'outcome': 'depth of target', 'event': 'oop', 'seasons': '[2023, 2024]', 'n': 37689, 'r2_before': np.float64(0.18266820578809506), 'r2_given': np.float64(0.19000070223416554), 'seed_noise': np.float64(0.0001769696939917859), 'in_band': np.False_}
+{'outcome': 'depth of target', 'event': 'pressure+oop', 'seasons': '[2024]', 'n': 18505, 'r2_before': np.float64(0.16998974341664774), 'r2_given': np.float64(0.1777644536112566), 'seed_noise': np.float64(0.0005523151320894219), 'in_band': np.False_}
+{'outcome': 'yards after the catch', 'event': 'air_yards_y+loc_mid', 'seasons': '[2023, 2024]', 'n': 24563, 'r2_before': np.float64(0.08937257136373178), 'r2_given': np.float64(0.15080091812129826), 'seed_noise': np.float64(0.00014010735072204545), 'in_band': np.False_}
+{'outcome': 'yards after the catch', 'event': 'air_yards_y+loc_mid+contested+oop', 'seasons': '[2023, 2024]', 'n': 24563, 'r2_before': np.float64(0.08937257136373178), 'r2_given': np.float64(0.17136903701837614), 'seed_noise': np.float64(0.0013477271769590992), 'in_band': np.False_}
+shape: (14, 8)
+┌───────────────────────┬─────────────────────────────────┬──────────────┬───────┬───────────┬──────────┬────────────┬─────────┐
+│ outcome               ┆ event                           ┆ seasons      ┆ n     ┆ r2_before ┆ r2_given ┆ seed_noise ┆ in_band │
+│ ---                   ┆ ---                             ┆ ---          ┆ ---   ┆ ---       ┆ ---      ┆ ---        ┆ ---     │
+│ str                   ┆ str                             ┆ str          ┆ i64   ┆ f64       ┆ f64      ┆ f64        ┆ f64     │
+╞═══════════════════════╪═════════════════════════════════╪══════════════╪═══════╪═══════════╪══════════╪════════════╪═════════╡
+│ rush yards            ┆ dir_l+dir_r+gap_end+gap_tackle… ┆ [2023, 2024] ┆ 20247 ┆ 0.017     ┆ 0.018    ┆ 0.001      ┆ 0.000   │
+│ run success           ┆ dir_l+dir_r+gap_end+gap_tackle… ┆ [2023, 2024] ┆ 20247 ┆ 0.042     ┆ 0.045    ┆ 0.000      ┆ 0.000   │
+│ dropback yards        ┆ oop                             ┆ [2023, 2024] ┆ 42770 ┆ 0.022     ┆ 0.023    ┆ 0.000      ┆ 0.000   │
+│ dropback yards        ┆ pressure                        ┆ [2024]       ┆ 21030 ┆ 0.022     ┆ 0.068    ┆ 0.002      ┆ 0.000   │
+│ dropback yards        ┆ pressure+oop                    ┆ [2024]       ┆ 21030 ┆ 0.022     ┆ 0.070    ┆ 0.000      ┆ 0.000   │
+│ sack                  ┆ pressure                        ┆ [2024]       ┆ 21030 ┆ 0.013     ┆ 0.174    ┆ 0.002      ┆ 0.000   │
+│ sack                  ┆ pressure+oop                    ┆ [2024]       ┆ 21030 ┆ 0.013     ┆ 0.182    ┆ 0.002      ┆ 0.000   │
+│ completion            ┆ oop                             ┆ [2023, 2024] ┆ 37690 ┆ 0.038     ┆ 0.050    ┆ 0.000      ┆ 0.000   │
+│ completion            ┆ contested                       ┆ [2023, 2024] ┆ 37690 ┆ 0.038     ┆ 0.049    ┆ 0.001      ┆ 0.000   │
+│ completion            ┆ pressure+oop+contested          ┆ [2024]       ┆ 18505 ┆ 0.038     ┆ 0.107    ┆ 0.001      ┆ 0.000   │
+│ depth of target       ┆ oop                             ┆ [2023, 2024] ┆ 37689 ┆ 0.183     ┆ 0.190    ┆ 0.000      ┆ 0.000   │
+│ depth of target       ┆ pressure+oop                    ┆ [2024]       ┆ 18505 ┆ 0.170     ┆ 0.178    ┆ 0.001      ┆ 0.000   │
+│ yards after the catch ┆ air_yards_y+loc_mid             ┆ [2023, 2024] ┆ 24563 ┆ 0.089     ┆ 0.151    ┆ 0.000      ┆ 0.000   │
+│ yards after the catch ┆ air_yards_y+loc_mid+contested+… ┆ [2023, 2024] ┆ 24563 ┆ 0.089     ┆ 0.171    ┆ 0.001      ┆ 0.000   │
+└───────────────────────┴─────────────────────────────────┴──────────────┴───────┴───────────┴──────────┴────────────┴─────────┘

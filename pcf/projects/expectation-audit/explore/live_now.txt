@@ -1,0 +1,39 @@
+{'outcome': 'rush_yards_exp', 'n': 27606, 'sit_r2': 0.729202643341853, 'now_r2': 0.7239148184729371, 'live_r2': 1.1947934284540551, 'live_gain': 0.6942439768667708, 'now_gain': 0.13042694598515148, 'kept': 0.18786903499514426, 'now_beats_sit': True, 'now_rung': 'now-trees'}
+{'outcome': 'run_stuffed_prob', 'n': 27606, 'sit_r2': 1.1253864129509572, 'now_r2': 1.2112289381141172, 'live_r2': 1.3154056198743658, 'live_gain': 0.20178282109785117, 'now_gain': 0.10677015070386098, 'kept': 0.529133997249868, 'now_beats_sit': True, 'now_rung': 'now-linear'}
+{'outcome': 'run_explosive_prob', 'n': 27606, 'sit_r2': 0.9673601637814611, 'now_r2': 0.9500113788468045, 'live_r2': 1.4993907952961072, 'live_gain': 0.9066754958267587, 'now_gain': 0.02306694332384618, 'kept': 0.025441233859322974, 'now_beats_sit': False, 'now_rung': 'now-trees'}
+{'outcome': 'run_success_prob', 'n': 27606, 'sit_r2': 5.64044352491192, 'now_r2': 5.657685202904162, 'live_r2': 5.898166548649531, 'live_gain': 0.22402902979257178, 'now_gain': 0.015028098390146294, 'kept': 0.06708103143624196, 'now_beats_sit': False, 'now_rung': 'now-trees'}
+{'outcome': 'run_first_down_prob', 'n': 27606, 'sit_r2': 24.279924042413338, 'now_r2': 24.291599380313244, 'live_r2': 24.34601106817549, 'live_gain': 0.19376479649951817, 'now_gain': 0.014786359291751872, 'kept': 0.07631086533197294, 'now_beats_sit': True, 'now_rung': 'now-linear'}
+{'outcome': 'run_td_prob', 'n': 27606, 'sit_r2': 28.156425122655083, 'now_r2': 28.016964989436854, 'live_r2': 28.494988674232513, 'live_gain': -0.1279323135537247, 'now_gain': -0.07095622224635445, 'kept': None, 'now_beats_sit': False, 'now_rung': 'now-linear'}
+{'outcome': 'pressure_prob', 'n': 21030, 'sit_r2': 1.0319609982253009, 'now_r2': 1.7486656788017751, 'live_r2': 4.29716819249718, 'live_gain': 2.866804618633778, 'now_gain': 0.6090427158343514, 'kept': 0.21244653781972786, 'now_beats_sit': True, 'now_rung': 'now-linear'}
+{'outcome': 'sack_prob', 'n': 42770, 'sit_r2': 0.6560946998465433, 'now_r2': 0.6490974369716906, 'live_r2': 1.4923136292435357, 'live_gain': 2.5890047582527886, 'now_gain': -0.007614122507693111, 'kept': -0.002940945737323235, 'now_beats_sit': False, 'now_rung': 'now-linear'}
+{'outcome': 'time_to_throw_exp', 'n': 18484, 'sit_r2': 1.2679887910336585, 'now_r2': 5.049693790259124, 'live_r2': 17.398337416967415, 'live_gain': 11.992097547771829, 'now_gain': 2.658081484633812, 'kept': 0.22165275707982313, 'now_beats_sit': True, 'now_rung': 'now-trees'}
+{'outcome': 'dropback_yards_exp', 'n': 42770, 'sit_r2': 1.1361191567731188, 'now_r2': 1.1432548122879305, 'live_r2': 1.6043939831175469, 'live_gain': 0.4979469765987843, 'now_gain': 0.09648663940114988, 'kept': 0.19376890298681942, 'now_beats_sit': True, 'now_rung': 'now-trees'}
+{'outcome': 'pass_explosive_prob', 'n': 42770, 'sit_r2': 1.3012346915594275, 'now_r2': 1.5127136364644245, 'live_r2': 2.0456517911244587, 'live_gain': 1.272472783716494, 'now_gain': 0.3458485195491079, 'kept': 0.27179246894302356, 'now_beats_sit': True, 'now_rung': 'now-trees'}
+{'outcome': 'dropback_success_prob', 'n': 42770, 'sit_r2': 2.3207923279888742, 'now_r2': 2.3339679658340495, 'live_r2': 2.413490235917093, 'live_gain': 0.06847559898559563, 'now_gain': 0.010423738741771604, 'kept': 0.152225594170623, 'now_beats_sit': False, 'now_rung': 'now-trees'}
+{'outcome': 'dropback_first_down_prob', 'n': 42770, 'sit_r2': 6.596405379328585, 'now_r2': 6.6371494218737, 'live_r2': 6.9823294700075085, 'live_gain': 0.3829213544693455, 'now_gain': 0.04822726951273504, 'kept': 0.12594562551772193, 'now_beats_sit': True, 'now_rung': 'now-linear'}
+{'outcome': 'dropback_td_prob', 'n': 42770, 'sit_r2': 17.690031173193365, 'now_r2': 17.733392206106213, 'live_r2': 17.509671702852703, 'live_gain': 0.30028729590244607, 'now_gain': 0.10216283293958961, 'kept': 0.3402169666637483, 'now_beats_sit': False, 'now_rung': 'now-linear'}
+{'outcome': 'air_yards_exp', 'n': 37689, 'sit_r2': 4.26461975532344, 'now_r2': 4.5717272098239174, 'live_r2': 18.16123565860044, 'live_gain': 10.483461955005824, 'now_gain': 0.13096755765713564, 'kept': 0.012492777502244761, 'now_beats_sit': True, 'now_rung': 'now-trees'}
+{'outcome': 'completion_prob', 'n': 37690, 'sit_r2': 1.5985876397908716, 'now_r2': 1.6356957295345032, 'live_r2': 3.9172289337815136, 'live_gain': 2.0591862960027685, 'now_gain': 0.026400599608111808, 'kept': 0.012820889328643975, 'now_beats_sit': False, 'now_rung': 'now-trees'}
+shape: (16, 10)
+┌──────────────────────────┬───────┬────────┬────────┬─────────┬───────────┬──────────┬───────┬───────────────┬────────────┐
+│ outcome                  ┆ n     ┆ sit_r2 ┆ now_r2 ┆ live_r2 ┆ live_gain ┆ now_gain ┆ kept  ┆ now_beats_sit ┆ now_rung   │
+│ ---                      ┆ ---   ┆ ---    ┆ ---    ┆ ---     ┆ ---       ┆ ---      ┆ ---   ┆ ---           ┆ ---        │
+│ str                      ┆ i64   ┆ f64    ┆ f64    ┆ f64     ┆ f64       ┆ f64      ┆ f64   ┆ bool          ┆ str        │
+╞══════════════════════════╪═══════╪════════╪════════╪═════════╪═══════════╪══════════╪═══════╪═══════════════╪════════════╡
+│ rush_yards_exp           ┆ 27606 ┆ 0.73   ┆ 0.72   ┆ 1.19    ┆ 0.69      ┆ 0.13     ┆ 0.19  ┆ true          ┆ now-trees  │
+│ run_stuffed_prob         ┆ 27606 ┆ 1.13   ┆ 1.21   ┆ 1.32    ┆ 0.20      ┆ 0.11     ┆ 0.53  ┆ true          ┆ now-linear │
+│ run_explosive_prob       ┆ 27606 ┆ 0.97   ┆ 0.95   ┆ 1.50    ┆ 0.91      ┆ 0.02     ┆ 0.03  ┆ false         ┆ now-trees  │
+│ run_success_prob         ┆ 27606 ┆ 5.64   ┆ 5.66   ┆ 5.90    ┆ 0.22      ┆ 0.02     ┆ 0.07  ┆ false         ┆ now-trees  │
+│ run_first_down_prob      ┆ 27606 ┆ 24.28  ┆ 24.29  ┆ 24.35   ┆ 0.19      ┆ 0.01     ┆ 0.08  ┆ true          ┆ now-linear │
+│ run_td_prob              ┆ 27606 ┆ 28.16  ┆ 28.02  ┆ 28.49   ┆ -0.13     ┆ -0.07    ┆ null  ┆ false         ┆ now-linear │
+│ pressure_prob            ┆ 21030 ┆ 1.03   ┆ 1.75   ┆ 4.30    ┆ 2.87      ┆ 0.61     ┆ 0.21  ┆ true          ┆ now-linear │
+│ sack_prob                ┆ 42770 ┆ 0.66   ┆ 0.65   ┆ 1.49    ┆ 2.59      ┆ -0.01    ┆ -0.00 ┆ false         ┆ now-linear │
+│ time_to_throw_exp        ┆ 18484 ┆ 1.27   ┆ 5.05   ┆ 17.40   ┆ 11.99     ┆ 2.66     ┆ 0.22  ┆ true          ┆ now-trees  │
+│ dropback_yards_exp       ┆ 42770 ┆ 1.14   ┆ 1.14   ┆ 1.60    ┆ 0.50      ┆ 0.10     ┆ 0.19  ┆ true          ┆ now-trees  │
+│ pass_explosive_prob      ┆ 42770 ┆ 1.30   ┆ 1.51   ┆ 2.05    ┆ 1.27      ┆ 0.35     ┆ 0.27  ┆ true          ┆ now-trees  │
+│ dropback_success_prob    ┆ 42770 ┆ 2.32   ┆ 2.33   ┆ 2.41    ┆ 0.07      ┆ 0.01     ┆ 0.15  ┆ false         ┆ now-trees  │
+│ dropback_first_down_prob ┆ 42770 ┆ 6.60   ┆ 6.64   ┆ 6.98    ┆ 0.38      ┆ 0.05     ┆ 0.13  ┆ true          ┆ now-linear │
+│ dropback_td_prob         ┆ 42770 ┆ 17.69  ┆ 17.73  ┆ 17.51   ┆ 0.30      ┆ 0.10     ┆ 0.34  ┆ false         ┆ now-linear │
+│ air_yards_exp            ┆ 37689 ┆ 4.26   ┆ 4.57   ┆ 18.16   ┆ 10.48     ┆ 0.13     ┆ 0.01  ┆ true          ┆ now-trees  │
+│ completion_prob          ┆ 37690 ┆ 1.60   ┆ 1.64   ┆ 3.92    ┆ 2.06      ┆ 0.03     ┆ 0.01  ┆ false         ┆ now-trees  │
+└──────────────────────────┴───────┴────────┴────────┴─────────┴───────────┴──────────┴───────┴───────────────┴────────────┘
