@@ -1,0 +1,186 @@
+# Results: PCF WAR (`war`)
+
+**Date:** 2026-12-14 · **Brief:** [BRIEF.md](BRIEF.md) · **MLflow experiment:** `war`, run `a8774897749247efa568f2b4e8a69108` · **Champion:** none registered · **Seasons:** 2016-2024
+
+## In short
+**The build shows a gain above VOE, and it is small.** Summed over who plays, last season's player rates add to VOE's projection of each unit's next game (partial r +0.069, 90% +0.049 to +0.087, positive in all 8 seasons). The shipped forecast (gate WAR, rushers' hits and sacks, in-season updating) is off by 0.1600 EPA a play on average against VOE's 0.1606, and removes 0.89% more squared error (+0.39% to +1.36%). The **board** now puts every position on one scale (I831): each player has a **forward value** (what his rating is worth in next games) and a **season value** (credit as it happened), beside VOE's. Defenders are readable; the offensive line is mostly its team's.
+
+**Against the frame** (the brief's "What we expect", W16):
+- **Bigger than bet:** +0.069 against a bet of +0.016 (80% -0.01 to +0.05). The earlier seasons (+0.086) were larger than the test seasons (+0.048).
+- **"Most for offenses"** held (+0.091 against defense's +0.053), and **the rushers added again** on defense (+0.039).
+- **"Should not add at the margin beside Elo"** was half wrong: the offense-minus-defense edge adds beside Elo (+0.051, +0.011 to +0.091), and not beside the closing spread (+0.010, -0.030 to +0.048).
+- **Against it:** one currency across positions was reached only for the forward value, and there receivers nearly vanish (see the board).
+
+**Scorecard:** MLflow run above, and `build/report.txt` · **Vault:** not opened · **Versions tried:** 5 full runs (the first void: a bug summed EPA where it should have averaged it; the second lacked the shipped-against-VOE comparison and the contract column in the saved units; the third is the first round; the fourth and fifth are the sizing and the contract prior, the fifth only adding the prior's split by group).
+
+| Check (docs/VALIDATION.md) | Result |
+|---|---|
+| Signal / no noise | pass: +0.069 beats 100 shuffles within week and side (largest +0.033); a planted +0.1 sd effect is found at +0.135 (W37) |
+| Calibration and range coverage | pass: unit-game q10-q90 holds 79.1% (every side, season and week band); next-season player ranges hold 78.7% (5,750 pairs, the group-mean prior) |
+| Leakage | pass: deleting a week and everything after it changes no projection (2022, weeks 1, 5, 12: 0.0); contracts must be signed before the season; ratings use completed seasons only |
+| Earlier seasons (W14) | pass: 2017-19 +0.086 (+0.049 to +0.121), test 2020-24 +0.048 (+0.027 to +0.068) |
+| Football sanity (CEO review date) | **flag:** offensive linemen are sorted by team (Baltimore holds four of the top five); receivers' forward value is near zero. Defenders now read like football. CEO review of the sized board pending |
+| CEO spot-check (date): what was checked | 2026-12-14: line and defense sizes ([SPOT_CHECK.md](SPOT_CHECK.md)); the scales differ by reader and the board omitted rushers' hits; I831 sized them |
+
+## Hunch verdicts
+No new verdicts: H226-H254 closed at the exploration and the brief. What the build adds to them:
+
+| # | Hunch | Verdict (unchanged) | What the build saw |
+|---|---|---|---|
+| H228 | Bottom-up beats top-down | failed for the next-season design | at the **weekly** gate a bottom-up sum does add, beside VOE and the unit's own rate (+0.069) |
+| H237 | Defenders gain the most over VOE | as closed | the gate's gain is larger on offense (+0.091) than defense (+0.053), before the rushers' +0.039 |
+
+## Terms
+- **Gate WAR:** WAR's player rates read one way per position group (QB: EPA a dropback; RB, WR, TE: EPA a touch above the group's 25th percentile; OL, DL: one season's plus-minus; LB, DB: three seasons' plus-minus), summed over a unit's expected lineup.
+- **WAR (wins above replacement), PCF's:** points above the group's replacement rate over a player's plays, divided by the points a win costs (35.9, fit on team-seasons before 2024).
+- **Stabilization point (K):** the plays at which half of a player's rate is expected to hold. **Stabilization grade:** plays / (plays + K).
+- **Points a play:** EPA a play, signed so that higher is better for the player on either side of the ball.
+
+## Findings
+| # | Finding | Evidence | Confidence | Applies to |
+|---|---|---|---|---|
+| F729 | Last season's per-group player rates, summed over who plays, add to VOE's projection of a unit's next game | partial r +0.069 (+0.049 to +0.087), beyond the unit's last value, season to date and VOE; every season 2017-2024 positive (2018 largest, +0.133) | strong in-sample; suggestive out of sample (walk-forward squared error +0.29%, -0.05 to +0.64) | offense +0.091, defense +0.053; weeks 5-18 +0.071, weeks 1-4 +0.029 (tie) |
+| F730 | The rushers' hits and sacks a pass snap add to a defense's next game | partial r +0.039 (+0.016 to +0.064) beside gate WAR; 6 of 8 seasons positive | suggestive: alone it ties out of sample (-0.03%) | DL and LB, defense |
+| F731 | The shipped WAR forecast beats VOE's alone, by a little | squared error +0.89% lower (+0.39 to +1.36); mean miss 0.1606 to 0.1600 EPA a play, 2018-2024 walk-forward | strong that it is above zero; the size is tiny | unit-games |
+| F732 | Updating player rates in season by stabilization adds after week 4 | partial r +0.057 (+0.031 to +0.078); alone it does not lower walk-forward error (-0.27%, -1.49 to +0.61); together with the other columns the sum does | suggestive | weeks 5 on |
+| F733 | How fast a player's rate settles differs by position | K in plays (split-half r): QB 244 (0.45), OL 326 (0.50), TE 171 (0.21), RB 316 (0.20), WR 416 (0.11), DL 798 (0.21), LB 1,040 (0.19), DB 1,127 (0.20); rushers' hits 159 (0.48) | suggestive (one estimate a season) | ratings |
+| F734 | A learned blend per group does not beat one fixed reader per group | +0.002 (-0.013 to +0.029), 2018-2024 | strong | all groups |
+| F735 | A pressure plus-minus carries better than an EPA plus-minus for defensive linemen, not offensive linemen, and adds nothing to the weekly forecast | carry r: DL +0.298 against +0.158 (difference +0.072 to +0.209); OL +0.245 against +0.311; gate +0.014 (-0.002 to +0.030) | strong for the carry; no gain | OL, DL |
+| F736 | A player's contract carries talent that last season's production misses | partial r +0.040 (+0.023 to +0.057) beyond the shipped columns, all 8 seasons positive; ties on walk-forward error (+0.01%, -0.25 to +0.26) | suggestive | unit-games; contracts signed before the season |
+| F737 | A draft-slot prior for players with no history does not help early in a season | weeks 1-8 +0.009 (-0.018 to +0.041); test seasons +0.072, earlier -0.026. All weeks +0.022 (+0.001 to +0.046), not the rule written | weak | rookies and first-timers |
+| F738 | Weighting plays by leverage does not improve WAR's forecast | +0.005 (-0.015 to +0.024) | strong | all |
+| F739 | Snap counts give the same weekly gain as post-season participation data | +0.069 both (difference 0.000; projections correlate 0.9999) | strong | shares; means WAR can run live |
+| F740 | WAR's offense-against-defense edge is real beside Elo and already inside the closing line | margin partial r +0.051 (+0.011 to +0.091) beside Elo; +0.010 (-0.030 to +0.048) beside Elo and the spread, 2,111 games | strong | game margin |
+| F741 | On the team-yards yardstick, gate WAR with the rushers is worth about as much as VOE's projection, and more beside the crude forecaster | squared error removed beside crude: gate WAR + rushers +1.01% (+0.21 to +1.85), VOE +0.70% (+0.27 to +1.13), both +1.29% (+0.35 to +2.24); all tie beside Elo and efficiency | suggestive | team yards gained and allowed |
+| F742 | WAR's readers are not on one scale: a unit of a skill player's rating is worth a fraction of a unit of a lineman's or defender's in the next game | next-game multipliers fit through 2024, shrunk toward 1: QB 0.26, RB 0.34, WR 0.08, TE 0.61, OL 1.32, DL 0.96, LB 1.23, DB 0.82, rushers' hits 0.68 | strong for skill against line and defense; early seasons unstable (QB 0.01 through 2017) | board sizing |
+| F743 | Sized values predict what a unit loses when a regular misses a game about 1 to 1, where the unsized ones run at 0.4; part of that is the team's form around absences | 4,250 absences 2018-2024: slope +0.40 to +0.94 (nearer 1 by +0.54, +0.03 to +0.62); with fake dates taken off, 0.21 to 0.54 (+0.33, -0.21 to +0.67) | suggestive (fails net of the placebo) | regulars' missed games |
+| F744 | Pass rushers' value on the board is in hits and sacks, not the plus-minus: with them, linemen and linebackers on defense agree with VOE | 2023 board against VOE: DL r +0.36 to +0.89, LB +0.40 to +0.82 | strong | DL, LB |
+| F745 | The offensive line's one-season plus-minus is mostly the team's | 73% of the spread of linemen's values lies between teams (teams shuffled: 95th percentile 20%; DL 14%) | strong | OL |
+| F746 | A player's contract is no better than his group's mean as the prior his thin history is shrunk toward | next season's rate, thin histories 2020-2024: squared error -4.6% (-8.4 to -1.1) against the group mean, -0.7% (-2.7 to +1.3) against a fitted shift with no contract | strong for this design (the pooled error is dominated by QBs and skill players) | next-season rates and ranges |
+
+## The ladder
+Each row is the partial r its column adds to the unit's last value, season to date, and the rungs below (rung 4 is the blend's own walk-forward forecast).
+
+| Rung | Method | Result vs the rungs below | Takeaway carried forward |
+|---|---|---|---|
+| 0 | VOE's projection | +0.045 (+0.028 to +0.070), walk-forward error +0.22% | the base to beat |
+| 1 | gate WAR | **+0.069 passes** | ships |
+| 2 | + rushers' hits and sacks (I820) | **+0.039 passes** | ships |
+| 3 | + in-season updating (I826) | **+0.057 passes** (weeks 5 on) | ships; see the case against |
+| 4 | learned blend (I827) | +0.002 fails | fixed readers |
+| 5 | + pressure plus-minus (I825) | +0.014 fails | EPA plus-minus stays for the line |
+| side | draft-slot prior (I828) | weeks 1-8 +0.009 fails | not shipped |
+| side | contracts (I823) | +0.040 passes | **out of WAR** (the CEO): not saved with the forecast, only tried as a skill prior |
+| side | leverage-weighted (I809) | +0.005 fails | dropped |
+| side | margin above (I829) | beside Elo yes, beside the line no | not a betting input |
+| board | one scale for every position (I831) | missed-games slope +0.40 to +0.94: passes as written, fails net of the placebo | sizes the board only; the shipped forecast is unchanged |
+| board | contract as the prior for a thin history | -4.6% against the group mean: fails | the group mean stays |
+
+No rung reversed on the earlier seasons. Claude's bets, written before the runs (`BUILD_BETS.md`): rungs 1, 2 and 3 passed above their 80% ranges (odds 75%, 60%, 45%); I823 passed at 15% odds; I830 held (80%); the rest failed, as the odds leaned.
+
+## Where it misses
+The standard lenses (list 2026-11-15) are for player-games and were not run on these unit-game rows. A few plain splits instead, average miss (actual minus projected, EPA a play, 90% by week), 7,420 unit-games 2018-2024:
+
+| Split | Group | Rows | Average miss | 90% interval | Idea |
+|---|---|---|---|---|---|
+| side | defense | 3,710 | -0.011 | -0.018 to -0.005 | - (defenses projected a bit too good) |
+| side and level | defense, top fifth of projections | 742 | -0.022 | -0.036 to -0.008 | - (the best defenses fall back further) |
+| season | 2018 | 1,024 | -0.021 | -0.022 to -0.020 | - (scoring jumped; fits use earlier seasons) |
+
+Other misses:
+- **Linemen and defenders on the board.** The one-season plus-minus is shrunk hard, so wins by group spread (standard deviation) from 2.03 for QBs to 0.12 (OL), 0.09 (DB), 0.07 (LB) and 0.04 (DL). Maxx Crosby reads -0.03 wins (VOE +0.48), Brian Burns -0.10, Josh Hines-Allen -0.08. Good enough to add to a team forecast, not to rank these players.
+- **Players with a handful of plays** can show extreme rates (-2.7 EPA a play on one or two plays); 46 of 15,916 player-season rows are beyond 0.5. Their weight in any sum is negligible.
+- **The QB reader leaves out scrambles** (rates are by passer id).
+
+## The board (2024)
+`build/board_2024.csv` (1,154 players with 200+ plays) shows, side by side: **forward value** (`war_forward`, the sized wins: what his rating is worth in next games), **season value** (`war_season`, credit as it happened), the old number (`war_before`) and VOE's. 157 players differ from VOE by 40+ percentile points in season value (225 before). `build/multipliers.csv` has each season's multipliers; `build/specialists_2024.csv` kickers and punters.
+
+**How it's sized (I831).** Each group's rating is multiplied by what a unit of it moved the unit's next-game EPA a play, fit on unit-games through that season and shrunk toward 1 where the interval is wide. DL and LB add their hits and sacks at their own multiplier, in **both** columns. The shipped weekly forecast doesn't read any of it.
+
+| Spread of wins (sd), 2024 | QB | RB | TE | LB | DL | OL | DB | WR |
+|---|---|---|---|---|---|---|---|---|
+| Before | 2.03 | 0.61 | 0.36 | 0.07 | 0.04 | 0.12 | 0.09 | 0.51 |
+| Season value | 2.03 | 0.61 | 0.36 | 0.21 | 0.20 | 0.12 | 0.09 | 0.51 |
+| Forward value | 0.52 | 0.21 | 0.22 | 0.22 | 0.20 | 0.16 | 0.07 | 0.04 |
+| VOE | 1.50 | 0.45 | 0.36 | 0.15 | 0.14 | - | 0.12 | 0.58 |
+
+**Top defenders, forward value (wins; VOE beside):**
+- **DL:** Zach Allen 1.21 (0.55), Trey Hendrickson 0.87 (0.88), Myles Garrett 0.81 (0.64), Nick Bosa 0.73 (0.44), Greg Rousseau 0.71 (0.46).
+- **LB:** T.J. Watt 1.14 (0.65), Nik Bonitto 0.88 (0.64), Jonathan Greenard 0.86 (0.53), Jonathon Cooper 0.78 (0.33), Will McDonald 0.77 (0.46).
+- **DB:** P.J. Locke 0.30 (-0.22), Kyle Hamilton 0.29 (0.14), Stephon Gilmore 0.23 (0.03), C.J. Gardner-Johnson 0.22 (0.30). The weakest group: it often disagrees with VOE.
+- Maxx Crosby reads 0.45 (VOE 0.48; before -0.03), Brian Burns 0.46 (0.60; before -0.10).
+
+**Quarterbacks and skill players, forward value:** Lamar Jackson 1.72 wins (season value 6.68, VOE 4.20), Jared Goff 1.69, Joe Burrow 1.44, Josh Allen 1.43. Ja'Marr Chase reads 0.11 (season value 1.37, VOE 1.96): receivers' EPA a target barely repeats.
+
+**The line is flagged** (`note` column): 73% of the spread of linemen's values lies between teams, against 20% at most with teams shuffled. Faalele, Stanley and Linderbaum (all Baltimore) lead at 0.54, Mekari (Baltimore) is fourth.
+
+**Season value double-counts a pass:** the quarterback and the receiver each get the whole play's EPA. It isn't split between them.
+
+**The spot-check's three extra checks** (its odds): the 2023 board's DL and LB agree with VOE at r 0.89 and 0.82 (held, 70%); no group but the line spreads more than twice VOE's (held, 55%); the weekly forecast is unchanged (held, 95%).
+
+Special-teams gut check passes: the best specialist (Corliss Waitman, punter, 0.69 wins) is below the best QB's 1.72, and none is credited more than their kicks could be worth.
+
+## The contract prior
+The CEO: contracts stay out of WAR except as a prior for skill. Next season's expected rate shrinks this season's toward a prior; the test was a contract-percentile prior (fit on earlier seasons) against the group mean, for players with thin history (grade under 0.5), forecast seasons 2020-2024, 4,435 player-seasons.
+- **It loses:** squared error 4.6% higher than the group mean (90% 1.1% to 8.4% higher). Against a fitted shift with no contract it's a tie (0.7% higher, -2.7 to +1.3 lower), so most of the loss is the shift: fit on everyone, starters included, it overshoots backups.
+- **By group (after the fact):** every group within 1.4% of the group mean except QB (-18%, 82 rows), which carries the pooled number because QB rates are far more spread out.
+- **So next season's rates and ranges keep the group-mean prior**, and no contract number is saved with WAR. Claude's 70% that it would beat the mean, and 55% that it would beat the shift, both failed.
+
+## The case against
+1. **The pass rule is an in-sample correlation.** Partial r pools all seasons; in the walk-forward, where weights come only from earlier seasons, rung 1's error gain touches zero (+0.29%, -0.05 to +0.64), and rungs 2 and 3 tie or worsen on their own. Only the full shipped sum clears zero (+0.89%).
+2. **The gain is tiny.** 0.0006 EPA a play on a miss of 0.16: about 0.04 points a game for one unit. It ties beside Elo plus team efficiency and beside the closing line, so it may never change a bet.
+3. **The lineup is known late.** Active players are announced about 90 minutes before kickoff, so this forecast is for that moment, not for Tuesday. (The ACT rule covers 95% of snaps actually played; with the true lineup the gate would read +0.074.)
+4. **One bug changed everything once.** The first run's touch rate was wrong and read +0.042. A test now pins it; other silent errors could remain in the readers.
+5. **The sizing is fit to what it's checked against in spirit.** Multipliers come from next-game team EPA, and the missed-games test is also team EPA. Its raw pass shrinks to a tie once the fake dates are taken off (the game before an absence already looks bad). DL's multiplier has an se of 0.79, so its size is mostly the pull toward 1. QB's and TE's were near zero in the first season fit.
+6. **The forward value says receivers are worth almost nothing.** That is what repeats in EPA a target, not what a team would lose without Chase.
+7. **What would settle it:** the 2025 vault, once, on the shipped columns. Not opened.
+
+## Pitfalls
+- `sum(x*1)/sum(1)` written with a literal weight summed the values instead of averaging them in polars. Test `test_touch_rate_is_a_mean` covers it.
+- A rate's numerator and denominator must use the same plays (plays with on-field lists).
+- A pinned expert variant (`voe/job_values`) is saved under its parent's folder; the gateway now falls back to it.
+
+## Not looked at
+Open ideas that fit and were not run: I510(a) (a lineman-absence column in VOE's sums: homed in `voe`'s and `line-play`'s builds); I738 (guaranteed money and staying on the field: night batch D11, about availability, not value). Also not looked at: scrambles in the QB reader, opponent adjustment (brief pitfall 6), the vault, player-level miss lenses.
+
+## Could be improved
+1. A line reader that takes the team out (the flag above), and a fair split of a pass between passer and receiver for the season value.
+2. Put scrambles in the QB reader (I832).
+3. A contract prior fit on thin histories only, scored in each group's own units (I833).
+4. Open the vault once on the shipped forecast.
+
+## Don't redo
+- A learned blend of readers (I827), leverage weighting (I809), a pressure plus-minus as the line's reader (I825), a draft-slot prior for weeks 1-8 (I828), a contract prior fit on all players and pooled across groups, in this form.
+
+## Interface card
+
+| | |
+|---|---|
+| **Inputs** | play-by-play, on-field participation (ratings, completed seasons), snap counts and weekly rosters (live shares and lineup), draft picks, contracts, `voe/job_values` v1, `elo/margin` |
+| **Outputs** | `outputs/war/a8774897749247efa568f2b4e8a69108/`: `history.parquet` (player-season rates, season and forward points, multiplier, next-season mean, q10, q50, q90), `units.parquet` (unit-game columns uv0, std, Pv, Pg, P820, Pgu; `mean`, q10, q50, q90), `board.parquet`, `multipliers.parquet` |
+| **Level of detail** | player-season (ratings), unit-game (forecast) |
+| **Interval** | weekly, 2018-2024 walk-forward history |
+| **Cadence** | ratings retrospective; projections in_season |
+| **Known at** | ratings: after the season's participation data; projections: when the week's actives are out |
+| **How to use it** | `mean` as a unit EPA-a-play input beside Elo; rank players by `war_forward` for what's ahead and `war_season` for what happened; don't rank linemen; no contract number is in it |
+| **Feeds** | `team-strength`, `game-simulator`, the yardstick |
+
+## The CEO's answers (2026-12-14)
+
+1. **Linemen and defenders on the board: size them first** ("Can you please spot check the linemen and defenders size? ... So we should size them first"). Spot-check in [SPOT_CHECK.md](SPOT_CHECK.md): the two readers aren't on one scale. Skill players are overstated about four times, and the board leaves out the rushers' hits. I831 moves into this build to size every group.
+2. **Contracts stay out of WAR's calculation, except as a prior** ("I think we can keep contracts out of the calculation of war except as a prior for skill to build expectations"). The contract column feeds the prior for a player's skill, where his own history is thin, to build expectations. It's never added to what WAR says he did.
+3. **The CEO's spot-check: the line and defense sizes**, done 2026-12-14 ([SPOT_CHECK.md](SPOT_CHECK.md)).
+
+Since then: I831 ran (the board above), and the contract prior lost to the group mean, so no contract enters WAR in any form. Still open: the 2025 vault, the ladder's tie rule (the full bundle against parts that clear alone), vetoes on decision 0098, and the merge.
+
+## The CEO's answers (2026-12-15)
+
+The CEO, 2026-12-15: "I think we should keep offensive linemen in the board for now. I think we should split pass value between receivers and quarterbacks. Keep the 2025 vault closed. We can ship the full bundle as built. No vetoes from me. Merge war now"
+
+1. **The offensive line stays on the board, flagged** (73% of its spread is between teams; a reader that removes the team is future work).
+2. **Passes are split between the passer and the receiver in the season value.** Not in this merge: it follows on its own branch, and changes the season value only (the forward value, the multipliers and the gated bundle don't read it).
+3. **The 2025 vault stays closed.**
+4. **The full bundle ships as built** (the tie rule: gate WAR alone ties VOE; the bundle clears).
+5. **No vetoes** on decision 0098 or the second round's calls (hits in the season value, passes kept whole until the split).
+6. **Merged** 2026-12-15.
+

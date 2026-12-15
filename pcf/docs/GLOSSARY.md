@@ -300,3 +300,9 @@
 | **Readability** (surprise) | How far a unit's calls stray from the situation model after its own average; low is easy to read | coaching-choices RESULTS |
 | **Decision value** | The win chance of the call made minus the league's usual call there, each priced with league-average execution | coaching-choices RESULTS |
 | **Coach card** | A coach's aggressiveness, readability and decision value by season, with 80% ranges | coaching-choices RESULTS |
+| **PCF WAR** | A player's points above his group's replacement rate, divided by the points a win costs (35.9, fit on team-seasons before 2024) | war RESULTS |
+| **Gate WAR** | Last season's player rates, one reader per position group, summed over a unit's expected lineup by snap share: the forecast tested against VOE's | war RESULTS |
+| **Stabilization grade** | Plays / (plays + K), where K is the plays at which half a player's rate is expected to hold | war RESULTS |
+| **Forward value** (WAR's board) | A player's season points times his group's multiplier (plus hits and sacks for DL and LB), in wins: what his rating is worth in next games | war RESULTS |
+| **Season value** (WAR's board) | The same credit as it happened, in wins, unsized (hits and sacks added for DL and LB); the passer and the receiver each get the whole pass | war RESULTS |
+| **Group multiplier** | How much a unit's next-game EPA a play moves per unit of a group's lineup-weighted rating, fit on earlier games and shrunk toward 1 | war RESULTS |
