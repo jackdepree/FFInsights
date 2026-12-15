@@ -1,0 +1,54 @@
+== H252: pass rushers show their talent only when the coverage holds and they get time ==
+  time to throw known on non-sack dropbacks: 2016: 97%, 2017: 96%, 2018: 96%, 2019: 96%, 2020: 95%, 2021: 95%, 2022: 95%, 2023: 95%, 2024: 94%
+  (a) all-play rate against long-play (2.5s+, sacks counted long) rate, s to s+1, seasons 2016-2024: 1406 pairs; all +0.709, long +0.688; difference -0.021 (90% -0.032 to -0.011) -> fails
+      long plays a rusher-season: median 192 of 355 pass snaps
+  (b) carry s to s+1 in the better-coverage half against the worse: 837 and 569 pairs; r +0.703 against +0.719; difference -0.017 (90% -0.068 to +0.034) -> fails
+  W37 for (a): long rate replaced by the all-play rate plus small noise -> difference -0.011 (about 0)
+  PAYS H252 rushers' long-play rate (DL, LB): beyond the gate's best, partial r +0.141 (90% +0.068 to +0.226) -> pays; pre-kickoff shares +0.121 (+0.038 to +0.201)
+  (I820's reader, rebuilt here as a rate a pass snap, for the weekly gate)
+
+== H254: corners' sides from the plays they're named on, and by elimination ==
+  starting corner-seasons (400+ plays, 20+ events): 875; events a season median 87; side share median 0.61; 70%+ on one side: 32%
+    own named plays only (no elimination): 70%+ for 41%
+  19 shuffles of names within team and game: 70%+ for 0% to 5% -> real beats all
+  planted: a third of corners' names all moved to the left -> recovered as left for 68% -> H254 fails (rule: most starters 70%+, beats all 19 shuffles, planted 80%+)
+  same side next season (reported): 66% of 513
+
+== H250 (side): the top corner's side gets fewer throws than an ordinary corner's ==
+  3015 corner-games with a side (366 by top corners); ordinary corners' side +0.15 points against the offense's usual; top minus ordinary -1.45 points (90% -2.29 to -0.68) -> holds
+  W37: planted -2 points on top corners -> -3.45 (about real - 2)
+
+== I822: a good corner is the throw that never comes (his side's share of throws, repeating) ==
+  avoidance (his side's share of throws less 50%) carries s to s+1: 80 pairs, r +0.333 (90% +0.183 to +0.445) -> holds
+  (reported) avoidance against his own gate DB value, same season: r -0.092
+  PAYS I822 corners' avoidance (less is better): beyond the gate's best, partial r +0.012 (90% -0.093 to +0.118) -> does not pay; pre-kickoff shares +0.020 (-0.073 to +0.117)
+
+== I817: the QB is the offense (his projection on the offense's next-season run EPA) ==
+  256 offense-seasons: the QB's projection on next run EPA a play, beyond last run EPA and the RB and OL projections: partial r +0.044 (90% -0.042 to +0.138) -> fails
+    pre-kickoff shares: +0.006
+  W37: planted +0.3 sd -> +0.302; shuffled -> -0.060
+  PAYS I817 the QB's projection, more weight: beyond the gate's best, partial r +0.041 (90% -0.055 to +0.147) -> does not pay; pre-kickoff shares +0.019 (-0.097 to +0.122)
+
+== I818: coaches see talent first (chances a snap predict next season's EPA a chance beyond this season's) ==
+  WR: 653 pairs; partial r -0.027 (90% -0.091 to +0.032)
+  TE: 233 pairs; partial r -0.058 (90% -0.161 to +0.030)
+  RB: 480 pairs; partial r -0.006 (90% -0.083 to +0.070)
+  all three: 1366 pairs; partial r -0.198 (90% -0.233 to -0.163) -> fails
+  PAYS I818 chances a snap (RB, WR, TE): beyond the gate's best, partial r -0.052 (90% -0.163 to +0.064) -> does not pay; pre-kickoff shares -0.085 (-0.189 to +0.030)
+
+== I821: the line's value shows when one is missing ==
+  4734 team-games; 2262 missing 1+ starters; EPA a play per missing starter (team-season held) -0.0192 (90% -0.0252 to -0.0132) -> holds
+  W37: planted -0.02 a missing starter -> -0.0392 (about real - 0.02)
+  side bet, the weakest link: the five's lowest last-season value -3.080 (90% -6.810 to +1.043) beside their mean +20.670 (+12.761 to +28.747), team-season held -> weakest does not add
+  PAYS I821 the weakest starter's last value (s+1 starters): beyond the gate's best, partial r +0.012 (90% -0.089 to +0.109) -> does not pay
+
+== the week-by-week gate: each game's unit value from last season's rates on that game's lineup, weighted by earlier games' shares ==
+  8444 unit-games
+  gate WAR's projection beyond last value, season-to-date and VOE's: partial r +0.078 (90% +0.058 to +0.095) -> holds
+    offense: +0.106 (+0.080 to +0.131)
+    defense: +0.054 (+0.029 to +0.077)
+  (reported) VOE's projection beyond last value and season-to-date: +0.049 (+0.035 to +0.080)
+  I820's rushers, defense, beyond all of that and gate WAR: partial r +0.034 (90% +0.012 to +0.057) -> holds
+  W37: planted +0.1 sd -> +0.142; shuffled -> +0.004
+    weeks 1-4: gate WAR +0.037; I820 (defense) +0.035
+    weeks 5-18: gate WAR +0.080; I820 (defense) +0.033

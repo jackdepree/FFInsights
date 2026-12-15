@@ -501,3 +501,29 @@ Pass rules in 89f5b21; script [`explore/claims_cheap.py`](explore/claims_cheap.p
 2. **The QB moves the receiver (I819), but that doesn't make a better receiver reader.** Taking the QB out, or the teammates (H251), makes the receiver's number carry worse. A receiver's EPA is a shared number, and the shared part is what repeats while he stays.
 3. **Three of the CEO's claims and one twin failed cleanly** (H249, H251, H253, I824), and H250's simple version found no avoidance. Its side version waits for H254.
 4. **W38:** a build that uses I820 bets on a fifth of +0.17, about +0.03 partial r.
+
+## The claims look, hard half (2026-12-14)
+
+Pass rules in 93ef058; script [`explore/claims_hard.py`](explore/claims_hard.py), output `claims_hard.txt`. One fix after the first run, not touching a rule: a NaN guard in I818 (a player with no chances). The rerun reproduced every other line; H254's planted recovery moves with which corners get planted (76%, 84%, 68% over three runs), always against a failing first condition. W37 passed for every new null.
+
+| # | Claim | Holds? | Pays? |
+|---|---|---|---|
+| **Weekly gate** | Gate WAR adds to VOE game by game, with only what's known before kickoff | **held: partial r +0.078 (+0.058 to +0.095)** over 8,444 unit-games, beyond the unit's last season, its season to date and VOE's projection; offense +0.11, defense +0.05; weeks 1-4 +0.04, weeks 5-18 +0.08 | it is the pays test |
+| **I820 weekly** | Rushers' hits-or-sacks rate, game by game | **held: +0.034 (+0.012 to +0.057)** on defense beyond all of that **and** gate WAR | (as above) |
+| H250 (side) | The star corner's side gets fewer throws | **held: -1.45 points** of the offense's left-or-right throws (-2.29 to -0.68) against ordinary corners, 3,015 corner-games (366 by top corners); ordinary corners +0.15. Flag: the sides come from H254's estimator, which failed its own bar | not tested |
+| I821 | The line's value shows when one is missing | **held: -0.019 EPA a play per missing starter** (-0.025 to -0.013), 4,734 team-games, team-season held; the weakest-link side bet failed (the five's lowest value -3.1, -6.8 to +1.0, beside their mean +20.7) | no (+0.01) |
+| I822 | A good corner is the throw that never comes | **held: his side's share of throws repeats**, r +0.33 (+0.18 to +0.45), but over only 80 pairs; unrelated to his own gate value (r -0.09) | no (+0.01) |
+| H252 | Rushers show talent only with coverage and time | **failed**: (a) the long-play rate carries a little worse than the all-play rate (+0.69 against +0.71, difference -0.02, -0.03 to -0.01); (b) no better in the better-coverage half (-0.02, -0.07 to +0.03) | its reader passes the letter (+0.14, pre-kickoff +0.12) but below I820's plain rate (+0.19): the condition adds nothing |
+| H254 | Corners' sides by elimination | **failed**: 32% of starters at 70%+ on one side (the rule needed most); elimination helps less than hoped (own plays alone 41% on fewer plays); it beats all 19 shuffles (0-5%), so the side signal is real but weak; 66% keep their side next season | (through H250) |
+| I817 | The QB is the offense | **failed**: the QB's projection on next season's run EPA +0.04 (-0.04 to +0.14) | no (+0.04) |
+| I818 | Coaches see talent first | **failed**: chances a snap don't predict next season's efficiency (WR -0.03, TE -0.06, RB -0.01) | no (-0.05) |
+
+I823 (contracts and draft capital) was not run: adding contract data to WAR needs the CEO's sign-off.
+
+**What the hard half says:**
+1. **The gate's flag is answered: the fair reading.** With the lineup known before each game and shares from earlier games, gate WAR still adds to VOE (+0.08 at the game level, where one game's EPA is mostly noise). The season-level +0.21 needed next season's playing time; the weekly gain needs only the week's active list. **WAR now improves on VOE as an input**, the CEO's bar for writing the brief.
+2. **I820 adds on top of gate WAR** week by week (+0.03): the rush reader belongs in WAR's DL and LB readers.
+3. **Two football claims held as facts and don't pay** (I821's missing linemen, I822's avoided corners), and H250's side version held: coaches do throw away from the star corner's side, about 1.5 points of the throws, without taking targets from their own top receiver (the cheap half).
+4. **The condition claims failed again** (H252, H254's bar); their plain parts carry the value (I820).
+
+**Calibration on the hard half:** Claude 30% on the weekly gate (held, +0.078 above the 80% range's top, +0.07); I820 weekly 55% (held, inside); I821 35% (held, inside); I822 30% (held, above the range); H250 side 30% (held, inside); H252 25%, H254 55%, I817 45%, I818 45% (all failed).
