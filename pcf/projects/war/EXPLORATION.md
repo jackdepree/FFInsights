@@ -441,3 +441,38 @@ One league explains all three observations at once, with a slump of 0.5 sd of ta
 3. **No method finds much talent for linemen or linebackers in one season** (r 0.1-0.26), even when we know it's there. That's a wall of the data, not of the method.
 4. **The best method differs by group:** touches for QB and skill players; pooled seasons for DBs, RBs and LBs; plus-minus for the line and DL. A WAR can use a different reader per group.
 5. **A reward for any learned credit has to hold the unit's own past out.** Otherwise it learns regression to the mean.
+
+---
+
+# The gate: does a per-group WAR improve on VOE as an input? (2026-12-14)
+
+The pass rule was committed before the run (1988d85, [`BRIEF.md`](BRIEF.md)). Script: [`explore/gate_look.py`](explore/gate_look.py); output: [`explore/gate_look.txt`](explore/gate_look.txt). Two checks were appended after reading the first run: which groups carry it, and shares known before kickoff. The rerun reproduced every scored number; the shuffle's single draw moved (-0.03, then -0.09).
+
+**Gate WAR** uses the bench's reader per group: EPA a touch for QB, RB, WR and TE; three seasons pooled for LB and DB; one-season plus-minus for OL and DL. It agrees with VOE at r 0.61-0.78 for QB, RB, WR and TE, and hardly at all for the line and defense (0.01-0.28).
+
+## The result: holds by its letter, flagged
+
+| Each unit's next-season value a play (512 unit-transitions), with its own last value in the model | Partial r (90%) |
+|---|---|
+| VOE credited's roster projection | +0.15 (+0.10 to +0.24) |
+| Gate WAR's roster projection | +0.25 (+0.19 to +0.30) |
+| **Gate WAR's, added to VOE's (the gate)** | **+0.21 (+0.14 to +0.27): holds** |
+| Offense alone / defense alone | +0.27 / +0.16 |
+| Held-out seasons, squared error | 4.2% lower (+0.2% to +8.2%) |
+| Next-season margin a game (W32, the outcome above it) | +0.18 (+0.04 to +0.31) |
+
+W37 passed: a planted effect was found (+0.39), and the shuffled projection found none.
+
+**Who carries it:** the QB's reader (+0.22, raw EPA a dropback instead of VOE's smoothed credit), the line's plus-minus (+0.17, where VOE credits linemen nothing) and the DBs' pooled plus-minus (+0.13). RB, WR, TE, DL and LB readers add nothing beyond VOE.
+
+**The flag: it needs to know who plays.** The projection weights each player by his share of the unit's plays *in the season being forecast*. With last season's shares instead (known before kickoff), the gain shrinks to **+0.03 (-0.02 to +0.09)**, while VOE's own projection holds up (+0.23). Two readings:
+- **Fair:** an in-season model knows each week's lineup before kickoff (injury reports, depth charts), so a WAR summed over the players who will play is a legitimate input, and that's where it helps.
+- **Leak:** a season's playing time also reflects how a player is playing that season (a bad QB gets benched). Gate WAR's sharper QB numbers may be cashing in on that.
+
+Only a game-by-game test with lineups known before each kickoff can separate the two.
+
+## What the gate says
+
+1. **For the first time in eight looks, a WAR adds to VOE as an input,** on the unit's next season and on the margin, carried by QBs (raw results, not smoothed), linemen (plus-minus) and DBs (pooled).
+2. **It is not yet a pre-season forecast:** with last season's playing time, the gain is gone.
+3. **The open question is a weekly test:** each game's unit value, from the players listed to play that week.

@@ -1,0 +1,36 @@
+  ridge fits for 2016 done
+  ridge fits for 2017 done
+  ridge fits for 2018 done
+  ridge fits for 2019 done
+  ridge fits for 2020 done
+  ridge fits for 2021 done
+  ridge fits for 2022 done
+  ridge fits for 2023 done
+  ridge fits for 2024 done
+  gate WAR against VOE credited, same player-season (r, 200+ plays): QB +0.78; RB +0.61; WR +0.71; TE +0.69; OL +0.01; DL +0.27; LB +0.28; DB +0.13
+
+== the gate: each unit's next-season value a play (512 unit-transitions, 2016-17 to 2023-24) ==
+  VOE credited's projection, given the unit's last value: partial r +0.154 (90% +0.096 to +0.241)
+  VOE-WAR v0's projection, given the unit's last value: partial r +0.139 (90% +0.083 to +0.253)
+  gate WAR's projection, given the unit's last value: partial r +0.250 (90% +0.193 to +0.307)
+  gate WAR's projection, given the last value and VOE credited's (THE GATE): partial r +0.212 (90% +0.142 to +0.267)
+  gate WAR's projection, given the last value and VOE-WAR v0's: partial r +0.225 (90% +0.153 to +0.288)
+    offense alone: +0.268 (+0.191 to +0.348)
+    defense alone: +0.163 (+0.082 to +0.244)
+  the gate (interval above zero) -> holds
+  held-out seasons: squared error +4.22% lower with gate WAR added (90% +0.17% to +8.17%)
+  W37: planted +0.3 sd -> partial r +0.391 (should rise clearly); projection shuffled -> -0.088 (about 0)
+
+== the outcome above it: next-season margin a game (256 team-seasons) ==
+  VOE's projection given last margin: +0.133; gate WAR's added to both: partial r +0.184 (90% +0.044 to +0.305)
+
+== appended: which groups carry it, and shares known before kickoff ==
+  only QB's reader swapped in (others VOE), its side alone: partial r +0.217 (+0.111 to +0.343)
+  only RB's reader swapped in (others VOE), its side alone: partial r +0.004 (-0.164 to +0.172)
+  only WR's reader swapped in (others VOE), its side alone: partial r +0.056 (-0.102 to +0.216)
+  only TE's reader swapped in (others VOE), its side alone: partial r +0.047 (-0.077 to +0.154)
+  only OL's reader swapped in (others VOE), its side alone: partial r +0.174 (+0.097 to +0.252)
+  only DL's reader swapped in (others VOE), its side alone: partial r -0.004 (-0.128 to +0.093)
+  only LB's reader swapped in (others VOE), its side alone: partial r +0.041 (-0.058 to +0.134)
+  only DB's reader swapped in (others VOE), its side alone: partial r +0.134 (+0.068 to +0.204)
+  last season's shares as weights (who is on the roster still from s+1): gate given last value and VOE: partial r +0.034 (-0.023 to +0.089); VOE given last value +0.233

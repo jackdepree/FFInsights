@@ -622,3 +622,24 @@ They're tuned on a 6 x 5 grid (impact level against persistence), each group tak
 - **The outcome above it (W32), reported:** the team's next-season margin a game, on its own last margin plus VOE's offense and defense projections, with gate WAR's added.
 - **W37:** a planted effect (the target given +0.3 sd of gate WAR's projection) must be found, and the projection shuffled across units must find nothing.
 - **Claude's odds:** 25%. Expected partial r +0.05 (80% -0.05 to +0.15); margin about 0.
+
+
+## Football claims for WAR (Claude's proposals, 2026-12-14; the CEO adds their own)
+
+**Is leaning on football claims a good strategy?** Yes, with two guards:
+- **The record backs it:** the CEO's football claims have held far more often than method choices (claims held 8 of 10 at the retros, methods 2 of 6), and in WAR the methods have mostly closed paths.
+- **Guard 1:** claims the free data can't see fail 60-70% of the time (P28), so each gets a data-wall check, and the observable ones go first.
+- **Guard 2:** a claim still needs a method, and it gets the simplest one that tests it, with the gate (does it improve on VOE as an input, given who plays) as its pays test.
+- **A correction to my earlier line:** not every method failed. The test bench and the causal loop held, but before the gate none had beaten VOE on real data.
+
+| # | Claim | In football terms | Data wall | Holds? | Pays at the gate? |
+|---|---|---|---|---|---|
+| I817 | **The QB is the offense** | a QB's value counts on every offensive snap (checks, protections, sacks avoided), not only his throws: his WAR should own most of what his offense does beyond its other players' credit | observable: QB changes, in-game and between seasons | 45% | 20% |
+| I818 | **Coaches see talent before the stats do** | a player's share of his unit's chances (snaps, targets, carries), beyond what his role and the injuries around him explain, is a better read of his talent than what he did with them (I82's idea, made a WAR claim) | observable: participation and targets | 45% | 15% |
+| I819 | **A receiver's value is partly his QB's** | when a receiver changes QBs, his EPA a target moves with the new QB's quality; only part of a receiver's production is his own | observable: receivers who change QBs (moves, injuries) | 55% | 10% |
+| I820 | **Pass rushers are worth their pressures, not their sacks** | hits and pressures repeat and travel with the rusher; sacks are partly the QB's and the luck of the moment | partly observable: QB hits name the rusher; pressure isn't named; the stand-in is hits plus sacks | 50% | 10% |
+| I821 | **The line's value shows when one of them is missing** | the starting five play as a unit; the line's value is how much worse it gets with a backup in, and the weakest starter matters most | observable: lineman absences and their backups (the fifth look's knockouts), sacks and run EPA | 35% | 10% |
+| I822 | **A good corner is the throw that never comes** | a DB's value is in the targets his coverage prevents, not in what happens when he's targeted | partly observable: the coverage assignment isn't named; the stand-in is the targets to his position group's area when he's on the field against when he isn't | 30% | 5% |
+| I823 | **Teams know what their players are worth** | contracts and draft capital carry talent that one season's production misses; a WAR with that prior reads talent better | observable: contracts and draft picks are in the nflverse download (a data addition to WAR needs the CEO's sign-off) | 40% | 15% |
+
+**The tempting but bad one:** "great players play great in big moments". It feels true, but clutch tests have failed here before (F3, I809's warning): it's real in memory, and noise in the data.
