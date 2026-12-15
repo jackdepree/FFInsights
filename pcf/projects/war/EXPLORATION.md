@@ -373,3 +373,71 @@ r at s against s+3; * = passes the first look's rule (above its interval and 19 
 3. **The opponent is noise at the season level,** for matchups as much as for teams (F320 again).
 4. **Mid-game exits are their own selection:** QBs pulled mid-game were having bad days, so even the in-game knockout isn't a clean experiment for QBs. For the other groups it's pointing the CEO's way (net +0.31), but 988 exits aren't enough to separate it from missed games.
 5. **Linemen still have no individual trait** beyond flags (fifth look): the run side carries none.
+
+---
+
+# The seventh look: a synthetic league, the causal loop and the credit policy (V, W, U) (2026-12-14)
+
+The plan and pass rules were committed before any run (24c9256, [`BRIEF.md`](BRIEF.md)). Script: [`explore/seventh_look.py`](explore/seventh_look.py); output: [`explore/seventh_look.txt`](explore/seventh_look.txt). One fix before any result (a float `down` column), and one check appended after reading the run (is the transfer reward regression to the mean?). The rerun with the appended check reproduced every number, except U's carry count, which moved from 3 to 4 of 8 (RB's movers-kept fell either side of the line under the bootstrap's draw).
+
+**What we expected, in one line:** like a flight simulator for WAR: if we can build a fake league that flies like the real one, every method can be test-flown on it before it meets real data.
+
+## The real league's targets (simple stats, same on both)
+
+| | QB | RB | WR | TE | OL | DL | LB | DB |
+|---|---|---|---|---|---|---|---|---|
+| Split halves | +0.47 | +0.23 | +0.14 | +0.16 | +0.06 | +0.04 | +0.06 | +0.03 |
+| Carry s to s+3 | +0.24 | +0.18 | +0.10 | +0.27 | +0.00 | +0.03 | -0.01 | +0.08 |
+
+- **Knockout slope:** +0.45 points lost per point predicted (+0.30 to +0.59), 1,057 offensive regulars' absences.
+- **Slump:** -0.13 sd in the 3 games before an absence (-0.22 to -0.03), 833 absences.
+
+## V, the synthetic league (I815): holds
+
+The tuned league (the real plays' skeleton, synthetic outcomes) lands inside the real carry interval in **7 of 8** groups (all but DL), and its knockout slope (+0.30) is inside the real interval. **The league that matches football:**
+
+| | QB | RB | WR | TE | OL | DL | LB | DB |
+|---|---|---|---|---|---|---|---|---|
+| Impact, EPA a play per sd of talent | 0.10 as passer | 0.06 a carry | 0.06 a target | 0.06 a target | 0.01 on field | 0.02 | 0.02 | 0.035 |
+| Persistence, season to season | 0.70 | 0.95 | 0.95 | 0.95 | 0.50 | 0.30 | 0.70 | 0.95 |
+
+Read in football terms: a one-sd QB moves a dropback by a tenth of a point, and skill players by about half that on their touches. Every other player moves each snap by 0.01-0.035. Backs', receivers' and DBs' talent barely changes between seasons (0.95), while the season-to-season noise is luck. QBs change more (0.70), and DL the most (0.30).
+
+## W, the causal loop (I816): holds, at a slump of half a sd
+
+One league explains all three observations at once, with a slump of 0.5 sd of talent in the 3 games before an absence: carry inside in 7 of 8, knockout slope +0.33 (inside), slump statistic -0.04 (inside). With no slump, the slump statistic is outside. With a full sd, it overshoots (-0.28).
+- **Caveat:** with no slump the league's slump statistic reads +0.19, not 0. Some offset in how absences fall against the schedule is unexplained, so the 0.5 is read against that baseline. The grid's d values were coarse (0, 0.25, 0.5, 1).
+
+## The bench: which method finds a known talent (r with the true talent)
+
+| Method | QB | RB | WR | TE | OL | DL | LB | DB |
+|---|---|---|---|---|---|---|---|---|
+| Simple stats (EPA a touch; on minus off) | **+0.79** | **+0.46** | **+0.41** | **+0.30** | +0.06 | +0.22 | +0.21 | +0.29 |
+| One-season ridge plus-minus | +0.70 | +0.28 | +0.15 | +0.09 | **+0.12** | **+0.24** | +0.24 | +0.42 |
+| Three seasons pooled (M's core) | +0.65 | +0.40 | +0.22 | +0.12 | +0.10 | +0.18 | **+0.26** | **+0.55** |
+| U, the credit policy | +0.62 | +0.34 | +0.26 | +0.19 | +0.06 | +0.08 | +0.15 | +0.37 |
+
+- **The ceiling, in plain terms:** even knowing the true talent exists, one season of free data finds it at r 0.79 for QBs, 0.3-0.46 for skill players, and 0.1-0.25 for linemen and LBs.
+- **Pooling helps where talent persists** (DB +0.55 against +0.42; RB +0.40 against +0.28).
+- **The case against the bench:** the league puts talent into the same touches the simple stats read. It's built to favor them for offense skill, so their lead there is partly circular. The defense and line rows are fairer, since there the talent is spread over every snap.
+
+## U, the credit policy (I814): fails, and its reward was an artifact
+
+- **Carry:** 4 of 8 (QB +0.33, RB, LB, DB pass), against VOE's 6.
+- **Planted talent:** found at a slope of 0.16 (needed 0.50).
+- **Transfer reward:** test transfer looked like a win: U +0.51 against VOE +0.33, difference +0.18 (+0.09 to +0.27). **The appended check shows it isn't.** A unit's change correlates +0.61 with minus its own value the season before (regression to the mean), and a departing player's credit is mostly his unit's value. With the unit's own last value held out, transfer is U +0.04, equal split +0.06 and **VOE +0.09**. The shuffled check (+0.06) couldn't see this, because shuffling breaks the artifact too.
+- **The rules it learned** (passer +1.23, target +1.45, named defenders +2.53, more credit to everyone on passes) were learned on that artifact, so they aren't read as football.
+
+## The ideas (closed)
+
+- **I815** the synthetic league: **graduated**, as a test bench. It matches 7 of 8 groups' carry and the knockout slope.
+- **I816** the causal loop: **graduated, flagged**. One league matches carry, knockouts and the slump at d 0.5, against an unexplained +0.19 baseline.
+- **I814** the credit policy: **killed**. 4 of 8, slope 0.16, and its transfer win was regression to the mean.
+
+## What this look says
+
+1. **We now have a league that flies like the real one,** and it puts numbers on the CEO's football: a QB's talent matters about twice as much a touch as a skill player's; linemen and defenders move each snap by a few hundredths; and talent persists far more than the stats do (backs, receivers and DBs 0.95). The season-to-season wobble is mostly luck.
+2. **The slump is real and about half a sd:** one league explains the knockout fifth and the slump together.
+3. **No method finds much talent for linemen or linebackers in one season** (r 0.1-0.26), even when we know it's there. That's a wall of the data, not of the method.
+4. **The best method differs by group:** touches for QB and skill players; pooled seasons for DBs, RBs and LBs; plus-minus for the line and DL. A WAR can use a different reader per group.
+5. **A reward for any learned credit has to hold the unit's own past out.** Otherwise it learns regression to the mean.

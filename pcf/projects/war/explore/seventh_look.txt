@@ -1,0 +1,67 @@
+player-plays 6,496,088; players 4,989; plays 295,306
+
+== the real league: split-half r and carry r by group (90% resampled by player) ==
+  QB: split +0.47 (+0.39 to +0.54); carry +0.24 (+0.10 to +0.35)
+  RB: split +0.23 (+0.16 to +0.30); carry +0.18 (+0.06 to +0.29)
+  WR: split +0.14 (+0.07 to +0.21); carry +0.10 (-0.03 to +0.21)
+  TE: split +0.16 (+0.04 to +0.26); carry +0.27 (+0.10 to +0.39)
+  OL: split +0.06 (+0.01 to +0.10); carry +0.00 (-0.07 to +0.07)
+  DL: split +0.04 (+0.00 to +0.07); carry +0.03 (-0.03 to +0.08)
+  LB: split +0.06 (+0.01 to +0.10); carry -0.01 (-0.09 to +0.06)
+  DB: split +0.03 (-0.01 to +0.07); carry +0.08 (+0.02 to +0.14)
+
+absences of regulars 2017-2024: 4,774 (offense skill 1,057)
+  real knockout slope (points lost per point predicted, a game): +0.45 (+0.30 to +0.59)
+  real slump before an absence: -0.128 sd (-0.214 to -0.031), 833 absences
+
+== V: tuning the synthetic league (each group takes the grid cell nearest its real split-half and carry r) ==
+  QB: impact named 0.1 EPA a play per sd of talent, persistence 0.7; league split +0.51 (real +0.47), carry +0.28 (real +0.24)
+  RB: impact named 0.06 EPA a play per sd of talent, persistence 0.95; league split +0.22 (real +0.23), carry +0.19 (real +0.18)
+  WR: impact named 0.06 EPA a play per sd of talent, persistence 0.95; league split +0.16 (real +0.14), carry +0.11 (real +0.10)
+  TE: impact named 0.06 EPA a play per sd of talent, persistence 0.95; league split +0.17 (real +0.16), carry +0.26 (real +0.27)
+  OL: impact on-field 0.01 EPA a play per sd of talent, persistence 0.5; league split +0.07 (real +0.06), carry +0.02 (real +0.00)
+  DL: impact on-field 0.02 EPA a play per sd of talent, persistence 0.3; league split +0.04 (real +0.04), carry +0.01 (real +0.03)
+  LB: impact on-field 0.02 EPA a play per sd of talent, persistence 0.7; league split +0.05 (real +0.06), carry +0.01 (real -0.01)
+  DB: impact on-field 0.035 EPA a play per sd of talent, persistence 0.95; league split -0.01 (real +0.03), carry +0.09 (real +0.08)
+
+== V and W: the tuned league with a slump of d sd before absences ==
+  d 0.0: carry inside the real interval in 7 of 8 (QB, RB, WR, TE, OL, LB, DB); knockout slope +0.30 (inside); slump +0.190 sd (outside)
+  d 0.25: carry inside the real interval in 7 of 8 (QB, RB, WR, TE, OL, LB, DB); knockout slope +0.31 (inside); slump +0.073 sd (outside)
+  d 0.5: carry inside the real interval in 7 of 8 (QB, RB, WR, TE, OL, LB, DB); knockout slope +0.33 (inside); slump -0.044 sd (inside)
+  d 1.0: carry inside the real interval in 7 of 8 (QB, RB, WR, TE, OL, LB, DB); knockout slope +0.35 (inside); slump -0.276 sd (outside)
+  I815 (no slump: carry inside in 6+ of 8 and the knockout slope inside) -> holds
+  I816 (one d puts the slump, the knockout slope and carry 6+ of 8 inside at once) -> holds at d [0.5]
+  the bench uses d 0.5
+
+== the bench: r of each method's season value with the true talent, by group (players with 200+ plays) ==
+
+== U: the credit policy, learned on transfer (2016-17 to 2019-20), scored on 2020-21 to 2023-24 ==
+    generation 5: train transfer r +0.471, step 0.62
+    generation 10: train transfer r +0.476, step 0.39
+    generation 15: train transfer r +0.479, step 0.35
+    generation 20: train transfer r +0.481, step 0.61
+    generation 25: train transfer r +0.483, step 0.38
+    generation 30: train transfer r +0.485, step 0.34
+  the rules (|weight| 0.1+; a share grows by e^weight): passer +1.23; target +1.45; rusher -0.60; other_o -0.52; named_d +2.53; LB +0.22; DB +0.37; other_d +2.24; passer x pass +2.02; target x pass +2.44; rusher x pass +2.22; OL x pass -1.17; other_o x pass +2.96; DL x pass +2.63; LB x pass -0.84; DB x pass +1.50; other_d x pass -0.68; passer x shotgun -1.20; OL x shotgun -1.54; passer x deep -1.21; target x deep +0.42; target x late -1.32; rusher x late +1.43
+  test transfer r: U +0.512, VOE credited +0.333, equal split +0.567; U minus VOE +0.179 (90% +0.086 to +0.269), 256 unit-transitions
+  W37: transfer r with the unit changes shuffled +0.057 (should be about 0)
+  U, the credit policy: 4 of 8 | QB r +0.33 kept 87%*; RB r +0.14 kept 96%*; WR r +0.14 kept 46%; TE r +0.24 kept 32%; OL r +0.01 kept 47%; DL r -0.00 kept -109%; LB r +0.21 kept 100%*; DB r +0.12 kept 74%*
+  equal split (no rules, unscored): 1 of 8 | QB r +0.26 kept 197%*; RB r +0.10 kept 401%; WR r +0.05 kept -18%; TE r +0.14 kept 48%; OL r +0.07 kept 41%; DL r -0.04 kept -390%; LB r -0.04 kept -204%; DB r +0.02 kept -21%
+  VOE credited (the base): 6 of 8 | QB r +0.33 kept 89%*; RB r +0.26 kept 133%*; WR r +0.35 kept 144%*; TE r +0.54 kept 49%; OL r +nan kept nan%; DL r +0.54 kept 94%*; LB r +0.52 kept 87%*; DB r +0.17 kept 82%*
+
+  on the synthetic league (the bench):
+  U's credit a play on the true contribution a play (all groups pooled): slope +0.16 (1.00 = all of it found)
+  I814 (carries in 7+ of 8, slope 0.50+, beats VOE on transfer) -> carries in 4, slope +0.16, transfer +0.179 (+0.086) -> fails
+
+== the bench (r with the true talent; higher is better) ==
+                                   QB     RB     WR     TE     OL     DL     LB     DB
+  simple stats                  +0.79  +0.46  +0.41  +0.30  +0.06  +0.22  +0.21  +0.29
+  one-season ridge plus-minus   +0.70  +0.28  +0.15  +0.09  +0.12  +0.24  +0.24  +0.42
+  three seasons pooled (M)      +0.65  +0.40  +0.22  +0.12  +0.10  +0.18  +0.26  +0.55
+  U, the credit policy          +0.62  +0.34  +0.26  +0.19  +0.06  +0.08  +0.15  +0.37
+
+== appended: is the transfer reward regression to the mean? ==
+  test transitions: r of the unit's change with minus its own value the season before +0.613
+  U: transfer r +0.512; with the unit's own last value held out, r +0.036
+  equal split: transfer r +0.567; with the unit's own last value held out, r +0.056
+  VOE: transfer r +0.333; with the unit's own last value held out, r +0.088
