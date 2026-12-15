@@ -20,7 +20,7 @@
 | Leakage | pass: deleting a week and everything after it changes no projection (2022, weeks 1, 5, 12: 0.0); contracts must be signed before the season; ratings use completed seasons only |
 | Earlier seasons (W14) | pass: 2017-19 +0.086 (+0.049 to +0.121), test 2020-24 +0.048 (+0.027 to +0.068) |
 | Football sanity (CEO review date) | **flag:** line and defense sizes on the board are not believable (below). CEO review pending |
-| CEO spot-check (date): what was checked | pending |
+| CEO spot-check (date): what was checked | 2026-12-14: line and defense sizes ([SPOT_CHECK.md](SPOT_CHECK.md)); the scales differ by reader and the board omits rushers' hits; I831 to size them |
 
 ## Hunch verdicts
 No new verdicts: H226-H254 closed at the exploration and the brief. What the build adds to them:
@@ -123,6 +123,14 @@ Open ideas that fit and were not run: I510(a) (a lineman-absence column in VOE's
 | **Known at** | ratings: after the season's participation data; projections: when the week's actives are out |
 | **How to use it** | `mean` as a unit EPA-a-play input beside Elo; not for ranking linemen or defenders; `Pc` is optional |
 | **Feeds** | `team-strength`, `game-simulator`, the yardstick |
+
+## The CEO's answers (2026-12-14)
+
+1. **Linemen and defenders on the board: size them first** ("Can you please spot check the linemen and defenders size? ... So we should size them first"). Spot-check in [SPOT_CHECK.md](SPOT_CHECK.md): the two readers aren't on one scale. Skill players are overstated about four times, and the board leaves out the rushers' hits. I831 moves into this build to size every group.
+2. **Contracts stay out of WAR's calculation, except as a prior** ("I think we can keep contracts out of the calculation of war except as a prior for skill to build expectations"). The contract column feeds the prior for a player's skill, where his own history is thin, to build expectations. It's never added to what WAR says he did.
+3. **The CEO's spot-check: the line and defense sizes**, done 2026-12-14 ([SPOT_CHECK.md](SPOT_CHECK.md)).
+
+Still open: the 2025 vault, the ladder's tie rule (the full bundle against parts that clear alone), vetoes on decision 0098, and the merge.
 
 ## Open questions for the CEO
 1. **Line and defense numbers on the board:** show them flagged, hide them, or size them first?
