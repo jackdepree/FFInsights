@@ -108,3 +108,18 @@ The CEO asked whether synthetic data, bootstrapping, duplicated plays with known
 **Is EPA too noisy to ever learn?** No, but it can't be learned from one play. One play's EPA has an sd of 1.2, and a large true difference between players is 0.08 EPA a play. Skill shows up in the sum: n plays give a reliability of n/(n+k). Here k is about 160 plays for a 0.08 difference read from the teacher's target, and about 2,000 for a 0.04 difference. Removing turnover luck from the target cuts the plays needed 3 to 4 times. That is worth more than any of the modelling tricks above.
 
 **The case against.** The fake league is the methods' friendly case: skill is planted in yards only, and the same everywhere on the field. On real plays, completion and pressure may carry skill of their own (which would help I849), and garbage time may change how players play (I852's bias would then be bigger than a flat +1.5 yards). The nets are small (32 hidden units, scikit-learn); a larger net with embeddings might do better, but nothing here suggests it beats the ridge on information.
+
+## I847: the teacher's read on real plays (2026-12-15)
+
+`explore/realplays.py`. One ridge each season, 2016-2024, on real lineup plays (286,438). Each player's credit comes from raw EPA and from the teacher's read: EPA predicted from yards and the situation, fit on 2012-2015 non-turnover plays. The question is which credit carries better from one season to the next, for players with 500+ snaps in both seasons. Shrinkage is chosen by cross-validation inside a grid of 100 to 100,000 (a first run's grid topped out at 3,000, where most picks landed; widening it moved the result by 0.005).
+
+| Pairs | Raw EPA | Teacher's read | Difference (90%) |
+|---|---|---|---|
+| All (3,201) | +0.259 | +0.266 | +0.007 (−0.012 to +0.027) |
+| Stayers (2,615) | +0.290 | +0.301 | +0.011 (−0.011 to +0.032) |
+| Movers (586) | +0.101 | +0.089 | −0.012 (−0.063 to +0.037) |
+| Offense / defense | +0.275 / +0.133 | +0.274 / +0.143 | −0.001 / +0.010 |
+
+**Killed.** The fake league's gain doesn't survive real plays. Turnovers are only 2% of real plays, and the teacher's read and EPA correlate +0.88, so there's little luck left to strip. The fake league's 74% against 53% was also mostly a change in shrinkage: its rank r moved only 0.74 → 0.78, the same lesson as I850 and I851. The read did win the last six season pairs (2018→19 on), which is worth a recheck when 2025 opens, but on this evidence it doesn't pay.
+
+**What went against the frame.** Two thirds of a player's year-to-year credit belongs to his team. Stayers carry +0.29 and movers +0.10. A lineup ridge doesn't fully separate a player from the scheme and the teammates he shares most snaps with. Every player-credit model should report movers on their own, and treat a stayer's carry as an upper bound on skill.

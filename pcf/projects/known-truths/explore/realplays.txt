@@ -1,0 +1,30 @@
+real lineup plays 2016-2024: 286,438; turnovers 2.0%; EPA sd 1.16, teacher's read sd 1.02, r(EPA, read) +0.88
+  2016: 28,104 plays, alpha raw 3000, teacher 3000
+  2017: 31,945 plays, alpha raw 3000, teacher 1000
+  2018: 29,253 plays, alpha raw 3000, teacher 3000
+  2019: 30,031 plays, alpha raw 3000, teacher 3000
+  2020: 32,408 plays, alpha raw 3000, teacher 3000
+  2021: 33,959 plays, alpha raw 3000, teacher 3000
+  2022: 33,616 plays, alpha raw 10000, teacher 10000
+  2023: 33,811 plays, alpha raw 3000, teacher 3000
+  2024: 33,311 plays, alpha raw 1000, teacher 3000
+
+player-season pairs with 500+ snaps both seasons: 3,201 (586 movers); offense 1594, defense 1607
+carry r, season s credit against s+1 (Pearson; Spearman beside it):
+  all      n  3201: raw EPA +0.259, teacher's read +0.266; difference +0.007 (90% -0.012 to +0.027); Spearman +0.273 → +0.285
+  stayers  n  2615: raw EPA +0.290, teacher's read +0.301; difference +0.011 (90% -0.011 to +0.032); Spearman +0.300 → +0.322
+  movers   n   586: raw EPA +0.101, teacher's read +0.089; difference -0.012 (90% -0.063 to +0.037); Spearman +0.147 → +0.106
+  offense  n  1594: raw EPA +0.275, teacher's read +0.274; difference -0.001 (90% -0.028 to +0.025); Spearman +0.302 → +0.304
+  defense  n  1607: raw EPA +0.133, teacher's read +0.143; difference +0.010 (90% -0.019 to +0.040); Spearman +0.151 → +0.162
+by season pair (all):
+  2016→2017: n 378, raw +0.275, teacher +0.199
+  2017→2018: n 373, raw +0.395, teacher +0.343
+  2018→2019: n 377, raw +0.188, teacher +0.237
+  2019→2020: n 373, raw +0.384, teacher +0.404
+  2020→2021: n 405, raw +0.282, teacher +0.304
+  2021→2022: n 417, raw +0.276, teacher +0.280
+  2022→2023: n 441, raw +0.300, teacher +0.389
+  2023→2024: n 437, raw +0.207, teacher +0.259
+
+I847 pass rule (carry r higher from the teacher's read, interval above zero): difference +0.007, lower end -0.012: FAIL
+caution: carry r on stayers can come from the team (scheme, teammates) as well as the player; the movers' line is the cleaner read
