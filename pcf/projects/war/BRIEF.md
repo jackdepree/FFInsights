@@ -655,7 +655,46 @@ They're tuned on a 6 x 5 grid (impact level against persistence), each group tak
 | H251 | A receiver's value above his teammates carries more than his own | 40% | 35% | observable | I819 |
 | H252 | Pass rushers show talent only when the coverage holds and they get time | 70% | 25% | partly: time to throw per play, hits and sacks name the rusher | I820; plain twin I824 (55%) |
 | H253 | Run blocking carries when run EPA is credited to the run's side, over the line's average | 25% | 10% | observable | I811 (killed, r -0.01) |
-| H254 | Corners' sides estimated from named plays and by elimination (a method) | asked | 55% it works | partly | serves H250, I822 |
+| H254 | Corners' sides estimated from named plays and by elimination (a method) | 40% | 55% it works | partly | serves H250, I822 |
 
 Pass rules are in each row of `HUNCHES.md`. Every claim's pays test is the same: improve on VOE as an input at the gate, given who plays, then the weekly gate with lineups known before each game (the gate's flag).
+
+## The claims look, cheap half: plan, technical calls and pass rules (2026-12-14, written before any run)
+
+**The CEO, word for word:** "H254; 40%. Can we start to test these now? Split them from cheapest against most expensive and then perform the cheap half of tests and hunches and then report their findings. After reporting the findings we will do the harder half."
+
+**The split** (14 open claims; cost = new data work plus compute):
+
+| Cheap half (now) | Why cheap | Hard half (next) | Why harder |
+|---|---|---|---|
+| H251 receiver over teammates | targets only | H252 rushers need coverage and time | per-play time to throw against rusher snaps, two conditions |
+| H249 QB-receiver history | pairs from pbp | H254 corners' sides by elimination | a new estimator, its own planted check |
+| H253 run side over the line's average | reuses I811's code | H250, side version | needs H254 |
+| I819 a receiver's value is partly his QB's | targets and QB changes | I817 the QB is the offense | QB changes, in-game and between seasons |
+| I820 pressures (hits) over sacks | hit and sack ids | I818 usage beyond role | needs a role expectation model |
+| I824 coverage lifts the rush | gate DB values | I821 the line when one is missing | knockout machinery, linemen |
+| H250, simple version: top receiver's share against a top corner | game targets | I822 the throw that never comes | needs H254; I823 contracts need a data sign-off |
+
+The weekly gate (lineups known before each game) is in the hard half too.
+
+**Technical calls:**
+1. **Pays, the same for every reader claim:** the claim's reader for its group, turned into a roster projection like the gate's (last season's rate times next season's share), must add to the gate's best: partial r with the unit's next-season value, given its last value, VOE's projection **and gate WAR's projection**, 90% interval (resampled by team) above zero. Shares known before kickoff reported beside it. H249 and H250 aren't readers: H249's pays is tested only if it holds; H250's belongs to the weekly gate (hard half).
+2. **H249's design:** within one pair, seasons together and the receiver's experience rise together, so the pair alone can't separate trust from aging. The slope is read with the receiver held (his fixed effect), a league-wide curve by years of experience, and his QB's quality that season (EPA a dropback on throws to others); seasons together reset when he changes QBs, which identifies it. Pairs: 20+ targets in the season; history counts from 2016.
+3. **H250's top corner:** a CB (roster position) in the top tenth of CBs with 300+ plays by last season's gate DB value, on the field for half his defense's plays that game. The top receiver: the offense's leader in target share that season, his game share against his share in his other games; the defense's pass quality is its EPA a dropback allowed that season.
+4. **Carry checks:** 200+ plays on the field both seasons; receivers at s against s+3 (H251), linemen s against s+3 (H253), rushers s to s+1 (I820, I824), as each row says.
+5. **W37:** planted effects for H249 (a +0.05 EPA a target bonus per season together), H253 (+0.1 EPA on runs toward chosen linemen) and I819 (receivers' changes given a known share of the QB change).
+
+**Pass rules and odds (holds; pays at the gate beyond gate WAR):**
+
+| # | Holds if | Claude holds | Expected size (middle, 80%) | Claude pays |
+|---|---|---|---|---|
+| H251 | teammate-relative EPA a target carries better than raw at s against s+3 (r difference interval above zero); movers apart | 35% | +0.02 r (-0.04 to +0.08) | 10% |
+| H249 | the seasons-together slope's interval (resampled by receiver) above zero | 20% | +0.01 EPA a target a season (-0.02 to +0.05) | 5% |
+| H253 | side credit over the line's average carries at s against s+3, interval above zero, movers apart | 10% | +0.01 r (-0.05 to +0.07) | 3% |
+| I819 | a receiver's change in EPA a target, when his main QB changes, rises with the change in QB quality: slope interval (resampled by receiver) above zero | 55% | r +0.2 (+0.05 to +0.35) | 10% |
+| I820 | hits plus sacks a pass snap carries s to s+1 better than sacks a pass snap (r difference interval above zero) | 50% | +0.1 r (0 to +0.2) | 10% |
+| I824 | a rusher's hits plus sacks a pass snap rises with his team's coverage quality, his own last rate held: slope interval (resampled by team) above zero | 55% | as in IDEAS.md | 10% |
+| H250 (simple) | the top receiver's game share against a top-corner defense, less his usual share, defense's pass quality held: interval (resampled by defense) below zero | 45% | -1 point (-3 to +0.5) | (weekly gate) |
+
+Pays expected size for any reader: partial r +0.02 (80% -0.04 to +0.08).
 
