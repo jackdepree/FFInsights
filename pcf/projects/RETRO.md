@@ -7,6 +7,19 @@
 - **Where things go:** new ideas go in [IDEAS.md](IDEAS.md) as Claude's (I46 on); the CEO's edits can turn one into a hunch ([HUNCHES.md](HUNCHES.md)). Accepted workflow changes go in `CLAUDE.md`.
 - **Next retro:** after the second project finished from 2026-11-15 on. That point came on 2026-11-19 (`crude-forecaster` and `context-live`). **The CEO postponed it** the same day: "I would personally like to hold off on the retro analysis number 2 ... I want to do VOE and maybe one other cousin, or maybe even some explorations first ... So I would like to push out retro number 2. We can do that later after we learn a lot from VOE and some experiments." Retro 2 runs after VOE and one or two of its cousins (`projects/voe/BRIEF.md`). **The CEO started it on 2026-11-20**, when VOE was paused: "let's start the retro 2 now, the retro analysis, and kind of look back. Keep asking me questions, keep telling me the limitations, keep telling me the constraints, the assumptions, because anytime I can push back, then we're getting value, and anytime you push back on me, then we're hopefully getting value and we're staying true and we're staying valid." Retro 3 comes after the next two finished projects. **Retro 3** came due on 2026-11-22 (`context-retro` and `opportunity-quality`) and the CEO started it on 2026-11-23. **Retro 5** ran 2026-11-26 to 27, after `vacated-opportunity`, `skill-over-expected` and `stabilization`, and was closed by the CEO on 2026-11-27 ("Yes you can merge, retro can be closed and you can tidy up!"); retro 6 comes after the next two finished builds (W12). **Retro 6** ran 2026-11-28, after `environment` and `aging` (the CEO: "Retro 6 now please."); retro 7 comes after the next two finished builds. **Retro 7** ran 2026-12-01, after `qb-talent`, `line-play`, `dline-play` and `player-opportunity` (four builds: it was due after the second; the CEO: "Can we do another retro now, shouldn't it trigger after this morning's builds?"); retro 8 comes after the next two finished builds. **Retro 8** ran 2026-12-06, after `game-replay`, `voe` and `player-opportunity`'s second round. **Retro 9** ran 2026-12-07, called early by the CEO after four night batches (no build had finished). **Retro 10** ran 2026-12-08, due by W31 after five night batches; it trialled the CEO's new step, pitches for new experts (W34).
 
+**Set for retro 13 (the CEO, 2026-12-15):** "For the next retro, I think it would be very interesting to look at Haiku versus Sonnet versus Opus for dreaming tests. And I would also be curious about the testing of the ideas. So can Haiku create a good test and a good measurable process for the idea?"
+- **The design.** Haiku 5.5, Sonnet 5.5 and Opus 5.5 each dream from the same logs (IDEAS, FINDINGS, HUNCHES) with the same lenses (a-g) and the same floor (8 dreams). Each dream must carry a test: its pass rule, the data, the null and the W37 planted check.
+  - Rows are tagged `dream, retro 13, <model>`, so the record scores the models apart. Opus, as the retro's writer, reads the other two only after writing its own.
+- **Scored at retro 13, before anything runs:**
+  - repeats (already tested or killed in the logs);
+  - testable on free data (no data wall);
+  - test quality: a pass rule fixed before the run, a null that a planted effect could pass, and the right yardstick (W32 where it applies). Read blind to the model.
+- **Scored when they run:** paid against odds, by model.
+- **Claude's odds, 2026-12-15:**
+  - Haiku's dreams pay at least half as often as Opus's: 35%.
+  - Haiku's tests pass the quality read as often as Opus's: 25%.
+  - Sonnet within 10 points of Opus on both: 55%.
+
 ---
 
 ## Retro 12 (2026-12-13)
