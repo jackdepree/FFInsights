@@ -1,0 +1,55 @@
+gate frame: 512 unit-transitions
+
+== H251: a receiver's value over his teammates carries better than his own (s against s+3) ==
+  EPA a target (raw) against over-teammates: 508 pairs; raw/plain r +0.136, claim's r +0.088; difference -0.047 (90% -0.111 to +0.012) -> fails; movers (268): +0.081 against -0.021
+    same at s+1 (reported): 1055 pairs; raw/plain r +0.180, claim's r +0.098; difference -0.082 (90% -0.126 to -0.042) -> fails; movers (229): -0.014 against +0.025
+  PAYS H251 receivers over teammates (WR, TE): beyond the gate's best, partial r -0.040 (90% -0.129 to +0.053) -> does not pay; given VOE only +0.107; pre-kickoff shares -0.044 (-0.149 to +0.059)
+  PAYS   (control: the raw receiver reader, same build): beyond the gate's best, partial r -0.073 (90% -0.168 to +0.019) -> does not pay; given VOE only +0.124; pre-kickoff shares -0.052 (-0.140 to +0.048)
+
+== I819: a receiver's value is partly his QB's (his change in EPA a target when his main QB changes) ==
+  main QB changed: 431 receiver transitions; slope of his change on the QB change +0.472 (90% +0.318 to +0.621); r +0.275 -> holds
+  same QB (reported): 455 receiver transitions; slope of his change on the QB change +0.280 (90% +0.110 to +0.459); r +0.126
+  W37: planted +0.5 share of the QB change -> slope +0.972 (should be about the real slope + 0.5); changes shuffled -> -0.042 (about 0)
+  PAYS I819 receivers net of their QB: beyond the gate's best, partial r -0.077 (90% -0.159 to +0.016) -> does not pay; given VOE only +0.110; pre-kickoff shares -0.053 (-0.140 to +0.043)
+
+== H249: a QB plays better with playmakers he has a long history with ==
+  pair-seasons with 20+ targets: 1848; receivers with 2+ QBs (who identify it): 304; seasons together: 1: 1232, 2: 366, 3: 154, 4: 65, 5: 20, 6: 8, 7: 3
+  EPA a target per season together (receiver held, experience curve, QB's quality on others): -0.0053 (90% -0.0149 to +0.0038) -> fails
+  W37: planted +0.05 a season -> +0.0447 (about real + 0.05); seasons together shuffled -> +0.0035 (about 0)
+
+== H253: run blocking carries when run EPA is credited to the run's side, over the line's average (s against s+3) ==
+  all his runs' EPA over expected (plain) against toward his side over the line's average: 541 pairs; raw/plain r +0.002, claim's r +0.017; difference +0.015 (90% -0.088 to +0.112) -> fails; movers (246): -0.064 against +0.007
+  the claim's own carry, s against s+3: r +0.017; its interval:
+    r +0.017 (90% -0.046 to +0.081) over 541 pairs -> fails
+  W37: +0.1 on runs toward a third of linemen -> r +0.354 (should rise clearly)
+  PAYS H253 linemen by run side over the line's average: beyond the gate's best, partial r +0.001 (90% -0.084 to +0.097) -> does not pay; given VOE only +0.022; pre-kickoff shares -0.046 (-0.164 to +0.069)
+
+== I820: pass rushers are worth their hits, not their sacks (s to s+1) ==
+  DL: sacks a pass snap against hits-or-sacks a pass snap: 756 pairs; raw/plain r +0.402, claim's r +0.574; difference +0.171 (90% +0.121 to +0.225) -> holds; movers (172): +0.238 against +0.455
+  LB: sacks a pass snap against hits-or-sacks a pass snap: 578 pairs; raw/plain r +0.607, claim's r +0.784; difference +0.178 (90% +0.125 to +0.235) -> holds; movers (124): +0.641 against +0.820
+  DL and LB: sacks a pass snap against hits-or-sacks a pass snap: 1406 pairs; raw/plain r +0.531, claim's r +0.709; difference +0.178 (90% +0.147 to +0.213) -> holds; movers (321): +0.437 against +0.653
+  PAYS I820 rushers by hits-or-sacks a pass snap (DL, LB): beyond the gate's best, partial r +0.194 (90% +0.121 to +0.274) -> pays; given VOE only +0.173; pre-kickoff shares +0.165 (+0.076 to +0.256)
+
+== I824: coverage lifts the pass rush (a rusher's hits-or-sacks rate on his team's coverage quality, his own last rate held) ==
+  1406 rusher-seasons (200+ pass snaps both); hits-or-sacks a snap per sd of coverage quality -0.0001 (90% -0.0005 to +0.0003); mean rate 0.0258 -> fails
+  W37: planted +0.004 per sd -> +0.0039 (about real + 0.004); rates shuffled -> +0.0003 (about 0 after the last-rate term)
+  PAYS I824 rushers' rate net of their coverage (DL, LB): beyond the gate's best, partial r +0.176 (90% +0.100 to +0.255) -> pays; given VOE only +0.163; pre-kickoff shares +0.150 (+0.048 to +0.242)
+
+== H250 (simple): opposing coaches counter stars: the top receiver's share against a defense with a top corner ==
+  4007 top-receiver games (he was on the field), 802 against a top corner
+  top receiver's game share less his usual, against a top corner: +0.02 points (90% -0.54 to +0.65) -> fails
+  W37: planted -2 points -> -1.98 (about real - 2); top corner shuffled -> +0.14 (about 0)
+  W32's outcome below: the offense's EPA a target that game against a top corner (its own and the defense's season levels held): -0.001 (90% -0.014 to +0.012)
+
+== appended: I820's obvious-input check (the team's own hits-or-sacks rate last season) and its seasons ==
+  rushers' projection beyond the gate's best AND the team's own last-season hits-or-sacks rate: partial r +0.190 (90% +0.109 to +0.276)
+  the team's own last rate alone, beyond the gate's best: +0.049 (-0.082 to +0.177)
+    2017: partial r +0.32
+    2018: partial r +0.07
+    2019: partial r +0.34
+    2020: partial r +0.36
+    2021: partial r -0.11
+    2022: partial r +0.19
+    2023: partial r +0.06
+    2024: partial r +0.31
+  W37: planted +0.3 sd -> +0.429; shuffled -> -0.028

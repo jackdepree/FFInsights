@@ -339,7 +339,7 @@ r at s against s+3; * = passes the first look's rule (above its interval and 19 
 - 988 regulars left before the 4th quarter with the game in doubt (2017-2024; DB 423, WR 152, LB 160, QB 83, DL 84, TE 51, RB 35). A backup was found for 60%.
 - **Points lost per point predicted:** real +0.24 (-0.19 to +0.66), placebo splits -0.07; **net +0.31 (-0.17 to +0.80).** That's four times the missed-game net (+0.07), but the difference of +0.24 (-0.27 to +0.77) isn't clear, so **H247 fails** by its rule.
 - **The QB surprise:** the offense gets *better* after the starting QB leaves mid-game (-0.073 EPA a play drop, i.e. +0.073 better; 83 exits; placebo +0.011). That's the in-game version of the fifth look's slump: a QB pulled mid-game was usually having a bad day (benched, or hurt after a bad stretch), and his backup regresses to the mean.
-- W37 passed: a planted drop of exactly the predicted loss moved the slope by +1.00. A single shuffle gave -0.32, inside the slope's own noise (about Â±0.4).
+- W37 passed: a planted drop of exactly the predicted loss moved the slope by +1.00. A single shuffle gave -0.32, inside the slope's own noise (about ±0.4).
 
 ## T, the line and the QB by proxies (I811, I812): both fail
 
@@ -476,3 +476,28 @@ Only a game-by-game test with lineups known before each kickoff can separate the
 1. **For the first time in eight looks, a WAR adds to VOE as an input,** on the unit's next season and on the margin, carried by QBs (raw results, not smoothed), linemen (plus-minus) and DBs (pooled).
 2. **It is not yet a pre-season forecast:** with last season's playing time, the gain is gone.
 3. **The open question is a weekly test:** each game's unit value, from the players listed to play that week.
+
+## The claims look, cheap half (2026-12-14)
+
+Pass rules in 89f5b21; script [`explore/claims_cheap.py`](explore/claims_cheap.py), output `claims_cheap.txt`. Two fixes after the first run, neither touching a rule: rosters label corners `DB`, so H250's top corner reads the depth-chart position `CB` (the first run found no top corners), and a NaN guard in I819's reader. W37 passed for every new null (planted effects found at about their size, shuffles about zero).
+
+| # | Claim | Holds? | Pays beyond gate WAR (90%) | Pre-kickoff shares |
+|---|---|---|---|---|
+| **I820** | Pass rushers are worth their hits, not their sacks | **held**: hits-or-sacks a pass snap carries s to s+1 at r +0.71 against sacks' +0.53 (difference +0.18, +0.15 to +0.21); movers +0.65 against +0.44; DL and LB alike | **+0.19 (+0.12 to +0.27): pays** | **+0.17 (+0.08 to +0.26)** |
+| I819 | A receiver's value is partly his QB's | **held**: when his main QB changes, a receiver's change in EPA a target moves +0.47 for each unit of QB change (+0.32 to +0.62), r +0.28 | -0.08 (-0.16 to +0.02): no | -0.05 |
+| H251 | A receiver over his teammates carries better | **failed**: worse than raw, r +0.09 against +0.14 at s+3 (s+1: +0.10 against +0.18, interval below zero) | -0.04: no | -0.04 |
+| H249 | A QB plays better with long-time playmakers | **failed**: -0.005 EPA a target a season together (-0.015 to +0.004), 304 receivers with 2+ QBs | not tested (rule: only if it holds) | |
+| H253 | Run blocking carries by run side over the line's average | **failed**: carry r +0.02 (-0.05 to +0.08) at s+3; movers about 0 | +0.00: no | -0.05 |
+| I824 | Coverage lifts the pass rush (H252's plain twin) | **failed**: -0.0001 a snap per sd of coverage (-0.0005 to +0.0003), against a mean of 0.026 | (its slope is about 0, so its reader is I820's) | |
+| H250 (simple) | Coaches steer away from a star corner | **failed**: the top receiver's share against a top corner +0.02 points (-0.54 to +0.65), 802 games; the offense's EPA a target that game -0.001 | weekly gate (hard half) | |
+
+**I820's checks** (appended after the first read):
+- **The obvious input:** beyond the team's own last-season hits-or-sacks rate, still +0.19 (+0.11 to +0.28). The team's rate alone adds +0.05 (-0.08 to +0.18). The players carry it, and it follows them to new teams.
+- **By season:** positive in 7 of 8 (2021 -0.11), so it isn't carried by one season.
+- **W37:** planted +0.43, shuffled +0.03.
+
+**What the cheap half says:**
+1. **The first gain that survives pre-kickoff information.** The gate's +0.21 shrank to +0.03 with last season's playing time; a defense's pass rush, read as its rushers' hits-or-sacks rate, adds +0.17 with only what's known before the season. It is the process stat (hits and sacks repeat) beating the outcome stat (EPA). It joins F-rows on pressure (H82, H153) that already said the rush repeats; what's new is that it adds to the unit's next season beyond VOE and gate WAR.
+2. **The QB moves the receiver (I819), but that doesn't make a better receiver reader.** Taking the QB out, or the teammates (H251), makes the receiver's number carry worse. A receiver's EPA is a shared number, and the shared part is what repeats while he stays.
+3. **Three of the CEO's claims and one twin failed cleanly** (H249, H251, H253, I824), and H250's simple version found no avoidance. Its side version waits for H254.
+4. **W38:** a build that uses I820 bets on a fifth of +0.17, about +0.03 partial r.
