@@ -27,3 +27,12 @@ The build climbs the brief's ladder at the weekly gate. **The pass rule for a ru
 - **Test:** squared error of next season's rate for thin-history players (grade under 0.5), test seasons 2020-24, against (1) the plain group-mean prior (now) and (2) a fitted intercept with no contract, so the contract's part is apart from the shift of players who stay. 90% intervals resampled by player.
 - **Ship rule:** it replaces the plain prior in next season's rates and ranges only if it beats both with intervals above zero and the ranges stay calibrated. A tie keeps the plain prior.
 - **Odds (Claude):** beats the plain prior 70%, error +4% lower (80% +0.5% to +10%); beats the intercept too 55%, +2% (80% −0.5% to +6%).
+
+## Third round: passes split between passer and receiver in the season value (written 2026-12-15, before any run of it)
+**The CEO:** "I think we should split pass value between receivers and quarterbacks". **Change:** on each targeted dropback the QB gets share a of the play's EPA and the targeted WR or TE gets 1 - a; dropbacks with no target (sacks, throwaways, scrambles) stay the QB's whole, rushes stay the runner's. It changes `season_points` for QB, WR and TE only; `forward_points`, the multipliers and the shipped bundle are untouched.
+**The split a.** Baseline (simpler): fixed 50/50. Candidate: share by repeat, a = rQ / (rQ + rR), where r is the season-to-season correlation of a player's mean EPA on targeted dropbacks (players with 50+ such plays), pairs of earlier seasons only. The weighting that wins is the one with the better season-to-season repeat of the split credit and the football check; the tie goes to 50/50.
+**Odds (Claude):**
+- QB season value falls: 98%; mean QB points over replacement fall about 40% to 50% at 50/50 (80% range 30% to 55%); WR and TE points over replacement fall about 40% (range 25% to 55%) before the pool re-centres (replacement also moves).
+- QBs still hold the top of the board by season value (the top QB above the top WR, TE and RB): 90%; the QB sd of wins 2024 stays above 1.0: 80% (middle 1.2, range 0.8 to 1.6). Top-10 players by season value include at least 4 QBs: 65%.
+- The repeat-share weight differs from 0.5 by more than 0.1: 55%; and beats 50/50 on repeat with an interval above zero: 25% (so the tie rule most likely keeps 50/50).
+- Football sanity: the QBs' order changes little (rank r with the old board above 0.95: 80%); a handful of receivers (Chase, Jefferson) move up relative to QBs; no kicker or lineman moves.

@@ -304,5 +304,6 @@
 | **Gate WAR** | Last season's player rates, one reader per position group, summed over a unit's expected lineup by snap share: the forecast tested against VOE's | war RESULTS |
 | **Stabilization grade** | Plays / (plays + K), where K is the plays at which half a player's rate is expected to hold | war RESULTS |
 | **Forward value** (WAR's board) | A player's season points times his group's multiplier (plus hits and sacks for DL and LB), in wins: what his rating is worth in next games | war RESULTS |
+| **Split pass credit** (WAR's season value) | A targeted dropback's EPA shared 50/50 between the QB and the targeted WR or TE; sacks and throwaways stay the QB's, rushes the runner's | war decision 0100 |
 | **Season value** (WAR's board) | The same credit as it happened, in wins, unsized (hits and sacks added for DL and LB); the passer and the receiver each get the whole pass | war RESULTS |
 | **Group multiplier** | How much a unit's next-game EPA a play moves per unit of a group's lineup-weighted rating, fit on earlier games and shrunk toward 1 | war RESULTS |
