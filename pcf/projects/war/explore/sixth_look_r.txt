@@ -1,0 +1,25 @@
+== R: matchup opponents (H248) ==
+  slope of EPA on the opposing cov quality (fit on 2021-2023, for 2024): targets -15.47, dropbacks -15.21 EPA per unit of quality; quality sd 0.003
+  slope of EPA on the opposing front quality (fit on 2021-2023, for 2024): targets -14.33, dropbacks -20.45 EPA per unit of quality; quality sd 0.003
+  slope of EPA on the opposing whole quality (fit on 2021-2023, for 2024): targets -27.47, dropbacks -34.41 EPA per unit of quality; quality sd 0.002
+
+  receivers (WR and TE), a target, 50+ targets both seasons: 311 pairs
+    raw    r +0.140
+    cov    r +0.136
+    front  r +0.146
+    whole  r +0.142
+    the claim: cov-adjusted minus whole-adjusted -0.0058 (90% -0.0158 to +0.0042) -> fails
+    cov-adjusted minus raw (unscored) -0.0042 (90% -0.0121 to +0.0036)
+    how much the adjustment moves a player: sd of (cov - raw) 0.0095 against sd of raw 0.1765 EPA a play
+
+  QBs, a dropback, 200+ dropbacks both seasons: 110 pairs
+    raw    r +0.112
+    cov    r +0.128
+    front  r +0.130
+    whole  r +0.147
+    the claim: whole-adjusted minus cov-adjusted +0.0188 (90% -0.0156 to +0.0524) -> fails
+    whole-adjusted minus raw (unscored) +0.0347 (90% -0.0067 to +0.0756)
+    how much the adjustment moves a player: sd of (whole - raw) 0.0153 against sd of raw 0.1034 EPA a play
+
+  H248 (both parts) -> fails
+  planted check: coverage slope on targets after planting -0.30 more: -0.30 (should be about -0.30)

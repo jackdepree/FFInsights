@@ -1060,7 +1060,7 @@ projects:
   - id: war
     name: PCF WAR (wins above replacement)
     phase: 2
-    status: idea  # picked by the CEO 2026-12-13 at retro 12; the kickoff comes next
+    status: brief  # brief agreed 2026-12-14 (the weekly gate: gate WAR +0.078 over VOE before kickoff; I820 +0.034 on top); picked by the CEO 2026-12-13 at retro 12; first look 2026-12-14 (go): the 22-player plus-minus leaks credit onto teammates (W37's planted check 2%); H226-H231 proposed
     horizon: next
     cadence: [retrospective, in_season]
     depends_on: [voe, qb-talent, line-play, dline-play, availability]

@@ -1,0 +1,92 @@
+roles: 33; OL run plays with a known slot: 99%
+== Q: the learned credit engine ==
+  2016: trained on 2016-2016; skill part explains 9.74% of the play's EPA
+  2017: trained on 2016-2016; skill part explains 8.54% of the play's EPA
+  2018: trained on 2016-2017; skill part explains 10.02% of the play's EPA
+  2019: trained on 2016-2018; skill part explains 10.35% of the play's EPA
+  2020: trained on 2017-2019; skill part explains 10.18% of the play's EPA
+  2021: trained on 2018-2020; skill part explains 9.56% of the play's EPA
+  2022: trained on 2019-2021; skill part explains 10.07% of the play's EPA
+  2023: trained on 2020-2022; skill part explains 9.75% of the play's EPA
+  2024: trained on 2021-2023; skill part explains 10.13% of the play's EPA
+
+== the learned role weights (trained on 2021-2023, for 2024), scaled to mean |w| 1 over player-plays; b in EPA a play ==
+  X_d        w +9.95  b +0.209  player-plays 193
+  X_o        w +8.19  b +0.043  player-plays 235
+  TE_rush    w +5.94  b +0.575  player-plays 62
+  LB_pass_n  w +5.86  b -0.308  player-plays 5,718
+  QB_rush    w +5.20  b +0.495  player-plays 887
+  WR_tgt     w +4.78  b +0.758  player-plays 10,223
+  OL_near    w +4.38  b +0.246  player-plays 29,406
+  DB_pass_n  w +3.99  b -0.010  player-plays 10,494
+  TE_tgt     w +2.88  b +0.767  player-plays 3,810
+  OL_far     w -2.83  b +0.243  player-plays 36,603
+  RB_run     w +2.14  b +0.256  player-plays 3,170
+  RB_db      w +1.96  b +0.192  player-plays 18,030
+  DL_pass_u  w +1.88  b -0.255  player-plays 59,713
+  LB_run_n   w +1.63  b -0.556  player-plays 6,542
+  RB_tgt     w +1.62  b +0.658  player-plays 2,959
+  DB_run_n   w +1.48  b -0.276  player-plays 5,607
+  OL_run     w +1.44  b -0.135  player-plays 809
+  DL_pass_n  w -1.33  b -0.651  player-plays 2,940
+  TE_db      w +1.14  b +0.232  player-plays 21,202
+  RB_rush    w +0.90  b +0.491  player-plays 11,833
+  QB_run     w -0.74  b +0.233  player-plays 12,315
+  WR_rush    w -0.52  b +0.515  player-plays 426
+  WR_db      w -0.48  b +0.203  player-plays 44,101
+  LB_pass_u  w -0.43  b -0.286  player-plays 52,234
+  DB_pass_u  w -0.34  b -0.336  player-plays 90,070
+  TE_run     w +0.34  b +0.228  player-plays 19,119
+  OL_db      w -0.26  b +0.292  player-plays 100,756
+  QB_db      w +0.22  b +0.225  player-plays 20,108
+  LB_run_u   w -0.21  b -0.234  player-plays 32,688
+  DL_run_u   w +0.20  b -0.248  player-plays 39,111
+  DL_run_n   w +0.16  b -0.648  player-plays 5,899
+  WR_run     w -0.08  b +0.230  player-plays 30,631
+  DB_run_u   w -0.05  b -0.213  player-plays 55,452
+  stability of w between seasons (r of the weight vectors): 2018 vs 2021 -0.10; 2019 vs 2022 +0.52; 2020 vs 2023 +0.35; 2021 vs 2024 +0.09
+
+== carry at s against s+3 (the first look's rule: 200+ plays both seasons; * = passes) ==
+  Q, earned credit (the CEO's design): 4 of 8 | QB r +0.36 kept 3%; RB r +0.52 kept 47%; WR r +0.36 kept 92%*; TE r +0.44 kept 77%*; OL r +0.23 kept 22%; DL r +0.15 kept 117%*; LB r +0.08 kept 98%*; DB r -0.04 kept nan%
+  Q, skill part only (unscored): 3 of 8 | QB r +0.35 kept -4%; RB r +0.55 kept 50%; WR r +0.31 kept 88%*; TE r +0.43 kept 90%*; OL r +0.24 kept 14%; DL r +0.13 kept 128%*; LB r -0.22 kept nan%; DB r -0.27 kept nan%
+  VOE credited (the base): 6 of 8 | QB r +0.26 kept 69%*; RB r +0.26 kept 162%*; WR r +0.34 kept 156%*; TE r +0.54 kept 48%; OL r -0.04 kept -1760%; DL r +0.54 kept 90%*; LB r +0.53 kept 93%*; DB r +0.17 kept 81%*
+  w fixed at 1, earned (the no-learning twin): 5 of 8 | QB r +0.34 kept 73%*; RB r +0.53 kept 46%; WR r +0.54 kept 97%*; TE r +0.56 kept 88%*; OL r +0.17 kept 11%; DL r +0.33 kept 164%*; LB r +0.17 kept 51%*; DB r -0.01 kept -1506%
+  w fixed at 1, skill part: 6 of 8 | QB r +0.35 kept 69%*; RB r +0.53 kept 46%; WR r +0.53 kept 96%*; TE r +0.56 kept 92%*; OL r +0.19 kept 6%; DL r +0.36 kept 149%*; LB r +0.23 kept 58%*; DB r +0.07 kept 56%*
+
+== Q against VOE, same pairs: r(Q earned) minus r(VOE), 90% resampled by player ==
+  QB (138 pairs): +0.095 (-0.272 to +0.355)
+  RB (164 pairs): +0.259 (+0.047 to +0.424)
+  WR (373 pairs): +0.018 (-0.080 to +0.106)
+  TE (227 pairs): -0.102 (-0.190 to +0.023)
+  OL (666 pairs): +0.273 (+0.133 to +0.453)
+  DL (662 pairs): -0.389 (-0.470 to -0.306)
+  LB (423 pairs): -0.449 (-0.556 to -0.332)
+  DB (676 pairs): -0.207 (-0.283 to -0.124)
+  I810 (carries in 7+ of 8, and beats VOE in QB and WR) -> carries in 4; QB +0.095, WR +0.018 -> fails
+  skill part against VOE (unscored): QB +0.094; RB +0.290; WR -0.030; TE -0.114; OL +0.284; DL -0.404; LB -0.745; DB -0.433
+
+== W37: +0.05 EPA a play planted on 30 random receivers' plays (2018) ==
+  planted receivers: skill part +0.001 a play (2% of the plant), earned +0.002 (4%); unplanted receivers skill +0.000, earned +0.001
+
+== noise ceiling: split halves (odd against even weeks), earned credit a play, players with 150+ plays in each half ==
+  2018: QB earned +0.78 skill +0.80; RB earned +0.55 skill +0.66; WR earned +0.61 skill +0.65; TE earned +0.79 skill +0.82; OL earned +0.51 skill +0.50; DL earned +0.24 skill +0.46; LB earned +0.48 skill +0.61; DB earned +0.30 skill +0.33
+  2022: QB earned +0.86 skill +0.88; RB earned +0.85 skill +0.89; WR earned +0.78 skill +0.77; TE earned +0.90 skill +0.92; OL earned +0.50 skill +0.61; DL earned +0.24 skill +0.26; LB earned +0.17 skill +0.27; DB earned +0.19 skill +0.29
+
+== the 2023 board: earned credit over the group's average, in points (top 12) ==
+  Tyreek Hill (WR, MIA): +110
+  CeeDee Lamb (WR, DAL): +108
+  Derrick Henry (RB, TEN): +85
+  Keenan Allen (WR, LAC): +84
+  Travis Kelce (TE, KC): +83
+  Puka Nacua (WR, LA): +81
+  Christian McCaffrey (RB, SF): +81
+  Amon-Ra St. Brown (WR, DET): +79
+  T.J. Hockenson (TE, MIN): +79
+  Ja'Marr Chase (WR, CIN): +79
+  Evan Engram (TE, JAX): +78
+  Javonte Williams (RB, DEN): +74
+  bottom 5: Orlando Brown (OL) -62; Jonah Williams (OL) -65; Kyle Juszczyk (RB) -76; Alec Ingold (RB) -76; Patrick Ricard (RB) -85
+
+== appended: W37 for the no-learning twin (w fixed at 1), the same 30 receivers and plant ==
+  planted receivers: skill part +0.002 a play (4%), earned +0.004 (8%); unplanted skill +0.000
+  how much of a receiver's credit is his role baselines (volume): r of skill part a play with targets a play, WR 2018: +0.04

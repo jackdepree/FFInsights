@@ -1,0 +1,20 @@
+== (1) Split halves, 2022-2024 (odd weeks against even), prior 0.01, rerun ==
+  penalties in: halves r QB +0.22; RB +0.15; WR +0.13; TE +0.03; OL +0.01; DL +0.11; LB -0.01; DB +0.10
+  penalties out: halves r QB +0.10; RB +0.12; WR +0.15; TE +0.05; OL +0.17; DL +0.11; LB -0.04; DB +0.07
+  OL's stabilization point (halves r +0.01, 817 plays a season): K = 52,473 plays -> H233's second part no
+  H234: OL halves r with penalties +0.01, without +0.17; difference -0.16 (90% -0.27 to -0.03; 551 lineman-seasons) -> fails
+
+== (2) Sensitivity, unscored: prior 0.1 ==
+  held-out against no players (2022-2023 even weeks): items +72.8, flags +2851.4 | sack +0.3 hit +5.0 pressure -1.0 comp -1.3 int -4.5 yac +0.3 ry +68.3 stuff +5.8
+  2023 QB: Jalen Hurts (PHI) +31; Geno Smith (SEA) +25; Lamar Jackson (BAL) +23; Derek Carr (NO) +21; Justin Herbert (LAC) +19
+  2023 RB: Roschon Johnson (CHI) +38; Gus Edwards (BAL) +35; D'Andre Swift (PHI) +29; Ezekiel Elliott (NE) +22; Bijan Robinson (ATL) +21
+  2023 WR: Alec Pierce (IND) +53; Garrett Wilson (NYJ) +46; Adam Thielen (CAR) +43; Michael Pittman (IND) +42; Josh Reynolds (DET) +39
+  2023 TE: Trey McBride (ARI) +48; Travis Kelce (KC) +44; Cole Kmet (CHI) +41; Evan Engram (JAX) +35; Tyler Higbee (LA) +33
+  2023 OL: Greg Van Roten (LV) +104; Colton McKivitz (SF) +99; David Andrews (NE) +95; Ted Karras (CIN) +77; Joel Bitonio (CLE) +77
+  2023 DL: Zach Allen (DEN) +47; Aaron Donald (LA) +45; Khalil Mack (LAC) +42; George Karlaftis (KC) +38; Cameron Jordan (NO) +36
+  2023 LB: T.J. Edwards (CHI) +59; Frankie Luvu (CAR) +40; Bobby Wagner (SEA) +33; Foye Oluokun (JAX) +29; Demario Davis (NO) +28
+  2023 DB: Malik Hooker (DAL) +40; Kamren Curl (WAS) +31; Antoine Winfield Jr. (TB) +26; Jordan Whitehead (NYJ) +24; Josh Metellus (MIN) +23
+  points sd (pass/run/flag per play): DB 6 (0.005/0.011/0.0111); DL 8 (0.002/0.007/0.0128); LB 9 (0.001/0.008/0.0141); OL 20 (0.002/0.007/0.0199); QB 11 (0.007/0.016/0.0122); RB 14 (0.004/0.012/0.0263); TE 12 (0.001/0.011/0.0182); WR 14 (0.003/0.009/0.0219)
+  carry s against s+3: QB r +0.10 kept 182%; RB r +0.03 kept -29%; WR r +0.07 kept nan%; TE r -0.08 kept nan%; OL r +0.21 kept 75%; DL r +0.06 kept 20%; LB r +0.15 kept 151%; DB r +0.18 kept 163%
+
+Done.
