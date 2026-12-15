@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """war's tests: a new column's partial r beyond the rungs below (resampled by cluster from
 per-cluster cross-products), walk-forward least squares on earlier seasons, and shuffles."""
 
@@ -62,7 +63,12 @@ def partial(
 
 
 def walk_forward(
-    df: pl.DataFrame, cols: Sequence[str], tests: Sequence[int], y: str = "uvg", side: bool = True, min_rows: int = 200
+    df: pl.DataFrame,
+    cols: Sequence[str],
+    tests: Sequence[int],
+    y: str = "uvg",
+    side: bool = True,
+    min_rows: int = 200,
 ) -> pl.DataFrame:
     """Least squares on seasons before each test season; adds `pred` (null where not fit)."""
     pred = np.full(df.height, np.nan)
@@ -78,19 +84,34 @@ def walk_forward(
 
 
 def error_gain(
-    a: pl.DataFrame, b: pl.DataFrame, y: str = "uvg", cluster: str = "team", nb: int = 2000, seed: int = 2
+    a: pl.DataFrame,
+    b: pl.DataFrame,
+    y: str = "uvg",
+    cluster: str = "team",
+    nb: int = 2000,
+    seed: int = 2,
 ) -> tuple[float, float, float]:
     """(share of squared error `b` removes from `a`, 5%, 95%) on rows both forecast."""
     d = a.select(cluster, y, pa="pred").with_columns(pb=b["pred"]).drop_nulls(["pa", "pb"])
-    g = d.group_by(cluster).agg(ea=((c(y) - c("pa")) ** 2).sum(), eb=((c(y) - c("pb")) ** 2).sum()).sort(cluster)
+    g = (
+        d.group_by(cluster)
+        .agg(ea=((c(y) - c("pa")) ** 2).sum(), eb=((c(y) - c("pb")) ** 2).sum())
+        .sort(cluster)
+    )
     ea, eb = g["ea"].to_numpy(), g["eb"].to_numpy()
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(ea), (nb, len(ea)))
     boot = 1 - eb[idx].sum(1) / ea[idx].sum(1)
-    return float(1 - eb.sum() / ea.sum()), float(np.percentile(boot, 5)), float(np.percentile(boot, 95))
+    return (
+        float(1 - eb.sum() / ea.sum()),
+        float(np.percentile(boot, 5)),
+        float(np.percentile(boot, 95)),
+    )
 
 
-def shuffled(df: pl.DataFrame, col: str, seed: int, within: Sequence[str] = ("season", "week", "side")) -> pl.DataFrame:
+def shuffled(
+    df: pl.DataFrame, col: str, seed: int, within: Sequence[str] = ("season", "week", "side")
+) -> pl.DataFrame:
     """`col` handed to another unit of the same season, week and side."""
     return df.with_columns(c(col).shuffle(seed=seed).over(list(within)))
 

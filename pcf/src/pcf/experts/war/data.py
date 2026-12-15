@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """war's inputs, all through the gateway (decision 0098). The 2025 vault stays closed: nothing
 here reads a season after `LAST`."""
 
@@ -85,9 +86,9 @@ def _season(season: int) -> dict[str, pl.DataFrame]:
     on = on.join(plays.select("game_id", "play_id"), on=["game_id", "play_id"], how="semi")
     pg = v.table("player_game")
     pos = pg.select("gsis_id", "season", "position").drop_nulls()
-    snaps = pg.select(
-        "gsis_id", "season", "game_id", "offense_snaps", "defense_snaps"
-    ).drop_nulls(["offense_snaps"])
+    snaps = pg.select("gsis_id", "season", "game_id", "offense_snaps", "defense_snaps").drop_nulls(
+        ["offense_snaps"]
+    )
     return {"plays": plays, "kicks": kicks, "on": on, "positions": pos, "snaps": snaps,
             "roster": v.table("roster_week").select("gsis_id", "game_id", "season", "week", "team", "status")}  # fmt: skip
 
@@ -113,7 +114,9 @@ def frames(seasons=SEASONS, note: Callable[[str], None] = lambda _: None) -> Fra
     pos = positions_of(pl.concat([got["positions"], on.select("gsis_id", "season", "position")]))
     v = _view(None)
     games = v.table("team_game", seasons=seasons)
-    contracts = v.table("contract").select("gsis_id", "season", "apy", "known_at").drop_nulls("gsis_id")
+    contracts = (
+        v.table("contract").select("gsis_id", "season", "apy", "known_at").drop_nulls("gsis_id")
+    )
     draft = v.table("draft_pick").select("gsis_id", "season", "pick", "round").drop_nulls("gsis_id")
     voe = v.output("voe/job_values").filter(c("season").is_in(list(seasons)) & c("job").is_in(JOBS))
     elo = v.output("elo/margin").select("game_id", elo="mean")
