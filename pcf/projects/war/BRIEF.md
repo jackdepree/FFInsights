@@ -1,6 +1,6 @@
 # PCF WAR: what every player is worth, in points and wins
 
-> **Status: kickoff 2026-12-13** (retro 12's pick; the CEO: "the next thing that I want to work on is the wins above replacement model"). Pitch A of [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`, unmerged). Hunches H226-H231 recorded 2026-12-13 and 2026-12-14, with odds; the draft brief's outputs and exploration plan below.
+> **Status: brief agreed 2026-12-14** (see "The agreed brief for the build" at the end; the build starts from that section). **Kickoff 2026-12-13** (retro 12's pick; the CEO: "the next thing that I want to work on is the wins above replacement model"). Pitch A of [`docs/COMPLEX_METHODS.md`](../../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`, unmerged). Hunches H226-H231 recorded 2026-12-13 and 2026-12-14, with odds; the draft brief's outputs and exploration plan below.
 
 ## The usual way
 
@@ -728,3 +728,66 @@ Pays expected size for any reader: partial r +0.02 (80% -0.04 to +0.08).
 | Weekly gate | gate WAR's projection adds to the base at the game level: partial r interval above zero; I820's rushers on defense reported the same way | 30% (gate WAR); 55% (I820) | +0.03 (-0.01 to +0.07); I820 +0.04 (0 to +0.08) | it is the pays test |
 
 Pays for each reader claim is as in the cheap half: beyond the unit's last value, VOE's and gate WAR's projections, pre-kickoff shares reported.
+
+## The agreed brief for the build (2026-12-14)
+
+**The CEO, word for word:** "How can we combine everything we have learned to create a strong brief for the build? How can we utilize the good methods and avoid the pitfalls of the failed methods to form a strong war model? Do you have any more ideas for the build's work? So, yes you may write the build as long as we prioritize a build that displays a gain above voe."
+
+**Status: agreed 2026-12-14.** Layer 1 expert. Cadence: retrospective (ratings, from participation) feeding in_season (weekly projections). **The priority (the CEO):** the build must show a gain above VOE; everything else comes after.
+
+### The question
+What is each player worth a play, in points (and wins), read in the way that best predicts his unit's next games, so that a unit's lineup sum adds to VOE as an input?
+
+### What we expect (W16)
+**A scouting report, not a box score.** Each position gets the reader that repeats best for it (raw results for QBs, plus-minus for the line and the secondary, hits for the rushers), like a scout who watches different things at different positions. Summed over who plays, it should add a little to VOE week by week (the exploration: +0.08 partial r on one game's EPA), most for offenses, and the rushers' hits should add again on defense. It should not beat VOE on receivers or backs (VOE already reads them well), and it should not add at the margin beside Elo (P31).
+
+### What we learned: keep these
+| Method | Why it stays | Where it was shown |
+|---|---|---|
+| **One reader per position group, picked on the synthetic league** (I815) | the bench ranks readers against known talent: raw results for QB and skill players, one-season plus-minus for OL and DL, three seasons pooled for LB and DB | seventh look |
+| **The roster projection** (last season's rates times this lineup's shares) | the only design that has beaten VOE | the gate, the weekly gate |
+| **The unit's own last value and its season to date always in the base** | it took out U's regression-to-the-mean "win" | seventh look, the gate |
+| **Shares from earlier games only** | the season gate's +0.21 needed next season's playing time; the weekly +0.08 needs only the week's lineup | the gate's flag, the weekly gate |
+| **Process over outcome** (I820) | hits-or-sacks repeat (r +0.71 against sacks' +0.53) and add beyond gate WAR (+0.03 a game, +0.17 a season pre-kickoff) | claims look |
+| **The causal loop** (I816) | a check that the board's sizes are believable (slumps, knockouts), not an input | seventh look |
+| **Odds first, planted checks on every null (W37), team-resampled intervals** | caught three bugs and two false wins in this exploration | throughout |
+
+### Pitfalls: don't repeat these
+1. **No learned credit split** (Q, U: I810, I814): weights were unstable and not football; one season's ridge shrinks skill to nothing.
+2. **No regression-to-the-mean wins:** every comparison holds the unit's last value (U's +0.18 was that).
+3. **No same-season playing time in a forecast** (the gate's flag).
+4. **Don't strip the QB or teammates out of receivers** (H251, I819): it makes their numbers carry worse.
+5. **No conditional readers** (H252, H238, H240): the plain parts carry the value.
+6. **No opponent adjustment** (R, F320: it moves a player a twentieth of the spread), **no run-side lineman credit** (I811, H253), **no knockout sizing as an input** (S, H247), **no usage-as-talent** (I818).
+7. **Participation is post-season** (DATA_SOURCES): the plus-minus ratings are retrospective priors only; live shares come from snap counts (I830).
+
+### The design
+- **Ratings (retrospective, once a season, from completed seasons):** per player, by group: QB raw EPA a dropback; RB, WR, TE EPA a touch over the group's 25th percentile times touches; OL and DL one-season ridge plus-minus; LB and DB three seasons pooled; DL and LB also hits-or-sacks a pass snap (I820). Each centered by season and group, in points a play.
+- **Projections (in season, weekly, before kickoff):** for each unit and game, the sum over the expected lineup of last season's rating times the player's share of the unit's snaps in earlier games this season (last season's share in week 1; 0 with none). Snap counts for shares (I830); the lineup from the week's roster status (active players); the build checks the lineup rule against who actually played.
+- **The board (the CEO's outputs):** points over replacement and wins (points / the points a win costs, fit on earlier team-seasons), a stabilization grade per player (plays / (plays + K)), and the special-teams gut check.
+
+### The ladder (each rung must beat the one below at the weekly gate)
+| Rung | What | Tests |
+|---|---|---|
+| 0 | VOE's projection (the baseline) | - |
+| 1 | Gate WAR's projection | the main test |
+| 2 | + I820's rushers | I820 |
+| 3 | + in-season updating by stabilization | I826 |
+| 4 | a learned blend per group (earlier seasons only) | I827 |
+| 5 | + pressure plus-minus for the line | I825 |
+| side | rookies' draft-slot prior (needs the CEO's yes), contracts (I823, needs the CEO's yes), leverage-weighted WAR last (I809), the margin above (I829) | |
+
+### Tests
+- **Success:** rung 1 adds to [the unit's last-season value, its season to date, VOE's projection] on each game's unit value a play, walk-forward over 2017-2024 (ratings from completed seasons only), partial r 90% interval (resampled by team) above zero, with lineups and shares known before kickoff. **W38: the bet's middle is a fifth of the exploration's size, +0.016 (80% -0.01 to +0.05).**
+- **Reported beside it:** gains per season (W13); the earlier-seasons check (W14: 2017-2019 against 2020-2024); the yardstick (the crude forecaster's team yards gained and allowed); the margin beside Elo (W32, I829); W37 on the gate; the vault (2025) once, at the end.
+- **Failure:** rung 1's interval includes zero in the walk-forward build. Then WAR is parked with a reopening brief (the CEO's rule), and the board ships as a story only if the CEO wants it.
+- **No-noise target:** each game's unit EPA a play, against VOE's projection (the CEO approved the bar: "a gain above voe").
+
+### Builds on
+`voe` (the credited rates and VOE's projection), `context-live` and `context-retro` (expected points), `availability` (who is out), `qb-talent`, `line-play`, `dline-play` (their findings on what repeats), the exploration's scripts `explore/common.py`, `gate_look.py`, `claims_cheap.py`, `claims_hard.py`.
+
+### The backlog this build runs (with odds, in IDEAS.md)
+I820 (rung 2), I825, I826, I827, I828 (if the CEO says yes), I829, I830, I823 (if the CEO says yes), I809 (last). Every fitting open idea is listed in the build's report, run or not, with its reason.
+
+### Time box
+One build session; rungs 0-2 first (the priority gain), then 3-5 in order, the side rungs if time remains.
