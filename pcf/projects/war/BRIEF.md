@@ -600,3 +600,25 @@ They're tuned on a 6 x 5 grid (impact level against persistence), each group tak
 - **Claude's expected:** carries in 5-6; recovery 10-30% (a split spreads a player's effect over his side); transfer +0.03 over VOE (80% -0.05 to +0.10).
 
 **The bench (unscored, reported):** on the tuned league, each method's r with the true talent by group: the simple stats, one-season ridge plus-minus, three seasons pooled (M's core) and U.
+
+## The gate (2026-12-14): plan and pass rule, written before any run
+
+**The CEO, word for word:** "I think war is mostly a board and story, but I still want it to support forecasting models. Please run the gate look now. You mentioned that only our footballs claims have held and that all of our method claims have failed. Can you give me some examples of new football claims that we can test for war? After you give your proposals for football claims, I will add my own. Is this a good strategy? You say that our methods fail so why not push more towards football claims to discover the best direction for war. I do not want to finish the brief of war if we can't even improve on voe by using it as an input. If we continue to find dead ends then we will have to park war with a brief that explains how to proceed with other experiments and findings so that we can reopen this project."
+
+**Decisions recorded:**
+- **WAR is mainly a board and a story, and must still support forecasting.**
+- **The bar for a brief:** WAR must improve on VOE as an input. If the gate and the football claims keep finding dead ends, WAR is parked, with a brief that says how to reopen it.
+- **Next:** football claims for WAR. Claude proposes some, then the CEO adds their own.
+
+**The gate's design** (script [`explore/gate_look.py`](explore/gate_look.py)):
+- **Gate WAR (per-group readers, from the bench):**
+  - QB, RB, WR, TE: EPA a touch over the group's 25th percentile, times touches.
+  - DB, LB: ridge plus-minus on three seasons pooled (the season and the two before).
+  - OL, DL: one-season ridge plus-minus.
+- **Rate and the roster projection:** a player's rate is his points over his plays on the field, centered by season and group. A unit's roster projection for season s+1 = the sum, over the players on it in s+1, of their season-s rate (any team) times their share of the unit's plays in s+1. Players with no season-s rate count as 0.
+- **VOE's projection** is built the same way from VOE's credited rate; VOE-WAR v0's rate is reported too.
+- **The target:** each unit's value a play in s+1 (offense EPA a play; defense minus EPA), with the unit's own value in s always in the model (the regression-to-the-mean trap held out). Transitions run 2016-17 to 2023-24.
+- **Pass rule:** gate WAR's projection adds to [the unit's own last value + VOE's projection]. Its partial r, offense and defense pooled, has a 90% interval (resampled by team) above zero.
+- **The outcome above it (W32), reported:** the team's next-season margin a game, on its own last margin plus VOE's offense and defense projections, with gate WAR's added.
+- **W37:** a planted effect (the target given +0.3 sd of gate WAR's projection) must be found, and the projection shuffled across units must find nothing.
+- **Claude's odds:** 25%. Expected partial r +0.05 (80% -0.05 to +0.15); margin about 0.
