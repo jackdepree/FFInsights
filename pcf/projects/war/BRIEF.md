@@ -798,3 +798,6 @@ One build session; rungs 0-2 first (the priority gain), then 3-5 in order, the s
 - **Point-in-time rule for the build:** a draft slot is known from its draft. The contracts table is today's snapshot (OverTheCap), so a forecast for season s uses only contracts signed before season s starts (year signed s-1 or earlier), and the build reports how many players' contracts are missing from the snapshot (cut or retired players), since a snapshot can hold survivors only. A contract rung that fails that check is reported and not shipped.
 - I828 and I823 join the ladder's side rungs, after rung 5.
 
+
+### The board when WAR and VOE disagree (the CEO, 2026-12-14)
+**The CEO, word for word:** "Show both side by side". The board shows each player's WAR and VOE numbers side by side, with neither as the headline, and marks the players where the two disagree most, so the story says where each one sees something the other doesn't.
