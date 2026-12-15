@@ -71,6 +71,16 @@ The CEO asked for them first (2026-12-15: "Can you share your ideas for this pro
 - **A long shot:** I844 (the hidden-date contest: 9 league breaks from 30 weekly rates, no dates).
 - **The tempting bad one (not logged):** run the whole stack on the 2015 extra point and call it validated. A 5-point effect proves nothing about a 0.3-point one; a control has to be the size of what we test.
 
-## The CEO's hunches
+## The CEO's hunches (2026-12-15, word for word)
 
-*(Waiting for the CEO. They're recorded here word for word, with Claude's odds beside each and the data-wall check, before anything is tested.)*
+> "I am 35% confident that we can track pass rate and pass rate changes to predict true score differential. I am 10% confident that we can predict the yards to go to get to first down by using depth of target as the input. I am 15% confident that play-calling can predict the down, yards to go, and score differential. I am 20% confident that we can correctly classify which players have changed teams within season and or between seasons based on their epa per play and usage rate. I am 30% confident that if we randomize age, then we will not be able to predict regression or decreased usage in the future. Is there a way we can reverse-engineer a neural net that knows the outcome to then attribute player skill on the play? Does that make sense? What data can we leave out of a neural net to then show the effect of roles and the rest of what we leave in?"
+
+| Hunch | The claim | The CEO | Claude, as worded | What's hidden, and what stands in |
+|---|---|---|---|---|
+| H255 | Pass rate and its changes give away the score | 35% | 80% | The score hidden; the team's pass rate and its change, plus the clock |
+| H256 | Depth of target gives away the yards to go | 10% | 55% | The distance hidden; air yards plus the down |
+| H257 | Play-calling gives away the down, the distance and the score | 15% | 60% (all three) | The situation hidden; the calls only |
+| H258 | A team change shows in EPA a play and usage | 20% | 35% | The team hidden; a player's EPA a play and usage share |
+| H259 | Shuffle age and decline can't be forecast | 30% | 20% | Age shuffled; everything else left in |
+
+Each pass rule is in `HUNCHES.md`. None is conditional, so none needs a plain twin. All five are observable in free data. The two method questions are Claude's ideas I845 and I846, credited to the CEO.
