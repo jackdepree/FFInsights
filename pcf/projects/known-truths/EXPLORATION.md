@@ -123,3 +123,54 @@ The CEO asked whether synthetic data, bootstrapping, duplicated plays with known
 **Killed.** The fake league's gain doesn't survive real plays. Turnovers are only 2% of real plays, and the teacher's read and EPA correlate +0.88, so there's little luck left to strip. The fake league's 74% against 53% was also mostly a change in shrinkage: its rank r moved only 0.74 → 0.78, the same lesson as I850 and I851. The read did win the last six season pairs (2018→19 on), which is worth a recheck when 2025 opens, but on this evidence it doesn't pay.
 
 **What went against the frame.** Two thirds of a player's year-to-year credit belongs to his team. Stayers carry +0.29 and movers +0.10. A lineup ridge doesn't fully separate a player from the scheme and the teammates he shares most snaps with. Every player-credit model should report movers on their own, and treat a stayer's carry as an upper bound on skill.
+
+## The AKM look: players and team-seasons in one model (2026-12-15)
+
+`explore/akm.py` (I854-I861, I863-I871), `explore/akm_i862.py` (I862's stand-in), `explore/akm_i861check.py` (I861's obvious-input check). The two-way model from labour economics (Abowd, Kramarz and Margolis): each play's EPA is the 11 offense players, the 11 defense players, the offense's team-season and the defense's team-season. Odds and pass rules were committed before the run (IDEAS.md, 5c9f9a7 and 7752457).
+
+**Technical calls** (for the CEO's veto):
+- One ridge for players and team-seasons. Team columns are scaled ×10, so their penalty is a hundredth of the players'; the players' alpha is picked on a held-out fifth (10,000 pooled).
+- The per-season models (I856, I857, I858, I866) use one alpha for every season: 3,000. A first run picked it per season, and carry moved with it (0.20, 0.41 and 0.50 at 1,000, 3,000 and 10,000 on one season pair). The verdicts are the same at 1,000 and 10,000.
+- I864's leave-one-out correction (Kline, Saggio and Sølvsten) is stood in for by the split-half covariance: odd and even games fit apart, each half at half the penalty. Fits use a tight solver tolerance (1e-6); see the re-run note below.
+- I858 reads the team share as an intraclass correlation over team-seasons (one-way ANOVA, corrected for group size) with a team-season bootstrap. A first version used the plain between-share against shuffles, which is biased by small groups.
+- I854's fake league plants skill in yards only. Completion and pressure can't be planted in shuffled whole plays without inventing play mechanics.
+- I862 as written can't be estimated: a player × coach term is the player × team-season unless the coach moves too. It got a stand-in.
+- I869 reads rookie deals as years 1-3 after the draft (the players table) instead of contracts.
+
+| Idea | Question | Result | Verdict |
+|---|---|---|---|
+| I854 | Does the two-way model find planted truth? | Players as well as player-only (+0.697 against +0.693); team-seasons only +0.57/+0.58; with no team effect planted it still moves players' credit 23% of a skill sd | killed |
+| I855 | Do teams with few movers leak more? | Bottom minus top third −23 points (−64 to +17); every team-season has 6+ movers | killed |
+| I856 | Do movers carry more with team-seasons in? | +0.130 → +0.016 (−0.113, −0.181 to −0.047) | killed |
+| I857 | Was the stayers' carry the team? | +0.254 → +0.030, gap to movers 0.124 → 0.014; but movers fall too | graduated, flagged |
+| I858 | Which positions are mostly team? | OL 60%, WR 42%, DB 38%, LB 23%, DL 15%, TE 5%, RB −21%, QB −39% | graduated |
+| I859 | The coach as the firm | 10 coach moves; carry +0.26, shuffles reach +0.64 | killed (too few) |
+| I860 | Good players on good teams? | Yardstick blind: planted +0.30 read as +0.07, none as +0.06. Real +0.25/+0.16, unreadable | killed |
+| I861 | Arrivals minus departures forecast next season | Offense partial r +0.136 (+0.025 to +0.272); margin +0.173; player-only ridge +0.062; snaps 0.000 | graduated, flagged small |
+| I862 | Scheme fit (player × coach) | 0 of 586 movers followed their coach | killed (no test) |
+| I863 | The QB distorts the others | WR variance −1.9%; effects correlate +1.000 | killed |
+| I864 | Limited mobility inflates variance | Unpenalized: 41× too large but its interval spans zero. Ridge: +155% offense, +428% defense | killed by its letter |
+| I865 | Injured weeks as an experiment | r +0.36 against random weeks' +0.39 | killed |
+| I866 | Rookies start shrunk | Day 1-2 picks +0.0008 EPA a play, year 1 to 3 (+0.0001 to +0.0015); later picks +0.0002 | graduated, flagged small |
+| I867 | The opponent as an omitted factor | r +0.989; schedule 2.2% of the variance | killed |
+| I868 | Shrinkage hides rotational players | Real +0.05 against the null's +0.16 | killed |
+| I869 | Sorting is the teams' doing | Rookies +0.177, veteran movers +0.111: the wrong way, on a blind yardstick | killed |
+| I870 | RBs are the line's inverse | RB-OL error r +0.06; RB 7 of 8 | killed |
+| I871 | What the team effect is made of | PROE + play action + motion 7.5% held out (2022-2024); PROE alone 10.4% (2016-2024) | killed |
+
+**What went against the frame.** We expected the two-way model to split players from teams, using the players who change teams. It mostly can't. On the fake league, it finds planted team-seasons only at rank r +0.57. With no team effect planted at all, its team columns still take 23% of a skill sd from the players. On real plays, one model a season with team columns leaves almost no carry for anyone: movers fall to +0.016, stayers to +0.030. So F747's lesson holds from the other side. A lineup ridge can't say how much of a player's credit is his and how much is his team's. The movers are the only clean read, and they carry +0.13 at most.
+
+**What matched, in one line each.**
+- The line is the most team-shaped group (I858, as F745).
+- The opponent averages out over a season (I867).
+- The QB's credit sits in his team when he has no column (I863).
+
+**The one payoff.** I861: a team's arrivals minus its departures, valued by the pooled two-way model fit only on earlier seasons, forecast next season's offense. Partial r is +0.136 beside this season's EPA, and +0.173 for the margin. The player-only ridge does half as well (+0.062), and snap share alone does nothing. Pooling across seasons with team-seasons apart is what helps. It's one test, beside this season's own number only (not Elo or the line), and it reads who arrived from next season's participation. It needs a build to confirm it point-in-time.
+
+**A result that changed at a re-run.** I864 passed on the first run (+293%) and failed on the second (+4,100%, interval across zero). The difference was the solver's tolerance and the halves' penalty. Near-unpenalized player effects on lineup data are so noisy that their split-half covariance is close to zero. The ridge's read is the useful one: 39% of offense credit variance and 19% of defense's is signal.
+
+**The case against.**
+- The fake league plants skill in yards only, at 0.6 yards, and team effects at 0.8. Real team effects may be bigger, and real skill may live in completion and pressure. Either would change I854.
+- I860's yardstick failed, so nothing here says whether good players end up on good teams.
+- I861's gain could be roster news the market already prices.
+- I866's gap is tiny in EPA, and it rests on survivors. The later picks are the only control.

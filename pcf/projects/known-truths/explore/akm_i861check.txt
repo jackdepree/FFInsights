@@ -1,0 +1,18 @@
+real lineup plays 2016-2024: 286,438  [1s]
+
+== two-way
+  team-seasons 224: offense arrivals minus departures, partial r with next season's offense EPA a play beside this season's +0.136 (90% +0.025 to +0.272)
+  W32 second outcome: both sides' net, partial r with next season's margin a game beside this season's +0.173 (90% +0.057 to +0.291)
+  I861 pass rule (partial r 0.05+, interval above zero): PASS
+real lineup plays 2016-2024: 286,438  [1s]
+
+== player-only
+  team-seasons 224: offense arrivals minus departures, partial r with next season's offense EPA a play beside this season's +0.062 (90% -0.030 to +0.181)
+  W32 second outcome: both sides' net, partial r with next season's margin a game beside this season's +0.088 (90% -0.012 to +0.199)
+  I861 pass rule (partial r 0.05+, interval above zero): FAIL
+real lineup plays 2016-2024: 286,438  [1s]
+
+== snaps only
+  team-seasons 224: offense arrivals minus departures, partial r with next season's offense EPA a play beside this season's -0.000 (90% -0.109 to +0.102)
+  W32 second outcome: both sides' net, partial r with next season's margin a game beside this season's +0.087 (90% -0.019 to +0.200)
+  I861 pass rule (partial r 0.05+, interval above zero): FAIL
