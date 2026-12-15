@@ -61,6 +61,16 @@ Everything below is free and already downloaded. The 2025 vault stays sealed: se
 - the play call as the coach meant it
 - which ball, which turf condition, and the referees' instructions each year
 
+## Claude's ideas, written before the hunches (2026-12-15)
+
+The CEO asked for them first (2026-12-15: "Can you share your ideas for this project? I am having a hard time creating hunches. One of my favorite ways to make hunches is to read your ideas as inspiration."). They're Claude's, in `IDEAS.md` as **I834-I844** with odds, all homed to this exploration. A hunch the CEO writes from one of them, edited significantly, is the CEO's; an idea taken as is stays Claude's.
+
+- **Positive controls, the cause hidden:** I834 (the extra-point move off the kicks: the instrument check), I835 (the same move from two-point tries alone), I836 (2020's home edge at the margin and on EPA), I837 (2020 from the away false starts), I838 (wind on long kicks from Open-Meteo's gusts), I839 (the backup QB against the market's move), I840 (a new play-caller changes the calls).
+- **Planted effects:** I841 (the completeness map: the smallest effect each of our 4 designs can see), I842 (our kills re-read: how many were blind to their own size).
+- **Negative controls:** I843 (three known zeros through our designs).
+- **A long shot:** I844 (the hidden-date contest: 9 league breaks from 30 weekly rates, no dates).
+- **The tempting bad one (not logged):** run the whole stack on the 2015 extra point and call it validated. A 5-point effect proves nothing about a 0.3-point one; a control has to be the size of what we test.
+
 ## The CEO's hunches
 
 *(Waiting for the CEO. They're recorded here word for word, with Claude's odds beside each and the data-wall check, before anything is tested.)*
