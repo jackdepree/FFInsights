@@ -791,3 +791,10 @@ I820 (rung 2), I825, I826, I827, I828 (if the CEO says yes), I829, I830, I823 (i
 
 ### Time box
 One build session; rungs 0-2 first (the priority gain), then 3-5 in order, the side rungs if time remains.
+
+### The CEO's data sign-off (2026-12-14)
+**The CEO, word for word:** "Yes I sign off on both" (draft slot for I828, contracts for I823).
+- Both are already downloaded (`raw/nflverse/draft_picks`, `raw/nflverse/contracts`); no new source.
+- **Point-in-time rule for the build:** a draft slot is known from its draft. The contracts table is today's snapshot (OverTheCap), so a forecast for season s uses only contracts signed before season s starts (year signed s-1 or earlier), and the build reports how many players' contracts are missing from the snapshot (cut or retired players), since a snapshot can hold survivors only. A contract rung that fails that check is reported and not shipped.
+- I828 and I823 join the ladder's side rungs, after rung 5.
+
