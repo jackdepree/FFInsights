@@ -1081,7 +1081,7 @@ projects:
   - id: known-truths
     name: Known truths (positive controls)
     phase: 1
-    status: idea  # picked by the CEO 2026-12-13; kickoff 2026-12-15 (projects/known-truths/BRIEF.md), waiting for the CEO's hunches
+    status: exploring  # picked by the CEO 2026-12-13; kickoff 2026-12-15; hunches H255-H259 and ideas I834-I846 under test (the CEO, 2026-12-15: "Please proceed to test our ideas and hunches")
     horizon: next
     cadence: [retrospective]
     depends_on: [data-layer]
