@@ -1060,22 +1060,22 @@ projects:
   - id: war
     name: PCF WAR (wins above replacement)
     phase: 2
-    status: validating  # built 2026-12-14 (RESULTS.md, decision 0098); the CEO's spot-check and merge pending
+    status: validating  # built 2026-12-14; second round the same day: the board sized (I831), contracts kept out (RESULTS.md, decision 0098); the merge pending
     horizon: next
     cadence: [retrospective, in_season]
     depends_on: [voe, qb-talent, line-play, dline-play, availability, elo]
     summary: "What every player is worth, in points and wins, in one currency across positions (the CEO, 2026-12-13: \"the next thing that I want to work on is the wins above replacement model\"). Pitch A of docs/COMPLEX_METHODS.md (pcf/complex-methods): credited values turned into points through a team model, checked by knockouts (the matched-absence design should find a team losing about what a missing player was worth), movers and unannounced absences; two of three designs must agree. Joins VOE's job values (F440-F443), qb-talent's points, the line ratings, availability, I603/F633 and replacement level (F445). Go 70%; used downstream 40%."
     brief: projects/war/BRIEF.md
-    history_runs: {1: 444ec3e9924441e6a97a2185018d9083}  # no MLflow model; decision 0033
+    history_runs: {1: a8774897749247efa568f2b4e8a69108}  # no MLflow model; decision 0033
     interface:
-      inputs: "play.pbp, on-field participation (ratings, completed seasons), snap counts, weekly rosters, team_game, draft picks, contracts (signed before the season); voe/job_values v1, elo/margin (history_runs); 2016-2024, the 2025 vault closed"
-      outputs: "outputs/war/<run_id>/: history.parquet (player-season rates, next season's mean q10 q50 q90), units.parquet (unit-game columns uv0, std, Pv, Pg, P820, Pgu, Pc; mean q10 q50 q90), board.parquet"
+      inputs: "play.pbp, on-field participation (ratings, completed seasons), snap counts, weekly rosters, team_game, draft picks, contracts (tests only; none in WAR); voe/job_values v1, elo/margin (history_runs); 2016-2024, the 2025 vault closed"
+      outputs: "outputs/war/<run_id>/: history.parquet (player-season rates, season and forward points, multiplier, next season mean q10 q50 q90), units.parquet (unit-game columns uv0, std, Pv, Pg, P820, Pgu; mean q10 q50 q90), board.parquet, multipliers.parquet"
       grain: player-season (ratings); unit-game (forecast)
       interval: weekly, walk-forward 2018-2024
       cadence: ratings retrospective; projections in_season
       known_at: "ratings after the season's participation release; a game's projection once the week's actives are out"
       model: "one reader per position group, summed by snap share; least squares beside the unit's last value and season to date, fit on earlier seasons"
-      how_to_use: "The unit-game mean beside Elo (0.89% less squared error than VOE's projection alone). Don't rank linemen or defenders from the board (shrunk almost to zero, I831). Pc (contracts) is optional and not in mean."
+      how_to_use: "The unit-game mean beside Elo (0.89% less squared error than VOE's projection alone). Rank players by the board's war_forward (ahead) or war_season (what happened). Linemen are mostly their team (F745). No contract number is in WAR."
       feeds: team-strength, game-simulator, the yardstick
 
   - id: known-truths

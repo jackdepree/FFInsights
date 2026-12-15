@@ -20,3 +20,9 @@
 - Rung 3's column is the updated gate column; the updated hits are reported beside it.
 - A side rung that passes (contracts) is saved as a column and not summed into the shipped forecast; whether it joins WAR is the CEO's call.
 
+## The second round: the board and contracts (the CEO's answers, 2026-12-14)
+12. **Multipliers (I831, `pcf.experts.war.sizing`):** one least-squares fit a side on unit-games through the season being sized (offense: QB, RB, WR, TE, OL; defense: DL, LB, DB, hits), no other columns, se from resampled games, shrunk toward 1 by tau² / (tau² + se²), negative set to 0.
+13. **Hits on the board** join both columns for DL and LB, over the group's replacement by the plus-minus groups' rule. The season value is otherwise unsized and does not split a pass between passer and receiver.
+14. **The missed-games test** uses participation (retrospective), multipliers from earlier seasons only; verdict on the raw slopes as written, the fake-date placebo reported beside it.
+15. **The contract prior:** next rate = grade × this rate + (1 − grade) × (a + b × percentile), a and b by group from earlier season pairs. It failed its rule, so the group mean stays. The shipped `units.parquet` no longer carries the contract column.
+

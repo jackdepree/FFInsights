@@ -72,14 +72,50 @@ def ratings_table(
     return x.join(v, on=["pid", "season", "side"], how="left").drop("k")
 
 
+PRIORS = ("plain", "intercept", "contract")
+
+
+def _prior(x: pl.DataFrame, pairs: pl.DataFrame, form: str, min_rows: int) -> pl.DataFrame:
+    """Each row's prior (a + b x contract percentile), a and b fit by group on the season pairs
+    before its season: next rate = grade x this rate + (1 - grade) x prior."""
+    out = []
+    for (s, g), rows in x.group_by("season", "grp"):
+        past = pairs.filter((c("season") < s - 1) & (c("grp") == g))
+        a = b = 0.0
+        if form != "plain" and past.height >= min_rows:
+            w = 1 - past["grade"].fill_null(0).to_numpy()
+            cols = [w, w * past["pct"].to_numpy()] if form == "contract" else [w]
+            y = past["y"].to_numpy() - past["grade"].fill_null(0).to_numpy() * past["cr"].to_numpy()
+            fit = np.linalg.lstsq(np.column_stack(cols), y, rcond=None)[0]
+            a, b = float(fit[0]), float(fit[1]) if form == "contract" else 0.0
+        out.append(rows.with_columns(prior=a + b * c("pct")))
+    return pl.concat(out)
+
+
 def next_ranges(
-    t: pl.DataFrame, tests: Sequence[int], min_rows: int = 100
+    t: pl.DataFrame,
+    tests: Sequence[int],
+    min_rows: int = 100,
+    contracts: pl.DataFrame | None = None,
+    form: str = "plain",
 ) -> tuple[pl.DataFrame, pl.DataFrame]:
     """Next season's rate, centred on the group: mean = grade x this season's centred rate, the
     range from the errors of earlier season pairs in the same group (decision 0098). Returns
     (the rows with mean/q10/q50/q90, the out-of-sample pairs for coverage)."""
-    x = t.with_columns(mean=c("grade") * (c("rate") - c("gmean")))
+    x = t.with_columns(cr=c("rate") - c("gmean"))
+    if contracts is None:
+        x = x.with_columns(pct=pl.lit(0.0))
+    else:
+        x = x.join(
+            contracts.select("pid", "side", "season", pct="x"),
+            on=["pid", "side", "season"],
+            how="left",
+        )
+        x = x.with_columns(c("pct").fill_null(0.0))
     nxt = t.select("pid", "side", season=c("season") - 1, y=c("rate") - c("gmean"), n_next=c("n"))
+    pairs = x.join(nxt, on=["pid", "side", "season"]).filter(c("n_next") >= 100)
+    x = _prior(x, pairs, form, min_rows)
+    x = x.with_columns(mean=c("grade") * c("cr") + (1 - c("grade").fill_null(0)) * c("prior"))
     pairs = (
         x.join(nxt, on=["pid", "side", "season"])
         .filter(c("n_next") >= 100)
@@ -108,7 +144,7 @@ def next_ranges(
     out = x.join(b, on=["grp", "season"], how="left").with_columns(
         q10=c("mean") + c("e10"), q50=c("mean") + c("e50"), q90=c("mean") + c("e90")
     )
-    out = out.drop("e10", "e50", "e90")
+    out = out.drop("e10", "e50", "e90", "cr", "pct", "prior")
     scored = (
         pairs.filter(c("season").is_in(list(tests)))
         .join(

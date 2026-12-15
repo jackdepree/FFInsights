@@ -10,6 +10,7 @@ from pcf.experts.war import data as D
 from pcf.experts.war import gate as T
 from pcf.experts.war import project as P
 from pcf.experts.war import ratings as R
+from pcf.experts.war import sizing
 
 c = pl.col
 
@@ -154,3 +155,72 @@ def test_points_a_win_costs_is_the_slope_of_wins_on_point_difference():
     )  # fmt: skip
     # 4 wins at +40 and 0 at -40: 20 points a win
     assert B.points_per_win(games, 2021) == pytest.approx(20.0)
+
+
+def test_multipliers_recover_planted_scales_and_shrink_the_noisy_ones():
+    rng = np.random.default_rng(0)
+    n = 4000
+    terms = [*sizing.TERMS["o"], *sizing.TERMS["d"]]
+    true = {t: 0.3 if t == "QB" else 1.5 for t in terms}
+    cols = {f"m_{t}": rng.normal(0, 0.1, n) for t in terms}
+    side = np.repeat(["o", "d"], n // 2)
+    y = rng.normal(0, 0.01, n)
+    for s, names in sizing.TERMS.items():
+        for t in names:
+            y = y + np.where(side == s, true[t] * cols[f"m_{t}"], 0)
+    units = pl.DataFrame(
+        {"side": side, "season": 2020, "game_id": [str(i // 2) for i in range(n)], "uvg": y, **cols}
+    )
+    got = dict(sizing.multipliers(units, 2020, draws=50).select("term", "m").rows())
+    assert abs(got["QB"] - 0.3) < 0.05 and abs(got["DL"] - 1.5) < 0.05
+    noisy = units.with_columns(uvg=pl.col("uvg") + pl.Series(rng.normal(0, 1.0, n)))
+    wide = sizing.multipliers(noisy, 2020, draws=50)
+    assert (wide["m"] - 1).abs().mean() < (wide["raw"] - 1).abs().mean()
+
+
+def test_sized_values_scale_each_group_and_add_the_rushers_hits():
+    ratings = pl.DataFrame(
+        {
+            "pid": ["a", "b", "q"],
+            "season": [2020] * 3,
+            "side": ["d", "d", "o"],
+            "grp": ["DL", "DL", "QB"],
+            "n": [200, 200, 100],
+            "rate": [0.0, 0.0, 0.2],
+            "repl": [0.0, 0.0, 0.0],
+        }
+    )
+    hits = pl.DataFrame(
+        {"pid": ["a", "b"], "season": [2020] * 2, "side": ["d"] * 2, "x": [0.10, 0.0]}
+    )
+    mults = pl.DataFrame({"term": ["DL", "QB", "hits"], "m": [1.0, 0.25, 0.5]})
+    got = {r["pid"]: r for r in sizing.sized(ratings, hits, mults).iter_rows(named=True)}
+    assert got["a"]["forward_points"] > got["b"]["forward_points"]
+    assert got["q"]["forward_points"] == pytest.approx(0.25 * 0.2 * 100)
+    assert got["q"]["season_points"] == pytest.approx(0.2 * 100)
+
+
+def test_a_missed_game_is_found_and_only_for_a_regular():
+    plays = pl.DataFrame(
+        {
+            "game_id": [f"g{w}" for w in range(1, 7)],
+            "season": [2020] * 6,
+            "week": list(range(1, 7)),
+            "posteam": ["A"] * 6,
+            "defteam": ["B"] * 6,
+            "play_id": [1] * 6,
+        }
+    )
+    rows = [("star", f"g{w}") for w in (1, 2, 3, 4, 6)] + [("sub", "g1")]
+    on = pl.DataFrame(
+        {
+            "pid": [p for p, _ in rows],
+            "game_id": [g for _, g in rows],
+            "side": "o",
+            "season": 2020,
+            "team": "A",
+            "play_id": 1,
+        }
+    )
+    got = sizing.absences(on, plays)
+    assert got.select("pid", "game_id").rows() == [("star", "g5")]

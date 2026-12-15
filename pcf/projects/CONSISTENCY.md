@@ -759,3 +759,5 @@ Stabilization of each group's reader (player-seasons before 2024): K is the play
 | LB | plus-minus | 1,040 | 0.19 | weak trait |
 | DB | plus-minus | 1,127 | 0.20 | weak trait |
 | DL and LB | hits or sacks a pass snap | 159 | 0.48 | trait |
+
+The line's plus-minus, whose it is (2024 board): 73% of the spread of linemen's values is between teams (teams shuffled: 95th percentile 20%), against 14% for defensive linemen. The team's, not the player's (F745).

@@ -26,6 +26,7 @@ from pcf.experts.war import gate as T
 from pcf.experts.war import priors as PR
 from pcf.experts.war import project as P
 from pcf.experts.war import ratings as R
+from pcf.experts.war import sizing as S
 from pcf.validation import calibration
 
 c = pl.col
@@ -320,13 +321,21 @@ def main(log: bool = True) -> None:
 
     out("\n== the shipped forecast against VOE's alone (walk-forward, 2018-2024) ==")
     base_fc = T.walk_forward(units, BASE, WALK)
-    for label, cols in (("gate WAR", [*BASE, "Pg"]), ("+ rushers", [*BASE, "Pg", "P820"]), ("shipped", [x for x in feats if x != "blend"])):
+    for label, cols in (
+        ("gate WAR", [*BASE, "Pg"]),
+        ("+ rushers", [*BASE, "Pg", "P820"]),
+        ("shipped", [x for x in feats if x != "blend"]),
+    ):
         got = T.walk_forward(units, cols, WALK)
         err = T.error_gain(base_fc, got)
         d = got.drop_nulls("pred")
         mae = float((d["uvg"] - d["pred"]).abs().mean())
-        mae0 = float((base_fc.drop_nulls("pred")["uvg"] - base_fc.drop_nulls("pred")["pred"]).abs().mean())
-        out(f"  {label}: squared error {100 * err[0]:+.3f}% lower (90% {100 * err[1]:+.3f} to {100 * err[2]:+.3f}); mean absolute error {mae0:.4f} -> {mae:.4f} EPA a play")
+        mae0 = float(
+            (base_fc.drop_nulls("pred")["uvg"] - base_fc.drop_nulls("pred")["pred"]).abs().mean()
+        )
+        out(
+            f"  {label}: squared error {100 * err[0]:+.3f}% lower (90% {100 * err[1]:+.3f} to {100 * err[2]:+.3f}); mean absolute error {mae0:.4f} -> {mae:.4f} EPA a play"
+        )
         out.metrics[f"vs_voe_{label.replace(' ', '_').replace('+', 'plus')}_err_gain"] = err[0]
 
     out("\n== the side rungs ==")
@@ -414,19 +423,202 @@ def main(log: bool = True) -> None:
     out("\n== the board (ratings) ==")
     voe_raw = R.voe(f.voe, m, raw=True)
     ratings = B.ratings_table(f, on, m, raw, voe_raw, K)
-    ratings, scored = B.next_ranges(ratings, tests=range(2019, 2025))
+    ct_next = PR.contract_prior(f, range(D.FIRST + 1, D.LAST + 2))
+    form = contract_prior_test(out, ratings, ct_next)
+    ratings, scored = B.next_ranges(ratings, tests=range(2019, 2025), contracts=ct_next, form=form)
     rep = calibration.coverage(scored, ["grp", "season"])
     out(
         f"  next-season rate ranges ({scored.height:,} pairs 2019-2024): q10-q90 holds {rep['inside']:.1%}, above q50 {rep['above']:.1%} -> {'passes' if rep['passed'] else 'flags'}"
     )
     out(str(rep["groups"]))
     out.metrics["rating_coverage"] = rep["inside"]
+    pos = f.positions.select(pid="gsis_id", season="season", grp=pl.coalesce("grp", "grp_any"))
+    su = S.unit_columns(units, W, G, pos)
+    out(
+        "\n== I831: one scale for every position (the board only; the shipped forecast is unchanged) =="
+    )
+    ratings, mults = size_board(out, su, ratings, H)
+    sizing_test(out, f, on, su, ratings)
     board, spec = board_of(out, f, ratings, H)
+    extra_checks(out, f, ratings, H, board)
 
     out("\n== stabilization (share of a rating expected to hold) ==")
     out(str(K.filter(c("season") == BOARD_SEASON).sort("grp")))
 
-    finish(out, log, fc, ratings, board, spec, feats)
+    finish(out, log, fc, ratings, board, spec, feats, mults)
+
+
+def contract_prior_test(out: Report, ratings: pl.DataFrame, ct: pl.DataFrame) -> str:
+    """The contract as the prior a thin history is shrunk toward, against the plain group mean and
+    a fitted intercept, on next season's rate. Returns the form that ships."""
+    scored = {}
+    for form in B.PRIORS:
+        x, pairs = B.next_ranges(ratings, tests=range(2019, 2024), contracts=ct, form=form)
+        scored[form] = pairs.select(
+            "pid",
+            "side",
+            "season",
+            "y",
+            grade=c("grade").fill_null(0),
+            **{form: c("grade") * c("cr") + (1 - c("grade").fill_null(0)) * c("prior")},
+        )
+    j = scored["plain"]
+    for form in B.PRIORS[1:]:
+        j = j.join(scored[form].select("pid", "side", "season", form), on=["pid", "side", "season"])
+    thin = j.filter(c("grade") < 0.5).sort("pid", "side", "season")
+    out(
+        "\n== the contract as a skill prior (thin histories: grade under 0.5; forecast seasons 2020-2024) =="
+    )
+    _, who = np.unique(thin["pid"].to_numpy(), return_inverse=True)
+    se = {f_: np.bincount(who, (thin["y"] - thin[f_]).to_numpy() ** 2) for f_ in B.PRIORS}
+    rng = np.random.default_rng(5)
+    picks = [rng.integers(0, len(se["plain"]), len(se["plain"])) for _ in range(2000)]
+    wins = []
+    for base in ("plain", "intercept"):
+        gain = 1 - se["contract"].sum() / se[base].sum()
+        boot = [1 - se["contract"][p].sum() / se[base][p].sum() for p in picks]
+        lo, hi = np.percentile(boot, [5, 95])
+        wins.append(lo > 0)
+        out(
+            f"  against {base}: squared error {100 * gain:+.2f}% lower (90% {100 * lo:+.2f} to {100 * hi:+.2f}); {thin.height:,} player-seasons, {len(se[base]):,} players"
+        )
+        out.metrics[f"contract_prior_vs_{base}"] = float(gain)
+    gain = 1 - se["intercept"].sum() / se["plain"].sum()
+    out(f"  (the intercept alone against plain: {100 * gain:+.2f}%)")
+    for s in sorted(thin["season"].unique()):
+        q = thin.filter(c("season") == s)
+        e = {f_: float(((q["y"] - q[f_]) ** 2).sum()) for f_ in B.PRIORS}
+        out(
+            f"    {s + 1}: against plain {100 * (1 - e['contract'] / e['plain']):+.2f}%, against intercept {100 * (1 - e['contract'] / e['intercept']):+.2f}% ({q.height:,})"
+        )
+        out.seasons.append(
+            {
+                "input": "contract_prior_vs_plain",
+                "season": int(s) + 1,
+                "partial_r": 1 - e["contract"] / e["plain"],
+            }
+        )
+    rest = j.filter(c("grade") >= 0.5)
+    e = {f_: float(((rest["y"] - rest[f_]) ** 2).sum()) for f_ in B.PRIORS}
+    out(
+        f"  (reported) full histories, grade 0.5+: against plain {100 * (1 - e['contract'] / e['plain']):+.2f}% ({rest.height:,})"
+    )
+    group = ratings.select("pid", "side", "season", "grp").unique(["pid", "side", "season"])
+    by = thin.join(group, on=["pid", "side", "season"], how="left").sort("grp")
+    parts = []
+    for (g,), q in by.group_by("grp", maintain_order=True):
+        e = {f_: float(((q["y"] - q[f_]) ** 2).sum()) for f_ in B.PRIORS}
+        parts.append(
+            f"{g} {100 * (1 - e['contract'] / e['plain']):+.1f}%/{100 * (1 - e['contract'] / e['intercept']):+.1f}% ({q.height})"
+        )
+    out(
+        "  (after the fact, not the rule) by group, against plain / against intercept: "
+        + ", ".join(parts)
+    )
+    form = "contract" if all(wins) else "plain"
+    out(f"  -> next season's rates and ranges use the {form} prior")
+    return form
+
+
+def size_board(out: Report, su: pl.DataFrame, ratings: pl.DataFrame, hits: pl.DataFrame):
+    """The sized columns, each season's multipliers fit on unit-games through that season."""
+    parts, tables = [], []
+    for s in ALL:
+        mults = S.multipliers(su, s)
+        parts.append(S.sized(ratings.filter(c("season") == s), hits, mults))
+        tables.append(mults.with_columns(through=pl.lit(s)))
+    mults = pl.concat(tables)
+    for row in mults.filter(c("through") == BOARD_SEASON).iter_rows(named=True):
+        out(
+            f"  multiplier {row['term']:4} raw {row['raw']:+.2f} (se {row['se']:.2f}) -> {row['m']:.2f}"
+        )
+    out(
+        f"  (fit on unit-games through {BOARD_SEASON}; prior sd around 1: {mults.filter(c('through') == BOARD_SEASON)['tau'][0]:.2f})"
+    )
+    for g in (*S.TERMS["o"], *S.TERMS["d"]):
+        v = mults.filter(c("term") == g).sort("through")["m"]
+        out(f"    {g} through 2017..{BOARD_SEASON}: " + ", ".join(f"{x:.2f}" for x in v))
+    early = ratings.filter(c("season") < ALL[0])
+    return pl.concat([early, *parts], how="diagonal_relaxed"), mults
+
+
+def sizing_test(
+    out: Report, f: D.Frames, on: pl.DataFrame, su: pl.DataFrame, ratings: pl.DataFrame
+) -> None:
+    ab = S.absences(on, f.plays)
+    seasons = range(2018, D.LAST + 1)
+    sets = {
+        name: S.seasons_values(ratings, col, seasons)
+        for name, col in (("before", "v_before"), ("sized", "v_forward"))
+    }
+    got = S.absence_slopes(su, ab, sets)
+    out(
+        f"  missed games: {ab.filter(c('season') >= 2018).height:,} absences of regulars, 2018-{D.LAST}"
+    )
+    for name in sets:
+        for lab, key in (("real", name), ("fake dates", f"{name}|fake")):
+            g = got[key]
+            lo, hi = np.percentile(g["boot"], [5, 95])
+            out(f"    {name}, {lab}: slope {g['slope']:+.2f} (90% {lo:+.2f} to {hi:+.2f})")
+            out.metrics[f"slope_{name}_{lab.replace(' ', '_')}"] = g["slope"]
+    for lab, fake in (("raw", False), ("net of the placebo", True)):
+
+        def val(name, k, fake=fake):
+            v = got[name][k]
+            return v - got[f"{name}|fake"][k] if fake else v
+
+        d = np.abs(1 - val("before", "slope")) - np.abs(1 - val("sized", "slope"))
+        boot = np.abs(1 - val("before", "boot")) - np.abs(1 - val("sized", "boot"))
+        lo, hi = np.percentile(boot, [5, 95])
+        out(
+            f"  sized nearer 1 by ({lab}): {d:+.2f} (90% {lo:+.2f} to {hi:+.2f}) -> {'holds' if lo > 0 else 'fails'}"
+        )
+        out.metrics[f"sizing_nearer_{'net' if fake else 'raw'}"] = float(d)
+    # reported: the sized values summed as one column at the gate (never shipped)
+    W = P.weigh(P.lineup(f, P.unit_games(f.plays)), P.played_from_snaps(f), P.unit_games(f.plays))
+    x = P.add(su, P.project(W, ratings.select("pid", "season", "side", g="v_forward"), "g", "Ps"))
+    x = x.filter(c("season") >= 2018)
+    out(
+        f"  (reported) the sized sum as one gate column, 2018-{D.LAST}: partial r {fmt(T.partial(x, BASE, 'Ps'))}; gate WAR's column on the same games: {fmt(T.partial(x, BASE, 'Pg'))}"
+    )
+
+
+def extra_checks(
+    out: Report, f: D.Frames, ratings: pl.DataFrame, hits: pl.DataFrame, board: pl.DataFrame
+) -> None:
+    """The spot-check's extra checks, and the line's team leakage."""
+    out("\n-- the spot-check's extra checks")
+    b23 = ratings.filter((c("season") == 2023) & (c("n") >= 200))
+    for g in ("DL", "LB"):
+        q = b23.filter(c("grp") == g)
+        v = q["voe_points"].fill_null(0)
+        out(
+            f"  2023 board, {g} against VOE: sized r {np.corrcoef(q['forward_points'], v)[0, 1]:+.2f}, season value r {np.corrcoef(q['season_points'], v)[0, 1]:+.2f}, before r {np.corrcoef(q['points'], v)[0, 1]:+.2f} (n {q.height}; bar 0.6)"
+        )
+    sd = board.group_by("grp").agg(
+        before=c("war_before").std(),
+        season=c("war_season").std(),
+        forward=c("war_forward").std(),
+        voe=c("voe_war").std(),
+    )
+    sd = sd.sort("grp")
+    out("  spread (sd of wins), 2024: group, before, season value, forward, VOE")
+    for row in sd.iter_rows(named=True):
+        out(
+            f"    {row['grp']}: {row['before']:.2f}, {row['season']:.2f}, {row['forward']:.2f}, {row['voe']:.2f}"
+        )
+    over = [
+        r["grp"]
+        for r in sd.iter_rows(named=True)
+        if r["grp"] != "OL" and r["forward"] > 2 * r["voe"]
+    ]
+    out(f"  groups (not OL) whose forward spread is over twice VOE's: {over or 'none'}")
+    for col in ("war_forward", "war_season"):
+        for g in ("OL", "DL"):
+            share, null = S.between_team(board, g, col)
+            out(
+                f"  {g}: share of the {col} spread between teams {share:.0%} (teams shuffled, 95th percentile {null:.0%})"
+            )
 
 
 def margin_test(out: Report, f: D.Frames, units: pl.DataFrame) -> None:
@@ -469,11 +661,17 @@ def board_of(
     out.metrics["points_per_win"] = ppw
     names = names_of()
     x = ratings.filter(c("season") == BOARD_SEASON).join(names, on="pid", how="left")
-    x = x.with_columns(war=c("points") / ppw, voe_war=c("voe_points").fill_null(0) / ppw)
+    x = x.with_columns(
+        war_season=c("season_points") / ppw,
+        war_forward=c("forward_points") / ppw,
+        war_before=c("points") / ppw,
+        voe_war=c("voe_points").fill_null(0) / ppw,
+        note=pl.when(c("grp") == "OL").then(pl.lit("line: team leaks in")).otherwise(pl.lit("")),
+    )
     h = hits.filter(c("season") == BOARD_SEASON).select("pid", "side", rush_hits="x")
     x = x.join(h, on=["pid", "side"], how="left").filter(c("n") >= 200)
     x = x.with_columns(
-        p_war=c("war").rank("average").over("grp") / pl.len().over("grp"),
+        p_war=c("war_season").rank("average").over("grp") / pl.len().over("grp"),
         p_voe=c("voe_war").rank("average").over("grp") / pl.len().over("grp"),
     ).with_columns(disagree=c("p_war") - c("p_voe"))
     x = x.with_columns(flag=c("disagree").abs() >= 0.4)
@@ -486,8 +684,8 @@ def board_of(
         "grp",
         "team",
         "n",
-        "points",
-        "war",
+        "war_forward",
+        "war_season",
         "voe_war",
         "grade",
         "next_rate",
@@ -497,13 +695,30 @@ def board_of(
     with pl.Config(
         tbl_rows=30, tbl_cols=12, tbl_width_chars=200, float_precision=2, fmt_str_lengths=24
     ):
-        out("  top 15 by WAR:", str(x.sort("war", descending=True).select(cols).head(15)))
+        out(
+            "  top 15 by forward value:",
+            str(x.sort("war_forward", descending=True).select(cols).head(15)),
+        )
+        out(
+            "  top 10 by season value:",
+            str(x.sort("war_season", descending=True).select(cols).head(10)),
+        )
+        for g in ("DL", "LB", "DB", "OL"):
+            out(
+                f"  top 8 {g} by forward value:",
+                str(
+                    x.filter(c("grp") == g)
+                    .sort("war_forward", descending=True)
+                    .select(cols)
+                    .head(8)
+                ),
+            )
         out("  the biggest disagreements (WAR above VOE, then below):")
         out(str(x.filter(c("flag")).sort("disagree", descending=True).select(cols).head(8)))
         out(str(x.filter(c("flag")).sort("disagree").select(cols).head(8)))
-    spread = x.group_by("grp").agg(sd=c("war").std()).sort("sd", descending=True)
+    spread = x.group_by("grp").agg(sd=c("war_forward").std()).sort("sd", descending=True)
     out(
-        "  spread of WAR by group (sd of wins): "
+        "  spread of forward value by group (sd of wins): "
         + ", ".join(f"{g} {v:.2f}" for g, v in spread.rows())
     )
     spec = B.specialists(f.kicks, BOARD_SEASON, ppw).join(names, on="pid", how="left")
@@ -516,14 +731,14 @@ def board_of(
                 .head(8)
             )
         )
-    top_qb = float(x.filter(c("grp") == "QB")["war"].max())
+    top_qb = float(x.filter(c("grp") == "QB")["war_forward"].max())
     out(
         f"  top specialist {spec['wins'].max():.2f} wins against the top QB's {top_qb:.2f}; specialists credited more than their kicks could be worth: {int((spec['points'].abs() > spec['worth']).sum())}"
     )
     return x, spec
 
 
-def finish(out: Report, log: bool, fc, ratings, board, spec, feats) -> None:
+def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> None:
     from pcf.core import tracking
 
     ends = season_ends(Gateway().calendar)
@@ -548,14 +763,14 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats) -> None:
         }
         hist = ratings.join(seasons, on="season").select(
             gsis_id="pid", season="season", side="side", group="grp", team="team", plays="n", vol="vol", rate="rate",
-            repl="repl", points="points", grade="grade", voe_points="voe_points",
+            repl="repl", points="points", season_points="season_points", forward_points="forward_points", multiplier="mult", grade="grade", voe_points="voe_points",
             quantity=pl.lit("war_next_rate"), mean="mean", q10="q10", q50="q50", q90="q90",
             as_of="at", train_end="at", cadence=pl.lit("retrospective"), **common,
         ).drop_nulls(["mean", "q10"])  # fmt: skip
         prev = seasons.select(season=c("season") + 1, prev="at")
         uni = fc.join(kick, on="game_id").join(prev, on="season", how="left")
         uni = uni.select(
-            "game_id", "team", "side", "season", "week", "Pv", "Pg", "P820", "Pgu", "Pc", actual="uvg",
+            "game_id", "team", "side", "season", "week", "Pv", "Pg", "P820", "Pgu", actual="uvg",
             quantity=pl.lit("war_unit_epa"), mean="mean", q10="q10", q50="q50", q90="q90",
             as_of=(c("kickoff") - pl.duration(hours=1)).cast(pl.Datetime("us", "UTC")),
             train_end="prev", cadence=pl.lit("in_season"), **common,
@@ -587,6 +802,7 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats) -> None:
             hist.write_parquet(folder / "history.parquet")
             uni.write_parquet(folder / "units.parquet")
             board.write_parquet(folder / "board.parquet")
+            mults.write_parquet(folder / "multipliers.parquet")
             tracking.log_metrics({k: float(v) for k, v in out.metrics.items()})
             tracking.log_text("\n".join(out.lines), "report.txt")
     else:
@@ -595,13 +811,15 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats) -> None:
     check_output(uni, ["game_id", "team", "side"])
     out(f"\noutputs: history {hist.height:,} rows, units {uni.height:,} rows, run {run_id}")
     pl.DataFrame(out.seasons).write_csv(FOLDER / "gains_by_season.csv", float_precision=4)
+    mults.write_csv(FOLDER / "multipliers.csv", float_precision=4)
     board.select(
         "name",
         "grp",
         "team",
         "n",
-        "points",
-        "war",
+        "war_forward",
+        "war_season",
+        "war_before",
         "voe_war",
         "grade",
         "next_rate",
@@ -610,7 +828,8 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats) -> None:
         "rush_hits",
         "disagree",
         "flag",
-    ).sort("war", descending=True).write_csv(FOLDER / "board_2024.csv", float_precision=3)
+        "note",
+    ).sort("war_forward", descending=True).write_csv(FOLDER / "board_2024.csv", float_precision=3)
     spec.write_csv(FOLDER / "specialists_2024.csv", float_precision=3)
     (FOLDER / "report.txt").write_text("\n".join(out.lines) + "\n", encoding="utf-8")
 
