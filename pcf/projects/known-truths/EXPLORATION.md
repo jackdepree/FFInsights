@@ -174,3 +174,17 @@ The CEO asked whether synthetic data, bootstrapping, duplicated plays with known
 - I860's yardstick failed, so nothing here says whether good players end up on good teams.
 - I861's gain could be roster news the market already prices.
 - I866's gap is tiny in EPA, and it rests on survivors. The later picks are the only control.
+
+### I872: I861 point-in-time, beside Elo and the line (2026-12-15)
+
+`explore/akm_i872.py`. Who arrived and who left now comes from each team's week-1 active roster (weekly rosters, known before kickoff), not from next season's participation. Each player is valued by the two-way model fit through the season before and weighted by his snap share that season. Forecast seasons 2018-2024.
+
+| Read | Partial r (90%) |
+|---|---|
+| Weeks 1-4 margin, beside the closing spread and Elo (the pass rule) | −0.004 (−0.089 to +0.083) |
+| Weeks 1-4 margin, beside Elo only | +0.039 (−0.043 to +0.127) |
+| All weeks, beside the spread and Elo | +0.020 (−0.017 to +0.057) |
+| W32: offense EPA a play, weeks 1-4, beside implied points and Elo | +0.039 (−0.021 to +0.095) |
+| Season margin a game, beside this season's and Elo's week-1 rating | +0.147 (+0.036 to +0.264) |
+
+**Killed by its letter: real, and the line already has it.** At the season level, point-in-time, the roster net adds to Elo, and more than it adds to last season's margin alone (+0.102). It runs against Elo (r −0.20): good teams lose players, and Elo's regression to the mean only partly knows which ones. Game by game, beside the closing spread, it adds nothing. The market prices roster turnover. So it's a feature for our own team ratings, not a betting edge.

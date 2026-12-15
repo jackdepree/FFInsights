@@ -1,0 +1,25 @@
+real lineup plays 2016-2024: 286,438  [1s]
+Elo rows joined 1855 of 1855; Elo made before kickoff: 91%
+  fit through 2017, rosters of week 1, 2018  [2s]
+  fit through 2018, rosters of week 1, 2019  [3s]
+  fit through 2019, rosters of week 1, 2020  [4s]
+  fit through 2020, rosters of week 1, 2021  [6s]
+  fit through 2021, rosters of week 1, 2022  [8s]
+  fit through 2022, rosters of week 1, 2023  [11s]
+  fit through 2023, rosters of week 1, 2024  [14s]
+
+== Game margin, home minus away roster net beside the closing spread and Elo  [14s]
+  sd of the roster net 0.0142 EPA a play; corr with the spread -0.101, with Elo -0.195
+  weeks 1-4, beside spread and Elo (n 445): partial r -0.004 (90% -0.089 to +0.083); coefficient -4.05 (90% -80.04 to +86.14)
+  weeks 1-4, beside Elo only (n 445): partial r +0.039 (90% -0.043 to +0.127); coefficient +36.92 (90% -38.82 to +129.20)
+  all weeks, beside spread and Elo (n 1855): partial r +0.020 (90% -0.017 to +0.057); coefficient +18.58 (90% -15.73 to +54.56)
+  I872 pass rule (weeks 1-4, beside spread and Elo, interval above zero): FAIL
+
+== W32 second outcome: each offense's EPA a play, weeks 1-4  [15s]
+  weeks 1-4, own offense net minus the opponent's defense net, beside implied points and Elo's ratings (n 890): partial r +0.039 (90% -0.021 to +0.095); coefficient +0.75 (90% -0.39 to +1.90)
+  weeks 1-4, beside implied points only (n 890): partial r +0.010 (90% -0.041 to +0.061); coefficient +0.18 (90% -0.71 to +1.14)
+
+== I861's season level redone point-in-time: margin a game next season beside this season's and Elo's week-1 rating  [15s]
+  beside this season's margin (n 224): partial r +0.102 (90% +0.004 to +0.211); coefficient +59.96 (90% +2.49 to +123.53)
+  beside this season's margin and Elo's week-1 rating (n 224): partial r +0.147 (90% +0.036 to +0.264); coefficient +87.15 (90% +21.70 to +158.36)
+done [16s]
