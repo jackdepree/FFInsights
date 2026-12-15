@@ -1,0 +1,21 @@
+== H258: a team change shows in EPA a play and usage (team hidden) ==
+between seasons: 3,869 player pairs (50+ plays both), movers 17.0%; fit on pairs starting 1999-2016, scored 2017-2023
+  between seasons, EPA a play and usage: AUC 0.618 (90% 0.588 to 0.647); 19 shuffled labels 0.446 to 0.530; test 1,178 (249 movers)
+    obvious-input check: usage alone: AUC 0.571 (90% 0.538 to 0.604); 19 shuffled labels 0.430 to 0.551; test 1,178 (249 movers)
+within seasons (weeks 1-8 against 9 on): 4,023 player-seasons (30+ plays each half), movers 41
+  within seasons: AUC 0.607 (90% 0.515 to 0.695); 19 shuffled labels 0.374 to 0.664; test 1,318 (23 movers)
+  H258 pass rule (AUC 0.65+ above the shuffles on one, the other not below 0.55): FAIL
+
+== H259: shuffle age and decline can't be forecast ==
+player-seasons: train 3,490 (2000-2015), test 1,992 (2016-2023); usage drop of 25%+ (or gone): 36.9%
+  W37: a planted age-only decline: AUC with age 0.880, with age shuffled 0.502
+  usage drop: AUC over 0.5: full +0.232, age shuffled +0.231 (5 shuffles +0.226 to +0.235), age left out +0.231; kept 100% of the full model's skill
+  next season's EPA a play: error cut over the mean: full +32.2%, age shuffled +32.0%, age left out +30.7%; kept 99%
+  where age matters most: usage drop rate under 30 35.5%, 30+ 44.2%; r age with years in the league +0.96
+  H259 pass rule (shuffled keeps under 20% of the full model's skill, both targets): FAIL
+  side: age shuffled and years in the league left out: kept 89% (usage drop) and 98% (EPA)
+
+== I839: the backup QB, our matched absence (F633: -3.1 points, 90% -4.7 to -1.5) against the market's move ==
+  1,756 backup starts (the team's QB isn't its most-started that season; the opponent's is): the spread moves -1.18 points (90% -1.34 to -1.02)
+  I839 pass rule (ours within 1 point of the market's, intervals overlapping): FAIL
+  side, fill-ins only (715 starts, the regular started before and after): -1.44 points (90% -1.64 to -1.24)

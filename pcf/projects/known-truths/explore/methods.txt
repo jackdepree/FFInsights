@@ -1,0 +1,31 @@
+== I846: leave groups out (group Shapley over 5 groups, 32 fits a target), fit 2016-2021, scored 2022-2024 ==
+plays: train 194,493, test 100,820; coverage known on 58% of test plays
+  epa: all five groups R² 0.0027
+    situation own share +0.448 points of R² (90% +0.303 to +0.582)
+    call      own share +0.138 points of R² (90% +0.095 to +0.182)
+    roles     own share -0.403 points of R² (90% -0.568 to -0.237)
+    players   own share +0.147 points of R² (90% +0.082 to +0.218)
+    opponent  own share -0.057 points of R² (90% -0.092 to -0.019)
+  succ: all five groups R² 0.0424
+    situation own share +3.518 points of R² (90% +3.356 to +3.687)
+    call      own share +0.282 points of R² (90% +0.230 to +0.333)
+    roles     own share +0.420 points of R² (90% +0.323 to +0.523)
+    players   own share +0.067 points of R² (90% +0.015 to +0.122)
+    opponent  own share -0.041 points of R² (90% -0.071 to -0.013)
+  W37: EPA with a planted role effect: all five groups R² 0.0139
+    situation own share +0.442 points of R² (90% +0.293 to +0.579)
+    call      own share +0.235 points of R² (90% +0.197 to +0.277)
+    roles     own share +0.569 points of R² (90% +0.379 to +0.775)
+    players   own share +0.137 points of R² (90% +0.071 to +0.205)
+    opponent  own share +0.012 points of R² (90% -0.033 to +0.055)
+  planted effect's share of variance 1.185 points; roles' share rose +0.972: recovered 82%
+  I846 pass rule (roles' own share interval above zero on EPA, planted effect recovered 50%+): FAIL
+
+== I845: the outcome-aware net, read backwards, on a fake league (real 2018-2020 lineups, real outcomes shuffled, skill planted in yards) ==
+plays 91,692, players 2,810 (777 offense and 812 defense with 300+ snaps scored); planted sd 0.6 yards a play = 0.076 EPA; play EPA sd 1.21
+  ridge on the raw outcome (EPA), alpha 300: recovered 53% of a true difference, rank r +0.74
+  ridge on the teacher's process read (turnover luck removed), alpha 100: recovered 74% of a true difference, rank r +0.78
+  the student net on the teacher's read, knockout credit: recovered 55% of a true difference, rank r +0.73
+  I845 pass rule for 'ridge on the teacher's process read (turnover luck removed)' (50%+ recovered, rank r .5+, more than raw ridge): PASS
+  I845 pass rule for 'net' (50%+ recovered, rank r .5+, more than raw ridge): FAIL
+  caution: here the luck the teacher removes (turnovers) is truly unrelated to skill; on real plays some turnovers are skill, so this is the method's best case

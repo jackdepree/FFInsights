@@ -1081,7 +1081,7 @@ projects:
   - id: known-truths
     name: Known truths (positive controls)
     phase: 1
-    status: exploring  # picked by the CEO 2026-12-13; kickoff 2026-12-15; hunches H255-H259 and ideas I834-I846 under test (the CEO, 2026-12-15: "Please proceed to test our ideas and hunches")
+    status: exploring  # picked by the CEO 2026-12-13; kickoff 2026-12-15; first look done 2026-12-15 (projects/known-truths/EXPLORATION.md, GO): H255 and H257 held, H256, H258 and H259 failed (proposed); I834, I835, I838 and I841 graduated, nine killed; I847-I848 open for the next look; the direction is the CEO's
     horizon: next
     cadence: [retrospective]
     depends_on: [data-layer]

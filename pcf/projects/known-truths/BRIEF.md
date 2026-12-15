@@ -1,6 +1,6 @@
 # Known truths: can our methods find what we already know?
 
-> **Status: kickoff 2026-12-15** (the CEO: "Let's do the known-truths kickoff"). The CEO's own idea (2026-12-12), made a project at retro 12 (2026-12-13): "I think this would be its own project as an experiment where we can have a set goal, but then along the way we can create hunches and ideas along the way." It's scored beside retro pitches as "the CEO's". Next: the CEO's hunches, then the draft brief and its tests. New numbers start at **H255, I834, F747** (W36; the highest on any branch were H254, I833, F746).
+> **Status: first look done 2026-12-15** ([EXPLORATION.md](EXPLORATION.md), GO). **Kickoff 2026-12-15** (the CEO: "Let's do the known-truths kickoff"). The CEO's own idea (2026-12-12), made a project at retro 12 (2026-12-13): "I think this would be its own project as an experiment where we can have a set goal, but then along the way we can create hunches and ideas along the way." It's scored beside retro pitches as "the CEO's". Next: the CEO's hunches, then the draft brief and its tests. New numbers start at **H255, I834, F747** (W36; the highest on any branch were H254, I833, F746).
 
 ## The question, as the CEO put it
 

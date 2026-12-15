@@ -1,0 +1,40 @@
+== I841, design 1: the carry r (a measure at s against s+1; found when its 90% interval, resampling pairs, sits above zero) ==
+  n   200: found r 0.02: 11%  r 0.05: 18%  r 0.08: 34%  r 0.1: 50%  r 0.15: 69%  r 0.2: 94%  r 0.3: 100%   -> 80% at r 0.2; the textbook says r 0.175
+  n   500: found r 0.02: 14%  r 0.05: 25%  r 0.08: 60%  r 0.1: 80%  r 0.15: 96%  r 0.2: 100%  r 0.3: 100%   -> 80% at r 0.1; the textbook says r 0.111
+  n  1000: found r 0.02: 16%  r 0.05: 48%  r 0.08: 83%  r 0.1: 97%  r 0.15: 100%  r 0.2: 100%  r 0.3: 100%   -> 80% at r 0.08; the textbook says r 0.079
+  n  3082: found r 0.02: 30%  r 0.05: 89%  r 0.08: 100%  r 0.1: 100%  r 0.15: 100%  r 0.2: 100%  r 0.3: 100%   -> 80% at r 0.05; the textbook says r 0.045
+
+== I841, design 2: the partial r beside a base, resampling teams (team-seasons 1999-2023; found when the 90% interval sits above zero) ==
+  n 797 team-seasons, 32 teams: found r 0.05: 47%  r 0.1: 85%  r 0.15: 100%  r 0.2: 100%  r 0.25: 100%  r 0.3: 100%  r 0.4: 100%   -> 80% at r 0.1; the textbook (rows independent) says r 0.088
+
+== I841, design 3: held-out error gain that beats all 19 shuffled copies (player board: next season's EPA a touch; fit to 2016, scored 2017-2023) ==
+  board 962 test rows: found r 0.02 (gain +0.03%): 23%  r 0.03 (gain +0.09%): 34%  r 0.05 (gain +0.29%): 59%  r 0.07 (gain +0.77%): 79%  r 0.1 (gain +1.54%): 93%  r 0.15 (gain +3.45%): 99%
+  -> 80% at a gain of +1.54% of the squared error
+
+== I841, design 4: an absence cost (margin on backup starts, beside the spread; found when the 90% interval sits below zero) ==
+  300 backup starts: found 0.5 points: 20%  1.0 points: 34%  1.5 points: 60%  2.0 points: 70%  3.0 points: 97%  4.0 points: 100%   -> 80% at 3.0 points
+  2126 backup starts: found 0.5 points: 47%  1.0 points: 92%  1.5 points: 100%  2.0 points: 100%  3.0 points: 100%  4.0 points: 100%   -> 80% at 1.0 points
+
+== I842: our kills re-read: could their tests see the size Claude wrote before the test? ==
+  killed rows: 282; with the expected middle written in the row: 16 (the rule asked for 30)
+  I817: middle +0.1 : no design or n to read it against; skipped
+  I818: middle +0.05 : no design or n to read it against; skipped
+  I824: middle +0.003 : no design or n to read it against; skipped
+  I810: middle +0.03 : no design or n to read it against; skipped
+  I811: r +0.12 at n 505: power 84%
+  I812: middle +0.05 : no design or n to read it against; skipped
+  I814: middle +0.03 : no design or n to read it against; skipped
+  I726: a +0.005% gain against the map's +1.54% (design 3, our board's size): power <50%  <- blind
+  I722: a +0.05% gain against the map's +1.54% (design 3, our board's size): power <50%  <- blind
+  I718: middle -0.01 : no design or n to read it against; skipped
+  I719: middle -0.05 : no design or n to read it against; skipped
+  I721: a +0.003% gain against the map's +1.54% (design 3, our board's size): power <50%  <- blind
+  I744: a +0.5% gain against the map's +1.54% (design 3, our board's size): power <50%  <- blind
+  I531: a +4.0% gain against the map's +1.54% (design 3, our board's size): power ≥80%
+  I430: a +0.15% gain against the map's +1.54% (design 3, our board's size): power <50%  <- blind
+  I260: a +0.4% gain against the map's +1.54% (design 3, our board's size): power <50%  <- blind
+  scored 8; blind (power under 50% at their own middle): 6 (75%)
+  I842 pass rule (of 30 sampled, 20%+ blind): UNCLEAR (fewer than 30 rows hold their size)
+
+  I841's bet: the median r-type middle among parsed kills is 0.050; design 1's 80% size at n 500 is r 0.1, design 2's is r 0.1
+  I841 pass rule (some design's 80% size bigger than the median expected size of the ideas it killed): PASS

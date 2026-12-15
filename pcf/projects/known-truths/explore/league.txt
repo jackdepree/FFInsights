@@ -1,0 +1,76 @@
+== I834: the 2015 extra-point move, read off the kicks (no dates given) ==
+  1999: 98.9%  2000: 99.1%  2001: 98.1%  2002: 98.1%  2003: 98.2%  2004: 99.0%  2005: 98.5%  2006: 98.8%  2007: 98.6%  2008: 99.2%  2009: 98.1%  2010: 98.8%  2011: 99.4%  2012: 99.4%  2013: 99.6%  2014: 99.3%  2015: 94.2%  2016: 93.6%  2017: 94.0%  2018: 94.3%  2019: 93.9%  2020: 93.0%  2021: 93.4%  2022: 94.6%  2023: 95.9%  2024: 95.8%
+  one break, no dates: the series splits before 2015; make rate 98.8% -> 94.3% (-4.6 points)
+  I834 pass rule (the break at 2015): PASS; 2014 -> 2015: -5.1 points
+
+== I835: the same move from two-point tries alone (kicks hidden) ==
+  tries per 100 touchdown tries: 2005: 4.4  2006: 3.2  2007: 4.6  2008: 5.1  2009: 4.7  2010: 3.9  2011: 4.0  2012: 4.3  2013: 5.2  2014: 4.5  2015: 7.2  2016: 8.1  2017: 7.0  2018: 9.5  2019: 8.5  2020: 8.9  2021: 10.9  2022: 9.1  2023: 9.8  2024: 9.8
+  largest one-season jump: 2015 (+2.7); 2015's jump +2.7; next largest: 2018 +2.5, 2021 +2.0, 2007 +1.4
+  I835 pass rule (largest jump lands at 2015): PASS
+  side: one break, no dates, on the try rate: before 2015
+
+== I836: empty stadiums at the margin and on EPA (each season's home edge, both teams' strength held fixed) ==
+  season: home edge in points (90%), in EPA a play
+  1999: +3.12 (+1.60 to +4.49)   +0.004
+  2000: +2.74 (+1.27 to +4.15)   -0.008
+  2001: +2.31 (+0.87 to +3.87)   +0.012
+  2002: +2.04 (+0.64 to +3.45)   -0.012
+  2003: +2.92 (+1.46 to +4.64)   +0.012
+  2004: +1.99 (+0.79 to +3.43)   -0.001
+  2005: +4.07 (+2.67 to +5.60)   +0.026
+  2006: +0.60 (-0.70 to +2.23)   -0.021
+  2007: +2.68 (+1.29 to +4.18)   +0.002
+  2008: +2.75 (+1.20 to +4.34)   +0.015
+  2009: +2.52 (+0.55 to +4.22)   +0.007
+  2010: +1.23 (-0.45 to +2.64)   -0.013
+  2011: +3.32 (+1.94 to +4.97)   +0.015
+  2012: +2.92 (+1.48 to +4.60)   +0.002
+  2013: +3.53 (+2.27 to +4.76)   +0.021
+  2014: +2.10 (+0.39 to +3.63)   -0.013
+  2015: +1.68 (+0.40 to +3.23)   +0.002
+  2016: +2.63 (+1.26 to +3.94)   +0.012
+  2017: +2.12 (+0.75 to +3.54)   -0.005
+  2018: +1.96 (+0.71 to +3.38)   +0.003
+  2019: -0.27 (-1.56 to +0.98)   -0.040
+  2020: +0.11 (-0.95 to +1.40)   -0.044
+  2021: +1.53 (+0.15 to +2.86)   -0.008
+  2022: +2.16 (+1.12 to +3.13)   +0.003
+  2023: +2.59 (+1.45 to +3.96)   +0.011
+  2024: +1.66 (+0.42 to +2.83)   -0.010
+  2020 rank (1 = lowest of 26): margin 2, EPA 1
+  2020 against 2010-2019: -2.01 points (90% -3.17 to -0.77); EPA -0.043
+  I836 pass rule (2020 lowest on both): FAIL
+  note: no neutral-site games; 2020 had some limited crowds. Elo's walk-forward history covers 2016 on only, so the season's own least-squares ratings stand in for Elo (both teams' strength held fixed).
+
+== I837: empty stadiums from the flags: the away offense's pre-snap penalties ==
+  away minus home false starts and delays a game: 1999: +0.34  2000: +0.08  2001: +0.19  2002: +0.04  2003: +0.44  2004: +0.51  2005: +0.26  2006: +0.23  2007: +0.31  2008: +0.09  2009: +0.04  2010: -0.09  2011: +0.20  2012: -0.01  2013: +0.04  2014: +0.04  2015: -0.04  2016: -0.04  2017: +0.02  2018: -0.07  2019: +0.01  2020: +0.15  2021: +0.09  2022: +0.09  2023: +0.07  2024: +0.06
+  2020 rank (1 = smallest of 26): 18; 2020 against 2010-2019: +0.14 a game (90% -0.02 to +0.31)
+  I837 pass rule (2020 smallest): FAIL
+
+== I838: wind on long kicks, from Open-Meteo's gusts in place of the schedule's wind ==
+  45+ yard field goals outdoors with both measures: 4,736; r schedule wind with gusts +0.66
+  wind: -1.43 points of make rate per 5 mph (90% -2.49 to -0.14)
+  gust: -1.72 points of make rate per 5 mph (90% -2.55 to -0.94)
+  I838 pass rule (gusts below zero, inside the schedule wind's interval): PASS
+
+== I840: a new play-caller changes the calls ==
+  team-seasons 2007-2024: 202 with a new head coach or coordinator, 270 without
+  neutral pass rate moved (points, absolute): new 4.83, same 4.55; difference +0.28 (90% -0.36 to +0.90)
+  I840 pass rule (interval above zero): FAIL
+  stand-in: who calls the plays isn't in free data; a new head coach or a new opening offensive coordinator stands in
+
+== I843: three known zeros (negative controls), each through a partial r with its interval and 19 shuffled copies ==
+  (a) jersey number on next season's EPA a touch (3,082 player pairs): r +0.185 (90% +0.157 to +0.212); shuffled band -0.040 to +0.039
+      side, with position held fixed (WR, RB, TE; 2,967): r +0.165 (90% +0.134 to +0.193); shuffled band -0.033 to +0.032
+  (b) the opposing punter's last-season average on pass EPA a dropback (10,553 team-games): r +0.015 (90% -0.003 to +0.033); shuffled band -0.020 to +0.019
+  (c) alphabetical order on the margin beside the spread (6,695 games): r -0.002 (90% -0.021 to +0.018); shuffled band -0.016 to +0.024
+  I843 pass rule (all three inside the interval and the shuffled band): FAIL (2 of 3)
+  W37: planted +0.15 points a name-step into (c): r +0.167 (90% +0.148 to +0.187); shuffled band -0.027 to +0.014
+
+== I844: the hidden-date contest: 30 league weekly rates, no dates, one changepoint method ==
+  32 measures over 446 weeks: pass_rate, shotgun, no_huddle, epa, success, sack, int_, fum, ypa, ypc, air, fourth_go, plays, pen, fs, dpi, hold, rtp, xp, two, fg, fg_dist, punts, tb, ret, onside, kos, hw, hm, ot, tie, pts
+  touchback rate by season: 1999: 10%  2000: 9%  2001: 9%  2002: 8%  2003: 8%  2004: 8%  2005: 9%  2006: 13%  2007: 12%  2008: 14%  2009: 16%  2010: 16%  2011: 43%  2012: 44%  2013: 49%  2014: 50%  2015: 56%  2016: 58%  2017: 57%  2018: 61%  2019: 61%  2020: 61%  2021: 57%  2022: 60%  2023: 73%  2024: 64%
+  break seasons found (measures): 1999 (1: tb); 2001 (6: epa, success, ypc, plays...); 2002 (1: fs); 2003 (5: pass_rate, no_huddle, plays, dpi...); 2004 (3: pen, fg, ret); 2005 (3: shotgun, ypa, hold); 2006 (6: shotgun, no_huddle, sack, pen...); 2007 (7: shotgun, epa, success, hold...); 2008 (1: shotgun); 2009 (4: shotgun, int_, fs, dpi); 2010 (5: pass_rate, fum, air, plays...); 2011 (4: shotgun, no_huddle, fg_dist, tb); 2012 (3: shotgun, fs, two); 2013 (6: pass_rate, shotgun, no_huddle, air...); 2014 (3: pen, tb, tb); 2015 (8: shotgun, success, ypc, xp...); 2016 (5: no_huddle, xp, xp, ret...); 2017 (5: shotgun, fourth_go, fg_dist, punts...); 2018 (8: pass_rate, shotgun, sack, air...); 2019 (5: sack, plays, pen, rtp...); 2020 (1: no_huddle); 2021 (6: shotgun, no_huddle, plays, pen...)
+  true breaks found within one season: 7 of 9 [2011, 2015, 2016, 2017, 2018, 2020, 2021]; exactly: 7 of 9 [2011, 2015, 2016, 2017, 2018, 2020, 2021]; false breaks: 11 [1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2013]
+  I844 pass rule (6+ of 9 within one season, 2 or fewer false): FAIL
+  caution: with breaks in 2011 and 2015-2024, 'within one season' covers 2010-2025 but for 2013; only 1999-2009 and 2013 can be false

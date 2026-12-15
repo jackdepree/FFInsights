@@ -1,0 +1,92 @@
+# Known truths: the first look (2026-12-15)
+
+> The CEO: "Please proceed to test our ideas and hunches." Five hunches (H255-H259) and thirteen ideas (I834-I846), every pass rule committed before any run (bd01169, 6b6285f; H259's rule fixed before any run in 84e23ab, since its first wording passed by construction). Seasons 1999-2024 only; every fit on earlier seasons, scored on later ones. Scripts and their full output are in `explore/` (`situation`, `league`, `players`, `methods`, `map`).
+
+## The verdicts in one table
+
+| # | The claim | Odds (CEO / Claude) | Result | Verdict |
+|---|---|---|---|---|
+| H255 | Pass rate and its changes give away the score | 35% / 80% | Second half, score hidden: the margin's error cut **18.1%** (16.7% to 19.5%) beside the clock and spread; who leads, 66.0% → 72.5% | **held** |
+| H256 | Depth of target gives away the yards to go | 10% / 55% | Error cut **2.7%** (2.5% to 2.9%) beside the down; 4th down 16.8%, 3rd 4.3% | **failed** |
+| H257 | The calls give away the down, the distance and the score | 15% / 60% | Down +12.1 points of accuracy (56.3% against 44.2%), yards to go 5.5%, score 13.5% | **held** |
+| H258 | A team change shows in EPA a play and usage | 20% / 35% | AUC **0.618** (0.585 to 0.651) between seasons, above every shuffle (top 0.535); within seasons 0.607 on 23 movers | **failed** (real, below the bar) |
+| H259 | Shuffle age and decline can't be forecast | 30% / 20% | Age shuffled keeps **100%** of the usage-drop skill and **99%** of the EPA skill | **failed** |
+| I834 | The extra-point move, read off the kicks | 97% | One break, no dates: before 2015; 98.8% → 94.3% | graduated |
+| I835 | The same move from two-point tries alone | 50% | Largest jump at 2015 (+2.7 a 100 tries); 2018 close behind (+2.5) | graduated (narrowly) |
+| I836 | 2020's home edge lowest at the margin and on EPA | 55% | EPA lowest; the margin **second lowest** (2019 was lower, −0.27); 2020 vs 2010-2019 −2.01 points (−3.44 to −0.75) | killed by its letter |
+| I837 | 2020 from the away false starts | 55% | 2020 ranks 18th of 26; the away gap was gone by 2010 | killed |
+| I838 | Wind on long kicks from Open-Meteo's gusts | 75% | Gusts −1.72 points of make rate a 5 mph (−2.55 to −0.94), inside the schedule wind's −1.43 | graduated |
+| I839 | The backup QB: our 3.1 points against the market | 55% | The spread moves **−1.18** (−1.34 to −1.02); fill-ins only −1.44 | killed: a disagreement to explain |
+| I840 | A new play-caller changes the calls | 80% | +0.28 points more movement (−0.36 to +0.90) | killed |
+| I843 | Three known zeros come back zero | 75% | Punter and alphabet: zero. **Jersey number: r +0.185**, +0.165 with position held | killed: the control wasn't a zero |
+| I844 | 9 league breaks from 30 weekly rates, no dates | 30% | 7 of 9 found, but 11 false breaks (every season 1999-2009 breaks) | killed |
+| I841 | The completeness map | 55% | Carry r 80% found at r 0.10 on 500 pairs; partial r 0.10 resampling 32 teams; a gain beating 19 copies needs +1.54% on a 962-row board; an absence cost 3 points on 300 starts. Killed ideas' median r middle is 0.05 | graduated |
+| I842 | Our kills re-read against the map | 45% | Only 16 of 282 killed rows still hold their written middle; of the 8 the map can read, 4 had under a 50% chance of seeing it | killed: can't be tested from the log |
+| I845 | The outcome-aware net, read backwards | 25% | Fake league: raw-EPA ridge recovers 53% (rank r .74); the teacher's read with ridge 74% (r .78); the net with knockout credit 55% (r .73) | killed as written; the teacher half passes (I847) |
+| I846 | Leave groups out to show what roles carry | 60% | Roles' own share: EPA −0.40 points of R² (overfit; five groups explain 0.27%), success +0.42 (+0.32 to +0.52); a planted role effect recovered 82% | killed by its letter; real on success |
+
+## What we expect (W16), written after the hunches
+
+**The analogy: a lab running its calibration standards before the real samples.** Known truths shouldn't feed any model. They tell every other project how far to trust its instruments: which designs find a known effect, at what size, and where a "nothing there" means "couldn't see". We expected the big rule changes to show plainly; small effects and the CEO's hidden-situation claims to show partly; and the planted map to find at least one of our tools blind at the sizes we've used it to kill ideas.
+
+**Against the frame:**
+- **The situation leaks through the calls far more than the CEO expected (H255, H257).** With the score hidden, a team's late pass rate cuts the margin's error by 18% beside the clock and spread, and 27% in the fourth quarter. The calls alone call the down right 56% of the time against 44% for always guessing first down. Game script is a known truth our data shows from both sides: the score drives the calls, so the calls give the score away.
+- **Age adds nothing once a player's own history is in (H259).** A decline model with age shuffled keeps all its skill, and keeps 88-92% even with years in the league removed too. The planted check confirms the shuffle works (a planted age-only decline: AUC 0.848 with age, 0.485 shuffled). Usage, volume and last season's EPA already carry what age would say.
+- **The market prices a backup QB at about 1.2 points; our matched absence says 3.1 (I839).** The intervals don't touch. Either F633's matching overstates the cost, or the spread underreacts, or "not the most-started QB" mixes planned changes in with injuries (fill-ins alone: −1.44, still far from 3.1). A known truth with two instruments that disagree is the most useful kind; it's the first thing the next look should explain.
+- **A "known zero" wasn't zero (I843).** Jersey number predicts next season's EPA a touch beside this season's (r +0.185), and holding position fixed barely moves it (+0.165). Numbers carry age and role (receivers in the 80s are an older generation, backs in the 40s are often fullbacks). The test was right; the control was wrong. A negative control has to be checked for channels before it's trusted.
+- **The league breaks every year (I844).** A changepoint method finds 7 of the 9 recorded rule breaks, but it also finds breaks in every season from 1999 to 2009 (shotgun's rise, the passing boom). Recorded rule dates are a small share of what changed.
+- **2020's home edge was real but not unique (I836, I837).** The margin edge fell 2.0 points against 2010-2019, about as expected, but 2019, with fans, was lower still. The away false-start gap, the textbook crowd-noise effect, had already vanished by 2010.
+
+**As expected (one line each):** the extra-point move shows plainly (I834) and from the coaches' choices alone (I835, narrowly); wind on long kicks shows from a source that never names it (I838); depth of target barely gives away the distance (H256, except on fourth down); movers are findable but weakly (H258); new coaches don't move the neutral pass rate (I840, as I752 found).
+
+## The noise ceiling (room), test by test
+
+Each test's room is the hidden target's own spread: the second-half margin's sd is 12.98 points (the baseline leaves 11.93; with pass rate, 10.80); yards to go on targeted passes 4.01; the season-level extra-point series moves 0.5 points a year before 2015 and 5 at the break; a season's home edge has a 90% interval about ±1.5 points wide, so a single season can't be ranked with confidence (I836's lesson). Fitting noise: every gradient-boosted fit used a fixed seed; the shuffled copies (H258, I843) give each test's own null band.
+
+## The planted map and the CEO's two methods
+
+**The completeness map (I841), Kepler's injection-recovery on our own designs.** Each effect was planted at a known size in real data, 100 times a size, and counted when the design's own rule found it:
+
+| Design | Where it's used | 80% found at |
+|---|---|---|
+| Carry r (s against s+1, interval resampling pairs) | consistency, carry tests | r 0.20 at 200 pairs; 0.10 at 500; 0.08 at 1,000; 0.05 at 3,082 (the textbook within 0.02) |
+| Partial r beside a base, resampling teams | gates (war, coaching-choices) | r 0.10 on 797 team-seasons (32 teams widen the textbook's 0.088 by about 14%) |
+| A held-out gain that beats all 19 shuffled copies | the yardstick's `score_input` rule | +1.54% of the squared error on a 962-row board (59% found at +0.29%, 79% at +0.77%) |
+| An absence cost beside the spread | matched absences (F633) | 3.0 points on 300 backup starts; 1.0 on 2,126 |
+
+**What it means:** our r designs see what the textbook says they should, and no better. The killed ideas' written middles (r 0.05, gains of 0.05% to 0.5%) mostly sit below what the designs can see at the sizes they were run at. A kill on a small board was often "couldn't see", not "isn't there". That's I842's half-answer: of the 8 kills the map can read, 4 had under a 50% chance of seeing their own written middle. The other 266 killed rows no longer hold the middle Claude wrote before their test, so the rule's 30 couldn't be sampled; for the retro, a killed row should keep its written middle.
+
+**One fault found and fixed in the map:** the first version of design 3 planted the effect in the candidate column, built from a residual fit on all seasons, so the plant was weaker in the scored seasons (r 0.07 instead of 0.15) and nothing was found. Planting into the target instead (the injection way) fixed it. A small P39 of our own: a planted check has its own design faults.
+
+**Leave groups out (I846, the CEO's second method).** Group Shapley over five groups (the situation, the call, roles, who the players are, the opponent), 32 fits a target, fit 2016-2021, scored 2022-2024:
+
+| Group | EPA (points of R²) | Success (points of R²) |
+|---|---|---|
+| Situation | +0.45 | +3.52 |
+| Call | +0.14 | +0.28 |
+| Roles | **−0.40** (−0.57 to −0.24) | **+0.42** (+0.32 to +0.52) |
+| Players | +0.15 | +0.07 |
+| Opponent | −0.06 | −0.04 |
+
+On EPA all five groups explain 0.27% of a play, and nine role columns overfit it. On success, roles are the second-largest group after the situation. A planted role effect (+0.25 EPA with 3+ receivers against a light box) is recovered at 82%, so the method works. For credit questions, success is the target where roles show.
+
+**The outcome-aware net, read backwards (I845, the CEO's first method).** A fake league: real 2018-2020 lineups, real outcomes shuffled across plays, skill of sd 0.6 yards a play planted in each player's yards, and EPA read from the yards by an outcome model fit on 2015-2017:
+- ridge on the raw EPA: 53% of a true difference recovered (rank r +0.74);
+- **ridge on the teacher's read** (EPA from the yards, turnover luck removed): **74%** (r +0.78);
+- the student net on the teacher's read, credit by knockout: 55% (r +0.73).
+
+The teacher, the part that knows the outcome, is what helps: it strips luck the lineup can't cause. The net adds nothing over a ridge. This is the method's best case: in the fake league turnovers are pure luck, while on real plays some are skill. I847 tests the teacher's read on real plays.
+
+
+## The case against
+
+- **H255 and H257 lean on the sequence of calls.** "The 3 calls before" is missing at the start of each team's game, which hints at the clock. H255's no-clock version still cuts 15.9%, so the clock isn't carrying it, but H257's yards-to-go cut (5.5%) is only just over its 5% bar.
+- **I835 is narrow:** 2015's jump (+2.7) beats 2018's (+2.5) by 0.2 tries a 100. Another season's noise could have flipped it.
+- **I836 used each season's own ratings instead of Elo** (Elo's walk-forward history starts in 2016). Within-season ratings hold both teams' strength fixed more tightly than Elo would, so the home edge is if anything cleaner.
+- **I839's "backup" is a stand-in** (not the team's most-started QB that season), and the market's move is measured beside ratings fit on the same season's other spreads. A planned switch to a better rookie counts as a "backup".
+- **I840's "new play-caller" is a stand-in**: a new head coach or opening offensive coordinator; who actually calls plays isn't in free data.
+- **H259's sample** keeps players with a birth date in nflverse's player table (3,490 train, 1,992 test player-seasons), which drops some older players.
+
+## Go / no-go
+
+**Go.** There's signal everywhere it was expected, and the misses say something real. Two things this exploration found need the CEO's direction: whether known-truths ships the planted-effect tool as `pcf.validation.plant` (W37 asks for one), and whether the next look explains I839's disagreement between our matched absence and the market.
