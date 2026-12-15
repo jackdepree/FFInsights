@@ -1088,6 +1088,16 @@ projects:
     summary: "An experiment (the CEO's idea, 2026-12-12: can a system rediscover something we know to be true, with the causal data removed and adjacent data in its place?). Positive controls and planted effects of known size, so every causal design is checked where the answer is known (LaLonde, 1986). The CEO, 2026-12-13: 'I think this would be its own project as an experiment where we can have a set goal, but then along the way we can create hunches and ideas along the way.'"
     brief: projects/known-truths/BRIEF.md
 
+  - id: expectation-audit
+    name: Expectation audit (leaks, predictability and conditionals)
+    phase: 1
+    status: idea  # kickoff 2026-12-15 in the build chat (the CEO deleted the strategy chat); hunches H260-H261, ideas I873-I876; confidences asked
+    horizon: next
+    cadence: [in_season, retrospective]  # open: the live-now variant is in_season; the audit itself is a check
+    depends_on: [context-live, context-retro, pace, opportunity-quality]
+    summary: "The CEO's kickoff, 2026-12-15: list every expected measure PCF reads (ours and nflverse's), test each for the in-sample leak (nflverse's models are fit through 2019), rebuild the leaky ones point-in-time as pcf_xpass was, and map which outcomes have no expectation yet. The inventory found nflverse's xpass still read in tendencies (schemes-v2, td-expert) and stabilization (I874). Hunches: H260 (the expectations that matter sit at an R-squared of about 0.20 to 0.80), H261 (condition too-random outcomes on an event within the play, e.g. rush yards given contact). The CEO's decision: a live-now context on next-day play-by-play, so it can forecast the coming week (\"Yes I think it would be smart to use the next day play by play data to forecast the upcoming week instead of two weeks in advance\")."
+    brief: projects/expectation-audit/BRIEF.md
+
   - id: crowd
     name: Crowd expert
     phase: 1
