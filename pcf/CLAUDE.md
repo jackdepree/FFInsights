@@ -119,7 +119,7 @@ Both kinds go in [`projects/CONSISTENCY.md`](projects/CONSISTENCY.md):
 
 **One yardstick for incremental gains** (CEO, 2026-11-15; planned as `crude-forecaster` in the registry). PCF is many models feeding several products: general forecasts and diagnostics, summarized betting advice, a dashboard, a website. Until those exist, a crude and simple forecaster stands in for them, so every idea, hunch and expert can be scored the same way: what does it add to the crude forecast of yards (players' passing, rushing and receiving; a team's gained and allowed)? Yards only for now; fantasy points and game results can be added later (CEO, 2026-11-15). An expert's own no-noise target still decides whether it ships (rule k); the yardstick says how much it's worth downstream.
 
-**Two kinds of session** (CEO, 2026-11-15). The **strategy chat** holds the vision, project selection, retros, kickoffs, hunches, explorations and briefs, and stops at an agreed brief. Each **build** happens in its own session, which starts from the project's files (`BRIEF.md`, `EXPLORATION.md`, the registry) and nothing else, so every decision must be in those files before the handoff. A hunch that comes up during a build is still recorded there and then, in the same `HUNCHES.md`. The CEO's spot-check and the merge happen in the build session.
+**Two orchestrator chats, and sessions under them** (the CEO, 2026-12-16). Two Opus chats run indefinitely and only plan and manage. The **strategy chat** follows [`STRATEGY.md`](STRATEGY.md): brainstorms, kickoffs, hunches, explorations, briefs and retros with the CEO. The **build chat** follows [`BUILD.md`](BUILD.md): builds, night batches, reviews, spot-checks and merges. Both send the actual work (code, runs, tests, debugging, drafts) to Sonnet sessions they start, and archive each one once its work is reviewed. The CEO talks only to the two orchestrators. **If you are one of them, re-read your file after every compaction.** Files are the handoff and the memory: every decision goes into the project's files as it's made, and a session starts from those files and its brief. A hunch that comes up during a build is still recorded there and then, in the same `HUNCHES.md`.
 
 **Assumptions first.** For any idea the CEO brings, Claude first states its assumptions, limitations and advantages, plus a simpler alternative if there is one. Then Claude recommends, and builds on the CEO's go. Claude pushes back when an idea won't work as stated.
 
@@ -198,6 +198,8 @@ Items marked *(planned)* don't exist yet. The full code layout is in [`docs/ARCH
 ```
 pcf/
   CLAUDE.md           ← this charter
+  STRATEGY.md         the strategy chat's role file
+  BUILD.md            the build chat's role file
   docs/               project-wide docs, linked below
     decisions/        one short note per technical decision, with the reason
   projects/
