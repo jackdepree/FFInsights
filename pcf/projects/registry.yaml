@@ -32,7 +32,7 @@ projects:
   - id: odds-collection
     name: Betting-line collection
     phase: 0
-    status: building
+    status: building  # an ongoing task, not a build in the build chat's queue (the CEO, 2026-12-17)
     horizon: now
     depends_on: []
     summary: Collect game and player-prop lines weekly from free odds-API tiers and public JSON endpoints (no scraping). Time-sensitive, since every missed week is lost.
@@ -246,7 +246,7 @@ projects:
   - id: live-experts
     name: Live runs for the finished experts
     phase: 0
-    status: building
+    status: building  # an ongoing task, not a build in the build chat's queue (the CEO, 2026-12-17)
     horizon: now
     cadence: [in_season]
     depends_on: [prediction-ledger, elo, schemes-v2]
@@ -1022,7 +1022,7 @@ projects:
   - id: draft-slot
     name: Draft slot
     phase: 1
-    status: validating  # built 2026-12-13 (RESULTS.md): I744 failed, so the rookie usage prior. The CEO, 2026-12-13: ship it flagged (the chance of any snap is 4.3 points off, bar 3; I760), no vetoes, the vault stays closed, spot-check H217 (SPOT_CHECK.md: held in part). Awaiting the merge
+    status: done  # built 2026-12-13 (RESULTS.md): I744 failed, so the rookie usage prior; merged 2026-12-13 (the CEO: "Yes merge into main now"). Ships flagged (the chance of any snap is 4.3 points off, bar 3; I760), no vetoes, the vault stays closed, spot-check H217 (SPOT_CHECK.md: held in part)
     horizon: next
     cadence: [offseason_events]
     depends_on: [data-layer, grain-tables, timeline]
@@ -1032,15 +1032,16 @@ projects:
       inputs: "draft_pick.pick, contract.signed, player_game (roster, snaps, stats)"
       outputs: "outputs/draft-slot/<run_id>/: history.parquet (classes 2014-2024), live.parquet (class 2026), team_intent.parquet; draft_slot_rel_usage and draft_slot_usage with mean, q10, q50, q90 and spike parts"
       grain: "drafted player x career year 1-4"
+      interval: "yearly, after the draft"
       cadence: "offseason_events (yearly, after the draft)"
       known_at: "the day after the draft"
-      use: "a rookie and early-career snap prior with ranges; for RB, WR and TE opportunities the pick alone is as good"
+      how_to_use: "a rookie and early-career snap prior with ranges; for RB, WR and TE opportunities the pick alone is as good"
       feeds: "player-opportunity (rookie rows), prospects, dynasty-values, the offseason board"
 
   - id: coaching-choices
     name: Coaching choices
     phase: 1
-    status: validating  # built 2026-12-13: the causal gate I752 failed, so a descriptive coach card; the CEO's answers 2026-12-13 (H225 closed failed, descriptive for now, no vetoes, spot-check I752 done: re-hired head coaches carry their habits, a lead; I782, I783 to game-simulator). Awaiting the merge
+    status: done  # built 2026-12-13; merged 2026-12-13 (the CEO: "Please merge into main now"). Descriptive coach card (the causal gate I752 failed), H225 closed failed, no vetoes, spot-check I752 done: re-hired head coaches carry their habits, a lead; I782, I783 to game-simulator
     horizon: next
     cadence: [retrospective, offseason_events]
     depends_on: [data-layer, timeline, snap-leverage]
