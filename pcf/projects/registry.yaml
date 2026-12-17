@@ -1091,7 +1091,7 @@ projects:
   - id: expectation-audit
     name: Expectation audit (leaks, predictability and conditionals)
     phase: 1
-    status: validating  # built 2026-12-17 (RESULTS.md); the CEO, 2026-12-17, on td-expert's fired rule: "Keep the swap". on stabilization's xYAC: "Keep nflverse's". Live-now, what H260 means by "matters" and the spot-check wait for the CEO
+    status: validating  # built 2026-12-17 (RESULTS.md); the CEO, 2026-12-17, on td-expert's fired rule: "Keep the swap". on stabilization's xYAC: "Keep nflverse's". live-now: "No, leave it dropped"; H260 closed failed (W39). The spot-check waits for the CEO.
     horizon: next
     cadence: [in_season]  # live-now dropped by the brief's rule (F850)
     depends_on: [context-live, context-retro, pace, opportunity-quality]

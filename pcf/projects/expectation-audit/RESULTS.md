@@ -23,7 +23,7 @@ The rule said a swap ships unless a consumer is **clearly worse**. Three of td-e
 | Leakage | the rebuilt expectations fit earlier seasons only; scripts run sealed to 2024 |
 | Vault | not opened |
 | Tests | 1110 passed before the last script fixes (scripts only, no package code since) |
-| CEO spot-check | a new pick proposed in [SPOT_CHECK.md](SPOT_CHECK.md) (H260's verdict), not done |
+| CEO spot-check | a new pick proposed in [SPOT_CHECK.md](SPOT_CHECK.md) (the evidence behind H260's verdict), not done |
 
 ## What changed, consumer by consumer
 | Consumer | Swap | Result |
@@ -41,7 +41,7 @@ The rule said a swap ships unless a consumer is **clearly worse**. Three of td-e
 ## Hunch verdicts
 | # | Hunch | Verdict | Evidence |
 |---|---|---|---|
-| H260 | Expectations with R² 0.20 to 0.80 matter most (CEO 25%) | **failed (proposed)** | over-expected measures that pay on the yardstick: play level 0 of 3 in the band, 3 of 15 outside; game sums 4 of 15 in, 1 of 3 outside. The ones that pay at both levels are the QB's dropback yards, success and first downs (+0.6% to +1.0%), whatever their R². Real? no. Pays? no |
+| H260 | Expectations with R² 0.20 to 0.80 matter most (CEO 25%) | **failed** (closed 2026-12-17, W39) | over-expected measures that pay on the yardstick: play level 0 of 3 in the band, 3 of 15 outside; game sums 4 of 15 in, 1 of 3 outside. The ones that pay at both levels are the QB's dropback yards, success and first downs (+0.6% to +1.0%), whatever their R². Real? no. Pays? no |
 | H261 | Conditionals rescue too-random outcomes (CEO 35%) | failed (proposed by the exploration) | unchanged by the build |
 
 ## Findings
@@ -129,8 +129,8 @@ All in [decision 0101](../../docs/decisions/0101-expectation-audit.md), and keep
 
 **Champions:** no `champion` field changes.
 
-## Open questions for the CEO
+## Questions for the CEO (all closed, 2026-12-17)
 1. ~~td-expert: keep the swap (what's built), or apply the rule strictly?~~ **Answered 2026-12-17:** "Keep the swap".
 2. ~~stabilization: keep nflverse's yards-after-catch expectation (the rule), or ship ours on the leak argument?~~ **Answered 2026-12-17:** "Keep nflverse's". The leak argument stays in "The case against".
-3. Live-now is dropped by the rule you agreed. Is there a football reason to build it anyway?
-4. For H260's sake: when you say an expectation "matters", do you mean its over-expected number helps a forecast (what I tested), or something else, such as telling a story about a player?
+3. ~~Live-now is dropped by the rule you agreed. Is there a football reason to build it anyway?~~ **Answered 2026-12-17:** "No, leave it dropped".
+4. ~~For H260's sake: when you say an expectation "matters", do you mean its over-expected number helps a forecast (what I tested), or something else, such as telling a story about a player?~~ **Closed with H260, 2026-12-17:** put to the CEO explicitly; the reply raised no objection, so H260 closed as failed (W39). No separate definition of "matters" was recorded.
