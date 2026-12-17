@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17 · **Brief:** [BRIEF.md](BRIEF.md) · **Odds and pass rules:** [build/BUILD_BETS.md](build/BUILD_BETS.md), committed before any run · **Decision:** [0101](../../docs/decisions/0101-expectation-audit.md) · **Champion:** none (an audit; no model of its own)
 
-**One rule written before the runs fired and was not followed.** See "One call for you" below before merging.
+**One rule written before the runs fired on td-expert; the CEO approved the exception** (2026-12-17: "Keep the swap"). See below.
 
 ## In short
 PCF's own expected yards after the catch (walk-forward, so it never sees the season it scores) replaces nflverse's in opportunity-quality and qb-talent, and our expected pass chance replaces nflverse's `xpass` everywhere. Almost nothing downstream moves. Expected points, win chance and completion chance stay nflverse's. Live-now is dropped.
@@ -11,10 +11,10 @@ PCF's own expected yards after the catch (walk-forward, so it never sees the sea
 - **Matched:** the swaps barely move rankings; our own expectations needed no work.
 - **Went against it:** stabilization's next-season yards-after-catch forecast got clearly worse on our expectation (only in target seasons to 2019), so it keeps nflverse's. Its team pass-rate-over-expected now ships a next-season forecast where it shipped the average. Live-now keeps far less than the two thirds lost that we expected: nearly all of the calls' gain is lost.
 
-## One call for you
+## The approved exception (td-expert)
 The rule said a swap ships unless a consumer is **clearly worse**. Three of td-expert's rest-of-season forecasts are clearly worse on the new pass-rate column, by 0.01% to 0.04% of their loss (the other four tie; mean forecasts move about 0.1% to 0.3%).
-- **What I did:** kept the swap anyway. The brief ordered it, the column is shared with schemes-v2, and the old side had a small look-ahead (nflverse's `xpass` saw the seasons it was scored on), so losing that edge is expected. That last argument came after the result.
-- **If you apply the rule strictly:** td-expert needs its own nflverse column beside ours in `team_game.tendencies`.
+- **Decided:** keep the swap. The CEO, 2026-12-17: "Keep the swap". No second, nflverse pass column for td-expert.
+- **The case as it was put:** the brief ordered the swap, the column is shared with schemes-v2, and the old side had a small look-ahead (nflverse's `xpass` saw the seasons it was scored on), so losing that edge is expected. That last argument came after the result.
 
 ## Checks
 | Check | Result |
@@ -111,7 +111,7 @@ Step 4's inputs: [build/gains_by_season.csv](build/gains_by_season.csv). F854's 
 | I878 | 55% | failed |
 
 ## Technical calls (for veto at merge)
-All in [decision 0101](../../docs/decisions/0101-expectation-audit.md), and keeping the swap for td-expert above.
+All in [decision 0101](../../docs/decisions/0101-expectation-audit.md), and keeping the swap for td-expert above (approved by the CEO, 2026-12-17).
 
 ## Interface card
 | | |
@@ -130,7 +130,7 @@ All in [decision 0101](../../docs/decisions/0101-expectation-audit.md), and keep
 **Champions:** no `champion` field changes.
 
 ## Open questions for the CEO
-1. td-expert: keep the swap (what's built), or apply the rule strictly?
+1. ~~td-expert: keep the swap (what's built), or apply the rule strictly?~~ **Answered 2026-12-17:** "Keep the swap".
 2. stabilization: keep nflverse's yards-after-catch expectation (the rule), or ship ours on the leak argument?
 3. Live-now is dropped by the rule you agreed. Is there a football reason to build it anyway?
 4. For H260's sake: when you say an expectation "matters", do you mean its over-expected number helps a forecast (what I tested), or something else, such as telling a story about a player?
