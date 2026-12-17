@@ -144,7 +144,9 @@ def overlap(m: pl.DataFrame, rooms: dict, team_of: list, cols: list[str]) -> np.
 
 def mover_test(out: Out, m: pl.DataFrame, room: pl.DataFrame):
     rooms = {}
-    for (s, t), g in room.group_by(["season", "team"]):
+    for (s, t), g in room.sort("season", "team", "gsis_id").group_by(
+        ["season", "team"], maintain_order=True
+    ):
         rooms[(s, t)] = {
             "ids": g["gsis_id"].to_numpy(),
             "w": g["tgt"].to_numpy(),
@@ -276,13 +278,14 @@ def absence_test(out: Out, games: pl.DataFrame, wk: pl.DataFrame, pc: pl.DataFra
         wk1.filter(c("position").is_in(["WR", "TE"]))
         .join(ss, on=["gsis_id", "season", "team"])
         .filter((c("usual") >= 0.05) & (c("season") >= 2017))
+        .sort("season", "team", "gsis_id")
     )
     cc = [f"c_{k}" for k in KEYS]
     codev = {
         (r[0], r[1]): np.array(r[2:], float)
         for r in pc.select("gsis_id", "season", *cc).iter_rows()
     }
-    g17 = games.filter(c("season") >= 2017)
+    g17 = games.filter(c("season") >= 2017).sort("season", "team", "game_id", "gsis_id")
     played = {
         (t, g): set(ids)
         for (t, g), ids in (
