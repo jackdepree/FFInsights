@@ -14,8 +14,8 @@ only, and each player-game's chances summed.
 - **Fit on earlier seasons only:** up to 10 regular seasons before, never fewer than 3, from
   `FIRST_FIT` (2009: before it the play-by-play lists mostly completed targets, td-expert's F1), so
   expected values start in 2012. Fits are cached per season, keyed by `MODEL_VERSION`.
-- **Yards after the catch over expected:** on a completion, `yards_after_catch - xyac_mean_yardage`
-  (nflverse's own expectation).
+- **Yards after the catch over expected:** on a completion, `yards_after_catch - pcf_xyac`, PCF's
+  expectation fit on earlier seasons only (`catch_expected`; nflverse's was fit on every season).
 
 Builders are pure: rows in, rows out. Column names carry the `oq_` prefix, so they never clash
 with the play-by-play's or the player stats' own.
@@ -40,7 +40,7 @@ PBP_COLUMNS = [
     "game_id", "play_id", "season", "season_type", "play_type", "two_point_attempt", "sack",
     "rush", "receiver_player_id", "rusher_player_id", "td_player_id", "touchdown",
     "complete_pass", "yards_gained", "air_yards", "pass_location", "run_location", "run_gap",
-    "yards_after_catch", "xyac_mean_yardage", "yardline_100", "down", "ydstogo", "goal_to_go",
+    "yards_after_catch", "yardline_100", "down", "ydstogo", "goal_to_go",
     "shotgun", "no_huddle", "qtr", "half_seconds_remaining", "score_differential",
 ]  # fmt: skip
 SITUATION = [
@@ -75,9 +75,10 @@ DEEP = 20  # a target thrown 20+ yards downfield
 
 
 def chance_rows(pbp: pl.DataFrame, roster: pl.DataFrame) -> pl.DataFrame:
-    """Play-by-play (`PBP_COLUMNS`) and the roster part (gsis_id, game_id, position) → one row per
-    chance by a RB, WR or TE: keys, the player, kind, position (and its code `pos`), the situation
-    inputs as floats, and what the chance earned (catch, yards, td; yac_oe on completions)."""
+    """Play-by-play (`PBP_COLUMNS`, plus `pcf_xyac`) and the roster part (gsis_id, game_id,
+    position) → one row per chance by a RB, WR or TE: keys, the player, kind, position (and its
+    code `pos`), the situation inputs as floats, and what the chance earned (catch, yards, td;
+    yac_oe on completions)."""
     p = pbp.filter(c("two_point_attempt").fill_null(0) == 0)
     target = p.filter(
         c("receiver_player_id").is_not_null() & (c("play_type") == "pass")
@@ -94,7 +95,7 @@ def chance_rows(pbp: pl.DataFrame, roster: pl.DataFrame) -> pl.DataFrame:
         oq_td=((c("touchdown") == 1) & (c("td_player_id") == c("receiver_player_id")))
         .fill_null(False).cast(pl.Float64),
         oq_yac_oe=pl.when(c("complete_pass") == 1)
-        .then(c("yards_after_catch") - c("xyac_mean_yardage")).cast(pl.Float64),
+        .then(c("yards_after_catch") - c("pcf_xyac")).cast(pl.Float64),
     )  # fmt: skip
     carry = p.filter(
         c("rusher_player_id").is_not_null() & (c("play_type") == "run") & (c("rush") == 1)

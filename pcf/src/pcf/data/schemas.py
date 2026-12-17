@@ -103,8 +103,10 @@ TABLES: dict[str, Table] = {
         Table(
             "play",
             (_GAME, _PLAY),
-            ("pbp", "participation", "ftn", "tags", "pace", "leverage", "xfp", "xtd"),
-            after=("pbp", "participation", "ftn", "tags", "pace", "leverage", "xfp", "xtd"),
+            ("pbp", "participation", "ftn", "tags", "pace", "leverage", "xfp", "xtd", "xyac"),
+            after=(
+                "pbp", "participation", "ftn", "tags", "pace", "leverage", "xfp", "xtd", "xyac",
+            ),  # fmt: skip
             post_season=("participation",),
         ),
         Table(

@@ -16,7 +16,7 @@ def _pbp(rows: list[dict]) -> pl.DataFrame:
         "sack": 0.0, "rush": 0.0, "receiver_player_id": None, "rusher_player_id": None,
         "td_player_id": None, "touchdown": 0.0, "complete_pass": 0.0, "yards_gained": 0.0,
         "air_yards": None, "pass_location": None, "run_location": None, "run_gap": None,
-        "yards_after_catch": None, "xyac_mean_yardage": None, "yardline_100": 50.0, "down": 1.0,
+        "yards_after_catch": None, "pcf_xyac": None, "yardline_100": 50.0, "down": 1.0,
         "ydstogo": 10.0, "goal_to_go": 0.0, "shotgun": 1.0, "no_huddle": 0.0, "qtr": 1.0,
         "half_seconds_remaining": 900.0, "score_differential": 0.0,
     }  # fmt: skip
@@ -39,7 +39,7 @@ def _plays() -> pl.DataFrame:
         # a 12-yard catch with 5 yards after it, 2 over nflverse's expectation
         {"play_type": "pass", "receiver_player_id": "wr", "complete_pass": 1.0,
          "yards_gained": 12.0, "air_yards": 7.0, "pass_location": "left",
-         "yards_after_catch": 5.0, "xyac_mean_yardage": 3.0},
+         "yards_after_catch": 5.0, "pcf_xyac": 3.0},
         # an incomplete end-zone target from the 8
         {"play_type": "pass", "receiver_player_id": "te", "air_yards": 9.0, "yardline_100": 8.0,
          "pass_location": "middle"},
@@ -54,7 +54,7 @@ def _plays() -> pl.DataFrame:
         # a 40-yard deep target, caught: a touchdown by the receiver
         {"play_type": "pass", "receiver_player_id": "wr", "complete_pass": 1.0,
          "yards_gained": 40.0, "air_yards": 35.0, "touchdown": 1.0, "td_player_id": "wr",
-         "yardline_100": 40.0, "yards_after_catch": 5.0, "xyac_mean_yardage": 6.0},
+         "yardline_100": 40.0, "yards_after_catch": 5.0, "pcf_xyac": 6.0},
     ])  # fmt: skip
 
 

@@ -1,0 +1,13 @@
+schemes pass_oe_shrunk old: n 4951; over own season so far +10.011% (90% +8.787% to +11.206%); over the league's usual +12.492% (90% +8.825% to +16.394%); q10-q90 holds 79.4%
+schemes pass_oe_shrunk new: n 4951; over own season so far +10.133% (90% +8.979% to +11.274%); over the league's usual +13.068% (90% +8.819% to +17.516%); q10-q90 holds 79.5%
+   next game's raw pass rate: r old 0.2519, new 0.2549; new against old squared error +0.166% (90% -0.147% to +0.464%); n 4952
+schemes pass_oe_rung2 old: n 4951; over own season so far +11.253% (90% +10.024% to +12.466%); over the league's usual +13.699% (90% +9.963% to +17.611%); q10-q90 holds 79.5%
+schemes pass_oe_rung2 new: n 4951; over own season so far +11.505% (90% +10.308% to +12.713%); over the league's usual +14.396% (90% +10.117% to +18.796%); q10-q90 holds 79.5%
+   next game's raw pass rate: r old 0.2721, new 0.2761; new against old squared error +0.239% (90% -0.069% to +0.531%); n 4952
+skill_next_volume_trees: n 59819; new over old +0.002% (90% -0.039% to +0.041%); mean forecast move 0.0094 of 0.200
+skill_rest_volume-qb_rz: n 75865; new over old -0.024% (90% -0.032% to -0.017%); mean forecast move 0.0032 of 1.240
+team_next_volume-line: n 4952; new over old +0.001% (90% -0.003% to +0.005%); mean forecast move 0.0033 of 2.404
+team_next_volume: n 4952; new over old +0.000% (90% -0.004% to +0.004%); mean forecast move 0.0032 of 2.396
+team_rest_volume: n 4734; new over old -0.010% (90% -0.018% to -0.001%); mean forecast move 0.0217 of 20.888
+thrown_next_chances: n 5630; new over old +0.003% (90% -0.006% to +0.011%); mean forecast move 0.0048 of 1.310
+thrown_rest_volume: n 12090; new over old -0.044% (90% -0.066% to -0.025%); mean forecast move 0.0101 of 4.913

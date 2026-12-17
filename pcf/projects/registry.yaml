@@ -1092,9 +1092,9 @@ projects:
   - id: expectation-audit
     name: Expectation audit (leaks, predictability and conditionals)
     phase: 1
-    status: brief  # kickoff and first look 2026-12-15 (EXPLORATION.md, GO); the brief's build section is for the CEO to agree
+    status: validating  # built 2026-12-17 (RESULTS.md); the CEO, 2026-12-17, on td-expert's fired rule: "Keep the swap". on stabilization's xYAC: "Keep nflverse's". live-now: "No, leave it dropped"; H260 closed failed (W39). The spot-check waits for the CEO.
     horizon: next
-    cadence: [in_season, retrospective]  # open: the live-now variant is in_season; the audit itself is a check
+    cadence: [in_season]  # live-now dropped by the brief's rule (F850)
     depends_on: [context-live, context-retro, pace, opportunity-quality]
     summary: "The CEO's kickoff, 2026-12-15: list every expected measure PCF reads (ours and nflverse's), test each for the in-sample leak (nflverse's models are fit through 2019), rebuild the leaky ones point-in-time as pcf_xpass was, and map which outcomes have no expectation yet. The inventory found nflverse's xpass still read in tendencies (schemes-v2, td-expert) and stabilization (I874). Hunches: H260 (the expectations that matter sit at an R-squared of about 0.20 to 0.80), H261 (condition too-random outcomes on an event within the play, e.g. rush yards given contact). The CEO's decision: a live-now context on next-day play-by-play, so it can forecast the coming week (\"Yes I think it would be smart to use the next day play by play data to forecast the upcoming week instead of two weeks in advance\"). First look 2026-12-15 (GO, EXPLORATION.md): nflverse's expected YAC fits clearly better on its own seasons (+2.5 points of loss, I875), expected points and completion chance a little (+0.6, +0.3), win chance and xpass not measurably; our own models pass their checks, though pcf_xpass reads nflverse's win chances (the inherited leak ties zero, I876); swapping the xpass leftovers helps a little (I874); H261 failed on free in-play events (proposed; contact untested, no Big Data Bowl); H260's map built, its yardstick test left to the build; next-day fields keep 0 to 22% of context-live's call gain (I877)."
     brief: projects/expectation-audit/BRIEF.md
