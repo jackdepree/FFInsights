@@ -76,8 +76,9 @@ DEEP = 20  # a target thrown 20+ yards downfield
 
 def chance_rows(pbp: pl.DataFrame, roster: pl.DataFrame) -> pl.DataFrame:
     """Play-by-play (`PBP_COLUMNS`, plus `pcf_xyac`) and the roster part (gsis_id, game_id,
-    position) → one row per chance by a RB, WR or TE: keys, the player, kind, position (and its code `pos`), the situation
-    inputs as floats, and what the chance earned (catch, yards, td; yac_oe on completions)."""
+    position) → one row per chance by a RB, WR or TE: keys, the player, kind, position (and its
+    code `pos`), the situation inputs as floats, and what the chance earned (catch, yards, td;
+    yac_oe on completions)."""
     p = pbp.filter(c("two_point_attempt").fill_null(0) == 0)
     target = p.filter(
         c("receiver_player_id").is_not_null() & (c("play_type") == "pass")
