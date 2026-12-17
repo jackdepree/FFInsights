@@ -111,7 +111,8 @@ def _gains(n: pl.DataFrame) -> pl.DataFrame:
 
 
 def tendency_rows(pbp: pl.DataFrame) -> pl.DataFrame:
-    """Play-by-play (`PBP_COLUMNS`, plus `pcf_xpass`) → one row per team and game: game_id, team, season, and the
+    """Play-by-play (`PBP_COLUMNS`, plus `pcf_xpass`) → one row per team and game: game_id, team,
+    season, and the
     `OFFENSE` and `DEFENSE` columns. Rates are 0-1; a rate with nothing to count is null."""
     plays = scrimmage(pbp.select(*PBP_COLUMNS, "pcf_xpass"))
     n = plays.filter(c("neutral"))

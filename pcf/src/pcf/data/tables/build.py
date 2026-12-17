@@ -22,7 +22,15 @@ from pcf.data.clean.depth_charts import (
     weekly_depth_rows,
 )
 from pcf.data.sources.nflverse import DATASETS, files, scan
-from pcf.data.tables import availability, catch_expected, efficiency, leverage, opportunity, pace, touchdowns
+from pcf.data.tables import (
+    availability,
+    catch_expected,
+    efficiency,
+    leverage,
+    opportunity,
+    pace,
+    touchdowns,
+)
 from pcf.data.tables.charted import PARTICIPATION_COLUMNS, charted_rows
 from pcf.data.tables.charted import PBP_COLUMNS as CHARTED_PBP
 from pcf.data.tables.draft import contract_rows, draft_pick_rows

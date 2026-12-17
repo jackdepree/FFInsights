@@ -8,3 +8,5 @@ What to walk through:
 3. **What would change the answer:** the gap sits only in target seasons to 2019, where nflverse's model had seen the data, and is zero from 2020. A leak would look like that. So would a few odd seasons.
 
 Other candidates, if you'd rather: H260's verdict (the band edges and what "pays" means), or the decision to drop live-now (I877's table, `build/i877.txt`).
+
+Also worth your pick: `td-expert` keeps the new pass chance although the rule fired on three rest-of-season variants (decision 0101, call 8; `build/td_schemes_compare.txt`).

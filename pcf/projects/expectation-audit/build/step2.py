@@ -12,13 +12,15 @@ from pcf.core.seal import seal
 
 seal()
 
-from pcf.data.tables import build  # noqa: E402
+import importlib  # noqa: E402
 from pcf.data.tables.frames import on_spine  # noqa: E402
 from pcf.data.tables.store import read_part, write_parts  # noqa: E402
 from pcf.data.tables.tendencies import tendency_rows  # noqa: E402
 from pcf.data.timeline import calendar, known_at  # noqa: E402
 
 c = pl.col
+# `pcf.data.tables.build` the module: the package also exports a function of that name
+build = importlib.import_module("pcf.data.tables.build")
 
 
 def rebuild() -> None:

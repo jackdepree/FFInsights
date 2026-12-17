@@ -11,6 +11,7 @@ team-efficiency, then puts the original table back.
 
 from __future__ import annotations
 
+import importlib
 import shutil
 import sys
 import tempfile
@@ -172,8 +173,12 @@ def wp_check() -> None:
 def corrected(plays: pl.DataFrame) -> pl.DataFrame:
     """(game_id, play_id, shift): what to add to nflverse's EPA to get ours. EPA is the value
     after less the value before, so the shift is -(gap after - gap before), gap = theirs - ours.
-    The value after a score or a half's last play carries no gap."""
-    p = plays.filter(c("ep").is_not_null(), c("ep_pit").is_not_null(), c("posteam").is_not_null())
+    The value after a score or a half's last play carries no gap. Only plays with a down count: ours
+    is fit on those (kickoffs and extra points carry no gap; the next play with a down is "after")."""
+    p = plays.filter(
+        c("ep").is_not_null(), c("ep_pit").is_not_null(), c("posteam").is_not_null(),
+        c("down").is_not_null(),
+    )  # fmt: skip
     p = p.sort("game_id", "play_id").with_columns(gap=c("ep") - c("ep_pit"))
     scored = (
         (c("touchdown") == 1) | (c("field_goal_result") == "made") | (c("safety") == 1)
@@ -189,9 +194,11 @@ def corrected(plays: pl.DataFrame) -> pl.DataFrame:
 
 def ep_check() -> None:
     from pcf.core import contract
-    from pcf.data.tables import build, efficiency
+    from pcf.data.tables import efficiency
     from pcf.validation import backtest
 
+    # the module: the package also exports a function called `build`
+    build = importlib.import_module("pcf.data.tables.build")
     pit = pl.read_parquet(work() / "epwp.parquet")
     shifts = pl.concat([corrected(joined(s)) for s in pit["season"].unique().sort()])
     print("EPA shift: mean", shifts["shift"].mean(), "sd", shifts["shift"].std())
@@ -220,19 +227,25 @@ def ep_check() -> None:
             bt.history.write_parquet(work() / "pred" / f"eff_{label}_{v}.parquet")
             print(label, v, bt.history.shape, flush=True)
 
-    run("old")
-    try:
+    have = [s for s in build.local_seasons("pbp") if s <= 2024]
+
+    def rebuild(source) -> None:
         with tempfile.TemporaryDirectory() as fresh:  # models refit, never the cached ones
-            have = build.local_seasons("pbp")
             rows = []
-            for s in [s for s in have if s <= 2024]:
-                models = efficiency.models_for(s, have, plays_of, Path(fresh))
+            for s in have:
+                models = efficiency.models_for(s, build.local_seasons("pbp"), source, Path(fresh))
                 if models is not None:
-                    rated = efficiency.apply_models(plays_of(s), models)
-                    rows.append(efficiency.efficiency_rows(rated))
-        new = pl.concat(rows)
-        build.efficiency_season = lambda s: new.filter(c("season") == s) if s in new["season"] else None
-        build.build_efficiency([s for s in have if s <= 2024])
+                    rows.append(efficiency.efficiency_rows(efficiency.apply_models(source(s), models)))
+        part = pl.concat(rows)
+        build.efficiency_season = lambda s: part.filter(c("season") == s) if s in part["season"] else None
+        build.build_efficiency(have)
+
+    # Both sides from today's raw play-by-play: the stored table is older than nflverse's last
+    # revision of its EPA, which would otherwise be read as part of the swap.
+    try:
+        rebuild(original)
+        run("old")
+        rebuild(plays_of)
         run("ep")
     finally:
         shutil.rmtree(table)
