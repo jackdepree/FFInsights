@@ -1,0 +1,47 @@
+plays 2017-2024 with personnel: 257686; with a scored TE on the field: 200365 (77.8%); with a scored LB: 72.8%
+nickel-or-more share by season: 2017:0.66 2018:0.74 2019:0.72 2020:0.75 2021:0.75 2022:0.73 2023:0.78 2024:0.76
+consistency: the TE score season to season r +0.733 over 437 pairs
+
+SANITY
+  nickel share in 11 personnel 0.952, in 12 0.421 (12 must be lower)
+  TE score against this season's targets per dropback on the field: r +0.698 over 431 TE-seasons
+
+MAIN: nickel on the TE score, defense x season fixed effects
+  slope: +2.64 points (90% +1.93 to +3.37) per sd; rows 200365
+  sd of the play-level TE score: 0.95; nickel share 0.715
+  19 shuffled copies: best +0.66, worst -0.96 points
+  PASS RULE (+1.0 point or more, interval above 0, above all copies): YES
+  by season (points): 17:+2.71 18:+4.73 19:+2.87 20:+1.62 21:+2.10 22:+2.43 23:+2.56 24:+1.81
+
+BY PERSONNEL (main spec within the group)
+  11 personnel: +1.00 points (90% +0.68 to +1.33) per sd; rows 119269
+  12 personnel: +8.42 points (90% +6.48 to +10.32) per sd; rows 48286
+
+CAUSAL A: add offense x season fixed effects (which TE the same offense has on)
+  slope: +2.32 points (90% +1.54 to +3.19) per sd; rows 200365
+
+CAUSAL B: the team's top receiving TE in or out of the game (all plays)
+  team-games with a named top TE: 4157; missed by him: 905
+  slope: +1.63 points (90% +0.79 to +2.55) per sd; rows 253630
+  (added after the first run, not in the bets: is it only his being there?)
+    slope with 'he played' as its own control: +1.86 points (90% +0.72 to +3.19) per sd; rows 253630
+
+SECOND OUTCOME: the LBs' coverage score on the field (same controls)
+  defense fixed effects: +0.00 sd (90% -0.00 to +0.01) per sd; rows 146975
+  plus offense fixed effects: -0.00 sd (90% -0.01 to +0.00) per sd; rows 146975
+  planted 0.03 sd per sd: found +0.031 sd (90% +0.023 to +0.038)
+  planted 0.00 sd per sd: found +0.001 sd (90% -0.007 to +0.008)
+
+DOES THE CHOICE REMOVE THE MATCHUP? (top-quarter TE, base defense, below-median coverage LBs)
+  slope of the mismatch on the TE score -1.35 points per sd; on top-TE plays it happens 0.116, with no reaction it would be 0.135: the choice removes +13.9%
+  90% interval +8.1% to +20.1%; PRE-REGISTERED 25%+ removed: no
+
+PLANTED-EFFECT CHECK (W37): TE scores shuffled among TEs, then a known effect added
+  planted 2.5 points, main: found +1.77 points (90% +1.21 to +2.35)
+  planted 2.5 points, A: found +2.12 points (90% +1.49 to +2.76)
+  planted 1.0 points, main: found +0.36 points (90% -0.24 to +0.96)
+  planted 1.0 points, A: found +0.82 points (90% +0.16 to +1.47)
+  planted 0.0 points, main: found -0.52 points (90% -1.13 to +0.09)
+  planted 0.0 points, A: found +0.01 points (90% -0.68 to +0.72)
+  absence design, planted 1.0 points: found +1.23 points (90% +0.88 to +1.57)
+  absence design, planted 0.0 points: found +0.32 points (90% -0.05 to +0.67)

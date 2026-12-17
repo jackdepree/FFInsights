@@ -1,0 +1,23 @@
+consistency: a receiving room's own niche overlap, season to season r +0.109 over 220 pairs
+movers 2017-2024 with a returning room: 313 (211 players); mean share 0.104, sd 0.072; overlap mean -0.002, sd 0.424
+base: share = -0.015 +0.770 last share +0.073 vacated -0.002 TE
+
+MAIN: overlap's coefficient beside last share, vacated and TE
+  +0.10 points of target share (90% -0.38 to +0.61) per sd of overlap
+  19 copies (another team's room): lowest -0.33, highest +0.53
+  PASS RULE (negative, interval below 0, below all copies): no
+  by season (points): 17:-2.18 18:+1.13 19:-0.43 20:+0.58 21:+0.86 22:+0.79 23:-0.89 24:-0.09
+  sensitivity, raw (uncentred) cosine: -0.31 points (90% -0.79 to +0.10) per sd
+  walk-forward 2020-2024 (203 movers): squared error gain -0.29% (90% -1.24 to +0.62)
+
+PLANTED (W37): another team's room, then -1.5 points per sd of that overlap
+  planted -1.5: found -1.56 points (90% -2.12 to -1.00)
+  planted +0.0: found -0.06 points (90% -0.62 to +0.50)
+
+CAUSAL: when a niche twin misses a game (player-season fixed effects)
+  player-games 14907; with a room mate out 9580; mean absent share 0.200; overlap sd 0.57
+  plain: a game's share rises +0.13 (90% +0.12 to +0.14) per unit of absent share
+  overlap's interaction: -0.007 (90% -0.018 to +0.005) of the absent share per sd of overlap
+  reads as niche competition (above 0, interval above 0): no
+  planted +0.10: found +0.110 (90% +0.097 to +0.122)
+  planted +0.00: found +0.010 (90% -0.003 to +0.022)
