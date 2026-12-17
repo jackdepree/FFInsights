@@ -23,7 +23,7 @@ The rule said a swap ships unless a consumer is **clearly worse**. Three of td-e
 | Leakage | the rebuilt expectations fit earlier seasons only; scripts run sealed to 2024 |
 | Vault | not opened |
 | Tests | 1110 passed before the last script fixes (scripts only, no package code since) |
-| CEO spot-check | proposed in [SPOT_CHECK.md](SPOT_CHECK.md), not done |
+| CEO spot-check | a new pick proposed in [SPOT_CHECK.md](SPOT_CHECK.md) (H260's verdict), not done |
 
 ## What changed, consumer by consumer
 | Consumer | Swap | Result |
@@ -65,7 +65,7 @@ Step 4's inputs: [build/gains_by_season.csv](build/gains_by_season.csv). F854's 
 
 ## The case against
 - **The leak argument was never the test.** "No consumer moved" can mean the leak is too small to matter, or that our checks are too blunt to see it. opportunity-quality's and qb-talent's ties have wide intervals for qb-talent (±2% on 439 rows).
-- **stabilization's exception rests on one split.** The gap sits in target seasons to 2019 and vanishes from 2020, which is what a leak looks like, and also what a few odd seasons look like. I kept nflverse's by the rule; the leak argument says ship ours.
+- **stabilization's exception rests on one split** (the CEO decided it, 2026-12-17: "Keep nflverse's"; the leak argument stands). The gap sits in target seasons to 2019 and vanishes from 2020, which is what a leak looks like, and also what a few odd seasons look like. I kept nflverse's by the rule; the leak argument says ship ours.
 - **H260 was tested on one set of expectations** (situation plus next-day fields, trees). Richer expectations would move the R² values, and which measures sit in the band.
 - **The dropback measures could be a 2020 story** (no crowds, odd passing year).
 - **td-expert's "clearly worse" is real in the arithmetic.** It is tiny, but it was my own rule.
@@ -131,6 +131,6 @@ All in [decision 0101](../../docs/decisions/0101-expectation-audit.md), and keep
 
 ## Open questions for the CEO
 1. ~~td-expert: keep the swap (what's built), or apply the rule strictly?~~ **Answered 2026-12-17:** "Keep the swap".
-2. stabilization: keep nflverse's yards-after-catch expectation (the rule), or ship ours on the leak argument?
+2. ~~stabilization: keep nflverse's yards-after-catch expectation (the rule), or ship ours on the leak argument?~~ **Answered 2026-12-17:** "Keep nflverse's". The leak argument stays in "The case against".
 3. Live-now is dropped by the rule you agreed. Is there a football reason to build it anyway?
 4. For H260's sake: when you say an expectation "matters", do you mean its over-expected number helps a forecast (what I tested), or something else, such as telling a story about a player?

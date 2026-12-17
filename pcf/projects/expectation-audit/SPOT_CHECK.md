@@ -1,12 +1,12 @@
 # expectation-audit: proposed spot-check
 
-**Pick: why `stabilization` kept nflverse's expected yards after the catch.** It is the one place where the rule written before the run and the reason for the swap disagree, so your call changes what ships.
+The first pick, why `stabilization` kept nflverse's expected yards after the catch, is decided: the CEO, 2026-12-17, "Keep nflverse's" (decision 0101, call 2). `td-expert`'s exception is decided too: "Keep the swap" (call 8).
+
+**Pick: H260's proposed verdict, "failed".** It is your hunch, it is still open, and it turns on choices I made: what "pays" means, the band's edges and one set of expectations.
 
 What to walk through:
-1. **The rows:** receivers' next-season yards-after-catch forecasts, old against new, against what they actually averaged (`build/yac_era.py`, `build/yac_era.txt`).
-2. **The alternative:** ship our expectation anyway, on the leak argument.
-3. **What would change the answer:** the gap sits only in target seasons to 2019, where nflverse's model had seen the data, and is zero from 2020. A leak would look like that. So would a few odd seasons.
+1. **The rows:** each expectation's R² beside whether its over-expected number helped the yardstick (`build/r2.csv`, `build/h260.csv`, read in `build/h260_read.txt`), and the three that paid at play level, by season (`build/gains_by_season.csv`): 2020 carries much of them.
+2. **The alternative:** "matters" meaning something other than helping a forecast, such as telling a story about a player. Then this test doesn't settle the hunch.
+3. **What would change the answer:** richer expectations that move measures across the band's edges, or the dropback measures not holding without 2020 (I881).
 
-Other candidates, if you'd rather: H260's verdict (the band edges and what "pays" means), or the decision to drop live-now (I877's table, `build/i877.txt`).
-
-Also worth your pick: `td-expert` keeps the new pass chance although the rule fired on three rest-of-season variants (decision 0101, call 8; `build/td_schemes_compare.txt`).
+Another candidate: the decision to drop live-now (`build/i877.txt`).
