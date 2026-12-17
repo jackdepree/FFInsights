@@ -80,6 +80,6 @@ def build(plays: pl.DataFrame) -> pl.DataFrame:
     sm = situation(p, "smoothed").select("game_id", "play_id", sresid="r_smoothed")
     p = raw.rename({"r_epa": "resid"}).join(sm, on=["game_id", "play_id"])
     return p.with_columns(
-        cpoe=pl.when(c("pass") == 1).then(c("complete_pass") - c("cp").fill_null(c("complete_pass"))).otherwise(0.0),
-        yacoe=pl.when(c("complete_pass") == 1).then(c("yards_after_catch") - c("xyac_mean_yardage").fill_null(c("yards_after_catch"))).otherwise(0.0),
+        cpoe=pl.when(c("pass") == 1).then(c("complete_pass") - c("pcf_cp").fill_null(c("complete_pass"))).otherwise(0.0),
+        yacoe=pl.when(c("complete_pass") == 1).then(c("yards_after_catch") - c("pcf_xyac").fill_null(c("yards_after_catch"))).otherwise(0.0),
     )  # fmt: skip

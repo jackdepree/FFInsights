@@ -4,6 +4,8 @@
 Read through the gateway, a retrospective view at the end of time (participation is post-season),
 regular-season run and pass snaps, 2010-2024 for plays (the situation model needs six seasons
 before 2016) and 2016-2024 for who was on the field. The 2025 vault is never read.
+Expected completion and yards after the catch are PCF's own walk-forward ones (`play.xyac`:
+`pcf_cp`, `pcf_xyac`), not nflverse's (night batch EA1, I879).
 Cached in `<interim>/voe/`.
 """
 
@@ -20,7 +22,7 @@ from pcf.data.gateway import END_OF_TIME, Gateway, TableSource
 c = pl.col
 SEASONS = tuple(range(2016, 2025))  # participation's span; the vault (2025) stays closed
 PLAY_SEASONS = tuple(range(2010, 2025))
-INPUTS = {"play": ("pbp",), "player_play": ("on_field",)}
+INPUTS = {"play": ("pbp", "xyac"), "player_play": ("on_field",)}
 GROUPS = ("QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB")
 GROUP_OF = {
     "QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE",
@@ -42,7 +44,7 @@ PBP = ["game_id", "play_id", "season", "season_type", "week", "posteam", "deftea
        "two_point_attempt", "yardline_100", "down", "ydstogo", "goal_to_go", "qtr",
        "half_seconds_remaining", "score_differential", "wp", "epa", "yards_gained",
        "complete_pass", "interception", "sack", "qb_hit", "air_yards", "yards_after_catch",
-       "first_down", "cp", "xyac_mean_yardage", "run_gap", "run_location", "pass_location", "pass_length", "passer_player_id",
+       "first_down", "pcf_cp", "pcf_xyac", "run_gap", "run_location", "pass_location", "pass_length", "passer_player_id",
        "rusher_player_id", "receiver_player_id", *RUSH_IDS, *COVER_IDS, *RUND_IDS, *TACKLE_IDS]  # fmt: skip
 
 
@@ -69,7 +71,7 @@ def clean_plays(p: pl.DataFrame) -> pl.DataFrame:
     ).with_columns(c("play_id").cast(pl.Int64), pass_=(c("play_type") == "pass").cast(pl.Float64))
     p = p.rename({"pass_": "pass"})
     num = ["complete_pass", "interception", "sack", "qb_hit", "air_yards", "yards_after_catch",
-           "first_down", "yards_gained", "cp", "xyac_mean_yardage"]  # fmt: skip
+           "first_down", "yards_gained", "pcf_cp", "pcf_xyac"]  # fmt: skip
     p = p.with_columns([c(x).cast(pl.Float64) for x in num])
     p = standard_teams(p, "posteam")
     return standard_teams(p, "defteam").drop("season_type", "two_point_attempt")
@@ -107,7 +109,8 @@ def build(seasons: Sequence[int] = PLAY_SEASONS) -> dict[str, pl.DataFrame]:
 
 def load(refresh: bool = False) -> dict[str, pl.DataFrame]:
     paths = {k: cache_dir() / f"{k}.parquet" for k in ("plays", "on_field", "known")}
-    if refresh or not all(p.exists() for p in paths.values()):
+    stale = paths["plays"].exists() and "pcf_cp" not in pl.read_parquet_schema(paths["plays"])
+    if refresh or stale or not all(p.exists() for p in paths.values()):
         for k, f in build().items():
             f.write_parquet(paths[k])
     return {k: pl.read_parquet(p) for k, p in paths.items()}

@@ -1,0 +1,18 @@
+I880: the next-season pass-rate-over-expected forecast, weeks 1-4
+  sanity: pull against the average, targets 2018-2024: +23.3% (+9.2 to +35.1) (audit: +22%)
+- passing board beside participation (primary): 782 rows (0 early rows with no forecast): -0.07% (90% -0.26% to +0.13%), best copy +0.41% -> fails
+    by season: 2019: +0.00%, 2020: +0.19%, 2021: -0.89%, 2022: +0.40%, 2023: -0.18%, 2024: -0.00%
+    planted +0.50% of the error: found +0.80%, +0.57%, +0.71%, +0.19%, -0.05%; interval above zero in 2 of 5
+    planted +1.50% of the error: found +1.56%, +1.36%, +1.59%, +1.21%, +0.60%; interval above zero in 3 of 5
+    planted +3.00% of the error: found +2.58%, +2.51%, +2.77%, +2.51%, +1.50%; interval above zero in 5 of 5
+- passing board beside participation + pace: 782 rows (0 early rows with no forecast): +0.01% (90% -0.56% to +0.55%), best copy +0.13% -> fails
+    by season: 2019: -0.05%, 2020: -0.00%, 2021: +0.00%, 2022: +0.22%, 2023: +0.02%, 2024: -0.13%
+- team board (all yards) beside Elo: 764 rows (0 early rows with no forecast): -0.08% (90% -0.24% to +0.08%), best copy +0.44% -> fails
+    by season: 2019: -0.22%, 2020: +0.00%, 2021: -0.09%, 2022: +0.12%, 2023: -0.18%, 2024: +0.00%
+    planted +0.50% of the error: found -0.09%, +0.18%, -0.15%, +1.54%, +0.46%; interval above zero in 1 of 5
+    planted +1.50% of the error: found +0.70%, +0.86%, +0.45%, +2.89%, +1.41%; interval above zero in 3 of 5
+    planted +3.00% of the error: found +1.58%, +1.88%, +1.41%, +4.50%, +2.68%; interval above zero in 4 of 5
+- team board beside Elo + pace: 764 rows (0 early rows with no forecast): -0.06% (90% -0.33% to +0.16%), best copy +0.40% -> fails
+    by season: 2019: -0.02%, 2020: +0.00%, 2021: +0.00%, 2022: +0.28%, 2023: -0.44%, 2024: +0.00%
+
+(started 17:24, ended 17:26)
