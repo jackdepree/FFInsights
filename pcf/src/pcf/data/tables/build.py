@@ -22,7 +22,7 @@ from pcf.data.clean.depth_charts import (
     weekly_depth_rows,
 )
 from pcf.data.sources.nflverse import DATASETS, files, scan
-from pcf.data.tables import availability, efficiency, leverage, opportunity, pace, touchdowns
+from pcf.data.tables import availability, catch_expected, efficiency, leverage, opportunity, pace, touchdowns
 from pcf.data.tables.charted import PARTICIPATION_COLUMNS, charted_rows
 from pcf.data.tables.charted import PBP_COLUMNS as CHARTED_PBP
 from pcf.data.tables.draft import contract_rows, draft_pick_rows
@@ -93,6 +93,17 @@ def _ecr() -> tuple[pl.DataFrame | None, pl.DataFrame | None]:
     return scan("ecr_archive").collect(), scan("player_ids").collect()
 
 
+def pbp_with_xpass(season: int) -> pl.DataFrame:
+    """The season's play-by-play for the tendencies, with `pcf_xpass` joined from the pace
+    models (empty where none can be fit: before 2002)."""
+    pbp = scan("pbp", [season]).select(PBP_COLUMNS).collect()
+    paced = pace_snaps(season)
+    if paced is None:
+        return pbp.with_columns(pcf_xpass=pl.lit(None, dtype=pl.Float64))
+    rows = paced.select("game_id", "play_id", pcf_xpass="exp_pass")
+    return pbp.join(rows, on=["game_id", "play_id"], how="left", maintain_order="left")
+
+
 def build_games(name: str, seasons: Sequence[int], cal: Calendar, root: Path | None) -> None:
     schedules = _schedules().filter(pl.col("season").is_in(list(seasons)))
     if name == "game":
@@ -101,7 +112,7 @@ def build_games(name: str, seasons: Sequence[int], cal: Calendar, root: Path | N
         stats = scan("team_stats", [s for s in seasons if s in local_seasons("team_stats")])
         # A season of play-by-play at a time, and only the columns the tendencies need
         tendencies = [
-            tendency_rows(scan("pbp", [s]).select(PBP_COLUMNS).collect())
+            tendency_rows(pbp_with_xpass(s))
             for s in seasons
             if s in local_seasons("pbp")
         ]
@@ -238,6 +249,55 @@ def pace_snaps(season: int) -> pl.DataFrame | None:
 
 
 @cache
+def _throws(season: int) -> pl.DataFrame:
+    """A season's throws for the expected catch models (`catch_expected.throws`)."""
+    pbp = scan("pbp", [season]).select(catch_expected.PBP_COLUMNS).collect()
+    return catch_expected.throws(pbp)
+
+
+def catch_rows(season: int) -> pl.DataFrame | None:
+    """A season's `play.xyac` rows (`pcf_xyac`, `pcf_cp`) from models fit only on earlier seasons
+    (cached in the interim zone), or None without play-by-play or an earlier season."""
+    have = local_seasons("pbp")
+    if season not in have:
+        return None
+    cache_dir = get_config().zone("interim") / "xyac"
+    models = catch_expected.fitted_for(season, have, _throws, cache_dir)
+    if models is None:
+        return None
+    return catch_expected.apply_expected(_throws(season), models)
+
+
+def build_catch(seasons: Sequence[int] | None = None, root: Path | None = None) -> None:
+    """Only the `play.xyac` part, for `seasons` (default: every season with play-by-play)."""
+    cal = calendar(_schedules())
+    have = local_seasons("pbp")
+    for season in sorted(s for s in have if seasons is None or s in seasons):
+        rows = catch_rows(season)
+        if rows is None:
+            continue
+        spine = read_part("play", "pbp", [season], root).select("game_id", "play_id").collect()
+        rows = on_spine(rows, spine, ["game_id", "play_id"], "play.xyac")
+        write_parts({"xyac": known_at("pbp", rows, cal)}, "play", [season], root)
+
+
+def pbp_with_xyac(season: int) -> pl.DataFrame:
+    """The season's play-by-play for `opportunity`, with `pcf_xyac` joined (empty where no model
+    can be fit)."""
+    pbp = scan("pbp", [season]).select(opportunity.PBP_COLUMNS).collect()
+    pbp = pbp.with_columns(pl.col("play_id").cast(pl.Int64))
+    rows = catch_rows(season)
+    if rows is None:
+        return pbp.with_columns(pcf_xyac=pl.lit(None, dtype=pl.Float64))
+    return pbp.join(
+        rows.select("game_id", "play_id", "pcf_xyac"),
+        on=["game_id", "play_id"],
+        how="left",
+        maintain_order="left",
+    )
+
+
+@cache
 def _leverage_snaps(season: int) -> pl.DataFrame:
     """A season's snaps for the leverage model (`leverage.snap_rows`), kept for the process."""
     return leverage.snap_rows(scan("pbp", [season]).select(leverage.PBP_COLUMNS).collect())
@@ -267,6 +327,9 @@ def build_play(season: int, cal: Calendar, root: Path | None) -> None:
     if paced is not None:
         rows = pace.play_rows(paced).with_columns(pl.col("play_id").cast(pl.Int64))
         parts["pace"] = known_at("pbp", rows, cal)  # every snap is a play on the spine
+    caught = catch_rows(season)
+    if caught is not None:
+        parts["xyac"] = known_at("pbp", caught, cal)  # every throw is a play on the spine
     levered = leverage_rows(season)
     if levered is not None:
         parts["leverage"] = known_at("pbp", levered, cal)
@@ -341,9 +404,8 @@ def build_player_game(season: int, cal: Calendar, root: Path | None) -> None:
 def _opportunity_chances(season: int) -> pl.DataFrame:
     """A season's chances (`opportunity.chance_rows`), from the raw play-by-play and the saved
     roster part, kept for the process."""
-    pbp = scan("pbp", [season]).select(opportunity.PBP_COLUMNS).collect()
     roster = read_part("player_game", "roster", [season]).select("gsis_id", "game_id", "position")
-    return opportunity.chance_rows(pbp, roster.collect())
+    return opportunity.chance_rows(pbp_with_xyac(season), roster.collect())
 
 
 def build_opportunity(seasons: Sequence[int] | None = None, root: Path | None = None) -> None:
@@ -360,7 +422,7 @@ def build_opportunity(seasons: Sequence[int] | None = None, root: Path | None = 
             roster = read_part("player_game", "roster", [season], root).collect()
         except (FileNotFoundError, pl.exceptions.ComputeError):
             continue
-        pbp = scan("pbp", [season]).select(opportunity.PBP_COLUMNS).collect()
+        pbp = pbp_with_xyac(season)
         fitted = opportunity.fitted_for(season, have, _opportunity_chances, cache_dir)
         chances = opportunity.chance_rows(pbp, roster.select("gsis_id", "game_id", "position"))
         if fitted is None:
@@ -468,7 +530,7 @@ def build_opportunity_variant(variant: str, seasons: Sequence[int] | None = None
         fitted = opportunity.fitted_for(season, have, _opportunity_chances, folder, variant)
         if fitted is None:
             continue
-        pbp = scan("pbp", [season]).select(opportunity.PBP_COLUMNS).collect()
+        pbp = pbp_with_xyac(season)
         chances = opportunity.chance_rows(pbp, roster.select("gsis_id", "game_id", "position"))
         plays = opportunity.apply(chances, fitted)
         pg = opportunity.player_game_rows(plays, pbp, roster, True)

@@ -38,3 +38,10 @@ Branch `claude/expectation-audit-build-e5df79`, from `main` c254e99. All runs on
 | I873 (IDEAS.md, 2026-12-15) | 35% | +0.2% |
 | I877 (IDEAS.md) | 35% | 15 points of the gain kept (80% 0 to 40) |
 | I878 (IDEAS.md) | 55% | -1.2% log loss |
+
+## Addendum, before step 4 ran: the measures and how they are scored
+- **Outcomes and boards** (each measure is scored on its one board): the rusher's run outcomes (yards, stuffed, 10+, success, first down, touchdown) on the rushing board; the QB's dropback outcomes (pressure, sack, yards, 20+ pass, success, first down, touchdown) on the passing board; the receiver's attempt outcomes (depth of target, completion, yards after the catch) on the receiving board; the team's penalty and pass-or-run on the team board. EP and WP have no player or team "over expected" of their own beyond EPA, so they are listed, not scored.
+- **The history:** the measure over the last 16 games known by the board row's moment. Play level: residuals summed over those games, divided by plays plus 50. Game level: residuals summed by game, summed over those games, divided by games plus 4. No history is 0, for played and unplayed rows alike.
+- **"Pays":** `score_input`'s `counts` beside participation (players) or Elo (teams), 19 shuffled copies.
+- **R², the x-axis:** play level, the share of the outcome's variance the walk-forward expectation removes; game level, the same on each player's or team's game sums (actual against expected). Band 0.20-0.80 at the level being read.
+- **I873's test:** the board with the before-the-snap measure, against the board with both; the given-the-event column is shuffled within each week for the 19 copies. Cases: rush yards and run success given the run's side and gap, yards after the catch given the catch point (`pcf_xyac`), completion given the throw's depth and side.

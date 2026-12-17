@@ -22,7 +22,7 @@ DEEP_AIR_YARDS = 20  # the usual "deep" cut
 TEMPO_SECONDS = (5, 60)
 PBP_COLUMNS = [
     "game_id", "play_id", "season", "posteam", "defteam", "down", "qtr", "wp",
-    "half_seconds_remaining", "game_seconds_remaining", "pass", "rush", "xpass", "shotgun",
+    "half_seconds_remaining", "game_seconds_remaining", "pass", "rush", "shotgun",
     "no_huddle", "qb_dropback", "qb_scramble", "qb_kneel", "qb_spike", "air_yards",
     "pass_attempt", "sack", "qb_hit", "penalty", "out_of_bounds", "fixed_drive", "epa",
 ]  # fmt: skip
@@ -111,14 +111,14 @@ def _gains(n: pl.DataFrame) -> pl.DataFrame:
 
 
 def tendency_rows(pbp: pl.DataFrame) -> pl.DataFrame:
-    """Play-by-play (`PBP_COLUMNS`) → one row per team and game: game_id, team, season, and the
+    """Play-by-play (`PBP_COLUMNS`, plus `pcf_xpass`) → one row per team and game: game_id, team, season, and the
     `OFFENSE` and `DEFENSE` columns. Rates are 0-1; a rate with nothing to count is null."""
-    plays = scrimmage(pbp.select(PBP_COLUMNS))
+    plays = scrimmage(pbp.select(*PBP_COLUMNS, "pcf_xpass"))
     n = plays.filter(c("neutral"))
     dropback = c("qb_dropback") == 1
     offense = n.group_by("game_id", "season", team="posteam").agg(
         neutral_plays=pl.len().cast(pl.Int32),
-        neutral_pass_oe=(c("pass") - c("xpass")).mean(),
+        neutral_pass_oe=(c("pass") - c("pcf_xpass")).mean(),
         shotgun_rate=c("shotgun").mean(),
         no_huddle_rate=c("no_huddle").mean(),
         scramble_rate=c("qb_scramble").filter(dropback).mean(),
@@ -128,7 +128,7 @@ def tendency_rows(pbp: pl.DataFrame) -> pl.DataFrame:
     )
     defense = n.group_by("game_id", "season", team="defteam").agg(
         def_neutral_plays=pl.len().cast(pl.Int32),
-        def_pass_oe=(c("pass") - c("xpass")).mean(),
+        def_pass_oe=(c("pass") - c("pcf_xpass")).mean(),
         def_dropbacks=dropback.sum().cast(pl.Int32),
         def_pressure_rate=((c("sack") == 1) | (c("qb_hit") == 1)).filter(dropback).mean(),
         def_air_attempts=c("air").sum().cast(pl.Int32),

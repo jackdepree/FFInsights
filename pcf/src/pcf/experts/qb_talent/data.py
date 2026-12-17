@@ -33,7 +33,7 @@ ID = "qb-talent"
 FIRST, LAST = 2006, 2024
 SEASONS = tuple(range(FIRST, LAST + 1))
 LIVE_INPUTS = {
-    "play": ("pbp",),
+    "play": ("pbp", "xyac"),
     "player_game": ("roster",),
     "team_game": ("schedule", "pregame", "result", "pace"),
 }
@@ -43,7 +43,7 @@ RUNNER_DROPBACKS = 50
 PBP = ["season", "week", "game_id", "play_id", "season_type", "posteam", "defteam", "id",
        "qb_dropback", "qb_kneel", "qb_spike", "play_type", "rusher_player_id", "down", "ydstogo",
        "yardline_100", "score_differential", "epa", "cpoe", "cp", "complete_pass", "pass_attempt",
-       "sack", "qb_scramble", "interception", "air_yards", "yards_after_catch", "xyac_mean_yardage",
+       "sack", "qb_scramble", "interception", "air_yards", "yards_after_catch", "pcf_xyac",
        "receiver_player_id", "success", "first_down", "fumble_lost", "pass_touchdown", "shotgun",
        "no_huddle", "qb_hit", "known_at"]  # fmt: skip
 
@@ -117,10 +117,10 @@ def _season_plays(season: int) -> tuple[pl.DataFrame, pl.DataFrame]:
         deep=(att & (c("air_yards") >= 20)).cast(pl.Float64).fill_null(0.0),
         has_cpoe=c("cpoe").is_not_null().cast(pl.Float64),
         cpoe_n=c("cpoe").fill_null(0.0),
-        has_xyac=(att & (c("complete_pass") == 1) & c("xyac_mean_yardage").is_not_null()
+        has_xyac=(att & (c("complete_pass") == 1) & c("pcf_xyac").is_not_null()
                   & c("yards_after_catch").is_not_null()).cast(pl.Float64),  # fmt: skip
     ).with_columns(
-        yacoe_n=pl.when(c("has_xyac") == 1).then(c("yards_after_catch") - c("xyac_mean_yardage")).otherwise(0.0),
+        yacoe_n=pl.when(c("has_xyac") == 1).then(c("yards_after_catch") - c("pcf_xyac")).otherwise(0.0),
         cp_resid=pl.when(att & c("cp").is_not_null()).then(c("complete_pass") - c("cp")),
     )  # fmt: skip
     runners = d.group_by("id").agg(ndb=pl.len()).filter(c("ndb") >= RUNNER_DROPBACKS)["id"]

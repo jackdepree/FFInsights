@@ -31,7 +31,7 @@ from pcf.experts.stabilization import common as K
 c = pl.col
 SEASONS = tuple(range(K.FIRST, K.LAST + 1))
 LIVE_INPUTS = {
-    "play": ("pbp",),
+    "play": ("pbp", "xyac", "pace"),
     "player_game": ("roster", "snaps", "pfr"),
     "team_game": ("schedule",),
 }
@@ -57,7 +57,7 @@ PBP_COLS = [
     "cp",
     "cpoe",
     "yards_after_catch",
-    "xyac_mean_yardage",
+    "pcf_xyac",
     "receiving_yards",
     "yards_gained",
     "receiver_player_id",
@@ -66,7 +66,7 @@ PBP_COLS = [
     "shotgun",
     "no_huddle",
     "success",
-    "pass_oe",
+    "pcf_pass_oe",
     "qb_hit_1_player_id",
     "qb_hit_2_player_id",
     "sack_player_id",
@@ -175,11 +175,11 @@ def season_player_games(season: int) -> pl.DataFrame:
             n_ay=c("air_yards").is_not_null().sum(),
             coe=(c("complete_pass") - c("cp")).sum(),
             n_cp=c("cp").is_not_null().sum(),
-            yoe=(c("yards_after_catch") - c("xyac_mean_yardage"))
+            yoe=(c("yards_after_catch") - c("pcf_xyac"))
             .filter(c("complete_pass") == 1)
             .sum(),
             n_yac=(
-                c("xyac_mean_yardage").is_not_null()
+                c("pcf_xyac").is_not_null()
                 & c("yards_after_catch").is_not_null()
                 & (c("complete_pass") == 1)
             ).sum(),
@@ -372,8 +372,8 @@ def season_team_games(season: int) -> pl.DataFrame:
             .filter(c("dropback"))
             .sum(),
             hitsack_d=c("dropback").sum(),
-            proe_n=c("pass_oe").sum() / 100,
-            proe_d=c("pass_oe").is_not_null().sum(),
+            proe_n=c("pcf_pass_oe").sum(),
+            proe_d=c("pcf_pass_oe").is_not_null().sum(),
             shotgun_n=c("shotgun").fill_null(0).sum(),
             shotgun_d=pl.len(),
             no_huddle_n=c("no_huddle").fill_null(0).sum(),
@@ -430,8 +430,8 @@ def season_conditions(season: int) -> pl.DataFrame:
         .sum()
         .cast(pl.Float64),
         hs_d=c("dropback").sum().cast(pl.Float64),
-        pr_n=(c("pass_oe").sum() / 100).cast(pl.Float64),
-        pr_d=c("pass_oe").is_not_null().sum().cast(pl.Float64),
+        pr_n=c("pcf_pass_oe").sum().cast(pl.Float64),
+        pr_d=c("pcf_pass_oe").is_not_null().sum().cast(pl.Float64),
         tcp_n=(c("cpoe") / 100).filter(c("target")).sum().cast(pl.Float64),
         tcp_d=(c("target") & c("cpoe").is_not_null()).sum().cast(pl.Float64),
     )

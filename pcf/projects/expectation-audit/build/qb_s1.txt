@@ -1,0 +1,12 @@
+next season (context rungs use receivers' yards after catch over expected)
+  r1: +0.000% (90% -0.000% to +0.000%); n 439; mean move 0.00% of the old error's size
+  r2: +0.593% (90% -1.309% to +2.415%); n 439; mean move 6.63% of the old error's size
+  r4: +0.414% (90% -1.582% to +2.317%); n 439; mean move 6.63% of the old error's size
+  the context rung against rung 1, old: -8.425% (90% -15.520% to -1.782%); n 439; mean move 22.91% of the old error's size
+  the context rung against rung 1, new: -7.782% (90% -15.594% to -0.736%); n 439; mean move 22.55% of the old error's size
+in season, next r1: identical True
+in season, next r2: identical True
+in season, next r3: identical True
+in season, rest r1: identical True
+in season, rest r2: identical True
+in season, rest r3: identical True

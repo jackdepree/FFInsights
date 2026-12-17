@@ -20,7 +20,7 @@ def _play(play_id, posteam, **over):
         "game_id": GAME, "play_id": play_id, "season": 2025, "posteam": posteam,
         "defteam": "BUF" if posteam == "KC" else "KC", "down": 1, "qtr": 1, "wp": 0.5,
         "half_seconds_remaining": 1500, "game_seconds_remaining": 3300 - 30 * play_id,
-        "pass": 0, "rush": 1, "xpass": 0.4, "shotgun": 0, "no_huddle": 0, "qb_dropback": 0,
+        "pass": 0, "rush": 1, "pcf_xpass": 0.4, "shotgun": 0, "no_huddle": 0, "qb_dropback": 0,
         "qb_scramble": 0, "qb_kneel": 0, "qb_spike": 0, "air_yards": None, "pass_attempt": 0,
         "sack": 0, "qb_hit": 0, "penalty": 0, "out_of_bounds": 0, "fixed_drive": 1, "epa": 0.0,
     }  # fmt: skip
@@ -116,5 +116,5 @@ def test_gains_are_epa_with_the_option_less_without():
 
 def test_every_needed_column_is_read():
     with pytest.raises(pl.exceptions.ColumnNotFoundError):
-        tendency_rows(_pbp([_play(1, "KC")]).drop("xpass"))
-    assert "xpass" in PBP_COLUMNS
+        tendency_rows(_pbp([_play(1, "KC")]).drop("pcf_xpass"))
+    assert "xpass" not in PBP_COLUMNS  # pcf_xpass is joined, not read
