@@ -1,0 +1,5 @@
+r2.csv columns: ['outcome', 'board', 'n', 'r2_play', 'r2_game']
+play: in band 0 of 3 pay, out of band 3 of 15; one-sided Fisher p 1.000
+  paying: [('dropback_yards', 0.01979467094487053, 0.007827649267647943), ('dropback_success', 0.025964042913452223, 0.00974155172946605), ('dropback_first_down', 0.05987630516191844, 0.0059473157504206795)]
+game: in band 4 of 15 pay, out of band 1 of 3; one-sided Fisher p 0.828
+  paying: [('rush_yards', 0.761021918599763, 0.001949859115719857), ('run_td', 0.3878702881822641, 0.0005500258468689948), ('dropback_yards', 0.6967634217366463, 0.007365390522155937), ('dropback_success', 0.8456263549606162, 0.009656921960767194), ('dropback_first_down', 0.7679268158226155, 0.006297086821777504)]

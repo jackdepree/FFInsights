@@ -1,0 +1,20 @@
+C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\vacated-build-2131f0\pcf\projects\expectation-audit\build\i877.py:51: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  got = rows.sort("kick").join_asof(
+share of 2023-2024 plays with lagged rates: {'lag_is_play_action': 1.0, 'lag_is_motion': 1.0, 'lag_is_screen_pass': 1.0, 'lag_n_defense_box': 1.0, 'lag_n_blitzers': 1.0, 'lag_n_pass_rushers': 1.0}
+{'outcome': 'time_to_throw_exp', 'n': 18484, 'calls_gain_pct': 11.992097547771834, 'kept_now': 0.22165275707982343, 'kept_lag': 0.22132879198247396, 'lag_beats_now': False}
+{'outcome': 'air_yards_exp', 'n': 37689, 'calls_gain_pct': 10.483461955005827, 'kept_now': 0.01249277750224506, 'kept_lag': -0.014728243848616538, 'lag_beats_now': False}
+{'outcome': 'pressure_prob', 'n': 21030, 'calls_gain_pct': 2.866804618633773, 'kept_now': 0.21244653781973014, 'kept_lag': 0.016590935508324172, 'lag_beats_now': False}
+{'outcome': 'completion_prob', 'n': 37690, 'calls_gain_pct': 2.0591862960027685, 'kept_now': 0.012820889328642752, 'kept_lag': -0.07957732512827614, 'lag_beats_now': False}
+{'outcome': 'sack_prob', 'n': 42770, 'calls_gain_pct': 2.589004758252793, 'kept_now': -0.002940945737322984, 'kept_lag': -0.09835112756927548, 'lag_beats_now': False}
+shape: (5, 6)
+┌───────────────────┬───────┬────────────────┬──────────┬──────────┬───────────────┐
+│ outcome           ┆ n     ┆ calls_gain_pct ┆ kept_now ┆ kept_lag ┆ lag_beats_now │
+│ ---               ┆ ---   ┆ ---            ┆ ---      ┆ ---      ┆ ---           │
+│ str               ┆ i64   ┆ f64            ┆ f64      ┆ f64      ┆ bool          │
+╞═══════════════════╪═══════╪════════════════╪══════════╪══════════╪═══════════════╡
+│ time_to_throw_exp ┆ 18484 ┆ 11.992         ┆ 0.222    ┆ 0.221    ┆ false         │
+│ air_yards_exp     ┆ 37689 ┆ 10.483         ┆ 0.012    ┆ -0.015   ┆ false         │
+│ pressure_prob     ┆ 21030 ┆ 2.867          ┆ 0.212    ┆ 0.017    ┆ false         │
+│ completion_prob   ┆ 37690 ┆ 2.059          ┆ 0.013    ┆ -0.080   ┆ false         │
+│ sack_prob         ┆ 42770 ┆ 2.589          ┆ -0.003   ┆ -0.098   ┆ false         │
+└───────────────────┴───────┴────────────────┴──────────┴──────────┴───────────────┘

@@ -1,0 +1,42 @@
+C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\vacated-build-2131f0\pcf\projects/expectation-audit/build\compare.py:84: RuntimeWarning: invalid value encountered in scalar divide
+  return cov[0, 1] / np.sqrt(cov[0, 0] * cov[1, 1])
+next adot: ships ridge_trend -> ridge_trend; rows 4720, 4720, matched 4720
+   same target: -0.056% (90% -0.190% to +0.085%); n 4501; mean move 1.43% of the old error's size
+next broken_per_touch: ships avg -> avg; rows 568, 568, matched 568
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 568; mean move 0.00% of the old error's size
+   new against its own average: +0.000% (90% +0.000% to +0.000%); n 568; mean move 0.00% of the old error's size
+next car_per_run: ships ridge_trend -> ridge_trend; rows 1204, 1204, matched 1204
+   same target: -0.000% (90% -0.001% to +0.001%); n 1102; mean move 0.00% of the old error's size
+next tprr: ships ridge_trend -> ridge_trend; rows 4013, 4013, matched 4013
+   same target: +0.084% (90% +0.003% to +0.171%); n 3669; mean move 0.81% of the old error's size
+next yac_oe: ships ridge_trend -> ridge_trend; rows 4211, 4047, matched 3995
+   old against its own average: +6.664% (90% +4.348% to +9.116%); n 3995; mean move 21.77% of the old error's size
+   new against its own average: +5.663% (90% +3.567% to +7.885%); n 3771; mean move 18.61% of the old error's size
+   common raw target: r old 0.1733, new 0.1600 (difference 90% -0.0261 to -0.0015); n 2802
+next yaco: ships ridge_trend -> ridge_trend; rows 549, 549, matched 549
+   same target: -0.002% (90% -0.013% to +0.009%); n 375; mean move 0.04% of the old error's size
+next yprr: ships ridge_trend -> ridge_trend; rows 4013, 4013, matched 4013
+   same target: -0.017% (90% -0.074% to +0.043%); n 3669; mean move 0.59% of the old error's size
+teams_next def_proe: ships avg -> avg; rows 576, 576, matched 576
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 576; mean move 0.00% of the old error's size
+   new against its own average: +0.000% (90% +0.000% to +0.000%); n 576; mean move 0.00% of the old error's size
+   common raw target: r old nan, new nan (difference 90% +nan to +nan); n 544
+teams_next off_proe: ships avg -> pull; rows 576, 576, matched 576
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 576; mean move 0.00% of the old error's size
+   new against its own average: +21.858% (90% +13.840% to +28.801%); n 544; mean move 40.58% of the old error's size
+   common raw target: r old nan, new 0.2094 (difference 90% +nan to +nan); n 512
+in broken_per_touch: ships avg -> avg; rows 1021, 1021, matched 1021
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 1021; mean move 0.00% of the old error's size
+   new against its own average: +0.000% (90% +0.000% to +0.000%); n 1021; mean move 0.00% of the old error's size
+in yac_oe: ships m1 -> m1; rows 2970, 3026, matched 2871
+   old against its own average: +6.243% (90% +3.717% to +8.908%); n 2871; mean move 16.52% of the old error's size
+   new against its own average: +5.723% (90% +3.420% to +8.120%); n 2871; mean move 15.39% of the old error's size
+   common raw target: r old 0.2231, new 0.2264 (difference 90% -0.0029 to +0.0095); n 2250
+teams_in def_proe: ships avg -> avg; rows 672, 672, matched 672
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 672; mean move 0.00% of the old error's size
+   new against its own average: +0.000% (90% +0.000% to +0.000%); n 672; mean move 0.00% of the old error's size
+   common raw target: r old nan, new nan (difference 90% +nan to +nan); n 672
+teams_in off_proe: ships filt -> filt; rows 672, 672, matched 672
+   old against its own average: +31.316% (90% +20.072% to +41.649%); n 672; mean move 57.12% of the old error's size
+   new against its own average: +32.278% (90% +21.515% to +42.118%); n 672; mean move 56.76% of the old error's size
+   common raw target: r old 0.3331, new 0.3285 (difference 90% -0.0127 to +0.0029); n 672

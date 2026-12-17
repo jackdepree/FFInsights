@@ -31,7 +31,7 @@ from pcf.experts.stabilization import common as K
 c = pl.col
 SEASONS = tuple(range(K.FIRST, K.LAST + 1))
 LIVE_INPUTS = {
-    "play": ("pbp", "xyac", "pace"),
+    "play": ("pbp", "pace"),
     "player_game": ("roster", "snaps", "pfr"),
     "team_game": ("schedule",),
 }
@@ -57,7 +57,7 @@ PBP_COLS = [
     "cp",
     "cpoe",
     "yards_after_catch",
-    "pcf_xyac",
+    "xyac_mean_yardage",
     "receiving_yards",
     "yards_gained",
     "receiver_player_id",
@@ -175,11 +175,11 @@ def season_player_games(season: int) -> pl.DataFrame:
             n_ay=c("air_yards").is_not_null().sum(),
             coe=(c("complete_pass") - c("cp")).sum(),
             n_cp=c("cp").is_not_null().sum(),
-            yoe=(c("yards_after_catch") - c("pcf_xyac"))
+            yoe=(c("yards_after_catch") - c("xyac_mean_yardage"))
             .filter(c("complete_pass") == 1)
             .sum(),
             n_yac=(
-                c("pcf_xyac").is_not_null()
+                c("xyac_mean_yardage").is_not_null()
                 & c("yards_after_catch").is_not_null()
                 & (c("complete_pass") == 1)
             ).sum(),

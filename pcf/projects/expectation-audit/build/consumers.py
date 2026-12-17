@@ -93,9 +93,35 @@ def stab(label: str, copies: int) -> None:
         write(pl.concat(frames, how="diagonal_relaxed"), f"stab_{label}_{part}")
 
 
+TD = [
+    "skill_next_volume_trees", "skill_rest_volume+qb_rz", "thrown_next_chances",
+    "thrown_rest_volume", "team_next_volume", "team_next_volume+line", "team_rest_volume",
+]  # fmt: skip
+SCHEMES = ["pass_oe_shrunk", "pass_oe_rung2"]
+
+
+def harness(project: str, variants: list[str], what: str, label: str) -> None:
+    """Each variant's walk-forward history over 2016-2024, refit once a season."""
+    from pcf.core import contract
+    from pcf.validation import backtest
+
+    for v in variants:
+        cls = contract.find(project, v)
+        bt = backtest.run(cls(), seasons=list(range(2016, 2025)), refit="season")
+        write(bt.history, f"{what}_{label}_{v.replace('+', '-')}")
+
+
+def td(label: str, copies: int) -> None:
+    harness("td-expert", TD, "td", label)
+
+
+def schemes(label: str, copies: int) -> None:
+    harness("schemes-v2", SCHEMES, "schemes", label)
+
+
 if __name__ == "__main__":
     what, label = sys.argv[1], sys.argv[2]
     copies = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     t = time.time()
-    {"oq": oq, "qb": qb, "stab": stab}[what](label, copies)
+    {"oq": oq, "qb": qb, "stab": stab, "td": td, "schemes": schemes}[what](label, copies)
     print(f"done {what} {label} in {time.time() - t:.0f} s", flush=True)

@@ -1,0 +1,5 @@
+rows 66758 | same outcomes: False
+range score: 0.80673 -> 0.80714; gain -0.050% (90% -0.139% to +0.041%)
+  old: q10-q90 holds 86.4%
+  new: q10-q90 holds 86.5%
+mean forecast move (points): 0.19845569885447942

@@ -1,0 +1,64 @@
+  return cov[0, 1] / np.sqrt(cov[0, 0] * cov[1, 1])
+=== stabilization, shipped state (old -> s3)
+next adot: ships ridge_trend -> ridge_trend; rows 4720, 4720, matched 4720
+   same target: -0.036% (90% -0.119% to +0.048%); n 4501; mean move 0.92% of the old error's size
+next tprr: ships ridge_trend -> ridge_trend; rows 4013, 4013, matched 4013
+   same target: +0.079% (90% +0.013% to +0.151%); n 3669; mean move 0.54% of the old error's size
+next yac_oe: ships ridge_trend -> ridge_trend; rows 4211, 4211, matched 4211
+   same target: +0.005% (90% -0.058% to +0.066%); n 3995; mean move 0.71% of the old error's size
+next yprr: ships ridge_trend -> ridge_trend; rows 4013, 4013, matched 4013
+   same target: +0.013% (90% -0.038% to +0.065%); n 3669; mean move 0.45% of the old error's size
+teams_next def_proe: ships avg -> avg; rows 576, 576, matched 576
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 576; mean move 0.00% of the old error's size
+   new against its own average: +0.000% (90% +0.000% to +0.000%); n 576; mean move 0.00% of the old error's size
+   common raw target: r old nan, new nan (difference 90% +nan to +nan); n 544
+teams_next off_proe: ships avg -> pull; rows 576, 576, matched 576
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 576; mean move 0.00% of the old error's size
+   new against its own average: +21.858% (90% +13.840% to +28.801%); n 544; mean move 40.58% of the old error's size
+   common raw target: r old nan, new 0.2094 (difference 90% +nan to +nan); n 512
+teams_in def_proe: ships avg -> avg; rows 672, 672, matched 672
+   old against its own average: +0.000% (90% +0.000% to +0.000%); n 672; mean move 0.00% of the old error's size
+   new against its own average: +0.000% (90% +0.000% to +0.000%); n 672; mean move 0.00% of the old error's size
+   common raw target: r old nan, new nan (difference 90% +nan to +nan); n 672
+teams_in off_proe: ships filt -> filt; rows 672, 672, matched 672
+   old against its own average: +31.316% (90% +20.072% to +41.649%); n 672; mean move 57.12% of the old error's size
+   new against its own average: +32.278% (90% +21.515% to +42.118%); n 672; mean move 56.76% of the old error's size
+   common raw target: r old 0.3331, new 0.3285 (difference 90% -0.0127 to +0.0029); n 672
+=== CP: qb-talent (s1 -> cp)
+next season (context rungs use receivers' yards after catch over expected)
+  r1: +0.000% (90% -0.000% to +0.000%); n 439; mean move 0.00% of the old error's size
+  r2: -0.502% (90% -1.428% to +0.387%); n 439; mean move 2.86% of the old error's size
+  r4: -0.536% (90% -1.429% to +0.343%); n 439; mean move 2.80% of the old error's size
+  the context rung against rung 1, old: -7.782% (90% -15.594% to -0.736%); n 439; mean move 22.55% of the old error's size
+  the context rung against rung 1, new: -8.323% (90% -15.780% to -1.350%); n 439; mean move 23.46% of the old error's size
+in season, next r1: identical True
+in season, next r2: identical True
+in season, next r3: identical True
+in season, rest r1: identical True
+in season, rest r2: identical True
+in season, rest r3: identical True
+next ['run_n', 'run_epa', 'rest_n', 'rest_y', 'r1', 'r2', 'r3', 'r3_no_opp'] ['week', 'yacoe_n', 'y', 'w', 'yacoe_n_new', 'y_new', 'w_new']
+rest ['run_n', 'run_epa', 'rest_n', 'rest_y', 'r1', 'r2', 'r3', 'r3_no_opp'] ['week', 'yacoe_n', 'y', 'w', 'yacoe_n_new', 'y_new', 'w_new']
+=== CP: stabilization (s3 -> cp)
+next adot ridge_trend ridge_trend same target
+    -1.601% (90% -2.209% to -1.010%); n 4501; mean move 2.77% of the old error's size
+next catch_oe m1 m1 target changed
+    old vs own avg +0.700% (90% -0.608% to +2.081%); n 4499; mean move 18.21% of the old error's size
+    new vs own avg +1.000% (90% -0.163% to +2.226%); n 4499; mean move 16.72% of the old error's size
+next cpoe pull pull target changed
+    old vs own avg +22.014% (90% +13.933% to +29.259%); n 838; mean move 44.88% of the old error's size
+    new vs own avg +20.851% (90% +13.596% to +27.566%); n 784; mean move 42.69% of the old error's size
+next sack ridge_trend ridge_trend same target
+    +0.013% (90% -0.284% to +0.321%); n 799; mean move 1.84% of the old error's size
+next tprr ridge_trend ridge_trend same target
+    -0.035% (90% -0.099% to +0.033%); n 3669; mean move 0.60% of the old error's size
+next yac_oe ridge_trend ridge_trend same target
+    +0.060% (90% -0.109% to +0.228%); n 3995; mean move 1.60% of the old error's size
+next yprr ridge_trend ridge_trend same target
+    +0.034% (90% -0.041% to +0.110%); n 3669; mean move 0.75% of the old error's size
+in catch_oe m1 m1 target changed
+    old vs own avg +1.995% (90% +0.495% to +3.525%); n 3575; mean move 16.65% of the old error's size
+    new vs own avg +2.006% (90% +0.475% to +3.590%); n 3575; mean move 16.06% of the old error's size
+in cpoe m1 filt target changed
+    old vs own avg +11.988% (90% +6.013% to +17.747%); n 527; mean move 34.33% of the old error's size
+    new vs own avg +12.334% (90% +5.785% to +18.695%); n 527; mean move 36.45% of the old error's size
