@@ -1,0 +1,107 @@
+== The CEO's hunches since retro 12 (H226-H261, H263; H262 and H264 unclear, left out) ==
+  all                                          n  37  held   7.0 ( 19%)  average odds  36%  Brier 0.177
+ by band (CEO)
+  odds 0-34%                                   n  18  held   2.5 ( 14%)  average odds  21%  Brier 0.128
+  odds 35-55%                                  n  13  held   2.0 ( 15%)  average odds  43%  Brier 0.219
+  odds 56-100%                                 n   6  held   2.5 ( 42%)  average odds  65%  Brier 0.233
+== Claude's number on the same hunches ==
+  all                                          n  37  held   7.0 ( 19%)  average odds  35%  Brier 0.143
+ by band (Claude)
+  odds 0-34%                                   n  20  held   2.0 ( 10%)  average odds  21%  Brier 0.118
+  odds 35-55%                                  n  12  held   1.0 (  8%)  average odds  45%  Brier 0.172
+  odds 56-100%                                 n   5  held   4.0 ( 80%)  average odds  70%  Brier 0.174
+
+== Claude's ideas closed since retro 12 (not the builds' own bets) ==
+  all                                          n  80  held  24.0 ( 30%)  average odds  43%  Brier 0.199
+ by band
+  odds 0-34%                                   n  28  held   4.0 ( 14%)  average odds  25%  Brier 0.132
+  odds 35-55%                                  n  37  held  12.5 ( 34%)  average odds  46%  Brier 0.226
+  odds 56-100%                                 n  15  held   7.5 ( 50%)  average odds  71%  Brier 0.258
+  project                                      n  69  held  20.0 ( 29%)  average odds  44%  Brier 0.207
+  dream                                        n  11  held   4.0 ( 36%)  average odds  39%  Brier 0.149
+  D11 and D12 dreams                           n  11  held   4.0 ( 36%)  average odds  39%  Brier 0.149
+  known-truths                                 n  38  held  12.0 ( 32%)  average odds  49%  Brier 0.227
+  D12 (project ideas)                          n  30  held   8.0 ( 27%)  average odds  37%  Brier 0.179
+  play-caller                                  n   1  held   0.0 (  0%)  average odds  55%  Brier 0.303
+
+== The builds' own bets (war and expectation-audit) ==
+  war                                          n  26  held  17.0 ( 65%)  average odds  55%  Brier 0.142
+  expectation-audit                            n  15  held   5.0 ( 33%)  average odds  56%  Brier 0.246
+  both                                         n  41  held  22.0 ( 54%)  average odds  55%  Brier 0.180
+  bets at 90%+                                 n   6  held   5.0 ( 83%)  average odds  92%  Brier 0.140
+ by band
+  odds 0-34%                                   n  10  held   1.0 ( 10%)  average odds  15%  Brier 0.097
+  odds 35-55%                                  n  10  held   5.0 ( 50%)  average odds  45%  Brier 0.250
+  odds 56-100%                                 n  21  held  16.0 ( 76%)  average odds  79%  Brier 0.187
+
+== Sizes inside their 80% ranges (my reading) ==
+  49 of 80 (61%)
+  outside: I837, I839, I840, I843, I846, I849, I854, I855, I856, I857, I861, I866, I867, I870, I871, I797, I804, I806, I807, I808, I811, I818, I824, I785, I735, I738, I823, war3, war1, war2, S1b
+
+== W25's check: how often each origin pays (graduated or held = paid), from the tables on main ==
+  all time:
+    project  closed 338  paid 120 ( 36%)
+    retro    closed  28  paid   9 ( 32%)
+    dream    closed  61  paid  18 ( 30%)
+  since retro 12 (2026-12-13 on):
+    project  closed  19  paid   9 ( 47%)
+    dream    closed  12  paid   4 ( 33%)
+
+== Open table on main: 57 rows ==
+  I879   open; home: night batch EA1
+  I880   open; home: night batch EA1
+  I881   open; home: night batch EA1
+  I264   **Home: the `kicker-dst` build** (`NIGHT_BATCHES.md`) · open
+  I256   **Home: night batch N11, After 2026** (`NIGHT_BATCHES.md`) · open · player-opportunity's build (2026-11-30, I2
+  I255   **Home: `game-simulator`'s build** (it reads both pace and environment: the registry's `depends_on`; N12, 2026
+  I411   **Home: night batch N21, changes** (re-homed at retro 12, 2026-12-13: `team-strength` is parked, so its build 
+  I419   **Home: night batch N21, changes** (re-homed at retro 12, 2026-12-13: `team-strength` is parked, so its build 
+  I420   **Home: night batch N21, changes** (re-homed at retro 12, 2026-12-13: `team-strength` is parked, so its build 
+  I587   **Home: `game-simulator`'s build** (unrun) · open
+  I591   **Home: `player-opportunity`'s next round** (unrun, with I531) · open
+  I201   **Home: `career-snaps`'s build** · open
+  I202   **Home: `career-snaps`'s build** · open
+  I205   **Home: `career-snaps`'s build** (draft capital is its input) · open
+  I6     **Home: night batch N11, After 2026 (February 2027)** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open
+  I8     **Home: night batch N11, After 2026 (February 2027)** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open
+  I42    **Home: night batch N11, After 2026 (re-homed at retro 8: N5 ran both parts; I42 needs 2026's data)** (W17, 20
+  I173   **Home: night batch N11, After 2026** (re-homed by N2, 2026-11-29: edge pressure's new-team gain needs 2025-20
+  I211   **Home: night batch N11, After 2026 (February 2027)** (`NIGHT_BATCHES.md`) · open · **set up 2026-11-28** (the
+  I380   **Home: night batch N21, changes** (re-homed at retro 12, 2026-12-13: `team-strength` is parked, so its build 
+  I381   **Home: night batch N21, changes** (re-homed at retro 12, 2026-12-13: `team-strength` is parked, so its build 
+  I382   **Home: night batch N21, changes** (re-homed at retro 12, 2026-12-13: `team-strength` is parked, so its build 
+  I384   **Home: night batch N21, changes** (re-homed at retro 12, 2026-12-13: `team-strength` is parked, so its build 
+  I443   **Home: `game-simulator`** (W17) · open
+  I510   **Home: (a) `voe`'s next build; (b) `line-play`'s next build** · open · **(b) killed, (a) held** (night batch 
+  I521   **Home: `game-simulator` (with I443)** · open
+  I540   **Home: `player-opportunity`'s next round** · open
+  I541   **Home: `player-opportunity`'s next round** · open
+  I550   **Home: `td-expert`'s next build** · open
+  I551   **Home: `availability`'s next build** · open
+  I552   **Home: `context-live`'s next build** · open
+  I553   **Home: `opportunity-quality`'s next build (with I103's hold)** · open
+  I570   **Home: night batch N11** (the CEO's no to weekly refits, 2026-12-07, stands until this says otherwise) · open
+  I563   **Home: `player-opportunity`'s next round** · open
+  I611   **Home: `line-play`'s next build (before I510a is adopted)** · open
+  I612   **Home: `context-live`'s next build** · open
+  I613   **Home: `voe`'s next build** · open
+  I630   **Home: `live-experts`' next round** · open
+  I631   **Home: `live-experts`' next round** · open
+  I700   **Home: night batch N20, roles v2's follow-ups** (re-homed at retro 11: the CEO signed off NGS receiving, 2026
+  I709   **Home: night batch N20, roles v2's follow-ups** (re-homed at retro 11: the v2 build ran without it; N20 check
+  I710   **Home: `player-opportunity`'s next round** (the CEO, 2026-12-10: "the carry share can stay as code until play
+  I727   **Home: night batch N20, roles v2's follow-ups** · open
+  I728   **Home: night batch N20, roles v2's follow-ups** · open
+  I729   **Home: night batch N20, roles v2's follow-ups** · open
+  I730   **Home: night batch N20, roles v2's follow-ups** · open
+  I760   **Home: `player-opportunity`'s next round (the prior's first reader, with the rookie rows)** · open
+  I780   **Home: `game-simulator`'s build** (unrun) · open
+  I781   **Home: `game-simulator`'s build** (unrun) · open
+  I782   **Home: `game-simulator`'s build** (unrun) · open
+  I783   **Home: `game-simulator`'s build** (unrun) · open
+  I786b  Open (N23)
+  I789b  Open (N23)
+  I832   **Home: night batch N22, WAR's board** · open
+  I833   **Home: night batch N22, WAR's board** · open
+  I848   **Home: night batch N21** (re-homed 2026-12-15 when known-truths was parked; the CEO: "You can put the idea 84
+  I882   **Home: `career-snaps`' build** (contracts are its layer) · open
