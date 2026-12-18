@@ -47,7 +47,7 @@ Claude's odds, the data-wall checks and the pass rules are in [`HUNCHES.md`](../
 - **Scope:** both sides of the ball (H264 names the defense).
 - **H262's unit is the coordinator** (the CEO, 2026-12-17: "H262 means 40% of coordinators"): each OC counted once; team-seasons reported beside it.
 - **H264's clear side** (the CEO, 2026-12-17: "yes that past jobs and h263 agree"): the past-jobs rule and the CEO's label agree.
-- **The CEO's labels, 2026-12-17:** 24 of 73 head coaches labelled (13 off, 11 def), the rest left blank (unassigned, not a guess). "Sean McCoy: off" is to be confirmed (Sean McVay or Mike McCoy). No public play-calling cases (the CEO: "I can't name any instances about play calling"), so the latent class has no direct check beyond the side labels.
+- **The CEO's labels, 2026-12-17:** 25 of 73 head coaches labelled (15 off, 10 def), the rest left blank (unassigned, not a guess). "Sean McCoy: off" is Sean McVay (the CEO confirmed). Anthony Lynn changed from def to off and Sean McDermott kept off after Claude flagged both careers (the CEO: "Change Lynn and McDermott to offensive"). No public play-calling cases (the CEO: "I can't name any instances about play calling"), so the latent class has no direct check beyond the side labels.
 
 ## Open (for the exploration and the agreed brief)
 
