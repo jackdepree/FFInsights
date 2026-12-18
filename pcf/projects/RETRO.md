@@ -22,11 +22,201 @@
 
 ---
 
-## Retro 13 (2026-12-17, in progress)
+## Retro 13 (2026-12-17 to 18)
 
-**Under way.** The counting draft (steps 1, 2, 3 and 5) is on `claude/retro13-sort-b6d56b`. The three dream files are on `pcf/retro-13` (Opus) and the Haiku and Sonnet branches. The blind scoring of the 27 dreams, shuffled with authors removed, is running. Steps 4 and 6-10 follow.
+**Why now:** the builds rule. Two builds finished since retro 12 (`war`, merged 2026-12-15; `expectation-audit`, merged 2026-12-17), and two dream batches ran (D12, D11). The CEO, 2026-12-17: "Retro 13 now".
 
-**The CEO's answers (2026-12-18):** "Yes start the blind scorer. Yes I accept the 5 closures and the new batch of n24. Yes I accept usage of the college football data."
+**Set for this retro (the CEO, 2026-12-15):** Haiku, Sonnet and Opus each dream from the same logs, with the same lenses and floor, and each dream carries its own test. The tests are scored blind before anything runs, and payoff by model when they run.
+
+**How it ran:**
+- Sonnet sessions did the counting steps and the blind read.
+  - The counting draft (steps 1, 2, 3 and 5) is [`retro/retro13_draft.md`](retro/retro13_draft.md), with its scripts `retro/explore/retro13_*`.
+- Each model wrote its dreams without seeing the others':
+  - [`retro/dreams13/opus.md`](retro/dreams13/opus.md), written first by the strategy chat;
+  - [`haiku.md`](retro/dreams13/haiku.md);
+  - [`sonnet.md`](retro/dreams13/sonnet.md).
+- The blind read is in [`retro/dreams13/scores.md`](retro/dreams13/scores.md).
+  - The dreams were shuffled with authors and ids removed ([`dreams_blind.md`](retro/dreams13/dreams_blind.md)).
+  - The key ([`blind_key.csv`](retro/dreams13/blind_key.csv)) was kept from the reader.
+
+**What we expected (W16):** retro 12 again: Claude overconfident above 55%, dreams near the floor, and P39's null faults. **What went against it:**
+- Claude's 80% size ranges held 61% of results, against 82% at retro 12. The misses were mostly results larger than the range.
+- The CEO's hunches held 7 of 37 (19%) at an average confidence of 36%.
+
+### 1. The backlog, sorted
+
+The full table is in the draft. There are 61 open ideas.
+- **5 closed as not planned** (the CEO's yes): I879, I880, I563, I570 and I730.
+- **14 re-homed to the new N24**: ideas homed to the "next build" of a `done` expert failed W24.
+- **Hunches still open:**
+  - H18 waits for `money`;
+  - H141 is kept open by the CEO;
+  - H261's proposed failed verdict closes under W39 with this reply.
+- **W33:** I510 sits in Open with "(b) killed, (a) held". It stays in Open for N24's (a) part. Its status already says (b) is killed.
+
+### 2. How the predictions scored
+
+From [`retro13_calibration.txt`](retro/explore/retro13_calibration.txt):
+
+| Group | Held | Average odds | Brier |
+|---|---|---|---|
+| The CEO's hunches (37) | 7 (19%) | 36% | 0.177 |
+| Claude's odds on the same hunches | 7 (19%) | 35% | 0.143 |
+| Claude's ideas (80) | 24 (30%) | 43% | 0.199 |
+| The builds' own bets (41) | 22 (54%) | 55% | 0.180 |
+
+- **Claude's top band** (56% and up) held 7.5 of 15 at 71% odds. That's the third retro running of overconfidence there.
+- **Sizes:** 49 of 80 inside the 80% range (61%). The count is a hand reading of each row.
+- **Dreams:**
+  - dreams paid 4 of 11 against project ideas' 20 of 69, so the dream floor (W25) holds;
+  - retro 12's dreams paid 2 of 8.
+- **Pitches (W34):**
+  - WAR was picked, explored and built, but isn't used downstream yet;
+  - play-caller is explored and has a brief;
+  - H, J and the bad one weren't picked.
+- **Cost since retro 12:** 162M cached tokens.
+  - A build costs 20-37M;
+  - a night batch 8-11M;
+  - an exploration about 4M;
+  - merges and the external runner about 14%.
+- **Checks:** about 20 results changed or were qualified at a check or re-run. Most were caught by W37 or the CEO's spot-checks.
+
+### 3. The ideas homed here, run
+
+None ran. The quick groups and what each needs are in the draft.
+
+### 4. The patterns, updated
+
+- **P39 (null-design faults): holds, a third time.**
+  - Since retro 12: I860 and I869's sorting yardstick kept the signal its shuffle should have erased, and D12's I786 and I789 missed a planted effect.
+  - In this retro's dreams, the blind read caught a shuffled-label null that isn't a null (I924).
+  - W37 did its job each time.
+- **P38 (increments shrink): holds for builds; ranges are the new problem.**
+  - War's rungs came out *above* their ranges, and known-truths' ranges missed 14 of 38.
+- **P40 (new): Claude's 80% ranges are too narrow.**
+  - Coverage went 82% then 61%.
+  - **It predicts** the next 40 sized bets land inside their 80% ranges under 75% of the time unless the ranges are widened (see W63 below).
+- **P41 (new): models that read the same logs dream alike.**
+  - Opus (I906) and Sonnet (I940) wrote the same dream: College Football Data beside the draft pick.
+  - Haiku's I926 is its neighbour (ADP beside the pick).
+  - The one unread free source with a key draws every reader.
+  - **It predicts** the next shared-log dream round has at least one cross-model duplicate.
+- **Claude's calibration:** honest below 35%, overconfident above 55%, for the third retro running.
+
+### 5. Rehearsal
+
+From [`retro13_rehearsal.txt`](retro/explore/retro13_rehearsal.txt):
+- **F385:** holds; the re-run is within 0.01 of N7 on every r.
+- **F391:** holds; DC kept +0.22 against DC changed +0.06.
+- **F441:**
+  - the raw repeat reproduces exactly;
+  - the neural recreation's by-position view is seed-sensitive, so it's noted on the row.
+- **Tensions:** five, each with both rows, in the draft. Notes are added to F633, F848 and F849 (step 9).
+
+### 6. Dreaming: three models, scored blind
+
+27 dreams: I900-I908 (Opus), I920-I928 (Haiku) and I940-I948 (Sonnet), all in `IDEAS.md` with odds, ranges and their blind score.
+
+**The blind read of the tests** (before anything runs; a Sonnet reader with authors removed):
+
+| Model | Dreams | New (not near a row) | Testable on free data now | Test quality (average of 6) | Scored 6 of 6 | 80% range follows W19 |
+|---|---|---|---|---|---|---|
+| Opus 5.5 | 9 | 7 | 9 | 4.7 | 1 | 7 |
+| Haiku 5.5 | 9 | 6 | 8 | 4.7 | 2 | 7 |
+| Sonnet 5.5 | 9 | 7 | 9 | **5.8** | **7** | **9** |
+
+- **Lowest marks:**
+  - Opus's I901 scored 2: circular, because the second tight end's snap share *is* 12 personnel. Opus gave it 55%.
+  - Haiku's I925 scored 3: too few pick-sixes to measure.
+- **The reader** is itself Sonnet. A same-model lean can't be ruled out: the next round should use a different reader.
+- **Closed before running, and counted as not paid in the comparison:**
+  - I906, a duplicate of I940;
+  - I925, untestable at this power;
+  - I926, no free ADP history.
+- **Fix before running:** I901 (rewrite on the offseason tight-end change) and I924 (a W37-checked null).
+- **Homes:**
+  - D13 (new): 14 dreams;
+  - N21: I900, I903, I904 and I921;
+  - N24: I902, I908, I928 and I943;
+  - `game-simulator`: I920.
+
+**Retro 12's predictions about the models, scored on tests (payoff waits for D13, N21 and N24):**
+- *Haiku's tests pass the quality read as often as Opus's* (25%): **held** (4.7 against 4.7).
+- *Sonnet within 10 points of Opus on both*: the quality half **failed in Sonnet's favour** (5.8 against 4.7, 18 points of the 6-point scale). Payoff is pending.
+- *Haiku's dreams pay at least half as often as Opus's* (35%): pending.
+
+### 7. Pitches: new experts
+
+**Retro 12's pitches, scored:**
+- A (WAR): picked, go, built, not yet used.
+- I (play-caller): picked, go with a changed question, brief agreed.
+- H (`game-simulator`), J (end-game) and the bad one: not picked.
+
+Unranked; the CEO picks.
+
+#### K. `prospects`: college production for rookies (registry `idea`)
+- **What it is:** the rookie prior from the pick (draft-slot) widened with college production: share of team receiving yards, breakout age, rushing share. It's now possible because College Football Data is approved.
+- **Feeds:** `player-opportunity`, `dynasty-values` and the offseason board.
+- **Go test:** I940 (D13).
+- **Odds:** go 50%; used downstream within two builds 35%.
+
+#### L. `coach-change`: what moves when a staff changes
+- **What it is:** one expert that says, for each team-season with a new head coach, OC, DC or QB, which habits carry and which reset. It stands on F385, F391, F844, play-caller and N21's change tables.
+- **Feeds:** `team-strength`'s and `player-opportunity`'s first-month forecasts. Those are the misses N4 found largest.
+- **Go test:** N21 with I900, I903 and I904.
+- **Odds:** go 55%; used 30%.
+
+#### M. `outcome-distributions`: ranges that hold (registry `idea`)
+- **What it is:** an expert whose only job is the width of every range: player, team and prop. It's calibrated on PCF's own misses, with volatility clustering (I945) and position and role spreads.
+- **Why now:** P40 says Claude's ranges and the board's both run narrow.
+- **Go test:** I945 and I202 (saved ranges).
+- **Odds:** go 60%; used 45% (`props-board` and `start-sit` read ranges directly).
+
+#### The tempting but bad one: a hot-seat firing predictor
+- **What it is:** forecast which head coaches get fired, from record, fourth-down behaviour (I905) and the market.
+- **Why it's bad:**
+  - there are about 6 firings a year, so the test is decades of power;
+  - no fantasy or betting output reads it;
+  - I905 can tell us the one interesting part for a session's cost.
+
+### 8. New ideas and predictions
+
+- **I960** `retro 13`: rerun F441's by-position view on five seeds. Does "stayers above movers" hold for any position on the median seed? 40%. Home: N24.
+- **Predictions:**
+  - P40's: under 75% range coverage on the next 40 sized bets without W63; 70%.
+  - P41's: one cross-model duplicate in the next shared-log dreaming; 65%.
+  - D13 pays at least 3 of its 14; 50%.
+
+### 9. The findings table
+
+Notes added:
+- **F441:** the by-position view is seed-sensitive.
+- **F633:** the market's smaller move (I839); I848 is open.
+- **F848 and F849:** low-power nulls (F750).
+
+No verdicts changed.
+
+### 10. How we're working
+
+**Proposed W63: widen the 80% ranges.**
+- Until coverage is back to 75% or better, every 80% range Claude writes is 1.5 times as wide as Claude's first draft of it, about the same middle (P40).
+- Builds' own bets included.
+- Scored at each retro.
+
+**Proposed W64: a blind test read before dreams are homed.**
+- Every dream round gets a blind read of its tests by a model that wrote none of them.
+- A dream scoring 3 or less is rewritten or closed before it takes a home.
+- This round it caught a circular test (I901) that Opus gave 55%.
+
+**Questions, not proposals:**
+- Sonnet's tests scored best blind, and Haiku tied Opus. Should future dreaming run on Sonnet alone, or keep all three until D13 shows who *pays*?
+- Pitches K, L and M: which, if any, is next after play-caller's build?
+- W63 and W64: accept, change or drop?
+- D13 and N24 are written; the CEO says when they run.
+
+### The CEO's answers (2026-12-18)
+
+> "Yes start the blind scorer. Yes I accept the 5 closures and the new batch of n24. Yes I accept usage of the college football data."
 - **Closed, not planned:** I879, I880, I563, I570 and I730.
 - **New batch N24**, "next rounds of done experts": takes the 14 ideas homed to the next build of a done expert. The ideas are I540, I541, I591, I710 and I760 (player-opportunity), I550, I551, I552 and I612, I553, I611, I510(a), and I613. Write it into `NIGHT_BATCHES.md` when the retro lands.
 - **College Football Data is approved** as a free source, for I906 and I940 (the same dream from two models). Add it to `DATA_SOURCES.md` when the retro lands.
