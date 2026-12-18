@@ -1,0 +1,21 @@
+I881: the dropback measures with 2020 left out of the scored rows (2019, 2021-2024)
+  expectation dropback_yards: R² play 0.020 (audit 0.020), game 0.697 (audit 0.697)
+  expectation dropback_success: R² play 0.026 (audit 0.026), game 0.846 (audit 0.846)
+  expectation dropback_first_down: R² play 0.060 (audit 0.060), game 0.768 (audit 0.768)
+- dropback_success_play: all years +0.97% (audit +0.97%); without 2020 +0.30% (90% -0.30% to +0.95%), best copy +0.19% -> fails
+    by season: 2019: +0.82%, 2020: +3.99%, 2021: +0.46%, 2022: +1.35%, 2023: -0.99%, 2024: -0.10%
+    2020 also out of the training rows: +0.05% (90% -0.43% to +0.58%)
+    planted +0.50% of the error: found +0.83%, +0.42%, +0.44%, +0.08%, +0.10%; interval above zero in 2 of 5
+    planted +1.00% of the error: found +1.36%, +0.69%, +0.81%, +0.27%, +0.40%; interval above zero in 5 of 5
+- dropback_yards_play: all years +0.78% (audit +0.78%); without 2020 +0.07% (90% -0.56% to +0.70%), best copy +0.27% -> fails
+    by season: 2019: -1.02%, 2020: +3.99%, 2021: +0.91%, 2022: +1.79%, 2023: +0.16%, 2024: -1.36%
+- dropback_first_down_play: all years +0.59% (audit +0.59%); without 2020 +0.06% (90% -0.42% to +0.56%), best copy +0.21% -> fails
+    by season: 2019: +0.47%, 2020: +2.98%, 2021: +0.84%, 2022: +0.80%, 2023: -0.19%, 2024: -1.56%
+- dropback_success_game: all years +0.97% (audit +0.97%); without 2020 +0.28% (90% -0.31% to +0.92%), best copy +0.21% -> fails
+    by season: 2019: +0.77%, 2020: +4.07%, 2021: +0.33%, 2022: +1.42%, 2023: -1.07%, 2024: -0.06%
+- dropback_yards_game: all years +0.74% (audit +0.74%); without 2020 +0.06% (90% -0.51% to +0.63%), best copy +0.29% -> fails
+    by season: 2019: -0.91%, 2020: +3.78%, 2021: +0.83%, 2022: +1.75%, 2023: -0.21%, 2024: -1.03%
+- dropback_first_down_game: all years +0.63% (audit +0.63%); without 2020 +0.09% (90% -0.38% to +0.57%), best copy +0.24% -> fails
+    by season: 2019: +0.46%, 2020: +3.04%, 2021: +0.79%, 2022: +0.90%, 2023: -0.25%, 2024: -1.39%
+
+(started 17:26, ended 17:28)
