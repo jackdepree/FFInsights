@@ -22,6 +22,17 @@
 
 ---
 
+## Retro 13 (2026-12-17, in progress)
+
+**Under way.** The counting draft (steps 1, 2, 3 and 5) is on `claude/retro13-sort-b6d56b`. The three dream files are on `pcf/retro-13` (Opus) and the Haiku and Sonnet branches. The blind scoring of the 27 dreams, shuffled with authors removed, is running. Steps 4 and 6-10 follow.
+
+**The CEO's answers (2026-12-18):** "Yes start the blind scorer. Yes I accept the 5 closures and the new batch of n24. Yes I accept usage of the college football data."
+- **Closed, not planned:** I879, I880, I563, I570 and I730.
+- **New batch N24**, "next rounds of done experts": takes the 14 ideas homed to the next build of a done expert. The ideas are I540, I541, I591, I710 and I760 (player-opportunity), I550, I551, I552 and I612, I553, I611, I510(a), and I613. Write it into `NIGHT_BATCHES.md` when the retro lands.
+- **College Football Data is approved** as a free source, for I906 and I940 (the same dream from two models). Add it to `DATA_SOURCES.md` when the retro lands.
+
+---
+
 ## Retro 12 (2026-12-13)
 
 **Why now:** the builds rule. Three builds finished since retro 11: `roles-archetypes-v2` (merged 436ca0a, 2026-12-12; its own bets were scored at retro 11), `draft-slot` (merged f87eea6) and `coaching-choices` (merged 522ff70); batches C3 and C4 ran (2026-12-12). The CEO, 2026-12-13: "Yes, start retro 12 now".
