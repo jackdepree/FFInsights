@@ -45,6 +45,9 @@ Claude's odds, the data-wall checks and the pass rules are in [`HUNCHES.md`](../
 - **Don't wait for coaching-choices' merge** (the CEO, 2026-12-17: "This does not need to wait for coaching choices to merge"). The exploration reads its saved outputs where they sit.
 - **Known truth for H263:** the CEO labels head coaches off or def in [`hc_labels.csv`](hc_labels.csv) (73 head coaches with 3+ seasons, 2010-2024). The labels are the CEO's sense of each coach's side, not of who calls the plays (the CEO: "I am less knowledgeable about their play calling ability").
 - **Scope:** both sides of the ball (H264 names the defense).
+- **H262's unit is the coordinator** (the CEO, 2026-12-17: "H262 means 40% of coordinators"): each OC counted once; team-seasons reported beside it.
+- **H264's clear side** (the CEO, 2026-12-17: "yes that past jobs and h263 agree"): the past-jobs rule and the CEO's label agree.
+- **The CEO's labels, 2026-12-17:** 24 of 73 head coaches labelled (14 off, 10 def), the rest left blank (unassigned, not a guess). "Sean McCoy: off" is to be confirmed (Sean McVay or Mike McCoy). No public play-calling cases (the CEO: "I can't name any instances about play calling"), so the latent class has no direct check beyond the side labels.
 
 ## Open (for the exploration and the agreed brief)
 
