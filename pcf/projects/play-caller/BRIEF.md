@@ -48,6 +48,9 @@ Claude's odds, the data-wall checks and the pass rules are in [`HUNCHES.md`](../
 - **H262's unit is the coordinator** (the CEO, 2026-12-17: "H262 means 40% of coordinators"): each OC counted once; team-seasons reported beside it.
 - **H264's clear side** (the CEO, 2026-12-17: "yes that past jobs and h263 agree"): the past-jobs rule and the CEO's label agree.
 - **The CEO's labels, 2026-12-17:** 25 of 73 head coaches labelled (15 off, 10 def), the rest left blank (unassigned, not a guess). "Sean McCoy: off" is Sean McVay (the CEO confirmed). Anthony Lynn changed from def to off and Sean McDermott kept off after Claude flagged both careers (the CEO: "Change Lynn and McDermott to offensive"). No public play-calling cases (the CEO: "I can't name any instances about play calling"), so the latent class has no direct check beyond the side labels.
+- **The direction after the exploration** (the CEO, 2026-12-17: "I think we can expand the scope to your suggestion in 1, we should be careful when estimating who calls the plays. As long as we appropriately label our poor results then everything will be fine."): the target widens to **whose habits each unit follows** (the head coach's or the coordinator's), which free data can see. **Who calls the plays** stays in scope, but only as an estimate labelled weak wherever it fails its checks (it failed the defensive-head-coach check in the first look). A change to what the target means, signed off by the CEO.
+- **Defense follows its coordinator** is expected (the CEO: "It does not surprise me that defensive schemes follow the coordinators, especially because more head coaches are offensive minded").
+- **Verdicts closed** (W39, 2026-12-17): H262 unclear, H263 held, H264 unclear; I891 killed; I892 logged for the build.
 
 ## Open (for the exploration and the agreed brief)
 
