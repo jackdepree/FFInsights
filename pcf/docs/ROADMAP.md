@@ -72,6 +72,7 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 
 - **Known truths** (`known-truths`): an experiment in positive controls: can our methods rediscover what we know is true (the 2015 extra-point move, 2020's empty stadiums, wind on kicks, a backup quarterback) with the cause hidden, and find planted effects of known size? The CEO's idea (2026-12-12), made a project 2026-12-13: "I think this would be its own project as an experiment where we can have a set goal, but then along the way we can create hunches and ideas along the way." Kickoff 2026-12-15 ([`projects/known-truths/BRIEF.md`](../projects/known-truths/BRIEF.md)): the usual way, two analogies and the data menu; the CEO's hunches next.
   - **Parked 2026-12-15** (the CEO: "I think we can close the known truths project for now. I think we did a lot."; [results](../projects/known-truths/RESULTS.md)): our methods find known truths where the cause leaves a trace, and lineup data can't split a player from his team (F752); a roster's arrivals minus departures add to Elo, not to the line (F755). I848 went to N21.
+- **Who calls the plays** (`play-caller`): the head coach or the coordinator, for each team-season, from natural experiments (retro 12's pitch I; the CEO, 2026-12-17). Kickoff 2026-12-17 ([`projects/play-caller/BRIEF.md`](../projects/play-caller/BRIEF.md)); the CEO's hunches H262-H264; the CEO labels head coaches off or def next.
 
 ## Later
 
@@ -115,7 +116,6 @@ Decided:
 ## Parking lot
 
 Good ideas not scheduled yet, listed in the registry with `horizon: parking`:
-- play-caller tendencies
 - referee crews
 - coverage matchups
 - contract & motivation
