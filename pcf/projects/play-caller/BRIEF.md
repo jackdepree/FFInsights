@@ -1,6 +1,6 @@
 # Whose habits a unit follows (`play-caller`): brief
 
-**Status:** draft for the CEO to agree (2026-12-17; kicked off the same day, explored, target widened by the CEO) · **Layer:** expert · **Cadence:** retrospective ([template](../_templates/BRIEF.md))
+**Status:** **agreed** 2026-12-17 (the CEO: "I agree as drafted, please merge"); kicked off, explored and target widened the same day · **Layer:** expert · **Cadence:** retrospective ([template](../_templates/BRIEF.md))
 
 **Origin:** retro 12's pitch I, picked by the CEO, 2026-12-17: "i would like to kick off the play-caller expert to estimate who is calling the plays based on natural experiments." The old parked `play-caller` entry (tendencies that follow a coach) was taken over by `coaching-choices`; this id is reused for the new question.
 
@@ -230,7 +230,7 @@ I892 and every open idea in `IDEAS.md` that fits this data. W38's shrink is appl
 | I411, I382 | One shift table for every change (head coach and coordinator among the kinds); the new starter's time with the coach | I411 40% it ties or beats; about +0.3% (80% -0.2% to +0.8%); I382 30%; +0.5% (80% -1% to +2%) (Claude, 2026-12-01) | **No.** Team-strength and the games 1-4 rows; home N21 |
 | I786b, I789b | The head coach's pass lean and readability, with designs that can see a small effect | I786b 25% it adds, +0.2% (80% -0.5% to +1.0%); I789b 8%, +0.05% (80% -0.15% to +0.3%) (Claude, 2026-12-15) | **No.** Their homes are N23; this build's planted gate could serve them later, and the report names it |
 
-The report lists any backlog item it didn't run with its reason. I893 and I894 are new ids, above I892 (and above the highest on every unmerged branch, W36: I890, F756, H264). **They need logging in `IDEAS.md` when the brief is agreed**, with this build as the home (the strategy chat does it; this draft doesn't edit the ideas file).
+The report lists any backlog item it didn't run with its reason. I893 and I894 are new ids, above I892 (and above the highest on every unmerged branch, W36: I892, F882, H264). **They need logging in `IDEAS.md` when the brief is agreed**, with this build as the home (the strategy chat does it; this draft doesn't edit the ideas file).
 
 ## Inputs and outputs (interface card draft)
 
@@ -274,7 +274,16 @@ The report lists any backlog item it didn't run with its reason. I893 and I894 a
 4. The label thresholds (interval width 0.30, a fake-men band, 0.70 for the defensive-head-coach check, caps at weak for under 3 team-seasons or a defensive sample under 150) are Claude's, set from the first look's numbers, so a label is a rule and not a feeling. The words (strong, weak, no signal) are a taste call, in the questions.
 5. Rungs: a fixed blend, then regression, then the latent class, and a tie goes to the simpler one (rule k).
 
-## Open questions for the CEO (taste calls)
+## The CEO's answers (2026-12-17, at agreement)
+
+The CEO, 2026-12-17: "1; that is enough. 2; if The Who calls passes the noise threshold rule then it ships with its label. 3; we can keep this one time data idea for version two, we can collect the data one time then make a simple model that makes a prediction on known labels to apply to the future years. 4; we can wait for my approval after the build. I agree as drafted, please merge"
+
+1. **Labels:** strong, weak and no signal are enough. No more shades.
+2. **"Who calls" ships in the outputs with its label only if it passes the noise threshold**, meaning its label isn't "no signal" (the gate passed and its 80% interval sits outside the fake-men band). Otherwise it stays in the report only.
+3. **No hand list in this version.** The one-time list of known play-callers goes to **version two** (`play-caller-v2`, I895): collect it once, fit a simple model on the known labels, and apply it to the other years. Collecting it needs the CEO's yes on a new data source when v2 starts.
+4. **No automatic re-key.** A strong defensive label doesn't switch the defensive coach card to the coordinator. That waits for the CEO's approval after the build.
+
+## Open questions for the CEO (taste calls; answered above)
 
 1. **Are the three label words enough?** Strong, weak, no signal, set by the written rules above. If you'd rather have more shades (for instance "usable with care" between strong and weak), say so before the build.
 2. **Should "who calls" ship in the outputs at all, or sit only in the report?** I'd ship it with its label so nobody has to look it up; the simulator never reads it. The alternative is the report only, so the card stays clean.
