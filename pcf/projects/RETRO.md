@@ -221,6 +221,17 @@ No verdicts changed.
 - **New batch N24**, "next rounds of done experts": takes the 14 ideas homed to the next build of a done expert. The ideas are I540, I541, I591, I710 and I760 (player-opportunity), I550, I551, I552 and I612, I553, I611, I510(a), and I613. Write it into `NIGHT_BATCHES.md` when the retro lands.
 - **College Football Data is approved** as a free source, for I906 and I940 (the same dream from two models). Add it to `DATA_SOURCES.md` when the retro lands.
 
+### The CEO's answers to the retro's questions (2026-12-18)
+
+> "Merge the three branches. Dreaming should stay on opus until d13 shows who pays. I reject w63 and I accept w64. Can you please list out the options for next kickoff?"
+
+- **Merged:** the sort, Haiku and Sonnet branches are merged into `pcf/retro-13`.
+- **Dreaming stays on Opus** until D13 shows which model's dreams pay. This is written into `CLAUDE.md`'s dreaming step.
+- **W63 rejected:** ranges aren't widened by rule. P40 stays a pattern, and its prediction is scored at retro 14.
+- **W64 accepted:** a blind read of the dream tests before they're homed. It's in `CLAUDE.md`.
+- **H261 closes failed** under W39 with this reply.
+- **Next:** the CEO asked for the kickoff options.
+
 ---
 
 ## Retro 12 (2026-12-13)
