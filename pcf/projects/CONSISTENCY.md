@@ -768,3 +768,17 @@ A head coach's whole game plan (night batch D12, I784, F842): the share of his s
 
 Season to season, no week-to-week or interval computed. A tight end's pass-catching score (targets and receiving yards among tight ends) repeats at r +0.73 (437 pairs): a trait. A receiving room's own niche overlap (how alike its returning receivers are used) repeats at r +0.11 (220 team pairs): noise (I735).
 
+## Who calls the plays (play-caller's exploration, 2026-12-17)
+
+Team-season calls over a situation model fit on earlier seasons only, neutral snaps (win chance 20% to 80%, more than 2 minutes left in the half); fourth downs all. Scripts in `play-caller/explore/`. Several re-cut schemes-v2 and coaching-choices measures.
+
+| Measure | Project | What it is | Week r (90%) | Season r | Verdict | Helps its target? | Note |
+|---|---|---|---|---|---|---|---|
+| Neutral pass rate over expected | play-caller | Offense | 0.68 (0.64–0.71) | 0.45 | trait | Input to the attribution | |
+| Neutral readability | play-caller | Offense: the log-loss surprise of pass or run after the team's own average | 0.48 (0.43–0.53) | 0.38 (0.32–0.43) | trait | Input | Season-to-season r, not week to week, is the second column |
+| Shotgun over expected, neutral | play-caller | Offense, 2007 on | 0.93 (0.92–0.94) | 0.63 | trait | Input | |
+| No-huddle over expected, neutral | play-caller | Offense, 2007 on | 0.89 (0.88–0.90) | 0.53 | trait | Input | |
+| Fourth-down go rate over expected | play-caller | Offense | 0.31 (0.26–0.37) | 0.41 | trait | Input | |
+| Blitz rate (5+ rushers) over expected | play-caller | Defense, neutral dropbacks, 2017 on | 0.66 (0.59–0.71) | 0.42 | trait | Yes: the coordinator's history beats the head coach's | Carry 0.67 with head coach and DC kept, 0.17 with a new DC (I892) |
+| Box count over expected | play-caller | Defense, neutral, 2017 on | 0.77 (0.72–0.81) | 0.41 | trait | Input | Carry 0.56 kept, 0.42 with a new DC |
+| Pass rate faced over expected | play-caller | Defense: what offenses choose against it | 0.28 (0.22–0.33) | 0.23 | trait | Yes, on defense (F391) | Carry 0.27 kept, -0.01 with a new DC |

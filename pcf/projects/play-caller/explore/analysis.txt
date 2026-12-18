@@ -1,0 +1,131 @@
+
+=== NOISE CEILING (team-season values; sd in raw units) ===
+off proe       odd/even weeks r +0.68  season r +0.45  fitting noise 0.03 of the between-team sd  sd 0.0517  team-seasons 798
+off read       odd/even weeks r +0.48  season r +0.38  fitting noise 0.12 of the between-team sd  sd 0.0255  team-seasons 798
+off shotgun    odd/even weeks r +0.93  season r +0.63  fitting noise 0.01 of the between-team sd  sd 0.1407  team-seasons 576
+off nohuddle   odd/even weeks r +0.89  season r +0.53  fitting noise 0.01 of the between-team sd  sd 0.1000  team-seasons 576
+off goe        odd/even weeks r +0.31  season r +0.41  fitting noise 0.14 of the between-team sd  sd 0.0317  team-seasons 798
+def blitz      odd/even weeks r +0.66  season r +0.42  fitting noise 0.03 of the between-team sd  sd 0.0731  team-seasons 256
+def box        odd/even weeks r +0.77  season r +0.41  fitting noise 0.02 of the between-team sd  sd 0.1998  team-seasons 256
+def faced_proe odd/even weeks r +0.28  season r +0.23  fitting noise 0.05 of the between-team sd  sd 0.0324  team-seasons 798
+off: clean team-seasons with both men named 509, both with history elsewhere 204
+def: clean team-seasons with both men named 524, both with history elsewhere 221
+
+=== PLANTED-EFFECT CHECK (fake men from other teams of the same season, on the real calls) ===
+off strength 0, true share coordinator 0.5: latent share 0.55 (80% 0.49-0.62), rows classed right 0.51; slopes coord +0.02 hc +0.03 (planted +0.00 / +0.00); MSE(hc)-MSE(coord) +0.0005
+off strength 1, true share coordinator 0.0: latent share 0.08 (80% 0.06-0.11), rows classed right 0.96; slopes coord +0.03 hc +1.04 (planted +0.00 / +1.00); MSE(hc)-MSE(coord) -0.3996
+off strength 1, true share coordinator 0.5: latent share 0.48 (80% 0.43-0.56), rows classed right 0.76; slopes coord +0.52 hc +0.55 (planted +0.50 / +0.50); MSE(hc)-MSE(coord) -0.0318
+off strength 1, true share coordinator 0.8: latent share 0.73 (80% 0.69-0.76), rows classed right 0.82; slopes coord +0.80 hc +0.23 (planted +0.80 / +0.20); MSE(hc)-MSE(coord) +0.1691
+off strength 1, true share coordinator 1.0: latent share 0.90 (80% 0.86-0.93), rows classed right 0.94; slopes coord +1.00 hc +0.02 (planted +1.00 / +0.00); MSE(hc)-MSE(coord) +0.2852
+off strength 2, true share coordinator 0.5: latent share 0.48 (80% 0.43-0.53), rows classed right 0.88; slopes coord +1.06 hc +1.02 (planted +1.00 / +1.00); MSE(hc)-MSE(coord) -0.0536
+off strength 2, true share coordinator 0.8: latent share 0.77 (80% 0.73-0.81), rows classed right 0.92; slopes coord +1.62 hc +0.43 (planted +1.60 / +0.40); MSE(hc)-MSE(coord) +0.7003
+def strength 0, true share coordinator 0.5: latent share 0.51 (80% 0.41-0.65), rows classed right 0.50; slopes coord +0.09 hc +0.05 (planted +0.00 / +0.00); MSE(hc)-MSE(coord) +0.0011
+def strength 1, true share coordinator 0.0: latent share 0.11 (80% 0.01-0.22), rows classed right 0.99; slopes coord +0.09 hc +1.02 (planted +0.00 / +1.00); MSE(hc)-MSE(coord) -0.1101
+def strength 1, true share coordinator 0.5: latent share 0.57 (80% 0.38-0.75), rows classed right 0.56; slopes coord +0.62 hc +0.50 (planted +0.50 / +0.50); MSE(hc)-MSE(coord) +0.0152
+def strength 1, true share coordinator 0.8: latent share 0.75 (80% 0.61-0.88), rows classed right 0.78; slopes coord +0.84 hc +0.26 (planted +0.80 / +0.20); MSE(hc)-MSE(coord) +0.0684
+def strength 1, true share coordinator 1.0: latent share 0.93 (80% 0.84-1.00), rows classed right 1.00; slopes coord +1.05 hc -0.01 (planted +1.00 / +0.00); MSE(hc)-MSE(coord) +0.1214
+def strength 2, true share coordinator 0.5: latent share 0.54 (80% 0.42-0.66), rows classed right 0.62; slopes coord +1.06 hc +0.96 (planted +1.00 / +1.00); MSE(hc)-MSE(coord) +0.0345
+def strength 2, true share coordinator 0.8: latent share 0.89 (80% 0.79-1.00), rows classed right 0.81; slopes coord +1.70 hc +0.43 (planted +1.60 / +0.40); MSE(hc)-MSE(coord) +0.2958
+
+=== MOVERS (the two men's histories elsewhere; positive = the coordinator predicts better) ===
+off: n 204; MSE(head coach) - MSE(coordinator) -0.0758 (-0.1836 to +0.0339); share of team-seasons nearer the coordinator 0.41
+    mean squared error (z): league average 1.080, head coach 0.971, coordinator 1.046, own previous season 0.904
+    joint weights hHC +0.54 (+0.32 to +0.77), hC +0.20 (+0.02 to +0.39)
+    joint weights hHC +0.40 (+0.23 to +0.60), hC +0.18 (+0.02 to +0.36), own +0.77 (+0.60 to +0.89)
+    proe       n 204  MSE gap -0.1534 (-0.3863 to +0.0504)  weights hc +0.47 coord +0.01 own +0.82
+    read       n 204  MSE gap -0.0327 (-0.1080 to +0.0368)  weights hc +0.30 coord +0.11 own +0.71
+    shotgun    n 194  MSE gap -0.0983 (-0.3541 to +0.1787)  weights hc +0.34 coord +0.29 own +0.88
+    nohuddle   n 194  MSE gap -0.0754 (-0.3909 to +0.2105)  weights hc +0.45 coord +0.32 own +0.53
+    goe        n 204  MSE gap -0.0219 (-0.0879 to +0.0441)  weights hc +0.39 coord -0.14 own +0.71
+    histories from earlier seasons only: n 60, gap -0.0628 (-0.1646 to +0.0494)
+def: n 221; MSE(head coach) - MSE(coordinator) +0.0803 (+0.0035 to +0.1485); share of team-seasons nearer the coordinator 0.60
+    mean squared error (z): league average 0.932, head coach 0.940, coordinator 0.860, own previous season 0.882
+    joint weights hHC +0.28 (-0.10 to +0.60), hC +0.88 (+0.51 to +1.27)
+    joint weights hHC +0.18 (-0.15 to +0.47), hC +0.75 (+0.47 to +1.07), own +0.84 (+0.46 to +1.18)
+    blitz      n  35  MSE gap +0.1676 (-0.2366 to +0.6708)  weights hc +0.72 coord +0.80 own +0.84
+    box        n  35  MSE gap +0.3620 (-0.1220 to +0.7959)  weights hc +0.44 coord +0.90 own +0.86
+    faced_proe n 221  MSE gap +0.0550 (-0.0125 to +0.1134)  weights hc -0.03 coord +0.70 own +0.75
+    histories from earlier seasons only: n 108, gap +0.0355 (-0.0731 to +0.1325)
+
+=== HINDSIGHT ORACLE (per team-season, the better of the two calibrated histories; beside the same with fake men) ===
+off: oracle removes 22% of the league-average error (head coach alone 10%); fake men: oracle 3%, head coach alone -0%
+def: oracle removes 21% of the league-average error (head coach alone -1%); fake men: oracle 6%, head coach alone -0%
+
+=== LATENT CLASS (share of team-seasons where the coordinator calls) ===
+off: share 0.35 (90% 0.24 to 0.44), n 204; mean posterior 0.34; rows with posterior beyond 0.8 or under 0.2: 0.66
+    head coaches labelled off: share coordinator-called 0.37 (n 54; own fit 0.40)
+    head coaches labelled def: share coordinator-called 0.49 (n 16; own fit 0.58)
+def: share 0.81 (90% 0.56 to 1.00), n 221; mean posterior 0.80; rows with posterior beyond 0.8 or under 0.2: 0.67
+    head coaches labelled off: share coordinator-called 0.81 (n 57; own fit 0.83)
+    head coaches labelled def: share coordinator-called 0.83 (n 22; own fit 1.00)
+
+=== H262: share of offensive coordinators who called (each counted once) ===
+latent class: 63 OCs testable; share who called in most of their seasons 0.29 (90% 0.16 to 0.48); mean posterior per OC 0.36 (90% 0.25 to 0.47); team-seasons 0.34 (0.30 classed)
+nearer-history count: OCs 0.27, team-seasons 0.36
+  with fake men (no information at all), 100 draws: latent OC share 0.61 (80% 0.48-0.71), nearer count 0.54, latent team-season share 0.55
+  testable seasons per OC: median 3.0, one only 18 of 63
+
+=== H263: the past-jobs rule against the CEO's labels ===
+  adam gase          CEO off  first HC 2016  staff table off  with coach pages off
+  anthony lynn       CEO off  first HC 2016  staff table None  with coach pages None
+  bill belichick     CEO def  first HC 2000  staff table None  with coach pages None
+  bill obrien        CEO off  first HC 2014  staff table off  with coach pages off
+  bruce arians       CEO off  first HC 2013  staff table off  with coach pages off
+  chip kelly         CEO off  first HC 2013  staff table None  with coach pages None
+  dan quinn          CEO def  first HC 2015  staff table def  with coach pages def
+  doug pederson      CEO off  first HC 2016  staff table off  with coach pages off
+  gary kubiak        CEO off  first HC 2006  staff table None  with coach pages None
+  jay gruden         CEO off  first HC 2014  staff table off  with coach pages off
+  jim schwartz       CEO def  first HC 2009  staff table def  with coach pages def
+  kyle shanahan      CEO off  first HC 2017  staff table off  with coach pages off
+  matt lafleur       CEO off  first HC 2019  staff table off  with coach pages off
+  matt patricia      CEO def  first HC 2018  staff table def  with coach pages def
+  mike mccarthy      CEO off  first HC 2006  staff table None  with coach pages None
+  mike vrabel        CEO def  first HC 2018  staff table def  with coach pages def
+  mike zimmer        CEO def  first HC 2014  staff table def  with coach pages def
+  pete carroll       CEO def  first HC 2010  staff table None  with coach pages None
+  rex ryan           CEO def  first HC 2009  staff table def  with coach pages def
+  robert saleh       CEO def  first HC 2021  staff table def  with coach pages def
+  sean mcdermott     CEO off  first HC 2017  staff table def  with coach pages def
+  sean mcvay         CEO off  first HC 2017  staff table off  with coach pages off
+  sean payton        CEO off  first HC 2006  staff table None  with coach pages None
+  todd bowles        CEO def  first HC 2011  staff table None  with coach pages None
+  zac taylor         CEO off  first HC 2019  staff table off  with coach pages off
+staff table: covers 17 of 25 (68%); agrees 16 of 17 (94%); misses [('sean mcdermott', 'def', 'off')]
+staff table and coach pages: covers 17 of 25 (68%); agrees 16 of 17 (94%); misses [('sean mcdermott', 'def', 'off')]
+
+=== H264: the opposite unit against its coordinator, clear-side head coaches ===
+-- staff-table rule (primary): 16 clear-side coaches (9 off, 7 def)
+  off-side head coach, def unit [OPPOSITE]: n 16 team-seasons, 3 coaches; MSE(hc)-MSE(coord) +0.6327 (-0.0236 to +1.1432); nearer the coordinator 0.69; weights hc +0.60 coord +1.16
+  def-side head coach, off unit [OPPOSITE]: n 11 team-seasons, 2 coaches; MSE(hc)-MSE(coord) +0.2274 (-0.2856 to +1.1251); nearer the coordinator 0.45; weights hc +0.18 coord +1.03
+  off-side head coach, off unit [same side (contrast)]: n 26 team-seasons, 8 coaches; MSE(hc)-MSE(coord) -0.0155 (-0.0575 to +0.0238); nearer the coordinator 0.38; weights hc +0.22 coord -0.04
+  def-side head coach, def unit [same side (contrast)]: n 22 team-seasons, 6 coaches; MSE(hc)-MSE(coord) +0.1600 (-0.0296 to +0.3533); nearer the coordinator 0.50; weights hc -0.29 coord +1.20
+-- with coach pages: 16 clear-side coaches (9 off, 7 def)
+  off-side head coach, def unit [OPPOSITE]: n 16 team-seasons, 3 coaches; MSE(hc)-MSE(coord) +0.6327 (-0.0236 to +1.1432); nearer the coordinator 0.69; weights hc +0.60 coord +1.16
+  def-side head coach, off unit [OPPOSITE]: n 11 team-seasons, 2 coaches; MSE(hc)-MSE(coord) +0.2274 (-0.2856 to +1.1251); nearer the coordinator 0.45; weights hc +0.18 coord +1.03
+  off-side head coach, off unit [same side (contrast)]: n 26 team-seasons, 8 coaches; MSE(hc)-MSE(coord) -0.0155 (-0.0575 to +0.0238); nearer the coordinator 0.38; weights hc +0.22 coord -0.04
+  def-side head coach, def unit [same side (contrast)]: n 22 team-seasons, 6 coaches; MSE(hc)-MSE(coord) +0.1600 (-0.0296 to +0.3533); nearer the coordinator 0.50; weights hc -0.29 coord +1.20
+
+=== I891: no condition, both units, 19 shuffled copies of the coordinator ===
+off: gap -0.0758 (-0.1836 to +0.0339); copies (coordinator shuffled) min -0.1216 max -0.1056; coordinator's own gain over league average +0.0341
+def: gap +0.0803 (+0.0035 to +0.1485); copies (coordinator shuffled) min -0.0198 max +0.0343; coordinator's own gain over league average +0.0716
+def calls only (blitz, box): n 35; gap +0.2648 (-0.0652 to +0.6400)
+def faced pass rate: n 221; gap +0.0550 (-0.0125 to +0.1134)
+
+=== EVENT STUDY (mid-season changes; placebo = unchanged seasons cut alike) ===
+hc changes with 3+ games each side: 37
+oc changes with 3+ games each side: 11
+dc changes with 3+ games each side: 3
+hc change, off calls: mean squared move 2.31 z² against placebo 1.88; excess +0.43 (-0.14 to +1.08), 1.23x; slope on the histories' gap -0.07 (-0.25 to +0.15), 27 events with a history
+hc change, def calls: mean squared move 2.69 z² against placebo 3.33; excess -0.64 (-1.54 to +0.23), 0.81x; slope on the histories' gap +0.29 (-0.49 to +1.11), 27 events with a history
+  fired head coach labelled off (4): off excess -0.76 (-1.35 to -0.08)
+  fired head coach labelled off (4): def excess +0.02 (-2.12 to +2.17)
+  fired head coach labelled def: 2 events, too few
+oc change, off calls: mean squared move 1.65 z² against placebo 1.59; excess +0.05 (-0.66 to +1.00), 1.03x; slope on the histories' gap +0.41 (-0.30 to +1.79), 7 events with a history
+oc change, def calls: mean squared move 2.17 z² against placebo 2.86; excess -0.69 (-1.57 to +0.24), 0.76x
+dc change, def calls: mean squared move 0.36 z² against placebo 2.59; excess -2.24 (-2.70 to -1.76), 0.14x; slope on the histories' gap +1.22 (+0.41 to +2.03), 3 events with a history
+dc change, off calls: mean squared move 2.56 z² against placebo 1.58; excess +0.98 (+0.21 to +1.80), 1.62x
+-- planted check (fake shift added to placebo cuts)
+   strength 0: slope recovered +0.02, interval above zero in 5% of 20 draws (37 events, the number we have)
+   strength 1: slope recovered +0.95, interval above zero in 100% of 20 draws (37 events, the number we have)
+   strength 2: slope recovered +1.99, interval above zero in 100% of 20 draws (37 events, the number we have)

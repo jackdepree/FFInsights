@@ -1,0 +1,24 @@
+coach pages stints (oc/dc) seasons 2006
+distinct opening OCs 2006-2024 155 | team-seasons 608 | OC named and not the head coach 554 | head coach listed as own OC 9 | no OC 45
+H263 variant (head job = first season with 8+ games): covers 18 of 25, agrees 17
+faced_proe same HC and DC   n 309 r +0.27 (90% +0.17 to +0.36)
+faced_proe same HC, new DC  n  96 r -0.01 (90% -0.18 to +0.16)
+faced_proe new HC           n 127 r +0.14 (90% +0.01 to +0.28)
+blitz      same HC and DC   n 116 r +0.67 (90% +0.59 to +0.75)
+blitz      same HC, new DC  n  41 r +0.17 (90% -0.08 to +0.47)
+blitz      new HC           n  50 r +0.29 (90% +0.08 to +0.50)
+box        same HC and DC   n 116 r +0.56 (90% +0.43 to +0.67)
+box        same HC, new DC  n  41 r +0.42 (90% +0.12 to +0.66)
+box        new HC           n  50 r +0.37 (90% +0.13 to +0.56)
+def blitz {'measure': 'v', 'week_r': 0.6576964892188615, 'week_lo': 0.594973048151949, 'week_hi': 0.7124575826409201, 'season_r': 0.4196792107304312, 'season_lo': 0.32448753429971994, 'season_hi': 0.5064552341579281, 'unit_seasons': 256, 'season_pairs': 224, 'mean_abs': 0.12449889139543222, 'verdict': 'trait'}
+def box {'measure': 'v', 'week_r': 0.7684596584360703, 'week_lo': 0.7226364518759462, 'week_hi': 0.8075581389270325, 'season_r': 0.41452148452053833, 'season_lo': 0.31888966902887755, 'season_hi': 0.5017981004308396, 'unit_seasons': 256, 'season_pairs': 224, 'mean_abs': 0.2841906189364941, 'verdict': 'trait'}
+def faced_proe {'measure': 'v', 'week_r': 0.2787746003396808, 'week_lo': 0.2241432858643797, 'week_hi': 0.3316593282802949, 'season_r': 0.22908069415927554, 'season_lo': 0.17194443687165162, 'season_hi': 0.284680860096705, 'unit_seasons': 798, 'season_pairs': 766, 'mean_abs': 0.07916260519589435, 'verdict': 'trait'}
+read odd/even 0.48 [0.43 0.53]
+read season 0.38 [0.32 0.43]
+off proe: week 0.68 (0.64 to 0.71) season 0.45 trait
+off shotgun: week 0.93 (0.92 to 0.94) season 0.63 trait
+off nohuddle: week 0.89 (0.88 to 0.90) season 0.53 trait
+off goe: week 0.31 (0.26 to 0.37) season 0.41 trait
+def faced_proe: week 0.28 (0.22 to 0.33) season 0.23 trait
+def blitz: week 0.66 (0.59 to 0.71) season 0.42 trait
+def box: week 0.77 (0.72 to 0.81) season 0.41 trait

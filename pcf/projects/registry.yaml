@@ -1300,7 +1300,7 @@ projects:
   - id: play-caller
     name: Who calls the plays
     phase: 1
-    status: idea  # kicked off 2026-12-17 in the strategy chat
+    status: exploring  # kicked off 2026-12-17; first look done, proposed go (projects/play-caller/EXPLORATION.md)
     horizon: next
     cadence: [retrospective]
     depends_on: [coaching-choices]
