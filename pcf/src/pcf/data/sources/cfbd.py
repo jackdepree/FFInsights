@@ -21,7 +21,9 @@ CATEGORIES = ("receiving", "rushing")
 
 def _get(path: str, params: dict, key: str):
     url = f"{HOST}{path}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+    req = urllib.request.Request(
+        url, headers={"Authorization": f"Bearer {key}", "Accept": "application/json"}
+    )
     with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (fixed https host)
         return json.load(r)
 
@@ -34,7 +36,10 @@ def pull(out: Path, years: range, env_path: Path | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     calls = 0
     for y in years:
-        jobs = [(f"player_{cat}_{y}", "/stats/player/season", {"year": y, "category": cat}) for cat in CATEGORIES]
+        jobs = [
+            (f"player_{cat}_{y}", "/stats/player/season", {"year": y, "category": cat})
+            for cat in CATEGORIES
+        ]
         jobs.append((f"team_{y}", "/stats/season", {"year": y}))
         for name, path, params in jobs:
             f = out / f"{name}.json"
