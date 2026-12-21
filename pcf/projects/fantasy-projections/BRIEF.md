@@ -1,6 +1,6 @@
 # Brief: Fantasy projections v1 (`fantasy-projections`)
 
-**Status:** draft (2026-12-21) · **Layer:** product · **Cadence:** in_season
+**Status:** agreed (the CEO, 2026-12-21: "yes i agree with the brief as drafted") · **Layer:** product · **Cadence:** in_season
 
 > Drafted after the [kickoff](KICKOFF.md) and both [exploration](EXPLORATION.md) rounds. The CEO, round 2: "given that we're tying ECR, that's great. I think we can ship it. It's ready to build, and we can always come back for version 2 and version 3." This build is the **gate-1 candidate** ([ROADMAP.md](../../docs/ROADMAP.md), "Product gates").
 
@@ -167,8 +167,8 @@ Every open idea homed here, and the two new hunches. Odds and sizes are the rows
 | I1010 | The net on the fixed line plus vacated-live beats R1, interval clear | 45% | row: +0.3% (-0.2 to +0.8). **Build bet +0.1%** (W38: its pieces measured about +0.5% together) | Against R1, 2022-2024, then the vault |
 | I1011 | A QB's missing receivers and linemen add to his projection | 25% | +0.2% on QB (-0.3 to +0.9); not measured, not shrunk | QB rows, beside shuffled copies |
 | I1012 | Who takes over adds in departure weeks, interval clear | 40% | +0.8% there (-0.3 to +2.0); not measured, not shrunk | Departure rows beside vacated-live, against shuffled copies |
-| H275 | Nets work on condensed, not raw, information | **confidence pending** (CEO and Claude) | pending | The same small net and lasso on R0's raw box-score columns and on R3's expert columns: the net's edge is larger on the expert table, interval above zero |
-| H276 | A working run game makes the QB's week easier | **confidence pending** (CEO and Claude) | pending | The team's run-game forecast and the matchup pressure as QB columns beside the net, against shuffled copies. Its plain twin is written with the odds |
+| H275 | Nets work on condensed, not raw, information | CEO 40%, Claude 40% | the net's edge over the lasso on the expert table minus its edge on the raw table: +0.4 points of range score (80% -0.4 to +1.2); a method on the same data, so it can lose | The same small net and lasso on R0's raw box-score columns and on R3's expert columns: the net's edge is larger on the expert table, interval above zero |
+| H276 | A working run game makes the QB's week easier | CEO 25%, Claude 20% | +0.2% on QB rows (80% -0.3% to +0.9%), a new column | The team's run-game forecast and the matchup pressure as QB columns beside the net, against shuffled copies. Its plain twin is I1013 (the matchup pressure alone, no run-game condition: Claude 30%, +0.2% on QB, -0.3% to +0.8%) |
 
 - **H275 and H276 are not run until their odds are written** (the charter's "every bet states its odds first").
 - **H269's "pays" test re-runs** with the thirds cut correctly.

@@ -1181,12 +1181,13 @@ projects:
   - id: fantasy-projections
     name: Fantasy projections (all formats)
     phase: 3
-    status: exploring  # exploration done 2026-12-21: go (EXPLORATION.md); the brief waits on the CEO's answers
+    status: brief  # agreed 2026-12-21 (the CEO: "yes i agree with the brief as drafted"); the build chat's queue, the CEO says when it runs
     horizon: later
     cadence: [in_season]
     depends_on: [outcome-distributions, aging, prospects, crowd, kicker-dst]
     summary: "Projections with uncertainty for any scoring (PPR, half, custom) and format. v1 kicked off 2026-12-21 (the CEO: \"Merge retro 13 and kick off fantasy-projections v1\"): QB, RB, WR, TE next game, composed from built experts, two tracks (ECR-free must match ECR; R4 with ECR must beat it). Hunches H265-H271, ideas I990-I997. KICKOFF.md"
     kickoff: projects/fantasy-projections/KICKOFF.md
+    brief: projects/fantasy-projections/BRIEF.md
 
   - id: start-sit
     name: Start/sit
