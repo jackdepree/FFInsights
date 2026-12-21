@@ -415,3 +415,11 @@ A **return** week: a regular (40%+ of snaps) plays after 3+ team games out. A **
 - **Two ideas from this round** (not yet in `IDEAS.md`), both for the brief's build:
   - **I1010** (Claude 45%; middle +0.3%, 80% -0.2% to +0.8%): the net on the fixed line plus vacated-live beats R1 with the interval clear.
   - **I1011** (Claude 25%; middle +0.2% on QB, 80% -0.3% to +0.9%): the QB's missing receivers and linemen (their vacated targets and snaps) add to his projection.
+
+## 22. The CEO's answers to round 2 (2026-12-21)
+
+- **The net ships beside the lasso** (1a), both judged on the build's harness. **Departure weeks: a better who-takes-over input** (2a; I1012).
+- **H272-H274 closed as proposed** (no objection).
+- **Ready to build:** "given that we're tying ECR, that's great. I think we can ship it. It's ready to build, and we can always come back for version 2 and version 3." The brief is next.
+- **Why the net worked** (the CEO's reading): it learns the interactions among a few condensed inputs; the experts condense the data. Recorded as H275, confidence pending. (Round 2's net: one hidden layer of 8 or 16 units on 18 expert columns.)
+- **What ECR sees at QB** (the CEO): the footage: separation, decisions, the defense, the pressure, and whether the run game is working, which takes pressure off the QB. Recorded as H276, confidence pending.
