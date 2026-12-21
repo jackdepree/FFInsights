@@ -1,0 +1,17 @@
+== N24 g1, I760: recency-weighted chance of any usage (draft-slot's shipped rung 2-structured, classes 2014-2024)
+  unweighted (the build's own): test 2021-24 chance error 4.25 pts (slope 1.02; forecast 0.817 vs actual 0.859), range covers 79.3%; earlier 2017-20 error 2.22 pts, covers 80.7%
+  half-life 2 classes, chance only: test 2021-24 chance error 2.53 pts (slope 1.00; forecast 0.839 vs actual 0.859), range covers 79.3%; earlier 2017-20 error 3.50 pts, covers 80.7%
+  half-life 4 classes, chance only: test 2021-24 chance error 3.06 pts (slope 1.03; forecast 0.829 vs actual 0.859), range covers 79.3%; earlier 2017-20 error 2.39 pts, covers 80.7%
+  half-life 8 classes, chance only: test 2021-24 chance error 3.65 pts (slope 1.03; forecast 0.823 vs actual 0.859), range covers 79.3%; earlier 2017-20 error 2.07 pts, covers 80.7%
+  half-life 4, ranges weighted too: test 2021-24 chance error 3.06 pts (slope 1.03; forecast 0.829 vs actual 0.859), range covers 80.0%; earlier 2017-20 error 2.39 pts, covers 81.1%
+
+-- 19 copies: the same weights dealt to randomly chosen past classes
+  chance error under copies: best (lowest) 3.18, mean 4.49, worst 5.71; real 3.06
+
+== W37 planted check: a drift is planted (in classes 2021-24, 43% of the rookies with no usage get a small usage)
+  planted: unweighted error 9.50 -> weighted 7.70 (change +1.80 points)
+  nothing planted: unweighted error 4.25 -> weighted 3.06 (change +1.20 points)
+
+== Verdict against the pass rule (error <= 3.0 points on 2021-24, ranges still cover 75-85%)
+  main: error 3.06 (build's 4.25), ranges cover 79.3% -> does not pass
+  the copies' best is 3.18: real beats the best copy: True
