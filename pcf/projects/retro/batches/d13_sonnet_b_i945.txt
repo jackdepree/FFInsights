@@ -1,0 +1,29 @@
+
+## TEAM YARDS GAINED next game: 3198 forecasts, 32 units, seasons 2019-2024
+range score gain +0.000% (90% +0.000 to +0.000); b by season {2020: 0.0, 2021: 0.0, 2022: 0.0, 2023: 0.0, 2024: 0.0}
+by season gain: {2020: np.float64(0.0), 2021: np.float64(0.0), 2022: np.float64(0.0), 2023: np.float64(0.0), 2024: np.float64(0.0)} | coverage: {2020: np.float64(81.6), 2021: np.float64(77.6), 2022: np.float64(81.9), 2023: np.float64(75.9), 2024: np.float64(79.0)}
+pooled ARCH(1) slope of squared normalised misses on the previous one: +0.023
+19 shuffled-miss copies: max +0.000%, mean -0.046%
+another unit's misses (5 placebos): mean -0.037%, max +0.000%
+PASS RULE (TEAM YARDS GAINED next game): gain>=0.5: False; interval>0: False; coverage 75-85 every season: True; beats copies: False -> FAIL
+
+## PASSING YARDS next game (by player): 3413 forecasts, 130 units, seasons 2019-2024
+range score gain +0.882% (90% +0.348 to +1.408); b by season {2020: 0.25, 2021: 0.25, 2022: 0.25, 2023: 0.25, 2024: 0.25}
+by season gain: {2020: np.float64(0.97), 2021: np.float64(1.58), 2022: np.float64(1.64), 2023: np.float64(0.55), 2024: np.float64(-0.39)} | coverage: {2020: np.float64(76.0), 2021: np.float64(82.6), 2022: np.float64(80.3), 2023: np.float64(78.9), 2024: np.float64(83.6)}
+pooled ARCH(1) slope of squared normalised misses on the previous one: +0.228
+19 shuffled-miss copies: max +0.929%, mean +0.385%
+another unit's misses (5 placebos): mean -0.005%, max +0.000%
+PASS RULE (PASSING YARDS next game (by player)): gain>=0.5: True; interval>0: True; coverage 75-85 every season: True; beats copies: False -> FAIL
+
+## RUSHING YARDS next game (by player): 10207 forecasts, 335 units, seasons 2019-2024
+range score gain +0.000% (90% +0.000 to +0.000); b by season {2020: 0.0, 2021: 0.0, 2022: 0.0, 2023: 0.0, 2024: 0.0}
+by season gain: {2020: np.float64(0.0), 2021: np.float64(0.0), 2022: np.float64(0.0), 2023: np.float64(0.0), 2024: np.float64(0.0)} | coverage: {2020: np.float64(80.7), 2021: np.float64(80.0), 2022: np.float64(80.0), 2023: np.float64(82.4), 2024: np.float64(79.5)}
+pooled ARCH(1) slope of squared normalised misses on the previous one: +0.001
+19 shuffled-miss copies: max +0.000%, mean +0.000%
+another unit's misses (5 placebos): mean +0.000%, max +0.000%
+PASS RULE (RUSHING YARDS next game (by player)): gain>=0.5: False; interval>0: False; coverage 75-85 every season: True; beats copies: False -> FAIL
+
+## Planted-effect check (W37)
+planted ARCH(1) 0.3: pipeline gain +1.311% (5 sims), raw pooled slope +0.304
+planted ARCH(1) 0.0: pipeline gain +0.000% (5 sims), raw pooled slope +0.001
+ARCH coefficient recovered on the simulated residuals themselves (regress e^2 on previous e^2): +0.291 (planted 0.30)
