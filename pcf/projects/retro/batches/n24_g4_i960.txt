@@ -1,0 +1,42 @@
+F441's by-position view, five seeds (odds and pass rule: N24_g4_bets.md). Full per-seed lines:
+seed 1 ALL: stayed r +0.42 (n 3123), moved r +0.31 (n 882), gap +0.11 (+0.05 to +0.16)
+seed 1 QB: stayed r +0.58 (n 139), moved r +0.33 (n 29), gap +0.25 (-0.05 to +0.55)
+seed 1 WR: stayed r +0.43 (n 370), moved r +0.40 (n 98), gap +0.03 (-0.13 to +0.19)
+seed 1 OL: stayed r +0.19 (n 670), moved r -0.06 (n 161), gap +0.25 (+0.11 to +0.40)
+seed 1 DL: stayed r +0.30 (n 515), moved r +0.36 (n 158), gap -0.06 (-0.19 to +0.07)
+seed 1 DB: stayed r +0.06 (n 657), moved r +0.10 (n 210), gap -0.04 (-0.17 to +0.09)
+seed 2 ALL: stayed r +0.40 (n 3123), moved r +0.22 (n 882), gap +0.18 (+0.12 to +0.24)
+seed 2 QB: stayed r +0.61 (n 139), moved r +0.11 (n 29), gap +0.49 (+0.16 to +0.82)
+seed 2 WR: stayed r +0.38 (n 370), moved r +0.26 (n 98), gap +0.12 (-0.05 to +0.30)
+seed 2 OL: stayed r +0.11 (n 670), moved r -0.04 (n 161), gap +0.16 (+0.01 to +0.30)
+seed 2 DL: stayed r +0.38 (n 515), moved r +0.41 (n 158), gap -0.03 (-0.16 to +0.10)
+seed 2 DB: stayed r +0.08 (n 657), moved r +0.01 (n 210), gap +0.07 (-0.06 to +0.20)
+seed 3 ALL: stayed r +0.35 (n 3123), moved r +0.24 (n 882), gap +0.12 (+0.06 to +0.18)
+seed 3 QB: stayed r +0.47 (n 139), moved r -0.01 (n 29), gap +0.48 (+0.14 to +0.82)
+seed 3 WR: stayed r +0.44 (n 370), moved r +0.44 (n 98), gap +0.01 (-0.14 to +0.16)
+seed 3 OL: stayed r +0.20 (n 670), moved r -0.06 (n 161), gap +0.26 (+0.12 to +0.40)
+seed 3 DL: stayed r +0.29 (n 515), moved r +0.37 (n 158), gap -0.08 (-0.21 to +0.05)
+seed 3 DB: stayed r +0.08 (n 657), moved r +0.08 (n 210), gap -0.00 (-0.13 to +0.13)
+seed 4 ALL: stayed r +0.36 (n 3123), moved r +0.23 (n 882), gap +0.13 (+0.07 to +0.18)
+seed 4 QB: stayed r +0.57 (n 139), moved r +0.28 (n 29), gap +0.29 (-0.02 to +0.61)
+seed 4 WR: stayed r +0.46 (n 370), moved r +0.42 (n 98), gap +0.04 (-0.11 to +0.20)
+seed 4 OL: stayed r +0.24 (n 670), moved r -0.09 (n 161), gap +0.33 (+0.19 to +0.47)
+seed 4 DL: stayed r +0.28 (n 515), moved r +0.33 (n 158), gap -0.05 (-0.19 to +0.09)
+seed 4 DB: stayed r +0.06 (n 657), moved r +0.07 (n 210), gap -0.01 (-0.14 to +0.12)
+planted check on the raw on-field average (stayers vs movers; no seed):
+  ALL: as is, stayed +0.27 moved +0.03 gap +0.24; movers' second season half noise: moved -0.01 gap +0.28
+  QB: as is, stayed +0.40 moved +0.01 gap +0.39; movers' second season half noise: moved -0.21 gap +0.61
+  WR: as is, stayed +0.35 moved +0.08 gap +0.28; movers' second season half noise: moved +0.04 gap +0.32
+  OL: as is, stayed +0.32 moved +0.04 gap +0.28; movers' second season half noise: moved -0.03 gap +0.34
+  DL: as is, stayed +0.17 moved +0.01 gap +0.15; movers' second season half noise: moved +0.02 gap +0.15
+  DB: as is, stayed +0.18 moved +0.01 gap +0.17; movers' second season half noise: moved -0.07 gap +0.25
+
+per group: the five seeds' gaps (stayed r - moved r), and the median seed with its 90% interval
+  ALL: gaps +0.13, +0.11, +0.18, +0.12, +0.13; median +0.13 (+0.07 to +0.18), seed 4; stayed +0.36 (n 3123), moved +0.23 (n 882); seed spread 0.07
+  QB: gaps +0.15, +0.25, +0.49, +0.48, +0.29; median +0.29 (-0.02 to +0.61), seed 4; stayed +0.57 (n 139), moved +0.28 (n 29); seed spread 0.34
+  WR: gaps +0.01, +0.03, +0.12, +0.01, +0.04; median +0.03 (-0.13 to +0.19), seed 1; stayed +0.43 (n 370), moved +0.40 (n 98); seed spread 0.12
+  OL: gaps +0.16, +0.25, +0.16, +0.26, +0.33; median +0.25 (+0.11 to +0.40), seed 1; stayed +0.19 (n 670), moved -0.06 (n 161); seed spread 0.17
+  DL: gaps +0.01, -0.06, -0.03, -0.08, -0.05; median -0.05 (-0.19 to +0.09), seed 4; stayed +0.28 (n 515), moved +0.33 (n 158); seed spread 0.09
+  DB: gaps +0.04, -0.04, +0.07, -0.00, -0.01; median -0.00 (-0.13 to +0.13), seed 3; stayed +0.08 (n 657), moved +0.08 (n 210); seed spread 0.11
+  VERDICT I960 as written: passes (OL's median gap is above zero with its interval above zero)
+  VERDICT I960 strict (DL and WR): does not pass (DL median -0.05, WR +0.03, both intervals cross zero)
