@@ -90,6 +90,17 @@ These are targets, not deadlines.
 | **2027 draft (end of April 2027): the 6-month checkpoint** | "In a really good spot": most experts done, composites underway, and a first end-to-end product (weekly fantasy projections with uncertainty) working on historical data. |
 | **2027 Week 1** | Products live. The public track record starts. |
 
+## Product gates (the CEO, 2026-12-21: "Yes write the product gates as proposed")
+
+When PCF's products move from research to use. Each gate needs the one before it. Claude's odds were given when they were proposed.
+
+| Gate | What starts | It passes when | Claude's odds |
+|---|---|---|---|
+| 1. **Internal product** | Fantasy projections for the CEO, built from now on | It **matches** ECR (VALIDATION section 6) on 2021-2025, the vault opened once | 60% by the 2027 draft |
+| 2. **Weekly production** | The automated weekly run (`weekly-run`), dashboards for the CEO and friends | Gate 1, plus 4 weekly runs in a row with no hand fixes | 50% by 2027 week 1 |
+| 3. **A live track record** | Every forecast logged before kickoff in the prediction ledger | A full live season, 2027 | starts 2027 week 1 |
+| 4. **Public** | The website, a subscription | After one live season: fantasy points gained against ECR with a 90% interval above zero (25%) **or** closing line value above zero over 300+ bets (15%), **and** 80% ranges holding 75-85% | earliest early 2028 |
+
 ## Decisions needed from the CEO
 
 - [ ] **Backups for MLflow and model outputs** (not urgent until the first expert is built). They live on one PC, and losing them means slow retraining. Options to brainstorm then: a synced folder (OneDrive), an external drive, or champions only into a private repo.

@@ -57,7 +57,7 @@ The industry's projections (FantasyPros' sources, ESPN and the sites behind ECR)
 ## Technical calls (Claude's; the CEO can veto any)
 
 1. **Positions:** QB, RB, WR and TE. Next game first; rest of season is v2.
-2. **ECR is not an input** in v1. The bar is then to **match** ECR: the 90% interval of the range-score gap includes zero or is better (VALIDATION section 6). Feeding ECR in would make the bar "beat it", and v1 would learn nothing about our own parts.
+2. **Two tracks** (the CEO, 2026-12-21: "Yes run two tracks where one incorporates ecr and the other is ignorant"). The **ECR-free track** (R0-R3) never reads ECR and must **match** the ECR bar: the 90% interval of the range-score gap includes zero or is better (VALIDATION section 6). The **ECR track** (R4: the best ECR-free rung plus ECR inputs, this week's and past weeks', all known before kickoff) must **beat** the ECR bar. The ECR bar is the better of the isotonic rank curve and the CEO's lasso or ridge on ECR (rank, ecr_sd, position, band), fit walk-forward for PPR and half-PPR.
 3. **Scoring:** the stat line is stored and scored at read time, so every format comes from one forecast. The yardstick is half-PPR, with PPR and standard reported.
 4. **Ranges:** walk-forward residual quantiles (q10, q50, q90) by position and volume tier.
 5. **The yardstick:** the range score on Saturday-run rows, 2022-2024 (ECR's rows), with 2025 as the vault, opened once. All four box-score baselines are reported too.
@@ -65,27 +65,28 @@ The industry's projections (FantasyPros' sources, ESPN and the sites behind ECR)
    - R0, ECR-free baselines (the lasso);
    - R1, the composed stat line;
    - R2, R1 plus the calibration layer (analogy 2);
-   - R3, a direct lasso on the experts' outputs, to test whether composing beats it (analogy 1).
+   - R3, a direct lasso on the experts' outputs, to test whether composing beats it (analogy 1);
+   - R4, the ECR track (call 2).
 
 ## The CEO's first answers (2026-12-21, word for word)
 
 > "We should fit a lasso or ridge regression on ecr to predict ppr and half-ppr to compare with our projections. I would be interested in using past ecr ranking as inputs to the forecast, as long as there is no leakage of course. I want to use voe and war as inputs and I am 40% confident that those inputs will reduce error. We need to incorporate the defense as an input too, obviously. The opposing defense will influence the effectiveness of the quarterback or any other skill position. Can you give me your ideas so that I can create my own hunches alongside your ideas?"
 
-How each part lands (drafts: they go to `HUNCHES.md` and `IDEAS.md` once the CEO's set is final):
+How each part landed (recorded 2026-12-21 as H265 and H266; the two-track call is call 2 above):
 
 - **The ECR regression (a technical change, taken).** Today's ECR baseline maps rank to points with an isotonic curve per position (`pcf.baselines.ecr`). The CEO's version is a lasso or ridge on ECR's rank, the experts' spread (`ecr_sd`), position and rank band, fit walk-forward per position for PPR and half-PPR. Whichever of the two scores better becomes **the ECR bar**, so the bar only gets harder.
-- **Past ECR as an input (a taste call, open).** It's point-in-time safe: last week's ranking, and even this week's Saturday snapshot, are known before kickoff. But under VALIDATION section 6, a product that reads ECR must **beat** ECR, not match it. It also limits training to 2021 on. Draft: two tracks. The ECR-free ladder stays judged on matching, and a rung R4 (the best ECR-free rung plus ECR inputs) is judged on beating the ECR bar.
-- **VOE and WAR reduce error: H265 (draft), the CEO 40%.** The data-wall check: all observable (VOE's job values are last season's, `use_in` = season + 1; WAR has an in-season unit-game projection and player-season ratings). Claude: **35%**, that the pair beside the best rung without them improves the half-PPR range score; middle +0.3%, 80% -0.3% to +1.0% (a new column, but mostly a talent prior that the experts' rolling inputs already carry). What's known: WAR adds +1.01% on the team-yards yardstick beside the crude forecaster (F741), and non-QB values barely follow a mover (F442).
-- **The opposing defense: H266 (draft), the CEO's confidence still to come.** What's known: the opponent's shrunk allowed yards per carry added +0.43% on rushing, but nothing on receiving (I227, N5); qb-talent's +2.7% next-game gain came mostly from the opponent's allowed rate. The obvious-input check: the Vegas implied team total (already in the data) prices the defense, so the defense is tested beside it (I991).
+- **Past ECR as an input (decided: two tracks).** It's point-in-time safe: last week's ranking, and even this week's Saturday snapshot, are known before kickoff. But under VALIDATION section 6, a product that reads ECR must **beat** ECR, not match it. It also limits training to 2021 on. The CEO chose two tracks. The ECR-free ladder stays judged on matching, and a rung R4 (the best ECR-free rung plus ECR inputs) is judged on beating the ECR bar.
+- **VOE and WAR reduce error: H265, the CEO 40%.** The data-wall check: all observable (VOE's job values are last season's, `use_in` = season + 1; WAR has an in-season unit-game projection and player-season ratings). Claude: **35%**, that the pair beside the best rung without them improves the half-PPR range score; middle +0.3%, 80% -0.3% to +1.0% (a new column, but mostly a talent prior that the experts' rolling inputs already carry). What's known: WAR adds +1.01% on the team-yards yardstick beside the crude forecaster (F741), and non-QB values barely follow a mover (F442).
+- **The opposing defense: H266, the CEO 30%** (Claude 35%; I991 was folded into it). What's known: the opponent's shrunk allowed yards per carry added +0.43% on rushing, but nothing on receiving (I227, N5); qb-talent's +2.7% next-game gain came mostly from the opponent's allowed rate. The obvious-input check: the Vegas implied team total (already in the data) prices the defense, so the defense is tested beside it (I991).
 
-## Claude's ideas (2026-12-21, drafts, homed in this exploration)
+## Claude's ideas (2026-12-21, in `IDEAS.md`, homed in this exploration)
 
 Each has Claude's odds and size on the half-PPR range score (lower is better; "+" means less error), against the best rung without it, 2022-2024 Saturday rows.
 
 | Id | Idea | Odds | Middle (80% range) |
 |---|---|---|---|
 | I990 | **The market's implied team total** (from the closing spread and total) as the team-volume anchor in the stat line: points expected for the team, split by each player's TD and yardage shares | 70% | +1.0% (+0.2% to +2.5%) |
-| I991 | **The defense beside the market:** the opponent's shrunk allowed rates by position (yards a target, a carry, a dropback; TDs allowed) add beyond I990 | 35% | +0.3% (-0.2% to +0.9%) |
+| ~~I991~~ | *Folded into H266.* **The defense beside the market:** the opponent's shrunk allowed rates by position (yards a target, a carry, a dropback; TDs allowed) add beyond I990 | 35% | +0.3% (-0.2% to +0.9%) |
 | I992 | **A disagreement blend:** ECR bar + k times (ours minus ECR bar), k fit walk-forward per position. Beats the ECR bar (the R4 track) | 55% | +1.0% (-0.3% to +2.5%) |
 | I993 | **Where the experts disagree, ECR is worst:** our edge over ECR grows with `ecr_sd`, highest tercile against lowest | 60% | gap 2 points of range score wider (0 to 5) |
 | I994 | **ECR overreacts to last week:** the ECR bar's miss leans against last week's points minus the 4-game mean; correcting it helps | 45% | +0.4% (-0.2% to +1.2%) |
@@ -103,6 +104,32 @@ Each has Claude's odds and size on the half-PPR range score (lower is better; "+
 - R2's 80% ranges hold 75-85%: 75%
 - Where we disagree most with ECR, we're right more than half the time: 40%
 
+## The CEO's hunches (2026-12-21, word for word; rows in `HUNCHES.md`)
+
+| Id | The CEO's words | CEO | Claude |
+|---|---|---|---|
+| H265 | "I want to use voe and war as inputs and I am 40% confident that those inputs will reduce error." | 40% | 35%, +0.3% (-0.3 to +1.0) |
+| H266 | "The opposing defense will influence the effectiveness of the quarterback or any other skill position." ... "I am 30% confident in the defense hunch." | 30% | 35%, +0.3% (-0.2 to +0.9); 65% beside the lasso alone |
+| H267 | "I am 20% confident that the margin between elo's predicted points and the Vegas implied team points will reduce error." | 20% | 15%, +0.1% (-0.2 to +0.4); scored on players, team points and team yards (W32) |
+| H268 | "I am 25% confident that the combination of different grains on rates and efficiencies will improve forecasts, such as per drive or per game or per play or per pass or per run." | 25% | 30%, +0.3% (-0.3 to +0.9) |
+| H269 | "I am 30% confident that where the experts disagree - both current week and a cumulative sum of past weeks - will forecast the largest variance in performance and efficiency." | 30% | 55% (top third misses 15% more, 5% to 30%); 30% that the running sum adds beyond this week's |
+| H270 | "I am 40% confident that ecr overreacts to efficiency rather than volume when it comes to last week's game." | 40% | 35%, +0.3% (-0.2 to +0.9); plain twin I994 |
+| H271 | "I am 15% confident that roles and archetypes influence the ceiling and floor forecasts of skill players." | 15% | 40%, +0.2% (-0.2 to +0.7); broader twin I996 |
+
+All seven are observable in free data (the data-wall check is in each row).
+
+## What we expect (W16)
+
+**The analogy: the weather service.** The composed stat line (R1) is the physics model: it builds the week from parts (team points, shares, efficiency, touchdowns). ECR is the experienced human forecaster, who reads the same sky plus the news. The correction layer (R2) is model output statistics: a thin fit on past misses that fixes the bias and the spread. Weather offices found that the model plus statistics catches the human on average but rarely beats them alone, and the human with the corrected model beats both. So we expect:
+
+- **R1 lands near ECR** but a little behind it (about 1.5% worse on the range score), and clearly ahead of the lasso.
+- **R2 closes most of the gap,** mostly through the ranges: 80% ranges land 75-85%.
+- **R4 (ours plus ECR) beats ECR** by about 1%, its gain coming from the weeks where we disagree and the experts disagree with each other (H269, I993).
+- **The team-points anchor (I990) is the largest single input;** the defense, VOE and WAR, Elo's gap and more grains each add 0.5% or less.
+- **The parts feed, not redo:** player-opportunity gives volume, td-expert touchdowns, the crude forecaster yards. This project shouldn't re-fit any of them; where it misses, the miss goes back to the expert that owns it.
+
+Only results against this frame get detail in reports.
+
 ## Next
 
-The CEO: the defense hunch's confidence, the past-ECR track, and any hunches alongside the ideas above. Then the hunches and ideas go into `HUNCHES.md` and `IDEAS.md`, the "What we expect" frame is written, and a Sonnet session runs the exploration on 2022-2024, ending in go or no-go.
+A Sonnet session runs the exploration on 2022-2024: the noise ceiling first, then the planted-effect check, then each hunch and idea above, ending in go or no-go.
