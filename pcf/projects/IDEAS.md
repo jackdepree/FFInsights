@@ -608,3 +608,25 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 | I906 | `dream, retro 13, opus` **College target share beside draft-slot's prior (College Football Data)** (lens g) | Opus 5.5, retro 13 (2026-12-17); test in [`retro/dreams13/opus.md`](retro/dreams13/opus.md) | The test written in the dream file: data, pass rule, null, W37 planted check | Opus, 2026-12-17: 40%. Middle +2% (80% -1% to +6%) | **Closed, a duplicate** (retro 13, 2026-12-18): the same dream as Sonnet's I940, which the blind read scored better (6 against 5 of 6). I940 carries it. Blind test read 5 of 6 (flaw: weaker twin of D16). |
 | I925 | `dream, retro 13, haiku` **A defense's pick-six rate (interceptions returned for a touchdown) repeats from one season to the next, so it's a team trait, not luck** (lens f) | Haiku 5.5, retro 13 (2026-12-17); test in [`retro/dreams13/haiku.md`](retro/dreams13/haiku.md) | The test written in the dream file: data, pass rule, null, W37 planted check | Haiku, 2026-12-17: 12% it holds. Middle repeat 0.15, 80% range 0.00 to 0.30 | **Closed, not planned** (retro 13, 2026-12-18): the blind read found too few pick-sixes per team-season to measure a repeat (test quality 3 of 6). Counted as not paid in the model comparison. Blind test read 3 of 6 (flaw: tiny counts). |
 | I926 | `dream, retro 13, haiku` **A rookie's average draft position (ADP) adds to his draft pick for his first-season opportunities** (lens g) | Haiku 5.5, retro 13 (2026-12-17); test in [`retro/dreams13/haiku.md`](retro/dreams13/haiku.md) | The test written in the dream file: data, pass rule, null, W37 planted check | Haiku, 2026-12-17: 25% it adds at least 3%. Middle +3% of the squared error beyond the pick, 80% range −1% to +7% | **Closed, not planned** (retro 13, 2026-12-18): Fantasy Football Calculator keeps no free ADP history, so the test could only start with the 2027 rookies (blind read: testable `no`). It can come back if a free ADP history turns up. Counted as not paid in the model comparison. Blind test read 6 of 6 (flaw: can't run until after 2027). |
+
+## N24 group 1 results (2026-12-21; the rows above are moved at merge)
+
+[`retro/batches/N24_g1.md`](retro/batches/N24_g1.md).
+
+| # | Result | Close as |
+|---|---|---|
+| I540 | R2 beside his counts: targets +0.44%, carries +0.31%, both intervals cross zero (F883) | Killed |
+| I541 | pooled +0.91% (-0.03 to +1.91), misses its rule narrowly; the adjustment beside R2 is F884 | Killed |
+| I591 | passes, +2.11% (+0.45 to +3.91); the plain shrunk EPA does the same (F885, F886) | Graduated (as shrunk efficiency; not the credit) |
+| I710 | couldn't be tested: player-opportunity has no QB row | Open, waits for I961 |
+| I760 | error 4.25 to 3.06 points against a bar of 3.0 (F887) | Not held; the CEO's call |
+| I928 | +0.07%, a tie (F888) | Killed |
+| I943 | -2.9 points, worse than the flat sum (F889) | Killed |
+
+New ideas:
+
+| # | Idea | Source | How we'd know | Expected before the test | Status |
+|---|---|---|---|---|---|
+| I961 | `project` **A QB rushing row for player-opportunity** (his carries per team game), so I710's carry share has a row to be tested in | Claude, night batch N24 g1, 2026-12-21 | QB rushing yards next game, the row with the carry share against the row without | Claude, 2026-12-21: 55% the share clears there; +1% (80% 0 to +2%) | **Home: `player-opportunity`'s next build** - open |
+| I962 | `project` **Shrunk, three-season efficiency as a column of player-opportunity's next-season walk** (F885), in place of no efficiency | Claude, night batch N24 g1, 2026-12-21 | Next season's targets and carries, over N1 alone; the earlier-seasons check, and the rest-of-season forecast | Claude, 2026-12-21: 75% it adds again on the rest-of-season target; +0.8% (80% 0% to +2.5%) | **Home: `player-opportunity`'s next build** - open |
+
