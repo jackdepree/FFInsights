@@ -1,0 +1,21 @@
+team-season changes: 256 (2017-2024); new head coach 56, new OC 99, either 116
+12-personnel rate: mean 20.6%, change sd 9.2 points; expected-TE changes sd: d1 0.158, d2 0.164
+
+PARTIAL R2 (gained beside last rate, season dummies and the other block): tight ends 0.001, coach 0.009, gap -0.008
+  coefficients (points of 12 rate): per unit of expected TE1 change -0.11, TE2 +1.89; per sd: TE1 -0.02, TE2 +0.31; new head coach -2.13, new OC -0.10; last year's rate -0.619 a point
+  90% intervals (teams resampled): tight ends 0.000 to 0.019, coach 0.001 to 0.029, gap -0.025 to +0.011
+  (a partial R2 is never negative, so its own interval can't include zero; the copies are its zero line)
+by season, gap (in-sample, 32 rows each, noisy): 2017 -0.013, 2018 +0.157, 2019 -0.004, 2020 +0.034, 2021 +0.042, 2022 -0.019, 2023 -0.134, 2024 -0.018
+
+SANITY: expected TE2 (week-1 roster, last year's snaps) against realized TE2 share: r +0.16; change d2 against change in realized TE2: r +0.25
+  change in 12 rate against change in realized TE2 share (the circular link the rewrite removes): r +0.42; its partial R2 0.083
+
+NULL: 19 copies, TE partial R2 0.000 to 0.011 (mean 0.004); real 0.001 beats the best: False
+
+W37 coach: +5 points planted on team-seasons with a new HC or OC: coach term -1.34 -> +3.66 (recovered +5.00); TE partial R2 0.001 -> 0.001
+W37 tight end: +3 points per sd of d2 planted on a shuffled d2: found +3.22 (draws +2.58 to +4.28); nothing planted +0.22
+  plants recovered: coach True, tight end True
+
+PASS RULE: TE partial R2 above coach's: False; gap's interval above zero: False; TE beats the best copy: False; all: False; sanity r(in2, real2) above +0.30: False
+coach block's partial R2 above zero's noise line (side bet): beside TE block 0.009; 19 copies of the coach block below
+  coach copies 0.001 to 0.018; real beats the best: False
