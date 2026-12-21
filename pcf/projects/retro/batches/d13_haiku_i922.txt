@@ -1,0 +1,13 @@
+== I922: flagged rows (games 1-4 after an in-season QB change) 2016-2024: 1098; change events (new starter-seasons) 361
+   with the new starter's own time-to-throw history (150+ dropbacks seen: 704; any: 1043); the rest get term 0
+   term (own mean time to throw, shrunk, less league): mean +0.008 s, sd 0.107 s among those with history; flat shift mean miss -0.0274 EPA a play
+   test seasons 2018-2024: flagged rows scored 888
+   adding the term to the flat shift: gain in squared error -0.24% (90% -0.72 to +0.23); slope per sd of term, by season of fit +0.0047, +0.0017, -0.0022, +0.0061, +0.0065, +0.0059, +0.0061
+   by season: 2018 -0.35, 2019 -0.21, 2020 -0.68, 2021 +0.34, 2022 +0.06, 2023 +0.49, 2024 -1.14
+   pooled slope of the miss on the term (EPA a play per sd, all flagged rows): +0.0037 (90% -0.0030 to +0.0108)
+   second outcome: the team's completion rate over expected on the term (points per sd): -0.145 (90% -0.607 to +0.321); 1098 rows
+   sign agrees with the EPA slope: False
+   19 copies (terms swapped across change events within each season): gain best +0.07%, mean -0.27%
+   W37: planted -0.050 EPA a play per sd in a fake league: pooled slope -0.0526 (105% back), walk-forward gain +13.80% (90% +10.70 to +16.64); nothing planted: slope -0.0026, gain -0.24% (90% -0.60 to +0.11)
+        planted check passes (>= 60% back, gain seen with the plant, none without): True
+== pass rule: gain >= 5% with interval above zero: False | beats best copy: False | second outcome sign agrees: False | planted check: True
