@@ -213,3 +213,50 @@ For the brief: ship R1 (the composed line) with the opener total; add ECR as a s
 **How the model is fit** (asked by the CEO, 2026-12-21): one table, one row per player-game, every column known by the Saturday run; target half-PPR points. Each week is forecast by a lasso per position trained on all earlier weeks (recency-weighted, half-life 4 seasons). R1 isn't fit: it's arithmetic on the experts' forecasts. R3 is "everything in the table, one regression". A lasso is additive: each column gets its own slope, so a combination effect needs its own column or a tree (I1005). Hunch tests add one group of columns at a time, against the same table without them and 19 shuffled copies, so each hunch gets its own verdict; the shipped model takes every column that passed.
 
 **Next:** a Sonnet session runs round 2 (the miss map, I1000-I1006, H272, H273, H274) and adds sections 14 on to this file.
+
+## 14. Round 2: the miss map (2026-12-21)
+
+**Lost** = R1's range score minus the ECR bar's, summed over rows (positive: the bar is better there). R1 loses 25.7 points in all over 13,257 rows (0.16%), so the total is a small difference between large pieces: QB +90.6, TE +9.8, RB -36.5, WR -38.1. By season: 2022 -26.5, 2023 +57.2, 2024 -5.0.
+
+**Top 10 cells** (position × lens, at least 50 rows; cells overlap, so they don't add up):
+
+| # | Cell | Rows | Points lost | % of the bar's score there | Per row, 90% |
+|---|---|---|---|---|---|
+| 1 | QB, weeks 5+ | 1,137 | 70.4 | 3.4% | 0.02 to 0.11 |
+| 2 | QB, no news | 1,106 | 66.2 | 3.3% | 0.03 to 0.09 |
+| 3 | QB, veteran on the same team | 955 | 42.6 | 2.4% | 0.00 to 0.08 |
+| 4 | QB, ECR 13-24 | 496 | 42.0 | 4.7% | 0.03 to 0.14 |
+| 5 | QB, ecr_sd bottom third | 456 | 37.9 | 4.4% | 0.02 to 0.14 |
+| 6 | QB, game total 41-44.5 | 518 | 35.4 | 3.9% | 0.01 to 0.13 |
+| 7 | QB, ecr_sd middle third | 454 | 32.2 | 4.0% | 0.02 to 0.12 |
+| 8 | QB, a regular teammate newly out | 157 | 29.7 | 10.5% | 0.07 to 0.31 |
+| 9 | QB, moved teams | 259 | 26.1 | 5.6% | 0.01 to 0.19 |
+| 10 | QB, any news | 257 | 24.4 | 4.9% | -0.02 to 0.21 |
+
+All ten are quarterbacks: the QB loss is spread over every kind of week, not one kind. Outside QB the largest are WR ECR 25-36 (21.5), WR ECR 1-12 (19.0), RB with a regular newly out (17.3, 7.9% of the bar's score), RB with a teammate on the report (15.0) and RB weeks 1-4 (14.9).
+
+**Over all positions, the split that matters is rank.** On players ECR ranks in the top 36, R1 loses 170 points (1.8%): QB 3.3%, WR 1.8%, RB 1.0%, TE 0.9%. On players ranked 37+ it gains 144 (2.0%): RB 3.2%, WR 2.0%, TE 0.7%. **ECR is better on the players you start; we're better on the deep bench.** The other large pooled cell is a week with a regular newly out at the player's position (+54, 3.4%).
+
+**R1's parts against the bar (I1002).** The bar has no stat line, so this splits the part of its disagreement with R1 that turns out right, in squared error (not range score: on RB and WR the two disagree, with the bar ahead on squared error and R1 ahead on range score).
+
+| | passing TDs | passing yards | rushing yards | rushing TDs | receiving yards | catches | interceptions |
+|---|---|---|---|---|---|---|---|
+| QB | 46% | 42% | 7% | 11% | | | -4% |
+| RB | | | 52% | 31% (all TDs) | 15% | 3% | |
+| WR | | | 1% | 26% (all TDs) | 62% | 12% | |
+| TE | | | 4% | 24% (all TDs) | 54% | 17% | |
+
+### 14a. Two faults in round 1, found by the map
+
+**1. R1 starved the starting QB of passing touchdowns.** Round 1's anchor split a team's implied passing TDs by each rostered QB's conditional rate, backups included, so the ranked starter got about 61% of them: 0.91 predicted against 1.28 actual, and R1's QB mean sat 2.5 points low. The fix (`round2.fixed_r1`: the expected starter gets the team's implied passing TDs times his forecast snap share; all Saturday-known) cuts that miss to 1.1 points and the squared error from 63.3 to 57.8 (bar 54.6). **It barely moves the range score**: QB +0.12% (-0.54 to +0.78), gap to the bar -3.62% to -3.50%, because ranges built from earlier misses had already absorbed the average shortfall. It does help a fitted model on top: a lasso on the fixed line is -2.96% on QB against -3.55% on the old one. The build takes the fix.
+
+**2. "We lose most where experts disagree" (I993) is not true.** Round 1 cut ecr_sd into thirds with a count that included rows with no ecr_sd, mostly players ranked 37+. So its "most disputed third" held **no one ranked 37+**, and its calmest third was 79% of them: it was measuring rank. With the thirds cut correctly (`13_disputed_check.py`):
+
+| R1, R2, R4 against the bar | calm third | middle | disputed |
+|---|---|---|---|
+| R1 | +0.34% (-0.44 to +1.10) | -0.66% | **-0.17% (-1.15 to +0.71)** |
+| R2 | +0.31% | -0.70% | **-0.21% (-1.26 to +0.71)** |
+| R4 | +0.71% | +0.38% | **+0.73% (-0.02 to +1.46)** |
+
+No third differs from another. Proposed: **I993 becomes unclear or failed with no "opposite"**, and section 10's third question to the CEO falls away. Round 1's H269 verdict used the tighter six-rank control and stands; its "ranges by ecr_sd third" test used these thirds and should be re-run before anyone leans on it.
+
