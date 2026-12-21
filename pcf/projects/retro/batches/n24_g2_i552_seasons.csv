@@ -1,0 +1,19 @@
+test,season,gain
+"air_yards_exp live rungs, saved frames",2023,-0.23996506715827448
+"air_yards_exp live rungs, saved frames",2024,-0.117082805895142
+"air_yards_exp situation rungs, saved frames",2023,0.13284553032755722
+"air_yards_exp situation rungs, saved frames",2024,-0.04820819034904412
+"time_to_throw_exp live rungs, saved frames",2024,-0.15507769138235492
+"time_to_throw_exp situation rungs, saved frames",2024,0.0722128273068071
+air_yards_exp earlier 2017-2022 situation rungs,2017,0.14939519743855326
+air_yards_exp earlier 2017-2022 situation rungs,2018,-0.1395477263928322
+air_yards_exp earlier 2017-2022 situation rungs,2019,-0.23682820950278943
+air_yards_exp earlier 2017-2022 situation rungs,2020,-0.2231902769490016
+air_yards_exp earlier 2017-2022 situation rungs,2021,-0.17859228052548493
+air_yards_exp earlier 2017-2022 situation rungs,2022,-0.2498590343033393
+time_to_throw_exp earlier 2017-2022 situation rungs,2017,0.2246933587395843
+time_to_throw_exp earlier 2017-2022 situation rungs,2018,0.006499794304671608
+time_to_throw_exp earlier 2017-2022 situation rungs,2019,-0.12540884139627007
+time_to_throw_exp earlier 2017-2022 situation rungs,2020,-0.1780214982329424
+time_to_throw_exp earlier 2017-2022 situation rungs,2021,-0.2571614423426424
+time_to_throw_exp earlier 2017-2022 situation rungs,2022,-0.23067428373794868
