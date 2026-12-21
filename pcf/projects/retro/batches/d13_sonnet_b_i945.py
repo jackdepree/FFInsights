@@ -72,9 +72,9 @@ def run(df: pl.DataFrame, feat_fn, rng_seed: int):
         for b in GRID:
             m = 1 + b * (r[tr] - 1)
             m = np.clip(m, 0.3, 3)
-            l = pinball(y[tr], q50[tr] - m * (q50[tr] - q10[tr]), q50[tr] + m * (q90[tr] - q50[tr])).sum()
-            if bl is None or l < bl:
-                best, bl = b, l
+            loss = pinball(y[tr], q50[tr] - m * (q50[tr] - q10[tr]), q50[tr] + m * (q90[tr] - q50[tr])).sum()
+            if bl is None or loss < bl:
+                best, bl = b, loss
         bs[s] = best
         m = np.clip(1 + best * (r[te] - 1), 0.3, 3)
         lo, hi = q50[te] - m * (q50[te] - q10[te]), q50[te] + m * (q90[te] - q50[te])
@@ -123,7 +123,6 @@ def board(name, label, key, bd):
     df = load(name, bd, key)
     unit = df["unit"].to_numpy()
     out(f"\n## {label}: {df.height} forecasts, {df['unit'].n_unique()} units, seasons {df['season'].min()}-{df['season'].max()}")
-    a_all = None
     f = lambda a: features(a, unit)  # noqa: E731
     res, bs = run(df, f, 0)
     g, gs, cov = summarise(res)
@@ -135,7 +134,6 @@ def board(name, label, key, bd):
     a = np.abs(y - q50) / ((q90 - q10) / 2)
     out(f"pooled ARCH(1) slope of squared normalised misses on the previous one: {arch_coef(a, unit):+.3f}")
     copies = []
-    rng = np.random.default_rng(SEED)
     for k in range(COPIES):
         sh = shuffle_within(a, unit, np.random.default_rng(SEED + k))
         r2, _ = run(df, lambda _a, sh=sh: features(sh, unit), 0)
@@ -173,7 +171,6 @@ def planted():
             rng = np.random.default_rng(SEED + 500 + rep)
             e = np.zeros(len(unit))
             for st, en in zip(starts[:-1], starts[1:]):
-                h_prev = 1.0
                 ep = 0.0
                 for i in range(st, en):
                     h = (1 - coef) + coef * ep**2
