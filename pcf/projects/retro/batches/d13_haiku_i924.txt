@@ -1,0 +1,15 @@
+== I924: 1724 rusher-seasons with 150+ dropbacks on the field, 2018-2024 (DL 1240, OLB 484)
+   mean rate a dropback on the field: A (PFR pressures) 0.0425, B (sack or QB hit credited) 0.0274
+   DL and OLB: cross-source r +0.904 (90% +0.894 to +0.915); season to season A 0.678, B 0.597 (1073 pairs); disattenuated r 1.421
+   DL: cross-source r +0.894 (90% +0.882 to +0.906); season to season A 0.640, B 0.558 (752 pairs); disattenuated r 1.498
+   OLB: cross-source r +0.925 (90% +0.909 to +0.938); season to season A 0.765, B 0.722 (253 pairs); disattenuated r 1.244
+   raw cross-source r, no season or position means removed: +0.895
+   cross-source r by season: 2018 +0.87, 2019 +0.91, 2020 +0.92, 2021 +0.90, 2022 +0.92, 2023 +0.91, 2024 +0.90
+   same-team swap null (19 copies): mean r +0.100, 90th percentile +0.118, max +0.126
+   W37: +0.04 on 20 rushers in source A: their residual less the rest's +0.0404 (over 20 draws, min +0.0362); nothing planted +0.0005 (sd 0.0020, worst 0.0037)
+        the pre-registered single draw: planted +0.0400, unplanted +0.0001
+        planted check passes (>= 0.03 and unplanted within 0.01): True
+   [added after the run] PFR hurries only (no sacks, no knockdowns: none of B's events) against B:
+      same season r +0.480; across seasons: hurries(t) with B(t+1) +0.438, B(t) with hurries(t+1) +0.466 (1073 pairs); hurries repeat 0.452
+      disattenuated across seasons (over root of the two repeats): 0.843
+== pass rule: cross r >= 0.6: True | each source repeats >= 0.5: True (A 0.678, B 0.597) | above swap floor by 0.1: True | planted check: True
