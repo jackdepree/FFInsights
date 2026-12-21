@@ -115,7 +115,7 @@ for kind in ("half-life 6", "weeks 12 on"):
     out.season(kind, seasons_diff(new, flat))
     res[kind] = (new, bd, be)
 
-# the added third reading: week 18 of teams out of the race isn't known point-in-time here; drop week 18 for all teams
+# the added third reading (bets file): week 18 dropped for every team, since which teams had nothing to play for is not rebuilt here
 new18 = side_gains(values("half-life 6", {j: t.filter(c("week") < 18) for j, t in weekly.items()}))
 flat18 = side_gains(values("flat", {j: t.filter(c("week") < 18) for j, t in weekly.items()}))
 out(f"\n== week 18 dropped for every team (added reading): half-life 6 against flat, both sides {t3(both_diff(new18, flat18))}")
