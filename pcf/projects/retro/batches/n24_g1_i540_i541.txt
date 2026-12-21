@@ -1,0 +1,50 @@
+== N24 g1: I540 and I541 (test seasons 2019-2024; earlier 2017-2018 as the check)
+rows 84,313; ros_ok test rows 35,284
+
+== Base scores for scale: R2 as shipped, refit, R3, and the counts' own forms
+targets: R2refit over R2: -0.03% (90% -0.31% to +0.27%)
+targets: R3 over R2 (as shipped): -1.96% (90% -3.26% to -0.71%)
+targets: R3refit over R3: +1.38% (90% +0.68% to +2.05%)
+carries: R2refit over R2: -0.30% (90% -0.96% to +0.35%)
+carries: R3 over R2 (as shipped): -2.52% (90% -5.15% to +0.14%)
+carries: R3refit over R3: +1.59% (90% +0.70% to +2.45%)
+
+== I540: R2 beside his recent counts
+targets: over R2 as shipped (the bet): +0.44% (90% -0.20% to +1.06%); seasons 19:+0.47 20:-0.30 21:-0.45 22:+1.40 23:+1.02 24:+0.60; earlier 2017-18 -4.78% (90% -6.76% to -2.76%)
+targets: over R2 refit alone (clean control): +0.47% (90% -0.06% to +1.00%); seasons 19:+0.37 20:+0.43 21:-0.26 22:+1.15 23:+1.07 24:+0.16; earlier 2017-18 +0.95% (90% -0.39% to +2.32%)
+carries: over R2 as shipped (the bet): +0.31% (90% -0.76% to +1.36%); seasons 19:+1.62 20:-3.39 21:-0.36 22:+1.78 23:+0.66 24:+1.54; earlier 2017-18 -9.05% (90% -13.50% to -3.99%)
+carries: over R2 refit alone (clean control): +0.61% (90% -0.18% to +1.41%); seasons 19:+0.51 20:-0.67 21:+0.17 22:+1.33 23:+0.30 24:+2.02; earlier 2017-18 +4.02% (90% +2.42% to +5.59%)
+pooled (targets+carries squared errors added), over R2 as shipped: +0.35% (90% -0.40% to +1.09%)
+
+-- 19 copies (the counts moved within season, game week and position)
+targets: copies' gains over R2 as shipped: best -0.03%, mean -0.06%
+carries: copies' gains over R2 as shipped: best -0.27%, mean -0.31%
+
+== I541: the reconciled column in place of R2 in I540's fit
+targets: I541 over I540: +0.19% (90% -0.46% to +0.82%); seasons 19:+0.72 20:-1.46 21:-0.71 22:-0.17 23:+1.60 24:+1.26; earlier +0.79% (90% -0.22% to +1.81%)
+targets: I541 over R2 as shipped: +0.62% (90% -0.24% to +1.52%)
+targets: (extra) R3's adjustment beside R2, over R2 refit alone: +0.55% (90% +0.08% to +1.02%)
+carries: I541 over I540: +1.34% (90% -0.12% to +2.97%); seasons 19:+2.24 20:+0.91 21:-0.68 22:+2.62 23:+1.33 24:+1.98; earlier +7.00% (90% +4.36% to +9.76%)
+carries: I541 over R2 as shipped: +1.64% (90% -0.14% to +3.50%)
+carries: (extra) R3's adjustment beside R2, over R2 refit alone: +1.97% (90% +0.78% to +3.27%)
+pooled I541 over I540: +0.91% (90% -0.03% to +1.91%)
+
+-- 19 copies (R3's adjustment moved among players of the same week and position)
+targets: copies' gains over I540: best -2.06%, mean -2.33%
+carries: copies' gains over I540: best -4.32%, mean -5.27%
+
+== W37 planted check (a shuffled twin planted into the truth, sized to 2% of R2's squared error)
+  I540 counts, targets, planted (delta 0.084): recovered +1.84% (90% +1.54% to +2.16%)
+  I540 counts, targets, nothing planted (delta 0.000): recovered -0.02% (90% -0.05% to +0.01%)
+  I540 counts, carries, planted (delta 0.083): recovered +2.51% (90% +2.07% to +2.99%)
+  I540 counts, carries, nothing planted (delta 0.000): recovered -0.08% (90% -0.13% to -0.03%)
+  I541 adjustment, targets, planted (delta 0.690): recovered +2.28% (90% +1.90% to +2.71%)
+  I541 adjustment, targets, nothing planted (delta 0.000): recovered -0.10% (90% -0.19% to -0.01%)
+  I541 adjustment, carries, planted (delta 0.419): recovered +2.26% (90% +1.79% to +2.77%)
+  I541 adjustment, carries, nothing planted (delta 0.000): recovered -0.00% (90% -0.07% to +0.06%)
+
+== Verdicts against the pass rules (N24_g1_bets.md)
+I540 targets: gain +0.44%, lo -0.20%, copies' best -0.03%, seasons positive 4/6 -> not pass
+I540 carries: gain +0.31%, lo -0.76%, copies' best -0.27%, seasons positive 4/6 -> not pass
+I540: does not pass the rule
+I541: pooled +0.91%, lo -0.03%, copies' best -2.06%, seasons positive 4/6 -> does not pass the rule
