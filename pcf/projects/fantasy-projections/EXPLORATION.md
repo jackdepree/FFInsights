@@ -175,6 +175,8 @@ For the brief: ship R1 (the composed line) with the opener total; add ECR as a s
 
 `01_bars.py` (bars, ~15 min), `02_frame.py` (one row per player-game), `03_ladder.py`, `04_ceiling.py`, `05_tests.py` (planted check and input tests), `06_ecr_tests.py`, `07_leak_check.py`, `08_team_gap.py`; shared `common.py` and `engine.py`. Run from `pcf/` with `uv run python projects/fantasy-projections/explore/<script>`. Nothing went into the package: nothing here is shared yet. The walk-forward-ranges code is the piece the build should lift.
 
+Round 2: `09_miss_map.py` (the map, I1002-I1004), `10_qb.py` (the starter fix, I1000, I1001, H272, whose trait), `11_methods.py` (I1005, H274), `12_news.py` (H273, I1006), `13_disputed_check.py` (the ecr_sd thirds), shared `round2.py`. They read round 1's cache (`data/interim/fp_explore`); run `10_qb.py` before `12_news.py`.
+
 ## 12. The CEO's answers (2026-12-21)
 
 - **What v1 is judged on:** "I think version 1 should definitely be judged on if we can beat ECR without any input from ECR. That would be the absolute peak goal." Both tracks stay: "We should have both an ignorant and an aware model so they can show, just like you say, why we fail on some things." So the ECR-free track's bar is now **beat** ECR (it ties today), and the ECR track (R4, or the simpler I992 blend) ships beside it.
@@ -213,3 +215,203 @@ For the brief: ship R1 (the composed line) with the opener total; add ECR as a s
 **How the model is fit** (asked by the CEO, 2026-12-21): one table, one row per player-game, every column known by the Saturday run; target half-PPR points. Each week is forecast by a lasso per position trained on all earlier weeks (recency-weighted, half-life 4 seasons). R1 isn't fit: it's arithmetic on the experts' forecasts. R3 is "everything in the table, one regression". A lasso is additive: each column gets its own slope, so a combination effect needs its own column or a tree (I1005). Hunch tests add one group of columns at a time, against the same table without them and 19 shuffled copies, so each hunch gets its own verdict; the shipped model takes every column that passed.
 
 **Next:** a Sonnet session runs round 2 (the miss map, I1000-I1006, H272, H273, H274) and adds sections 14 on to this file.
+
+## 14. Round 2: the miss map (2026-12-21)
+
+**Lost** = R1's range score minus the ECR bar's, summed over rows (positive: the bar is better there). R1 loses 25.7 points in all over 13,257 rows (0.16%), so the total is a small difference between large pieces: QB +90.6, TE +9.8, RB -36.5, WR -38.1. By season: 2022 -26.5, 2023 +57.2, 2024 -5.0.
+
+**Top 10 cells** (position × lens, at least 50 rows; cells overlap, so they don't add up):
+
+| # | Cell | Rows | Points lost | % of the bar's score there | Per row, 90% |
+|---|---|---|---|---|---|
+| 1 | QB, weeks 5+ | 1,137 | 70.4 | 3.4% | 0.02 to 0.11 |
+| 2 | QB, no news | 1,106 | 66.2 | 3.3% | 0.03 to 0.09 |
+| 3 | QB, veteran on the same team | 955 | 42.6 | 2.4% | 0.00 to 0.08 |
+| 4 | QB, ECR 13-24 | 496 | 42.0 | 4.7% | 0.03 to 0.14 |
+| 5 | QB, ecr_sd bottom third | 456 | 37.9 | 4.4% | 0.02 to 0.14 |
+| 6 | QB, game total 41-44.5 | 518 | 35.4 | 3.9% | 0.01 to 0.13 |
+| 7 | QB, ecr_sd middle third | 454 | 32.2 | 4.0% | 0.02 to 0.12 |
+| 8 | QB, a regular teammate newly out | 157 | 29.7 | 10.5% | 0.07 to 0.31 |
+| 9 | QB, moved teams | 259 | 26.1 | 5.6% | 0.01 to 0.19 |
+| 10 | QB, any news | 257 | 24.4 | 4.9% | -0.02 to 0.21 |
+
+All ten are quarterbacks: the QB loss is spread over every kind of week, not one kind. Outside QB the largest are WR ECR 25-36 (21.5), WR ECR 1-12 (19.0), RB with a regular newly out (17.3, 7.9% of the bar's score), RB with a teammate on the report (15.0) and RB weeks 1-4 (14.9).
+
+**Over all positions, the split that matters is rank.** On players ECR ranks in the top 36, R1 loses 170 points (1.8%): QB 3.3%, WR 1.8%, RB 1.0%, TE 0.9%. On players ranked 37+ it gains 144 (2.0%): RB 3.2%, WR 2.0%, TE 0.7%. **ECR is better on the players you start; we're better on the deep bench.** The other large pooled cell is a week with a regular newly out at the player's position (+54, 3.4%).
+
+**R1's parts against the bar (I1002).** The bar has no stat line, so this splits the part of its disagreement with R1 that turns out right, in squared error (not range score: on RB and WR the two disagree, with the bar ahead on squared error and R1 ahead on range score).
+
+| | passing TDs | passing yards | rushing yards | rushing TDs | receiving yards | catches | interceptions |
+|---|---|---|---|---|---|---|---|
+| QB | 46% | 42% | 7% | 11% | | | -4% |
+| RB | | | 52% | 31% (all TDs) | 15% | 3% | |
+| WR | | | 1% | 26% (all TDs) | 62% | 12% | |
+| TE | | | 4% | 24% (all TDs) | 54% | 17% | |
+
+### 14a. Two faults in round 1, found by the map
+
+**1. R1 starved the starting QB of passing touchdowns.** Round 1's anchor split a team's implied passing TDs by each rostered QB's conditional rate, backups included, so the ranked starter got about 61% of them: 0.91 predicted against 1.28 actual, and R1's QB mean sat 2.5 points low. The fix (`round2.fixed_r1`: the expected starter gets the team's implied passing TDs times his forecast snap share; all Saturday-known) cuts that miss to 1.1 points and the squared error from 63.3 to 57.8 (bar 54.6). **It barely moves the range score**: QB +0.12% (-0.54 to +0.78), gap to the bar -3.62% to -3.50%, because ranges built from earlier misses had already absorbed the average shortfall. It does help a fitted model on top: a lasso on the fixed line is -2.96% on QB against -3.55% on the old one. The build takes the fix.
+
+**2. "We lose most where experts disagree" (I993) is not true.** Round 1 cut ecr_sd into thirds with a count that included rows with no ecr_sd, mostly players ranked 37+. So its "most disputed third" held **no one ranked 37+**, and its calmest third was 79% of them: it was measuring rank. With the thirds cut correctly (`13_disputed_check.py`):
+
+| R1, R2, R4 against the bar | calm third | middle | disputed |
+|---|---|---|---|
+| R1 | +0.34% (-0.44 to +1.10) | -0.66% | **-0.17% (-1.15 to +0.71)** |
+| R2 | +0.31% | -0.70% | **-0.21% (-1.26 to +0.71)** |
+| R4 | +0.71% | +0.38% | **+0.73% (-0.02 to +1.46)** |
+
+No third differs from another. Proposed: **I993 becomes unclear or failed with no "opposite"**, and section 10's third question to the CEO falls away. Round 1's H269 verdict used the tighter six-rank control and stands; its "ranges by ecr_sd third" test used these thirds and should be re-run before anyone leans on it.
+
+
+## 15. Round 2: the tests
+
+All gains are the share of the other side's range score removed (positive: better), 2022-2024, half-PPR, with 90% intervals from resampling weeks. "19/19" means the real column beat all 19 shuffled copies.
+
+### Verdicts (proposed; `HUNCHES.md` and `IDEAS.md` not edited)
+
+| Row | Claim | Result | Verdict | Real? | Pays? | In Claude's 80% range? |
+|---|---|---|---|---|---|---|
+| **H274** (CEO 10%, Claude 50%) | A very simple neural net ties or beats the lasso | **+0.59% over the lasso (+0.10 to +1.37)** | **held** (it beats it) | yes | yes | no, above it (+0.5) |
+| **H273** (CEO 15%, Claude 20%) | In return and departure weeks we forecast the group better than ECR | -0.59% against the bar (-2.10 to +0.90) | **failed** | no: in departure weeks ECR is clearly better | vacated-live does, +0.9% in departure weeks | yes |
+| **H272** (CEO 30%, Claude 20%) | Charted reads, accuracy and separation add for a QB | -0.17% (-0.62 to +0.22), 0/19 | **failed** | some are traits (below) | no | yes |
+| I1000 (55%) | qb-talent's rating closes a third of QB's gap | +0.15% on QB (-0.27 to +0.58); closes about 4% of the gap | **failed** | the rating is (F181) | no | no, below it |
+| I1001 (50%) | QB passing TDs from team points | +0.28% (-0.38 to +0.90); the team share itself 1/19 | **failed** | no | only through the starter fix (14a) | yes |
+| I1003 (60%) | Over half of ECR's edge in the disputed third is news weeks | no edge there to split | **unclear** | - | - | can't be scored |
+| I1004 (55%) | ECR's edge is weeks 1-4, rookies, movers | weeks 1-4: 7.9x their share, interval includes zero | **unclear** | - | - | no, above 3.5x |
+| I1005 (30%) | A shallow tree finds interactions | +0.14% over R1 (-0.18 to +0.49) | **failed** | - | no (tie; simpler wins) | yes |
+| I1006 (35%) | Roles and vacated-live pay in every week | +0.00% (-0.15 to +0.18) as a bundle | **failed** as a bundle | vacated-live: yes, small | vacated-live alone +0.16% (+0.02 to +0.31), 19/19 | yes |
+
+### 15a. QB (`10_qb.py`)
+
+Gains on QB rows. "Fixed" is the line with 14a's starter fix.
+
+| Test | Against | Gain (90%) | 2022 / 2023 / 2024 | Shuffled |
+|---|---|---|---|---|
+| I1001: team-share TDs | R1 | +0.28% (-0.38 to +0.90) | +0.29 / +0.30 / +0.24 | |
+| I1001: team share alone | fixed R1 | +0.16% (-0.31 to +0.63) | +0.59 / -0.03 / -0.09 | 1/19, largest +0.81 |
+| I1000: rating beside R1 | lasso on R1 | +0.15% (-0.27 to +0.58) | +0.57 / +0.32 / -0.51 | 19/19, largest +0.14 |
+| I1000: rating beside fixed | lasso on fixed | -0.11% (-0.60 to +0.42) | | 3/19 |
+| H272: all charted columns | R1 + rating | -0.17% (-0.62 to +0.22) | -0.15 / +0.44 / -0.89 | 0/19, largest +0.24 |
+| H272: by-read efficiency | R1 + rating | -0.14% | 0.00 / +0.68 / -1.22 | |
+| H272: accuracy rates | R1 + rating | +0.01% | | 5/19 |
+| H272: receivers' separation | R1 + rating | +0.05% | | 5/19 |
+
+- **Planted checks:** +1 point per standard deviation was found for the rating (+1.44%, 19/19), first-read EPA (+1.04%, 19/19) and separation (+1.54%, 19/19); +0.5 for the rating gave +0.67% (19/19). So these nulls rule out effects of about 0.5-1% or more, not smaller ones.
+- **Charting is only from 2022:** 53% of QB rows in 2022 have a charted history, 85% in 2023, 92% in 2024. H272 has less data than the other tests.
+- **The gap to the bar** with the rating beside R1: -3.55% to -3.40%.
+
+**Whose trait is it** (the CEO's question; 125 QB-seasons, 46 who stayed, only 10 who moved, 28 team-seasons with a new main QB; correlations):
+
+| Column | Split-half | QB stays | QB moves | Team changes QB | With depth of throw | With separation |
+|---|---|---|---|---|---|---|
+| First-read EPA | 0.34 | 0.41 | -0.08 | -0.16 | 0.00 | 0.17 |
+| Later-read EPA | 0.05 | 0.10 | 0.66 | 0.08 | 0.05 | 0.11 |
+| First-read share | 0.52 | 0.40 | 0.62 | 0.50 | 0.22 | -0.23 |
+| Catchable rate | 0.45 | 0.31 | 0.49 | 0.17 | -0.34 | 0.01 |
+| Interception-worthy rate | 0.20 | 0.23 | 0.17 | 0.40 | 0.31 | -0.13 |
+| Contested rate | 0.25 | -0.02 | -0.40 | -0.01 | -0.13 | -0.25 |
+| Receiver separation | 0.45 | 0.36 | -0.25 | 0.23 | -0.12 | 1.00 |
+
+- **How often he throws to his first read and how catchable he is look partly like the QB's:** both follow him to a new team. Catchable rate also goes with shorter throws, so part of it is easy throws.
+- **First-read efficiency doesn't follow a mover** (10 movers: weak evidence either way). Later-read efficiency barely repeats within a season.
+- **Separation belongs to the receivers or the scheme,** not the QB.
+- None of this moved the fantasy forecast. A trait that's real and doesn't pay here may matter for another target.
+
+### 15b. I1003 and I1004 (the miss map, `09_miss_map.py`)
+
+- **I1003:** with the thirds cut correctly (14a), ECR's edge in the disputed third is +1.2 points in all: noise. The claim's premise is gone, so its share has no meaning. What the data does show: news weeks are 26% of all rows and 56% of the whole gap (45% with the lasso), but per row the news-minus-no-news difference has an interval that includes zero.
+- **I1004:** weeks 1-4 are 16% of rows and 129% of the (very small) net gap; per row +0.015 against -0.001, 90% difference -0.0005 to +0.032. Lean yes, not clear. For QB, weeks 1-4 are only 1.3x and movers 1.5x. Movers overall 4.4x, interval includes zero. Rookies: R1 is **better** than ECR on rookies overall, though not at QB (2.2x).
+
+### 15c. The tree and the net (`11_methods.py`), no ECR
+
+Same columns and rows as R3's lasso.
+
+| | Score | vs R3 lasso | vs R1 | vs ECR bar | QB / RB / WR / TE vs bar |
+|---|---|---|---|---|---|
+| R3 lasso | 1.2465 | | | | |
+| Tree (I1005) | 1.2419 | +0.37% (-0.16 to +1.16) | +0.14% | -0.02% (-0.50 to +0.44) | -1.6 / +0.5 / +0.5 / -0.9 |
+| **Net (H274)** | **1.2391** | **+0.59% (+0.10 to +1.37)** | +0.37% (+0.08 to +0.67) | +0.21% (-0.30 to +0.67) | -1.0 / +1.2 / +0.3 / -0.5 |
+
+- **Net by season against the lasso:** +1.53 / -0.12 / +0.30. Each single seed also beat the lasso (1.2393 to 1.2416).
+- **Net against the tree:** +0.23% (+0.03 to +0.41).
+- **Planted check:** with a ±2-point interaction planted, which a lasso can't see, the tree beat the lasso by 6.8% and the net by 5.7%.
+- **The net is the best ECR-free model so far, and still a tie with the bar.** Its QB gap is -1.0% (-2.9 to +0.8), against R1's -3.6%.
+
+### 15d. Return and departure weeks (`12_news.py`)
+
+A **return** week: a regular (40%+ of snaps) plays after 3+ team games out. A **departure** week: a regular who played the last game doesn't play. Columns: last season's role table and vacated-live.
+
+| Rows | Share of all | Columns add (lasso on R1) | R1 vs bar | R1 + columns vs bar |
+|---|---|---|---|---|
+| All (I1006) | 100% | +0.00% (-0.15 to +0.18) | -0.16% | -0.19% (-0.67 to +0.26) |
+| Return or departure (H273) | 13% | +0.70% (+0.28 to +1.14), 19/19 | -1.32% | -0.59% (-2.10 to +0.90) |
+| Return | 5% | +0.18% (-0.30 to +0.66) | +2.43% (-0.53 to +5.60) | +2.76% (-0.06 to +5.87) |
+| Departure | 9% | +0.86% (+0.34 to +1.44), 19/19 | **-3.39% (-4.90 to -1.95)** | -2.45% (-4.05 to -0.89) |
+| Neither | 87% | -0.11% | +0.03% | -0.13% |
+
+- **The CEO's guess flips between the two.** Around returns we're already ahead of ECR (on R1 alone, all three seasons; the interval just includes zero). Around departures ECR is clearly ahead: it knows who takes over better than our numbers do.
+- **Vacated-live is the part that works:** RB in departure weeks goes from -7.9% to -3.8%, TE from -0.1% to +2.7%. It has no QB rows. The role table adds nothing (-0.08% on all rows).
+- **Seasons** (columns, return or departure): +0.04 / +0.92 / +1.19.
+- **Planted checks:** +1 point per standard deviation of vacated snap-share change: +7.76% on return and departure rows, +3.23% on all rows, against largest shuffled +0.14% and +0.01%. The all-rows null is a real null down to far below that size.
+- Vacated-live is on only 84-88% of RB, WR and TE rows; the role table on 76-79%.
+
+## 16. The round-2 picture
+
+**Where the points are lost** (R1 against ECR):
+1. **Quarterbacks,** in every kind of week (3.6%).
+2. **Players you'd start** (ECR top 36): 1.8%, every position. We make it back on ranks 37+.
+3. **Departure weeks:** 3.4%, with RB at 7.9% and QB at 10.5%.
+
+**Missing data or missing processing?**
+
+| Loss | What round 2 says | Confidence |
+|---|---|---|
+| QB | **Partly processing.** A real fault was found (14a), and the net cuts the QB gap from 3.6% to about 1.0% with no new data. More QB information (the talent rating, charting, team TD share) added nothing | medium-low: the QB intervals are wide |
+| Departure weeks | **Both.** Vacated-live, which we already had, recovers about a quarter of the gap. The rest is who takes over: possibly practice reports and coach talk we don't have | medium for the first, low for the second |
+| Return weeks | No loss to explain | |
+| Early season | Unclear whether it's a loss | |
+
+**Not tested: the pieces together.** The fix, the net, vacated-live and the QB rating were each measured against their own base. Their gains won't simply add.
+
+## 17. What went against the plan
+
+- **The QB plan failed.** The three QB ideas aimed at information (rating, team TDs, charting) added almost nothing. The fault that was real (the starter's share of passing TDs) was in our own arithmetic, was not on the plan, and barely moves the score.
+- **Round 1's "disputed weeks" result was an artefact** (14a), and I1003 was built on it.
+- **The net beat the lasso.** Claude expected a tie at best (middle -0.3%), leaning on VOE's failed net (F47). On a table of expert forecasts it worked.
+- **R1, pure arithmetic, is still within 0.4% of the best model.**
+
+## 18. The case against
+
+- **H274's win leans on 2022 and TE.** 2023 is negative, 2024 small. TE's interval includes zero. It is one of about a dozen comparisons on the same three seasons, and the tree's and net's settings were tried once. Against the bar it's still a tie.
+- **The miss map is description.** Its cells overlap, were not set in advance as tests, and R1's total gap (25.7 points) is so small that shares of it swing wildly.
+- **The starter fix was chosen after seeing the miss.** It was the second of two tries (below), on the same seasons it's scored on.
+- **Departure weeks are flagged at inactives.** A Saturday user doesn't know every departure yet, so the gain available live is likely smaller than the score on those rows suggests. The columns themselves are Saturday-safe.
+- **The nulls are only as sharp as their planted checks:** QB effects under about 0.5% could be hiding.
+
+## 19. Technical calls made (veto any)
+
+1. **Lost = R1's miss minus the bar's,** summed over rows. Cells under 50 rows aren't ranked.
+2. **Regular = 40%+ of snaps** over his last four games; long absence = 3+ team games.
+3. **News and departure flags** use who actually played. They choose rows and are never model inputs.
+4. **The starter fix, second try.** The first split the team's TDs across all QBs by snap share times chance of playing (+0.37%, mean miss 2.46 to 2.13). The one kept gives the expected starter the team's implied TDs times his snap share (mean miss to 1.10; QB +0.12% range score). The expected starter is Saturday-known.
+5. **The QB rating** is `next_game_epa_per_dropback_rung2`, taken from the latest earlier row where a QB has none this week (710 of 8,111).
+6. **FTN lagged two weeks** (known 14 days after a game).
+7. **The tree:** depth 3, rate 0.03, minimum child weight 20, rounds by early stopping on the training window's latest weeks. **The net:** one hidden layer of 8 or 16 units chosen per season, weight decay 0.05, early stopping, five seeds averaged.
+8. **The corrected ecr_sd thirds** replace round 1's.
+9. **Round 1's cached tables were copied** from its worktree, not rebuilt.
+
+## 20. Open questions for the CEO
+
+1. **Should the net ship?** It beat the lasso, but it's harder to explain and the win leans on one season. *Options:* (a) ship the net beside the lasso and judge them on the next build's harness; (b) keep the lasso; (c) R1 alone, the simplest, within 0.4%. Claude leans (a).
+2. **Departure weeks: go after who takes over?** This is where ECR is most clearly ahead. *Options:* (a) a better vacated-opportunity input (depth charts, who took the work last time), free and testable; (b) news text, which free history mostly doesn't cover; (c) leave it to the ECR track. Claude leans (a).
+3. **Your read on QBs, before Claude's:** with charting and the talent rating both adding nothing, what do you think ECR sees in a quarterback's week that we don't?
+
+## 21. Recommendation for the brief
+
+- **Fix the starter's passing TDs** (14a): a bug, whatever its score.
+- **Ladder for the ECR-free model:** R1, lasso, small net. Include vacated-live. Drop the role table, the charted QB columns and the QB rating from the points model.
+- **Judge it on the bar overall, with three cuts reported every run:** QB, ECR top 36, departure weeks.
+- **Correct I993** and re-run H269's ranges-by-disagreement test before using it.
+- **Two ideas from this round** (not yet in `IDEAS.md`), both for the brief's build:
+  - **I1010** (Claude 45%; middle +0.3%, 80% -0.2% to +0.8%): the net on the fixed line plus vacated-live beats R1 with the interval clear.
+  - **I1011** (Claude 25%; middle +0.2% on QB, 80% -0.3% to +0.9%): the QB's missing receivers and linemen (their vacated targets and snaps) add to his projection.
