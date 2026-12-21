@@ -1,0 +1,62 @@
+CFBD player-seasons 38,617; NFL rookies (drafted RB/WR/TE, first season on a roster) 555
+Match rate by position:
+shape: (3, 4)
+┌──────────┬─────┬─────────┬───────────┐
+│ position ┆ n   ┆ matched ┆ school_ok │
+│ ---      ┆ --- ┆ ---     ┆ ---       │
+│ str      ┆ u32 ┆ u32     ┆ u32       │
+╞══════════╪═════╪═════════╪═══════════╡
+│ RB       ┆ 180 ┆ 162     ┆ 135       │
+│ TE       ┆ 114 ┆ 105     ┆ 93        │
+│ WR       ┆ 261 ┆ 238     ┆ 196       │
+└──────────┴─────┴─────────┴───────────┘
+Match rate by round:
+shape: (7, 3)
+┌─────┬─────┬──────────┐
+│ rnd ┆ n   ┆ matched  │
+│ --- ┆ --- ┆ ---      │
+│ i32 ┆ u32 ┆ f64      │
+╞═════╪═════╪══════════╡
+│ 1   ┆ 59  ┆ 0.966102 │
+│ 2   ┆ 79  ┆ 0.949367 │
+│ 3   ┆ 71  ┆ 0.957746 │
+│ 4   ┆ 81  ┆ 0.901235 │
+│ 5   ┆ 70  ┆ 0.885714 │
+│ 6   ┆ 76  ┆ 0.881579 │
+│ 7   ┆ 119 ┆ 0.865546 │
+└─────┴─────┴──────────┘
+Overall match 91.0%; with the school also agreeing 76.4%
+First unmatched by pick (FCS, name differences, or no college stat):
+shape: (25, 5)
+┌────────┬───────────────────┬────────────────────┬──────┬──────────┐
+│ season ┆ full_name         ┆ college            ┆ pick ┆ position │
+│ ---    ┆ ---               ┆ ---                ┆ ---  ┆ ---      │
+│ i32    ┆ str               ┆ str                ┆ i32  ┆ str      │
+╞════════╪═══════════════════╪════════════════════╪══════╪══════════╡
+│ 2021   ┆ Ja'Marr Chase     ┆ Louisiana State    ┆ 5    ┆ WR       │
+│ 2016   ┆ Will Fuller       ┆ Notre Dame         ┆ 21   ┆ WR       │
+│ 2022   ┆ Christian Watson  ┆ North Dakota State ┆ 34   ┆ WR       │
+│ 2017   ┆ Adam Shaheen      ┆ Ashland            ┆ 45   ┆ TE       │
+│ 2018   ┆ Dallas Goedert    ┆ South Dakota State ┆ 49   ┆ TE       │
+│ …      ┆ …                 ┆ …                  ┆ …    ┆ …        │
+│ 2018   ┆ Justin Watson     ┆ Pennsylvania       ┆ 144  ┆ WR       │
+│ 2024   ┆ Audric Estimé     ┆ Notre Dame         ┆ 147  ┆ RB       │
+│ 2021   ┆ Kenneth Gainwell  ┆ Memphis            ┆ 150  ┆ RB       │
+│ 2016   ┆ Jonathan Williams ┆ Arkansas           ┆ 156  ┆ RB       │
+│ 2018   ┆ Daurice Fountain  ┆ Northern Iowa      ┆ 159  ┆ WR       │
+└────────┴───────────────────┴────────────────────┴──────┴──────────┘
+Strict (school agrees) rows 424; name+year only rows 505
+Rows used 424 (classes 2016-2024); mean y 3.164 opps/team game
+Rows used / all drafted RB-WR-TE rookies on a roster: 85.0%
+
+MAIN walk-forward (classes 2019-2024, 296 rookies): squared-error gain -0.26% (90% -4.62% to +3.87%)
+By class: 2019 -0.2%, 2020 +0.6%, 2021 +4.9%, 2022 -0.6%, 2023 -8.6%, 2024 -2.2% | positive in 2 of 6
+19 copies (college columns shuffled within position and round): max +0.22%, mean -1.49%
+  share only: -0.07%
+  share change only: +0.27%
+First round only (45 rookies; reported, not the rule): -8.05% on 31 test rookies
+Name + year only join (505 rows, school may differ: transfers, alias gaps): -0.45% (90% -3.65% to +2.64%)
+PASS RULE (>= +1.0%, interval above zero, above best copy): NO
+Planted +1.0 per sd: real slope -0.180; with plant +0.820; recovered +1.000 (90% +1.00 to +1.00); window 0.67 to 1.33
+Walk-forward gain with the plant in: +5.45% (what +1.0/sd would read on the rule's scale)
+Real slope per sd of share (opps per team game, pick prior held): -0.180
