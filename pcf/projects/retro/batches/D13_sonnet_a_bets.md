@@ -41,3 +41,12 @@ Odds for the extra readings I add (written now): I940 first-round only reported,
 ## What the result means for each case
 
 Kill: fails the pass rule or beats no copy. Graduate (flagged small): passes the rule with a gain under the middle odds, or real but inconsistent across seasons (rule: one-season gains stay graduated). Can't test: the data wall above stops the planted check.
+
+## I941: corrections from looking at the data, before its test ran (2026-12-21)
+
+Found while checking the archive for leaks. No snap-share miss had been computed yet. The pass rule, odds and thresholds don't change.
+- **One line per player-game, not 21,600.** The receiving-yards market holds a ladder of alternate thresholds (whole numbers, which never move) and the main over/under line (ends in .5, listed once per side). Only the main line is read (median of its rows): 2,168 player-games, 1,451 of them moved, mean move 7.7 yards.
+- **Leak check:** ESPN's `last_updated` is after kickoff on 94% of rows, so the file can't prove `current_line` is the pre-kickoff close. It behaves like one: among moved lines the over rate is .53 after a move up and .50 after a move down, and error falls only 24.9 to 23.7 yards. An in-game line would be far closer. Kept as a flag on any positive result. This check did read move against receiving yards.
+- **The crude-board part as written can't work:** the walk-forward board fits once a season on earlier seasons, where this column doesn't exist, so it would get a zero weight. Replacement: the miss of the crude receiving forecast (actual minus its walk-forward mean), a one-slope fit on the move from 2024 weeks 1-9, scored on weeks 10 on; the same +0.3% bar with the interval (bootstrap by game) above zero.
+- **Planted check:** the +2 points go to rows in the top quartile of z *among moved lines* (most lines' z is near zero otherwise), and recovery is read as the change in the top-quartile-against-rest difference and as whether the planted slope beats the copies.
+- **Participation forecast:** the champion's walk-forward history (`trees_week`, run 5a1155ea).
