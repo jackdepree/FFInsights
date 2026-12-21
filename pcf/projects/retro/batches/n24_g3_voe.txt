@@ -1,0 +1,38 @@
+== the shipped offense sums (reproduced): +11.85% (+4.9 to +18.7); earlier seasons -1.10% (-21.9 to +18.5)
+  I81's slope fit on earlier seasons (points a missing starter): 2017 +0.23, 2018 +0.19, 2019 +0.31, 2020 +0.48, 2021 +0.34, 2022 +0.48, 2023 +0.48, 2024 +0.39
+
+== I510a, the two forms (same data as N17: should reproduce)
+  I510a fixed 0.49: +15.93% (+10.0 to +21.8); over reference +4.08 (+1.28 to +6.68); harness: adds value (better); earlier seasons over reference +0.71 (-7.76 to +10.12)
+      per season, points: 2019 +1.3, 2020 -0.7, 2021 +6.8, 2022 +4.1, 2023 +2.8, 2024 +9.6
+      20 shuffled copies: mean -1.12, best +1.19
+  I510a walk-forward slope: +11.09% (+4.9 to +17.5); over reference -0.76 (-5.68 to +3.85); harness: neutral (tie); earlier seasons over reference -0.26 (-9.11 to +9.06)
+      per season, points: 2019 +4.2, 2020 -32.7, 2021 +1.5, 2022 +6.5, 2023 +5.5, 2024 +7.5
+      20 shuffled copies: mean -5.97, best -0.98
+  VERDICT I510a (fixed form): passes: +4.08 (+1.28 to +6.68); best shuffle +1.19; earlier seasons do not reverse
+  walk-forward over fixed:
+  I510a walk-forward over fixed: +11.09% (+4.9 to +17.5); over reference -4.83 (-8.16 to -1.63); harness: adds noise (worse); earlier seasons over reference -0.98 (-7.39 to +5.56)
+      per season, points: 2019 +2.9, 2020 -32.1, 2021 -5.3, 2022 +2.4, 2023 +2.7, 2024 -2.1
+
+== readings by kind (game_status starts in 2019: training uses 2019 on, tests 2020-2024) (45s)
+  reference (shipped offense, 2019-on training): +7.21% (-0.2 to +13.4)
+  planted-effect-free readings; each is 0.49 x mean a game, beside the shipped sums
+  I510a kind: all absences: +13.56% (+6.0 to +19.9); over reference +6.35 (+0.95 to +11.39); harness: adds value (better); earlier seasons over reference n/a
+      per season, points: 2020 +0.5, 2021 +16.9, 2022 +8.1, 2023 +0.0, 2024 +8.6
+      20 shuffled copies: mean -1.58, best +0.72
+  I510a kind: inactive only: +9.57% (+2.8 to +15.9); over reference +2.35 (-0.19 to +4.97); harness: neutral (tie); earlier seasons over reference n/a
+      per season, points: 2020 +0.4, 2021 +2.3, 2022 +3.5, 2023 +2.2, 2024 +3.3
+      20 shuffled copies: mean -1.28, best +0.98
+  I510a kind: dressed only: +9.69% (+1.3 to +16.6); over reference +2.47 (-1.96 to +6.95); harness: neutral (tie); earlier seasons over reference n/a
+      per season, points: 2020 -0.4, 2021 +2.5, 2022 +6.2, 2023 +2.1, 2024 +2.5
+      20 shuffled copies: mean -1.31, best +1.47
+  VERDICT I510a inactive-only (pre-game usable): does not pass (+2.35, -0.19 to +4.97; best shuffle +0.98). Short window (2020-2024, trained on 2019 on): a reading of what is possible, with no earlier-seasons check
+
+== planted-effect check (50s): the fixed column's own effect planted at 0, 0.5 and 1.0 sd of the target a sd of the column
+  planted 0.0 sd of the target a sd of the column: column over shipped sums +4.08 (+1.28 to +6.68)
+  planted 0.5 sd of the target a sd of the column: column over shipped sums +10.07 (-0.45 to +19.56)
+  planted 1.0 sd of the target a sd of the column: column over shipped sums +47.71 (+35.12 to +57.20)
+  inactive-only column, 2020-2024, planted 0.0 sd: over shipped sums +2.53 (-0.21 to +5.23)
+  inactive-only column, 2020-2024, planted 0.5 sd: over shipped sums +14.89 (+5.43 to +22.56)
+  inactive-only column, 2020-2024, planted 1.0 sd: over shipped sums +51.48 (+42.84 to +57.94)
+
+done (51s)
