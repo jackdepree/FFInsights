@@ -205,4 +205,10 @@ For the brief: ship R1 (the composed line) with the opener total; add ECR as a s
 
 **The method: a miss map.** Every row's gap (R1's miss minus the bar's), summed by lens: position, stat part, week of season, news status (the player's and his position group's injury report), rookie or mover, the game's total, the player's tier, and the disputed third. Cells ranked by total points lost, so the deep dive goes where the points are. It reuses `miss-lenses`' fixed lenses.
 
-**Next:** the CEO's confidence on the QB hunch (and any more hunches), then a Sonnet session runs round 2 and adds sections 14 on to this file.
+**The CEO's round-2 hunches (2026-12-21; rows in `HUNCHES.md`):**
+- **H272**, the CEO 30%, Claude 20%: charted decisions and accuracy (reads, accuracy, separation, contested catches) show more for a QB.
+- **H273**, the CEO 15%, Claude 20% (10% with the interval clear): around a long injury return or departure, roles and performance forecast the position group better than ECR. Plain twin: I1006.
+
+**How the model is fit** (asked by the CEO, 2026-12-21): one table, one row per player-game, every column known by the Saturday run; target half-PPR points. Each week is forecast by a lasso per position trained on all earlier weeks (recency-weighted, half-life 4 seasons). R1 isn't fit: it's arithmetic on the experts' forecasts. R3 is "everything in the table, one regression". A lasso is additive: each column gets its own slope, so a combination effect needs its own column or a tree (I1005). Hunch tests add one group of columns at a time, against the same table without them and 19 shuffled copies, so each hunch gets its own verdict; the shipped model takes every column that passed.
+
+**Next:** a Sonnet session runs round 2 (the miss map, I1000-I1006, H272, H273) and adds sections 14 on to this file.
