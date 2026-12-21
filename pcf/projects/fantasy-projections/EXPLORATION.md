@@ -1,0 +1,176 @@
+# fantasy-projections v1: exploration
+
+2022-2024, Saturday-run rows, half-PPR unless said, 13,257 player-games (players ECR ranked who then played). 2025 stays closed. **Range score** = the average miss of the q10, q50 and q90, in fantasy points; lower is better. A "gain" is the % of the other side's range score that we remove, with a 90% interval from resampling weeks.
+
+**Verdict: go.** Our ECR-free projection ties the ECR bar, ECR added on top beats it by 0.6%, and both clearly beat the box-score lasso.
+
+## 1. The noise ceiling
+
+**Room (hindsight oracles)**: how much range score would go if the model were told the truth about one thing. Added to the test model (a lasso on the composed stat line and the experts, score 1.2422, average miss 3.97 points).
+
+| Told | All | QB | RB | WR | TE |
+|---|---|---|---|---|---|
+| each player's actual share of the team's volume | 18.9% | 11.4 | 20.9 | 18.9 | 22.3 |
+| actual volume (targets, carries, attempts) | 23.6% | 13.5 | 29.5 | 22.5 | 26.2 |
+| actual volume and touchdowns | 57.9% | 62.0 | 62.6 | 53.1 | 57.7 |
+| the team's actual fantasy points | 7.3% | 31.5 | 1.9 | 3.5 | 3.4 |
+
+Volume is where the room is for RB, WR and TE. For QB, knowing how good the team's day is matters most. Touchdowns are most of the rest, and they're close to luck.
+
+**Repeatability** (odd against even games of a player's season, 8+ games):
+
+| | points | volume | points per touch | ECR bar's miss |
+|---|---|---|---|---|
+| QB | 0.81 | 0.78 | 0.87 | 0.25 |
+| RB | 0.90 | 0.97 | 0.51 | 0.11 |
+| WR | 0.87 | 0.93 | 0.40 | -0.10 |
+| TE | 0.83 | 0.93 | 0.15 | -0.29 |
+
+ECR's misses barely repeat by player (QB a little), so there is little "ECR is always wrong about this guy" to collect.
+
+**Fit noise**: the same model on six row orders scores 1.2422 to 1.2435, a spread of **0.11%**. Read any gain under about 0.15% as noise-sized.
+
+## 2. The bars
+
+The ECR bar is the best of three fits of ECR to points: the lasso on rank, ecr_sd, position and rank band (the CEO's) won narrowly.
+
+| Bar or baseline | half-PPR score | 80% coverage | PPR score |
+|---|---|---|---|
+| **ECR, lasso** | **1.2417** | 80.3% | **1.3769** |
+| ECR, ridge | 1.2423 | 80.3% | 1.3773 |
+| ECR, isotonic curve | 1.2448 | 80.0% | 1.3811 |
+| box-score lasso | 1.3143 | 81.5% | 1.4562 |
+| season average | 1.4029 | 81.7% | 1.5465 |
+| rolling 4 games | 1.4269 | 81.7% | 1.5693 |
+| last season | 1.4774 | 81.4% | 1.6367 |
+
+## 3. The ladder
+
+| Rung | What it is | Score | Cover | Against ECR bar | Against R0 lasso |
+|---|---|---|---|---|---|
+| R0 | box-score lasso | 1.3143 | 81.5% | -5.62% (-6.28 to -5.02) | |
+| R0, tiered ranges | same, ranges by position and volume tier | 1.2685 | 82.0% | -1.94% (-2.53 to -1.37) | +3.48% (+3.21 to +3.77) |
+| **R1** | composed stat line, team points from Elo | **1.2437** | 82.4% | -0.16% (-0.69 to +0.35) | +5.23% (+4.81 to +5.67) |
+| R2 | R1 plus a walk-forward correction | 1.2441 | 82.4% | -0.19% (-0.73 to +0.30) | +5.20% (+4.78 to +5.63) |
+| R3 | lasso straight on the experts' outputs | 1.2465 | 82.0% | -0.38% (-1.10 to +0.21) | +4.93% (+4.10 to +5.62) |
+| **R4** | R2 plus ECR (this week and past weeks) | **1.2342** | 81.9% | **+0.60% (+0.23 to +0.96)** | +5.94% (+5.41 to +6.51) |
+| R4 full | R2, experts and ECR together | 1.2386 | 81.5% | +0.26% (-1.13 to +1.17) | +5.57% |
+| *R1, closing total* | *uses the closing line: not known on Saturday* | 1.2383 | 82.4% | +0.27% (-0.24 to +0.77) | +5.65% |
+
+- **ECR-free track: matches the bar** (R1, R2 and R3 all have intervals including zero).
+- **R4: beats the bar.** Gain by season: +0.65, +0.08, +1.13.
+- **PPR**: R1 -0.03% (-0.54 to +0.46), R4 +0.80% (+0.41 to +1.16). **Standard** (no ECR bar built): R1 1.1242, R3 1.1242, R4 1.1147.
+- R4's base (R2 or R3) was picked on the test score. The two differ by 0.2%.
+- R1 against R3: +0.23% (-0.33 to +0.99), a tie. A tie goes to R1, which is simpler to explain.
+- R2 adds nothing to R1 (-0.04%, -0.09 to +0.02). The stacking ladder stops at R1.
+- **By position**, R1 against the bar: RB +0.8%, WR +0.6%, TE -0.4%, **QB -3.6%**. R4 closes QB to +0.1%.
+
+Where we differ most from the bar (the top fifth of rows), R1 is closer only 48% of the time and scores 2.5% worse there. R4 is closer 51% of the time, +0.6% (-0.4 to +1.6).
+
+## 4. Checks
+
+- **Leak found and fixed.** The team-points anchor first had a fitted column with the same name as an actual outcome, so R1 saw real touchdowns and "beat" ECR by 4%. Fixed, with an assert. All numbers here are from after the fix.
+- **Scramble check** (`07_leak_check.py`): every outcome from 2023 week 9 on was scrambled and the features rebuilt. None of 133 feature columns moved up to that week; the outcome columns did.
+- **Planted effect** (W37): +3.45 points planted on 10 receivers was found as +2.63 (76%, the lasso shrinks it), gain +0.63% against a largest shuffled copy of +0.02%. With nothing planted: +0.06 and no gain. On one receiver it was found at +3.48, but with nothing planted the same player moved +0.91 and the score interval included zero both ways: **a one-player effect is too small to read** with this test.
+
+## 5. Hunches and ideas
+
+"Test model" is the lasso on the composed line and the experts. Every input test ran against 19 shuffled copies of the same columns. **Real?** = is the football claim true. **Pays?** = does it improve the held-out range score.
+
+| Row | Who and odds | Result | Verdict | Real? | Pays? | In Claude's 80% range? |
+|---|---|---|---|---|---|---|
+| H265 VOE and WAR as inputs | CEO 40%, Claude 35% | -0.27% (-0.41 to -0.13), beats 1 of 19 copies; VOE alone -0.30%, WAR alone -0.10%; every season and QB, RB, WR negative | **failed** | not tested apart | no, slightly hurts | yes (-0.3 to +1.0, at the edge) |
+| H266 the opposing defense | CEO 30%, Claude 35% | beside the test model with the closing total +0.13% (+0.04 to +0.22), beats 19 of 19 (best copy +0.12%); without the total -0.10% | **held, very small** (noise-sized) | yes | barely | yes |
+| H266 side bet: beside the box-score lasso | Claude 65% | +1.31% (+1.00 to +1.64), 19 of 19; RB +2.6%, WR +1.1%, QB -0.2% | **held** | yes | yes, beside a model with no team total | |
+| H267 Elo-minus-Vegas gap | CEO 20%, Claude 15% | players +0.10% (+0.03 to +0.17) beside the closing total; beside the opener -0.03%; team points -0.02% (-0.06 to +0.01); team yards +0.00% (-0.17 to +0.18) | **failed** (the one clear number is noise-sized and doesn't recur) | no | no | yes |
+| H268 several grains of rates | CEO 25%, Claude 30% | beside the test model +0.35% (-0.07 to +0.94), 19 of 19; beside the box-score lasso +0.45% (+0.27 to +0.65), every season | **unclear, leaning held** | yes, beside a plain model | not clearly beside the experts | yes |
+| H269 expert disagreement forecasts the size of the miss | CEO 30%, Claude 55% | points: top third of ecr_sd misses 6% more than the bottom (+1 to +11) with rank held tight (six-rank steps). With the four wide rank bands it's 63%, but that is mostly rank. Yards a touch: +3% (-2 to +8), nothing | **held for points, small; failed for yards a touch** | yes, small | no: ranges by ecr_sd third -0.7% (-1.0 to -0.4) | real: yes on the tight bands; pays: no, below |
+| H269 side bet: running sum adds | Claude 30% | +0.09% (-0.11 to +0.28) | **failed** | | | |
+| H270 ECR overreacts to efficiency more than volume | CEO 40%, Claude 35% | the bar's miss **leans with** last week's efficiency surprise, +0.036 points per point (+0.014 to +0.056), and not with volume, 0.000 (-0.024 to +0.023) | **failed: the opposite.** ECR slightly *under*-reacts to efficiency | no | no: correction -0.14% (-0.31 to +0.01) | pays: yes |
+| H271 roles shape floor and ceiling | CEO 15%, Claude 40% | ranges by position, tier and role: -0.11% (-0.18 to -0.04) on R2, -0.46% on R4; coverage 82% | **failed** | not for ranges | no | yes on R2, no on R4 |
+| I990 implied team points as the anchor | Claude 70% | closing total +0.62% (+0.17 to +1.36), 19 of 19; **opener (a Saturday line), 2023-24: +0.39% (+0.22 to +0.57)**, 19 of 19. Much of the closing gain is TE (+2.4%) | **held** | yes | yes | yes (+0.2 to +2.5) |
+| I992 blend: bar + k × (ours − bar) | Claude 55% | +0.51% (+0.34 to +0.69), every season and position; k about 0.2 QB, 0.35-0.45 others. Ties R4 (-0.09%) | **held** | | yes | yes |
+| I993 our edge is largest where experts disagree | Claude 60% | the opposite: R2 gains +0.7% in the calmest third and loses -2.0% in the most disputed; top minus bottom -2.7 points (-4.1 to -1.3). R4: -1.4 | **failed: the opposite** | no | | no |
+| I994 ECR overreacts to last week | Claude 45% | correction on the bar -0.14% (-0.30 to +0.02); on R4 -0.25% | **failed** | no | no | yes |
+| I995 composing pays most where volume just changed | Claude 50%, 2x | R2 over the lasso: changed rows +5.3%, all +5.2% (1.0x). Over the tiered lasso: +2.5% against +1.8% (1.4x). New team 1.9-2.8x on only 125 rows | **unclear** (small lean on the fairer comparison) | | | yes (1x to 4x, low end) |
+| I996 ranges by role and own past spread | Claude 55% | -1.75% (-2.04 to -1.46) on R2; coverage 81% | **failed** | | no, hurts | no |
+| I997 Kalman filter for volume and efficiency | Claude 30% | in place of the rolling windows +0.17% (-0.14 to +0.66), gain almost all TE; beside them -0.12% | **failed** (a tie goes to the simpler) | | no | yes |
+
+**Other open ideas in IDEAS.md that fit this data:**
+- **I8** (ECR under-projects home players): a reading, not its test. The bar's average miss in 2022-24 is +0.14 points at home and -0.35 away. Its test stays at night batch N11.
+- **I6** (ECR over-projects questionable players): not run; it asks for new seasons (N11).
+- **I945** (widen ranges after a wild week): not run; homed at D13. It would plug into these ranges.
+- **I941** (prop-line moves and snaps): not run; needs collected prop lines.
+- The rest belong to other experts' rounds or to the game layer.
+
+## 6. Gains per season, per tested input
+
+| Input | Beside | 2022 | 2023 | 2024 | Pooled |
+|---|---|---|---|---|---|
+| closing total (I990) | test model | +0.83 | +0.40 | +0.63 | +0.62 |
+| opener total (I990) | test model | | +0.25 | +0.54 | +0.39 |
+| VOE + WAR | test model | -0.28 | -0.29 | -0.23 | -0.27 |
+| VOE | test model | -0.27 | -0.25 | -0.39 | -0.30 |
+| WAR | test model | -0.13 | -0.12 | -0.06 | -0.10 |
+| VOE + WAR, unit forecast 1h before kickoff | test model | -0.32 | -0.32 | -0.20 | -0.28 |
+| defense | test model | -0.21 | -0.15 | +0.09 | -0.10 |
+| defense | test model + closing total | +0.11 | +0.10 | +0.17 | +0.13 |
+| defense | box-score lasso | +1.78 | +1.49 | +0.58 | +1.31 |
+| Elo gap | test model + closing total | +0.21 | +0.01 | +0.07 | +0.10 |
+| more grains | test model | +0.81 | +0.14 | +0.03 | +0.35 |
+| more grains | box-score lasso | +0.41 | +0.45 | +0.51 | +0.45 |
+| Kalman for rolling windows | test model | +0.61 | -0.09 | -0.04 | +0.17 |
+| ECR (R4 over R2) | R2 | +0.21 | +1.20 | +1.03 | +0.80 |
+
+Carried by one season: more grains beside the test model (2022), the Kalman swap (2022).
+
+## 7. Against "What we expect"
+
+**Matched:** clearly ahead of the lasso; R4 beats ECR; VOE/WAR, the Elo gap and grains each under 0.5%; 80% ranges held (82%).
+
+**Went against:**
+- **R1 ties the ECR bar** (-0.16%); the frame had it about 1.5% behind. Composing the parts does almost all the work by itself.
+- **R2 closed no gap**, in ranges or otherwise. R1 had little gap left, and ranges by position and volume tier already do the job. The same tiered ranges alone lift the box-score lasso by 3.5%.
+- **R4 gains 0.6%, not 1%**, and not clearly from the weeks we disagree most. There, R1 and R2 are wrong more often than the bar.
+- **Disagreement is where ECR is best relative to us** (I993), the reverse of the idea. Experts who disagree may hold late information (injuries, role news) that our inputs don't see.
+- **The team total is the largest useful input, but small** (+0.4 to +0.6%), and Elo's own points already carry about half of it (anchoring on Elo against no anchor: about +0.3%).
+
+Claude's kickoff odds: R1 matches ECR (55%): yes. R1 beats ECR (12%): no. R1 beats lasso (85%): yes. R1 beats R3 (45%): tie. R2's gain is mostly ranges (65%): R2 had no gain. R2's ranges hold 75-85% (75%): yes. We're right more than half where we differ most (40%): no for R1 and R2.
+
+## 8. The case against
+
+- **The 0.6% is small.** It was +0.08% in 2023, its base rung was picked on the test seasons, and this exploration ran about 30 comparisons. The earlier-seasons check can't help (ECR starts 2020-21), so the 2025 vault is the real test.
+- **The experts were built while looking at 2022-2024.** Their histories are walk-forward, but which experts and features exist was chosen on those seasons. Expect less on new ones.
+- **We've already had one leak here.** It was caught because the result looked too good. A smaller one would not look strange; the scramble check covers player and team outcomes and snaps, not every source.
+- **"Matches ECR" hides QB** (-3.6%) and a 2023 season 1% behind.
+- **Only players who played are scored**, so who-plays (availability) isn't tested here. A live product has to get that right, and ECR updates until kickoff.
+- **The closing-line numbers aren't a Saturday forecast.** The opener is the honest version, and it exists only from 2023.
+
+## 9. Technical calls made (veto any)
+
+1. R1's team points come from Elo (known Saturday). The closing line is reported flagged. The build should use the opener from 2023 (its test fits on closing lines and feeds the opener).
+2. The anchor: team touchdowns and yards from implied points (fit on earlier seasons), split by each player's expected shares; yard scaling held to 0.7-1.3.
+3. Every rung is a walk-forward by week from 2019, half-life 4 seasons, one lasso per position.
+4. Ranges are earlier out-of-sample misses by position and volume tier.
+5. Input tests add columns to a lasso on R1 plus the experts, since R1 itself has nothing to fit; copies are shuffled within week and position.
+6. The WAR unit forecast is used from the previous game (the current one is stamped an hour before kickoff).
+7. H269's rank control tightened to six-rank steps after the wide bands proved confounded with rank (decided after seeing the first number; both are shown).
+8. H270/I994 corrections are fit on the bar's mean miss.
+9. I997's drift and noise are fit on 2016-2018.
+10. Data is read from the main checkout's `pcf/data` (`PCF_DATA_DIR`), read only; the cache is `pcf/data/interim/fp_explore`.
+
+## 10. Open questions for the CEO
+
+1. **What should v1 be judged on?** Our own projection ties ECR; adding ECR beats it by 0.6%. (a) Ship the ECR-added one as the product and keep the ECR-free one as the story of why. (b) Ship ECR-free and treat beating ECR alone as the next goal. It decides where the build's effort goes.
+2. **QB is where we lose** (-3.6%). Before I look: what do you think the experts see in quarterbacks that our numbers don't?
+3. **We lose most where experts disagree** (I993). What do you think they're arguing about in those weeks? Your answer picks the input we'd chase.
+
+## 11. Go or no-go
+
+**Go.** R1 already ties the bar, R4 and the blend beat it, ranges are calibrated, and the oracles show about 19-24% of the range score sitting in volume.
+
+For the brief: ship R1 (the composed line) with the opener total; add ECR as a separate track (R4 or the I992 blend, which is the simpler); leave out VOE, WAR, role-based ranges, the Kalman filter and the Elo gap; look at QB first.
+
+## Scripts (`explore/`)
+
+`01_bars.py` (bars, ~15 min), `02_frame.py` (one row per player-game), `03_ladder.py`, `04_ceiling.py`, `05_tests.py` (planted check and input tests), `06_ecr_tests.py`, `07_leak_check.py`, `08_team_gap.py`; shared `common.py` and `engine.py`. Run from `pcf/` with `uv run python projects/fantasy-projections/explore/<script>`. Nothing went into the package: nothing here is shared yet. The walk-forward-ranges code is the piece the build should lift.
