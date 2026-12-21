@@ -1175,7 +1175,8 @@ projects:
     horizon: later
     cadence: [in_season]
     depends_on: [game-simulator]
-    summary: Floor, median and ceiling for every player and stat.
+    summary: "Floor, median and ceiling for every player and stat. Kicked off 2026-12-21 (the CEO: \"let us do outcome-distributions next\"; retro 13's pitch M). KICKOFF.md"
+    kickoff: projects/outcome-distributions/KICKOFF.md
 
   # ---------------------------------------------------------------- Phase 3: products
   - id: fantasy-projections
