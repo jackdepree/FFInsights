@@ -1,0 +1,21 @@
+test,season,gain
+I613|shipped q10-q90,2019,71.49837133550488
+I613|shipped q10-q90,2020,67.32522796352583
+I613|shipped q10-q90,2021,70.3030303030303
+I613|shipped q10-q90,2022,66.8693009118541
+I613|shipped q10-q90,2023,70.2127659574468
+"I613|new, by job and tercile of chances (the verdict)",2019,78.99022801302932
+"I613|new, by job and tercile of chances (the verdict)",2020,76.59574468085107
+"I613|new, by job and tercile of chances (the verdict)",2021,79.6969696969697
+"I613|new, by job and tercile of chances (the verdict)",2022,77.50759878419453
+"I613|new, by job and tercile of chances (the verdict)",2023,78.26747720364742
+"I613|per job, no terciles",2019,78.99022801302932
+"I613|per job, no terciles",2020,77.6595744680851
+"I613|per job, no terciles",2021,79.54545454545455
+"I613|per job, no terciles",2022,77.96352583586626
+"I613|per job, no terciles",2023,78.26747720364742
+"I613|centre on `value` (before shrinking), terciles",2019,78.82736156351791
+"I613|centre on `value` (before shrinking), terciles",2020,76.44376899696049
+"I613|centre on `value` (before shrinking), terciles",2021,79.0909090909091
+"I613|centre on `value` (before shrinking), terciles",2022,75.6838905775076
+"I613|centre on `value` (before shrinking), terciles",2023,77.35562310030394
