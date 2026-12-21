@@ -1,0 +1,16 @@
+Team-games with a line list and a stuff history: 4,222; mean linemen out (snaps<5) 1.04; mean stuff rate 0.192 (sd 0.041); mean rushing yards 104.2
+Matched (team-season FE) rushing yards per lineman out -1.59 (90% -3.48 to +0.45); per sd of opposing stuff rate -3.32 (-4.89 to -1.74)
+PLANT -4 per lineman and -3 per sd of stuff (on real rows): recovered -4.00 and -3.00 (windows -5.33 to -2.67 and -4 to -2); the fit's own 90% on the planted rows: -7.48 to -3.55 and -7.89 to -4.74
+[rushing board] both columns: gain +0.27% (90% +0.15% to +0.38%); copies' max +0.04%, p 0.050, counts yes (10,207 rows)
+[rushing board] linemen out only: gain +0.01% (90% -0.06% to +0.07%) (10,207 rows)
+[rushing board] stuff rate only: gain +0.27% (90% +0.15% to +0.37%) (10,207 rows)
+[rushing board] both columns beside Elo: gain +0.22% (90% +0.11% to +0.32%)
+  per season squared error gain (both): 2019 +0.31, 2020 +0.50, 2021 -0.03, 2022 +0.00, 2023 +0.13, 2024 +0.71 | positive in 5 of 6
+  per season squared error gain (lineman): 2019 +0.05, 2020 -0.00, 2021 +0.01, 2022 -0.05, 2023 -0.00, 2024 +0.03 | positive in 3 of 6
+  per season squared error gain (stuff): 2019 +0.31, 2020 +0.50, 2021 -0.02, 2022 +0.01, 2023 +0.13, 2024 +0.68 | positive in 5 of 6
+  ADDED: opposing yards a carry allowed alone +0.38% (90% +0.26% to +0.50%); with the stuff rate too +0.44% (+0.32% to +0.57%)
+[team board] both columns: gain +0.19% (90% -0.06% to +0.44%); copies' max +0.07%, p 0.050, counts no (3,198 rows)
+[team board] linemen out only: gain +0.21% (90% -0.04% to +0.45%) (3,198 rows)
+[team board] stuff rate only: gain -0.03% (90% -0.09% to +0.02%) (3,198 rows)
+[team board] both columns beside Elo: gain +0.15% (90% -0.08% to +0.37%)
+[team board PLANTED -4/lineman, -3/sd stuff] both columns: gain +0.68% (90% +0.20% to +1.16%); nothing-planted real read above
