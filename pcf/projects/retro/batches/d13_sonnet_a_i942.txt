@@ -1,0 +1,12 @@
+Defense team-games with a starter list: 4,734 (seasons 2016-2024); mean absent starters 0.53; mean EPA a dropback allowed +0.048
+2016-2024 (4,734 team-games): cost per absent starter +0.0080 EPA/dropback (90% -0.0038 to +0.0191); 19 fake-date placebos max +0.0152, min -0.0135
+  by season: 2016 +0.016, 2017 +0.005, 2018 +0.027, 2019 -0.056, 2020 +0.001, 2021 +0.007, 2022 +0.015, 2023 -0.000, 2024 +0.046
+2016-2019 (2,048 team-games): cost per absent starter -0.0014 EPA/dropback (90% -0.0213 to +0.0170); 19 fake-date placebos max +0.0349, min -0.0173
+2020-2024 (2,686 team-games): cost per absent starter +0.0132 EPA/dropback (90% -0.0017 to +0.0290); 19 fake-date placebos max +0.0184, min -0.0194
+Out before kickoff (status not ACT), 2019-2024: -0.0005 (90% -0.0153 to +0.0155); that is what a board could know
+Yards a dropback (incl. sacks as negative): -0.058 yards per absent starter (90% -0.129 to +0.013)
+PLANT +0.04 in real absence games: reads +0.0480 (90% +0.0362 to +0.0591); minus real +0.0080 = recovered +0.0400 (window +0.03 to +0.05)
+PLANT +0.04 at fake dates, real counts read: +0.0078 against +0.0080 unplanted (should be about the same: plant not found at the real absences)
+
+Passing board (next game) with the opposing defense's starters out before kickoff:
+  gain -0.07% (90% -0.19% to +0.05%); copies' max +0.13%; p 0.850; counts: no (3,413 rows)
