@@ -1181,7 +1181,7 @@ projects:
   - id: fantasy-projections
     name: Fantasy projections (all formats)
     phase: 3
-    status: idea
+    status: exploring  # exploration done 2026-12-21: go (EXPLORATION.md); the brief waits on the CEO's answers
     horizon: later
     cadence: [in_season]
     depends_on: [outcome-distributions, aging, prospects, crowd, kicker-dst]
