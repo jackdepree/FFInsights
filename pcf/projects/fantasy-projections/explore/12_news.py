@@ -111,19 +111,24 @@ def main():
             pos = {p: round(compare(d.filter(c("position") == p), e)["gain"], 2) for p in POSITIONS}
             print(f"   {label:16s} vs ECR bar {fmt(compare(d, e))}  by season "
                   f"{ {k: float(v) for k, v in season_gains(d, e).items()} }  {pos}")
-    # planted: would a 1-point-per-sd effect of the vacated snap share be found in those weeks?
+    plant(f, groups["return or departure weeks (H273)"].select(KEYS))
+
+
+def plant(f: pl.DataFrame, rows: pl.DataFrame) -> None:
+    """Would a 1-point-per-sd effect of the vacated snap share be found, on the return and
+    departure rows and on every row (W37)?"""
+    added = ROLE + VAC
     x = c("vac_change_snap_share").fill_null(0)
     sd = f.select(x.std()).item()
     g = f.with_columns(y=c("y") + 1.0 * x / sd)
-    rows = groups["return or departure weeks (H273)"].select(KEYS)
-    sub = lambda d: d.join(rows, on=KEYS, how="semi")  # noqa: E731
-    b, w = sub(scored(g, ["r1"])), sub(scored(g, ["r1", *added]))
-    pnull = [compare(sub(scored(shuffled(g, added, s), ["r1", *added])), b)["gain"]
-             for s in range(1, COPIES + 1)]
+    base, full = scored(g, ["r1"]), scored(g, ["r1", *added])
+    copies = [scored(shuffled(g, added, s), ["r1", *added]) for s in range(1, COPIES + 1)]
     for name, keys in (("return or departure weeks", rows), ("all rows", None)):
+        sub = (lambda d: d) if keys is None else (lambda d: d.join(keys, on=KEYS, how="semi"))
+        b = sub(base)
+        null = [compare(sub(d), b)["gain"] for d in copies]
         print(f"planted +1.0 pt per sd of vacated snap-share change, {name}: "
-              f"{fmt(compare(w, b))}, largest shuffled {max(pnull):+.2f}%")
-        break
+              f"{fmt(compare(sub(full), b))}, largest shuffled {max(null):+.2f}%")
 
 
 if __name__ == "__main__":
