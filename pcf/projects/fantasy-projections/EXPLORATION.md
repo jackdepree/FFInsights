@@ -174,3 +174,35 @@ For the brief: ship R1 (the composed line) with the opener total; add ECR as a s
 ## Scripts (`explore/`)
 
 `01_bars.py` (bars, ~15 min), `02_frame.py` (one row per player-game), `03_ladder.py`, `04_ceiling.py`, `05_tests.py` (planted check and input tests), `06_ecr_tests.py`, `07_leak_check.py`, `08_team_gap.py`; shared `common.py` and `engine.py`. Run from `pcf/` with `uv run python projects/fantasy-projections/explore/<script>`. Nothing went into the package: nothing here is shared yet. The walk-forward-ranges code is the piece the build should lift.
+
+## 12. The CEO's answers (2026-12-21)
+
+- **What v1 is judged on:** "I think version 1 should definitely be judged on if we can beat ECR without any input from ECR. That would be the absolute peak goal." Both tracks stay: "We should have both an ignorant and an aware model so they can show, just like you say, why we fail on some things." So the ECR-free track's bar is now **beat** ECR (it ties today), and the ECR track (R4, or the simpler I992 blend) ships beside it.
+- **The verdicts:** "I don't object to any of your proposed verdicts." H265-H271 closed as proposed.
+- **Next:** "I want to go deeper and deeper and deeper, start broad, go deep." A second round of exploration: **where ECR beats us, and why**, before the brief.
+- **QB, in the CEO's words (a hunch once it has a confidence):** "the experts are looking at things like accuracy and decisions ... because they can actually watch the games ... the decision isn't tracked. I think we could look at it a little bit more closely with ... the FTN ... data ... first read, second read, third read for the quarterback ... which quarterbacks perform well on the first read ... and is that associated with more of the quarterback, or is that associated with wide receiver performance, or does that mean the quarterback is having easy throws or they're doing harder throws?"
+
+## 13. Round 2: where ECR beats us (Claude, 2026-12-21)
+
+**What the data already says** (from round 1 and the code):
+- **QB is the loss** (-3.6%), and 2023, the season with the most starting-QB changes, is the weak year.
+- **R1 never read qb-talent.** The QB line uses the crude forecaster's passing yards and a decayed passing-TD rate; qb-talent's in-season rating (pooled two seasons plus the opponent, +2.34% on next game, F181) was left out. A processing gap, not a data gap.
+- **The QB oracle:** knowing the team's actual points removes 31.5% of the QB's range score (2-4% for the others). A QB's day is his team's day, and our QB touchdowns aren't tied to team points.
+- **The disputed weeks are where ECR wins** (I993: -2.0% in the most disputed third). Experts disagree most when there is news: a status change, a teammate out, a first start.
+- **ECR's misses barely repeat by player** (0.11 to 0.25 split-half, -0.29 TE): ECR isn't always right about the same players; it's right in certain *weeks*.
+- **qb-talent already read FTN:** the first-read rate is the QB's (repeats 0.33, follows a mover 138%) but added about 0% beside his EPA (qb-talent's exploration). Efficiency **by read** (how well he does on the first read against later ones) was never tested.
+
+**Ideas, each with odds before any test** (target: the gap between R1 and the ECR bar, half-PPR range score, 2022-2024; home: this second round):
+
+| Id | Where and why | Odds | Middle (80% range) |
+|---|---|---|---|
+| I1000 | **QB: plug in qb-talent's in-season rating** for passing efficiency (processing) | 55% it closes a third or more of QB's 3.6% gap | closes 1.2 points of the 3.6 (0.2 to 2.5) |
+| I1001 | **QB touchdowns from team points:** his passing TDs as the implied team TDs times his team's passing-TD share, in place of his own decayed rate | 50% | +1.0% on QB (-0.3% to +2.5%) |
+| I1002 | **The QB gap by stat:** split the gap into passing yards, passing TDs, interceptions, rushing yards and rushing TDs. The largest part is passing TDs (45%), rushing (35%), passing yards (15%), interceptions (5%) | a map, not a bet | |
+| I1003 | **News weeks:** ECR's edge sits in weeks with a status change for the player or a same-position teammate (questionable, out, a first start, back from injured reserve). Over half of ECR's edge in the disputed third is in news weeks | 60% | half to two thirds of the edge (35% to 85%) |
+| I1004 | **Early season and new faces:** ECR's edge is largest in weeks 1-4 and for rookies and movers (offseason reports, camp, depth charts) | 55% | weeks 1-4 carry twice their share of the gap (1x to 3.5x) |
+| I1005 | *Exploratory:* **a shallow tree on R1's inputs** (depth 3, boosted, walk-forward) finds the interactions the lasso can't, with no ECR | 30% | +0.3% (-0.4% to +1.0%) |
+
+**The method: a miss map.** Every row's gap (R1's miss minus the bar's), summed by lens: position, stat part, week of season, news status (the player's and his position group's injury report), rookie or mover, the game's total, the player's tier, and the disputed third. Cells ranked by total points lost, so the deep dive goes where the points are. It reuses `miss-lenses`' fixed lenses.
+
+**Next:** the CEO's confidence on the QB hunch (and any more hunches), then a Sonnet session runs round 2 and adds sections 14 on to this file.
