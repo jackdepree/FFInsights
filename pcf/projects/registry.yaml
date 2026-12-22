@@ -1092,7 +1092,7 @@ projects:
   - id: expectation-audit
     name: Expectation audit (leaks, predictability and conditionals)
     phase: 1
-    status: validating  # built 2026-12-17 (RESULTS.md); the CEO, 2026-12-17, on td-expert's fired rule: "Keep the swap". on stabilization's xYAC: "Keep nflverse's". live-now: "No, leave it dropped"; H260 closed failed (W39). Spot-check answered 2026-12-22: H260 meant stats that repeat and describe real traits, so it is reopened on that reading (night batch N27).
+    status: validating  # built 2026-12-17 (RESULTS.md); the CEO, 2026-12-17, on td-expert's fired rule: "Keep the swap". on stabilization's xYAC: "Keep nflverse's". live-now: "No, leave it dropped"; H260 closed failed (W39). Spot-check answered 2026-12-22: H260 meant stats that repeat and describe real traits, so it was reopened on that reading, tested in night batch N27 and closed by the CEO, 2026-12-22: couldn't see it. Waits only on the CEO's yes to done.
     horizon: next
     cadence: [in_season]  # live-now dropped by the brief's rule (F850)
     depends_on: [context-live, context-retro, pace, opportunity-quality]

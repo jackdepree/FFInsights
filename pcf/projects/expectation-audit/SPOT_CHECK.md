@@ -27,4 +27,6 @@ The CEO: "H260; the stats that repeat and describe real traits is what I meant."
 
 **Claude's odds, 2026-12-22:** 20% it holds as worded; the gap in repeat about -0.05 (80% -0.25 to +0.15). Pass or run is a team habit and should repeat well, but the two run stats shouldn't, while sacks, pressure and throw depth repeat and sit far below the band. On game sums, 35%.
 
-**The CEO's confidence:** asked 2026-12-22. The first 25% was given before the two readings were told apart. The test doesn't run until it's in.
+**The CEO's confidence:** asked 2026-12-22. The first 25% was given before the two readings were told apart. The test doesn't run until it's in. It came the same day: 20%.
+
+**The result, 2026-12-22 (night batch N27): couldn't see it**, closed by the CEO ("Yeah, you can close punch 260, that's fine"). In-band stats repeat at +0.35 against +0.39 for the rest, and the test finds a moderate gap only 40% of the time ([`N27_B.md`](../retro/batches/N27_B.md)).
