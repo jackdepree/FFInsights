@@ -1,0 +1,14 @@
+{"at": "2026-12-22 15:19:23", "kind": "score", "label": "S1 base fit from 2017, vs the real shipped line"}
+{"at": "2026-12-22 15:19:23", "kind": "score", "label": "S2 base+ship col fit 2016, vs shipped"}
+{"at": "2026-12-22 15:19:23", "kind": "score", "label": "S3 ship col beside base (baseline: base)"}
+{"at": "2026-12-22 15:19:23", "kind": "score", "label": "S4 pd alone vs shipped"}
+{"at": "2026-12-22 15:19:23", "kind": "score", "label": "S5 pd beside base+ship col"}
+{"at": "2026-12-22 15:19:29", "kind": "score", "label": "S6 pd_act beside base"}
+{"at": "2026-12-22 15:19:29", "kind": "score", "label": "S7 pd_hat beside base"}
+{"at": "2026-12-22 15:19:29", "kind": "score", "label": "S8 pd_usual beside base"}
+{"at": "2026-12-22 15:19:29", "kind": "score", "label": "S9 report flags beside base"}
+{"at": "2026-12-22 15:19:29", "kind": "score", "label": "S10 pd beside base fit 2017 (baseline base fit 2017)"}
+{"at": "2026-12-22 15:19:31", "kind": "score", "label": "S11 kernel beside base+ship col"}
+{"at": "2026-12-22 15:19:31", "kind": "score", "label": "S12 mix beside base+ship col"}
+{"at": "2026-12-22 15:19:31", "kind": "score", "label": "S13 kernel beside base fit 2017 (baseline base fit 2017)"}
+{"at": "2026-12-22 15:19:32", "kind": "score", "label": "S14 mix beside base fit 2017 (baseline base fit 2017)"}
