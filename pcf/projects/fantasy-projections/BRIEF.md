@@ -71,7 +71,7 @@ It's PCF's first end-to-end product and the charter's "at least as accurate as E
 | Term | What it means |
 |---|---|
 | **Stat line** | A player's forecast passing, rushing and receiving yards, touchdowns, catches, interceptions, fumbles and 2-point plays for one game. Points come from scoring it |
-| **ECR bar** | The best of three walk-forward fits of ECR to points: a lasso or ridge on rank, the experts' spread (`ecr_sd`), position and rank band, or the rank-to-points curve. It is what we're judged against |
+| **ECR bar** | The best of three walk-forward fits of ECR to points: a lasso or ridge on rank, the experts' spread (`ecr_sd`), position and rank band, or the rank-to-points curve. It is what we're judged against. **It carries the best ranges we have, the same as our models** (amended 2026-12-22, below) |
 | **ECR-free / ECR track** | Models that never read ECR / models that do |
 | **R0** | The box-score lasso: the plain baseline |
 | **R1** | The composed stat line: the experts' forecasts multiplied out, nothing fitted on top |
@@ -139,6 +139,11 @@ No bar in [VALIDATION.md](../../docs/VALIDATION.md) changes. The yardstick is th
 **The earlier-seasons check (W14):** the walk starts at 2019, so the ECR-free rungs are also scored on 2019-2021 against the rung below and the box-score baselines, with Elo for team points. A reversal there blocks shipping. ECR has no earlier seasons, so the ECR comparisons can't use this check.
 
 **The vault:** 2025 opens **once**, at the end, after every model and input is final, and is reported as it comes out.
+
+**Amended 2026-12-22: the strongest ECR bar** (the CEO: "We should try to beat the strongest version of ecr"). The table above is unchanged, but the bar it names is stronger:
+- Every model and the bar get ranges from the same method: position-and-tier steps or smooth lines on the projection (I1028, `outcome-distributions`), whichever scored better **for that model** on earlier weeks. So ECR never loses because its ranges were coarse.
+- **What it changes:** the exploration's tie was R1 -0.16% with coarse ranges on both. With smooth ranges on both, R1 is **-0.79% (-1.33 to -0.31)**, entirely worse, so R1 alone would not ship today. The blend still beats the bar, +0.53% (0.33 to 0.74). The opener, vacated-live and the net aren't in that R1, and their bets add up to about +0.2%, so the ECR-free track is now **more likely than not to miss its ship test**.
+- The exploration's numbers elsewhere in this brief use the coarse ranges. The build reports both bars once, so the change can be traced.
 
 ## The ladder
 Each rung takes the one below's lessons. A new input stays only if it beats its rung without it and beats shuffled copies of itself.
