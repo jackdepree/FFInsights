@@ -103,7 +103,7 @@ Some sources get corrected after the fact: stat corrections, roster moves, updat
 | **Sleeper API** | 2 | Trending adds and drops, players | ○ To explore | Fetch time (snapshots) | Crowd expert, case studies |
 | **Fantasy Football Calculator** | 2 | ADP by format | ○ To explore | Fetch time (snapshots) | Crowd expert, ADP benchmark |
 | **College Football Data** | 3 | College stats, recruiting, draft | ○ Key in `.env`; approved for use by the CEO, 2026-12-18 (retro 13: "Yes I accept usage of the college football data"); first reader I940 (D13) | Game date (college stats). Draft data at the draft. | Prospects |
-| **RotoGuru** | 3 | Past DFS salaries (DraftKings, FanDuel), 2014-2021 | ◐ One-time research download, started 2026-12-22, not finished (the site dropped the connection; resumed slowly) (the CEO: "Yes, use Roto Guru as a one-time download"). Copyrighted: stays in `data/`, never published | Salaries are set early in the game week; the pages carry no timestamp | Salary model for the stacking tool, H286, H287 |
+| **RotoGuru** | 3 | Past DFS salaries (DraftKings, FanDuel), 2014-2021 | ✅ One-time research download, 2026-12-22, complete: every regular-season week, 55,441 DraftKings and 58,835 FanDuel rows; a salary of 0 or blank means missing (547 and 2,799 rows) (the CEO: "Yes, use Roto Guru as a one-time download"). Copyrighted: stays in `data/`, never published | Salaries are set early in the game week; the pages carry no timestamp | Salary model for the stacking tool, H286, H287 |
 | **RSS feeds** (team sites, ESPN, NFL.com, Google News) | 4 | News articles | ○ To build | Publish time | News & off-field |
 | **Reddit** (free app registration) | 4 | Posts and comments | ○ CEO to register the app | Post time | News & sentiment |
 
