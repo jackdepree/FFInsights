@@ -1,0 +1,8 @@
+Check of the luck estimate on made-up data (200,000 player-games, 3 seasons x 17 weeks, known answer)
+group     true recoverable %    firm %  possible %  Poisson-floor possible %   (all as % of the total squared error)
+clean                   0.00      0.00        0.04                     12.49
+A                       2.32      2.39        7.10                     10.63
+B                       0.00      0.00       17.92                     24.13
+C                       5.91      1.20        3.89                     12.11
+true luck share of all squared error 90.8%; the curve's estimate 71.1%
+Reading: 'firm' (one group-wide correction, less what a fitted factor gains from noise) is a floor: it finds A, is ~0 for B (luck only), and finds part of C (its misses vary in sign). 'possible' (squared miss beyond the clean games' luck curve) is neither floor nor ceiling: it charges B's extra luck as recoverable, overstates A (the curve is read at the wrong forecast) and understates C. Rank on 'firm'; treat 'possible' as a lead only.

@@ -1,0 +1,5 @@
+200 random columns (no information), each scored beside winners_base.py like any try
+  the low bar on 2019-2020 (gain above 0, beats 10+ of 19): 30 of 200 pass (15.0%)
+  98% interval above 0 and all 19 copies, 2019-2020: 0 of 200
+  98% interval above 0 and all 19 copies, 2021-2022: 1 of 200 (interval alone: 2)
+  low bar on 2019-2020 and then the 98% gate on 2021-2022: 0 of 200

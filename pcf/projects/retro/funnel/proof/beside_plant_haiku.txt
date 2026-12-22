@@ -1,0 +1,10 @@
+A planted true signal beside winners_base.py, end to end through score.py --beside (haiku). z is added to the targets that happened and handed to the try as a column (t_z), or as part of a whole forecast (targets_pred = shipped targets + the part of z the base can't see). Base error per game played, both targets 11.1379.
+  haiku  planted 0.0%  column, 90%         : expected +0.00%, found -0.03% (-0.06 to -0.01), copies beaten 0/19
+  haiku  planted 0.0%  column, 98%         : expected +0.00%, found -0.03% (-0.07 to +0.01), copies beaten 0/19
+  haiku  planted 0.0%  whole forecast, 90% : expected +0.00%, found -0.07% (-0.11 to -0.04), copies beaten 0/19
+  haiku  planted 0.5%  column, 90%         : expected +0.50%, found +0.40% (+0.14 to +0.62), copies beaten 19/19
+  haiku  planted 0.5%  column, 98%         : expected +0.50%, found +0.40% (+0.04 to +0.70), copies beaten 19/19
+  haiku  planted 0.5%  whole forecast, 90% : expected +0.50%, found +0.33% (+0.12 to +0.51), copies beaten 19/19
+  haiku  planted 1.0%  column, 90%         : expected +1.00%, found +0.86% (+0.51 to +1.18), copies beaten 19/19
+  haiku  planted 1.0%  column, 98%         : expected +1.00%, found +0.86% (+0.36 to +1.27), copies beaten 19/19
+  haiku  planted 1.0%  whole forecast, 90% : expected +1.00%, found +0.78% (+0.49 to +1.04), copies beaten 19/19

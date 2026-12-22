@@ -1,0 +1,10 @@
+A planted true signal beside winners_base.py, end to end through score.py --beside (sonnet). z is added to the targets that happened and handed to the try as a column (t_z), or as part of a whole forecast (targets_pred = shipped targets + the part of z the base can't see). Base error per game played, both targets 10.8107.
+  sonnet planted 0.0%  column, 90%         : expected +0.00%, found -0.01% (-0.02 to +0.00), copies beaten 3/19
+  sonnet planted 0.0%  column, 98%         : expected +0.00%, found -0.01% (-0.03 to +0.01), copies beaten 3/19
+  sonnet planted 0.0%  whole forecast, 90% : expected +0.00%, found +0.02% (-0.00 to +0.04), copies beaten 17/19
+  sonnet planted 0.5%  column, 90%         : expected +0.50%, found +0.56% (+0.31 to +0.80), copies beaten 19/19
+  sonnet planted 0.5%  column, 98%         : expected +0.50%, found +0.56% (+0.21 to +0.93), copies beaten 19/19
+  sonnet planted 0.5%  whole forecast, 90% : expected +0.50%, found +0.57% (+0.37 to +0.75), copies beaten 19/19
+  sonnet planted 1.0%  column, 90%         : expected +1.00%, found +1.09% (+0.75 to +1.43), copies beaten 19/19
+  sonnet planted 1.0%  column, 98%         : expected +1.00%, found +1.09% (+0.60 to +1.61), copies beaten 19/19
+  sonnet planted 1.0%  whole forecast, 90% : expected +1.00%, found +1.08% (+0.79 to +1.34), copies beaten 19/19

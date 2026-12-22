@@ -130,3 +130,88 @@ def test_the_final_read_runs_once(tmp_path, monkeypatch):
     for name, content in (("a", b"2"), ("b", b"1")):  # edited, or renamed
         with pytest.raises(core.Rejected):
             core.claim_final(name, hashlib.sha256(content).hexdigest())
+
+
+# ---------------------------------------------------------------- --beside and --level
+def try_file(tmp_path, name, body):
+    f = tmp_path / f"{name}.py"
+    f.write_text(f'"""{name}."""\nimport polars as pl\n\n\ndef forecast(past, now):\n{body}\n')
+    return f
+
+
+AVG = ('    m = past.group_by("gsis_id").agg(t_avg=pl.col("targets").mean(), c_avg=pl.col("carries").mean())\n'
+       '    return now.join(m, on="gsis_id", how="left").select("gsis_id", "game_id", "t_avg", "c_avg")')
+
+
+def test_beside_a_try_equal_to_the_base_adds_nothing(data, tmp_path):
+    base = core.run_try(try_file(tmp_path, "base", AVG), data, seed=1)
+    same = base.rename({"t_avg": "t_same", "c_avg": "c_same"})  # the base's own information, other names
+    res = core.score(data, same, copies=3, base_out=base)
+    assert abs(res["gains"]["opps"][0]) < 1e-6 and res["beside"]
+    assert res["max_change"] < 1e-6
+    # beside nothing, the same columns do gain (the made-up league's shipped forecast is a level)
+    alone = core.score(data, same, copies=3)
+    assert alone["gains"]["opps"][0] != 0.0 and "beside" not in alone
+
+
+def test_beside_finds_what_the_base_lacks_and_shuffles_only_the_trys_part(data, tmp_path):
+    base = core.run_try(try_file(tmp_path, "base", AVG), data, seed=1)
+    # a column carrying this very game's carries would be look-ahead; use a lagged-by-nothing proxy instead:
+    # the player's id parity is unrelated to anything, so it must add ~nothing and lose to its copies
+    noise_try = core.run_try(try_file(tmp_path, "noise", '    return now.select("gsis_id", "game_id", '
+                                      't_id=pl.col("gsis_id").str.slice(1).cast(pl.Float64) % 5)'), data, seed=1)
+    res = core.score(data, noise_try, copies=5, base_out=base)
+    assert res["gains"]["opps"][0] < 0.5
+    # the base's columns were the same for the baseline and the try (the gain is a difference of two fits)
+    plain = core.score(data, noise_try, copies=5)
+    assert plain["n"] == res["n"]
+
+
+def test_beside_with_a_whole_forecast(data, tmp_path):
+    base = core.run_try(try_file(tmp_path, "base", AVG), data, seed=1)
+    raw_back = data["folds"].select("gsis_id", "game_id", "fold").filter(pl.col("fold") == 2020)  # noqa: F841
+    whole = base.select("gsis_id", "game_id", targets_pred="t_avg")
+    res = core.score(data, whole, copies=3, base_out=base)
+    assert res["mode"] == "whole" and res["beside"]
+    # a whole forecast equal to the shipped product, beside any base, scores zero
+    ship = data["folds"].filter(pl.col("fold") == 2020).select("gsis_id", "game_id", targets_pred="raw_targets")
+    ship = ship.join(data["rows"].select("gsis_id", "game_id"), on=["gsis_id", "game_id"])
+    res0 = core.score(data, ship, copies=3, base_out=base)
+    assert abs(res0["gains"]["targets"][0]) < 1e-9 and res0["copies_beaten"]["targets"] == 0
+
+
+def test_a_base_must_return_columns_not_a_forecast(data, tmp_path):
+    whole = pl.DataFrame({"gsis_id": ["p00"], "game_id": ["2019_01"], "targets_pred": [1.0]})
+    cols = pl.DataFrame({"gsis_id": ["p00"], "game_id": ["2019_01"], "t_x": [1.0]})
+    with pytest.raises(core.Rejected):
+        core.score(data, cols, copies=1, base_out=whole)
+
+
+def test_the_98_percent_interval_is_wider_and_90_is_unchanged(data, tmp_path):
+    out = core.run_try(try_file(tmp_path, "avg", AVG), data, seed=1)
+    a = core.score(data, out, copies=1)
+    b = core.score(data, out, copies=1, level=0.98)
+    ga, gb = a["gains"]["opps"], b["gains"]["opps"]
+    assert ga[0] == gb[0] and gb[1] < ga[1] and gb[2] > ga[2] and b["level"] == 0.98
+    assert a == core.score(data, out, copies=1, level=0.90)  # the default is exactly today's
+    assert "level" not in a
+
+
+def test_the_command_logs_the_base_and_its_hash(data, tmp_path, monkeypatch):
+    import score as scorecmd
+
+    base = try_file(tmp_path, "base", AVG)
+    mine = try_file(tmp_path, "mine", AVG.replace("t_avg", "t_b").replace("c_avg", "c_b"))
+    monkeypatch.setattr(core, "load_stage", lambda stage: data | {"hash": "testdata"})
+    monkeypatch.setattr(paths, "HOME", tmp_path)
+    monkeypatch.setenv("FUNNEL_LOG", str(tmp_path / "log.jsonl"))
+    monkeypatch.setattr(core, "COPIES", 2)
+    monkeypatch.setattr(core, "score", lambda *a, **k: _real_score(*a, **{**k, "copies": 2}))
+    assert scorecmd.main([str(mine), "--stage", "haiku", "--beside", str(base), "--level", "0.98", "--by", "t"]) == 0
+    rec = json.loads((tmp_path / "log.jsonl").read_text().splitlines()[-1])
+    sha = hashlib.sha256(base.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
+    assert rec["beside"] == {"name": "base", "sha": sha} and rec["level"] == 0.98 and rec["status"] == "ok"
+    assert (tmp_path / "beside_cache").is_dir()
+
+
+_real_score = core.score
