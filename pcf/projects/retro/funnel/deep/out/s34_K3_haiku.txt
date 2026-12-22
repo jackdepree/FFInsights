@@ -1,0 +1,31 @@
+== STACK c_pie,t_pos,ship vs shipped: both +4.00% (+3.21 to +4.77) | targets +0.98 carries +5.49
+   opps: 2019 +3.74; 2020 +4.24; RB +5.81; WR +0.70; TE +1.17
+   targets: 2019 +0.95; 2020 +1.01; RB +1.65; WR +0.70; TE +1.19
+   carries: 2019 +5.29; 2020 +5.66; RB +5.57; WR +0.96; TE -0.51
+   two-way (weeks and players): +4.00% (+2.49 to +5.73) | players only: +4.00% (+2.93 to +5.04)
+   leave out the 10 players who help most: +2.69% (+2.00 to +3.42)
+   676 players; 445 improved; the top 10 hold 38% of the net saving, top 50 101%
+== PIECE c_pie beside the others: both +2.88% (+2.24 to +3.54) | targets +0.00 carries +5.46
+   opps: 2019 +2.87; 2020 +2.89; RB +4.52; WR +0.00; TE -0.01
+   targets: 2019 +0.00; 2020 +0.00; RB +0.00; WR +0.00; TE +0.00
+   carries: 2019 +5.25; 2020 +5.65; RB +5.54; WR +1.06; TE -0.69
+   two-way (weeks and players): +2.88% (+1.57 to +4.25) | players only: +2.88% (+1.96 to +3.77)
+   leave out the 10 players who help most: +1.81% (+1.18 to +2.43)
+   676 players; 369 improved; the top 10 hold 41% of the net saving, top 50 116%
+   top players (id, pos, games, saving share, own gain %): [('00-0035217', 'RB', 26, 0.06, 15.2), ('00-0025394', 'RB', 31, 0.05, 14.5), ('00-0033553', 'RB', 23, 0.04, 15.8), ('00-0032940', 'RB', 20, 0.04, 17.5), ('00-0032063', 'RB', 21, 0.04, 16.7)]
+== PIECE t_pos beside the others: both +0.71% (+0.48 to +0.95) | targets +1.07 carries +0.00
+   opps: 2019 +0.67; 2020 +0.75; RB +0.62; WR +0.71; TE +1.41
+   targets: 2019 +1.09; 2020 +1.04; RB +1.75; WR +0.73; TE +1.45
+   carries: 2019 +0.00; 2020 +0.00; RB +0.00; WR +0.00; TE +0.00
+   two-way (weeks and players): +0.71% (+0.24 to +1.19) | players only: +0.71% (+0.41 to +1.03)
+   leave out the 10 players who help most: +0.37% (+0.13 to +0.61)
+   676 players; 420 improved; the top 10 hold 51% of the net saving, top 50 126%
+   top players (id, pos, games, saving share, own gain %): [('00-0032063', 'RB', 21, 0.1, 11.0), ('00-0032200', 'RB', 21, 0.06, 20.3), ('00-0033856', 'RB', 28, 0.06, 4.2), ('00-0030513', 'RB', 31, 0.05, 3.6), ('00-0027944', 'WR', 24, 0.04, 11.9)]
+== PIECE ship beside the others: both +3.54% (+2.86 to +4.18) | targets +0.91 carries +4.80
+   opps: 2019 +3.55; 2020 +3.54; RB +5.11; WR +0.66; TE +1.19
+   targets: 2019 +0.93; 2020 +0.90; RB +1.36; WR +0.67; TE +1.24
+   carries: 2019 +4.89; 2020 +4.72; RB +4.87; WR +0.76; TE -0.33
+   two-way (weeks and players): +3.54% (+2.19 to +5.01) | players only: +3.54% (+2.55 to +4.51)
+   leave out the 10 players who help most: +2.34% (+1.70 to +2.94)
+   676 players; 446 improved; the top 10 hold 39% of the net saving, top 50 101%
+   top players (id, pos, games, saving share, own gain %): [('00-0035217', 'RB', 26, 0.05, 15.5), ('00-0032063', 'RB', 21, 0.05, 24.1), ('00-0033553', 'RB', 23, 0.05, 21.9), ('00-0032200', 'RB', 21, 0.04, 47.2), ('00-0025394', 'RB', 31, 0.03, 13.6)]

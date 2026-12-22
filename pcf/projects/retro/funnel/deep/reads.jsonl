@@ -12,3 +12,20 @@
 {"at": "2026-12-22 15:19:31", "kind": "score", "label": "S12 mix beside base+ship col"}
 {"at": "2026-12-22 15:19:31", "kind": "score", "label": "S13 kernel beside base fit 2017 (baseline base fit 2017)"}
 {"at": "2026-12-22 15:19:32", "kind": "score", "label": "S14 mix beside base fit 2017 (baseline base fit 2017)"}
+{"at": "2026-12-22 15:20:33", "kind": "score", "label": "s2 cuts kernel"}
+{"at": "2026-12-22 15:20:35", "kind": "score", "label": "s2 cuts mix"}
+{"at": "2026-12-22 15:21:55", "kind": "score", "label": "V1 same-team share beside base+ship"}
+{"at": "2026-12-22 15:21:55", "kind": "score", "label": "V1 beside base+ship+kernel (does the kernel add more?)"}
+{"at": "2026-12-22 15:21:55", "kind": "score", "label": "V2 16-week mix beside base+ship"}
+{"at": "2026-12-22 15:21:55", "kind": "score", "label": "V2 beside base+ship+shrunk mix"}
+{"at": "2026-12-22 15:24:39", "kind": "score", "label": "s34 K5 full"}
+{"at": "2026-12-22 15:24:39", "kind": "score", "label": "s34 K5 piece c_pie"}
+{"at": "2026-12-22 15:24:39", "kind": "score", "label": "s34 K5 piece c_act"}
+{"at": "2026-12-22 15:24:39", "kind": "score", "label": "s34 K5 piece t_pos"}
+{"at": "2026-12-22 15:24:40", "kind": "score", "label": "s34 K5 piece ship"}
+{"at": "2026-12-22 15:25:05", "kind": "score", "label": "s4 pooled c_act beside c_pie,c_act,t_pos,ship"}
+{"at": "2026-12-22 15:25:35", "kind": "score", "label": "5b (filled c_pie, t_pos) vs shipped"}
+{"at": "2026-12-22 15:25:35", "kind": "score", "label": "C1 (c_pie, t_pos, ship) vs shipped"}
+{"at": "2026-12-22 15:25:35", "kind": "score", "label": "C1 beside 5b (what C1 has more)"}
+{"at": "2026-12-22 15:25:46", "kind": "score", "label": "s4 pooled mix beside c_pie,c_act,t_pos,ship,mix"}
+{"at": "2026-12-22 15:25:48", "kind": "score", "label": "s4 pooled kernel beside c_pie,c_act,t_pos,ship,kernel"}
