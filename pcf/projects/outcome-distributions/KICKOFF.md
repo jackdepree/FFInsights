@@ -177,3 +177,14 @@ Also: H279's "no receiver keeps it" rests on slopes from a few games per half, w
 3. **A salary model for past weeks:** "we can always like make a simple lasso to predict the salaries on any given week, and then we can base it off of that." It fits on the salaries we collect and fills in the weeks we don't have. It replaces round one's price curve when it beats it on held-out weeks.
 4. **How the CEO stacks:** a QB expected to have a good day (a bad defense) or a low salary, with his own tight end, "usually a cheap one because not every team has a star tight end". Not yet a hunch: the CEO's confidence is being asked for. The claim to test would be that cheap tight ends carry the stack's gain.
 5. H285 is closed as held.
+
+## Free DFS salary sources, checked 2026-12-22 (none signed off yet)
+
+| Source | What it has | Allowed? |
+|---|---|---|
+| **DraftKings' own feed** (`api.draftkings.com`, no key) | This week's salaries | **No.** Its daily fantasy terms (updated 2026-06-30) bar automated means "to obtain, collect or access any information on the Website ... for any purpose". Not built |
+| **FanDuel** | This week's salaries | Its trust page bars unauthorized scripts; the terms weren't read in full. Treated as no |
+| **RotoGuru** (`rotoguru1.com`, DraftKings, FanDuel and Yahoo) | Past salaries by player and week. Sampled for DraftKings: week 5 of 2014, 2018, 2020 and 2021 return about 370-440 players each; 2022 to 2026 return nothing | A one-time research download fits rule b. The site is copyrighted, so the data stays out of git. No terms page was read. **Needs the CEO's sign-off** |
+| Saving a week's salaries by hand from the contest site | Current weeks | No script involved, but rule b bars recurring manual downloads, so it needs the CEO's exception |
+
+**What this allows:** the CEO's salary lasso can be fit on real 2019-2021 salaries (projection, ECR rank where we have it, last week's salary, position) and tested on held-out weeks. It then stands in for salaries in 2022-2024. Its weak point is that it can't see how DraftKings' pricing has changed since 2021; a few recent weeks would check that.
