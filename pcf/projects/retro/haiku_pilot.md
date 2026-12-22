@@ -148,6 +148,24 @@ The last turn:
 
 **The comparison stays fair:** the single Sonnet session gets the whole funnel's tokens, round two and the misses study included.
 
+### Step 1 is done (2026-12-22), reviewed by the strategy chat
+
+- **The winners' base:** +3.60% (2.70 to 4.54) on 2019-2020 and +3.47% (2.43 to 4.56) on 2021-2022, targets and carries together. Two winners do the work: the carry split (+1.7% to +2.4% beside the rest) and the position mix (+0.3%). rank_share and per_snap add nothing beside the others, pie_goalline and pie_sharp 0.05 to 0.11 points. All six stay in the frozen file; the Sonnet stage prunes it.
+- **`--beside` works:** 24 tests pass, planted signals are found at about their size, and the 98% gate passes 1 random column in 200. The strategy chat resubmitted the carry split beside the base: exactly 0, as it should be.
+- **The misses** ([`funnel/MISSES.md`](funnel/MISSES.md)): **little is recoverable from any kind of game known before kickoff.** The best single group is worth 0.2% of one target's error. The large pieces are surprises: knowing the team's total would remove 17% of targets' error and 24% of carries', knowing his snaps 20% and 33%.
+- **So round two doesn't chase single groups,** as first planned: fixing one completely gains 0.05% to 0.1%, and the final read can only see 0.15%. It goes at the two large surprises, and at misses that differ inside a group.
+
+### Step 2, the four directions
+
+| Session | Direction |
+|---|---|
+| r2-1 | **The team's total:** what known before kickoff says a team will throw or run more or less than forecast |
+| r2-2 | **His snaps:** whose snap forecast is likely to be wrong, and which way |
+| r2-3 | **Changed circumstances as one problem:** new team, first game back, a back out, a sharp drop in role, an old back. How fast should his past be forgotten? |
+| r2-4 | **Free:** two winners combined in a new way, or something nobody has tried |
+
+Shared brief: [`funnel/HAIKU2.md`](funnel/HAIKU2.md). **Claude's odds, before any score:** at least one idea passes the 98% gate: 35%. The best one adds +0.15% (80% -0.05% to +0.5%).
+
 ## How we judge it
 
 - Gains that hold on 2023-2024, per million tokens: the funnel against the single session. Haiku and Sonnet tokens are reported apart and also by price.
