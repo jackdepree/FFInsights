@@ -622,3 +622,6 @@ Appended, not edited in place, because eight sessions write this file at once. F
 - **I924: the claim is refuted** (F921). The test's pass rule held, so F9 survives: pressures are not one charter's habit.
 - **I927: killed** (F922). The OLBs' rush share adds nothing to the stuff rate.
 - No new ideas (I977-I979 unused).
+| I901 | `dream, retro 13, opus` **Personnel follows the tight ends, not the coach** (rewritten before the run) | **Closed, couldn't be tested** (night batch D13, 2026-12-21): the week-1 room's last-year snaps predict this year's second-tight-end share at r +0.16, under the +0.30 sanity bar set first. Neither it nor a new coach beat shuffled copies (F915). [`D13_opus.md`](retro/batches/D13_opus.md) |
+| I905 | `dream, retro 13, opus` **Fired coaches go for it late** | **Killed** (night batch D13, 2026-12-21): late rise +0.36 points over kept coaches (-0.33 to +1.05), not +4; a planted 5 came back (F914). |
+| I907 | `dream, retro 13, opus` **Spearman-Brown for coach traits** | **Killed** (night batch D13, 2026-12-21): 1 of 4 traits within 0.10; pass lean's carry is overstated by 0.3. The planted check missed its 0.05 bar at two seasons (0.07), too little to change that (F912, F913). |
