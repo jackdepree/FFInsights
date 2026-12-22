@@ -275,3 +275,15 @@ Plus one open search: a small quantile tree (depth 3 or less) on the same teamma
 - **The main target stays the top 1%** (I1055 sees under +15% there).
 - **Beating the middle lineup is nearly blind:** even an 8-point shock moves it only +0.3%.
 - **One change to the rules, forced by the power run:** a shock shared within a team can't tie a stack to the *other* team's receiver, so it planted nothing for I1057. I1057's worlds now use a shock shared by both teams of a game.
+
+### H285's rules (written 2026-12-22 and committed before any tight end or WR1 score was read)
+
+The hold on I1056 was lifted after the pooled results above were read. The CEO's confidence (30%) and Claude's odds are in `HUNCHES.md`.
+
+- **Who:** a team's **TE1** and **WR1** are its highest-projected tight end and wide receiver in the pool. Both arms use the same team-games: the QB's team has both in the pool.
+- **The two swaps:** step 1's matched swap with the receiver fixed at TE1, and again fixed at WR1; 10,000 lineups a week each, QBs drawn evenly.
+- **The comparison:** the tight end's relative effect minus WR1's (in points of relative effect), target top 1%; top 5% and middle beside it. Intervals resample weeks, both arms together.
+- **Pass (the hunch row's):** held if the middle of the difference is zero or better and its interval isn't entirely below zero.
+- **Power:** null worlds, then a shock shared by the QB and WR1 only, with a separate shock of the same size on TE1 so the added spread is equal (and the mirror image with TE1 tied). 200 worlds at 0, 2, 4, 6, 8 points. The smallest visible difference is the true one whose interval excludes zero in 80% of worlds. **If that is over 15 points and the rule above isn't met, the proposal is "unclear", not "failed".**
+- **Reason (a), touchdown share:** 6 × (receiving + rushing touchdowns) over all points, summed across TE1 games and across WR1 games. Holds if TE1's share minus WR1's is above zero with the interval clear.
+- **Reason (b), the QB:** his points minus projection in four kinds of team-game: only TE1 caught a touchdown, only WR1 did, both, neither. Holds if "only TE1" minus "only WR1" is above zero with the interval clear. Shown again with 4 points removed for each touchdown pass to that receiver. Null: 19 shuffles of which QB game goes with which receivers, within season. Planted: +3 points on the QB in "only TE1" games must be found.
