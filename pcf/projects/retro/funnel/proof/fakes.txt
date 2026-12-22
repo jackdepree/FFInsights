@@ -1,0 +1,7 @@
+200 random columns (no information at all), each scored like any try
+  Haiku's low bar (gain above 0, beats 10+ of 19): 31 of 200 pass (16%)
+  on 2019-2020, interval above 0 and all 19 copies: 0 of 200
+  Sonnet's stage (2021-2022, interval above 0 and all 19): 0 of 200; passing both: 0
+  the luckiest on 2019-2020 (seed 1160), on haiku's seasons: both +0.031% (+0.004 to +0.059), copies beaten 18/19
+  the luckiest on 2019-2020 (seed 1160), on sonnet's seasons: both -0.000% (-0.028 to +0.027), copies beaten 10/19
+  the 10 luckiest on 2019-2020: 2 of 10 are still above 0 on 2021-2022, 0 pass Sonnet's bar

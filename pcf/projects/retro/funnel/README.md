@@ -56,7 +56,7 @@ From this folder:
 - **Gain:** the percent of the shipped forecast's squared error your try removes (+ is better), for targets, carries and both together (opportunities), by season and position, on games played. Expect small numbers: 0.3% is a real find.
 - **90% interval:** from resampling weeks. An interval that includes 0 could easily be luck.
 - **Shuffled copies beaten:** your try's information is moved to other players of the same week, position and volume, 19 times. Beating few means your gain isn't about the right player.
-- **Haiku's low bar:** gain above 0 (both) and 10+ of 19. It's low: about 1 in 9 pure-noise columns pass it (proof below).
+- **Haiku's low bar:** gain above 0 (both) and 10+ of 19. It's low: about 1 in 6 pure-noise columns pass it (proof below).
 - `LOOKAHEAD`: a forecast changed when later data was removed. `FAILED`: your code raised; the message is printed.
 
 ## 4. Later stages
@@ -86,7 +86,15 @@ Files: `score.py` (the command), `core.py` (rules, check, scores, log), `worker.
 | 1% | +0.92% (+0.56 to +1.25), 19/19 | +1.21% (+0.84 to +1.57), 19/19 |
 | 3% | +2.87% (+2.23 to +3.41), 19/19 | +3.32% (+2.69 to +3.90), 19/19 |
 
-**Planted fakes** (`proof/fakes.txt`): FAKES_PENDING
+**Planted fakes** (`proof/fakes.txt`; 200 random columns, each scored like any try):
+
+| Bar | Pure-noise columns that pass |
+|---|---|
+| Haiku's low bar (gain above 0, beats 10+ of 19) on 2019-2020 | **31 of 200 (16%)** |
+| Interval above 0 and all 19 copies, on 2019-2020 | 0 of 200 |
+| Interval above 0 and all 19 copies, on 2021-2022 | 0 of 200 |
+
+The luckiest column on 2019-2020 looked real there (+0.031%, interval +0.004 to +0.059, 18/19 copies) and was nothing on 2021-2022 (-0.000%, 10/19). Of the 10 luckiest, 2 stayed above 0 and none passed. **With 64 tries, expect about 10 survivors of the low bar from luck alone**, if tries were pure noise. The stricter bar on the Haiku seasons would have removed all 200, and by the power table still finds a 0.2% signal 80% of the time; which bar Haiku uses is the design's call, not the scorer's. These fakes move forecasts very little, so they say less about a big, flexible try.
 
 **Cheats are caught** (`proof/cheats.txt`): a try reading this week's result and one reading next week's are refused by the file rules, and with those switched off the look-ahead check catches both on both stages.
 
