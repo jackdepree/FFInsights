@@ -1,0 +1,33 @@
+== N26, I968. Started 2026-12-21 22:35
+  a, b by season: 2018 +0.11 0.97, 2019 -0.30 0.83, 2020 -0.40 0.85, 2021 -0.16 0.71, 2022 -0.17 0.75, 2023 -0.08 0.75, 2024 -0.06 0.75
+  recalibrated against base: log loss gain +0.13% (90% -0.98% to +1.20%); 18:-2.16 19:+4.53 20:-1.57 21:-2.80 22:+0.13 23:+1.20 24:+2.01  (4 of 7 positive); loss 0.4683 -> 0.4677, n 9,386
+    base: slope 0.738, error 3.55 points, mean chance 0.599 against rate 0.583
+    recalibrated: slope 0.873, error 1.95 points, mean chance 0.579 against rate 0.583
+  RULE: interval above zero: False; 3 negative seasons (at most 2) -> FAIL; publishable (slope 0.9-1.1 and error < 3): False
+
+  by games left:
+  1-5 games left
+  recalibrated against base: log loss gain -0.76% (90% -2.21% to +0.54%); 18:-1.98 19:-1.26 20:-3.56 21:-1.46 22:+2.98 23:+0.23 24:-1.25  (2 of 7 positive); loss 0.4601 -> 0.4636, n 2,897
+    base: slope 0.830, error 3.65 points, mean chance 0.460 against rate 0.447
+    recalibrated: slope 0.995, error 2.77 points, mean chance 0.449 against rate 0.447
+  6-11 games left
+  recalibrated against base: log loss gain +0.62% (90% -0.98% to +2.11%); 18:-2.34 19:+7.46 20:-1.02 21:-5.27 22:-0.52 23:+2.49 24:+3.08  (3 of 7 positive); loss 0.4803 -> 0.4773, n 3,378
+    base: slope 0.698, error 4.11 points, mean chance 0.637 against rate 0.612
+    recalibrated: slope 0.819, error 2.53 points, mean chance 0.614 against rate 0.612
+  12-18 games left
+  recalibrated against base: log loss gain +0.40% (90% -1.32% to +2.01%); 18:-2.11 19:+5.08 20:-0.57 21:-1.71 22:-2.31 23:+0.66 24:+3.69  (3 of 7 positive); loss 0.4630 -> 0.4611, n 3,111
+    base: slope 0.674, error 4.36 points, mean chance 0.688 against rate 0.679
+    recalibrated: slope 0.796, error 3.45 points, mean chance 0.661 against rate 0.679
+
+== reading: the Poisson chance from today's mean
+  Poisson recalibrated against Poisson: log loss gain +27.64% (90% +23.31% to +31.16%); 18:+35.56 19:+38.51 20:+13.96 21:+27.69 22:+13.83 23:+21.91 24:+37.33  (7 of 7 positive); loss 0.6538 -> 0.4730, n 9,386
+  base (negative binomial) against Poisson: log loss gain +28.37% (90% +24.29% to +31.83%); 18:+37.22 19:+40.70 20:+9.20 21:+31.75 22:+14.33 23:+22.56 24:+38.03  (7 of 7 positive); loss 0.6538 -> 0.4683, n 9,386
+  Poisson recalibrated against base: log loss gain -1.01% (90% -2.69% to +0.73%); 18:-2.65 19:-3.69 20:+5.25 21:-5.95 22:-0.59 23:-0.83 24:-1.12  (1 of 7 positive); loss 0.4683 -> 0.4730, n 9,386
+    Poisson: slope 0.437, error 16.26 points, mean chance 0.738 against rate 0.583
+    Poisson recalibrated: slope 0.869, error 2.52 points, mean chance 0.575 against rate 0.583
+
+== planted: outcomes drawn from the base chance
+  slope bent to 0.74: log loss gain +2.00% (+1.61% to +2.76%, 5 draws); slope after 0.99
+  as is: log loss gain -0.07% (-0.20% to +0.01%, 5 draws); slope after 0.99
+
+== Finished 2026-12-21 22:35
