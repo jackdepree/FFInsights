@@ -70,4 +70,4 @@ Plain facts, no ideas.
 2. Claude's odds beside them, the plain twins, what we expect, and two or three ways to test, one of them exploratory.
 3. The exploration, in a Sonnet session, after the CEO's go.
 
-New ids start above every open branch: ideas at I1079, hunches at H288.
+New ids start above every open branch: ideas at I1080, hunches at H288.
