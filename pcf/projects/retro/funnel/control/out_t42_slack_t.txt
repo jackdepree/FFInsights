@@ -1,0 +1,14 @@
+FAILED: RuntimeError: the try failed:
+    k0 = q["ks"].mean() if q.height else 0.75
+         ~^^^^^^
+  File "C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\polars\dataframe\frame.py", line 1412, in __getitem__
+    return get_df_item_by_key(self, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\polars\_utils\getitem.py", line 163, in get_df_item_by_key
+    return df.get_column(key)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\polars\dataframe\frame.py", line 9473, in get_column
+    return wrap_s(self._df.get_column(name))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+polars.exceptions.ColumnNotFoundError: "ks" not found
+logged in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\interim\funnel\tries_control.jsonl (0.7 s)

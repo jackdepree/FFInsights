@@ -1,0 +1,17 @@
+
+Gain over the shipped forecast, percent of its squared error removed (+ is better), 90% interval from resampled weeks; 11,946 games played, 2021-2022
+                              targets                    carries       both (opportunities)
+ALL         +0.00% ( +0.00 to  +0.00)  +0.42% ( +0.14 to  +0.74)  +0.15% ( +0.03 to  +0.29)
+2021        +0.00% ( +0.00 to  +0.00)  +0.64% ( +0.16 to  +1.15)  +0.26% ( +0.05 to  +0.50)
+2022        +0.00% ( +0.00 to  +0.00)  +0.16% ( -0.07 to  +0.45)  +0.03% ( -0.08 to  +0.14)
+RB          +0.00% ( +0.00 to  +0.00)  +0.43% ( +0.14 to  +0.76)  +0.23% ( +0.05 to  +0.45)
+WR          +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)
+TE          +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)
+2021 RB     +0.00% ( +0.00 to  +0.00)  +0.65% ( +0.16 to  +1.17)  +0.38% ( +0.07 to  +0.75)
+2021 WR     +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)
+2021 TE     +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)
+2022 RB     +0.00% ( +0.00 to  +0.00)  +0.16% ( -0.07 to  +0.47)  +0.04% ( -0.13 to  +0.22)
+2022 WR     +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)
+2022 TE     +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)  +0.00% ( +0.00 to  +0.00)
+shuffled copies beaten (of 19): targets 0, carries 19, both 19
+logged in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\interim\funnel\tries_control.jsonl (5.0 s)
