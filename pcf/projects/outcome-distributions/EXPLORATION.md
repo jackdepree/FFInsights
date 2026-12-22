@@ -262,3 +262,16 @@ Plus one open search: a small quantile tree (depth 3 or less) on the same teamma
 **Step 5: best ball, small.** Rosters of 2 QB, 4 RB, 5 WR, 2 TE, 10,000 a week, holding a QB and exactly one of his receivers, with the step 1 swap (no price rules on a roster beyond the match); score = the roster's best weekly lineup; field = 20,000 random rosters; same targets.
 
 **Go or no-go for a lineup tool in v1:** go only if step 4 passes, or if step 1 passes (then the tool is the plain stacking rule, not tied draws).
+
+### Power, read and committed before any real result (2026-12-22)
+
+| Test | Smallest effect seen in 80%+ of worlds, top 1% | Nothing planted |
+|---|---|---|
+| QB + 1 receiver (I1055) | about +9% (shock 3 pts: +10.8%, 92%; shock 2: +5.3%, 48%) | interval above zero in 6% of worlds |
+| QB + 2 receivers | about +25% (shock 2: +17%, 58%; shock 4: +59%, 100%) | 8% (mean +3.1%: a slight lean, so the 19 null worlds matter) |
+| Stack + opposing receiver (I1057) | about +15% (shock 2: +8.9%, 57%; shock 4: +33%, 100%) | 6% |
+| Best ball | about +7% (shock 4: +6.0%, 77%; shock 6: +12%, 99%) | 10% |
+
+- **The main target stays the top 1%** (I1055 sees under +15% there).
+- **Beating the middle lineup is nearly blind:** even an 8-point shock moves it only +0.3%.
+- **One change to the rules, forced by the power run:** a shock shared within a team can't tie a stack to the *other* team's receiver, so it planted nothing for I1057. I1057's worlds now use a shock shared by both teams of a game.
