@@ -50,7 +50,7 @@ Where do teams put their money and their picks, by position and by role? Does it
 
 The CEO asked for these before giving more hunches (2026-12-22: "please list your ideas and I'll come up with some more hunches"). Tests are in [`IDEAS.md`](../IDEAS.md). None had been run when the odds were written.
 
-**The CEO is at 40% on each of the eight** (2026-12-22: "for the extra hunches for my team capital, I would say I'm about 40% confident for each of them. So you can log that"). No new claim came with it, so it is read as their odds on these ideas. They stay Claude's ideas, not hunches.
+**No CEO odds on these.** A 40% logged on 2026-12-22 was withdrawn the same day: it was meant for hunches they thought still lacked a number, and there were none ("that 40%, you can just be erased").
 
 | # | The claim | Claude | Expected size |
 |---|---|---|---|
@@ -117,3 +117,29 @@ The CEO asked for these before giving more hunches (2026-12-22: "please list you
 - 2025 is the vault: no 2025 results, and no deal signed in 2025 as something to forecast.
 - Everything fitted is fit on earlier seasons only (W27).
 - WAR is comparable across positions only on its sized board (F742).
+
+## The direction (the CEO, 2026-12-22, after the exploration)
+
+**Both halves, as one expert.** "I think the team capital project should be both A and B because they're kind of the same ... you're both predicting contracts and you're using contracts to predict performance."
+
+- **A. Pay as a second opinion:** a veteran's pay sharpens our forecast of his next season.
+- **B. The contract forecaster:** his next deal, from what the CEO listed: "their performance and obviously their age and how much cumulative stress they've had on their body and so on, and their role and everything else".
+- **How they join:** B says what a player should earn. What he got above or below that is what teams know and we don't, and A uses it (I1089).
+
+**What the exploration says about each.** A is small and steady (+1.3% beside snaps). B already explains about 71% of a deal's size with playing time, production, draft slot and the last deal. The role label adds nothing beyond those, and cumulative wear hasn't been tested. WAR still never sees the money (the CEO's 2026-12-14 ruling).
+
+**The circle to avoid:** B reads his play, A reads B, so nothing in A may flow back into the play measures B reads. Every forecast is made from earlier seasons only.
+
+## H290: teams overpay cornerbacks
+
+**The CEO's words:** "teams honestly overpay cornerbacks. Not because cornerbacks aren't important, but because cornerbacks are so variable and unstable from season to season ... They can go from really good to really bad really fast. So it seems like paying them is actually a misstep."
+
+It is three claims, and it holds only if all three do:
+
+1. **Corners are unstable.** Season to season, a corner's play repeats less than the average of the other positions, among players with a starter's snaps in both years. Interval of the difference below zero.
+2. **The money buys less.** A dollar of veteran pay buys less next season at corner than at **every** other position without quarterbacks. Held if corner is lowest and its gap to the average is clear of zero.
+3. **That is why.** Give corners the average position's repeat, and most of the gap in 2 goes.
+
+**What to measure, since our value nearly loses corners:** next to WAR's value, two outcomes that don't need it: does a paid corner keep a starter's snaps next season, and his own numbers (targets a coverage snap, catch rate allowed, 2018 on). If only WAR shows the gap, the finding is about WAR, not corners. Movers and stayers apart. Planted check first (W37). Corners and safeties are kept apart.
+
+**The case against it, before any test:** a corner's targets repeat well (F591, 0.57 within position), and receivers show nearly the same gap between money and our value. What has no spread at all is a corner's yards per target (F591), which may be why corners look unstable.

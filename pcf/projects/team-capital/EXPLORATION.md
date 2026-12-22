@@ -21,6 +21,7 @@ Checks in [`explore/s11_review.py`](explore/s11_review.py). Where this section a
 4. **H289's plain twin has something small and steady.** On all veterans, pay adds +1.9% (0.7 to 3.1) to our value's forecast of next season, +1.3% (0.3 to 2.2) with last season's snaps in, and +1.0% (0.1 to 1.9) among those who played. All four seasons are positive each time. It isn't larger where we disagree most (+1.4%, -1.8 to +4.4), which was the hunch. Seen after the result, so it needs its own test.
 5. **"Pay below our value, +10.9%"** is one of about a dozen splits, chosen after seeing them. A lead only.
 6. **Go, for a smaller expert.** The case for a price forecaster rested on I1080. What's left that helps the field is item 4: pay as a second opinion on a veteran, beside our value.
+7. **The CEO's direction, given after this review (2026-12-22): both halves,** pay as a second opinion and a contract forecaster, in one expert. See "The direction" in [`KICKOFF.md`](KICKOFF.md).
 
 ## Verdict: go
 
@@ -94,16 +95,16 @@ Rows: 3,018 player-seasons 2019-2024 with a deal signed before the season (an ea
 
 Gains are in % of squared error removed, held-out signing years 2020-2024, player-clustered 90% intervals; "ridge" and "trees" are two fits (trees are stronger, so a gain that survives both is more believable).
 
-| Idea | CEO | Claude | Expected | Found | Verdict |
-|---|---|---|---|---|---|
-| **I1080** role sets price | 40% | 65% | +3% (0.5 to 7) | ridge **+8.7%** (+6.9 to +10.8); trees +6.1% (+3.9 to +8.2). Beside the strong base (draft slot, previous deal) ridge +4.8% (+3.4 to +6.3), trees +3.5% (+1.9 to +5.1) | **held**. Real: yes. Pays: yes, every year but one |
-| **I1081** teams pay for what repeats | 40% | 55% | ratio 1.5 (0.8 to 3) | ratio **2.0** (90% 1.85 to 2.26); every season 0.9 to 1.1 against 0.45 to 0.55 per unit | **held** |
-| **I1087** clusters (exploratory) | 40% | 35% | +0.7% (-0.7 to +2.5) | ridge **+3.65%** (+2.60 to +4.98), trees +1.07% (+0.22 to +1.96); beside the strong base ridge +2.0%, trees +0.3% (-0.25 to +0.82) | **held by the letter, small**. Real: weak |
-| **I1082** winner's curse | 40% | 55% | -0.10 sd (-0.25 to +0.05) | **-0.062 sd** (-0.094 to -0.024) | **held, small** |
-| **I1083** all the capital | 40% | 50% | +0.10 r (-0.10 to +0.30) | **+0.038** (+0.012 to +0.075) | **unclear, probably failed** |
-| **I1084** money in the room | 40% | 35% | +0.7% (-0.7 to +2.5) | offense **-3.92%** (-7.36 to -0.61); defense -0.90% (-5.65 to +3.89) | **failed** |
-| **I1085** front office type | 40% | 45% | r +0.10 (-0.03 to +0.25) | **-0.042** (-0.086 to -0.000) | **failed** |
-| **I1086** money arrives late | 40% | 30% | slope 0.2 (-0.2 to +0.7) | forward **-0.31**, backward +0.30 at one year | **failed** (sign reversed) |
+| Idea | Claude | Expected | Found | Verdict |
+|---|---|---|---|---|
+| **I1080** role sets price | 65% | +3% (0.5 to 7) | ridge **+8.7%** (+6.9 to +10.8); trees +6.1% (+3.9 to +8.2). Beside the strong base (draft slot, previous deal) ridge +4.8% (+3.4 to +6.3), trees +3.5% (+1.9 to +5.1) | **held**. Real: yes. Pays: yes, every year but one |
+| **I1081** teams pay for what repeats | 55% | ratio 1.5 (0.8 to 3) | ratio **2.0** (90% 1.85 to 2.26); every season 0.9 to 1.1 against 0.45 to 0.55 per unit | **held** |
+| **I1087** clusters (exploratory) | 35% | +0.7% (-0.7 to +2.5) | ridge **+3.65%** (+2.60 to +4.98), trees +1.07% (+0.22 to +1.96); beside the strong base ridge +2.0%, trees +0.3% (-0.25 to +0.82) | **held by the letter, small**. Real: weak |
+| **I1082** winner's curse | 55% | -0.10 sd (-0.25 to +0.05) | **-0.062 sd** (-0.094 to -0.024) | **held, small** |
+| **I1083** all the capital | 50% | +0.10 r (-0.10 to +0.30) | **+0.038** (+0.012 to +0.075) | **unclear, probably failed** |
+| **I1084** money in the room | 35% | +0.7% (-0.7 to +2.5) | offense **-3.92%** (-7.36 to -0.61); defense -0.90% (-5.65 to +3.89) | **failed** |
+| **I1085** front office type | 45% | r +0.10 (-0.03 to +0.25) | **-0.042** (-0.086 to -0.000) | **failed** |
+| **I1086** money arrives late | 30% | slope 0.2 (-0.2 to +0.7) | forward **-0.31**, backward +0.30 at one year | **failed** (sign reversed) |
 
 ### I1080: the role sets the price (`s07_i1080`)
 Role added beside position, age, last season's production and plays. Ridge **+8.72%**, by year 2020 +8.0, 2021 +5.9, 2022 +12.7, 2023 +4.8, 2024 +11.2. Trees +6.06% (+3.89 to +8.18), with 2020 at -1.0. The real gain beats **19 of 19** shuffled-role ridge copies (their mean -0.32, best -0.02) and 6 of 6 tree copies. **Planted +1.0 on pass rushers: lift +1.04**, and the shuffled data gives -0.44%. Only for players who have roles (79% of deals): ridge +19.3%, trees +11.4%. The biggest effects are in cap points of mean miss: pass-rusher edge **+0.42**, outside wide receiver **+0.56**, outside tight end +0.36, slot safety +0.52, slot receiver **-0.58**. This is the largest thing this exploration found: **jobs, not positions, are priced**. Quarterbacks and linemen have no role labels, so the gain is likely higher once they do.
