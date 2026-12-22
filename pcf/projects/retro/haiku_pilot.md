@@ -1,0 +1,58 @@
+# The funnel pilot (W67)
+
+**Status:** the scorer is being built (2026-12-22). The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
+
+**The CEO's aim, 2026-12-22:** "we have a decent amount of breadth where we can test out, a lot of methodologies. We can test out different approaches to the data, different types of compression and expression ... we want cheap ways to test lots of different ways of approaching the problem, and then as they succeed under the low bar, we go deeper and deeper to see why it succeeded, does it actually succeed, and how can we make it even better and optimize it, and then we bring it to Opus after Sonnet does that".
+
+## The question
+
+Do many cheap Haiku sessions, then Sonnet, find more improvements that hold than one Sonnet session with the same tokens?
+
+**The forecast to beat:** `player-opportunity`'s shipped next-game targets and carries (rung 2, Saturday form), for backs, receivers and tight ends.
+
+## Seasons: what each stage may see
+
+| Stage | Trains on | Scored on | How it's kept honest |
+|---|---|---|---|
+| Haiku | before each scored season | 2019-2020 | its data file ends at 2020 |
+| Sonnet, going deeper | before each scored season | 2021-2022 | its data file ends at 2022 |
+| Final read | before each scored season | 2023-2024 | read once, by Opus's session, with the method frozen |
+| Never | | 2025 | the vault |
+
+If the scorer's power check says the final read can't see a gain of about 0.5%, the split changes before any Haiku session starts.
+
+## Eight directions: ways of approaching the problem, not feature lists
+
+1. **Memory.** How should a player's past be weighed? Decay, sudden role changes, a season's phases, the last game against the long run.
+2. **Compression.** Squeeze his whole usage history into a few numbers (principal components, factorization, a small autoencoder, clusters) and forecast from those.
+3. **Lookalikes.** Find past player-weeks that looked like this one and see what happened next.
+4. **The team as a pie.** Forecast the split, not the player: shares that add to one, ratios between teammates, team first.
+5. **Another way to express the target.** Per snap, per drive, his rank on the team, square roots or logs, changes instead of levels, counts instead of averages.
+6. **Different kinds of model.** Trees, kernels, splines, count models, several models averaged, a model of the shipped forecast's misses.
+7. **The opponent and the game.** Who they play, pace, the expected script, by position.
+8. **The room as a network.** Who gains when a teammate is limited or returns, how roles overlap, what a new arrival does.
+
+A session may leave its direction once it's logged at least four tries in it.
+
+## The funnel
+
+1. **The scorer** is one locked script. A try is a function that returns a forecast (or extra columns) for each player-game. The scorer:
+   - returns the gain over the shipped forecast, by season and position;
+   - reruns the try on data cut off before a game and checks that game's forecast doesn't change, which catches any look ahead;
+   - finds a planted true signal and rejects a planted fake, before anyone uses it.
+2. **Haiku: wide.** Eight sessions, up to eight tries each, so up to 64 tries. **Low bar:** a gain above zero on 2019-2020 that beats most shuffled copies. Every try is logged in one shared file, failures too, so nobody repeats one.
+3. **Sonnet: deep.** For each survivor, in this order:
+   - **Does it really succeed?** Rescored on 2021-2022, with the bar raised for the number of tries.
+   - **Why?** Take it apart piece by piece; put it beside the most obvious input; see which players and weeks carry it.
+   - **Can it be better?** Tune and simplify it, and combine survivors, on seasons up to 2022 only.
+4. **Opus** reviews at most five, freezes them, and has 2023-2024 read once. What holds goes to a build.
+5. **Beside it:** one Sonnet session, told nothing about the funnel's results, with the same token budget, the same eight directions, the same scorer, seasons and final read.
+
+## How we judge it
+
+- Gains that hold on 2023-2024, per million tokens: the funnel against the single session. Haiku and Sonnet tokens are reported apart and also by price.
+- How many of Haiku's survivors were real, how many planted fakes got through, and how many tries broke a rule.
+- How many different approaches were tried, funnel against single session, since breadth is the point.
+- **Keep the method** only if it finds more that hold. A tie goes to the single session (rule k). One pilot is a small sample, so a close result settles little.
+
+**Claude's odds, 2026-12-22, before any run:** 30% the funnel beats the single session; 50% that neither finds anything that holds.

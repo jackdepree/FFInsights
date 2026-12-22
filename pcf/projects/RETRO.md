@@ -22,6 +22,156 @@
 
 ---
 
+## Retro 14 (2026-12-22)
+
+**Why now:** the fourth-batch rule (N24, D13, N25 and N26 ran since retro 13). The CEO, 2026-12-22: "yes, let's start retro 14".
+
+**How it ran:**
+- A Sonnet session did steps 1, 2, step 3's list and step 5: `retro/retro14_draft.md` and `retro/explore/retro14_*`, on `claude/retro14-sort-9fc5ee` (195e771), merged here on 2026-12-22 with the CEO's yes.
+- The strategy chat (Opus) wrote the rest. A Sonnet reader scored the dreams blind.
+- N25 and N26 are counted here but still wait for the CEO's approval to reach `main`.
+
+**What we expected (W16):** retro 13 again: ranges too narrow, dreams near the floor. **What went against it:**
+- Claude's 80% ranges held 82% of results (73 of 89), against 61% at retro 13.
+- The CEO's hunches held 34% at an average confidence of 29% (16 hunches), against 19% at 36%.
+- D13's dreams paid 1 of 15. "At least 3" was 50%.
+
+### 1. The backlog, sorted
+
+51 open ideas (61 at retro 13). The table is in the draft.
+- **Closed, not planned:** I630, I727 and I728. None would change a shipped output.
+- **Not closed, against the draft:** I786b and I789b (25% and 8%). The draft put them under W28's bar, but the CEO asked for both reruns (2026-12-15: "leave those two nulls to be rehomed with a larger planted effect design"). They stay in N23 unless the CEO says otherwise.
+- **Re-homed:** I631 to N27.
+- **I892-I895** wait with `play-caller`, which the CEO parked.
+- **At the merge of the two project branches:** 33 ideas closed here are still Open there. This branch is right.
+- **Hunches waiting:** H18 (`money`), H141 (the game-plan part has no unrun home), H260 (needs the CEO's confidence), H275 and H276 (fantasy-projections' build), H286 and H287 (outcome-distributions' build), H214 (`pcf/scheme-ambiguity`).
+
+### 2. How the predictions scored
+
+| | n | Paid or held | Average odds | Retro 13 |
+|---|---|---|---|---|
+| Claude's ideas | 75 | 21% | 39% | 30% at 43% |
+| odds under 35% | 36 | 6% | 24% | |
+| odds 35-55% | 28 | 25% | 46% | |
+| odds 56%+ | 11 | 64% | 68% | |
+| CEO's hunches | 16 | 34% | 29% | 19% at 36% |
+| Claude on the same hunches | 16 | 34% | 35% | |
+
+- **Predictions:** P40 failed; P41 is untested (one model dreamed this time); "D13 pays at least 3" failed.
+- **W25's floor:** dreams have paid 23% over all time against project ideas' 35%, so it holds. In this window it didn't: 5% (1 of 20) against 25%.
+- **Cost:** 168.1M cached tokens over 1,037 messages, about the same as retro 13's window (162.4M).
+- **Results changed at a review or re-run:** 9, against about 20 (counted by hand).
+
+### 3. The ideas homed here, run
+
+None. The quick ones have homes in unrun builds and batches, and the CEO says when those run.
+
+### 4. The patterns, updated
+
+- **P40 (Claude's ranges are too narrow): retired.** It failed its first forward test. The CEO's rejection of W63 (wider ranges by rule) was right.
+- **P41 (models that read the same logs dream alike): untested.** It waits for the next round with more than one model.
+- **P42 (new): Claude's middle odds are too high.** Ideas given 35-55% paid 25%. **It predicts** that the next 20 ideas scored in that band pay 35% or less. Odds stay Claude's gut call (W20).
+- **P43 (new): combining what we have pays; one more column mostly doesn't.** At least 8 of the 16 winners blend forecasts, tie players together or fix a range (I553, I613, I965, I992, I1014, I1028, I1055, I1057). The losers of each kind weren't counted, so this is a hypothesis. **It predicts** that over the next 20 closed ideas, tagged when written, combining and range ideas pay at least twice as often as new-column ideas.
+- **P38 (traits keep, increments shrink), P31 (Elo and the market are a wall):** nothing against them.
+
+### 5. Rehearsal
+
+- **I1028, I1014 and "R1 is 0.79% behind ECR"** all reproduce to the digit. They were re-run from the exploration's cached data, so the data build itself is unchecked.
+- **New seasons:** smooth ranges also gain on 2020-2021 (+1.82%, 1.65 to 1.99). The QB-receiver tie gains +0.64% on 2020 and is unclear on 2021 (+0.40%, -0.26 to +1.03).
+- **For the fantasy brief:** 0.79% used I1025's extra shape columns; with the plain ranges it is 0.86%. The brief should say which.
+- **I1014's status** says its size was below its range. It was inside the first range written (fixed when the outcome-distributions branch is next edited).
+
+### 6. Dreaming
+
+Nine dreams (Opus): first versions in [`retro/dreams14/opus.md`](retro/dreams14/opus.md), the blind read in [`scores.md`](retro/dreams14/scores.md), the tests that will run in [`final.md`](retro/dreams14/final.md).
+
+**The blind read averaged 3.1 of 6, against 4.7 for Opus and 5.8 for Sonnet at retro 13** (another reading session, so read the gap loosely). Six of nine scored 3 or less.
+- **Closed:** I1070 (F492 already fixed it) and I1072 (too few games).
+- **Rewritten:** I1075, I1076, I1077 and I1078. **Fixed:** I1071, I1073 and I1074. The new versions haven't been read blind again.
+
+| Dream | Lens | Odds | Home |
+|---|---|---|---|
+| I1071 a pass rusher's pressures earn him snaps | a | 40% | D14 |
+| I1073 a missing cornerback moves targets to receivers | b | 30% | D14 |
+| I1074 a bold coach means fewer field goal tries | c | 40% | `kicker-dst` |
+| I1075 two receivers, one quarterback, as siblings | d | 25% | D14 |
+| I1076 pay his past doesn't explain says more about his next share | e | 45% | D14 |
+| I1077 the opening script belongs to the coach | f | 10% | D14 |
+| I1078 FanDuel's price adds to DraftKings' price | g | 45% | `outcome-distributions` |
+
+**What the read turned up:** the shipped next-game forecast still has backs' ranges that are too narrow. The fix graduated on 2026-12-06 (I340, F492) and never went into the package; neither did the rookies' draft-capital lift (I342). Both are proposed for N27.
+
+### 7. Pitches: new experts
+
+**Retro 13's pitches, scored:** M (`outcome-distributions`) picked, go; K and L not picked.
+
+Unranked; the CEO picks.
+
+#### N. `prices`: how prices move, and where they lag
+- **The gap:** we use ECR, salaries and betting lines one at a time, as bars to beat. We can't say which price reacts first to news, or which one stays wrong longest.
+- **What it joins:** H270 and H273 (how ECR moves), H286 and H287 (salaries), F5 and F869 (the line after a QB change), I1078.
+- **The method. Causal:** an event study: a starter ruled out is a dated shock, and each price's path around it is compared with matched players who had no news. **Exploratory:** which price leads which, week by week.
+- **It feeds:** `dfs-bestball`, `start-sit`, `market`. **Cadence:** `in_season`.
+- **Odds:** go 60%; used downstream 30%.
+- **The case against:** free salary history stops at 2021, and ECR's history starts in late 2019, so all three overlap for two seasons.
+
+#### O. `absence`: when a man is out, where does everything go?
+- **The gap:** our answers are scattered: targets in one expert, the spread in another, linemen in a third. No single table says what one absence does to every teammate, the opponent and the price.
+- **What it joins:** F100-F108, F500, F633, F869, H273, I1073.
+- **The method. Causal:** each absence matched to the same team's games with the same recent form (F633's design). **Exploratory:** a synthetic team, a weighted mix of other teams that tracked this one before the absence.
+- **It feeds:** `fantasy-projections`, `start-sit`, `props-board`. **Cadence:** `in_season`.
+- **Odds:** go 70%; used downstream 45%.
+- **The case against:** P32 says absences are smaller than they look, and participation already prices much of the playing time.
+
+#### P. `team-intent`: what a team's money and picks say it plans to do
+- **The gap:** we learn a player's role from his past use. A signing, a pick or a depth chart says what the team means to do with him before he plays a snap.
+- **What it joins:** F700 (the pick prices a rookie), F85, F105, H18 (the `money` expert), I1076.
+- **The method. Causal:** players just either side of a draft round's edge, who are alike but paid and treated differently. **Exploratory:** a ranking model of each position room's planned order.
+- **It feeds:** `player-opportunity`'s next season, `dynasty-values`. **Cadence:** `offseason_events`.
+- **Odds:** go 60%; used downstream 35%.
+- **The case against:** the contract file has no signing dates, and last season's share may already carry the plan.
+
+#### The tempting but bad one: point 30 agents at every column
+- **What it is:** let a swarm try every column we hold against every target and keep whatever clears.
+- **Why it's bad:** it has no claim to test. New columns on old targets have been drying up since retro 10 (P34), and in our simulation half the winners from reused seasons were luck when gains are small. The CEO's funnel is different: it starts from a plan and gives each agent its own direction.
+
+### 8. New ideas and predictions
+
+The dreams carry this retro's ideas; every open idea has its odds in its own row. New predictions: P42 and P43 above. For P43, new rows are tagged `combine`, `range` or `column` from here on.
+
+### 9. The findings table
+
+Notes added, no verdict changed: F382, F551, F561, F633, F671, F882, F895 and F908 now point to the later results that limit or finish them.
+
+### 10. How we're working
+
+The CEO's words, what the AI labs publish and the simulation are in [`retro/retro14_ceo_notes.md`](retro/retro14_ceo_notes.md). Proposed, for the CEO:
+- **W65: fresh orchestrator chats at each retro**, started from the files.
+- **W66: an axioms page** of about 30 lines, each with its evidence, how sure we are and what would break it. Every session reads it first; each retro attacks two.
+- **W67: one funnel pilot**, beside a single Sonnet session with the same token budget. If the funnel doesn't beat it, we drop it.
+- **W68: a graduate isn't finished until it's shipped or homed.** Each retro lists graduated ideas missing from the shipped code (two found this time, by accident).
+
+**Questions, not proposals:**
+- Opus wrote the weakest tests in the blind reads. Should Opus keep dreaming the ideas and Sonnet write the tests?
+- I786b and I789b: keep or close?
+- Pitches N, O and P: which, if any?
+
+---
+
+### The CEO's answers (2026-12-22)
+
+- **Pitches:** N (`prices`) and P (`team-intent`) are picked and in the registry as `idea`; team intent is for later ("a very interesting expert that we should do in the future"). O (`absence`) isn't picked: "I feel like we already have an absence expert because we have the availability expert ... To me, that's not very attractive as a project."
+- **Dreaming:** Opus dreams, Sonnet writes the tests. In `CLAUDE.md`.
+- **W65 (fresh chats at each retro): rejected.** "I don't want to be burdened with starting chat sessions over and over ... I just want to have one chat session that just reads the Claude MD, knows what it's supposed to do". The two chats stay.
+- **W66 (axioms): accepted, shorter.** Twelve lines in `CLAUDE.md`, the evidence in [`AXIOMS.md`](AXIOMS.md). The CEO, after an explanation: "you can write the 12 axioms into Claude MD and then just keep a note somewhere ... we can always change that."
+- **W67 (one funnel pilot): accepted, once.** Design in [`retro/haiku_pilot.md`](retro/haiku_pilot.md).
+- **W68 (list what's proven but not shipped): accepted.** "I think that's very valuable because the retros is really trying to keep us on track." In `CLAUDE.md`.
+- **N27:** takes I340 and I342, has H260 at the CEO's 20%, and is cleared to run.
+- **I786b and I789b stay in N23:** "Let's keep them."
+- **The counting draft** is merged into this branch.
+
+---
+
 ## Retro 13 (2026-12-17 to 18)
 
 **Why now:** the builds rule. Two builds finished since retro 12 (`war`, merged 2026-12-15; `expectation-audit`, merged 2026-12-17), and two dream batches ran (D12, D11). The CEO, 2026-12-17: "Retro 13 now".

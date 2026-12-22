@@ -1,0 +1,12 @@
+Retro 14 rehearsal: numbers written down before any re-run (2026-12-22).
+
+Three results the fantasy-projections build and outcome-distributions v1 lean on. None has a FINDINGS row yet
+(both are on project branches); their sources are pcf/outcome-distributions' EXPLORATION.md and KICKOFF.md.
+
+A. I1014, QB tied to one or two receivers: +0.74% (0.35 to 1.10) on 2022-2024.
+   Reproduction, same code and frames: +0.74% within 0.05.
+   Seasons the pairing was not scored on, 2021 (and 2020): expected +0.5% (0.0 to +1.2); 80% range covers 77-84%.
+B. I1028, smooth quantile lines against position-and-tier offsets on R1: +1.68% (1.52 to 1.86) on 2022-2024.
+   Reproduction: +1.68% within 0.05. On 2020-2021 (never scored): expected +1.2% (+0.7 to +2.0).
+C. The bar with the same smooth ranges: R1 against it -0.79% (-1.33 to -0.31); what the amended brief rests on.
+   Reproduction: -0.79% within 0.1. Recomputed from today's cached bar, not rebuilt from the sources.

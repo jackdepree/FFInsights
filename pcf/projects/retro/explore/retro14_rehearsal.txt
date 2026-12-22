@@ -1,0 +1,28 @@
+== B. I1028, smooth lines against tier offsets
+I1028 2022-2024, yardstick rows (the reproduction): +1.68% (+1.52 to +1.86) rows 13257 | 2022-23 +1.68% | by season {2022: np.float64(1.72), 2023: np.float64(1.63), 2024: np.float64(1.7)} | cover 0.819 (base 0.824)
+   score 1.2227 against 1.2437
+I1028 2022-2024, all who played: +1.87% (+1.73 to +2.01) rows 17767 | 2022-23 +1.85% | by season {2022: np.float64(1.85), 2023: np.float64(1.86), 2024: np.float64(1.9)} | cover 0.817 (base 0.824)
+   score 1.2049 against 1.2278
+I1028 2020-2021, all who played: +1.82% (+1.65 to +1.99) rows 11646 | 2022-23 +1.82% | by season {2020: np.float64(1.66), 2021: np.float64(1.98)} | cover 0.811 (base 0.803)
+   score 1.2787 against 1.3024
+
+== A. I1014, the QB tied to his receivers
+I1014 2022-2024, yardstick rows (the reproduction): +0.74% (+0.35 to +1.10) rows 2518 | 2022-23 +0.76% | by season {2022: np.float64(0.44), 2023: np.float64(1.08), 2024: np.float64(0.68)} | cover 0.799 (base 0.734), beats 19/19 copies (largest +0.25%)
+   q10 -0.11%, q50 -0.33%, q90 +3.40%
+   by combo: {'QB+WR1': (1261, np.float64(0.41), 0.809, 0.747), 'QB+WR1+WR2': (1257, np.float64(1.01), 0.788, 0.72)} (n, gain %, cover tied, cover independent)
+I1014 2022-2024, all who played: +0.84% (+0.50 to +1.18) rows 3260 | 2022-23 +0.83% | by season {2022: np.float64(0.3), 2023: np.float64(1.33), 2024: np.float64(0.86)} | cover 0.794 (base 0.727), beats 19/19 copies (largest +0.26%)
+   q10 +0.27%, q50 -0.37%, q90 +3.60%
+   by combo: {'QB+WR1': (1630, np.float64(0.51), 0.804, 0.741), 'QB+WR1+WR2': (1630, np.float64(1.12), 0.784, 0.712)} (n, gain %, cover tied, cover independent)
+I1014 2021, all who played: +0.40% (-0.26 to +1.03) rows 1088 | 2022-23 +0.40% | by season {2021: np.float64(0.4)} | cover 0.810 (base 0.738), beats 19/19 copies (largest +0.24%)
+   q10 +2.82%, q50 -0.04%, q90 -0.82%
+   by combo: {'QB+WR1': (544, np.float64(0.55), 0.807, 0.735), 'QB+WR1+WR2': (544, np.float64(0.27), 0.812, 0.741)} (n, gain %, cover tied, cover independent)
+I1014 2020, all who played: +0.64% (+0.33 to +0.95) rows 1024 | 2022-23 +0.64% | by season {2020: np.float64(0.64)} | cover 0.759 (base 0.719), beats 19/19 copies (largest +0.44%)
+   q10 -0.75%, q50 -0.34%, q90 +3.64%
+   by combo: {'QB+WR1': (512, np.float64(0.74), 0.756, 0.719), 'QB+WR1+WR2': (512, np.float64(0.54), 0.762, 0.719)} (n, gain %, cover tied, cover independent)
+
+== C. R1 against the ECR bar, 2022-2024
+R1 against the bar, lines with I1025's shape columns: -0.79% (-1.33 to -0.31) rows 13257 | 2022-23 -1.05% | by season {2022: np.float64(-0.49), 2023: np.float64(-1.64), 2024: np.float64(-0.21)} | cover 0.808 (base 0.805)
+   scores 1.2276 and 1.2179
+R1 against the bar, plain I1028 lines: -0.86% (-1.40 to -0.36) rows 13257 | 2022-23 -1.10% | by season {2022: np.float64(-0.5), 2023: np.float64(-1.73), 2024: np.float64(-0.33)} | cover 0.808 (base 0.805)
+   scores 1.2287 and 1.2182
+R1 against the bar, both old tier ranges: -0.16% (-0.69 to +0.35) rows 13257 | 2022-23 -0.27% | by season {2022: np.float64(0.45), 2023: np.float64(-1.03), 2024: np.float64(0.1)} | cover 0.824 (base 0.803)

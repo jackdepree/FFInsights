@@ -62,6 +62,10 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 - **Market** (`market`): where the closing line is late around news, aimed at the closing-line-value test.
 - **Scorekeeper** (`scorekeeper`): who recorded each charted stat, with the stadium's and season's effects taken out of the columns every expert reads.
 
+**Retro 14's picks** (the CEO, 2026-12-22): each goes through the normal kickoff.
+- **Prices** (`prices`): how expert rankings, salaries and betting lines react to news, and which one lags. It starts from `market`'s lead that the line under-moves after news (+0.52 points per point of movement, 443 games).
+- **Team intent** (`team-intent`, later): what contracts, picks and depth charts say a team plans for a player.
+
 **Retro 11's pick** (the CEO, 2026-12-10: "The next kickoff that I would like to do is draft slot causes"):
 - **Draft slot** (`draft-slot`): what a draft pick causes. Kickoff 2026-12-10 (H215-H220); first look the same day ([exploration](../projects/draft-slot/EXPLORATION.md)): go. Pick and position explain 41% of rookie usage; no jump at the round line in rookie year. Second look: the room adds nothing beside the pick; teams draft into need. **Brief written 2026-12-11, conditional:** the build opens with a causal gate (I744, vacancy from contracts); if it fails, the build is a rookie usage prior.
   - **Built 2026-12-13, done** (merged 2026-12-13; [results](../projects/draft-slot/RESULTS.md)): the causal gate I744 failed (+0.44%, zero inside the interval), so it is the rookie usage prior: +39.9% over the position average on rookie usage, 80% ranges hold 79%, the chance of any snap off by 4.3 points. The CEO shipped it flagged (I760).
