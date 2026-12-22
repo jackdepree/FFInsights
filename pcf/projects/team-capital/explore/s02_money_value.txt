@@ -1,0 +1,15 @@
+WAR team codes: ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC', 'LA', 'LAC', 'LV', 'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB', 'TEN', 'WAS']
+deal team codes: ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC', 'LA', 'LAC', 'LAR', 'LV', 'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB', 'TEN', 'WAS']
+WAR player-seasons with a contract position: 0.987
+WAR group vs contract group agreement: 0.928
+position    C    CB   ED   IDL    LB   LG   LT   QB    RB   RG   RT     S   TE    WR  none
+group                                                                                     
+DB          0  1922    0     1     5    0    0    0     0    0    0  1539    6    13     5
+DL          0     0  853  1724    12    0    0    0     0    1    1     0    0     0     8
+LB          0     3  777    20  1877    0    0    0     0    0    0    23    2     0    18
+OL        477     0    0     1     0  526  551    0     2  443  527     0    2     0    58
+QB          0     0    0     0     0    0    0  600     0    0    0     0    0     1     8
+RB          0     0    0     1     4    0    0    0  1096    0    0     2    6    16    74
+TE          0     0    0     0     0    0    0    3     0    0    0     0  933    21     3
+WR          0     5    0     0     0    0    0    0    11    0    0     0    0  1710    25
+cap-table rows 18112 {2017: 2252, 2018: 2221, 2019: 2233, 2020: 2347, 2021: 2343, 2022: 2354, 2023: 2264, 2024: 2098}
