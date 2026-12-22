@@ -23,7 +23,7 @@ def _world():
         pl.DataFrame(tg, schema=["game_id", "season", "week", "team"], orient="row"),
         pl.DataFrame(
             pg,
-            schema="gsis_id game_id season week team position offense_snaps".split(),
+            schema=["gsis_id", "game_id", "season", "week", "team", "position", "offense_snaps"],
             orient="row",
         ),
     )  # fmt: skip
