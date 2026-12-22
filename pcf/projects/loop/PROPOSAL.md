@@ -1,4 +1,4 @@
-# The lap: a proposal for a repeatable search loop (W69, proposed 2026-12-22, not agreed)
+# The lap: the proposal behind W69 (accepted 2026-12-22; how it runs now: [`README.md`](README.md))
 
 **The CEO's ask, 2026-12-22:** "how can we make a workflow that gets at this core issue of utilizing AI ... to work with me and smartly and smoothly and intelligently brute force our project ... we can leverage my priors, my hunches, my ideas ... we can use the quick and repetitive looping of the AIs ... to test, explore, verify, expand, and deepen our knowledge base."
 

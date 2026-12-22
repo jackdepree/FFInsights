@@ -1,0 +1,33 @@
+# The search loop (W69)
+
+**Status:** accepted 2026-12-22 (the CEO: "We can proceed with the loop format"), on trial for three laps. **Name:** Claude proposed "the scrimmage" (one round = one scrimmage); "lap" until the CEO picks. The proposal and its evidence: [`PROPOSAL.md`](PROPOSAL.md).
+
+**What the CEO asked for, 2026-12-22**
+- "I think we should focus on weekly betting first."
+- "I think we should also focus on the most verifiable proofs and ideas and findings."
+- "Please keep track of possible improvements to our loop." → [`IMPROVEMENTS.md`](IMPROVEMENTS.md)
+- "Please keep track of tokens used so that we can audit the loop later." → [`COSTS.md`](COSTS.md), made by `cost.py`
+- "Please continue to ask for my takes and ideas and less about orchestration and management."
+
+## One lap
+
+| Step | Who | What | Leaves behind |
+|---|---|---|---|
+| 1. Aim | the CEO | One forecast to improve, and one to three beliefs about how football works there | hunch rows, word for word, with the CEO's confidence |
+| 2. Card | Opus | One page: target, locked scorer, what's known, what's closed, pass rule, odds | `lap<N>/CARD.md` |
+| 2b. Scorer, if the target has none | one Sonnet session | Data and the locked scorer, proven on planted effects and fakes, before any idea is tried | `lap<N>/scorer/` |
+| 3. Search | one Sonnet session | At most 40 tries: the CEO's beliefs first, each in several forms, then its own. Freezes at most two | `lap<N>/SEARCH.md`, every try logged |
+| 4. Exam | Opus | Reads the code, then unseen games once | `lap<N>/EXAM.md` |
+| 5. Learn | Opus | What held goes to a build; what failed is closed on the next card; one page to the CEO | rows in `IDEAS.md`, `HUNCHES.md`, `FINDINGS.md`; `COSTS.md` |
+
+**Scouts, on trial:** four Haiku sessions of six tries before step 3, each restarted before 100,000 tokens. Kept only if a finalist comes from a scout.
+
+**Stop** a target after two laps with nothing, until there's new data. **Keep the loop** if at least two of three laps give a gain that holds on unseen games.
+
+**The usual rules hold:** no hunch is tested before the CEO's confidence is written; every new null gets a planted check; a tie goes to the simpler side; nothing ships from a lap without a build.
+
+## Laps
+
+| Lap | Target | Status |
+|---|---|---|
+| 1 | Weekly player props: the result against the closing line ([card](lap1/CARD.md)) | scorer being built; the search waits for the CEO's confidences |
