@@ -23,7 +23,7 @@ The rule said a swap ships unless a consumer is **clearly worse**. Three of td-e
 | Leakage | the rebuilt expectations fit earlier seasons only; scripts run sealed to 2024 |
 | Vault | not opened |
 | Tests | 1110 passed before the last script fixes (scripts only, no package code since) |
-| CEO spot-check | a new pick proposed in [SPOT_CHECK.md](SPOT_CHECK.md) (the evidence behind H260's verdict), not done |
+| CEO spot-check | a new pick proposed in [SPOT_CHECK.md](SPOT_CHECK.md) (the evidence behind H260's verdict), done 2026-12-22: the CEO meant "the stats that repeat and describe real traits", so H260 is reopened on that reading (N27) |
 
 ## What changed, consumer by consumer
 | Consumer | Swap | Result |
@@ -41,7 +41,7 @@ The rule said a swap ships unless a consumer is **clearly worse**. Three of td-e
 ## Hunch verdicts
 | # | Hunch | Verdict | Evidence |
 |---|---|---|---|
-| H260 | Expectations with R² 0.20 to 0.80 matter most (CEO 25%) | **failed** (closed 2026-12-17, W39) | over-expected measures that pay on the yardstick: play level 0 of 3 in the band, 3 of 15 outside; game sums 4 of 15 in, 1 of 3 outside. The ones that pay at both levels are the QB's dropback yards, success and first downs (+0.6% to +1.0%), whatever their R². Real? no. Pays? no |
+| H260 | Expectations with R² 0.20 to 0.80 matter most (CEO 25%) | **failed on helping a forecast** (closed 2026-12-17, W39); **reopened 2026-12-22** on the CEO's meaning, stats that repeat, untested (N27) | over-expected measures that pay on the yardstick: play level 0 of 3 in the band, 3 of 15 outside; game sums 4 of 15 in, 1 of 3 outside. The ones that pay at both levels are the QB's dropback yards, success and first downs (+0.6% to +1.0%), whatever their R². Real? no. Pays? no |
 | H261 | Conditionals rescue too-random outcomes (CEO 35%) | failed (proposed by the exploration) | unchanged by the build |
 
 ## Findings
