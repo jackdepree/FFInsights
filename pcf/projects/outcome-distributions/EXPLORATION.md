@@ -302,3 +302,67 @@ The hold on I1056 was lifted after the pooled results above were read. The CEO's
 - **Average percentile is the wrong score for it:** when teammates really move together, chasing the top 1% costs average finish. The pass rule asks for a percentile gain, so it can't be met by a tool that works. The rule stays as written; read step 4 as unable to pass, and the top-1% rate as weak evidence either way.
 
 **H285 (tight end against WR1).** 671 of 920 QB-weeks have both. The smallest difference seen in 80% of worlds is about **30 points of relative effect** either way, and a null world's interval is ±15. Over the 15 set in the rules, so a miss is **"unclear"**, not "failed".
+
+### Results (2026-12-22)
+
+**Short answer: stacking pays for reaching top scores; tied draws don't beat a plain rule. Go for a lineup tool in v1 that uses the plain stacking rule, not tied draws.** 2022-2024, 46 weeks; the 2025 vault stayed closed. All relative effects are against the matched swap, with 90% intervals.
+
+**The matched swaps.** Price, projection and actual mean points came out level (mean points differ by 0.12 at most in every test, no interval excluding zero). 66-81% of lineups found a match.
+
+| Test (top-1% rate) | Stack vs swap | Relative | 2022 | 2023 | 2024 | Null worlds beaten |
+|---|---|---|---|---|---|---|
+| **QB + 1 receiver (main, I1055)** | 1.34% vs 0.94% | **+43% (+34 to +52)** | +54% | +41% | +34% | 19/19 |
+| QB + 2 receivers | 1.82% vs 1.02% | +78% (+54 to +103) | +118% | +63% | +48% | 19/19 |
+| Stack + opposing receiver (I1057) | 1.44% vs 1.26% | +15% (+6 to +24) | +21% | **+1%** | +25% | 19/19 |
+| Best ball, QB + 1 on the roster | 1.08% vs 0.91% | +19% (+14 to +24) | +26% | +19% | +11% | 19/19 |
+
+- **Top 5%:** +18%, +32%, +8%, +9% in the same order, all clear of zero.
+- **Beating the middle lineup:** nothing for one receiver (-0.2%, -0.8 to +0.3) or the opposing receiver; **two receivers lose a little** (-1.8%, -3.1 to -0.5). This target had almost no power.
+- Against raw pairs, the size makes sense: a QB and his receiver are both in their top tenth 3.3% of the time against 1.1% if unrelated.
+
+**Step 4, the lineup picker (150 picks a week from a pool holding every stack shape).**
+
+| | Average percentile | Top-1% rate | Top-5% rate |
+|---|---|---|---|
+| Tied draws | 61.5 | 3.48% | 12.4% |
+| Independent draws | 62.3 | 3.39% | 12.6% |
+| Plain rule | 60.8 | 3.58% | 12.3% |
+
+- Tied against independent: percentile -0.80 (-1.25 to -0.33), top 1% +0.09 (-0.16 to +0.32). By season, top 1% is -0.17, -0.04, +0.52.
+- Tied against the plain rule: percentile +0.72 (-0.21 to +1.64), top 1% -0.10 (-0.64 to +0.42). **A tie, so the plain rule wins.**
+- Tied picks moved toward two-receiver stacks (42% against 26%), far less than in the planted worlds (81%).
+- **The percentile pass rule was wrong** (my rule): under a planted tie, the working method lowers average percentile. The top-1% rate was the right score and was weak with these picks, so "tied draws don't help" is not proved; they are not shown to help.
+
+**H285: tight end stacks against WR1 stacks (the CEO's hunch). Proposed: held.**
+
+| Top-1% rate | Stack vs own swap | Relative | Extra rate |
+|---|---|---|---|
+| QB + TE1 | 1.29% vs 0.92% | +41% (+27 to +54) | +0.37 |
+| QB + WR1 | 1.37% vs 1.08% | +27% (+14 to +40) | +0.29 |
+
+- **TE1 minus WR1: +14 points of relative effect (-6 to +34).** At least level, which is the pass rule. Top 5%: +5 (-4 to +14). Middle: +0.6 (-1.7 to +2.9).
+- By season, top 1%: +16, -2, +30. Not shown to be *better*: the test only sees differences of about 30.
+- **Reason (a), touchdowns are a bigger share of a tight end's points: no.** TE1 22.1%, WR1 22.3% (difference -0.2, -2.4 to +1.9). A TE1 scores fewer points (8.4 against 12.2) and fewer touchdowns (0.31 against 0.45) in the same proportion.
+- **Reason (b), the QB does better when the tight end scores: no.** QB points above projection:
+
+| Who caught a touchdown | Games | With all his points | Without those touchdown passes |
+|---|---|---|---|
+| Only TE1 | 118 | +4.4 | -0.3 |
+| Only WR1 | 189 | +5.3 | +0.4 |
+| Both | 55 | +9.4 | +0.5 |
+| Neither | 305 | +0.5 | +0.5 |
+
+  Only TE1 minus only WR1: -0.8 (-2.0 to +0.3); the test could see about 1.7 points. Without the touchdown passes themselves, the QB scores no better in any kind of game.
+
+**The case against.**
+- **Prices are a stand-in** (from ECR rank). Real salaries could price a QB's receivers differently and shrink or grow every edge.
+- **The field is random lineups.** Real contest fields stack heavily, so the top-1% edge in a real contest is likely much smaller, and nothing here says anything about money: no payouts, no ownership.
+- **The base rates are small.** +43% is 0.4 points of percentage.
+- **Stacking falls season by season** (+54%, +41%, +34%; best ball +26%, +19%, +11%). Three seasons can't say whether that's a trend.
+- **I1057 rests on two seasons;** 2023 shows nothing.
+- **H285's pass rule is easy:** "at least level" passes with a comparison this noisy unless the tight end is far worse. The two reasons behind it both failed, and round one's miss correlations pointed the other way (QB with TE1 +.21, WR1 +.32).
+- The pooled "receiver" includes every WR and TE in the pool, not only starters.
+
+**Go or no-go for a lineup tool in v1: go, as the plain stacking rule** (stack the QB with his best receiver, then pick by projection; offer a second receiver for top-heavy contests). Step 4 didn't pass, step 1 did, which is the rule written beforehand. No tied draws in v1.
+
+**Not done:** tied draws in best-ball picking (only the swap), and no contest payouts. No new measure for `CONSISTENCY.md`, no new idea (I1058 is free).
