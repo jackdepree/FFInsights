@@ -55,6 +55,23 @@ Dependencies point down, or sideways within a layer (for example, context feeds 
   - A retrospective output feeds an in-season model only from *completed* seasons, as a prior.
   - "Play-level" or "within a game" describes the level of detail an expert works at, computed after the game. Live in-game prediction is still a non-goal (`docs/VISION.md`).
 
+## Axioms
+
+What our tests keep saying, across every project. Start from these, and test anything that goes against them. Evidence and what would change our mind: [`projects/AXIOMS.md`](projects/AXIOMS.md). Each retro tries to break two.
+
+1. **How a player is used travels with him; how efficient he is mostly doesn't.** A back's carry share is the exception: it belongs to his backfield.
+2. **Playing time and volume are forecastable; efficiency barely is.**
+3. **Pull every rate toward the position's average,** harder when the sample is small.
+4. **Elo and the closing line already know most team-level facts.** A new team input rarely moves the margin.
+5. **"A matters only when B" almost never pays.** Test plain A first.
+6. **Traits hold up from exploration to build; gains shrink,** often to a fifth.
+7. **A lineman's numbers belong to his line.**
+8. **Clutch play and touchdowns beyond expected are luck,** not traits.
+9. **A starting quarterback's absence shows on the scoreboard; other absences are smaller than they look.**
+10. **Free data can't say who blocked whom, or who covered whom, on a play.** Claims that need it usually fail.
+11. **A complex model usually ties a simple one.** Blending two different kinds of model can add a little.
+12. **A player's range comes from his position and projection,** not from a boom-or-bust label.
+
 ## How we work together
 
 **Roles.** The CEO owns the vision, product calls and football calls, and brings the originality: football hunches and taste. Claude acts as the principal engineer and data scientist. It brings the conventional best practice and does the technical work: code structure, refactors, libraries, data, statistics, and model choice within a layer. The market and the consensus are already the average, so PCF's edge has to come from being different *and* right: the CEO's ideas make it different, and strict testing keeps it right (`docs/VISION.md`).
@@ -95,7 +112,7 @@ Both kinds go in [`projects/CONSISTENCY.md`](projects/CONSISTENCY.md):
 2. **Score the predictions** made at the last retro and since (verdicts against confidences, sizes against expected sizes), for the CEO and for Claude. **And measure the process** (retro 5, W18, the CEO, 2026-11-27: "how much usage or tokens each project and exploration or each idea costs ... how often a result changes during a spot check or during a re-run"): the tokens each project, exploration and idea cost (from Claude Code's local session transcripts, charged by the folder the work ran in; only the totals are committed. Costs per idea aren't logged: the CEO, 2026-11-28: "No we can not log idea costs, not necessary"), and how often a result changed at the CEO's spot-check or at a re-run (rehearsal, the earlier-seasons check, the vault).
 3. **Run the quick groups:** the cheap ideas from step 1, a group at a time, highest-confidence first. Quick work that needs new features or harness runs isn't run in the retro: it goes to the build chat as a named batch, with a short brief (retro 3, W7, accepted 2026-11-23).
 4. **Update the patterns:** which kinds of bets hold, which fail, and where the gains were. A pattern is a hypothesis until it predicts verdicts in advance.
-5. **Rehearsal** (retro 4, W10): re-read the findings table against everything learned since the last retro. A finding a later result contradicts is marked unclear (both rows note it), and the two or three findings that later work leans on most are re-run cheaply where they can be.
+5. **Rehearsal** (retro 4, W10): re-read the findings table against everything learned since the last retro. A finding a later result contradicts is marked unclear (both rows note it), and the two or three findings that later work leans on most are re-run cheaply where they can be. Then try to break two axioms (retro 14, W66), and update `AXIOMS.md`.
 6. **Dreaming** (retro 4, W10, the CEO, 2026-11-25: "just look at the patterns and say, okay, well, these worked, so can we make some really cool ideas from our past ideas ... really creative, really abstract, really new and fun and different"): Claude reads all three logs, ideas, findings and hunches (they already consolidate what we've learned), and writes new ideas from them, outside the normal explore, brief and build path and not tied to any project. Each goes in `IDEAS.md` with its odds and the origin tag `dream, retro N`, so later retros can score dreamed ideas against the rest. **At least 8 dreams a retro, with no cap** (retro 7, W25, the CEO, 2026-12-01: "Yes I would approve to appropriately change the process to increase the number of ideas that come out of each retro (dream)"). At least one dream comes through each lens:
    - (a) a pattern that pays, taken to a level it hasn't reached;
    - (b) a failed bet or killed idea flipped: what its failure says is true instead;
@@ -211,6 +228,7 @@ pcf/
     HUNCHES.md        the scoreboard of unconventional bets: what we tried against convention, and whether it held
     RETRO.md          the retro: patterns across hunches and ideas, predictions for open ones, how they scored, workflow changes
     CONSISTENCY.md    every measure we've built: does it repeat week to week and season to season (signal), or not (noise)?
+    AXIOMS.md         the evidence behind the twelve axioms above, and what would change our mind
     FINDINGS.md       the top of the findings hierarchy: one row per finding, and what to use or ignore per position, team and season
     _templates/       BRIEF.md and RESULTS.md templates
     <id>/             each project's EXPLORATION.md, BRIEF.md, RESULTS.md, explore/

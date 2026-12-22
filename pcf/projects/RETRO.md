@@ -27,7 +27,7 @@
 **Why now:** the fourth-batch rule (N24, D13, N25 and N26 ran since retro 13). The CEO, 2026-12-22: "yes, let's start retro 14".
 
 **How it ran:**
-- A Sonnet session did steps 1, 2, step 3's list and step 5: `retro/retro14_draft.md` and `retro/explore/retro14_*`, on `claude/retro14-sort-9fc5ee` (195e771) until the CEO's yes to merge it here.
+- A Sonnet session did steps 1, 2, step 3's list and step 5: `retro/retro14_draft.md` and `retro/explore/retro14_*`, on `claude/retro14-sort-9fc5ee` (195e771), merged here on 2026-12-22 with the CEO's yes.
 - The strategy chat (Opus) wrote the rest. A Sonnet reader scored the dreams blind.
 - N25 and N26 are counted here but still wait for the CEO's approval to reach `main`.
 
@@ -163,7 +163,7 @@ The CEO's words, what the AI labs publish and the simulation are in [`retro/retr
 - **Pitches:** N (`prices`) and P (`team-intent`) are picked and in the registry as `idea`; team intent is for later ("a very interesting expert that we should do in the future"). O (`absence`) isn't picked: "I feel like we already have an absence expert because we have the availability expert ... To me, that's not very attractive as a project."
 - **Dreaming:** Opus dreams, Sonnet writes the tests. In `CLAUDE.md`.
 - **W65 (fresh chats at each retro): rejected.** "I don't want to be burdened with starting chat sessions over and over ... I just want to have one chat session that just reads the Claude MD, knows what it's supposed to do". The two chats stay.
-- **W66 (axioms): open.** The CEO asked for an explanation first: "we already have a couple markdown files that kind of do that ... as long as the axioms are short".
+- **W66 (axioms): accepted, shorter.** Twelve lines in `CLAUDE.md`, the evidence in [`AXIOMS.md`](AXIOMS.md). The CEO, after an explanation: "you can write the 12 axioms into Claude MD and then just keep a note somewhere ... we can always change that."
 - **W67 (one funnel pilot): accepted, once.** Design in [`retro/haiku_pilot.md`](retro/haiku_pilot.md).
 - **W68 (list what's proven but not shipped): accepted.** "I think that's very valuable because the retros is really trying to keep us on track." In `CLAUDE.md`.
 - **N27:** takes I340 and I342, has H260 at the CEO's 20%, and is cleared to run.
