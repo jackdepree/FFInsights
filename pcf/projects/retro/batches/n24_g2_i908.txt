@@ -1,0 +1,20 @@
+defense-seasons with a response rate (12 personnel, 8+ games): 288; league 12-personnel 5+DB share by season: 2016:0.25 2017:0.21 2018:0.35 2019:0.39 2020:0.44 2021:0.47 2022:0.43 2023:0.50 2024:0.46
+  the response rate repeats season to season at r +0.549 (256 pairs, raw rate)
+tight end-games 5,354 (2017-2024); response sd 0.229; share mean 0.124 sd 0.086; r(share, response) -0.0205
+
+share: 4,137 held-out rows, gain -0.13% (90% -0.36 to +0.09); best of 19 shuffled-opponent copies +0.00%; beats all: False
+   by season: 19:+0.34 20:-0.06 21:-0.54 22:-0.44 23:-0.06 24:-0.00
+   slope on the response alone, all rows: -0.0016 per sd of response (share points x100 = -0.16)
+
+yards: 4,137 held-out rows, gain -0.10% (90% -0.35 to +0.15); best of 19 shuffled-opponent copies +0.07%; beats all: False
+   by season: 19:-0.18 20:-0.81 21:+0.26 22:-0.04 23:+0.11 24:+0.01
+   slope on the response alone, all rows: -1.1305 per sd of response (yards)
+
+W37 plant -2.0 share points per sd: found slope -2.16 (unplanted -0.16); gain +9.36% (90% +7.70 to +11.02)
+
+W37 plant -0.5 share points per sd: found slope -0.66 (unplanted -0.16); gain +0.69% (90% +0.09 to +1.26)
+
+W37 plant -0.2 share points per sd: found slope -0.36 (unplanted -0.16); gain +0.05% (90% -0.31 to +0.41)
+nothing planted (share shuffled among rows): gain -0.09% (90% -0.27 to +0.08); slope -0.05
+
+PASS RULE (share: gain interval above 0 and above the best of 19 copies): no

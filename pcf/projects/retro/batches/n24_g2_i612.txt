@@ -1,0 +1,32 @@
+expectation rows 150,259 (2017-2022 refit by season; 2023-2024 saved)
+plays 143,367; mean air yards 7.95; with a prior for the passer 459 passer-seasons, receivers 2595 receiver-seasons
+  the priors alone: r with air yards, passer +0.036, receivers +0.027; expectation +0.201
+
+Both new columns beside the expectation:
+  passer's and receivers' earlier depth: 108344 rows, gain +0.10% (90% +0.05 to +0.14); held-out r of the new fit +0.208, of the base +0.206
+      by season: 19:+0.2 20:+0.0 21:+0.2 22:+0.1 23:-0.1 24:+0.1
+      19 shuffled copies: best +0.00%; observed beats all: True
+      clear (interval above 0, beats the copies): YES
+
+The passer's alone:
+  passer's earlier depth: 108344 rows, gain +0.09% (90% +0.05 to +0.13); held-out r of the new fit +0.208, of the base +0.206
+      by season: 19:+0.2 20:+0.0 21:+0.2 22:+0.1 23:-0.1 24:+0.1
+      clear (interval above 0, beats the copies): YES
+
+The receivers' alone:
+  receivers' earlier depth: 108344 rows, gain +0.02% (90% +0.00 to +0.04); held-out r of the new fit +0.206, of the base +0.206
+      by season: 19:+0.1 20:+0.0 21:+0.0 22:+0.0 23:-0.0 24:+0.0
+      clear (interval above 0, beats the copies): YES
+  planted-effect check (W37):
+    [planted]   planted: 108344 rows, gain +2.20% (90% +2.04 to +2.35); held-out r of the new fit +0.146, of the base +0.008
+    [planted]       by season: 19:+3.1 20:+2.4 21:+2.1 22:+1.8 23:+2.0 24:+1.8
+    [planted]       19 shuffled copies: best +0.01%; observed beats all: True
+    [planted]       clear (interval above 0, beats the copies): YES
+    -> planted: gain +2.20%, clear True
+    [noise only]   noise only: 108344 rows, gain -0.01% (90% -0.02 to -0.00); held-out r of the new fit -0.002, of the base +0.002
+    [noise only]       by season: 19:-0.1 20:+0.0 21:-0.0 22:-0.0 23:-0.0 24:+0.0
+    [noise only]       19 shuffled copies: best +0.00%; observed beats all: False
+    [noise only]       clear (interval above 0, beats the copies): no
+    -> noise only: gain -0.01%, clear False
+
+PASS RULE (gain above 0 with the interval above 0, above the best copy, at most 1 of 6 seasons negative): YES (1 negative seasons)

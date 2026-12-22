@@ -1,0 +1,60 @@
+
+air_yards_exp [live rungs, saved frames] plays 37,689; share of squared error removed (points): trees 18.160, linear 16.974, blend 17.980
+  blend minus trees: -0.18 pts (90% -0.30 to -0.07)
+  linear minus trees: -1.19 pts (90% -1.42 to -0.97)
+  top tenth by trees: actual 12.67; trees 13.03, linear 11.58, blend 12.30
+    2023: blend minus trees -0.240 pts
+    2024: blend minus trees -0.117 pts
+  W37 planted: truth moved halfway toward the linear rung: blend minus trees +0.65 pts (90% +0.52 to +0.76) (direct sum +0.647)
+  W37 nothing planted: truth = trees + shuffled noise: blend minus trees -0.50 pts (90% -0.60 to -0.40) (direct sum -0.500)
+
+air_yards_exp [situation rungs, saved frames] plays 37,689; share of squared error removed (points): trees 4.264, linear 3.716, blend 4.309
+  blend minus trees: +0.05 pts (90% -0.07 to +0.16)
+  linear minus trees: -0.55 pts (90% -0.79 to -0.32)
+  top tenth by trees: actual 11.53; trees 11.82, linear 10.48, blend 11.15
+    2023: blend minus trees +0.133 pts
+    2024: blend minus trees -0.048 pts
+  W37 planted: truth moved halfway toward the linear rung: blend minus trees +0.69 pts (90% +0.56 to +0.80) (direct sum +0.688)
+  W37 nothing planted: truth = trees + shuffled noise: blend minus trees -0.37 pts (90% -0.46 to -0.27) (direct sum -0.370)
+
+time_to_throw_exp [live rungs, saved frames] plays 18,484; share of squared error removed (points): trees 17.353, linear 16.009, blend 17.198
+  blend minus trees: -0.16 pts (90% -0.32 to +0.02)
+  linear minus trees: -1.34 pts (90% -1.68 to -1.00)
+  top tenth by trees: actual 3.34; trees 3.36, linear 3.30, blend 3.33
+    2024: blend minus trees -0.155 pts
+  W37 planted: truth moved halfway toward the linear rung: blend minus trees +0.88 pts (90% +0.69 to +1.08) (direct sum +0.883)
+  W37 nothing planted: truth = trees + shuffled noise: blend minus trees -0.44 pts (90% -0.60 to -0.29) (direct sum -0.444)
+
+time_to_throw_exp [situation rungs, saved frames] plays 18,484; share of squared error removed (points): trees 1.213, linear 0.682, blend 1.286
+  blend minus trees: +0.07 pts (90% -0.08 to +0.24)
+  linear minus trees: -0.53 pts (90% -0.83 to -0.20)
+  top tenth by trees: actual 2.97; trees 2.96, linear 2.81, blend 2.89
+    2024: blend minus trees +0.072 pts
+  W37 planted: truth moved halfway toward the linear rung: blend minus trees +0.75 pts (90% +0.59 to +0.93) (direct sum +0.752)
+  W37 nothing planted: truth = trees + shuffled noise: blend minus trees -0.33 pts (90% -0.47 to -0.19) (direct sum -0.327)
+
+air_yards_exp [earlier 2017-2022 situation rungs] plays 112,570; share of squared error removed (points): trees 3.919, linear 3.106, blend 3.772
+  blend minus trees: -0.15 pts (90% -0.21 to -0.09)
+  linear minus trees: -0.81 pts (90% -0.93 to -0.70)
+  top tenth by trees: actual 11.68; trees 11.75, linear 10.44, blend 11.09
+    2017: blend minus trees +0.149 pts
+    2018: blend minus trees -0.140 pts
+    2019: blend minus trees -0.237 pts
+    2020: blend minus trees -0.223 pts
+    2021: blend minus trees -0.179 pts
+    2022: blend minus trees -0.250 pts
+  W37 planted: truth moved halfway toward the linear rung: blend minus trees +0.37 pts (90% +0.31 to +0.43) (direct sum +0.374)
+  W37 nothing planted: truth = trees + shuffled noise: blend minus trees -0.26 pts (90% -0.31 to -0.21) (direct sum -0.264)
+
+time_to_throw_exp [earlier 2017-2022 situation rungs] plays 112,583; share of squared error removed (points): trees 1.922, linear 1.261, blend 1.821
+  blend minus trees: -0.10 pts (90% -0.15 to -0.05)
+  linear minus trees: -0.66 pts (90% -0.77 to -0.55)
+  top tenth by trees: actual 3.09; trees 3.03, linear 2.90, blend 2.96
+    2017: blend minus trees +0.225 pts
+    2018: blend minus trees +0.006 pts
+    2019: blend minus trees -0.125 pts
+    2020: blend minus trees -0.178 pts
+    2021: blend minus trees -0.257 pts
+    2022: blend minus trees -0.231 pts
+  W37 planted: truth moved halfway toward the linear rung: blend minus trees +0.36 pts (90% +0.31 to +0.42) (direct sum +0.361)
+  W37 nothing planted: truth = trees + shuffled noise: blend minus trees -0.23 pts (90% -0.28 to -0.19) (direct sum -0.232)

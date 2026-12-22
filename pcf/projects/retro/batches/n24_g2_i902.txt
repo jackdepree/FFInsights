@@ -1,0 +1,20 @@
+WR/TE with 40+ targets in t-1 and a stats row in t: 1884; on a team with a new head coach: 393; with a card (seen): 87
+rows 393; seasons 2010-2024; lean sd 12.7 thousandths of pass rate; lean is zero for 306 rows
+  yards sd 407; r(yards, last yards) +0.590; r(yards, share x volume) +0.560; r(residual of those, card) shown below
+
+test seasons 2019-2024: 165 held-out rows, share x lean x plays beside last yards and share x team volume: gain -0.02% (90% -0.07 to +0.02); best of 19 shuffled-lean copies +0.61%; beats all: False
+   by season: 19:-0.0 20:-0.1 21:-0.0 22:+0.0 23:-0.0 24:+0.0
+
+earlier seasons 2013-2018: 160 held-out rows, share x lean x plays beside last yards and share x team volume: gain -3.53% (90% -7.51 to -0.52); best of 19 shuffled-lean copies +1.52%; beats all: False
+   by season: 13:-8.3 14:-2.5 15:-4.0 16:+0.0 17:+0.1 18:+0.0
+  cards only (87 rows in all), test seasons 2019-2024: 31 held-out rows, gain -0.15% (90% -0.75 to +0.57)
+  cards only (87 rows in all), earlier seasons 2013-2018: 19 held-out rows, gain -5.10% (90% -17.22 to -0.73)
+
+W37 plant: +40 attempts for the 38 rows whose new coach has a positive lean; mean added yards on those rows 49.7 (his target share x last season's yards per target x 40)
+  plant x1 (40 attempts), test seasons 2019-2024: with the plant gain +0.07% (90% -0.14 to +0.29) (without -0.02% (90% -0.07 to +0.02)); the new fit raises its forecast on planted rows by 5.4 yards on average, against 48.9 planted
+  plant x1 (40 attempts), earlier seasons 2013-2018: with the plant gain -3.55% (90% -7.96 to -0.16) (without -3.53% (90% -7.51 to -0.52)); the new fit raises its forecast on planted rows by 117.6 yards on average, against 52.4 planted
+  plant x5 (200 attempts), test seasons 2019-2024: with the plant gain +1.41% (90% -0.11 to +3.17) (without -0.02% (90% -0.07 to +0.02)); the new fit raises its forecast on planted rows by 31.9 yards on average, against 244.5 planted
+  plant x5 (200 attempts), earlier seasons 2013-2018: with the plant gain -1.57% (90% -8.88 to +4.29) (without -3.53% (90% -7.51 to -0.52)); the new fit raises its forecast on planted rows by 177.0 yards on average, against 262.2 planted
+  nothing planted (yards shuffled among rows): gain +0.13% (90% -0.42 to +0.71)
+
+PASS RULE (test-seasons gain interval above 0, no reversal on 2013-2018 (its interval not below 0), above the best copy): no
