@@ -1,0 +1,8 @@
+expected-lift score by cluster: {0: np.float64(0.54), 1: np.float64(0.24), 2: np.float64(0.82), 3: np.float64(0.86), 4: np.float64(0.02), 5: np.float64(0.25), 6: np.float64(0.53), 7: np.float64(0.5), 8: np.float64(0.79), 9: np.float64(0.53)}
+planting on cluster 3 | members in 2024: 92 | expected lift per planted point (baseline knows position): 0.86
+  planted +0.0: 2024 gain +5.97% (90% +3.74 to +8.61); mean lift for members +0.53 (expected about +0.00)
+     labels shuffled: 2024 gain -0.17%
+  planted +1.0: 2024 gain +9.34% (90% +5.27 to +13.77); mean lift for members +1.04 (expected about +0.86)
+     labels shuffled: 2024 gain -0.12%
+  planted +2.0: 2024 gain +14.24% (90% +8.22 to +20.26); mean lift for members +1.56 (expected about +1.71)
+     labels shuffled: 2024 gain -0.12%

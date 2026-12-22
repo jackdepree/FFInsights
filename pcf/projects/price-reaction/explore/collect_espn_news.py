@@ -1,6 +1,6 @@
 """Live collector: ESPN's NFL news, player injury notes and transactions, with the time we first saw each one.
 
-For the `prices` expert (the CEO, 2026-12-22: "I think we should start collecting ESPN's news and feed each week").
+For the `price-reaction` expert (first named `prices`) (the CEO, 2026-12-22: "I think we should start collecting ESPN's news and feed each week").
 The feeds keep only recent items (about a day of league news, about two weeks of a team's, one current note a player),
 so they are saved as collected data, in the private pcf-data repo (rule g's exception).
 

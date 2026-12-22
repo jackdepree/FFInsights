@@ -1,0 +1,14 @@
+deals 4929 | movers 2678 | re-signed 2251 | missing next-season rows (replacement) 1138
+  all deals: mover effect -0.062 sd of value (90% -0.094 to -0.024), n 4929
+  without QB: mover effect -0.061 sd of value (90% -0.097 to -0.031), n 4728
+  only players who played in the signing season: mover effect -0.074 sd of value (90% -0.113 to -0.028), n 3791
+  deals of 1% of the cap or more: mover effect -0.069 sd of value (90% -0.149 to +0.012), n 1814
+  deals of 3% of the cap or more: mover effect -0.030 sd of value (90% -0.183 to +0.145), n 725
+by signing year: {2018: np.float64(-0.163), 2019: np.float64(0.008), 2020: np.float64(-0.244), 2021: np.float64(-0.053), 2022: np.float64(0.096), 2023: np.float64(-0.094)}
+raw gap, no controls: movers -0.227 vs re-signed -0.062 sd of value
+matched on position and pay quintile: weighted mover gap -0.096
+
+--- shuffled and planted checks ---
+  mover label shuffled within position-year, nothing planted: mean +0.003, 5th to 95th pct -0.029 to +0.033
+  planted -0.10 on top of the real effect: found -0.162 (real -0.062, so expected -0.162)
+  planted -0.25 on top of the real effect: found -0.312 (real -0.062, so expected -0.312)

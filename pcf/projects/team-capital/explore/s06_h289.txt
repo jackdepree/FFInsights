@@ -1,0 +1,39 @@
+rows 3018 {2019: 573, 2020: 580, 2021: 481, 2022: 463, 2023: 454, 2024: 467} | widest fifth rows 606
+share played in s: all 0.77, widest fifth 0.78
+
+=== noise ceiling (next season's value, z) ===
+  sd of y 1.12; last season's z vs y: r 0.59; hindsight (add season s plays as an oracle): see below
+  ours alone, ridge: R2 0.379
+  oracle that knows who plays in s: R2 0.415 (the room playing time holds)
+  fitting noise of the widest-fifth gain, trees, 6 seeds+orders: mean 2.83, sd 0.86
+
+=== planted checks ===
+  planted +0.0 sd per sd of unexplained pay: widest fifth +2.11% (90% -1.77 to +5.71), all rows +1.92%; rough expected in the fifth ~+0.00% from the planted part alone (plus the real +2.1% already there)
+  planted +0.1 sd per sd of unexplained pay: widest fifth +8.21% (90% +3.08 to +13.23), all rows +4.97%; rough expected in the fifth ~+3.53% from the planted part alone (plus the real +2.1% already there)
+  planted +0.2 sd per sd of unexplained pay: widest fifth +16.73% (90% +10.73 to +22.95), all rows +9.22%; rough expected in the fifth ~+14.13% from the planted part alone (plus the real +2.1% already there)
+  pay shuffled within position-season, nothing planted: widest-fifth gain mean -0.12% , range -0.77 to +0.23
+  pay shuffled, +0.2 planted on the real pay (should be lost): mean -0.07%
+
+=== H289 (pass rule: pay adds to ours in the widest fifth, held-out seasons, interval above zero) ===
+  [ridge] widest fifth: +2.11% of squared error (90% -2.08 to +5.99), n 375; by season 2021:+6.1, 2022:-4.2, 2023:+4.0, 2024:+3.4
+  [ridge] all rows: +1.92% of squared error (90% +0.73 to +3.09), n 1865; by season 2021:+2.6, 2022:+2.2, 2023:+1.9, 2024:+0.9
+  [ridge] the other four fifths: +1.88% of squared error (90% +0.86 to +2.97), n 1490; by season 2021:+2.0, 2022:+3.7, 2023:+1.4, 2024:+0.3
+  [ridge] widest fifth, pay above value: -0.31% of squared error (90% -4.82 to +4.25), n 209; by season 2021:+4.6, 2022:-5.2, 2023:+2.2, 2024:-2.8
+  [ridge] widest fifth, pay below value: +10.87% of squared error (90% +2.59 to +20.01), n 166; by season 2021:+10.0, 2022:-1.6, 2023:+24.1, 2024:+19.0
+  [gbm] widest fifth: +3.90% of squared error (90% -1.93 to +9.19), n 375; by season 2021:+3.6, 2022:+1.0, 2023:+5.1, 2024:+5.5
+  [gbm] all rows: +1.47% of squared error (90% -1.09 to +3.96), n 1865; by season 2021:+3.5, 2022:+4.4, 2023:-1.0, 2024:-0.9
+  [gbm] the other four fifths: +0.95% of squared error (90% -1.98 to +3.74), n 1490; by season 2021:+3.4, 2022:+5.2, 2023:-2.6, 2024:-2.4
+  [gbm] widest fifth, pay above value: +1.96% of squared error (90% -5.00 to +8.53), n 209; by season 2021:+2.3, 2022:+1.8, 2023:+2.7, 2024:+0.7
+  [gbm] widest fifth, pay below value: +11.39% of squared error (90% -1.45 to +21.74), n 166; by season 2021:+7.0, 2022:-1.0, 2023:+30.5, 2024:+21.2
+by position (ridge, widest fifth):
+  DB: -10.49% of squared error (90% -18.92 to +1.31), n 78; by season 2021:-19.8, 2022:-7.5, 2023:-18.0, 2024:-7.6
+  DL: +9.54% of squared error (90% +0.55 to +15.89), n 47; by season 2021:+2.8, 2022:+19.6, 2023:+8.6, 2024:+3.2
+  LB: -14.45% of squared error (90% -39.91 to +21.03), n 34; by season 2021:+9.7, 2022:-32.9, 2023:-106.6, 2024:-43.6
+  OL: +0.25% of squared error (90% -6.74 to +9.91), n 96; by season 2021:+7.2, 2022:-11.3, 2023:+2.5, 2024:+7.0
+  QB: +21.29% of squared error (90% +3.72 to +33.85), n 12; by season 2021:+42.0, 2022:+31.4, 2023:-15.5, 2024:+28.9
+  RB: +12.05% of squared error (90% +3.45 to +18.81), n 39; by season 2021:+9.9, 2022:+7.0, 2023:+14.8, 2024:+15.8
+  TE: +5.68% of squared error (90% -5.43 to +16.48), n 30; by season 2021:+69.7, 2022:-61.0, 2023:+51.6, 2024:+4.9
+  WR: +4.58% of squared error (90% -4.95 to +11.86), n 39; by season 2021:+11.0, 2022:-38.2, 2023:+13.6, 2024:-0.2
+without quarterbacks, widest fifth:
+  no QB: +1.57% of squared error (90% -2.43 to +5.87), n 363; by season 2021:+5.5, 2022:-5.1, 2023:+4.5, 2024:+2.1
+  only players who played in s, widest fifth: +1.26% of squared error (90% -2.84 to +5.07), n 303; by season 2021:+4.5, 2022:-5.1, 2023:+2.8, 2024:+3.8

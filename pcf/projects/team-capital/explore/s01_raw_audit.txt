@@ -1,0 +1,158 @@
+raw rows 54343 | after dropping exact repeats 50178 | repeats 4165
+no gsis_id: 3553 (6.5%) | no position group (K/P/LS): 1989
+kind
+veteran               25622
+practice squad        14202
+rookie (undrafted)     5553
+rookie (drafted)       4801
+
+veteran deal types:
+ ctype
+SFA           14886
+UFA            4814
+NaN            2010
+Extension      1233
+ERFA           1144
+Other           679
+RFA             639
+Franchise       198
+Transition       13
+                  6
+
+deals by year signed and kind
+ kind         practice squad  rookie (drafted)  rookie (undrafted)  veteran
+year_signed                                                               
+2010                     35               107                  27      222
+2011                     67               263                  45      294
+2012                     95               259                  29      397
+2013                     96               265                  38      483
+2014                    167               266                  38      651
+2015                    156               239                  52     1063
+2016                    147               239                  87     1543
+2017                    791               262                 578     1857
+2018                    776               266                 598     1871
+2019                    754               260                 614     2017
+2020                   1579               256                 476     1654
+2021                   1611               263                 309     2078
+2022                   1644               262                 519     1950
+2023                   1529               260                 514     1892
+2024                   1601               262                 492     1927
+2025                   1608               260                 528     1986
+2026                   1436               260                 499     1926
+
+veteran deals by year and group
+ grp           DB   DL   LB   OL  QB   RB   TE   WR
+year_signed                                       
+2011          55   56   27   54  18   29   17   33
+2012          68   75   48   67  29   41   17   43
+2013          99   92   44   89  39   35   24   45
+2014         142  132   56  105  31   51   29   85
+2015         206  196  112  138  72   92   71  142
+2016         302  266  162  240  63  135  105  204
+2017         296  336  192  311  73  159  136  250
+2018         367  307  158  320  68  155  125  277
+2019         359  360  201  339  85  149  154  278
+2020         338  291  147  260  75  128  121  209
+2021         384  355  187  328  92  161  154  281
+2022         359  345  173  322  83  140  144  282
+2023         349  357  166  317  86  143  129  255
+2024         360  366  173  311  81  146  119  282
+2025         418  375  158  320  95  131  133  268
+2026         362  355  170  286  75  152  151  274
+
+veteran deals by year and OTC position
+ position     QB   RB   WR   TE  LT  LG   C  RG  RT   ED  IDL   LB   CB    S
+year_signed                                                                
+2011         18   22   33   17   6  15  14   9  10   25   31   27   29   26
+2012         29   28   43   17   6  21  19  12   9   41   34   48   39   29
+2013         39   29   45   24  19  23  13  17  17   36   56   44   56   43
+2014         31   44   85   29  19  27  26  17  16   60   72   56   79   63
+2015         72   82  142   71  31  33  28  17  29   80  116  112  119   87
+2016         63  120  204  105  62  60  43  30  45  114  152  162  174  128
+2017         73  136  250  136  75  66  59  60  51  162  174  192  178  118
+2018         68  131  277  125  53  68  63  69  67  144  163  158  217  150
+2019         85  131  278  154  62  78  62  71  66  157  203  201  206  153
+2020         75  117  209  121  43  48  55  60  54  122  169  147  197  141
+2021         92  148  281  154  62  64  65  70  67  148  207  187  241  143
+2022         83  123  282  144  57  57  62  73  73  130  215  173  218  141
+2023         86  129  255  129  67  60  55  55  80  133  224  166  216  133
+2024         81  136  282  119  73  65  50  53  70  162  204  173  223  137
+2025         95  122  268  133  72  61  54  54  79  182  193  158  270  148
+2026         75  144  274  151  66  63  51  48  58  180  175  170  215  147
+
+missing: apy_cap_pct 0.0 | draft_year (veteran, 2016+) 0.001628167294189478
+years length (veteran 2016-24) median 1.0
+share of deals above 1% of cap, by kind (2016-24):
+                      count  mean   std  min  25%  50%  75%   max
+kind                                                             
+practice squad      10432.0  0.11  0.03  0.0  0.1  0.1  0.1   0.4
+rookie (drafted)     2330.0  0.73  0.68  0.3  0.4  0.5  0.7   5.0
+rookie (undrafted)   4187.0  0.36  0.05  0.0  0.3  0.4  0.4   0.5
+veteran             16789.0  1.01  1.85  0.0  0.3  0.4  0.6  24.5
+
+veteran player-years with 2+ deals in the year: 2249 of 12662
+
+WAR player-seasons 15000  (2017-2024), players 4540
+veteran deals 2017-24 whose player appears in WAR history that season or the next: 69.7% of players
+
+veteran deals alive each season (signed terms): season, deals, sum of apy in $M, deals >= 1% of cap
+(2017, 2940, np.float64(6590.432317), 831)
+(2018, 3061, np.float64(7032.8199079999995), 814)
+(2019, 3015, np.float64(7679.978), 828)
+(2020, 2632, np.float64(7958.037529), 779)
+(2021, 2713, np.float64(8159.084915), 768)
+(2022, 2550, np.float64(8550.079383), 744)
+(2023, 2441, np.float64(8786.112407), 715)
+(2024, 2458, np.float64(10167.20729), 737)
+
+real rows:
+              player position team_ab  year_signed  years  value   apy  guaranteed  cap_pct     ctype               kind
+       Aaron Donald      IDL      LA         2014    4.0  10.14  2.53       10.14      1.9   Drafted   rookie (drafted)
+       Aaron Donald      IDL      LA         2018    6.0 135.00 22.50       50.00     12.7 Extension            veteran
+       Aaron Donald      IDL      LA         2022    3.0  95.00 31.67       46.50     15.2     Other            veteran
+Christian McCaffrey       RB     CAR         2017    4.0  17.24  4.31       17.24      2.6   Drafted   rookie (drafted)
+Christian McCaffrey       RB      SF         2020    4.0  64.06 16.02       30.06      8.1 Extension            veteran
+Christian McCaffrey       RB      SF         2024    2.0  38.00 19.00       24.00      7.4 Extension            veteran
+       Jalen Ramsey       CB     JAX         2016    4.0  23.35  5.84       23.35      3.8   Drafted   rookie (drafted)
+       Jalen Ramsey       CB     MIA         2020    5.0 100.00 20.00       43.70     10.1 Extension            veteran
+       Jalen Ramsey       CB     MIA         2024    3.0  72.30 24.10       24.24      9.4 Extension            veteran
+   Justin Jefferson       WR     MIN         2020    4.0  13.12  3.28       13.12      1.7   Drafted   rookie (drafted)
+   Justin Jefferson       WR     MIN         2024    4.0 140.00 35.00       88.74     13.7 Extension            veteran
+      Lamar Jackson       QB     BAL         2018    4.0   9.47  2.37        8.06      1.3   Drafted   rookie (drafted)
+      Lamar Jackson       CB     NYJ         2020    3.0   2.29  0.76        0.03      0.4      UDFA rookie (undrafted)
+      Lamar Jackson       CB     NYJ         2020    2.0   1.39  0.70        0.00      0.4       SFA            veteran
+      Lamar Jackson       CB     NYJ         2020    1.0   0.20  0.20        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     NYJ         2020    1.0   0.17  0.17        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     NYJ         2020    1.0   0.14  0.14        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     NYJ         2021    1.0   0.20  0.20        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     NYJ         2021    1.0   0.17  0.17        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     DEN         2022    2.0   1.76  0.88        0.00      0.4       SFA            veteran
+      Lamar Jackson       CB     CHI         2022    1.0   0.82  0.82        0.00      0.4       SFA            veteran
+      Lamar Jackson       CB     DEN         2022    1.0   0.21  0.21        0.00      0.1  Practice     practice squad
+      Lamar Jackson       QB     BAL         2023    5.0 260.00 52.00      135.00     23.1 Franchise            veteran
+      Lamar Jackson       QB     BAL         2023    1.0  32.42 32.42        0.00     14.4 Franchise            veteran
+      Lamar Jackson       CB      KC         2023    1.0   0.94  0.94        0.00      0.4       SFA            veteran
+      Lamar Jackson       CB     CAR         2023    1.0   0.24  0.24        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     CAR         2023    1.0   0.22  0.22        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     CAR         2024    1.0   0.98  0.98        0.00      0.4       SFA            veteran
+      Lamar Jackson       CB     ATL         2024    1.0   0.22  0.22        0.00      0.1  Practice     practice squad
+      Lamar Jackson       CB     ATL         2025    1.0   1.03  1.03        0.00      0.4       SFA            veteran
+      Micah Parsons       ED     DAL         2021    4.0  17.08  4.27       17.08      2.3   Drafted   rookie (drafted)
+      Micah Parsons       ED      GB         2025    4.0 186.00 46.50      120.00     16.7 Extension            veteran
+    Patrick Mahomes       QB      KC         2017    4.0  16.43  4.11       16.43      2.5   Drafted   rookie (drafted)
+    Patrick Mahomes       QB      KC         2020   10.0 450.00 45.00       63.08     22.7 Extension            veteran
+     Saquon Barkley       RB     NYG         2018    4.0  31.19  7.80       31.19      4.4   Drafted   rookie (drafted)
+     Saquon Barkley       RB     NYG         2023    1.0  10.09 10.09       10.09      4.5 Franchise            veteran
+     Saquon Barkley       RB     PHI         2024    3.0  37.75 12.58       26.00      4.9       UFA            veteran
+     Saquon Barkley       RB     PHI         2025    2.0  41.20 20.60       36.00      7.4 Extension            veteran
+       Travis Kelce       TE      KC         2013    4.0   3.13  0.78        0.70      0.6   Drafted   rookie (drafted)
+       Travis Kelce       TE      KC         2016    5.0  46.84  9.37       10.52      6.0 Extension            veteran
+       Travis Kelce       TE      KC         2020    4.0  57.25 14.31       21.00      7.2 Extension            veteran
+       Travis Kelce       TE      KC         2024    2.0  34.25 17.12       17.00      6.7     Other            veteran
+     Trent Williams       LT     WAS         2015    5.0  66.00 13.20       30.00      9.2 Extension            veteran
+     Trent Williams       LT      SF         2021    6.0 138.06 23.01       40.05     12.6       UFA            veteran
+     Trent Williams       LT      SF         2024    3.0  82.66 27.55       26.90     10.8 Extension            veteran
+        Tyreek Hill       WR      KC         2016    4.0   2.59  0.65        0.22      0.4   Drafted   rookie (drafted)
+        Tyreek Hill       WR      KC         2019    3.0  54.00 18.00       18.34      9.6 Extension            veteran
+        Tyreek Hill       WR     MIA         2022    4.0 120.00 30.00       52.54     14.4 Extension            veteran
+        Tyreek Hill       WR     MIA         2024    3.0  90.00 30.00       54.00     11.7 Extension            veteran
