@@ -137,3 +137,12 @@ A Sonnet 5.6 session, on its own branch. Report in `EXPLORATION.md`, scripts in 
 **Rules for every test:** a planted effect first (W37); 19 shuffled copies; the gain per season; coverage 75-85% beside any range-score gain; the obvious input beside each new one. H282's combinations and H281's pairings are named in the file before they are run, and the number tried is reported.
 
 New ideas start at I1028, hunches at H284, findings above every open branch.
+
+## The strategy chat's review of the exploration (2026-12-21)
+
+The exploration is on `claude/od-explore-41bfcf` (`EXPLORATION.md` there), not merged. The code was read: fits use earlier weeks only, ties leave each player's own range unchanged, the lineup rules were committed before scoring, and H283's re-planted check changed the plant, not the test. The proposed verdicts stand. Two things the report undersells:
+
+1. **R1's tie with ECR leaned on the bar's coarse ranges.** With the old ranges, R1 was +1.39% on the floor (q10) but -0.58% on the middle (q50) and -0.36% on the ceiling (-0.16% overall, a tie). Give both the smooth ranges and R1 is -0.79% (-1.33 to -0.31): behind, not tied. This bears on `fantasy-projections`: its ECR-free track ships if it *matches* ECR, and the answer now depends on which ranges the bar carries. The build's other gains (the opener, the net) aren't in this R1. The CEO decides the bar.
+2. **The lineup test barely offered stacks.** Of the 20,000 random lineups a week, 16% held a QB with one of his receivers, 1.0% a QB with two or more, and 2.2% a stack plus an opponent (every fourth week checked). Tying can't pick stacks that aren't there. So I1026 is untested in the form that matters, not a lean against ties. I1030 should build stacks on purpose, and find its planted effect first.
+
+Also: H279's "no receiver keeps it" rests on slopes from a few games per half, with no planted check on the repeat itself, so a small personal trait isn't ruled out ("unclear" is right). H280's clean number is +0.9 carries after halftime; the +2.3 includes the first half, when the defense and the carries happen together.
