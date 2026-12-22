@@ -1,6 +1,6 @@
 # The funnel pilot (W67)
 
-**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is finished (62 ideas). No Sonnet deep dive, control session or final read has run. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
+**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is finished (62 ideas). Round two is finished too (32 more ideas, 2026-12-22). The Sonnet deep dive is next; no control session or final read has run. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
 
 **The CEO's aim, 2026-12-22:** "we have a decent amount of breadth where we can test out, a lot of methodologies. We can test out different approaches to the data, different types of compression and expression ... we want cheap ways to test lots of different ways of approaching the problem, and then as they succeed under the low bar, we go deeper and deeper to see why it succeeded, does it actually succeed, and how can we make it even better and optimize it, and then we bring it to Opus after Sonnet does that".
 
@@ -165,6 +165,32 @@ The last turn:
 | r2-4 | **Free:** two winners combined in a new way, or something nobody has tried |
 
 Shared brief: [`funnel/HAIKU2.md`](funnel/HAIKU2.md). **Claude's odds, before any score:** at least one idea passes the 98% gate: 35%. The best one adds +0.15% (80% -0.05% to +0.5%).
+
+### Step 2 is done (2026-12-22): one large find, two smaller leads
+
+**32 ideas, 14 through the low bar, four through the 98% gate on 2021-2022.** The strategy chat read the code of the strongest, then scored simple controls. Gains are on targets and carries together, beside the winners' base, with 98% intervals. All 19 copies are beaten unless said.
+
+| Try | 2019-2020 | 2021-2022 | Beside the play discount, 2019-2020 | Beside it, 2021-2022 |
+|---|---|---|---|---|
+| **Control: the play discount** (shipped forecast times his chance of a snap) | **+0.99%** (0.53 to 1.45) | **+1.01%** (0.42 to 1.65) | | |
+| roster_blend (r2-1) | +1.13% (90%: 0.76 to 1.50) | +1.22% (0.67 to 1.78) | +0.23% (-0.10 to 0.56) | +0.32% (-0.03 to 0.64) |
+| room_budget (r2-2) | +0.46% (90%: 0.24 to 0.69) | +0.62% (0.18 to 1.08) | +0.02% (-0.08 to 0.12), 18 copies | -0.02% (-0.12 to 0.09), 9 copies |
+| chg_room_kernel (r2-3) | +0.31% (90%: -0.08 to 0.75) | +0.72% (0.29 to 1.16) | +0.12% (-0.39 to 0.63) | **+0.51%** (0.13 to 0.91) |
+| posmix_shrunk (r2-4) | +0.10% (90%: -0.05 to 0.24) | +0.20% (0.02 to 0.37) | +0.13% (-0.09 to 0.35) | **+0.26%** (0.07 to 0.47) |
+| Four together (discount, budget, kernel, mix) | +1.22% (0.51 to 2.10) | +1.68% (1.00 to 2.45) | | |
+
+- **The large find isn't the one its author described.** roster_blend was meant to improve the team's total. Written out, its column is half of [forecast x chance he plays] less a term the base mostly has. The plain product alone gets most of it. room_budget is the same thing by another road: without the chance to play it fades (+0.17% and +0.27%, both intervals across zero), and beside the discount it adds nothing.
+- **So round two's lesson matches round one's: who is likely to play.** The base split the team's work by it but never lowered an uncertain player's own forecast.
+- **Two leads, each clear on 2021-2022 only:** the room kernel (past games count more when the same teammates were there; carries +1.16%, targets nothing) and the steadier position mix (a team's mix pulled toward the league's; targets +0.52%).
+- **snap_volatile_pull isn't about swings:** pulling everyone halfway does as well (+0.28% against +0.19%), and neither clears 2021-2022.
+- **Nothing about the team's total worked:** its last miss, its pace, rest, the opponent's pace, the time of season.
+- **Weak spots:** 2022 alone is +0.70% (-0.21 to 1.66) for the four together, against +2.54% in 2021. Receivers gain nothing; backs carry it. 2021-2022 has now been read about 70 times, counting reviews.
+
+**Claude's odds, scored:** "one passes the gate" (35%) happened. The best adds +1.0%, far outside the range (-0.05% to +0.5%): too low, because the misses study was read as a ceiling. It looked for kinds of game that lean one way, and a chance to play isn't a kind of game.
+
+**Survivors for Sonnet** (in [`funnel/round2/`](funnel/round2)): the play discount, the room kernel, the shrunk mix, and round one's six. Brief: [`funnel/SONNET.md`](funnel/SONNET.md). One session, not one per survivor: they overlap, and the question is what the smallest set is.
+
+**The comparison session waits** until the deep dive ends, since its budget is the funnel's total. It starts from the branch as it was before any result, with its own log, so it can't see the funnel's ideas.
 
 ## How we judge it
 
