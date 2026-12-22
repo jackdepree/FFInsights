@@ -285,7 +285,7 @@ def main_team(on: pl.DataFrame) -> pl.DataFrame:
     return (
         on.group_by("gsis_id", "season", "team")
         .agg(n=pl.len())
-        .sort("n", descending=True)
+        .sort(["n", "team"], descending=[True, False])  # a tie goes to the first team id, every run
         .group_by("gsis_id", "season", maintain_order=True)
         .first()
         .select("gsis_id", "season", "team")

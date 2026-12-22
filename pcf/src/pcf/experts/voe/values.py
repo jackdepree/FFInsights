@@ -39,7 +39,7 @@ def on_with_plays(p: pl.DataFrame, on: pl.DataFrame, col: str = "sresid") -> pl.
 
 def player_info(on: pl.DataFrame) -> pl.DataFrame:
     return on.group_by("gsis_id", "season").agg(
-        group=c("group").mode().first(), side=c("side").mode().first(), n=pl.len())  # fmt: skip
+        group=c("group").mode().sort().first(), side=c("side").mode().sort().first(), n=pl.len())  # fmt: skip
 
 
 # ---------------------------------------------------------------- plus-minus (the unit term)

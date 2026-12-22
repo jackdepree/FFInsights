@@ -91,6 +91,7 @@ def plays() -> pl.DataFrame:
     cols = ["game_id", "play_id", "season", "season_type", "week", "posteam", "defteam", "play_type", "two_point_attempt",
             "yardline_100", "down", "ydstogo", "goal_to_go", "qtr", "half_seconds_remaining", "score_differential", "wp", "epa", "desc"]  # fmt: skip
     p = part("play", "pbp", range(2010, 2025), cols)
+    p = p.sort("game_id", "play_id")  # one order for the trees, whatever the read gives (night batch N25)
     p = p.filter((c("season_type") == "REG") & c("play_type").is_in(["run", "pass"]) & (c("two_point_attempt") == 0)
                  & c("posteam").is_not_null() & c("epa").is_not_null()).with_columns(
         c("play_id").cast(pl.Int64), pass_=(c("play_type") == "pass").cast(pl.Float64)).rename({"pass_": "pass"})  # fmt: skip
@@ -119,7 +120,7 @@ def on_field(p: pl.DataFrame) -> pl.DataFrame:
         SEASONS,
         ["game_id", "play_id", "side", "gsis_id", "position", "position_label"],
     )
-    on = on.unique(["game_id", "play_id", "gsis_id"]).with_columns(
+    on = on.unique(["game_id", "play_id", "gsis_id"], keep="first", maintain_order=True).with_columns(
         group=c("position").replace_strict(G, default=None)
     )
     on = on.join(
@@ -337,7 +338,9 @@ def recreation(on: pl.DataFrame) -> pl.DataFrame:
     a tree model for his next 6 snaps (fit on earlier seasons), slots from the depth-chart label,
     ridge from the 22 slot ratings to the play's leftover (pass and run apart, earlier seasons),
     and the knockout to the slot's average rating."""
-    o = on.sort("season", "week", "game_id", "play_id").with_columns(one=pl.lit(1.0))
+    # a total order (night batch N25, F908): with ties left open, the row sample, the trees' early-stopping
+    # split and the player kept for a shared position label all changed from run to run
+    o = on.sort("season", "week", "game_id", "play_id", "gsis_id").with_columns(one=pl.lit(1.0))
     o = o.with_columns(
         roll=c("y").shift(1).rolling_mean(50, min_samples=1).over("gsis_id"),
         roll_sd=c("y").shift(1).rolling_std(50, min_samples=2).over("gsis_id"),
@@ -363,7 +366,7 @@ def recreation(on: pl.DataFrame) -> pl.DataFrame:
         log("rating", s)
     r = (
         pl.concat(rated)
-        .unique(["game_id", "play_id", "position_label"])
+        .unique(["game_id", "play_id", "position_label"], keep="first", maintain_order=True)
         .with_columns(slot=c("side").str.slice(0, 1) + "_" + c("position_label"))
     )
     slots = r["slot"].unique().sort().to_list()

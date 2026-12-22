@@ -59,7 +59,7 @@ def value(t: pl.DataFrame, k: float = V.K_OL, pooled: bool = False) -> pl.DataFr
 
 def team_of(lm: pl.DataFrame) -> pl.DataFrame:
     return (lm.group_by("gsis_id", "season", "team").agg(n=pl.len())
-            .sort("n", descending=True).group_by("gsis_id", "season", maintain_order=True).first()
+            .sort(["n", "team"], descending=[True, False]).group_by("gsis_id", "season", maintain_order=True).first()
             .select("gsis_id", "season", "team"))  # fmt: skip
 
 
