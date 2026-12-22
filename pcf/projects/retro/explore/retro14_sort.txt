@@ -1,0 +1,299 @@
+  duplicated row on pcf/fantasy-projections: I890 (identical: True)
+  duplicated row on pcf/outcome-distributions: I890 (identical: True)
+  duplicated row on 2b6b2c69d00d15310fd2d0d7ec94654c48d2e8d4: I890 (identical: True)
+== Ideas: rows per branch and section ==
+  HEAD  587 {'Open': 38, 'Graduated': 182, 'Killed': 367}
+  fp    594 {'Open': 75, 'Graduated': 173, 'Killed': 346}
+  od    616 {'Open': 78, 'Graduated': 180, 'Killed': 358}
+
+== Open ideas, all three branches merged: 47 ==
+   on HEAD: 38; only on a project branch: 9
+  I6     HEAD project
+         idea: ECR over-projects top players who play while questionable (−0.84 points; the pair stands out where neither alone does)
+         expect: Claude, 2026-11-15: low: shrinks on new seasons, to about −0.3 points (one pair from a scan of 131)
+         status: **Home: night batch N11, After 2026 (February 2027)** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open
+  I8     HEAD project
+         idea: ECR under-projects players at home by about 0.3 points
+         expect: Claude, 2026-11-15: medium: holds at about half the size, 0.1 to 0.2 points
+         status: **Home: night batch N11, After 2026 (February 2027)** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open
+  I42    HEAD project
+         idea: **Rest-of-season ranges for whole-season shifts** (Claude, team-efficiency R16): the defense's rest-of-season ranges held 64.7% in 2025 (73% in 2019 and 2020), misses on 
+         expect: Claude, 2026-11-15: medium: holds. Coverage back inside 75 to 85% in most seasons
+         status: **Home: night batch N11, After 2026 (re-homed at retro 8: N5 ran both parts; I42 needs 2026's data)** (W17, 2026-11-27, `NIGHT_BATCHES.md`) · open
+  I173   HEAD project  W33?
+         idea: `project` **A movers' pull, and where the new team adds** (the CEO's spot-check, 2026-11-26): movers' team-owned traits fall back toward the average harder than stayers' 
+         expect: Claude, 2026-11-26 (before any test): 40% the pooled movers' slope beats the shared second pull for movers (2 to 6% of their error); 45% edge pressure's new-team gain clears again on new seasons; **Cl
+         status: **Home: night batch N11, After 2026** (re-homed by N2, 2026-11-29: edge pressure's new-team gain needs 2025-2026's scored seasons; 2025 is the vault and 2026 isn't over) · **N2's part (2026-11-29, `retro/batches/n2_movers.py`; `retro/batches/N2.md`): the pooled movers' slope killed.** One slope on M1 fit on earlier movers of the
+  I201   HEAD project
+         idea: `project` **Snaps left's remaining bias: the share forecast on an unweighted count** (aging's build, F146; narrowed by the CEO's spot-check, 2026-11-28, SPOT_CHECK.md): t
+         expect: Claude, 2026-11-27 (before any test): 70% clear at 4+ of 11 positions; about +5% of the squared error, 80% between +1% and +12%
+         status: **Home: `career-snaps`'s build** · open
+  I202   HEAD project
+         idea: `project` **Whole-number ranges for seasons left** (aging's build, F147): seasons left's q10-q90 cover 83-97% by the usual count and 58-79% with ends counted half, so the
+         expect: Claude, 2026-11-27 (before any test): 65% within 75-85% at 8+ of 11 positions
+         status: **Home: `career-snaps`'s build** · open
+  I205   HEAD project
+         idea: `project` **Draft round in the life table** (aging's build): exits in a player's first three seasons are where the life table misses most, and draft capital is known at e
+         expect: Claude, 2026-11-27 (before any test): 70% clear; about +2%, 80% between +0.5% and +4%
+         status: **Home: `career-snaps`'s build** (draft capital is its input) · open
+  I211   HEAD project
+         idea: `project` **The wind bet, live, at the forecast's real lead** (environment's build, F150, F151): the under where the linear tax sits 1.5+ below the close, recorded as a p
+         expect: Claude, 2026-11-27 (before any test): 55% the 2026 record is above 52.4% (about 20 bets: about 56%, 80% 40% to 70%); 60% the morning-of forecast keeps at least half the archived forecast's gain
+         status: **Home: night batch N11, After 2026 (February 2027)** (`NIGHT_BATCHES.md`) · open · **set up 2026-11-28** (the CEO: "Yes track the wind bet as a paper bet for 2026"): the ledger model `environment/wind_bet`, run after each scheduled ledger run once merged (decision 0057, calls 32-36; `pcf ledger wind-bet --grade` for the record)
+  I255   HEAD project
+         idea: `project` **Pace takes environment's whole play-mix tax, at a fitted slope** (night batch N12's I214, 2026-11-29): beside pace's walk-forward runs forecast, the whole tax
+         expect: Claude, 2026-11-29 (before any test beyond N12's look): 50% it clears for runs again in that build's walk; about +0.2% (80% −0.1% to +0.5%)
+         status: **Home: `game-simulator`'s build** (it reads both pace and environment: the registry's `depends_on`; N12, 2026-11-29, `NIGHT_BATCHES.md`) · open
+  I256   HEAD project
+         idea: `project` **The play-mix tax on the passing and receiving boards, on forecast seasons only** (night batch N12's I215, 2026-11-29): the gains were carried by 2019-2021, wh
+         expect: Claude, 2026-11-29 (before any test on new seasons): 30% it counts on passing; about +0.3% (80% −0.3% to +1.0%)
+         status: **Home: night batch N11, After 2026** (`NIGHT_BATCHES.md`) · open · player-opportunity's build (2026-11-30, I215's form on receiving): 2022-2024 ties again (+0.02%, −0.10 to +0.13), 2019-2021 +0.28% (F353)
+  I264   HEAD project
+         idea: `project` **Kicking and returns over expected as kicker-dst's team inputs**: game-replay's luck items that weren't luck: field goals over the make rate for their distance
+         expect: Claude, 2026-12-01 (before any test): 60% a kicker's make rate over expected repeats 0.2+ (about r 0.25, 80% 0.1 to 0.4); 35% it adds to fantasy kicker points beside the last 8
+         status: **Home: the `kicker-dst` build** (`NIGHT_BATCHES.md`) · open
+  I443   HEAD project
+         idea: `project` **The ball carrier's rating in the game simulator's run draws** (F415): each simulated run's yards and success shift by the carrier's yards and success over exp
+         expect: Claude, 2026-12-03 (before any test): 55% that it clearly adds to per-run outcomes; about +0.1% (80% 0% to +0.3%)
+         status: **Home: `game-simulator`** (W17) · open
+  I521   HEAD project
+         idea: `project` **The offense's side of a run matchup from its expected carriers' ratings** plus the line's net effect, so a change of backs moves the forecast (F521)
+         expect: Claude, 2026-12-06: 30% it clearly beats v2's; +0.1% (80% −0.4% to +0.6%)
+         status: **Home: `game-simulator` (with I443)** · open
+  I587   HEAD dream  
+         idea: `dream, retro 8` **VOE's sums in the game's cone** (lens c, players and the game: F440's roster sums and game-replay's Elo centre, F406): both teams' defense and offense 
+         expect: Claude, retro 8, 2026-12-06 (before any test): 30% that they clearly add beside Elo; about +0.3% (80% −0.3% to +1.0%)
+         status: **Home: `game-simulator`'s build** (unrun) · open
+  I630   HEAD project
+         idea: `project` **Re-make line-play's, dline-play's and vacated-live's backtest ranges with only what is known before kickoff** (F610), and re-check coverage
+         expect: Claude, 2026-12-08: 80% coverage moves by under 3 points; 1 point (80% 0 to 3)
+         status: **Home: `live-experts`' next round** · open
+  I631   HEAD project
+         idea: `project` **Draw the scorecard's interval by whole seasons as well as weeks** (F611), so "outside its interval" means something
+         expect: Claude, 2026-12-08: 70% at least 3 of the 5 come inside; 4 (80% 2 to 5)
+         status: **Home: `live-experts`' next round** · open
+  I700   HEAD project
+         idea: `project` **NGS separation as a player-style cell** (it followed in the exploration, kept 111%) once the gateway serves `ngs_receiving`
+         expect: Claude, 2026-12-09: 30% it adds beside depth; +0.3 points (80% −0.5 to +1.5)
+         status: **Home: night batch N20, roles v2's follow-ups** (re-homed at retro 11: the CEO signed off NGS receiving, 2026-12-10; tested as a rate in v2's position-less frame, since player-style no longer keeps a table) · open
+  I709   HEAD project
+         idea: `project` **Fold player-style's leftovers into roles-archetypes:** the cells roles' table doesn't already carry (WR and RB screen share, an RB's receiving style (RB depth
+         expect: Claude, 2026-12-09: 35% the revised space clearly beats the shipped one on movers' usage; about +2 points of the movers' squared error (80% −1 to +6); 80% it ties on yards
+         status: **Home: night batch N20, roles v2's follow-ups** (re-homed at retro 11: the v2 build ran without it; N20 checks which leftover cells v2's 25 rates don't already carry) · open
+  I727   HEAD project
+         idea: `project` **Plain shrinkage as T4's baseline:** shrink last season's code by its stayers' repeat and compare with the player's part (F684's caveat)
+         expect: Claude, 2026-12-10: 70% it ties (the part adds little beyond shrinkage)
+         status: **Home: night batch N20, roles v2's follow-ups** · open
+  I728   HEAD project
+         idea: `project` **A per-position-class activity rule** (a code is active when 5% of its home positions have it apply), so the QB and receiving codes count in T1 and T2 (F686)
+         expect: Claude, 2026-12-10: 60% both still pass
+         status: **Home: night batch N20, roles v2's follow-ups** · open
+  I729   HEAD project
+         idea: `project` **An autoencoder ensemble** (five seeds averaged after matching) as the rung, to cut the seed noise that decided the ladder (F682)
+         expect: Claude, 2026-12-10: 35% it beats PCA by the rule's margin with more codes alive
+         status: **Home: night batch N20, roles v2's follow-ups** · open
+  I780   HEAD project
+         idea: `project` **Down-and-distance bins and situational slopes in one policy:** the two bends of a coach's calls (rung 2's slopes, +0.08%; I400's bins, +0.23%) added together
+         expect: Claude, 2026-12-13: 70%; +0.2% of log loss on rung 2 (80% 0.0% to +0.3%)
+         status: **Home: `game-simulator`'s build** (unrun) · open
+  I781   HEAD project
+         idea: `project` **A recent league level inside the situation model:** the league going for it more is most of a team average's go-or-kick gain (F724), so the league model shoul
+         expect: Claude, 2026-12-13: 80%; +1.5% of log loss (80% +0.5% to +2.5%)
+         status: **Home: `game-simulator`'s build** (unrun) · open
+  I782   HEAD project
+         idea: `project` **A new head coach's first season as a blend of his card and the team's past, weighted by where his card was built:** a card from an earlier head-coach job lean
+         expect: Claude, 2026-12-13: 50%; +0.1% of log loss on first seasons over the team key (80% -0.1% to +0.3%)
+         status: **Home: `game-simulator`'s build** (unrun) · open
+  I783   HEAD project
+         idea: `project` **Fourth-down grades with the offense's own execution:** decision value priced with the team's own conversion chance (from earlier seasons, shrunk to the league
+         expect: Claude, 2026-12-13: 40%; r +0.27 to about +0.32 (80% +0.24 to +0.40)
+         status: **Home: `game-simulator`'s build** (unrun) · open
+  I786b  HEAD project
+         idea: `project` **I786 again with a design that can see a small effect**: the head coach's pass lean beside draft-slot's prior for a rookie WR's or TE's snap share, rerun with 
+         expect: **Claude's 25%** that it adds; middle +0.2% of the snap-share range score, 80% between -0.5% and +1.0%. Home: N23
+         status: Open (N23)
+  I789b  HEAD project
+         idea: `project` **I789 again with a design that can see a small effect**: a head coach's readability beside the closing spread for one-score games, with the planted check recov
+         expect: **Claude's 8%** that it adds on one-score wins; middle +0.05% log loss, 80% between -0.15% and +0.3%. Home: N23
+         status: Open (N23)
+  I832   HEAD project
+         idea: `project` **Scrambles in WAR's quarterback reader**: the QB's EPA a dropback is by passer id, so his scrambles are missing
+         expect: Claude, 2026-12-14: 30%; +0.005 (80% -0.003 to +0.015)
+         status: **Home: night batch N22, WAR's board** · open
+  I833   HEAD project
+         idea: `project` **A contract prior for thin histories, in each group's own units** (F746: the first try was fit on everyone and scored pooled, so QBs decided it)
+         expect: Claude, 2026-12-14: 35%; +0.5% lower error (80% -1% to +2%)
+         status: **Home: night batch N22, WAR's board** · open
+  I882   HEAD project
+         idea: `project` **Contract pay beside the shipped next-season snap forecast** (I738: average per year cuts a crude base's squared error 8.4% and the strict version 2.8%)
+         expect: Claude, 2026-12-17: 55%; +0.8% (80% 0 to +2.5)
+         status: **Home: `career-snaps`' build** (contracts are its layer) · open
+  I883   HEAD project
+         idea: `project` **The change table on Elo's margin with a Saturday-known starter** (N21's I411: a shift per kind of change clears over Elo, +0.52%, but +0.20%, a tie, when a ch
+         expect: Claude, 2026-12-17 (before the test): 35% clear; +0.2% of margin squared error (80% −0.2% to +0.5%)
+         status: **Home: night batch N23** · open
+  I900   HEAD dream    [branches differ]
+         idea: `dream, retro 13, opus` **A quarterback's style splits between him and his play-caller: with the QB kept and the OC changed, throw depth loses its carry and sacks per dro
+         expect: Opus, 2026-12-17: 45%. Middle r drop 0.12 (80% -0.05 to +0.30)
+         status: **Home: night batch D14** (the CEO, 2026-12-21: "We can fit the four untested dreams in d14 for retro 14") · open
+  I903   HEAD dream    [branches differ]
+         idea: `dream, retro 13, opus` **The new-coach bump is regression to the mean (the Ashenfelter dip)** (lens d)
+         expect: Opus, 2026-12-17: 65% it is mostly regression. Middle: a true bump of +0.01 EPA a play (80% -0.03 to +0.05)
+         status: **Home: night batch D14** (the CEO, 2026-12-21: "We can fit the four untested dreams in d14 for retro 14") · open
+  I904   HEAD dream    [branches differ]
+         idea: `dream, retro 13, opus` **F844 attacked through injury-forced QB changes** (lens e)
+         expect: Opus, 2026-12-17: 30% it breaks. Middle: the forced group's r +0.48 (80% +0.30 to +0.62)
+         status: **Home: night batch D14** (the CEO, 2026-12-21: "We can fit the four untested dreams in d14 for retro 14") · open
+  I920   HEAD dream  
+         idea: `dream, retro 13, haiku` **A team's efficiency over expected earns it more plays next game, as a player's efficiency earns him more targets** (lens a)
+         expect: Haiku, 2026-12-17: 35% it holds. Middle +0.3% of the plays forecast's squared error, 80% range −0.2% to +0.9%. The low end sits below zero because the term is a method on the same data
+         status: open; home: `game-simulator`'s build (unrun). Blind test read 5 of 6 (flaw: efficiency proxies game script).
+  I921   HEAD dream    [branches differ]
+         idea: `dream, retro 13, haiku` **The spread is priced too light on a backup starter, so the backup's team covers more than the line says** (lens b)
+         expect: Haiku, 2026-12-17: 15% it holds. Middle +1 point of cover rate, 80% range −1 to +3. Low end below zero, since it can lose
+         status: **Home: night batch D14** (the CEO, 2026-12-21: "We can fit the four untested dreams in d14 for retro 14") · open
+  I995   od   project  W33?
+         idea: `project` **Composing pays most where volume just changed** (analogy 1): the composed line's gain over the lasso in players with a new team, a starter ahead out, or a rol
+         expect: Claude, 2026-12-21 (before any test): 50%. Middle: 2x the average gain (80% 1x to 4x)
+         status: **unclear** (fantasy-projections' exploration, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md)): 1.0x against the lasso, 1.4x against the tiered lasso; new-team rows 1.9-2.8x on only 125 rows. Open; home: fantasy-projections' build (more seasons of movers)
+  I1004  od   project  W33?
+         idea: `project` **ECR's edge is early season and new faces**: weeks 1-4, rookies, movers
+         expect: Claude, 2026-12-21 (before any test): 55%. Middle 2x their share (80% 1x to 3.5x)
+         status: **unclear** (fantasy-projections' round 2, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md) sections 14-21): weeks 1-4 are 16% of rows and carry the small net gap (7.9x their share, interval includes zero); R1 beats ECR on rookies overall. Open; home: fantasy-projections' build (the per-run cuts)
+  I1010  od   project
+         idea: `project` **The net on the fixed line plus vacated-live beats R1 with the interval clear** (round 2's pieces together, never tested)
+         expect: Claude, 2026-12-21 (before any test): 45%. Middle +0.3% (80% -0.2% to +0.8%)
+         status: open; home: fantasy-projections' build
+  I1011  od   project
+         idea: `project` **A QB's missing receivers and linemen** (their vacated targets and snaps) add to his projection (QB departure weeks lose 10.5% to ECR; vacated-live has no QB r
+         expect: Claude, 2026-12-21 (before any test): 25%. Middle +0.2% on QB (80% -0.3% to +0.9%)
+         status: open; home: fantasy-projections' build
+  I1012  od   project
+         idea: `project` **Who takes over: vacated-opportunity with depth charts and history** (the CEO's 2a, 2026-12-21): in departure weeks, the daily depth chart's next man and who t
+         expect: Claude, 2026-12-21 (before any test): 40% that it adds with the interval clear in departure weeks. Middle +0.8% there (80% -0.3% to +2.0%)
+         status: open; home: fantasy-projections' build
+  I1013  od   project
+         idea: `project` **H276's plain twin: the matchup pressure alone** (dline-play's matchup pressure for the next game as a QB column, no run-game condition)
+         expect: Claude, 2026-12-21 (before any test): 30%. Middle +0.2% on QB (80% -0.3% to +0.8%)
+         status: open; home: fantasy-projections' build
+  I1029  od   project
+         idea: `project` **Ranges that include the chance he doesn't play, calibrated:** I1016's blend with its coverage brought inside 75-85%
+         expect: Claude, 2026-12-21: 75%. Middle +9% on those rows (80% +3% to +12%)
+         status: open; home: outcome-distributions' build
+  I1031  od   project
+         idea: `project` **Keep tier ranges for the top 30 at each position and use smooth ranges below**
+         expect: Claude, 2026-12-21: 65%. Middle +0.3% (80% 0% to +0.7%)
+         status: open; home: outcome-distributions' build
+  I1032  od   project
+         idea: `project` **Tie opponents at the ceiling only**
+         expect: Claude, 2026-12-21: 30%. Middle +0.3% on q90 (80% -0.6% to +1.2%)
+         status: open; home: outcome-distributions' build
+  I1045  HEAD project
+         idea: `project` **QB rest-of-season thrown-touchdown ranges from a negative binomial, not a Poisson** (td-expert's saved q10-q90 hold 75% of outcomes, nominal 80%; its 1+ chanc
+         expect: Claude, 2026-12-21: 70% coverage reaches 78-85% with a better range score; range score +3% (80% +0.5 to +7)
+         status: **Home: night batch N27** (the CEO, 2026-12-22: "Your proposal for n27 is great") · open
+  I1060  HEAD project
+         idea: `project` **The QB rushing row's carries as an input of the QB rushing yards forecast** (I961's row; F952: +2.8% added to today's forecast, without a pass rule set before
+         expect: Claude, 2026-12-22: 75% the interval is above 0; +2% (80% -0.3% to +4%). Not shrunk to a fifth (W38): the +2.8% was already measured beside today's forecast. Same seasons as F952, so only 2017-2018 is
+         status: **Home: night batch N27** · open
+
+== Open on one branch, closed on another (stale copies): 33 ==
+  I510: HEAD=Graduated, fp=Open, od=Open
+  I540: HEAD=Killed, fp=Open, od=Open
+  I541: HEAD=Killed, fp=Open, od=Open
+  I550: HEAD=Killed, fp=Open, od=Open
+  I551: HEAD=Killed, fp=Open, od=Open
+  I552: HEAD=Killed, fp=Open, od=Open
+  I553: HEAD=Graduated, fp=Open, od=Open
+  I591: HEAD=Graduated, fp=Open, od=Open
+  I611: HEAD=Killed, fp=Open, od=Open
+  I612: HEAD=Graduated, fp=Open, od=Open
+  I613: HEAD=Graduated, fp=Open, od=Open
+  I710: HEAD=Graduated, fp=Open, od=Open
+  I760: HEAD=Killed, fp=Open, od=Open
+  I901: HEAD=Killed, fp=Open, od=Open
+  I902: HEAD=Killed, fp=Open, od=Open
+  I905: HEAD=Killed, fp=Open, od=Open
+  I907: HEAD=Killed, fp=Open, od=Open
+  I908: HEAD=Killed, fp=Open, od=Open
+  I922: HEAD=Killed, fp=Open, od=Open
+  I923: HEAD=Killed, fp=Open, od=Open
+  I924: HEAD=Graduated, fp=Open, od=Open
+  I927: HEAD=Killed, fp=Open, od=Open
+  I928: HEAD=Killed, fp=Open, od=Open
+  I940: HEAD=Killed, fp=Open, od=Open
+  I941: HEAD=Killed, fp=Open, od=Open
+  I942: HEAD=Killed, fp=Open, od=Open
+  I943: HEAD=Killed, fp=Open, od=Open
+  I944: HEAD=Killed, fp=Open, od=Open
+  I945: HEAD=Killed, fp=Open, od=Open
+  I946: HEAD=Killed, fp=Open, od=Open
+  I947: HEAD=Killed, fp=Open, od=Open
+  I948: HEAD=Killed, fp=Open, od=Open
+  I960: HEAD=Graduated, fp=Open, od=Open
+
+== Hunches: rows per branch ==
+  HEAD  251  malformed: []
+  fp    263  malformed: []
+  od    273  malformed: []
+
+== Hunches whose verdict cell lacks a closing verdict, or that differ between branches ==
+  H5: HEAD: **failed** (closed by the CEO, 2026-11-27, as proposed: "Yes you can close h5.")
+  H18: HEAD: open: **waits for the `money` expert** (retro 12 pitch G; the CEO, 2026-12-13: "yes wait for the money expert")
+  H44: HEAD: **mixed** (the CEO, 2026-11-14)
+  H50: HEAD: partly (build): failed for player yards, held for team yards
+  H116: HEAD: **failed** (closed by the CEO, 2026-11-27, as proposed: "if so then yes you may close h115-h122")
+  H117: HEAD: **failed** (closed by the CEO, 2026-11-27, as proposed: "if so then yes you may close h115-h122"; told apart passes its written rule, AUC 0.85, but that is the pull-back)
+  H119: HEAD: **failed** (closed by the CEO, 2026-11-27, as proposed: "if so then yes you may close h115-h122"; real passes its written rule by a hair, and that is the pull-back)
+  H120: HEAD: **held** (closed by the CEO, 2026-11-27, as proposed: "if so then yes you may close h115-h122")
+  H121: HEAD: **held** (closed by the CEO, 2026-11-27, as proposed: "if so then yes you may close h115-h122"; the roles side failed)
+  H122: HEAD: **held** (closed by the CEO, 2026-11-27, as proposed: "if so then yes you may close h115-h122")
+  H123: HEAD: **held** (closed by the CEO, 2026-11-27, as proposed: "Close h123-h127")
+  H124: HEAD: **failed** (closed by the CEO, 2026-11-27, as proposed: "Close h123-h127")
+  H125: HEAD: **failed** (closed by the CEO, 2026-11-27, as proposed: "Close h123-h127")
+  H126: HEAD: **failed** (closed by the CEO, 2026-11-27, as proposed: "Close h123-h127"; the in-sample side held)
+  H127: HEAD: **failed**, by a tie (closed by the CEO, 2026-11-27, as proposed: "Close h123-h127")
+  H141: HEAD: **open: the CEO keeps it open for the game-plan part** (2026-12-01: "I think we can keep Hunch 141 open for the game plan built around him part"). **(5) The game plan built around him** (N4's asks, 2026-12-01, `retro/bat
+  H149: HEAD: held. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H150: HEAD: failed. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H151: HEAD: failed. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H152: HEAD: failed. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H153: HEAD: held. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H154: HEAD: failed. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H155: HEAD: failed. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H156: HEAD: held in part. Closed by the CEO, 2026-11-30, as proposed ("1a")
+  H158: HEAD: failed. Closed by the CEO, 2026-12-01, as proposed ("And yes, you can close all those as you propose them")
+  H160: HEAD: failed. Closed by the CEO, 2026-12-01, as proposed ("And yes, you can close all those as you propose them")
+  H161: HEAD: failed. Closed by the CEO, 2026-12-01, as proposed ("And yes, you can close all those as you propose them")
+  H163: HEAD: **held** (the CEO, 2026-12-02: "As proposed"; night batch N7b)
+  H164: HEAD: **failed** (the CEO, 2026-12-02: "As proposed"; night batch N7b, after the CEO's spot-check)
+  H165: HEAD: **failed** (the CEO, 2026-12-02: "As proposed"; night batch N7b)
+  H194: HEAD: **held** (closed by the CEO, 2026-12-08, as proposed: "Close as proposed"): real, the player's own; a large part is the home scorer's
+  H226: HEAD: **failed** (exploration) Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "I think using voe's outputs is a great start"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H228: HEAD: **failed** for this design (exploration) Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "I think using voe's outputs is a great start"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H231: HEAD: **failed** (exploration) Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "I think using voe's outputs is a great start"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H232: HEAD: **failed** (war's second look). Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "I love your proposed directions. I think we should start with c"); [`war/EXPLORATION.md`](war/EXPLORAT
+  H233: HEAD: **failed** (war's third look). Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Yes, I like to run the roles looked ... I think we should look at the distributional WAR impact"); [`wa
+  H234: HEAD: **failed** (war's third look). Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Yes, I like to run the roles looked ... I think we should look at the distributional WAR impact"); [`wa
+  H235: HEAD: **failed** (war's third look). Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Yes, I like to run the roles looked ... I think we should look at the distributional WAR impact"); [`wa
+  H236: HEAD: **held** (war's third look). Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Yes, I like to run the roles looked ... I think we should look at the distributional WAR impact"); [`war/
+  H238: HEAD: **failed** (war's fourth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "No, I don't want to write the brief just yet. I still want to do more looks. I think we're learning a 
+  H240: HEAD: **failed** (war's fourth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "No, I don't want to write the brief just yet. I still want to do more looks. I think we're learning a 
+  H241: HEAD: **failed** (war's fourth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "No, I don't want to write the brief just yet. I still want to do more looks. I think we're learning a 
+  H242: HEAD: **failed**, reversed (war's fourth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "No, I don't want to write the brief just yet. I still want to do more looks. I think we're l
+  H243: HEAD: **failed** (war's fifth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Yeah, I think that the team slump before he sits story matches what I see in football"); [`war/EXPLORAT
+  H244: HEAD: **failed** (war's fifth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Yeah, I think that the team slump before he sits story matches what I see in football"); [`war/EXPLORAT
+  H246: HEAD: **failed** (war's fifth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Yeah, I think that the team slump before he sits story matches what I see in football"); [`war/EXPLORAT
+  H247: HEAD: **failed** (war's sixth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Can we restructure my credit engine?"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H248: HEAD: **failed** (war's sixth look); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Can we restructure my credit engine?"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H249: HEAD: **failed** (war's claims look, cheap half; proposed); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Start the hard second half please"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H250: HEAD: **held in part** (war's claims look, hard half; proposed); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "So, yes you may write the build as long as we prioritize a build that displ
+  H251: HEAD: **failed** (war's claims look, cheap half; proposed); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Start the hard second half please"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H252: HEAD: **failed** (war's claims look, hard half; proposed); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "So, yes you may write the build as long as we prioritize a build that displays a 
+  H253: HEAD: **failed** (war's claims look, cheap half; proposed); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "Start the hard second half please"); [`war/EXPLORATION.md`](war/EXPLORATION.md)
+  H254: HEAD: **failed** (war's claims look, hard half; proposed); Closed as proposed under W39 (the CEO's next reply, 2026-12-14, raised no objection: "So, yes you may write the build as long as we prioritize a build that displays a 
+  H260: HEAD: **Reopened 2026-12-22 on the CEO's meaning, untested** (home: night batch N27). The CEO, 2026-12-22: "H260; the stats that repeat and describe real traits is what I meant." Test in [`SPOT_CHECK.md`](expectation-audit/SPO || fp: **failed** (expectation-audit's build; closed 2026-12-17 under W39: the CEO was asked explicitly, with what "matters" means, and replied without objecting): in-band expectations did not pay more often than out-of-band on || od: **failed** (expectation-audit's build; closed 2026-12-17 under W39: the CEO was asked explicitly, with what "matters" means, and replied without objecting): in-band expectations did not pay more often than out-of-band on
+  H275: fp: open
+  H276: fp: open
+  H286: od: open
+  H287: od: open, not to be run before the CEO's confidence
