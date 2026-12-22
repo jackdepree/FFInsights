@@ -163,3 +163,17 @@ def test_the_spread_is_fit_on_the_latest_rows_per_cell():
     fits = M.fit_spreads(mu, y, cells)
     assert set(fits) == set(cells)
     assert all(0.2 < a < 1.5 for a, _ in fits.values())
+
+
+def test_qbs_rest_of_season_ranges_take_the_spread_and_publish_no_chance():
+    """I1045: wider ranges round the same mean; his chance of 1+ stays unpublished."""
+    qb = M.VARIANTS["thrown_rest_volume"]()
+    assert qb.spread and not M.VARIANTS["thrown_next_volume"].spread
+    rows = pl.DataFrame({"gsis_id": ["a", "b"], "game_id": ["g", "g"], "position": ["QB", "QB"],
+                         "games_left": [4, 14]})  # fmt: skip
+    mean = np.array([6.0, 20.0])
+    out = qb._out(rows, mean, {k: (0.5, 1.5) for k in M.spread_cells(rows)})
+    flat = M.ranges(mean)
+    assert out["mean"].to_list() == mean.tolist()
+    assert (out["q10"].to_numpy() < flat["q10"]).all() and (out["q90"].to_numpy() > flat["q90"]).all()
+    assert out["p_one"].null_count() == out["p_two"].null_count() == 2

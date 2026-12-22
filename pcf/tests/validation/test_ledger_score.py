@@ -1,9 +1,11 @@
 """The scorecard's interval: n whole weeks drawn from the backtest's same week numbers."""
 
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 
 import polars as pl
 
+from pcf.validation import ledger_score
 from pcf.validation.ledger_score import against_close, interval, over, season_interval
 
 
@@ -108,3 +110,20 @@ def test_a_window_still_being_played_is_not_an_outcome_yet():
         {"game_id": ["done", "running"], "y": [1.0, 0.0], "known_at": [at, at + timedelta(days=7)]}
     )
     assert over(outcomes, at)["game_id"].to_list() == ["done"]
+
+
+def test_the_backtests_weeks_come_in_order(monkeypatch, tmp_path):
+    """The week interval draws by position, so an unordered group moved it between runs (F985)."""
+    n, pipe = 400, SimpleNamespace(history="h.parquet", quantity="q")
+    scored = pl.DataFrame({
+        "season": [2016 + (i * 7) % 9 for i in range(n)],
+        "week": [1 + (i * 5) % 18 for i in range(n)],
+        "loss": [0.01 * (i % 11) for i in range(n)],
+    })  # fmt: skip
+    monkeypatch.setattr(ledger_score, "PIPELINES", {"x": pipe})
+    config = SimpleNamespace(zone=lambda _: tmp_path)
+    monkeypatch.setattr(ledger_score, "get_config", lambda: config)
+    monkeypatch.setattr(ledger_score, "_scored", lambda *_: scored)
+    pl.DataFrame({"game_id": ["2016_01"], "quantity": ["q"]}).write_parquet(tmp_path / "h.parquet")
+    got = ledger_score.backtest_weeks("x", None)
+    assert got.equals(got.sort("season", "week"))

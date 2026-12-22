@@ -498,7 +498,9 @@ def _make(family: str, horizon: str, rung: str, **extra) -> type[Expert]:
 for _family in ("skill", "thrown", "team"):
     for _horizon in ("next", "rest"):
         _make(_family, _horizon, "rate")
-        _make(_family, _horizon, "volume")
+        # QBs' rest-of-season ranges take the fitted spread too (I1045); no chance of theirs is published
+        _spread = {"spread": True} if (_family, _horizon) == ("thrown", "rest") else {}
+        _make(_family, _horizon, "volume", **_spread)
         _make(_family, _horizon, "chances")
 _make("skill", "next", "volume_trees")
 # The build's side tests, walked on saved features (checks.py): B plus one set of inputs

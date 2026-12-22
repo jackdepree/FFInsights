@@ -184,7 +184,8 @@ def backtest_weeks(label: str, gateway: Gateway) -> pl.DataFrame:
         e = _expert(label)
         history = pl.read_parquet(outputs / e.id / e.variant / BACKTESTS[label] / "history.parquet")
     h = _scored(history.filter(in_test), label, gateway)
-    return h.group_by("season", "week").agg(rows=pl.len(), loss=c("loss").sum())
+    weeks = h.group_by("season", "week").agg(rows=pl.len(), loss=c("loss").sum())
+    return weeks.sort("season", "week")  # the interval draws by position: keep it reproducible (F985)
 
 
 def interval(weeks: pl.DataFrame, live_weeks: list[int], seed: int) -> tuple[float, float]:
