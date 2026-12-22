@@ -1,0 +1,18 @@
+== I923: 50,160 team-group-games, 2013-2024; starters by group {'QB': 1, 'RB': 1, 'WR': 3, 'TE': 1, 'OL': 5, 'DL': 4, 'LB': 3, 'DB': 4}; mean new onsets a game 0.0443
+   by group: QB 0.016, RB 0.017, WR 0.055, TE 0.016, OL 0.081, DL 0.050, LB 0.048, DB 0.071
+   extra onsets in a game per onset k games before (controls: group, team-group history, week): k1 -0.0117, k2 +0.0133, k3 +0.0172, k4 +0.0160, k5 -0.0004, k6 +0.0045
+   2013-2018: lag-1 -0.0131, lags 1-4 mean +0.0076
+   2019-2024: lag-1 -0.0115, lags 1-4 mean +0.0086
+   [added after the run] target = all onsets: lag-1 -0.0117 (90% -0.0196 to -0.0027); lags 2-4 mean +0.0155 (+0.0097 to +0.0221); base 0.0443
+   [added after the run] target = first onsets only (no onset by the same man in the 6 games before): lag-1 -0.0107 (90% -0.0181 to -0.0032); lags 2-4 mean -0.0086 (-0.0137 to -0.0045); base 0.0409
+   decay exponent p (excess ~ k^-p; best of grid -0.5..3.0): -0.50 (90% -0.50 to +3.00; 150 resamples of team-seasons)
+   cluster term C = sum L_k / k (k 1-4): walk-forward gain in squared error, test 2015-2024: -0.00% (90% -0.01 to +0.00)
+   by season: 2015 -0.00, 2016 -0.01, 2017 -0.02, 2018 -0.00, 2019 +0.00, 2020 +0.00, 2021 +0.00, 2022 +0.00, 2023 +0.01, 2024 -0.01
+   2013-2018 (test 2015-2018): -0.01% (90% -0.02 to +0.00)
+   2019-2024: +0.00% (90% -0.00 to +0.01)
+   19 shuffled copies (each team-group-season's onsets permuted across games): gain best +0.04%, mean +0.01%
+   W37: copy world lag-1 +0.0083 (none planted); +5% planted after an onset: lag-1 +0.0545
+        planted world gain +0.26% (90% +0.15 to +0.38)
+        planted check passes (>= +0.03 recovered, copy lag-1 within 0.01 of zero): True
+   second outcome: team's offense miss (EPA a play) on its groups' summed cluster term: -0.0032 (90% -0.0069 to +0.0007); 4,734 team-games, 2016-2024
+== pass rule: exponent interval above zero: False | gain >= 2% with interval above zero: False | beats best copy: False | planted check: True

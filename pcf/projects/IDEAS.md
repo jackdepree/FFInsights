@@ -612,3 +612,13 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 | I906 | `dream, retro 13, opus` **College target share beside draft-slot's prior (College Football Data)** (lens g) | Opus 5.5, retro 13 (2026-12-17); test in [`retro/dreams13/opus.md`](retro/dreams13/opus.md) | The test written in the dream file: data, pass rule, null, W37 planted check | Opus, 2026-12-17: 40%. Middle +2% (80% -1% to +6%) | **Closed, a duplicate** (retro 13, 2026-12-18): the same dream as Sonnet's I940, which the blind read scored better (6 against 5 of 6). I940 carries it. Blind test read 5 of 6 (flaw: weaker twin of D16). |
 | I925 | `dream, retro 13, haiku` **A defense's pick-six rate (interceptions returned for a touchdown) repeats from one season to the next, so it's a team trait, not luck** (lens f) | Haiku 5.5, retro 13 (2026-12-17); test in [`retro/dreams13/haiku.md`](retro/dreams13/haiku.md) | The test written in the dream file: data, pass rule, null, W37 planted check | Haiku, 2026-12-17: 12% it holds. Middle repeat 0.15, 80% range 0.00 to 0.30 | **Closed, not planned** (retro 13, 2026-12-18): the blind read found too few pick-sixes per team-season to measure a repeat (test quality 3 of 6). Counted as not paid in the model comparison. Blind test read 3 of 6 (flaw: tiny counts). |
 | I926 | `dream, retro 13, haiku` **A rookie's average draft position (ADP) adds to his draft pick for his first-season opportunities** (lens g) | Haiku 5.5, retro 13 (2026-12-17); test in [`retro/dreams13/haiku.md`](retro/dreams13/haiku.md) | The test written in the dream file: data, pass rule, null, W37 planted check | Haiku, 2026-12-17: 25% it adds at least 3%. Middle +3% of the squared error beyond the pick, 80% range −1% to +7% | **Closed, not planned** (retro 13, 2026-12-18): Fantasy Football Calculator keeps no free ADP history, so the test could only start with the 2027 rookies (blind read: testable `no`). It can come back if a free ADP history turns up. Counted as not paid in the model comparison. Blind test read 6 of 6 (flaw: can't run until after 2027). |
+
+## D13 (Haiku) verdicts, 2026-12-21, for the build chat to move the Open rows
+
+Appended, not edited in place, because eight sessions write this file at once. Full account: [`retro/batches/D13_haiku.md`](retro/batches/D13_haiku.md).
+
+- **I922: killed** (F918). The new starter's time to throw adds nothing beside the flat shift.
+- **I923: killed** (F919, F920). No aftershocks; the later excess is the same man going out again.
+- **I924: the claim is refuted** (F921). The test's pass rule held, so F9 survives: pressures are not one charter's habit.
+- **I927: killed** (F922). The OLBs' rush share adds nothing to the stuff rate.
+- No new ideas (I977-I979 unused).

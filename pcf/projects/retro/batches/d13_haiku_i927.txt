@@ -1,0 +1,8 @@
+== I927: 3,215 defense-games 2018-2024 with the previous game's OLB term; mean stuff rate 0.191, sd 0.093; term (rush share) mean 0.433, sd 0.232
+   test seasons 2019-2024: gain in squared error from adding the term -0.01% (90% -0.21 to +0.19); slope per sd by fit season -0.0053, -0.0035, -0.0032, -0.0031, -0.0010, -0.0019
+   by season: 2019 -0.13, 2020 +0.17, 2021 +0.11, 2022 -0.58, 2023 +0.14, 2024 +0.30
+   second outcome, yards a designed run allowed: gain -0.07% (90% -0.50 to +0.35); slope per sd (yards) -0.053
+   19 copies (defenses swap term series within season): gain best +0.204%, mean -0.088%
+   W37 (fake league, term swapped): planted -0.020 a sd: slope back -0.0206 (103%), gain +4.77% (90% +3.53 to +5.97); nothing planted: slope -0.0006, gain -0.17% (90% -0.38 to +0.04)
+        planted check passes: True
+== pass rule: gain >= 2% with interval above zero: False | beats best copy: False | planted check: True
