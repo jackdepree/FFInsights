@@ -262,7 +262,20 @@ Percent of the shipped forecast's squared error removed, targets and carries tog
 
 **1. The comparison is a tie.** Funnel 1 against single 2: **+0.58% (-0.00 to +1.19)**; resampling players, -0.44 to +1.53; without the ten players who help most, -0.16%. With 2016 left out it's +0.57% (0.01 to 1.18), but the rule was the locked scorer's. By rule 2 the tie goes to the single session.
 
-**2. Per token it isn't close.** The funnel used 52 million tokens, the single session 7.2 million. Even counting its Haiku tokens as free, its Sonnet share alone (19 million) is 2.6 times the single session's. Price wasn't worked out: no price changes that order.
+**2. Per token it isn't close.** The funnel used 50 million tokens, the single session 7.2 million (6.9 times).
+
+**In dollars** at official API prices, request by request ([`funnel/cost.py`](funnel/cost.py), prices read 2026-12-22; the CEO asked): **$9.38 against $1.99, 4.7 times.**
+
+| | Tokens | API price |
+|---|---|---|
+| Haiku, round one (8 sessions; found both columns of funnel 1) | 22.4M | $2.54 |
+| Haiku, round two (4 sessions; nothing survived) | 8.0M | $0.93 |
+| Sonnet, misses study (fed round two) | 8.2M | $2.56 |
+| Sonnet, deep dive (picked the two columns out) | 11.3M | $3.33 |
+| **The funnel** | **49.8M** | **$9.38** |
+| **The single session** | **7.2M** | **$1.99** |
+
+Haiku costs five times more once a prompt passes 100,000 tokens, and most of its requests did. Kept shorter, all twelve sessions would have cost about $0.90. Not counted for either side: the scorer's build, and the strategy chat (Opus), which spent about $25 that day on this and everything else, more than both sides together.
 
 **3. So by W67's terms ("if the funnel doesn't beat it, we drop it") the funnel isn't kept as our way of working.** What it did do: 94 ideas against 56, and the bigger gain in every one of the six seasons. It lost on cost, not on quality. One pilot is a small sample. The single session stopped at 14% of its budget, so this doesn't say what it would find with the rest.
 
