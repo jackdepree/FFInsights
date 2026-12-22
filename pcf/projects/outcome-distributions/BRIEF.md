@@ -43,7 +43,7 @@ The CEO gives confidence only. Full words and tests are in [HUNCHES.md](../HUNCH
 Reports explain in detail only what goes against this.
 
 ## The noise ceiling
-- **A player's own width:** about 0.55 points of the range score's percent, in hindsight only. Chosen on half his games, it made the other half worse.
+- **A player's own width:** about 0.55% of the range score, and only in hindsight. Chosen on half his games, it made the other half worse.
 - **Tying a QB to his receivers:** +0.74% on their summed points, which is all there was to win.
 - **Fit noise:** 0.10%. Read any gain under about 0.15% as noise.
 - **Stacks:** the matched swap sees a real effect of about +9% or more on the top-1% rate.
