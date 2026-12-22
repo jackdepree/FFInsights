@@ -1,0 +1,13 @@
+The scorer's baseline against the saved history, run 3eb90c49c3e6446b9cea9af222e5184b, 2019-2024 (final's frozen files)
+  targets: 42,983 rows in the scorer, 42,983 in the history, 42,983 matched; largest difference 1.87e-14, rows off by more than 1e-6: 0
+    squared error on games played: scorer 164,278.296, saved 164,278.296 (difference +0.000000%)
+    the column shipped_targets a try sees, against the history: largest difference 1.07e-14
+  carries: 42,983 rows in the scorer, 42,983 in the history, 42,983 matched; largest difference 4.26e-14, rows off by more than 1e-6: 0
+    squared error on games played: scorer 199,903.763, saved 199,903.763 (difference +0.000000%)
+    the column shipped_carries a try sees, against the history: largest difference 1.42e-14
+  haiku's frozen folds against a fresh rebuild, columns off by more than rounding: none
+    a column of zeros scores +0.000000% (both), largest forecast change 8.9e-16
+  sonnet's frozen folds against a fresh rebuild, columns off by more than rounding: none
+    a column of zeros scores +0.000000% (both), largest forecast change 8.9e-16
+  final's frozen folds against a fresh rebuild, columns off by more than rounding: none
+    a column of zeros scores +0.000000% (both), largest forecast change 8.9e-16

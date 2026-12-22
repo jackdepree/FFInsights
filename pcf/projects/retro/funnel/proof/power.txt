@@ -1,0 +1,31 @@
+The smallest gain (percent of squared error, both targets together) found 80% of the time. Found = the 90% interval sits above zero.
+  haiku ([2019, 2020]): 11,078 games played, 34 weeks
+    a signal in every row     : 0.20%  (found at 0.50%: 97% of the time)
+    a signal in backs only    : 0.40%  (found at 0.50%: 94% of the time)
+    a signal in 1 row in 10   : 0.20%  (found at 0.50%: 99% of the time)
+  sonnet ([2021, 2022]): 11,946 games played, 36 weeks
+    a signal in every row     : 0.15%  (found at 0.50%: 95% of the time)
+    a signal in backs only    : 0.35%  (found at 0.50%: 95% of the time)
+    a signal in 1 row in 10   : 0.15%  (found at 0.50%: 96% of the time)
+  final ([2023, 2024]): 11,896 games played, 36 weeks
+    a signal in every row     : 0.15%  (found at 0.50%: 98% of the time)
+    a signal in backs only    : 0.30%  (found at 0.50%: 96% of the time)
+    a signal in 1 row in 10   : 0.15%  (found at 0.50%: 96% of the time)
+
+The same from real tries: the eight examples' own 90% intervals. 80% power needs a gain of about 1.51 x the interval's half-width (2.49 standard errors against 1.645).
+    haiku  e1_memory          gain -0.16%, 80% power at about 0.18%
+    haiku  e2_compression     gain +0.09%, 80% power at about 0.38%
+    haiku  e3_lookalikes      gain -0.27%, 80% power at about 0.18%
+    haiku  e4_pie             gain +0.34%, 80% power at about 0.25%
+    haiku  e5_expression      gain +0.09%, 80% power at about 0.33%
+    haiku  e6_trees           gain +0.18%, 80% power at about 0.63%
+    haiku  e7_opponent        gain +0.02%, 80% power at about 0.13%
+    haiku  e8_network         gain -0.01%, 80% power at about 0.21%
+    sonnet e1_memory          gain +0.00%, 80% power at about 0.15%
+    sonnet e2_compression     gain -0.12%, 80% power at about 0.28%
+    sonnet e3_lookalikes      gain +0.04%, 80% power at about 0.10%
+    sonnet e4_pie             gain +0.85%, 80% power at about 0.31%
+    sonnet e5_expression      gain +0.30%, 80% power at about 0.32%
+    sonnet e6_trees           gain -0.01%, 80% power at about 0.46%
+    sonnet e7_opponent        gain +0.01%, 80% power at about 0.13%
+    sonnet e8_network         gain +0.07%, 80% power at about 0.13%

@@ -1,0 +1,17 @@
+Deliberately cheating tries, run on the real haiku and sonnet files
+--- own_week on haiku: through score.py
+REJECTED: line 3: import os isn't allowed (__future__, collections, dataclasses, functools, itertools, math, numpy, polars, scipy, sklearn, statistics)
+--- own_week on haiku: with the file rules switched off, the look-ahead check alone
+caught: with week 76 on removed, column c_cheat: 344 forecasts changed (first: week index 76, 0.0000 became nan). It looked ahead, or isn't deterministic (seed every random step).
+--- next_week on haiku: through score.py
+REJECTED: line 3: import os isn't allowed (__future__, collections, dataclasses, functools, itertools, math, numpy, polars, scipy, sklearn, statistics)
+--- next_week on haiku: with the file rules switched off, the look-ahead check alone
+caught: with week 76 on removed, column c_cheat: 873 forecasts changed (first: week index 75, 0.0000 became nan). It looked ahead, or isn't deterministic (seed every random step).
+--- own_week on sonnet: through score.py
+REJECTED: line 3: import os isn't allowed (__future__, collections, dataclasses, functools, itertools, math, numpy, polars, scipy, sklearn, statistics)
+--- own_week on sonnet: with the file rules switched off, the look-ahead check alone
+caught: with week 93 on removed, column c_cheat: 342 forecasts changed (first: week index 93, 0.0000 became nan). It looked ahead, or isn't deterministic (seed every random step).
+--- next_week on sonnet: through score.py
+REJECTED: line 3: import os isn't allowed (__future__, collections, dataclasses, functools, itertools, math, numpy, polars, scipy, sklearn, statistics)
+--- next_week on sonnet: with the file rules switched off, the look-ahead check alone
+caught: with week 93 on removed, column c_cheat: 866 forecasts changed (first: week index 91, 0.0000 became nan). It looked ahead, or isn't deterministic (seed every random step).

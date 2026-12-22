@@ -1,0 +1,5 @@
+16 logical cores, 16.8 GB; 2 threads per score
+one light try (e4_pie, sonnet): wall 10.7 s, each 8.5 s, peak memory together 0.42 GB, statuses ['ok'] (machine before: 86% busy, 2.3 GB free)
+one model-fitting try (e6_trees, sonnet): wall 30.0 s, each 25.9 s, peak memory together 0.57 GB, statuses ['ok'] (machine before: 62% busy, 2.8 GB free)
+two at once (e6_trees, e3_lookalikes, sonnet): wall 23.4 s, each 11.7, 21.2 s, peak memory together 0.91 GB, statuses ['ok', 'ok'] (machine before: 74% busy, 2.1 GB free)
+four at once (haiku): wall 22.9 s, each 7.9, 8.7, 10.7, 20.5 s, peak memory together 1.56 GB, statuses ['ok', 'ok', 'ok', 'ok'] (machine before: 47% busy, 2.8 GB free)

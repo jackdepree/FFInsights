@@ -1,0 +1,17 @@
+A planted true signal, end to end: z (random, per player-game) is added to the targets that happened, and handed to a try as a column. Expected gain = b^2 / (baseline MSE + b^2).
+  haiku   planted 0.0% on both: both     expected +0.00%, found -0.03% (-0.05 to +0.00), copies beaten 1/19
+  haiku   planted 0.0% on both: targets  expected +0.00%, found -0.06% (-0.12 to +0.00), copies beaten 1/19
+  haiku   planted 0.5% on both: both     expected +0.50%, found +0.44% (+0.17 to +0.67), copies beaten 19/19
+  haiku   planted 0.5% on both: targets  expected +1.14%, found +0.89% (+0.50 to +1.28), copies beaten 19/19
+  haiku   planted 1.0% on both: both     expected +1.00%, found +0.92% (+0.56 to +1.25), copies beaten 19/19
+  haiku   planted 1.0% on both: targets  expected +2.27%, found +1.95% (+1.41 to +2.47), copies beaten 19/19
+  haiku   planted 3.0% on both: both     expected +3.00%, found +2.87% (+2.23 to +3.41), copies beaten 19/19
+  haiku   planted 3.0% on both: targets  expected +6.63%, found +6.09% (+5.21 to +6.96), copies beaten 19/19
+  sonnet  planted 0.0% on both: both     expected +0.00%, found -0.01% (-0.02 to +0.01), copies beaten 9/19
+  sonnet  planted 0.0% on both: targets  expected +0.00%, found -0.03% (-0.05 to +0.00), copies beaten 4/19
+  sonnet  planted 0.5% on both: both     expected +0.50%, found +0.65% (+0.38 to +0.91), copies beaten 19/19
+  sonnet  planted 0.5% on both: targets  expected +1.19%, found +1.24% (+0.90 to +1.57), copies beaten 19/19
+  sonnet  planted 1.0% on both: both     expected +1.00%, found +1.21% (+0.84 to +1.57), copies beaten 19/19
+  sonnet  planted 1.0% on both: targets  expected +2.35%, found +2.43% (+1.96 to +2.89), copies beaten 19/19
+  sonnet  planted 3.0% on both: both     expected +3.00%, found +3.32% (+2.69 to +3.90), copies beaten 19/19
+  sonnet  planted 3.0% on both: targets  expected +6.88%, found +6.88% (+6.11 to +7.66), copies beaten 19/19
