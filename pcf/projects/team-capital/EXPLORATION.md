@@ -2,6 +2,26 @@
 
 > Scripts and outputs in [`explore/`](explore/) (`s01` to `s10`, each with its `.txt`). Pass rules are from `HUNCHES.md` and `IDEAS.md`, applied as written; where one could not be, the nearest version is a labelled stand-in. Fits use earlier seasons only. 2025 was not touched (no 2025 result, no 2025 deal forecast). Saved panels are in `$PCF_DATA_DIR/interim/team-capital/`, not in git. Hunch verdicts below are **proposals**; only the CEO closes hunches.
 
+## Read this first: the strategy chat's review (2026-12-22)
+
+Checks in [`explore/s11_review.py`](explore/s11_review.py). Where this section and the text below disagree, this section stands.
+
+1. **"The role sets the price" (I1080) doesn't hold.** It was tested beside our own value number, position, age and WAR's plays. That number nearly loses receivers, and the baseline never saw how much he played by position. Role added beside a fuller baseline:
+
+   | Baseline | Its R² (trees) | Role adds, trees | Role adds, ridge |
+   |---|---|---|---|
+   | Our value and plays (as tested) | 0.595 | +6.1% (3.9 to 8.2) | +8.7% (6.9 to 10.8) |
+   | + draft slot, last deal | 0.662 | +3.5% (1.9 to 5.1) | +4.8% (3.3 to 6.2) |
+   | + snaps by position, two seasons of value | 0.694 | **+0.1% (-0.9 to +1.3)** | +3.2% (2.3 to 4.0) |
+   | + box score | **0.707** | **-0.1% (-0.8 to +0.7)** | +1.8% (1.3 to 2.4) |
+
+   Ridge keeps a little because it can't bend; the trees already have it. The shuffled copies couldn't catch this: they break the role's link to playing time as well.
+2. **The "ceiling" of 70% isn't one.** Snaps and box scores alone reach 0.707 without hindsight.
+3. **Teams pay for what repeats (I1081) holds, and they're about right to.** Pay weighs the repeating part 2.0 times the surprise; next season's value supports 1.6 (1.41 to 1.82).
+4. **H289's plain twin has something small and steady.** On all veterans, pay adds +1.9% (0.7 to 3.1) to our value's forecast of next season, +1.3% (0.3 to 2.2) with last season's snaps in, and +1.0% (0.1 to 1.9) among those who played. All four seasons are positive each time. It isn't larger where we disagree most (+1.4%, -1.8 to +4.4), which was the hunch. Seen after the result, so it needs its own test.
+5. **"Pay below our value, +10.9%"** is one of about a dozen splits, chosen after seeing them. A lead only.
+6. **Go, for a smaller expert.** The case for a price forecaster rested on I1080. What's left that helps the field is item 4: pay as a second opinion on a veteran, beside our value.
+
 ## Verdict: go
 
 There is real signal, but not the signal H288 predicted. **The pros' money does not line up with our values player by player (rank r +0.02 without quarterbacks); it lines up with how many players each position has.** What the money does know is *what a player is used for*: role, and the part of last season's value that repeats. Those two ideas held with room to spare, and they feed the forecast of the next deal. They would be the first features for the expert.
