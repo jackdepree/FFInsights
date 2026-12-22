@@ -191,6 +191,6 @@ Also: H279's "no receiver keeps it" rests on slopes from a few games per half, w
 
 ## Salaries: the CEO's sign-off (2026-12-22)
 
-- **RotoGuru, one-time download:** "Yes, use Roto Guru as a one-time download." Fetched by `explore/fetch_rotoguru.py` into `data/raw/rotoguru/` (gitignored, never published).
+- **RotoGuru, one-time download:** "Yes, use Roto Guru as a one-time download." Being fetched (not finished 2026-12-22: the site dropped the first run, resumed at one page every 4 seconds) by `explore/fetch_rotoguru.py` into `data/raw/rotoguru/` (gitignored, never published).
 - **Recent salaries, saved by hand for a few weeks:** "Yeah, I can save a DraftKings salary for a little bit." The CEO's exception to rule b's "no recurring manual downloads", for a few weeks only. The file is `data/dfs_salaries/draftkings_salaries.xlsx` (gitignored). It checks the salary model against today's prices.
 - New hunches H286 (cheap tight ends, 35%) and H287 (the QB's good day; confidence asked for).

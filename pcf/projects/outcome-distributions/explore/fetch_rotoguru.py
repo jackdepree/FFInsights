@@ -1,6 +1,6 @@
 """One-time download of past DFS salaries from RotoGuru (the CEO's sign-off, 2026-12-22: "Yes, use
 Roto Guru as a one-time download"). Research only: the site is copyrighted, so the pages and the
-table stay in data/ (gitignored). One request at a time per site, with a pause; pages already saved
+table stay in data/ (gitignored). One run at a time, with a 4-second pause; pages already saved
 are not asked for again. Argument: `dk` (DraftKings) or `fd` (FanDuel)."""
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ def main() -> None:
                 r = requests.get(URL, params={"week": week, "year": year, "game": site, "scsv": 1}, timeout=30)
                 r.raise_for_status()
                 path.write_text(r.text, encoding="utf-8")
-                time.sleep(0.5)
+                time.sleep(4)  # the site dropped the connection at 0.5 s with two runs at once (2026-12-22)
             text = re.sub(r"<[^>]*>", "\n", path.read_text(encoding="utf-8"))
             got = [x.strip().split(";") for x in text.splitlines() if ROW.match(x)]
             rows += [x for x in got if len(x) == 10 and int(x[0]) == week and int(x[1]) == year]
