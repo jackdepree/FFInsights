@@ -1,4 +1,4 @@
-"""Night batch N25: the VOE recreation and the history's team labels don't depend on row order (F908)."""
+"""Night batch N25: the VOE recreation and team labels don't depend on row order (F908)."""
 
 from __future__ import annotations
 
@@ -73,7 +73,12 @@ def test_a_tied_player_gets_the_same_team_every_time():
 
 def test_a_tied_player_gets_the_same_group():
     on = pl.DataFrame(
-        {"gsis_id": ["a", "a"], "season": [2020, 2020], "group": ["WR", "RB"], "side": ["offense"] * 2}
+        {
+            "gsis_id": ["a", "a"],
+            "season": [2020, 2020],
+            "group": ["WR", "RB"],
+            "side": ["offense"] * 2,
+        }
     )
     assert values.player_info(on)["group"].to_list() == ["RB"]
     assert values.player_info(on.reverse())["group"].to_list() == ["RB"]

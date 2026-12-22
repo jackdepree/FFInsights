@@ -1,4 +1,4 @@
-"""The lineman-absence term (I510a): who counts as a starter and as missing; retrospective labels."""
+"""The lineman-absence term (I510a): starters, who is missing, and the retrospective labels."""
 
 from __future__ import annotations
 
@@ -21,7 +21,11 @@ def _world():
         pg.append(("wr", f"g{w}", 2020, w, "AAA", "WR", 60))
     return (
         pl.DataFrame(tg, schema=["game_id", "season", "week", "team"], orient="row"),
-        pl.DataFrame(pg, schema=["gsis_id", "game_id", "season", "week", "team", "position", "offense_snaps"], orient="row"),
+        pl.DataFrame(
+            pg,
+            schema="gsis_id game_id season week team position offense_snaps".split(),
+            orient="row",
+        ),
     )  # fmt: skip
 
 
@@ -30,12 +34,19 @@ def test_counts_the_games_a_usual_starter_missed():
     out = A.ol_absence(tg, pg)
     assert out["ol_starters_missing_retro"].to_list() == [2 / 8]
     assert out["ol_absence_term_retro"][0] == pytest.approx(0.49 * 2 / 8)
-    assert_frame_equal(out, A.ol_absence(tg.sample(fraction=1, shuffle=True, seed=1), pg.sample(fraction=1, shuffle=True, seed=2)))
+    assert_frame_equal(
+        out,
+        A.ol_absence(
+            tg.sample(fraction=1, shuffle=True, seed=1), pg.sample(fraction=1, shuffle=True, seed=2)
+        ),
+    )
 
 
 def test_games_after_his_last_one_are_not_missed():
     tg, pg = _world()
-    gone = pg.filter(~((pl.col("gsis_id") == "s1") & (pl.col("week") > 6)))  # cut or traded after week 6
+    gone = pg.filter(
+        ~((pl.col("gsis_id") == "s1") & (pl.col("week") > 6))
+    )  # cut or traded after week 6
     assert_frame_equal(A.ol_absence(tg, gone), A.ol_absence(tg, pg))
 
 
@@ -47,5 +58,7 @@ def test_the_table_says_it_is_not_known_before_kickoff(monkeypatch):
     known = pl.DataFrame({"season": [2020], "known_at": ["2021-02-08"]})
     out = A.table(known)
     assert out["known_before_kickoff"].to_list() == [False]
-    assert out["cadence"].to_list() == ["retrospective"] and out["as_of"].to_list() == ["2021-02-08"]
+    assert out["cadence"].to_list() == ["retrospective"] and out["as_of"].to_list() == [
+        "2021-02-08"
+    ]
     assert all(x.endswith("_retro") for x in out.columns if x.startswith("ol_"))
