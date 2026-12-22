@@ -101,7 +101,7 @@ BACKTESTS = {
     "td-expert/skill_next_volume_trees": "7b6321a205184bd99fa03e87c78b0a4d",
     "td-expert/skill_rest_volume+qb_rz": "0fdfa650e2d741a794da5fb779ce0cd3",
     "td-expert/thrown_next_chances": "63479e9abfa3484795ce80d7a31051d6",
-    "td-expert/thrown_rest_volume": "eb589a2ba02e4111a69c7a6c49c31d41",
+    "td-expert/thrown_rest_volume": "1379a6979f284a129a798441f9bf5bba",
     "td-expert/team_next_volume": "1005eb299a734dc2bd8765130f968b04",
     "td-expert/team_next_volume+line": "e26a1d97b290431aa580b0b0f8f9804a",
     "td-expert/team_rest_volume": "fa0a9e01d5fe4484add2e9b760512b6e",
