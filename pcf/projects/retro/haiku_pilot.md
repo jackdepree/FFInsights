@@ -229,6 +229,25 @@ The shipped forecast itself loses nothing without 2016 (-0.13% and -0.02%, both 
 
 **The comparison session** starts from `claude/funnel-control-base`, cut from the commit before any result, with its own log. Its budget is the same 52 million tokens, up to 94 tries and two finalists. It's told both data gaps (empty 2016 columns, `inactive` before 2019) as plain facts, so the comparison is about finding ideas, not finding holes in our data.
 
+### Step 4: the final test's rules, written before 2023-2024 was read (2026-12-22)
+
+**The single session is done** (branch `claude/funnel-control-a94db0`, report `funnel/control/CONTROL_RESULTS.md`): 67 scored tries, 7.2 million tokens of its 52 million. A search of its transcript finds nothing from the funnel's work beyond the names of our sessions, and no read past 2022. The locked scorer reproduces its numbers.
+
+| Its finalists | What it is | 2019-2020 | 2021-2022 |
+|---|---|---|---|
+| 1 | Carries slack: when the listed backs' usual shares fall short of the team's, the rest goes to the backs | +1.37% | +1.84% |
+| 2 | That, plus who ranks first and second in the position room (targets and carries) | +2.37% | +2.54% |
+
+**What is run, once each:** the locked scorer at 98% on funnel 1, funnel 2 beside funnel 1, single 1 and single 2; and [`funnel/finalists/head_to_head.py`](funnel/finalists/head_to_head.py), which compares them on the same games.
+
+1. **Holds:** the 98% interval over the shipped forecast is above zero (both targets together) and all 19 copies are beaten.
+2. **Which side found more:** funnel 1, its simpler finalist, against single 2, the single session's stronger one. The funnel wins if that 98% interval is above zero, the single session if it's below, and otherwise it's a tie, which goes to the single session (rule k). If resampling players instead of weeks includes zero, the result is reported as carried by few players.
+3. **The method question is separate:** the funnel used about seven times the tokens, so the report gives gain per token beside the winner. If the funnel wins on gain and loses per token, that's what is said, not "the funnel is better".
+4. **Do they add up?** Single 1 and single 2 beside funnel 1. On 2019-2022 neither added (slack -0.01%; single 2 +0.33% and +0.13%, both ties), so the default is funnel 1 alone.
+5. The version with 2016 left out is reported beside each.
+
+**Claude's odds:** single 1 holds 88%, single 2 holds 90%; funnel 1 beats single 2, 75%, +1.5% (80% +0.4% to +2.4%).
+
 ## How we judge it
 
 - Gains that hold on 2023-2024, per million tokens: the funnel against the single session. Haiku and Sonnet tokens are reported apart and also by price.
