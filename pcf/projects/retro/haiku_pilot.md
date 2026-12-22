@@ -1,6 +1,6 @@
 # The funnel pilot (W67)
 
-**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); no Haiku session has started. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
+**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is nearly done (haiku-3 and haiku-8 have a last turn). No Sonnet deep dive, control session or final read has run. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
 
 **The CEO's aim, 2026-12-22:** "we have a decent amount of breadth where we can test out, a lot of methodologies. We can test out different approaches to the data, different types of compression and expression ... we want cheap ways to test lots of different ways of approaching the problem, and then as they succeed under the low bar, we go deeper and deeper to see why it succeeded, does it actually succeed, and how can we make it even better and optimize it, and then we bring it to Opus after Sonnet does that".
 
@@ -102,6 +102,25 @@ Directions 5-8, 31 different tries. Ten passed the low bar and were rescored on 
 - **The opponent and the game: 0 of 8.** Different kinds of model: 0 of 8 through the second gate, and whole-model replacements (forest, Poisson) lost badly.
 - **A fault in our data, found because two of haiku-8's tries changed nothing.** `inactive` was false for every player before 2019 (the roster source doesn't mark it), and `hist` is empty for a newcomer, not 0. Neither was in the data dictionary; both are now. Five of haiku-8's tries leaned on one or the other (bump_when_out, snapback_return, top_role_split, xpos_regression, newcomer_takes), so **their scores don't count for or against the idea**, and haiku-8 redoes them. No other session used `inactive`.
 - **Smaller gap:** `draft_number` is empty for 65% of rows in 2016, about 32% in other seasons.
+
+## Unused tries (2026-12-22)
+
+haiku-1, haiku-2 and haiku-4 used the tries they had left: ten more ideas (haiku-4 scored one of its ideas twice), 59 in all. Six passed the low bar and were rescored on 2021-2022:
+
+| Try | Both, 2019-2020 | Both, 2021-2022 | Copies beaten | Second gate |
+|---|---|---|---|---|
+| **pie_recvback** | +3.10% | **+2.91% (2.03 to 3.78)** | 19 | **pass, but it is pie_active found again** (below) |
+| **pie_sharp:** each receiver's share squared, so the top one takes more | +0.64% | **+1.16% (0.90 to 1.42)** | 19 | **pass**, about +0.3 beyond the plain pie |
+| pie_redzone | +0.39% | +0.91% (0.71 to 1.14) | 19 | no: the plain pie alone gives +0.85% |
+| role_lead | +0.17% | +0.07% (-0.11 to 0.25) | 18 | no |
+| team_room_load | +0.05% | +0.05% (-0.15 to 0.26) | 16 | no |
+| team_conc | +0.22% | -0.16% (-0.46 to 0.12) | 0 | no |
+
+- **pie_recvback's story is wrong, and its gain is real.** It was described as "backs who catch passes get fewer carries". The code also re-splits carries by each back's chance to play. With the pass-catching part taken out, the gain hardly moves: +2.86% against +2.91% on 2021-2022, and +3.06% against +3.10% on 2019-2020. Beside pie_active, the simple split takes +2.74% to +2.98%.
+- **So one mechanism explains the three largest carry gains** (pie_active, pie_recvback, backfield_flow): the shipped forecast doesn't re-split a team's carries among those likely to play. The simplest form is each back's recent carry share times his chance to play a snap, scaled to the team's forecast. Sonnet starts from that form, not from pie_active.
+- **It still makes receivers' carries worse** (-3.0% on 2021-2022). Tight ends' gain is a handful of carries.
+- **For the method:** a cheap session's explanation can't be trusted even when its score can. Taking a survivor apart comes before anything is built on its story.
+- **Four ablations were scored on 2021-2022** (one also on 2019-2020), logged with the later stages.
 
 ## How we judge it
 
