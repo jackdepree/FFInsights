@@ -1,0 +1,37 @@
+== the 18 stats (50+ plays a season, season mean taken out)
+  rush_yards           rushing   R² play 0.022 game 0.761 | season r +0.179 (+0.12 to +0.24, 751 pairs) | movers +0.018 (138) | week r +0.243 | trait
+  run_stuffed          rushing   R² play 0.016 game 0.540 | season r +0.215 (+0.16 to +0.27, 751 pairs) | movers +0.172 (138) | week r +0.151 | trait
+  run_explosive        rushing   R² play 0.013 game 0.439 | season r +0.254 (+0.20 to +0.31, 751 pairs) | movers +0.028 (138) | week r +0.284 | trait
+  run_success          rushing   R² play 0.060 game 0.817 | season r +0.295 (+0.24 to +0.35, 751 pairs) | movers +0.015 (138) | week r +0.253 | trait
+  run_first_down       rushing   R² play 0.231 game 0.714 | season r +0.322 (+0.27 to +0.37, 751 pairs) | movers -0.072 (138) | week r +0.240 | trait
+  run_td               rushing   R² play 0.280 game 0.388 | season r +0.196 (+0.14 to +0.25, 751 pairs) | movers +0.074 (138) | week r +0.144 | trait
+  pressure             passing   R² play 0.012 game 0.458 | season r +0.503 (+0.45 to +0.55, 541 pairs) | movers +0.315 (114) | week r +0.369 | trait
+  sack                 passing   R² play 0.007 game 0.274 | season r +0.392 (+0.33 to +0.45, 541 pairs) | movers +0.264 (114) | week r +0.220 | trait
+  dropback_yards       passing   R² play 0.020 game 0.697 | season r +0.413 (+0.35 to +0.47, 541 pairs) | movers +0.207 (114) | week r +0.320 | trait
+  pass_explosive       passing   R² play 0.015 game 0.302 | season r +0.181 (+0.11 to +0.25, 541 pairs) | movers +0.101 (114) | week r +0.197 | trait
+  dropback_success     passing   R² play 0.026 game 0.846 | season r +0.494 (+0.44 to +0.55, 541 pairs) | movers +0.329 (114) | week r +0.331 | trait
+  dropback_first_down  passing   R² play 0.060 game 0.768 | season r +0.445 (+0.39 to +0.50, 541 pairs) | movers +0.218 (114) | week r +0.332 | trait
+  dropback_td          passing   R² play 0.174 game 0.257 | season r +0.107 (+0.04 to +0.18, 541 pairs) | movers +0.099 (114) | week r +0.025 | noise
+  air_yards            receiving R² play 0.048 game 0.565 | season r +0.905 (+0.90 to +0.91, 1359 pairs) | movers +0.864 (209) | week r +0.893 | trait
+  completion           receiving R² play 0.015 game 0.789 | season r +0.574 (+0.54 to +0.60, 1359 pairs) | movers +0.444 (209) | week r +0.478 | trait
+  yac                  receiving R² play 0.023 game 0.388 | season r +0.705 (+0.67 to +0.73, 704 pairs) | movers +0.541 (83) | week r +0.611 | trait
+  penalty              team      R² play 0.033 game 0.176 | season r +0.181 (+0.11 to +0.25, 480 pairs) | movers +nan (0) | week r +0.206 | trait
+  pass_or_run          team      R² play 0.292 game 0.660 | season r +0.520 (+0.46 to +0.57, 480 pairs) | movers +nan (0) | week r +0.828 | trait
+
+== single plays (the verdict): 3 in band: ['run_first_down', 'run_td', 'pass_or_run']
+  50 plays: in +0.346, out +0.389, gap -0.043, beats 40.8% of relabelings; movers' gap -0.257; does not hold
+  100 plays: in +0.289, out +0.384, gap -0.095, beats 23.9% of relabelings
+  raw, season mean left in: in +0.346, out +0.400, gap -0.054, beats 38.0% of relabelings
+  movers alone (16 player stats): in +0.001, out +0.258, gap -0.257, beats 2.5%
+
+== game sums (reported apart): 15 in band: ['rush_yards', 'run_stuffed', 'run_explosive', 'run_first_down', 'run_td', 'pressure', 'sack', 'dropback_yards', 'pass_explosive', 'dropback_first_down', 'dropback_td', 'air_yards', 'completion', 'yac', 'pass_or_run']
+  50 plays: in +0.394, out +0.323, gap +0.071, beats 66.9% of relabelings; movers' gap +0.062; does not hold
+  100 plays: in +0.382, out +0.300, gap +0.082, beats 71.7% of relabelings
+  raw, season mean left in: in +0.399, out +0.346, gap +0.053, beats 61.5% of relabelings
+  movers alone (16 player stats): in +0.234, out +0.172, gap +0.062, beats 55.8%
+
+== the curve, no band: season r = a + b R² + q R²²; 'peaks in the middle' = q < 0 with its top inside the range
+  play, all 18: q +3.77, top at R² 0.19 (range 0.01-0.29); 36.2% of shufflings have a less negative q; no middle peak
+  play, movers, players: q -3.34, top at R² -0.02 (range 0.01-0.28); 61.6% of shufflings have a less negative q; no middle peak
+  game, all 18: q -1.87, top at R² 0.60 (range 0.18-0.85); 90.9% of shufflings have a less negative q; peaks inside
+  game, movers, players: q -1.85, top at R² 0.55 (range 0.26-0.85); 80.2% of shufflings have a less negative q; peaks inside
