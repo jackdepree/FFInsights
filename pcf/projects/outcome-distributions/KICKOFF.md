@@ -169,3 +169,11 @@ Also: H279's "no receiver keeps it" rests on slopes from a few games per half, w
 6. **Held back: tight end against WR1 (I1056).** Don't run it or print its split until the strategy chat says the CEO's confidence is in. Pool the positions in steps 1-5.
 
 **Time box:** one session. **Done means:** a "Round two" section in `EXPLORATION.md` with results per season, the power check, the case against and a go or no-go for a lineup tool in v1; idea rows closed or updated; everything committed on the session's branch, not merged or pushed.
+
+## The CEO's decisions after round two (2026-12-22)
+
+1. **The plain stacking tool ships in v1:** "Include the simple stacking tool for version 1." Stack the QB with his best receiver, then pick by projection. No tied draws. It's described as a tournament tool, with no claim that it beats a projection list.
+2. **Save DFS salaries weekly, if a free source exists:** "Yes, if you can find a free source, we should probably start saving DFS salaries each week. I don't think we need to save too many." Any source still needs the CEO's sign-off first.
+3. **A salary model for past weeks:** "we can always like make a simple lasso to predict the salaries on any given week, and then we can base it off of that." It fits on the salaries we collect and fills in the weeks we don't have. It replaces round one's price curve when it beats it on held-out weeks.
+4. **How the CEO stacks:** a QB expected to have a good day (a bad defense) or a low salary, with his own tight end, "usually a cheap one because not every team has a star tight end". Not yet a hunch: the CEO's confidence is being asked for. The claim to test would be that cheap tight ends carry the stack's gain.
+5. H285 is closed as held.
