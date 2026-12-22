@@ -1125,6 +1125,7 @@ projects:
     cadence: [in_season]
     depends_on: [odds-collection, timeline]
     summary: "How expert rankings, DFS salaries and betting lines react to news, and which one lags (retro 14's pitch N, picked by the CEO 2026-12-22: 'The prices idea is good. We would just need some way to get the news data'). Starts from the injury reports' change times (2010-2024). Overlaps market, which covers the betting line alone. Odds at the pitch: go 60%, used downstream 30%."
+    kickoff: projects/prices/KICKOFF.md
 
   - id: team-intent
     name: Team intent
