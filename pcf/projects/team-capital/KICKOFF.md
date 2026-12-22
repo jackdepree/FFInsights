@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-22 · **From the CEO's own direction**, split off from `prices` the same day · **Layer:** 1 (an expert) · **Cadence:** offseason_events
 
-**Waiting for:** more hunches from the CEO, each with a confidence.
+**Status:** exploring. The exploration started 2026-12-22 in a Sonnet session.
 
 **The split** (the CEO, 2026-12-22): "we can talk about basically two experts ... we should rename both of them. They can't just be named prices because that's ambiguous". "The expert that you proposed was for betting ... and the one I was talking about was more for real football." The other half is [`price-reaction`](../price-reaction/KICKOFF.md). The CEO left the order to Claude ("I truly am indifferent, so you can choose"): this one goes first, because its hunches exist and its data is on disk.
 
@@ -48,9 +48,11 @@ Where do teams put their money and their picks, by position and by role? Does it
 
 ## Claude's ideas
 
-The CEO asked for these before giving more hunches (2026-12-22: "please list your ideas and I'll come up with some more hunches"). Tests are in [`IDEAS.md`](../IDEAS.md). None has been run.
+The CEO asked for these before giving more hunches (2026-12-22: "please list your ideas and I'll come up with some more hunches"). Tests are in [`IDEAS.md`](../IDEAS.md). None had been run when the odds were written.
 
-| # | The claim | Odds | Expected size |
+**The CEO is at 40% on each of the eight** (2026-12-22: "for the extra hunches for my team capital, I would say I'm about 40% confident for each of them. So you can log that"). No new claim came with it, so it is read as their odds on these ideas. They stay Claude's ideas, not hunches.
+
+| # | The claim | Claude | Expected size |
 |---|---|---|---|
 | I1080 | **The role sets the price, not the position.** Within a position, what a player is used for (slot or outside, passing downs or early downs, deep or short) says more about his next veteran deal than his production alone | 65% | +3% of squared error (80% +0.5% to +7%) |
 | I1081 | **Teams pay for what repeats.** Two players with the same season: the one whose value came from things that repeat year to year gets the bigger deal. Teams already discount luck | 55% | the repeating part earns 1.5 times as much per unit (80% 0.8 to 3) |
@@ -91,10 +93,27 @@ The CEO asked for these before giving more hunches (2026-12-22: "please list you
 
 **Its neighbour, `team-intent`** (later): that one asks what a team's spending says about one player's coming role. This one asks where the money goes across positions and roles, and whether it matches value. I1076 (night batch D14) is `team-intent`'s.
 
-## Next
+## What we expect
 
-1. The CEO's extra hunches, with confidences.
-2. "What we expect" (one analogy), then the exploration in a Sonnet session, starting with the raw data.
-3. The brief, after the exploration.
+**A home appraiser's second opinion.** Our values are one appraiser, the league's money is another. They work from different evidence, so they should agree on the big things and differ on the details, and each should know something the other doesn't.
 
-New ids start above every open branch: ideas at I1088, hunches at H290.
+- **Agree:** quarterbacks far on top; tackles, edge rushers and receivers above guards, safeties and backs.
+- **Disagree most:** receivers (our board nearly loses them) and linemen (ours is mostly the team).
+- **The money knows a little we don't,** mostly about players with few games.
+- **It feeds** WAR (as a check, never an input: the CEO's 2026-12-14 ruling), team strength, dynasty and `team-intent`. It shouldn't redo aging, draft-slot or snaps.
+
+## The exploration's order
+
+1. **The raw data.** What a row is, duplicates, missing years, how many deals by position and year; veteran against rookie deals. Show the CEO real rows.
+2. **The noise ceiling.** How much of a veteran's next deal could anything explain? How steady are position shares from year to year?
+3. **The planted check** (W37), before any shuffled copy is trusted.
+4. **H288, then H289,** by the pass rules above.
+5. **The ideas,** in this order: I1080, I1081, I1087, I1082, I1083, I1084, I1085, I1086. Each beside the obvious input (last season's production and age). Any that doesn't fit the time box is listed with its reason.
+6. **`EXPLORATION.md`:** a verdict for each, the case against, and go or no-go.
+
+**Timing traps**
+- A deal carries only its year. A deal signed in October is not known in September. "Signed before the season" means an earlier year; same-year deals count only where the transactions log dates them before Week 1.
+- Each contract row holds later years' cap numbers and restructures. Use what was signed, not what it became.
+- 2025 is the vault: no 2025 results, and no deal signed in 2025 as something to forecast.
+- Everything fitted is fit on earlier seasons only (W27).
+- WAR is comparable across positions only on its sized board (F742).
