@@ -1,0 +1,18 @@
+
+Gain over the shipped forecast, percent of its squared error removed (+ is better), 98% interval from resampled weeks; 11,896 games played, 2023-2024
+                              targets                    carries       both (opportunities)
+ALL         +0.02% ( -0.01 to  +0.05)  +1.21% ( +0.79 to  +1.69)  +0.65% ( +0.40 to  +0.92)
+2023        +0.01% ( -0.04 to  +0.05)  +0.99% ( +0.52 to  +1.44)  +0.60% ( +0.24 to  +0.97)
+2024        +0.04% ( -0.01 to  +0.08)  +1.43% ( +0.74 to  +2.13)  +0.70% ( +0.32 to  +1.09)
+RB          -0.06% ( -0.15 to  +0.04)  +1.23% ( +0.80 to  +1.70)  +1.07% ( +0.69 to  +1.49)
+WR          +0.04% ( +0.00 to  +0.08)  +0.27% ( -0.31 to  +0.99)  +0.05% ( -0.02 to  +0.11)
+TE          +0.03% ( +0.00 to  +0.05)  +3.25% (-24.17 to +24.20)  -0.32% ( -0.89 to  +0.09)
+2023 RB     +0.01% ( -0.10 to  +0.12)  +1.02% ( +0.54 to  +1.48)  +0.97% ( +0.40 to  +1.60)
+2023 WR     +0.01% ( -0.04 to  +0.05)  -0.03% ( -0.32 to  +0.30)  +0.00% ( -0.07 to  +0.07)
+2023 TE     -0.01% ( -0.01 to  -0.00) -10.04% (-17.09 to  -5.09)  -0.10% ( -0.29 to  +0.10)
+2024 RB     -0.13% ( -0.29 to  +0.01)  +1.43% ( +0.73 to  +2.17)  +1.16% ( +0.59 to  +1.73)
+2024 WR     +0.07% ( +0.02 to  +0.12)  +0.60% ( -0.59 to  +1.90)  +0.09% ( -0.01 to  +0.21)
+2024 TE     +0.05% ( +0.01 to  +0.09) +11.98% (-27.49 to +41.52)  -0.50% ( -1.42 to  +0.25)
+shuffled copies beaten (of 19): targets 17, carries 19, both 19
+second gate (interval above 0 at 98%, all 19 copies beaten): PASS
+logged in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\interim\funnel\tries_later_stages.jsonl (4.7 s)

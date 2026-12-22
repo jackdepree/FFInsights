@@ -1,6 +1,6 @@
 # The funnel pilot (W67)
 
-**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is finished (62 ideas). Round two is finished too (32 more ideas, 2026-12-22). The Sonnet deep dive is finished and reviewed: two finalists are frozen. The comparison session is next, then the final read. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
+**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is finished (62 ideas). Round two is finished too (32 more ideas, 2026-12-22). The Sonnet deep dive is finished and reviewed: two finalists are frozen. The comparison session and the final read are done: **both sides' ideas hold, and the comparison is a tie, which goes to the single session** ("The result" below). The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
 
 **The CEO's aim, 2026-12-22:** "we have a decent amount of breadth where we can test out, a lot of methodologies. We can test out different approaches to the data, different types of compression and expression ... we want cheap ways to test lots of different ways of approaching the problem, and then as they succeed under the low bar, we go deeper and deeper to see why it succeeded, does it actually succeed, and how can we make it even better and optimize it, and then we bring it to Opus after Sonnet does that".
 
@@ -247,6 +247,34 @@ The shipped forecast itself loses nothing without 2016 (-0.13% and -0.02%, both 
 5. The version with 2016 left out is reported beside each.
 
 **Claude's odds:** single 1 holds 88%, single 2 holds 90%; funnel 1 beats single 2, 75%, +1.5% (80% +0.4% to +2.4%).
+
+### The result (2026-12-22): 2023-2024, read once
+
+Percent of the shipped forecast's squared error removed, targets and carries together, 98% intervals. Every row but the last beats all 19 copies. Output: [`funnel/finalists/h2h_final.txt`](funnel/finalists/h2h_final.txt).
+
+| | 2023-2024 | Targets | Carries | Holds? |
+|---|---|---|---|---|
+| **Funnel 1:** carry pie + position-mix pie | **+2.56%** (1.58 to 3.57) | +0.67% | +3.51% | yes |
+| **Single 2:** carries slack + room rank | **+1.99%** (1.15 to 2.76) | +0.71% | +2.18% | yes |
+| Single 1: carries slack alone | +1.00% (0.37 to 1.71) | 0 | +1.38% | yes |
+| I1079: the plain team pie, known to both | +0.65% (0.40 to 0.92) | +0.02% | +1.21% | yes |
+| Funnel 2: the carry split, beside funnel 1 | -0.02% (-0.53 to 0.59) | 0 | -0.20% | no |
+
+**1. The comparison is a tie.** Funnel 1 against single 2: **+0.58% (-0.00 to +1.19)**; resampling players, -0.44 to +1.53; without the ten players who help most, -0.16%. With 2016 left out it's +0.57% (0.01 to 1.18), but the rule was the locked scorer's. By rule 2 the tie goes to the single session.
+
+**2. Per token it isn't close.** The funnel used 52 million tokens, the single session 7.2 million. Even counting its Haiku tokens as free, its Sonnet share alone (19 million) is 2.6 times the single session's. Price wasn't worked out: no price changes that order.
+
+**3. So by W67's terms ("if the funnel doesn't beat it, we drop it") the funnel isn't kept as our way of working.** What it did do: 94 ideas against 56, and the bigger gain in every one of the six seasons. It lost on cost, not on quality. One pilot is a small sample. The single session stopped at 14% of its budget, so this doesn't say what it would find with the rest.
+
+**4. Both sides found the same football.** The shipped forecast sizes each player alone, so a room doesn't add up to its team. The funnel's carry pie already holds the single session's slack (-0.01% beside it, all three pairs of seasons).
+
+**5. A lead, not a result:** single 2's rank columns beside funnel 1 add +0.53% (0.13 to 0.93) here, after ties on 2019-2020 (+0.33%, -0.17 to 0.85) and 2021-2022 (+0.13%, -0.34 to 0.62). The default was funnel 1 alone, so it stays, and the build tests the rank (I1091).
+
+**The gain shrank,** from +4.0% and +4.2% to +2.6%: +1.8% in 2023 and +3.3% in 2024. Some of that is choosing the best of many ideas.
+
+**How Claude's odds did:** funnel 1 holds (93%): yes, at the bottom of its range (+2.4% to +5.0%). Funnel 2 beats it (20%): no. Single 1 (88%) and single 2 (90%) hold: yes. Funnel 1 beats single 2 (75%): **no**, though the size, +0.58%, was in range. The funnel beats the single session (30%, before any run): no. I1079 (85%, +0.3% to +1.6% on carries): yes, +1.21%.
+
+**The case against.** These are gains in targets and carries, not fantasy points, which nobody has tested. The funnel's side was reviewed by the strategy chat between steps and the single session wasn't, and the data gap it was told about cost the funnel tokens to find. 2023-2024 is now spent for this question; the 2025 vault is closed.
 
 ## How we judge it
 
