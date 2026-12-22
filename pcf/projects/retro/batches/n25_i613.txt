@@ -1,0 +1,14 @@
+old columns (16) identical to pinned run 1ac8bb36 (exact, same row order): yes, 59,677 rows
+rows with next_q10: 28,045; by job: back 4,405, qb 1,446, receiver 6,182, run_d 8,061, rush 7,951
+
+== test seasons 2019-2023 (the pass rule)
+  shipped q10-q90: pooled 69.2% (3,248 pairs); by job back 62.3%, qb 64.8%, receiver 70.0%, run_d 62.0%, rush 74.6%; by season 2019 71.5%, 2020 67.3%, 2021 70.3%, 2022 66.9%, 2023 70.2%
+      mean width: back 0.1686, qb 0.1844, receiver 0.4155, run_d 0.0148, rush 0.0188
+  next_q10-next_q90: pooled 78.2% (3,248 pairs); by job back 75.5%, qb 75.5%, receiver 78.7%, run_d 76.8%, rush 79.5%; by season 2019 79.0%, 2020 76.6%, 2021 79.7%, 2022 77.5%, 2023 78.3%
+      mean width: back 0.2296, qb 0.2511, receiver 0.4830, run_d 0.0221, rush 0.0228
+
+== earlier seasons 2017-2018 (a reading)
+  shipped q10-q90: pooled 69.4% (1,200 pairs); by job back 59.5%, qb 67.2%, receiver 68.2%, run_d 66.4%, rush 73.0%; by season 2017 67.8%, 2018 71.0%
+      mean width: back 0.1578, qb 0.2013, receiver 0.3866, run_d 0.0151, rush 0.0172
+  next_q10-next_q90: pooled 75.8% (1,200 pairs); by job back 62.0%, qb 79.3%, receiver 78.5%, run_d 79.6%, rush 74.3%; by season 2017 74.0%, 2018 77.5%
+      mean width: back 0.1753, qb 0.2555, receiver 0.4837, run_d 0.0226, rush 0.0203

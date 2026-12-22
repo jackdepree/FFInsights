@@ -24,6 +24,9 @@ HALF_PRIOR = 0.5
 W3 = {0: 1.0, 1: 0.5, 2: 0.25}
 K = {"qb": 200.0, "back": 100.0, "receiver": 60.0, "rush": 300.0, "cover": 300.0, "run_d": 300.0}
 K_OL = 150.0  # weighted plays: a lineman's credit is allocated shares of plays
+# chances a season needs for its rate to count (repeat tests, and next season's ranges)
+FLOOR = {"qb": 200, "back": 100, "receiver": 50, "rush": 300, "cover": 300, "run_d": 300,
+         "tgt_share": 150, "tgt_depth": 150, "tgt_zone": 150}  # fmt: skip
 
 
 # ---------------------------------------------------------------- on the field
