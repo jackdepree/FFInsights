@@ -1,6 +1,6 @@
 # The funnel pilot (W67)
 
-**Status:** the scorer is being built (2026-12-22). The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
+**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); no Haiku session has started. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
 
 **The CEO's aim, 2026-12-22:** "we have a decent amount of breadth where we can test out, a lot of methodologies. We can test out different approaches to the data, different types of compression and expression ... we want cheap ways to test lots of different ways of approaching the problem, and then as they succeed under the low bar, we go deeper and deeper to see why it succeeded, does it actually succeed, and how can we make it even better and optimize it, and then we bring it to Opus after Sonnet does that".
 
@@ -47,6 +47,17 @@ A session may leave its direction once it's logged at least four tries in it.
    - **Can it be better?** Tune and simplify it, and combine survivors, on seasons up to 2022 only.
 4. **Opus** reviews at most five, freezes them, and has 2023-2024 read once. What holds goes to a build.
 5. **Beside it:** one Sonnet session, told nothing about the funnel's results, with the same token budget, the same eight directions, the same scorer, seasons and final read.
+
+## Settled after the scorer's review (strategy chat, 2026-12-22)
+
+The review read the scoring code, re-ran the 18 tests (all pass) and re-scored the team-pie example (same numbers). The final read finds a 0.5% gain 96-98% of the time, so the seasons stay as they are.
+
+1. **Haiku keeps the low bar,** as the CEO asked, although pure noise passes it 16% of the time (31 of 200). It only decides what gets a second look.
+2. **A second gate comes before any Sonnet work:** every low-bar survivor is rescored on 2021-2022, and goes deeper only with an interval above zero and all 19 copies beaten. Pure noise passed that 0 of 200 times. It costs seconds a try. The noise columns barely moved a forecast, so a large, flexible try may pass by luck more often.
+3. **The team pie is already found (I1079).** An untuned plumbing example scored it, so it isn't credited to either side. Both sides are told. A try in direction 4 counts only for what it adds beside the pie's two columns.
+4. **By player, before Opus sees it:** Sonnet checks whether a few players carry the gain, since the interval resamples weeks only.
+5. **Four sessions at a time, not eight.** Four scoring at once was measured (1.6 GB); eight wasn't, and a night build may be running.
+6. **The file rules aren't a sandbox.** Sessions are told not to open the later stages' files, and every survivor's source is read before it's believed.
 
 ## How we judge it
 
