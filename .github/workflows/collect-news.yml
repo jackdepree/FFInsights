@@ -1,0 +1,68 @@
+# Collects ESPN's NFL news, player injury notes and transactions twice a day, and saves them to the private
+# pcf-data repo. The feeds keep only recent items, and a player's old injury note is overwritten by his next one,
+# so weekly would miss most of it (the CEO asked for the collection, 2026-12-22; twice a day is Claude's call).
+# This repo is public, so these logs are public: the script prints only counts.
+#
+# Secret: PCF_DATA_TOKEN (see collect-odds.yml).
+name: collect-news
+
+on:
+  schedule:
+    - cron: "30 16 * * *"   # late morning ET
+    - cron: "30 23 * * *"   # evening ET, after practice reports
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Check out pcf-data
+        uses: actions/checkout@v4
+        with:
+          repository: jackdepree/pcf-data
+          token: ${{ secrets.PCF_DATA_TOKEN }}
+          path: pcf-data
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: ESPN news, injury notes and transactions (free, no key)
+        id: collect
+        continue-on-error: true
+        env:
+          PCF_DATA_DIR: ${{ github.workspace }}/pcf-data
+        run: python pcf/projects/prices/explore/collect_espn_news.py
+
+      - name: Save to pcf-data
+        working-directory: pcf-data
+        run: |
+          git config user.name "pcf-collector"
+          git config user.email "pcf-collector@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -q -m "news snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull -q --rebase
+            git push -q
+          fi
+
+      - name: Fail if a feed broke
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
