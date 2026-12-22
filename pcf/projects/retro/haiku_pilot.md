@@ -1,6 +1,6 @@
 # The funnel pilot (W67)
 
-**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is nearly done (haiku-3 and haiku-8 have a last turn). No Sonnet deep dive, control session or final read has run. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
+**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is finished (62 ideas). No Sonnet deep dive, control session or final read has run. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
 
 **The CEO's aim, 2026-12-22:** "we have a decent amount of breadth where we can test out, a lot of methodologies. We can test out different approaches to the data, different types of compression and expression ... we want cheap ways to test lots of different ways of approaching the problem, and then as they succeed under the low bar, we go deeper and deeper to see why it succeeded, does it actually succeed, and how can we make it even better and optimize it, and then we bring it to Opus after Sonnet does that".
 
@@ -121,6 +121,15 @@ haiku-1, haiku-2 and haiku-4 used the tries they had left: ten more ideas (haiku
 - **It still makes receivers' carries worse** (-3.0% on 2021-2022). Tight ends' gain is a handful of carries.
 - **For the method:** a cheap session's explanation can't be trusted even when its score can. Taking a survivor apart comes before anything is built on its story.
 - **Four ablations were scored on 2021-2022** (one also on 2019-2020), logged with the later stages.
+
+## The wide search, closed (2026-12-22)
+
+**62 ideas, 26 through the low bar, eight through the second gate, six of them different** (pie_active, pie_recvback and backfield_flow are one). The six: the carry split among those likely to play, pie_posmix, pie_goalline, pie_sharp, per_snap, rank_share.
+
+The last turn:
+- **share_twins** (haiku-3): passed the low bar (+0.37%), failed the second gate (-0.04%, -0.29 to 0.24; 2 of 19 copies). Targets alone held again (+0.31%, 0.15 to 0.46), carries didn't (-0.37%): the same split as six other re-expressions of his past use.
+- **haiku-8's five redone tries, with our data gap fixed: none holds.** On 2019-2020, both together: bump_when_out -0.06%, snapback_return -0.08%, top_role_split -0.08%, newcomer_takes -0.28%, xpos_regression +0.02% (low bar passed; +0.01% on 2021-2022, -0.04 to 0.06, 18 of 19 copies). So learning each player's own bump when a teammate is out pays nothing, while simply re-splitting the total does.
+- **Who scored the redos:** the strategy chat, logged as `review`. haiku-8 wrote the files and wouldn't pass its eight-try limit on this chat's word. The files were compared with the originals first: only the definition of absence and of a newcomer changed. They aren't committed on its branch.
 
 ## How we judge it
 
