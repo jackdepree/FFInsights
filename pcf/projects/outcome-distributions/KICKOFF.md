@@ -74,6 +74,40 @@ How each is tested is in [`IDEAS.md`](../IDEAS.md).
 
 **Tempting but bad:** a boom-or-bust rating per player that widens his range. It repeats, so it looks right, but the tests above say it adds nothing once his position and volume are in.
 
+## The CEO's hunches (2026-12-21)
+
+Given after Claude's ideas. Word for word, with the full tests, in [`HUNCHES.md`](../HUNCHES.md).
+
+| # | Claim | In the CEO's words | CEO | Claude |
+|---|---|---|---|---|
+| H277 | Roles and archetypes help say who has a high ceiling and who has a high floor | "I am 30% confident that roles and archetypes will contribute to predicting which players are most likely to have high ceilings and high floors." | 30% | 20% |
+| H278 | Some roles on a team move opposite ways: when one is high, the other is low | "I am 40% confident that some roles will have inverse relationships between them, as one has a high ceiling or volume the other will have a low ceiling and low volume." | 40% | 75% |
+| H279 | Some receivers stay steady because the game script hedges them: a touchdown when the team wins, extra yards when it trails | "I am 15% confident that some receivers will have a stable ceiling and floor even when considering the fact that a touchdown adds so many points, this could be the case when a rusher has consistently high volume and the team success spills over to him through a touchdown but when the team fails they then throw the ball so many times in order to catch up in the game and then he will observe higher yardage without a touchdown." | 15% | 10% |
+| H280 | A dominant day by a team's own defense gives its running back more work | "I am 60% confident that an overwhelming performance by one's own defense with strengthen the running back's volume." | 60% | 85% |
+| H281 | Some offense-and-defense role pairings change how spread out a player's outcomes are without changing his average | "I am 15% confident that there are interaction effects between offensive and defensive roles that predict the spread and variance of outcomes without actually predicting the observed outcome, simply just the floor and ceiling." | 15% | 7% |
+| H282 | How an offense's own pieces combine explains ceilings and floors | "I am 35% confident that there are interaction effects within an offense that explain ceilings and floors." | 35% | 20% |
+| H283 | Clean each past week with the other side of the offense: predict the run game from the passing, and use the miss to set next week's floor and ceiling | "I am 25% confident that using confounding information to de-noise or estimate the average for a given week will help to shrink the ceiling and floor projections for the upcoming week; what I mean to say is that if we use passing efficiency to predict the volume and efficiency of the same team's running game then we can measure the margin between the expected performance and observed to then predict the future week's ceiling and floor." | 25% | 20% |
+
+**Plain twins and side bets (Claude's ideas):**
+
+| # | Idea | Odds |
+|---|---|---|
+| I1021 | **H279's plain twin: any receiver's points can be hedged by the game script** (no high-volume back needed): how his past points moved with the final margin sets his width | 15%. Middle 0.0% (80% -0.3% to +0.4%) |
+| I1022 | **H280's forecast twin: the defense's strength before kickoff lifts the back's volume** beyond the spread: his carries' q50 and q90 | 20%. Middle +0.1% (80% -0.1% to +0.5%) |
+| I1023 | **H281's plain twin: the opposing defense's mix of roles changes the width at all,** without pairing | 12%. Middle 0.0% (80% -0.2% to +0.3%) |
+| I1024 | **H282's plain twin: teammates' roles, simply added, change a player's floor and ceiling** | 25%. Middle +0.1% (80% -0.2% to +0.5%) |
+
+**One reading to confirm:** H279 is read as a receiver on a team with a high-volume back. If the CEO meant the back himself, or a back who catches passes, the test changes.
+
+## What we expect
+
+**A weather office's flood desk.** The fantasy-projections model is the daily forecast: it says how much rain to expect. This expert doesn't redo that forecast. It says how bad the bad days get, and which rivers rise together.
+
+- **It reads** fantasy-projections' middle, position-and-tier ranges, the role table and the game lines. **It feeds** start/sit, DFS and best ball, the props board and later the game simulator.
+- **One river's range is hard to improve.** Position and volume already hold 82%, so H277, H279, H281, H282 and H283 should come in small or tied.
+- **Rivers rising together is where the gain should be:** H278 and I1014, a real tie worth a few percent on pairs and nothing on single players.
+- **H280 should be plainly true and mostly priced:** a dominant defense means carries, but the spread already knows which defenses are good.
+
 ## Next
 
-The CEO's hunches, with confidence only. Claude's odds beside each, the "What we expect" frame and the technical calls come after them. Hunches start at H277, new ideas at I1021.
+The CEO's answers on H279's reading and on what the project is judged on, then the exploration on a Sonnet session: the noise ceiling first, then the ties (H278, I1014, I1015), then the shapes, then roles and combinations. New ideas start at I1025, hunches at H284.
