@@ -94,7 +94,7 @@ Files: `score.py` (the command), `core.py` (rules, check, scores, log), `worker.
 | Interval above 0 and all 19 copies, on 2019-2020 | 0 of 200 |
 | Interval above 0 and all 19 copies, on 2021-2022 | 0 of 200 |
 
-The luckiest column on 2019-2020 looked real there (+0.031%, interval +0.004 to +0.059, 18/19 copies) and was nothing on 2021-2022 (-0.000%, 10/19). Of the 10 luckiest, 2 stayed above 0 and none passed. **With 64 tries, expect about 10 survivors of the low bar from luck alone**, if tries were pure noise. The stricter bar on the Haiku seasons would have removed all 200, and by the power table still finds a 0.2% signal 80% of the time; which bar Haiku uses is the design's call, not the scorer's. These fakes move forecasts very little, so they say less about a big, flexible try.
+The luckiest column on 2019-2020 looked real there (+0.031%, interval +0.004 to +0.059, 18/19 copies) and was nothing on 2021-2022 (-0.000%, 10/19). Of the 10 luckiest, 2 stayed above 0 and none passed. **With 64 tries, expect about 10 survivors of the low bar from luck alone**, if tries were pure noise. The stricter bar on the Haiku seasons would have removed all 200, and the power table puts its interval half at a 0.2% signal found 80% of the time (the power run didn't include the 19 copies, so the whole bar's power is unmeasured); which bar Haiku uses is the design's call, not the scorer's. These fakes move forecasts very little, so they say less about a big, flexible try.
 
 **Cheats are caught** (`proof/cheats.txt`): a try reading this week's result and one reading next week's are refused by the file rules, and with those switched off the look-ahead check catches both on both stages.
 
