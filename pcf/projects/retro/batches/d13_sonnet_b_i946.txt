@@ -1,0 +1,12 @@
+# I946: 172880 QB dropbacks, 2016-2024; high leverage = the season's top quarter of dropback leverage (share 0.250)
+QB-seasons eligible 337; same-QB season pairs 706
+REAL: slope covariance across seasons +0.00215 -> trait SD 0.0464 EPA/dropback (90% 0.0000 to 0.0756); pulled slope vs next season's slope r +0.103 (90% -0.028 to +0.226)
+slope spread across QB-seasons: SD 0.204; mean sampling SD 0.206 (the noise F3's test fights); mean slope +0.003
+19 copies (high flag shuffled within game): SD max 0.0500, covariance mean +0.00035 max +0.00250 (SD mean 0.0164), forecast r mean +0.022 max +0.152
+W37 planted SD 0.05: trait SD 0.0667, forecast r +0.175
+W37 nothing planted (real data, same as above): trait SD 0.0464, forecast r +0.103
+W37 plant on the real flag, read at a game-shuffled flag: trait SD 0.0287 (should be about 0)
+W37 (added) broken-link worlds: planted SD 0.05 -> mean covariance +0.00295, SD 0.0543; nothing planted -> covariance +0.00034, SD 0.0184
+era 2016-2019: covariance +0.00297, SD 0.0545, r +0.191, QB-seasons 145, pairs 140
+era 2020-2024: covariance +0.00332, SD 0.0576, r +0.129, QB-seasons 192, pairs 234
+PASS RULE: SD>=0.02: True; interval above zero: False; above all copies: False; r>0.1 with interval above zero: False -> FAIL. Yards-board clause: not testable (yardstick floor ~0.5%).

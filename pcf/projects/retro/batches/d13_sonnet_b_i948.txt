@@ -1,0 +1,12 @@
+# I948: 7504 fourth-down decisions on the opponent's 33-45 (a 50-62 yard kick), 2006-2024; go share 0.274; with a kicker record before 7461
+kicker rating (makes over the league curve per attempt, pulled with 20): mean +0.0210, sd 0.0444
+2019-2024: n 2480, log loss gain +0.075% (90% -0.066 to +0.213); by season 2019:-0.05, 2020:+0.12, 2021:+0.44, 2022:+0.09, 2023:-0.19, 2024:+0.04
+2010-2018: n 3397, log loss gain -0.071% (90% -0.196 to +0.064); by season 2010:-0.66, 2011:+0.00, 2012:+0.05, 2013:-0.00, 2014:+0.19, 2015:+0.05, 2016:+0.13, 2017:-0.12, 2018:-0.26
+coefficient on the rating 2006-2018: -0.062 per +0.10 of make rate over the league (negative = a better kicker goes less) 
+coefficient on the rating 2019-2024: -0.446 per +0.10 of make rate over the league (negative = a better kicker goes less) 
+19 copies (ratings shuffled within season), 2019-2024: mean +0.026%, max +0.298%
+pseudo-attempts 10: 2019-2024 gain +0.093%
+pseudo-attempts 40: 2019-2024 gain +0.030%
+W37 planted +5 points of go per -10 of make: linear slope of (label - base prob) on rating -0.360 (planted -0.5; per -10 points of make: +3.6 points of go), log loss gain +0.330%
+W37 nothing planted: linear slope of (label - base prob) on rating +0.108 (planted +0.0; per -10 points of make: -1.1 points of go), log loss gain -0.049%
+PASS RULE: 2019-2024 gain >= 0.3% with interval above zero and above all copies, sign right (negative coefficient, earlier era not reversed) -> FAIL

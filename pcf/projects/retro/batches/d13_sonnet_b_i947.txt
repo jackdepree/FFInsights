@@ -1,0 +1,10 @@
+# I947: 9854 team-games, 2006-2024; division games 3648; second meetings 1824
+team-pair-seasons with both meetings (and a prior game): 1606
+2006-2015 (838 rows): second minus first meeting offense EPA miss -0.0118 (90% -0.0276 to +0.0032); placebo (non-division games near those weeks) +0.0131 (-0.0020 to +0.0292); NET -0.0249 (-0.0480 to -0.0038)
+2016-2024 (768 rows): second minus first meeting offense EPA miss -0.0112 (90% -0.0264 to +0.0054); placebo (non-division games near those weeks) +0.0027 (-0.0135 to +0.0194); NET -0.0138 (-0.0367 to +0.0091)
+all (1606 rows): second minus first meeting offense EPA miss -0.0115 (90% -0.0225 to -0.0003); placebo (non-division games near those weeks) +0.0081 (-0.0025 to +0.0196); NET -0.0196 (-0.0363 to -0.0038)
+19 copies (first/second label swapped): mean +0.0008, min -0.0093, max +0.0181
+controlling for the first game's margin (sd units): effect at the average margin -0.0115, slope per sd of the first margin -0.1046
+W37 planted -0.05 on second meetings' offense: recovered -0.0483 (target -0.03 to -0.07); nothing planted: placebo net -0.0196 for the real data
+yards board (2019-2024): residual yards at second meeting +2.2 (n 576) vs first meeting -4.2 (n 576); the board can't read under ~0.7% of its error, so this is reported only
+PASS RULE: second meeting >=0.02 worse with interval below zero in both eras, beyond copies -> FAIL
