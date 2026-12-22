@@ -131,6 +131,23 @@ The last turn:
 - **haiku-8's five redone tries, with our data gap fixed: none holds.** On 2019-2020, both together: bump_when_out -0.06%, snapback_return -0.08%, top_role_split -0.08%, newcomer_takes -0.28%, xpos_regression +0.02% (low bar passed; +0.01% on 2021-2022, -0.04 to 0.06, 18 of 19 copies). So learning each player's own bump when a teammate is out pays nothing, while simply re-splitting the total does.
 - **Who scored the redos:** the strategy chat, logged as `review`. haiku-8 wrote the files and wouldn't pass its eight-try limit on this chat's word. The files were compared with the originals first: only the definition of absence and of a newcomer changed. They aren't committed on its branch.
 
+## Round two (the CEO, 2026-12-22)
+
+"study our biggest misses and then run a second round that builds on the 6 winners, then Sonnet. I think that's smart." Why: the largest gain came from fixing a specific gap in the shipped forecast, and the labs' searches seed each round with the last one's winners.
+
+**1. Prepare (one Sonnet session)**
+- **The winners' base:** one frozen try holding the six winners, the carry split in its simplest form (recent carry share times the chance to play a snap, scaled to the team). Its gain is reported on 2019-2020 and 2021-2022. A winner that adds nothing beside the others is named, not quietly dropped.
+- **The scorer learns `--beside`:** a try is scored on what it adds to the winners' base, not to the shipped forecast. Same checks as before: tests, planted signal, planted fakes.
+- **The misses study** ([`funnel/MISSES.md`](funnel/MISSES.md)): where the winners' base still loses. **2017-2020 only,** so 2021-2022 can still judge the ideas it leads to. For each kind of game (a teammate out, a return from injury, a new team, a rookie, a new quarterback, a lopsided score and so on): how much of all the error it holds, how much of that is plain luck no forecast could remove, and whether the miss leans one way. Ranked by what could be recovered. No fixes are tried.
+
+**2. Search (Haiku, four at a time).** Directions come from the largest recoverable misses, one each, set by the strategy chat after reading the study.
+
+**3. A stricter second gate.** 2021-2022 has now been read for 26 tries and four ablations, so a round-two idea needs a **98%** interval above zero beside the winners' base, and all 19 copies beaten.
+
+**4. Then Sonnet goes deep, Opus reviews, and 2023-2024 is read once,** as planned.
+
+**The comparison stays fair:** the single Sonnet session gets the whole funnel's tokens, round two and the misses study included.
+
 ## How we judge it
 
 - Gains that hold on 2023-2024, per million tokens: the funnel against the single session. Haiku and Sonnet tokens are reported apart and also by price.
