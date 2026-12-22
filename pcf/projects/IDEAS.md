@@ -650,3 +650,11 @@ New ideas:
 | I552 | `project` **I66's 50/50 blend for context-live's other amounts** (depth of target, time to throw) (F550) | **Killed** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)); F893: the blend loses to the trees for depth of target (-0.18 points of share) and time to throw (-0.16), and loses on 2017-2022 too |
 | I902 | `dream, retro 13, opus` **A receiver's own share times the new head coach's pass volume, on next-season yards** (lens c) | **Closed: the test couldn't see it** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)): the written test fails (-0.02%, -0.07 to +0.02), but it recovers about a ninth of its own planted effect, and not even five times that plant; only 87 of 393 new-coach rows have a card |
 | I908 | `dream, retro 13, opus` **A tight end's targets drop against an opponent that answers tight ends with more DBs** (lens c) | **Killed** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)); F896: no gain on a tight end's next-game share (-0.13%) or yards (-0.10%); a planted 0.5 share points per sd is found, so anything that size would have shown |
+## Night batch N24, group 3: verdicts and new ideas (to fold into the tables at merge)
+
+Full write-up: [`retro/batches/N24_g3.md`](retro/batches/N24_g3.md). **I611** killed (the inactives alone aren't clear, F900). **I510** (a) graduated as a retrospective VOE column, fixed 0.49 slope (F901); it needs a home, since voe is `done`. **I550** killed (F902).
+
+| # | Idea | Source | How we'd know | Expected before the test | Status |
+|---|---|---|---|---|---|
+| I968 | `project` **Recalibrate the shipped QB rest-of-season 1+ thrown-touchdown chance** (its slope is 0.74, F902) | Claude, night batch N24, 2026-12-21 | 1+ log loss, two parameters fit on earlier seasons | Claude, 2026-12-21: 40% the interval is above 0; +0.5% (80% -0.5 to +2) | **Home: `td-expert`, next night batch** · open |
+| I969 | `project` **A starting lineman leaving early as an in-game update to live pressure** (the dressed absences' effect, F900) | Claude, night batch N24, 2026-12-21 | Next-half pressure forecast, squared error | Claude, 2026-12-21: 30% it adds; +0.3% (80% -0.2 to +1) | **Home: `live-experts`' next round** · open |
