@@ -189,7 +189,7 @@ The checks themselves are in [ARCHITECTURE.md](ARCHITECTURE.md#leakage-defense-i
 - log loss more than 2% better than the no-vig close on game lines;
 - a mean absolute error more than 10% better than ECR.
 
-**Live vs backtest gap:** after at least 4 live weeks, a model is flagged if its live score falls outside its backtest's 90% interval on the worse side.
+**Live vs backtest gap:** after at least 4 live weeks, a model is flagged if its live score falls outside its backtest's 90% interval on the worse side. That interval draws whole weeks. The scorecard reports a second one beside it that draws the season too (`season_interval`, I631): it is wider, and holds a left-out season about as often as its 90% says (F984). The flag still reads the week interval.
 
 **Input check** (`validation/inputs.py`, added 2026-11-06, prediction-ledger#F3): every live run compares each input with the same weeks of a backtest. It's flagged for review, not blocked, if its share of non-zero or missing rows moves by more than 5 points, with at least 200 live rows. It's also flagged if it's zero on every live row when the backtest's rate would have filled at least 5 of them. The leakage checks can't catch this: they find data seen too early, not data that never arrives. The CEO agreed both limits on 2026-11-07.
 

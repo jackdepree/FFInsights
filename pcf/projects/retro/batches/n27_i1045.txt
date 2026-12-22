@@ -1,0 +1,45 @@
+== N27, I1045. Rows scored 14,684; matched to the saved run 12,090 of its 12,090 with an outcome
+  largest mean difference from the saved run 0.00e+00; q10 differs on 0 rows; q50 differs on 0 rows; q90 differs on 0 rows
+
+== ranges: saved Poisson -> negative binomial (gain: share of the range score removed, 90%, QB-seasons)
+  2016-2024 (the test)   n 12,090 | covered 74.7% -> 87.4% | range score 0.7147 -> 0.6205, gain +13.18% (+10.58% to +15.50%) | with q50 +7.95% (+6.45% to +9.35%)
+  2014-2015 (earlier)    n  2,594 | covered 66.5% -> 69.1% | range score 1.0299 -> 0.9945, gain +3.44% (+2.34% to +4.50%) | with q50 +1.87% (+1.28% to +2.46%)
+  2014                   n  1,277 | covered 63.2% -> 63.8% | range score 1.1558 -> 1.1519, gain +0.34% (+0.07% to +0.59%) | with q50 +0.19% (+0.03% to +0.35%)
+  2015                   n  1,317 | covered 69.6% -> 74.2% | range score 0.9077 -> 0.8418, gain +7.26% (+5.57% to +8.64%) | with q50 +3.86% (+2.88% to +4.74%)
+  2016                   n  1,392 | covered 79.4% -> 85.2% | range score 0.5230 -> 0.5484, gain -4.87% (-9.83% to -0.64%) | with q50 -0.74% (-3.71% to +2.03%)
+  2017                   n  1,312 | covered 80.2% -> 88.0% | range score 0.6255 -> 0.5670, gain +9.35% (+1.83% to +15.16%) | with q50 +5.28% (+1.00% to +9.05%)
+  2018                   n  1,275 | covered 72.4% -> 88.4% | range score 0.7626 -> 0.6327, gain +17.03% (+10.84% to +22.08%) | with q50 +10.09% (+6.40% to +13.57%)
+  2019                   n  1,252 | covered 76.8% -> 90.9% | range score 0.7423 -> 0.6614, gain +10.90% (+1.00% to +18.26%) | with q50 +6.71% (+1.17% to +11.72%)
+  2020                   n  1,351 | covered 71.7% -> 84.2% | range score 0.8030 -> 0.6556, gain +18.35% (+8.57% to +25.74%) | with q50 +8.74% (+3.19% to +13.17%)
+  2021                   n  1,395 | covered 78.5% -> 95.3% | range score 0.5575 -> 0.5599, gain -0.44% (-10.51% to +8.94%) | with q50 +5.26% (-0.98% to +11.29%)
+  2022                   n  1,359 | covered 77.3% -> 88.0% | range score 0.6788 -> 0.6039, gain +11.04% (+3.92% to +16.64%) | with q50 +6.80% (+2.69% to +10.25%)
+  2023                   n  1,393 | covered 70.4% -> 82.5% | range score 0.7880 -> 0.6335, gain +19.61% (+13.91% to +24.33%) | with q50 +10.80% (+7.64% to +13.72%)
+  2024                   n  1,361 | covered 65.3% -> 84.4% | range score 0.9607 -> 0.7268, gain +24.34% (+17.91% to +29.43%) | with q50 +13.60% (+9.96% to +16.96%)
+
+  RULE: coverage 78-85%: False (87.4%); range-score interval above zero: True -> FAIL; reverses on 2014-2015 (W14): False
+
+== readings: where the ranges come from (2016-2024)
+  starters (depth 1)     n  4,786 | covered 64.1% -> 84.1% | range score 1.1832 -> 1.0163, gain +14.11% (+10.32% to +17.43%) | with q50 +6.55% (+4.36% to +8.53%)
+  backups                n  7,304 | covered 81.5% -> 89.6% | range score 0.4077 -> 0.3611, gain +11.43% (+9.40% to +13.32%) | with q50 +10.66% (+9.13% to +12.23%)
+  1-5 games left         n  3,738 | covered 87.3% -> 91.3% | range score 0.2412 -> 0.2327, gain +3.52% (+1.34% to +5.57%) | with q50 +2.50% (+1.31% to +3.66%)
+  6-11 games left        n  4,380 | covered 76.1% -> 88.2% | range score 0.6519 -> 0.5986, gain +8.17% (+4.71% to +11.15%) | with q50 +5.54% (+3.66% to +7.19%)
+  12-18 games left       n  3,972 | covered 61.2% -> 82.8% | range score 1.2296 -> 1.0095, gain +17.90% (+15.04% to +20.43%) | with q50 +10.51% (+8.78% to +12.10%)
+  alpha: median 2.469
+  power: median 1.000
+
+== reading: the chance of 1+ thrown touchdowns from the same distribution (not published)
+  2016-2024: log loss 0.6402 -> 0.4738, gain +25.99% (+22.81% to +28.94%)
+    Poisson: slope 0.45, error 16.1 points, says 72.3%, happens 56.8%
+    negative binomial: slope 0.70, error 4.5 points, says 60.0%, happens 56.8%
+  2014-2015: log loss 0.5685 -> 0.5358, gain +5.75% (+3.43% to +8.12%)
+    Poisson: slope 0.57, error 13.9 points, says 68.2%, happens 54.8%
+    negative binomial: slope 0.60, error 11.1 points, says 65.2%, happens 54.8%
+  starters 2016-2024: log loss 0.4021 -> 0.2698, gain +32.91% (+28.92% to +36.25%)
+    Poisson: slope 0.31, error 5.7 points, says 95.6%, happens 90.1%
+    negative binomial: slope 0.60, error 2.9 points, says 92.1%, happens 90.1%
+
+== reading added after the result: the randomized PIT, which reads a count's coverage without the whole-number slack
+  Poisson, 2016-2024: inside 10-90% 61.0% (80% if calibrated); below 10% 22.1%, above 90% 16.9%
+  Poisson, 2014-2015: inside 10-90% 54.1% (80% if calibrated); below 10% 16.7%, above 90% 29.2%
+  negative binomial, 2016-2024: inside 10-90% 77.9% (80% if calibrated); below 10% 11.3%, above 90% 10.9%
+  negative binomial, 2014-2015: inside 10-90% 56.9% (80% if calibrated); below 10% 15.3%, above 90% 27.7%

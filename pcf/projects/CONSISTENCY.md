@@ -769,3 +769,27 @@ A head coach's whole game plan (night batch D12, I784, F842): the share of his s
 
 Season to season, no week-to-week or interval computed. A tight end's pass-catching score (targets and receiving yards among tight ends) repeats at r +0.73 (437 pairs): a trait. A receiving room's own niche overlap (how alike its returning receivers are used) repeats at r +0.11 (220 team pairs): noise (I735).
 
+## Night batch N27 (2026-12-22): H260's 18 over-expected stats
+
+Each play's outcome less the expectation from the situation before the snap (expectation-audit's walk-forward trees, 2009-2024), per owner-season with 50+ plays, the season's league mean taken out ([`retro/batches/n27_h260.py`](retro/batches/n27_h260.py)). None of the 18 was here before in this form; related measures over other expectations are above. "Yardstick" is expectation-audit's reading: does its past, play level, add to the next game's yards.
+
+| Measure (over expected, per play) | Owner | Week r (90% low) | Season r (90%) | Players who changed teams (pairs) | Verdict | Helps the yardstick? |
+|---|---|---|---|---|---|---|
+| Rush yards | runner | 0.24 (0.20–) | 0.18 (0.12 to 0.24) | +0.02 (138) | trait | No |
+| Stuffed-run rate | runner | 0.15 (0.10–) | 0.21 (0.16 to 0.27) | +0.17 (138) | trait | No |
+| 10+ yard run rate | runner | 0.28 (0.24–) | 0.25 (0.20 to 0.31) | +0.03 (138) | trait | No |
+| Run success rate | runner | 0.25 (0.21–) | 0.30 (0.24 to 0.35) | +0.01 (138) | trait | No |
+| Run first-down rate | runner | 0.24 (0.20–) | 0.32 (0.27 to 0.37) | -0.07 (138) | trait | No |
+| Run touchdown rate | runner | 0.14 (0.10–) | 0.20 (0.14 to 0.25) | +0.07 (138) | trait | No |
+| Pressure (hit or sack) rate | QB | 0.37 (0.32–) | 0.50 (0.45 to 0.55) | +0.32 (114) | trait | No |
+| Sack rate | QB | 0.22 (0.16–) | 0.39 (0.33 to 0.45) | +0.26 (114) | trait | No |
+| Dropback yards | QB | 0.32 (0.27–) | 0.41 (0.35 to 0.47) | +0.21 (114) | trait | Yes |
+| 20+ yard pass rate | QB | 0.20 (0.14–) | 0.18 (0.11 to 0.25) | +0.10 (114) | trait | No |
+| Dropback success rate | QB | 0.33 (0.28–) | 0.49 (0.44 to 0.55) | +0.33 (114) | trait | Yes |
+| Dropback first-down rate | QB | 0.33 (0.28–) | 0.44 (0.39 to 0.50) | +0.22 (114) | trait | Yes |
+| Dropback touchdown rate | QB | 0.03 (-0.03–) | 0.11 (0.04 to 0.18) | +0.10 (114) | noise | No |
+| Depth of target | receiver | 0.89 (0.89–) | 0.91 (0.90 to 0.91) | +0.86 (209) | trait | No |
+| Completion rate | receiver | 0.48 (0.45–) | 0.57 (0.54 to 0.60) | +0.44 (209) | trait | No |
+| Yards after the catch | receiver | 0.61 (0.58–) | 0.71 (0.67 to 0.73) | +0.54 (83) | trait | No |
+| Penalty rate | team | 0.21 (0.14–) | 0.18 (0.11 to 0.25) | n/a | trait | No |
+| Pass rate (called dropback) | team | 0.83 (0.80–) | 0.52 (0.46 to 0.57) | n/a | trait | No |

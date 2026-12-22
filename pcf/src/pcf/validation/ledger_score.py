@@ -200,9 +200,26 @@ def interval(weeks: pl.DataFrame, live_weeks: list[int], seed: int) -> tuple[flo
     return float(np.quantile(means, tail)), float(np.quantile(means, 1 - tail))
 
 
+def season_interval(weeks: pl.DataFrame, live_weeks: list[int], seed: int) -> tuple[float, float]:
+    """`interval` with the season drawn too (I631): each draw picks one backtest season, then as
+    many of its weeks (of the live week numbers) as were live. A whole season can be easier or
+    harder than usual, which weeks pooled across seasons hide (F611)."""
+    pool = weeks.filter(c("week").is_in(live_weeks)).sort("season", "week")
+    seasons = [(s["rows"].to_numpy(), s["loss"].to_numpy()) for s in pool.partition_by("season")]
+    rng = np.random.default_rng(seed)
+    means = np.empty(DRAWS)
+    for i, k in enumerate(rng.integers(0, len(seasons), size=DRAWS)):
+        rows, loss = seasons[k]
+        pick = rng.integers(0, len(rows), size=len(live_weeks))
+        means[i] = loss[pick].sum() / rows[pick].sum()
+    tail = (1 - LEVEL) / 2
+    return float(np.quantile(means, tail)), float(np.quantile(means, 1 - tail))
+
+
 def scorecard(record: str = "live", clone=None, gateway: Gateway | None = None) -> pl.DataFrame:
     """One row per model: live weeks and rows scored, the live and backtest scores, the backtest's
-    interval for that many weeks, coverage, and the flag."""
+    interval for that many weeks, coverage, and the flag. The flag reads the week interval; the
+    season interval (`season_interval`) is reported beside it."""
     gateway = gateway or Gateway()
     rows = ledger.read(record, clone)
     if rows.is_empty():
@@ -219,6 +236,7 @@ def scorecard(record: str = "live", clone=None, gateway: Gateway | None = None) 
         bt = backtest_weeks(label, gateway)
         same = bt.filter(c("week").is_in(weeks))
         lo, hi = interval(bt, weeks, seed)
+        s_lo, s_hi = season_interval(bt, weeks, seed)
         score = live["loss"].mean()
         out.append(
             {
@@ -229,6 +247,8 @@ def scorecard(record: str = "live", clone=None, gateway: Gateway | None = None) 
                 "backtest_x100": same["loss"].sum() / same["rows"].sum() * 100,
                 "interval_lo_x100": lo * 100,
                 "interval_hi_x100": hi * 100,
+                "season_interval_lo_x100": s_lo * 100,
+                "season_interval_hi_x100": s_hi * 100,
                 "readable_x100": live["readable"].mean() * 100,
                 "coverage": live["covered"].mean() if live["covered"].dtype == pl.Boolean else None,
                 "worse_than_interval": score > hi,

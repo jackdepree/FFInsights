@@ -1,0 +1,18 @@
+planted +0.05: a stat's r rose +0.058 on average (+0.051 to +0.062)
+planted +0.10: a stat's r rose +0.113 on average (+0.066 to +0.124)
+planted +0.15: a stat's r rose +0.166 on average (+0.073 to +0.183)
+planted +0.15 redrawn each season (null): a stat's r rose -0.142 on average (-0.686 to -0.020)
+planted +0.20: a stat's r rose +0.217 on average (+0.078 to +0.239)
+
+== power: the share of every pretend band of 3 that passes, the trait planted in its stats
+play, k=3, planted +0.00: passes the all-players test 9.9%, the whole rule (movers too) 9.9% of 816
+play, k=3, planted +0.05: passes the all-players test 17.2%, the whole rule (movers too) 17.2% of 816
+play, k=3, planted +0.10: passes the all-players test 27.0%, the whole rule (movers too) 27.0% of 816
+play, k=3, planted +0.15: passes the all-players test 39.8%, the whole rule (movers too) 39.8% of 816
+play, k=3, planted +0.20: passes the all-players test 56.6%, the whole rule (movers too) 56.6% of 816
+
+== the real in-band stats, planted (change in the gap from the unplanted one)
+  +0.05: the gap rises by +0.060
+  +0.10: the gap rises by +0.115
+  +0.15: the gap rises by +0.169
+  +0.20: the gap rises by +0.221
