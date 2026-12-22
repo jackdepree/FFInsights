@@ -1,0 +1,11 @@
+Player-games with a main receiving line, an own-line sd (5+ lines) and a participation forecast: 1,966 (weeks 1-23); moved 68%; sd of z 1.24; mean snap-share miss +1.24 points (sd 15.5)
+MAIN partial slope: +0.159 points of snap share per sd of move (90% -0.274 to +0.670), partial r +0.013
+19 copies (move shuffled within week): max +0.341, min -0.512
+  weeks 1-9 (957): +0.150 (-0.330 to +0.914)
+  weeks 10 on (1,009): +0.164 (-0.618 to +0.971)
+Placebo, previous game's move (1,797): +0.081 (-0.369 to +0.530); this week's move on the same rows +0.150
+Net of the game total's move: +0.156 (-0.274 to +0.669)
+Only games he played (1,959; added reading): +0.100 (-0.304 to +0.561)
+PLANT +2 points to the top quartile (z >= 0.99, 335 rows): difference top against rest moves +2.00 (window 1 to 3); slope +0.159 -> +0.524; beats all copies: yes (copies max +0.347)
+Crude receiving miss (953 fit, 915 scored): slope +0.69 yards per sd; squared-error gain +0.30% (90% +0.04% to +0.55%)
+PASS RULE, snap share (>= 0.5 points per sd, above zero, above copies and placebo): NO; crude part (>= +0.3%, above zero): NO
