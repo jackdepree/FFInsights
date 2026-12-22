@@ -1117,15 +1117,25 @@ projects:
     depends_on: [timeline, validation-harness]
     summary: Arrests, coach quotes and media framing from free sources (RSS, Reddit, team sites). Weakest free data, so it comes last.
 
-  - id: prices
-    name: Prices (how they react to news)
+  - id: team-capital
+    name: Team capital allocation
     phase: 1
-    status: idea  # kickoff open: the CEO widened it to what teams pay (2026-12-22), H288-H289; scope and confidences asked
+    status: idea  # kickoff open: H288-H289 with odds, Claude's ideas I1080-I1087; waiting for more of the CEO's hunches
+    horizon: next
+    cadence: [offseason_events]
+    depends_on: [war, voe, roles-archetypes]
+    summary: "Where teams put their money and picks, by position and role, whether it follows the value VOE and WAR measure, and who is right where they disagree. The CEO's direction, 2026-12-22 ('where points are allocated will be very highly correlated with the capital that a team invests in positions'); split off from prices the same day. Its neighbour team-intent asks what the spending says about one player's coming role."
+    kickoff: projects/team-capital/KICKOFF.md
+
+  - id: price-reaction
+    name: Betting price reaction
+    phase: 1
+    status: idea  # on hold behind team-capital (2026-12-22); no hunches yet; the news collector is running
     horizon: next
     cadence: [in_season]
     depends_on: [odds-collection, timeline]
-    summary: "How expert rankings, DFS salaries and betting lines react to news, and which one lags (retro 14's pitch N, picked by the CEO 2026-12-22: 'The prices idea is good. We would just need some way to get the news data'). Starts from the injury reports' change times (2010-2024). Overlaps market, which covers the betting line alone. Odds at the pitch: go 60%, used downstream 30%."
-    kickoff: projects/prices/KICKOFF.md
+    summary: "How betting lines, expert rankings and DFS salaries react to news, and which one lags (retro 14's pitch N, first named prices, picked by the CEO 2026-12-22: 'The prices idea is good. We would just need some way to get the news data'; renamed the same day). Starts from the injury reports' change times (2010-2024). Overlaps market, which covers the betting line alone. Odds at the pitch: go 60%, used downstream 30%."
+    kickoff: projects/price-reaction/KICKOFF.md
 
   - id: team-intent
     name: Team intent
