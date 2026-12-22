@@ -287,3 +287,18 @@ The hold on I1056 was lifted after the pooled results above were read. The CEO's
 - **Power:** null worlds, then a shock shared by the QB and WR1 only, with a separate shock of the same size on TE1 so the added spread is equal (and the mirror image with TE1 tied). 200 worlds at 0, 2, 4, 6, 8 points. The smallest visible difference is the true one whose interval excludes zero in 80% of worlds. **If that is over 15 points and the rule above isn't met, the proposal is "unclear", not "failed".**
 - **Reason (a), touchdown share:** 6 × (receiving + rushing touchdowns) over all points, summed across TE1 games and across WR1 games. Holds if TE1's share minus WR1's is above zero with the interval clear.
 - **Reason (b), the QB:** his points minus projection in four kinds of team-game: only TE1 caught a touchdown, only WR1 did, both, neither. Holds if "only TE1" minus "only WR1" is above zero with the interval clear. Shown again with 4 points removed for each touchdown pass to that receiver. Null: 19 shuffles of which QB game goes with which receivers, within season. Planted: +3 points on the QB in "only TE1" games must be found.
+
+### Step 4's planted check and H285's power, committed before their real scores (2026-12-22)
+
+**Step 4 (3 null worlds, 3 with a 6-point shock).**
+
+| Tied minus independent | Null worlds | Planted worlds |
+|---|---|---|
+| Picks that are QB + 2 receivers | about 27% both ways | **81% tied, 27% independent** |
+| Top-1% rate (points of %) | -0.03 to +0.07 | +0.36 to +0.72, clear of zero in 1 of 3 |
+| Average percentile | -0.01 to +0.07 | **-2.5 to -0.5**, clearly below zero in 2 of 3 |
+
+- Tied drawing does find a planted tie (its picks change completely), but the gain shows only weakly in the top-1% rate with this many picks.
+- **Average percentile is the wrong score for it:** when teammates really move together, chasing the top 1% costs average finish. The pass rule asks for a percentile gain, so it can't be met by a tool that works. The rule stays as written; read step 4 as unable to pass, and the top-1% rate as weak evidence either way.
+
+**H285 (tight end against WR1).** 671 of 920 QB-weeks have both. The smallest difference seen in 80% of worlds is about **30 points of relative effect** either way, and a null world's interval is ±15. Over the 15 set in the rules, so a miss is **"unclear"**, not "failed".

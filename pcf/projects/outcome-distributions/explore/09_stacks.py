@@ -83,10 +83,10 @@ def stacks(w: Week, kind: str) -> np.ndarray:
     return np.array(out)
 
 
-def build(w: Week, kind: str, n: int, rng) -> np.ndarray:
+def build(w: Week, kind: str, n: int, rng, groups: np.ndarray | None = None) -> np.ndarray:
     """n valid lineups (column 0 the QB, then the stacked receivers) with no one else from the QB's
     game; kind `none` only bars the QB's own teammates."""
-    groups = stacks(w, kind)
+    groups = stacks(w, kind) if groups is None else groups
     k = groups.shape[1]
     out = np.empty((0, 8), int)
     shapes = {}
