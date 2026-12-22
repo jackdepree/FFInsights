@@ -188,3 +188,9 @@ Also: H279's "no receiver keeps it" rests on slopes from a few games per half, w
 | Saving a week's salaries by hand from the contest site | Current weeks | No script involved, but rule b bars recurring manual downloads, so it needs the CEO's exception |
 
 **What this allows:** the CEO's salary lasso can be fit on real 2019-2021 salaries (projection, ECR rank where we have it, last week's salary, position) and tested on held-out weeks. It then stands in for salaries in 2022-2024. Its weak point is that it can't see how DraftKings' pricing has changed since 2021; a few recent weeks would check that.
+
+## Salaries: the CEO's sign-off (2026-12-22)
+
+- **RotoGuru, one-time download:** "Yes, use Roto Guru as a one-time download." Fetched by `explore/fetch_rotoguru.py` into `data/raw/rotoguru/` (gitignored, never published).
+- **Recent salaries, saved by hand for a few weeks:** "Yeah, I can save a DraftKings salary for a little bit." The CEO's exception to rule b's "no recurring manual downloads", for a few weeks only. The file is `data/dfs_salaries/draftkings_salaries.xlsx` (gitignored). It checks the salary model against today's prices.
+- New hunches H286 (cheap tight ends, 35%) and H287 (the QB's good day; confidence asked for).
