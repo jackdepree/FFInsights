@@ -57,6 +57,39 @@ D = [
  "19 copies swapping FanDuel salaries among players of the same position, week and DraftKings price band. Planted: +1 DraftKings point per $500 of the scaled gap; must come back within 0.3.",
  "50%. Middle +0.5% of squared error (80% 0% to +1.3%)", "outcome-distributions' build"),
 ]
+# After the blind read (scores.md): the two closed, and the rewritten or fixed tests. opus.md and dreams_blind.md stay as read.
+CLOSED = {"I1070": "the fix already exists (F492); the open job is putting it in the shipped code", "I1072": "too few games to see an effect, even if it is real"}
+FIXED = {
+"I1071": ("Participation (dropbacks on the field), PFR pressures, snap counts and contracts, 2018-2024. Defensive linemen and outside linebackers with 150+ dropbacks on the field last season; test seasons 2021-2024, walk-forward. No snaps next season counts as a share of 0.",
+ "Squared error of next-season snap share, beside last season's share, sacks, age, draft pick, position, a team-change flag and guaranteed money from deals signed in an earlier year: 90% interval by player above zero and a gain of 0.5% or more. Second outcome: next-season sacks per game.",
+ "19 copies with the pressure rate shuffled among players of the same position and last-season snap-share fifth. Planted: +3 points of next-season share per standard deviation of the rate; must come back within 1 point.",
+ "40%. Middle +0.7% of squared error (80% -0.4% to +2.2%)"),
+"I1073": ("Snap counts, weekly rosters' game-day inactives and play-by-play, 2019-2024 (inactives aren't marked before 2019). A starting cornerback is one with 70%+ of snaps in each of his last four games; injured reserve counts as out for his first two missed games.",
+ "Opposing wide receivers' target share over expected (their own active receivers' last-8 shares and the defense's last-8 share allowed) is higher with a starting cornerback out, 90% interval by defense-season above zero. Second outcome: opposing wide receivers' yards on the yardstick.",
+ "19 copies moving each absence to another game of the same defense and season. Planted: +1 point of wide receiver share in absence games; must come back within 0.5, or the test is closed as unable to see it.",
+ "30%. Middle +0.5 points of share (80% -0.5 to +1.6)"),
+"I1074": ("Play-by-play, schedules (coaches, closing lines), 2010-2024. Go rate over expected on fourth downs in field goal range only (opponent's 38 or closer), from earlier games, pulled toward the league.",
+ "Poisson error of next-game field goal attempts, beside the closing team total, the spread and the kicker's last-8 attempts, walk-forward 2016-2024: 90% interval by game above zero and a gain of 0.1% or more. Second outcome: the kicker's fantasy points.",
+ "19 copies giving each coach another coach's rate from the same season. Planted: -0.06 attempts a game per standard deviation of the rate; must come back within 0.03.",
+ "40%. Middle +0.2% of Poisson error (80% -0.1% to +0.7%)"),
+"I1075": ("PCF's walk-forward completion expectation, 2016-2024. Wide receivers with 40+ targets in both seasons whose main quarterback changed, whether or not they moved, with a teammate at 40+ from the same quarterback the first season. Movers are a subgroup, reported only.",
+ "The sibling difference forecasts next season's catches over expected better than his raw number and his plain catch rate do, each shrunk by its own constant (squared error, 90% interval by player above zero). Second outcome: next-season yards per target.",
+ "19 copies taking the teammates' average from a random other team that season. Planted in simulated catches on the real targets: a receiver skill of 3 points and a quarterback effect of 3 points; the sibling difference must win there, or the test is closed as unable to see it.",
+ "25%. Middle +0.4% of squared error (80% -1.5% to +2.5%)"),
+"I1076": ("Play-by-play, rosters and OverTheCap contracts, 2016-2024. Receivers and tight ends with 40+ targets who changed teams on a new contract signed that year with the new team (extensions and traded players on old deals are left out).",
+ "Regress his new pay on his old share, age, position and old yards per target; the leftover is pay his past doesn't explain. F1 needs a second half if the leftover adds to old share in forecasting his new share: 90% interval by player above zero. Second outcome: target depth, which should not move.",
+ "19 copies shuffling the leftover among movers of the same position. Planted: +2 points of new share per standard deviation of leftover pay; must come back within 1.",
+ "45%. Middle +1.2 points of share per standard deviation (80% -0.3 to +3.0)"),
+"I1077": ("Play-by-play, 1999-2024, over a situation expectation fit on earlier seasons. Coaches with 4+ seasons as head coach; each coach's seasons split into odd and even.",
+ "Opening edge (first two drives minus the rest) in a coach's odd seasons forecasts his even seasons, 90% interval by coach above zero, beside the same split for his team's other coaches. Second outcome: the opening drives' own EPA next season beside the team's rating.",
+ "19 copies choosing two random drives a game as the opening ones. Planted: a coach effect with a spread of 0.03 EPA a play on opening drives; the split halves must rise above every copy, or the test is closed as unable to see it.",
+ "10%. Middle r 0.05 (80% -0.15 to +0.25)"),
+"I1078": ("RotoGuru salaries for both sites, 2014-2021 (0 or blank is missing), nflverse player stats and closing lines. Quarterbacks, backs, receivers and tight ends priced on both sites.",
+ "Squared error of DraftKings points, FanDuel's salary added to DraftKings' salary, his last-8 DraftKings points and the closing team total, by position, walk-forward 2016-2021: 90% interval by player above zero and a gain of 0.2% or more. Second outcome: the same beside our fantasy projection, 2020-2021.",
+ "19 copies swapping FanDuel salaries among players of the same position, week and DraftKings price band. Planted: +0.4 DraftKings points per $500 of the scaled gap; must come back within 0.2.",
+ "45%. Middle +0.3% of squared error (80% 0% to +0.9%)"),
+}
+CLAIM = {"I1076": "We say target share belongs to the receiver because movers keep it (F1). But a team signs a receiver for a planned role: pay his past doesn't explain says something more about the share he'll get."}
 F = ["Claim","Data","Pass rule","Null and planted check"]
 def body(d): return "\n".join(f"- **{k}:** {v}" for k, v in zip(F, d[3:7]))
 with open(H/"opus.md","w",encoding="utf-8",newline="\n") as f:
@@ -68,3 +101,9 @@ with open(H/"dreams_blind.md","w",encoding="utf-8",newline="\n") as f:
     for i, d in enumerate(S, 1): f.write(f"\n## Idea {i}: {d[2]}\n\n{body(d)}\n")
 with open(H/"blind_key.csv","w",newline="") as f:
     csv.writer(f).writerows([("blind","id")]+[(i,d[0]) for i,d in enumerate(S,1)])
+with open(H/"final.md","w",encoding="utf-8",newline="\n") as f:
+    f.write("# Retro 14's dreams, as they will be tested\n\nRewritten after the blind read (`scores.md`), before any test. `opus.md` holds the first versions.\n")
+    for d in D:
+        if d[0] in CLOSED: f.write(f"\n## {d[0]} · {d[2]}: closed\n\n{CLOSED[d[0]][0].upper()+CLOSED[d[0]][1:]}.\n"); continue
+        x = FIXED[d[0]]; e = (*d[:3], CLAIM.get(d[0], d[3]), *x[:3])
+        f.write(f"\n## {d[0]} · lens {d[1]} · {d[2]}\n\n{body(e)}\n- **Odds:** {x[3]}\n- **Home:** {d[8]}\n")
