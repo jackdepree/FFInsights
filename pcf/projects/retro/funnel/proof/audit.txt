@@ -1,0 +1,7 @@
+A fresh rebuild against the frozen rows, columns off by more than rounding: none
+Then every result from one week on is scrambled, and the rows up to that week compared (participation's saved forecasts are taken as given).
+  from 2018 week 9: 38,113 rows compared, columns that moved: none; the baseline's folds to 2018 that moved: none
+  from 2019 week 1: 41,766 rows compared, columns that moved: none; the baseline's folds to 2019 that moved: none
+  from 2020 week 6: 50,717 rows compared, columns that moved: none; the baseline's folds to 2020 that moved: none
+  from 2022 week 12: 67,461 rows compared, columns that moved: none; the baseline's folds to 2022 that moved: none
+  from 2024 week 3: 78,385 rows compared, columns that moved: none; the baseline's folds to 2024 that moved: none
