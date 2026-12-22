@@ -366,3 +366,10 @@ The hold on I1056 was lifted after the pooled results above were read. The CEO's
 **Go or no-go for a lineup tool in v1: go, as the plain stacking rule** (stack the QB with his best receiver, then pick by projection; offer a second receiver for top-heavy contests). Step 4 didn't pass, step 1 did, which is the rule written beforehand. No tied draws in v1.
 
 **Not done:** tied draws in best-ball picking (only the swap), and no contest payouts. No new measure for `CONSISTENCY.md`, no new idea (I1058 is free).
+
+### The strategy chat's review of round two (2026-12-22, after the results)
+
+The rules were committed before the scores, the swaps are level, and the nulls find nothing. The proposed verdicts stand. Two additions (`explore/12_plain_rule.py`, after the fact, so it informs the brief and settles nothing):
+
+1. **Step 4 never compared the plain rule with not stacking.** Two equal pools, 150 best-projected picks each: stacked picks reach the top 1% 2.87% of the time, unstacked 2.80% (+0.07 points, -0.55 to +0.71). That's a tie, on a noisy comparison (its null worlds run from -0.49 to +0.78). The sharper version, the matched swap on the lineups the rule picks, does show the edge: **3.61% against 2.76%, +30% (+7 to +55)**, though only 43% of picks found a match, 2023 and 2024 aren't clear alone, and null worlds lean +5%. So the go stands on the swaps. Expect less than the +43% seen on random lineups, and don't claim yet that the tool beats a plain projection list.
+2. **"Both of the CEO's reasons failed" was too strong.** The share-of-points test was our reading. As worded, a touchdown is worth more to a tight end against his own average (71% of it, against 49% for a WR1), and the QB does do better when his tight end scores (+4.4 against +0.5). What failed is that either one favors the tight end over WR1.
