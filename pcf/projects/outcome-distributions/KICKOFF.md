@@ -146,3 +146,34 @@ The exploration is on `claude/od-explore-41bfcf` (`EXPLORATION.md` there), not m
 2. **The lineup test barely offered stacks.** Of the 20,000 random lineups a week, 16% held a QB with one of his receivers, 1.0% a QB with two or more, and 2.2% a stack plus an opponent (every fourth week checked). Tying can't pick stacks that aren't there. So I1026 is untested in the form that matters, not a lean against ties. I1030 should build stacks on purpose, and find its planted effect first.
 
 Also: H279's "no receiver keeps it" rests on slopes from a few games per half, with no planted check on the repeat itself, so a small personal trait isn't ruled out ("unclear" is right). H280's clean number is +0.9 carries after halftime; the +2.3 includes the first half, when the defense and the carries happen together.
+
+## The CEO's decisions after the exploration (2026-12-22)
+
+1. **The ECR bar is the strongest one:** "We should try to beat the strongest version of ecr." Every ECR comparison gives ECR's forecast the best ranges we have, the same as ours. `fantasy-projections`' brief is amended to match.
+2. **A second round on DFS:** "Yes run a short second round of dfs."
+3. **Ranges for lesser-known players:** "Yes better ranges for lesser-known players if worth shipping." Claude's proposed test for "worth shipping", for the brief: a clear gain below the top 30 on seasons the split wasn't chosen on (I1031), 80% ranges holding 75-85%, and no loss in the top 30.
+4. **The CEO's stacking habit:** "I tend to stack a qb with their tight end." It's a habit, not a claim, so it isn't a hunch row. The contest type wasn't answered, so both are scored: big tournaments (top 1%) first, head-to-head (beating the middle lineup) second.
+5. H277-H283 are closed as proposed.
+
+## Round two: the DFS plan (2026-12-22)
+
+**The question:** does knowing that teammates boom together lead to better lineups, once stacks are really on offer? Round one couldn't say: few stacks in the pool, 20 picks a week scored hit or miss, and a planted effect it missed.
+
+**Rules for every step:** 2022-2024 only, the vault stays closed, walk-forward fits, ties and price stand-in as in round one, no new data source. 90% intervals resample weeks. Every rule below is written into `EXPLORATION.md` and committed before any real score is read.
+
+1. **Matched swaps (I1055), the main test.** Take a lineup holding a QB and one of his receivers. Swap that receiver for one of the same position from another game, with the nearest price and projection. Everything else stays. Score both on the chance of landing in the week's top 1%, and on beating the week's middle lineup. Many lineups a week, averaged within the week. Mean points must come out level, or the match is bad.
+2. **Power first.** Before the real answer is read: plant a shared team passing shock of a stated size in the real scores and find it; find nothing with shuffled teammates. Report the smallest effect the test can see. If it can't see +15% relative, say so and widen the target (top 5%) before reading the real result, not after.
+3. **What stacks offer (I1057).** With power shown: one receiver, two receivers, and a stack plus an opposing receiver, each against its own matched swap.
+4. **Does our model pick better lineups (I1030, I1026)?** A pool built on purpose: a quarter each of no stack, QB plus one, QB plus two, and a stack plus an opponent, the same valid-lineup rules. Pick by tied draws and by independent draws; score each pick's percentile and top-1% rate against a field that isn't the picking pool. Report against a plain rule too: always stack the QB with his best receiver, then pick by projection. **A tie goes to the plain rule.**
+5. **Best ball, small:** the same swap on rosters (a QB with his teammate against an unrelated one), scored by the best weekly lineup.
+6. **Held back: tight end against WR1 (I1056).** Don't run it or print its split until the strategy chat says the CEO's confidence is in. Pool the positions in steps 1-5.
+
+**Time box:** one session. **Done means:** a "Round two" section in `EXPLORATION.md` with results per season, the power check, the case against and a go or no-go for a lineup tool in v1; idea rows closed or updated; everything committed on the session's branch, not merged or pushed.
+
+## The CEO's decisions after round two (2026-12-22)
+
+1. **The plain stacking tool ships in v1:** "Include the simple stacking tool for version 1." Stack the QB with his best receiver, then pick by projection. No tied draws. It's described as a tournament tool, with no claim that it beats a projection list.
+2. **Save DFS salaries weekly, if a free source exists:** "Yes, if you can find a free source, we should probably start saving DFS salaries each week. I don't think we need to save too many." Any source still needs the CEO's sign-off first.
+3. **A salary model for past weeks:** "we can always like make a simple lasso to predict the salaries on any given week, and then we can base it off of that." It fits on the salaries we collect and fills in the weeks we don't have. It replaces round one's price curve when it beats it on held-out weeks.
+4. **How the CEO stacks:** a QB expected to have a good day (a bad defense) or a low salary, with his own tight end, "usually a cheap one because not every team has a star tight end". Not yet a hunch: the CEO's confidence is being asked for. The claim to test would be that cheap tight ends carry the stack's gain.
+5. H285 is closed as held.

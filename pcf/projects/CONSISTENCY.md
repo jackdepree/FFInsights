@@ -768,3 +768,10 @@ A head coach's whole game plan (night batch D12, I784, F842): the share of his s
 
 Season to season, no week-to-week or interval computed. A tight end's pass-catching score (targets and receiving yards among tight ends) repeats at r +0.73 (437 pairs): a trait. A receiving room's own niche overlap (how alike its returning receivers are used) repeats at r +0.11 (220 team pairs): noise (I735).
 
+**Outcome-distributions measures** (exploration, 2026-12-21): per **player**. Week r is the split-half within a player-season, season r his next season. 90% intervals resample players' seasons.
+
+| Measure | Project | What it is | Week r (90%) | Season r | Verdict | Helps its target? | Note |
+|---|---|---|---|---|---|---|---|
+| Script hedge size, WR and TE | outcome-distributions (H279) | How much more his efficiency than his targets rises as his team plays better | -0.01 (-0.04 to 0.03) | 0.06 (0.00 to 0.11) | noise | No: -0.01% of the range score | True of the average receiver, owned by none; backs 0.02 and -0.04 |
+| Miss size, WR | outcome-distributions | His miss from the projection divided by the width of his range | 0.29 (0.22 to 0.36) | 0.20 (0.08 to 0.32) | trait | No: past spread doesn't improve his range (I996) | RB 0.26 (0.17 to 0.35), next season 0.19 (-0.00 to 0.36); QB 0.28 (0.06 to 0.46), 0.13 (-0.26 to 0.42) |
+| Miss size, TE | outcome-distributions | The same | 0.02 (-0.09 to 0.12) | 0.07 (-0.08 to 0.23) | noise | Not tested apart | |
