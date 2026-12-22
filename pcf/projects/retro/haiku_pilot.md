@@ -59,6 +59,27 @@ The review read the scoring code, re-ran the 18 tests (all pass) and re-scored t
 5. **Four sessions at a time, not eight.** Four scoring at once was measured (1.6 GB); eight wasn't, and a night build may be running.
 6. **The file rules aren't a sandbox.** Sessions are told not to open the later stages' files, and every survivor's source is read before it's believed.
 
+## First half of the wide search (2026-12-22)
+
+Directions 1-4, 19 different tries (haiku-1's first two are one idea scored twice). Eight passed the low bar and were rescored on 2021-2022. Gain on targets and carries together, 90% interval:
+
+| Try | 2019-2020 | 2021-2022 | Copies beaten | Second gate |
+|---|---|---|---|---|
+| **pie_active:** the team total re-split among teammates likely to play | +2.61% (1.87 to 3.38) | **+2.74% (1.92 to 3.61)** | 19 | **pass** |
+| **pie_posmix:** split by position first, then by player | +0.98% (0.67 to 1.31) | **+1.35% (1.05 to 1.67)** | 19 | **pass** |
+| **pie_goalline:** carries split by goal-line share | +0.44% (0.03 to 0.86) | **+1.23% (0.83 to 1.68)** | 19 | **pass** |
+| pie_oppscale: totals scaled by the opponent | +0.27% | +0.84% (0.64 to 1.06) | 19 | no: the plain pie alone gives +0.85% |
+| shrink_share (memory) | +0.25% | -0.06% (-0.21 to 0.07) | 2 | no; targets alone held (+0.21%, 0.10 to 0.31) |
+| pca_pos (compression) | +0.18% | -0.04% (-0.18 to 0.11) | 7 | no |
+| ae_bottleneck (compression) | +0.09% | +0.03% (-0.10 to 0.17) | 15 | no |
+| km_profile (compression) | +0.08% | +0.04% (-0.03 to 0.11) | 16 | no |
+
+- **Every pie includes the plain pie's columns** (+0.34%, then +0.85%), so what they add is less: about +1.9 points for pie_active on 2021-2022, +0.5 for pie_posmix, +0.4 for pie_goalline.
+- **pie_active was checked for a leak:** its chance-to-play column is a Saturday forecast. Among questionable players it gives those who sat 59% and those who played 75%, so it doesn't know Sunday's list. The likely reason it works: the shipped forecast doesn't hand an absent teammate's work to the others. Sonnet checks that, and why it makes receivers' carries worse (-2.0%).
+- **Lookalikes found nothing** on 2019-2020.
+- **The sessions stopped early** (four to six tries, not eight). The brief now asks for eight; the first four sessions get a second turn after the other four.
+- **A slip of ours:** the shared log showed the plain pie's 2021-2022 score while these four ran. Later-stage scores now go to a log of their own.
+
 ## How we judge it
 
 - Gains that hold on 2023-2024, per million tokens: the funnel against the single session. Haiku and Sonnet tokens are reported apart and also by price.
