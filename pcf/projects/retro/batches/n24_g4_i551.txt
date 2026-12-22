@@ -1,0 +1,28 @@
+rest chain: new walk 170,473 rows 2020-2024; old saved rows 266,917
+
+== the ratios the walk would use (outcomes over forecast mean, seasons before t)
+  2018: ratio 1.033 (shift +0.057 games)
+  2019: ratio 1.031 (shift +0.052 games)
+  2020: ratio 1.043 (shift +0.073 games)
+  2021: ratio 1.043 (shift +0.071 games)
+  2022: ratio 1.069 (shift +0.115 games)
+  2023: ratio 1.072 (shift +0.119 games)
+  2024: ratio 1.073 (shift +0.119 games)
+  each season's own ratio: 2017 1.033, 2018 1.029, 2019 1.068, 2020 1.042, 2021 1.156, 2022 1.085, 2023 1.079, 2024 1.128
+  ratio (primary), 2020-2021: range score vs shipped -0.96% (90% -1.48 to -0.43); vs the unrecalibrated COVID fix -2.68% (90% -3.52 to -2.04); (the unrecalibrated fix vs shipped +1.67% (90% +0.87 to +2.72)); squared error vs shipped +1.09% (90% +0.39 to +1.92); 67,147 rows
+  ratio (primary), 2022-2024: range score vs shipped -4.04% (90% -4.58 to -3.60); vs the unrecalibrated COVID fix -3.03% (90% -3.96 to -2.26); (the unrecalibrated fix vs shipped -0.98% (90% -1.43 to -0.49)); squared error vs shipped -0.92% (90% -1.33 to -0.47); 103,326 rows
+   by season vs shipped: 2020:-0.89, 2021:-1.03, 2022:-3.78, 2023:-4.41, 2024:-3.95
+  ratio by state (reading), 2020-2021: range score vs shipped +0.61% (90% -0.03 to +1.42); vs the unrecalibrated COVID fix -1.08% (90% -1.55 to -0.71); (the unrecalibrated fix vs shipped +1.67% (90% +0.87 to +2.72)); squared error vs shipped +2.36% (90% +1.54 to +3.45); 67,147 rows
+  ratio by state (reading), 2022-2024: range score vs shipped -1.92% (90% -2.20 to -1.64); vs the unrecalibrated COVID fix -0.93% (90% -1.32 to -0.58); (the unrecalibrated fix vs shipped -0.98% (90% -1.43 to -0.49)); squared error vs shipped -2.19% (90% -2.93 to -1.42); 103,326 rows
+  shift (reading), 2020-2021: range score vs shipped -2.88% (90% -4.22 to -1.92); vs the unrecalibrated COVID fix -4.63% (90% -6.56 to -3.33); (the unrecalibrated fix vs shipped +1.67% (90% +0.87 to +2.72)); squared error vs shipped +2.05% (90% +1.27 to +3.07); 67,147 rows
+  shift (reading), 2022-2024: range score vs shipped -10.63% (90% -12.97 to -8.85); vs the unrecalibrated COVID fix -9.56% (90% -12.21 to -7.53); (the unrecalibrated fix vs shipped -0.98% (90% -1.43 to -0.49)); squared error vs shipped -1.77% (90% -2.48 to -1.00); 103,326 rows
+  ratio, rounded to whole games (ADDED AFTER THE RESULT), 2020-2021: range score vs shipped +0.59% (90% -0.37 to +1.81); vs the unrecalibrated COVID fix -1.10% (90% -1.53 to -0.69); (the unrecalibrated fix vs shipped +1.67% (90% +0.87 to +2.72)); squared error vs shipped +1.09% (90% +0.39 to +1.92); 67,147 rows
+  ratio, rounded to whole games (ADDED AFTER THE RESULT), 2022-2024: range score vs shipped -3.06% (90% -3.54 to -2.63); vs the unrecalibrated COVID fix -2.06% (90% -2.80 to -1.40); (the unrecalibrated fix vs shipped -0.98% (90% -1.43 to -0.49)); squared error vs shipped -0.92% (90% -1.33 to -0.47); 103,326 rows
+  ratio by state, rounded (ADDED AFTER THE RESULT), 2020-2021: range score vs shipped +1.80% (90% +1.08 to +2.74); vs the unrecalibrated COVID fix +0.13% (90% -0.11 to +0.36); (the unrecalibrated fix vs shipped +1.67% (90% +0.87 to +2.72)); squared error vs shipped +2.36% (90% +1.54 to +3.45); 67,147 rows
+  ratio by state, rounded (ADDED AFTER THE RESULT), 2022-2024: range score vs shipped -0.66% (90% -1.03 to -0.27); vs the unrecalibrated COVID fix +0.32% (90% +0.11 to +0.52); (the unrecalibrated fix vs shipped -0.98% (90% -1.43 to -0.49)); squared error vs shipped -2.19% (90% -2.93 to -1.42); 103,326 rows
+  VERDICT I551: does not pass (2022-2024 vs shipped interval above 0: False; vs unrecalibrated above 0: False; 2020-2021 vs shipped above 0: False)
+
+== planted check: the new chain's forecasts multiplied by 0.85 in every season (a known 15% under-forecast)
+  mean loss 2020-2024: unplanted unrecalibrated 0.3554; unplanted recalibrated 0.3657; planted unrecalibrated 0.4024; planted recalibrated 0.3657
+  the plant's damage +0.0470; recalibration recovers +0.0367 (78% of it) (the bet: within 1/5, i.e. at least 80% recovered, against the unplanted chain's own loss 0.3657)
+  rounded form (planted forecasts also rounded to whole games): planted unrecalibrated 0.3970; planted then recalibrated 0.3613; unplanted recalibrated 0.3613; unplanted unrecalibrated 0.3554

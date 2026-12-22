@@ -1,0 +1,7 @@
+ADDED AFTER THE RESULT: the plant on the recreation itself (seed 0): movers' second season mixed half with noise, so moved r should fall to about 0.71 of itself (mean of 200 draws)
+  ALL: moved r +0.22 -> +0.16 (expected +0.16); gap +0.17 -> +0.23
+  QB: moved r +0.21 -> +0.18 (expected +0.15); gap +0.40 -> +0.42
+  WR: moved r +0.43 -> +0.30 (expected +0.30); gap +0.01 -> +0.14
+  OL: moved r -0.01 -> +0.00 (expected -0.01); gap +0.14 -> +0.12
+  DL: moved r +0.43 -> +0.26 (expected +0.30); gap -0.10 -> +0.07
+  DB: moved r -0.01 -> -0.00 (expected -0.01); gap +0.12 -> +0.12

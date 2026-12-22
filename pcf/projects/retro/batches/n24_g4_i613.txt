@@ -1,0 +1,23 @@
+5,049 player-season pairs, seasons 2016-2023
+
+== the shipped ranges on the same test seasons and pairs
+  shipped q10-q90: pooled 69.2% (3,248 pairs); by job qb 64.8%, back 62.3%, receiver 70.0%, rush 74.6%, run_d 62.0%; by season 2019 71.5%, 2020 67.3%, 2021 70.3%, 2022 66.9%, 2023 70.2%
+      mean width by job: qb 0.1844, back 0.1686, receiver 0.4155, rush 0.0188, run_d 0.0148
+
+== the new ranges (widths from earlier seasons' misses; test seasons 2019-2023)
+  new, by job and tercile of chances (the verdict): pooled 78.2% (3,248 pairs); by job qb 75.5%, back 75.5%, receiver 78.7%, rush 79.5%, run_d 76.8%; by season 2019 79.0%, 2020 76.6%, 2021 79.7%, 2022 77.5%, 2023 78.3%
+      mean width by job: qb 0.2511, back 0.2296, receiver 0.4830, rush 0.0228, run_d 0.0221
+  VERDICT I613: passes (pooled 75-85%: True; every job 70-90%: True)
+
+== readings
+  per job, no terciles: pooled 78.5% (3,248 pairs); by job qb 79.9%, back 76.4%, receiver 79.5%, rush 78.5%, run_d 78.0%; by season 2019 79.0%, 2020 77.7%, 2021 79.5%, 2022 78.0%, 2023 78.3%
+      mean width by job: qb 0.2523, back 0.2282, receiver 0.4906, rush 0.0227, run_d 0.0228
+  centre on `value` (before shrinking), terciles: pooled 77.5% (3,248 pairs); by job qb 75.5%, back 75.5%, receiver 78.7%, rush 78.1%, run_d 76.4%; by season 2019 78.8%, 2020 76.4%, 2021 79.1%, 2022 75.7%, 2023 77.4%
+      mean width by job: qb 0.2511, back 0.2296, receiver 0.4830, rush 0.0214, run_d 0.0220
+
+== planted checks (the machinery on a known spread)
+  synthetic next rate = points + normal noise at 1x the earlier misses' sd: pooled 73.6% (expected about 80%)
+  synthetic next rate = points + normal noise at 2x the earlier misses' sd: pooled 44.7% (expected about 48%)
+  ADDED AFTER THE FIRST PLANT (the normal plant was the wrong shape for heavy-tailed misses):
+  synthetic next rate = points + earlier misses resampled at 1x: pooled 80.7% (expected about 80%)
+  synthetic next rate = points + earlier misses resampled at 2x: pooled 54.2% (expected about 50%)
