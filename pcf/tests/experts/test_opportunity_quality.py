@@ -11,7 +11,13 @@ from pcf.data.gateway import END_OF_TIME, FrameSource, Gateway
 from pcf.experts.opportunity_quality import regression as R
 from pcf.experts.opportunity_quality.common import fp, known_games, xfp
 from pcf.experts.opportunity_quality.horizons import HORIZONS, window_mean
-from pcf.experts.opportunity_quality.model import VARIANTS, Counts, Eff, Last4
+from pcf.experts.opportunity_quality.model import (
+    VARIANTS,
+    Counts,
+    Eff,
+    Last4,
+    _predict_amount,
+)
 from pcf.validation import backtest, leakage
 from pcf.validation.validate import validate
 
@@ -141,6 +147,37 @@ def test_a_horizon_runs_through_the_harness(gateway):
     assert bt.scored.height and (bt.scored["q10"] >= 0).all()
     checks = leakage.run_checks(bt, gateway, None, n_cutoffs=3, seed=1)
     assert all(ch.passed for ch in checks if ch.blocking)
+
+
+def test_the_rest_of_season_forecast_is_the_blend_with_ranges_from_earlier_misses(gateway):
+    expert = HORIZONS["eff_rest"]()
+    bt = backtest.run(expert, gateway, seasons=[2023], refit="season")
+    checks = leakage.run_checks(bt, gateway, None, n_cutoffs=3, seed=1)
+    assert all(ch.passed for ch in checks if ch.blocking)
+    pool = bt.features.join(bt.targets, on=KEYS)
+    train = pool.filter(c("step_season") < 2023).sort("as_of", *KEYS)
+    train = train.with_columns(weight=pl.lit(1.0))
+    model = expert.fit(train)
+    rows = bt.features.filter(c("step_season") == 2023).sort(*KEYS)
+    pred = expert.predict(model, rows)
+    assert pred.select(KEYS).equals(rows.select(KEYS))
+    x = rows.select(expert.columns).to_numpy().astype(float)
+    parts = [np.maximum(_predict_amount(model["amounts"][k], x), 0) for k in ("lasso", "trees")]
+    assert pred["mean"].to_numpy() == pytest.approx((parts[0] + parts[1]) / 2)
+    assert (pred["q10"] <= pred["q50"]).all() and (pred["q50"] <= pred["q90"]).all()
+    # the offsets are the misses of seasons after the first, each forecast from the ones before:
+    # the newest season's outcomes move no offset fit without it
+    last = train["step_season"].max()
+    shaken = train.with_columns(
+        y=pl.when(c("step_season") == last).then(c("y") + 50).otherwise(c("y"))
+    )
+    early = train.filter(c("step_season") < last)
+    assert expert.fit(early)["offsets"].equals(
+        expert.fit(shaken.filter(c("step_season") < last))["offsets"]
+    )
+    assert not expert.fit(shaken)["offsets"].equals(model["offsets"])
+    with pytest.raises(ValueError, match="two seasons"):
+        expert.fit(train.filter(c("step_season") == last))
 
 
 def test_a_window_counts_a_missing_week_as_zero_and_waits_for_its_last_game():
