@@ -227,3 +227,38 @@ Plus one open search: a small quantile tree (depth 3 or less) on the same teamma
 - **Picking:** 4,000 joint draws of every pool player, single-player ranges unchanged; teammates tied by role-pair correlations from earlier weeks, or independent; opponents always independent. The target score is the 99th percentile of the independent draws over all candidates (known before kickoff). Each method picks 20 lineups by its chance of reaching the target, no two sharing more than 6 players.
 - **Scored:** the share of picked lineups that clear the actual bar (tied against independent), their mean actual score, and the range score of lineup totals (all candidates, and the picked ones). Intervals resample weeks.
 - **Best ball, secondary:** 300 random rosters a week (2 QB, 4 RB, 5 WR, 2 TE from the same pool), scored by their best lineup; range score of the weekly total, tied against independent.
+
+---
+
+## Round two: the DFS stacking test
+
+### Rules (written 2026-12-22 and committed before any round-two score was read)
+
+2022-2024, walk-forward, no new data. **Receiver** means a wide receiver or tight end, pooled everywhere; nothing is split by which (I1056 is held).
+
+**Common to every step**
+- **Player pool, prices, valid lineup:** as round one (top 20 QB, 40 RB, 50 WR, 20 TE by ECR position rank among those who played; price from that rank; QB, 2 RB, 3 WR, TE, FLEX; cap 47,000, minimum 42,000). Projection: R1.
+- **Field:** 20,000 random valid lineups a week, separate from every lineup tested. **Top 1%** = the 99th percentile of the field's actual totals; **top 5%** and **middle** = the 95th and 50th.
+- **Relative effect:** (rate with the stack - rate without) / rate without, over the weeks' means. Intervals are 90% and resample weeks.
+- **A null world:** each player's miss (actual - projection) is swapped with another player's of the same week, position and volume tier. Every tie between players is gone; each week keeps its scores.
+- **A planted world:** a null world plus a shock shared by each team's QB and receivers in the real scores, normal with a stated sd in points.
+
+**Matched swap (step 1, I1055; the main test)**
+- 10,000 lineups a week holding a QB and exactly one of his receivers, the pair drawn evenly from all pairs; no one else from that game.
+- The receiver is swapped for one of the same position from a game not already in the lineup, within $500 of his price and 1.0 point of his projection, keeping the lineup valid. The up to 3 nearest (price gap/$500 + projection gap) are used and averaged. A lineup with no match is dropped; the share is reported.
+- **Balance:** price and projection gaps are reported. The match is bad if the 90% interval for the difference in mean actual points excludes zero.
+- **Power, read first:** 200 worlds at each shock of 0, 2, 4, 6 and 8 points. Power is the share of worlds whose interval is above zero; the true effect of a shock is the mean across its worlds. The smallest visible effect is the true effect with 80% power. **If that is above +15% on the top 1%, the main target becomes the top 5%**, decided and committed before the real result is read.
+- **Pass:** on the main target, interval above zero, real effect above all 19 null worlds (seeds 1-19), and mean points level. Beating the middle lineup is reported second.
+
+**Step 3 (I1057 and two receivers), only if power is shown.** Same pool, field, matching and power check: (a) a QB and two of his receivers, both swapped (matches from two different games); (b) I1057: a QB, his receiver and an opposing receiver, the opposing one swapped. Each must pass as step 1 does.
+
+**Step 4: does our model pick better lineups (I1030, I1026)?**
+- Picking pool: 20,000 valid lineups a week, a quarter each of no stack (no teammate of the QB), QB + 1 receiver, QB + 2, and QB + 1 + an opposing receiver.
+- **Tied** and **independent** draws (round one's, 4,000; teammates tied, opponents not) rank the pool by the chance of beating the 99th percentile (95th if the main target changed) of the field under independent draws. **Plain rule:** only lineups holding a QB and his highest-projected receiver, ranked by total projection. Each takes 150 picks, no two sharing more than 6 players.
+- Scored against the field: the mean percentile of the picks, and their top-1% and top-5% rates.
+- **Planted check:** 3 null worlds and 3 planted worlds at 6 points, with the ties refitted in each world. If tied against independent is not found in the planted worlds, the result is called unreadable.
+- **Pass:** tied beats the plain rule on mean percentile with the interval above zero, and beats independent. **A tie goes to the plain rule.** I1026 (tied picks reach the top more often than independent ones) and I1030 (tied ahead on percentile) are answered apart.
+
+**Step 5: best ball, small.** Rosters of 2 QB, 4 RB, 5 WR, 2 TE, 10,000 a week, holding a QB and exactly one of his receivers, with the step 1 swap (no price rules on a roster beyond the match); score = the roster's best weekly lineup; field = 20,000 random rosters; same targets.
+
+**Go or no-go for a lineup tool in v1:** go only if step 4 passes, or if step 1 passes (then the tool is the plain stacking rule, not tied draws).
