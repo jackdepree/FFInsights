@@ -14,3 +14,4 @@
 5. **A later full `voe` build writes both pairs** (`run.history`).
 
 **Limits.** The centre is VOE's value, not a forecast of next season (no age, role or team change). Coverage is 75-80% by job on 2019-2023, not 80% everywhere, and backs in 2017-2018 covered 62%. The claim is conditional on the player qualifying next season: players who fall out of the league aren't in it. Most rows with a range (68% to 87% by job) belong to players below the qualifying chances this season.
+6. **The lineman-absence term (I510a) is published in the same run folder as its own table,** `team_absence_retro.parquet` (`pcf.experts.voe.absence`), not as a column of the player history. **Retrospective only:** it counts who played, `known_before_kickoff` is false and `as_of` is the season's release. Its purpose, registered before building: an after-the-season account of how much of its line a team was missing.

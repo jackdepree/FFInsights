@@ -9,7 +9,8 @@ third of players by chances. Only rows of seasons before s are used, so every mi
 season s ended. It reads: "if he plays enough next season (`values.FLOOR` chances), his own rate
 lands inside 8 times in 10". It isn't a forecast of the rate's centre (no age, role or team change).
 
-    python -m pcf.experts.voe.next_range                 # publish: the pinned history plus the two columns
+    python -m pcf.experts.voe.next_range                 # publish: the pinned history plus the two columns,
+                                                         # and the retrospective team table (`voe.absence`)
     python -m pcf.experts.voe.next_range --no-log --out f.parquet
 """
 
@@ -22,6 +23,7 @@ import numpy as np
 import polars as pl
 from polars.testing import assert_frame_equal
 
+from pcf.experts.voe import absence as A
 from pcf.experts.voe import data as D
 from pcf.experts.voe import values as V
 
@@ -116,6 +118,7 @@ def main(argv=None) -> None:
         folder = get_config().zone("outputs") / "voe" / run.info.run_id
         folder.mkdir(parents=True, exist_ok=True)
         new.write_parquet(folder / "history.parquet")
+        A.table(d["known"]).write_parquet(folder / "team_absence_retro.parquet")  # retrospective only (I510a)
         print(f"history: {folder / 'history.parquet'}\nadd to registry.yaml, voe history_runs.job_values: 2: {run.info.run_id}")
 
 

@@ -1,0 +1,6 @@
+team-seasons: package 288, N24's 288, unmatched 0; largest difference in men missing a game 0
+term (0.49 x men a game): mean 0.248, min 0.000, max 0.692; as_of nulls 0
+shipped offense sums +11.85% (+4.9 to +18.7); with the term +15.93% (+10.0 to +21.8); over shipped +4.08 (+1.28 to +6.68) (N24: +4.08, +1.28 to +6.68)
+per season: 2019 +1.3, 2020 -0.7, 2021 +6.8, 2022 +4.1, 2023 +2.8, 2024 +9.6
+earlier seasons 2017-2018 over shipped: +0.71 (-7.76 to +10.12)
+VERDICT I510a build: passes

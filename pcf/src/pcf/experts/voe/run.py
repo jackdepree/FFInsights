@@ -17,6 +17,7 @@ import numpy as np
 import polars as pl
 
 from pcf.config import get_config
+from pcf.experts.voe import absence as A
 from pcf.experts.voe import coverage as COV
 from pcf.experts.voe import data as D
 from pcf.experts.voe import ladder as L
@@ -701,6 +702,7 @@ def main(argv=None) -> None:
         folder = get_config().zone("outputs") / PROJECT / run.info.run_id
         folder.mkdir(parents=True, exist_ok=True)
         table.write_parquet(folder / "history.parquet")
+        A.table(d["known"]).write_parquet(folder / "team_absence_retro.parquet")  # retrospective only (I510a)
         tracking.log_metrics(out.metrics)
         tracking.log_text("\n".join(out.lines), "report.txt")
         print(
