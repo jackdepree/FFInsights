@@ -196,6 +196,24 @@ def run_try(try_path: Path, data: dict, seed: int) -> pl.DataFrame:
         return full.drop("gw")
 
 
+def base_output(base_path: Path, data: dict) -> pl.DataFrame:
+    """The --beside base's columns: its full walk and look-ahead check, run once per base file and
+    data and kept (the base is frozen, so the same file gives the same columns)."""
+    h = hashlib.sha256()
+    h.update(base_path.read_bytes().replace(b"\r\n", b"\n"))
+    h.update(data["hash"].encode())
+    h.update((paths.FUNNEL / "worker.py").read_bytes().replace(b"\r\n", b"\n"))
+    f = paths.HOME / "beside_cache" / f"{h.hexdigest()[:16]}.parquet"
+    if f.exists():
+        return pl.read_parquet(f)
+    out = run_try(base_path, data, int(h.hexdigest()[:8], 16))
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_name(f"{f.stem}.{os.getpid()}.tmp")
+    out.write_parquet(tmp)
+    os.replace(tmp, f)
+    return out
+
+
 class LookAhead(Exception):
     """A forecast changed when later data was removed."""
 
@@ -220,15 +238,18 @@ def columns_of(out: pl.DataFrame) -> tuple[str, dict[str, list[str]]]:
     }
 
 
-def fold_tables(data: dict, out: pl.DataFrame) -> list[pl.DataFrame]:
+def fold_tables(data: dict, out: pl.DataFrame, base: pl.DataFrame | None = None) -> list[pl.DataFrame]:
     """Per scored season s: the rows of 2016..s with the raw product, outcomes and try columns,
-    in a fixed order."""
-    base = data["rows"].select(*KEYS, "season", "gw", "pos")
+    in a fixed order. With `base` (the --beside columns, renamed `__b0`, `__b1`...) they come too."""
+    rows = data["rows"].select(*KEYS, "season", "gw", "pos")
     y = data["outcomes"].select(*KEYS, "played", "targets", "carries")
     tables = []
     for s in data["scored"]:
         f = data["folds"].filter(c("fold") == s).drop("fold")
-        t = f.join(base, on=KEYS).join(y, on=KEYS).join(out, on=KEYS, how="left").sort("gw", *KEYS)
+        t = f.join(rows, on=KEYS).join(y, on=KEYS).join(out, on=KEYS, how="left")
+        if base is not None:
+            t = t.join(base, on=KEYS, how="left")
+        t = t.sort("gw", *KEYS)
         tables.append(t.with_columns(s=pl.lit(s)))
     return tables
 
@@ -246,13 +267,17 @@ def fit(t: pl.DataFrame, s: int, y: str, X: np.ndarray) -> np.ndarray:
     return pred
 
 
-def designs(t: pl.DataFrame, s: int, mode: str, use: dict) -> dict:
-    """Per target: the baseline's prediction on every row and the try's inputs (`X` pieces)."""
+def designs(t: pl.DataFrame, s: int, mode: str, use: dict, buse: dict | None = None) -> dict:
+    """Per target: the baseline's prediction on every row and the try's inputs (`X` pieces).
+    `buse` (--beside): per target, the base's columns, which join the baseline and the try."""
     out = {}
     for y in TARGETS:
         raw = t[f"raw_{y}"].to_numpy().astype(float)
         nohist = t["nohist"].to_numpy().astype(float)
-        base = fit(t, s, y, np.column_stack([raw, nohist]))
+        bcols = (buse or {}).get(y, [])
+        Eb = np.nan_to_num(t.select(bcols).fill_null(0.0).to_numpy().astype(float), posinf=0.0, neginf=0.0) \
+            if bcols else np.zeros((t.height, 0))
+        base = fit(t, s, y, np.column_stack([raw, nohist, Eb]) if bcols else np.column_stack([raw, nohist]))
         cols = use.get(y, [])
         if mode == "whole":
             if cols:
@@ -262,12 +287,13 @@ def designs(t: pl.DataFrame, s: int, mode: str, use: dict) -> dict:
                 missing = t[cols[0]].is_null().to_numpy() & (t["season"].to_numpy() == s)
             else:
                 v, missing = raw, t["season"].to_numpy() == s
-            out[y] = {"base": base, "v": v, "missing": missing, "nohist": nohist, "raw": raw, "given": bool(cols)}
+            out[y] = {"base": base, "v": v, "missing": missing, "nohist": nohist, "raw": raw, "given": bool(cols),
+                      "Eb": Eb}
         else:
             E = t.select(cols).fill_null(0.0).to_numpy().astype(float) if cols else np.zeros((t.height, 0))
             if not np.isfinite(E).all():
                 E = np.nan_to_num(E, posinf=0.0, neginf=0.0)
-            out[y] = {"base": base, "E": E, "nohist": nohist, "raw": raw}
+            out[y] = {"base": base, "E": E, "nohist": nohist, "raw": raw, "Eb": Eb}
     return out
 
 
@@ -277,15 +303,22 @@ def predict_try(t, s, mode, d, y, perm=None) -> np.ndarray:
     if mode == "whole":
         if not x["given"]:  # no forecast for this target: the shipped one stands
             return x["base"]
+        beside = x["Eb"].shape[1] > 0
         if perm is None:
-            p = fit(t, s, y, np.column_stack([x["v"], x["nohist"]]))
+            p = fit(t, s, y, np.column_stack([x["v"], x["nohist"], x["Eb"]]) if beside
+                    else np.column_stack([x["v"], x["nohist"]]))  # fmt: skip
             return np.where(x["missing"], x["base"], p)
+        if beside:  # the copy: the base's columns stay put; only the try's change to the shipped product moves
+            change = (x["v"] - x["raw"])[perm]
+            return fit(t, s, y, np.column_stack([x["raw"], x["nohist"], x["Eb"], change]))
         # the copy: the baseline's inputs plus the try's change to the forecast, on the wrong rows
         change = (x["v"] - x["base"])[perm]
         return fit(t, s, y, np.column_stack([x["raw"], x["nohist"], change]))
     E = x["E"] if perm is None else x["E"][perm]
     if E.shape[1] == 0:
         return x["base"]
+    if x["Eb"].shape[1]:
+        return fit(t, s, y, np.column_stack([x["raw"], x["nohist"], x["Eb"], E]))
     return fit(t, s, y, np.column_stack([x["raw"], x["nohist"], E]))
 
 
@@ -296,20 +329,44 @@ def permutation(t: pl.DataFrame, level: np.ndarray, seed: int) -> np.ndarray:
     return M.shuffle_within(g, ["i"], ["gw", "pos", "tier"], seed)["i"].to_numpy()
 
 
-def gain_line(ea, eb, gw) -> list[float]:
-    """[gain %, 5th, 95th]: the share of the baseline's squared error removed, weeks resampled."""
-    g, lo, hi = M.gain(ea, eb, gw, SEED)
-    return [100 * g, 100 * lo, 100 * hi]
+def gain_line(ea, eb, gw, level: float = 0.90) -> list[float]:
+    """[gain %, lower, upper]: the share of the baseline's squared error removed, weeks resampled,
+    with the interval at `level` (90% by default: the same numbers as M.gain)."""
+    if level == 0.90:
+        g, lo, hi = M.gain(ea, eb, gw, SEED)
+        return [100 * g, 100 * lo, 100 * hi]
+    u, inv = np.unique(gw, return_inverse=True)
+    sa, sb = np.bincount(inv, ea), np.bincount(inv, eb)
+    rng = np.random.default_rng(SEED)
+    w = rng.multinomial(len(u), np.full(len(u), 1 / len(u)), size=1000)
+    boot = 1 - (w @ sa) / (w @ sb)
+    lo, hi = np.quantile(boot, [(1 - level) / 2, 1 - (1 - level) / 2])
+    return [100 * float(1 - sa.sum() / sb.sum()), 100 * float(lo), 100 * float(hi)]
 
 
-def score(data: dict, out: pl.DataFrame, copies: int = COPIES) -> dict:
-    """The gain over the shipped forecast on games played in the scored seasons."""
+def split_base(base_out: pl.DataFrame) -> tuple[pl.DataFrame, dict[str, list[str]]]:
+    """The --beside base's columns, routed to targets by their prefix and renamed so a try's own
+    names can't collide with them. A base must return extra columns, not a whole forecast."""
+    mode, use = columns_of(base_out)
+    if mode != "extras":
+        raise Rejected("a --beside base must return extra columns, not a whole forecast")
+    names = [x for x in base_out.columns if x not in KEYS]
+    new = {x: f"__b{i}" for i, x in enumerate(names)}
+    return base_out.rename(new), {y: [new[x] for x in cols] for y, cols in use.items()}
+
+
+def score(data: dict, out: pl.DataFrame, copies: int = COPIES, base_out: pl.DataFrame | None = None,
+          level: float = 0.90) -> dict:
+    """The gain over the shipped forecast on games played in the scored seasons. With `base_out`
+    (--beside) the baseline is the shipped forecast plus the base's columns, the try is those plus
+    its own: the gain is what the try adds to the base, on the same rows and seasons."""
     mode, use = columns_of(out)
-    tables = fold_tables(data, out)
+    base, buse = split_base(base_out) if base_out is not None else (None, None)
+    tables = fold_tables(data, out, base)
     parts, ds, changed = [], [], 0.0
     for t in tables:
         s = int(t["s"][0])
-        d = designs(t, s, mode, use)
+        d = designs(t, s, mode, use, buse)
         test = t["played"].to_numpy() & (t["season"].to_numpy() == s)
         preds = {}
         for y in TARGETS:
@@ -332,6 +389,9 @@ def score(data: dict, out: pl.DataFrame, copies: int = COPIES) -> dict:
     errs = {k: (a.to_numpy(), b.to_numpy()) for k, (a, b) in errs.items()}
     season, pos, gw = j["season"].to_numpy(), j["pos"].to_numpy(), j["gw"].to_numpy()
     res = {"mode": mode, "n": j.height, "max_change": changed, "gains": {}, "cells": {}}
+    if base_out is not None or level != 0.90:
+        res["level"] = level
+        res["beside"] = base_out is not None
     masks = {"all": np.ones(j.height, bool)}
     for s in data["scored"]:
         masks[str(s)] = season == s
@@ -342,7 +402,7 @@ def score(data: dict, out: pl.DataFrame, copies: int = COPIES) -> dict:
             masks[f"{s} {p}"] = (season == s) & (pos == p)
     for name, m in masks.items():
         res["cells"][name] = {
-            y: gain_line(a[m], b[m], gw[m]) if b[m].sum() > 0 else [0.0, 0.0, 0.0]
+            y: gain_line(a[m], b[m], gw[m], level) if b[m].sum() > 0 else [0.0, 0.0, 0.0]
             for y, (a, b) in errs.items()
         }
     res["gains"] = res["cells"].pop("all")
