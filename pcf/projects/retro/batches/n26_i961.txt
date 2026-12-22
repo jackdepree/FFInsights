@@ -1,0 +1,30 @@
+== N26, I961 and I710. Started 2026-12-21 22:34
+  board rows 5,147; with a stats row 0.899; QB games read 8,303 (seasons 2010-2024)
+  board's yards against the stats table: mean absolute difference 0.0000 yards
+  share against the package's carry_share_before on 4,527 rows: largest difference 0.000000; covered 0.935 of rows
+
+== I961, the row: squared error on carries. Pull k by season: 17:16 18:16 19:2 20:4 21:4 22:4 23:4 24:4
+  row against the obvious count, 2019-2024: +6.93% (90% +4.44% to +9.35%); 19:+9.82 20:+3.78 21:+3.85 22:+11.81 23:+7.73 24:+5.05  (6 of 6 positive); 3,413 rows
+    mean absolute miss: row 1.850 carries, obvious 1.923; mean actual 3.40
+  row against the obvious count, 2017-2018: -6.63% (90% -14.11% to +0.24%); 17:+3.51 18:-14.03  (1 of 2 positive); 1,058 rows
+    mean absolute miss: row 1.675 carries, obvious 1.679; mean actual 2.94
+
+== I710, the bet: the row's yards with the carry share against without
+  2019-2024: +0.84% (90% +0.26% to +1.41%); 19:+0.65 20:+0.02 21:+1.40 22:+0.66 23:+1.94 24:+0.42  (6 of 6 positive)
+  2017-2018 (reversal check): -1.18% (90% -1.63% to -0.70%); 17:-1.14 18:-1.21  (0 of 2 positive)
+  19 copies (share moved within week): best +0.03%, mean -0.05%
+  planted 2%: the twin adds +2.54% (90% +1.51% to +3.49%)
+  nothing planted: the twin adds -0.09% (90% -0.27% to +0.07%)
+
+== Beside today's forecast, 2019-2024 (squared error on yards)
+  the row without the share against the published crude forecast: +2.42% (90% +0.41% to +4.66%); 19:+5.50 20:+0.65 21:-2.07 22:+6.32 23:-0.51 24:+3.90  (4 of 6 positive)
+  the row with the share against the published crude forecast: +3.24% (90% +1.40% to +5.38%); 19:+6.11 20:+0.67 21:-0.64 22:+6.94 23:+1.44 24:+4.31  (5 of 6 positive)
+  the crude forecast rerun here (five seeds) against the saved one: mean absolute difference 0.000 yards
+  crude + the share against crude: +1.48% (90% +0.49% to +2.47%); 19:+3.11 20:-0.34 21:+1.50 22:+2.25 23:+1.08 24:+1.35  (5 of 6 positive)
+  crude + the row's carries against crude: +2.83% (90% +1.66% to +4.09%); 19:+4.62 20:+2.18 21:+2.06 22:+5.37 23:-2.15 24:+3.95  (5 of 6 positive)
+  crude + the row's carries and the share against crude: +3.00% (90% +1.66% to +4.44%); 19:+5.64 20:+0.73 21:+2.63 22:+5.70 23:-1.41 24:+4.00  (5 of 6 positive)
+  root mean squared miss, published crude: 17.26 yards
+  root mean squared miss, row without share: 17.05 yards
+  root mean squared miss, row with share: 16.97 yards
+
+== Finished 2026-12-21 22:34
