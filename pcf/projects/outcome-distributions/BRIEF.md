@@ -1,6 +1,6 @@
 # Brief: Outcome distributions v1 (`outcome-distributions`)
 
-**Status:** draft, 2026-12-22, waiting for the CEO's agreement · **Layer:** composite, plus one small product (the stacking tool) · **Cadence:** in_season
+**Status:** agreed 2026-12-22 (the CEO: "yeah, I agree with the outcome distributions brief") · **Layer:** composite, plus one small product (the stacking tool) · **Cadence:** in_season
 
 > Drafted after the [kickoff](KICKOFF.md) and both [exploration](EXPLORATION.md) rounds. The numbers below are from them unless said.
 
