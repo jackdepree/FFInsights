@@ -115,8 +115,8 @@ def starters() -> pl.DataFrame:
         pbp = F._season(s).table("play", seasons=[s]).filter(c("season_type") == "REG")
         out.append(pbp.filter((c("pass_attempt") == 1) & c("passer_player_id").is_not_null())
                    .group_by("game_id", "posteam", "passer_player_id").agg(n=pl.len()))  # fmt: skip
-    q = pl.concat(out).sort("n", descending=True)
-    return q.group_by("game_id", "posteam").agg(qb=c("passer_player_id").first())
+    q = pl.concat(out).sort(["n", "passer_player_id"], descending=True)  # ties broken by id: repeatable
+    return q.group_by("game_id", "posteam", maintain_order=True).agg(qb=c("passer_player_id").first())
 
 
 def groups(j: pl.DataFrame, y: str) -> tuple[dict, dict]:

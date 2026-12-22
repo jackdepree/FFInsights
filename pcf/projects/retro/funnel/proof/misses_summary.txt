@@ -10,12 +10,12 @@ Groups overlap. Of the 16,562 player-games, 29% carry none of the 15 event flags
   most overlapping: 'a key teammate returns (missed last game)' and 'expected lopsided, big favourite (spread <= -9.5)': 362 games, 27% of the smaller group
   targets 2019 (fit on 2018): -2.19% of the base's squared error (-2.91 to -1.51)
   targets 2020 (fit on 2018-2019): +0.20% of the base's squared error (-0.11 to +0.53)
-targets: base RMSE 2.234; mean miss +0.0226; luck-curve games 1,829; overall luck share by the curve 90.0% (Poisson floor 61.8%)
-  luck curve at forecast 0.75/3.17/7.45: 1.09/4.61/10.85
+targets: base RMSE 2.234; mean miss +0.0226; luck-curve games 1,834; overall luck share by the curve 90.1% (Poisson floor 61.8%)
+  luck curve at forecast 0.75/3.16/7.45: 1.09/4.61/10.85
   hindsight ceiling, carries, the team's total known: removes 24.2% of the squared error (22.0 to 26.4)
   hindsight ceiling, carries, his snap share known: removes 33.2% of the squared error (28.9 to 37.4)
   hindsight ceiling, carries, both known: removes 59.9% of the squared error (57.3 to 62.7)
   carries 2019 (fit on 2018): -4.24% of the base's squared error (-7.27 to -1.24)
   carries 2020 (fit on 2018-2019): +0.74% of the base's squared error (+0.01 to +1.57)
-carries: base RMSE 2.360; mean miss -0.0302; luck-curve games 1,829; overall luck share by the curve 82.4% (Poisson floor 38.0%)
-  luck curve at forecast 0.01/0.06/9.47: 0.01/0.13/20.53
+carries: base RMSE 2.360; mean miss -0.0302; luck-curve games 1,834; overall luck share by the curve 82.2% (Poisson floor 38.0%)
+  luck curve at forecast 0.01/0.06/9.54: 0.01/0.13/20.63
