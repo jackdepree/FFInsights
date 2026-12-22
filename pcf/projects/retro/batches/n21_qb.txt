@@ -1,0 +1,109 @@
+
+=== I380: a smooth prior by dropbacks seen (qb-talent v2, backup starts) ===
+
+test 2016-2024: 721 backup starts; curve fit before the last season: miss = -0.110 +0.0228 x log(1+dropbacks) -0.016 x rookie
+  curve over v2, backup starts: +2.34% (+0.78 to +3.92), n 721; copies' best +0.80%; beats all True
+  curve over v2, every QB game: +0.36% (+0.12 to +0.62), n 4821
+  two bins over v2: +2.50% (+0.87 to +4.08), n 721
+  curve over two bins: -0.16% (-1.24 to +0.89), n 721
+
+earlier 2010-2015: 450 backup starts; curve fit before the last season: miss = -0.099 +0.0213 x log(1+dropbacks) -0.012 x rookie
+  curve over v2, backup starts: -0.90% (-3.02 to +1.16), n 450; copies' best +0.24%; beats all False
+  curve over v2, every QB game: -0.14% (-0.48 to +0.18), n 3122
+  two bins over v2: -0.99% (-3.01 to +0.93), n 450
+  curve over two bins: +0.08% (-1.47 to +1.58), n 450
+  planted slope +0.030: the fitted slope moves +0.0300; with dropbacks seen shuffled +0.0011
+
+=== I381: the scheme after a QB change, beside I54's flat shift ===
+
+test 2016-2024: 1,098 flagged rows (412 forced); flat shift over the forecast: flagged +3.79% (+2.46 to +5.02)
+  shift so far (pass rate, air yards): flagged -0.27% (-0.44 to -0.11); every row -0.07% (-0.11 to -0.03); copies' best +0.08%; beats all False
+      last fit: shift -0.02404, d_proe +0.00002, d_air -0.00127
+      forced: -0.21% (-0.51 to +0.06) (412 rows)
+      not forced: -0.30% (-0.50 to -0.12) (686 rows)
+  pre-change levels (secondary): flagged +0.41% (-0.40 to +1.19); every row +0.11% (-0.11 to +0.32); copies' best +0.16%; beats all True
+      last fit: shift -0.04696, pre_proe -0.00221, pre_air +0.00238
+      forced: +1.09% (-0.52 to +2.57) (412 rows)
+      not forced: +0.01% (-0.86 to +0.86) (686 rows)
+
+earlier 2011-2015: 491 flagged rows (198 forced); flat shift over the forecast: flagged +2.76% (+1.21 to +4.35)
+  shift so far (pass rate, air yards): flagged -0.80% (-1.65 to +0.03); every row -0.14% (-0.30 to +0.00); copies' best +0.24%; beats all False
+      last fit: shift -0.01770, d_proe -0.00154, d_air -0.00209
+      forced: -1.10% (-2.36 to +0.07) (198 rows)
+      not forced: -0.57% (-1.85 to +0.50) (293 rows)
+  pre-change levels (secondary): flagged +0.45% (-0.71 to +1.59); every row +0.08% (-0.15 to +0.27); copies' best +0.22%; beats all True
+      last fit: shift -0.05981, pre_proe -0.00147, pre_air +0.00477
+      forced: -0.15% (-2.05 to +1.60) (198 rows)
+      not forced: +0.90% (-0.91 to +2.74) (293 rows)
+  planted: an effect of 0.03 EPA a play per standard deviation of each column, on the flagged rows
+    shift so far (pass rate, air yards): per-sd slopes move +0.0300, +0.0300; shuffled -0.0001, +0.0008
+    pre-change levels (secondary): per-sd slopes move +0.0300, +0.0300; shuffled +0.0026, +0.0040
+
+=== I382: the new starter's time with the team and coach, beside I54's flat shift ===
+flagged rows by the new starter's earlier seasons here: [(0, 858, -0.03257598552352116), (1, 406, -0.023377136498993877), (2, 218, -0.012829678445594994), (3, 117, -0.0321116782385242), (4, 89, -0.01643313141576716), (5, 163, 0.012112360995304527)]
+by his earlier seasons under this coach: [(0, 1081, -0.024800316878148345), (1, 373, -0.03191597000521551), (2, 198, -0.01666688404791723), (3, 76, -0.024177194577911523), (4, 59, -0.01563632429117112), (5, 64, 0.020162018956615547)]
+
+test 2016-2024: 1,098 flagged rows (412 forced); flat shift over the forecast: flagged +3.79% (+2.46 to +5.02)
+  both tenures: flagged +0.57% (-0.11 to +1.27); every row +0.15% (-0.02 to +0.33); copies' best +0.39%; beats all True
+      last fit: shift -0.03356, t_team +0.00800, t_coach -0.00114
+      forced: -0.02% (-1.14 to +1.05) (412 rows)
+      not forced: +0.91% (-0.01 to +1.80) (686 rows)
+  team only: flagged +0.81% (+0.11 to +1.50); every row +0.21% (+0.04 to +0.40); copies' best +0.24%; beats all True
+      last fit: shift -0.03368, t_team +0.00735
+      forced: +0.10% (-0.98 to +1.13) (412 rows)
+      not forced: +1.22% (+0.26 to +2.12) (686 rows)
+  coach only: flagged +0.16% (-0.25 to +0.54); every row +0.04% (-0.06 to +0.14); copies' best +0.20%; beats all False
+      last fit: shift -0.02919, t_coach +0.00601
+      forced: -0.28% (-0.93 to +0.31) (412 rows)
+      not forced: +0.41% (-0.14 to +0.91) (686 rows)
+
+earlier 2011-2015: 491 flagged rows (198 forced); flat shift over the forecast: flagged +2.76% (+1.21 to +4.35)
+  both tenures: flagged -0.33% (-1.27 to +0.64); every row -0.06% (-0.21 to +0.10); copies' best +0.93%; beats all False
+      last fit: shift -0.02231, t_team +0.00578, t_coach -0.00385
+      forced: +1.09% (-0.21 to +2.29) (198 rows)
+      not forced: -1.41% (-2.67 to -0.23) (293 rows)
+  team only: flagged +0.22% (-0.26 to +0.71); every row +0.04% (-0.04 to +0.13); copies' best +0.75%; beats all False
+      last fit: shift -0.02281, t_team +0.00377
+      forced: +0.26% (-0.12 to +0.66) (198 rows)
+      not forced: +0.20% (-0.54 to +0.97) (293 rows)
+  coach only: flagged -0.93% (-1.51 to -0.29); every row -0.16% (-0.27 to -0.06); copies' best +1.37%; beats all False
+      last fit: shift -0.01895, t_coach +0.00125
+      forced: -0.29% (-1.03 to +0.47) (198 rows)
+      not forced: -1.42% (-2.19 to -0.65) (293 rows)
+  planted: an effect of 0.03 EPA a play per standard deviation of each column, on the flagged rows
+    both tenures: per-sd slopes move +0.0300, +0.0300; shuffled +0.0012, +0.0009
+    team only: per-sd slopes move +0.0300; shuffled +0.0011
+    coach only: per-sd slopes move +0.0300; shuffled +0.0012
+
+=== I384: a probable backup start lowers the pass rate (pace, next game) ===
+
+dropbacks_full:
+  test 2016-2024: backup rows 954 (497 under 100 seen): -0.30% (-0.73 to +0.16); every row -0.06% (-0.16 to +0.02); copies' best -0.11%; beats all False
+      under 100 / unknown: 497 rows, mean miss -0.1370, shift applied -0.2899
+      100+: 457 rows, mean miss -0.5323, shift applied -0.0093
+  earlier 2015: backup rows 92 (37 under 100 seen): -0.47% (-1.80 to +1.27); every row -0.10% (-0.42 to +0.21); copies' best +4.50%; beats all False
+      under 100 / unknown: 37 rows, mean miss +0.9935, shift applied -0.6037
+      100+: 55 rows, mean miss +0.7432, shift applied +0.2011
+  planted -3 on backup rows: the shift moves -3.0000; with the flags shuffled -0.4839
+
+runs_full:
+  test 2016-2024: backup rows 954 (497 under 100 seen): -1.34% (-2.22 to -0.36); every row -0.28% (-0.47 to -0.08); copies' best +0.47%; beats all False
+      under 100 / unknown: 497 rows, mean miss -0.2117, shift applied -0.4244
+      100+: 457 rows, mean miss +0.4267, shift applied -0.6142
+  earlier 2015: backup rows 92 (37 under 100 seen): -2.07% (-12.97 to +8.39); every row -0.36% (-2.31 to +1.37); copies' best +4.59%; beats all False
+      under 100 / unknown: 37 rows, mean miss -0.9518, shift applied -2.3434
+      100+: 55 rows, mean miss -0.7997, shift applied -2.0356
+  planted +3 on backup rows: the shift moves +3.0000; with the flags shuffled +0.4839
+
+proe_shrunk:
+  test 2016-2024: backup rows 954 (497 under 100 seen): +2.19% (+0.90 to +3.25); every row +0.47% (+0.23 to +0.74); copies' best +0.34%; beats all True
+      under 100 / unknown: 497 rows, mean miss -0.0139, shift applied -0.0092
+      100+: 457 rows, mean miss -0.0145, shift applied -0.0078
+  earlier 2015: backup rows 92 (37 under 100 seen): -5.75% (-17.05 to +2.45); every row -1.19% (-3.26 to +0.55); copies' best +5.38%; beats all False
+      under 100 / unknown: 37 rows, mean miss -0.0038, shift applied +0.0236
+      100+: 55 rows, mean miss +0.0016, shift applied -0.0036
+  planted -0.03 on backup rows: the shift moves -0.0300; with the flags shuffled -0.0048
+
+I384 on the yardstick's boards:
+  passing board: beside participation +0.143% (-0.293 to +0.603); copies' best +0.299%; counts False
+  rushing board: beside participation +0.008% (-0.016 to +0.033); copies' best +0.015%; counts False

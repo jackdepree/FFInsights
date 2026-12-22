@@ -14,3 +14,11 @@ nflverse fits its expectation columns once, on seasons through 2019, so a backte
 8. **`td-expert` takes `pcf_xpass` although the pre-registered rule fired** (the CEO approved the exception, 2026-12-17: "Keep the swap"). Three rest-of-season variants are clearly worse, by 0.01% to 0.04% of their loss (`build/td_schemes_compare.txt`). Kept because the brief ordered the swap, the column is shared with `schemes-v2`, and the old side had a small look-ahead; the last reason was found after the result. No second, nflverse column is added for `td-expert`.
 9. **Live-now stays dropped** (the brief's rule, F850; the CEO, 2026-12-17: "No, leave it dropped").
 10. **H260 closed as failed** (2026-12-17, W39): the proposed verdict and what "matters" means were put to the CEO, who replied without objecting.
+
+## Addendum, 2026-12-17: voe reads our expectations too (night batch EA1, I879)
+
+- voe now reads `pcf_cp` and `pcf_xyac` from `play.xyac` in place of nflverse's `cp` and `xyac_mean_yardage`, as the
+  table defines them (a throwaway has a completion chance in ours; nflverse's is empty there).
+- Why: a tie ships the swap, so projects share one set of expectations. Its shipped values are identical
+  ([EA1](../../projects/retro/batches/EA1.md)).
+- voe's cached plays are rebuilt automatically when they lack the new column.

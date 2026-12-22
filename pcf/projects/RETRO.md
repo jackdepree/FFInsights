@@ -46,7 +46,7 @@
 ### 1. The backlog, sorted
 
 The full table is in the draft. There are 61 open ideas.
-- **5 closed as not planned** (the CEO's yes): I879, I880, I563, I570 and I730.
+- **5 closed as not planned** (the CEO's yes): I879, I880, I563, I570 and I730. *At the merge (2026-12-21):* EA1 had already run I879 (graduated) and I880 (killed) on 2026-12-18, so their EA1 verdicts stand; three closed here.
 - **14 re-homed to the new N24**: ideas homed to the "next build" of a `done` expert failed W24.
 - **Hunches still open:**
   - H18 waits for `money`;
@@ -136,7 +136,7 @@ From [`retro13_rehearsal.txt`](retro/explore/retro13_rehearsal.txt):
 - **Fix before running:** I901 (rewrite on the offseason tight-end change) and I924 (a W37-checked null).
 - **Homes:**
   - D13 (new): 14 dreams;
-  - N21: I900, I903, I904 and I921;
+  - N21: I900, I903, I904 and I921 (*at the merge:* N21 ran on 2026-12-18 first, so these four moved to D13);
   - N24: I902, I908, I928 and I943;
   - `game-simulator`: I920.
 

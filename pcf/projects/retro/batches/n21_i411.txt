@@ -1,0 +1,122 @@
+team-games 2009-2024: 8690
+flagged (change at most 8 games old): {'qb': 2559, 'hc': 1022, 'oc': 1472, 'dc': 1320, 'ol': 1630, 'wr': 303}
+
+=== offense ===
+
+test 2016-2024: 4,734 rows; penalties picked (kind, kind x stage) [(100, 1000), (300, 300), (300, 3000), (1000, 3000), (3000, 3000)]
+  C2 over none every row +1.03% (+0.66 to +1.39); copies' best +0.02%; beats all copies True
+  C1 over none every row +0.59% (+0.19 to +0.97); copies' best +0.10%; beats all copies True
+   P over none every row +0.69% (+0.31 to +1.08); copies' best +0.07%; beats all copies True
+  C1 over C2   every row -0.45% (-0.71 to -0.20); copies' best +0.11%; beats all copies False
+   P over C1   every row +0.11% (-0.09 to +0.32); copies' best +0.22%; beats all copies False
+   P over C2   every row -0.34% (-0.59 to -0.12); copies' best +0.08%; beats all copies False
+  own rows per kind (rows; C1 over none; P over none; P over C1):
+    qb: 1,442; +2.27% (+1.05 to +3.34); +2.43% (+1.40 to +3.32); +0.16% (-0.29 to +0.65) [top +0.6509]
+    hc: 583; -0.86% (-2.24 to +0.31); -0.69% (-1.78 to +0.26); +0.17% (-0.50 to +0.83) [top +0.8336]
+    oc: 880; -0.84% (-1.84 to +0.17); -0.26% (-1.07 to +0.56); +0.57% (+0.10 to +1.12) [top +1.1220]
+    ol: 1,301; +1.05% (-0.03 to +2.09); +1.16% (+0.19 to +1.97); +0.11% (-0.56 to +0.73) [top +0.7253]
+    wr: 213; +3.17% (-0.44 to +6.50); +1.80% (-0.64 to +4.15); -1.41% (-3.19 to +0.37) [top +0.3667]
+
+earlier 2011-2015: 2,560 rows; penalties picked (kind, kind x stage) [(300, 30), (3000, 3000)]
+  C2 over none every row +0.49% (+0.18 to +0.77); copies' best +0.10%; beats all copies True
+  C1 over none every row -1.97% (-2.99 to -1.01); copies' best -0.05%; beats all copies False
+   P over none every row -0.89% (-1.48 to -0.33); copies' best +0.07%; beats all copies False
+  C1 over C2   every row -2.46% (-3.52 to -1.54); copies' best +0.01%; beats all copies False
+   P over C1   every row +1.06% (+0.54 to +1.69); copies' best +0.49%; beats all copies True
+   P over C2   every row -1.38% (-1.93 to -0.85); copies' best +0.13%; beats all copies False
+  own rows per kind (rows; C1 over none; P over none; P over C1):
+    qb: 639; +0.61% (-1.18 to +2.55); +1.02% (-0.12 to +2.31); +0.41% (-0.56 to +1.40) [top +1.3977]
+    hc: 317; -16.79% (-22.84 to -10.81); -6.47% (-9.17 to -3.80); +8.84% (+5.93 to +11.61) [top +11.6113]
+    oc: 480; -12.40% (-18.40 to -7.39); -5.45% (-8.87 to -2.48); +6.18% (+4.01 to +8.57) [top +8.5698]
+    ol: 298; +0.00% (-2.02 to +1.84); -1.05% (-3.08 to +0.80); -1.05% (-2.69 to +0.62) [top +0.6224]
+    wr: 59; -13.55% (-25.39 to -2.51); -5.47% (-11.28 to +0.19); +7.11% (+1.16 to +12.74) [top +12.7431]
+
+=== defense ===
+
+test 2016-2024: 4,734 rows; penalties picked (kind, kind x stage) [(30, 300), (100, 300), (100, 1000), (100, 3000), (300, 100), (300, 300), (1000, 300)]
+  C2 over none every row +0.13% (+0.05 to +0.21); copies' best +0.05%; beats all copies True
+  C1 over none every row +0.24% (+0.08 to +0.40); copies' best +0.03%; beats all copies True
+   P over none every row +0.17% (+0.02 to +0.33); copies' best +0.03%; beats all copies True
+  C1 over C2   every row +0.11% (-0.01 to +0.24); copies' best +0.06%; beats all copies True
+   P over C1   every row -0.07% (-0.16 to +0.03); copies' best +0.10%; beats all copies False
+   P over C2   every row +0.04% (-0.09 to +0.19); copies' best +0.06%; beats all copies False
+  own rows per kind (rows; C1 over none; P over none; P over C1):
+    hc: 583; +2.39% (+1.06 to +3.81); +1.68% (+0.42 to +2.90); -0.73% (-1.48 to -0.00) [top -0.0039]
+    dc: 760; +0.74% (-0.11 to +1.61); +0.57% (-0.23 to +1.43); -0.17% (-0.85 to +0.49) [top +0.4942]
+
+earlier 2011-2015: 2,560 rows; penalties picked (kind, kind x stage) [(100, 3000), (300, 3000), (3000, 3000)]
+  C2 over none every row -0.08% (-0.19 to +0.02); copies' best +0.15%; beats all copies False
+  C1 over none every row +0.05% (-0.07 to +0.20); copies' best +0.09%; beats all copies False
+   P over none every row +0.03% (-0.07 to +0.16); copies' best +0.04%; beats all copies False
+  C1 over C2   every row +0.13% (-0.02 to +0.30); copies' best +0.11%; beats all copies True
+   P over C1   every row -0.02% (-0.08 to +0.04); copies' best +0.19%; beats all copies False
+   P over C2   every row +0.12% (-0.02 to +0.27); copies' best +0.12%; beats all copies False
+  own rows per kind (rows; C1 over none; P over none; P over C1):
+    hc: 317; -0.07% (-0.69 to +0.52); -0.27% (-0.84 to +0.22); -0.20% (-0.62 to +0.19) [top +0.1865]
+    dc: 392; +0.34% (-0.62 to +1.21); +0.57% (-0.17 to +1.26); +0.23% (-0.06 to +0.56) [top +0.5551]
+
+=== margin ===
+
+test 2016-2024: 2,476 rows; penalties picked (kind, kind x stage) [(30, 3000), (100, 3000), (300, 3000)]
+  C2 over none every row +0.00% (+0.00 to +0.00); copies' best +0.00%; beats all copies False
+  C1 over none every row +0.52% (+0.12 to +0.89); copies' best +0.12%; beats all copies True
+   P over none every row +0.59% (+0.06 to +1.13); copies' best +0.07%; beats all copies True
+  C1 over C2   every row +0.52% (+0.12 to +0.89); copies' best +0.12%; beats all copies True
+   P over C1   every row +0.07% (-0.21 to +0.38); copies' best +0.42%; beats all copies False
+   P over C2   every row +0.59% (+0.06 to +1.13); copies' best +0.07%; beats all copies True
+  own rows per kind (rows; C1 over none; P over none; P over C1):
+    qb: 1,240; +1.15% (+0.38 to +1.92); +1.18% (+0.14 to +2.19); +0.03% (-0.38 to +0.44) [top +0.4372]
+    hc: 534; +0.32% (-0.58 to +1.28); +0.91% (-0.26 to +2.17); +0.60% (-0.07 to +1.25) [top +1.2479]
+    oc: 710; +0.22% (-0.46 to +0.93); +0.73% (-0.41 to +1.81); +0.51% (-0.08 to +1.06) [top +1.0572]
+    dc: 654; +0.70% (-0.01 to +1.40); +1.32% (+0.23 to +2.45); +0.62% (-0.00 to +1.23) [top +1.2256]
+    ol: 1,129; +0.60% (+0.06 to +1.20); +0.94% (+0.06 to +1.82); +0.35% (-0.13 to +0.79) [top +0.7909]
+    wr: 206; +0.77% (-1.63 to +3.05); +0.11% (-2.26 to +2.42); -0.66% (-2.27 to +0.91) [top +0.9123]
+
+earlier 2011-2015: 1,335 rows; penalties picked (kind, kind x stage) [(30, 3000), (300, 3000), (1000, 3000), (3000, 3000)]
+  C2 over none every row +0.00% (+0.00 to +0.00); copies' best +0.00%; beats all copies False
+  C1 over none every row -0.22% (-0.74 to +0.27); copies' best +0.13%; beats all copies False
+   P over none every row -0.03% (-0.40 to +0.31); copies' best +0.10%; beats all copies False
+  C1 over C2   every row -0.22% (-0.74 to +0.27); copies' best +0.13%; beats all copies False
+   P over C1   every row +0.19% (-0.03 to +0.43); copies' best +0.64%; beats all copies False
+   P over C2   every row -0.03% (-0.40 to +0.31); copies' best +0.10%; beats all copies False
+  own rows per kind (rows; C1 over none; P over none; P over C1):
+    qb: 566; -0.21% (-0.78 to +0.37); -0.28% (-0.73 to +0.18); -0.08% (-0.38 to +0.20) [top +0.2021]
+    hc: 284; -1.34% (-2.68 to -0.15); -0.68% (-1.55 to +0.08); +0.65% (-0.03 to +1.30) [top +1.2985]
+    oc: 397; -1.29% (-2.79 to +0.13); -0.39% (-1.49 to +0.62); +0.88% (+0.33 to +1.42) [top +1.4156]
+    dc: 337; -0.25% (-1.77 to +1.10); +0.15% (-0.95 to +1.16); +0.40% (-0.31 to +1.09) [top +1.0934]
+    ol: 280; -0.46% (-1.19 to +0.29); +0.03% (-0.39 to +0.47); +0.48% (-0.10 to +1.07) [top +1.0733]
+    wr: 61; -2.90% (-6.50 to +0.76); -1.52% (-3.56 to +0.24); +1.34% (-0.73 to +3.21) [top +3.2085]
+
+offense: pooled table fit on 2009-2024 (penalties (300, 300)); any change +0.0048
+  kind: flagged team rows, flat mean miss (90%), pooled shift at games 1-2 / 3-4 / 5-8 (one change alone)
+  qb: 2,421; -0.0188 (-0.0226 to -0.0152); -0.0256 / -0.0098 / -0.0054
+  hc: 1,022; -0.0006 (-0.0064 to +0.0047); +0.0056 / +0.0041 / +0.0087
+  oc: 1,472; -0.0016 (-0.0062 to +0.0027); +0.0019 / +0.0020 / +0.0032
+  ol: 1,599; -0.0044 (-0.0090 to -0.0001); +0.0046 / +0.0036 / +0.0044
+  wr: 299; -0.0149 (-0.0260 to -0.0037); -0.0015 / -0.0002 / -0.0008
+  qb forced: 864; mean miss -0.0190 (-0.0257 to -0.0122)
+  qb not forced: 1,557; mean miss -0.0188 (-0.0240 to -0.0142)
+
+defense: pooled table fit on 2009-2024 (penalties (100, 3000)); any change +0.0001
+  kind: flagged team rows, flat mean miss (90%), pooled shift at games 1-2 / 3-4 / 5-8 (one change alone)
+  hc: 1,022; +0.0162 (+0.0105 to +0.0218); +0.0171 / +0.0176 / +0.0180
+  dc: 1,320; +0.0031 (-0.0016 to +0.0074); -0.0054 / -0.0060 / -0.0044
+
+margin: pooled table fit on 2009-2024 (penalties (100, 3000)); any change +1.1196
+  kind: flagged team rows, flat mean miss (90%), pooled shift at games 1-2 / 3-4 / 5-8 (one change alone)
+  qb: 2,559; -0.9199 (-1.2745 to -0.5461); -0.7592 / -0.5628 / -0.5798
+  hc: 1,022; -0.7719 (-1.3818 to -0.1942); +0.2454 / +0.1794 / +0.1948
+  oc: 1,472; -0.0406 (-0.5025 to +0.4526); +0.9047 / +0.8893 / +0.8819
+  dc: 1,320; -0.2056 (-0.7020 to +0.2652); +0.6859 / +0.6905 / +0.6642
+  ol: 1,630; +0.2389 (-0.1663 to +0.6278); +1.1773 / +1.1819 / +1.1525
+  wr: 303; -0.9722 (-2.1928 to +0.1787); +0.2021 / +0.2617 / +0.2488
+  qb forced: 881; mean miss -1.0323 (-1.7606 to -0.3336)
+  qb not forced: 1,678; mean miss -0.8609 (-1.3444 to -0.4100)
+
+Planted-effect check
+  planted 0.03 on wr rows (offense): pooled shift on them moves +0.0182 (61% of it); with the flags shuffled (nothing there to find) +0.0009 (3%)
+  planted 2.0 on wr rows (margin): pooled shift on them moves +1.2412 (62% of it); with the flags shuffled (nothing there to find) -0.0011 (-0%)
+
+[added after] margin with Saturday-known flags only (494 unannounced first games dropped)
+  test 2016-2024: C1 over C2 +0.20% (-0.20 to +0.57); copies' best +0.12%
+  earlier 2011-2015: C1 over C2 -0.12% (-0.65 to +0.38); copies' best +0.12%
