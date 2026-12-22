@@ -1,0 +1,32 @@
+[ridge] clusters beside position, age, value, plays and the named roles: +3.65% (90% +2.60 to +4.98); RMSE 2.044 -> 2.006 cap pts; by year 2020:+4.1, 2021:+2.3, 2022:+5.3, 2023:+0.3, 2024:+6.0
+[ridge] same, beside the stronger base (draft slot, prior pay): +2.01% (90% +1.27 to +2.94); RMSE 1.828 -> 1.809 cap pts; by year 2020:+2.9, 2021:+1.0, 2022:+3.8, 2023:-1.1, 2024:+3.7
+[gbm] clusters beside position, age, value, plays and the named roles: +1.07% (90% +0.22 to +1.96); RMSE 1.658 -> 1.649 cap pts; by year 2020:+0.2, 2021:+1.3, 2022:-0.2, 2023:+1.4, 2024:+2.9
+[gbm] same, beside the stronger base (draft slot, prior pay): +0.28% (90% -0.25 to +0.82); RMSE 1.514 -> 1.512 cap pts; by year 2020:+0.3, 2021:+0.6, 2022:+0.0, 2023:-1.0, 2024:+1.7
+
+ridge: real +3.65%; 19 shuffled-cluster copies mean -0.28, max -0.04; real beats 19 of 19
+trees: real +1.07%; 5 shuffled copies mean -0.09, max +0.19; real beats 5 of 5
+K=6: +1.87% (90% +0.79 to +3.17); RMSE 2.044 -> 2.025 cap pts; by year 2020:+1.4, 2021:+0.3, 2022:+3.9, 2023:+0.2, 2024:+3.0
+K=14: +7.98% (90% +6.46 to +9.51); RMSE 2.044 -> 1.961 cap pts; by year 2020:+5.7, 2021:+5.9, 2022:+5.9, 2023:+10.1, 2024:+11.6
+
+clusters (fit on deals through 2023): size, top positions, mean pay, mean role coordinates
+0 618 {'IDL': 348, 'ED': 197, 'LB': 65} pay 0.86 z_1 -0.41
+1 514 {'WR': 486, 'TE': 11, 'LB': 6} pay 1.05 z_1 -0.29
+2 375 {'S': 122, 'CB': 115, 'LB': 81} pay 0.51 z_1 -0.52
+3 405 {'ED': 138, 'S': 73, 'IDL': 66} pay 4.91 z_1 1.87
+4 1034 {'QB': 218, 'RT': 175, 'C': 172} pay 2.39 z_1 -0.11
+5 422 {'RB': 361, 'ED': 33, 'IDL': 14} pay 0.96 z_1 -0.18
+6 404 {'TE': 248, 'CB': 89, 'S': 47} pay 1.06 z_1 -0.15
+7 557 {'CB': 374, 'S': 149, 'TE': 19} pay 1.33 z_1 -0.23
+8 337 {'IDL': 172, 'ED': 61, 'WR': 57} pay 1.48 z_1 -0.22
+9 472 {'LB': 341, 'S': 56, 'TE': 32} pay 1.77 z_1 -0.27
+
+--- beside the raw role coordinates (same information, no clustering) ---
+[ridge] clusters beside the named roles AND the six raw coordinates: +1.67% (90% +1.21 to +2.22); RMSE 1.964 -> 1.948 cap pts; by year 2020:+1.5, 2021:+1.2, 2022:+1.6, 2023:+0.8, 2024:+3.3
+[gbm] clusters beside the named roles AND the six raw coordinates: -0.27% (90% -0.82 to +0.24); RMSE 1.620 -> 1.623 cap pts; by year 2020:-0.6, 2021:-0.2, 2022:-0.4, 2023:+0.4, 2024:-0.7
+
+--- planted check (scored on the 2024 step, the one whose labels match the planted cluster) ---
+  cluster 4 top-position share of its members 0.22
+  planted +0.0: 2024 gain +5.97% (90% +3.74 to +8.61); mean lift for members +0.01 (planted 0.0), n members 186
+     labels shuffled: 2024 gain -0.17%
+  planted +1.0: 2024 gain +6.29% (90% +4.04 to +9.11); mean lift for members +0.03 (planted 1.0), n members 186
+     labels shuffled: 2024 gain -0.18%

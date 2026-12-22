@@ -28,8 +28,9 @@ vv = v.dropna(subset=["z_n"]).copy()
 vv["lplays_n"] = np.log1p(vv.plays_n)
 team = pd.get_dummies(vv.team_ab, prefix="t", dtype=float)
 vv = pd.concat([vv, team], axis=1)
-orc = strong + ["z_n", "lplays_n"] + list(team.columns) + ["years", "guaranteed"]
-for lab, cols in [("strong baseline, 5-fold random split", strong), ("oracle: + signing-season value and playing time + team + deal length + guarantees", orc)]:
+orc0 = strong + ["z_n", "lplays_n"] + list(team.columns)
+orc = orc0 + ["years", "guaranteed"]
+for lab, cols in [("strong baseline, 5-fold random split", strong), ("hindsight oracle: + signing-season value and playing time + team", orc0), ("oracle with the deal's own length and guarantees (nearly the answer; shown only as the top)", orc)]:
     pred = pd.Series(np.nan, index=vv.index)
     for tr, te in KFold(5, shuffle=True, random_state=0).split(vv):
         m = F.make_gbm(0); med = vv.iloc[tr][cols].median()

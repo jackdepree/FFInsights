@@ -1,0 +1,27 @@
+rows 4523 | mean beta (z_{s-1} -> z_s) 0.56 | sd of A 0.56, sd of U 0.78, corr(A,U) -0.06
+
+--- relative pay (deal / position-year mean deal) ---
+  all: per unit (one sd of value) A +1.030, U +0.505; difference +0.525 (90% +0.440 to +0.619); ratio 2.04 (90% 1.85 to 2.26)
+  without QB: per unit (one sd of value) A +0.995, U +0.486; difference +0.509 (90% +0.411 to +0.598); ratio 2.05 (90% 1.83 to 2.26)
+    2020: A +1.049, U +0.541, difference +0.508
+    2021: A +1.102, U +0.451, difference +0.651
+    2022: A +0.994, U +0.553, difference +0.441
+    2023: A +0.919, U +0.493, difference +0.426
+    2024: A +1.138, U +0.497, difference +0.641
+--- cap points, without QB ---
+  cap points: per unit (one sd of value) A +1.723, U +0.877; difference +0.846 (90% +0.688 to +0.990); ratio 1.96 (90% 1.76 to 2.15)
+--- with last season's plays removed from the controls (volume is the repeating part) skipped; split by group:
+    WR: A +1.578, U +0.699, difference +0.878 (n 530)
+    RB: A +1.059, U +0.502, difference +0.557 (n 361)
+    TE: A +0.896, U +0.421, difference +0.474 (n 293)
+    OL: A +0.544, U +0.248, difference +0.296 (n 708)
+    DL: A +1.588, U +0.876, difference +0.711 (n 806)
+    LB: A +0.996, U +0.583, difference +0.413 (n 656)
+    DB: A +0.691, U +0.296, difference +0.395 (n 968)
+  forecast of the deal, [ridge] adding A (z_1 already in): +4.64% (90% +2.97 to +6.08); RMSE 2.069 -> 2.021 cap pts; by year 2021:+4.7, 2022:+3.7, 2023:+3.6, 2024:+6.5
+  forecast of the deal, [gbm] adding A (z_1 already in): +6.20% (90% +3.22 to +9.04); RMSE 1.701 -> 1.647 cap pts; by year 2021:+2.1, 2022:+7.8, 2023:+8.4, 2024:+6.7
+
+--- planted check ---
+  pay depends on last value only (A and U equal): difference mean -0.004 (planted +0.00); ratio mean 0.99 (planted 1.00)
+  planted: A earns 1.5x U: difference mean +0.146 (planted +0.15); ratio mean 1.49 (planted 1.50)
+  planted: A earns 3x U: difference mean +0.596 (planted +0.60); ratio mean 3.01 (planted 3.00)

@@ -7,7 +7,8 @@ target (share of cap, points): mean 1.69 sd 2.58; 90th pct 4.5; top 5% of deals 
   stronger: + draft slot + prior deal's pay [ridge]: R2 0.512, RMSE 1.834 cap points
   stronger: + draft slot + prior deal's pay [gbm]: R2 0.662, RMSE 1.526 cap points
   strong baseline, 5-fold random split: out-of-fold R2 0.669
-  oracle: + signing-season value and playing time + team + deal length + guarantees: out-of-fold R2 0.931
+  hindsight oracle: + signing-season value and playing time + team: out-of-fold R2 0.696
+  oracle with the deal's own length and guarantees (nearly the answer; shown only as the top): out-of-fold R2 0.931
   fitting noise: R2 over 8 seeds+row orders (trees, strong baseline): mean 0.661, sd 0.002
   a player's deal against his previous deal's cap share: r 0.54 (n 6047)
   last season's value vs the signing season's value: r 0.51 (n 4701)

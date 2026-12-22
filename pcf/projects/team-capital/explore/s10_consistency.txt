@@ -1,0 +1,14 @@
+player measures (veteran, played):
+  pay rank minus value rank (per-veteran gap): season-to-season r +0.42 (90% +0.41 to +0.44), n 5177 -> trait
+  value z (for scale): season-to-season r +0.57 (90% +0.55 to +0.58), n 5177 -> trait
+  relative pay (for scale): season-to-season r +0.89 (90% +0.88 to +0.89), n 5177 -> trait
+team measures (share of veteran money):
+  QB share of veteran money: season-to-season r +0.65 (90% +0.58 to +0.71), n 219 -> trait
+  RB share of veteran money: season-to-season r +0.50 (90% +0.41 to +0.58), n 222 -> trait
+  WR share of veteran money: season-to-season r +0.51 (90% +0.43 to +0.59), n 228 -> trait
+  TE share of veteran money: season-to-season r +0.46 (90% +0.37 to +0.54), n 224 -> trait
+  OL share of veteran money: season-to-season r +0.53 (90% +0.44 to +0.60), n 224 -> trait
+  DL share of veteran money: season-to-season r +0.56 (90% +0.48 to +0.63), n 228 -> trait
+  LB share of veteran money: season-to-season r +0.56 (90% +0.48 to +0.64), n 224 -> trait
+  DB share of veteran money: season-to-season r +0.73 (90% +0.67 to +0.78), n 224 -> trait
+  share of money signed this season (I1086's measure): season-to-season r +0.20 (90% +0.10 to +0.31), n 229 -> trait
