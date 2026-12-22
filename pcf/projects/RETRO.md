@@ -158,6 +158,20 @@ The CEO's words, what the AI labs publish and the simulation are in [`retro/retr
 
 ---
 
+### The CEO's answers (2026-12-22)
+
+- **Pitches:** N (`prices`) and P (`team-intent`) are picked and in the registry as `idea`; team intent is for later ("a very interesting expert that we should do in the future"). O (`absence`) isn't picked: "I feel like we already have an absence expert because we have the availability expert ... To me, that's not very attractive as a project."
+- **Dreaming:** Opus dreams, Sonnet writes the tests. In `CLAUDE.md`.
+- **W65 (fresh chats at each retro): rejected.** "I don't want to be burdened with starting chat sessions over and over ... I just want to have one chat session that just reads the Claude MD, knows what it's supposed to do". The two chats stay.
+- **W66 (axioms): open.** The CEO asked for an explanation first: "we already have a couple markdown files that kind of do that ... as long as the axioms are short".
+- **W67 (one funnel pilot): accepted, once.** Design in [`retro/haiku_pilot.md`](retro/haiku_pilot.md).
+- **W68 (list what's proven but not shipped): accepted.** "I think that's very valuable because the retros is really trying to keep us on track." In `CLAUDE.md`.
+- **N27:** takes I340 and I342, has H260 at the CEO's 20%, and is cleared to run.
+- **I786b and I789b stay in N23:** "Let's keep them."
+- **The counting draft** is merged into this branch.
+
+---
+
 ## Retro 13 (2026-12-17 to 18)
 
 **Why now:** the builds rule. Two builds finished since retro 12 (`war`, merged 2026-12-15; `expectation-audit`, merged 2026-12-17), and two dream batches ran (D12, D11). The CEO, 2026-12-17: "Retro 13 now".

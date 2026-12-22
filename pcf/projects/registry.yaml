@@ -1117,6 +1117,24 @@ projects:
     depends_on: [timeline, validation-harness]
     summary: Arrests, coach quotes and media framing from free sources (RSS, Reddit, team sites). Weakest free data, so it comes last.
 
+  - id: prices
+    name: Prices (how they react to news)
+    phase: 1
+    status: idea
+    horizon: next
+    cadence: [in_season]
+    depends_on: [odds-collection, timeline]
+    summary: "How expert rankings, DFS salaries and betting lines react to news, and which one lags (retro 14's pitch N, picked by the CEO 2026-12-22: 'The prices idea is good. We would just need some way to get the news data'). Starts from the injury reports' change times (2010-2024). Overlaps market, which covers the betting line alone. Odds at the pitch: go 60%, used downstream 30%."
+
+  - id: team-intent
+    name: Team intent
+    phase: 1
+    status: idea
+    horizon: later
+    cadence: [offseason_events]
+    depends_on: [timeline]
+    summary: "What a team's contracts, draft picks and depth chart say it plans to do with a player, before he plays (retro 14's pitch P, picked by the CEO 2026-12-22 for the future: 'We are taking essentially the capital that the team is willing to invest into a player'). Joins F700, F85, F862, H18 and I1076. Odds at the pitch: go 60%, used downstream 35%."
+
   # ---------------------------------------------------------------- Phase 2: composites
   - id: team-strength
     name: Team strength composite
