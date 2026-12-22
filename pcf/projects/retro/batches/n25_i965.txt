@@ -1,0 +1,27 @@
+walk: 76,621 rows, seasons 2014-2024
+
+== 2016-2024: 63,775 rows
+  lasso's offsets, unclipped as I553 scored them: coverage 74.9%
+  lasso's offsets (I553): coverage 74.9%, mean width 6.66 points a game, mean loss 0.6766
+      coverage by season: 2016 70.0, 2017 77.4, 2018 74.3, 2019 74.4, 2020 76.0, 2021 75.5, 2022 77.8, 2023 75.8, 2024 72.8
+  own earlier walk-forward misses (verdict): coverage 81.5%, mean width 7.05 points a game, mean loss 0.6729; range score over lasso's offsets +0.55% (90% +0.40 to +0.69)
+      coverage by season: 2016 77.8, 2017 83.0, 2018 81.4, 2019 79.9, 2020 81.0, 2021 81.9, 2022 83.3, 2023 83.8, 2024 81.7
+      gain by season: 2016 -0.46, 2017 +0.17, 2018 +0.58, 2019 +1.51, 2020 +0.23, 2021 +1.07, 2022 +0.15, 2023 +0.36, 2024 +1.34
+  own misses inside the fold (reading): coverage 80.2%, mean width 6.59 points a game, mean loss 0.6714; range score over lasso's offsets +0.78% (90% +0.69 to +0.86)
+      coverage by season: 2016 77.5, 2017 82.3, 2018 78.3, 2019 78.8, 2020 80.9, 2021 82.0, 2022 81.7, 2023 81.0, 2024 79.2
+      gain by season: 2016 +0.71, 2017 +1.16, 2018 +0.74, 2019 +1.10, 2020 +0.25, 2021 +0.80, 2022 +0.65, 2023 +0.75, 2024 +0.83
+  today's lasso, for scale: coverage 80.3%; own-misses blend's range score over it +1.13% (90% +0.86 to +1.39)
+  VERDICT I965: passes (coverage 81.5% in 78-82: True; does not lose: True)
+  planted (truth = blend mean + its own misses resampled by cell): coverage own 84.5%, lasso's 76.8%; own over lasso's +1.25% (90% +1.11 to +1.38)
+
+== earlier 2015 (2014 has no earlier misses): 6,415 rows
+  lasso's offsets, unclipped as I553 scored them: coverage 66.6%
+  lasso's offsets (I553): coverage 66.6%, mean width 6.37 points a game, mean loss 0.7799
+      coverage by season: 2015 66.6
+  own earlier walk-forward misses (verdict): coverage 77.8%, mean width 7.23 points a game, mean loss 0.7618; range score over lasso's offsets +2.32% (90% +1.88 to +2.81)
+      coverage by season: 2015 77.8
+      gain by season: 2015 +2.32
+  own misses inside the fold (reading): coverage 74.6%, mean width 6.28 points a game, mean loss 0.7727; range score over lasso's offsets +0.92% (90% +0.61 to +1.20)
+      coverage by season: 2015 74.6
+      gain by season: 2015 +0.92
+  today's lasso, for scale: coverage 74.4%; own-misses blend's range score over it +3.61% (90% +2.62 to +4.71)
