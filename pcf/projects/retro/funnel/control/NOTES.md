@@ -41,3 +41,5 @@
 - (sonnet) t45 share squared: targets +0.18 (rank isn't convexity); t46 rank across all catchers +0.50; t47 rank+sq +0.76 (rank carries it). 
 - t48 rank by shipped forecast (injury/snaps aware); t49 carries rank among backs (RB1/RB2 by carry share); t50 rank by share x p_active: why does rank help?
 - (sonnet) t48 rank by shipped: +0.42; t49 carries rank (RB1/RB2): carries +1.00 (both +0.62); t50 rank by share x p_active: targets +0.82 (RB +0.74 WR +0.71 TE +1.26), best. t51 adds third place; t52 uses p_snap in place of p_active.
+- (sonnet) t51 rank 1-3 by share x p_active: targets +1.00 (vs t50 top-2 +0.82; overlapping intervals, so the simpler t50 stays); t52 p_snap instead of p_active: +0.89. t53: carries slack and carries rank together (does rank add to slack?).
+- (sonnet) t53 carries slack + carries rank: carries +3.65 (both +2.16) vs slack alone +3.14/+1.84: rank adds ~+0.5 point. t54: all three in one file (targets rank + carries slack + carries rank), the candidate second finalist; haiku and sonnet.
