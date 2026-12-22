@@ -1,0 +1,541 @@
+retro 13 draft commit 57d8569; closed since: 108 (90 ideas, 18 hunches)
+
+H265 [-] hunch
+  idea: **VOE and WAR as inputs reduce error**: "I want to use voe and war as inputs and I am 40% confident that those inputs will reduce error." Data wall: o
+  expect: CEO: 40% (no size) (the CEO, 2026-12-21) || Claude: Claude **35%**: VOE and WAR beside the best ECR-free rung without them improve the half-PPR range score, 2022-2024 Saturday rows; middle +0.3% (80% -0.3% to +1.0%). **Against it:** mostly a talent prior the experts' rolling inputs already carry; non-QB values barely follow a mo
+  status: **failed** (fantasy-projections' exploration, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "I don't object to any of your proposed verdicts")
+
+H266 [-] hunch
+  idea: **The opposing defense changes how well every skill player does**: "We need to incorporate the defense as an input too, obviously. The opposing defens
+  expect: CEO: 30% (no size) (the CEO, 2026-12-21) || Claude: Claude **35%** on the claim as worded: the opponent's shrunk allowed rates by position add to the best ECR-free rung (which carries the Vegas total if I990 graduates); middle +0.3% (80% -0.2% to +0.9%). Side bet: **65%** that they add beside the lasso with no Vegas total. **For
+  status: **held, very small** (fantasy-projections' exploration, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "I don't object to any of your proposed verdicts")
+
+H267 [-] hunch
+  idea: **The gap between Elo's points and the Vegas implied team points reduces error**: "I am 20% confident that the margin between elo's predicted points a
+  expect: CEO: 20% (no size) (the CEO, 2026-12-21) || Claude: Claude **15%**: the Elo-minus-Vegas gap adds to a rung that already has the Vegas total; middle +0.1% (80% -0.2% to +0.4%). **Against it:** beside the closing total, a gap to Elo is Elo itself, and Elo hasn't beaten the market at the margin (P31). Second outcome: 20% it helps t
+  status: **failed** (fantasy-projections' exploration, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "I don't object to any of your proposed verdicts")
+
+H268 [-] hunch
+  idea: **Rates and efficiencies at several grains combined forecast better**: "I am 25% confident that the combination of different grains on rates and effic
+  expect: CEO: 25% (no size) (the CEO, 2026-12-21) || Claude: Claude **30%**: per drive, game, play, pass and run versions of shares and efficiencies together beat the single-grain set, inside-fold selection; middle +0.3% (80% -0.3% to +0.9%). A method on the same data, so it can lose
+  status: **unclear, leaning held** (fantasy-projections' exploration, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "I don't object to any of your proposed verdicts")
+
+H269 [-] hunch
+  idea: **Where the experts disagree, the performance varies most**: "I am 30% confident that where the experts disagree - both current week and a cumulative 
+  expect: CEO: 30% (no size) (the CEO, 2026-12-21) || Claude: Claude **55%**: this week's ecr_sd and its running sum over past weeks forecast the size of the miss (points and yards a touch) beyond position and rank band; middle: the top third of disagreement misses 15% more than the bottom third (80% 5% to 30%). Side bet: **30%** that the
+  status: **held for points (small); failed for yards a touch and the running sum** (fantasy-projections' exploration, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "I don't object to any of your proposed verdicts")
+
+H270 [-] hunch
+  idea: **ECR overreacts to last week's efficiency more than to its volume**: "I am 40% confident that ecr overreacts to efficiency rather than volume when it
+  expect: CEO: 40% (no size) (the CEO, 2026-12-21) || Claude: Claude **35%**: splitting last week's surprise into volume and efficiency, ECR's miss leans against the efficiency part more than the volume part, interval clear; middle: a correction of +0.3% (80% -0.2% to +0.9%) on the ECR track
+  status: **failed (the opposite)** (fantasy-projections' exploration, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "I don't object to any of your proposed verdicts")
+
+H271 [-] hunch
+  idea: **Roles and archetypes shape a skill player's floor and ceiling**: "I am 15% confident that roles and archetypes influence the ceiling and floor forec
+  expect: CEO: 15% (no size) (the CEO, 2026-12-21) || Claude: Claude **40%**: range widths set by archetype beside position and volume tier improve the range score; middle +0.2% (80% -0.2% to +0.7%). I996 is the broader twin (archetype and his own past spread)
+  status: **failed** (fantasy-projections' exploration, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "I don't object to any of your proposed verdicts")
+
+H272 [-] hunch
+  idea: **Charted decisions and accuracy show more for a quarterback**: "I'm about 30% confident that if we're looking at reads and like accuracy and separati
+  expect: CEO: 30% (no size) (the CEO, 2026-12-21) || Claude: Claude **20%** on the claim as worded: the charted columns (efficiency by read, catchable and interception-worthy rates, contested share, his receivers' separation) add to the QB's projection beside qb-talent's rating (I1000); middle +0.3% on QB rows (80% -0.4% to +1.0%). **Aga
+  status: **failed** (fantasy-projections' round 2, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "1a, 2a ... I think this is a good stopping point for writing the brief" (no objection))
+
+H273 [-] hunch
+  idea: **When a player returns from a long injury, or leaves with one, his and his teammates' roles and performance forecast the position group better than E
+  expect: CEO: 15% (no size) (the CEO, 2026-12-21) || Claude: Claude **20%** that on the position group's rows in those weeks (a player back after 3+ games out, or out after being a regular), R1 with the roles and vacated inputs beats the ECR bar; **10%** with the interval clear of zero. Middle: the gap there -1.0% (80% -4% to +2%). **For
+  status: **failed** (fantasy-projections' round 2, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "1a, 2a ... I think this is a good stopping point for writing the brief" (no objection))
+
+H274 [-] hunch
+  idea: **A very simple neural net ties or beats the linear regression**: "I am 10% confident that a very, very simple neural net will tie or be better than t
+  expect: CEO: 10% (no size) (the CEO, 2026-12-21) || Claude: Claude **50%** on the claim as worded (tie or better: the gap's 90% interval includes zero or sits above it), a one-hidden-layer net (8-16 units, weight decay, early stopping on the training window's latest weeks, five seeds averaged) on R3's columns, walk-forward the same way;
+  status: **held** (fantasy-projections' round 2, 2026-12-21; closed as proposed, the CEO, 2026-12-21: "1a, 2a ... I think this is a good stopping point for writing the brief" (no objection))
+
+H277 [-] hunch
+  idea: **Roles and archetypes help say who has a high ceiling and who has a high floor**: "I am 30% confident that roles and archetypes will contribute to pr
+  expect: CEO: 30% (no size) (the CEO, 2026-12-21) || Claude: Claude **20%**: role columns improve q10 or q90 beside position, tier and projection; middle +0.1% (80% -0.2% to +0.5%). **For it:** the role table beats position labels for the middle (F76), and target depth should fatten a ceiling. **Against it:** H271 set widths by archetype
+  status: **failed** (outcome-distributions' exploration, 2026-12-21; closed as proposed, the CEO replied without objecting, 2026-12-22: "We should try to beat the strongest version of ecr. I tend to stack a qb with their tight end. Yes run a short second round of dfs."
+
+H278 [-] hunch
+  idea: **Some roles on a team move opposite ways: when one is high, the other is low**: "I am 40% confident that some roles will have inverse relationships b
+  expect: CEO: 40% (no size) (the CEO, 2026-12-21) || Claude: Claude **75%**: at least one role pair's volume misses are negatively tied beyond shuffled teammates, 2016-2024 and in both halves; middle correlation -0.20 for the clearest pair, likely two backs (80% -0.35 to -0.08). **For it:** a team has only so many carries and targets. **
+  status: **held** (outcome-distributions' exploration, 2026-12-21; closed as proposed, the CEO replied without objecting, 2026-12-22: "We should try to beat the strongest version of ecr. I tend to stack a qb with their tight end. Yes run a short second round of dfs.")
+
+H279 [-] hunch
+  idea: **Some receivers stay steady because the game script hedges them: a touchdown when the team wins, extra yards when it trails**: "I am 15% confident th
+  expect: CEO: 15% (no size) (the CEO, 2026-12-21) || Claude: Claude **20%** on the clarified claim (10% on the first reading): some receivers' efficiency rises and volume falls as the team plays better, by enough that their points are steadier than others' at the same projection, and it repeats; middle +0.05% of the range score on those 
+  status: **unclear (true on average, not for particular receivers)** (outcome-distributions' exploration, 2026-12-21; closed as proposed, the CEO replied without objecting, 2026-12-22: "We should try to beat the strongest version of ecr. I tend to stack a qb with their
+
+H280 [-] hunch
+  idea: **A dominant day by a team's own defense gives its running back more work**: "I am 60% confident that an overwhelming performance by one's own defense
+  expect: CEO: 60% (no size) (the CEO, 2026-12-21) || Claude: Claude **85%**: real within the game; middle +2.0 carries for the lead back after a top-fifth first half by his defense (80% +0.8 to +3.5). **For it:** leading teams run. **Against it:** if the score explains all of it, the defense is only a route to the lead, which still count
+  status: **held** (outcome-distributions' exploration, 2026-12-21; closed as proposed, the CEO replied without objecting, 2026-12-22: "We should try to beat the strongest version of ecr. I tend to stack a qb with their tight end. Yes run a short second round of dfs.")
+
+H281 [-] hunch
+  idea: **Some offense-and-defense role pairings change how spread out a player's outcomes are without changing his average**: "I am 15% confident that there 
+  expect: CEO: 15% (no size) (the CEO, 2026-12-21) || Claude: Claude **7%**: pairings improve q10 and q90 with the middle held fixed; middle 0.0% (80% -0.4% to +0.4%). **For it:** a deep threat against a shaky deep safety sounds like all or nothing. **Against it:** many pairings on few games, and widths have been hard to move. Its plain t
+  status: **failed** (outcome-distributions' exploration, 2026-12-21; closed as proposed, the CEO replied without objecting, 2026-12-22: "We should try to beat the strongest version of ecr. I tend to stack a qb with their tight end. Yes run a short second round of dfs."
+
+H282 [-] hunch
+  idea: **How an offense's own pieces combine explains ceilings and floors**: "I am 35% confident that there are interaction effects within an offense that ex
+  expect: CEO: 35% (no size) (the CEO, 2026-12-21) || Claude: Claude **20%**: combinations improve q10 and q90 beyond the same teammates simply added; middle +0.1% (80% -0.4% to +0.6%). **For it:** a deep threat needs a QB who throws deep. **Against it:** conditional claims have rarely held, and the projection already carries much of it. 
+  status: **failed** (outcome-distributions' exploration, 2026-12-21; closed as proposed, the CEO replied without objecting, 2026-12-22: "We should try to beat the strongest version of ecr. I tend to stack a qb with their tight end. Yes run a short second round of dfs."
+
+H283 [-] hunch
+  idea: **Clean each past week with the other side of the offense: predict the run game from the passing, and use the miss to set next week's floor and ceilin
+  expect: CEO: 25% (no size) (the CEO, 2026-12-21) || Claude: Claude **20%**: cleaned history gives a better range score than raw history; middle +0.05% on rushing (80% -0.5% to +0.6%). **For it:** passing and running share the opponent and the script, so it strips both. **Against it:** adjusting past games for script tied or lost for sna
+  status: **failed** (outcome-distributions' exploration, 2026-12-21; closed as proposed, the CEO replied without objecting, 2026-12-22: "We should try to beat the strongest version of ecr. I tend to stack a qb with their tight end. Yes run a short second round of dfs."
+
+H285 [-] hunch
+  idea: **A QB stacked with his tight end does at least as well as one stacked with his top receiver**: "I am 30% confident about my tight end stacking patter
+  expect: CEO: 30% (no size) (the CEO, 2026-12-22) || Claude: Claude **30%** (written as I1056 before the CEO's number, after seeing round one's correlations: QB with TE1 +.21, with WR1 +.32): middle -5% relative on the top-1% rate (80% -20% to +8%). Side bets, 2026-12-22: **90%** that touchdowns are a larger share of a tight end's points
+  status: **held** (outcome-distributions round 2, 2026-12-22; closed as proposed, the CEO replied without objecting, 2026-12-22: "Include the simple stacking tool for version 1."). **The CEO's two reasons, as worded, are partly right** (the strategy chat's review): one
+
+I380 [project] Killed
+  idea: `project` **A smooth prior by how much we've seen of him** (N4's I247: its bins clear on 2016-2024, +2.53%, but were drawn from the spot-check's look 
+  expect: `project` **A smooth prior by how much we've seen of him** (N4's I247: its bins clear on 2016-2024, +2.53%, but were drawn from the spot-check's look at those seasons, and 2010-2015 ties at −1.69%): the next-game forecast's pull target falls smoothly with the log of dropbacks seen before the game (and a rookie term), one curve f
+  status: **Killed** (night batch N21, 2026-12-17): the curve clears on 2016-2024 (+2.34% of backup starts' squared error) and ties on 2010-2015 (−0.90%); no better than the two bins, which also tie there. Claude's 45%: failed; size +2% (−1 to +4): inside. F871 [`retro/
+
+I381 [project] Killed
+  idea: `project, the CEO's` **The scheme shifts after a QB change** (the CEO's read of I54, 2026-12-01: "I would be curious to see if you have a backup, does
+  expect: `project, the CEO's` **The scheme shifts after a QB change** (the CEO's read of I54, 2026-12-01: "I would be curious to see if you have a backup, does your scheme change? Like what and maybe your scheme doesn't change, but maybe a specific part in your scheme changes. Like maybe if you have a heavy passing scheme, maybe you stil
+  status: **Killed** (night batch N21): beside I54's flat shift the scheme shift so far is −0.27% (−0.44 to −0.11) of those rows' squared error; the pre-change pass rate and air yards tie (+0.41%). The scheme still shifts (N4's first look). Claude's 30%: failed; size +0
+
+I382 [project] Killed
+  idea: `project, the CEO's` **The new starter's time on the team and with the coach** (the CEO's read of I54, 2026-12-01: "how long has this player been on t
+  expect: `project, the CEO's` **The new starter's time on the team and with the coach** (the CEO's read of I54, 2026-12-01: "how long has this player been on this team? How long have they worked with this coach? Do they fit like the right scheme?"): a new starter who's been on the roster longer, or with this head coach longer, leaves les
+  status: **Killed by its rule** (night batch N21): both tenure slopes +0.57% (−0.11 to +1.27), a tie. A lead: seasons on this team alone +0.81% (+0.11 to +1.50), earlier seasons a tie (F867). Claude's 30%: failed; 60% on the sign: held for time on the team; size +0.5% 
+
+I384 [project] Graduated
+  idea: `project` **A backup start lowers the team's pass rate** (H141 (5), N4's asks, 2026-12-01): teams pass 1.73 points under expected in a backup's starts
+  expect: `project` **A backup start lowers the team's pass rate** (H141 (5), N4's asks, 2026-12-01): teams pass 1.73 points under expected in a backup's starts (−2.40 for barely-seen backups) and throw 0.2 yards shorter. Known by Saturday through I51's probable starter, it should move the team's pass and run volume
+  status: **Graduated, small: pass rate only** (night batch N21): a probable backup lowers pass rate over expected about 0.9 points, +2.19% of backup games' squared error and +0.47% of all (F866). Dropbacks (the pass rule) and runs don't improve. Claude's 45%: failed; s
+
+I411 [dream] Killed
+  idea: `dream, retro 7` **One shift table for every change** (from I41, I54, I247, F381 and F382: after a change the forecasts miss by a flat shift, and each
+  expect: `dream, retro 7` **One shift table for every change** (from I41, I54, I247, F381 and F382: after a change the forecasts miss by a flat shift, and each kind has been fit alone): a single walk-forward table of shifts by kind of change (starting QB, head coach, coordinator, the line's starters, a top receiver out) and games since i
+  status: **Killed** (night batch N21): a pooled table is no better than one shift per kind on any target (F863). A shift per kind on Elo's margin passed (+0.52%) but ties with a Saturday-known starter (F864; new I883). Claude's 40%: failed; size +0.3% (−0.2 to +0.8): i
+
+I419 [dream] Killed
+  idea: `dream, retro 7` **A head coach's efficiency arrives in his second season** (lens e, a settled finding attacked; F385 says efficiency doesn't follow t
+  expect: `dream, retro 7` **A head coach's efficiency arrives in his second season** (lens e, a settled finding attacked; F385 says efficiency doesn't follow the coach, read on the first season after a change): a new head coach's system takes a season to install, so his year-1 EPA a play carries to year 2 more than a stayer's does, and h
+  status: **Killed** (night batch N21): year-1 to year-2 carry of EPA a play is lower for new coaches (0.33) than stayers (0.46), −0.13 (−0.28 to +0.02) (F868). Claude's 20%: failed. [`retro/batches/N21.md`](retro/batches/N21.md)
+
+I420 [dream] Killed
+  idea: `dream, retro 7` **A roster's aging as a team's shift** (lens c, two levels joined; from aging's player curves and P5's change shifts): the sum over a
+  expect: `dream, retro 7` **A roster's aging as a team's shift** (lens c, two levels joined; from aging's player curves and P5's change shifts): the sum over a team's starters of what aging's curve says each will lose or gain next season, weighted by snaps, as one flat preseason shift for the team
+  status: **Killed** (night batch N21): beside Elo, margin weeks 1-4 −0.26% (−2.19 to +1.46), no better than age alone (F870). Claude's 35%: failed; size +0.3% (−0.1 to +1.0): outside. [`retro/batches/N21.md`](retro/batches/N21.md)
+
+I510 [project] Graduated
+  idea: `project` **The lineman-absence term as a column** (F514, found by looking): (a) in `voe`'s offense roster sums beside the shipped columns, fixed 0.49
+  expect: `project` **The lineman-absence term as a column** (F514, found by looking): (a) in `voe`'s offense roster sums beside the shipped columns, fixed 0.49 slope and a walk-forward fit; (b) in line-play's next-game pressure forecast, as the count of starting OL named out by Saturday. Note: like the roster-change test it counts who pl
+  status: **Graduated in part** (night batch N24 group 3, 2026-12-21, [`retro/batches/N24_g3.md`](retro/batches/N24_g3.md)): (a) VOE's lineman-absence column passes again at the fixed 0.49 slope, on the same seasons as N17 (F901); retrospective only. (b) was killed in N
+
+I540 [project] Killed
+  idea: `project` **R2 beside his recent counts:** does player-opportunity's rest forecast improve when fit beside his own last-8 targets and carries? (the pl
+  expect: `project` **R2 beside his recent counts:** does player-opportunity's rest forecast improve when fit beside his own last-8 targets and carries? (the plain twin of I541; F541)
+  status: **Killed** (night batch N24 group 1, 2026-12-21, [`retro/batches/N24_g1.md`](retro/batches/N24_g1.md)): beside his own counts R2 adds +0.44% on targets and +0.31% on carries, both intervals cross zero (F883)
+
+I541 [project] Killed
+  idea: `project` **The reconciled column in place of R2 in I540's fit:** does F541 carry over to player-opportunity's own target?
+  expect: `project` **The reconciled column in place of R2 in I540's fit:** does F541 carry over to player-opportunity's own target?
+  status: **Killed** (night batch N24 group 1, 2026-12-21, [`retro/batches/N24_g1.md`](retro/batches/N24_g1.md)): pooled +0.91% (-0.03 to +1.91), a narrow miss of its rule; what the adjustment adds beside R2 is F884
+
+I550 [project] Killed
+  idea: `project` **A QB's season touchdowns from a distribution of games started** (0 to all left) times a count per start, in place of I120's two parts (F55
+  expect: `project` **A QB's season touchdowns from a distribution of games started** (0 to all left) times a count per start, in place of I120's two parts (F552)
+  status: **Killed** (night batch N24 group 3, 2026-12-21, [`retro/batches/N24_g3.md`](retro/batches/N24_g3.md)): the season built from games started misses its bar (F902)
+
+I551 [project] Killed
+  idea: `project` **Recalibrate the rest-of-season absence mean walk-forward** so the COVID fix (I139) stops losing in 2022-2024 (F554)
+  expect: Claude, 2026-12-06: 55%; +1% (80% −0.5% to +2.5%) against the shipped chain
+  status: **Killed** (night batch N24 group 4, 2026-12-21, [`retro/batches/N24_g4.md`](retro/batches/N24_g4.md); F907): scaling the COVID-fixed chain by earlier seasons' actual-over-forecast (1.04 to 1.07) scores **-4.04%** (-4.58 to -3.60) against the shipped chain in 
+
+I552 [project] Killed
+  idea: `project` **I66's 50/50 blend for context-live's other amounts** (depth of target, time to throw) (F550)
+  expect: `project` **I66's 50/50 blend for context-live's other amounts** (depth of target, time to throw) (F550)
+  status: **Killed** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)); F893: the blend loses to the trees for depth of target (-0.18 points of share) and time to throw (-0.16), and loses on 2017-2022 too
+
+I553 [project] Graduated
+  idea: `project` **A 50/50 blend of lasso and trees for rest-of-season opportunity** (F551: the trees tie there)
+  expect: `project` **A 50/50 blend of lasso and trees for rest-of-season opportunity** (F551: the trees tie there)
+  status: **Graduated, ranges to fix before shipping** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)); F895: the blend beats the lasso by 0.35% of the range score (+0.17 to +0.53) and ties the trees; with the lasso's offsets its 80% rang
+
+I563 [project] Killed
+  idea: `project` **21 personnel beside player-opportunity's rest-of-season carries:** is it just the back's share? (I141)
+  expect: Claude, 2026-12-07: 55% it disappears; +0.05% (80% −0.1% to +0.3%)
+  status: **Closed, not planned** (retro 13, 2026-12-18, the CEO: "Yes I accept the 5 closures"): the answer is the back's share either way and no output uses 21 personnel. Was: **Home: `player-opportunity`'s next round** · open
+
+I570 [project] Killed
+  idea: `project` **Does weekly refitting still pay in 2026** with four seasons to train on? Score context-live's weekly and season refits on live weeks (F573
+  expect: Claude, 2026-12-07: 30% any of the six still clears; +0.05% (80% −0.05% to +0.2%)
+  status: **Closed, not planned** (retro 13, 2026-12-18, the CEO: "Yes I accept the 5 closures"): the CEO said no to weekly refits (2026-12-07). Was: **Home: night batch N11** (the CEO's no to weekly refits, 2026-12-07, stands until this says otherwise) · open
+
+I591 [retro] Graduated
+  idea: `retro 8` **Job values as player-opportunity's efficiency term** (F36: efficiency earns opportunity; F440-F442: credited values that follow the player
+  expect: `retro 8` **Job values as player-opportunity's efficiency term** (F36: efficiency earns opportunity; F440-F442: credited values that follow the player): a receiver's VOE job value beside his own efficiency in next season's targets
+  status: **Graduated, as shrunk efficiency** (night batch N24 group 1, 2026-12-21, [`retro/batches/N24_g1.md`](retro/batches/N24_g1.md)): +2.11% (+0.45 to +3.91), but the plain shrunk EPA does the same, so it is shrunk efficiency and not the credit (F885, F886); I962 c
+
+I611 [project] Killed
+  idea: `project` **Split the unannounced lineman absences** (F590) into game-day inactives (known an hour before kickoff) and dressed linemen who played unde
+  expect: `project` **Split the unannounced lineman absences** (F590) into game-day inactives (known an hour before kickoff) and dressed linemen who played under 5 snaps (hurt early, or benched). If the inactives carry the effect it can feed a kickoff forecast; if the dressed ones do, it is an in-game event
+  status: **Killed** (night batch N24 group 3, 2026-12-21, [`retro/batches/N24_g3.md`](retro/batches/N24_g3.md)): the game-day inactives alone are not clear, by a hair (F900); split finding kept
+
+I612 [project] Graduated
+  idea: `project` **The plain twin of F594:** the passer's and receivers' own earlier depth of target beside context-live's air-yards expectation gets the net
+  expect: `project` **The plain twin of F594:** the passer's and receivers' own earlier depth of target beside context-live's air-yards expectation gets the network's gain
+  status: **Graduated, flagged small** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)); F894: the passer's earlier depth adds 0.10% of squared error beside context-live's air-yards expectation (+0.05 to +0.14), 5 of 6 seasons; the receive
+
+I613 [project] Graduated
+  idea: `project` **VOE's ranges for next season's rate,** widths from earlier seasons' misses (F592)
+  expect: Claude, 2026-12-07: 85% they cover 75-85%; about 80% (80% 76 to 83)
+  status: **Graduated** (night batch N24 group 4, 2026-12-21, [`retro/batches/N24_g4.md`](retro/batches/N24_g4.md); F906): widths from earlier seasons' misses, by job and volume tercile, cover **78.2%** of next season's own rate (2019-2023; jobs 76% to 80%; shipped rang
+
+I710 [project] Graduated
+  idea: `project` **qb-talent's carry share in the QB rushing forecast the products use** (player-opportunity's QB rushing row; F671)
+  expect: `project` **qb-talent's carry share in the QB rushing forecast the products use** (player-opportunity's QB rushing row; F671)
+  status: **Graduated, not shippable yet** (night batch N26, 2026-12-21, [`retro/batches/N26.md`](retro/batches/N26.md)): in the row's yards the share adds +0.84% (+0.26 to +1.41), 6 of 6 seasons, above 19 copies, **and reverses on 2017-2018** (-1.18%, -1.63 to -0.70), 
+
+I730 [project] Killed
+  idea: `project` **v1's table and v2's player part together on the yardstick:** does the part add beside v1's role table for movers? (F685)
+  expect: Claude, 2026-12-10: 25%
+  status: **Closed, not planned** (retro 13, 2026-12-18, the CEO: "Yes I accept the 5 closures"): v1's table plus v2's part for movers can't change a shipped output while roles v2 ties v1 (F685). Was: **Home: night batch N20, roles v2's follow-ups** · open
+
+I760 [project] Killed
+  idea: `project` **Weight recent classes for the chance a drafted rookie gets any snap** (draft-slot's build, F705: the share rose from 81% to 86% and the pr
+  expect: `project` **Weight recent classes for the chance a drafted rookie gets any snap** (draft-slot's build, F705: the share rose from 81% to 86% and the prior's chance is 4.3 points off)
+  status: **Killed** (night batch N24 group 1, 2026-12-21, [`retro/batches/N24_g1.md`](retro/batches/N24_g1.md)): the error falls from 4.25 to 3.06 points against a bar of 3.0 (F887). The CEO, 2026-12-21: "Keep rookie any-snap chance unweighted"
+
+I848 [project] Killed
+  idea: `project` **Why the market and our matched absence disagree on a backup QB** (I839: the spread moves −1.2 points; F633 says −3.1): on games where the 
+  expect: `project` **Why the market and our matched absence disagree on a backup QB** (I839: the spread moves −1.2 points; F633 says −3.1): on games where the regular QB is listed Out on the injury report (2009 on), the market's move and the margin's matched cost are read on the same games
+  status: **Killed: they disagree** (night batch N21): on 156 Out games the market moves −2.39 points and the matched absence costs −4.31; the teams fell 2.15 short of the close but covered 45% (F869). Claude's 30%: failed; both sizes inside. [`retro/batches/N21.md`](re
+
+I879 [project] Graduated
+  idea: `project` **voe reads walk-forward expected yards after the catch and completion chance** (the two nflverse columns it still reads)
+  expect: `project` **voe reads walk-forward expected yards after the catch and completion chance** (the two nflverse columns it still reads)
+  status: **Graduated: no gain, for consistency** (night batch EA1, 2026-12-17): voe now reads `pcf_cp` and `pcf_xyac`. Its shipped values are identical to the last digit (they never used either column; only the rejected rungs R2b and R3 did). R2b with ours less theirs 
+
+I880 [project] Killed
+  idea: `project` **A team's next-season pass-rate-over-expected forecast adds to its early pass yards** (stabilization now ships one)
+  expect: `project` **A team's next-season pass-rate-over-expected forecast adds to its early pass yards** (stabilization now ships one)
+  status: **Killed** (night batch EA1, 2026-12-17): on weeks 1-4 of the passing board it adds -0.07% (90% -0.26% to +0.13%), best shuffled copy +0.41%; team board -0.08%. A planted 3% was found 5 times of 5 and 1.5% 3 of 5, so only a gain under about 1.5% is left open. 
+
+I881 [project] Killed
+  idea: `project` **QB dropback success over expected still pays with 2020 left out** (F854)
+  expect: `project` **QB dropback success over expected still pays with 2020 left out** (F854)
+  status: **Killed** (night batch EA1, 2026-12-17): without 2020, dropback success adds +0.30% (90% -0.30% to +0.95%), yards +0.07%, first downs +0.06%: none passes. 2020 alone gives +3% to +4%. A planted 1% was found 5 of 5 and 0.5% 2 of 5. Claude's 40%: did not happen
+
+I884 [project] Killed
+  idea: `project` **Teams with their main QB Out fall short of the closing spread** (N21's I848: −2.15 points on 156 games, 45% covered; found after the resul
+  expect: `project` **Teams with their main QB Out fall short of the closing spread** (N21's I848: −2.15 points on 156 games, 45% covered; found after the result), as a walk-forward bet
+  status: **Not planned** (night batch N21, 2026-12-17; W28: under 30%). Claude, 2026-12-17: 20%
+
+I890 [project] Killed
+  idea: `project` **voe's passer number on completion chance, scoring a throwaway as nflverse does** (no chance given, so no credit): in EA1's second reading 
+  expect: `project` **voe's passer number on completion chance, scoring a throwaway as nflverse does** (no chance given, so no credit): in EA1's second reading of I879, the nearer-jobs rung then beats the old one by +2.81 points (90% +0.83 to +4.80)
+  status: **Killed, not planned** (W28, born in night batch EA1): the rung it improves didn't ship (odds under 30% it would beat the shipped pooled jobs), and it was seen on the test seasons. Claude, 2026-12-17: 15%; 0% (80% 0% to +1%)
+
+I901 [dream] Killed
+  idea: `dream, retro 13, opus` **Personnel follows the tight ends, not the coach** (rewritten before the run)
+  expect: `dream, retro 13, opus` **Personnel follows the tight ends, not the coach** (rewritten before the run)
+  status: **Closed, couldn't be tested** (night batch D13, 2026-12-21): the week-1 room's last-year snaps predict this year's second-tight-end share at r +0.16, under the +0.30 sanity bar set first. Neither it nor a new coach beat shuffled copies (F915). [`D13_opus.md`]
+
+I902 [dream] Killed
+  idea: `dream, retro 13, opus` **A receiver's own share times the new head coach's pass volume, on next-season yards** (lens c)
+  expect: `dream, retro 13, opus` **A receiver's own share times the new head coach's pass volume, on next-season yards** (lens c)
+  status: **Closed: the test couldn't see it** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)): the written test fails (-0.02%, -0.07 to +0.02), but it recovers about a ninth of its own planted effect, and not even five times that plant; 
+
+I905 [dream] Killed
+  idea: `dream, retro 13, opus` **Fired coaches go for it late**
+  expect: `dream, retro 13, opus` **Fired coaches go for it late**
+  status: **Killed** (night batch D13, 2026-12-21): late rise +0.36 points over kept coaches (-0.33 to +1.05), not +4; a planted 5 came back (F914).
+
+I906 [dream] Killed
+  idea: `dream, retro 13, opus` **College target share beside draft-slot's prior (College Football Data)** (lens g)
+  expect: Opus, 2026-12-17: 40%. Middle +2% (80% -1% to +6%)
+  status: **Closed, a duplicate** (retro 13, 2026-12-18): the same dream as Sonnet's I940, which the blind read scored better (6 against 5 of 6). I940 carries it. Blind test read 5 of 6 (flaw: weaker twin of D16).
+
+I907 [dream] Killed
+  idea: `dream, retro 13, opus` **Spearman-Brown for coach traits**
+  expect: `dream, retro 13, opus` **Spearman-Brown for coach traits**
+  status: **Killed** (night batch D13, 2026-12-21): 1 of 4 traits within 0.10; pass lean's carry is overstated by 0.3. The planted check missed its 0.05 bar at two seasons (0.07), too little to change that (F912, F913).
+
+I908 [dream] Killed
+  idea: `dream, retro 13, opus` **A tight end's targets drop against an opponent that answers tight ends with more DBs** (lens c)
+  expect: `dream, retro 13, opus` **A tight end's targets drop against an opponent that answers tight ends with more DBs** (lens c)
+  status: **Killed** (night batch N24 group 2, [`retro/batches/N24_g2.md`](retro/batches/N24_g2.md)); F896: no gain on a tight end's next-game share (-0.13%) or yards (-0.10%); a planted 0.5 share points per sd is found, so anything that size would have shown
+
+I922 [dream] Killed
+  idea: `dream, retro 13, haiku` **The new starter's own past time to throw helps explain the 4-game miss after an in-season QB change** (lens c)
+  expect: `dream, retro 13, haiku` **The new starter's own past time to throw helps explain the 4-game miss after an in-season QB change** (lens c)
+  status: **Killed** (night batch D13, 2026-12-21, [`retro/batches/D13_haiku.md`](retro/batches/D13_haiku.md)): the new starter's time to throw adds nothing beside the flat shift (F918)
+
+I923 [dream] Killed
+  idea: `dream, retro 13, haiku` **A starter's injury raises the next weeks' starter-out rate on the same team and position, fading like aftershocks after a q
+  expect: `dream, retro 13, haiku` **A starter's injury raises the next weeks' starter-out rate on the same team and position, fading like aftershocks after a quake** (lens d)
+  status: **Killed** (night batch D13, 2026-12-21, [`retro/batches/D13_haiku.md`](retro/batches/D13_haiku.md)): no aftershocks; the later excess is the same man going out again (F919, F920)
+
+I924 [dream] Graduated
+  idea: `dream, retro 13, haiku` **The pass-rusher pressure repeat is one charter's habit, not the rusher's skill, so a second free source should break it** (
+  expect: `dream, retro 13, haiku` **The pass-rusher pressure repeat is one charter's habit, not the rusher's skill, so a second free source should break it** (lens e)
+  status: **Held** (night batch D13, 2026-12-21, [`retro/batches/D13_haiku.md`](retro/batches/D13_haiku.md)): by its pre-written pass rule (the CEO, 2026-12-21: "Pre written pass rule determines that i924 is held"). The football reading goes the other way: sacks and hit
+
+I925 [dream] Killed
+  idea: `dream, retro 13, haiku` **A defense's pick-six rate (interceptions returned for a touchdown) repeats from one season to the next, so it's a team trai
+  expect: Haiku, 2026-12-17: 12% it holds. Middle repeat 0.15, 80% range 0.00 to 0.30
+  status: **Closed, not planned** (retro 13, 2026-12-18): the blind read found too few pick-sixes per team-season to measure a repeat (test quality 3 of 6). Counted as not paid in the model comparison. Blind test read 3 of 6 (flaw: tiny counts).
+
+I926 [dream] Killed
+  idea: `dream, retro 13, haiku` **A rookie's average draft position (ADP) adds to his draft pick for his first-season opportunities** (lens g)
+  expect: Haiku, 2026-12-17: 25% it adds at least 3%. Middle +3% of the squared error beyond the pick, 80% range −1% to +7%
+  status: **Closed, not planned** (retro 13, 2026-12-18): Fantasy Football Calculator keeps no free ADP history, so the test could only start with the 2027 rookies (blind read: testable `no`). It can come back if a free ADP history turns up. Counted as not paid in the m
+
+I927 [dream] Killed
+  idea: `dream, retro 13, haiku` **A defense's share of its outside linebackers who rush adds to its next game's stuff rate, beside the front's own stuff rate
+  expect: `dream, retro 13, haiku` **A defense's share of its outside linebackers who rush adds to its next game's stuff rate, beside the front's own stuff rate** (lens c)
+  status: **Killed** (night batch D13, 2026-12-21, [`retro/batches/D13_haiku.md`](retro/batches/D13_haiku.md)): the outside linebackers' rush share adds nothing to the stuff rate (F922)
+
+I928 [dream] Killed
+  idea: `dream, retro 13, haiku` **A rookie's jersey-number band (a role code) adds to the draft pick's snap prior, because the number is a usable role signal
+  expect: `dream, retro 13, haiku` **A rookie's jersey-number band (a role code) adds to the draft pick's snap prior, because the number is a usable role signal, not a null** (lens b)
+  status: **Killed** (night batch N24 group 1, 2026-12-21, [`retro/batches/N24_g1.md`](retro/batches/N24_g1.md)): +0.07%, a tie (F888)
+
+I940 [dream] Killed
+  idea: `dream, retro 13, sonnet` **A rookie's last college season adds to his draft pick for his first NFL season's work** (lens g)
+  expect: `dream, retro 13, sonnet` **A rookie's last college season adds to his draft pick for his first NFL season's work** (lens g)
+  status: **Killed** (night batch D13, 2026-12-21): college share adds -0.26% of squared error beside the pick (-4.62 to +3.87), copies +0.22% (F925)
+
+I941 [dream] Killed
+  idea: `dream, retro 13, sonnet` **A player's prop line moving in the last days before kickoff tells us about his snaps before the injury report does** (lens
+  expect: `dream, retro 13, sonnet` **A player's prop line moving in the last days before kickoff tells us about his snaps before the injury report does** (lens f)
+  status: **Killed** (night batch D13, 2026-12-21): +0.16 points of snap share per sd of the line's move (-0.27 to +0.67), 2024 only; a planted 2 points was found (F929)
+
+I942 [dream] Killed
+  idea: `dream, retro 13, sonnet` **A starting cornerback or safety being out costs his defense passing yards, read the way F500 read a missing lineman** (len
+  expect: `dream, retro 13, sonnet` **A starting cornerback or safety being out costs his defense passing yards, read the way F500 read a missing lineman** (lens a)
+  status: **Killed** (night batch D13, 2026-12-21): +0.008 EPA a dropback per absent starting defensive back (-0.004 to +0.019), under the +0.02 bar; a planted 0.04 recovered (F926)
+
+I943 [dream] Killed
+  idea: `dream, retro 13, sonnet` **Only the end of last season counts: a player's job value built from the last third of last season beats the whole season's
+  expect: `dream, retro 13, sonnet` **Only the end of last season counts: a player's job value built from the last third of last season beats the whole season's, for next season's roster test** (lens b)
+  status: **Killed** (night batch N24 group 1, 2026-12-21, [`retro/batches/N24_g1.md`](retro/batches/N24_g1.md)): the last third of the season is 2.9 points worse than the whole (F889)
+
+I944 [dream] Killed
+  idea: `dream, retro 13, sonnet` **A team's next game's rushing yards fall with each starting lineman out and with a stuffing front, and the two just add** (
+  expect: `dream, retro 13, sonnet` **A team's next game's rushing yards fall with each starting lineman out and with a stuffing front, and the two just add** (lens c)
+  status: **Killed** (night batch D13, 2026-12-21): rushing board +0.27% against a 0.3% bar; the linemen column +0.01% and positive in 3 of 6 seasons (F927, F928)
+
+I945 [dream] Killed
+  idea: `dream, retro 13, sonnet` **Forecast misses come in quiet and wild stretches, so a range should widen after a wild week (finance's volatility clusteri
+  expect: `dream, retro 13, sonnet` **Forecast misses come in quiet and wild stretches, so a range should widen after a wild week (finance's volatility clustering)** (lens d)
+  status: **Killed** (night batch D13, 2026-12-21, [`retro/batches/D13_sonnet_b.md`](retro/batches/D13_sonnet_b.md)): team and rushing yards do not gain; passing gains 0.9%, but shuffled misses do as well (F932, F933)
+
+I946 [dream] Killed
+  idea: `dream, retro 13, sonnet` **There may be a small clutch trait after all: F3 read it with a test that only a large one could pass** (lens e)
+  expect: `dream, retro 13, sonnet` **There may be a small clutch trait after all: F3 read it with a test that only a large one could pass** (lens e)
+  status: **Killed** (night batch D13, 2026-12-21, [`retro/batches/D13_sonnet_b.md`](retro/batches/D13_sonnet_b.md)): no clutch trait found; F3 stands, though the data cannot rule out a small one (F934)
+
+I947 [dream] Killed
+  idea: `dream, retro 13, sonnet` **An offense is worse the second time a division rival's defense sees it (baseball's "times through the order")** (lens d)
+  expect: `dream, retro 13, sonnet` **An offense is worse the second time a division rival's defense sees it (baseball's "times through the order")** (lens d)
+  status: **Killed** (night batch D13, 2026-12-21, [`retro/batches/D13_sonnet_b.md`](retro/batches/D13_sonnet_b.md)): 0.012 EPA a play worse the second time, about half the size the rule asked for (F935)
+
+I948 [dream] Killed
+  idea: `dream, retro 13, sonnet` **A team with a weak kicker goes for it on fourth down in the 40 to 55 yard zone, and a team with a strong one kicks** (lens
+  expect: `dream, retro 13, sonnet` **A team with a weak kicker goes for it on fourth down in the 40 to 55 yard zone, and a team with a strong one kicks** (lens f)
+  status: **Killed** (night batch D13, 2026-12-21, [`retro/batches/D13_sonnet_b.md`](retro/batches/D13_sonnet_b.md)): a lean in 2019-2024 only, which a forecast trained on earlier seasons cannot use (F936)
+
+I960 [retro] Graduated
+  idea: `retro 13` **F441's by-position view on five seeds** (retro 13's rehearsal: the neural recreation put movers above stayers for DL and WR on one seed):
+  expect: Claude, 2026-12-18: 40%. Middle: a stayer-minus-mover gap of +0.05 (80% -0.10 to +0.20)
+  status: **Graduated, flagged narrow** (night batch N24 group 4, 2026-12-21, [`retro/batches/N24_g4.md`](retro/batches/N24_g4.md); F908): on the median of five seeds, stayers repeat above movers for OL (+0.25, 0.11 to 0.40) and pooled (+0.13), so it passes as written; 
+
+I961 [project] Graduated
+  idea: `project` **A QB rushing row for player-opportunity** (his carries per team game), so I710's carry share has a row to be tested in
+  expect: `project` **A QB rushing row for player-opportunity** (his carries per team game), so I710's carry share has a row to be tested in
+  status: **Graduated: the row is built** (night batch N26, 2026-12-21, [`retro/batches/N26.md`](retro/batches/N26.md)): chance he plays x carries a game over his last 16, pulled to the QB average, removes 6.9% (+4.4 to +9.4) of the obvious count's squared error on carr
+
+I962 [project] Graduated
+  idea: `project` **Shrunk, three-season efficiency as a column of player-opportunity's next-season walk** (F885), in place of no efficiency
+  expect: `project` **Shrunk, three-season efficiency as a column of player-opportunity's next-season walk** (F885), in place of no efficiency
+  status: **Graduated, next season only** (night batch N26, 2026-12-21, [`retro/batches/N26.md`](retro/batches/N26.md)): beside N1, +2.68% of squared error on 2019-2024 (N24's +2.16% was over N1 plus last season's raw efficiency) and **+1.81% on 2016-2018**, not read be
+
+I965 [project] Graduated
+  idea: `project` **The blend's own ranges for opportunity-quality's rest-of-season forecast:** fit the range offsets on the 50/50 blend's misses before I553 
+  expect: `project` **The blend's own ranges for opportunity-quality's rest-of-season forecast:** fit the range offsets on the 50/50 blend's misses before I553 ships (with the lasso's offsets the 80% range covers 75%; F895)
+  status: **Passes, not shipped** (night batch N25, [`retro/batches/N25.md`](retro/batches/N25.md)); F943: with offsets from its own earlier misses the blend's 80% range covers 81.5% of 2016-2024 (74.9% with the lasso's offsets) and its range score is 0.55% better (+0.4
+
+I968 [project] Killed
+  idea: `project` **Recalibrate the shipped QB rest-of-season 1+ thrown-touchdown chance** (its slope is 0.74, F902)
+  expect: `project` **Recalibrate the shipped QB rest-of-season 1+ thrown-touchdown chance** (its slope is 0.74, F902)
+  status: **Killed** (night batch N26, 2026-12-21, [`retro/batches/N26.md`](retro/batches/N26.md)): td-expert publishes no such chance (the 0.74 slope is N24's recreation); recalibrating a recreation from today's mean gains +0.13% of log loss (-0.98 to +1.20), 3 of 7 se
+
+I969 [project] Killed
+  idea: `project` **A starting lineman leaving early as an in-game update to live pressure** (the dressed absences' effect, F900)
+  expect: `project` **A starting lineman leaving early as an in-game update to live pressure** (the dressed absences' effect, F900)
+  status: **Killed: couldn't see it** (night batch N26, 2026-12-21, [`retro/batches/N26.md`](retro/batches/N26.md)): the number of starting linemen gone early, read from first-half plays, adds +0.01% (-0.23 to +0.24) to second-half pressure; a further +0.83 points a man
+
+I980 [project] Killed
+  idea: `project` **Opposing defense's yards a carry allowed (last 8 games) on the rushing board** (born in I944's run; Claude's odds it adds beside the effic
+  expect: `project` **Opposing defense's yards a carry allowed (last 8 games) on the rushing board** (born in I944's run; Claude's odds it adds beside the efficiency expert, written after the crude reading: 20%)
+  status: **Killed** (night batch D13, 2026-12-21): +0.38% beside the crude forecast, +0.03% (-0.02 to +0.08) beside the efficiency expert, which already carries it (F927)
+
+I983 [project] Killed
+  idea: `project` **A player's passing range should be as wide as his own misses have usually been** (F933: shuffled within player, last-4 misses still gain +
+  expect: `project` **A player's passing range should be as wide as his own misses have usually been** (F933: shuffled within player, last-4 misses still gain +0.39% of the range score)
+  status: **Killed** (night batch N26, 2026-12-21, [`retro/batches/N26.md`](retro/batches/N26.md)): a passing range scaled by his own earlier misses gains +0.33% of range score (-0.10 to +0.77), 5 of 5 seasons and above 19 copies, but the interval includes zero; +0.14% 
+
+I984 [project] Killed
+  idea: `project` **Since 2019 a team with a better kicker goes for it less at a 50-62 yard kick** (F936; seen after the run, in-sample)
+  expect: `project` **Since 2019 a team with a better kicker goes for it less at a 50-62 yard kick** (F936; seen after the run, in-sample)
+  status: **Closed, not planned** (W28, 2026-12-21: under 30%): seen after the run, in-sample (F936). Claude, 2026-12-21: 20%
+
+I990 [project] Graduated
+  idea: `project` **The market's implied team points as the stat line's anchor** (analogy 1, frequency): team points from the closing spread and total, split 
+  expect: `project` **The market's implied team points as the stat line's anchor** (analogy 1, frequency): team points from the closing spread and total, split by each player's TD and yardage shares
+  status: **Graduated** (fantasy-projections' exploration, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md)): the closing total adds +0.62% to the range score (90% +0.17% to +1.36%), the opener (known Saturday, 2023-24) +0.39% (+0.22% to +0.57%), both 
+
+I992 [project] Graduated
+  idea: `project` **A disagreement blend** (the R4 track): the ECR bar plus k times (ours minus the bar), k fit walk-forward by position
+  expect: `project` **A disagreement blend** (the R4 track): the ECR bar plus k times (ours minus the bar), k fit walk-forward by position
+  status: **Graduated** (fantasy-projections' exploration, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md)): the ECR bar plus about a third of our gap to it beats the bar by +0.51% (+0.34% to +0.69%), every season and position; it ties R4. Claude's 55
+
+I993 [project] Killed
+  idea: `project` **Our edge over ECR is largest where the experts disagree**: the range-score gap by ecr_sd tercile
+  expect: `project` **Our edge over ECR is largest where the experts disagree**: the range-score gap by ecr_sd tercile
+  status: **Killed (corrected by round 2: no opposite)** (fantasy-projections' exploration, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md)): our model gains +0.7% on the calmest third of expert disagreement and loses -2.0% on the most disputed; the g
+
+I994 [project] Killed
+  idea: `project` **ECR overreacts to last week** (H270's plain twin): the ECR bar's miss leans against last week's points minus his 4-game mean; correcting i
+  expect: `project` **ECR overreacts to last week** (H270's plain twin): the ECR bar's miss leans against last week's points minus his 4-game mean; correcting it helps
+  status: **Killed** (fantasy-projections' exploration, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md)): correcting the ECR bar for last week's surprise loses -0.14% (-0.30% to +0.02%). Claude's 45%, +0.4% (-0.2 to +1.2): failed, inside the range
+
+I996 [project] Killed
+  idea: `project` **Ranges by the player's volatility** (H271's broader twin): residual quantiles by archetype and his own past spread, not position and tier
+  expect: `project` **Ranges by the player's volatility** (H271's broader twin): residual quantiles by archetype and his own past spread, not position and tier
+  status: **Killed** (fantasy-projections' exploration, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md)): ranges by role and own past spread lose -1.75% (-2.04% to -1.46%) against ranges by position and volume tier. Claude's 55%, +0.5% (-0.2 to +1.2):
+
+I997 [project] Killed
+  idea: `project` `exploratory` **A Kalman filter for share and efficiency**: each player's level drifts week to week and the filter learns how fast, in place
+  expect: `project` `exploratory` **A Kalman filter for share and efficiency**: each player's level drifts week to week and the filter learns how fast, in place of rolling windows. Assumes smooth drift; trades and injuries break it
+  status: **Killed** (fantasy-projections' exploration, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md)): the Kalman filter in place of rolling windows +0.17% (-0.14% to +0.66%), a tie carried by 2022 and tight ends; a tie goes to the simpler. Claude'
+
+I1000 [project] Killed
+  idea: `project` **QB: qb-talent's in-season rating in the composed line** (R1 never read it; F181)
+  expect: `project` **QB: qb-talent's in-season rating in the composed line** (R1 never read it; F181)
+  status: **Killed** (fantasy-projections' round 2, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md) sections 14-21): qb-talent's rating adds +0.15% on QB rows (-0.27 to +0.58), about 4% of the QB gap, and -0.11% beside the fixed line. Claude's 55%: fa
+
+I1001 [project] Killed
+  idea: `project` **QB passing TDs from team points**: implied team TDs times the team's passing-TD share, in place of his decayed rate (the QB oracle: team p
+  expect: `project` **QB passing TDs from team points**: implied team TDs times the team's passing-TD share, in place of his decayed rate (the QB oracle: team points are 31.5% of his room)
+  status: **Killed** (fantasy-projections' round 2, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md) sections 14-21): team-share passing TDs +0.28% (-0.38 to +0.90); the team share alone beats 1 of 19 copies. What was real was a bug: R1 gave the starte
+
+I1003 [project] Killed
+  idea: `project` **ECR's edge is in news weeks** (I993's reverse): a status change for the player or a same-position teammate
+  expect: `project` **ECR's edge is in news weeks** (I993's reverse): a status change for the player or a same-position teammate
+  status: **Killed: premise gone** (fantasy-projections' round 2, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md) sections 14-21): with ecr_sd's thirds cut correctly, ECR has no edge in the disputed third (+1.2 points in all), so there is nothing to s
+
+I1005 [project] Killed
+  idea: `project` `exploratory` **A shallow boosted tree on R1's inputs** finds interactions the lasso misses, with no ECR
+  expect: `project` `exploratory` **A shallow boosted tree on R1's inputs** finds interactions the lasso misses, with no ECR
+  status: **Killed (a tie)** (fantasy-projections' round 2, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md) sections 14-21): the shallow tree +0.14% over R1 (-0.18 to +0.49), +0.37% over R3's lasso (interval includes zero); the net beat it (H274). Cla
+
+I1006 [project] Killed
+  idea: `project` **H273's plain twin: teammates' roles and who is active, in every week** (his group's active roles and their recent shares, and vacated-live
+  expect: `project` **H273's plain twin: teammates' roles and who is active, in every week** (his group's active roles and their recent shares, and vacated-live's redistribution, as columns in R1, not only in return and departure weeks)
+  status: **Killed as a bundle** (fantasy-projections' round 2, 2026-12-21, [`EXPLORATION.md`](fantasy-projections/EXPLORATION.md) sections 14-21): roles plus vacated-live on every row +0.00% (-0.15 to +0.18); the role table -0.08%. **Vacated-live alone graduates into t
+
+I1014 [project] Graduated
+  idea: `project` **Teammates tied together** (analogy 2): draw a QB and his receivers jointly, from how their past misses moved together, instead of one at a
+  expect: `project` **Teammates tied together** (analogy 2): draw a QB and his receivers jointly, from how their past misses moved together, instead of one at a time
+  status: **Graduated:** QB and receivers tied +0.74% on summed points (0.35 to 1.10), 19/19 copies, all seasons; coverage 73% to 80%. Claude's 80%: held; size below its range ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1015 [project] Killed
+  idea: `project` **Opponents tied together:** both QBs (and a QB with the other side's top receiver) boom in the same games, beyond what the game total alrea
+  expect: `project` **Opponents tied together:** both QBs (and a QB with the other side's top receiver) boom in the same games, beyond what the game total already says
+  status: **Killed:** -0.12% (-0.31 to +0.07), 0/19; the ceiling gains and the floor loses (I1032). Claude's 45%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1016 [project] Killed
+  idea: `project` **A blend of scenarios where his role is in doubt:** full role, part role or out, each with its own range, weighted by its chance, instead o
+  expect: `project` **A blend of scenarios where his role is in doubt:** full role, part role or out, each with its own range, weighted by its chance, instead of one wide range
+  status: **Killed as written:** players who played +0.06% (-0.80 to +0.96); all listed +12.6% but coverage 86%, above the band (I1029). Claude's 45%: not shown ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1017 [project] Graduated
+  idea: `project` **Touchdown-dependent players have a different shape:** at the same projection, more points from expected touchdowns means a lower floor and
+  expect: `project` **Touchdown-dependent players have a different shape:** at the same projection, more points from expected touchdowns means a lower floor and a higher ceiling
+  status: **Graduated, small, QB only:** +0.48% on QB ranges (0.01 to 0.92), 19/19, mostly 2023; all positions +0.06% (tie). Claude's 50%: unclear ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1018 [project] Graduated
+  idea: `project` **A smooth curve for the far tail** (the 95th and 99th percentiles, which DFS and best ball pay for), as flood engineers do for rare floods,
+  expect: `project` **A smooth curve for the far tail** (the 95th and 99th percentiles, which DFS and best ball pay for), as flood engineers do for rare floods, instead of counting the few past booms
+  status: **Graduated, small:** smooth tail beats counted quantiles at q95+q99 by +0.13% (0.05 to 0.21), all seasons; no shuffled copies. Claude's 35%: held, inside the range ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1019 [project] Killed
+  idea: `project` **Simulated stat lines:** ranges built from drawn volume, then yards, then touchdowns, against ranges read off past misses
+  expect: `project` **Simulated stat lines:** ranges built from drawn volume, then yards, then touchdowns, against ranges read off past misses
+  status: **Killed:** same middle -0.50% on points (-0.77 to -0.24), coverage 68%; past misses kept. Claude's 30%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1020 [project] Killed
+  idea: `project` **The spread moves the shape, not only the middle:** at the same projection, a back on a big underdog has a lower floor, and passing on that
+  expect: `project` **The spread moves the shape, not only the middle:** at the same projection, a back on a big underdog has a lower floor, and passing on that side a higher ceiling
+  status: **Killed:** -0.01% (-0.03 to +0.01). Claude's 30%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1021 [project] Killed
+  idea: `project` **H279's plain twin: any receiver's points can be hedged by the game script** (no high-volume back needed): how his past points moved with t
+  expect: `project` **H279's plain twin: any receiver's points can be hedged by the game script** (no high-volume back needed): how his past points moved with the final margin sets his width
+  status: **Killed (tie):** WR+TE +0.05% (-0.00 to +0.10), 19/19: a lean, not clear. Claude's 15%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1022 [project] Killed
+  idea: `project` **H280's forecast twin: the defense's strength before kickoff lifts the back's volume** beyond the spread: his carries' q50 and q90
+  expect: `project` **H280's forecast twin: the defense's strength before kickoff lifts the back's volume** beyond the spread: his carries' q50 and q90
+  status: **Killed:** carries -0.02% (-0.07 to +0.03), 3/19. Claude's 20%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1023 [project] Killed
+  idea: `project` **H281's plain twin: the opposing defense's mix of roles changes the width at all,** without pairing
+  expect: `project` **H281's plain twin: the opposing defense's mix of roles changes the width at all,** without pairing
+  status: **Killed:** -0.02% (-0.08 to +0.04). Claude's 12%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1024 [project] Killed
+  idea: `project` **H282's plain twin: teammates' roles, simply added, change a player's floor and ceiling**
+  expect: `project` **H282's plain twin: teammates' roles, simply added, change a player's floor and ceiling**
+  status: **Killed (tie):** +0.09% (-0.02 to +0.19), 19/19: a lean, not clear. Claude's 25%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1025 [project] Killed
+  idea: `project` **Main test 1: better ranges help beat ECR.** The winning shapes from this exploration, put on fantasy-projections' forecasts, improve them 
+  expect: `project` **Main test 1: better ranges help beat ECR.** The winning shapes from this exploration, put on fantasy-projections' forecasts, improve them against the ECR bar
+  status: **Killed by its purpose:** the new ranges help ECR's forecast as much as ours. By its letter it held: the blend beats the bar with the same ranges by +0.53% (0.33 to 0.74), as before (+0.51%). Claude's 30%: the retro to score which reading ([`outcome-distribut
+
+I1026 [project] Killed
+  idea: `project` **Main test 2: tied draws build better DFS and best-ball lineups** than independent draws
+  expect: `project` **Main test 2: tied draws build better DFS and best-ball lineups** than independent draws
+  status: **not shown** (outcome-distributions round 2, 2026-12-22): tied against independent, top-1% rate +0.09 points (-0.16 to +0.32), a tie with the plain rule, which wins it. The planted tie showed only weakly (1 of 3 worlds). Best ball tied picking not run
+
+I1027 [project] Killed
+  idea: `project` **H279's other reading: a back is hedged the same way** (efficiency and touchdowns when his team wins, catches when it trails), most of all 
+  expect: `project` **H279's other reading: a back is hedged the same way** (efficiency and touchdowns when his team wins, catches when it trails), most of all one who catches passes
+  status: **Killed:** backs -0.01% (-0.08 to +0.05). Claude's 20%: failed ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1028 [project] Graduated
+  idea: `project` **Ranges that move smoothly with the projection beat position-and-tier steps:** quantile lines on tier, projection and its square root, fit 
+  expect: `project` **Ranges that move smoothly with the projection beat position-and-tier steps:** quantile lines on tier, projection and its square root, fit on past misses, instead of one offset per position and tier
+  status: **Graduated:** smooth ranges +1.68% over tier steps (1.52 to 1.86), all seasons, coverage 82%; all of it below the top 30 at each position. Claude's 60%: held, above the range ([`outcome-distributions/EXPLORATION.md`](outcome-distributions/EXPLORATION.md))
+
+I1030 [project] Killed
+  idea: `project` **A lineup score with enough power to see ties:** each picked lineup's percentile among random lineups, over more lineups and weeks, instead
+  expect: `project` **A lineup score with enough power to see ties:** each picked lineup's percentile among random lineups, over more lineups and weeks, instead of hit or miss on 20
+  status: **failed** (outcome-distributions round 2, 2026-12-22): average percentile -0.80 (-1.25 to -0.33) for tied draws. Percentile is the wrong score for ties: a planted tie lowers it too
+
+I1055 [project] Graduated
+  idea: `project` **Stacking on purpose reaches top scores more often:** a QB with one of his receivers against the same lineup with an unrelated receiver of 
+  expect: `project` **Stacking on purpose reaches top scores more often:** a QB with one of his receivers against the same lineup with an unrelated receiver of like price and projection
+  status: **held** (outcome-distributions round 2, 2026-12-22): top-1% rate +43% against the matched swap (+34 to +52), every season, mean points level; above the expected 80% range (0% to +35%). Becomes the plain stacking rule for a lineup tool
+
+I1056 [project] Graduated
+  idea: `project` **A QB with his tight end does at least as well as a QB with his top receiver** (the CEO's hunch H285)
+  expect: `project` **A QB with his tight end does at least as well as a QB with his top receiver** (the CEO's hunch H285)
+  status: **held** (closed with H285, 2026-12-22): TE1 minus WR1 +14 points of relative effect (-6 to +34); at least level, not shown better. Claude's 30%: missed, and above its 80% range (-20% to +8%)
+
+I1057 [project] Graduated
+  idea: `project` **Adding a player from the other team to the stack helps**
+  expect: `project` **Adding a player from the other team to the stack helps**
+  status: **held, flagged small** (outcome-distributions round 2, 2026-12-22): +15% (+6 to +24) against the matched swap; 2023 shows nothing (+1%)

@@ -1,0 +1,29 @@
+
+SINCE RETRO 13'S DRAFT (2026-12-18T03:48 UTC on)
+folder (-> branch when a folder held a second build)     messages  fresh in (M)  cached in (M)  output (M)  dates
+main checkout                                                 220           2.0           34.9        0.24  2026-12-18 to 2026-12-22
+od-explore                                                    130           1.1           24.4        0.24  2026-12-22 to 2026-12-22
+d13-sonnet-a                                                   61           0.3            9.4        0.07  2026-12-18 to 2026-12-21
+n26-loose-ends                                                 48           0.4            8.6        0.08  2026-12-22 to 2026-12-22
+board-tidy -> fp-explore                                       49           0.4            8.5        0.10  2026-12-21 to 2026-12-21
+n24-player-opp                                                 54           0.5            8.4        0.06  2026-12-18 to 2026-12-21
+d13-haiku                                                      53           0.4            8.2        0.06  2026-12-18 to 2026-12-21
+n25-voe                                                        49           0.3            8.1        0.07  2026-12-22 to 2026-12-22
+n24-context                                                    50           0.3            8.0        0.06  2026-12-18 to 2026-12-21
+n24-ranges                                                     43           0.3            6.5        0.04  2026-12-18 to 2026-12-21
+d13-opus                                                       44           0.3            6.4        0.06  2026-12-18 to 2026-12-21
+n6-harness-and-ranges -> fp-explore-r2                         36           0.3            6.3        0.08  2026-12-21 to 2026-12-21
+main-merge                                                     32           0.2            6.0        0.02  2026-12-18 to 2026-12-18
+n24-line                                                       40           0.3            5.6        0.05  2026-12-18 to 2026-12-21
+retro14-sort                                                   28           0.4            4.7        0.03  2026-12-22 to 2026-12-22
+d13-sonnet-b                                                   37           0.3            4.5        0.06  2026-12-18 to 2026-12-21
+d13-n24-decisions -> retro-13                                  16           0.0            2.8        0.02  2026-12-21 to 2026-12-21
+main-merge -> retro-13                                         11           0.0            1.9        0.01  2026-12-21 to 2026-12-21
+n24-line -> fp-brief                                           11           0.1            1.5        0.02  2026-12-21 to 2026-12-21
+d13-n24-decisions                                               7           0.0            1.1        0.01  2026-12-22 to 2026-12-22
+d13-n24-decisions -> outcome-distributions                      6           0.1            1.0        0.01  2026-12-22 to 2026-12-22
+n6-harness-and-ranges -> batch-n21                              5           0.1            0.5        0.00  2026-12-18 to 2026-12-18
+war-build -> retro13-sort                                       3           0.0            0.5        0.00  2026-12-18 to 2026-12-18
+main-merge -> d13-n24-decisions                                 3           0.1            0.3        0.00  2026-12-22 to 2026-12-22
+od-explore -> outcome-distributions                             1           0.0            0.2        0.00  2026-12-22 to 2026-12-22
+all                                                          1037           8.2          168.1        1.42
