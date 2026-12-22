@@ -1120,7 +1120,7 @@ projects:
   - id: prices
     name: Prices (how they react to news)
     phase: 1
-    status: idea
+    status: idea  # kickoff open: the CEO widened it to what teams pay (2026-12-22), H288-H289; scope and confidences asked
     horizon: next
     cadence: [in_season]
     depends_on: [odds-collection, timeline]
