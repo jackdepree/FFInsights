@@ -136,6 +136,12 @@ def shuffled(f: pl.DataFrame, cols: Sequence[str], seed: int, how: str) -> pl.Da
     how="player": each player-season takes another player-season's rows of values (same position
     and season), so a trait stays as steady as the real one."""
     rng = np.random.default_rng(seed)
+    if how == "team":  # a team-game's value: swapped among the team-games of the same week
+        t = f.group_by("game_id", "team").agg(c("week_id").first(), *[c(x).first() for x in cols])
+        t = t.sort("week_id", "game_id", "team").with_columns(_r=pl.Series(rng.random(t.height)))
+        vals = t.sort("week_id", "_r").select(cols)
+        t = t.select("game_id", "team").hstack(vals)
+        return f.drop(cols).join(t, on=["game_id", "team"], how="left", maintain_order="left")
     if how == "row":
         g = f.with_columns(_r=pl.Series(rng.random(f.height))).with_row_index("_i")
         order = g.sort("week_id", "position", "_r")
@@ -153,7 +159,8 @@ def shuffled(f: pl.DataFrame, cols: Sequence[str], seed: int, how: str) -> pl.Da
 
 
 def cover_of(d: pl.DataFrame) -> float:
-    return float(d["cover"].mean())
+    m = d["cover"].mean()
+    return float("nan") if m is None else float(m)
 
 
 def by_level(d: pl.DataFrame, b: pl.DataFrame) -> str:
