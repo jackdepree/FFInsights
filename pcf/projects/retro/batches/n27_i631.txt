@@ -1,0 +1,25 @@
+== N27, I631: nothing else in the scorecard moves (before the change against after)
+  replay: 35 models; names, counts and flags identical: True; other numbers differ by at most 6e-16 (float summing order); week interval moved by up to 1.17%
+  live: 63 models; names, counts and flags identical: True; other numbers differ by at most 7e-16 (float summing order); week interval moved by up to 1.10%
+  why: backtest_weeks groups without keeping order, so `interval` (not touched here) draws differently each call. Eight calls, unchanged code:
+    vacated-live/snap_share                week low end: 8 different values, spread 0.26% | season interval the same every time (to 1e-9): True
+    vacated-live/carry_share               week low end: 3 different values, spread 0.08% | season interval the same every time (to 1e-9): True
+    line-play/line_run_next_game           week low end: 8 different values, spread 0.39% | season interval the same every time (to 1e-9): True
+    dline-play/front_run_next_game         week low end: 8 different values, spread 0.68% | season interval the same every time (to 1e-9): True
+    dline-play/matchup_stuff_next_game     week low end: 8 different values, spread 0.57% | season interval the same every time (to 1e-9): True
+
+== the five below their week interval (ROUND2, 2026-12-08), on today's outcomes
+  vacated-live/snap_share                score 3.5233 | weeks 3.6720-3.8955 (below) | seasons 3.5676-4.0149 (below)
+  vacated-live/carry_share               score 1.0474 | weeks 1.0539-1.1661 (below) | seasons 1.0194-1.2066 (inside or above)
+  line-play/line_run_next_game           score 24.8209 | weeks 24.9499-28.2739 (below) | seasons 24.0792-29.2474 (inside or above)
+  dline-play/front_run_next_game         score 2.1542 | weeks 2.1451-2.3762 (inside) | seasons 2.0659-2.4351 (inside or above)
+  dline-play/matchup_stuff_next_game     score 2.1185 | weeks 2.1261-2.3640 (below) | seasons 2.0572-2.4200 (inside or above)
+  RULE: 4 of 5 at or above the season interval's low end (at least 3) -> PASS
+
+  replay, all 35: outside the week interval 9 below, 0 above; outside the season one 6 below, 0 above; season interval 1.36x as wide at the median
+
+  live, all 63: outside the week interval 7 below, 6 above; outside the season one 7 below, 5 above; season interval 1.07x as wide at the median
+
+== reading: each backtest season's own score against the interval built from the other seasons (weeks 1-13, 2016-2024)
+  week interval holds a left-out season 77.5% of 306 model-seasons (90% nominal)
+  season interval holds a left-out season 91.8% of 306 model-seasons (90% nominal)

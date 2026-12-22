@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import polars as pl
 
-from pcf.validation.ledger_score import against_close, interval, over
+from pcf.validation.ledger_score import against_close, interval, over, season_interval
 
 
 def weeks(losses: dict[int, float], rows: int = 100) -> pl.DataFrame:
@@ -38,6 +38,38 @@ def test_more_weeks_give_a_narrower_interval():
     lo1, hi1 = interval(pool, [5], seed=1)
     lo8, hi8 = interval(pool, list(range(1, 9)), seed=1)
     assert hi8 - lo8 < hi1 - lo1
+
+
+def seasons(levels: dict[int, float]) -> pl.DataFrame:
+    """18 weeks a season, every week of a season at that season's level."""
+    return pl.concat(
+        weeks(dict.fromkeys(range(1, 19), v)).with_columns(season=pl.lit(s))
+        for s, v in levels.items()
+    )
+
+
+def test_the_season_interval_keeps_a_whole_seasons_level():
+    """Easy and hard seasons: pooled weeks average them out, drawn seasons don't."""
+    pool = seasons({s: 0.02 if s % 2 else 0.04 for s in range(2016, 2025)})
+    live = list(range(1, 14))
+    lo, hi = season_interval(pool, live, seed=1)
+    assert abs(lo - 0.02) < 1e-12 and abs(hi - 0.04) < 1e-12
+    w_lo, w_hi = interval(pool, live, seed=1)
+    assert lo < w_lo < w_hi < hi
+
+
+def test_the_season_interval_draws_only_the_live_week_numbers():
+    pool = weeks({1: 0.02, 2: 0.03, 17: 0.10})
+    lo, hi = season_interval(pool, [1, 2], seed=1)
+    assert 0.02 <= lo <= hi <= 0.03
+
+
+def test_the_season_interval_does_not_depend_on_row_order():
+    pool = seasons({2016: 0.02, 2017: 0.03, 2018: 0.05}).with_columns(
+        loss=pl.col("loss") * (1 + pl.col("week") / 100)
+    )
+    live = [3, 4, 5]
+    assert season_interval(pool, live, seed=1) == season_interval(pool.reverse(), live, seed=1)
 
 
 LINES = pl.DataFrame(
