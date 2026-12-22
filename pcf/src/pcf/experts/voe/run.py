@@ -17,10 +17,12 @@ import numpy as np
 import polars as pl
 
 from pcf.config import get_config
+from pcf.experts.voe import absence as A
 from pcf.experts.voe import coverage as COV
 from pcf.experts.voe import data as D
 from pcf.experts.voe import ladder as L
 from pcf.experts.voe import line as LN
+from pcf.experts.voe import next_range as NR
 from pcf.experts.voe import outcome as O
 from pcf.experts.voe import rct
 from pcf.experts.voe import values as V
@@ -285,7 +287,7 @@ def main_team(on: pl.DataFrame) -> pl.DataFrame:
     return (
         on.group_by("gsis_id", "season", "team")
         .agg(n=pl.len())
-        .sort("n", descending=True)
+        .sort(["n", "team"], descending=[True, False])  # a tie goes to the first team id, every run
         .group_by("gsis_id", "season", maintain_order=True)
         .first()
         .select("gsis_id", "season", "team")
@@ -305,8 +307,7 @@ def pairs_of(t: pl.DataFrame, team: pl.DataFrame, floor: float) -> pl.DataFrame:
     )
 
 
-FLOOR = {"qb": 200, "back": 100, "receiver": 50, "rush": 300, "cover": 300, "run_d": 300,
-         "tgt_share": 150, "tgt_depth": 150, "tgt_zone": 150}  # fmt: skip
+FLOOR = V.FLOOR
 
 
 def consistency(inp: L.Inputs, out: Report, extra: dict) -> None:
@@ -648,13 +649,14 @@ def history(inp: L.Inputs, ln: dict, known: pl.DataFrame) -> pl.DataFrame:
     )  # pooling pads later seasons: the vault stays closed
     h = h.join(known.select("season", as_of="known_at"), on="season", how="left")
     z = 1.2815515655446004
-    return h.with_columns(
+    h = h.with_columns(
         q10=c("points") - z * c("sd"),
         q90=c("points") + z * c("sd"),
         train_end=c("as_of"),
         cadence=pl.lit("retrospective"),
         use_in=c("season") + 1,
     )
+    return NR.add(h, NR.next_rates(inp.raw, ppu))  # next season's ranges, beside q10/q90 (0103)
 
 
 # ---------------------------------------------------------------- main
@@ -700,6 +702,7 @@ def main(argv=None) -> None:
         folder = get_config().zone("outputs") / PROJECT / run.info.run_id
         folder.mkdir(parents=True, exist_ok=True)
         table.write_parquet(folder / "history.parquet")
+        A.table(d["known"]).write_parquet(folder / "team_absence_retro.parquet")  # retrospective only (I510a)
         tracking.log_metrics(out.metrics)
         tracking.log_text("\n".join(out.lines), "report.txt")
         print(

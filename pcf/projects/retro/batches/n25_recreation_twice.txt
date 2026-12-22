@@ -1,0 +1,5 @@
+rows 5,084,102 and 5,084,102; same players in the same slots: True
+  rating: largest difference 0
+  exp_voe: largest difference 0
+  real_voe: largest difference 0
+  y1: largest difference 0
