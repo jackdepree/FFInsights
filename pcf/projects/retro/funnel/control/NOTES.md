@@ -1,0 +1,27 @@
+# Notes (one line before each score)
+- t01 script (dir 7): teams' recent margins give expected game script; leaders run more, trailers throw more.
+- t02 rate (dir 5): per-snap rate x expected snaps; football says role per snap is stickier than totals.
+- t03 report (dir 8-ish): questionable/limited players who play carry smaller loads.
+- t04 poisson (dir 6): counts are multiplicative and skewed; log-link may fit better than a line.
+- (result) t01-t03 gains ~0.0-0.1%; t03 c_ columns on WR/TE are very negative (sparse zeros overfit): restrict carry columns to RBs hereafter. t04 failed on first weeks (no model -> no columns); fixed, rerun as t04.
+- t04 poisson: standalone model LOSES (-1.35% both): shipped forecast too strong; a rival whole-model is a closed path, use added columns.
+- t05 snaptrend (dir 1 memory): last game's snap share vs last-8; coaches move snaps before targets.
+- t06 vacancy (dir 8): room slack = typical skill share minus what's available this week; absorbed pro rata by those left.
+- t07 knn (dir 3): 60 nearest past player-weeks' mean miss of the shipped forecast, role/age/position.
+- t08 pca (dir 2): player style vector over last 12 games (depth, ypt, rz/gl share, per-snap rates) -> 4 PCs.
+- (result) t05 null, t07 null (lookalikes ~0), t06 vacancy +~0.9% both (carries RB +1.5%; likely overlaps pie), t08 pca +0.4% targets (WR/RB). 8 tries so far.
+- t09 vac_pie (dir 4+8): pie rescaling and slack together, to see if slack adds beside the pie (pie alone known +0.72% carries).
+- t10 style raw (dir 5): the raw style stats (depth, ypt, rz/gl share) beside the shipped forecast; to see what carries the PCA gain.
+- t11 vac_pos (dir 8): same slack as t06 but the typical total learned from past instead of my 0.75/0.9 guesses (a clean version).
+- (result) t09: slack beside the pie keeps carries +1.75%, both +0.95 (pie alone +0.72 / +0.34 on same stage); t10 style raw targets +0.51 (WR +0.85); t11 clean slack carries +1.77 both +1.20. (t09 and a reference pie score also logged: 13 logged by now.)
+- t12 depth: air yards per target (deep roles earn fewer targets?). t13 ypt: efficient receivers earn more targets. t14 rz: red-zone share = trust. (decompose what t10/t08 gain came from)
+- t17 returning (dir 1/8): players who missed games in last 3 ramp up; shipped may not fully know.
+- t15 yac: rec yards minus air yards per target, to find the combination inside t10's +0.5 targets. t16 trio: depth, ypt, rz share as raw (unmultiplied) columns together.
+- (result) t12 depth, t13 ypt, t14 rz each ~0; t17 returning null/negative; t15 yac +0.26% targets (WR +0.51); t16 trio +0.35 targets. The combination matters, not one stat.
+- t18 rookie (dir 1): draft pick drives a rookie's role when history is thin. t19 age (dir 5): age decay for RB carries, WR/TE targets beyond the shipped.
+- t20 teamrecent (dir 7): team's last two games' pass/run volume vs last 8. t21 oppadj (dir 7): opponent run/pass defense adjusted for the offenses it faced.
+- (result) t18 rookie, t19 age, t20 team recent, t21 opp adj: all ~0 (closed). 25 logged tries so far. Now sonnet stage on t11, t15, t08, t09.
+- (sonnet 2021-22, one score each) t11 slack: carries +2.61% (both +1.64), holds in 2021 and 2022, 19/19 copies; targets column adds little (WR 2022 negative). t09 slack+pie: carries +3.01 both +1.73. t15 yac: targets +0.32 (WR +0.74/+0.45, TE negative) interval just above 0. t08 pca: both +0.43, 2022 carries unstable (TE -7.5%).
+- Deeper on slack: t22 splits it into 'left roster' vs 'likely out'; t23 pro rata by shipped carries; t24 the simplest carries-only form; plus the pie reference (e4) on sonnet stage.
+- (sonnet) t23 slack by shipped carries: carries +3.14% (both +1.84) [best]; t24 simplest carries-only: +2.61/+1.47; t22 two parts: +2.80. Reference pie (e4) on sonnet: carries +1.42 / both +0.85. So slack adds ~+1.2 to +1.7 points of carries beside the pie's best.
+- t25 only 'left roster' part; t26 only 'listed but likely out' part (RB room only, teammates' absence). Which part carries it?

@@ -1,0 +1,18 @@
+
+Gain over the shipped forecast, percent of its squared error removed (+ is better), 90% interval from resampled weeks; 11,078 games played, 2019-2020
+                              targets                    carries       both (opportunities)
+ALL         +0.02% ( -0.05 to  +0.09)  -0.08% ( -0.17 to  +0.00)  -0.03% ( -0.08 to  +0.01)
+2019        -0.00% ( -0.13 to  +0.13)  -0.11% ( -0.28 to  +0.06)  -0.07% ( -0.16 to  +0.01)
+2020        +0.04% ( -0.00 to  +0.09)  -0.06% ( -0.11 to  -0.00)  +0.00% ( -0.02 to  +0.02)
+RB          +0.02% ( -0.01 to  +0.05)  -0.09% ( -0.17 to  +0.00)  -0.07% ( -0.14 to  +0.01)
+WR          +0.02% ( -0.03 to  +0.07)  +0.00% ( +0.00 to  +0.00)  +0.03% ( -0.03 to  +0.08)
+TE          +0.01% ( -0.30 to  +0.33)  +0.00% ( +0.00 to  +0.00)  +0.03% ( -0.27 to  +0.35)
+2019 RB     +0.01% ( +0.00 to  +0.01)  -0.12% ( -0.28 to  +0.06)  -0.12% ( -0.25 to  +0.03)
+2019 WR     +0.00% ( -0.09 to  +0.08)  +0.00% ( +0.00 to  +0.00)  +0.01% ( -0.08 to  +0.09)
+2019 TE     -0.03% ( -0.55 to  +0.50)  +0.00% ( +0.00 to  +0.00)  +0.00% ( -0.51 to  +0.52)
+2020 RB     +0.04% ( -0.02 to  +0.10)  -0.06% ( -0.12 to  -0.00)  -0.02% ( -0.04 to  -0.00)
+2020 WR     +0.04% ( -0.03 to  +0.10)  +0.00% ( +0.00 to  +0.00)  +0.04% ( -0.02 to  +0.10)
+2020 TE     +0.05% ( -0.26 to  +0.36)  +0.00% ( +0.00 to  +0.00)  +0.07% ( -0.25 to  +0.37)
+shuffled copies beaten (of 19): targets 16, carries 2, both 7
+low bar (gain above 0 and beats 10+ of 19, both targets together): no
+logged in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\interim\funnel\tries_control.jsonl (4.9 s)

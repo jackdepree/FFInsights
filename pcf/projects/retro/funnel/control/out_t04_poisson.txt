@@ -1,0 +1,8 @@
+FAILED: RuntimeError: the try failed:
+Traceback (most recent call last):
+  File "C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\funnel-control-a94db0\pcf\projects\retro\funnel\worker.py", line 74, in <module>
+    main(*sys.argv[1:])
+  File "C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\funnel-control-a94db0\pcf\projects\retro\funnel\worker.py", line 67, in main
+    raise ValueError("the returned frame has no forecast columns")
+ValueError: the returned frame has no forecast columns
+logged in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\interim\funnel\tries_control.jsonl (4.4 s)
