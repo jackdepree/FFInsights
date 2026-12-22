@@ -29,7 +29,7 @@ Files: `<data>/interim/funnel/<stage>/`, built once by `build_data.py` and check
 | `team_targets_fc`, `team_carries_fc` | the shipped forecast of the team's targets and carries (from the two teams' last 8, fit on earlier seasons), 2014 on | the run |
 | `team_targets_r`, `team_carries_r` | the team's last-8 means | after its last game |
 | `o_a_targets_r`, `o_a_carries_r` | what the opponent allowed, last-8 means | after its last game |
-| `hist`, `games_played`, `season_last` | games they played before (capped at 8; uncapped); the season of their last one | after their last game |
+| `hist`, `games_played`, `season_last` | games they played before (capped at 8; uncapped); the season of their last one. **`hist` is empty, never 0, for a player with no earlier game** | after their last game |
 | `targets_r8`, `carries_r8`, `snap_r8`, `t_sh_r8`, `c_sh_r8`, `snap_last` | their last-8 means of targets, carries, snap share, share of team targets, share of team carries; snap share in their last game. Games before this one only | after their last game |
 
 ## `outcomes.parquet`: what happened (a try sees these for earlier weeks only, in `past`)
@@ -42,7 +42,7 @@ Files: `<data>/interim/funnel/<stage>/`, built once by `build_data.py` and check
 | `team_targets`, `team_carries` | the team's totals | after the game |
 | `receptions`, `rec_yards`, `air_yards`, `rush_yards` | | after the game |
 | `rz_targets`, `rz_carries`, `gl_carries` | inside the 20; inside the 20; inside the 5 | after the game |
-| `inactive` | they were a game-day inactive | 1 hour before kickoff (after the run) |
+| `inactive` | they were a game-day inactive. **Only marked from 2019: before that it is false for everyone.** For earlier seasons use `~played` (rostered, no snap), which is broader | 1 hour before kickoff (after the run) |
 | `spread`, `total_line` | the betting line: the team's spread in betting sign (-3.5 = favoured by 3.5) and the total | at kickoff (after the run) |
 | `team_score`, `opp_score` | final score | after the game |
 

@@ -61,7 +61,7 @@ The review read the scoring code, re-ran the 18 tests (all pass) and re-scored t
 
 ## First half of the wide search (2026-12-22)
 
-Directions 1-4, 19 different tries (haiku-1's first two are one idea scored twice). Eight passed the low bar and were rescored on 2021-2022. Gain on targets and carries together, 90% interval:
+Directions 1-4, 18 different tries (haiku-1's first two are one idea scored twice). Eight passed the low bar and were rescored on 2021-2022. Gain on targets and carries together, 90% interval:
 
 | Try | 2019-2020 | 2021-2022 | Copies beaten | Second gate |
 |---|---|---|---|---|
@@ -79,6 +79,29 @@ Directions 1-4, 19 different tries (haiku-1's first two are one idea scored twic
 - **Lookalikes found nothing** on 2019-2020.
 - **The sessions stopped early** (four to six tries, not eight). The brief now asks for eight; the first four sessions get a second turn after the other four.
 - **A slip of ours:** the shared log showed the plain pie's 2021-2022 score while these four ran. Later-stage scores now go to a log of their own.
+
+## Second half of the wide search (2026-12-22)
+
+Directions 5-8, 31 different tries. Ten passed the low bar and were rescored on 2021-2022:
+
+| Try | Both, 2019-2020 | Both, 2021-2022 | Copies beaten | Second gate |
+|---|---|---|---|---|
+| **per_snap:** use per snap, times forecast snaps | +0.10% | **+0.25% (0.07 to 0.45)** | 19 | **pass**, nearly all of it 2022 |
+| **backfield_flow:** an absent back's carries go to the other backs | +0.11% | **+0.19% (0.03 to 0.36)** | 19 | **pass**, all of it 2021; the same idea as pie_active, smaller |
+| **rank_share:** his rank on the team, through the share each rank got | +0.15% | **+0.10% (0.04 to 0.17)** | 19 | **pass**, targets only (+0.31%, 0.19 to 0.42) |
+| spline_miss | +0.23% | +0.18% (-0.25 to 0.61) | 19 | no |
+| median_count | +0.35% | +0.09% (-0.16 to 0.33) | 19 | no; targets alone +0.45% (0.27 to 0.62) |
+| log_share | +0.36% | +0.05% (-0.16 to 0.26) | 19 | no; targets alone +0.29% (0.10 to 0.46) |
+| hurdle_role | +0.26% | -0.01% (-0.13 to 0.13) | 11 | no; targets alone +0.22% (0.07 to 0.36) |
+| sqrt_share | +0.35% | -0.01% (-0.20 to 0.20) | 9 | no; targets alone +0.31% (0.13 to 0.47) |
+| carry_rank | +0.16% | -0.02% (-0.21 to 0.19) | 6 | no |
+| change_damped | +0.43% | -0.18% (-0.58 to 0.20) | 0 | no |
+
+- **Count so far:** 49 different tries, 18 through the low bar, six through the second gate.
+- **Targets and carries behave differently.** Six ways of re-expressing his past use held on targets in both windows and none held on carries, where gains came only from who is available. Seen after the scores, so it's a lead for Sonnet, not a result.
+- **The opponent and the game: 0 of 8.** Different kinds of model: 0 of 8 through the second gate, and whole-model replacements (forest, Poisson) lost badly.
+- **A fault in our data, found because two of haiku-8's tries changed nothing.** `inactive` was false for every player before 2019 (the roster source doesn't mark it), and `hist` is empty for a newcomer, not 0. Neither was in the data dictionary; both are now. Five of haiku-8's tries leaned on one or the other (bump_when_out, snapback_return, top_role_split, xpos_regression, newcomer_takes), so **their scores don't count for or against the idea**, and haiku-8 redoes them. No other session used `inactive`.
+- **Smaller gap:** `draft_number` is empty for 65% of rows in 2016, about 32% in other seasons.
 
 ## How we judge it
 
