@@ -43,8 +43,37 @@ Plain facts, no ideas.
 
 ## Ids
 
-New ids for this project start at **H277** and **I1014** (above `pcf/fantasy-projections`' H276 and I1013, W36).
+This project's ids start at **H277** and **I1014** (above `pcf/fantasy-projections`' H276 and I1013, W36).
+
+## Claude's ideas
+
+The CEO asked for these before giving hunches (2026-12-21: "Start with your ideas and then I will add my hunches"), so the hunches that follow were given with them in view. The retro should know that.
+
+**What the record says first: changing a player's width has mostly failed.**
+- His own past spread and role: -1.75% (I996, on `pcf/fantasy-projections`); archetypes failed too (H271).
+- Boom-or-bust repeats for backs and receivers but didn't improve the range (H55).
+- A wild week doesn't widen the next one for team or rushing yards (F932, night batch D13, on `claude/d13-sonnet-b-613143`, not merged).
+- Weather doesn't change a total's width (F156).
+- Position-and-tier ranges already hold 82%.
+
+So most of these ideas look at what one player's width can't show: players together, doubtful roles, the shape and the far tail.
+
+| # | Idea | Odds | Expected (80% range), range score unless said |
+|---|---|---|---|
+| I1014 | **Teammates tied together** (analogy 2): draw a QB and his receivers jointly, from how their past misses moved together, instead of one at a time | 80% | +2.0% (80% +0.3% to +4.5%) |
+| I1015 | **Opponents tied together:** both QBs (and a QB with the other side's top receiver) boom in the same games, beyond what the game total already says | 45% | +0.3% (80% -0.3% to +1.0%) |
+| I1016 | **A blend of scenarios where his role is in doubt:** full role, part role or out, each with its own range, weighted by its chance, instead of one wide range | 45% | +1.0% on those rows (80% -0.8% to +3.0%) |
+| I1017 | **Touchdown-dependent players have a different shape:** at the same projection, more points from expected touchdowns means a lower floor and a higher ceiling | 50% | +0.4% (80% -0.1% to +1.0%) |
+| I1018 | **A smooth curve for the far tail** (the 95th and 99th percentiles, which DFS and best ball pay for), as flood engineers do for rare floods, instead of counting the few past booms | 35% | +0.4% of the tail score (80% -0.8% to +1.8%) |
+| I1019 | **Simulated stat lines:** ranges built from drawn volume, then yards, then touchdowns, against ranges read off past misses | 30% | -0.2% on points (80% -1.5% to +0.8%) |
+| I1020 | **The spread moves the shape, not only the middle:** at the same projection, a back on a big underdog has a lower floor, and passing on that side a higher ceiling | 30% | +0.15% (80% -0.1% to +0.6%) |
+
+How each is tested is in [`IDEAS.md`](../IDEAS.md).
+
+**Already homed elsewhere, not repeated here:** the experts' disagreement as a sign of a wide range (H269's pays test, the fantasy-projections build); a passer's own usual miss size (I983, from D13, 50%).
+
+**Tempting but bad:** a boom-or-bust rating per player that widens his range. It repeats, so it looks right, but the tests above say it adds nothing once his position and volume are in.
 
 ## Next
 
-The CEO's hunches, with confidence only. Claude's odds, the "What we expect" frame and the technical calls come after them, so they don't anchor the hunches.
+The CEO's hunches, with confidence only. Claude's odds beside each, the "What we expect" frame and the technical calls come after them. Hunches start at H277, new ideas at I1021.
