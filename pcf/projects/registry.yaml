@@ -1171,7 +1171,7 @@ projects:
   - id: outcome-distributions
     name: Outcome distributions
     phase: 2
-    status: idea
+    status: exploring
     horizon: later
     cadence: [in_season]
     depends_on: [game-simulator]

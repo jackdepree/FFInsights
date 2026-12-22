@@ -97,7 +97,7 @@ Given after Claude's ideas. Word for word, with the full tests, in [`HUNCHES.md`
 | I1023 | **H281's plain twin: the opposing defense's mix of roles changes the width at all,** without pairing | 12%. Middle 0.0% (80% -0.2% to +0.3%) |
 | I1024 | **H282's plain twin: teammates' roles, simply added, change a player's floor and ceiling** | 25%. Middle +0.1% (80% -0.2% to +0.5%) |
 
-**One reading to confirm:** H279 is read as a receiver on a team with a high-volume back. If the CEO meant the back himself, or a back who catches passes, the test changes.
+**H279, clarified before any test** (the CEO, 2026-12-21): "H279 test both but I meant that the receiver is steady because his efficiency gains when his team plays well but his volume gains when his team plays poorly." Claude's odds on it move from 10% to 20%. The back's version is I1027.
 
 ## What we expect
 
@@ -108,6 +108,32 @@ Given after Claude's ideas. Word for word, with the full tests, in [`HUNCHES.md`
 - **Rivers rising together is where the gain should be:** H278 and I1014, a real tie worth a few percent on pairs and nothing on single players.
 - **H280 should be plainly true and mostly priced:** a dominant defense means carries, but the spread already knows which defenses are good.
 
-## Next
+## What the project is judged on
 
-The CEO's answers on H279's reading and on what the project is judged on, then the exploration on a Sonnet session: the noise ceiling first, then the ties (H278, I1014, I1015), then the shapes, then roles and combinations. New ideas start at I1025, hunches at H284.
+The CEO, 2026-12-21: "I think the main two tests should be to contribute to beating ecr and to optimize dfs and best ball."
+
+| # | Main test | Claude's odds |
+|---|---|---|
+| I1025 | **Main test 1: better ranges help beat ECR.** The winning shapes from this exploration, put on fantasy-projections' forecasts, improve them against the ECR bar. Half-PPR range score, 2022-2024, on fantasy-projections' yardstick rows, for its ECR-free track (R1) and its ECR track (the I992 blend), split into q10, q50 and q90. The ECR bar gets the same new ranges, so it isn't beaten only for having plain ones | 30% that either track gains with the interval clear against the bar with the same ranges. Middle +0.1% (80% -0.3% to +0.5%) |
+| I1026 | **Main test 2: tied draws build better DFS and best-ball lineups** than independent draws. Lineups picked for their chance of a top score, tied against independent, same players, prices and single-player ranges. No free salary history, so a player's price comes from his ECR rank (a stand-in). Scored on how often the picked lineup clears the bar the top 1% of random valid lineups reached, and on the range score of lineup totals | 45% that picked lineups clear the bar more often, interval above zero. Middle +10% relative (80% -10% to +45%) |
+
+**One limit, stated up front:** ECR ranks players one at a time, so tying teammates together (H278, I1014, I1015) can't help main test 1. Only the single-player hunches and ideas can. Ties serve main test 2.
+
+**Two stand-ins in main test 2.** We hold no DFS salaries or contest results, so prices come from ECR ranks, and the bar comes from random valid lineups, not real opponents. It can show that one way of building lineups beats another. It can't show a profit.
+
+## The exploration plan (go given by the CEO, 2026-12-21)
+
+A Sonnet 5.6 session, on its own branch. Report in `EXPLORATION.md`, scripts in `explore/`. The 2025 vault stays closed. Every fit uses earlier weeks or seasons only. Yardstick rows, seasons (2022-2024) and intervals (90%, resampling weeks) are fantasy-projections'.
+
+1. **Reproduce the starting point:** R1, the blend and the ECR bar at their reported range scores, with 80% coverage by position and tier. Stop and report if they don't match.
+2. **The noise ceiling.** How much of the range score could any change of width or shape win: a hindsight width by player, and the fit noise. Then the same for pairs: the most that tying could win.
+3. **Ties (serve DFS):** H278, I1014, I1015.
+4. **Script:** H280 with its causal design, I1022, then H279, I1021, I1027.
+5. **Shapes:** I1017, I1018, I1020, I1016, I1019.
+6. **Roles and combinations:** H277, H281 with I1023, H282 with I1024.
+7. **Cleaned history:** H283.
+8. **The two main tests,** I1025 and I1026, using only the pieces that passed. Pieces are chosen on 2022-2023 and the main tests are reported on 2024 alone as well as on all three seasons, since choosing and scoring on the same weeks flatters the result.
+
+**Rules for every test:** a planted effect first (W37); 19 shuffled copies; the gain per season; coverage 75-85% beside any range-score gain; the obvious input beside each new one. H282's combinations and H281's pairings are named in the file before they are run, and the number tried is reported.
+
+New ideas start at I1028, hunches at H284, findings above every open branch.
