@@ -1,6 +1,6 @@
 # The funnel pilot (W67)
 
-**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is finished (62 ideas). Round two is finished too (32 more ideas, 2026-12-22). The Sonnet deep dive is next; no control session or final read has run. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
+**Status:** the scorer is built and reviewed (2026-12-22, [`funnel/README.md`](funnel/README.md)); the wide search is finished (62 ideas). Round two is finished too (32 more ideas, 2026-12-22). The Sonnet deep dive is finished and reviewed: two finalists are frozen. The comparison session is next, then the final read. The CEO approved one try, and next week's targets and carries as the project (2026-12-22: "let's do targets and carries for the pilot"). After it, we decide whether to keep the method.
 
 **The CEO's aim, 2026-12-22:** "we have a decent amount of breadth where we can test out, a lot of methodologies. We can test out different approaches to the data, different types of compression and expression ... we want cheap ways to test lots of different ways of approaching the problem, and then as they succeed under the low bar, we go deeper and deeper to see why it succeeded, does it actually succeed, and how can we make it even better and optimize it, and then we bring it to Opus after Sonnet does that".
 
@@ -191,6 +191,43 @@ Shared brief: [`funnel/HAIKU2.md`](funnel/HAIKU2.md). **Claude's odds, before an
 **Survivors for Sonnet** (in [`funnel/round2/`](funnel/round2)): the play discount, the room kernel, the shrunk mix, and round one's six. Brief: [`funnel/SONNET.md`](funnel/SONNET.md). One session, not one per survivor: they overlap, and the question is what the smallest set is.
 
 **The comparison session waits** until the deep dive ends, since its budget is the funnel's total. It starts from the branch as it was before any result, with its own log, so it can't see the funnel's ideas.
+
+### Step 3 is done (2026-12-22): the deep dive, reviewed
+
+Report: `funnel/deep/DEEP.md` on the branch `claude/funnel-deep-7d7a5d`. Review: [`funnel/finalists/review.py`](funnel/finalists/review.py), output beside it. **This corrects "step 2 is done" above.**
+
+**1. The play discount was a repair, not football.** The scorer trains on 2016 onward, and the shipped forecast's columns are empty in 2016, so every winner built from them was fit on a season of zeros. The discount only patched that. With 2016 left out it adds -0.04% (-0.10 to 0.03) and +0.03% (-0.03 to 0.09). The strategy chat's control had missed this: it showed the simple version did the work, not why.
+
+**2. The winners are real, and slightly better than reported.** Here the review disagrees with the session, which called most of the gain a repair that should shrink. With 2016 left out on both sides, so nothing needs repairing (98% intervals; both together):
+
+| Columns | 2019-2020 | 2021-2022 |
+|---|---|---|
+| The six winners | +4.54% (3.27 to 5.87) | +4.70% (3.22 to 6.48) |
+| **Carry pie + position-mix pie: two columns** | **+3.82%** (2.65 to 4.90) | **+4.13%** (2.95 to 5.56) |
+| Those plus the carry split | +4.38% (3.02 to 5.70) | +4.41% (2.97 to 6.07) |
+
+The shipped forecast itself loses nothing without 2016 (-0.13% and -0.02%, both ties), so the comparison is fair. All four seasons are positive (+3.3% to +4.9% for the two columns). Resampling players instead of weeks keeps it above 2.3%, and without the ten players who help most it is still +2.5% and +2.4%.
+
+**3. What the two columns say, in football terms.** The shipped forecast doesn't make a team's players add up to the team. **Carry pie:** split the team's expected carries among those likely to play (carries +5.2% and +5.6%, nearly all backs). **Position-mix pie:** split its expected targets by how much it throws to each position (targets +1.0% and +0.5%).
+
+**4. The carry split is unsettled.** Beside the two columns: +0.58% (0.19 to 1.07), then +0.29% (-0.09 to 0.67), and about ten backs carry it.
+
+**5. The two leads fail.** Room kernel beside the three: +0.09% and +0.27%, gone without ten players. Shrunk mix: +0.05% and +0.11%, both ties.
+
+**The finalists,** in [`funnel/finalists/`](funnel/finalists), frozen, read once on 2023-2024 by the locked scorer:
+
+| | What it is | 2019-2020 | 2021-2022 |
+|---|---|---|---|
+| **1** | The two columns, plus the shipped forecast as its own column (which covers for 2016 inside the locked scorer) | +4.00% | +4.16% (2.95 to 5.60) |
+| 2 | Finalist 1 plus the carry split | +4.62% | +4.42% (2.85 to 6.24) |
+
+**Pass rules, before the read:** finalist 1 holds if its 98% interval is above zero and all 19 copies are beaten. Finalist 2 replaces it only if it adds beside finalist 1 by the same rule (a tie goes to the simpler). The version with 2016 left out is reported beside them. **Claude's odds:** finalist 1 holds 93%, +3.7% (80% +2.4% to +5.0%). Finalist 2 beats it: 20%.
+
+**For the build:** never train on a season where an input is empty. Fit from 2017 and the shipped column isn't needed.
+
+**What the funnel cost:** 94 Haiku ideas, about 33 million tokens (two of the 14 sessions estimated from the others, since their folders were shared). The misses study and the deep dive, 19 million on Sonnet. About **52 million in all**, nearly all of it re-reading its own context. The scorer's build isn't counted: both sides use it.
+
+**The comparison session** starts from `claude/funnel-control-base`, cut from the commit before any result, with its own log. Its budget is the same 52 million tokens, up to 94 tries and two finalists. It's told both data gaps (empty 2016 columns, `inactive` before 2019) as plain facts, so the comparison is about finding ideas, not finding holes in our data.
 
 ## How we judge it
 
