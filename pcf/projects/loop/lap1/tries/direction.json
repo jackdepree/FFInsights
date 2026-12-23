@@ -1,0 +1,240 @@
+{
+ "e2_line_move": {
+  "claim": "plumbing: the line's move continues (NOT blind)",
+  "write": "with the move",
+  "odds": "45%",
+  "obs": "n/a (seen before)",
+  "flag": " (not blind)"
+ },
+ "t02_h291a_qb_change": {
+  "claim": "H291a/I1092 QB change, receivers",
+  "write": "under",
+  "odds": "25%",
+  "obs": "none (+0.003)",
+  "flag": ""
+ },
+ "t03_h291b_best_targets_out": {
+  "claim": "H291b QB's line, best targets out",
+  "write": "under",
+  "odds": "22%",
+  "obs": "~0 (+0.010), wrong side",
+  "flag": ""
+ },
+ "t04_h291c_qb_quality": {
+  "claim": "H291c better QB lifts receivers",
+  "write": "over",
+  "odds": "22%",
+  "obs": "none (-0.000)",
+  "flag": ""
+ },
+ "t05_h291d_qb_lift": {
+  "claim": "H291d QB lift score + target spread",
+  "write": "over",
+  "odds": "22%",
+  "obs": "lift -0.005, spread -0.014: wrong side",
+  "flag": ""
+ },
+ "t06_h291d2_qb_new_players": {
+  "claim": "H291d QB with new receivers",
+  "write": "over",
+  "odds": "20%",
+  "obs": "+0.018 right side",
+  "flag": ""
+ },
+ "t07_h292a_defense_gives_up": {
+  "claim": "H292a/I1093 allowed to position",
+  "write": "over",
+  "odds": "22%",
+  "obs": "+0.009 right side",
+  "flag": ""
+ },
+ "t08_h292b_steer_to_weak_run_d": {
+  "claim": "H292b run-weak D, backs' rushing",
+  "write": "over",
+  "odds": "22%",
+  "obs": "+0.023 right side",
+  "flag": ""
+ },
+ "t09_h292c_star_attention": {
+  "claim": "H292c star's teammates vs stingy D",
+  "write": "over",
+  "odds": "20%",
+  "obs": "+0.024 right side",
+  "flag": ""
+ },
+ "t10_h292d_recent_fades": {
+  "claim": "H292d recent surge fades",
+  "write": "under",
+  "odds": "20%",
+  "obs": "+0.003 none",
+  "flag": ""
+ },
+ "t11_h293a_offense_repeats": {
+  "claim": "H293a own average > line vs stingy D",
+  "write": "over",
+  "odds": "22%",
+  "obs": "+0.016 right side",
+  "flag": ""
+ },
+ "t12_h294_backup_quick_catcher": {
+  "claim": "H294 backup QB x quick catcher",
+  "write": "over",
+  "odds": "20%",
+  "obs": "-0.003 none",
+  "flag": ""
+ },
+ "t13_i1095_quick_catcher_any_qb": {
+  "claim": "I1095 quick-catch profile, any QB",
+  "write": "over",
+  "odds": "20%",
+  "obs": "+0.024 right side",
+  "flag": ""
+ },
+ "t14_h295_own_questionable": {
+  "claim": "H295 own Questionable tag",
+  "write": "under",
+  "odds": "22%",
+  "obs": "-0.009 right side (241 rows)",
+  "flag": ""
+ },
+ "t15_h295_teammates_questionable": {
+  "claim": "H295 teammates Questionable",
+  "write": "over",
+  "odds": "22%",
+  "obs": "-0.028 WRONG side",
+  "flag": " (against written direction: not a pass)"
+ },
+ "t16_i1096_any_teammate_absence": {
+  "claim": "I1096 any teammate absence",
+  "write": "over",
+  "odds": "25%",
+  "obs": "-0.023 WRONG side",
+  "flag": " (against written direction: not a pass)"
+ },
+ "t17_i1097_next_man_star_out": {
+  "claim": "I1097 next man, star out",
+  "write": "over",
+  "odds": "25%",
+  "obs": "-0.021 wrong side (68 rows)",
+  "flag": ""
+ },
+ "t18_h296_qb_decides_heir": {
+  "claim": "H296 QB's earlier no-star games",
+  "write": "over",
+  "odds": "20%",
+  "obs": "-0.023 wrong side (188 rows)",
+  "flag": ""
+ },
+ "t19_own_shipped_forecast_vs_line": {
+  "claim": "own: shipped forecast vs line (2024 only)",
+  "write": "over",
+  "odds": "25%",
+  "obs": "+0.044 right side",
+  "flag": ""
+ },
+ "t20_own_history_vs_line": {
+  "claim": "own: 8-game average vs line",
+  "write": "over",
+  "odds": "18%",
+  "obs": "+0.020 right side",
+  "flag": ""
+ },
+ "t21_own_hot_hand": {
+  "claim": "own: last 3 above last 8",
+  "write": "over",
+  "odds": "15%",
+  "obs": "-0.016 wrong side",
+  "flag": ""
+ },
+ "t22_own_yards_vs_catches_lines": {
+  "claim": "own: catches line x yds/catch vs yards line",
+  "write": "over (yards)",
+  "odds": "22%",
+  "obs": "+0.038 right side",
+  "flag": ""
+ },
+ "t23_own_game_environment": {
+  "claim": "own: implied total / spread",
+  "write": "over",
+  "odds": "18%",
+  "obs": "+0.012/+0.008 right side",
+  "flag": ""
+ },
+ "t24_own_snap_trend": {
+  "claim": "own: snap share trend",
+  "write": "over",
+  "odds": "18%",
+  "obs": "+0.020 right side",
+  "flag": ""
+ },
+ "t25_own_volatility": {
+  "claim": "own: sd8/line",
+  "write": "over",
+  "odds": "15%",
+  "obs": "+0.013 right side",
+  "flag": ""
+ },
+ "t26_own_defenders_out": {
+  "claim": "own: opponent defenders out",
+  "write": "over",
+  "odds": "20%",
+  "obs": "+0.041 right side",
+  "flag": ""
+ },
+ "t27_own_new_situations": {
+  "claim": "own: rookies under, new vets over",
+  "write": "as stated",
+  "odds": "15%",
+  "obs": "rookie +0.009 wrong, new vet 0.000",
+  "flag": ""
+ },
+ "t28_own_shipped_snap_vs_share": {
+  "claim": "own: shipped snap share vs 8-game",
+  "write": "over",
+  "odds": "18%",
+  "obs": "-0.006 none",
+  "flag": ""
+ },
+ "t29_own_volume_matchup": {
+  "claim": "own: team + opponent volume",
+  "write": "over",
+  "odds": "18%",
+  "obs": "+0.002 none",
+  "flag": ""
+ },
+ "t30_own_home_rest": {
+  "claim": "own: home, rest",
+  "write": "over",
+  "odds": "12%",
+  "obs": "home +0.025 right, rest -0.010",
+  "flag": ""
+ },
+ "t31_own_team_volume_estimate": {
+  "claim": "own: target share x team attempts estimate",
+  "write": "over",
+  "odds": "22%",
+  "obs": "+0.031 right side",
+  "flag": ""
+ },
+ "t32_own_defenders_out_by_unit": {
+  "claim": "own: defenders out by unit (2nd form of t26)",
+  "write": "over",
+  "odds": "20%",
+  "obs": "cb +0.024, s +0.007, dl -0.003, lb +0.014",
+  "flag": ""
+ },
+ "t33_own_qb_line_vs_receivers_lines": {
+  "claim": "own: QB line vs receivers' summed lines",
+  "write": "as stated",
+  "odds": "22%",
+  "obs": "+0.013 right side",
+  "flag": ""
+ },
+ "t34_own_line_size": {
+  "claim": "own: size of the line",
+  "write": "under",
+  "odds": "15%",
+  "obs": "0.000 none",
+  "flag": ""
+ }
+}

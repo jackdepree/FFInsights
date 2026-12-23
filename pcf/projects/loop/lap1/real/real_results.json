@@ -1,0 +1,152 @@
+[
+ {
+  "h": "H291",
+  "name": "receivers' miss vs own average, QB changed minus not (share of average)",
+  "n_flag": 3040,
+  "n": 25324,
+  "effect": -0.05211628730480115,
+  "ci90": [
+   -0.07931486567995956,
+   -0.02174606865040369
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.015162387022592979,
+  "plant": 0.1,
+  "planted_effect": 0.047883712695198845,
+  "planted_ci90": [
+   0.022374791627871905,
+   0.0776230074149412
+  ]
+ },
+ {
+  "h": "H291-lift",
+  "name": "QB's lift last season vs his receivers' miss this season (correlation)",
+  "n": 18983,
+  "effect": 0.007389518254445114,
+  "ci90": [
+   -0.003919150391917902,
+   0.017987741104321067
+  ],
+  "shuffle_p": 0.32160804020100503,
+  "shuffle_sd": 0.007492870852164903,
+  "plant": 0.05,
+  "planted_effect": 0.057296802477746725,
+  "planted_ci90": [
+   0.04553586499740576,
+   0.06718412916827088
+  ]
+ },
+ {
+  "h": "H292",
+  "name": "defense's yards allowed to the position (last 8), standardised in season, vs receivers' miss (correlation)",
+  "n": 25316,
+  "effect": 0.027225606736198674,
+  "ci90": [
+   0.016470973327853123,
+   0.03695608544408514
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.006472763153494295,
+  "plant": 0.05,
+  "planted_effect": 0.07702473548302748,
+  "planted_ci90": [
+   0.06716201382794793,
+   0.08664839123393984
+  ]
+ },
+ {
+  "h": "H293",
+  "name": "odd-vs-even-game split-half correlation across team-seasons: offense minus defense (yards per game)",
+  "n": 288,
+  "offense_r": 0.5655481409310239,
+  "defense_r": 0.39161215929547,
+  "effect": 0.1739359816355539,
+  "ci90": [
+   0.06245966000967945,
+   0.2737405419256025
+  ],
+  "shuffle_p": 0.02512562814070352,
+  "shuffle_sd": 0.08513138543728643,
+  "plant": "offense-only team effect, sd = half of between-team sd",
+  "planted_effect": 0.25208925926881254,
+  "planted_ci90": [
+   0.14938496338958943,
+   0.3585414830823784
+  ]
+ },
+ {
+  "h": "H294",
+  "name": "backup QB x quick-catch profile (top third minus bottom third), difference in differences of the miss (share)",
+  "n": 16882,
+  "n_flag": 845,
+  "effect": 0.07467997006791513,
+  "ci90": [
+   -0.02962859653161256,
+   0.17441020757842687
+  ],
+  "shuffle_p": 0.15577889447236182,
+  "shuffle_sd": 0.05894841814372127,
+  "plant": 0.15,
+  "planted_effect": 0.2246799700679151,
+  "planted_ci90": [
+   0.12137462205065513,
+   0.3226349141773276
+  ]
+ },
+ {
+  "h": "H295-signed",
+  "name": "closing line error (signed, share of line): teammate Questionable minus teammate Out",
+  "n_flag": 1321,
+  "n": 2613,
+  "effect": -0.05488439191864325,
+  "ci90": [
+   -0.11182512815955462,
+   0.013819596192794444
+  ],
+  "shuffle_p": 0.1457286432160804,
+  "shuffle_sd": 0.03291700464329018,
+  "plant": 0.1,
+  "planted_effect": 0.045115608081356784,
+  "planted_ci90": [
+   -0.009071236043439419,
+   0.109250902672059
+  ]
+ },
+ {
+  "h": "H295-absolute",
+  "name": "closing line error (absolute, share of line): teammate Questionable minus teammate Out",
+  "n_flag": 1321,
+  "n": 2613,
+  "effect": -0.02376898081859724,
+  "ci90": [
+   -0.0793519713709782,
+   0.03457496188227007
+  ],
+  "shuffle_p": 0.4020100502512563,
+  "shuffle_sd": 0.023139107060346317,
+  "plant": 0.1,
+  "planted_effect": 0.07623101918140274,
+  "planted_ci90": [
+   0.01897329984738689,
+   0.13550676347806703
+  ]
+ },
+ {
+  "h": "H296",
+  "name": "the QB's earlier quiet-star games' lift (by position, vs league) vs this quiet-star game's lift (correlation; events with a QB's 2nd or later)",
+  "n": 1145,
+  "effect": 0.03843239433361954,
+  "ci90": [
+   -0.009548164367037594,
+   0.08502150535017035
+  ],
+  "shuffle_p": 0.19095477386934673,
+  "shuffle_sd": 0.028446776828390582,
+  "plant": 0.1,
+  "planted_effect": 0.13722420655161163,
+  "planted_ci90": [
+   0.0834204270138453,
+   0.19079617346721195
+  ]
+ }
+]
