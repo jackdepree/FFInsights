@@ -1288,6 +1288,15 @@ projects:
     depends_on: [registry-tooling]
     summary: Project status, the impact map and exploration results, the builder view from VISION.md.
 
+  - id: research-site
+    name: Research site
+    phase: 3
+    status: idea  # on hold; the CEO's vision is written down in projects/research-site/KICKOFF.md (the CEO, 2026-12-23)
+    horizon: later
+    cadence: [retrospective]
+    depends_on: [voe, roles-archetypes]
+    summary: A small local website (Quarto) of research articles and dashboards that set the mainstream reading of the data beside ours. Research, not picks; hosting comes later.
+
   # ---------------------------------------------------------------- Phase 4: automation & distribution
   - id: weekly-run
     name: Automated weekly run
