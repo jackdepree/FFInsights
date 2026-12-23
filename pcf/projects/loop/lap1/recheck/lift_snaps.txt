@@ -1,0 +1,16 @@
+dropback column qb_dropback | rows 87278
+receiver-games matched to snaps 51242 of 53483 by season [5392, 5597, 5493, 5432, 5682, 5996, 5976, 6026, 5648]
+4. LIFT per target: n=327 slope +0.60 (+0.35 to +0.85), r +0.192 (+0.116 to +0.267), beats 100.0%; planted +0.5: +1.10; lift gap sd 0.582
+   no coach, 52 QBs, top 10: [('Brock Purdy', 0.85), ('Drew Brees', 0.61), ('Lamar Jackson', 0.54), ('Philip Rivers', 0.48), ('Jimmy Garoppolo', 0.43), ('Matt Ryan', 0.42), ('Russell Wilson', 0.42), ('Dak Prescott', 0.37), ('Kirk Cousins', 0.34), ('Teddy Bridgewater', 0.31)]
+     named: [('Brock Purdy', 1), ('Matthew Stafford', 11), ('Patrick Mahomes', 22), ('Aaron Rodgers', 23), ('Tom Brady', 38)]
+   coach held, 52 QBs, top 10: [('Lamar Jackson', 1.25), ('Brock Purdy', 0.87), ('Drew Brees', 0.8), ('Josh Allen', 0.61), ('Philip Rivers', 0.6), ('Teddy Bridgewater', 0.6), ('Ryan Fitzpatrick', 0.57), ('Baker Mayfield', 0.5), ('Jimmy Garoppolo', 0.49), ('Dak Prescott', 0.47)]
+     named: [('Brock Purdy', 2), ('Aaron Rodgers', 14), ('Matthew Stafford', 15), ('Patrick Mahomes', 25), ('Tom Brady', 50)]
+   head coaches, top 5 of 33 [('Bill Belichick', 0.56), ('Jon Gruden', 0.53), ('Dan Quinn', 0.36), ('Jason Garrett', 0.22), ('Pete Carroll', 0.05)] Shanahan rank [10]
+   Shanahan's QBs: [('Jimmy Garoppolo', 1732, 0.43), ('Brock Purdy', 1210, 0.85), ('Nick Mullens', 607, 0.22), ('C.J. Beathard', 492, -0.56), ('Brian Hoyer', 191, -0.77), ('Trey Lance', 77, -0.02)]
+4. LIFT per passing snap: n=418 slope +0.07 (-0.23 to +0.38), r +0.018 (-0.060 to +0.094), beats 56.6%; planted +0.5: +0.57; lift gap sd 0.113
+   no coach, 57 QBs, top 10: [('Drew Brees', 0.12), ('Philip Rivers', 0.07), ('Andrew Luck', 0.05), ('Matt Ryan', 0.04), ('Matthew Stafford', 0.02), ('Tua Tagovailoa', 0.01), ('Jimmy Garoppolo', 0.01), ('Dak Prescott', -0.0), ('Blake Bortles', -0.01), ('Kirk Cousins', -0.02)]
+     named: [('Matthew Stafford', 5), ('Brock Purdy', 23), ('Aaron Rodgers', 24), ('Tom Brady', 41), ('Patrick Mahomes', 50)]
+   coach held, 57 QBs, top 10: [('Drew Brees', 0.18), ('Philip Rivers', 0.11), ('Tua Tagovailoa', 0.1), ('Andrew Luck', 0.1), ('Lamar Jackson', 0.08), ('Jimmy Garoppolo', 0.08), ('Dak Prescott', 0.07), ('Ryan Fitzpatrick', 0.07), ('Matthew Stafford', 0.07), ('Ryan Tannehill', 0.06)]
+     named: [('Matthew Stafford', 9), ('Aaron Rodgers', 23), ('Brock Purdy', 25), ('Patrick Mahomes', 35), ('Tom Brady', 54)]
+   head coaches, top 5 of 39 [('Bill Belichick', 0.07), ('Jon Gruden', 0.03), ('Matt LaFleur', 0.02), ('Jason Garrett', 0.0), ('Dan Quinn', -0.01)] Shanahan rank [21]
+   Shanahan's QBs: [('Jimmy Garoppolo', 9664, 0.01), ('Brock Purdy', 7065, -0.06), ('Nick Mullens', 3366, 0.06), ('C.J. Beathard', 2875, -0.17), ('Brian Hoyer', 1054, -0.12), ('Trey Lance', 475, -0.06)]

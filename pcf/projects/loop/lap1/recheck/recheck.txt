@@ -1,0 +1,19 @@
+1. LIFT, receivers whose main QB changed
+  real: n=323 slope +0.57 (90% +0.309 to +0.839), r +0.184, beats 99.9% of shuffles; sd of lift gap 0.58 yards a target
+  planted (+0.5 yards per yard of lift gap): n=323 slope +1.07 (90% +0.812 to +1.346), r +0.331, beats 100.0% of shuffles; sd of lift gap 0.58 yards a target
+  planted (+1.0): n=323 slope +1.57 (90% +1.311 to +1.844), r +0.458, beats 100.0% of shuffles; sd of lift gap 0.58 yards a target
+   lift ranking 2016-2024, 52 QBs with 1,000+ targets; top 8: [('Brock Purdy', np.float64(0.85)), ('Drew Brees', np.float64(0.61)), ('Lamar Jackson', np.float64(0.54)), ('Philip Rivers', np.float64(0.48)), ('Jimmy Garoppolo', np.float64(0.43)), ('Matt Ryan', np.float64(0.42)), ('Russell Wilson', np.float64(0.42)), ('Dak Prescott', np.float64(0.37))]
+   bottom 5: [('Blake Bortles', np.float64(-0.51)), ('Mac Jones', np.float64(-0.53)), ('Daniel Jones', np.float64(-0.62)), ('Trevor Siemian', np.float64(-0.65)), ('Jacoby Brissett', np.float64(-0.67))]
+   the CEO's four: [('Matthew Stafford', 11, np.float64(0.27)), ('Patrick Mahomes', 22, np.float64(0.12)), ('Aaron Rodgers', 23, np.float64(0.08)), ('Tom Brady', 38, np.float64(-0.29))]
+   spread repeats year to year: r +0.36 (90% +0.222 to +0.480), n=186
+   spread ranks of 49 : [('Tom Brady', 7), ('Patrick Mahomes', 12), ('Aaron Rodgers', 35), ('Matthew Stafford', 45)]
+   lift with spread across QBs: r -0.30, n=48
+2. DEPENDENCE: receivers' yards against their last-8 average, by the QB's game, less the same-QB games
+   backup in: -8.1% (90% -11.5 to -4.9), 275 team-games
+   main man back: -1.2% (90% -5.8 to +3.5), 135 team-games
+   other: -4.5% (90% -12.3 to +3.4), 59 team-games
+3. CALLS: change in share (points) per one standard deviation of weakness, spread held; planted = +1 point
+   WR: share -0.03 (-0.292 to +0.253), planted +0.97, n=4664 | yards a play next game: last eight +0.042 (-0.032 to +0.117), extra from last three +0.101 (+0.025 to +0.177)
+   TE: share +0.18 (-0.021 to +0.388), planted +1.18, n=4639 | yards a play next game: last eight +0.075 (-0.019 to +0.166), extra from last three -0.003 (-0.092 to +0.100)
+   RB: share +0.02 (-0.172 to +0.222), planted +1.02, n=4631 | yards a play next game: last eight +0.104 (+0.016 to +0.200), extra from last three -0.044 (-0.156 to +0.057)
+   RUN: share +0.53 (+0.268 to +0.784), planted +1.53, n=4664 | yards a play next game: last eight +0.062 (+0.017 to +0.106), extra from last three +0.014 (-0.028 to +0.055)

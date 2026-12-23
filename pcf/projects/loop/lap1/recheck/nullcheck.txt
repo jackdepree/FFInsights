@@ -1,0 +1,12 @@
+search t02: gain -0.010% (-0.025 to +0.004), 8/19 | qbchg: 367 lines nonzero, overs 49.0% there, 48.6% elsewhere
+search t05: gain -0.018% (-0.046 to +0.010), 10/19 | qb_lift: 4255 lines nonzero, overs 48.8% there, 48.1% elsewhere; qb_spread: 4295 lines nonzero, overs 48.7% there, 48.3% elsewhere
+search t12: gain -0.013% (-0.046 to +0.020), 1/19 | f: 352 lines nonzero, overs 45.2% there, 48.8% elsewhere
+search t14: gain -0.000% (-0.000 to +0.000), 0/19 | f: 241 lines nonzero, overs 46.5% there, 48.7% elsewhere
+search t15: gain +0.018% (-0.067 to +0.093), 19/19 | f: 1832 lines nonzero, overs 47.4% there, 49.1% elsewhere
+search t16: gain +0.016% (-0.033 to +0.068), 19/19 | f: 2789 lines nonzero, overs 48.7% there, 48.5% elsewhere
+search t17: gain -0.002% (-0.053 to +0.049), 14/19 | f: 68 lines nonzero, overs 38.2% there, 48.7% elsewhere
+search t18: gain -0.010% (-0.087 to +0.052), 3/19 | f: 188 lines nonzero, overs 45.7% there, 48.7% elsewhere
+search t22: gain +0.075% (+0.019 to +0.133), 19/19 | f: 3160 lines nonzero, overs 50.0% there, 46.8% elsewhere
+search t26: gain +0.072% (-0.023 to +0.160), 19/19 | f: 1935 lines nonzero, overs 50.6% there, 47.5% elsewhere
+gate t22: gain -0.008% (-0.072 to +0.046), 13/19 | f: 7048 lines nonzero, overs 47.9% there, 46.8% elsewhere
+gate t26: gain +0.023% (-0.148 to +0.197), 18/19 | f: 3601 lines nonzero, overs 49.2% there, 46.7% elsewhere

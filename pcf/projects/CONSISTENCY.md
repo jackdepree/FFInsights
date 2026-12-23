@@ -793,3 +793,25 @@ Each play's outcome less the expectation from the situation before the snap (exp
 | Yards after the catch | receiver | 0.61 (0.58–) | 0.71 (0.67 to 0.73) | +0.54 (83) | trait | No |
 | Penalty rate | team | 0.21 (0.14–) | 0.18 (0.11 to 0.25) | n/a | trait | No |
 | Pass rate (called dropback) | team | 0.83 (0.80–) | 0.52 (0.46 to 0.57) | n/a | trait | No |
+
+## The scrimmages (2026-12-22 and 2026-12-23)
+
+Scrimmage 1's rows are 2016-2024, scrimmage 2's 2016-2022, scrimmage 3's as marked. Detail: F986-F1015 in [FINDINGS.md](FINDINGS.md).
+
+| Measure | Level | Repeats | When he moves | Verdict | From |
+|---|---|---|---|---|---|
+| QB lift, yards a target | QB, on his receivers | +0.57 a yard of gap (+0.31 to +0.84) | that is the measure: 323 receivers | trait (his, his play-caller's and his line's together) | F986 |
+| QB lift, yards a passing snap | QB, on his receivers | +0.07 (-0.23 to +0.38) | 418 receivers | not shown | F987 |
+| How evenly a QB spreads the ball | QB | +0.36 (+0.22 to +0.48) | not measured | trait | F990 |
+| Yards gained / allowed, within a season | team offense / defense | 0.57 / 0.39 | n/a | trait, the offense's more | F992 |
+| Separation (openness), on throws he got | receiver | see movers | +0.43 (+0.27 to +0.59), 65 movers | trait | F995 |
+| Openness beyond his targets | receiver | +0.62 | not measured | repeats, but the data can't see an open man not thrown to | F996 |
+| Yards against zone minus against man | receiver, tight end | +0.23 (+0.10 to +0.35) | unclear (31 movers) | weak trait | F1000 |
+| Mean points added a target, pulled to average (2018-2022) | receiver | not measured | +0.19 (+0.12 to +0.26), 508 pairs | weak trait | F1011 |
+| The same, interceptions out | receiver | not measured | +0.31 (+0.24 to +0.39) | trait | F1011 |
+| The same, capped at -2 and +3.5 | receiver | not measured | +0.29 (+0.22 to +0.36) | trait | F1011 |
+| Yards over situation a target | receiver | not measured | +0.32 (+0.25 to +0.40) | trait | F1011 |
+| Open catches: catchable and uncontested (2022-2024) | receiver | +0.17 (+0.07 to +0.26), stayers | -0.04 (-0.29 to +0.23), 58 movers | weak, not shown to travel | F1014 |
+| Open throws allowed (2022-2024) | team defense | +0.04 (-0.16 to +0.20) | n/a | noise | F1014 |
+| Uncatchable throws (2022-2024) | receiver | +0.18 (+0.05 to +0.32), stayers | +0.10 (-0.13 to +0.36), 58 movers | weak | F1015 |
+| Uncatchable throws (2022-2024) | QB | +0.24 (-0.17 to +0.63), stayers | +0.55 (-0.12 to +1.50), 12 movers | unclear here; his by F186 | F1015 |

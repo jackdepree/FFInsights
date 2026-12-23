@@ -1120,12 +1120,13 @@ projects:
   - id: team-capital
     name: Team capital allocation
     phase: 1
-    status: exploring  # 2026-12-22: first look reviewed, a go; the CEO wants both halves (A pay as a second opinion, B the contract forecaster); second look next, with H290, I1088-I1089
+    status: brief  # 2026-12-22: first look reviewed, a go; the CEO wants both halves (A pay as a second opinion, B the contract forecaster); second look run and reviewed 2026-12-23, REVIEW2.md: a small go for A (plain pay) and a simple go for B (the contract forecaster); H290 failed; the v1 brief agreed 2026-12-23 (the CEO: "Agree as drafted"), ready for the build chat once merged
     horizon: next
     cadence: [offseason_events]
     depends_on: [war, voe, roles-archetypes]
     summary: "Where teams put their money and picks, by position and role, whether it follows the value VOE and WAR measure, and who is right where they disagree. The CEO's direction, 2026-12-22 ('where points are allocated will be very highly correlated with the capital that a team invests in positions'); split off from prices the same day. One expert with two halves (the CEO, 2026-12-22): it forecasts a veteran's next deal, and uses pay to sharpen the forecast of his next season. Its neighbour team-intent asks what the spending says about one player's coming role."
     kickoff: projects/team-capital/KICKOFF.md
+    brief: projects/team-capital/BRIEF.md
 
   - id: price-reaction
     name: Betting price reaction
@@ -1191,11 +1192,11 @@ projects:
   - id: game-simulator
     name: Game simulator
     phase: 2
-    status: idea
+    status: brief
     horizon: later
     cadence: [in_season]
     depends_on: [team-strength, player-opportunity, game-replay, pace, environment, td-expert, stabilization, market]  # voe-live removed (decision 0071, the CEO, 2026-12-02)
-    summary: Drive- or play-level simulation run thousands of times. Joint distributions for every prop, fantasy score and correlation from one engine.
+    summary: "Drive- or play-level simulation run thousands of times. Joint distributions for every prop, fantasy score and correlation from one engine. Kickoff started 2026-12-23 (projects/game-simulator/KICKOFF.md), from the frozen pass map (projects/maps/pass/PASS_MAP.md); round one explored (REVIEW.md), round two explored (PLAN2.md, REVIEW2.md): clear misses 25 to 11-12 of 40; build brief agreed 2026-12-23 (projects/game-simulator/BRIEF.md); goal: realistic games (the CEO, 2026-12-23)."
 
   - id: outcome-distributions
     name: Outcome distributions

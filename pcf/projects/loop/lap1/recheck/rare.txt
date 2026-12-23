@@ -1,0 +1,7 @@
+6. share of 24 plants passing the search bar on 2024 (edge in points of win rate)
+   lines    0      5      10     20   | mean gain at 20
+      70    33%    38%    58%    88%   | +0.064%
+     200    12%    50%    92%   100%   | +0.268%
+     250    12%    50%    96%   100%   | +0.330%
+     500    17%    67%    96%   100%   | +0.793%
+    1000    12%    96%   100%   100%   | +1.430%
