@@ -1,0 +1,16 @@
+r4b_defense_out.py [84208bcad38a] gate: The catch chain on yards, less what the defenses he faced gave everyone else
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_earn: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_catch: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_yac: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 100.0%
+FLAGGED, judged on 2023-2024 alone: it reads `contested` (coverage, charting or on-field players)
+MOVES (decides): gain -0.69% (90% -1.98 to +0.79), beats 0 of 19 copies, direction right, n 273 [2023 -0.66, 2024 -0.74]; touched only (n 273): -0.69 (-1.98 to +0.79); points/yards apart -0.35 / -1.04
+team he left: gain -0.42% (90% -1.28 to +0.46), beats 5 of 19 copies, direction right, n 64 [2023 -0.89, 2024 +0.06]
+absences: gain +0.03% (90% -0.57 to +0.69), beats 15 of 19 copies, direction right, n 147 [2023 -0.43, 2024 +0.29]; 193 absences, fake-date weight +0.0180 against -0.0211
+off the field (reported only): gain +0.16% (90% -0.13 to +0.46), direction right, n 394 [2023 -0.13, 2024 +0.41]
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: receiver 57%, passer 43% (the try says, 2,472 plays)
+  uncontested, catchable catch: receiver 57%, passer 43% (the try says, 20,859 plays)
+  uncatchable incompletion (the loss): receiver 57%, passer 43% (the try says, 8,052 plays)
+FAIL (gate), 3.1s

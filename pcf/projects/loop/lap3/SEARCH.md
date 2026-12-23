@@ -133,3 +133,102 @@ value checked identical to its piece). Over the opening opponent in search: **+2
 **The four gate looks, chosen before any was run:** the stack, r4b_defense_out, r4d_earn_pooled, and
 r2b (H308's charted rule, `--thin`; chosen over H309's r2a because it carries the CEO's covered-catch
 call). r1e is left to the stack, so H309's charted rule is never looked at.
+
+## The gate (once, four looks, all used): nothing passed
+
+| look | gain (90%) on 273 moves into 2023-2024 | copies of 19 | result |
+|---|---|---|---|
+| the finished stack | -1.02% (-4.55 to +2.96); 2023 -3.4, 2024 +2.1 | 5 | not shown |
+| r4b_defense_out | -0.69% (-1.98 to +0.79) | 0 | not shown |
+| r4d_earn_pooled | +0.69% (-2.10 to +3.88); 2023 -2.5, 2024 +4.8 | 18 | not shown |
+| r2b_h308_thin (`--thin`) | -0.48% (-0.95 to -0.06), direction wrong | 11 | fail |
+
+**My mistake, and it matters: the first three looks ran on 2023-2024 only, not on both eras.** The
+scorer flags a file that names a charting column. Their `split()` returns a dictionary keyed
+"contested", "clean", "uncatchable", and "contested" is a column name. None of them reads charting.
+The README warns of the flag and I didn't check for it before spending the looks. So the 744 moves
+into 2010-2016 were never run, and the gate here had about a quarter of the moves it was built to
+have. I did not compute that half outside the gate. Running it again (the same files without
+`split()`) would be extra looks, after 2023-2024 has been seen: the strategy chat's and CEO's call.
+
+Judge 3 (`pay.py`) was not run: it follows a gate pass only.
+
+## What the CEO's splits say
+
+Every chain design gives the receiver **57%** on contested catches, uncontested catches and
+uncatchable throws alike. The number is the ratio of the two pulls (receiver 150 targets, passer 200
+throws), not something learned, and it covers only the catch part (earning a throw is all the
+receiver's). By the card that receiver majority on contested catches earns a second look. It also goes
+against the CEO's three calls (quarterback most on contested, receiver most on uncontested, receiver
+about nothing on uncatchable). r2b, built to follow them, gives 40% / 84% / 40% and did worse on moves.
+
+## The names (descriptions only; they chose nothing)
+
+Percentile among receivers with 100+ passing snaps on r4d / r4b (`real/names.py`, `out_names.txt`).
+Beckham 2016-2018 96 / 93-96; St. Brown 2022-2024 96-98 / 94-99; McLaurin 2019-2024 70-81 / 71-82.
+Kevin White 2016 81 / 81 (one season with 100+ snaps); Treadwell 2017-2018 3-4 / 4-11, 2021 52;
+Jameson Williams 2023-2024 49-61 / 48-60. Receivers as a group, snap-weighted: McVay's mostly 63-75
+(2022 41-47); Reid's mostly 35-52. These are the pieces' own values, not tests.
+
+## What couldn't be seen
+
+- Who covered whom, separation on throws not made, and open receivers who were never thrown to.
+- Slot or wide: the role stand-in is throw depth.
+- "Catchable" and "contested" before 2022, so H308 and H309 ran thin (two seasons).
+- Press coverage, and routes run without a target.
+
+## Every try
+
+22 scored of the 24 allowed (21 search, 1 thin). Re-runs of the same files (stack drop-each, pieces
+alone) are not new designs. Judge 1's composite is the match with true skill in the made-up league
+with stages; points a target scores 0.35 there and points a snap 0.48.
+
+| try | opponent also holds | MOVES gain (90%) | copies of 19 | search | judge 1 composite |
+|---|---|---|---|---|---|
+| r1a_chain | shrunk | -0.72% (-1.94 to +0.50) | 4 | fail | 0.48 |
+| r1b_chain_stages | shrunk | -1.37% (-4.05 to +1.41) | 15 | fail | 0.48 |
+| r1c_capped | shrunk | -0.99% (-2.42 to +0.45) | 4 | fail | 0.53 |
+| r1e_yards | shrunk | +0.46% (-0.16 to +1.00) | 19 | pass | 0.52 |
+| r1f_rank | shrunk | +0.12% (-0.04 to +0.27) | 17 | pass | 0.43 |
+| r2a_h309_thin | written, never scored (a thin run is a gate look) | | | | |
+| r2b_h308_thin | shrunk (the gate look; 2023-2024) | -0.48% (-0.95 to -0.06) | 11 | fail (thin) | not run |
+| r2c_lowcp_miss | shrunk, r1e, r1f | -1.09% (-2.41 to +0.18) | 2 | fail | 0.52 |
+| r2d_lowcp_both | shrunk, r1e, r1f | -0.63% (-1.60 to +0.31) | 3 | fail | 0.51 |
+| r2e_highcp_full | shrunk, r1e, r1f | -0.37% (-1.27 to +0.55) | 9 | fail | 0.51 |
+| r3a_slot | shrunk, r1e, r1f (+r3a for r3c, r3d) | -0.83% (-1.91 to +0.20) | 8 | fail | -0.01 |
+| r3b_body | shrunk, r1e, r1f (+r3a for r3c, r3d) | -0.01% (-0.51 to +0.43) | 17 | fail | -0.04 |
+| r3c_rookie_skill | shrunk, r1e, r1f (+r3a for r3c, r3d) | -0.30% (-1.81 to +1.15) | 9 | fail | 0.11 |
+| r3d_rookie_body | shrunk, r1e, r1f (+r3a for r3c, r3d) | -2.70% (-5.53 to -0.03) | 0 | fail | -0.01 |
+| r3e_slender_man | shrunk, r1e, r1f (+r3a for r3c, r3d) | +0.02% (-1.18 to +1.19) | 19 | pass | -0.12 |
+| r3f_over_role | shrunk, r1e, r1f (+r3a for r3c, r3d) | +0.17% (-0.61 to +0.95) | 18 | pass | 0.57 |
+| r4a_passer_out | shrunk, r1e, r1f, r3e, r3f | -0.17% (-0.92 to +0.54) | 13 | fail | 0.52 |
+| r4b_defense_out | shrunk, r1e, r1f, r3e, r3f | +0.68% (+0.20 to +1.17) | 19 | pass | 0.51 |
+| r4c_rb_blank | shrunk, r1e, r1f, r3e, r3f | +0.06% (-0.33 to +0.44) | 18 | pass | 0.50 |
+| r4d_earn_pooled | shrunk, r1e, r1f, r3e, r3f | +1.62% (-0.25 to +3.54) | 19 | pass | 0.52 |
+| r4e_te_role | shrunk, r1e, r1f, r3e, r3f | -0.06% (-1.18 to +1.16) | 14 | fail | 0.28 |
+| r4f_profiles | shrunk, r1e, r1f, r3e, r3f | -0.09% (-0.57 to +0.38) | 16 | fail | 0.46 |
+| stack | shrunk | +2.77% (+0.57 to +4.87) | 19 | pass | 0.52 |
+
+## For the strategy chat to log
+
+Sizes are 90% ranges. "Pays" is the search, then the gate where it was looked at.
+
+| id | real? | pays? | size with range | seasons | players counted | script |
+|---|---|---|---|---|---|---|
+| H301 | half: deeper throws yes, huge gain not shown | not tested | +1.1 yards deeper (+0.87 to +1.33); 40+ catch +0.15 points (-0.13 to +0.43) | 2018-2022 | 39,174 WR targets | `real/h301.py` |
+| H304 | leans yes, not shown | no (r3c) | skill less body +7.2% of error (-9.0 to +19.3); pays -0.30% (-1.81 to +1.15) | 2018-2022; moves 2019-2022 | 56 rookies; 69 of 506 movers | `real/h304.py`, `tries/r3c_rookie_skill.py` |
+| H305 | no, the other way (edge is against man) | no (r3e) | zone less man -0.53 yards a target (-1.07 to -0.03); pays +0.02% (-1.18 to +1.19) | 2018-2022 | 148 receivers; 104 movers | `real/h305.py`, `tries/r3e_slender_man.py` |
+| H306 | not shown | no (r3e, shared with H305) | targets a snap -0.9 points (-2.0 to +0.1); yards a target man less zone +0.45 (+0.06 to +0.82), opposite | 2018-2022 | 235 receivers | `real/h305.py` |
+| H307 | no sign | not tested directly (r3f is yards over the role, not the role's part) | weight on the absent man -0.07 (-0.34 to +0.18); r3f +0.17% (-0.61 to +0.95) | 2018-2022 | 207 pairs; 499 movers | `real/h307.py`, `tries/r3f_over_role.py` |
+| H308 | not shown on movers | no: search stand-in fail, thin gate look fail | own-rate weight -0.04 (-0.29 to +0.23); thin -0.48% (-0.95 to -0.06); stand-in r2e -0.37% (-1.27 to +0.55) | 2022-2024; thin 2023-2024 | 58 movers; 273 moves | `real/h308.py`, `tries/r2b_h308_thin.py` |
+| H309 | not shown either way | stand-in no; charted rule never looked at | receivers +0.10 (-0.13 to +0.36); stand-in r2c -1.09% (-2.41 to +0.18) | 2022-2024; stand-in 2019-2022 | 58 and 12 movers; 506 | `real/h308.py`, `tries/r2c_lowcp_miss.py` |
+| I1108 catch chain | as a description of earning throws, yes (judge 1) | small in search on yards, gate not passed | r1e +0.46% (-0.16 to +1.00); plain r1a -0.72% (-1.94 to +0.50) | 2019-2022 | 506 movers | `tries/r1a_chain.py`, `r1e_yards.py` |
+| I1109 learned profiles | no sign (would see a 0.3-point man/zone gap, not 0.1) | no (r4f) | held-out error removed -0.004% (-0.010 to +0.002); pays -0.09% (-0.57 to +0.38) | 2018-2024; 2019-2022 | 1,115; 506 movers | `real/i1109.py`, `tries/r4f_profiles.py` |
+| I1110 body type | no | no | error removed -0.29% (-1.45 to +0.83); pays -0.01% (-0.51 to +0.43) | 2019-2024; 2019-2022 | 412; 364 movers | `real/i1110.py`, `tries/r3b_body.py` |
+| I1111 rookie bodies | no, it adds error | no | -3.94% of error (-6.84 to -1.23); pays -2.70% (-5.53 to -0.03) | 2018-2024; 2019-2022 | 203 rookies; 69 movers | `real/i1110.py`, `tries/r3d_rookie_body.py` |
+| I1112 best outcome | yes for capped points added: travels better than points | yards version passed search (r1e); capped didn't (r1c); rank passed (r1f) but adds nothing on r1e | carry +0.100 (+0.070 to +0.131), next points +0.031 (+0.011 to +0.053) | 2018-2022 | 508 mover season pairs | `real/i1112_carry.py`, `tries/r1c`, `r1e`, `r1f` |
+| I1113 replacements rise | no sign | not tested | weight -0.001 (-0.198 to +0.183) | 2018-2024 | 294 pairs, 241 replacements | `real/h307.py`, `real/out_i1113.txt` |
+| new: targets a snap over three seasons | search yes | search yes, gate not shown (2023-2024 only) | alone +2.04% (+0.17 to +3.80); gate +0.69% (-2.10 to +3.88) | 2019-2022; 2023-2024 | 506; 273 moves | `tries/r4d_earn_pooled.py` |
+| new: take out what the defense gave others | search yes | search yes, gate not shown (2023-2024 only) | alone +1.04% (-0.09 to +2.04); gate -0.69% (-1.98 to +0.79) | 2019-2022; 2023-2024 | 506; 273 moves | `tries/r4b_defense_out.py` |
+| new: the finished stack | search yes | gate not shown (2023-2024 only) | search +2.77% (+0.57 to +4.87); gate -1.02% (-4.55 to +2.96) | 2019-2022; 2023-2024 | 506; 273 moves | `tries/stack.py` |
+

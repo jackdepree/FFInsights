@@ -12,6 +12,10 @@ effect; raw output is in `out_h*.txt`. Run with the project's Python from this f
 | H307 the replacement inherits the role | **No sign.** Indistinguishable from fake absence dates | Weight on the absent man's level, yards a snap: -0.07 (-0.34 to +0.18), fake dates +0.03; points +0.28 against fake +0.40. Every role the same. LA (6 pairs) and KC (4) too few | 2018-2022, 207 pairs | `h307.py` |
 | H308 an open receiver earned it | **Not shown on movers.** Stayers keep some of it | Open rate, weight on his own: movers -0.04 (-0.29 to +0.23), stayers +0.17 (+0.07 to +0.26). A defense's allowed open rate barely repeats (r +0.04) | 2022-2024, 58 movers | `h308.py` |
 | H309 a miss to an open man is the passer's | **Not shown either way** | Uncatchable rate, weight on own: receivers who moved +0.10 (-0.13 to +0.36), passers who moved +0.55 (-0.12 to +1.50, 12 pairs). On a new passer, receiver +0.15 and passer +0.13 | 2022-2024, 58 and 12 movers | `h308.py` |
+| I1109 learned profiles | **No sign** | Held-out squared error removed -0.004% (-0.010 to +0.002); a planted man/zone gap of 0.3 points a target is found, 0.1 isn't | 2018-2024, 1,115 receivers | `i1109.py` |
+| I1110 body type alone | **No** | Error removed -0.29% (-1.45 to +0.83); planted effect found | 2019-2024, 412 receivers | `i1110.py` |
+| I1111 rookies' bodies | **No, it adds error** | -3.94% (-6.84 to -1.23); planted effect found | classes 2018-2024, 203 rookies | `i1110.py` |
+| I1113 replacements rise | **No sign** | Weight on the absent man -0.001 (-0.198 to +0.183), beats 10 of 19 fake dates | 2018-2024, 294 pairs | `h307.py` over 2018-2024, `out_i1113.txt` |
 
 ## What limits each
 

@@ -1,0 +1,12 @@
+r2b_h308_thin.py [ffbddaf28842] thin (THIN: two seasons, weights cross-fit by player): H308 in the chain: an open throw is the receiver's in full, any other half; the passer keeps a quarter of open ones
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_earn: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_catch: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_yac: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 100.0%
+MOVES (decides): gain -0.48% (90% -0.95 to -0.06), beats 11 of 19 copies, direction wrong, n 273 [2023 -0.39, 2024 -0.59]; touched only (n 273): -0.48 (-0.95 to -0.06); points/yards apart -0.58 / -0.38
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: receiver 40%, passer 60% (the try says, 2,472 plays)
+  uncontested, catchable catch: receiver 84%, passer 16% (the try says, 20,859 plays)
+  uncatchable incompletion (the loss): receiver 40%, passer 60% (the try says, 8,052 plays)
+FAIL (thin), 1.2s
