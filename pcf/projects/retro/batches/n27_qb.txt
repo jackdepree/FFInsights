@@ -1,0 +1,19 @@
+== N27 part A, item 4. Started 2026-12-22 10:22
+
+== I961: the package's row against N26's
+  rows with a value: package 4,471, N26 4,471 of 5,147; largest difference 0.00e+00 carries; obvious count's 0.00e+00
+  row over the obvious count, carries, 2019-2024: +6.93% (90% +4.44% to +9.35%); 19:+9.82 20:+3.78 21:+3.85 22:+11.81 23:+7.73 24:+5.05  (6 of 6 positive)
+  row over the obvious count, carries, 2017-2018: -6.63% (90% -14.11% to +0.24%); 17:+3.51 18:-14.03  (1 of 2 positive)
+
+== I1060. Without the row against the saved published forecast: mean absolute difference 0.000 yards (five seeds averaged here)
+  2019-2024, 3,413 rows: squared error removed +2.83% (90% +1.66% to +4.09%); 19:+4.62 20:+2.18 21:+2.06 22:+5.37 23:-2.15 24:+3.95  (5 of 6 positive)
+  2019-2024: range score removed +1.82% (90% +1.13% to +2.48%); 19:+2.74 20:+1.04 21:+1.37 22:+2.95 23:-0.11 24:+2.94  (5 of 6 positive); 80% coverage 78.9% -> 79.4%
+  19 copies (carries moved among QBs of the week): best +0.04%, mean -0.06%
+  pass rule (+0.5% or more, interval above zero, beats 19 copies, 4 of 6 seasons): PASS
+
+== W14, 2017-2018, 1,058 rows: +1.76% (90% -0.63% to +4.40%); 17:+2.38 18:+1.24  (2 of 2 positive); no reversal
+  2017-2018: range score removed +2.15% (90% +0.33% to +4.05%); 17:+5.09 18:-0.93  (1 of 2 positive); 80% coverage 72.9% -> 70.5%
+  planted 2%: the twin adds +3.10% (90% +2.08% to +4.09%)
+  nothing planted: the twin adds +0.01% (90% -0.10% to +0.12%)
+
+== Finished 2026-12-22 10:23

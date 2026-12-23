@@ -2,7 +2,8 @@
 test season moved to the live one.
 
 - **Next game** (`targets`, `carries`, `opps`): rung 2's Saturday form, unconditional, mean and
-  q10-q90 (decision 0066).
+  q10-q90 (decision 0066); since N27, backs' ranges by usage third and rookies lifted by their
+  draft capital (`composites/player_opportunity/ranges.py`).
 - **Rest of season** (`ros_*`): rung 2's Saturday form per team game left (decision 0077).
 
 participation's forecasts for the games due come from this run (`needs`); for the training seasons
@@ -20,7 +21,7 @@ import polars as pl
 
 from pcf.composites.player_opportunity import build as B
 from pcf.composites.player_opportunity import frame as F
-from pcf.composites.player_opportunity import model as M
+from pcf.composites.player_opportunity import ranges as N
 from pcf.composites.player_opportunity import ros as R
 from pcf.data.gateway import END_OF_TIME, Gateway
 from pcf.validation import live
@@ -30,7 +31,6 @@ c = pl.col
 ID = "player-opportunity"
 VERSION, ROS_VERSION = "rung2_saturday", "rung2_saturday"
 TARGETS = ("targets", "carries", "opps")
-POSITIONS = ("RB", "WR", "TE")
 NEXT_JOB, ROS_JOB = "participation/trees_week", "participation/lasso_rest"
 
 _past: dict[int, tuple[pl.DataFrame, pl.DataFrame]] = {}  # finished seasons, read once
@@ -98,43 +98,34 @@ def frame_at(
     return B.with_team_hat(d, t, seasons, line=False, suffix="_sat"), t
 
 
-def next_game(d: pl.DataFrame, season: int, due: pl.DataFrame) -> pl.DataFrame:
+def next_game(d: pl.DataFrame, season: int, due: pl.DataFrame, moment: datetime) -> pl.DataFrame:
     """The games due's rows: gsis_id, game_id, quantity, mean, q10-q90, as the build's history
     (`run.save_history`) makes them."""
     walk = [*B.WALK, *([season] if season not in B.WALK else [])]
-    picked, _ = B.pick_alpha(d, 1, team="_sat", walk=walk, test=[season])
+    picked, chosen = B.pick_alpha(d, 1, team="_sat", walk=walk, test=[season])
     # the ranges' walk uses the rung 1 pick the build used most (a_mode, fixed on 2019-2024)
     _, picks = B.pick_alpha(d.filter(c("season") <= F.LAST), 1)
     a1 = [v["targets"] for v in picks.values()]
     a_mode = max(set(a1), key=a1.count)
-    ranges_walk = B.rung_preds(d, 1, a_mode, [s for s in B.WALK if s < season], 2016, team="_sat")
-    y = d.select(*B.KEYS, "season", "pos", "played", *TARGETS)
-    j = picked.join(due.select("game_id"), on="game_id", how="semi").join(
-        d.select(*B.KEYS, "pos", p_use=c("p_snap").fill_null(c("p_si"))), on=B.KEYS
-    )
+    earlier = [s for s in B.WALK if s < season]
+    ranges_walk = B.rung_preds(d, 1, a_mode, earlier, 2016, team="_sat")
+    who = N.draft_numbers(range(F.FIRST, season + 1), moment)
+    known = d.select(
+        *B.KEYS, "season", "pos", "played", "years_exp", *TARGETS,
+        p_use=c("p_snap").fill_null(c("p_si")),
+    ).join(who, on="gsis_id", how="left")  # fmt: skip
+    # N27: backs' usage thirds and the rookie correction learn the shipped picks' misses from 2016;
+    # every other dispersion is as before (the one-weight walk)
+    past = N.forecast_walk(d, chosen[season], "_sat", earlier).join(known, on=B.KEYS)
+    one_weight = ranges_walk.join(known, on=B.KEYS)
+    j = picked.join(due.select("game_id"), on="game_id", how="semi").join(known, on=B.KEYS)
     out = []
     for target in TARGETS:
-        for pos in POSITIONS:
-            train = ranges_walk.join(y, on=B.KEYS).filter(
-                (c("season") < season) & (c("pos") == pos) & c("played")
-            )
-            phi = M.dispersion(
-                train[target].to_numpy().astype(float), train[f"{target}_pred"].to_numpy()
-            )
-            rows = j.filter(c("pos") == pos)
-            if rows.is_empty():
-                continue
-            m, p = rows[f"{target}_pred"].to_numpy(), rows["p_use"].to_numpy()
-            q = M.quantiles(M.cdf(m, phi, p))
-            out.append(
-                rows.select(*B.KEYS).with_columns(
-                    quantity=pl.lit(target),
-                    mean=pl.Series(m * p),
-                    q10=pl.Series(q[:, 0]),
-                    q50=pl.Series(q[:, 1]),
-                    q90=pl.Series(q[:, 2]),
-                )
-            )
+        rows = N.forecast(target, past, j, by_position=one_weight)
+        if rows.is_empty():
+            continue
+        columns = ("mean", "q10", "q50", "q90")
+        out.append(rows.select(*B.KEYS, *columns, quantity=pl.lit(target)))
     return pl.concat(out)
 
 
@@ -217,7 +208,7 @@ def build(
     if kind == "next":
         live_part = A.needed(needs, NEXT_JOB).filter(c("as_of") == moment)
         d, _ = frame_at(season, moment, due, participation_rows(live_part))
-        rows, version = next_game(d, season, due), VERSION
+        rows, version = next_game(d, season, due, moment), VERSION
     else:
         d, t = frame_at(season, moment, due, B.participation())
         rest = A.needed(needs, ROS_JOB).filter(c("as_of") == moment)
