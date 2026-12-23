@@ -1,4 +1,4 @@
-"""Where the lap-1 scorer's files live. Import this first: it caps the threads (so several sessions
+"""Where the scorer's files live. Import this first: it caps the threads (so several sessions
 can score together) before polars or numpy are imported."""
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ LAST_SEASON = 2025
 def data_dir() -> Path:
     """LOOP_DATA_DIR, else PCF_DATA_DIR, else this checkout's pcf/data, else the main checkout's
     (a git worktree has no data folder of its own). The scorer only reads it, and writes only
-    in interim/loop_lap1/."""
+    in interim/loop_s2/."""
     for k in ("LOOP_DATA_DIR", "PCF_DATA_DIR"):
         if os.environ.get(k):
             return Path(os.environ[k])
@@ -33,7 +33,7 @@ def data_dir() -> Path:
 
 
 DATA = data_dir()
-HOME = Path(os.environ.get("LOOP_HOME") or DATA / "interim" / "loop_lap1")
+HOME = Path(os.environ.get("LOOP_HOME") or DATA / "interim" / "loop_s2")
 
 # stage -> (last game-week kept (season*100+week), scored game-weeks (first, last), folder)
 STAGES = {

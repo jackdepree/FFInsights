@@ -1,4 +1,4 @@
-"""Lap 1's locked scorer: beating the closing line on player props. Don't edit it: its hash is in every log line.
+"""The locked scorer: beating the closing line on player props. Don't edit it: its hash is in every log line.
 
     python score.py <try file> --stage search|gate [--by <session>]
     python score.py --list                      what has been tried (read this first)
@@ -87,6 +87,8 @@ def main(argv=None) -> int:
         data = core.load_stage(a.stage)
         rec["data"] = data["hash"]
         out = core.run_try(path, data, int(sha, 16))
+        F = core.frame(data)
+        print("columns: " + "; ".join(core.blank_check(core.information(F, out), core.columns_of(out))))
         res = core.score(data, out)
         rec.update(status="ok", result=res, search_bar=search_pass(res), gate=gate_pass(res))
         show(res, a.stage)

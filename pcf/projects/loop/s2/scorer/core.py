@@ -38,7 +38,7 @@ MAX_EXTRAS = 30
 TIMEOUT = 900
 CUT_TOL = 1e-6
 PRIOR = 200.0  # the opponent's pseudo-lines at 50%
-LAM = 300.0  # the ridge penalty on a standardised column (pseudo-lines): 10 to 300 were compared on plants, 300 lost nothing and passed fewest noise columns
+LAM = 300.0  # the ridge penalty on a standardised column (pseudo-lines)
 QUARTER = 0.25
 BREAK_EVEN = 52.4  # win rate needed at -110
 DRAWS = 1000
@@ -257,6 +257,17 @@ def information(F: dict, out: pl.DataFrame) -> np.ndarray:
         if x == "p_over":
             X[:, i] = _logit(np.clip(X[:, i], 0.01, 0.99)) - _logit(F["p0"])
     return X
+
+
+def blank_check(X: np.ndarray, cols: list[str]) -> list[str]:
+    """How much of each column is blank. Refuses a column with nothing to compare (one filled value, or none)."""
+    out = []
+    for i, x in enumerate(cols):
+        g = X[~np.isnan(X[:, i]), i]
+        if len(g) == 0 or g.max() - g.min() < 1e-12:
+            raise Rejected(f"column {x} has {'no values' if len(g) == 0 else 'one value everywhere it is filled'} ({np.isnan(X[:, i]).mean():.0%} blank): nothing to compare. Write 0 where the thing didn't happen.")
+        out.append(f"{x}: {np.isnan(X[:, i]).mean():.0%} blank, {(g != 0).sum()} lines not 0")
+    return out
 
 
 def fit_logit(Z: np.ndarray, y: np.ndarray, off: np.ndarray, lam: float = LAM) -> np.ndarray:

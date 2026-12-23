@@ -1,6 +1,0 @@
-200 random columns, scored like any try (19 copies each).
-search stage (2024): the search bar (gain above 0 and more than 15 of 19 copies) passes 39 of 200
-gate stage (2025 weeks 1-13), read on its own: the gate (gain above 0 and 19 of 19; the card, changed 2026-12-22) passes 4 of 200; 90% interval above 0 as well: 1
-passing the search bar on 2024 and then the gate on 2025: 0 of 200
-mean gain of a random column: search -0.011%, gate -0.007%
-luckiest five on the search stage: #75 +0.042% (19/19) then gate -0.066%; #62 +0.035% (19/19) then gate -0.053%; #178 +0.035% (19/19) then gate -0.045%; #135 +0.033% (19/19) then gate -0.033%; #11 +0.032% (19/19) then gate -0.051%

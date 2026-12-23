@@ -1,6 +1,6 @@
-# Lap 1 data dictionary
+# Data dictionary
 
-Built by `build_data.py` into `<data>/interim/loop_lap1/<stage>/` (never in git). `search` stops after 2024 week 18 and holds no 2025 row. `gate` stops after 2025 week 13. Nothing from 2026 is read: every table read goes through `read_part`, which refuses a season from 2026 on (test: `test_vault_cut_off_in_code`), and the lines are filtered in the scan.
+Built by the scorer's builder into `<data>/interim/loop_s2/<stage>/` (never in git). `search` stops after 2024 week 18 and holds no 2025 row. `gate` stops after 2025 week 13. Nothing from 2026 is read: every table read goes through `read_part`, which refuses a season from 2026 on (test: `test_vault_cut_off_in_code`), and the lines are filtered in the scan.
 
 **One game-week number:** `gw = season * 100 + week` (202409 = 2024 week 9). A try is called once per `gw` with lines.
 
@@ -23,7 +23,7 @@ Built by `build_data.py` into `<data>/interim/loop_lap1/<stage>/` (never in git)
 
 **What is not here:** `qb-talent` (its histories end 2024 as well and are keyed by season, so a 2025 row would be a different column from a 2024 one; add it with a rebuild if a try needs it) and the `p_over` the card's other ideas ask for.
 
-**Which version:** `build_data.py` takes the shipped forecast from the funnel's frozen file (`interim/funnel/final/rows.parquet`, 2016-2024) and refuses to build if that file's `shipped_run` is not `3eb90c49c3e6446b9cea9af222e5184b`, the run `registry.yaml` pins for `player-opportunity` (`history_runs: {1: ...}`) and the participation runs `trees_week 2abc96bc` and `active 1a540654`.
+**Which version:** the scorer's builder takes the shipped forecast from the funnel's frozen file (`interim/funnel/final/rows.parquet`, 2016-2024) and refuses to build if that file's `shipped_run` is not `3eb90c49c3e6446b9cea9af222e5184b`, the run `registry.yaml` pins for `player-opportunity` (`history_runs: {1: ...}`) and the participation runs `trees_week 2abc96bc` and `active 1a540654`.
 
 ## `past` (the file `history.parquet`): every QB, RB, WR and TE player-game, 2016 on, before this week
 
