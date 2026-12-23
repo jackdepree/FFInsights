@@ -31,8 +31,9 @@ def direction(path, stage):
     return res
 
 if __name__ == "__main__":
-    p = Path(sys.argv[1]); stage = sys.argv[2] if len(sys.argv) > 2 else "search"
+    p = Path(sys.argv[1]).resolve(); stage = sys.argv[2] if len(sys.argv) > 2 else "search"
     r = subprocess.run([PY, str(SCORER / "score.py"), str(p), "--stage", stage, "--by", "search-sonnet"], capture_output=True, text=True, cwd=SCORER)
+    if r.returncode: print("score.py failed:", (r.stdout + r.stderr)[-500:]); sys.exit()
     last = json.loads((DATA / "tries.jsonl").read_text().strip().splitlines()[-1])
     if last["status"] != "ok":
         print("NOT OK:", last["status"], (r.stdout + r.stderr)[-600:]); sys.exit()

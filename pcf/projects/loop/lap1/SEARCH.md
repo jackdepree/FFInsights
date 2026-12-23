@@ -27,3 +27,21 @@ Order of work: lines are written **before** each try runs. "Odds" = my chance th
 Not tried: H293b (combine numbers): there is no combine table in the data (dictionary says so). H294's "star-out" reading: the CEO excluded it. I1094's first half (offense repeats more than defense) is a "real" check, not a try.
 
 ## Results
+
+(results of tries 1-18 follow in the final table; written below once all runs are in.)
+
+## Pre-written lines, batch 2 (my own ideas; written before running)
+| # | try | claim | direction | odds (search bar) |
+|---|---|---|---|---|
+| 19 | t19_own_shipped_forecast_vs_line | our shipped targets/carries forecast, turned into yards or catches, against the line (2024 only data: empty on gate) | over when forecast above line | 25% |
+| 20 | t20_own_history_vs_line | his 8-game average against the line | over when above | 18% |
+| 21 | t21_own_hot_hand | last 3 above last 8 | over | 15% |
+| 22 | t22_own_yards_vs_catches_lines | one player's catches line x his yards per catch against his yards line | over for yards if catches line implies more | 22% |
+| 23 | t23_own_game_environment | implied total (pass, catches), spread (rush) | over with more points / bigger favourite for rushing | 18% |
+| 24 | t24_own_snap_trend | snap share last game above his 8-game share | over | 18% |
+| 25 | t25_own_volatility | sd8/line | over (longer tail above the line) | 15% |
+| 26 | t26_own_defenders_out | opponent defenders out | over | 20% |
+| 27 | t27_own_new_situations | rookies under, new veterans over | as stated | 15% |
+| 28 | t28_own_shipped_snap_vs_share | shipped expected snap share above his 8-game | over | 18% |
+| 29 | t29_own_volume_matchup | team attempts/carries + opponent allowed | over | 18% |
+| 30 | t30_own_home_rest | home and rest days | over for home / rest | 12% |
