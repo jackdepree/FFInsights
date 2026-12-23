@@ -1,6 +1,6 @@
-# The pass map (draft 2, 2026-12-23)
+# The pass map (version 1, frozen 2026-12-23)
 
-**Status:** draft 2, with the CEO's five corrections ([`debate/CEO_CORRECTIONS.md`](debate/CEO_CORRECTIONS.md)); waiting for the CEO to say it can be frozen. Written from the CEO's account ([`CEO_ACCOUNT.md`](CEO_ACCOUNT.md)) and a debate between three Sonnet sessions (branches `claude/pass-map-a-efb8f2`, `claude/pass-map-b-11fd86` and `claude/pass-map-c-9e6836`, folder `maps/pass/debate/`). "Kept" is how much of a habit goes with a player who changes teams. **Unseen** means free data can't show it.
+**Status:** frozen 2026-12-23 (the CEO: "yes, we can freeze the draft of the pass map"). Results go in [`FINDINGS.md`](../../FINDINGS.md) and wait for version 2; this page doesn't change. It holds the CEO's five corrections ([`debate/CEO_CORRECTIONS.md`](debate/CEO_CORRECTIONS.md)) and their account of the held ball. Written from the CEO's account ([`CEO_ACCOUNT.md`](CEO_ACCOUNT.md)) and a debate between three Sonnet sessions (branches `claude/pass-map-a-efb8f2`, `claude/pass-map-b-11fd86` and `claude/pass-map-c-9e6836`, folder `maps/pass/debate/`). "Kept" is how much of a habit goes with a player who changes teams. **Unseen** means free data can't show it.
 
 ## In one line
 **A pass is called, armed at the line, then drawn after the snap.** The calls, the protection and the players set the odds. What happens after the snap decides this one play, and most of that doesn't repeat.
@@ -32,6 +32,16 @@ Steps 3, 4 and 5 happen **at the same time**: the rush comes, receivers work to 
 | Play action may make receivers open (H319) | Step 4's owner | Accepted by all; the reason is unproven |
 | Time to throw drives pressure and sacks (H320) | "The clock", its own link | **The one real disagreement.** Side B rejects it as worded; A and C keep it for pressure only, shared with the call. The CEO's version stands as a hunch |
 | The play caller dictates the read order (H321) | Step 5's owner | "Must" softened by all three: Manning changes it, and a coverage can tell a QB to skip a read |
+
+## When the ball is held too long (the CEO, 2026-12-23)
+**Why it happens:** slow routes, a line that is holding up, and an indecisive QB, together. **What it means depends on how it ends** (H323, untested; the blame is the CEO's football, not evidence):
+
+| Ending | Whose, by the CEO | What we can check |
+|---|---|---|
+| Sack | Not said; left open | Little: the time is missing on nearly every sack |
+| Thrown away | Good or bad by the sack it avoided | Yes: price it against what holding longer usually costs |
+| Dropped | It matters; whose not said | Drops are charted from 2022 |
+| Intercepted | The QB (he should have thrown it away) and the receivers (not open); the line did its job | The interception yes; whether anyone was open, no |
 
 ## Where our findings disagree
 1. **Is a QB's sack habit in avoiding pressure or in handling it?** On the old charting it was in handling it (0.48); since 2023 that repeats 0.08 and the habit sits in avoiding it (0.47) (F45). A change in who charts pressure may be why.

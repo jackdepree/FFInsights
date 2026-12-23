@@ -2,7 +2,7 @@
 
 **What a map is:** one page on how a piece of football works, step by step: what happens, who owns it, what we know (with the finding behind it), what free data can't see, and where our findings disagree. It explains; [`FINDINGS.md`](../FINDINGS.md) stays the record. The CEO agreed the first one on 2026-12-23: "Okay, let's do the football map for how a pass works."
 
-**Planned:** pass (now). Later, the CEO's list: runs, defensive pass schemes, defensive run schemes.
+**Done:** the pass map ([`pass/PASS_MAP.md`](pass/PASS_MAP.md), frozen 2026-12-23). **Planned:** Later, the CEO's list: runs, defensive pass schemes, defensive run schemes.
 
 ## How one is made
 1. **Two starts.** Two Sonnet sessions get the same goal and two different, vague starting thoughts. Each reads the findings, ideas and hunches and writes its own case (`<map>/debate/case_a.md`, `case_b.md`) without seeing the other's (the CEO: "2 slightly different and vague prompts, and they should debate each other on where and how to use the data").
