@@ -1,6 +1,6 @@
 # The search loop (W69)
 
-**Status:** accepted 2026-12-22 (the CEO: "We can proceed with the loop format"), on trial for three laps. **Name:** Claude proposed "the scrimmage" (one round = one scrimmage); "lap" until the CEO picks. The proposal and its evidence: [`PROPOSAL.md`](PROPOSAL.md).
+**Status:** accepted 2026-12-22 (the CEO: "We can proceed with the loop format"), on trial for three laps. **Name:** the scrimmage (the CEO, 2026-12-22: "our scrimmage workflow loop"); one round is one scrimmage, and files keep `lap<N>`. **Does it find real edges?** The [hidden test](HIDDEN_TEST.md) says yes for big ones: two of three, no false claims. The proposal and its evidence: [`PROPOSAL.md`](PROPOSAL.md).
 
 **What the CEO asked for, 2026-12-22**
 - "I think we should focus on weekly betting first."
