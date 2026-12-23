@@ -1,7 +1,8 @@
 """I1106: lost snaps come partly back whatever he did with them: more yards than forecast.
 
 His mean offensive snap share over the 8 games before his last 3, minus his mean over those last 3 (0 if it did
-not fall), from games before this one.
+not fall), from games before this one, all in this season. A game missed altogether has no snap row, so it is not
+counted as lost snaps; an early injury exit is.
 """
 
 import numpy as np
@@ -45,10 +46,10 @@ DIRECTION = {"i1106_snap_drop": 1}
 
 
 def columns(data):
-    s = data["snaps"].filter(c("offense_pct").is_not_null()).select("gsis_id", "gw", "offense_pct").sort("gsis_id", "gw")
-    s = s.with_columns(p3=c("offense_pct").rolling_mean(3, min_samples=3).over("gsis_id"),
-                       p8=c("offense_pct").shift(3).rolling_mean(8, min_samples=4).over("gsis_id"))
-    h = s.select("gsis_id", "gw", drop=(c("p8") - c("p3")).clip(0))
-    j = before(data["rows"].select(*K, "gw"), h, tol=10)
-    j = j.with_columns(i1106_snap_drop=c("drop"))
+    s = data["snaps"].filter(c("offense_pct").is_not_null()).select("gsis_id", "gw", "season", "offense_pct").sort("gsis_id", "gw")
+    s = s.with_columns(p3=c("offense_pct").rolling_mean(3, min_samples=3).over("gsis_id", "season"),
+                       p8=c("offense_pct").shift(3).rolling_mean(8, min_samples=4).over("gsis_id", "season"))
+    h = s.select("gsis_id", "gw", drop=(c("p8") - c("p3")).clip(0), last_season="season")
+    j = before(data["rows"].select(*K, "gw", "season"), h, tol=10)
+    j = j.with_columns(i1106_snap_drop=pl.when(c("last_season") == c("season")).then(c("drop")).otherwise(0.0))
     return done(data, j, ["i1106_snap_drop"])

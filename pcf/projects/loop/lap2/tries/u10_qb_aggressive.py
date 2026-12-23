@@ -1,7 +1,7 @@
 """Untouched columns (Next Gen passing): a starter who throws into tight windows gives receivers more yards.
 
 This week's starter (pregame qb_id): his mean Next Gen aggressiveness (share of throws into tight windows) over his
-last 8 games before this one, minus the average over all earlier weeks.
+last 8 games before this one, minus the league's average over the last 32 weeks of play.
 """
 
 import numpy as np
@@ -46,7 +46,7 @@ DIRECTION = {"u_qb_aggressive": 1}
 
 def columns(data):
     n = data["ngs"].filter(c("ngs_pass_aggressiveness").is_not_null()).select(qb_id="gsis_id", gw="gw", v="ngs_pass_aggressiveness")
-    avg = earlier_avg(n.with_columns(all=pl.lit(1)), "v", by="all")
+    avg = n.group_by("gw").agg(w=c("v").mean()).sort("gw").with_columns(avg=c("w").rolling_mean(32, min_samples=1), all=pl.lit(1)).select("all", "gw", "avg")
     h = roll(n, "v", 8, "v8", by="qb_id").select("qb_id", "gw", "v8")
     rows = data["rows"].select(*K, "gw", "team").join(data["pregame"].select("game_id", "team", "qb_id"), on=["game_id", "team"], how="left")
     j = before(rows.with_columns(all=pl.lit(1)), h, by="qb_id", tol=None)

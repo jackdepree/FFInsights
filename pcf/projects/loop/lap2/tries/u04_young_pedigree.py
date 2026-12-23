@@ -44,7 +44,8 @@ DIRECTION = {"u_young_pedigree": 1}
 
 
 def columns(data):
-    r = data["roster"].select("gsis_id", "game_id", "rookie_year", "draft_number").unique(["gsis_id", "game_id"], keep="last", maintain_order=True)
+    r = data["roster"].sort("gsis_id", "gw", "game_id").with_columns(c("draft_number", "rookie_year").forward_fill().over("gsis_id"))
+    r = r.select("gsis_id", "game_id", "rookie_year", "draft_number").unique(["gsis_id", "game_id"], keep="last", maintain_order=True)
     j = data["rows"].select(*K, "season").join(r, on=K, how="left")
     pick = c("draft_number").cast(pl.Float64, strict=False)
     young = (c("season") - c("rookie_year").cast(pl.Int64, strict=False)).is_between(0, 1) & pick.is_not_null()

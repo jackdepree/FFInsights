@@ -1,0 +1,359 @@
+{
+ "H298-completions": {
+  "name": "QB's sack rate last season vs completions per dropback this season",
+  "unit": "per point of last season's sack rate avoided, accuracy held",
+  "n": 159,
+  "effect": 0.007316656631111429,
+  "ci90": [
+   0.003476549769064658,
+   0.01099637924432967
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.0017197495117016147,
+  "plant": 0.01,
+  "planted_effect": 0.01731665663111141,
+  "planted_seen": true
+ },
+ "H298-targets": {
+  "name": "QB's sack rate last season vs targets per drive this season",
+  "unit": "per point of last season's sack rate avoided, accuracy held",
+  "n": 159,
+  "effect": 0.07349933232551131,
+  "ci90": [
+   0.044155408444198546,
+   0.10051124502380208
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.014226330935751704,
+  "plant": 0.2,
+  "planted_effect": 0.27349933232551127,
+  "planted_seen": true
+ },
+ "H298-brady": {
+  "name": "Brady: sack rate and his place among QBs with 200+ dropbacks (0 = fewest)",
+  "by_season": {
+   "2016": [
+    0.033,
+    0.12
+   ],
+   "2017": [
+    0.056,
+    0.39
+   ],
+   "2018": [
+    0.035,
+    0.11
+   ],
+   "2019": [
+    0.04,
+    0.15
+   ],
+   "2020": [
+    0.036,
+    0.17
+   ],
+   "2021": [
+    0.029,
+    0.03
+   ],
+   "2022": [
+    0.029,
+    0.03
+   ]
+  }
+ },
+ "H299-team": {
+  "name": "movers: new team's receivers' openness (year before) vs his openness after, own held",
+  "unit": "yards of separation per yard",
+  "n": 65,
+  "effect": 0.28949017249012216,
+  "ci90": [
+   -0.05016331012421573,
+   0.5751607014593287
+  ],
+  "shuffle_p": 0.24623115577889448,
+  "shuffle_sd": 0.17533392551856636,
+  "plant": 0.3,
+  "planted_effect": 0.5894901724901223,
+  "planted_seen": false
+ },
+ "H299-own": {
+  "name": "movers: his own openness the year before vs after",
+  "unit": "yards per yard",
+  "n": 65,
+  "effect": 0.4274540563660254,
+  "ci90": [
+   0.26659335874093204,
+   0.5923603897205703
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.10808492010150961,
+  "plant": 0.3,
+  "planted_effect": 0.7274540563660253,
+  "planted_seen": true
+ },
+ "H299-kelce": {
+  "name": "Kelce: depth-adjusted separation (yards), its percentile among TEs, team-mates' average",
+  "by_season": {
+   "2016": [
+    -0.12,
+    0.42,
+    0.07
+   ],
+   "2017": [
+    0.15,
+    0.81,
+    0.89
+   ],
+   "2018": [
+    -0.16,
+    0.29,
+    0.56
+   ],
+   "2019": [
+    0.31,
+    0.75,
+    0.26
+   ],
+   "2020": [
+    0.24,
+    0.83,
+    0.89
+   ],
+   "2021": [
+    0.02,
+    0.61,
+    0.65
+   ],
+   "2022": [
+    -0.5,
+    0.14,
+    0.1
+   ]
+  }
+ },
+ "H300-repeats": {
+  "name": "the gap (openness minus target rate, in SDs) one season vs the next",
+  "unit": "SD per SD",
+  "n": 308,
+  "effect": 0.6198408124299488,
+  "ci90": [
+   0.5396101844830721,
+   0.6987862614645142
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.05534139810707307,
+  "plant": 0.2,
+  "planted_effect": 0.8198408124299486,
+  "planted_seen": true
+ },
+ "H300-targets-follow": {
+  "name": "openness this season vs target rate next season, this season's rate held",
+  "unit": "SD of target rate per SD of openness",
+  "n": 308,
+  "effect": 0.0066038891603912445,
+  "ci90": [
+   -0.06398277432779738,
+   0.07694258007992621
+  ],
+  "shuffle_p": 0.8844221105527639,
+  "shuffle_sd": 0.045129735832094696,
+  "plant": 0.15,
+  "planted_effect": 0.1566038891603912,
+  "planted_seen": true
+ },
+ "H300-yards-follow": {
+  "name": "openness this season vs yards per dropback next season, this season's rate held",
+  "unit": "yards per dropback per SD of openness",
+  "n": 308,
+  "effect": -0.007078475606412532,
+  "ci90": [
+   -0.051843704919106774,
+   0.029316096971411576
+  ],
+  "shuffle_p": 0.6934673366834171,
+  "shuffle_sd": 0.023033466941028067,
+  "plant": 0.015,
+  "planted_effect": 0.007921524393587542,
+  "planted_seen": false
+ },
+ "H300-names": {
+  "name": "the CEO's five: percentile of the gap among their position, by season (1 = most open for their targets)",
+  "by_player": {
+   "Travis Kelce": {
+    "2016": 0.35,
+    "2017": 0.33,
+    "2018": 0.06,
+    "2019": 0.4,
+    "2020": 0.17,
+    "2021": 0.35
+   },
+   "Terry McLaurin": {
+    "2019": 0.17,
+    "2020": 0.38,
+    "2021": 0.19
+   },
+   "Jerry Jeudy": {
+    "2020": 0.13,
+    "2021": 0.13
+   },
+   "DeVonta Smith": {
+    "2021": 0.25
+   },
+   "Jaylen Waddle": {
+    "2021": 0.67
+   }
+  }
+ },
+ "H301-depth": {
+  "name": "cushion smaller than his usual vs depth of his targets (same game)",
+  "unit": "air yards per yard closer",
+  "n": 7660,
+  "effect": 0.2769948227653362,
+  "ci90": [
+   0.22808643859211336,
+   0.3283555738255219
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.031046632856172228,
+  "plant": 0.3,
+  "planted_effect": 0.5769948227653362,
+  "planted_seen": true
+ },
+ "H301-huge": {
+  "name": "cushion smaller than his usual vs chance of a 40+ yard catch (same game)",
+  "unit": "chance per yard closer",
+  "n": 7660,
+  "effect": 0.004306090270080455,
+  "ci90": [
+   -0.00021468929891079944,
+   0.0086122139289014
+  ],
+  "shuffle_p": 0.11055276381909548,
+  "shuffle_sd": 0.0028398001095913616,
+  "plant": 0.01,
+  "planted_effect": 0.014306090270080455,
+  "planted_seen": true
+ },
+ "H302-split": {
+  "name": "next game's yards on expected yards (last 8), real yards held: does the split matter",
+  "unit": "yards per expected yard, over real yards",
+  "n": 4468,
+  "effect": 0.2776256609612865,
+  "ci90": [
+   0.15984656301809524,
+   0.413679146205363
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.0423835310064968,
+  "plant": 0.15,
+  "planted_effect": 0.4276256609612868,
+  "planted_seen": true
+ },
+ "H303-next3": {
+  "name": "share of the lost snaps won back over the next 3 games: kept efficiency or target share, minus didn't (drop and level held)",
+  "unit": "share of the drop",
+  "n": 506,
+  "effect": -0.013853642108645897,
+  "ci90": [
+   -0.12375174407969072,
+   0.1121012488758107
+  ],
+  "shuffle_p": 0.9396984924623115,
+  "shuffle_sd": 0.07466857623993013,
+  "plant": 0.1,
+  "planted_effect": 0.08614635789135448,
+  "planted_seen": false
+ },
+ "H303-rest": {
+  "name": "share of the lost snaps won back over the rest of the season: kept efficiency or target share, minus didn't (drop and level held)",
+  "unit": "share of the drop",
+  "n": 506,
+  "effect": -0.05341191417598325,
+  "ci90": [
+   -0.15151302671258263,
+   0.048840697131431104
+  ],
+  "shuffle_p": 0.4271356783919598,
+  "shuffle_sd": 0.06721588874321383,
+  "plant": 0.1,
+  "planted_effect": 0.04658808582401707,
+  "planted_seen": false
+ },
+ "H303-counts": {
+  "name": "events: mean share of the drop won back (next 3 games; rest of season)",
+  "groups": {
+   "not injury, did not keep": [
+    214,
+    0.269,
+    0.336
+   ],
+   "not injury, kept": [
+    292,
+    0.253,
+    0.281
+   ],
+   "injury return, did not keep": [
+    122,
+    0.487,
+    0.492
+   ],
+   "injury return, kept": [
+    174,
+    0.369,
+    0.408
+   ]
+  }
+ },
+ "I1107-repeats": {
+  "name": "zone yards per dropback vs next season's, man figure held",
+  "unit": "yards per yard",
+  "n": 174,
+  "effect": 0.4149536639046817,
+  "ci90": [
+   0.29731142865373555,
+   0.5325391103892129
+  ],
+  "shuffle_p": 0.0,
+  "shuffle_sd": 0.06760405160418283,
+  "plant": 0.15,
+  "planted_effect": 0.5649536639046818,
+  "planted_seen": true
+ },
+ "I1107-movers": {
+  "name": "the same, receivers who changed teams",
+  "unit": "yards per yard",
+  "n": 31,
+  "effect": 0.2681259965694703,
+  "ci90": [
+   -0.22810445605337684,
+   0.6255202385054435
+  ],
+  "shuffle_p": 0.23618090452261306,
+  "shuffle_sd": 0.20785325848389913,
+  "plant": 0.3,
+  "planted_effect": 0.5681259965694703,
+  "planted_seen": false
+ },
+ "I1107-kelce": {
+  "name": "Kelce: percentile among TEs of zone and of man yards per dropback",
+  "by_season": {
+   "2018": [
+    0.96,
+    0.91
+   ],
+   "2019": [
+    0.93,
+    0.93
+   ],
+   "2020": [
+    1.0,
+    0.96
+   ],
+   "2021": [
+    0.87,
+    0.83
+   ]
+  }
+ }
+}

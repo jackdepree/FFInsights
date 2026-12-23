@@ -2,7 +2,8 @@
 
 Only rows where this week's starter (pregame qb_id) is not the QB who threw the most of the team's passes over its
 last 8 games: his mean offensive snap share over his last 4 games minus 4.5 times his mean target share over them
-(4.5 is about the ratio of the two on average). 0 when the QB is the same.
+(4.5 is about the ratio of the two on average), less his position's average of that over all earlier weeks.
+0 when the QB is the same.
 """
 
 import numpy as np
@@ -62,7 +63,9 @@ def columns(data):
     s = s.join(data["stats"].select("gsis_id", "game_id", "target_share"), on=K, how="left").with_columns(c("target_share").fill_null(0))
     s = roll(roll(s, "offense_pct", 4, "o4"), "target_share", 4, "t4")
     h = s.select("gsis_id", "gw", gap=c("o4") - 4.5 * c("t4"))
-    rows = data["rows"].select(*K, "gw", "team").join(data["pregame"].select("game_id", "team", "qb_id"), on=["game_id", "team"], how="left")
-    j = before(before(rows, main, by="team"), h)
-    j = j.with_columns(i1102_role_over_share=pl.when(c("qb_id") != c("main")).then(c("gap")).otherwise(0.0))
+    avg = earlier_avg(h.join(data["snaps"].select("gsis_id", "game_id", "gw"), on=["gsis_id", "gw"], how="inner")
+                      .join(data["rows"].select(*K, "position"), on=K, how="inner"), "gap")
+    rows = data["rows"].select(*K, "gw", "team", "position").join(data["pregame"].select("game_id", "team", "qb_id"), on=["game_id", "team"], how="left")
+    j = before(before(before(rows, main, by="team"), h), avg, by="position", tol=None)
+    j = j.with_columns(i1102_role_over_share=pl.when(c("qb_id") != c("main")).then(c("gap") - c("avg")).otherwise(0.0))
     return done(data, j, ["i1102_role_over_share"])

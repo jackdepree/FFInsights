@@ -1,6 +1,6 @@
 """I1104: a receiver defenders usually play far off gains no more yards than forecast, or fewer. Running backs are left at 0.
 
-His mean Next Gen cushion over his last 8 such games before this one, minus his position's earlier average;
+His mean Next Gen cushion over his last 8 such games before this one, minus his position's average over the last 21 weeks;
 0 without any. The claim says more catches and flat yards; the yards test declares fewer, as H301's twin.
 """
 
@@ -46,7 +46,8 @@ DIRECTION = {"i1104_own_cushion": -1}
 
 def columns(data):
     n = ngs_rec(data).filter(c("position") != "RB").select(*K, "gw", "position", cush="ngs_rec_avg_cushion").drop_nulls()
-    avg = earlier_avg(n, "cush")
+    avg = n.group_by("position", "gw").agg(w=c("cush").mean()).sort("position", "gw")
+    avg = avg.with_columns(avg=c("w").rolling_mean(21, min_samples=1).over("position")).select("position", "gw", "avg")
     h = roll(n, "cush", 8, "c8").select("gsis_id", "gw", "c8")
     j = before(before(data["rows"].select(*K, "gw", "position"), h), avg, by="position", tol=None)
     j = j.with_columns(i1104_own_cushion=pl.when(c("position") == "RB").then(0.0).otherwise(c("c8") - c("avg")))

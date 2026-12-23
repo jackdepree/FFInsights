@@ -1,8 +1,9 @@
 """H297: a QB who has done better under this head coach than he and the coach do apart lifts his receivers.
 
-From earlier seasons' targeted throws: yards a target as receiver + QB + head coach effects (ridge), then the
-mean of what is left over for this week's starter under this week's coach, shrunk toward 0 with 200 throws.
-0 for a pair with no throws in earlier seasons. The number is the team's, shared by its receivers.
+From earlier seasons' targeted throws: a ridge of yards a target on receiver, QB, head coach and QB-coach pair.
+The column is the pair's own effect for this week's starter and coach, and only where the two can be told apart:
+the QB has earlier throws under another coach and the coach with another QB. Everyone else is 0 (a QB who has
+had one coach can't be tested: Purdy and Shanahan among them). The number is the team's.
 """
 
 import numpy as np
@@ -85,12 +86,14 @@ def columns(data):
     for s in sorted(rows["season"].unique().to_list()):
         past = t.filter(c("season") < s)
         part = rows.filter(c("season") == s)
+        d = [0.0] * part.height
         if past.height:
-            res = effects(past, ["rec", "qb", "coach"])[1]
-            pair = past.with_columns(res=pl.Series(res)).group_by(qb_id=c("qb"), coach=c("coach")).agg(s=c("res").sum(), n=pl.len())
-            part = part.join(pair, on=["qb_id", "coach"], how="left")
-            part = part.with_columns(h297_fit=c("s") / (c("n") + 200))
-        else:
-            part = part.with_columns(h297_fit=pl.lit(0.0))
-        out.append(part.select(*K, "h297_fit"))
+            coaches = dict(past.group_by("qb").agg(k=c("coach").n_unique()).iter_rows())
+            qbs = dict(past.group_by("coach").agg(k=c("qb").n_unique()).iter_rows())
+            ok = [coaches[q] > 1 and qbs[h] > 1 for q, h in zip(past["qb"].to_list(), past["coach"].to_list())]
+            past = past.with_columns(pair=pl.when(pl.Series(ok)).then(c("qb") + "|" + c("coach")).otherwise(pl.lit("~none")))
+            eff = effects(past, ["rec", "qb", "coach", "pair"])[0]["pair"]
+            eff.pop("~none", None)
+            d = [float(eff.get(f"{q}|{h}", 0.0)) for q, h in zip(part["qb_id"].to_list(), part["coach"].to_list())]
+        out.append(part.select(K).with_columns(h297_fit=pl.Series(d, dtype=pl.Float64)))
     return done(data, pl.concat(out), ["h297_fit"])

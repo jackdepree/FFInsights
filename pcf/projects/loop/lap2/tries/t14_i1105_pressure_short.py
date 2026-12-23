@@ -1,8 +1,8 @@
 """I1105: when pressure is expected, short-route receivers gain yards and deep ones lose them.
 
 The line expert's pressure forecast for this game, minus its average over earlier weeks, times how much shorter
-than his position's average his targets are thrown (position's earlier mean air yards minus his own over his last
-16 games, per 10 yards). 0 without either (the line ratings start in 2018).
+than all receivers' average his targets are thrown (the earlier mean air yards of every target, backs included, minus
+his own over his last 16 games, pulled toward that mean with 20 targets; per 10 yards). 0 without either (the line ratings start in 2018).
 """
 
 import numpy as np
@@ -51,16 +51,15 @@ def columns(data):
     p = data["plays"].filter((c("pass_attempt") == 1) & c("receiver_player_id").is_not_null() & c("air_yards").is_not_null())
     g = p.group_by("game_id", gsis_id=c("receiver_player_id")).agg(air=c("air_yards").sum(), n=pl.len(),
                                                                    gw=(c("season") * 100 + c("week")).first())
-    pos = data["rows"].select(*K, "position")
-    pa = g.join(pos, on=K, how="inner").group_by("position", "gw").agg(a=c("air").sum(), n=c("n").sum()).sort("position", "gw")
-    pa = pa.with_columns(pavg=c("a").cum_sum().over("position") / c("n").cum_sum().over("position")).select("position", "gw", "pavg")
+    pa = g.group_by("gw").agg(a=c("air").sum(), n=c("n").sum()).sort("gw")
+    pa = pa.with_columns(pavg=c("a").cum_sum() / c("n").cum_sum(), all=pl.lit(1)).select("all", "gw", "pavg")
     g = g.sort("gsis_id", "gw").with_columns(a16=c("air").rolling_sum(16, min_samples=1).over("gsis_id"),
                                              n16=c("n").rolling_sum(16, min_samples=1).over("gsis_id"))
     h = g.select("gsis_id", "gw", "a16", "n16")
     rows = data["rows"].select(*K, "gw", "team", "position").with_columns(all=pl.lit(1))
     j = rows.join(lr.select("game_id", "team", "p"), on=["game_id", "team"], how="left")
     j = before(j, lavg, by="all", tol=None)
-    j = before(j, pa, by="position", tol=None)
+    j = before(j, pa, by="all", tol=None)
     j = before(j, h)
     j = j.with_columns(short=(c("pavg") - (c("a16") + 20 * c("pavg")) / (c("n16") + 20)) / 10)
     j = j.with_columns(i1105_pressure_short=(c("p") - c("avg")) * c("short"))

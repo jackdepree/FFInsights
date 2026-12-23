@@ -45,7 +45,7 @@ DIRECTION = {"u_def_depth_over": 1}
 
 
 def columns(data):
-    p = data["plays"].filter((c("pass_attempt") == 1) & c("air_yards").is_not_null()).select(
+    p = data["plays"].filter((c("pass_attempt") == 1) & c("air_yards").is_not_null() & c("receiver_player_id").is_not_null()).select(
         "game_id", "play_id", "defteam", "air_yards", gw=c("season") * 100 + c("week"))
     p = p.join(data["pressure"].select("game_id", "play_id", "air_yards_exp"), on=["game_id", "play_id"], how="inner")
     g = p.group_by(team=c("defteam"), gw=c("gw")).agg(v=(c("air_yards") - c("air_yards_exp")).mean())

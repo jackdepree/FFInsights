@@ -3,7 +3,8 @@
 Lift: the QB's own effect on yards a target (ridge on all targeted throws of earlier seasons, receivers' own
 effects taken out). The column is this week's starter's lift (pregame qb_id) minus the lift of the QB who threw
 the receiver most of his targets over his last 16 games. 0 if it is the same QB, or he has no targets yet.
-A QB with no earlier-season throws counts as average (0).
+In yards: times his mean targets over his last 8 games with a
+target. 0 too if either QB has no earlier-season throws.
 """
 
 import numpy as np
@@ -99,12 +100,14 @@ def columns(data):
     rows = data["rows"].select(*K, "gw", "season", "team")
     rows = rows.join(data["pregame"].select("game_id", "team", "qb_id"), on=["game_id", "team"], how="left")
     j = before(rows, main_qb(t, 16))
+    tg = t.group_by("rec", "gw").agg(k=pl.len()).rename({"rec": "gsis_id"})
+    j = before(j, roll(tg, "k", 8, "tg8").select("gsis_id", "gw", "tg8"))
     out = []
     for s in sorted(j["season"].unique().to_list()):
         past = t.filter(c("season") < s)
         lift = effects(past, ["rec", "qb"])[0]["qb"] if past.height else {}
         part = j.filter(c("season") == s)
-        d = [lift.get(a, 0.0) - lift.get(b, 0.0) if a and b and a != b else 0.0
-             for a, b in zip(part["qb_id"].to_list(), part["main"].to_list())]
+        d = [float(lift[a] - lift[b]) * (n or 0.0) if a in lift and b in lift and a != b else 0.0
+             for a, b, n in zip(part["qb_id"].to_list(), part["main"].to_list(), part["tg8"].to_list())]
         out.append(part.select(K).with_columns(i1098_lift_change=pl.Series(d, dtype=pl.Float64)))
     return done(data, pl.concat(out), ["i1098_lift_change"])
