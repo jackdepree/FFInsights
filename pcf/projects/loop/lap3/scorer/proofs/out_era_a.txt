@@ -1,0 +1,23 @@
+== team dropbacks in games played against passing snaps, 2017-2022 (no 2023-2024 row) ==
+moves: passing-snap floors 631, target floors 649, in both 603
+moves into 2010-2016: 744; into 2023-2024: 273
+correlation across the same moves, each opponent input and outcome:
+  s_pt 0.99, s_yt 0.99, s_sh 0.76, s_dp 0.99, voe 1.00, s_ps 0.95, s_ys 0.87, log_snaps 0.41, rank1 1.00, rank2 1.00, rank3 1.00, old_lp 1.00, old_ly 1.00, new_lp 0.98, new_ly 0.99, changed_team 0.99, is_te 1.00, is_rb 0.97, y_pts 0.88, y_yds 0.81
+  WR (n 300): s_sh 0.75, s_ps 0.95, s_ys 0.83, y_pts 0.87, y_yds 0.76
+  TE (n 148): s_sh 0.80, s_ps 0.93, s_ys 0.84, y_pts 0.89, y_yds 0.85
+  RB (n 155): s_sh 0.64, s_ps 0.97, s_ys 0.77, y_pts 0.91, y_yds 0.72
+gains of 40 planted columns (0 to 0.4 sd), moves into 2019-2022: r 0.981, rank r 0.967, mean +7.70% (snaps) and +8.74% (dropbacks), ratio 1.13
+[dropbacks: 4s]
+
+== planted: a made-up column's own effect added to both eras' outcomes (10 columns a size) ==
+planted 0.00 sd: found +0.004 sd in 2010-16, -0.000 in 2023-24; gain pooled -0.12%, 2010-16 -0.09%, 2023-24 -0.19%; passes 0%
+planted 0.10 sd: found +0.106 sd in 2010-16, +0.100 in 2023-24; gain pooled +1.05%, 2010-16 +1.11%, 2023-24 +0.87%; passes 50%
+planted 0.20 sd: found +0.208 sd in 2010-16, +0.199 in 2023-24; gain pooled +5.02%, 2010-16 +5.12%, 2023-24 +4.74%; passes 100%
+[planted: 61s]
+
+== traps at the pooled gate ==
+own shrunk points a target: pooled +0.98% (+0.02 to +1.98), copies 19/19, direction wrong | 2010-16 +0.83% (-0.34 to +2.01) | 2023-24 +1.41% (-0.35 to +3.15): fail
+raw points a target: pooled +0.62% (+0.07 to +1.18), copies 19/19, direction wrong | 2010-16 +0.87% (+0.22 to +1.55) | 2023-24 -0.06% (-1.03 to +0.94): fail
+his old team's passing level (I814): pooled -0.00% (-0.00 to +0.00), copies 12/19, direction right | 2010-16 -0.00% (-0.00 to +0.00) | 2023-24 -0.00% (-0.00 to +0.00): fail
+stacked on itself: pooled -0.00% (-0.01 to +0.01), copies 14/19, direction wrong | 2010-16 -0.00% (-0.02 to +0.01) | 2023-24 +0.01% (-0.01 to +0.03): fail
+[traps: 9s]

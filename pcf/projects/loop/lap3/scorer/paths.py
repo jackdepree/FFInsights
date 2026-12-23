@@ -39,6 +39,7 @@ seal()  # any read reaching 2025 raises
 
 HOME = Path(os.environ.get("LAP3_HOME") or DATA / "interim" / "loop_lap3")
 BUILD = HOME / "v1"  # the frozen files; a change to build.py means a new folder, never an overwrite
+OLD_BUILD = HOME / "old_v1"  # the old era's (old_build.py)
 
 FIRST, LAST = 2016, 2024
 # stage -> the last credit season a try is handed, and the seasons scored (credit of s scores s+1)

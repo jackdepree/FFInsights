@@ -1,4 +1,5 @@
-"""Judge 3, pay: does a try's credit add beside what we already ship? Gate passes only.
+"""Judge 3, pay: does a try's credit add beside what we already ship? **Reported only**: nothing passes
+or fails on it. Only a gate pass may run it.
 
 - **VOE sum:** a team's offense EPA over expected a play from last season's rate and the shipped
   quarterback, back and receiver sums, then plus the try's sum (share of plays x last season's value).
@@ -118,7 +119,7 @@ def pay(world: dict, credit: pl.DataFrame, copies: int = core.COPIES, D: dict | 
 
 
 def show(res: dict) -> str:
-    out = []
+    out = ["judge 3 (reported only, no pass rule):"]
     for name, r in res.items():
         g = r["gain"]
         seasons = ", ".join(f"{k} {v:+.2f}" for k, v in r["by_season"].items())

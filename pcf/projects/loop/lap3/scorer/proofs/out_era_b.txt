@@ -1,0 +1,12 @@
+
+== random credit: 1 of 200 passed the pooled gate (0.5%) ==
+interval above zero 1.5%, all copies 5.0%, right direction 53.0%, mean gain -0.110%
+[null: 381s]
+
+== two real pieces: both columns' effects (0.2 sd each) added to the outcomes (10 pairs) ==
+first alone              pooled gate gain +4.89%, passes 100% | search gain +4.57%, passes 100%
+second alone             pooled gate gain +5.27%, passes 100% | search gain +4.47%, passes 100%
+second on top of first   pooled gate gain +5.64%, passes 100% | search gain +4.96%, passes 100%
+first on top of second   pooled gate gain +5.26%, passes 100% | search gain +5.05%, passes 100%
+[stack: 95s]
+

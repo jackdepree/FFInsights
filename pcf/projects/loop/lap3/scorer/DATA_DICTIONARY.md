@@ -58,6 +58,18 @@ A player on the field may be blocking, not running a route: free data can't say.
 except that height and weight are today's listed values. `name` is for reading your own output:
 **don't choose a measure from names** (the card).
 
+## The old seasons (the gate only)
+
+At the gate the try also runs on 2009-2021, to forecast moves into 2010-2016 (the README). Same
+three tables, same columns, with these differences:
+
+| | What's different |
+|---|---|
+| Coverage, charting, on-field lists (`man`, `man_centred`, `coverage`, `catchable`, `contested`, `dropped`, `created_catch`, `offense_players`, `defense_players`) | blank in every season, 2016-2021 included |
+| `snaps` | one row for every dropback of his team in a game he played, **whether or not he was on the field**; position from the weekly roster |
+| `epa_over_sit`, `voe_outcome`, `pcf_cp`, `pcf_xyac`, 2009-2015 | rebuilt, every model fit on earlier seasons only: the situation model on the six before, the luck smoothing on up to six from 2006, completion and yards after on up to ten from 2006. 2016 rebuilt this way matches `epa_over_sit` and `pcf_cp` exactly and `voe_outcome` at r 0.9997 |
+| Targets | 2009 on; a few percent of attempts name no receiver and aren't here |
+
 ## What none of these say
 
 Who covered whom, routes run by players who weren't thrown to, separation (Next Gen has it only for

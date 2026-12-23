@@ -1,0 +1,8 @@
+
+== --thin: moves into 2023-2024, weights cross-fit by player ==
+planted 0.00 sd (20 columns): found -0.016 sd, gain -0.85%, passes 0%
+planted 0.20 sd (20 columns): found +0.181 sd, gain +4.32%, passes 50%
+planted 0.30 sd (20 columns): found +0.281 sd, gain +10.40%, passes 95%
+planted 0.45 sd (20 columns): found +0.430 sd, gain +21.70%, passes 100%
+random credit: 0 of 200 passed (0.0%)
+[thin: 159s]

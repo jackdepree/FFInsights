@@ -21,7 +21,7 @@ import core
 
 c = pl.col
 KEYS = core.KEYS
-SEASONS = 9  # 2016..2024
+FIRST, SEASONS = 2016, 9  # the span `_ar1` and `_truth_rows` cover unless told otherwise
 BASE_SHARE = {"WR": 1.0, "TE": 0.8, "RB": 0.6, "QB": 0.02}
 OUTCOMES = ["complete", "interception", "yards", "air_yards", "yac", "first_down", "epa", "pcf_cp", "pcf_xyac",
             "pass_location", "pass_length", "epa_over_sit", "voe_outcome", "catchable", "contested", "dropped", "created_catch"]  # fmt: skip
@@ -29,10 +29,10 @@ EARN, PLACE, CATCH, YAC_YARDS, TEAM = 0.5, 0.5, 0.5, 1.5, 0.15
 TRUTH = {"v": {"rec": "rec", "qb": "qb"}, "stages": {"rec": "composite", "qb": "place"}}  # the column that is each job's truth
 
 
-def _ar1(rng: np.random.Generator, n: int, rho) -> np.ndarray:
-    t = np.zeros((n, SEASONS))
+def _ar1(rng: np.random.Generator, n: int, rho, seasons: int = SEASONS) -> np.ndarray:
+    t = np.zeros((n, seasons))
     t[:, 0] = rng.standard_normal(n)
-    for s in range(1, SEASONS):
+    for s in range(1, seasons):
         t[:, s] = rho * t[:, s - 1] + np.sqrt(1 - rho**2) * rng.standard_normal(n)
     return t
 
@@ -83,9 +83,9 @@ def league_v(world: dict, seed: int) -> dict:
     return _world(world, made, truth, TRUTH["v"])
 
 
-def _truth_rows(ids: list[str], names: list[str], mats: list[np.ndarray]) -> pl.DataFrame:
-    n = len(ids)
-    out = {"gsis_id": np.repeat(ids, SEASONS), "season": np.tile(np.arange(2016, 2016 + SEASONS, dtype=np.int32), n)}
+def _truth_rows(ids: list[str], names: list[str], mats: list[np.ndarray], first: int = FIRST) -> pl.DataFrame:
+    n, span = len(ids), mats[0].shape[1]
+    out = {"gsis_id": np.repeat(ids, span), "season": np.tile(np.arange(first, first + span, dtype=np.int32), n)}
     for name, m in zip(names, mats, strict=True):
         out[name] = m.ravel()
     return pl.DataFrame(out)
@@ -138,11 +138,13 @@ def league_stages(world: dict, seed: int, skill: float = 1.0, team: float = TEAM
     sn = world["snaps"]
     ids, ix = _ids(t["passer_id"], sn["gsis_id"], t["receiver_id"])
     n = len(ids)
-    earn, catch, yac_t = (_ar1(rng, n, 0.95) for _ in range(3))
-    place = _ar1(rng, n, 0.7)
+    first = int(t["season"].min())
+    span = int(t["season"].max()) - first + 1
+    earn, catch, yac_t = (_ar1(rng, n, 0.95, span) for _ in range(3))
+    place = _ar1(rng, n, 0.7, span)
     teams, tix = _ids(t["team"])
-    scheme = _ar1(rng, len(teams), 0.6)
-    season = t["season"].to_numpy() - 2016
+    scheme = _ar1(rng, len(teams), 0.6, span)
+    season = t["season"].to_numpy() - first
     tm = _codes(t["team"], tix)
     team_fx = team * scheme[tm, season]
 
@@ -201,7 +203,7 @@ def league_stages(world: dict, seed: int, skill: float = 1.0, team: float = TEAM
     made = made.join(sit, on=["season", "down"], how="left", maintain_order="left").with_columns(epa_over_sit=c("epa") - c("sit"), voe_outcome=c("epa") - c("sit")).drop("sit")
     made = _new_player_columns(made, world)
     total = _value_truth(model, R, earn, catch, yac_t, world, ids, skill)
-    truth = _truth_rows(ids, ["earn", "catch", "yac", "composite", "place"], [earn, catch, yac_t, total, place])
+    truth = _truth_rows(ids, ["earn", "catch", "yac", "composite", "place"], [earn, catch, yac_t, total, place], first)
     return _world(world, made, truth, TRUTH["stages"])
 
 

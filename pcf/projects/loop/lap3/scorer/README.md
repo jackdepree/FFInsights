@@ -3,7 +3,8 @@
 A try is one small script that gets play-level passing data through a season and returns credit
 for passers and receivers. The scorer runs it walk-forward and says how good that credit is.
 What has been proved about the scorer, and what hasn't, is in [PROOF.md](PROOF.md). The data is in
-[DATA_DICTIONARY.md](DATA_DICTIONARY.md).
+[DATA_DICTIONARY.md](DATA_DICTIONARY.md). Build the frozen files once: `python build.py`, then
+`python old_build.py` (the gate does both if they're missing).
 
 ## Write a try
 
@@ -40,11 +41,11 @@ Run from this folder with the project's Python (`PYTHONIOENCODING=utf-8`).
 | Command | What it does |
 |---|---|
 | `python score.py TRY.py` | search: s+1 = 2019-2022 |
-| `python score.py TRY.py --gate` | gate: 2023-2024. Only the exact file that passed search |
+| `python score.py TRY.py --gate` | gate: moves into 2023-2024 pooled with 2010-2016. Only the exact file that passed search |
 | `python score.py TRY.py --with A.py B.py` | A and B join the opponent: the try must add to them |
 | `... --with A.py --drop-each` | each piece taken out once from the finished stack |
 | `python score.py TRY.py --thin` | designs needing the catchable flag (no credit before 2022): 2023-2024, weights cross-fit by player, flagged thin |
-| `python pay.py TRY.py` | judge 3, only after a gate pass |
+| `python pay.py TRY.py` | judge 3, only after a gate pass. **Reported only** |
 
 There are **four gate looks** in all (the stack and three single pieces); a thin run is one of them.
 Every run is logged in `pcf/data/interim/loop_lap3/tries.jsonl`.
@@ -56,7 +57,8 @@ Every run is logged in `pcf/data/interim/loop_lap3/tries.jsonl`.
   next season (the mean of the two). "Copies" are the same credit swapped among players of the same
   position and similar volume.
   - Search passes with a gain above zero, 16 of 19 copies and the right direction.
-  - The gate needs the 90% interval above zero, all 19 copies and the right direction.
+  - The gate pools two eras (below). It needs the pooled 90% interval above zero, all 19 copies,
+    the right direction, and neither era's own interval entirely below zero. Both eras are printed.
 - **Team he left, absences, off the field:** shown, not deciding.
 - **Credit splits:** the passer/receiver split on a contested catch, on an uncontested catchable
   catch, and on an uncatchable incompletion (who carries the loss). Printed only: they never pass or
@@ -66,6 +68,33 @@ Every run is logged in `pcf/data/interim/loop_lap3/tries.jsonl`.
   a passing snap. `v` is WAR's league (one talent a player); `stages` plants earning the throw,
   catching, yards after and ball placement apart. `composite` is a receiver's true points a passing
   snap over a replacement.
+
+## The gate's two eras
+
+The gate's 273 moves into 2023-2024 only saw large effects, so it adds 744 moves into 2010-2016.
+Search never prints anything about them, except a refusal.
+
+| | 2023-2024 ("new") | 2010-2016 ("old") |
+|---|---|---|
+| Rate denominator (credit, opponent, outcome) | passing snaps | **his team's dropbacks in the games he played** |
+| Who's in | 100+ snaps before, 50+ after | 12+ targets before, 6+ after |
+| Weights | fit on earlier moves | fit on moves into 2018-2022 measured the same way, never on a player being scored (10 folds of players); 2017 left out |
+| Try is handed | 2016 to the season it credits | 2009 to the season it credits |
+
+- **He played a game** when the weekly roster lists him active (not "I01", inactive) or play-by-play
+  names him in it. Against snap counts for 2013-2015 this finds 99% of games with 10+ offense snaps;
+  the roster alone finds 87-91%, because it often says injured reserve for weeks he played.
+- In the old world `data["snaps"]` has a row for **every team dropback in a game he played**, so
+  the same file runs. `targeted` is right; "on the field" is not.
+- **Pooling:** each era's squared errors are divided by that era's mean error without the try, for
+  points and yards apart. That removes units, so the pooled gain is the two gains weighted by moves.
+  Players are drawn whole across eras; each copy swaps credit in both.
+- **Flagged tries are judged on 2023-2024 alone,** as before. A try is flagged when it names a
+  coverage, charting or on-field column; sets `NEW_ERA_ONLY = True`; fails or is blank on the old
+  seasons; or its credit under the two denominators agrees less than r 0.70 (2017-2021). **If your
+  design uses who was on the field play by play** (an on-off split from `data["snaps"]`), set
+  `NEW_ERA_ONLY = True`: the scorer can't see that from the file.
+- Team he left, absences and off the field stay on 2023-2024. So does `--thin`.
 
 ## A worked example (made up)
 

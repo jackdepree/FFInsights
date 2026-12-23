@@ -1,0 +1,10 @@
+
+== smallest gain the pooled gate passes 80% of the time (100 columns a size) ==
+planted 0.06 sd: mean gain pooled +0.44% (2010-16 +0.46, 2023-24 +0.40), passes 31%
+planted 0.08 sd: mean gain pooled +0.87% (2010-16 +0.90, 2023-24 +0.81), passes 43%
+planted 0.10 sd: mean gain pooled +1.42% (2010-16 +1.45, 2023-24 +1.34), passes 60%
+planted 0.12 sd: mean gain pooled +2.08% (2010-16 +2.12, 2023-24 +1.97), passes 79%
+planted 0.14 sd: mean gain pooled +2.85% (2010-16 +2.89, 2023-24 +2.72), passes 86%
+planted 0.16 sd: mean gain pooled +3.71% (2010-16 +3.77, 2023-24 +3.57), passes 94%
+SMALLEST SEEN 80% of the time: pooled gain about +2.19% (planted 0.123 sd), interpolated
+[power: 1023s]

@@ -23,6 +23,7 @@ import polars as pl
 
 import change
 import core
+import era
 import league
 
 c = pl.col
@@ -148,6 +149,16 @@ def score(path: Path, stage: str = "search", with_: list[Path] | None = None, dr
     mv = change.moves(field, stack, this, seasons, copies, thin)
     res["moves"] = mv
     res["passed"] = core.passes(mv, stage)
+    old = None
+    if stage == "gate":
+        try:
+            old = old_era([*stack_paths, path], [*stack, this], world)
+            opieces = old["pieces"]
+            res["pooled"] = era.pooled(field, stack, this, old["field"], opieces[:-1], opieces[-1], seasons, copies)
+            res["pooled"]["agreement"] = old["agreement"]
+            res["passed"] = era.passes(res["pooled"])
+        except era.Flagged as e:
+            res["flagged"] = str(e)
     if not thin:
         res["team_left"] = change.left(field, stack, this, seasons, copies)
         res["absences"] = change.Absences(world, field).score(stack, this, seasons, copies)
@@ -158,16 +169,34 @@ def score(path: Path, stage: str = "search", with_: list[Path] | None = None, dr
         names = [*[p.name for p in stack_paths], path.name]
         res["drop_each"] = {}
         for i, (name, piece) in enumerate(zip(names, pieces, strict=True)):
-            r = change.moves(field, pieces[:i] + pieces[i + 1 :], piece, seasons, copies, thin)
+            rest = pieces[:i] + pieces[i + 1 :]
+            if "pooled" in res:
+                o = old["pieces"]
+                r = era.pooled(field, rest, piece, old["field"], o[:i] + o[i + 1 :], o[i], seasons, copies)
+            else:
+                r = change.moves(field, rest, piece, seasons, copies, thin)
             res["drop_each"][name] = {k: r[k] for k in ("gain", "copies_beaten", "direction_ok")}
     if leagues:
         res["league"] = league.judge1(path, world, st["credit_last"])
     res["seconds"] = round(time.time() - t0, 1)
     if log:
+        decided = res.get("pooled", mv)
         core.append({"sha": sha, "stage": stage, "stack": stack_shas, "passed": res["passed"], "name": path.name, "idea": idea,
-                     "gain": mv["gain"], "copies_beaten": mv["copies_beaten"], "scorer": core.scorer_hash(),
+                     "gain": decided["gain"], "copies_beaten": decided["copies_beaten"], "flagged": res.get("flagged"), "scorer": core.scorer_hash(),
                      "data": world["hash"], "time": time.strftime("%F %T")})  # fmt: skip
     return res
+
+
+def old_era(paths_: list[Path], pieces: list, world: dict) -> dict:
+    """Every piece's credit in the old world. Raises `era.Flagged` if one of them can't use it."""
+    field = era.Era(era.world())
+    out, agree = [], []
+    for p, (tag, cr, _) in zip(paths_, pieces, strict=True):
+        ocr, r = era.credit(p, field, cr, world)
+        use = bool(getattr(core.load_try(p), "USE_STAGES", False))
+        out.append((tag, ocr, change.columns(ocr, use)))
+        agree.append(r)
+    return {"field": field, "pieces": out, "agreement": min(agree)}
 
 
 def _line(label: str, r: dict) -> str:
@@ -186,7 +215,17 @@ def _line(label: str, r: dict) -> str:
 def report(res: dict) -> str:
     out = [f"{res['name']} [{res['sha']}] {res['stage']}{' (THIN: two seasons, weights cross-fit by player)' if res['thin'] else ''}: {res['idea']}"]
     out += ["  " + x for x in res["checks"]]
-    out.append(_line("MOVES (decides)", res["moves"]) + f"; points/yards apart {res['moves']['by_target'][0]:+.2f} / {res['moves']['by_target'][1]:+.2f}")
+    label = "MOVES (decides)"
+    if "pooled" in res:
+        p = res["pooled"]
+        g = p["gain"]
+        out.append(f"MOVES, BOTH ERAS (decides): gain {g[0]:+.2f}% (90% {g[1]:+.2f} to {g[2]:+.2f}), beats {p['copies_beaten']} of {p['copies']} copies, "
+                   f"direction {'right' if p['direction_ok'] else 'wrong'}, n {p['n']}")  # fmt: skip
+        out.append(_line(f"  2010-2016 (no passing snaps; credit agrees r {p['agreement']:.2f})", p["old"]))
+        label = "  2023-2024"
+    elif "flagged" in res:
+        out.append(f"FLAGGED, judged on 2023-2024 alone: {res['flagged']}")
+    out.append(_line(label, res["moves"]) + f"; points/yards apart {res['moves']['by_target'][0]:+.2f} / {res['moves']['by_target'][1]:+.2f}")
     if "team_left" in res:
         out.append(_line("team he left", res["team_left"]))
         a = res["absences"]

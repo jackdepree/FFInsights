@@ -159,12 +159,12 @@ def differs(full: pl.DataFrame, part: pl.DataFrame, season: int) -> str | None:
     return None
 
 
-def walk_forward(path: Path, world: dict, last: int) -> pl.DataFrame:
+def walk_forward(path: Path, world: dict, last: int, first: int = paths.FIRST) -> pl.DataFrame:
     """Each season's credit from a run that was handed nothing later. Then the run on everything
     (through `last`) must give the same values for every earlier season: anything that changes
     when later plays are removed is refused."""
     parts, full = [], None
-    for s in range(paths.FIRST, last + 1):
+    for s in range(first, last + 1):
         got = tidy(load_try(path).credit(view(world, s)), s)
         parts.append((s, got))
         full = got
@@ -176,10 +176,10 @@ def walk_forward(path: Path, world: dict, last: int) -> pl.DataFrame:
     return pl.concat([got.filter(c("season") == s) for s, got in parts], how="diagonal_relaxed")
 
 
-def checks(credit: pl.DataFrame, world: dict, seasons: range) -> list[str]:
+def checks(credit: pl.DataFrame, world: dict, seasons: range, floor: int = 100) -> list[str]:
     """Refuses blank, constant or mostly missing credit on receivers with 100+ passing snaps."""
     s = world["snaps"].filter(c("season").is_in(list(seasons)) & c("position").is_in(RECEIVERS))
-    rec = s.group_by("gsis_id", "season").agg(n=pl.len()).filter(c("n") >= 100)
+    rec = s.group_by("gsis_id", "season").agg(n=pl.len()).filter(c("n") >= floor)
     j = rec.join(credit, on=KEYS, how="left")
     out = []
     for x in [x for x in credit.columns if x not in (*KEYS, "sd")]:
@@ -316,6 +316,6 @@ def read_log() -> list[dict]:
 
 def scorer_hash() -> str:
     h = hashlib.sha256()
-    for f in ("score.py", "core.py", "change.py", "league.py", "build.py", "paths.py", "pay.py"):
+    for f in ("score.py", "core.py", "change.py", "league.py", "build.py", "old_build.py", "era.py", "paths.py", "pay.py"):
         h.update((paths.HERE / f).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:12]

@@ -59,11 +59,12 @@ def facts(world: dict) -> dict:
     return {"players": p, "levels": lvl, "qb": qb, "games": games}
 
 
-def pairs(world: dict, F: dict) -> pl.DataFrame:
+def pairs(world: dict, F: dict, floors: tuple = ("snaps", FLOOR_BEFORE, FLOOR_AFTER)) -> pl.DataFrame:
     """One row per receiver and season pair (s, s+1), with the opponent's inputs as of s."""
     p, lvl, qb = F["players"], F["levels"], F["qb"]
-    a = p.filter(c("snaps") >= FLOOR_BEFORE)
-    b = p.filter(c("snaps") >= FLOOR_AFTER).select(
+    size, before, after = floors
+    a = p.filter(c(size) >= before)
+    b = p.filter(c(size) >= after).select(
         "gsis_id", season=c("season") - 1, team_n="team", snaps_n="snaps", y_pts=c("pts") / c("snaps"), y_yds=c("yds") / c("snaps"))
     j = a.join(b, on=KEYS)
     j = j.join(lvl.select("team", "season", old_lp="lp", old_ly="ly"), on=["team", "season"], how="left")
@@ -109,7 +110,7 @@ def attach(frame: pl.DataFrame, credits: Sequence[tuple[str, pl.DataFrame, list[
 
 # ---------------------------------------------------------------- the moves (and the generic walk)
 def walk(d: pl.DataFrame, base: list[str], extra: list[str], ys: list[str], w: str, seasons: Sequence[int],
-         y_add: np.ndarray | None = None, folds: np.ndarray | None = None) -> dict:  # fmt: skip
+         y_add: np.ndarray | None = None, folds: np.ndarray | None = None, cuts: list | None = None) -> dict:  # fmt: skip
     """For each target season t, fit on earlier t and forecast t, without and with `extra`.
     With `folds` (thin mode: too few seasons for that), fit on the other players of the scored
     seasons instead.
@@ -128,7 +129,9 @@ def walk(d: pl.DataFrame, base: list[str], extra: list[str], ys: list[str], w: s
     f1 = np.zeros_like(Y)
     coefs, rows = [], np.zeros(d.height, bool)
     scored = np.isin(t, list(seasons))
-    if folds is None:
+    if cuts is not None:
+        pass  # the caller's own (fitted rows, forecast rows)
+    elif folds is None:
         cuts = [((t < s) & (t >= TRAIN_FIRST), t == s) for s in seasons]
     else:
         cuts = [(scored & (folds != k), scored & (folds == k)) for k in np.unique(folds)]
@@ -170,9 +173,9 @@ def score(d: pl.DataFrame, run: dict, extra: list[str], want: int, group: str, t
 class Field:
     """The moves' rows with the opponent's columns, and whatever earlier tries are stacked."""
 
-    def __init__(self, world: dict, F: dict | None = None):
+    def __init__(self, world: dict, F: dict | None = None, **kw):
         self.F = F or facts(world)
-        self.pairs = pairs(world, self.F)
+        self.pairs = pairs(world, self.F, **kw)
         self.moves = self.pairs.filter(c("moved"))
         self.pos = self.F["players"].select(*KEYS, "pos")
         self.vol = core.volumes(world)
