@@ -38,7 +38,7 @@ The CEO: "leverage our knowledge base of failed and successful ideas and hunches
 Two-way player and team models (F652, F752). The learned credit engine and the credit policy (I810, I814). The neural nets that split credit (I845, I849). Success instead of points added (F35). A play outcome rebuilt from parts for the roster test (I446). Leverage weights (F738). Boosted trees on VOE's sums (F447).
 
 ## The tries
-1. **The CEO's beliefs:** H304 (40%: skill, not body, in rookies), H305 (20%: fast and slender beats zone), H306 (30%: slender fails against man, by earning fewer throws), H307 (25%: some credit is the role's, and the replacement inherits it), and H301 again (20%: close man coverage brings the deep shot). Football checks first, then as inputs.
+1. **The CEO's beliefs:** H304 (40%: skill, not body, in rookies), H305 (20%: fast and slender beats zone), H306 (30%: slender fails against man, by earning fewer throws), H307 (25%: some credit is the role's, and the replacement inherits it), and H301 again (20%: close man coverage brings the deep shot). Added 2026-12-23, before any try: H308 (an open receiver earned it, the coverage pays) and H309 (a miss to an open man is the quarterback's). Both are rules inside the catch chain, so each is tried as a version of it. Football checks first, then as inputs.
 2. **Designs:** the catch chain (I1108); learned profiles (I1109, the exploratory one).
 3. **Transformations:** which version of a play's result shows skill best (I1112).
 4. **Plain twins:** I1110, I1111, I1113.
@@ -66,7 +66,7 @@ Search 2019-2022, gate 2023-2024. The exam is 2026, once. Designs needing the ca
 - What the judges can see is measured before the odds are final.
 
 ## A football check on the numbers (not a pass rule)
-The CEO, on a perfect throw to a covered receiver who catches it: "I would credit most of credit to the qb because the receiver did not make it an easy throw." Every design prints its split on contested catches. A design that gives the receiver most of it gets a second look.
+The CEO, on a perfect throw to a covered receiver who catches it: "I would credit most of credit to the qb because the receiver did not make it an easy throw." Every design prints its split on contested catches. A design that gives the receiver most of it gets a second look. Two more, from the CEO's next answer: on an **uncontested catch** the receiver should get most of the credit, and on an **uncatchable throw** the quarterback should take the loss and the receiver about nothing.
 
 The CEO's names (Beckham, St. Brown, McLaurin) are descriptions and never choose a measure. Two of them ran under 4.40, so they are gifted as well as skilled.
 
