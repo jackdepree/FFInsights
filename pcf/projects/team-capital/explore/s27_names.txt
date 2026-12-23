@@ -1,0 +1,71 @@
+
+2022, furthest ABOVE the forecast
+  Russell Wilson (QB, Broncos, 5 yr, $49.0M): 23.5% of the cap against B's 12.9 (+10.6); 2021: 70% of snaps, value 20 of 76 | 2022: 86% of snaps, value 30 of 85 | 2023: 84% of snaps, value 21 of 80
+  Aaron Rodgers (QB, NYJ/GB, 3 yr, $50.3M): 24.1% of the cap against B's 15.9 (+8.2); 2021: 87% of snaps, value 3 of 76 | 2022: 96% of snaps, value 19 of 85 | 2023: 0% of snaps, value 57 of 80
+  Bradley Chubb (ED, Dolphins, 5 yr, $22.0M): 10.6% of the cap against B's 2.6 (+8.0); 2021: 24% of snaps, value 68 of 196 | 2022: 67% of snaps, value 8 of 195 | 2023: 75% of snaps, value 15 of 195
+
+2022, furthest BELOW the forecast
+  Jimmy Garoppolo (QB, 49ers, 1 yr, $7.0M): 3.4% of the cap against B's 14.8 (-11.4); 2021: 81% of snaps, value 10 of 76 | 2022: 55% of snaps, value 11 of 85 | 2023: 29% of snaps, value 39 of 80
+  Teddy Bridgewater (QB, Dolphins, 1 yr, $6.5M): 3.1% of the cap against B's 13.3 (-10.2); 2021: 75% of snaps, value 12 of 76 | 2022: 13% of snaps, value 40 of 85 | 2023: 0% of snaps
+  Terrell Edmunds (S, Steelers, 1 yr, $2.5M): 1.2% of the cap against B's 7.6 (-6.4); 2021: 102% of snaps, value 35 of 172 | 2022: 80% of snaps, value 96 of 163 | 2023: 43% of snaps, value 81 of 170
+
+2023, furthest ABOVE the forecast
+  Lamar Jackson (QB, Ravens, 5 yr, $52.0M): 23.1% of the cap against B's 11.6 (+11.5); 2022: 65% of snaps, value 21 of 85 | 2023: 93% of snaps, value 12 of 80 | 2024: 97% of snaps, value 1 of 78
+  Jalen Hurts (QB, Eagles, 5 yr, $51.0M): 22.7% of the cap against B's 13.5 (+9.2); 2022: 92% of snaps, value 10 of 85 | 2023: 98% of snaps, value 9 of 80 | 2024: 84% of snaps, value 16 of 78
+  Joe Burrow (QB, Bengals, 5 yr, $55.0M): 24.5% of the cap against B's 17.4 (+7.1); 2022: 98% of snaps, value 4 of 85 | 2023: 54% of snaps, value 20 of 80 | 2024: 102% of snaps, value 3 of 78
+
+2023, furthest BELOW the forecast
+  Terrell Edmunds (S, PHI/TEN, 1 yr, $2.0M): 0.9% of the cap against B's 8.2 (-7.3); 2022: 80% of snaps, value 96 of 163 | 2023: 43% of snaps, value 81 of 170 | 2024: 6% of snaps, value 80 of 159
+  Donovan Smith (LT, Chiefs, 1 yr, $3.0M): 1.3% of the cap against B's 8.5 (-7.2); 2022: 81% of snaps, value 15 of 80 | 2023: 67% of snaps, value 12 of 76 | 2024: no snaps
+  Carson Wentz (QB, Rams, 1 yr, $1.3M): 0.6% of the cap against B's 7.1 (-6.5); 2022: 46% of snaps, value 41 of 85 | 2023: 6% of snaps, value 40 of 80 | 2024: 3% of snaps, value 60 of 78
+
+2024, furthest ABOVE the forecast
+  Jordan Love (QB, Packers, 4 yr, $55.0M): 21.5% of the cap against B's 10.5 (+11.0); 2023: 97% of snaps, value 4 of 80 | 2024: 78% of snaps, value 13 of 78 | 2025: -
+  Dak Prescott (QB, Cowboys, 4 yr, $60.0M): 23.5% of the cap against B's 16.6 (+6.9); 2023: 100% of snaps, value 2 of 80 | 2024: 45% of snaps, value 33 of 78 | 2025: -
+  Alim McNeill (IDL, Lions, 4 yr, $24.2M): 9.5% of the cap against B's 3.5 (+6.0); 2023: 50% of snaps, value 129 of 213 | 2024: 57% of snaps, value 12 of 213 | 2025: -
+
+2024, furthest BELOW the forecast
+  Russell Wilson (QB, Steelers, 1 yr, $1.2M): 0.5% of the cap against B's 9.6 (-9.1); 2023: 84% of snaps, value 21 of 80 | 2024: 65% of snaps, value 22 of 78 | 2025: -
+  Jake Browning (QB, Bengals, 2 yr, $1.0M): 0.4% of the cap against B's 6.0 (-5.6); 2023: 42% of snaps, value 19 of 80 | 2024: 0% of snaps | 2025: -
+  Daniel Jones (QB, Vikings, 1 yr, $1.1M): 0.4% of the cap against B's 5.9 (-5.5); 2023: 29% of snaps, value 77 of 80 | 2024: 61% of snaps, value 36 of 78 | 2025: -
+
+all 2022-2024 veteran deals by fifth of the surprise (below to above): snap share the season before -> the signing season:
+       cap_pct     B   sn1    sn
+fifth                           
+0         1.47  3.05  0.58  0.38
+1         0.84  1.18  0.27  0.20
+2         0.49  0.62  0.11  0.09
+3         0.84  0.83  0.18  0.18
+4         4.65  3.10  0.49  0.51
+
+the same without quarterbacks
+
+2022, furthest ABOVE
+  Bradley Chubb (ED, Dolphins, 5 yr, $22.0M): 10.6% against 2.6 (+8.0); 2021: 24% of snaps, value 68 of 196 | 2022: 67% of snaps, value 8 of 195 | 2023: 75% of snaps, value 15 of 195
+  Jaire Alexander (CB, Packers, 4 yr, $21.0M): 10.1% against 3.3 (+6.8); 2021: 20% of snaps, value 196 of 238 | 2022: 81% of snaps, value 226 of 238 | 2023: 40% of snaps, value 74 of 235
+  A.J. Brown (WR, Eagles, 4 yr, $25.0M): 12.0% against 5.7 (+6.3); 2021: 54% of snaps, value 28 of 232 | 2022: 90% of snaps, value 9 of 231 | 2023: 91% of snaps, value 8 of 215
+
+2022, furthest BELOW
+  Terrell Edmunds (S, Steelers, 1 yr, $2.5M): 1.2% against 7.6 (-6.4); 2021: 102% of snaps, value 35 of 172 | 2022: 80% of snaps, value 96 of 163 | 2023: 43% of snaps, value 81 of 170
+  Connor Williams (C, Dolphins, 2 yr, $7.0M): 3.4% against 7.6 (-4.2); 2021: 84% of snaps, value 3 of 66 | 2022: 95% of snaps, value 7 of 55 | 2023: 44% of snaps, value 13 of 58
+  Alex Mack (C, 49ers, 2 yr, $1.1M): 0.5% against 4.5 (-4.0); 2021: 96% of snaps, value 6 of 66 | 2022: no snaps | 2023: no snaps
+
+2023, furthest ABOVE
+  Rashan Gary (ED, DAL/GB, 4 yr, $24.0M): 10.7% against 5.6 (+5.1); 2022: 34% of snaps, value 54 of 195 | 2023: 53% of snaps, value 167 of 195 | 2024: 58% of snaps, value 15 of 212
+  Tytus Howard (RT, CLE/HOU, 3 yr, $18.7M): 8.3% against 3.4 (+4.9); 2022: 90% of snaps, value 63 of 63 | 2023: 36% of snaps, value 14 of 65 | 2024: 92% of snaps, value 64 of 73
+  Laremy Tunsil (LT, WAS/HOU, 3 yr, $25.0M): 11.1% against 6.2 (+4.9); 2022: 95% of snaps, value 80 of 80 | 2023: 78% of snaps, value 37 of 76 | 2024: 92% of snaps, value 74 of 77
+
+2023, furthest BELOW
+  Terrell Edmunds (S, PHI/TEN, 1 yr, $2.0M): 0.9% against 8.2 (-7.3); 2022: 80% of snaps, value 96 of 163 | 2023: 43% of snaps, value 81 of 170 | 2024: 6% of snaps, value 80 of 159
+  Donovan Smith (LT, Chiefs, 1 yr, $3.0M): 1.3% against 8.5 (-7.2); 2022: 81% of snaps, value 15 of 80 | 2023: 67% of snaps, value 12 of 76 | 2024: no snaps
+  Leonard Floyd (ED, Bills, 1 yr, $7.0M): 3.1% against 8.2 (-5.1); 2022: 84% of snaps, value 100 of 195 | 2023: 52% of snaps, value 65 of 195 | 2024: 55% of snaps, value 93 of 212
+
+2024, furthest ABOVE
+  Alim McNeill (IDL, Lions, 4 yr, $24.2M): 9.5% against 3.5 (+6.0); 2023: 50% of snaps, value 129 of 213 | 2024: 57% of snaps, value 12 of 213 | 2025: -
+  Von Miller (ED, Bills, 4 yr, $19.1M): 7.5% against 2.3 (+5.2); 2023: 23% of snaps, value 83 of 195 | 2024: 25% of snaps, value 87 of 212 | 2025: -
+  Justin Jefferson (WR, Vikings, 4 yr, $35.0M): 13.7% against 9.3 (+4.4); 2023: 49% of snaps, value 16 of 215 | 2024: 94% of snaps, value 8 of 228 | 2025: -
+
+2024, furthest BELOW
+  Devin White (LB, Eagles, 1 yr, $4.0M): 1.6% against 6.9 (-5.3); 2023: 80% of snaps, value 32 of 178 | 2024: 16% of snaps, value 54 of 189 | 2025: -
+  Jamin Davis (LB, NYJ/MIN, 1 yr, $1.1M): 0.4% against 4.4 (-4.0); 2023: 67% of snaps, value 153 of 178 | 2024: 10% of snaps, value 102 of 189 | 2025: -
+  Laken Tomlinson (LG, Seahawks, 1 yr, $1.2M): 0.5% against 4.3 (-3.8); 2023: 98% of snaps, value 72 of 72 | 2024: 99% of snaps, value 58 of 69 | 2025: -

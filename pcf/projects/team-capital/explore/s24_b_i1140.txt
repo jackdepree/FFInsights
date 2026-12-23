@@ -1,0 +1,34 @@
+deals 6047, test signing years 2020-2024: 4523; entered before 2012 (career snaps cut short): 5% of test deals
+wear on the test deals (median): career_snaps 1406, snaps_3 903, missed_1 3, missed_3 13, missed_career 22
+
+planted checks (first)
+  [gbm] nothing planted (wear shuffled within position and year, 19): mean -0.30%, range -1.19 to +0.64; real +3.74% beats 19 of 19
+  [gbm] planted 0.15 cap points per sd of career snaps beyond age: +2.93% (worth up to about +1.2% if found whole); with wear shuffled, -0.15%
+  [gbm] planted 0.3 cap points per sd of career snaps beyond age: +4.04% (worth up to about +4.7% if found whole); with wear shuffled, -0.26%
+  [ridge] nothing planted (wear shuffled within position and year, 19): mean -0.16%, range -0.43 to +0.28; real +4.36% beats 19 of 19
+  [ridge] planted 0.15 cap points per sd of career snaps beyond age: +3.58% (worth up to about +1.1% if found whole); with wear shuffled, -0.12%
+  [ridge] planted 0.3 cap points per sd of career snaps beyond age: +3.48% (worth up to about +4.2% if found whole); with wear shuffled, -0.14%
+
+I1140 (pass: interval above zero and beyond shuffled wear; judged on trees, the stronger baseline)
+  [gbm] wear (baseline R2 0.707): +3.74% (90% +0.41 to +6.95); RMSE 1.421 -> 1.394 cap pts; by year 2020:+3.4, 2021:+0.7, 2022:+1.5, 2023:+11.4, 2024:+2.3
+  [gbm] wear + injury listings (baseline R2 0.707): +3.20% (90% +0.07 to +6.41); RMSE 1.421 -> 1.398 cap pts; by year 2020:+3.1, 2021:+0.3, 2022:+0.1, 2023:+10.7, 2024:+2.6
+  [gbm] wear beside years in the league too (baseline R2 0.714): +1.60% (90% -1.54 to +4.84); RMSE 1.405 -> 1.394 cap pts; by year 2020:+0.6, 2021:-0.8, 2022:-1.7, 2023:+8.3, 2024:+2.6
+      entered 2012 or later, scored only: +4.77% (+1.43 to +7.86), 4302 deals
+      running backs: +12.63% (-1.07 to +22.25), 363 deals
+      aged 29 or more: -0.76% (-6.08 to +4.01), 1166 deals
+      corners: +9.52% (+3.25 to +14.55), 563 deals
+  [gbm] fitted and scored on players who entered 2012 or later (4302 deals): +2.02% (90% -1.10 to +4.78); RMSE 1.410 -> 1.396 cap pts; by year 2020:+6.2, 2021:+2.2, 2022:-3.0, 2023:+6.0, 2024:-1.6
+      role added beside the full baseline + wear: -0.29% (90% -0.95 to +0.33); RMSE 1.394 -> 1.396 cap pts; by year 2020:-0.6, 2021:-0.6, 2022:-0.8, 2023:+0.4, 2024:+0.5
+  [ridge] wear (baseline R2 0.676): +4.36% (90% +2.78 to +6.02); RMSE 1.494 -> 1.461 cap pts; by year 2020:+4.7, 2021:+4.7, 2022:+3.0, 2023:+4.8, 2024:+4.7
+  [ridge] wear + injury listings (baseline R2 0.676): +4.27% (90% +2.68 to +5.89); RMSE 1.494 -> 1.462 cap pts; by year 2020:+4.5, 2021:+4.7, 2022:+2.8, 2023:+4.8, 2024:+4.6
+  [ridge] wear beside years in the league too (baseline R2 0.677): +4.04% (90% +2.51 to +5.57); RMSE 1.492 -> 1.462 cap pts; by year 2020:+4.3, 2021:+4.4, 2022:+2.6, 2023:+4.6, 2024:+4.5
+      entered 2012 or later, scored only: +4.68% (+3.20 to +6.02), 4302 deals
+      running backs: +9.49% (+5.45 to +13.76), 363 deals
+      aged 29 or more: +3.83% (+0.09 to +7.58), 1166 deals
+      corners: +9.46% (+6.01 to +12.95), 563 deals
+  [ridge] fitted and scored on players who entered 2012 or later (4302 deals): +4.96% (90% +3.41 to +6.41); RMSE 1.495 -> 1.457 cap pts; by year 2020:+6.2, 2021:+5.8, 2022:+2.9, 2023:+5.5, 2024:+4.8
+      role added beside the full baseline + wear: +0.43% (90% +0.16 to +0.69); RMSE 1.461 -> 1.458 cap pts; by year 2020:-0.2, 2021:+0.5, 2022:+0.8, 2023:+0.4, 2024:+0.4
+
+B as used downstream (full baseline + wear + role, trees): R2 0.718, RMSE 1.396 cap points, mean miss 0.761
+  by year R2: 2020: 0.683, 2021: 0.624, 2022: 0.703, 2023: 0.742, 2024: 0.804
+  mean miss by size of the real deal: under 1% -0.37 (abs 0.40, n 2849), 1-5% -0.12 (abs 0.97, n 1270), 5%+ +2.22 (abs 2.61, n 404)

@@ -1,0 +1,221 @@
+================ PART 1: planted checks (first) ================
+  [value a snap, raw repeat] planted: 25% of corners' next seasons swapped: corner-less-others -0.151 -> -0.194; expected -0.188
+  [value a snap, raw repeat] planted: 50% of corners' next seasons swapped: corner-less-others -0.151 -> -0.203; expected -0.225
+  [value a snap, raw repeat] nothing planted (position labels shuffled over players, 19): mean +0.014, range -0.198 to +0.118; real -0.151
+  [value a snap, share of ceiling] planted: 25% of corners' next seasons swapped: corner-less-others -0.107 -> -0.256; expected -0.235
+  [value a snap, share of ceiling] planted: 50% of corners' next seasons swapped: corner-less-others -0.107 -> -0.286; expected -0.364
+  [value a snap, share of ceiling] nothing planted (position labels shuffled over players, 19): mean -0.061, range -0.289 to +0.166; real -0.107
+  [snap share, raw repeat] planted: 25% of corners' next seasons swapped: corner-less-others +0.130 -> -0.003; expected -0.004
+  [snap share, raw repeat] planted: 50% of corners' next seasons swapped: corner-less-others +0.130 -> -0.129; expected -0.139
+  [snap share, raw repeat] nothing planted (position labels shuffled over players, 19): mean +0.003, range -0.039 to +0.047; real +0.130
+  [snap share, share of ceiling] planted: 25% of corners' next seasons swapped: corner-less-others +0.104 -> -0.048; expected -0.049
+  [snap share, share of ceiling] planted: 50% of corners' next seasons swapped: corner-less-others +0.104 -> -0.192; expected -0.203
+  [snap share, share of ceiling] nothing planted (position labels shuffled over players, 19): mean +0.003, range -0.037 to +0.052; real +0.104
+
+================ PART 1: repeat by position (players with half their side's snaps in 8+ games, both seasons) ================
+
+--- value a snap (season pairs 2016->2024) ---
+pos  pairs  repeat            90%  ceiling  share      share 90%
+ LG    173    0.23 +0.09 to +0.34     0.72   0.31 +0.13 to +0.48
+IDL    350    0.13 +0.05 to +0.21     0.36   0.36 +0.12 to +0.67
+ RT    167    0.33 +0.17 to +0.46     0.71   0.46 +0.25 to +0.64
+ RB    116    0.24 +0.06 to +0.38     0.48   0.50 +0.12 to +0.86
+ CB    476    0.15 +0.07 to +0.22     0.29   0.51 +0.22 to +0.96
+ LT    205    0.39 +0.29 to +0.46     0.72   0.54 +0.42 to +0.63
+ RG    170    0.34 +0.22 to +0.44     0.63   0.54 +0.36 to +0.68
+  C    183    0.41 +0.32 to +0.50     0.75   0.54 +0.43 to +0.66
+ LB    331    0.22 +0.12 to +0.31     0.39   0.55 +0.28 to +0.93
+ ED    352    0.21 +0.11 to +0.29     0.31   0.67 +0.35 to +1.26
+  S    402    0.25 +0.17 to +0.32     0.37   0.67 +0.43 to +1.00
+ QB    185    0.49 +0.36 to +0.59     0.63   0.77 +0.59 to +0.91
+ TE    176    0.43 +0.21 to +0.55     0.41   1.04 +0.58 to +1.74
+ WR    480    0.24 +0.13 to +0.32     0.21   1.12 +0.60 to +2.18
+  corner less the average of all other positions, share of ceiling: -0.107 (90% -0.448 to +0.330); a 90% interval would clear zero from about 0.41, 80% power at about 0.63
+  corner less the average of without QB, share of ceiling: -0.094 (90% -0.442 to +0.339); a 90% interval would clear zero from about 0.42, 80% power at about 0.63
+  corner less the average of all other positions, raw repeat: -0.151 (90% -0.230 to -0.065); a 90% interval would clear zero from about 0.08, 80% power at about 0.13
+  corner less the average of without QB, raw repeat: -0.136 (90% -0.215 to -0.051); a 90% interval would clear zero from about 0.08, 80% power at about 0.13
+
+--- snap share (season pairs 2013->2024) ---
+pos  pairs  repeat            90%  ceiling  share      share 90%
+ RT    225    0.15 +0.05 to +0.27     0.74   0.20 +0.06 to +0.37
+ LG    243    0.21 +0.07 to +0.32     0.82   0.26 +0.08 to +0.39
+ RG    230    0.22 +0.08 to +0.35     0.87   0.26 +0.09 to +0.40
+  C    239    0.28 +0.03 to +0.47     0.79   0.35 +0.05 to +0.57
+  S    554    0.39 +0.32 to +0.47     0.91   0.43 +0.35 to +0.51
+ LB    455    0.43 +0.34 to +0.50     0.93   0.46 +0.37 to +0.54
+ WR    651    0.50 +0.43 to +0.56     0.90   0.56 +0.49 to +0.61
+ ED    494    0.52 +0.45 to +0.58     0.93   0.56 +0.49 to +0.62
+ LT    267    0.50 +0.34 to +0.63     0.84   0.59 +0.40 to +0.74
+ RB    146    0.53 +0.42 to +0.62     0.89   0.59 +0.48 to +0.69
+ TE    249    0.56 +0.47 to +0.63     0.93   0.61 +0.51 to +0.68
+ CB    636    0.54 +0.46 to +0.61     0.87   0.61 +0.52 to +0.69
+IDL    466    0.71 +0.65 to +0.75     0.93   0.76 +0.70 to +0.81
+ QB    253    0.28 +0.14 to +0.40     0.28   1.00 +0.46 to +2.26
+  corner less the average of all other positions, share of ceiling: +0.104 (90% -0.035 to +0.203); a 90% interval would clear zero from about 0.12, 80% power at about 0.19
+  corner less the average of without QB, share of ceiling: +0.145 (90% +0.052 to +0.239); a 90% interval would clear zero from about 0.09, 80% power at about 0.14
+  corner less the average of all other positions, raw repeat: +0.130 (90% +0.045 to +0.210); a 90% interval would clear zero from about 0.08, 80% power at about 0.12
+  corner less the average of without QB, raw repeat: +0.119 (90% +0.036 to +0.203); a 90% interval would clear zero from about 0.08, 80% power at about 0.12
+
+--- targets a coverage snap (season pairs 2018->2024) ---
+pos  pairs  repeat            90%  ceiling  share      share 90%
+ CB    364    0.31 +0.21 to +0.40     0.51   0.60 +0.41 to +0.83
+  S    297    0.46 +0.35 to +0.56     0.72   0.63 +0.50 to +0.78
+ LB    251    0.40 +0.26 to +0.51     0.59   0.67 +0.47 to +0.86
+  corner less the average of S and LB, share of ceiling: -0.051 (90% -0.303 to +0.212); a 90% interval would clear zero from about 0.25, 80% power at about 0.38
+  corner less the average of S and LB, raw repeat: -0.121 (90% -0.241 to +0.008); a 90% interval would clear zero from about 0.13, 80% power at about 0.19
+
+--- catch rate allowed (season pairs 2018->2024) ---
+pos  pairs  repeat            90%  ceiling  share      share 90%
+ LB    248    0.05 -0.06 to +0.15     0.09   0.51 -0.50 to +1.47
+ CB    364    0.26 +0.16 to +0.35     0.36   0.74 +0.47 to +1.10
+  S    296    0.00 -0.10 to +0.09     0.02    NaN -0.90 to +0.99
+  corner less the average of S and LB, share of ceiling: +0.231 (90% -0.492 to +1.533); a 90% interval would clear zero from about 1.06, 80% power at about 1.60
+  corner less the average of S and LB, raw repeat: +0.240 (90% +0.123 to +0.360); a 90% interval would clear zero from about 0.12, 80% power at about 0.18
+
+--- yards a target (season pairs 2018->2024) ---
+pos  pairs  repeat            90%  ceiling  share      share 90%
+ CB    364    0.06 -0.02 to +0.14     0.16   0.35 -0.15 to +1.09
+ LB    248    0.14 +0.02 to +0.25     0.27   0.53 +0.05 to +1.12
+  S    296    0.15 +0.03 to +0.24     0.11   1.39 +0.43 to +2.62
+  corner less the average of S and LB, share of ceiling: -0.613 (90% -1.339 to +0.534); a 90% interval would clear zero from about 0.97, 80% power at about 1.46
+  corner less the average of S and LB, raw repeat: -0.088 (90% -0.189 to +0.031); a 90% interval would clear zero from about 0.11, 80% power at about 0.17
+
+by season (corner less the average of the other 13), share of ceiling / raw repeat
+  value a snap: 2016->2017: -0.43/-0.12, 2017->2018: -0.17/-0.21, 2018->2019: +0.16/+0.06, 2019->2020: -0.25/-0.11, 2020->2021: -0.68/-0.37, 2021->2022: no ceiling/-0.09, 2022->2023: no ceiling/-0.27, 2023->2024: no ceiling/-0.26
+  snap share: 2013->2014: +0.15/+0.19, 2014->2015: +0.11/+0.10, 2015->2016: +0.22/+0.16, 2016->2017: +0.06/+0.05, 2017->2018: +0.06/+0.08, 2018->2019: +0.38/+0.31, 2019->2020: -0.03/+0.15, 2020->2021: -0.09/+0.00, 2021->2022: +0.26/+0.23, 2022->2023: +0.40/+0.30, 2023->2024: -0.05/+0.06
+
+================ PART 2: planted checks (first) ================
+  [snap share] planted: corners' slope lowered by 0.0370: gap -0.0101 -> -0.0471 (90% -0.0562 to -0.0396); expected -0.0471
+  [snap share] nothing planted (position labels shuffled over players, 19): gap mean -0.0018, range -0.0117 to +0.0185; real -0.0101
+  [value (position sd)] planted: corners' slope lowered by 0.0506: gap +0.0030 -> -0.0476 (90% -0.0810 to -0.0077); expected -0.0476
+  [value (position sd)] nothing planted (position labels shuffled over players, 19): gap mean +0.0056, range -0.0328 to +0.0515; real +0.0030
+
+================ PART 2: what a point of the cap buys next season (veterans, deal signed in an earlier year and in force) ================
+
+--- snap share, seasons 2013-2024: 8202 player-seasons, 3821 players; corners 874 rows, 432 players
+  [all deals, slope per cap point]
+pos  rows  slope     lo     hi
+ QB   398 0.0409 0.0364 0.0448
+IDL   853 0.0495 0.0442 0.0555
+ ED   749 0.0509 0.0464 0.0564
+ RB   635 0.0567 0.0475 0.0672
+ WR  1018 0.0569 0.0503 0.0634
+ CB   874 0.0648 0.0572 0.0723
+ LT   337 0.0687 0.0596 0.0802
+ RT   310 0.0783 0.0663 0.0922
+ LB   824 0.0806 0.0697 0.0911
+ TE   590 0.0807 0.0698 0.0907
+  S   708 0.0861 0.0718 0.1018
+ LG   324 0.0950 0.0728 0.1161
+ RG   291 0.0971 0.0801 0.1141
+  C   291 0.0974 0.0804 0.1150
+    corner less the average of the other 12 non-QB positions: -0.0101 (90% -0.0190 to -0.0017); corner lowest of 13: no (4 positions below it), lowest in 0% of resamples; detectable gap (80% power) about 0.0132
+  [deals of 3% of the cap or more]
+pos  rows  slope      lo     hi
+  S   272 0.0123 -0.0272 0.0515
+ LT   191 0.0260 -0.0096 0.0660
+ ED   378 0.0311  0.0224 0.0401
+  C   121 0.0349 -0.0418 0.1049
+ RB   133 0.0350  0.0134 0.0693
+IDL   337 0.0355  0.0241 0.0471
+ WR   393 0.0357  0.0226 0.0511
+ CB   359 0.0372  0.0184 0.0547
+ QB   217 0.0467  0.0388 0.0552
+ LB   297 0.0531  0.0242 0.0793
+ LG   134 0.0584 -0.0039 0.1183
+ RT   156 0.0593  0.0302 0.0915
+ TE   197 0.0658  0.0325 0.0990
+ RG   125 0.0872  0.0268 0.1463
+    corner less the average of the other 12 non-QB positions: -0.0074 (90% -0.0287 to +0.0124); corner lowest of 13: no (7 positions below it), lowest in 2% of resamples; detectable gap (80% power) about 0.0318
+  [pay ranked within position (bottom to top)]
+pos  rows  slope     lo     hi
+ RB   635 0.4069 0.3468 0.4591
+IDL   853 0.5791 0.5201 0.6380
+ TE   590 0.5825 0.5055 0.6570
+ ED   749 0.6654 0.6032 0.7277
+ RT   310 0.6889 0.5587 0.8229
+ WR  1018 0.6935 0.6190 0.7567
+ CB   874 0.7039 0.6247 0.7805
+ LB   824 0.7043 0.6192 0.7861
+  S   708 0.7567 0.6616 0.8615
+  C   291 0.7622 0.6302 0.8934
+ LG   324 0.7786 0.6144 0.9303
+ RG   291 0.7860 0.6323 0.9256
+ LT   337 0.8583 0.7574 0.9875
+ QB   398 1.0082 0.9001 1.1070
+    corner less the average of the other 12 non-QB positions: +0.0154 (90% -0.0697 to +0.0952); corner lowest of 13: no (6 positions below it), lowest in 0% of resamples; detectable gap (80% power) about 0.1276
+  corner gap by season: 2013: -0.0382, 2014: -0.0295, 2015: -0.0045, 2016: +0.0203, 2017: -0.0210, 2018: -0.0031, 2019: -0.0120, 2020: -0.0026, 2021: -0.0088, 2022: -0.0222, 2023: -0.0179, 2024: -0.0034
+  movers: corner slope +0.0565, gap -0.0230 (90% -0.0368 to -0.0089), 2 positions below; corner rows 317
+  stayers: corner slope +0.0699, gap +0.0053 (90% -0.0087 to +0.0188), 6 positions below; corner rows 197
+
+--- value (position sd), seasons 2018-2024: 5214 player-seasons, 2899 players; corners 555 rows, 324 players
+  [all deals, slope per cap point]
+pos  rows  slope     lo     hi
+ RT   204 0.0538 0.0052 0.1002
+ RG   210 0.0719 0.0173 0.1276
+ LB   475 0.0729 0.0327 0.1125
+  S   447 0.0773 0.0417 0.1170
+ QB   236 0.0816 0.0642 0.0974
+ LT   225 0.0834 0.0531 0.1142
+ ED   458 0.0928 0.0673 0.1181
+IDL   564 0.0960 0.0594 0.1294
+ CB   555 0.1039 0.0764 0.1344
+ RB   396 0.1108 0.0554 0.1773
+ LG   181 0.1114 0.0304 0.1921
+ WR   671 0.1208 0.0934 0.1442
+  C   183 0.1431 0.0889 0.1996
+ TE   409 0.1778 0.0651 0.2857
+    corner less the average of the other 12 non-QB positions: +0.0030 (90% -0.0275 to +0.0363); corner lowest of 13: no (7 positions below it), lowest in 0% of resamples; detectable gap (80% power) about 0.0491
+  [deals of 3% of the cap or more]
+pos  rows   slope      lo     hi
+ RG    83 -0.0140 -0.2077 0.1658
+ RT    92  0.0140 -0.0983 0.1217
+  S   167  0.0258 -0.0833 0.1320
+ LB   160  0.0305 -0.0858 0.1433
+ CB   198  0.0462 -0.0237 0.1127
+ RB    75  0.0666 -0.1057 0.2343
+IDL   213  0.0846  0.0081 0.1456
+ ED   214  0.0978  0.0489 0.1476
+  C    74  0.0979 -0.1518 0.3574
+ LT   118  0.1083  0.0062 0.2171
+ QB   116  0.1187  0.0832 0.1511
+ LG    74  0.1216 -0.0990 0.3476
+ WR   240  0.1730  0.1170 0.2256
+ TE   123  0.4489  0.0851 0.7501
+    corner less the average of the other 12 non-QB positions: -0.0584 (90% -0.1426 to +0.0278); corner lowest of 13: no (4 positions below it), lowest in 3% of resamples; detectable gap (80% power) about 0.1299
+  [pay ranked within position (bottom to top)]
+pos  rows  slope     lo     hi
+ RT   204 0.5805 0.1365 0.9965
+ RG   210 0.6322 0.2355 1.0550
+ LB   475 0.6415 0.3244 0.9643
+ RB   396 0.6646 0.3805 0.9748
+  S   447 0.7696 0.4909 1.0655
+ LG   181 0.9862 0.3728 1.5687
+ TE   409 1.0470 0.4197 1.7334
+ LT   225 1.0617 0.6916 1.4460
+IDL   564 1.0755 0.7421 1.4349
+ CB   555 1.1047 0.8290 1.3972
+  C   183 1.1115 0.6676 1.5547
+ ED   458 1.1469 0.8295 1.4496
+ WR   671 1.3175 1.0021 1.6185
+ QB   236 2.1256 1.6716 2.5434
+    corner less the average of the other 12 non-QB positions: +0.1852 (90% -0.1092 to +0.4985); corner lowest of 13: no (9 positions below it), lowest in 0% of resamples; detectable gap (80% power) about 0.4589
+  corner gap by season: 2018: -0.0491, 2019: +0.0032, 2020: +0.0363, 2021: +0.0229, 2022: +0.0032, 2023: -0.0047, 2024: +0.0122
+  movers: corner slope +0.0935, gap +0.0001 (90% -0.0448 to +0.0475), 6 positions below; corner rows 232
+  stayers: corner slope +0.1180, gap +0.0124 (90% -0.0366 to +0.0699), 8 positions below; corner rows 142
+
+================ PART 3: give corners the average position's repeat ================
+
+--- snap share ---
+  planted (half of corners' outcomes swapped among corners): gap -0.0101 -> -0.0429; corner repeat +0.73 -> +0.36; the what-if gives back +0.0286 against a planted drop of -0.0328
+  the real result: gap -0.0101; repeat corners +0.73 against the other 12's average +0.68 (difference 90% +0.01 to +0.09)
+  what-if A (slope scaled by the average repeat over corners'): adds -0.0042 (90% -0.0082 to -0.0009) to corners' slope; share of the gap closed -42%
+  what-if B (the line of slope on repeat across the other 12 positions): adds +0.0091 (90% -0.0012 to +0.0125); share of the gap closed 91%
+  repeat of this outcome by position: C +0.60, RT +0.61, LG +0.66, RB +0.67, LB +0.68, RG +0.68, TE +0.68, ED +0.70, IDL +0.71, CB +0.73, S +0.73, WR +0.74, LT +0.74
+
+--- value (position sd) ---
+  planted (half of corners' outcomes swapped among corners): gap +0.0030 -> -0.0477; corner repeat +0.40 -> +0.21; the what-if gives back +0.0435 against a planted drop of -0.0506
+  the real result: gap +0.0030; repeat corners +0.40 against the other 12's average +0.38 (difference 90% -0.09 to +0.13)
+  what-if A: adds -0.0042 (90% -0.0320 to +0.0280); there is no gap below the average to close
+  what-if B (the line of slope on repeat across the other 12 positions): adds -0.0035 (90% -0.0278 to +0.0191)
+  repeat of this outcome by position: IDL +0.22, RT +0.28, S +0.29, RG +0.30, ED +0.33, LB +0.34, C +0.38, CB +0.40, RB +0.42, LG +0.43, WR +0.48, LT +0.50, TE +0.59
