@@ -3,7 +3,7 @@
 **Player props, 2026-12-22/23. Nothing passed, so there was no exam and 2026 stays sealed.** The search's log: `SEARCH.md` on branch `claude/loop-lap1-search-8186e5` (a0ea7feb).
 
 ## The betting search
-- **34 of 40 tries, 5 of 5 gate runs, 0 frozen.** Ten passed 2024; random columns would have given about seven.
+- **35 of 40 tries, 5 of 5 gate runs, 0 frozen.** Ten passed 2024; random columns would have given about seven.
 - **One try cleared the gate's rule and was thrown out.** Our shipped targets and carries forecast has no 2025 values. The try filled in zeros, which only leaned every line toward the under. Opus read the code and agrees.
 - **The best on 2024 died:** a player's catches line against his yards line, +0.075% on 2024 and -0.008% on 2025.
 - **Still a loose end:** opposing defenders out, +0.072% then +0.023%, 18 of 19 copies. It missed the bar, and splitting it by unit failed. Not a lead.
@@ -30,3 +30,8 @@ Opus redid three checks after reading the search's results. The measures and pas
 - **I1099** (new): the poor run defense in our team carries forecast.
 - **Closed for the next card:** one player's two lines against each other; QB change, lift and quality on receivers' props; what a defense allows by position; teammates' and own injury tags; hot hand, snap trend, volatility, home and rest, line size.
 - **Open:** our own forecast against the line. It had the largest gain on 2024 (+0.088%) and was never really tested on 2025.
+
+## Added after the CEO's reply (2026-12-22)
+- **Lift per passing snap** (the CEO's measure; 418 receivers): the QB's number doesn't carry to his next receiver (slope +0.07, -0.23 to +0.38; r +0.02). Per target it does (+0.60, +0.35 to +0.85; r +0.19). Likely why: yards per snap mostly follows how often a man is thrown to, which is his role. The per-target number already uses every target on the QB's team, the exception the CEO named.
+- **Purdy or Shanahan:** with the head coach held, Purdy is still 2nd of 52. Shanahan's other quarterbacks: Garoppolo +0.43, Mullens +0.22, Lance -0.02, Beathard -0.56, Hoyer -0.77, against Purdy's +0.85. So it isn't only the offense. Fit or talent can't be split while he has had one coach: H297.
+- **The audit:** [`AUDIT.md`](AUDIT.md).

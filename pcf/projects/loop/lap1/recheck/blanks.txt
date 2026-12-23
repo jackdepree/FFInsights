@@ -1,0 +1,33 @@
+t02_h291a_qb_change | qbchg: blank 0%, commonest filled value 93%
+t03_h291b_best_targets_out | f: blank 0%, commonest filled value 97%
+t04_h291c_qb_quality | f: blank 0%, commonest filled value 24%
+t05_h291d_qb_lift | qb_lift: blank 0%, commonest filled value 25%; qb_spread: blank 0%, commonest filled value 24%
+t06_h291d2_qb_new_players | new_lift: blank 0%, commonest filled value 90%
+t07_h292a_defense_gives_up | allowed: blank 0%, commonest filled value 0%
+t08_h292b_steer_to_weak_run_d | f: blank 0%, commonest filled value 88%
+t09_h292c_star_attention | f: blank 0%, commonest filled value 76%
+t10_h292d_recent_fades | f: blank 0%, commonest filled value 0%
+t11_h293a_offense_repeats | f: blank 0%, commonest filled value 50%
+t12_h294_backup_quick_catcher | f: blank 0%, commonest filled value 94%
+t13_i1095_quick_catcher_any_qb | f: blank 0%, commonest filled value 24%
+t14_h295_own_questionable | f: blank 96%, commonest filled value 100%  <-- CHECK
+t15_h295_teammates_questionable | f: blank 0%, commonest filled value 68%
+t16_i1096_any_teammate_absence | f: blank 0%, commonest filled value 51%
+t17_i1097_next_man_star_out | f: blank 0%, commonest filled value 99%
+t18_h296_qb_decides_heir | f: blank 0%, commonest filled value 97%
+t19_own_shipped_forecast_vs_line | f: blank 0%, commonest filled value 12%
+t20_own_history_vs_line | f: blank 0%, commonest filled value 4%
+t21_own_hot_hand | f: blank 0%, commonest filled value 3%
+t22_own_yards_vs_catches_lines | f: blank 0%, commonest filled value 44%
+t23_own_game_environment | env_pass: blank 0%, commonest filled value 15%; env_rush: blank 0%, commonest filled value 85%
+t24_own_snap_trend | f: blank 0%, commonest filled value 13%
+t25_own_volatility | f: blank 0%, commonest filled value 1%
+t26_own_defenders_out | f: blank 0%, commonest filled value 66%
+t27_own_new_situations | rookie: blank 0%, commonest filled value 90%; new_vet: blank 0%, commonest filled value 80%
+t28_own_shipped_snap_vs_share | f: blank 0%, commonest filled value 12%
+t29_own_volume_matchup | f: blank 0%, commonest filled value 9%
+t30_own_home_rest | home: blank 0%, commonest filled value 51%; rest: blank 0%, commonest filled value 61%
+t31_own_team_volume_estimate | f: blank 0%, commonest filled value 24%
+t32_own_defenders_out_by_unit | cb: blank 0%, commonest filled value 78%; s: blank 0%, commonest filled value 86%; dl: blank 0%, commonest filled value 79%; lb: blank 0%, commonest filled value 78%
+t33_own_qb_line_vs_receivers_lines | f: blank 0%, commonest filled value 57%
+t34_own_line_size | f: blank 0%, commonest filled value 1%

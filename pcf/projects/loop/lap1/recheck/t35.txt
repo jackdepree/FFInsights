@@ -1,0 +1,14 @@
+
+5,645 lines in 18 weeks; overs won 48.6%.
+Log-loss gain over the opponent (+ is better), 90% interval, weeks resampled:  -0.04% ( -0.11 to  +0.04)  [-0.28 milli-nats a line]
+  resampling games instead:  -0.04% ( -0.10 to  +0.02)  -> weeks interval is wider
+  by stat: passing_yards -0.01%; receiving_yards -0.07%; receptions -0.03%; rushing_yards -0.01%
+  by the side it leans to: over -0.30%; under +0.01%
+Win rate on the quarter it likes most (break-even 52.4%):  51.5% ( 49.4 to  53.5) on 1410   [opponent's own quarter 51.5%]
+  the quarter where it moves furthest from the opponent, betting the way it moved:  50.3% ( 47.9 to  52.5) on 1332
+  by stat: passing_yards 48.3% (29); receiving_yards 32.4% (37); receptions 52.4% (1293); rushing_yards 45.1% (51)
+  by side: over 39.7% (68); under 52.1% (1342)
+Shuffled copies beaten (of 19): 0  (best copy +0.04%)
+search bar (gain above 0, more than 15 of 19 copies): no
+gate (gain above 0, all 19 copies; the interval is shown above): no
+logged in C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data\interim\loop_lap1\tries.jsonl (3.5 s)
