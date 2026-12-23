@@ -20,7 +20,7 @@
 | 2b. Scorer, if the target has none | one Sonnet session | Data and the locked scorer, proven on planted effects and fakes, before any idea is tried | `lap<N>/scorer/` |
 | 3. Search | one Sonnet session | At most 40 tries: the CEO's beliefs first, each in several forms, then its own. Freezes at most two | `lap<N>/SEARCH.md`, every try logged |
 | 4. Exam | Opus | Reads the code, then unseen games once | `lap<N>/EXAM.md` |
-| 5. Learn | Opus | What held goes to a build; what failed is closed on the next card; one page to the CEO | rows in `IDEAS.md`, `HUNCHES.md`, `FINDINGS.md`; `COSTS.md` |
+| 5. Learn | Opus | What held goes to a build; what failed is closed on the next card; one page to the CEO | rows in `IDEAS.md`, `HUNCHES.md`, `FINDINGS.md`, `CONSISTENCY.md`, checked off in `LEARN.md` before the lap counts as done; `COSTS.md` |
 
 **Scouts, on trial:** four Haiku sessions of six tries before step 3, each restarted before 100,000 tokens. Kept only if a finalist comes from a scout.
 
@@ -34,4 +34,4 @@
 |---|---|---|
 | 1 | Weekly player props: the result against the closing line ([card](lap1/CARD.md)) | **done 2026-12-22: nothing passed 2025, so no exam** ([what we learned](lap1/LEARN.md)). First empty lap on this target; a second one stops it |
 | 2 | Next game's receiving yards, then the line ([card](lap2/CARD.md)) | **done 2026-12-23: no exam.** One solid gain, rookies' draft place, and it was already built in N27; none of the six beliefs improved the forecast ([what we learned](lap2/LEARN.md)) |
-| 3 | Splitting credit on a pass: VOE and WAR's design ([card](lap3/CARD.md)) | **started 2026-12-23** (the CEO: "We can start the scrimmage on passes first"); the scorer is being built |
+| 3 | Splitting credit on a pass: VOE and WAR's design ([card](lap3/CARD.md)) | **started 2026-12-23** (the CEO: "We can start the scrimmage on passes first"); the scorer is built and reviewed; **the search is running** |
