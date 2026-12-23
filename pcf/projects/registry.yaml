@@ -1126,6 +1126,7 @@ projects:
     depends_on: [war, voe, roles-archetypes]
     summary: "Where teams put their money and picks, by position and role, whether it follows the value VOE and WAR measure, and who is right where they disagree. The CEO's direction, 2026-12-22 ('where points are allocated will be very highly correlated with the capital that a team invests in positions'); split off from prices the same day. One expert with two halves (the CEO, 2026-12-22): it forecasts a veteran's next deal, and uses pay to sharpen the forecast of his next season. Its neighbour team-intent asks what the spending says about one player's coming role."
     kickoff: projects/team-capital/KICKOFF.md
+    brief: projects/team-capital/BRIEF.md
 
   - id: price-reaction
     name: Betting price reaction
