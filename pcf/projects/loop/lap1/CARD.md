@@ -43,7 +43,7 @@ Nobody reads a 2026 result before the exam.
 - Gain in log loss of the best finalist on 2026: middle +0.05%, 80% between -0.15% and +0.4%.
 
 ## The CEO's beliefs, tried first
-Word for word in `HUNCHES.md` (H291-H296). **H291 (40%), H292 (45%), H293 (35%) and H294 (25%) are ready. H295 and H296 aren't tested until the CEO's confidence is in: eight tries are kept for them.** The CEO on them: "really nuanced and mostly intuition and probably originate from my own bias."
+Word for word in `HUNCHES.md` (H291-H296). **H291 (40%), H292 (45%), H293 (35%), H294 (25%), H295 (20%) and H296 (20%) are all ready to test.** The CEO on them: "really nuanced and mostly intuition and probably originate from my own bias."
 
 | Hunch | In props terms (Claude's translations) | What we already know |
 |---|---|---|
@@ -51,8 +51,8 @@ Word for word in `HUNCHES.md` (H291-H296). **H291 (40%), H292 (45%), H293 (35%) 
 | H292: calls are made to counter, avoid or exploit the defense | (a) What this defense gives up by position and depth, against the line. (b) Teams steer toward a weakness: a run-weak defense raises the back's carries. (c) The answer to a star: extra attention moves targets to teammates: **everyone else** gains, not one man. (d) A weak spot gets targeted, then the defense answers: production a defense gave up to a position lately, against what it gave up before that; the CEO expects the first to fade | Matchup terms failed on our own forecasts (F588, F674, F896). Defenses do answer a good tight end (F859) |
 | H293: offense is planning, rules and execution; defense is reaction, athleticism and recovery | (a) The offense's numbers repeat more than the defense's, so a line cut because of a "great defense" is cut too far. (b) Combine numbers say more about defenders than about offensive players | Pressure is mostly the offense's (F313). Combine numbers barely predict a rookie's role (F688) |
 | H294: with a backup QB, the quick-catch receiver gains most | The receiver with the shortest targets, most yards after the catch and highest catch rate, when the expected QB isn't the usual one. The CEO, 2026-12-22: "I meant when a backup quarterback comes in", so the star-out reading isn't tried | 50 to 60 QB changes a season: only a large effect can show |
-| H295 (**waits**): bettors are slowest on an uncertain injury | Questionable against Out, his own tag and his teammates' | The close may come after the news |
-| H296 (**waits**): the QB decides who takes over from a quiet star | The same QB, the same kind of teammate, one star-less game to the next | Few such games per QB |
+| H295: bettors are slowest on an uncertain injury | Questionable against Out, his own tag and his teammates' | The close may come after the news |
+| H296: the QB decides who takes over from a quiet star | The same QB, the same kind of teammate, one star-less game to the next | Few such games per QB |
 
 **Plain twins** (Claude's ideas, homed here): I1092-I1097 in `IDEAS.md`.
 
