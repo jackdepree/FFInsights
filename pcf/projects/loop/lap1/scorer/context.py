@@ -1,7 +1,7 @@
 """Who is out, who throws, and which defenders are missing: columns for `now`, all known a day before kickoff.
 
 Built from the injury report as it stood a day before kickoff (`injuries()` in build_data: a later
-`known_at` is dropped), the depth chart when its `known_at` is that early, and each team's own previous
+`known_at` is dropped), and each team's own previous
 games. No result of the game itself is used. A 'last 8' is the TEAM's previous 8 games (a game the
 player missed counts as zero), so a player who has been out for weeks fades to 0 after 8 games.
 """
@@ -50,21 +50,13 @@ def build(data, upto: int, stack, hist: pl.DataFrame, inj: pl.DataFrame, seasons
     top8 = a8.sort("attempts", descending=True, maintain_order=True).group_by("team", "k").agg(top8=c("gsis_id").first())
     lastg = (p.filter(c("attempts") > 0).sort("attempts", descending=True).group_by("team", "k").agg(lg=c("gsis_id").first())
              .with_columns(k=c("k") + 1))  # the game k's top passer is the "last game" of game k+1
-    dp = stack(data, "player_game/depth", seasons).filter(c("depth_position") == "QB").select("gsis_id", "game_id", "depth", "known_at")
-    dp = dp.join(qs, on=["gsis_id", "game_id"]).join(sch.select("game_id", "team", "kickoff"), on=["game_id", "team"])
-    dp = dp.with_columns(early=c("known_at") <= c("kickoff") - pl.duration(days=1)).join(out.with_columns(isout=pl.lit(True)), on=["gsis_id", "game_id"], how="left")
-    dp = dp.filter(c("early") & c("isout").is_null()).sort("depth").group_by("team", "game_id").agg(qb_depth=c("gsis_id").first())
     cand = a8.join(kk, on=["team", "k"]).join(out.with_columns(isout=pl.lit(True)), on=["game_id", "gsis_id"], how="left").filter(c("isout").is_null())
     # fallback: last game's top passer if he is not out, else the not-out passer with most attempts over the last 8
     cand = cand.join(lastg, on=["team", "k"], how="left").with_columns(islast=(c("gsis_id") == c("lg")).fill_null(False))
     fb = cand.sort(["islast", "attempts"], descending=[True, True], maintain_order=True).group_by("team", "game_id").agg(qb_fb_id=c("gsis_id").first())
     qb = (
-        kk.join(top8, on=["team", "k"], how="left").join(lastg, on=["team", "k"], how="left").join(dp, on=["team", "game_id"], how="left").join(fb, on=["team", "game_id"], how="left")
-        .with_columns(qb_exp_id=c("qb_depth").fill_null(c("qb_fb_id")), qb_exp_src=pl.when(c("qb_depth").is_not_null()).then(pl.lit("depth")).when(c("qb_fb_id").is_not_null()).then(pl.lit("fallback")))
-        .with_columns(qb_diff_last=(c("qb_exp_id") != c("lg")).cast(pl.Int8), qb_diff_r8=(c("qb_exp_id") != c("top8")).cast(pl.Int8))
-        .with_columns(qb_diff_last=pl.when(c("qb_exp_id").is_null() | c("lg").is_null()).then(None).otherwise(c("qb_diff_last")),
-                      qb_diff_r8=pl.when(c("qb_exp_id").is_null() | c("top8").is_null()).then(None).otherwise(c("qb_diff_r8")))
-        .select("team", "game_id", "qb_exp_id", "qb_exp_src", "qb_fb_id", "qb_diff_last", "qb_diff_r8")
+        kk.join(top8, on=["team", "k"], how="left").join(lastg, on=["team", "k"], how="left").join(fb, on=["team", "game_id"], how="left")
+        .select("team", "game_id", "qb_fb_id", qb_lastgame="lg", qb_top8="top8")
     )  # fmt: skip
     # ---- the opponent's defenders listed Out or Doubtful, weighted by their last-8 defensive snap share
     sn = stack(data, "player_game/snaps", seasons).select("gsis_id", "game_id", "defense_pct")
@@ -96,7 +88,14 @@ def attach(lines: pl.DataFrame, parts: dict[str, pl.DataFrame], after: pl.DataFr
             own = pl.when(c("own_pos") == x[-2:].upper()).then(c("own_sc")).otherwise(0.0).fill_null(0.0)
         fix.append((base - own).clip(lower_bound=0.0).alias(x))
     ln = ln.with_columns(fix).drop("own_st", "own_sc", "own_pos")
-    ln = ln.join(parts["qb"], on=["team", "game_id"], how="left")
+    # the expected QB: the one holding the team's passing-yards line for the game (known at the close, not earlier), else the fallback
+    pl_qb = (lines.filter(c("stat") == "passing_yards").sort("close", descending=True, nulls_last=True)
+             .group_by("team", "game_id", maintain_order=True).agg(qb_line_id=c("gsis_id").first()))
+    ln = ln.join(parts["qb"], on=["team", "game_id"], how="left").join(pl_qb, on=["team", "game_id"], how="left")
+    ln = ln.with_columns(qb_exp_id=c("qb_line_id").fill_null(c("qb_fb_id")),
+                         qb_exp_src=pl.when(c("qb_line_id").is_not_null()).then(pl.lit("line")).when(c("qb_fb_id").is_not_null()).then(pl.lit("fallback")))
+    ln = ln.with_columns(qb_diff_last=pl.when(c("qb_exp_id").is_null() | c("qb_lastgame").is_null()).then(None).otherwise((c("qb_exp_id") != c("qb_lastgame")).cast(pl.Int8)),
+                         qb_diff_r8=pl.when(c("qb_exp_id").is_null() | c("qb_top8").is_null()).then(None).otherwise((c("qb_exp_id") != c("qb_top8")).cast(pl.Int8))).drop("qb_line_id", "qb_lastgame", "qb_top8")
     q = (
         ln.select("gsis_id", "game_id", "gw", qb=c("qb_exp_id")).filter(c("qb").is_not_null()).unique(["game_id", "qb"])
         .with_columns(gw_before=c("gw") - 1).sort("gw_before")
