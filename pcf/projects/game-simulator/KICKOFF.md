@@ -36,7 +36,7 @@ Professionals play each game thousands of times on a computer. The simple kind m
 `outcome-distributions` (brief agreed, not built) already covers single players' ranges and stacking. The simulator shouldn't redo it.
 
 ## Next
-The CEO's hunches, word for word, then the options and a draft brief. Nothing is tested before that.
+The exploration has started (the CEO, 2026-12-23): [`PLAN.md`](PLAN.md).
 
 ## Ideas the CEO pasted (2026-12-23)
 A list written as advice to Claude, on what plain simulators miss. It isn't in the CEO's own words, so each point is an idea (`IDEAS.md`) until the CEO takes it up as a hunch.
@@ -76,7 +76,7 @@ Build the plainest simulator, with no memory from play to play, and compare its 
 ## CEO hunches
 - **H324:** blowouts are mostly one much better team, not a few plays that snowballed. "Better that day", not all season. The CEO 40%, Claude 50%. If it holds, the simulator needs a team's good or bad day that lasts the whole game.
 
-*(more to come)*
+*(more welcome while the exploration runs)*
 
 ## Sources
 - NFLSimulatoR: https://arxiv.org/pdf/2102.01846.pdf
