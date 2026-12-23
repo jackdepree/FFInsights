@@ -33,4 +33,4 @@
 | Lap | Target | Status |
 |---|---|---|
 | 1 | Weekly player props: the result against the closing line ([card](lap1/CARD.md)) | **done 2026-12-22: nothing passed 2025, so no exam** ([what we learned](lap1/LEARN.md)). First empty lap on this target; a second one stops it |
-| 2 | Next game's receiving yards, then the line ([card](lap2/CARD.md)) | **aim set by the CEO 2026-12-22**; card written, scorer being built |
+| 2 | Next game's receiving yards, then the line ([card](lap2/CARD.md)) | **aim set by the CEO 2026-12-22**; scorer proven and reviewed; search started 2026-12-23 |
