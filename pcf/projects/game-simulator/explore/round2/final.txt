@@ -1,0 +1,64 @@
+measure                    real    unit                    base                       A  ecay=0.4,rate=shared:1
+Scores                                         5 clear, avg  3.37        1 clear, avg  1.89        4 clear, avg  2.90
+  total_mean             45.679   0.347       45.375    -0.9          45.265    -1.2          44.991    -2.0   
+  total_sd               13.765   0.248       12.861    -3.7 *        12.903    -3.5 *        12.981    -3.2 * 
+  margin_size            11.173   0.233       12.443     5.5 *        11.430     1.1          12.175     4.3 * 
+  by3                     0.139   0.008        0.109    -3.6 *         0.117    -2.6           0.131    -0.9   
+  by7                     0.081   0.007        0.058    -3.3 *         0.062    -2.7           0.058    -3.3 * 
+  blowout                 0.258   0.011        0.296     3.4 *         0.255    -0.2           0.299     3.7 * 
+Comebacks                                      0 clear, avg  1.22        0 clear, avg  0.54        0 clear, avg  0.99
+  half_3                  0.210   0.011        0.188    -2.0           0.202    -0.8           0.191    -1.8   
+  half_7                  0.132   0.011        0.120    -1.1           0.132    -0.0           0.122    -0.9   
+  half_10                 0.096   0.011        0.081    -1.2           0.091    -0.4           0.084    -1.1   
+  half_14                 0.064   0.013        0.041    -1.8           0.049    -1.2           0.042    -1.7   
+  half_17                 0.038   0.012        0.023    -1.2           0.029    -0.7           0.025    -1.1   
+  q4_3                    0.146   0.010        0.132    -1.4           0.144    -0.2           0.136    -1.0   
+  q4_7                    0.078   0.009        0.071    -0.9           0.080     0.2           0.076    -0.2   
+  q4_10                   0.045   0.007        0.043    -0.3           0.050     0.6           0.047     0.2   
+  q4_14                   0.026   0.007        0.016    -1.4           0.020    -0.9           0.018    -1.2   
+  q4_17                   0.012   0.006        0.007    -0.8           0.009    -0.4           0.008    -0.7   
+Drives                                         9 clear, avg  7.76        9 clear, avg  7.67        6 clear, avg  3.22
+  end_td                  0.224   0.002        0.211    -5.1 *         0.210    -5.4 *         0.216    -3.1 * 
+  end_fg                  0.151   0.002        0.141    -4.7 *         0.142    -4.4 *         0.146    -2.4   
+  end_missed              0.028   0.001        0.023    -5.8 *         0.023    -5.3 *         0.026    -1.8   
+  end_punt                0.358   0.003        0.381     8.0 *         0.381     8.0 *         0.368     3.5 * 
+  end_turnover            0.116   0.002        0.118     1.7           0.119     1.7           0.116     0.3   
+  end_downs               0.052   0.001        0.045    -5.6 *         0.045    -6.1 *         0.052    -0.2   
+  end_half                0.070   0.001        0.078    11.7 *         0.078    11.8 *         0.074     6.1 * 
+  drive_plays             5.811   0.018        5.637    -9.5 *         5.647    -8.9 *         5.714    -5.3 * 
+  drive_minutes           2.760   0.010        2.633   -13.0 *         2.636   -12.7 *         2.712    -4.9 * 
+  drives_game            21.759   0.079       22.753    12.6 *        22.735    12.4 *        22.121     4.6 * 
+Big plays and turnovers                        5 clear, avg  3.10        5 clear, avg  3.23        1 clear, avg  1.94
+  big_mean                3.694   0.035        3.814     3.5 *         3.826     3.8 *         3.703     0.3   
+  big_bunch               1.027   0.026        0.882    -5.7 *         0.863    -6.4 *         0.905    -4.7 * 
+  big_none                0.029   0.003        0.018    -3.8 *         0.016    -4.3 *         0.021    -2.7   
+  big_many                0.174   0.007        0.175     0.2           0.174     0.1           0.161    -1.9   
+  tov_mean                1.306   0.020        1.391     4.3 *         1.391     4.3 *         1.329     1.2   
+  tov_bunch               1.060   0.025        1.127     2.7           1.110     2.0           1.128     2.7   
+  tov_none                0.282   0.008        0.273    -1.2           0.271    -1.5           0.289     0.9   
+  tov_many                0.154   0.006        0.176     3.5 *         0.175     3.3 *         0.161     1.1   
+Late game                                      6 clear, avg  5.10        6 clear, avg  5.55        0 clear, avg  2.13
+  lead_run                0.716   0.004        0.701    -3.5 *         0.696    -4.5 *         0.720     1.1   
+  lead_nohuddle           0.018   0.002        0.028     5.4 *         0.029     5.7 *         0.014    -2.4   
+  lead_seconds           27.875   0.162       26.415    -9.0 *        26.213   -10.3 *        27.468    -2.5   
+  trail_run               0.228   0.004        0.207    -5.1 *         0.209    -4.7 *         0.218    -2.6   
+  trail_nohuddle          0.242   0.005        0.223    -4.1 *         0.219    -4.7 *         0.228    -3.0   
+  trail_seconds          19.030   0.125       18.596    -3.5 *        18.613    -3.3 *        19.180     1.2   
+base: 25 clear misses of 40, average 4.13; margin sd 15.64, total sd 12.86, big-play r 0.042; lambda [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+   Scores                     catches day        False  (1.8 units on margin_size); pass False
+   Comebacks                  catches day        False  (0.6 units on q4_3); pass False
+   Drives                     catches turnovers  True   (11.8 units on end_turnover); pass False
+   Big plays and turnovers    catches turnovers  True   (13.0 units on tov_mean); pass False
+   Late game                  catches lateclock  True   (23.4 units on lead_seconds); pass False
+A: 21 clear misses of 40, average 3.81; margin sd 14.41, total sd 12.90, big-play r 0.065; lambda [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+   Scores                     catches day        False  (2.0 units on margin_size); pass False
+   Comebacks                  catches day        False  (0.7 units on half_3); pass False
+   Drives                     catches turnovers  True   (11.8 units on end_turnover); pass False
+   Big plays and turnovers    catches turnovers  True   (13.0 units on tov_mean); pass False
+   Late game                  catches lateclock  True   (23.1 units on lead_seconds); pass False
+late=10,decay=0.4,rate=shared:1: 11 clear misses of 40, average 2.20; margin sd 15.42, total sd 12.98, big-play r 0.043; lambda [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+   Scores                     catches day        False  (1.7 units on margin_size); pass False
+   Comebacks                  catches day        False  (0.7 units on q4_3); pass False
+   Drives                     catches turnovers  True   (11.6 units on end_turnover); pass False
+   Big plays and turnovers    catches turnovers  True   (12.4 units on tov_mean); pass False
+   Late game                  catches lateclock  True   (23.8 units on lead_seconds); pass True
