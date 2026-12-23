@@ -58,6 +58,8 @@ Search 2019-2022, gate 2023-2024 **plus receivers who moved in 2010-2016** (adde
 - With 273 moves in 2023-2024, the gate passes a design four times in five only if it removes about 12% of the error. We expect about 1%. A fail there would have said almost nothing.
 - **The fix:** older moves. Play-by-play names the receiver on incompletions from 2009, so moves into 2010-2016 can be scored: roughly 600, untouched by this scrimmage. (Some earlier player findings did read those seasons.) Weights come from later seasons and never from an older move being scored.
 - **The gate's new rule:** the interval over both eras together is above zero, all 19 copies are beaten, and neither era points clearly the other way.
+- **Done and reviewed (2026-12-23):** 744 older moves. The gate now sees about 2.2% four times in five, and a true 1% less than half the time. Random credit passes 1 time in 200. Before 2016 we don't know who was on the field, so older rates are per team dropback in games he played: close to the new measure for efficiency (0.95 for points), looser for target share (0.76).
+- **One trap left:** repeating his own points a target "gains" 1%, stopped only by its direction. So that number sits in the opponent from the first try.
 - **What it can't fix:** coverage and hand charting don't reach back, so H305, H306, H308 and H309 stay thin. Their football checks decide them, not the gate.
 - It will still miss gains near 1%. So each result is reported as a size with its range, and a fail reads "not shown", never "nothing there".
 - Judge 3 sees only about 4% (WAR weekly) and 29% (VOE sum). It is reported, and doesn't decide.
