@@ -23,6 +23,8 @@ It's the first thing PCF can show another person. It explains **the theory of fo
 - **Secrets:** "the secret stuff can be our most technical findings and our most, I wouldn't say important findings, but pivotal findings. So we can be nuanced on a lot of things, and we can be ambiguous on some things that kind of bridge gaps between our findings. Because I don't want to just give away all of our secrets."
 - **Betting:** "the betting stuff should stay away until we figure out how to exactly handle that."
 - **Quarto:** "you can install Quarto when we start."
+- **Lists, not one player:** "I'm not really thinking of like having one singular person up there on any kind of dashboard. I'm thinking more of like a list of like the top players, maybe by box score or by wins or by our wins over replacement metrics or some of our internal metrics."
+- **The repo:** "I think we don't have to hide the secrets, but ... I don't think we should keep them public facing. I don't want people flocking to the GitHub ... we don't need to direct them there. We just need to direct them to the website."
 
 ## Version 1: five pages
 
@@ -39,9 +41,11 @@ Three tabs. **Quarterbacks open first**, then running backs and pass rushers.
 | **Pass rushers** | Sacks | `voe`'s pass-rush value, beside pressures per dropback | Pressures repeat much better than sacks (F9) |
 
 Each tab follows the CEO's 1-3-10 rule:
-- **1 second:** three well-known names: the best, the most above his plain stats, the most below.
-- **3 seconds:** their last few seasons as small trend lines.
-- **10 seconds:** a sortable table with both ranks, the gap, and the clue columns. It doesn't state the reason; the visitor works it out.
+- **1 second:** two short top-10 lists side by side: **the box score's** and **ours**. Players on only one list are highlighted. No single player is featured.
+- **3 seconds:** a small trend line of the last few seasons beside each name.
+- **10 seconds:** a sortable table of every qualified player, with both ranks, the gap, and the clue columns. It doesn't state the reason; the visitor works it out.
+
+**Our list is ranked by PCF's wins above replacement** (`war`'s season value, turned into wins), so all three tabs share one number. A visitor can re-rank it by the numbers in the table above, or by the team's wins with him playing. Team wins are labeled as the team's, not his.
 
 Under each table: one line on how sure we are, and a link to the article behind the measure.
 
@@ -76,7 +80,7 @@ By **Jack D.** What PCF is, who does what (Jack brings the football ideas, Claud
 **The repo stays public** (the CEO, 2026-12-23: "Actually, can we make it public? Can we keep it public?", after first agreeing to make it private). What that means:
 - `FINDINGS.md`, `IDEAS.md`, `RETRO.md` and the code can be read by anyone who looks. Holding a finding back on the site keeps it out of the spotlight; it doesn't keep it secret.
 - The site doesn't link to the repo.
-- Anything that must really stay secret has to be kept out of this repo from the start, for example in the private `pcf-data` repo. Nothing has been moved there for this reason yet.
+- Pivotal findings keep being written where they are now (the CEO, 2026-12-23). They just aren't featured on the site.
 
 ## Betting: parked, with the CEO's idea
 
@@ -88,6 +92,7 @@ By **Jack D.** What PCF is, who does what (Jack brings the football ideas, Claud
 
 | Project | What we use |
 |---|---|
+| `war` | Season value per player, 2017-2024, all three positions (run `a8774897`; one season's plays, shown with its stabilization grade) |
 | `qb-talent` | `next_season` and `value` histories |
 | `voe` | The `back` and `rush` job values |
 | `skill-over-expected` | Yards after contact; pressures per dropback. Yards before contact are not in its saved output, so the display table computes them from the same charting data |
@@ -104,7 +109,7 @@ By **Jack D.** What PCF is, who does what (Jack brings the football ideas, Claud
 ## Tests
 
 **Success looks like:**
-- Someone who hasn't seen the dashboard names a player and which way he's off after 1 second, a trend after 3, and one reason after 10.
+- Someone who hasn't seen the dashboard says the two lists disagree and names one player they disagree on after 1 second, a trend after 3, and one reason after 10.
 - Every number on the site matches its saved output, checked by a script.
 - A script finds no held finding and no betting line in the site's files.
 - The text passes a standard contrast check, and the pages work on a phone.
@@ -124,5 +129,4 @@ By **Jack D.** What PCF is, who does what (Jack brings the football ideas, Claud
 
 ## Still open (nothing here blocks the start)
 
-1. What goes on the held-back list? Claude drafts it for each article.
-2. Should future pivotal findings be written in `pcf-data` instead of here?
+1. What goes on the held-back list? Claude drafts it for each article, and the CEO approves it.
