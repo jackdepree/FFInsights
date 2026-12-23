@@ -1,0 +1,32 @@
+================ planted checks (first) ================
+  planted +0.02 of season snaps per sd of pay: +7.14 -> +9.14 points (expected +9.14)
+  planted +0.05 of season snaps per sd of pay: +7.14 -> +12.14 points (expected +12.14)
+  nothing planted, pay shuffled within position and season and re-matched (19): mean -0.23, range -1.94 to +1.52; real +7.14
+  +0.02 planted on the shuffled pay: mean +1.77 (expected +1.77)
+
+=== seasons 2018-2024, matched on position, age, last season's snaps and value (the rule): 3690 veteran seasons, 852 matched pairs ===
+  match quality, higher less lower paid: age +0.19, last snap share +0.003, last value -0.003 sd, pay gap 0.68 sd of pay (mean cap share 4.66 against 2.47)
+  snaps next season: +7.14 points of snap share per sd of pay (90% +5.55 to +8.72; 80% +5.87 to +8.40), 852 pairs; the higher paid average +4.6 points more
+  snaps beyond his play a snap that season (both played 100+ plays): +5.91 points of snap share per sd of pay (90% +4.25 to +7.48; 80% +4.61 to +7.18), 375 pairs
+  play a snap that season, in position sd (both played 100+): +0.10 sd per sd of pay (90% +0.03 to +0.17; 80% +0.05 to +0.15), 375 pairs; detectable at 80% power about 0.104 sd
+  total value that season, in position sd (a missed season = replacement): +0.16 sd per sd of pay (90% +0.10 to +0.22; 80% +0.11 to +0.20), 852 pairs
+  played 100+ plays: higher paid 60.8%, lower paid 57.4%
+  by season, snaps next season (points per sd): 2018: +8.8, 2019: +9.9, 2020: +4.7, 2021: +8.0, 2022: +10.2, 2023: +5.3, 2024: +2.4
+  by position: QB +25.9 (38), RB +8.7 (60), WR +10.2 (106), TE +5.6 (68), LT +12.2 (21), C +9.4 (24), RG -1.6 (25), RT +3.0 (24), ED +2.3 (86), IDL +9.5 (135), LB +5.4 (77), CB +3.2 (97), S +6.2 (73)
+  pairs where the higher paid earns 3% of the cap or more: +7.31 points of snap share per sd of pay (90% +5.68 to +8.94; 80% +6.01 to +8.55), 501 pairs
+
+=== same, also matched on the season before last's snaps (stricter): 3690 veteran seasons, 610 matched pairs ===
+  match quality, higher less lower paid: age +0.16, last snap share +0.003, last value +0.015 sd, pay gap 0.52 sd of pay (mean cap share 4.15 against 2.50)
+  snaps next season: +3.83 points of snap share per sd of pay (90% +1.44 to +5.92; 80% +1.97 to +5.45), 610 pairs; the higher paid average +2.2 points more
+  snaps beyond his play a snap that season (both played 100+ plays): +2.98 points of snap share per sd of pay (90% +0.61 to +5.18; 80% +1.14 to +4.68), 261 pairs
+  play a snap that season, in position sd (both played 100+): +0.02 sd per sd of pay (90% -0.08 to +0.12; 80% -0.06 to +0.10), 261 pairs; detectable at 80% power about 0.155 sd
+  total value that season, in position sd (a missed season = replacement): +0.13 sd per sd of pay (90% +0.04 to +0.21; 80% +0.06 to +0.19), 610 pairs
+  played 100+ plays: higher paid 58.0%, lower paid 57.0%
+
+=== seasons 2013-2024, matched on position, age and last season's snaps only: 5684 veteran seasons, 1974 matched pairs ===
+  match quality, higher less lower paid: age +0.09, last snap share +0.002, last value +0.109 sd, pay gap 0.76 sd of pay (mean cap share 5.26 against 2.97)
+  snaps next season: +7.20 points of snap share per sd of pay (90% +6.23 to +8.17; 80% +6.45 to +7.97), 1974 pairs; the higher paid average +5.4 points more
+  snaps beyond his play a snap that season (both played 100+ plays): +4.42 points of snap share per sd of pay (90% +3.24 to +5.57; 80% +3.48 to +5.31), 859 pairs
+  play a snap that season, in position sd (both played 100+): +0.14 sd per sd of pay (90% +0.08 to +0.19; 80% +0.09 to +0.18), 859 pairs; detectable at 80% power about 0.086 sd
+  total value that season, in position sd (a missed season = replacement): +0.16 sd per sd of pay (90% +0.12 to +0.20; 80% +0.13 to +0.19), 1974 pairs
+  played 100+ plays: higher paid 57.9%, lower paid 53.7%
