@@ -43,15 +43,18 @@ Nobody reads a 2026 result before the exam.
 - Gain in log loss of the best finalist on 2026: middle +0.05%, 80% between -0.15% and +0.4%.
 
 ## The CEO's beliefs, tried first
-Word for word in `HUNCHES.md` (H291-H293). **Not tested until the CEO's confidences are in.** The CEO on them: "really nuanced and mostly intuition and probably originate from my own bias."
+Word for word in `HUNCHES.md` (H291-H296). **H291 (40%), H292 (45%), H293 (35%) and H294 (25%) are ready. H295 and H296 aren't tested until the CEO's confidence is in: eight tries are kept for them.** The CEO on them: "really nuanced and mostly intuition and probably originate from my own bias."
 
 | Hunch | In props terms (Claude's translations) | What we already know |
 |---|---|---|
-| H291: a QB depends on his teammates and can lift them | (a) A receiver's or back's line is off when his QB changes. (b) A QB's passing line is off when his best targets are out or back. (c) A better QB, over his receivers' history, pushes their overs | A starter's absence costs 3.1 points (F633); the spread prices most of it (F185, F869). Nobody has checked the props |
-| H292: calls are made to counter, avoid or exploit the defense | (a) What this defense gives up by position and depth, against the line. (b) Teams steer toward a weakness: a run-weak defense raises the back's carries. (c) The answer to a star: extra attention moves targets to teammates | Matchup terms failed on our own forecasts (F588, F674, F896). Defenses do answer a good tight end (F859) |
+| H291: a QB depends on his teammates and can lift them | (a) A receiver's or back's line is off when his QB changes. (b) A QB's passing line is off when his best targets are out or back. (c) A better QB, over his receivers' history, pushes their overs. (d) The CEO, 2026-12-22: such QBs "spread the ball around" and use new players well, so score each QB on earlier seasons only: how far teammates beat their own record with other QBs, how evenly he spreads targets, how his new receivers do against their record. Then his receivers' overs, new ones apart. Stafford, Rodgers and Mahomes are named after the fact, so the measure decides, not the names | A starter's absence costs 3.1 points (F633); the spread prices most of it (F185, F869). Nobody has checked the props |
+| H292: calls are made to counter, avoid or exploit the defense | (a) What this defense gives up by position and depth, against the line. (b) Teams steer toward a weakness: a run-weak defense raises the back's carries. (c) The answer to a star: extra attention moves targets to teammates: **everyone else** gains, not one man. (d) A weak spot gets targeted, then the defense answers: production a defense gave up to a position lately, against what it gave up before that; the CEO expects the first to fade | Matchup terms failed on our own forecasts (F588, F674, F896). Defenses do answer a good tight end (F859) |
 | H293: offense is planning, rules and execution; defense is reaction, athleticism and recovery | (a) The offense's numbers repeat more than the defense's, so a line cut because of a "great defense" is cut too far. (b) Combine numbers say more about defenders than about offensive players | Pressure is mostly the offense's (F313). Combine numbers barely predict a rookie's role (F688) |
+| H294: with a backup QB, the quick-catch receiver gains most | The receiver with the shortest targets, most yards after the catch and highest catch rate, when the expected QB isn't the usual one. The star-out reading is reported apart | 50 to 60 QB changes a season: only a large effect can show |
+| H295 (**waits**): bettors are slowest on an uncertain injury | Questionable against Out, his own tag and his teammates' | The close may come after the news |
+| H296 (**waits**): the QB decides who takes over from a quiet star | The same QB, the same kind of teammate, one star-less game to the next | Few such games per QB |
 
-**Plain twins** (Claude's ideas, homed here): I1092, I1093, I1094 in `IDEAS.md`.
+**Plain twins** (Claude's ideas, homed here): I1092-I1097 in `IDEAS.md`.
 
 ## Then the search's own ideas
 Starting points: our shipped targets and carries forecast against the line; the line's own move from open to close (the spread drifts on after moving: +0.52 points a point); teammates ruled out; the team total and spread beside the player's line; two lines of one player that disagree (receptions against yards).
