@@ -52,7 +52,15 @@ Two-way player and team models (F652, F752). The learned credit engine and the c
    - The old team's level is held out, since a learned credit once won only by reading that (I814).
 3. **Does it pay?** Beside the shipped VOE and WAR numbers, in next season's player forecast and the weekly unit forecast.
 
-Search 2019-2022, gate 2023-2024. The exam is 2026, once. Designs needing the catchable flag can't be searched before 2022, so they're judged apart and flagged as thin.
+Search 2019-2022, gate 2023-2024 **plus receivers who moved in 2010-2016** (added below). The exam is 2026, once. Designs needing the catchable flag can't be searched before 2022, so they're judged apart and flagged as thin.
+
+### What the gate can see (measured 2026-12-23, before any try)
+- With 273 moves in 2023-2024, the gate passes a design four times in five only if it removes about 12% of the error. We expect about 1%. A fail there would have said almost nothing.
+- **The fix:** older moves. Play-by-play names the receiver on incompletions from 2009, so moves into 2010-2016 can be scored: roughly 600, untouched by this scrimmage. (Some earlier player findings did read those seasons.) Weights come from later seasons and never from an older move being scored.
+- **The gate's new rule:** the interval over both eras together is above zero, all 19 copies are beaten, and neither era points clearly the other way.
+- **What it can't fix:** coverage and hand charting don't reach back, so H305, H306, H308 and H309 stay thin. Their football checks decide them, not the gate.
+- It will still miss gains near 1%. So each result is reported as a size with its range, and a fail reads "not shown", never "nothing there".
+- Judge 3 sees only about 4% (WAR weekly) and 29% (VOE sum). It is reported, and doesn't decide.
 
 ## Rules changed after scrimmage 2
 - Rounds, not one wide list: four rounds of up to six tries, each written after reading the last one's misses.
