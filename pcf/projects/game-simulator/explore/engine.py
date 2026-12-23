@@ -121,6 +121,38 @@ def _levels_conv():
 LEVELS = [_levels_early(), _levels_fourth(), _levels_kick(), _levels_conv()]
 
 
+def _levels_late():
+    """Round two, fix 1 (MEASURES2.md): the last 2:00 of the first half, the last 5:00 of the game."""
+    dist = [bins([2, 6, 10, 99], 100), bins([6, 99], 100), ONE100]
+    field = [bins([2, 10, 20, 35, 45, 60, 80, 90, 99], 100), bins([10, 35, 60, 99], 100), bins([35, 99], 100), ONE100]
+    score = [sbins([-17, -9, -4, -3, -1, 0, 2, 3, 8, 16, 60]), sbins([-9, -4, -1, 0, 3, 8, 60]), sbins([-9, -1, 0, 8, 60])]
+    secs = [bins([10, 20, 30, 45, 60, 90, 120, 180, 240, 300], 301), bins([30, 60, 120, 180, 300], 301), bins([30, 120, 300], 301)]
+    to = [np.arange(4), np.array([0, 1, 1, 1]), np.zeros(4, np.int64)]
+    at = {"d": 0, "f": 0, "s": 0, "c": 0, "o": 0, "e": 0}
+    steps = [{}, {"d": 1}, {"f": 1}, {"o": 1, "e": 1}, {"c": 1}, {"s": 1}, {"d": 2}, {"e": 2}, {"f": 2}, {"s": 2}, {"o": 2}, {"c": 2}, {"f": 3}]
+    out = []
+    for step in steps:
+        at |= step
+        out.append([("togo", dist[at["d"]]), ("yl", field[at["f"]]), ("sd", score[at["s"]]), ("secs", secs[at["c"]]), ("oto", to[at["o"]]),
+                    ("dto", to[at["e"]]), ("down", np.arange(5)), ("kneel", np.arange(2)), ("h2", np.arange(2))])  # fmt: skip
+    return out
+
+
+LATE = _levels_late()
+
+
+def is_late(half: np.ndarray, clock: np.ndarray) -> np.ndarray:
+    return clock <= np.where(half == 1, 120, 300)
+
+
+def late_feats(half, clock, down, togo, yl, sd, to_off, to_def) -> dict:
+    down = np.clip(down, 0, 4)
+    kneel = (sd > 0) & (half >= 2) & (clock <= 40 * (4 - down) - 40 * to_def)
+    return {"togo": np.clip(togo, 0, 99), "yl": np.clip(yl, 0, 99), "sd": np.clip(sd, -60, 60) + 60, "secs": np.clip(clock, 0, 300),
+            "oto": np.clip(to_off, 0, 3), "dto": np.clip(to_def, 0, 3), "down": down, "kneel": kneel.astype(np.int64),
+            "h2": (half >= 2).astype(np.int64)}  # fmt: skip
+
+
 def fine_time(half: np.ndarray, clock: np.ndarray) -> np.ndarray:
     first = np.select([clock > 900, clock > 300, clock > 120, clock > 60, clock > 30], [0, 1, 2, 3, 4], 5)
     second = np.select([clock > 900, clock > 600, clock > 300, clock > 120, clock > 60, clock > 30], [6, 7, 8, 9, 10, 11], 12)  # fmt: skip
@@ -154,6 +186,14 @@ class Index:
     t_order: np.ndarray
     t_start: np.ndarray
     t_count: np.ndarray
+    cw: np.ndarray  # running weight over `order`, starting at 0
+    t_cw: np.ndarray
+
+
+def _pick(cw: np.ndarray, start: np.ndarray, count: np.ndarray, u: np.ndarray) -> np.ndarray:
+    """A position in start..start+count-1, in proportion to the weights."""
+    lo, hi = cw[start], cw[start + count]
+    return np.clip(np.searchsorted(cw, lo + u * (hi - lo), side="right") - 1, start, start + count - 1)
 
 
 def _group(keys: np.ndarray, size: int):
@@ -176,13 +216,13 @@ def uncut_dt(col: dict, season: int) -> np.ndarray:
 
 
 class Pool:
-    def __init__(self, records: pl.DataFrame, season: int, ep: np.ndarray):
+    def __init__(self, records: pl.DataFrame, season: int, ep: np.ndarray, decay: float = 1.0, late: bool = False, deep: bool = False):
         r = records.filter(pl.col("season").is_between(season - 6, season - 1))
         self.season = season
         self.col = {
             n: r[n].to_numpy().astype(np.int64)
             for n in ("kind", "half", "clock", "off", "down", "togo", "yl", "sd", "to_off", "to_def", "yards", "tov", "no_huddle",
-                      "dt", "pts_off", "pts_def", "flip", "y1", "d1", "new", "used_off", "used_def", "touchback", "safety_kick", "ko_line", "season")
+                      "dt", "pts_off", "pts_def", "flip", "y1", "d1", "new", "used_off", "used_def", "touchback", "safety_kick", "ko_line", "season", "end")
         }  # fmt: skip
         col = self.col
         col["dt"] = uncut_dt(col, season)
@@ -190,27 +230,41 @@ class Pool:
         t = fine_time(col["half"], col["clock"])
         self.feats = {
             "togo": np.clip(col["togo"], 0, 99), "yl": np.clip(col["yl"], 0, 99), "sd": np.clip(col["sd"], -60, 60) + 60,
-            "t": t, "to": to_code(t, col["to_off"], col["to_def"]), "down": np.clip(col["down"], 0, 4), "safety": col["safety_kick"],
+            "t": t, "to": to_code(t, col["to_off"], col["to_def"]), "down": np.clip(col["down"], 0, 4), "safety": col["safety_kick"], "deep": (col["yl"] >= 95).astype(np.int64),
         }  # fmt: skip
+        # I1131: inside the own 5 is a cell of its own, never widened away
+        extra = [("deep", np.arange(2))] if deep else []
+        self.levels = [[lv + extra for lv in LEVELS[0]], [lv + extra for lv in LEVELS[1]], LEVELS[2], LEVELS[3]]
+        late_levels = [lv + extra for lv in LATE]
         kind, down = col["kind"], col["down"]
         scrim = (kind <= 6) & (down >= 1)
         line = 30 if season < 2011 else 35
         fams = [scrim & (down <= 3), scrim & (down == 4), (kind == KICKOFF) & (col["ko_line"] == line), (kind == XP) | (kind == TWO)]  # fmt: skip
-        self.index: list[list[Index]] = []
-        for fam, mask in enumerate(fams):
-            rows = np.flatnonzero(mask)
+        weight = decay ** (season - 1 - col["season"]).astype(np.float64)
+
+        def build(rows: np.ndarray, levels: list, feats: dict) -> list[Index]:
             out = []
-            for level in LEVELS[fam]:
+            for level in levels:
                 size = _size(level)
-                keys = _key(level, self.feats, rows)
+                keys = _key(level, feats, rows)
                 srt = np.lexsort((kind[rows], keys))
                 order = rows[srt]
                 start, count = _group(keys, size)
                 start_c, count_c = _group(keys * 10 + kind[rows], size * 10)
                 tm = col["tov"][order] == 1
                 t_start, t_count = _group(keys[srt][tm], size)
-                out.append(Index(order, start, count, start_c, count_c, order[tm], t_start, t_count))
-            self.index.append(out)
+                cw = np.concatenate([[0.0], np.cumsum(weight[order])])
+                t_cw = np.concatenate([[0.0], np.cumsum(weight[order[tm]])])
+                out.append(Index(order, start, count, start_c, count_c, order[tm], t_start, t_count, cw, t_cw))
+            return out
+
+        self.index: list[list[Index]] = [build(np.flatnonzero(mask), self.levels[fam], self.feats) for fam, mask in enumerate(fams)]
+        self.late, self.late_levels = None, late_levels
+        if late:
+            deep_late = (col["yl"] >= 95).astype(np.int64)
+            lf = late_feats(col["half"], col["clock"], col["down"], col["togo"], col["yl"], col["sd"], col["to_off"], col["to_def"])
+            lf["deep"] = deep_late
+            self.late = build(np.flatnonzero(scrim & is_late(col["half"], col["clock"])), late_levels, lf)
         # the extra point, at the simulated season's distance
         window = col["season"]
         xp = kind == XP
@@ -230,38 +284,40 @@ class Options:
     turnover_extra: float = 0.0  # planted: a drawn play swapped for a turnover at this x the cell's share
     late_clock: float = 1.0  # planted: leading sides' clock use in the last ten minutes, times this
     min_n: int = MIN_N
+    late_min: int = MIN_N  # plays needed in a late cell
+    halftime: tuple[float, float] = (0.0, 0.0)  # tilt per point of first-half surprise: (off the leader, onto the other)
 
 
-def draw(pool: Pool, fam: int, feats: dict, rng, t: np.ndarray, opts: Options):
-    """A record for each state in `feats` (family `fam`), with the tilt `t` of the side snapping."""
+def draw(levels_spec: list, indexes: list[Index], pool: Pool, feats: dict, rng, t: np.ndarray, opts: Options,
+         scrim: bool, min_n: int):  # fmt: skip
+    """A record for each state in `feats`, with the tilt `t` of the side snapping. -1 where even the last
+    cell is empty (late cells only: the caller then draws as usual)."""
     n = t.size
-    levels = pool.index[fam]
     chosen = np.full(n, -1)
     keys = np.zeros(n, np.int64)
-    for li, level in enumerate(LEVELS[fam]):
+    for li, level in enumerate(levels_spec):
         open_ = np.flatnonzero(chosen < 0)
         if open_.size == 0:
             break
         k = _key(level, feats, open_)
-        cnt = levels[li].count[k]
-        ok = (cnt >= opts.min_n) | ((li == len(levels) - 1))
+        cnt = indexes[li].count[k]
+        ok = (cnt >= min_n) | ((li == len(levels_spec) - 1) & (cnt > 0))
         chosen[open_[ok]] = li
         keys[open_[ok]] = k[ok]
-    out = np.zeros(n, np.int64)
-    for li, ix in enumerate(levels):
+    out = np.full(n, -1)
+    for li, ix in enumerate(indexes):
         m = np.flatnonzero(chosen == li)
         if m.size == 0:
             continue
         k = keys[m]
         cnt = ix.count[k]
-        assert cnt.min() > 0, f"empty cell, family {fam} level {li}"
-        rec = ix.order[ix.start[k] + (rng.random(m.size) * cnt).astype(np.int64)]
-        if fam <= 1:
+        rec = ix.order[_pick(ix.cw, ix.start[k], cnt, rng.random(m.size))]
+        if scrim:
             tm = t[m]
             second = np.flatnonzero(rng.random(m.size) < np.abs(tm))
             if second.size:
                 ck = k[second] * 10 + pool.col["kind"][rec[second]]
-                alt = ix.order[ix.start_c[ck] + (rng.random(second.size) * ix.count_c[ck]).astype(np.int64)]
+                alt = ix.order[_pick(ix.cw, ix.start_c[ck], ix.count_c[ck], rng.random(second.size))]
                 a, b = pool.epa[alt], pool.epa[rec[second]]
                 better = np.where(tm[second] > 0, a > b, a < b)
                 rec[second[better]] = alt[better]
@@ -270,7 +326,7 @@ def draw(pool: Pool, fam: int, feats: dict, rng, t: np.ndarray, opts: Options):
                 swap = np.flatnonzero(rng.random(m.size) < opts.turnover_extra * tc / cnt)
                 if swap.size:
                     ks = k[swap]
-                    rec[swap] = ix.t_order[ix.t_start[ks] + (rng.random(swap.size) * ix.t_count[ks]).astype(np.int64)]
+                    rec[swap] = ix.t_order[_pick(ix.t_cw, ix.t_start[ks], ix.t_count[ks], rng.random(swap.size))]
         out[m] = rec
     return out, chosen
 
@@ -279,14 +335,17 @@ LOG = ("sim", "half", "clock", "off", "down", "togo", "yl", "sd", "kind", "yards
        "pts_off", "pts_def", "flip", "new", "level")  # fmt: skip
 
 
-def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = None, opts: Options | None = None) -> pl.DataFrame:  # fmt: skip
-    """Play `tilt.size` games. `tilt` is the home side's tilt (the away side's is its negative); `day`
+def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = None, opts: Options | None = None,
+             gap: np.ndarray | None = None) -> pl.DataFrame:  # fmt: skip
+    """Play games. `tilt` is the home side's tilt (the away side's is its negative), or (games, 2) with
+    each side's own; `gap` (Elo, home) is needed only for `opts.halftime`. `day`
     (games, 2) is added to each side's own snaps. Side 0 is home. Returns the event table."""
     opts = opts or Options()
     rng = np.random.default_rng(seed)
-    n = tilt.size
+    n = tilt.shape[0]
     day = np.zeros((n, 2)) if day is None else day
-    side_t = np.clip(np.column_stack([tilt, -tilt]) + day, -1, 1)
+    sides = np.column_stack([tilt, -tilt]) if tilt.ndim == 1 else tilt
+    side_t = np.clip(sides + day, -1, 1)
     half = np.ones(n, np.int64)
     clock = np.full(n, 1800)
     opening = (rng.random(n) < 0.5).astype(np.int64)
@@ -315,9 +374,23 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
             t = fine_time(h, cl)
             feats = {
                 "togo": np.clip(togo[a], 0, 99), "yl": np.clip(yl[a], 0, 99), "sd": np.clip(sd, -60, 60) + 60, "t": t,
-                "to": to_code(t, tos[a, o], tos[a, d]), "down": np.clip(down[a], 0, 4), "safety": safety[a],
+                "to": to_code(t, tos[a, o], tos[a, d]), "down": np.clip(down[a], 0, 4), "safety": safety[a], "deep": (yl[a] >= 95).astype(np.int64),
             }  # fmt: skip
-            rec, level = draw(pool, fam, feats, rng, side_t[a, o], opts)
+            tt = side_t[a, o]
+            rec, level = np.full(a.size, -1), np.full(a.size, -1)
+            used_late = np.zeros(a.size, bool)
+            if pool.late is not None and fam <= 1:
+                m = np.flatnonzero(is_late(h, cl))
+                if m.size:
+                    lf = late_feats(h[m], cl[m], down[a[m]], togo[a[m]], yl[a[m]], sd[m], tos[a[m], o[m]], tos[a[m], d[m]])
+                    lf["deep"] = (yl[a[m]] >= 95).astype(np.int64)
+                    rec[m], lv = draw(pool.late_levels, pool.late, pool, lf, rng, tt[m], opts, True, opts.late_min)
+                    level[m] = 100 + lv
+                    used_late[m] = rec[m] >= 0
+            m = np.flatnonzero(rec < 0)
+            if m.size:
+                sub = {k: v[m] for k, v in feats.items()}
+                rec[m], level[m] = draw(pool.levels[fam], pool.index[fam], pool, sub, rng, tt[m], opts, fam <= 1, opts.min_n)
             R = {k: v[rec] for k, v in pool.col.items()}
             kind = R["kind"]
             pre_down, pre_togo, pre_yl = down[a].copy(), togo[a].copy(), yl[a].copy()
@@ -390,7 +463,8 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
             after = cl - used
             warn = (h <= 2) & (cl > 120) & (after < 120)
             after = np.where(warn, np.minimum(120, np.maximum(cl - 6, after)), after)
-            after = np.maximum(after, 0)
+            # a late play that ended its half ends this one too
+            after = np.where(used_late & (R["end"] == 1) & (h <= 2), 0, np.maximum(after, 0))
             clock[a] = after
             tos[a, o] = np.maximum(tos[a, o] - R["used_off"], 0)
             tos[a, d] = np.maximum(tos[a, d] - R["used_def"], 0)
@@ -423,6 +497,12 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
                 tos[g] = np.where(second, 3, 2)[:, None]
                 off[g] = np.where(second, 1 - opening[g], (rng.random(g.size) < 0.5).astype(np.int64))
                 phase[g], safety[g], down[g], togo[g], yl[g] = 1, 0, 0, 0, 65
+                if any(opts.halftime):
+                    j = g[half[g] == 2]
+                    a1 = score[j, 0] - score[j, 1] - 0.5 * gap[j]
+                    lead = np.where(a1 > 0, 0, 1)
+                    side_t[j, lead] = np.clip(side_t[j, lead] - opts.halftime[0] * np.abs(a1), -1, 1)
+                    side_t[j, 1 - lead] = np.clip(side_t[j, 1 - lead] + opts.halftime[1] * np.abs(a1), -1, 1)
     assert done.all(), f"{(~done).sum()} games never ended"
     ev = pl.DataFrame({k: np.concatenate(v) for k, v in logs.items()})
     return ev.sort("sim", maintain_order=True)

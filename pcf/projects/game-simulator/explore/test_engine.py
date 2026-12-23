@@ -9,11 +9,13 @@ import sys
 import numpy as np
 import polars as pl
 from data import CACHE, KICKOFF, PUNT, TWO, XP
-from engine import Pool, simulate
+from engine import Options, Pool, simulate
 from measures import epa_home, game_stats
 
 c = pl.col
 FAILS = []
+LATE = "late" in sys.argv  # round two: also run with the fixes on
+DECAY = 0.6 if "late" in sys.argv else 1.0
 
 
 def check(name: str, bad: int, note: str = "") -> None:
@@ -31,10 +33,10 @@ def main() -> None:
     j = games.sort("game_id").with_columns(sim=pl.int_range(pl.len()).cast(g["sim"].dtype)).join(g, on="sim")
     check("real records give the real margin and total", j.filter((c("margin") != c("home_score") - c("away_score")) | (c("total") != c("home_score") + c("away_score"))).height, f"of {j.height} games")  # fmt: skip
     for season in (2014, 2019, 2024):
-        pool = Pool(rec, season, ep)
+        pool = Pool(rec, season, ep, decay=DECAY, late=LATE)
         n = 4000
         rng = np.random.default_rng(1)
-        ev = simulate(pool, rng.uniform(-0.2, 0.2, n), seed=2)
+        ev = simulate(pool, rng.uniform(-0.2, 0.2, n), seed=2, opts=Options(late_min=10))
         print(f"--- {season}: {n} games, {ev.height / n:.1f} rows a game, p_xp {pool.p_xp:.3f}")
         k = ["sim", "half"]
         e = ev.with_columns(nclock=c("clock").shift(-1).over(k), noff=c("off").shift(-1).over(k), ndown=c("down").shift(-1).over(k),
