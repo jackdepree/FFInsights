@@ -73,7 +73,10 @@ By **Jack D.** What PCF is, who does what (Jack brings the football ideas, Claud
 - **Before each article, Claude lists what it would hold back** and the CEO approves the list. First candidates, from VOE: comparing defenders with their own position group, and pooling three seasons (F443). Those two steps are what make it carry to next season.
 - **Nothing held goes into the site's files.** A visitor can download anything a page loads, even if it isn't shown.
 
-**The bigger leak is the repo, not the site.** FFInsights is a public repo, and `FINDINGS.md`, `IDEAS.md`, `RETRO.md` and the code are already on it. Holding a finding back on the site does nothing while anyone can read it there. The CEO decides whether to make the repo private **before anyone else sees the site**. To check first: GitHub's free limits on scheduled jobs in private repos (the odds, news and nflverse collectors run there). Going private doesn't pull back copies already made.
+**The repo stays public** (the CEO, 2026-12-23: "Actually, can we make it public? Can we keep it public?", after first agreeing to make it private). What that means:
+- `FINDINGS.md`, `IDEAS.md`, `RETRO.md` and the code can be read by anyone who looks. Holding a finding back on the site keeps it out of the spotlight; it doesn't keep it secret.
+- The site doesn't link to the repo.
+- Anything that must really stay secret has to be kept out of this repo from the start, for example in the private `pcf-data` repo. Nothing has been moved there for this reason yet.
 
 ## Betting: parked, with the CEO's idea
 
@@ -121,5 +124,5 @@ By **Jack D.** What PCF is, who does what (Jack brings the football ideas, Claud
 
 ## Still open (nothing here blocks the start)
 
-1. Does the repo go private? Needed before anyone else sees the site.
-2. What goes on the held-back list? Claude drafts it for each article.
+1. What goes on the held-back list? Claude drafts it for each article.
+2. Should future pivotal findings be written in `pcf-data` instead of here?
