@@ -1,0 +1,42 @@
+
+== planted: a made-up column's own effect added to the real outcomes ==
+search moves    planted 0.00 sd: found 0.000 sd (signed weight -0.000), gain -0.20%, copies beaten 10.5 of 19, passes 0%
+search moves    planted 0.20 sd: found 0.201 sd (signed weight +0.197), gain +6.09%, copies beaten 19.0 of 19, passes 100%
+search left     planted 0.00 sd: found 0.003 sd (signed weight -0.003), gain -0.87%, copies beaten 10.5 of 19, passes 10%
+search left     planted 0.20 sd: found 0.201 sd (signed weight -0.197), gain +3.30%, copies beaten 16.8 of 19, passes 80%
+search absences planted 0.00 sd: found 0.013 sd (signed weight -0.013), gain -0.49%, copies beaten 9.9 of 19, passes 20%
+search absences planted 0.20 sd: found 0.213 sd (signed weight -0.209), gain +3.26%, copies beaten 18.9 of 19, passes 100%
+gate   moves    planted 0.00 sd: found 0.002 sd (signed weight -0.002), gain -0.01%, copies beaten 11.9 of 19, passes 0%
+gate   moves    planted 0.20 sd: found 0.197 sd (signed weight +0.193), gain +4.73%, copies beaten 18.7 of 19, passes 50%
+gate   left     planted 0.00 sd: found 0.008 sd (signed weight +0.008), gain -1.30%, copies beaten 6.9 of 19, passes 0%
+gate   left     planted 0.20 sd: found 0.193 sd (signed weight -0.189), gain -0.34%, copies beaten 10.0 of 19, passes 20%
+gate   absences planted 0.00 sd: found 0.002 sd (signed weight +0.002), gain -0.15%, copies beaten 10.1 of 19, passes 0%
+gate   absences planted 0.20 sd: found 0.200 sd (signed weight -0.196), gain +3.47%, copies beaten 18.4 of 19, passes 30%
+[planted: 42s]
+
+== traps ==
+search own shrunk points a target (regression to the mean): gain +0.66% (-1.30 to +2.45), copies 18/19, direction wrong: fail
+search his old team's passing level (I814): gain -0.00% (-0.01 to +0.01), copies 15/19, direction right: fail
+search raw points a target, unshrunk: gain +0.66% (-0.08 to +1.38), copies 19/19, direction wrong: fail
+search stacked on itself: gain -0.04% (-0.12 to +0.03), copies 15/19, direction wrong: fail
+gate   own shrunk points a target (regression to the mean): gain +1.41% (-0.35 to +3.15), copies 19/19, direction wrong: fail
+gate   his old team's passing level (I814): gain -0.00% (-0.00 to +0.00), copies 11/19, direction right: fail
+gate   raw points a target, unshrunk: gain -0.06% (-1.03 to +0.94), copies 12/19, direction wrong: fail
+gate   stacked on itself: gain +0.01% (-0.01 to +0.03), copies 16/19, direction wrong: fail
+-- a league with team effects and no player skill: any credit that passes read the team --
+search team-only league, raw points a target: passed 3 of 20, mean gain -0.33%
+search team-only league, old team's level: passed 1 of 20, mean gain -0.03%
+gate   team-only league, raw points a target: passed 0 of 20, mean gain -0.09%
+gate   team-only league, old team's level: passed 0 of 20, mean gain -0.01%
+[traps: 84s]
+
+== refusals ==
+lookahead: refused (LookAhead): with seasons after 2016 removed, column value, season 2016: 344 values changed (first 0.13787 became 0.21451). It looked ahead, or isn't deterministic.
+blank: refused (Rejected): column value is blank on every receiver
+constant: refused (Rejected): column value is constant (100.0% of receivers hold one value)
+missing: refused (Rejected): column value is missing for 90% of receivers with 100+ passing snaps (limit 50%)
+reads: refused (Rejected): line 7: .read_parquet isn't allowed (a try reads only what it's given)
+future: refused (Rejected): a row for a season after 2016: the try was only handed seasons up to it
+a 2025 read: refused (SealedSeason)
+a gate look for a file that never passed search: refused: the gate takes only the exact file that passed search
+[refuse: 0s]

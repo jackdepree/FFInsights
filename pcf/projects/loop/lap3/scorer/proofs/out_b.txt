@@ -1,0 +1,45 @@
+
+== random credit: how often it passes (200 made-up columns) ==
+search moves   : 13 of 200 passed (6.5%)
+search left    : 7 of 100 passed (7.0%)
+search absences: 7 of 100 passed (7.0%)
+gate   moves   : 1 of 200 passed (0.5%)
+gate   left    : 1 of 100 passed (1.0%)
+gate   absences: 0 of 100 passed (0.0%)
+[null: 329s]
+
+== smallest gain each stage passes 80% of the time (40 made-up columns a step) ==
+search moves    planted 0.05 sd: mean gain +0.03%, passes 42%
+search moves    planted 0.10 sd: mean gain +1.32%, passes 85%
+search moves    SMALLEST SEEN: gain about +1.32% (planted 0.1 sd)
+search left     planted 0.05 sd: mean gain -0.57%, passes 20%
+search left     planted 0.10 sd: mean gain +0.22%, passes 38%
+search left     planted 0.15 sd: mean gain +1.59%, passes 65%
+search left     planted 0.20 sd: mean gain +3.48%, passes 78%
+search left     planted 0.30 sd: mean gain +8.59%, passes 98%
+search left     SMALLEST SEEN: gain about +8.59% (planted 0.3 sd)
+search absences planted 0.05 sd: mean gain -0.34%, passes 15%
+search absences planted 0.10 sd: mean gain +0.35%, passes 60%
+search absences planted 0.15 sd: mean gain +1.54%, passes 88%
+search absences SMALLEST SEEN: gain about +1.54% (planted 0.15 sd)
+gate   moves    planted 0.05 sd: mean gain +0.45%, passes 15%
+gate   moves    planted 0.10 sd: mean gain +1.60%, passes 28%
+gate   moves    planted 0.15 sd: mean gain +3.43%, passes 38%
+gate   moves    planted 0.20 sd: mean gain +5.88%, passes 65%
+gate   moves    planted 0.30 sd: mean gain +12.19%, passes 95%
+gate   moves    SMALLEST SEEN: gain about +12.19% (planted 0.3 sd)
+gate   left     planted 0.05 sd: mean gain +0.67%, passes 5%
+gate   left     planted 0.10 sd: mean gain +1.50%, passes 5%
+gate   left     planted 0.15 sd: mean gain +2.82%, passes 12%
+gate   left     planted 0.20 sd: mean gain +4.58%, passes 20%
+gate   left     planted 0.30 sd: mean gain +9.26%, passes 45%
+gate   left     planted 0.45 sd: mean gain +18.30%, passes 62%
+gate   left     SMALLEST SEEN: not reached by 0.45 sd
+gate   absences planted 0.05 sd: mean gain +0.18%, passes 8%
+gate   absences planted 0.10 sd: mean gain +1.04%, passes 25%
+gate   absences planted 0.15 sd: mean gain +2.40%, passes 30%
+gate   absences planted 0.20 sd: mean gain +4.25%, passes 40%
+gate   absences planted 0.30 sd: mean gain +9.12%, passes 78%
+gate   absences planted 0.45 sd: mean gain +18.41%, passes 98%
+gate   absences SMALLEST SEEN: gain about +18.41% (planted 0.45 sd)
+[power: 331s]

@@ -101,7 +101,7 @@ def attach(frame: pl.DataFrame, credits: Sequence[tuple[str, pl.DataFrame, list[
         new = [f"{tag}:{x}" for x in cols]
         k = cr.select(*KEYS, *[c(x).alias(n) for x, n in zip(cols, new, strict=True)])
         med = k.join(pos, on=KEYS).group_by("season", "pos").agg(*[c(n).median().alias(f"m{n}") for n in new])
-        frame = frame.join(k, on=KEYS, how="left").join(med, on=["season", "pos"], how="left")
+        frame = frame.join(k, on=KEYS, how="left", maintain_order="left").join(med, on=["season", "pos"], how="left", maintain_order="left")
         frame = frame.with_columns([c(n).fill_null(c(f"m{n}")).fill_null(0.0) for n in new]).drop([f"m{n}" for n in new])
         names.append(new)
     return frame, names
@@ -109,8 +109,10 @@ def attach(frame: pl.DataFrame, credits: Sequence[tuple[str, pl.DataFrame, list[
 
 # ---------------------------------------------------------------- the moves (and the generic walk)
 def walk(d: pl.DataFrame, base: list[str], extra: list[str], ys: list[str], w: str, seasons: Sequence[int],
-         y_add: np.ndarray | None = None) -> dict:  # fmt: skip
+         y_add: np.ndarray | None = None, folds: np.ndarray | None = None) -> dict:  # fmt: skip
     """For each target season t, fit on earlier t and forecast t, without and with `extra`.
+    With `folds` (thin mode: too few seasons for that), fit on the other players of the scored
+    seasons instead.
     Returns weighted squared errors (rows x targets) and the extra columns' mean coefficients."""
     t = d["t"].to_numpy()
     Xb = d.select(base).fill_null(0).to_numpy().astype(float)
@@ -125,8 +127,12 @@ def walk(d: pl.DataFrame, base: list[str], extra: list[str], ys: list[str], w: s
     f0 = np.zeros_like(Y)
     f1 = np.zeros_like(Y)
     coefs, rows = [], np.zeros(d.height, bool)
-    for s in seasons:
-        tr, te = (t < s) & (t >= TRAIN_FIRST), t == s
+    scored = np.isin(t, list(seasons))
+    if folds is None:
+        cuts = [((t < s) & (t >= TRAIN_FIRST), t == s) for s in seasons]
+    else:
+        cuts = [(scored & (folds != k), scored & (folds == k)) for k in np.unique(folds)]
+    for tr, te in cuts:
         if not te.any() or tr.sum() < 40:
             continue
         rows |= te
@@ -177,9 +183,13 @@ class Field:
         opp = [n for group in names[:-1] for n in group]
         return d, [*BASE, *opp], names[-1]
 
-    def run(self, stack, this, seasons, y_add=None, frame=None):
+    def run(self, stack, this, seasons, y_add=None, frame=None, thin=False):
         d, base, extra = self.table(stack, this, frame)
-        return d, walk(d, base, extra, ["y_pts", "y_yds"], "snaps_n", seasons, y_add), extra
+        folds = None
+        if thin:  # five folds of players, the same in every run
+            ids, inv = np.unique(d["gsis_id"].to_numpy().astype(str), return_inverse=True)
+            folds = np.random.default_rng(core.SEED).integers(0, 5, len(ids))[inv]
+        return d, walk(d, base, extra, ["y_pts", "y_yds"], "snaps_n", seasons, y_add, folds), extra
 
 
 def touched_mask(d: pl.DataFrame, col: str) -> np.ndarray:
@@ -189,15 +199,15 @@ def touched_mask(d: pl.DataFrame, col: str) -> np.ndarray:
     return v != u[n.argmax()] if n.max() > 0.05 * len(v) else np.ones(len(v), bool)
 
 
-def moves(field: Field, stack, this, seasons, copies: int = core.COPIES) -> dict:
+def moves(field: Field, stack, this, seasons, copies: int = core.COPIES, thin: bool = False, y_add=None) -> dict:
     tag, cr, cols = this
-    d, run, extra = field.run(stack, this, seasons)
+    d, run, extra = field.run(stack, this, seasons, y_add, thin=thin)
     res = score(d, run, extra, 1, "gsis_id", touched_mask(d, extra[0]))
     res["touched_share"] = float(touched_mask(d, extra[0])[run["rows"]].mean())
     gains = []
     for k in range(copies):
         sw = core.swapped(cr.select(*KEYS, *cols), field.vol, core.SEED + 100 + k)
-        dk, rk, ex = field.run(stack, (tag, sw, cols), seasons)
+        dk, rk, ex = field.run(stack, (tag, sw, cols), seasons, y_add, thin=thin)
         gains.append(core.boot_gain(rk["e0"], rk["e1"], dk["gsis_id"].to_numpy().astype(str)[rk["rows"]])[0])
     res["copies"] = copies
     res["copy_best"] = max(gains) if gains else 0.0
@@ -237,20 +247,20 @@ def left_feature(field: Field, gone: pl.DataFrame, cr: pl.DataFrame, cols: list[
     return g.group_by("team", "season").agg(*[(c("sh") * (c(n) - c(f"mu:{x}").fill_null(0))).sum().alias(n) for x, n in zip(cols, names[0], strict=True)])
 
 
-def left(field: Field, stack, this, seasons, copies: int = core.COPIES) -> dict:
+def left(field: Field, stack, this, seasons, copies: int = core.COPIES, y_add=None) -> dict:
     base, gone = left_table(field)
     cache = [left_feature(field, gone, cr, cols, tag) for tag, cr, cols in stack]
 
     def one(cr):
         d = base
         for f in cache:
-            d = d.join(f, on=["team", "season"], how="left")
+            d = d.join(f, on=["team", "season"], how="left", maintain_order="left")
         f = left_feature(field, gone, cr, this[2], this[0])
-        d = d.join(f, on=["team", "season"], how="left")
+        d = d.join(f, on=["team", "season"], how="left", maintain_order="left")
         extra = [x for x in f.columns if x not in ("team", "season")]
         stacked = [x for f in cache for x in f.columns if x not in ("team", "season")]
         d = d.with_columns(c([*stacked, *extra]).fill_null(0.0))
-        return d, walk(d, [*LEFT, *stacked], extra, ["y_pts", "y_yds"], "w", seasons), extra
+        return d, walk(d, [*LEFT, *stacked], extra, ["y_pts", "y_yds"], "w", seasons, y_add), extra
 
     d, run, extra = one(this[1])
     res = score(d, run, extra, -1, "team")  # more credit gone, worse passing
@@ -315,28 +325,28 @@ class Absences:
         e = e.with_columns(l=((c("v").fill_null(c("rep")) - c("rep")) * c("tpg")).fill_null(0.0))
         return e.group_by("team", "season", "week").agg(c("l").sum().alias(f"loss:{col}"))
 
-    def run(self, events: pl.DataFrame, stack, this, seasons) -> tuple[pl.DataFrame, dict, list[str]]:
+    def run(self, events: pl.DataFrame, stack, this, seasons, y_add=None) -> tuple[pl.DataFrame, dict, list[str]]:
         keys = ["team", "season", "week"]
-        d = self.games.join(self.losses(events, None, ""), on=keys, how="left")
+        d = self.games.join(self.losses(events, None, ""), on=keys, how="left", maintain_order="left")
         stacked = []
         for tag, cr, cols in stack:
             for x in cols:
                 f = self.losses(events, cr, x).rename({f"loss:{x}": f"{tag}:{x}"})
-                d = d.join(f, on=keys, how="left")
+                d = d.join(f, on=keys, how="left", maintain_order="left")
                 stacked.append(f"{tag}:{x}")
         tag, cr, cols = this
         extra = []
         for x in cols:
             f = self.losses(events, cr, x).rename({f"loss:{x}": f"{tag}:{x}"})
-            d = d.join(f, on=keys, how="left")
+            d = d.join(f, on=keys, how="left", maintain_order="left")
             extra.append(f"{tag}:{x}")
         d = d.with_columns(c("l_voe", "l_pt", "l_tpg", "absent", *stacked, *extra).fill_null(0.0)).sort("t", "team", "week")
         base = ["form_p", "form_y", "prev_p", "prev_y", "l_voe", "l_pt", "l_tpg", *stacked]
-        return d, walk(d, base, extra, ["y_pts", "y_yds"], "ndb", seasons), extra
+        return d, walk(d, base, extra, ["y_pts", "y_yds"], "ndb", seasons, y_add), extra
 
-    def score(self, stack, this, seasons, copies: int = core.COPIES) -> dict:
+    def score(self, stack, this, seasons, copies: int = core.COPIES, y_add=None) -> dict:
         def one(events):
-            d, run, extra = self.run(events, stack, this, seasons)
+            d, run, extra = self.run(events, stack, this, seasons, y_add)
             m = d["absent"].to_numpy()[run["rows"]] > 0
             sub = {**run, "e0": run["e0"][m], "e1": run["e1"][m]}
             rows = np.zeros(d.height, bool)

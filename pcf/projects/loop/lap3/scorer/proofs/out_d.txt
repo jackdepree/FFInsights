@@ -1,0 +1,6 @@
+
+== judge 3: a made-up column's effect added to what each forecast is scored on (30 columns a step) ==
+war_weekly: planted 0.20 sd: mean gain +3.62%, passes 83%
+voe_sum: planted 0.30 sd: mean gain +9.13%, passes 40%
+voe_sum: planted 0.60 sd: mean gain +28.73%, passes 87%
+[pay: 214s]
