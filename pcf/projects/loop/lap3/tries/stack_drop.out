@@ -1,0 +1,23 @@
+r4d_earn_pooled.py [b0673b4de8a0] search: The catch chain on yards, with targets a snap also pooled over three seasons
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_earn: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_catch: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_yac: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 100.0%
+MOVES (decides): gain +1.56% (90% -0.30 to +3.46), beats 19 of 19 copies, direction right, n 506 [2019 +1.32, 2020 +0.97, 2021 +4.34, 2022 -1.71]; touched only (n 506): +1.56 (-0.30 to +3.46); points/yards apart +0.71 / +2.41
+team he left: gain -3.25% (90% -7.41 to +0.62), beats 11 of 19 copies, direction wrong, n 128 [2019 -5.31, 2020 -4.73, 2021 -0.08, 2022 -2.88]
+absences: gain -0.18% (90% -1.29 to +1.09), beats 19 of 19 copies, direction wrong, n 315 [2019 +0.98, 2020 -1.66, 2021 -0.05, 2022 +0.06]; 410 absences, fake-date weight +0.1112 against +0.0837
+off the field (reported only): gain -0.19% (90% -0.76 to +0.34), direction wrong, n 762 [2019 -0.67, 2020 -0.05, 2021 -0.53, 2022 +0.64]
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: receiver 57%, passer 43% (the try says, 2,472 plays)
+  uncontested, catchable catch: receiver 57%, passer 43% (the try says, 20,859 plays)
+  uncatchable incompletion (the loss): receiver 57%, passer 43% (the try says, 8,052 plays)
+  what shrunk.py adds to the rest: -0.34% (-1.47 to +0.74), beats 8
+  what r1e_yards.py adds to the rest: +0.63% (+0.23 to +1.03), beats 19
+  what r1f_rank.py adds to the rest: -0.02% (-0.43 to +0.41), beats 13
+  what r3e_slender_man.py adds to the rest: +0.05% (-1.01 to +1.12), beats 18
+  what r3f_over_role.py adds to the rest: +0.14% (-0.76 to +1.05), beats 18
+  what r4b_defense_out.py adds to the rest: +0.42% (-0.05 to +0.86), beats 19
+  what r4c_rb_blank.py adds to the rest: -0.09% (-0.38 to +0.20), beats 13
+  what r4d_earn_pooled.py adds to the rest: +1.56% (-0.30 to +3.46), beats 19
+PASS (search), 11.6s

@@ -1,0 +1,6 @@
+I1109: 58650 held-out targets, 1115 receivers, 2018-2024
+  pull chosen each season: [300.0, 3000.0, 3000.0, 300.0, 3000.0, 3000.0, 3000.0]
+  profiles remove -0.004% (90% -0.010 to +0.002) of squared error
+  beats 15 of 19 shape-shuffled copies (highest -0.001%)
+  planted: man against zone differs by +/-0.1 points a target: profiles remove +0.001%
+  planted: man against zone differs by +/-0.3 points a target: profiles remove +0.597%

@@ -1,0 +1,20 @@
+r4e_te_role.py [62a38b9a4730] search: Tight ends only: yards a snap over the average of his throw-depth role
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 0.0%
+MOVES (decides): gain -0.06% (90% -1.18 to +1.16), beats 14 of 19 copies, direction right, n 506 [2019 +1.25, 2020 -0.17, 2021 -0.71, 2022 -0.47]; touched only (n 127): +0.28 (-5.32 to +5.39); points/yards apart -0.24 / +0.11
+team he left: gain +4.13% (90% -0.82 to +8.95), beats 19 of 19 copies, direction wrong, n 128 [2019 +7.96, 2020 +1.84, 2021 +6.23, 2022 -0.51]
+absences: gain -0.08% (90% -1.18 to +0.83), beats 19 of 19 copies, direction wrong, n 315 [2019 -0.32, 2020 +0.06, 2021 +0.37, 2022 -0.78]; 410 absences, fake-date weight +0.0318 against +0.0191
+off the field (reported only): gain -0.42% (90% -0.93 to +0.06), direction wrong, n 762 [2019 -1.47, 2020 +0.05, 2021 +0.12, 2022 -0.14]
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: receiver 100%, passer 0% (by turning the play over, 2,472 plays)
+  uncontested, catchable catch: receiver 100%, passer 0% (by turning the play over, 20,859 plays)
+  uncatchable incompletion (the loss): receiver 100%, passer 0% (by turning the play over, 8,052 plays)
+  turning a play over assumes value is per target (receiver) and per throw (passer)
+league v, receivers, true rec: r 0.07 (points a target 0.23, a snap 0.24; over a target -0.16, -0.23 to -0.10)
+league v, quarterbacks, true qb: r 0.00 (points a target 0.74, a snap 0.74; over a target -0.74, -0.79 to -0.67)
+league stages, receivers, true composite: r 0.28 (points a target 0.35, a snap 0.48; over a target -0.07, -0.15 to +0.00)
+league stages, receivers, true earn: r 0.30 (points a target 0.01, a snap 0.14; over a target +0.29, +0.21 to +0.36)
+league stages, receivers, true catch: r 0.06 (points a target 0.20, a snap 0.21; over a target -0.14, -0.21 to -0.06)
+league stages, receivers, true yac: r 0.16 (points a target 0.42, a snap 0.41; over a target -0.26, -0.33 to -0.19)
+league stages, quarterbacks, true place: r 0.00 (points a target 0.72, a snap 0.72; over a target -0.72, -0.77 to -0.64)
+FAIL (search), 4.4s

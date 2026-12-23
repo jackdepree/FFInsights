@@ -1,0 +1,4 @@
+I1110 next season's yards a target: 1078 test rows, 412 players; body removes -0.29% (90% -1.45 to +0.83) of error; beats 13 of 19 shuffled copies (highest +1.00%)
+  planted 0.3 sd of weight-for-height: body removes +4.93%
+I1111 rookie yards a snap beside draft slot: 203 test rows, 203 players; body removes -3.94% (90% -6.84 to -1.23) of error; beats 7 of 19 shuffled copies (highest +2.82%)
+  planted 0.3 sd of weight-for-height: body removes +5.27%

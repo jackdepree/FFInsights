@@ -1,0 +1,15 @@
+r1e_yards.py [7ed19bba286a] search: The chain fed yards over the situation's average (I1112)
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_earn: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_catch: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_yac: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 100.0%
+MOVES (decides): gain +0.46% (90% -0.16 to +1.00), beats 19 of 19 copies, direction right, n 506 [2019 -0.14, 2020 -0.02, 2021 +0.43, 2022 +1.58]; touched only (n 506): +0.46 (-0.16 to +1.00); points/yards apart +0.10 / +0.81
+team he left: gain -2.16% (90% -5.23 to +0.68), beats 9 of 19 copies, direction right, n 128 [2019 +2.45, 2020 -4.09, 2021 -5.34, 2022 -2.13]
+absences: gain -0.85% (90% -2.50 to +0.88), beats 1 of 19 copies, direction right, n 315 [2019 -3.04, 2020 +0.66, 2021 -0.12, 2022 -1.47]; 410 absences, fake-date weight +0.0168 against -0.0536
+off the field (reported only): gain +0.09% (90% -0.22 to +0.40), direction right, n 762 [2019 -0.00, 2020 +0.20, 2021 +0.18, 2022 +0.02]
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: receiver 57%, passer 43% (the try says, 2,472 plays)
+  uncontested, catchable catch: receiver 57%, passer 43% (the try says, 20,859 plays)
+  uncatchable incompletion (the loss): receiver 57%, passer 43% (the try says, 8,052 plays)
+PASS (search), 2.2s

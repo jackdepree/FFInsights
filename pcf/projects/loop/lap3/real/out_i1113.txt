@@ -1,0 +1,27 @@
+437 starter-replacement pairs, 470 games, 241 replacements
+
+yards a passing snap
+  all: 294 pairs, weight -0.001 (90% -0.198 to +0.183); fake dates -0.020 (highest +0.144); real beats 10 of 19; real less fake +0.019
+  deep: 107 pairs, weight +0.117 (90% -0.237 to +0.445); fake dates +0.123 (highest +0.392); real beats 8 of 19; real less fake -0.007
+  slot (short): 91 pairs, weight +0.096 (90% -0.198 to +0.378); fake dates -0.120 (highest +0.438); real beats 14 of 19; real less fake +0.217
+  outside: 91 pairs, weight -0.182 (90% -0.566 to +0.143); fake dates -0.024 (highest +0.539); real beats 7 of 19; real less fake -0.158
+  LA slot (McVay): 8 pairs, weight +0.497 (90% -0.453 to +1.085); fake dates -1.731 (highest +0.897); real beats 17 of 19; real less fake +2.228
+  KC deep (Reid): 2 pairs, too few
+  LA any role (McVay): 10 pairs, weight +0.324 (90% -0.129 to +0.884); fake dates -0.792 (highest +0.820); real beats 15 of 19; real less fake +1.116
+  KC any role (Reid): 6 pairs, weight +0.424 (90% -0.236 to +1.420); fake dates -0.456 (highest +0.777); real beats 17 of 19; real less fake +0.880
+  planted 0.0 on fake dates: weight -0.002 (90% -0.265 to +0.202), +0.000 over nothing planted
+  planted 0.5 on fake dates: weight +0.498 (90% +0.235 to +0.702), +0.500 over nothing planted
+  planted 1.0 on fake dates: weight +0.998 (90% +0.735 to +1.202), +1.000 over nothing planted
+
+points a passing snap
+  all: 294 pairs, weight +0.284 (90% +0.021 to +0.533); fake dates +0.390 (highest +0.824); real beats 6 of 19; real less fake -0.106
+  deep: 107 pairs, weight +0.642 (90% +0.070 to +1.136); fake dates +0.559 (highest +1.165); real beats 10 of 19; real less fake +0.083
+  slot (short): 91 pairs, weight +0.172 (90% -0.256 to +0.538); fake dates +0.198 (highest +0.884); real beats 9 of 19; real less fake -0.026
+  outside: 91 pairs, weight +0.169 (90% -0.200 to +0.530); fake dates +0.413 (highest +1.213); real beats 4 of 19; real less fake -0.244
+  LA slot (McVay): 8 pairs, weight +0.330 (90% -0.368 to +1.031); fake dates -0.771 (highest +1.061); real beats 13 of 19; real less fake +1.100
+  KC deep (Reid): 2 pairs, too few
+  LA any role (McVay): 10 pairs, weight +0.573 (90% -0.237 to +1.207); fake dates -0.117 (highest +2.191); real beats 14 of 19; real less fake +0.690
+  KC any role (Reid): 6 pairs, weight +1.968 (90% -0.000 to +3.161); fake dates -0.654 (highest +1.367); real beats 19 of 19; real less fake +2.621
+  planted 0.0 on fake dates: weight +0.375 (90% +0.047 to +0.724), +0.000 over nothing planted
+  planted 0.5 on fake dates: weight +0.875 (90% +0.547 to +1.224), +0.500 over nothing planted
+  planted 1.0 on fake dates: weight +1.375 (90% +1.047 to +1.724), +1.000 over nothing planted

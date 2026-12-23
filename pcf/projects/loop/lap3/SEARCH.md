@@ -90,3 +90,46 @@ wrong way (-12% on those 69). Yards a snap over his throw-depth role is the one 
 the made-up truth (0.57) comes from earning throws, which volume already tells the opponent. No piece
 forecasts the team he left. Round 4 tries learned profiles, the role-relative number inside the positions
 it helped, and r1e's yards where round 1 missed (2019-21, running backs).
+
+## Round 4: the exploratory one and the misses
+
+| try | claim (all: higher credit, more next season) | my odds of passing |
+|---|---|---|
+| r4a_passer_out | taking out what his passer's throws to others got makes the chain on yards travel better | 25% |
+| r4b_defense_out | the same, taking out what the defenses he faced gave everyone else | 10% |
+| r4c_rb_blank | running backs' catch and yards after don't travel: set to their position's, the chain does better | 20% |
+| r4d_earn_pooled | targets a snap over three seasons travel better than this season's | 20% |
+| r4e_te_role | tight ends' yards a snap over their throw-depth role add | 20% |
+| r4f_profiles | I1109: three learned patterns across throw depth and middle or outside add | 10% |
+
+Profiles have no man-or-zone (it would cut the gate to 2023-2024) and free data has no slot or wide.
+
+The code read found three real defects, fixed before scoring: the profiles' two ridges shrank the fit
+to nothing (same in `real/i1109.py`), the tight-end try let being a tight end into the value, and
+`real/i1110.py` fitted its body terms on test seasons.
+
+| try | gain over the passed pieces | copies | search |
+|---|---|---|---|
+| r4a_passer_out | -0.17% (-0.92 to +0.54) | 13 | fail |
+| r4b_defense_out | +0.68% (+0.20 to +1.17) | 19 | pass |
+| r4c_rb_blank | +0.06% (-0.33 to +0.44) | 18 | pass, nothing in size |
+| r4d_earn_pooled | +1.62% (-0.25 to +3.54) | 19 | pass |
+| r4e_te_role | -0.06% (-1.18 to +1.16) | 14 | fail |
+| r4f_profiles | -0.09% (-0.57 to +0.38), wrong way | 16 | fail |
+
+**Round 4 read.** The two plain things worked: targets a snap over three seasons, and taking out what
+the defense gave everyone else. Alone over the opening opponent they gain +2.04% (+0.17 to +3.80) and
++1.04% (-0.09 to +2.04). Taking out the passer, profiles and the tight-end role did not. Pooled
+earning is lumpy by season (2021 +4.5%, 2022 -1.6% on top of the others).
+
+## The finished stack
+
+`--drop-each` on everything that passed (r1e, r1f, r3e, r3f, r4b, r4c, r4d): r4d adds +1.56%, r1e
++0.63%, r4b +0.42%, r3f +0.14%; r1f -0.02% and r4c -0.09% are dropped, and r3e (+0.05%) too, because
+reading man-or-zone would cut the gate to 2023-2024. `tries/stack.py` holds the four as one file (each
+value checked identical to its piece). Over the opening opponent in search: **+2.77% (+0.57 to +4.87),
+19 of 19**, by season +1.5, -1.0, +6.9, +1.2; team he left -5.6% (wrong way).
+
+**The four gate looks, chosen before any was run:** the stack, r4b_defense_out, r4d_earn_pooled, and
+r2b (H308's charted rule, `--thin`; chosen over H309's r2a because it carries the CEO's covered-catch
+call). r1e is left to the stack, so H309's charted rule is never looked at.
