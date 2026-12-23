@@ -58,7 +58,6 @@ Both sides reached this on their own in the last round, and neither had it at fi
 | **I1119:** does the pair of calls change whether the ball goes to the first read or as designed, beyond each call alone? | Steps 1 and 5; H313's mechanism | 22% |
 | **I1120:** split a QB's sacks into avoiding and handling pressure on one charting source, 2018-2025 | Conflict 1 | 55% that avoiding travels at least as well (A 55%, C 60%) |
 | **I1121:** does a QB's rate of going off script travel, and do his results there? | Step 6; whether playmaking is a skill | 60% that the rate travels and the results don't |
-
 | **I1122:** when the QB changes, does pressure move more on blitzes than on four-man rushes? | Step 2; whether finding the blitzer is the QB's | 25% |
 | **I1123:** is a QB's part in yards after the catch the same on both sides of the first-down line? | Step 9; H318's border | 70% that no difference shows |
 
