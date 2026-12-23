@@ -38,6 +38,26 @@ Professionals play each game thousands of times on a computer. The simple kind m
 ## Next
 The CEO's hunches, word for word, then the options and a draft brief. Nothing is tested before that.
 
+## Ideas the CEO pasted (2026-12-23)
+A list written as advice to Claude, on what plain simulators miss. It isn't in the CEO's own words, so each point is an idea (`IDEAS.md`) until the CEO takes it up as a hunch.
+
+| Point | Idea | What we already know | Claude's odds |
+|---|---|---|---|
+| Down 10 late: more completions, fewer big plays | I1124 | Trailing teams call wider-spread plays (F408), which leans against "fewer big plays". The tilt is the same for every team (F410) | 35% |
+| No-huddle narrows the menu | I1125 | Not looked at | 70% offense, 45% defense |
+| Fourth-down choices bend with score and clock | none needed | True, and a simulator must have it. A coach's own habit on top added nothing (F404) | a part, not a bet |
+| A sack changes the next few dropbacks | I1126 | No momentum after big turnovers (H160); no faster throws after roughing calls (H184) | 15% |
+| Blocking tires late | I1127 | Long drives raise rotation and injuries, not later play (F88) | 20% |
+| Runs set up play action | I1128 | Play action helps by about 2.6 points of completion (F389); whether runs set it up, not looked at | 15% |
+| Interceptions jump when trailing late | I1129 | Not looked at | 75% |
+| False starts bunch on the road late | I1130 | False starts mostly aren't the crew's (F580) | 55%, bunching 25% |
+| Backed up inside the 5 | I1131 | Not looked at | 80% |
+
+**Pattern in our own record:** what the *situation* does to a play has held up; what the *last play* does to the next one hasn't.
+
+## A way in (Claude's suggestion, for the CEO to change)
+Aim for realistic football first. Build the plainest simulator, with no memory from play to play, and compare its games with real ones: how often teams come back, how scores bunch, how turnovers and big plays arrive. **Each idea above gets in only if it fixes a mistake we can see.** The case against: a realistic game may still forecast no better, as the replay didn't.
+
 ## CEO hunches
 *(waiting)*
 

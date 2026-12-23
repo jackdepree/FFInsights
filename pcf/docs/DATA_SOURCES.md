@@ -112,6 +112,19 @@ Collected data (lines, snapshots) can't be re-downloaded, so it lives in the pri
 ### Research-only exception: Big Data Bowl
 The NFL's free full-tracking samples: every player's position 10 times a second, for a few weeks of a season. **A one-time manual download from Kaggle, for case studies only** (e.g. exploring context, roles, separation). Never a dependency of the weekly pipeline.
 
+### Looked for: charting before 2016 (2026-12-23)
+The CEO asked for a one-time download of participation, play calls or routes before 2016. **None found free.** Searched and opened pages only; nothing downloaded.
+
+| Source | What it is | Use |
+|---|---|---|
+| **StatsBomb (now Hudl) Tom Brady data**, `github.com/hudl/amf-open-data` | Brady's games, 2016-2022: about 16 to 20 a season. Dictionaries list ball placement at the catch, timed pressure events with the rusher's name, formation, personnel, blitz, play action, throwaways, and tracking. Not before 2016 | **Waits for the CEO's yes.** Could see two things the pass map calls unseen: ball placement (H318) and when pressure came (H317). One main QB, so no player-to-player claims. **Terms:** research; no commercial use of the data *or analysis derived from it*, so nothing from it may enter a betting product; no passing it on; credit with their logo; they ask users to register a name and email. Whether every column is filled, and for both offenses, is unchecked |
+| Kaggle, `toddsteussie/nfl-play-statistics-dataset-2004-to-present` (public domain) | Plays 2004-2019. Its "participation" is snap counts per game, not who was on each play | No: we have it |
+| nflsavant.com | Plays 2013 on, taken from nflverse | No: the same data |
+| Armchair Analysis | Site refused access | Unknown |
+| Football Outsiders charting (2005-2015) | No public download found | Unknown |
+
+What we do have before 2016: shotgun, no-huddle, throw depth and side, run gap, QB hits, scrambles (play-by-play, 2006 on) and snap counts per game (2012 on).
+
 ## Deliberately not used
 
 | Source | Why not |
