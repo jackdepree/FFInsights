@@ -153,21 +153,21 @@ Bold is a clear miss.
 | trailer seconds a play | 18.49 | 18.34 | 18.29 | 18.58 | +0.8 |
 
 ## Why do leads shrink after halftime?
-A side that beats Elo's expectation by 10 points at halftime gives back about 1 point in the second half. The fake games of the kept simulator give back 0.2 on 2019-2024 and 0.9 on 2012-2018.
+A side that beats Elo's expectation by 10 points at halftime gives back about 1 point in the second half. The fake games of the kept simulator give back 0.2 on 2019-2024 and 0.0 on 2012-2018.
 
 **2012-2018**
 
 | Part (give-back per point of first-half surprise) | Real | Fake | Real less fake [95%] | Share [95%] |
 |---|---|---|---|---|
-| **all of it** | -0.099 | -0.094 | -0.005 [-0.050, +0.037] |  |
-| leader's offense scores less | -0.048 | -0.043 | -0.005 [-0.027, +0.018] | 94% [-296, 428] |
-| leader's defense allows more | -0.051 | -0.051 | -0.000 [-0.028, +0.025] | 6% [-328, 396] |
-| offense: calls | -0.028 | -0.025 | -0.004 [-0.008, +0.001] | 68% [-229, 310] |
-| offense: how well plays work | -0.008 | +0.000 | -0.009 [-0.035, +0.016] | 167% [-516, 640] |
-| offense: kicks, returns, field position | -0.011 | -0.018 | +0.007 [-0.007, +0.022] | -141% [-690, 551] |
-| defense: calls faced | -0.027 | -0.025 | -0.003 [-0.008, +0.002] | 50% [-177, 228] |
-| defense: how well plays work | +0.004 | -0.005 | +0.009 [-0.023, +0.041] | -164% [-766, 865] |
-| defense: kicks, returns, field position | -0.028 | -0.021 | -0.006 [-0.022, +0.010] | 121% [-591, 487] |
+| **all of it** | -0.099 | -0.001 | -0.098 [-0.143, -0.056] |  |
+| leader's offense scores less | -0.048 | +0.000 | -0.048 [-0.070, -0.025] | 49% [36, 64] |
+| leader's defense allows more | -0.051 | -0.001 | -0.050 [-0.078, -0.024] | 51% [36, 64] |
+| offense: calls | -0.028 | -0.024 | -0.004 [-0.009, +0.000] | 4% [0, 11] |
+| offense: how well plays work | -0.008 | +0.048 | -0.056 [-0.083, -0.032] | 57% [41, 82] |
+| offense: kicks, returns, field position | -0.011 | -0.024 | +0.013 [-0.001, +0.027] | -13% [-35, 1] |
+| defense: calls faced | -0.027 | -0.024 | -0.004 [-0.009, +0.001] | 4% [-1, 10] |
+| defense: how well plays work | +0.004 | +0.050 | -0.047 [-0.079, -0.015] | 48% [22, 66] |
+| defense: kicks, returns, field position | -0.028 | -0.028 | +0.000 [-0.015, +0.016] | 0% [-16, 19] |
 
 **2019-2024**
 
@@ -187,8 +187,8 @@ A side that beats Elo's expectation by 10 points at halftime gives back about 1 
 
 | Planted 0.12 give-back | Total found | Leader's offense | Leader's defense | Offense: how well | Defense: how well |
 |---|---|---|---|---|---|
-| all in the leader's offense, 2012-18 | -0.098 | -0.056 | -0.042 | -0.078 | -0.038 |
-| all in the other side's offense, 2012-18 | -0.126 | -0.050 | -0.076 | -0.041 | -0.094 |
+| all in the leader's offense, 2012-18 | -0.096 | -0.055 | -0.041 | -0.076 | -0.036 |
+| all in the other side's offense, 2012-18 | -0.125 | -0.049 | -0.076 | -0.041 | -0.093 |
 | all in the leader's offense, 2019-24 | -0.103 | -0.059 | -0.044 | -0.080 | -0.043 |
 | all in the other side's offense, 2019-24 | -0.128 | -0.049 | -0.079 | -0.044 | -0.096 |
 

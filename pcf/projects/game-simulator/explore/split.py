@@ -139,7 +139,8 @@ def main() -> None:
     planted = {v: {k: fake[v][k] - fake["clean"][k] for k in r} for v in ("lead", "other")}
     out = {"window": window, "spec": spec, "games": n, "real": r, "real_ci": ci, "fake": fake["clean"], "diff": diff, "diff_ci": dci, "share": share, "planted": planted}  # fmt: skip
     OUT.mkdir(exist_ok=True)
-    (OUT / f"split_{window}.json").write_text(json.dumps(out, indent=1))
+    # fix 5's own file, so it never writes over the kept simulator's split
+    (OUT / f"split_{window}{'_fix5' if 'half=' in spec else ''}.json").write_text(json.dumps(out, indent=1))
     print(f"{window}: {n} real games; slopes per point of first-half surprise (negative = leader gives back)")
     print(f"{'part':12s}{'real':>8s}{'95%':>18s}{'fake':>8s}{'real-fake':>10s}{'95%':>18s}{'share':>7s}{'95%':>16s}{'plant lead':>11s}{'plant other':>12s}")
     for k in r:
