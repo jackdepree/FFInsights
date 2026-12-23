@@ -1,0 +1,169 @@
+Charted dropbacks 2022-2024: 61,019; with no coverage label: 2,360
+
+######## all calls (fit 2023, scored 2024): 40,680 dropbacks
+
+== Planted check: a fake effect is added to EPA, then found ==
+(the pair check runs on a shuffled defense call, so nothing planted means no real pairing is left)
+Planted on motion against a blitz (2,851 scored dropbacks). Gain of pairs beyond the sum:
+  +0.00 points: -0.011% [-0.033,  0.013], copies max  0.002
+  +0.05 points: -0.009% [-0.029,  0.010], copies max  0.002
+  +0.10 points:  0.000% [-0.000,  0.000], copies max  0.002
+  +0.20 points:  0.029% [ 0.012,  0.048], copies max  0.002
+  +0.35 points:  0.194% [ 0.136,  0.250], copies max  0.002
+Planted main effect on a shuffled 'blitz' flag (defense alone):
+  +0.00 points: -0.004% [-0.038,  0.029]
+  +0.05 points:  0.025% [-0.030,  0.079]
+  +0.10 points:  0.096% [ 0.022,  0.176]
+
+== I1117 and H313: points on a dropback ==
+
+EPA: share of squared error removed, %, 2024-2024, 20,070 dropbacks
+  off alone               0.059  90% [-0.006,  0.127]  copies: max  0.018, mean -0.043
+  def alone               0.005  90% [-0.034,  0.046]  copies: max  0.029, mean -0.021
+  both added              0.056  90% [-0.018,  0.124]  copies: max  0.009, mean -0.064
+  pairs beyond the sum    0.026  90% [-0.010,  0.059]  copies: max  0.000, mean -0.007
+
+######## without coverage (scored 2023-2024): 61,019 dropbacks
+
+== Planted check: a fake effect is added to EPA, then found ==
+(the pair check runs on a shuffled defense call, so nothing planted means no real pairing is left)
+Planted on motion against a blitz (5,253 scored dropbacks). Gain of pairs beyond the sum:
+  +0.00 points: -0.016% [-0.032, -0.001], copies max  0.000
+  +0.05 points: -0.012% [-0.027,  0.004], copies max  0.000
+  +0.10 points: -0.001% [-0.015,  0.014], copies max  0.000
+  +0.20 points:  0.055% [ 0.028,  0.082], copies max  0.000
+  +0.35 points:  0.233% [ 0.168,  0.299], copies max  0.000
+Planted main effect on a shuffled 'blitz' flag (defense alone):
+  +0.00 points: -0.003% [-0.027,  0.018]
+  +0.05 points:  0.005% [-0.026,  0.036]
+  +0.10 points:  0.054% [ 0.002,  0.105]
+
+== I1117 and H313: points on a dropback ==
+
+EPA: share of squared error removed, %, 2023-2024, 40,809 dropbacks
+  off alone               0.038  90% [-0.005,  0.088]  copies: max  0.005, mean -0.020
+  def alone               0.007  90% [-0.018,  0.032]  copies: max  0.007, mean -0.020
+  both added              0.023  90% [-0.029,  0.081]  copies: max  0.001, mean -0.034
+  pairs beyond the sum    0.000  90% [ 0.000,  0.000]  copies: max  0.009, mean -0.001
+
+In football units: average points a dropback by call, 2022-2024, over down, distance and field position
+  offense play_action      used on  21.3%   +0.064
+  offense motion           used on  41.5%   +0.004
+  offense screen           used on   9.2%   -0.113
+  offense rpo              used on   2.8%   +0.012
+  offense under_center     used on  14.5%   +0.055
+  offense pistol           used on   2.2%   +0.065
+  offense empty_backfield  used on  12.6%   +0.008
+  offense two_backs        used on   8.6%   +0.030
+  defense blitz            used on  26.6%   -0.045
+  defense man              used on  38.3%   +0.041
+  defense two_high         used on  38.7%   +0.039
+  defense box5             used on  28.0%   +0.001
+  defense box7             used on  17.3%   +0.018
+  defense box8             used on   3.4%   +0.014
+
+== I1117 in football units: each call against not making it, 90% over games ==
+  offense play_action     +0.064 [+0.042, +0.091] points a dropback; beats 19/19 copies
+  offense motion          +0.004 [-0.018, +0.027] points a dropback; beats 7/19 copies
+  offense screen          -0.113 [-0.141, -0.085] points a dropback; beats 19/19 copies
+  offense rpo             +0.012 [-0.038, +0.067] points a dropback; beats 5/19 copies
+  offense under_center    +0.055 [+0.024, +0.086] points a dropback; beats 19/19 copies
+  offense pistol          +0.065 [-0.012, +0.131] points a dropback; beats 19/19 copies
+  offense empty_backfield +0.008 [-0.026, +0.045] points a dropback; beats 7/19 copies
+  offense two_backs       +0.030 [-0.005, +0.066] points a dropback; beats 16/19 copies
+  defense blitz           -0.045 [-0.070, -0.022] points a dropback; beats 19/19 copies
+  defense man             +0.041 [+0.017, +0.062] points a dropback; beats 19/19 copies
+  defense two_high        +0.039 [+0.018, +0.061] points a dropback; beats 19/19 copies
+  defense box5            +0.001 [-0.022, +0.027] points a dropback; beats 3/19 copies
+  defense box7            +0.018 [-0.010, +0.047] points a dropback; beats 13/19 copies
+  defense box8            +0.014 [-0.045, +0.075] points a dropback; beats 6/19 copies
+
+== H313: the CEO's three pairings, throws only ==
+  blitz against a deep throw (helps defense)   -0.143 points a throw, 90% [-0.217, -0.068], n both 2,929; claimed sign -; beats 19/19 copies that way (copies -0.078 to +0.051)
+      planted check over 19 shuffles: nothing planted averages -0.027 (spread 0.045); -0.15 planted averages -0.177
+  soft coverage against a short throw (offense) -0.046 points a throw, 90% [-0.090, -0.004], n both 11,884; claimed sign +; beats 1/19 copies that way (copies -0.055 to +0.013)
+      planted check over 19 shuffles: nothing planted averages -0.021 (spread 0.022); +0.15 planted averages +0.129
+  run look against an outside throw (offense)  +0.127 points a throw, 90% [+0.045, +0.209], n both 5,139; claimed sign +; beats 18/19 copies that way (copies -0.033 to +0.158)
+      planted check over 19 shuffles: nothing planted averages +0.020 (spread 0.047); +0.15 planted averages +0.170
+    variant: any zone against a short throw    -0.085 points a throw, 90% [-0.133, -0.039], n both 18,187; claimed sign +; beats 0/19 copies that way (copies -0.078 to -0.001)
+      planted check over 19 shuffles: nothing planted averages -0.029 (spread 0.027); +0.15 planted averages +0.121
+
+== H313 again with trees (H65's way): gain of both calls minus each alone, EPA, 10 game-resampled fits ==
+  off alone               0.081%  [ 0.018,  0.139]
+  def alone               0.041%  [-0.020,  0.097]
+  both beyond the sum    -0.001%  [-0.054,  0.057]
+
+== I1119: the pair of calls and the read (first read or designed; sacks and scrambles count as no; screens left out) ==
+
+######## all calls (fit 2023, scored 2024)
+  2023: share to the first read or designed 50.5%
+  2024: share to the first read or designed 54.4%
+  Planted check (share of motion-against-blitz dropbacks moved by the amount shown):
+    +0.00:  0.000% [-0.000,  0.000]
+    +0.05:  0.053% [ 0.014,  0.088]
+    +0.10:  0.207% [ 0.108,  0.303]
+    +0.20:  0.819% [ 0.620,  1.022]
+
+First read or designed: share of squared error removed, %, 2024-2024, 18,260 dropbacks
+  off alone               0.315  90% [ 0.188,  0.456]  copies: max  0.014, mean -0.054
+  def alone               1.656  90% [ 1.324,  1.943]  copies: max  0.011, mean -0.021
+  both added              2.054  90% [ 1.745,  2.388]  copies: max  0.003, mean -0.072
+  pairs beyond the sum    0.102  90% [ 0.023,  0.175]  copies: max  0.016, mean -0.005
+  Sensitivity of the pair's part (gain beyond the sum):
+    no RPOs                                        0.096% [ 0.014,  0.178]
+    labelled throws only (no sacks or scrambles)   0.121% [ 0.045,  0.198]
+  The four largest pairings, share points beyond the two calls added (all seasons in this spec):
+    play_action x blitz: -6.7 (n 2,433)
+    empty_backfield x two_high: +6.7 (n 1,952)
+    two_backs x blitz: -5.3 (n 956)
+    play_action x two_high: -5.0 (n 2,425)
+  Share points moved by each call (within season, down and distance):
+    offense play_action      -4.9
+    offense motion           -0.4
+    offense rpo              +19.0
+    offense under_center     -4.7
+    offense pistol           +2.6
+    offense empty_backfield  +1.6
+    offense two_backs        -2.3
+    defense blitz            +7.3
+    defense man              +11.6
+    defense two_high         -7.7
+    defense box5             -1.9
+    defense box7             +0.2
+    defense box8             +4.8
+
+######## without coverage (scored 2023-2024)
+  2022: share to the first read or designed 50.5%
+  2023: share to the first read or designed 50.3%
+  2024: share to the first read or designed 54.3%
+  Planted check (share of motion-against-blitz dropbacks moved by the amount shown):
+    +0.00: -0.002% [-0.008,  0.004]
+    +0.05:  0.019% [ 0.010,  0.028]
+    +0.10:  0.171% [ 0.124,  0.217]
+    +0.20:  0.805% [ 0.685,  0.931]
+
+First read or designed: share of squared error removed, %, 2023-2024, 36,943 dropbacks
+  off alone              -0.086  90% [-0.198,  0.036]  copies: max -0.007, mean -0.025
+  def alone               0.397  90% [ 0.301,  0.490]  copies: max  0.014, mean -0.015
+  both added              0.384  90% [ 0.238,  0.529]  copies: max  0.005, mean -0.045
+  pairs beyond the sum    0.080  90% [ 0.022,  0.135]  copies: max  0.001, mean -0.004
+  Sensitivity of the pair's part (gain beyond the sum):
+    no RPOs                                        0.085% [ 0.028,  0.143]
+    labelled throws only (no sacks or scrambles)   0.049% [-0.009,  0.102]
+  The four largest pairings, share points beyond the two calls added (all seasons in this spec):
+    play_action x blitz: -8.3 (n 3,489)
+    pistol x blitz: -7.9 (n 350)
+    two_backs x blitz: -4.9 (n 1,412)
+    under_center x box8: -4.4 (n 1,123)
+  Share points moved by each call (within season, down and distance):
+    offense play_action      -2.1
+    offense motion           -0.5
+    offense rpo              +17.7
+    offense under_center     -3.8
+    offense pistol           +1.9
+    offense empty_backfield  +2.2
+    offense two_backs        -3.0
+    defense blitz            +6.5
+    defense box5             -1.5
+    defense box7             +0.6
+    defense box8             +3.4
