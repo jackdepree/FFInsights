@@ -1,0 +1,87 @@
+== H320: time to throw and pressure or sacks, 2017-2024 ==
+QB-season halves with 75+ dropbacks in both halves: 612 (306 QB-seasons)
+  pressure rate  time on his other throws               explains 7.2% of what the rest leaves [2.7, 12.2]; with sampling noise removed 10.6% [4.3, 17.7]; copies up to 1.3%
+      +0.1 s of usual time goes with +0.97 points of pressure rate; sampling noise is 32% of the leftover spread
+  pressure rate  time on his other unpressured throws   explains 2.4% of what the rest leaves [0.3, 6.0]; with sampling noise removed 3.6% [0.6, 8.9]; copies up to 0.8%
+      +0.1 s of usual time goes with +0.67 points of pressure rate; sampling noise is 32% of the leftover spread
+      planted check (pressure rate): a shuffled time worth 0% added -> found 0.8%
+      planted check (pressure rate): a shuffled time worth 5% added -> found 1.9%
+      planted check (pressure rate): a shuffled time worth 25% added -> found 19.3%
+  sack rate      time on his other throws               explains 3.3% of what the rest leaves [0.7, 7.3]; with sampling noise removed 7.1% [1.5, 15.7]; copies up to 0.4%
+      +0.1 s of usual time goes with +0.27 points of sack rate; sampling noise is 54% of the leftover spread
+  sack rate      time on his other unpressured throws   explains 0.6% of what the rest leaves [0.0, 2.4]; with sampling noise removed 1.2% [0.0, 5.4]; copies up to 0.5%
+      +0.1 s of usual time goes with +0.13 points of sack rate; sampling noise is 54% of the leftover spread
+      planted check (sack rate): a shuffled time worth 0% added -> found 0.1%
+      planted check (sack rate): a shuffled time worth 5% added -> found 3.7%
+      planted check (sack rate): a shuffled time worth 25% added -> found 22.8%
+
+  QBs who changed team (QB-season, 200+ dropbacks):
+    stayed  176 pairs: repeat of time +0.65, pressure +0.56, sacks +0.46; change in time against change in pressure +0.20 [+0.07, +0.33]
+    moved    33 pairs: repeat of time +0.19, pressure +0.10, sacks +0.29; change in time against change in pressure -0.20 [-0.48, +0.14]
+
+== The shared table: how much is visible ==
+  five rushers or fewer: 165,196 dropbacks, 50,214 pressures, 218 under 1.5 s (0.13% of dropbacks), 10,987 pressures with no time (10,106 sacks)
+  six or more: 12,749 dropbacks, 5,805 pressures, 65 under 1.5 s (0.51% of dropbacks), 1,168 pressures with no time (1,133 sacks)
+  2022-2024: a blitz on 72% of 137 fast pressures against 35% of slower ones: +36.3 points [+29.4, +42.4]
+
+== H317: fast pressures when the rushers don't outnumber (five or fewer): the QB's or the center's habit? ==
+  center identified on 78% of these dropbacks
+  2016-2024: 218 fast pressures
+    QB: same team next season                    173 pairs: -0.03 [-0.18, +0.12], copies up to +0.16
+    QB: new team                                  31 pairs: -0.29 [-0.54, +0.11], copies up to +0.37
+    center: same team next season                118 pairs: -0.09 [-0.23, +0.06], copies up to +0.16
+    center: new team                              19 pairs: -0.47 [-0.72, -0.17], copies up to +0.58
+    center: same team, new main QB                47 pairs: -0.08 [-0.36, +0.19], copies up to +0.34
+  2022-2024: 109 fast pressures
+    QB: same team next season                     43 pairs: +0.05 [-0.22, +0.31], copies up to +0.33
+    QB: new team                                   7 pairs: too few
+    center: same team next season                 35 pairs: +0.07 [-0.16, +0.30], copies up to +0.22
+    center: new team                               6 pairs: too few
+    center: same team, new main QB                18 pairs: -0.17 [-0.59, +0.11], copies up to +0.30
+
+  Planted check (2016-2024, QB kept on his team): a fake QB habit of the size shown added to the fast-pressure chance
+    a spread between QBs of 0.0 points a dropback: repeat -0.03 (173 pairs)
+    a spread between QBs of 0.3 points a dropback: repeat +0.38 (173 pairs)
+    a spread between QBs of 0.6 points a dropback: repeat +0.59 (173 pairs)
+    a spread between QBs of 1.2 points a dropback: repeat +0.77 (173 pairs)
+
+== H322: six or more rushers (outnumbered): does the rate belong to the offense's play caller? ==
+  pressure rate, 2016-2024: 12,749 dropbacks, about 44 a team-season
+    offense: caller kept, new main QB             41 pairs: +0.10 [-0.13, +0.32], copies up to +0.21
+    offense: QB kept, caller changed              62 pairs: +0.32 [+0.13, +0.48], copies up to +0.16
+    offense: both kept                            66 pairs: +0.01 [-0.15, +0.17], copies up to +0.15
+    defense: coordinator kept                    123 pairs: +0.24 [+0.09, +0.38], copies up to +0.13
+    defense: coordinator changed                  61 pairs: +0.12 [-0.06, +0.29], copies up to +0.20
+  pressure rate, 2022-2024: 3,783 dropbacks, about 39 a team-season
+    offense: caller kept, new main QB             11 pairs: +0.26 [-0.56, +0.72], copies up to +0.70
+    offense: QB kept, caller changed              11 pairs: -0.32 [-0.59, -0.07], copies up to +0.47
+    offense: both kept                            15 pairs: -0.16 [-0.47, +0.18], copies up to +0.70
+    defense: coordinator kept                     25 pairs: -0.16 [-0.47, +0.22], copies up to +0.30
+    defense: coordinator changed                  11 pairs: -0.45 [-0.79, -0.01], copies up to +0.39
+  fast-pressure rate, 2016-2024: 12,749 dropbacks, about 44 a team-season
+    offense: caller kept, new main QB             40 pairs: -0.00 [-0.15, +0.23], copies up to +0.35
+    offense: QB kept, caller changed              62 pairs: +0.02 [-0.16, +0.24], copies up to +0.36
+    offense: both kept                            67 pairs: +0.01 [-0.14, +0.21], copies up to +0.30
+    defense: coordinator kept                    123 pairs: +0.27 [+0.05, +0.49], copies up to +0.34
+    defense: coordinator changed                  61 pairs: -0.03 [-0.22, +0.22], copies up to +0.24
+  fast-pressure rate, 2022-2024: 3,783 dropbacks, about 39 a team-season
+    offense: caller kept, new main QB             11 pairs: -0.22 [-0.58, +0.48], copies up to +0.65
+    offense: QB kept, caller changed              11 pairs: -0.14 [-0.44, +1.00], copies up to +0.95
+    offense: both kept                            15 pairs: +0.55 [-0.31, +0.89], copies up to +0.44
+    defense: coordinator kept                     25 pairs: +0.51 [-0.09, +0.86], copies up to +0.58
+    defense: coordinator changed                  11 pairs: -0.26 [-0.52, +0.17], copies up to +0.69
+  Planted check (2016-2024): a fake habit of the offense's caller added to pressure on six-plus rushes; repeat on 'caller kept, new main QB'
+    a spread between callers of 0 points: repeat averages +0.10
+    a spread between callers of 5 points: repeat averages +0.28
+    a spread between callers of 10 points: repeat averages +0.54
+    a spread between callers of 15 points: repeat averages +0.71
+  six or more against five or fewer, pressure: 46.0% against 31.1% (+14.9 [+14.1, +15.7])
+  six or more against five or fewer, fast pressure: 0.5% against 0.1% (+0.4 [+0.3, +0.5])
+
+== I1122: when the QB changes, does pressure move more on blitzes than on four-man rushes? ==
+  pairs of QBs: 58 (47 within a season)
+  spread of the QB-to-QB change beyond chance: blitzes +5.4 points of pressure rate, four-man +6.1; gap -0.7 [-6.4, +1.7]
+  19 copies (games dealt to the two QBs at random): -5.4 to +4.2
+  planted check: a blitz-only QB effect with spread 0 points -> gap averages -0.2, above the copies' top in 10% of 40 draws
+  planted check: a blitz-only QB effect with spread 5 points -> gap averages +3.2, above the copies' top in 32% of 40 draws
+  planted check: a blitz-only QB effect with spread 10 points -> gap averages +8.0, above the copies' top in 100% of 40 draws

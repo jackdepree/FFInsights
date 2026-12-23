@@ -1,0 +1,7 @@
+Fit on 28 QBs, scored on 29. Change in squared error against his own last-season number alone.
+  H323: sack rate, adding throwaway share on long holds: -1.6% [-7.4, +5.4], copies up to +4.4%
+    planted check: 0.0 of the target's spread tied to a made-up input -> -15.9%
+    planted check: 0.5 of the target's spread tied to a made-up input -> +6.3%
+  I1121: points a dropback, adding off-script share: -6.7% [-12.9, -0.1], copies up to +6.9%
+    planted check: 0.0 of the target's spread tied to a made-up input -> -8.6%
+    planted check: 0.5 of the target's spread tied to a made-up input -> +12.7%

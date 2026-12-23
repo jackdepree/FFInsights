@@ -1,0 +1,72 @@
+== H323: how a long hold ends ==
+  sacks with a time: 73 of 11,271 (2016-2024); 47% of them took 3 s or more, the weight each sack gets
+  scrambles with a time: 100 of 7,735; 82% took 3 s or more, the weight each scramble gets
+  (a) long holds 22,545: 1,638 throwaways; cells are down, distance and pressure
+      points               throwaway minus holding on -0.624 [-0.654, -0.589] (other long holds average +0.038)
+      sack chance          throwaway minus holding on -0.173 [-0.179, -0.166] (other long holds average +0.102)
+      interception chance  throwaway minus holding on -0.026 [-0.029, -0.023] (other long holds average +0.028)
+      planted check: the throwaway flag shuffled among throws in the same cell (19 copies), then 0.3 points added to the flagged plays
+      +0.0 planted: +0.249 on average (+0.169 to +0.322)
+      +0.3 planted: +0.524 on average (+0.463 to +0.587)
+
+  (b) is the way a long hold ends the QB's own? shares of his long holds, season to next, 2022-2024, 60+ long holds
+    stayed throwaway share                     46 pairs: +0.50 [+0.23, +0.68], copies up to +0.22
+    stayed scramble share                      46 pairs: +0.33 [+0.12, +0.52], copies up to +0.26
+    stayed sack share                          46 pairs: +0.43 [+0.28, +0.59], copies up to +0.34
+    moved  throwaway share                     10 pairs: +0.65 [+0.34, +0.86], copies up to +0.50
+    moved  scramble share                      10 pairs: +0.63 [+0.35, +0.91], copies up to +0.67
+    moved  sack share                          10 pairs: -0.06 [-0.62, +0.42], copies up to +0.63
+    planted check: a QB's own throwaway habit added (spread between QBs of the size shown, in shares of long holds)
+      spread 0 points: stayers +0.50, movers +0.65
+      spread 3 points: stayers +0.63, movers +0.69
+      spread 6 points: stayers +0.79, movers +0.79
+
+  (c) do held-ball interceptions say something about the receivers? 2016-2024, team-games, separation in the next three games
+    team-games 3846; with a held-ball interception 1040, with a quick one only 987
+    among games with an interception: later separation after a held-ball one against after quick ones only +0.063 yards [+0.029, +0.099]; copies -0.020 to +0.050
+    (separation spread between team-games about 0.66 yards)
+    planted check: +0.00 yards after a shuffled held flag -> +0.004 [-0.030, +0.034]
+    planted check: -0.05 yards after a shuffled held flag -> -0.024 [-0.059, +0.010]
+    planted check: -0.10 yards after a shuffled held flag -> -0.116 [-0.150, -0.085]
+
+== I1120: avoiding pressure against handling it, PFR's charting 2018-2024 ==
+  QB-seasons 288; PFR's sacks add to 8,094 against play-by-play's 8,098
+  all 2018-2024: 139 stayer pairs, 33 mover pairs
+      pressures a dropback   stayers +0.49, movers +0.42 (copies up to +0.33), kept 87%
+      sacks a pressure       stayers +0.30, movers +0.51 (copies up to +0.15), kept 173%
+      sacks a dropback       stayers +0.52, movers +0.38 (copies up to +0.18), kept 73%
+      avoiding kept minus handling kept: -87 points [-272, +33]; movers' repeat, avoiding minus handling [-0.38, +0.25]
+  both seasons 2018-2022: 93 stayer pairs, 22 mover pairs
+      pressures a dropback   stayers +0.45, movers +0.55 (copies up to +0.34), kept 123%
+      sacks a pressure       stayers +0.38, movers +0.56 (copies up to +0.28), kept 149%
+      sacks a dropback       stayers +0.49, movers +0.36 (copies up to +0.53), kept 74%
+      avoiding kept minus handling kept: -26 points [-173, +90]; movers' repeat, avoiding minus handling [-0.25, +0.30]
+  both seasons 2023-2024: 23 stayer pairs, 6 mover pairs
+  say(f"      {name:<22} stayers {a:+.2f}, movers {b:+.2f} (copies up to {np.nanmax(null):+.2f}), kept {100 * b / a:.0f}%")
+      pressures a dropback   stayers +0.49, movers +nan (copies up to +nan), kept nan%
+      sacks a pressure       stayers -0.03, movers +nan (copies up to +nan), kept nan%
+      sacks a dropback       stayers +0.51, movers +nan (copies up to +nan), kept nan%
+  planted check: the movers' next-season values replaced by a copy of this season's plus noise (true repeat 0.0, 0.3, 0.6; 33 pairs, 500 draws)
+      true 0.0: found +0.00, middle 90% -0.29 to +0.30
+      true 0.3: found +0.30, middle 90% +0.02 to +0.54
+      true 0.6: found +0.59, middle 90% +0.40 to +0.76
+
+== I1121: does a QB's rate of going off script travel, and do his results there? 2022-2024 ==
+  QB-seasons 130; off-script dropbacks 15,214; league share 27.0%
+    stayed off-script share                    46 pairs: +0.67 [+0.53, +0.78], copies up to +0.43
+    stayed points a dropback there             46 pairs: +0.43 [+0.20, +0.63], copies up to +0.31
+    moved  off-script share                    11 pairs: +0.74 [+0.29, +0.91], copies up to +0.86
+    moved  points a dropback there             11 pairs: -0.44 [-0.85, +0.09], copies up to +0.62
+  all 57 pairs: share repeats +0.69, points +0.30; difference +0.39 [+0.17, +0.63]
+  planted check: a QB's own points there (spread between QBs shown) added to each off-script dropback
+      spread 0.00 points: repeat +0.30 (57 pairs)
+      spread 0.10 points: repeat +0.53 (57 pairs)
+      spread 0.25 points: repeat +0.80 (57 pairs)
+
+  The CEO's two names, read once after the measure was fixed (against that season's QB average):
+      J.Allen   2022: off script 33.2% (+8.5; 3 of 41), points there +0.34 (+0.39; 1 of 41)
+      J.Allen   2023: off script 33.6% (+4.3; 9 of 45), points there +0.25 (+0.31; 2 of 45)
+      J.Allen   2024: off script 33.6% (+6.3; 4 of 44), points there +0.35 (+0.34; 2 of 44)
+      L.Jackson 2022: off script 28.9% (+4.2; 8 of 41), points there -0.16 (-0.10; 29 of 41)
+      L.Jackson 2023: off script 31.8% (+2.6; 13 of 45), points there +0.19 (+0.25; 3 of 45)
+      L.Jackson 2024: off script 32.2% (+4.8; 8 of 44), points there +0.27 (+0.26; 5 of 44)
