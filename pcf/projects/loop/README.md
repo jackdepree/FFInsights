@@ -30,4 +30,4 @@
 
 | Lap | Target | Status |
 |---|---|---|
-| 1 | Weekly player props: the result against the closing line ([card](lap1/CARD.md)) | scorer built and reviewed (branch `claude/loop-lap1-scorer-5c8529`), with teammates' and defenders' absences and the expected quarterback added (4fbd1ad8); the CEO's confidences are in for H291-H294; a few columns their new takes need are being added, then the search starts |
+| 1 | Weekly player props: the result against the closing line ([card](lap1/CARD.md)) | scorer built and reviewed (branch `claude/loop-lap1-scorer-5c8529`), with teammates' and defenders' absences and the expected quarterback added (4fbd1ad8); the last columns are in (69ad4bf0) and the CEO's confidences are in for H291-H296; the search is next |
