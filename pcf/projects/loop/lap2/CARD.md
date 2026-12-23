@@ -1,6 +1,6 @@
 # Scrimmage 2: next game's receiving yards 
 
-**Status:** card written 2026-12-22, before any try. The aim is the CEO's: "I think we should aim our scrimmage at receiving yards and possibly even something from qb-talent." Their confidences are in (H298-H303). The scorer comes next, then the search. Nothing here has been tested.
+**Status: done 2026-12-23, [`LEARN.md`](LEARN.md).** Card written 2026-12-22, before any try. The aim is the CEO's: "I think we should aim our scrimmage at receiving yards and possibly even something from qb-talent." Their confidences are in (H298-H303). The scorer comes next, then the search. Nothing here has been tested.
 
 ## The target
 A receiver's yards in his next game (wide receivers, tight ends, backs). **The opponent is our own best forecast**: the yardstick's receiving forecast with participation and the shipped volume beside it (F347). Then whatever survives meets the betting line.
