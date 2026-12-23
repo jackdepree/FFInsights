@@ -17,3 +17,7 @@ Made by `cost.py`, 2026-12-23. API list prices, not what the CEO's plan charges.
 | lap2 | strategy chat | haiku | 4 | 0.07M | $0.01 |
 | lap2 | strategy chat | opus | 43 | 8.26M | $5.93 |
 | **lap2** | **all** | | 174 | 25.98M | **$14.27** |
+| lap3 | loop-lap3-scorer-798fa2 | sonnet | 75 | 14.88M | $5.66 |
+| lap3 | loop-lap3-search-d2a6ea | sonnet | 79 | 12.00M | $4.74 |
+| lap3 | strategy chat | opus | 66 | 13.77M | $10.89 |
+| **lap3** | **all** | | 220 | 40.65M | **$21.29** |

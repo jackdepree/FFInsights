@@ -1,6 +1,6 @@
 # The search loop (W69)
 
-**Status:** accepted 2026-12-22 (the CEO: "We can proceed with the loop format"), on trial for three laps. **Name:** the scrimmage (the CEO, 2026-12-22: "our scrimmage workflow loop"); one round is one scrimmage, and files keep `lap<N>`. **Does it find real edges?** The [hidden test](HIDDEN_TEST.md) says yes for big ones: two of three, no false claims. The proposal and its evidence: [`PROPOSAL.md`](PROPOSAL.md).
+**Status:** accepted 2026-12-22 (the CEO: "We can proceed with the loop format"), tried for three laps. **The trial is over (2026-12-23):** no lap gave a new gain that held on unseen games, and the rule asked for two of three, so no lap 4 is planned ([why, and what to keep](lap3/LEARN.md)). **Name:** the scrimmage (the CEO, 2026-12-22: "our scrimmage workflow loop"); one round is one scrimmage, and files keep `lap<N>`. **Does it find real edges?** The [hidden test](HIDDEN_TEST.md) says yes for big ones: two of three, no false claims. The proposal and its evidence: [`PROPOSAL.md`](PROPOSAL.md).
 
 **What the CEO asked for, 2026-12-22**
 - "I think we should focus on weekly betting first."
@@ -34,4 +34,4 @@
 |---|---|---|
 | 1 | Weekly player props: the result against the closing line ([card](lap1/CARD.md)) | **done 2026-12-22: nothing passed 2025, so no exam** ([what we learned](lap1/LEARN.md)). First empty lap on this target; a second one stops it |
 | 2 | Next game's receiving yards, then the line ([card](lap2/CARD.md)) | **done 2026-12-23: no exam.** One solid gain, rookies' draft place, and it was already built in N27; none of the six beliefs improved the forecast ([what we learned](lap2/LEARN.md)) |
-| 3 | Splitting credit on a pass: VOE and WAR's design ([card](lap3/CARD.md)) | **started 2026-12-23** (the CEO: "We can start the scrimmage on passes first"); the scorer is built and reviewed; **the search is running** |
+| 3 | Splitting credit on a pass: VOE and WAR's design ([card](lap3/CARD.md)) | **done 2026-12-23: no exam.** The best stack gained 2.8% in search and lost it on 1,017 unseen moves. One lead for VOE: take interceptions out of a receiver's value, I1116 ([what we learned](lap3/LEARN.md)) |

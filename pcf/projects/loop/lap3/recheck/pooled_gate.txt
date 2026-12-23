@@ -1,0 +1,15 @@
+
+stack: 2023-2024 again [-1.02, -4.55, 2.96], beats 5 (must match the search's look)
+  both eras: -0.64% (-3.25 to +2.07), beats 4 of 19, right way True, n 1017, credit agrees r 0.80: not shown
+  2010-2016: gain -0.50% (90% -3.80 to +2.80), direction right, n 744 [2010 +0.25, 2011 -0.88, 2012 -1.51, 2013 -2.31, 2014 -1.06, 2015 +2.14, 2016 -1.08]
+  2023-2024: gain -1.02% (90% -4.55 to +2.96), direction right, n 273 [2023 -3.42, 2024 +2.09]
+
+r4b_defense_out: 2023-2024 again [-0.69, -1.98, 0.79], beats 0 (must match the search's look)
+  both eras: +0.26% (-1.18 to +1.68), beats 18 of 19, right way True, n 1017, credit agrees r 0.79: not shown
+  2010-2016: gain +0.61% (90% -1.31 to +2.48), direction right, n 744 [2010 +0.50, 2011 -2.38, 2012 +1.95, 2013 +0.65, 2014 +2.73, 2015 +0.35, 2016 +0.45]
+  2023-2024: gain -0.69% (90% -1.98 to +0.79), direction right, n 273 [2023 -0.66, 2024 -0.74]
+
+r4d_earn_pooled: 2023-2024 again [0.69, -2.1, 3.88], beats 18 (must match the search's look)
+  both eras: +0.42% (-0.93 to +1.93), beats 19 of 19, right way True, n 1017, credit agrees r 0.80: not shown
+  2010-2016: gain +0.33% (90% -1.34 to +1.85), direction right, n 744 [2010 +1.11, 2011 +1.91, 2012 -1.73, 2013 +1.45, 2014 -1.19, 2015 +1.44, 2016 -1.41]
+  2023-2024: gain +0.69% (90% -2.10 to +3.88), direction right, n 273 [2023 -2.51, 2024 +4.82]
