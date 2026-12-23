@@ -1294,7 +1294,7 @@ projects:
     status: idea  # on hold; the draft brief is projects/research-site/BRIEF.md; don't start until the CEO says so (2026-12-23)
     horizon: later
     cadence: [retrospective]
-    depends_on: [voe, qb-talent, skill-over-expected, roles-archetypes]
+    depends_on: [war, voe, qb-talent, skill-over-expected, roles-archetypes]
     summary: A small local website (Quarto) of research articles and dashboards that set the mainstream reading of the data beside ours. Research, not picks; hosting comes later.
 
   # ---------------------------------------------------------------- Phase 4: automation & distribution
