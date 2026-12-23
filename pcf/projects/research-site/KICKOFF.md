@@ -4,7 +4,7 @@
 
 **On hold.** The CEO, 2026-12-23: "I don't want you to start right now. I just want to know for the future ... so I can revisit this idea in the future because I still have some other projects".
 
-**To pick it up:** read this file, get the CEO's answers to "What we still need", write `BRIEF.md`, then hand it to the build chat.
+**To pick it up:** the CEO answered the questions below the same day. [BRIEF.md](BRIEF.md) holds the answers and what to build, and it wins where the two differ. When the CEO says start, set the registry to `brief` and hand it to the build chat.
 
 ## What it is
 
@@ -112,18 +112,9 @@ Every number comes from a saved output or a named project file, never from memor
 - **The repo is public.** Betting lines and the ledger stay in `pcf-data`. No team logos or player photos without checking the rights.
 - **The roadmap.** Dashboards for friends are gate 2 and the public website is gate 4. This site shows research, not picks. Local use breaks no gate. Showing friends earlier is the CEO's call.
 
-## What we still need from the CEO
+## The CEO's answers
 
-Each has a default, so "use the defaults" is enough to start.
-
-| # | Question | Default |
-|---|---|---|
-| 1 | **Which position should the first dashboard show?** The one where the mainstream is most wrong, in the CEO's view | Quarterbacks, receivers and pass rushers, one tab each |
-| 2 | **What is the site called?** | Principal Component Football |
-| 3 | **What goes in About?** The name to show and three or four sentences on the CEO and why PCF exists | First name only; Claude drafts it from `docs/VISION.md` |
-| 4 | **What should it look like?** One or two sites or Power BI reports the CEO likes, light or dark | Light, plain, two accent colors |
-| 5 | **What stays secret?** Findings that could be a betting edge | Nothing about betting on the site |
-| 6 | **OK to install Quarto?** One free program on the PC | Ask again before installing |
+All six opening questions (position, name, About, look, secrets, installing Quarto) were answered on 2026-12-23. See [BRIEF.md](BRIEF.md).
 
 ## Not in version 1
 
