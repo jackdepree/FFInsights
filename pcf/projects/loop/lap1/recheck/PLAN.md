@@ -6,3 +6,10 @@ The search's results had been read first, so these aren't blind to them; the mea
    Also: is spreading the ball a QB's trait (this season's evenness against next season's)? The CEO's four are ranked on both as a description.
 2. **H291, dependence.** Split the QB change: a backup in for the main passer, against the main passer coming back. **Dependence predicts** a drop in the first and none, or a rise, in the second.
 3. **H292, calls.** Does a team send a bigger share of its targets to a position than it usually does when this defense has been poor against that position (yards per target allowed, last eight, against the league)? The same for carries as a share of plays against a poor run defense (yards per carry). **Real if** the interval is above zero. **The counter:** does a defense's poor last three games against a position, beyond its last eight, fade in the next one? Real if the extra from the last three is zero or below while the last eight stays positive.
+
+## Added after the CEO's reply (2026-12-22, written before running)
+The CEO: "The measure that comes to mind for receivers would be yards per passing snap rather than per target, unless you are including all targets throughout the team." and "purdy is special in the case that he is a perfect fit for Kyle shanahan's offense."
+
+4. **Lift on yards per passing snap.** Check 1 again with a receiver's yards per passing snap he was on the field for (150+ such snaps both seasons), same model, same pass rule. The version that wins as our measure is the one whose lift gap explains more of the change, read as correlation.
+5. **Purdy or Shanahan** (a description, no pass rule): the ranking with the head coach as a third effect, and Shanahan's other quarterbacks in the same model without it. One coach and few quarterbacks can't settle it.
+6. **Could the scorer see a rare thing?** Planted edges on N random lines of 2024, always toward the over, for N = 70, 200, 250, 500 and 1,000: how often each passes the search bar.
