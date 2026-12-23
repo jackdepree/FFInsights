@@ -6,6 +6,7 @@ Made by `cost.py`, 2026-12-22. API list prices, not what the CEO's plan charges.
 
 | Lap | Who | Model | Requests | Tokens | API price |
 |---|---|---|---|---|---|
-| lap1 | loop-lap1-scorer-5c8529 | sonnet | 78 | 13.29M | $3.66 |
-| lap1 | strategy chat | opus | 25 | 4.68M | $4.14 |
-| **lap1** | **all** | | 103 | 17.97M | **$7.80** |
+| lap1 | loop-lap1-scorer-5c8529 | sonnet | 94 | 15.41M | $4.17 |
+| lap1 | loop-lap1-search-8186e5 | sonnet | 30 | 4.11M | $1.45 |
+| lap1 | strategy chat | opus | 44 | 7.99M | $6.10 |
+| **lap1** | **all** | | 168 | 27.52M | **$11.72** |
