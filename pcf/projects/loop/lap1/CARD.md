@@ -12,12 +12,12 @@ Four lines: passing yards, rushing yards, receiving yards, receptions. For each 
 
 | | Real lines | Overs win |
 |---|---|---|
-| 2024, weeks 1-18 | 5,566 | 49.3% |
-| 2025, weeks 1-13 | 3,750 | 47.5% |
+| 2024, weeks 1-18 | 5,645 | 48.6% |
+| 2025, weeks 1-13 | 5,563 | 46.3% |
 
-([`first_count.txt`](first_count.txt). 2025 receptions are thin: 392 lines.)
+(The scorer's count, 2026-12-22. It replaces [`first_count.txt`](first_count.txt), which lost 2025's receptions and players who played without a catch or carry.)
 
-**Trap found while counting.** ESPN's file mixes the real line with alternates (Harrison at 9.5 yards and at 149.5). The real one is listed twice, for the over and the under. The median of all rows made overs win 32-45%, so "bet every under" looked like a goldmine and was only bad data.
+**Trap found while counting.** ESPN's file mixes the real line with alternates (Harrison at 9.5 yards and at 149.5). The real one is listed more than once, for the over and the under. The median of all rows made overs win 32-45%, so "bet every under" looked like a goldmine and was only bad data.
 
 ## Seasons
 | Stage | Games |
@@ -30,12 +30,16 @@ Nobody reads a 2026 result before the exam.
 
 ## Pass rule
 - **Search → gate:** log loss better than the opponent's, and more than 15 of 19 shuffled copies beaten.
-- **Gate → frozen (two at most):** the gain on 2025 has a 90% interval above zero, all 19 copies beaten.
+- **Gate → frozen (two at most):** a gain above zero on 2025 and all 19 copies beaten. **Changed 2026-12-22, before any try:** the first rule also asked for a 90% interval above zero, and it caught a real 4-point edge only 43% of the time. This one catches it 85% of the time and lets 2% of random columns through (`scorer/proof/gate_rules.txt`). The exam stays strict.
 - **Exam:** the gain on 2026 has a 95% interval above zero (two finalists share the 90%). **Second reading:** the win rate on the quarter of lines it likes most, against the 52.4% needed at usual prices.
-- The scorer's power check may change these before the first try, never after.
+- **A lead, not a win:** a gain above zero on 2026 with all 19 copies beaten, but an interval that includes zero. It's followed on new games and never called held.
+- **Always beside the opponent's own quarter.** Unders on receptions already win 51.5% (2024) and 53.0% (2025) with no idea at all, so 54% on a try's favourite lines may be mostly that.
+- The rules are fixed from here.
+
+**What this can and can't see.** The exam has about as many lines as the gate, so it can confirm only a big edge, about 5 points of win rate or more. A real 2-to-3-point edge would most likely show as a lead.
 
 ## Odds (Claude, before any try)
-- A finalist passes 2025: 40%. **One holds on 2026: 20%.** Beats 52.4% with its interval clear: 7%.
+- A finalist passes 2025: 40%. **One holds on 2026: 10%** (first written as 20%, lowered 2026-12-22 when the power check came in, before any try). A lead or better: 25%. Beats 52.4% with its interval clear: 5%.
 - Gain in log loss of the best finalist on 2026: middle +0.05%, 80% between -0.15% and +0.4%.
 
 ## The CEO's beliefs, tried first
@@ -51,6 +55,8 @@ Word for word in `HUNCHES.md` (H291-H293). **Not tested until the CEO's confiden
 
 ## Then the search's own ideas
 Starting points: our shipped targets and carries forecast against the line; the line's own move from open to close (the spread drifts on after moving: +0.52 points a point); teammates ruled out; the team total and spread beside the player's line; two lines of one player that disagree (receptions against yards).
+
+**Seen while checking the scorer (2026-12-22), so not a blind test:** when a line moves up, the over at the *opening* number won 62% in 2024 and 58% over 2024-2025; at the close, 48% and 47%. When it moves down, the over at the open won 38% and 39%, and at the close, 51% and 49%. The move is mostly right, and the close leaves little of it. The money is in knowing the move early, but ESPN's history doesn't say when the opener was posted.
 
 ## Closed: don't try
 Turnover luck, popularity, last week's blowout (H199-H201). Named role-against-role matchups (F674). Boom-or-bust labels (axiom 12). Weather on players' yards beyond wind and rain on totals.
