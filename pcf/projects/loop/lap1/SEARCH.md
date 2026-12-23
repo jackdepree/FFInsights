@@ -113,7 +113,7 @@ Chosen: t19 (+0.088%), t22 (+0.075), t26 (+0.072), t09 (+0.024), t31 (+0.021). L
 ## Frozen
 **Nothing.** t19 is the only try that cleared the gate's rule, and it can't be exam-tested (no 2026 shipped columns) and likely isn't information. Its file, if Opus wants to see it: `tries/t19_own_shipped_forecast_vs_line.py`, sha256 prefix bb17b791351c29ce, scorer try_sha 73aca4359243. The five gate runs are used (5 of 5); 0 of 2 freezes used.
 
-## Is it real? The football checks (not tries; , results in )
+## Is it real? The football checks (not tries; `real/real_checks.py`, results in `real/real_results.json`)
 Player games 2016-2024 (the scorer's history file), effect with a 90% interval from resampling game weeks, 199 shuffled copies, and a planted effect to show the check could see one. "Miss" = a receiver's yards minus his own 8-game average, as a share of that average (WR/TE/RB, average at least 15 yards, 4+ games played).
 
 | hunch | check | effect (90% interval) | shuffled copies (sd) | planted effect seen? | answer |
@@ -129,7 +129,7 @@ Player games 2016-2024 (the scorer's history file), effect with a 90% interval f
 H293b (combine numbers say more about defenders): can't be tested; the data have no combine table.
 
 ## What looked good and died
-t22 (the two lines of one player disagree): the best on 2024 (+0.075%, interval +0.019 to +0.133, 19/19), gone on 2025 (-0.008%, 13/19). t26 (opposing defenders out): +0.072% on 2024, +0.023% on 2025 with an interval of -0.15 to +0.20. t19: see above. t15 and t16 (teammates Questionable, any teammate absence): pass the search bar, but the correlation with over is negative (-0.028, -0.023) where I wrote over, so they are not passes; they were not gated (the gate goes by gain, and they were sixth and seventh by gain or lower... t15 +0.018, t16 +0.016, below t31 +0.021).
+t22 (the two lines of one player disagree): the best on 2024 (+0.075%, interval +0.019 to +0.133, 19/19), gone on 2025 (-0.008%, 13/19). t26 (opposing defenders out): +0.072% on 2024, +0.023% on 2025 with an interval of -0.15 to +0.20. t19: see above. t15 and t16 (teammates Questionable, any teammate absence): pass the search bar, but the correlation with over is negative (-0.028, -0.023) where I wrote over, so they are not passes; they were not gated (the gate goes by gain: t15 +0.018% and t16 +0.016% ranked below the fifth, t31 at +0.021%).
 
 ## What the scorer couldn't see (and doubts)
 - Shipped columns are empty for 2025 and (per the dictionary) QBs; the gate can't test any try built on them, and a null column there acts as a constant shift (t19). Opus should check a fake null column on the gate for the same effect before reading any shipped-column try there.
