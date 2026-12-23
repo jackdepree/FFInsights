@@ -9,5 +9,7 @@ Made by `cost.py`, 2026-12-22. API list prices, not what the CEO's plan charges.
 | lap1 | loop-lap1-scorer-5c8529 | sonnet | 94 | 15.41M | $4.17 |
 | lap1 | loop-lap1-search-8186e5 | sonnet | 30 | 4.11M | $1.45 |
 | lap1 | strategy chat | haiku | 3 | 0.10M | $0.01 |
-| lap1 | strategy chat | opus | 50 | 9.44M | $7.09 |
-| **lap1** | **all** | | 177 | 29.07M | **$12.71** |
+| lap1 | strategy chat | opus | 59 | 11.26M | $9.11 |
+| **lap1** | **all** | | 186 | 30.89M | **$14.74** |
+| lap2 | loop-lap2-practice-a37d9f | sonnet | 2 | 0.16M | $0.17 |
+| **lap2** | **all** | | 2 | 0.16M | **$0.17** |
