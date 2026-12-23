@@ -9,6 +9,8 @@
 - "Please keep track of tokens used so that we can audit the loop later." → [`COSTS.md`](COSTS.md), made by `cost.py`
 - "Please continue to ask for my takes and ideas and less about orchestration and management."
 
+**What success looks like** (the CEO, 2026-12-22): "I would be very proud of this pcf project if we have found a small betting edge or a small fantasy decision gain."
+
 ## One lap
 
 | Step | Who | What | Leaves behind |

@@ -13,3 +13,9 @@ The CEO: "The measure that comes to mind for receivers would be yards per passin
 4. **Lift on yards per passing snap.** Check 1 again with a receiver's yards per passing snap he was on the field for (150+ such snaps both seasons), same model, same pass rule. The version that wins as our measure is the one whose lift gap explains more of the change, read as correlation.
 5. **Purdy or Shanahan** (a description, no pass rule): the ranking with the head coach as a third effect, and Shanahan's other quarterbacks in the same model without it. One coach and few quarterbacks can't settle it.
 6. **Could the scorer see a rare thing?** Planted edges on N random lines of 2024, always toward the over, for N = 70, 200, 250, 500 and 1,000: how often each passes the search bar.
+
+## Added 2026-12-22, written before running
+The CEO: "I would be curious about the reciprocal of the lift measure where we look at receivers that leave a qb, I think that may help Brady for example."
+
+7. **The leaving side.** Same receivers and model as check 1, the two sides apart: the change in yards per target on the new QB's lift and on the old QB's lift. **Leaving matters if** the old QB's slope is below zero with its 90% interval (losing a lifter costs).
+8. **Each QB by his leavers** (a description): how far receivers fall, in yards per target, in the season after they part from him, against the average receiver who changes QB with the same yards per target the season before (falling back to average is expected). QBs with five or more leavers; the CEO's four named; a 90% range on each.
