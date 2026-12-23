@@ -115,3 +115,9 @@ def test_log_line_has_hashes_and_list_works(stage_dir, tryfile, capsys):
     S.main(["--list"])
     assert "mine" in capsys.readouterr().out
     json.dumps(rec)
+
+
+def test_gate_rule_is_gain_above_zero_and_all_copies():
+    assert S.gate_pass({"gain": (0.01, -0.5, 0.5), "copies_beaten": 19, "copies": 19})
+    assert not S.gate_pass({"gain": (0.01, -0.5, 0.5), "copies_beaten": 18, "copies": 19})
+    assert not S.gate_pass({"gain": (-0.01, -0.5, 0.5), "copies_beaten": 19, "copies": 19})

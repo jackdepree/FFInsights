@@ -42,3 +42,14 @@ Dropped (`line_audit.csv` in each stage folder): player-lines with no repeated p
 ## The opponent
 
 Each stat's over rate from lines of earlier weeks (all earlier lines in the stage's file, so the gate's opponent has learned from 2024), shrunk toward 50% with 200 pseudo-lines at 50%.
+
+
+## Who is out (columns added 2026-12-22; built in `context.py`)
+
+All known before kickoff: "out" means listed Out or Doubtful on the injury report with `known_at` at least 1 day before kickoff (the `injuries()` cut-off). Nothing from the week's own results.
+
+**Teammates out (his own team, himself left out).** `out_tgt_share`, `out_car_share`: the share of the team's last-8-game targets / carries that belongs to out teammates. Also `out_tgt_wr/te/rb`, `out_car_wr/te/rb` by the out player's position. A player's share is his targets (carries) over the team's total in the team's previous 8 games; **the window counts team games, not his own, so a player out for weeks fades as his games leave it: after 8 missed team games his share is 0.** A player listed out who himself has a line has his own share subtracted (floored at 0).
+
+**Expected starting QB.** `qb_exp_id`: the team's QB1 on the depth chart for the game (earliest depth not listed out) when the depth row was known at least 1 day before kickoff (`qb_exp_src = depth`; true for all of 2016-2024, 37-330 h before kickoff). **In 2025 every depth row's `known_at` equals kickoff, so it fails the cut-off and is not used**: `qb_exp_src = fallback`, which is the last game's top passer (most attempts) if he is not listed out, else the not-out QB with the most attempts over the team's last 8 games. The presence of a passing line is never used. Checked against who actually threw most: depth 86.7% right (2024), fallback 88.1% (2025) and 88.9% (2024); "last game's top passer" alone 88.2% / 86.5%. `qb_fb_id` is the fallback pick, kept for 2024 as well. `qb_diff_last` = 1 if the expected QB is not the last game's top passer; `qb_diff_r8` = 1 if not the top passer over the last 8 games. `qb_exp_att_r8`, `qb_exp_pyds_r8`, `qb_exp_games`: that QB's own last-8 attempts, passing yards and games (null for a rookie or new starter with no history).
+
+**Opponent defenders out.** `opp_out_dl`, `opp_out_lb`, `opp_out_cb`, `opp_out_s`: sum over the opponent's out defenders of his mean defensive snap share in the team's previous (up to) 8 games; a fading window as above. DL/LB from the roster position; CB and safety (S/SS/FS/SAF) from `depth_chart_position`. Plain "DB" is ambiguous and goes in neither CB nor S.

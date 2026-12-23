@@ -20,6 +20,8 @@ import json
 import numpy as np
 import polars as pl
 
+import context
+
 c = pl.col
 STATS = paths.STAT_ORDER
 SEASONS = range(2016, paths.LAST_SEASON + 1)
@@ -131,7 +133,7 @@ def injuries(data, upto: int) -> pl.DataFrame:
     )  # fmt: skip
 
 
-def player_features(h: pl.DataFrame) -> pl.DataFrame:
+def player_state(h: pl.DataFrame) -> pl.DataFrame:
     """Per player-game row: what his own past games (played ones only, strictly before) say."""
     pl_ = h.filter(c("played")).sort("gsis_id", "gw")
     g = "gsis_id"
@@ -143,6 +145,10 @@ def player_features(h: pl.DataFrame) -> pl.DataFrame:
         **{f"{s}_sd8": c(s).rolling_std(8, min_samples=3).over(g) for s in STATS},
         snap_last="snap_share", games_played=pl.int_range(1, pl.len() + 1).over(g),
     ).sort("gsis_id", "gw_after")  # fmt: skip
+    return after
+
+
+def player_features(h: pl.DataFrame, after: pl.DataFrame) -> pl.DataFrame:
     left = h.select("gsis_id", "game_id", "gw").with_columns(gw_before=c("gw") - 1).sort("gw_before")
     out = left.join_asof(after.sort("gw_after"), left_on="gw_before", right_on="gw_after", by="gsis_id", strategy="backward")
     return out.drop("gw", "gw_before", "gw_after")
@@ -152,7 +158,8 @@ def build(data, stage: str) -> dict:
     last = paths.STAGES[stage]["last"]
     h = history(data, last)
     tc = team_context(data, last)
-    pf = player_features(h)
+    after = player_state(h)
+    pf = player_features(h, after)
     lines, audit = real_lines(data)
     lines = lines.filter((c("season") * 100 + c("week")) <= last)
     # funnel's frozen rows hold the shipped forecasts of targets and carries (RB, WR, TE), 2016-2024 only
@@ -177,6 +184,8 @@ def build(data, stage: str) -> dict:
         .rename({"kickoff": "kickoff_ts"})
         .drop("kickoff_text", "season_right", "week_right", strict=False)
     )  # fmt: skip
+    seasons = [s for s in SEASONS if s <= last // 100]
+    ln = context.attach(ln, context.build(data, last, stack, h, injuries(data, last), seasons), after)
     if stage == "search" and ln.filter(c("season") > 2024).height:
         raise ValueError("the search stage holds a 2025 row")
     # outcomes: the result of each line, a void when he didn't play, a push when the result equals the line

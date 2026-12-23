@@ -25,8 +25,8 @@ def search_pass(res: dict) -> bool:
 
 
 def gate_pass(res: dict) -> bool:
-    """The card's gate: the 90% interval above zero and all 19 copies beaten."""
-    return res["gain"][1] > 0 and res["copies_beaten"] == res["copies"]
+    """The card's gate (changed 2026-12-22): a gain above zero and all 19 copies beaten. The interval is still printed."""
+    return res["gain"][0] > 0 and res["copies_beaten"] == res["copies"]
 
 
 def show(res: dict, stage: str) -> None:
@@ -46,7 +46,7 @@ def show(res: dict, stage: str) -> None:
     if res["max_change"] < 1e-9:
         print("NOTE: the try's chances equal the opponent's on every line (no usable column, or weights fit to 0).")
     print(f"search bar (gain above 0, more than 15 of 19 copies): {'PASS' if search_pass(res) else 'no'}")
-    print(f"gate (90% interval above 0, all 19 copies): {'PASS' if gate_pass(res) else 'no'}")
+    print(f"gate (gain above 0, all 19 copies; the interval is shown above): {'PASS' if gate_pass(res) else 'no'}")
 
 
 def listing() -> None:

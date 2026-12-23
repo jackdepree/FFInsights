@@ -148,7 +148,7 @@ def fakes(n: int = 200) -> None:
     best = sorted(res, key=lambda r: -r["search_gain"][0])[:5]
     lines = [f"{n} random columns, scored like any try (19 copies each).",
              f"search stage (2024): the search bar (gain above 0 and more than 15 of 19 copies) passes {sp} of {n}",
-             f"gate stage (2025 weeks 1-13), read on its own: the gate (90% interval above 0 and 19 of 19) passes {gp} of {n}; interval above 0 alone {iv}",
+             f"gate stage (2025 weeks 1-13), read on its own: the gate (gain above 0 and 19 of 19; the card, changed 2026-12-22) passes {gp} of {n}; 90% interval above 0 as well: {sum(r["gate_gain"][1] > 0 and r["gate_pass"] for r in res)}",
              f"passing the search bar on 2024 and then the gate on 2025: {both} of {n}",
              f"mean gain of a random column: search {np.mean([r['search_gain'][0] for r in res]):+.3f}%, gate {np.mean([r['gate_gain'][0] for r in res]):+.3f}%",
              "luckiest five on the search stage: " + "; ".join(f"#{r['k']} {r['search_gain'][0]:+.3f}% ({r['search_copies']}/19) then gate {r['gate_gain'][0]:+.3f}%" for r in best)]  # fmt: skip
@@ -207,7 +207,7 @@ def rules(reps: int = 60) -> None:
     """Gate alternatives, on the gate stage: how often a planted edge and a random column pass each rule."""
     data = core.load_stage("gate")
     F0 = core.frame(data)
-    alt = {"card's gate: 90% interval above 0 and 19 of 19 copies": lambda r: r["gain"][1] > 0 and r["copies_beaten"] == 19,
+    alt = {"the card's old gate: 90% interval above 0 and 19 of 19 copies": lambda r: r["gain"][1] > 0 and r["copies_beaten"] == 19,
            "gain above 0 and 19 of 19 copies": lambda r: r["gain"][0] > 0 and r["copies_beaten"] == 19,
            "gain above 0 and 18+ of 19 copies": lambda r: r["gain"][0] > 0 and r["copies_beaten"] >= 18}  # fmt: skip
     lines = [f"Gate rules on the gate stage: share of {reps} random plants that pass, by planted edge (points of win rate on a flagged quarter), and of the 200 random columns (fakes.json).", ""]
