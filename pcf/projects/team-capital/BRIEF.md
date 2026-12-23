@@ -1,6 +1,6 @@
 # Brief: Team capital v1 (`team-capital`)
 
-**Status:** draft, 2026-12-23 (the CEO: "Draft the brief") · **Layer:** expert · **Cadence:** offseason_events
+**Status:** agreed 2026-12-23 (the CEO: "Agree as drafted") · **Layer:** expert · **Cadence:** offseason_events
 
 > Drafted after the [kickoff](KICKOFF.md) and two looks ([first](EXPLORATION.md), [second, reviewed](REVIEW2.md)). Numbers are from them unless said.
 
@@ -99,7 +99,7 @@ I1144 (corners who change teams) waits for deals signed from 2025 on.
 | **B** | It beats the usual way (the average of his five closest players' deals) and a plain line on last deal, age, position and snaps, on 2020-2024 | We ship the simpler one that wins |
 | **B's range** | Its 80% range holds 75% to 85% of deals, for small and large deals apart | It ships without a range, and says so |
 
-- **What A is judged on** (for the CEO's approval with this brief): next season's snap share, a missed season counted as zero.
+- **What A is judged on** (approved with this brief): next season's snap share, a missed season counted as zero.
 - **A tie goes to the simpler side:** no pay in A, no star part in B.
 - **Planted checks first,** with an effect planted and with nothing planted.
 - **B forecasts a deal if he signs one.** It doesn't say whether he will. It is fitted and scored on deals signed between seasons; deals signed mid-season are reported apart.
