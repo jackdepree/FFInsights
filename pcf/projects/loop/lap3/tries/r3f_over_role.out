@@ -1,0 +1,20 @@
+r3f_over_role.py [339b18f7f5a0] search: H307: yards a passing snap over the average of his throw-depth role
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 0.0%
+MOVES (decides): gain +0.17% (90% -0.61 to +0.95), beats 18 of 19 copies, direction right, n 506 [2019 +0.27, 2020 -2.17, 2021 +1.79, 2022 -0.40]; touched only (n 499): +0.31 (-0.48 to +1.08); points/yards apart +0.26 / +0.09
+team he left: gain -1.05% (90% -3.18 to +1.32), beats 9 of 19 copies, direction wrong, n 128 [2019 +0.89, 2020 +1.08, 2021 -6.08, 2022 +0.20]
+absences: gain -0.44% (90% -0.91 to +0.00), beats 5 of 19 copies, direction wrong, n 315 [2019 -0.24, 2020 -1.23, 2021 -0.14, 2022 -0.13]; 410 absences, fake-date weight +0.1126 against +0.0029
+off the field (reported only): gain -0.70% (90% -1.42 to +0.03), direction wrong, n 762 [2019 -0.39, 2020 -0.95, 2021 -0.54, 2022 -1.01]
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: receiver 100%, passer -0% (the two move opposite ways) (by turning the play over, 2,472 plays)
+  uncontested, catchable catch: receiver 100%, passer 0% (by turning the play over, 20,859 plays)
+  uncatchable incompletion (the loss): receiver 100%, passer 0% (by turning the play over, 8,052 plays)
+  turning a play over assumes value is per target (receiver) and per throw (passer)
+league v, receivers, true rec: r 0.11 (points a target 0.23, a snap 0.24; over a target -0.12, -0.18 to -0.06)
+league v, quarterbacks, true qb: r 0.00 (points a target 0.74, a snap 0.74; over a target -0.74, -0.79 to -0.67)
+league stages, receivers, true composite: r 0.57 (points a target 0.35, a snap 0.48; over a target +0.22, +0.12 to +0.31)
+league stages, receivers, true earn: r 0.62 (points a target 0.01, a snap 0.14; over a target +0.61, +0.56 to +0.66)
+league stages, receivers, true catch: r 0.14 (points a target 0.20, a snap 0.21; over a target -0.06, -0.13 to +0.00)
+league stages, receivers, true yac: r 0.27 (points a target 0.42, a snap 0.41; over a target -0.15, -0.21 to -0.09)
+league stages, quarterbacks, true place: r 0.00 (points a target 0.72, a snap 0.72; over a target -0.72, -0.77 to -0.64)
+PASS (search), 3.9s

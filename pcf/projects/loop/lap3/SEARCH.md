@@ -43,3 +43,50 @@ and each costs one of the four gate looks, so they're written and read now and s
 | r2c_lowcp_miss | Stand-in for H309: not charging him a miss on a throw with under a 40% completion chance adds | 14% |
 | r2d_lowcp_both | Throws under 40% are the passer's both ways (the CEO's contested catch), receiver gets neither | 14% |
 | r2e_highcp_full | Stand-in for H308: throws over 70% are his in full, the rest half | 12% |
+
+**Code read before scoring:** one defect, fixed: charging less of mostly negative misses also lifted
+the catch stage's level, so volume counted for more. The receiver's part is now re-centred within
+each season. In `r2b` the passer's part changes too (a quarter on open throws).
+
+**Round 2 read** (the three stand-ins). None passed: `r2c` -1.09% (2 of 19), `r2d` -0.63% (3), `r2e`
+-0.37% (9), each on top of the yards chain. `r2c`'s loss is mostly 2019 (-3.41); the others are spread.
+In the made-up stages league all three keep the yards chain's read of earning (r 0.69-0.70) and of
+catching (0.05-0.08), so moving charge to the passer didn't find the hands either.
+**Next:** stop reshaping the chain; add who the player is, which the opponent doesn't know (draft
+slot, body, age-one skills). The charted `r2a` and `r2b` are scored with the gate.
+
+## Round 3: who he is (H304, H306, H307, I1110, I1111)
+
+Stack: `shrunk`, `r1e_yards`, `r1f_rank`. `r3c` and `r3d` also carry `r3a` (they're claims beside
+draft slot). No try is written for H305 (its football check found the reverse) or for I1113 (its
+check gives a fill-in weight of zero).
+The code read found players with no depth filed in the middle role, group membership mixed into the
+values, and body norms drawn from later classes; all fixed before scoring.
+
+| Try | Claim, direction | Odds |
+|---|---|---|
+| r3a_slot | A young receiver's draft slot (first three seasons) adds: earlier pick, more production | 30% |
+| r3b_body | I1110: weight for speed (speed score, within position) adds | 12% |
+| r3c_rookie_skill | H304: a first-year receiver's catch and yards after over expected add beside draft slot | 15% |
+| r3d_rookie_body | I1111: a first-year receiver's speed score adds beside draft slot | 10% |
+| r3e_slender_man | H306 as an input: a slender receiver's man-minus-zone target rate adds | 9% |
+| r3f_over_role | H307: yards a snap over the average of his throw-depth role add (it doesn't test the role's part) | 15% |
+
+**Results (MOVES gain, 90% range, copies beaten of 19; judge 1 = match with the made-up receivers' true composite).**
+
+| try | gain | copies | search | judge 1 |
+|---|---|---|---|---|
+| r3a_slot | -0.83% (-1.91 to +0.20) | 8 | fail | -0.01 |
+| r3b_body | -0.01% (-0.51 to +0.43) | 17 | fail | -0.04 |
+| r3c_rookie_skill | -0.30% (-1.81 to +1.15) | 9 | fail | 0.11 |
+| r3d_rookie_body | -2.70% (-5.53 to -0.03) | 0 | fail | -0.01 |
+| r3e_slender_man (reads man) | +0.02% (-1.18 to +1.19) | 19 | pass, nothing in size | -0.12 |
+| r3f_over_role | +0.17% (-0.61 to +0.95) | 18 | pass | 0.57 |
+
+**Round 3 read.** Who a receiver is (draft slot, body, rookie skills, slender against man) added nothing to
+movers; the rookie tries touch only 69 of 506, so their ranges are wide, and rookie body type leans the
+wrong way (-12% on those 69). Yards a snap over his throw-depth role is the one small plus: tight ends
++1.8% (-0.4 to +4.0), running backs -1.0%, receivers 0; 2021 +1.8% against 2020 -2.2%. The match with
+the made-up truth (0.57) comes from earning throws, which volume already tells the opponent. No piece
+forecasts the team he left. Round 4 tries learned profiles, the role-relative number inside the positions
+it helped, and r1e's yards where round 1 missed (2019-21, running backs).

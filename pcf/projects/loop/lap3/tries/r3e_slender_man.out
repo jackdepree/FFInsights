@@ -1,0 +1,20 @@
+r3e_slender_man.py [0234e1bac53a] search: H306 as an input: a slender receiver's target rate against man less against zone adds
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 0.0%
+MOVES (decides): gain +0.02% (90% -1.18 to +1.19), beats 19 of 19 copies, direction right, n 506 [2019 -0.00, 2020 +0.57, 2021 -0.36, 2022 +0.18]; touched only (n 104): -0.52 (-4.93 to +3.42); points/yards apart +0.15 / -0.11
+team he left: gain -7.54% (90% -18.72 to +1.49), beats 2 of 19 copies, direction wrong, n 128 [2019 -0.00, 2020 -24.42, 2021 -5.04, 2022 -0.16]
+absences: gain -0.72% (90% -1.54 to -0.05), beats 4 of 19 copies, direction right, n 315 [2019 +0.00, 2020 -2.90, 2021 +0.49, 2022 -0.62]; 410 absences, fake-date weight +0.0107 against -0.0039
+off the field (reported only): gain -0.58% (90% -1.25 to +0.05), direction right, n 762 [2019 -0.00, 2020 -2.08, 2021 -0.52, 2022 +0.10]
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: no change (by turning the play over, 2,472 plays)
+  uncontested, catchable catch: no change (by turning the play over, 20,859 plays)
+  uncatchable incompletion (the loss): no change (by turning the play over, 8,052 plays)
+  turning a play over assumes value is per target (receiver) and per throw (passer)
+league v, receivers, true rec: r 0.01 (points a target 0.23, a snap 0.24; over a target -0.22, -0.29 to -0.16)
+league v, quarterbacks, true qb: r 0.00 (points a target 0.74, a snap 0.74; over a target -0.74, -0.79 to -0.67)
+league stages, receivers, true composite: r -0.12 (points a target 0.35, a snap 0.48; over a target -0.46, -0.55 to -0.38)
+league stages, receivers, true earn: r -0.19 (points a target 0.01, a snap 0.14; over a target -0.20, -0.28 to -0.12)
+league stages, receivers, true catch: r -0.02 (points a target 0.20, a snap 0.21; over a target -0.22, -0.29 to -0.16)
+league stages, receivers, true yac: r -0.01 (points a target 0.42, a snap 0.41; over a target -0.42, -0.50 to -0.35)
+league stages, quarterbacks, true place: r 0.00 (points a target 0.72, a snap 0.72; over a target -0.72, -0.77 to -0.64)
+PASS (search), 4.5s
