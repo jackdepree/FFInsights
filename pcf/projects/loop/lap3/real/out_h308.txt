@@ -1,0 +1,30 @@
+51,802 charted throws; open 66%, uncatchable 24%, uncontested 86%
+
+OPEN (catchable and uncontested): the receiver's rate
+  H308/H309 receivers who changed team: 58 player pairs; weight on his own -0.042 (90% -0.294 to +0.230), on the new team's others +0.095 (90% -0.437 to +0.559); shuffled own 95% -0.349 to +0.339; planted +0.3 found +0.300
+  receivers who stayed (contrast): 230 player pairs; weight on his own +0.169 (90% +0.074 to +0.262), on the new team's others -0.037 (90% -0.266 to +0.180); shuffled own 95% -0.126 to +0.118; planted +0.3 found +0.300
+OPEN (catchable and uncontested): the passer's rate
+  passers who changed team: 12 player pairs; weight on his own +0.003 (90% -1.105 to +0.678), on the new team's others +0.211 (90% -1.099 to +0.861); shuffled own 95% -0.553 to +0.541; planted +0.3 found +0.300
+  passers who stayed (contrast): 30 player pairs; weight on his own -0.021 (90% -0.277 to +0.479), on the new team's others -0.085 (90% -0.275 to +0.166); shuffled own 95% -0.282 to +0.338; planted +0.3 found +0.300
+
+uncontested alone (throw or not): the receiver's rate
+  H308/H309 receivers who changed team: 58 player pairs; weight on his own +0.038 (90% -0.172 to +0.338), on the new team's others -0.042 (90% -0.487 to +0.308); shuffled own 95% -0.288 to +0.294; planted +0.3 found +0.300
+  receivers who stayed (contrast): 230 player pairs; weight on his own +0.264 (90% +0.165 to +0.363), on the new team's others -0.069 (90% -0.251 to +0.131); shuffled own 95% -0.105 to +0.111; planted +0.3 found +0.300
+uncontested alone (throw or not): the passer's rate
+  passers who changed team: 12 player pairs; weight on his own -0.004 (90% -0.321 to +0.830), on the new team's others +0.569 (90% +0.090 to +1.190); shuffled own 95% -0.340 to +0.467; planted +0.3 found +0.300
+  passers who stayed (contrast): 30 player pairs; weight on his own -0.007 (90% -0.239 to +0.280), on the new team's others -0.020 (90% -0.260 to +0.201); shuffled own 95% -0.271 to +0.329; planted +0.3 found +0.300
+
+UNCATCHABLE: the receiver's rate
+  H308/H309 receivers who changed team: 58 player pairs; weight on his own +0.099 (90% -0.133 to +0.356), on the new team's others +0.190 (90% -0.253 to +0.618); shuffled own 95% -0.375 to +0.303; planted +0.3 found +0.300
+  receivers who stayed (contrast): 230 player pairs; weight on his own +0.178 (90% +0.048 to +0.315), on the new team's others +0.035 (90% -0.244 to +0.285); shuffled own 95% -0.146 to +0.132; planted +0.3 found +0.300
+UNCATCHABLE: the passer's rate
+  passers who changed team: 12 player pairs; weight on his own +0.546 (90% -0.118 to +1.498), on the new team's others +0.341 (90% -2.712 to +1.359); shuffled own 95% -0.410 to +0.677; planted +0.3 found +0.300
+  passers who stayed (contrast): 30 player pairs; weight on his own +0.235 (90% -0.174 to +0.630), on the new team's others +0.024 (90% -0.283 to +0.241); shuffled own 95% -0.392 to +0.338; planted +0.3 found +0.300
+
+receivers on a new main passer (same team or not): own rate against the new passer's (his other throws)
+  open, new passer: 73 player pairs; weight on his own +0.018 (90% -0.273 to +0.299), on the new team's others -0.306 (90% -0.623 to +0.079); shuffled own 95% -0.311 to +0.305; planted +0.3 found +0.300
+  uncatchable, new passer: 73 player pairs; weight on his own +0.151 (90% -0.061 to +0.386), on the new team's others +0.131 (90% -0.184 to +0.449); shuffled own 95% -0.247 to +0.237; planted +0.3 found +0.300
+
+the coverage unit: does a defense's allowed open rate repeat (odd against even weeks, and season to season)?
+  split half: r +0.103 (90% -0.086 to +0.283)
+  next season: r +0.036 (90% -0.158 to +0.204)

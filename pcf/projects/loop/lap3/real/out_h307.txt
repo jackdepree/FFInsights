@@ -1,0 +1,27 @@
+313 starter-replacement pairs, 335 games, 182 replacements
+
+yards a passing snap
+  all: 207 pairs, weight -0.067 (90% -0.342 to +0.182); fake dates +0.028 (highest +0.402); real beats 5 of 19; real less fake -0.095
+  deep: 68 pairs, weight -0.083 (90% -0.645 to +0.421); fake dates +0.246 (highest +0.931); real beats 2 of 19; real less fake -0.328
+  slot (short): 72 pairs, weight +0.094 (90% -0.311 to +0.550); fake dates +0.037 (highest +0.778); real beats 8 of 19; real less fake +0.057
+  outside: 64 pairs, weight -0.148 (90% -0.685 to +0.221); fake dates -0.162 (highest +0.382); real beats 11 of 19; real less fake +0.014
+  LA slot (McVay): 4 pairs, too few
+  KC deep (Reid): 1 pairs, too few
+  LA any role (McVay): 6 pairs, weight +0.487 (90% -0.170 to +1.152); fake dates -1.534 (highest +2.397); real beats 13 of 19; real less fake +2.021
+  KC any role (Reid): 4 pairs, too few
+  planted 0.0 on fake dates: weight -0.616 (90% -0.974 to -0.282), +0.000 over nothing planted
+  planted 0.5 on fake dates: weight -0.116 (90% -0.474 to +0.218), +0.500 over nothing planted
+  planted 1.0 on fake dates: weight +0.384 (90% +0.026 to +0.718), +1.000 over nothing planted
+
+points a passing snap
+  all: 207 pairs, weight +0.279 (90% -0.069 to +0.602); fake dates +0.404 (highest +0.849); real beats 5 of 19; real less fake -0.125
+  deep: 68 pairs, weight +0.579 (90% -0.344 to +1.374); fake dates +1.072 (highest +1.908); real beats 3 of 19; real less fake -0.493
+  slot (short): 72 pairs, weight +0.328 (90% -0.159 to +0.791); fake dates +0.224 (highest +1.103); real beats 11 of 19; real less fake +0.104
+  outside: 64 pairs, weight +0.209 (90% -0.209 to +0.577); fake dates +0.077 (highest +0.659); real beats 11 of 19; real less fake +0.132
+  LA slot (McVay): 4 pairs, too few
+  KC deep (Reid): 1 pairs, too few
+  LA any role (McVay): 6 pairs, weight +0.937 (90% -1.482 to +1.479); fake dates -1.024 (highest +1.704); real beats 15 of 19; real less fake +1.961
+  KC any role (Reid): 4 pairs, too few
+  planted 0.0 on fake dates: weight +0.224 (90% -0.197 to +0.615), +0.000 over nothing planted
+  planted 0.5 on fake dates: weight +0.724 (90% +0.303 to +1.115), +0.500 over nothing planted
+  planted 1.0 on fake dates: weight +1.224 (90% +0.803 to +1.615), +1.000 over nothing planted

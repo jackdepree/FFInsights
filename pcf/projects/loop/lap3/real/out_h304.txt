@@ -1,0 +1,13 @@
+56 rookie WRs with 30+ targets and a forty, 2018-2022 (108 half-rows)
+error removed beside draft slot: skills +4.76% (90% -7.34 to +14.23); body -2.47% (90% -11.18 to +6.47)
+skills less body: +7.23% (90% -8.95 to +19.34)
+  drop alone: -0.75%
+  brk alone: +1.68%
+  yacoe alone: +7.26%
+  sep alone: -1.44%
+  height alone: -0.37%
+  weight alone: -2.32%
+  forty alone: -1.66%
+shuffled: skills +4.76% beats 99 of 99 (copies' 95th +2.49%); body -2.47% beats 78 of 99 (95th +1.97%)
+planted 0.5 sd of separation: skills remove +25.6%, body +3.0%
+planted 0.5 sd of weight: skills remove +10.2%, body +25.3%

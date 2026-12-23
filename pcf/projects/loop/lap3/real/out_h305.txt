@@ -1,0 +1,28 @@
+WRs with size: 455; slender = under -0.8 lb of height's prediction; fast = forty under 4.48
+
+H305 yards a target, fast AND slender against other WRs: 391 receiver-seasons, 148 receivers, 96 rows in the group
+  zone minus man: group less rest -0.532 (90% -1.074 to -0.025); shuffled bodies 95% -0.587 to +0.589, share of shuffles at least as far: 0.08
+  against zone alone: group less rest +0.178 (90% -0.242 to +0.559); shuffled bodies 95% -0.498 to +0.420, share of shuffles at least as far: 0.45
+  against man alone: group less rest +0.716 (90% +0.159 to +1.291); shuffled bodies 95% -0.638 to +0.550, share of shuffles at least as far: 0.02
+  planted +1.000 on a shuffled group: found +0.624 (90% +0.154 to +1.098)
+
+H305 plain twin of the body part: slender against the rest: 530 receiver-seasons, 213 receivers, 245 rows in the group
+  zone minus man: group less rest -0.448 (90% -0.821 to -0.058); shuffled bodies 95% -0.427 to +0.406, share of shuffles at least as far: 0.03
+  against zone alone: group less rest -0.221 (90% -0.519 to +0.083); shuffled bodies 95% -0.336 to +0.369, share of shuffles at least as far: 0.22
+  planted +1.000 on a shuffled group: found +0.959 (90% +0.582 to +1.328)
+
+H306 targets a passing snap, slender against heavier: 565 receiver-seasons, 235 receivers, 262 rows in the group
+  man minus zone: group less rest -0.009 (90% -0.020 to +0.001); shuffled bodies 95% -0.012 to +0.013, share of shuffles at least as far: 0.14
+  against man alone: group less rest -0.009 (90% -0.024 to +0.006); shuffled bodies 95% -0.019 to +0.018, share of shuffles at least as far: 0.33
+  against zone alone: group less rest -0.000 (90% -0.011 to +0.010); shuffled bodies 95% -0.013 to +0.012, share of shuffles at least as far: 0.99
+  planted -0.020 on a shuffled group: found -0.021 (90% -0.031 to -0.011)
+
+H306 second measure, yards a target, slender against heavier: 530 receiver-seasons, 213 receivers, 245 rows in the group
+  man minus zone: group less rest +0.448 (90% +0.058 to +0.821); shuffled bodies 95% -0.445 to +0.453, share of shuffles at least as far: 0.06
+  against man alone: group less rest +0.230 (90% -0.157 to +0.631); shuffled bodies 95% -0.449 to +0.471, share of shuffles at least as far: 0.31
+  planted -1.000 on a shuffled group: found -0.726 (90% -1.098 to -0.344)
+
+slenderness and speed as sizes (WLS on zone minus man, yards a target; per 10 lb heavy, per 0.1 s slower)
+  heavy: +0.246 (90% +0.024 to +0.495)
+  slow: +0.068 (90% -0.191 to +0.344)
+  heavy x slow: +0.141 (90% -0.146 to +0.384)
