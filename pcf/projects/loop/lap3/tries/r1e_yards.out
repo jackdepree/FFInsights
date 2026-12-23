@@ -1,0 +1,34 @@
+r1e_yards.py [7ed19bba286a] search: The chain fed yards over the situation's average (I1112)
+  value: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_earn: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_catch: 100.0% of receiver-seasons with 100+ passing snaps
+  stage_yac: 100.0% of receiver-seasons with 100+ passing snaps
+  passers with 150+ throws that have a value: 100.0%
+MOVES (decides): gain +0.46% (90% -0.16 to +1.00), beats 19 of 19 copies, direction right, n 506 [2019 -0.14, 2020 -0.02, 2021 +0.43, 2022 +1.58]; touched only (n 506): +0.46 (-0.16 to +1.00); points/yards apart +0.10 / +0.81
+team he left: gain -2.16% (90% -5.23 to +0.68), beats 9 of 19 copies, direction right, n 128 [2019 +2.45, 2020 -4.09, 2021 -5.34, 2022 -2.13]
+absences: gain -0.85% (90% -2.50 to +0.88), beats 1 of 19 copies, direction right, n 315 [2019 -3.04, 2020 +0.66, 2021 -0.12, 2022 -1.47]; 410 absences, fake-date weight +0.0168 against -0.0536
+off the field (reported only): gain +0.09% (90% -0.22 to +0.40), direction right, n 762 [2019 -0.00, 2020 +0.20, 2021 +0.18, 2022 +0.02]
+credit splits (printed only; 2022-2023 plays, charting starts 2022 and runs to 2024):
+  contested catch: receiver 57%, passer 43% (the try says, 2,472 plays)
+  uncontested, catchable catch: receiver 57%, passer 43% (the try says, 20,859 plays)
+  uncatchable incompletion (the loss): receiver 57%, passer 43% (the try says, 8,052 plays)
+league v, receivers, true rec: r 0.06 (points a target 0.23, a snap 0.24; over a target -0.17, -0.23 to -0.09)
+league v, receivers, stage_earn: r with rec -0.02
+league v, receivers, stage_catch: r with rec 0.24
+league v, receivers, stage_yac: r with rec 0.13
+league v, quarterbacks, true qb: r 0.66 (points a target 0.74, a snap 0.74; over a target -0.08, -0.13 to -0.04)
+league v, quarterbacks, stage_earn: r with qb 0.00
+league v, quarterbacks, stage_catch: r with qb 0.66
+league v, quarterbacks, stage_yac: r with qb 0.00
+league stages, receivers, true composite: r 0.52 (points a target 0.35, a snap 0.48; over a target +0.17, +0.05 to +0.27)
+league stages, receivers, true earn: r 0.69 (points a target 0.01, a snap 0.14; over a target +0.68, +0.62 to +0.74)
+league stages, receivers, true catch: r 0.08 (points a target 0.20, a snap 0.21; over a target -0.12, -0.20 to -0.04)
+league stages, receivers, true yac: r 0.18 (points a target 0.42, a snap 0.41; over a target -0.24, -0.31 to -0.16)
+league stages, receivers, stage_earn: r with composite 0.41, r with earn 0.84, r with catch 0.01, r with yac 0.01
+league stages, receivers, stage_catch: r with composite 0.09, r with earn -0.12, r with catch 0.34, r with yac 0.01
+league stages, receivers, stage_yac: r with composite 0.50, r with earn -0.18, r with catch -0.02, r with yac 0.68
+league stages, quarterbacks, true place: r 0.86 (points a target 0.72, a snap 0.72; over a target +0.14, +0.10 to +0.19)
+league stages, quarterbacks, stage_earn: r with place 0.00
+league stages, quarterbacks, stage_catch: r with place 0.86
+league stages, quarterbacks, stage_yac: r with place 0.00
+PASS (search), 3.0s

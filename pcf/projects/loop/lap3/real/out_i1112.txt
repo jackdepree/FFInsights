@@ -1,0 +1,12 @@
+508 mover season pairs
+r1a_chain: carry r +0.629 (90% +0.564 to +0.682)
+r1c_capped: carry r +0.632 (90% +0.569 to +0.683); over plain points added +0.003 (90% -0.008 to +0.014)
+r1e_yards: carry r +0.660 (90% +0.599 to +0.706); over plain points added +0.031 (90% -0.011 to +0.075)
+r1f_rank: carry r +0.657 (90% +0.596 to +0.702); over plain points added +0.028 (90% -0.024 to +0.081)
+
+plain credit (his mean result a target, pulled to the league by 60 targets), five versions:
+  points added: carry r +0.190 (90% +0.119 to +0.257); with next points a snap r +0.172 (90% +0.102 to +0.241)
+  capped -2 to +3.5: carry r +0.289 (90% +0.216 to +0.361); with next points a snap r +0.203 (90% +0.135 to +0.273); over points added: carry +0.100 (90% +0.070 to +0.131), next points +0.031 (90% +0.011 to +0.053)
+  interception luck out: carry r +0.312 (90% +0.236 to +0.387); with next points a snap r +0.216 (90% +0.146 to +0.286); over points added: carry +0.123 (90% +0.085 to +0.159), next points +0.044 (90% +0.020 to +0.070)
+  yards over situation: carry r +0.322 (90% +0.245 to +0.397); with next points a snap r +0.218 (90% +0.143 to +0.284); over points added: carry +0.132 (90% +0.077 to +0.190), next points +0.046 (90% +0.005 to +0.082)
+  rank in situation: carry r +0.238 (90% +0.161 to +0.311); with next points a snap r +0.183 (90% +0.116 to +0.251); over points added: carry +0.048 (90% -0.002 to +0.097), next points +0.011 (90% -0.024 to +0.047)
