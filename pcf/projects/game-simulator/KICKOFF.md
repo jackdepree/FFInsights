@@ -74,7 +74,7 @@ A real season differs from the next by luck, so the yardstick is how far one rea
 Build the plainest simulator, with no memory from play to play, and compare its games with real ones: how often teams come back, how scores bunch, how turnovers and big plays arrive. **Each idea above gets in only if it fixes a mistake we can see.** The case against: a realistic game may still forecast no better, as the replay didn't.
 
 ## CEO hunches
-- **H324:** blowouts are mostly one much better team, not a few plays that snowballed. Waits for the CEO's confidence and what "better" means.
+- **H324:** blowouts are mostly one much better team, not a few plays that snowballed. "Better that day", not all season. Waits for the CEO's confidence. If it holds, the simulator needs a team's good or bad day that lasts the whole game.
 
 *(more to come)*
 
