@@ -24,7 +24,7 @@
 
 ## The CEO's beliefs
 
-| Hunch | Proposed verdict | Why |
+| Hunch | Verdict (closed 2026-12-23, W39) | Why |
 |---|---|---|
 | H301: close man coverage, deep and huge (20%) | **Held in part** | Throws go 1.1 yards deeper (+0.9 to +1.3) and 20+ yard throws are 4.2 points likelier. 40+ yard catches: +0.15 points (-0.13 to +0.43), not shown |
 | H304: skill, not body, in rookies (40%) | **Unclear, leaning yes** | Skills beat all 99 shuffles, body didn't, but only 56 rookies. Nearly all of it is yards after the catch: the CEO's "balance" |
@@ -48,7 +48,7 @@ How often a man earns a throw goes with him; what happens after the throw mostly
 The rule set at the start was to keep the loop if two of three laps gave a gain that held on unseen games. **None of the three gave a new one** (lap 2's was already built in N27). By that rule the trial ends here, and no lap 4 is planned. **Worth keeping:** the quick football checks (seven of the CEO's beliefs checked in one session), the locked scorers, and planted checks before any search. **What pays more now:** shipping the gains already proven (F1001 in N27; F1004 in player-opportunity's round 3).
 
 ## Logged
-- [x] `HUNCHES.md`: H301, H304-H309 (proposed)
+- [x] `HUNCHES.md`: H301, H304-H309 (closed as proposed, 2026-12-23)
 - [x] `IDEAS.md`: I1108-I1116
 - [x] `FINDINGS.md`: F1005-F1015 and the "use and ignore" row
 - [x] `CONSISTENCY.md`: eight measures
