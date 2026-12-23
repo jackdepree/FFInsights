@@ -1,6 +1,6 @@
 # Scrimmage 3's search: the instructions
 
-For one Sonnet session, on a branch cut from the scorer's (`claude/loop-lap3-scorer-798fa2`, reviewed at `24206556`). **Not started: it waits for the CEO's confidence in H308 and H309.** This file, the card and the logs live on `pcf/loop`: read them with `git show pcf/loop:pcf/projects/...`. Then read the scorer's `README.md`, `DATA_DICTIONARY.md` and `PROOF.md`.
+For one Sonnet session, on a branch cut from the scorer's (`claude/loop-lap3-scorer-798fa2`, reviewed at `24206556`). **Started 2026-12-23** (the CEO: "whenever the scrimmage 3 is ready, just go ahead"); every confidence is in. This file, the card and the logs live on `pcf/loop`: read them with `git show pcf/loop:pcf/projects/...`. Then read the scorer's `README.md`, `DATA_DICTIONARY.md` and `PROOF.md`.
 
 **The job:** find a design that splits the credit for a pass better than VOE's receiver value does. At most 24 scored tries, in four rounds of up to six. Never edit `scorer/`. Never open 2025 or 2026.
 
@@ -25,4 +25,4 @@ After each round, write three to five lines in `SEARCH.md`: what passed, where i
 - Judge 1's match with true skill is reported for every try. A design that finds true skill better and gains nothing on moves is worth a line: it may still be the better description.
 - The CEO's names (Beckham, St. Brown, McLaurin, White, Treadwell, Jameson Williams), and McVay's and Reid's offenses, are printed at the end as descriptions. They never choose a measure.
 
-**Leaves behind,** committed on the session's branch, not pushed: `tries/`, `real/` and `SEARCH.md` with every try in one table, what each round taught, the gate, the football answers, and what couldn't be seen. Don't write to `HUNCHES.md` or `IDEAS.md`.
+**Leaves behind,** committed on the session's branch, not pushed: `tries/`, `real/` and `SEARCH.md` with every try in one table, what each round taught, the gate, the football answers, and what couldn't be seen. Don't write to `HUNCHES.md`, `IDEAS.md` or `FINDINGS.md`: end `SEARCH.md` with a table the strategy chat can log from, one row for every hunch, idea and new pattern (id, real?, pays?, size with its range, seasons, players counted, script).
