@@ -1,0 +1,8 @@
+late=10,decay=0.4,rate=shared:1,half=0.00291:0.00305: 8 clear misses of 40, average 1.81
+late=10,decay=0.4,rate=shared:1,half=0.00291:0.00305: 7 clear misses of 40, average 1.84
+late=10,decay=0.4,rate=shared:1,half=0.00291:0.00305: 7 clear misses of 40, average 1.82
+late=10,decay=0.4,rate=shared:1,half=0.00291:0.00305: 9 clear misses of 40, average 1.81
+late=10,decay=0.4,rate=shared:1,deep=1: 8 clear misses of 40, average 2.20
+late=10,decay=0.4,rate=shared:1,deep=1: 8 clear misses of 40, average 2.19
+late=10,decay=0.4,rate=shared:1,deep=1: 7 clear misses of 40, average 2.19
+late=10,decay=0.4,rate=shared:1,deep=1: 8 clear misses of 40, average 2.15

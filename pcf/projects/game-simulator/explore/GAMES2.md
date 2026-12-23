@@ -1,0 +1,957 @@
+# Five fake games (round two)
+
+Five 2024 matchups drawn at random (seed 20261224), each played once; none was picked for how it came out. Home team first. Each play is a real play from 2018-2023 (recent seasons drawn more often) applied to the fake situation; there are no players, and "pass, nothing gained" covers incompletions.
+
+## Game 1: CAR at NO (week 1; NO favoured by 8.6 on Elo)
+
+**Q1** (NO 0, CAR 0)
+
+- 15:00 CAR kicks off to NO; NO ball at NO 30
+- *NO ball*
+- 15:00 1st and 10 at NO 30: run, 1 yard
+- 14:18 2nd and 9 at NO 31: pass, 17 yards
+- 13:51 1st and 10 at NO 48: run, 4 yards
+- 13:17 2nd and 6 at CAR 48: run, 11 yards
+- 12:38 1st and 10 at CAR 37: run, no gain
+- 12:01 2nd and 10 at CAR 37: pass, nothing gained
+- 11:57 3rd and 10 at CAR 37: pass, 9 yards
+- 11:12 4th and 1 at CAR 28: run, 3 yards
+- 10:33 1st and 10 at CAR 25: run, 1 yard
+- 10:04 2nd and 9 at CAR 24: pass, nothing gained
+- 10:01 3rd and 9 at CAR 24: pass, 7 yards
+- 9:23 4th and 2 at CAR 17: run, no gain, stopped on downs
+- *CAR ball*
+- 9:17 1st and 10 at CAR 17: run, 1 yard
+- 8:50 2nd and 9 at CAR 18: pass, 18 yards
+- 8:14 1st and 10 at CAR 36: pass, nothing gained
+- 8:11 2nd and 10 at CAR 36: run, 4 yards
+- 7:30 3rd and 6 at CAR 40: pass, loss of 8
+- 6:47 4th and 14 at CAR 32: punt; NO ball at NO 34
+- *NO ball*
+- 6:39 1st and 10 at NO 34: penalty, NO moves back 10
+- 6:06 1st and 20 at NO 24: penalty, NO moves back 4
+- 5:42 1st and 24 at NO 20: pass, 2 yards
+- 5:08 2nd and 22 at NO 22: pass, nothing gained
+- 5:03 3rd and 22 at NO 22: pass, nothing gained
+- 4:58 4th and 22 at NO 22: punt; CAR ball at CAR 35
+- *CAR ball*
+- 4:47 1st and 10 at CAR 35: pass, nothing gained
+- 4:04 2nd and 10 at CAR 35: pass, 9 yards
+- 3:23 3rd and 1 at CAR 44: penalty, CAR moves back 9
+- 3:03 3rd and 10 at CAR 35: pass, nothing gained
+- 2:25 4th and 10 at CAR 35: punt; NO ball at NO 17
+- *NO ball*
+- 2:17 1st and 10 at NO 17: pass, nothing gained
+- 2:11 2nd and 10 at NO 17: run, loss of 1
+- 1:24 3rd and 11 at NO 16: run, 3 yards
+- 0:32 4th and 8 at NO 19: punt; CAR ball at CAR 43
+- *CAR ball*
+- 0:22 1st and 10 at CAR 43: penalty, CAR moves up 15
+- 0:17 1st and 10 at NO 42: pass, 9 yards
+
+**Q2** (NO 0, CAR 0)
+
+- *CAR ball*
+- 14:35 2nd and 1 at NO 33: run, 4 yards
+- 13:51 1st and 10 at NO 29: pass, 17 yards
+- 13:14 1st and 10 at NO 12: run, 5 yards
+- 12:34 2nd and 7 at NO 9: run, 3 yards
+- 11:59 3rd and 4 at NO 6: pass, 6 yards, **TOUCHDOWN CAR**
+- 11:55 CAR extra point: good
+- 11:55 CAR kicks off to NO; NO ball at NO 40
+- *NO ball*
+- 11:55 1st and 10 at NO 40: pass, 9 yards
+- 11:00 2nd and 1 at NO 49: run, 13 yards
+- 10:27 1st and 10 at CAR 38: pass, 36 yards, **TOUCHDOWN NO**
+- 10:17 NO extra point: good
+- 10:17 NO kicks off to CAR; CAR ball at CAR 30
+- *CAR ball*
+- 10:17 1st and 10 at CAR 30: pass, 8 yards
+- 9:41 2nd and 2 at CAR 38: run, 2 yards
+- 9:07 1st and 10 at CAR 40: run, 9 yards
+- 8:29 2nd and 1 at CAR 49: pass, 24 yards
+- 7:47 1st and 10 at NO 27: run, no gain
+- 7:03 2nd and 10 at NO 27: pass, 4 yards
+- 6:21 3rd and 6 at NO 23: pass, 9 yards
+- 5:48 1st and 10 at NO 14: penalty, CAR moves back 10
+- 5:28 1st and 20 at NO 24: run, 9 yards
+- 4:45 2nd and 11 at NO 15: pass, 1 yard
+- 3:44 3rd and 10 at NO 14: pass, 14 yards
+- 3:18 1st and goal at NO 1: run, 1 yard, **TOUCHDOWN CAR**
+- 3:14 CAR extra point: good
+- 3:14 CAR kicks off to NO; NO ball at NO 47
+- *NO ball*
+- 3:07 1st and 10 at NO 47: pass, 46 yards
+- 2:34 1st and goal at CAR 7: penalty, NO moves up 3
+- 2:12 1st and goal at CAR 4: pass, nothing gained
+- 2:09 2nd and goal at CAR 4: run, 2 yards
+- 2:00 3rd and goal at CAR 2: pass, 1 yard, **TOUCHDOWN NO**
+- 1:56 NO extra point: good
+- 1:56 NO kicks off to CAR; CAR ball at CAR 32
+- *CAR ball*
+- 1:51 1st and 10 at CAR 32: pass, 5 yards
+- 1:45 2nd and 5 at CAR 37: pass, nothing gained, **turnover**; NO ball at CAR 49
+- *NO ball*
+- 1:37 1st and 10 at CAR 49: pass, 5 yards
+- 1:05 2nd and 5 at CAR 44: pass, 28 yards
+- 0:19 1st and 10 at CAR 16: penalty, NO moves up 5
+- 0:13 1st and 10 at CAR 11: penalty, NO moves up 5
+- 0:07 1st and goal at CAR 6: pass, nothing gained
+- 0:05 2nd and goal at CAR 6: run, 1 yard, **TOUCHDOWN NO**
+- 0:00 NO extra point: good
+
+**Q3** (NO 21, CAR 14)
+
+- 15:00 NO kicks off to CAR; CAR ball at CAR 30
+- *CAR ball*
+- 15:00 1st and 10 at CAR 30: run, 21 yards
+- 14:15 1st and 10 at NO 49: run, no gain, **turnover**; NO ball at midfield
+- *NO ball*
+- 14:06 1st and 10 at midfield: run, 31 yards
+- 13:22 1st and 10 at CAR 19: pass, 11 yards
+- 12:42 1st and goal at CAR 7: pass, 1 yard
+- 12:00 2nd and goal at CAR 6: run, loss of 4
+- 11:17 3rd and goal at CAR 10: pass, 6 yards
+- 10:32 4th and goal at CAR 4: 21-yard field goal, good
+- 10:28 NO kicks off to CAR; CAR ball at CAR 24
+- *CAR ball*
+- 10:23 1st and 10 at CAR 24: pass, nothing gained, **turnover**; NO ball at CAR 36
+- *NO ball*
+- 10:12 1st and 10 at CAR 36: pass, 5 yards
+- 9:29 2nd and 5 at CAR 31: pass, 1 yard
+- 8:49 3rd and 4 at CAR 30: pass, 10 yards
+- 8:12 1st and 10 at CAR 20: penalty, NO moves back 10
+- 7:40 1st and 20 at CAR 30: run, 15 yards
+- 7:10 2nd and 5 at CAR 15: run, 1 yard
+- 6:26 3rd and 4 at CAR 14: pass, 3 yards
+- 5:47 4th and 2 at CAR 12: run, no gain, stopped on downs
+- *CAR ball*
+- 5:42 1st and 10 at CAR 12: run, 2 yards
+- 5:07 2nd and 8 at CAR 14: pass, 7 yards
+- 4:34 3rd and 1 at CAR 21: pass, 18 yards
+- 3:49 1st and 10 at CAR 39: pass, 8 yards
+- 3:18 2nd and 2 at CAR 47: pass, nothing gained
+- 3:13 3rd and 2 at CAR 47: pass, 2 yards
+- 2:35 1st and 10 at CAR 49: pass, 13 yards
+- 2:18 1st and 10 at NO 38: pass, nothing gained
+- 2:12 2nd and 10 at NO 38: pass, nothing gained
+- 2:08 3rd and 10 at NO 38: run, 17 yards
+- 1:41 1st and 10 at NO 21: run, 3 yards
+- 1:05 2nd and 7 at NO 18: pass, 9 yards
+- 0:38 1st and goal at NO 9: run, 3 yards
+
+**Q4** (NO 24, CAR 14)
+
+- *CAR ball*
+- 14:53 2nd and goal at NO 6: pass, 6 yards, **TOUCHDOWN CAR**
+- 14:49 CAR extra point: good
+- 14:49 CAR kicks off to NO; NO ball at NO 38
+- *NO ball*
+- 14:43 1st and 10 at NO 38: run, 1 yard
+- 14:00 2nd and 9 at NO 39: pass, 23 yards
+- 13:18 1st and 10 at CAR 38: pass, 4 yards
+- 12:38 2nd and 6 at CAR 34: run, loss of 2
+- 12:02 3rd and 8 at CAR 36: pass, 11 yards
+- 11:27 1st and 10 at CAR 25: run, 7 yards
+- 10:50 2nd and 3 at CAR 18: pass, nothing gained
+- 10:46 3rd and 3 at CAR 18: pass, loss of 4
+- 10:08 4th and 7 at CAR 22: 39-yard field goal, good
+- 10:03 NO kicks off to CAR; CAR ball at CAR 30
+- *CAR ball*
+- 10:03 1st and 10 at CAR 30: run, 1 yard
+- 9:27 2nd and 9 at CAR 31: run, 3 yards
+- 8:48 3rd and 6 at CAR 34: pass, nothing gained
+- 8:42 4th and 6 at CAR 34: punt; NO ball at NO 21
+- *NO ball*
+- 8:34 1st and 10 at NO 21: run, 10 yards
+- 7:54 1st and 10 at NO 31: run, 22 yards
+- 7:13 1st and 10 at CAR 47: run, 8 yards
+- 6:30 2nd and 2 at CAR 39: run, 8 yards
+- 5:42 1st and 10 at CAR 31: run, loss of 1
+- 5:02 2nd and 11 at CAR 32: pass, 14 yards
+- 4:18 1st and 10 at CAR 18: run, no gain
+- 3:38 2nd and 10 at CAR 18: run, 13 yards
+- 3:26 1st and goal at CAR 5: run, loss of 1
+- 2:45 2nd and goal at CAR 6: run, 5 yards
+- 2:38 3rd and goal at CAR 3: run, 1 yard
+- 2:11 4th and goal at CAR 2: 19-yard field goal, good
+- 2:08 NO kicks off to CAR; CAR ball at CAR 30
+- *CAR ball*
+- 2:08 1st and 10 at CAR 30: pass, nothing gained
+- 2:03 2nd and 10 at CAR 30: pass, 11 yards
+- 1:57 1st and 10 at CAR 41: pass, nothing gained
+- 1:54 2nd and 10 at CAR 41: pass, 37 yards
+- 1:29 1st and 10 at NO 22: pass, 22 yards
+- 1:24 1st and goal at NO 1: pass, 1 yard, **TOUCHDOWN CAR**
+- 1:20 CAR extra point: good
+- 1:20 CAR kicks off to NO; NO ball at CAR 46
+- *NO ball*
+- 1:19 1st and 10 at CAR 46: kneel
+- 0:42 2nd and 11 at CAR 47: run, 1 yard
+- 0:37 3rd and 10 at CAR 46: kneel
+
+**Final: NO 30, CAR 28**
+
+## Game 2: NO at DAL (week 2; DAL favoured by 3.5 on Elo)
+
+**Q1** (DAL 0, NO 0)
+
+- 15:00 NO kicks off to DAL; DAL ball at DAL 28
+- *DAL ball*
+- 14:55 1st and 10 at DAL 28: pass, loss of 3
+- 14:19 2nd and 13 at DAL 25: run, 11 yards
+- 13:46 3rd and 2 at DAL 36: pass, 17 yards
+- 13:12 1st and 10 at NO 47: pass, 6 yards
+- 12:29 2nd and 4 at NO 41: pass, nothing gained
+- 12:25 3rd and 4 at NO 41: pass, nothing gained
+- 12:21 4th and 4 at NO 41: punt; NO ball at NO 1
+- *NO ball*
+- 12:07 1st and 10 at NO 1: run, 3 yards
+- 11:35 2nd and 7 at NO 4: penalty, NO moves back 3
+- 11:14 2nd and 12 at NO 1: pass, 14 yards
+- 10:39 1st and 10 at NO 15: run, 6 yards
+- 10:00 2nd and 4 at NO 21: run, 7 yards
+- 9:22 1st and 10 at NO 28: pass, nothing gained
+- 9:16 2nd and 10 at NO 28: pass, 17 yards
+- 8:52 1st and 10 at NO 45: run, 6 yards
+- 8:21 2nd and 4 at DAL 49: run, loss of 1
+- 7:44 3rd and 5 at midfield: pass, 4 yards
+- 7:02 4th and 1 at DAL 46: run, 1 yard
+- 6:11 1st and 10 at DAL 45: run, loss of 2
+- 5:34 2nd and 12 at DAL 47: pass, 41 yards
+- 5:04 1st and goal at DAL 6: run, 2 yards
+- 4:20 2nd and goal at DAL 4: pass, nothing gained
+- 4:15 3rd and goal at DAL 4: pass, nothing gained
+- 4:11 4th and goal at DAL 4: 21-yard field goal, good
+- 4:08 NO kicks off to DAL; DAL ball at DAL 30
+- *DAL ball*
+- 4:08 1st and 10 at DAL 30: run, 5 yards
+- 3:26 2nd and 5 at DAL 35: run, 2 yards
+- 2:47 3rd and 3 at DAL 37: pass, nothing gained
+- 2:43 4th and 3 at DAL 37: punt; NO ball at NO 16
+- *NO ball*
+- 2:35 1st and 10 at NO 16: pass, nothing gained
+- 2:28 2nd and 10 at NO 16: run, 5 yards
+- 1:45 3rd and 5 at NO 21: pass, 5 yards
+- 1:09 1st and 10 at NO 26: run, loss of 3
+- 0:25 2nd and 13 at NO 23: run, loss of 2
+
+**Q2** (DAL 0, NO 3)
+
+- *NO ball*
+- 14:43 3rd and 15 at NO 21: pass, 9 yards
+- 14:03 4th and 6 at NO 30: punt; DAL ball at DAL 10
+- *DAL ball*
+- 13:49 1st and 10 at DAL 10: run, 2 yards
+- 13:13 2nd and 8 at DAL 12: pass, nothing gained
+- 12:33 3rd and 8 at DAL 12: pass, nothing gained
+- 12:32 4th and 8 at DAL 12: punt; NO ball at NO 44
+- *NO ball*
+- 12:24 1st and 10 at NO 44: run, 4 yards
+- 11:45 2nd and 6 at NO 48: run, 2 yards
+- 11:07 3rd and 4 at midfield: pass, loss of 8
+- 10:16 4th and 12 at NO 42: punt; DAL ball at DAL 13
+- *DAL ball*
+- 10:08 1st and 10 at DAL 13: run, 6 yards
+- 9:46 2nd and 4 at DAL 19: penalty, DAL moves up 15
+- 9:41 1st and 10 at DAL 34: run, no gain
+- 9:06 2nd and 10 at DAL 34: run, 7 yards
+- 8:30 3rd and 3 at DAL 41: pass, loss of 7
+- 7:48 4th and 10 at DAL 34: punt; NO ball at NO 14
+- *NO ball*
+- 7:39 1st and 10 at NO 14: run, 5 yards
+- 7:04 2nd and 5 at NO 19: pass, loss of 5, **turnover**; DAL ball at NO 14
+- *DAL ball*
+- 6:57 1st and 10 at NO 14: pass, nothing gained
+- 6:51 2nd and 10 at NO 14: pass, 1 yard
+- 6:10 3rd and 9 at NO 13: pass, nothing gained
+- 6:05 4th and 9 at NO 13: 30-yard field goal, good
+- 6:00 DAL kicks off to NO; NO ball at NO 30
+- *NO ball*
+- 6:00 1st and 10 at NO 30: run, 6 yards
+- 5:23 2nd and 4 at NO 36: run, 4 yards
+- 4:53 1st and 10 at NO 40: run, 2 yards
+- 4:11 2nd and 8 at NO 42: penalty, NO moves up 10
+- 4:06 1st and 10 at DAL 48: pass, 14 yards
+- 3:44 1st and 10 at DAL 34: run, 8 yards
+- 2:59 2nd and 2 at DAL 26: pass, nothing gained
+- 2:37 3rd and 2 at DAL 26: run, 7 yards
+- 2:00 1st and 10 at DAL 19: run, 1 yard
+- 1:24 2nd and 9 at DAL 18: pass, 12 yards
+- 1:17 1st and goal at DAL 6: pass, nothing gained
+- 1:13 2nd and goal at DAL 6: pass, nothing gained
+- 1:07 3rd and goal at DAL 6: run, loss of 1
+- 1:02 4th and goal at DAL 7: 24-yard field goal, good
+- 0:59 NO kicks off to DAL; DAL ball at DAL 11
+- *DAL ball*
+- 0:58 1st and 10 at DAL 11: pass, nothing gained
+- 0:54 2nd and 10 at DAL 11: pass, 19 yards
+- 0:48 1st and 10 at DAL 30: pass, nothing gained
+- 0:39 2nd and 10 at DAL 30: run, 2 yards
+- 0:31 3rd and 8 at DAL 32: pass, 10 yards
+- 0:26 1st and 10 at DAL 42: spike
+
+**Q3** (DAL 3, NO 6)
+
+- 15:00 DAL kicks off to NO; NO ball at NO 30
+- *NO ball*
+- 15:00 1st and 10 at NO 30: run, 4 yards
+- 14:25 2nd and 6 at NO 34: pass, 5 yards
+- 13:46 3rd and 1 at NO 39: pass, nothing gained
+- 13:39 4th and 1 at NO 39: punt; DAL ball at DAL 8
+- *DAL ball*
+- 13:32 1st and 10 at DAL 8: run, 4 yards
+- 12:53 2nd and 6 at DAL 12: pass, 8 yards
+- 12:28 1st and 10 at DAL 20: run, 8 yards
+- 12:07 2nd and 2 at DAL 28: run, 7 yards
+- 11:27 1st and 10 at DAL 35: pass, 4 yards
+- 10:53 2nd and 6 at DAL 39: pass, 5 yards
+- 10:15 3rd and 1 at DAL 44: run, 2 yards
+- 9:34 1st and 10 at DAL 46: run, 6 yards
+- 8:58 2nd and 4 at NO 48: run, 14 yards
+- 8:18 1st and 10 at NO 34: pass, 4 yards
+- 7:49 2nd and 6 at NO 30: run, 2 yards
+- 7:07 3rd and 4 at NO 28: penalty, DAL moves up 17
+- 7:02 1st and 10 at NO 11: pass, 6 yards
+- 6:30 2nd and 4 at NO 5: pass, 4 yards
+- 5:53 1st and goal at NO 1: run, loss of 2
+- 5:17 2nd and goal at NO 3: pass, nothing gained
+- 5:11 3rd and goal at NO 3: pass, nothing gained
+- 5:08 4th and goal at NO 3: 20-yard field goal, good
+- 5:05 DAL kicks off to NO; NO ball at NO 34
+- *NO ball*
+- 5:00 1st and 10 at NO 34: pass, 29 yards
+- 4:32 1st and 10 at DAL 37: run, 3 yards
+- 3:59 2nd and 7 at DAL 34: pass, 1 yard
+- 3:20 3rd and 6 at DAL 33: pass, 30 yards
+- 3:00 1st and goal at DAL 3: run, 3 yards
+- 2:24 2nd and goal at DAL 2: run, 1 yard
+- 1:49 3rd and goal at DAL 2: pass, nothing gained
+- 1:45 4th and goal at DAL 2: 19-yard field goal, good
+- 1:42 NO kicks off to DAL; DAL ball at DAL 30
+- *DAL ball*
+- 1:42 1st and 10 at DAL 30: pass, nothing gained
+- 1:38 2nd and 10 at DAL 30: run, 8 yards
+- 1:04 3rd and 2 at DAL 38: run, 18 yards
+- 0:16 1st and 10 at NO 44: pass, nothing gained
+- 0:10 2nd and 10 at NO 44: pass, nothing gained
+- 0:04 3rd and 10 at NO 44: pass, nothing gained
+
+**Q4** (DAL 6, NO 9)
+
+- *DAL ball*
+- 14:59 4th and 10 at NO 44: punt; NO ball at NO 1
+- *NO ball*
+- 14:51 1st and 10 at NO 1: pass, 13 yards
+- 14:15 1st and 10 at NO 14: pass, 13 yards
+- 13:39 1st and 10 at NO 27: run, no gain
+- 13:05 2nd and 10 at NO 27: pass, 23 yards
+- 12:23 1st and 10 at midfield: run, 5 yards
+- 11:40 2nd and 5 at DAL 45: run, 1 yard
+- 10:55 3rd and 4 at DAL 44: pass, 14 yards
+- 10:09 1st and 10 at DAL 30: run, 4 yards
+- 9:32 2nd and 6 at DAL 26: run, 3 yards
+- 9:08 3rd and 3 at DAL 23: penalty, no change
+- 8:43 3rd and 3 at DAL 23: penalty, no change
+- 8:18 3rd and 3 at DAL 23: pass, nothing gained
+- 8:14 4th and 3 at DAL 23: punt; DAL ball at DAL 20
+- *DAL ball*
+- 8:06 1st and 10 at DAL 20: pass, 24 yards
+- 7:32 1st and 10 at DAL 44: pass, loss of 2
+- 6:52 2nd and 12 at DAL 42: pass, 10 yards
+- 6:07 3rd and 2 at NO 48: penalty, DAL moves back 10
+- 5:41 3rd and 12 at DAL 42: pass, 8 yards
+- 5:02 4th and 4 at midfield: pass, nothing gained, stopped on downs
+- *NO ball*
+- 4:58 1st and 10 at midfield: run, 2 yards
+- 4:23 2nd and 8 at DAL 48: run, 13 yards
+- 3:38 1st and 10 at DAL 35: run, 2 yards
+- 3:08 2nd and 8 at DAL 33: run, 1 yard
+- 3:00 3rd and 7 at DAL 32: run, 22 yards
+- 2:14 1st and goal at DAL 10: run, 5 yards
+- 2:00 2nd and goal at DAL 2: run, 1 yard
+- 1:15 3rd and goal at DAL 1: run, 1 yard
+- 1:09 4th and goal at DAL 1: penalty, NO moves back 5
+- 1:06 4th and goal at DAL 6: 23-yard field goal, good
+- 1:03 NO kicks off to DAL; DAL ball at DAL 30
+- *DAL ball*
+- 1:03 1st and 10 at DAL 30: pass, nothing gained
+- 0:59 2nd and 10 at DAL 30: pass, nothing gained
+- 0:55 3rd and 10 at DAL 30: penalty, DAL moves back 10
+- 0:50 3rd and 20 at DAL 20: pass, loss of 7
+- 0:45 4th and 27 at DAL 13: pass, 3 yards, stopped on downs
+- *NO ball*
+- 0:31 1st and 10 at DAL 16: kneel
+
+**Final: DAL 6, NO 12**
+
+## Game 3: BAL at LAC (week 12; BAL favoured by 2.5 on Elo)
+
+**Q1** (LAC 0, BAL 0)
+
+- 15:00 BAL kicks off to LAC; LAC ball at LAC 30
+- *LAC ball*
+- 15:00 1st and 10 at LAC 30: run, 5 yards
+- 14:18 2nd and 5 at LAC 35: pass, 9 yards
+- 13:34 1st and 10 at LAC 44: run, 1 yard
+- 12:52 2nd and 9 at LAC 45: pass, 5 yards
+- 12:25 3rd and 4 at midfield: pass, 5 yards
+- 11:43 1st and 10 at BAL 45: run, 3 yards
+- 11:06 2nd and 7 at BAL 42: pass, 18 yards
+- 10:29 1st and 10 at BAL 24: run, 6 yards
+- 9:50 2nd and 4 at BAL 18: pass, 3 yards
+- 9:04 1st and 10 at BAL 14: run, 6 yards
+- 8:23 2nd and 3 at BAL 7: run, no gain
+- 7:38 3rd and 3 at BAL 7: pass, 6 yards, **TOUCHDOWN LAC**
+- 7:34 LAC extra point: good
+- 7:34 LAC kicks off to BAL; BAL ball at BAL 30
+- *BAL ball*
+- 7:34 1st and 10 at BAL 30: penalty, BAL moves back 5
+- 7:16 1st and 15 at BAL 25: run, 3 yards
+- 6:38 2nd and 12 at BAL 28: pass, 6 yards
+- 5:53 3rd and 6 at BAL 34: pass, 6 yards
+- 5:10 1st and 10 at BAL 40: run, no gain
+- 4:31 2nd and 10 at BAL 40: run, 1 yard
+- 3:49 3rd and 9 at BAL 41: pass, 18 yards
+- 3:12 1st and 10 at LAC 41: pass, 7 yards
+- 2:47 2nd and 3 at LAC 34: run, 7 yards
+- 2:10 1st and 10 at LAC 27: run, 10 yards
+- 1:33 1st and 10 at LAC 17: run, loss of 3
+- 0:54 2nd and 13 at LAC 20: penalty, BAL moves back 10
+- 0:34 2nd and 23 at LAC 30: run, 9 yards
+
+**Q2** (LAC 7, BAL 0)
+
+- *BAL ball*
+- 14:54 3rd and 14 at LAC 21: pass, 5 yards
+- 14:13 4th and 9 at LAC 16: 33-yard field goal, good
+- 14:10 BAL kicks off to LAC; LAC ball at LAC 16
+- *LAC ball*
+- 14:06 1st and 10 at LAC 16: pass, loss of 7
+- 13:28 2nd and 17 at LAC 9: pass, nothing gained
+- 13:23 3rd and 17 at LAC 9: pass, 8 yards
+- 12:48 4th and 9 at LAC 17: punt; BAL ball at BAL 33
+- *BAL ball*
+- 12:36 1st and 10 at BAL 33: pass, 25 yards
+- 11:59 1st and 10 at LAC 42: pass, 5 yards
+- 11:24 2nd and 5 at LAC 37: run, 4 yards
+- 10:46 3rd and 1 at LAC 33: run, 15 yards
+- 10:03 1st and 10 at LAC 18: pass, 9 yards
+- 9:20 1st and goal at LAC 4: run, 1 yard
+- 8:43 2nd and goal at LAC 3: run, 3 yards, **TOUCHDOWN BAL**
+- 8:39 BAL extra point: good
+- 8:39 BAL kicks off to LAC; LAC ball at LAC 30
+- *LAC ball*
+- 8:39 1st and 10 at LAC 30: run, 4 yards
+- 8:06 2nd and 6 at LAC 34: pass, 4 yards
+- 7:22 3rd and 2 at LAC 38: pass, 3 yards
+- 6:40 1st and 10 at LAC 41: pass, 8 yards
+- 5:55 2nd and 2 at LAC 49: run, 11 yards
+- 5:24 1st and 10 at BAL 40: pass, 3 yards
+- 4:43 2nd and 7 at BAL 37: run, 3 yards
+- 4:03 3rd and 4 at BAL 34: pass, 4 yards
+- 3:27 1st and 10 at BAL 30: run, 1 yard
+- 2:43 2nd and 9 at BAL 29: pass, 13 yards
+- 2:19 1st and 10 at BAL 16: pass, 2 yards
+- 2:00 2nd and 8 at BAL 14: pass, 9 yards
+- 1:31 1st and goal at BAL 3: run, loss of 1
+- 1:28 2nd and goal at BAL 4: pass, 2 yards
+- 0:52 3rd and goal at BAL 3: pass, nothing gained
+- 0:43 4th and goal at BAL 3: 20-yard field goal, good
+- 0:39 LAC kicks off to BAL; BAL ball at BAL 41
+- *BAL ball*
+- 0:33 1st and 10 at BAL 41: run, 5 yards
+- 0:26 2nd and 5 at BAL 46: pass, loss of 10
+
+**Q3** (LAC 10, BAL 10)
+
+- 15:00 LAC kicks off to BAL; BAL ball at BAL 30
+- *BAL ball*
+- 15:00 1st and 10 at BAL 30: run, 4 yards
+- 14:19 2nd and 6 at BAL 34: pass, nothing gained
+- 14:14 3rd and 6 at BAL 34: pass, 13 yards
+- 13:35 1st and 10 at BAL 47: pass, 6 yards
+- 12:56 2nd and 4 at LAC 47: run, 2 yards
+- 12:16 3rd and 2 at LAC 45: run, 6 yards
+- 11:36 1st and 10 at LAC 39: pass, 2 yards
+- 10:58 2nd and 8 at LAC 37: penalty, BAL moves up 14
+- 10:33 1st and 10 at LAC 23: run, 9 yards
+- 10:05 2nd and 1 at LAC 14: pass, 2 yards
+- 9:20 1st and 10 at LAC 13: pass, nothing gained
+- 9:14 2nd and 10 at LAC 13: pass, nothing gained
+- 8:38 3rd and 10 at LAC 13: penalty, BAL moves back 10
+- 8:10 3rd and 20 at LAC 23: pass, 23 yards
+- 7:25 1st and goal at LAC 1: penalty, BAL moves back 5
+- 7:04 1st and goal at LAC 6: run, loss of 2
+- 6:22 2nd and goal at LAC 8: pass, nothing gained
+- 6:19 3rd and goal at LAC 8: pass, 8 yards, **TOUCHDOWN BAL**
+- 6:12 BAL extra point: good
+- 6:12 BAL kicks off to LAC; LAC ball at LAC 45
+- *LAC ball*
+- 6:03 1st and 10 at LAC 45: run, loss of 6
+- 5:18 2nd and 16 at LAC 39: pass, nothing gained
+- 5:10 3rd and 16 at LAC 39: pass, 11 yards
+- 4:48 4th and 5 at midfield: punt; BAL ball at BAL 16
+- *BAL ball*
+- 4:41 1st and 10 at BAL 16: run, 5 yards
+- 4:12 2nd and 5 at BAL 21: run, loss of 8
+- 3:29 3rd and 13 at BAL 13: pass, nothing gained
+- 3:25 4th and 13 at BAL 13: punt; LAC ball at LAC 45
+- *LAC ball*
+- 3:14 1st and 10 at LAC 45: penalty, LAC moves back 5
+- 2:55 1st and 15 at LAC 40: run, 3 yards
+- 2:12 2nd and 12 at LAC 43: pass, nothing gained
+- 2:08 3rd and 12 at LAC 43: pass, nothing gained
+- 2:00 4th and 12 at LAC 43: punt; BAL ball at BAL 9
+- *BAL ball*
+- 1:50 1st and 10 at BAL 9: run, loss of 2
+- 1:12 2nd and 12 at BAL 7: pass, 10 yards
+- 0:31 3rd and 2 at BAL 17: run, 2 yards
+
+**Q4** (LAC 10, BAL 17)
+
+- *BAL ball*
+- 14:55 1st and 10 at BAL 19: run, 2 yards
+- 14:20 2nd and 8 at BAL 21: run, 2 yards
+- 13:39 3rd and 6 at BAL 23: pass, 10 yards
+- 13:03 1st and 10 at BAL 33: pass, 16 yards
+- 12:16 1st and 10 at BAL 49: run, 5 yards
+- 11:36 2nd and 5 at LAC 46: pass, 18 yards
+- 10:53 1st and 10 at LAC 28: run, 1 yard
+- 10:29 2nd and 9 at LAC 27: pass, 11 yards
+- 10:04 1st and 10 at LAC 16: run, 11 yards
+- 9:32 2nd and 2 at LAC 8: run, 1 yard, **TOUCHDOWN BAL**
+- 9:30 BAL extra point: good
+- 9:30 BAL kicks off to LAC; LAC ball at LAC 30
+- *LAC ball*
+- 9:30 1st and 10 at LAC 30: pass, nothing gained
+- 9:23 2nd and 10 at LAC 30: pass, nothing gained
+- 9:18 3rd and 10 at LAC 30: pass, 10 yards
+- 8:51 1st and 10 at LAC 40: pass, nothing gained
+- 8:48 2nd and 10 at LAC 40: pass, nothing gained
+- 8:43 3rd and 10 at LAC 40: pass, nothing gained
+- 8:39 4th and 10 at LAC 40: pass, 14 yards
+- 8:15 1st and 10 at BAL 46: run, no gain
+- 7:38 2nd and 10 at BAL 46: pass, 10 yards
+- 7:12 1st and 10 at BAL 36: pass, nothing gained
+- 7:05 2nd and 10 at BAL 36: pass, 13 yards
+- 6:32 1st and 10 at BAL 23: run, 14 yards
+- 6:03 1st and goal at BAL 9: pass, 9 yards, **TOUCHDOWN LAC**
+- 5:57 LAC extra point: good
+- 5:57 LAC kicks off to BAL; BAL ball at BAL 17
+- *BAL ball*
+- 5:54 1st and 10 at BAL 17: run, 7 yards
+- 5:11 2nd and 3 at BAL 24: run, 1 yard
+- 4:26 3rd and 2 at BAL 25: pass, 6 yards
+- 3:42 1st and 10 at BAL 31: pass, 3 yards
+- 3:37 2nd and 7 at BAL 34: run, 8 yards
+- 2:49 1st and 10 at BAL 42: pass, 17 yards
+- 2:42 1st and 10 at LAC 41: run, 4 yards
+- 2:01 2nd and 6 at LAC 37: pass, nothing gained
+- 1:56 3rd and 6 at LAC 37: run, 3 yards
+- 1:50 4th and 3 at LAC 34: 51-yard field goal, no good
+- *LAC ball*
+- 1:45 1st and 10 at LAC 42: pass, 8 yards
+- 1:25 2nd and 2 at midfield: pass, 6 yards
+- 1:03 1st and 10 at BAL 44: penalty, LAC moves up 10
+- 0:59 1st and 10 at BAL 34: pass, nothing gained
+- 0:36 2nd and 10 at BAL 34: pass, 30 yards, **TOUCHDOWN LAC**
+- 0:31 LAC two-point try: good
+- 0:31 LAC kicks off to BAL; BAL ball at BAL 34
+- *BAL ball*
+- 0:26 1st and 10 at BAL 34: pass, 5 yards
+
+**Final: LAC 25, BAL 24**
+
+## Game 4: LAC at ATL (week 13; LAC favoured by 2.2 on Elo)
+
+**Q1** (ATL 0, LAC 0)
+
+- 15:00 ATL kicks off to LAC; LAC ball at LAC 41
+- *LAC ball*
+- 14:53 1st and 10 at LAC 41: pass, 5 yards
+- 14:18 2nd and 5 at LAC 46: run, 4 yards
+- 13:34 3rd and 1 at midfield: run, no gain, **turnover**; ATL ball at LAC 6
+- *ATL ball*
+- 13:20 1st and goal at LAC 6: penalty, ATL moves back 5
+- 13:08 1st and goal at LAC 11: run, 7 yards
+- 12:30 2nd and goal at LAC 6: run, no gain
+- 11:48 3rd and goal at LAC 6: pass, 6 yards, **TOUCHDOWN ATL**
+- 11:44 ATL extra point: good
+- 11:44 ATL kicks off to LAC; LAC ball at LAC 30
+- *LAC ball*
+- 11:39 1st and 10 at LAC 30: run, no gain
+- 11:06 2nd and 12 at LAC 28: pass, 7 yards
+- 10:31 3rd and 5 at LAC 35: pass, 19 yards
+- 10:01 1st and 10 at ATL 46: penalty, LAC moves up 5
+- 9:44 1st and 5 at ATL 41: pass, nothing gained, **turnover**; ATL ball at ATL 43
+- *ATL ball*
+- 9:26 1st and 10 at ATL 43: pass, 19 yards, **turnover**; LAC ball at LAC 39
+- *LAC ball*
+- 9:12 1st and 10 at LAC 39: pass, nothing gained
+- 9:07 2nd and 10 at LAC 39: run, 5 yards
+- 8:26 3rd and 5 at LAC 44: pass, 4 yards
+- 7:49 4th and 1 at LAC 48: run, 1 yard
+- 7:21 1st and 10 at LAC 49: pass, 17 yards
+- 6:38 1st and 10 at ATL 34: pass, 4 yards
+- 5:59 2nd and 6 at ATL 30: run, loss of 2
+- 5:22 3rd and 8 at ATL 32: pass, loss of 6
+- 4:38 4th and 14 at ATL 38: punt; ATL ball at ATL 18
+- *ATL ball*
+- 4:31 1st and 10 at ATL 18: pass, nothing gained
+- 4:25 2nd and 10 at ATL 18: run, 22 yards
+- 3:43 1st and 10 at ATL 40: pass, loss of 7
+- 3:01 2nd and 17 at ATL 33: pass, 18 yards
+- 2:28 1st and 10 at LAC 49: pass, nothing gained
+- 2:23 2nd and 10 at LAC 49: run, 7 yards
+- 1:46 3rd and 3 at LAC 42: penalty, ATL moves back 5
+- 1:36 3rd and 8 at LAC 47: penalty, ATL moves up 5
+- 1:36 3rd and 3 at LAC 42: pass, nothing gained
+- 1:30 4th and 3 at LAC 42: penalty, ATL moves back 5
+- 1:21 4th and 8 at LAC 47: pass, 41 yards, **TOUCHDOWN ATL**
+- 1:12 ATL extra point: good
+- 1:12 ATL kicks off to LAC; LAC ball at LAC 30
+- *LAC ball*
+- 1:12 1st and 10 at LAC 30: pass, 6 yards
+- 0:38 2nd and 4 at LAC 36: pass, 18 yards
+- 0:37 1st and 10 at ATL 46: pass, 13 yards
+- 0:08 1st and 10 at ATL 33: run, 4 yards
+
+**Q2** (ATL 14, LAC 0)
+
+- *LAC ball*
+- 14:37 2nd and 6 at ATL 29: run, 7 yards
+- 14:04 1st and 10 at ATL 22: pass, 22 yards
+- 13:23 1st and goal at ATL 1: pass, 1 yard, **TOUCHDOWN LAC**
+- 13:19 LAC extra point: no good
+- 13:19 LAC kicks off to ATL; ATL ball at ATL 30
+- *ATL ball*
+- 13:19 1st and 10 at ATL 30: run, no gain
+- 12:36 2nd and 10 at ATL 30: pass, nothing gained
+- 12:33 3rd and 10 at ATL 30: pass, nothing gained
+- 12:27 4th and 10 at ATL 30: punt; LAC ball at LAC 20
+- *LAC ball*
+- 12:19 1st and 10 at LAC 20: pass, nothing gained
+- 12:15 2nd and 10 at LAC 20: run, 7 yards
+- 11:41 3rd and 3 at LAC 27: run, 14 yards
+- 11:02 1st and 10 at LAC 41: run, loss of 1
+- 10:19 2nd and 11 at LAC 40: pass, loss of 1
+- 9:36 3rd and 12 at LAC 39: pass, 12 yards
+- 8:59 1st and 10 at ATL 49: pass, 11 yards
+- 8:16 1st and 10 at ATL 38: run, 13 yards
+- 7:34 1st and 10 at ATL 25: pass, 20 yards
+- 6:52 1st and goal at ATL 5: run, 2 yards
+- 6:16 2nd and goal at ATL 2: run, 1 yard
+- 5:31 3rd and goal at ATL 1: run, loss of 3
+- 4:50 4th and goal at ATL 4: 21-yard field goal, good
+- 4:46 LAC kicks off to ATL; ATL ball at ATL 30
+- *ATL ball*
+- 4:46 1st and 10 at ATL 30: pass, 6 yards
+- 4:09 2nd and 4 at ATL 36: run, 12 yards
+- 3:32 1st and 10 at ATL 48: pass, 41 yards
+- 2:45 1st and 10 at LAC 11: run, 2 yards
+- 2:04 2nd and 9 at LAC 10: pass, 8 yards, **TOUCHDOWN ATL**
+- 2:01 ATL extra point: good
+- 2:01 ATL kicks off to LAC; LAC ball at LAC 25
+- *LAC ball*
+- 1:55 1st and 10 at LAC 25: pass, 8 yards
+- 1:35 2nd and 2 at LAC 33: pass, 3 yards
+- 1:22 1st and 10 at LAC 36: pass, 26 yards
+- 1:16 1st and 10 at ATL 38: penalty, LAC moves up 4
+- 1:09 1st and 6 at ATL 34: pass, 7 yards
+- 1:02 1st and 10 at ATL 27: pass, nothing gained
+- 0:38 2nd and 20 at ATL 37: pass, 26 yards
+- 0:33 1st and 10 at ATL 11: pass, 7 yards
+- 0:25 2nd and 3 at ATL 4: penalty, LAC moves back 5
+- 0:25 2nd and 8 at ATL 9: pass, nothing gained
+- 0:19 3rd and 8 at ATL 9: pass, 4 yards, **TOUCHDOWN LAC**
+- 0:16 LAC extra point: good
+- 0:16 LAC kicks off to ATL; ATL ball at ATL 25
+- *ATL ball*
+- 0:14 1st and 10 at ATL 25: kneel
+
+**Q3** (ATL 21, LAC 16)
+
+- 15:00 LAC kicks off to ATL; ATL ball at ATL 27
+- *ATL ball*
+- 14:55 1st and 10 at ATL 27: pass, nothing gained
+- 14:50 2nd and 10 at ATL 27: run, no gain
+- 14:14 3rd and 10 at ATL 27: pass, nothing gained
+- 14:09 4th and 10 at ATL 27: punt; LAC ball at LAC 28
+- *LAC ball*
+- 14:02 1st and 10 at LAC 28: run, 3 yards
+- 13:18 2nd and 7 at LAC 31: penalty, LAC moves back 5
+- 12:56 2nd and 12 at LAC 26: pass, nothing gained
+- 12:53 3rd and 12 at LAC 26: pass, nothing gained
+- 12:49 4th and 12 at LAC 26: punt; ATL ball at ATL 26
+- *ATL ball*
+- 12:43 1st and 10 at ATL 26: pass, nothing gained
+- 12:38 2nd and 10 at ATL 26: run, 1 yard
+- 12:09 3rd and 9 at ATL 27: run, 2 yards
+- 11:34 4th and 7 at ATL 29: punt; LAC ball at LAC 40
+- *LAC ball*
+- 11:21 1st and 10 at LAC 40: pass, 7 yards
+- 10:35 2nd and 3 at LAC 47: pass, 20 yards
+- 9:45 1st and 10 at ATL 33: pass, nothing gained
+- 9:42 2nd and 10 at ATL 33: run, 3 yards
+- 8:52 3rd and 7 at ATL 30: pass, 9 yards
+- 8:14 1st and 10 at ATL 21: run, loss of 3
+- 7:38 2nd and 13 at ATL 24: pass, 14 yards
+- 6:55 1st and goal at ATL 10: run, 1 yard
+- 6:08 2nd and goal at ATL 9: run, 7 yards, **TOUCHDOWN LAC**
+- 6:03 LAC two-point try: good
+- 6:03 LAC kicks off to ATL; ATL ball at ATL 30
+- *ATL ball*
+- 6:03 1st and 10 at ATL 30: pass, 5 yards
+- 5:26 2nd and 5 at ATL 35: pass, 10 yards
+- 5:00 1st and 10 at ATL 45: pass, 7 yards
+- 4:22 2nd and 3 at LAC 48: run, 14 yards
+- 3:41 1st and 10 at LAC 34: run, 1 yard
+- 3:23 2nd and 9 at LAC 33: pass, nothing gained
+- 3:18 3rd and 9 at LAC 33: pass, loss of 8
+- 2:33 4th and 17 at LAC 41: penalty, ATL moves back 5
+- 2:25 4th and 22 at LAC 46: punt; LAC ball at LAC 9
+- *LAC ball*
+- 2:18 1st and 10 at LAC 9: run, 2 yards
+- 1:42 2nd and 8 at LAC 11: pass, 36 yards
+- 1:12 1st and 10 at LAC 47: run, 4 yards
+- 0:41 2nd and 6 at ATL 49: pass, nothing gained
+- 0:34 3rd and 6 at ATL 49: pass, 24 yards
+
+**Q4** (ATL 21, LAC 24)
+
+- *LAC ball*
+- 14:49 1st and 10 at ATL 25: run, 4 yards
+- 14:12 2nd and 6 at ATL 21: run, 1 yard
+- 13:46 3rd and 5 at ATL 20: pass, 17 yards, **TOUCHDOWN LAC**
+- 13:42 LAC extra point: good
+- 13:42 LAC kicks off to ATL; ATL ball at ATL 30
+- *ATL ball*
+- 13:42 1st and 10 at ATL 30: pass, 1 yard
+- 12:59 2nd and 9 at ATL 31: pass, 7 yards
+- 12:21 3rd and 2 at ATL 38: pass, 6 yards
+- 11:42 1st and 10 at ATL 44: pass, nothing gained
+- 11:37 2nd and 10 at ATL 44: pass, 10 yards
+- 11:10 1st and 10 at LAC 46: run, 3 yards
+- 10:27 2nd and 7 at LAC 43: pass, 5 yards
+- 9:44 3rd and 2 at LAC 38: run, 2 yards
+- 9:17 1st and 10 at LAC 36: penalty, ATL moves up 5
+- 9:13 1st and 10 at LAC 31: pass, 20 yards
+- 8:43 1st and 10 at LAC 11: run, 11 yards
+- 8:05 1st and goal at LAC 1: run, no gain
+- 7:40 2nd and goal at LAC 1: pass, nothing gained
+- 7:35 3rd and goal at LAC 1: run, 1 yard
+- 7:00 4th and goal at LAC 1: run, 1 yard, **TOUCHDOWN ATL**
+- 6:56 ATL extra point: good
+- 6:56 ATL kicks off to LAC; LAC ball at LAC 30
+- *LAC ball*
+- 6:56 1st and 10 at LAC 30: run, 6 yards
+- 6:14 2nd and 4 at LAC 36: pass, nothing gained
+- 6:07 3rd and 4 at LAC 36: run, 1 yard
+- 5:32 4th and 3 at LAC 37: punt, **turnover**
+- 5:20 1st and 10 at ATL 19: penalty, LAC moves up 5
+- 5:15 1st and 10 at ATL 14: run, 2 yards
+- 4:39 2nd and 9 at ATL 13: pass, 8 yards
+- 3:59 3rd and 1 at ATL 5: pass, 3 yards, **TOUCHDOWN LAC**
+- 3:56 LAC extra point: good
+- 3:56 LAC kicks off to ATL; ATL ball at ATL 30
+- *ATL ball*
+- 3:56 1st and 10 at ATL 30: pass, 70 yards, **TOUCHDOWN ATL**
+- 3:44 ATL extra point: good
+- 3:44 ATL kicks off to LAC; LAC ball at LAC 30
+- *LAC ball*
+- 3:44 1st and 10 at LAC 30: run, 4 yards
+- 2:59 2nd and 6 at LAC 34: run, 5 yards
+- 2:49 3rd and 1 at LAC 39: pass, loss of 17
+- 2:17 4th and 18 at LAC 22: punt; ATL ball at ATL 28
+- *ATL ball*
+- 2:10 1st and 10 at ATL 28: run, 9 yards
+- 2:00 2nd and 1 at ATL 37: pass, nothing gained
+- 1:54 3rd and 1 at ATL 37: run, 6 yards
+- 1:33 1st and 10 at ATL 43: pass, 7 yards
+- 1:13 2nd and 3 at midfield: pass, 9 yards
+- 0:55 1st and 10 at LAC 41: pass, nothing gained
+- 0:49 2nd and 21 at ATL 48: pass, 8 yards
+- 0:38 3rd and 13 at LAC 44: pass, 11 yards
+- 0:31 4th and 2 at LAC 33: pass, 9 yards
+- 0:01 1st and 10 at LAC 24: spike
+
+**Final: ATL 35, LAC 38**
+
+## Game 5: PHI at BAL (week 13; BAL favoured by 3.7 on Elo)
+
+**Q1** (BAL 0, PHI 0)
+
+- 15:00 BAL kicks off to PHI; PHI ball at PHI 30
+- *PHI ball*
+- 15:00 1st and 10 at PHI 30: run, 3 yards
+- 14:24 2nd and 7 at PHI 33: pass, nothing gained, **turnover**; BAL ball at BAL 45
+- *BAL ball*
+- 14:18 1st and 10 at BAL 45: run, 2 yards
+- 13:44 2nd and 8 at BAL 47: pass, 10 yards
+- 13:00 1st and 10 at PHI 43: run, 3 yards
+- 12:20 2nd and 7 at PHI 40: run, loss of 2
+- 11:35 3rd and 9 at PHI 42: pass, 11 yards
+- 10:56 1st and 10 at PHI 31: pass, 11 yards
+- 10:24 1st and 10 at PHI 20: pass, 16 yards, **TOUCHDOWN BAL**
+- 10:18 BAL extra point: good
+- 10:18 BAL kicks off to PHI; PHI ball at PHI 26
+- *PHI ball*
+- 10:10 1st and 10 at PHI 26: pass, 12 yards
+- 9:43 1st and 10 at PHI 38: run, 7 yards
+- 9:08 2nd and 3 at PHI 45: run, loss of 1
+- 8:30 3rd and 4 at PHI 44: pass, 15 yards
+- 7:52 1st and 10 at BAL 41: run, 11 yards
+- 7:15 1st and 10 at BAL 30: pass, nothing gained
+- 7:10 2nd and 10 at BAL 30: run, loss of 2
+- 6:35 3rd and 12 at BAL 32: pass, 22 yards
+- 5:56 1st and goal at BAL 10: run, 2 yards
+- 5:18 2nd and goal at BAL 8: pass, 4 yards
+- 4:30 3rd and goal at BAL 5: pass, nothing gained
+- 4:23 4th and goal at BAL 5: 22-yard field goal, good
+- 4:20 PHI kicks off to BAL; BAL ball at BAL 30
+- *BAL ball*
+- 4:20 1st and 10 at BAL 30: pass, 17 yards
+- 3:37 1st and 10 at BAL 47: pass, nothing gained
+- 3:31 2nd and 10 at BAL 47: pass, 9 yards
+- 3:05 3rd and 1 at PHI 44: run, loss of 1
+- 2:16 4th and 2 at PHI 45: punt; PHI ball at PHI 9
+- *PHI ball*
+- 2:10 1st and 10 at PHI 9: run, 1 yard
+- 1:25 2nd and 9 at PHI 10: run, 4 yards
+- 0:44 3rd and 5 at PHI 14: pass, 22 yards
+- 0:05 1st and 10 at PHI 36: pass, 5 yards
+
+**Q2** (BAL 7, PHI 3)
+
+- *PHI ball*
+- 14:25 2nd and 5 at PHI 41: run, 4 yards
+- 13:43 3rd and 1 at PHI 45: run, 2 yards
+- 13:03 1st and 10 at PHI 47: pass, 22 yards
+- 12:24 1st and 10 at BAL 31: pass, nothing gained
+- 12:18 2nd and 10 at BAL 31: penalty, PHI moves back 4
+- 12:18 2nd and 14 at BAL 35: pass, nothing gained
+- 12:14 3rd and 14 at BAL 35: pass, loss of 7
+- 11:29 4th and 21 at BAL 42: 59-yard field goal, good
+- 11:25 PHI kicks off to BAL; BAL ball at BAL 30
+- *BAL ball*
+- 11:25 1st and 10 at BAL 30: run, 2 yards
+- 10:49 2nd and 8 at BAL 32: run, 7 yards
+- 10:07 3rd and 1 at BAL 39: pass, 15 yards
+- 9:50 1st and 10 at PHI 46: pass, loss of 1
+- 9:18 2nd and 11 at PHI 47: pass, 1 yard
+- 8:39 3rd and 10 at PHI 46: pass, nothing gained
+- 8:24 4th and 10 at PHI 46: pass, 41 yards, **TOUCHDOWN BAL**
+- 8:15 BAL extra point: good
+- 8:15 BAL kicks off to PHI; PHI ball at PHI 16
+- *PHI ball*
+- 8:09 1st and 10 at PHI 16: run, 6 yards
+- 7:28 2nd and 4 at PHI 22: run, 15 yards
+- 6:42 1st and 10 at PHI 37: run, 1 yard
+- 6:07 2nd and 9 at PHI 38: run, 3 yards
+- 5:25 3rd and 6 at PHI 41: pass, nothing gained
+- 5:22 4th and 6 at PHI 41: punt; BAL ball at BAL 17
+- *BAL ball*
+- 5:15 1st and 10 at BAL 17: run, 4 yards
+- 4:38 2nd and 6 at BAL 21: run, 12 yards
+- 4:01 1st and 10 at BAL 33: run, 2 yards
+- 3:25 2nd and 8 at BAL 35: pass, 17 yards
+- 2:52 1st and 10 at PHI 48: pass, nothing gained
+- 2:45 2nd and 10 at PHI 48: pass, 15 yards
+- 2:05 1st and 10 at PHI 33: run, 6 yards
+- 1:59 2nd and 4 at PHI 27: run, 3 yards
+- 1:34 3rd and 1 at PHI 24: run, 1 yard
+- 0:52 1st and 10 at PHI 23: pass, 9 yards
+- 0:40 2nd and 1 at PHI 14: pass, loss of 6
+- 0:33 3rd and 7 at PHI 20: pass, 10 yards
+- 0:24 1st and goal at PHI 1: run, loss of 1
+- 0:19 2nd and goal at PHI 2: pass, nothing gained
+- 0:16 3rd and goal at PHI 2: pass, nothing gained
+- 0:14 4th and goal at PHI 2: pass, nothing gained, stopped on downs
+- *PHI ball*
+- 0:10 1st and 10 at PHI 2: kneel
+
+**Q3** (BAL 14, PHI 6)
+
+- 15:00 PHI kicks off to BAL; BAL ball at BAL 30
+- *BAL ball*
+- 15:00 1st and 10 at BAL 30: run, 5 yards
+- 14:23 2nd and 5 at BAL 35: pass, 29 yards
+- 13:43 1st and 10 at PHI 36: run, 7 yards
+- 13:06 2nd and 3 at PHI 29: run, 4 yards
+- 12:24 1st and 10 at PHI 25: run, 6 yards
+- 11:50 2nd and 4 at PHI 19: run, 4 yards
+- 11:08 3rd and 1 at PHI 16: run, loss of 1
+- 10:24 4th and 2 at PHI 17: run, 7 yards
+- 9:44 1st and goal at PHI 7: run, 5 yards
+- 9:02 2nd and goal at PHI 2: run, 1 yard, **TOUCHDOWN BAL**
+- 8:57 BAL extra point: good
+- 8:57 BAL kicks off to PHI; PHI ball at PHI 30
+- *PHI ball*
+- 8:57 1st and 10 at PHI 30: penalty, PHI moves back 10
+- 8:33 1st and 20 at PHI 20: pass, 25 yards
+- 8:00 1st and 10 at PHI 45: pass, 8 yards
+- 7:18 2nd and 2 at BAL 47: run, 2 yards
+- 6:45 1st and 10 at BAL 45: pass, 4 yards
+- 6:18 2nd and 6 at BAL 41: run, 18 yards
+- 5:40 1st and 10 at BAL 23: pass, nothing gained, **turnover**; BAL ball at BAL 4
+- *BAL ball*
+- 5:35 1st and 10 at BAL 4: pass, 6 yards
+- 4:54 2nd and 4 at BAL 10: run, 1 yard
+- 4:17 3rd and 3 at BAL 11: pass, 6 yards
+- 3:40 1st and 10 at BAL 17: pass, nothing gained
+- 3:34 2nd and 10 at BAL 17: run, 4 yards
+- 2:51 3rd and 6 at BAL 21: pass, 6 yards
+- 2:13 1st and 10 at BAL 27: run, 42 yards
+- 1:28 1st and 10 at PHI 31: run, 3 yards
+- 0:49 2nd and 7 at PHI 28: run, 4 yards
+- 0:10 3rd and 3 at PHI 24: pass, nothing gained
+- 0:07 4th and 3 at PHI 24: 41-yard field goal, no good
+- *PHI ball*
+- 0:03 1st and 10 at PHI 32: run, loss of 3
+
+**Q4** (BAL 21, PHI 6)
+
+- *PHI ball*
+- 14:24 2nd and 13 at PHI 29: pass, 9 yards
+- 13:42 3rd and 4 at PHI 38: pass, 13 yards
+- 13:17 1st and 10 at BAL 49: run, 1 yard
+- 12:45 2nd and 9 at BAL 48: pass, 8 yards
+- 12:18 3rd and 1 at BAL 40: run, 2 yards
+- 11:49 1st and 10 at BAL 38: run, 8 yards
+- 11:05 2nd and 2 at BAL 30: run, 2 yards
+- 10:33 1st and 10 at BAL 28: pass, nothing gained
+- 10:29 2nd and 10 at BAL 28: run, loss of 1
+- 9:46 3rd and 11 at BAL 29: run, 13 yards
+- 9:15 1st and 10 at BAL 16: run, 5 yards
+- 8:55 2nd and 6 at BAL 12: run, 3 yards
+- 8:20 3rd and 3 at BAL 9: pass, loss of 2
+- 7:43 4th and 5 at BAL 11: pass, loss of 11, **turnover**; BAL ball at BAL 22
+- *BAL ball*
+- 7:37 1st and 10 at BAL 22: run, 15 yards
+- 6:51 1st and 10 at BAL 37: run, loss of 1
+- 6:13 2nd and 11 at BAL 36: run, loss of 2
+- 6:08 3rd and 13 at BAL 34: pass, loss of 1
+- 5:28 4th and 14 at BAL 33: punt; PHI ball at PHI 24
+- *PHI ball*
+- 5:21 1st and 10 at PHI 24: penalty, PHI moves up 8
+- 5:12 1st and 10 at PHI 32: penalty, PHI moves up 15
+- 5:04 1st and 10 at PHI 47: pass, nothing gained
+- 5:01 2nd and 10 at PHI 47: pass, 7 yards
+- 4:31 3rd and 3 at BAL 46: pass, 8 yards
+- 4:24 1st and 10 at BAL 38: penalty, PHI moves up 15
+- 4:17 1st and 10 at BAL 23: pass, 6 yards
+- 3:54 2nd and 4 at BAL 17: pass, nothing gained
+- 3:46 3rd and 4 at BAL 17: pass, nothing gained
+- 3:43 4th and 4 at BAL 17: pass, nothing gained, stopped on downs
+- *BAL ball*
+- 3:38 1st and 10 at BAL 17: run, loss of 1
+- 3:33 2nd and 11 at BAL 16: run, 3 yards
+- 3:28 3rd and 8 at BAL 19: penalty, BAL moves up 31
+- 3:21 1st and 10 at midfield: run, 5 yards
+- 2:36 2nd and 5 at PHI 45: run, 6 yards
+- 2:00 1st and 10 at PHI 39: kneel
+- 1:19 2nd and 10 at PHI 39: kneel
+- 0:52 3rd and 11 at PHI 40: kneel
+
+**Final: BAL 21, PHI 6**

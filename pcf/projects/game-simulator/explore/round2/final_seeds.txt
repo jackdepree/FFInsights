@@ -1,0 +1,4 @@
+late=10,decay=0.4,rate=shared:1: 12 clear misses of 40, average 2.20
+late=10,decay=0.4,rate=shared:1: 11 clear misses of 40, average 2.23
+late=10,decay=0.4,rate=shared:1: 11 clear misses of 40, average 2.21
+late=10,decay=0.4,rate=shared:1: 12 clear misses of 40, average 2.23
