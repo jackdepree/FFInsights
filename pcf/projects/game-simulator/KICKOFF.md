@@ -55,8 +55,23 @@ A list written as advice to Claude, on what plain simulators miss. It isn't in t
 
 **Pattern in our own record:** what the *situation* does to a play has held up; what the *last play* does to the next one hasn't.
 
+## The goal (the CEO, 2026-12-23)
+**Realistic games**, ahead of players' big days.
+
+**How we'd judge "realistic" (Claude's draft, not agreed).** Simulate seasons the simulator wasn't built on, and compare with the real games:
+
+| Check | Question |
+|---|---|
+| Scores | Do totals, margins and common finals (3, 7) come up as often? |
+| Comebacks | From each deficit and time left, do teams come back as often? |
+| Drives | Do they end in touchdowns, field goals, punts and turnovers as often, with the same number of plays and minutes? |
+| Big plays and turnovers | Do they arrive as often, and bunch as much within a game? |
+| Late game | Do leading and trailing teams run, pass and use the clock as real ones do? |
+
+A real season differs from the next by luck, so the yardstick is how far one real season sits from another. The simulator passes a check when it sits no further away than that.
+
 ## A way in (Claude's suggestion, for the CEO to change)
-Aim for realistic football first. Build the plainest simulator, with no memory from play to play, and compare its games with real ones: how often teams come back, how scores bunch, how turnovers and big plays arrive. **Each idea above gets in only if it fixes a mistake we can see.** The case against: a realistic game may still forecast no better, as the replay didn't.
+Build the plainest simulator, with no memory from play to play, and compare its games with real ones: how often teams come back, how scores bunch, how turnovers and big plays arrive. **Each idea above gets in only if it fixes a mistake we can see.** The case against: a realistic game may still forecast no better, as the replay didn't.
 
 ## CEO hunches
 *(waiting)*
