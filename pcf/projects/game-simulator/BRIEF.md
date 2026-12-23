@@ -1,6 +1,6 @@
 # Brief: Game simulator v1 (`game-simulator`)
 
-**Status:** draft, for the CEO to agree (2026-12-23) · **Layer:** composite · **Cadence:** in_season
+**Status:** agreed 2026-12-23 (the CEO: "keep it as drafted. I like the brief, so I approve it") · **Layer:** composite · **Cadence:** in_season
 
 > Drafted after the [kickoff](KICKOFF.md) and two exploration rounds ([review 1](REVIEW.md), [review 2](REVIEW2.md)). Numbers are from them unless said.
 
