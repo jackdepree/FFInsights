@@ -1120,7 +1120,7 @@ projects:
   - id: team-capital
     name: Team capital allocation
     phase: 1
-    status: exploring  # 2026-12-22: first look reviewed, a go; the CEO wants both halves (A pay as a second opinion, B the contract forecaster); second look run and reviewed 2026-12-23, REVIEW2.md: a small go for A (plain pay) and a simple go for B (the contract forecaster); H290 proposed failed; brief next if the CEO wants it
+    status: exploring  # 2026-12-22: first look reviewed, a go; the CEO wants both halves (A pay as a second opinion, B the contract forecaster); second look run and reviewed 2026-12-23, REVIEW2.md: a small go for A (plain pay) and a simple go for B (the contract forecaster); H290 failed; the v1 brief drafted 2026-12-23, waiting for the CEO
     horizon: next
     cadence: [offseason_events]
     depends_on: [war, voe, roles-archetypes]
