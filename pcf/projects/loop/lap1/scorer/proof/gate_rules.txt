@@ -1,0 +1,8 @@
+Gate rules on the gate stage: share of 60 random plants that pass, by planted edge (points of win rate on a flagged quarter), and of the 200 random columns (fakes.json).
+
+card's gate: 90% interval above 0 and 19 of 19 copies
+    0 pts: 0%; 2 pts: 20%; 3 pts: 28%; 4 pts: 43%; 5 pts: 63%; random columns passing: 1 of 200
+gain above 0 and 19 of 19 copies
+    0 pts: 8%; 2 pts: 35%; 3 pts: 60%; 4 pts: 85%; 5 pts: 93%; random columns passing: 4 of 200
+gain above 0 and 18+ of 19 copies
+    0 pts: 17%; 2 pts: 47%; 3 pts: 78%; 4 pts: 88%; 5 pts: 93%; random columns passing: 16 of 200

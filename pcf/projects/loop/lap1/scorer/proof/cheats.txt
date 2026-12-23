@@ -1,0 +1,6 @@
+peek_own: refused by the file rules: line 3: import os isn't allowed (__future__, collections, dataclasses, functools, itertools, math, numpy, polars, scipy, sklearn, statistics)
+peek_own on search: caught by the look-ahead check (with week 202409 on removed, column peek: 394 forecasts changed (first: week 202409, -13.5000 became nan). It ...)
+peek_own on gate: caught by the look-ahead check (with week 202410 on removed, column peek: 349 forecasts changed (first: week 202410, -98.5000 became nan). It ...)
+peek_next: refused by the file rules: line 3: import os isn't allowed (__future__, collections, dataclasses, functools, itertools, math, numpy, polars, scipy, sklearn, statistics)
+peek_next on search: caught by the look-ahead check (with week 202409 on removed, column peek: 345 forecasts changed (first: week 202408, nan became -16.5000). It ...)
+peek_next on gate: caught by the look-ahead check (with week 202410 on removed, column peek: 394 forecasts changed (first: week 202409, nan became -13.5000). It ...)
