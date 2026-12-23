@@ -1195,7 +1195,7 @@ projects:
     horizon: later
     cadence: [in_season]
     depends_on: [team-strength, player-opportunity, game-replay, pace, environment, td-expert, stabilization, market]  # voe-live removed (decision 0071, the CEO, 2026-12-02)
-    summary: "Drive- or play-level simulation run thousands of times. Joint distributions for every prop, fantasy score and correlation from one engine. Kickoff started 2026-12-23 (projects/game-simulator/KICKOFF.md), from the frozen pass map (projects/maps/pass/PASS_MAP.md); round one explored (REVIEW.md), round two explored (PLAN2.md, REVIEW2.md): clear misses 25 to 11-12 of 40; goal: realistic games (the CEO, 2026-12-23)."
+    summary: "Drive- or play-level simulation run thousands of times. Joint distributions for every prop, fantasy score and correlation from one engine. Kickoff started 2026-12-23 (projects/game-simulator/KICKOFF.md), from the frozen pass map (projects/maps/pass/PASS_MAP.md); round one explored (REVIEW.md), round two explored (PLAN2.md, REVIEW2.md): clear misses 25 to 11-12 of 40; build brief drafted for the CEO to agree (projects/game-simulator/BRIEF.md); goal: realistic games (the CEO, 2026-12-23)."
 
   - id: outcome-distributions
     name: Outcome distributions
