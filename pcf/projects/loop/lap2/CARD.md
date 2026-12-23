@@ -48,3 +48,15 @@ Every group of columns gets at least one plain try (18). The scorer prints which
 - **Then the line,** for whatever passes: does the improved forecast say anything the closing receiving-yards line doesn't?
 - **Budget:** 40 scored tries. One claim, one try; a second form only if the first passed.
 - **Real, apart from pays:** each belief also gets one football check on 2016-2022, with an interval, shuffled copies and a planted effect.
+
+## What the scorer can see (measured on made-up columns, before any try)
+- Search: about 0.3 to 0.45 yards per standard deviation of a column. Gate: about 0.5 yards, or +0.09% of the range score. The shipped volume forecast is worth +1.36%.
+- Random columns pass the search 9% of the time and the gate 4%.
+- The line check needs about 2 yards, so it can only be a clue.
+- Checked by the strategy chat 2026-12-22: code, proofs and separation's coverage. Not explained: why a random column gains a hair (+0.008%) at the gate. The copies gain it too, so the pass rule holds.
+
+## Odds (Claude, before any try)
+- At least one try passes the gate: 60%. At least one passes and still holds in 2026: 25%.
+- Best gate gain: middle +0.12%, 80% between +0.02% and +0.4%.
+- One of the CEO's six passes the gate: 20%.
+- Anything adds to the line: 7%.
