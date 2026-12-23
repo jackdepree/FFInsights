@@ -24,6 +24,7 @@ import context
 
 c = pl.col
 STATS = paths.STAT_ORDER
+EXTRA = ["receiving_air_yards", "receiving_yards_after_catch", "passing_epa", "receiving_epa", "rushing_epa", "sacks_suffered"]
 SEASONS = range(2016, paths.LAST_SEASON + 1)
 KEYS = ["gsis_id", "game_id", "stat"]
 POSITIONS = ["QB", "RB", "WR", "TE"]
@@ -84,9 +85,9 @@ def history(data, upto: int) -> pl.DataFrame:
     """Every rostered QB/RB/WR/TE player-game 2016 on, with its results (zeros filled for a player who played)."""
     seasons = [s for s in SEASONS if s <= upto // 100]
     ro = stack(data, "player_game/roster", seasons).filter(c("position").is_in(POSITIONS))
-    ro = ro.select("gsis_id", "game_id", "season", "week", "team", "opponent", pos="position", years_exp="years_exp")
+    ro = ro.select("gsis_id", "game_id", "season", "week", "team", "opponent", pos="position", years_exp="years_exp", height="height", weight="weight", birth_date="birth_date", entry_year="entry_year", draft_number="draft_number")
     st = stack(data, "player_game/stats", seasons).select(
-        "gsis_id", "game_id", "attempts", "completions", "carries", "targets", *STATS
+        "gsis_id", "game_id", "attempts", "completions", "carries", "targets", *STATS, *EXTRA
     )
     sn = stack(data, "player_game/snaps", seasons).select("gsis_id", "game_id", "offense_snaps", "offense_pct")
     sch = stack(data, "team_game/schedule", seasons).select("game_id", "team", "home", "rest", "kickoff")
@@ -99,7 +100,12 @@ def history(data, upto: int) -> pl.DataFrame:
     # played: on offense for at least one snap, or a stat row with any attempt, carry or target
     played = (c("offense_snaps").fill_null(0) > 0) | (c("attempts").fill_null(0) + c("carries").fill_null(0) + c("targets").fill_null(0) > 0)
     h = h.with_columns(played=played, gw=c("season") * 100 + c("week"), home=c("home").cast(pl.Int8))
-    h = h.with_columns(*[c(x).fill_null(0) for x in ["attempts", "completions", "carries", "targets", *STATS]])
+    h = h.with_columns(*[c(x).fill_null(0) for x in ["attempts", "completions", "carries", "targets", *STATS, *EXTRA]])
+    # the QB who threw most for his team in this game (a result of the game: history only), and static facts
+    qbtop = h.filter(c("attempts") > 0).sort("attempts", descending=True, maintain_order=True).group_by("team", "game_id").agg(qb_top_id=c("gsis_id").first())
+    h = h.join(qbtop, on=["team", "game_id"], how="left")
+    dp = stack(data, "draft_pick/pick", range(1980, SEASONS[-1] + 1)).filter(c("gsis_id").is_not_null()).select("gsis_id", draft_round="round", draft_pick="pick").unique("gsis_id")
+    h = h.join(dp, on="gsis_id", how="left").with_columns(age_days=(c("kickoff").dt.date() - c("birth_date").cast(pl.Date)).dt.total_days()).drop("birth_date")
     h = h.with_columns(
         implied_total=c("total_line") / 2 - c("spread") / 2,
         snap_share=c("offense_pct").fill_null(0),
@@ -144,14 +150,20 @@ def player_state(h: pl.DataFrame) -> pl.DataFrame:
         **{f"{s}_r3": c(s).rolling_mean(3, min_samples=1).over(g) for s in STATS},
         **{f"{s}_sd8": c(s).rolling_std(8, min_samples=3).over(g) for s in STATS},
         snap_last="snap_share", games_played=pl.int_range(1, pl.len() + 1).over(g),
-    ).sort("gsis_id", "gw_after")  # fmt: skip
+        air_r8=c("receiving_air_yards").rolling_mean(8, min_samples=2).over(g), yac_r8=c("receiving_yards_after_catch").rolling_mean(8, min_samples=2).over(g),
+        team_after="team", team_games=pl.int_range(1, pl.len() + 1).over(g, "team"),
+    ).with_columns(
+        catch_rate_r8=pl.when(c("targets_r8") > 0).then(c("receptions_r8") / c("targets_r8")),
+        air_per_target_r8=pl.when(c("targets_r8") > 0).then(c("air_r8") / c("targets_r8")),
+        yac_per_rec_r8=pl.when(c("receptions_r8") > 0).then(c("yac_r8") / c("receptions_r8")),
+    ).drop("air_r8", "yac_r8").sort("gsis_id", "gw_after")  # fmt: skip
     return after
 
 
 def player_features(h: pl.DataFrame, after: pl.DataFrame) -> pl.DataFrame:
     left = h.select("gsis_id", "game_id", "gw").with_columns(gw_before=c("gw") - 1).sort("gw_before")
     out = left.join_asof(after.sort("gw_after"), left_on="gw_before", right_on="gw_after", by="gsis_id", strategy="backward")
-    return out.drop("gw", "gw_before", "gw_after")
+    return out.drop("gw", "gw_before", "gw_after", "team_after", "team_games")
 
 
 def build(data, stage: str) -> dict:
@@ -175,7 +187,7 @@ def build(data, stage: str) -> dict:
         opp_allowed_car_r8=c("allowed_car").shift(1).rolling_mean(8, min_samples=3).over("team"),
     ).select(opponent_team="team", game_id="game_id", opp_allowed_att_r8="opp_allowed_att_r8", opp_allowed_car_r8="opp_allowed_car_r8")  # fmt: skip
     ln = (
-        lines.join(hh.drop("played", *STATS, "attempts", "completions", "carries", "targets", "offense_snaps", "snap_share"), on=["gsis_id", "game_id"], how="inner")
+        lines.join(hh.drop("played", *STATS, *EXTRA, "qb_top_id", "attempts", "completions", "carries", "targets", "offense_snaps", "snap_share"), on=["gsis_id", "game_id"], how="inner")
         .join(team_cols, on=["team", "game_id"], how="left")
         .join(opp, left_on=["opponent", "game_id"], right_on=["opponent_team", "game_id"], how="left")
         .join(fr, on=["gsis_id", "game_id"], how="left")

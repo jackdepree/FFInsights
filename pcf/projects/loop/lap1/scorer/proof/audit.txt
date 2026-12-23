@@ -1,4 +1,4 @@
-search: results of week 202410 on scrambled: 2,990 lines up to week 202410 (that week included), 71 columns, columns that moved: none
+search: results of week 202410 on scrambled: 2,990 lines up to week 202410 (that week included), 96 columns, columns that moved: none
   control: later weeks' columns do change when results change: yes
-gate: results of week 202509 on scrambled: 9,557 lines up to week 202509 (that week included), 71 columns, columns that moved: none
+gate: results of week 202509 on scrambled: 9,557 lines up to week 202509 (that week included), 96 columns, columns that moved: none
   control: later weeks' columns do change when results change: yes
