@@ -2,7 +2,8 @@
 """N30, H333: do some stars' numbers lean on their teammates? (N30_METHOD.md)
 
     python projects/retro/batches/n30_h333.py visible   # smallest visible gap; no real gap is computed
-    python projects/retro/batches/n30_h333.py run       # only if the smallest visible gap is 15% or less
+    python projects/retro/batches/n30_h333.py fake      # second run (offense links): fake dates and planted 15%
+    python projects/retro/batches/n30_h333.py run       # second run (offense links): the real gap
     python projects/retro/batches/n30_h333.py names     # the CEO's five, after the verdict
 """
 
@@ -418,13 +419,103 @@ def names() -> None:
     print(d)
 
 
+# ---------------------------------------------------------------- second run: offense links only
+OFFENSE = ("QB", "receiver", "lineman")
+PLANT = 0.15
+
+
+def planted(u: dict, out: np.ndarray) -> np.ndarray:
+    """The unit's numerators with 15% of usual rate taken off its out games (leaners only)."""
+    inn = ~out
+    den = u["prior"][1] + u["ch"][inn].sum()
+    if u["status"] != "leaner" or den <= 0:
+        return u["num"]
+    usual = (u["prior"][0] + u["num"][inn].sum()) / den
+    return np.where(out, u["num"] - PLANT * usual * u["ch"], u["num"])
+
+
+def fake(units, draws: int = 500) -> None:
+    """Fake out blocks among each unit's in games only."""
+    sub = [u for u in units if u["status"] and u["link"] in OFFENSE]
+    rng = np.random.default_rng(SEED)
+    gaps, cleared, found, planted_gaps = [], 0, 0, []
+    for k in range(draws):
+        fk, labels = [], []
+        for u in sub:
+            keep = ~u["out"]
+            n = int(keep.sum())
+            size = min(int(u["out"].sum()), n - 3)
+            if size < 1:
+                continue
+            start = int(rng.integers(0, n - size + 1))
+            lab = np.zeros(n, dtype=bool)
+            lab[start : start + size] = True
+            fk.append({**u, **{key: u[key][keep] for key in ("num", "ch", "raw")}, "out": lab})
+            labels.append(lab)
+        e = estimate(results(fk, labels), seed=SEED + k)
+        gaps.append(e["gap"])
+        cleared += e["hi"] < 0 or e["lo"] > 0
+        p = estimate(results(fk, labels, [planted(u, lab) for u, lab in zip(fk, labels)]), seed=SEED + k)
+        planted_gaps.append(p["gap"])
+        found += p["hi"] < 0
+    r = {"draws": draws, "cleared_share": cleared / draws, "mean_fake_gap": float(np.mean(gaps)), "planted_found_share": found / draws, "mean_planted_gap": float(np.mean(planted_gaps))}
+    print(r)
+    pl.DataFrame([r]).write_csv(HERE / "n30_h333_fake.csv", float_precision=3)
+
+
+def own_changes(res, reps: int = 2000) -> dict:
+    """Leaners' and full stars' own change, both weighted over positions by the leaners' weight, so leaner - full = gap."""
+    m = matrix(res)
+    n = m.shape[0]
+    counts = np.random.default_rng(SEED).multinomial(n, np.full(n, 1 / n), size=reps)
+
+    def both(sums):
+        wd, w = sums[..., 0], sums[..., 1]
+        ok = (w[..., 0] > 0) & (w[..., 1] > 0)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            d = wd / np.where(w > 0, w, np.nan)
+        lw = np.where(ok, w[..., 0], 0.0)
+        return [np.where(ok, d[..., k], 0.0) for k in (0, 1)], lw
+
+    out = {}
+    (bd, bw), (td, tw) = both(np.tensordot(counts, m, axes=1)), both(m.sum(0))
+    for k, name in ((0, "leaner"), (1, "full")):
+        boot = (bd[k] * bw).sum(-1) / bw.sum(-1)
+        boot = boot[np.isfinite(boot)]
+        out[name] = 100 * float((td[k] * tw).sum() / tw.sum())
+        out[f"{name}_lo"] = 100 * float(np.quantile(boot, 0.05))
+        out[f"{name}_hi"] = 100 * float(np.quantile(boot, 0.95))
+    return out
+
+
+def run(units) -> None:
+    rows = []
+    for link in (None, *OFFENSE):
+        sub = [u for u in units if u["status"] and u["link"] in (OFFENSE if link is None else (link,))]
+        res = results(sub)
+        e = estimate(res)
+        shifted = estimate(results(sub, [u["out"] for u in sub], [planted(u, u["out"]) for u in sub]))
+        n = {s: [x for x in res if x[0]["status"] == s] for s in ("leaner", "full")}
+        rows.append({"row": link or "pooled", "gap": e["gap"], "lo": e["lo"], "hi": e["hi"], **own_changes(res), "planted_moves_by": shifted["gap"] - e["gap"], "players": e["players"],
+                     **{f"{s}_units": len(v) for s, v in n.items()}, **{f"{s}_players": len({x[0]["gsis"] for x in v}) for s, v in n.items()}, **{f"{s}_out_games": int(sum(x[0]["out"].sum() for x in v)) for s, v in n.items()}})
+    d = pl.DataFrame(rows)
+    d.write_csv(HERE / "n30_h333_effect.csv", float_precision=3)
+    pl.Config.set_tbl_cols(30)
+    pl.Config.set_tbl_width_chars(300)
+    print(d)
+
+
 def main(mode: str) -> None:
     pl.Config.set_tbl_rows(60)
     if mode == "names":
         names()
         return
     units = build()
-    if mode == "visible":
+    if mode == "fake":
+        fake(units)
+    elif mode == "run":
+        run(units)
+    elif mode == "visible":
         ct = counts(units)
         print(ct)
         ct.write_csv(HERE / "n30_h333_counts.csv")
