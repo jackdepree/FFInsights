@@ -1,0 +1,70 @@
+open: 57 ideas, 9 hunches
+
+night batch N11 (February 2027)
+  state: unrun; waits for 2026's season | data: 2026 results | cost: session
+  6: I6, I8, I42, I173, I211, I256
+career-snaps' build
+  state: unrun; not kicked off | data: snap histories | cost: session
+  3: I201, I202, I205
+kicker-dst's build
+  state: unrun; not kicked off | data: kicking plays | cost: session
+  2: I264, I1074
+night batch N20
+  state: unrun | data: roles v2 | cost: session
+  3: I700, I709, I729
+night batch N22
+  state: unrun | data: WAR's board | cost: quick
+  2: I832, I833
+night batch N23
+  state: unrun | data: margin and snap ranges | cost: quick
+  3: I786b, I789b, I883
+night batch D14
+  state: unrun | data: dreams: mixed | cost: session
+  9: I900, I903, I904, I921, I1071, I1073, I1075, I1076, I1077
+outcome-distributions' build
+  state: unrun | data: ranges | cost: quick
+  1: I1078
+game-simulator's build, v1 brief
+  state: unrun; brief agreed | data: play-by-play draws | cost: session
+  9: I1125, I1126, I1127, I1128, I1130, I1136, I1137, I1138, I1139
+game-simulator, 'waiting for v2' (FLAG: v2 is named, not scheduled)
+  state: the v1 brief defers them to a v2 that has no date | data: play-by-play draws | cost: session
+  7: I255, I443, I521, I780, I781, I782, I783
+game-simulator, 'forecasts, not realism' (FLAG: v1 won't test them)
+  state: the v1 brief sets them aside | data: game forecasts | cost: quick
+  2: I587, I920
+team-capital's build
+  state: unrun; brief agreed | data: contracts | cost: session
+  5: I882, I1143, I1145, I1146, H327
+team-capital's next version (FLAG: not a listed build)
+  state: needs deals signed from 2025 on | data: contracts | cost: expensive (waits for data)
+  1: I1144
+the loop's leftovers (FLAG: no batch number, 'waits for a batch')
+  state: unrun; the loop is parked | data: player-season receiving and rushing | cost: session
+  7: I1098, I1099, I1116, H297, H310, H311, H312
+the older-seasons batch
+  state: unrun; ready | data: 2013-2015 participation | cost: session
+  2: I1133, H325
+the pass map's version 2 (FLAG: not in NIGHT_BATCHES.md)
+  state: unrun; nothing schedules it | data: 2022-2024 charting | cost: quick
+  2: I1147, H326
+the money expert (not kicked off)
+  state: unrun | data: contracts and team decisions | cost: session
+  1: H18
+no home (FLAG: W17)
+  state: open for a game-plan part, no build named | data: backup starts | cost: quick
+  1: H141
+
+flagged homes (W17 / W24): 20 of 66: I255, I443, I521, I780, I781, I782, I783, I587, I920, I1144, I1098, I1099, I1116, H297, H310, H311, H312, I1147, H326, H141
+
+rows whose home text is stale (says an exploration that has run): I1125, I1126, I1127, I1128, I1130
+ids on more than one row: none
+
+== W33: rows in Open that carry a verdict ==
+none
+
+== rows filed in the wrong closed table (Graduated holding Killed or Closed, or the reverse) ==
+in Graduated: 5: I1088, I1118, I1120, I1122, I1089
+in Killed: 0: 
+
+== P43's kind tags written in IDEAS.md == 0
