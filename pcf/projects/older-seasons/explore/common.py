@@ -23,7 +23,7 @@ from pcf.data.gateway import END_OF_TIME, Gateway, TableSource  # noqa: E402
 from pcf.experts.participation_live import grid, reconstruct  # noqa: E402
 
 c = pl.col
-OUT = PCF / "data" / "older-seasons"
+OUT = PCF / "data" / os.environ.get("OLDER_OUT", "older-seasons")  # a second run goes elsewhere
 HERE = Path(__file__).resolve().parent
 OLD = (2013, 2014, 2015)  # snap counts, no answer key
 PRACTICE = (2016, 2017, 2018)  # answer key hidden from the fill
