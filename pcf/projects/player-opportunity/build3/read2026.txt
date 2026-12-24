@@ -1,0 +1,40 @@
+player-opportunity round 3: 2026's games to date, read once (BUILD_BETS3.md).
+224 games, weeks 1-15; squared error of
+targets + carries (opps), games he played, given he plays; 2,000 resamples of whole weeks.
+
+== R3-2: the two columns against shipped
+  targets  +0.70% (98% -0.17 to +1.62; 90% +0.07 to +1.37)  n=4,962
+  carries  +5.84% (98% +3.17 to +8.74; 90% +3.90 to +7.84)  n=4,962
+  opps     +4.07% (98% +2.14 to +6.39; 90% +2.61 to +5.66)  n=4,962
+  RB: targets +0.27%, carries +5.92%, opps +6.01% (98% +3.04 to +9.08; 90% +3.88 to +8.14)  n=1,337
+  WR: targets +1.17%, carries +0.01%, opps +1.20% (98% +0.01 to +2.63; 90% +0.30 to +2.25)  n=2,157
+  TE: targets -0.34%, carries +2.87%, opps -0.28% (98% -1.14 to +0.70; 90% -0.90 to +0.38)  n=1,468
+  opps by week 1:+11.8 2:+0.3 3:+3.3 4:+2.4 5:+1.6 6:+7.1 7:+4.6 8:+3.4 9:+7.8 10:+1.4 11:+1.9 12:+0.9 13:+6.3 14:+4.2 15:+0.8
+
+== beside: the plain team pie against shipped
+  targets  +0.43% (98% -0.40 to +1.18; 90% -0.13 to +0.99)  n=4,962
+  carries  +5.84% (98% +3.17 to +8.74; 90% +3.90 to +7.84)  n=4,962
+  opps     +3.72% (98% +2.02 to +5.74; 90% +2.43 to +5.12)  n=4,962
+  RB: targets -0.25%, carries +5.92%, opps +5.60% (98% +2.93 to +8.37; 90% +3.69 to +7.52)  n=1,337
+  WR: targets +0.92%, carries +0.01%, opps +0.93% (98% +0.33 to +1.75; 90% +0.46 to +1.50)  n=2,157
+  TE: targets -0.48%, carries +2.87%, opps -0.41% (98% -3.72 to +1.93; 90% -2.65 to +1.46)  n=1,468
+  opps by week 1:+10.4 2:+0.8 3:+2.9 4:+2.9 5:+2.3 6:+6.4 7:+3.9 8:+3.3 9:+7.5 10:-0.7 11:+1.9 12:+1.2 13:+4.6 14:+4.2 15:+1.6
+
+== beside: the final forecast (two columns + room rank) against shipped
+  targets  +1.17% (98% +0.28 to +2.10; 90% +0.53 to +1.80)  n=4,962
+  carries  +5.67% (98% +3.42 to +8.17; 90% +3.94 to +7.46)  n=4,962
+  opps     +4.30% (98% +2.46 to +6.41; 90% +2.87 to +5.80)  n=4,962
+  RB: targets +0.46%, carries +5.75%, opps +6.07% (98% +3.52 to +8.70; 90% +4.14 to +7.99)  n=1,337
+  WR: targets +1.90%, carries +0.01%, opps +1.94% (98% +0.54 to +3.37; 90% +0.95 to +3.00)  n=2,157
+  TE: targets -0.42%, carries +2.87%, opps -0.32% (98% -1.58 to +1.06; 90% -1.26 to +0.66)  n=1,468
+  opps by week 1:+11.1 2:+2.0 3:+5.2 4:+2.6 5:+0.2 6:+5.8 7:+6.2 8:+4.0 9:+6.9 10:+2.4 11:+0.1 12:+0.9 13:+7.5 14:+5.4 15:+0.7
+
+== PPR points from the volume (rates from 2016 to the season before)
+  two   all +1.29% (98% +0.78 to +1.94; 90% +0.88 to +1.76)  n=4,962
+  two   RB  +2.66% (98% +1.11 to +4.61; 90% +1.48 to +3.98)  n=1,337
+  two   WR  +0.88% (98% +0.25 to +1.46; 90% +0.43 to +1.30)  n=2,157
+  two   TE  +0.11% (98% -0.62 to +0.88; 90% -0.38 to +0.64)  n=1,468
+  final all +1.39% (98% +0.72 to +2.08; 90% +0.88 to +1.88)  n=4,962
+  final RB  +2.50% (98% +0.95 to +4.32; 90% +1.30 to +3.86)  n=1,337
+  final WR  +1.25% (98% +0.41 to +2.01; 90% +0.65 to +1.79)  n=2,157
+  final TE  -0.09% (98% -1.00 to +1.06; 90% -0.80 to +0.73)  n=1,468
