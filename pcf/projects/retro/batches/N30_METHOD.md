@@ -70,3 +70,13 @@
 2. **H335, strain (a):** the regression of each strain change on the slump also holds week and season.
 3. **H335, strain (b)** (the shrinking) was not run, as written: the QB risk can't be seen at the cap.
 4. **H333, "offense links only":** a smallest-visible number added after seeing the pooled one. It decides nothing and no gap was read.
+
+## Addition, 2026-12-24: H333 second run, offense links only (I1196)
+Written and committed **before the run**, on the rule in the last section of the strategy chat's `N30_REVIEW.md` (commit dfce03d4). **No real gap between leaners and full stars had been read**, for any link: the code had no `run` mode. What had been read: the noise numbers (the choice of links was made from them alone) and, after the first verdict, the five named players' rates with and without a teammate. Three of them are on offense; they are single player-seasons, not the gap.
+
+- **Links:** a receiver or back with his QB out; a receiver with another top receiver out; a back with a lineman out. Stars, windows, rates, units, weights and seed as above. Pass rushers are left out and stay "couldn't see it".
+- **Held** if the pooled gap (leaners less full stars, within WR, TE and RB, stacked over the three links) is below zero and its 90% interval, by player, is too. Each link is reported alone and decides nothing. Any verdict covers offense only.
+- **First, fake dates and the planted 15%.** In games only; in each unit a fake out block of consecutive in games, as long as the unit's real out count. Settled here: where that would leave fewer than 3 in games, the block is shortened to leave 3, and a unit with no room is dropped from that draw. 500 draws. Pass: at most 15% of draws clear zero on either side, and the mean fake gap is within 3.75 of zero. Planted: 15% of usual rate taken off leaners' fake out games; found (interval below zero) in 80% of draws.
+- **Smallest visible:** 8.9% of usual rate (already measured).
+- **Also reported:** each group's own change with the teammate out, leaners and full stars apart, weighted over positions by the leaners' weight so that the two subtract to the gap.
+- Claude's odds before the run (the review's copy of I1196): 25% that it holds; middle -2% of usual rate, 80% -9 to +4.
