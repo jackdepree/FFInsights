@@ -50,3 +50,10 @@ Written 2026-12-23, before any code of this round ran. Odds are copied from the 
 7. **Reported whatever it says.** It changes nothing in what ships. R3-2 counts as held if the point gain on opportunities is above 0; the interval is stated beside it.
 
 The 2025 vault stays closed. Rest of season and next season are out of scope.
+
+## Addendum, 2026-12-23, written before 2026 was read
+
+The tests above are done on 2019-2024; nothing below changes a rule or a bet.
+
+- **Room rank passed, so the shipped forecast is the two columns plus it.** R3-2 is still the two columns against the shipped forecast, as written. The final forecast is read beside it, with no bet, and its PPR points too.
+- **The chance he is active.** Room rank reads participation's `active` forecast, which the saved replay of weeks 1-13 doesn't hold. A fresh local replay (never pushed) makes it for every week; its snap forecasts are used only for weeks after 13, as written.
