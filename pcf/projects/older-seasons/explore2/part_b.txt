@@ -1,0 +1,70 @@
+  2013: 32,833 plays; sources filled chance, filled likeliest 11, filled snap-matched 11, snap share
+  2014: 32,303 plays; sources filled chance, filled likeliest 11, filled snap-matched 11, snap share
+  2015: 32,499 plays; sources filled chance, filled likeliest 11, filled snap-matched 11, snap share
+  2016: 28,104 plays; sources true, filled chance, filled likeliest 11, filled snap-matched 11, snap share
+  2017: 31,945 plays; sources true, filled chance, filled likeliest 11, filled snap-matched 11, snap share
+  2018: 29,253 plays; sources true, filled chance, filled likeliest 11, filled snap-matched 11, snap share
+  2019: 30,031 plays; sources true
+  2020: 32,408 plays; sources true
+  2021: 33,959 plays; sources true
+  2022: 33,616 plays; sources true
+  2023: 33,811 plays; sources true
+  2024: 33,311 plays; sources true
+
+F747 with the penalty fixed at 3000 (true lineups 2016-2024, raw credit):
+  stayers: +0.310 (n 2615)
+  movers: +0.135 (n 586)
+
+=== Step 2: 2016-2018, filled against true, player by player (players with 500+ true snaps) ===
+player-seasons 1775; missing from a fill: 0
+lineup                      all    off    def |    QB    RB    WR    TE    OL    DL    LB    DB | raw all
+filled chance            +0.883 +0.932 +0.811 | +0.99 +0.88 +0.89 +0.80 +0.97 +0.69 +0.77 +0.89 | +0.882
+filled likeliest 11      +0.835 +0.898 +0.747 | +0.99 +0.76 +0.85 +0.75 +0.96 +0.56 +0.74 +0.85 | +0.836
+filled snap-matched 11   +0.796 +0.878 +0.688 | +0.99 +0.81 +0.81 +0.59 +0.96 +0.48 +0.65 +0.82 | +0.797
+snap share               +0.871 +0.919 +0.801 | +0.99 +0.84 +0.87 +0.77 +0.97 +0.70 +0.76 +0.88 | +0.870
+90% intervals on the pooled r: filled chance +0.871 to +0.894; filled likeliest 11 +0.816 to +0.852; filled snap-matched 11 +0.774 to +0.815; snap share +0.859 to +0.883
+
+Carry on the same pairs (true snaps 500+ in both seasons, true teams):
+  true                     stayers +0.322 (+0.261 to +0.381; n  629; raw +0.379)  movers +0.089 (-0.093 to +0.276; n  122; raw +0.078)
+  filled chance            stayers +0.370 (+0.306 to +0.428; n  629; raw +0.413)  movers +0.090 (-0.086 to +0.273; n  122; raw +0.060)
+  filled likeliest 11      stayers +0.355 (+0.292 to +0.413; n  629; raw +0.393)  movers -0.056 (-0.229 to +0.130; n  122; raw -0.077)
+  filled snap-matched 11   stayers +0.329 (+0.265 to +0.390; n  629; raw +0.364)  movers +0.130 (-0.031 to +0.291; n  122; raw +0.111)
+  snap share               stayers +0.373 (+0.310 to +0.430; n  629; raw +0.415)  movers +0.075 (-0.108 to +0.260; n  122; raw +0.054)
+  movers, filled chance minus true: +0.000 (90% -0.104 to +0.107)
+  movers, filled likeliest 11 minus true: -0.145 (90% -0.266 to -0.020)
+  movers, filled snap-matched 11 minus true: +0.041 (90% -0.086 to +0.167)
+  movers, snap share minus true: -0.015 (90% -0.124 to +0.099)
+STEP 2: r +0.883 (needs 0.80), movers' carry filled minus true +0.000 (needs -0.05 or more): PASS
+
+=== Step 3: 2013-2015 filled beside 2016-2018 filled (own weighted snaps 500+) ===
+  filled chance            2013-2015  stayers +0.343 (+0.285 to +0.398; n  680; raw +0.373)  movers +0.011 (-0.140 to +0.160; n  138; raw +0.003)
+  filled chance            2016-2018  stayers +0.375 (+0.311 to +0.432; n  625; raw +0.417)  movers +0.080 (-0.106 to +0.254; n  121; raw +0.050)
+                           movers old - new: -0.068 (90% -0.305 to +0.187)
+  filled likeliest 11      2013-2015  stayers +0.313 (+0.256 to +0.368; n  712; raw +0.337)  movers +0.078 (-0.063 to +0.219; n  142; raw +0.068)
+  filled likeliest 11      2016-2018  stayers +0.339 (+0.277 to +0.398; n  666; raw +0.371)  movers -0.029 (-0.197 to +0.134; n  134; raw -0.056)
+                           movers old - new: +0.108 (90% -0.117 to +0.338)
+  filled snap-matched 11   2013-2015  stayers +0.270 (+0.210 to +0.325; n  683; raw +0.291)  movers +0.078 (-0.069 to +0.222; n  140; raw +0.077)
+  filled snap-matched 11   2016-2018  stayers +0.333 (+0.271 to +0.398; n  628; raw +0.365)  movers +0.151 (-0.012 to +0.310; n  123; raw +0.131)
+                           movers old - new: -0.074 (90% -0.300 to +0.152)
+  snap share               2013-2015  stayers +0.346 (+0.289 to +0.400; n  680; raw +0.379)  movers +0.006 (-0.153 to +0.165; n  137; raw +0.008)
+  snap share               2016-2018  stayers +0.376 (+0.312 to +0.434; n  624; raw +0.418)  movers +0.067 (-0.123 to +0.243; n  121; raw +0.047)
+                           movers old - new: -0.061 (90% -0.306 to +0.184)
+  true lineups            2016-2018  stayers +0.322 (+0.261 to +0.381; n  629; raw +0.379)  movers +0.089 (-0.093 to +0.276; n  122; raw +0.078)
+
+=== Step 4: movers pooled ===
+  2016-2024 true alone                  movers +0.139 (90% +0.073 to +0.206; width 0.133; n 586)
+  2013-2015 filled chance          + true     movers +0.120 (90% +0.057 to +0.177; width 0.120; n 724); middle moves -0.019
+  2013-2015 filled likeliest 11    + true     movers +0.128 (90% +0.068 to +0.188; width 0.119; n 728); middle moves -0.011
+  2013-2015 snap share             + true     movers +0.119 (90% +0.057 to +0.177; width 0.120; n 723); middle moves -0.020
+
+=== Planted checks: 40 fake leagues on 2016-2018, true lineups generating ===
+  no player skill        true             movers' carry mean +0.022, sd 0.079, 95th pct +0.137; stayers' mean -0.012
+  no player skill        filled chance    movers' carry mean +0.014, sd 0.089, 95th pct +0.175; stayers' mean -0.020
+  no player skill        snap share       movers' carry mean +0.016, sd 0.089, 95th pct +0.181; stayers' mean -0.022
+  skill sd 0.05 planted  true             movers' carry mean +0.167, sd 0.092, 95th pct +0.277; stayers' mean +0.572
+  skill sd 0.05 planted  filled chance    movers' carry mean +0.115, sd 0.096, 95th pct +0.252; stayers' mean +0.585
+  skill sd 0.05 planted  snap share       movers' carry mean +0.111, sd 0.094, 95th pct +0.255; stayers' mean +0.587
+PLANTED no skill: filled mean +0.014 within +-0.03: PASS
+PLANTED skill: filled mean +0.115 against half of true +0.083 and the null's 95th +0.175: FAIL
+
+PART B: UNCLEAR
