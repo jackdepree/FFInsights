@@ -28,7 +28,7 @@ Screens are the one part with something in it. The older seasons' stand-in, thro
 
 ## H333, the second run: the offense links
 Written before any gap was read. The choice was made from noise alone.
-- **The links:** a receiver when his QB is out, a receiver when another top receiver is out, a back when a lineman is out. Same stars, windows and rates as N30's method.
+- **The links:** a receiver or back when his QB is out, a receiver when another top receiver is out, a back when a lineman is out. Same stars, windows and rates as N30's method.
 - **Held if** leaners lose more than full stars, pooled over the three links, 90% interval clear of zero (by player). Each link is reported alone and decides nothing.
 - Fake dates and the planted 15% as in the method. Smallest visible: 8.9% of the usual rate.
 - **Pass rushers stay "couldn't see it"**, so any verdict on H333 covers offense only.
