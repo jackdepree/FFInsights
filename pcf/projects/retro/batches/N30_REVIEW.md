@@ -33,3 +33,14 @@ Written before any gap was read. The choice was made from noise alone.
 - Fake dates and the planted 15% as in the method. Smallest visible: 8.9% of the usual rate.
 - **Pass rushers stay "couldn't see it"**, so any verdict on H333 covers offense only.
 - **I1196** (Claude's idea with the same test): 25% that it holds. Middle -2% of the usual rate (80% -9 to +4).
+
+### Result, the same day (branch at 9b4094c7)
+**Failed.** The rule was committed (20846440) before the gap was read. Fake dates cleared zero 10% of the time and a planted 15% was found 92% of the time.
+
+| With the teammate out | Change, % of usual rate (90%) |
+|---|---|
+| Leaners | -2.6 (-8.7 to +3.4) |
+| Full stars | -5.1 (-8.9 to -1.8) |
+| **Gap (the test)** | **+2.5 (-4.2 to +9.7)** |
+
+No single link shows leaners losing more. A lean of up to about 4% is still possible, and "leaner" rests on our own value ranking, so a noisy ranking would hide a real gap.
