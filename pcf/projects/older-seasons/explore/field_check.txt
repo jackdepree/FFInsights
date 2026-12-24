@@ -1,0 +1,47 @@
+                                                          2013      2014      2015      2016      2017      2018   2019-24
+games (play-by-play)                                     267.0     267.0     267.0     267.0     267.0     267.0     279.2
+scrimmage plays                                        37074.0   36861.0   37214.0   36896.0   36473.0   36366.0   37987.5
+filled %: order_sequence                                 100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: fixed_drive                                    100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: qtr                                            100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: down                                            99.8      99.8      99.7      99.6      99.7      99.5      99.6
+filled %: ydstogo                                        100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: yardline_100                                   100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: score_differential                             100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: half_seconds_remaining                         100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: no_huddle                                      100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: shotgun                                        100.0     100.0     100.0     100.0     100.0     100.0     100.0
+filled %: pass                                           100.0     100.0     100.0     100.0     100.0     100.0     100.0
+no-huddle plays %                                         12.2      12.4      13.1      11.2       8.6       7.5      10.0
+shotgun plays %                                           58.1      59.9      61.7      63.2      58.6      62.7      66.9
+games with snap counts %                                 100.0     100.0     100.0     100.0     100.0     100.0     100.0
+players with snaps per team-game-side                     18.1      18.5      18.6      18.6      18.6      18.4      18.8
+snap total / side's max (11 is complete)                  11.0      11.0      11.0      11.0      11.0      11.0      11.0
+team-game-sides below 10.8 %                               0.2       0.0       0.0       0.3       0.0       0.0       0.4
+every-snap players per side                                4.3       4.1       4.0       4.1       4.1       4.2       4.0
+position unknown (group OTHER) %                           0.0       0.0       0.0       0.0       0.0       0.0       0.1
+snap share of group QB %                                   4.5       4.6       4.5       4.5       4.5       4.6       4.6
+snap share of group RB %                                   5.4       5.2       5.1       5.0       5.1       5.1       5.0
+snap share of group WR %                                  11.2      11.4      11.4      11.8      11.5      11.7      11.6
+snap share of group TE %                                   5.9       5.9       6.0       5.6       6.0       5.7       5.9
+snap share of group OL %                                  22.9      22.9      22.9      23.0      22.9      22.9      22.9
+snap share of group DL %                                  15.1      14.7      14.5      14.5      14.8      15.1      14.7
+snap share of group LB %                                  13.6      13.9      13.8      13.7      13.4      12.7      13.2
+snap share of group DB %                                  21.3      21.4      21.8      21.8      21.7      22.2      22.1
+name roles present (of 28)                                28.0      28.0      28.0      28.0      28.0      28.0      28.0
+named passer per 100 plays                                54.6      54.2      54.9      55.2      53.9      54.8      53.8
+named rusher per 100 plays                                39.1      38.7      37.8      37.6      39.3      38.2      39.5
+named receiver per 100 plays                              50.2      50.0      50.9      51.2      49.5      49.7      48.2
+named tackler per 100 plays                               83.9      84.1      83.1      83.1      84.0      84.8      89.8
+named pass defender per 100 plays                          6.9       6.3       6.6       6.7       6.7       6.3       6.2
+named sack / QB hit per 100 plays                         11.4      11.3      11.8      11.5      12.0      12.3      12.2
+named penalised per 100 plays                              7.5       8.1       8.4       8.2       8.2       7.9       7.3
+named players matched to a snap row, per play              2.4       2.4       2.5       2.5       2.4       2.4       2.5
+named players without a snap-count row %                   0.1       0.1       0.1       0.1       0.1       0.1       0.1
+pinned (named or every-snap) per play-side                 5.1       4.9       4.8       4.9       4.9       5.0       4.9
+play-sides with over 11 pinned %                           0.0       0.0       0.0       0.0       0.0       0.0       0.0
+play-sides with under 11 candidates %                      0.0       0.0       0.0       0.0       0.0       0.0       0.0
+head coach filled %                                      100.0     100.0     100.0     100.0     100.0     100.0     100.0
+xpass filled % (on/off numbers)                           99.8      99.8      99.7      99.7      99.7      99.6      99.6
+part-time cells                                      1026989.0 1059718.0 1086850.0 1071853.0 1058242.0 1035942.0 1126522.5
+part-time cells of players with 2019-2024 history %       23.2      31.4      42.1      54.6      70.5      86.5
