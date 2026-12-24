@@ -1,0 +1,53 @@
+pos,box,value,changes,clean_v1,clean_v2
+DB,rest,rest,289,35,161
+DB,rest,top fifth,131,19,76
+DB,rest,unknown,105,11,61
+DB,top fifth,rest,174,17,92
+DB,top fifth,top fifth,184,8,105
+DB,top fifth,unknown,53,3,32
+DB,unknown,unknown,12,1,6
+DL,rest,rest,26,4,22
+DL,rest,top fifth,4,1,2
+DL,rest,unknown,5,0,2
+DL,top fifth,rest,14,1,7
+DL,top fifth,top fifth,62,6,33
+DL,top fifth,unknown,11,1,8
+LB,rest,rest,94,9,53
+LB,rest,top fifth,25,1,14
+LB,rest,unknown,24,2,13
+LB,top fifth,rest,95,10,49
+LB,top fifth,top fifth,78,8,50
+LB,top fifth,unknown,37,3,23
+LB,unknown,unknown,2,1,2
+OL,unknown,rest,777,63,407
+OL,unknown,top fifth,347,44,210
+OL,unknown,unknown,271,24,171
+QB,rest,rest,99,4,53
+QB,rest,top fifth,29,1,23
+QB,rest,unknown,29,1,21
+QB,top fifth,rest,11,1,9
+QB,top fifth,top fifth,29,2,21
+QB,top fifth,unknown,9,1,8
+QB,unknown,rest,1,0,0
+QB,unknown,unknown,5,0,3
+RB,rest,rest,64,6,35
+RB,rest,top fifth,13,3,8
+RB,rest,unknown,27,1,16
+RB,top fifth,rest,59,7,30
+RB,top fifth,top fifth,102,11,60
+RB,top fifth,unknown,46,7,32
+RB,unknown,unknown,3,1,1
+TE,rest,rest,55,6,34
+TE,rest,top fifth,9,0,2
+TE,rest,unknown,21,1,9
+TE,top fifth,rest,43,5,23
+TE,top fifth,top fifth,65,9,39
+TE,top fifth,unknown,22,3,17
+TE,unknown,unknown,3,0,1
+WR,rest,rest,63,5,36
+WR,rest,top fifth,18,2,10
+WR,rest,unknown,25,1,18
+WR,top fifth,rest,66,6,39
+WR,top fifth,top fifth,111,15,67
+WR,top fifth,unknown,30,1,16
+WR,unknown,unknown,2,0,1

@@ -95,6 +95,47 @@ All are recovered: right sign, our size inside the interval. Read them with care
 - The QB and pass-rate answers hold up in version 2, with fake dates empty.
 - They were found on the same seasons. This shows the method works, not that they are true.
 
+## Addition: what kind of star was absent
+Asked for by the strategy chat after the first report, and logged in METHOD.md before any split. **No outcome is compared between these groups**; H333 and H334 wait for the CEO's confidence. Outcomes had been read for stage 1 by then, none split this way.
+
+`changes.csv` now has three columns for kinds A, B and D: `box_rank`, `value_rank` (with `value_source`) and `role_label`, plus `pos`. "Top fifth" means above 0.8 at his position. One absence counts once.
+
+**How far the two ranks agree** (gradeable absences):
+
+| Position | Absences | With box rank | With our value | Rank correlation | Box top fifth also top by value (both ranks) |
+|---|---|---|---|---|---|
+| QB | 212 | 206 | 169 | 0.63 | 29 of 40 |
+| RB | 314 | 311 | 238 | 0.57 | 102 of 161 |
+| WR | 315 | 313 | 258 | 0.62 | 111 of 177 |
+| TE | 218 | 215 | 172 | 0.51 | 65 of 108 |
+| OL | 1395 | none | 1124 | | |
+| DL | 122 | 122 | 106 | 0.76 | 62 of 76 |
+| LB | 355 | 353 | 292 | 0.45 | 78 of 173 |
+| DB | 948 | 936 | 778 | 0.23 | 184 of 358 |
+
+**The grid**, all positions but OL, absences with both ranks:
+
+| Box score | Our value | All | Clean, v1 | Clean, v2 |
+|---|---|---|---|---|
+| top fifth | top fifth | 631 | 59 | 375 |
+| top fifth | rest | 462 | 47 | 249 |
+| rest | top fifth (the box score misses him) | 229 | 27 | 135 |
+| rest | rest | 690 | 69 | 394 |
+
+OL, by our value only: top fifth 347 (clean 44, 210), rest 777 (63, 407). The grid by position is in [stars_grid.csv](explore/stars_grid.csv).
+
+**What is too small to use**
+- **By position, almost every cell.** At the noise measured above, a 0.04 gap in points a play needs about 150 changes in each group, and more to compare two groups. In version 2 clean, the only cells that large are both-rest at DB (161) and the two OL cells (210 and 407). Under version 1, none is.
+- QB "stat line but not value" has 9 clean absences (version 2), tight end "value but not box" 2, DL "value but not box" 2.
+- **Pooled over positions** the four cells are large enough in version 2 for a 0.05 gap at best, and mix positions whose absences are not worth the same.
+
+**Read the ranks with these in mind**
+- **"Top fifth" is wide here.** The population includes backups, so about half of absent running backs, receivers and tight ends are in the box-score top fifth. The percentiles are saved, so a stricter cut needs no rebuild.
+- **Our value starts late.** It needs a completed season: VOE from 2017, WAR from 2018. Earlier changes are empty, not zero. WAR's lineman values are mostly the team's (F745).
+- **Roles** come from version 1, which has none for QB or OL, and none before 2017.
+- **Defensive linemen are few** because the table's defense rows need an 80% snap share (or an in-game injury), which linemen rarely have.
+- **Week 17 or 18 rest** can sit in these rows as a health absence.
+
 ## Odds against results
 | Claim | Odds and range | Result | Verdict |
 |---|---|---|---|
@@ -153,5 +194,6 @@ All in [explore/](explore/), run from `pcf/` with `PYTHONPATH=src` and `PCF_DATA
 | `events.py` | `changes.csv` (the table), `major.csv`, `listed.csv`, `seasons_changes.csv`, `counts.csv` |
 | `grade.py` | `grades.csv` (both versions, clean and all) |
 | `known.py` | `known.csv` |
+| `stars.py` (after `events.py`) | adds the star columns to `changes.csv`; `stars_grid.csv`, `stars_agree.csv` |
 
 `changes.csv`, `major.csv` and `listed.csv` are kept out of git; `events.py` rebuilds them in seconds. `coordinator_changes.csv` is the hand-built input.
