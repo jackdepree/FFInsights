@@ -1,0 +1,65 @@
+player-opportunity round 3: the ship test. 2019-2024 chose the columns (the pilot), so this
+confirms the wiring and is not new evidence. Squared error of targets + carries (opps), games
+played, given he plays; 2,000 resamples of whole weeks.
+
+== two columns against shipped
+  targets  +0.72% (98% +0.44 to +1.01; 90% +0.52 to +0.93)  n=34,920
+           by season 2019:+0.78 2020:+1.01 2021:+0.83 2022:+0.20 2023:+0.42 2024:+1.03
+  carries  +4.74% (98% +3.71 to +5.86; 90% +3.99 to +5.52)  n=34,920
+           by season 2019:+4.80 2020:+5.44 2021:+6.06 2022:+5.00 2023:+2.53 2024:+4.27
+  opps     +3.46% (98% +2.80 to +4.16; 90% +3.01 to +3.96)  n=34,920
+           by season 2019:+3.25 2020:+4.10 2021:+4.85 2022:+3.28 2023:+1.73 2024:+3.20
+  RB: targets +1.02%, carries +4.84%, opps +5.07% (98% +4.04 to +6.17; 90% +4.36 to +5.84)  n=9,952
+  WR: targets +0.58%, carries +0.22%, opps +0.58% (98% +0.20 to +0.99; 90% +0.31 to +0.85)  n=15,558
+  TE: targets +0.83%, carries +0.88%, opps +0.64% (98% +0.02 to +1.28; 90% +0.21 to +1.10)  n=9,410
+
+== two columns against shipped, 2018 (trained on 2017 only)
+  targets  +0.85% (98% +0.27 to +1.60; 90% +0.39 to +1.37)  n=5,484
+           by season 2018:+0.85
+  carries  +2.96% (98% +1.24 to +4.69; 90% +1.77 to +4.19)  n=5,484
+           by season 2018:+2.96
+  opps     +2.46% (98% +1.18 to +3.66; 90% +1.57 to +3.30)  n=5,484
+           by season 2018:+2.46
+  RB: targets +1.22%, carries +3.02%, opps +3.39% (98% +1.38 to +5.27; 90% +2.02 to +4.73)  n=1,626
+  WR: targets +0.75%, carries +0.09%, opps +0.78% (98% -0.01 to +1.54; 90% +0.22 to +1.35)  n=2,379
+  TE: targets +0.70%, carries -1.51%, opps +0.68% (98% -0.55 to +1.90; 90% -0.20 to +1.56)  n=1,479
+
+== plain team pie against shipped
+  targets  +0.46% (98% +0.20 to +0.70; 90% +0.28 to +0.64)  n=34,920
+           by season 2019:+0.35 2020:+0.48 2021:+0.54 2022:-0.23 2023:+0.46 2024:+1.15
+  carries  +4.74% (98% +3.71 to +5.86; 90% +3.99 to +5.52)  n=34,920
+           by season 2019:+4.80 2020:+5.44 2021:+6.06 2022:+5.00 2023:+2.53 2024:+4.27
+  opps     +3.17% (98% +2.57 to +3.81; 90% +2.75 to +3.62)  n=34,920
+           by season 2019:+2.91 2020:+3.56 2021:+4.54 2022:+2.79 2023:+1.83 2024:+3.10
+  RB: targets +0.18%, carries +4.84%, opps +4.71% (98% +3.78 to +5.69; 90% +4.05 to +5.42)  n=9,952
+  WR: targets +0.50%, carries +0.22%, opps +0.45% (98% +0.03 to +0.86; 90% +0.17 to +0.74)  n=15,558
+  TE: targets +0.58%, carries +0.88%, opps +0.42% (98% -0.06 to +0.91; 90% +0.07 to +0.78)  n=9,410
+
+== two columns against the plain team pie
+  targets  +0.26% (98% +0.00 to +0.52; 90% +0.07 to +0.45)  n=34,920
+           by season 2019:+0.43 2020:+0.54 2021:+0.29 2022:+0.42 2023:-0.03 2024:-0.13
+  carries  +0.00% (98% -0.00 to +0.00; 90% -0.00 to +0.00)  n=34,920
+           by season 2019:+0.00 2020:-0.00 2021:+0.00 2022:+0.00 2023:+0.00 2024:+0.00
+  opps     +0.29% (98% +0.09 to +0.48; 90% +0.15 to +0.43)  n=34,920
+           by season 2019:+0.34 2020:+0.55 2021:+0.33 2022:+0.50 2023:-0.10 2024:+0.10
+  RB: targets +0.85%, carries +0.00%, opps +0.38% (98% +0.14 to +0.63; 90% +0.21 to +0.55)  n=9,952
+  WR: targets +0.08%, carries +0.00%, opps +0.13% (98% -0.15 to +0.42; 90% -0.07 to +0.33)  n=15,558
+  TE: targets +0.25%, carries -0.00%, opps +0.23% (98% -0.41 to +0.87; 90% -0.23 to +0.70)  n=9,410
+
+== Pools the pilot reported (two columns against shipped, opps)
+  2019-2020: +3.69% (98% +2.48 to +4.85; 90% +2.85 to +4.51)  n=11,078
+  2021-2022: +4.12% (98% +2.92 to +5.52; 90% +3.25 to +5.04)  n=11,946
+  2023-2024: +2.49% (98% +1.54 to +3.43; 90% +1.83 to +3.17)  n=11,896
+  the pilot's exact form (with the two shipped columns, fit from 2016), 2023-2024:
+    targets  +0.67% (98% +0.07 to +1.31; 90% +0.24 to +1.09)  n=11,896
+    carries  +3.51% (98% +2.09 to +4.94; 90% +2.55 to +4.54)  n=11,896
+    opps     +2.56% (98% +1.59 to +3.57; 90% +1.87 to +3.26)  n=11,896
+
+== 19 copies (the two columns moved among same-position players of the week)
+  targets  best -0.032%, median -0.042%
+  carries  best -0.032%, median -0.086%
+  opps     best -0.061%, median -0.076%
+
+== The package's columns against the pilot's try, 56,632 rows of 2017-2024
+  c_pie: largest difference 0.00e+00, rows off by over 1e-9: 0
+  t_pos: largest difference 0.00e+00, rows off by over 1e-9: 0
