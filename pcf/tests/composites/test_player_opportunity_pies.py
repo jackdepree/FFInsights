@@ -8,6 +8,8 @@ import pytest
 
 from pcf.composites.player_opportunity import frame as F
 from pcf.composites.player_opportunity import pies as P
+from pcf.validation import live as live_run
+from pcf.validation.adapters import player_opportunity as A
 
 c = pl.col
 ROSTER = ["RB", "RB", "WR", "WR", "WR", "TE"]
@@ -136,3 +138,43 @@ def test_next_rows_give_every_row_a_range():
     for y in ("targets", "carries", "opps"):
         assert out[y].height == due.height * len(ROSTER)
         assert out[y].filter(c("q10") > c("q90")).height == 0
+
+
+def test_the_live_adapter_and_the_saved_history_make_the_same_rows(monkeypatch):
+    d = _frame()
+    who = pl.DataFrame({"gsis_id": d["gsis_id"].unique(), "draft_number": 10.0})
+    monkeypatch.setattr(A.B, "WALK", [2017, 2018, 2019])
+    monkeypatch.setattr(A.N, "draft_numbers", lambda seasons, at=None: who)
+    history = P.next_forecast(d, d, who, [2017, 2018, 2019, 2020], [2020])
+    due = d.filter((c("season") == 2020) & (c("gw") == 27)).select("game_id").unique()
+    # at the run's moment: nothing after the games due, and theirs not played
+    known = d.filter(c("gw") <= 27).with_columns(
+        pl.when(c("gw") == 27).then(0).otherwise(c(x)).alias(x)
+        for x in ("targets", "carries", "opps")
+    )
+    known = known.with_columns(played=c("played") & (c("gw") < 27))
+    live = A.next_game(known, 2020, due, None)
+    keys = ["gsis_id", "game_id"]
+    for target in ("targets", "carries", "opps"):
+        mine = live.filter(c("quantity") == target).sort(keys)
+        theirs = history[target].join(due, on="game_id", how="semi").sort(keys)
+        assert mine.height == theirs.height == due.height * len(ROSTER)
+        for n in ("mean", "q10", "q50", "q90"):
+            assert np.allclose(mine[n], theirs[n])
+
+
+def test_the_live_run_reads_participations_chance_of_being_active(monkeypatch):
+    assert "participation/active" in live_run.NEEDS["player-opportunity/next"]
+    saved = pl.DataFrame(
+        schema={"gsis_id": pl.String, "game_id": pl.String, "p_active": pl.Float64}
+    )
+    monkeypatch.setattr(A.B, "participation", lambda: saved)
+    keys = {"gsis_id": ["a"], "game_id": ["g"]}
+    snaps = pl.DataFrame(
+        {**keys, "as_of": [1], "train_end": [0], "if_nonzero_mean": [0.5], "p_nonzero": [0.9],
+         "mean": [0.45]}
+    )  # fmt: skip
+    active = pl.DataFrame({**keys, "mean": [0.7]})
+    out = A.participation_rows(snaps, active)
+    assert out["p_active"].to_list() == [0.7]
+    assert out["share_hat"].to_list() == [0.45]

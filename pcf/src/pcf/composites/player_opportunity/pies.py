@@ -213,7 +213,22 @@ def next_rows(
     return out
 
 
+def next_forecast(
+    d: pl.DataFrame,
+    past: pl.DataFrame,
+    who: pl.DataFrame,
+    seasons: Sequence[int],
+    test: Sequence[int],
+    due: pl.DataFrame | None = None,
+) -> dict[str, pl.DataFrame]:
+    """The shipped next-game forecast from the build's rows: the columns, the rung and its ranges.
+    `seasons`: every season walked, from `TRAIN_FROM`, the `test` seasons among them."""
+    with_pies, _, picks = with_columns(d, past, seasons)
+    preds = walk(with_pies, picks, FINAL, seasons)
+    return next_rows(d, preds, who, test, due=due)
+
+
 __all__ = [
     "FINAL", "NONE", "PLAIN", "RANK", "SHIPPED", "TRAIN_FROM", "beside", "check_inputs", "columns",
-    "known_rows", "next_rows", "position_mix", "shipped", "walk", "with_columns",
+    "known_rows", "next_forecast", "next_rows", "position_mix", "shipped", "walk", "with_columns",
 ]  # fmt: skip
