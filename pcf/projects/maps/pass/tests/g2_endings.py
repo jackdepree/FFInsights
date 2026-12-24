@@ -84,6 +84,7 @@ def h323(d):
             f[thr[np.argsort(cell[thr], kind="stable")]] = away[order]
             vv = v + add * f
             base = np.where(f, 0.0, long["long"].to_numpy())
+            base[np.setdiff1d(np.arange(len(v)), thr)] = 0.0  # compare with other throws only, or nothing planted is not zero
             mean = np.bincount(cell, base * vv, n) / np.maximum(np.bincount(cell, base, n), 1e-9)
             sh.append(vv[f].mean() - mean[cell][f].mean())
         say(f"      {add:+.1f} planted: {np.mean(sh):+.3f} on average ({min(sh):+.3f} to {max(sh):+.3f})")
