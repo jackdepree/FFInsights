@@ -1,0 +1,19 @@
+  2019-2024, targets: +3.50% (90% +1.78% to +5.26%)
+  2019-2024, carries: +2.21% (90% +0.35% to +4.09%)
+  2019-2024, pooled targets and carries (N26's measure): +2.68% (90% +1.17% to +4.09%); seasons 19:+5.53 20:+0.17 21:+3.36 22:+2.79 23:+0.43 24:+3.42  (6 of 6 positive)
+  earlier 2016-2018, targets: +2.38% (90% +0.18% to +4.67%)
+  earlier 2016-2018, carries: +1.43% (90% -0.31% to +3.21%)
+  earlier 2016-2018, pooled targets and carries (N26's measure): +1.81% (90% +0.44% to +3.21%); seasons 16:+0.56 17:+3.01 18:+1.90  (3 of 3 positive)
+
+history rows: new 20,742, version 1 20,742
+  version 1: 80% coverage pooled 81.8%, mean width 3.102, range score 0.3276
+      by quantity: next_carries 77.7, next_opps 83.8, next_targets 83.9
+      by pos: RB 82.7, TE 81.8, WR 81.2
+      by season: 2019 79.5, 2020 81.6, 2021 80.7, 2022 84.4, 2023 83.4, 2024 81.0
+  new: 80% coverage pooled 81.6%, mean width 2.984, range score 0.3230
+      by quantity: next_carries 78.1, next_opps 83.0, next_targets 83.6
+      by pos: RB 82.5, TE 81.3, WR 81.1
+      by season: 2019 78.9, 2020 81.6, 2021 80.5, 2022 83.7, 2023 82.9, 2024 81.6
+  N0 rows unchanged: largest difference 0.00e+00 on 10,371
+
+new next_season history: C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\vacated-build-2131f0\pcf\data\outputs\player-opportunity\next_season\485588ec06324c35bf46c302824cb2af\history.parquet

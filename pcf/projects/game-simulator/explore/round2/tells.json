@@ -1,0 +1,22 @@
+{
+ "punt from the opponent's 30 or closer (of 4th downs there)": {
+  "real": 0.0006273525721455458,
+  "real_n": 6376,
+  "fake": 0.006366231010289606
+ },
+ "go on 4th and 8+ from own side, Q1-Q3": {
+  "real": 0.008616880247459125,
+  "real_n": 4526,
+  "fake": 0.01012520319579428
+ },
+ "spikes that use up the half with over 10 s left": {
+  "real": 0.0,
+  "real_n": 231,
+  "fake": 0.012200772200772201
+ },
+ "no-yard penalties that run 20+ s": {
+  "real": 0.2805314608288586,
+  "real_n": 14526,
+  "fake": 0.30092956867682097
+ }
+}

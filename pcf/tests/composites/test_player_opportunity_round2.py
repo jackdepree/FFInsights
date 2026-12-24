@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import inspect
+
 import numpy as np
 import polars as pl
 import pytest
@@ -107,3 +109,24 @@ def test_walk_gain_is_zero_against_itself() -> None:
                        "pos": ["WR"] * 20, "yrs": [1] * 20, "pred": np.arange(20.0), "y": np.arange(20.0) + 1})  # fmt: skip
     g, lo, hi, per = S.gain(df, df, "y")
     assert g == pytest.approx(0.0) and per[2019] == pytest.approx(0.0)
+
+
+def test_efficiency_reads_the_three_seasons_before_and_only_the_next_season_forecast_uses_it():
+    plays = pl.DataFrame({
+        "season": [2016, 2018, 2019, 2020, 2019],
+        "pass": [1, 1, 1, 1, 0],
+        "receiver_player_id": ["p", "p", "p", "p", None],
+        "rusher_player_id": [None, None, None, None, "p"],
+        "epa": [9.0, 2.0, 4.0, 100.0, 3.0],
+    })  # fmt: skip
+    row = S.efficiency(plays).filter(pl.col("season") == 2020)
+    # 2019 counts whole, 2018 half, 2017 a quarter; 2016 is out and 2020 is the target season
+    assert row["sh_targets"].item() == pytest.approx((4 + 0.5 * 2) / (1.5 + 60))
+    assert row["sh_carries"].item() == pytest.approx(3 / (1 + 100))
+    later = plays.with_columns(epa=pl.when(pl.col("season") == 2020).then(-50.0).otherwise("epa"))
+    assert S.efficiency(later).filter(pl.col("season") == 2020).equals(row)
+    x = pl.DataFrame({"gsis_id": ["p", "q"], "season": [2020, 2020]})
+    assert S.with_efficiency(x, S.efficiency(plays))["sh_carries"].to_list()[1] == 0.0
+    assert [f for f in S.n1_features("targets") if f.startswith("sh_")] == ["sh_targets"]
+    assert [f for f in S.n1_features("carries") if f.startswith("sh_")] == ["sh_carries"]
+    assert "sh_" not in inspect.getsource(R)

@@ -1,0 +1,1012 @@
+# Five fake games (version B)
+
+Five 2024 matchups drawn at random (seed 20261223), each played once; none was picked for how it came out. Home team first. Each play is a real play from 2018-2023 applied to the fake situation; there are no players, and "pass, nothing gained" covers incompletions.
+
+## Game 1: NE at CHI (week 10; CHI favoured by 8.1 on Elo)
+
+**Q1** (CHI 0, NE 0)
+
+- 15:00 NE kicks off to CHI; CHI ball at CHI 28
+- *CHI ball*
+- 14:55 1st and 10 at CHI 28: pass, 41 yards
+- 14:42 1st and 10 at NE 31: run, 5 yards
+- 14:07 2nd and 5 at NE 26: pass, loss of 3
+- 13:25 3rd and 8 at NE 29: pass, nothing gained
+- 13:20 4th and 8 at NE 29: 46-yard field goal, good
+- 13:15 CHI kicks off to NE; NE ball at NE 30
+- *NE ball*
+- 13:15 1st and 10 at NE 30: run, 3 yards
+- 12:33 2nd and 7 at NE 33: pass, nothing gained
+- 12:27 3rd and 7 at NE 33: pass, nothing gained
+- 12:21 4th and 7 at NE 33: punt; CHI ball at CHI 48
+- *CHI ball*
+- 12:11 1st and 10 at CHI 48: pass, 8 yards
+- 11:37 2nd and 2 at NE 44: run, 4 yards
+- 11:02 1st and 10 at NE 40: pass, nothing gained
+- 10:54 2nd and 10 at NE 40: pass, nothing gained
+- 10:49 3rd and 10 at NE 40: pass, loss of 6
+- 10:09 4th and 16 at NE 46: punt; NE ball at NE 17
+- *NE ball*
+- 10:02 1st and 10 at NE 17: run, 8 yards
+- 9:33 2nd and 2 at NE 25: run, 7 yards
+- 8:51 1st and 10 at NE 32: run, 1 yard
+- 8:12 2nd and 9 at NE 33: run, 8 yards
+- 7:50 3rd and 1 at NE 41: run, 2 yards
+- 7:21 1st and 10 at NE 43: pass, 5 yards
+- 6:56 2nd and 5 at NE 48: run, 4 yards
+- 6:41 3rd and 1 at CHI 48: run, no gain
+- 5:57 4th and 1 at CHI 48: run, 2 yards
+- 5:19 1st and 10 at CHI 46: pass, 15 yards
+- 4:42 1st and 10 at CHI 31: pass, 10 yards
+- 4:03 1st and 10 at CHI 21: run, 4 yards
+- 3:22 2nd and 6 at CHI 17: run, 3 yards
+- 2:36 3rd and 3 at CHI 14: pass, 13 yards, **TOUCHDOWN NE**
+- 2:30 NE extra point: good
+- 2:30 NE kicks off to CHI; CHI ball at CHI 30
+- *CHI ball*
+- 2:30 1st and 10 at CHI 30: pass, 17 yards
+- 1:51 1st and 10 at CHI 47: pass, 19 yards
+- 1:21 1st and 10 at NE 34: run, 5 yards
+- 1:00 2nd and 5 at NE 29: run, no gain
+- 0:17 3rd and 5 at NE 29: pass, nothing gained
+- 0:14 4th and 5 at NE 29: 46-yard field goal, good
+- 0:09 CHI kicks off to NE; NE ball at NE 30
+- *NE ball*
+- 0:09 1st and 10 at NE 30: run, 4 yards
+
+**Q2** (CHI 6, NE 7)
+
+- *NE ball*
+- 14:30 2nd and 6 at NE 34: run, 5 yards
+- 13:56 3rd and 1 at NE 39: run, 2 yards
+- 13:16 1st and 10 at NE 41: pass, nothing gained
+- 13:10 2nd and 10 at NE 41: pass, 7 yards
+- 12:27 3rd and 3 at NE 48: pass, 9 yards
+- 11:54 1st and 10 at CHI 43: run, loss of 3
+- 11:19 2nd and 13 at CHI 46: run, 7 yards
+- 10:44 3rd and 6 at CHI 39: pass, 9 yards
+- 10:07 1st and 10 at CHI 30: run, 2 yards
+- 9:24 2nd and 8 at CHI 28: run, 6 yards
+- 8:36 3rd and 2 at CHI 22: run, loss of 2
+- 7:55 4th and 4 at CHI 24: 41-yard field goal, no good
+- *CHI ball*
+- 7:50 1st and 10 at CHI 32: pass, nothing gained
+- 7:42 2nd and 10 at CHI 32: run, 3 yards
+- 7:02 3rd and 7 at CHI 35: pass, 9 yards
+- 6:24 1st and 10 at CHI 44: pass, 7 yards
+- 6:05 2nd and 3 at NE 49: run, no gain, **turnover**; NE ball at NE 46
+- *NE ball*
+- 5:58 1st and 10 at NE 46: run, 5 yards
+- 5:15 2nd and 5 at CHI 49: run, 9 yards
+- 4:37 1st and 10 at CHI 40: run, 15 yards
+- 3:52 1st and 10 at CHI 25: penalty, NE moves back 5
+- 3:31 1st and 15 at CHI 30: run, 2 yards
+- 2:49 2nd and 13 at CHI 28: pass, nothing gained
+- 2:45 3rd and 13 at CHI 28: run, loss of 4
+- 2:08 4th and 17 at CHI 32: 49-yard field goal, good
+- 2:03 NE kicks off to CHI; CHI ball at CHI 24
+- *CHI ball*
+- 1:58 1st and 10 at CHI 24: pass, 17 yards
+- 1:33 1st and 10 at CHI 41: penalty, CHI moves back 10
+- 1:25 1st and 20 at CHI 31: pass, 7 yards
+- 1:00 2nd and 13 at CHI 38: pass, loss of 6
+- 0:25 3rd and 19 at CHI 32: pass, 7 yards
+
+**Q3** (CHI 6, NE 10)
+
+- 15:00 CHI kicks off to NE
+- 14:44 NE extra point: good
+- 14:44 NE kicks off to CHI; CHI ball at CHI 15
+- *CHI ball*
+- 14:39 1st and 10 at CHI 15: run, 6 yards
+- 14:06 2nd and 4 at CHI 21: pass, nothing gained
+- 14:01 3rd and 4 at CHI 21: run, 15 yards
+- 13:32 1st and 10 at CHI 36: pass, nothing gained
+- 13:27 2nd and 10 at CHI 36: pass, 9 yards
+- 12:57 3rd and 1 at CHI 45: run, 1 yard
+- 12:13 1st and 10 at CHI 46: pass, 6 yards
+- 11:32 2nd and 4 at NE 48: run, no gain
+- 10:54 3rd and 4 at NE 48: pass, nothing gained
+- 10:51 4th and 4 at NE 48: pass, 3 yards, stopped on downs
+- *NE ball*
+- 10:42 1st and 10 at NE 45: run, 2 yards
+- 10:01 2nd and 8 at NE 47: pass, 4 yards
+- 9:23 3rd and 4 at CHI 49: pass, loss of 7
+- 8:43 4th and 11 at NE 44: punt; CHI ball at CHI 7
+- *CHI ball*
+- 8:35 1st and 10 at CHI 7: run, 2 yards
+- 7:59 2nd and 8 at CHI 9: pass, 11 yards
+- 7:35 1st and 10 at CHI 20: run, 9 yards
+- 6:59 2nd and 1 at CHI 29: pass, nothing gained, **turnover**; NE ball at CHI 12
+- *NE ball*
+- 6:52 1st and 10 at CHI 12: run, 4 yards
+- 6:28 2nd and 8 at CHI 10: penalty, NE moves back 5
+- 6:21 2nd and 13 at CHI 15: pass, 15 yards, **TOUCHDOWN NE**
+- 6:15 NE extra point: good
+- 6:15 NE kicks off to CHI; CHI ball at CHI 20
+- *CHI ball*
+- 6:09 1st and 10 at CHI 20: pass, 11 yards
+- 5:45 1st and 10 at CHI 31: run, 9 yards
+- 5:10 2nd and 1 at CHI 40: pass, 17 yards
+- 4:59 1st and 10 at NE 43: pass, 6 yards
+- 4:33 2nd and 4 at NE 37: pass, nothing gained
+- 4:27 3rd and 4 at NE 37: pass, nothing gained
+- 4:23 4th and 4 at NE 37: pass, 6 yards
+- 3:49 1st and 10 at NE 31: run, 13 yards
+- 3:06 1st and 10 at NE 18: penalty, CHI moves back 5
+- 2:59 1st and 15 at NE 23: pass, nothing gained
+- 2:14 2nd and 15 at NE 23: pass, nothing gained
+- 2:05 3rd and 15 at NE 23: pass, 5 yards
+- 1:24 4th and 10 at NE 18: 35-yard field goal, good
+- 1:19 CHI kicks off to NE; NE ball at NE 30
+- *NE ball*
+- 1:19 1st and 10 at NE 30: run, 4 yards
+- 0:40 2nd and 6 at NE 34: pass, nothing gained
+- 0:34 3rd and 6 at NE 34: pass, 14 yards
+- 0:10 1st and 10 at NE 48: run, loss of 4
+
+**Q4** (CHI 9, NE 24)
+
+- *NE ball*
+- 14:31 2nd and 14 at NE 44: run, 6 yards
+- 13:49 3rd and 8 at midfield: pass, 5 yards
+- 13:10 4th and 3 at CHI 45: punt; CHI ball at CHI 14
+- *CHI ball*
+- 13:02 1st and 10 at CHI 14: pass, 13 yards
+- 12:38 1st and 10 at CHI 27: pass, 2 yards
+- 12:09 2nd and 8 at CHI 29: pass, 6 yards
+- 11:31 3rd and 2 at CHI 35: pass, 6 yards
+- 11:13 1st and 10 at CHI 41: run, 1 yard
+- 10:36 2nd and 9 at CHI 42: run, 8 yards
+- 10:14 3rd and 1 at midfield: pass, 7 yards
+- 9:45 1st and 10 at NE 43: pass, 4 yards
+- 9:14 2nd and 6 at NE 39: pass, 7 yards
+- 8:43 1st and 10 at NE 32: pass, nothing gained
+- 8:39 2nd and 10 at NE 32: pass, 18 yards
+- 8:17 1st and 10 at NE 14: pass, 9 yards
+- 7:38 2nd and 3 at NE 7: pass, nothing gained
+- 7:32 3rd and 3 at NE 7: run, 7 yards, **TOUCHDOWN CHI**
+- 7:24 CHI two-point try: no good
+- 7:24 CHI kicks off to NE; NE ball at NE 36
+- *NE ball*
+- 7:20 1st and 10 at NE 36: run, loss of 2
+- 6:37 2nd and 12 at NE 34: run, 18 yards
+- 6:05 1st and 10 at CHI 33: pass, 16 yards
+- 5:25 1st and 10 at CHI 17: run, 4 yards
+- 4:40 2nd and 5 at CHI 12: run, 12 yards
+- 4:30 1st and goal at CHI 2: run, 1 yard, **TOUCHDOWN NE**
+- 4:25 NE extra point: good
+- 4:25 NE kicks off to CHI; CHI ball at CHI 30
+- *CHI ball*
+- 4:25 1st and 10 at CHI 30: pass, 18 yards
+- 4:18 1st and 10 at CHI 48: pass, 9 yards
+- 3:51 2nd and 1 at NE 43: pass, 7 yards
+- 3:28 1st and 10 at NE 36: pass, 3 yards
+- 3:00 2nd and 7 at NE 33: pass, loss of 2
+- 2:39 3rd and 9 at NE 35: pass, 5 yards
+- 2:00 4th and 4 at NE 30: pass, nothing gained, stopped on downs
+- *NE ball*
+- 1:55 1st and 10 at NE 30: kneel
+- 1:15 2nd and 11 at NE 29: kneel
+- 0:37 3rd and 12 at NE 28: kneel
+
+**Final: CHI 15, NE 31**
+
+## Game 2: BUF at DET (week 15; DET favoured by 3.3 on Elo)
+
+**Q1** (DET 0, BUF 0)
+
+- 15:00 BUF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 15:00 1st and 10 at DET 30: run, 5 yards
+- 14:26 2nd and 5 at DET 35: pass, 14 yards
+- 13:45 1st and 10 at DET 49: run, 3 yards
+- 13:10 2nd and 7 at BUF 48: pass, loss of 1
+- 12:27 3rd and 8 at BUF 49: pass, 4 yards
+- 11:43 4th and 4 at BUF 45: punt; BUF ball at BUF 6
+- *BUF ball*
+- 11:35 1st and 10 at BUF 6: run, 22 yards
+- 11:11 1st and 10 at BUF 28: run, 8 yards
+- 10:37 2nd and 2 at BUF 36: run, 7 yards
+- 10:25 1st and 10 at BUF 43: run, 10 yards
+- 9:48 1st and 10 at DET 47: pass, 12 yards
+- 9:03 1st and 10 at DET 35: pass, 6 yards
+- 8:24 2nd and 4 at DET 29: penalty, BUF moves back 5
+- 8:00 2nd and 9 at DET 34: pass, loss of 4
+- 7:14 3rd and 13 at DET 38: pass, 10 yards
+- 6:33 4th and 3 at DET 28: 45-yard field goal, good
+- 6:30 BUF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 6:30 1st and 10 at DET 30: pass, 5 yards
+- 5:42 2nd and 5 at DET 35: pass, 15 yards
+- 5:04 1st and 10 at midfield: pass, 3 yards
+- 4:28 2nd and 7 at BUF 47: pass, nothing gained
+- 4:25 3rd and 7 at BUF 47: pass, nothing gained
+- 4:19 4th and 7 at BUF 47: punt; BUF ball at BUF 6
+- *BUF ball*
+- 4:09 1st and 10 at BUF 6: pass, loss of 1
+- 3:34 2nd and 11 at BUF 5: run, 14 yards
+- 2:50 1st and 10 at BUF 19: run, 3 yards
+- 2:19 2nd and 7 at BUF 22: pass, nothing gained
+- 2:16 3rd and 7 at BUF 22: pass, 8 yards
+- 1:33 1st and 10 at BUF 30: pass, 1 yard
+- 0:56 2nd and 9 at BUF 31: run, 2 yards
+- 0:20 3rd and 7 at BUF 33: run, 8 yards
+
+**Q2** (DET 0, BUF 3)
+
+- *BUF ball*
+- 14:35 1st and 10 at BUF 41: pass, 17 yards
+- 14:05 1st and 10 at DET 42: pass, nothing gained
+- 14:00 2nd and 10 at DET 42: run, 11 yards
+- 13:22 1st and 10 at DET 31: run, 5 yards
+- 13:00 2nd and 5 at DET 26: run, 1 yard
+- 12:18 3rd and 4 at DET 25: pass, 10 yards
+- 11:47 1st and 10 at DET 15: run, loss of 1
+- 11:07 2nd and 11 at DET 16: run, loss of 1
+- 10:28 3rd and 12 at DET 17: pass, 2 yards
+- 9:38 4th and 10 at DET 15: 32-yard field goal, good
+- 9:35 BUF kicks off to DET; DET ball at DET 34
+- *DET ball*
+- 9:29 1st and 10 at DET 34: run, 14 yards
+- 8:54 1st and 10 at DET 48: pass, 8 yards
+- 8:09 2nd and 2 at BUF 44: run, 1 yard
+- 7:32 3rd and 1 at BUF 43: run, 21 yards
+- 7:11 1st and 10 at BUF 22: pass, 22 yards, **TOUCHDOWN DET**
+- 7:05 DET extra point: good
+- 7:05 DET kicks off to BUF; BUF ball at BUF 30
+- *BUF ball*
+- 7:05 1st and 10 at BUF 30: pass, loss of 1
+- 6:18 2nd and 11 at BUF 29: pass, nothing gained
+- 6:13 3rd and 11 at BUF 29: pass, nothing gained
+- 6:09 4th and 11 at BUF 29: punt; DET ball at DET 30
+- *DET ball*
+- 6:02 1st and 10 at DET 30: pass, 1 yard
+- 5:19 2nd and 9 at DET 31: run, 2 yards
+- 4:41 3rd and 7 at DET 33: pass, nothing gained
+- 4:35 4th and 7 at DET 33: punt; BUF ball at BUF 14
+- *BUF ball*
+- 4:23 1st and 10 at BUF 14: pass, nothing gained
+- 3:45 2nd and 10 at BUF 14: pass, 9 yards
+- 3:02 3rd and 1 at BUF 23: run, 1 yard
+- 2:20 1st and 10 at BUF 24: pass, 13 yards
+- 2:00 1st and 10 at BUF 37: pass, 8 yards
+- 1:37 2nd and 2 at BUF 45: pass, 10 yards
+- 1:10 1st and 10 at DET 45: run, 4 yards
+- 0:52 2nd and 6 at DET 41: pass, nothing gained
+- 0:45 3rd and 6 at DET 41: pass, 9 yards
+- 0:23 1st and 10 at DET 32: pass, 26 yards
+- 0:18 1st and goal at DET 6: pass, 1 yard
+- 0:14 2nd and goal at DET 5: pass, 3 yards, **TOUCHDOWN BUF**
+- 0:06 BUF extra point: good
+- 0:06 BUF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 0:06 1st and 10 at DET 30: kneel
+- 0:04 2nd and 11 at DET 29: run, 6 yards
+
+**Q3** (DET 7, BUF 13)
+
+- 15:00 DET kicks off to BUF; BUF ball at BUF 22
+- *BUF ball*
+- 14:55 1st and 10 at BUF 22: run, 15 yards
+- 14:20 1st and 10 at BUF 37: run, 5 yards
+- 13:37 2nd and 5 at BUF 42: run, 7 yards
+- 13:01 1st and 10 at BUF 49: run, 2 yards
+- 12:25 2nd and 8 at DET 49: pass, 49 yards, **TOUCHDOWN BUF**
+- 12:16 BUF extra point: good
+- 12:16 BUF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 12:16 1st and 10 at DET 30: pass, 18 yards
+- 11:46 1st and 10 at DET 48: pass, 13 yards
+- 11:04 1st and 10 at BUF 39: run, loss of 1
+- 10:29 2nd and 11 at BUF 40: pass, nothing gained
+- 10:21 3rd and 11 at BUF 40: pass, 18 yards
+- 9:40 1st and 10 at BUF 22: pass, nothing gained
+- 9:35 2nd and 10 at BUF 22: pass, nothing gained
+- 9:29 3rd and 10 at BUF 22: pass, loss of 8
+- 8:45 4th and 18 at BUF 30: 47-yard field goal, no good
+- *BUF ball*
+- 8:40 1st and 10 at BUF 38: run, 4 yards
+- 7:59 2nd and 6 at BUF 42: run, 9 yards
+- 7:22 1st and 10 at DET 49: pass, 13 yards
+- 6:41 1st and 10 at DET 36: run, 5 yards
+- 6:16 2nd and 5 at DET 31: run, 2 yards
+- 5:39 3rd and 3 at DET 29: pass, 7 yards
+- 4:55 1st and 10 at DET 22: run, 20 yards
+- 4:17 1st and goal at DET 2: penalty, BUF moves up 1
+- 4:11 1st and goal at DET 1: pass, 1 yard, **TOUCHDOWN BUF**
+- 4:07 BUF extra point: good
+- 4:07 BUF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 4:07 1st and 10 at DET 30: run, 7 yards
+- 3:30 2nd and 3 at DET 37: pass, 32 yards
+- 2:55 1st and 10 at BUF 31: pass, 15 yards
+- 2:23 1st and 10 at BUF 16: pass, 9 yards
+- 2:02 1st and goal at BUF 5: run, no gain
+- 1:23 2nd and goal at BUF 5: pass, 3 yards, **TOUCHDOWN DET**
+- 1:17 DET extra point: good
+- 1:17 DET kicks off to BUF; BUF ball at BUF 10
+- *BUF ball*
+- 1:11 1st and 10 at BUF 10: run, no gain
+- 0:34 2nd and 10 at BUF 10: pass, 6 yards
+
+**Q4** (DET 14, BUF 27)
+
+- *BUF ball*
+- 14:49 3rd and 4 at BUF 16: pass, 12 yards
+- 14:03 1st and 10 at BUF 28: pass, 12 yards
+- 13:24 1st and 10 at BUF 40: run, 1 yard
+- 12:51 2nd and 9 at BUF 41: pass, nothing gained
+- 12:46 3rd and 9 at BUF 41: pass, nothing gained
+- 12:41 4th and 9 at BUF 41: punt; DET ball at DET 13
+- *DET ball*
+- 12:31 1st and 10 at DET 13: pass, nothing gained
+- 12:28 2nd and 10 at DET 13: pass, 4 yards
+- 12:00 3rd and 6 at DET 17: run, 3 yards
+- 11:25 4th and 3 at DET 20: pass, nothing gained, stopped on downs
+- *BUF ball*
+- 11:17 1st and 10 at DET 19: pass, 6 yards
+- 10:42 2nd and 1 at DET 10: pass, 7 yards
+- 9:53 1st and goal at DET 3: run, 2 yards
+- 9:16 2nd and goal at DET 1: run, 1 yard, **TOUCHDOWN BUF**
+- 9:12 BUF extra point: good
+- 9:12 BUF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 9:12 1st and 10 at DET 30: run, 1 yard
+- 8:30 2nd and 9 at DET 31: pass, 3 yards
+- 7:50 3rd and 6 at DET 34: pass, loss of 11
+- 7:08 4th and 17 at DET 23: pass, nothing gained, stopped on downs
+- *BUF ball*
+- 7:03 1st and 10 at DET 23: run, 5 yards
+- 6:19 2nd and 5 at DET 18: run, 2 yards, **turnover**; DET ball at DET 16
+- *DET ball*
+- 6:09 1st and 10 at DET 16: pass, nothing gained
+- 6:02 2nd and 10 at DET 16: pass, 5 yards
+- 5:22 3rd and 5 at DET 21: pass, 10 yards
+- 4:56 1st and 10 at DET 31: run, 2 yards
+- 4:18 2nd and 8 at DET 33: penalty, DET moves back 10
+- 4:12 2nd and 18 at DET 23: pass, nothing gained
+- 4:09 3rd and 18 at DET 23: pass, nothing gained
+- 4:02 4th and 18 at DET 23: pass, 9 yards, stopped on downs
+- *BUF ball*
+- 3:54 1st and 10 at DET 32: run, 4 yards
+- 3:09 2nd and 6 at DET 28: run, 8 yards
+- 2:24 1st and 10 at DET 20: run, 5 yards
+- 2:00 2nd and 5 at DET 15: 32-yard field goal, good
+- 1:56 BUF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 1:56 1st and 10 at DET 30: pass, 8 yards
+- 1:45 2nd and 2 at DET 38: pass, 11 yards
+- 1:19 1st and 10 at DET 49: pass, 17 yards
+- 1:10 1st and 10 at BUF 34: pass, 8 yards
+- 1:05 2nd and 2 at BUF 26: pass, nothing gained
+- 1:00 3rd and 2 at BUF 26: pass, 17 yards
+- 0:54 1st and goal at BUF 9: pass, nothing gained
+- 0:47 2nd and goal at BUF 9: run, 2 yards
+- 0:06 3rd and goal at BUF 8: run, 7 yards, **TOUCHDOWN DET**
+- 0:02 DET two-point try: no good
+- 0:02 DET kicks off to BUF; BUF ball at DET 49
+- *BUF ball*
+- 0:01 1st and 10 at DET 49: kneel
+
+**Final: DET 20, BUF 37**
+
+## Game 3: CLE at CIN (week 16; CIN favoured by 8.3 on Elo)
+
+**Q1** (CIN 0, CLE 0)
+
+- 15:00 CLE kicks off to CIN; CIN ball at CIN 30
+- *CIN ball*
+- 15:00 1st and 10 at CIN 30: run, no gain
+- 14:17 2nd and 10 at CIN 30: run, 5 yards
+- 13:44 3rd and 5 at CIN 35: run, 60 yards
+- 12:51 1st and goal at CLE 5: run, 4 yards, **TOUCHDOWN CIN**
+- 12:45 CIN extra point: good
+- 12:45 CIN kicks off to CLE; CLE ball at CLE 10
+- *CLE ball*
+- 12:38 1st and 10 at CLE 10: pass, 6 yards
+- 11:55 2nd and 4 at CLE 16: run, 1 yard
+- 11:12 3rd and 3 at CLE 17: pass, nothing gained
+- 11:06 4th and 3 at CLE 17: punt; CIN ball at CIN 33
+- *CIN ball*
+- 10:58 1st and 10 at CIN 33: penalty, CIN moves up 10
+- 10:57 1st and 10 at CIN 43: pass, 7 yards
+- 10:25 2nd and 3 at midfield: pass, loss of 2
+- 9:37 3rd and 5 at CIN 48: pass, nothing gained
+- 9:32 4th and 5 at CIN 48: punt; CLE ball at CLE 13
+- *CLE ball*
+- 9:27 1st and 10 at CLE 13: pass, nothing gained, **turnover**, **TOUCHDOWN CIN**
+- 9:16 CIN extra point: good
+- 9:16 CIN kicks off to CLE; CLE ball at CLE 30
+- *CLE ball*
+- 9:16 1st and 10 at CLE 30: pass, loss of 8
+- 8:31 2nd and 18 at CLE 22: pass, 6 yards
+- 7:56 3rd and 12 at CLE 28: pass, nothing gained
+- 7:15 4th and 12 at CLE 28: punt; CIN ball at CIN 21
+- *CIN ball*
+- 7:04 1st and 10 at CIN 21: pass, 5 yards
+- 6:28 2nd and 5 at CIN 26: run, 11 yards
+- 5:50 1st and 10 at CIN 37: pass, 16 yards
+- 5:15 1st and 10 at CLE 47: run, 5 yards
+- 4:37 2nd and 5 at CLE 42: run, no gain
+- 4:01 3rd and 5 at CLE 42: pass, 4 yards
+- 3:19 4th and 1 at CLE 38: 55-yard field goal, good
+- 3:14 CIN kicks off to CLE; CLE ball at CLE 30
+- *CLE ball*
+- 3:14 1st and 10 at CLE 30: run, 2 yards
+- 2:35 2nd and 8 at CLE 32: pass, nothing gained
+- 2:31 3rd and 8 at CLE 32: pass, nothing gained
+- 2:21 4th and 8 at CLE 32: punt; CIN ball at CIN 29
+- *CIN ball*
+- 2:10 1st and 10 at CIN 29: pass, 39 yards
+- 1:40 1st and 10 at CLE 32: run, 6 yards
+- 0:58 2nd and 4 at CLE 26: pass, nothing gained
+- 0:54 3rd and 4 at CLE 26: run, 4 yards
+- 0:11 1st and 10 at CLE 22: pass, 8 yards
+
+**Q2** (CIN 17, CLE 0)
+
+- *CIN ball*
+- 14:38 2nd and 2 at CLE 14: run, 4 yards
+- 13:51 1st and goal at CLE 9: pass, 7 yards, **TOUCHDOWN CIN**
+- 13:48 CIN extra point: good
+- 13:48 CIN kicks off to CLE; CLE ball at CLE 24
+- *CLE ball*
+- 13:41 1st and 10 at CLE 24: run, 4 yards
+- 13:11 2nd and 6 at CLE 28: pass, 29 yards
+- 12:27 1st and 10 at CIN 43: penalty, CLE moves up 5
+- 12:27 1st and 5 at CIN 38: pass, 5 yards
+- 12:17 1st and 10 at CIN 33: penalty, CLE moves back 10
+- 11:51 1st and 20 at CIN 43: pass, 16 yards
+- 11:13 2nd and 4 at CIN 27: pass, nothing gained, **turnover**; CIN ball at CLE 11
+- *CIN ball*
+- 10:59 1st and 10 at CLE 11: run, 11 yards, **TOUCHDOWN CIN**
+- 10:52 CIN extra point: good
+- 10:52 CIN kicks off to CLE; CLE ball at CLE 30
+- *CLE ball*
+- 10:52 1st and 10 at CLE 30: pass, nothing gained
+- 10:46 2nd and 10 at CLE 30: pass, 15 yards
+- 10:05 1st and 10 at CLE 45: pass, 5 yards
+- 9:23 2nd and 5 at midfield: run, 4 yards
+- 8:52 3rd and 1 at CIN 46: pass, nothing gained
+- 8:09 4th and 1 at CIN 46: punt, **turnover**
+- 8:00 1st and goal at CIN 6: run, 3 yards, **TOUCHDOWN CLE**
+- 7:55 CLE two-point try: good
+- 7:55 CLE kicks off to CIN; CIN ball at CIN 30
+- *CIN ball*
+- 7:55 1st and 10 at CIN 30: pass, 13 yards
+- 7:19 1st and 10 at CIN 43: run, 4 yards
+- 6:44 2nd and 6 at CIN 47: pass, nothing gained
+- 6:40 3rd and 6 at CIN 47: pass, loss of 10
+- 6:08 4th and 16 at CIN 37: punt; CLE ball at CLE 14
+- *CLE ball*
+- 6:02 1st and 10 at CLE 14: pass, nothing gained
+- 5:57 2nd and 10 at CLE 14: run, 4 yards
+- 5:18 3rd and 6 at CLE 18: pass, loss of 8
+- 4:34 4th and 14 at CLE 10: punt; CIN ball at CIN 43
+- *CIN ball*
+- 4:20 1st and 10 at CIN 43: run, 3 yards
+- 3:45 2nd and 7 at CIN 46: run, 2 yards
+- 3:06 3rd and 5 at CIN 48: pass, nothing gained
+- 3:02 4th and 5 at CIN 48: punt; CLE ball at CLE 22
+- *CLE ball*
+- 2:53 1st and 10 at CLE 22: run, 5 yards
+- 2:21 2nd and 5 at CLE 27: pass, 16 yards
+- 2:00 1st and 10 at CLE 43: pass, nothing gained
+- 1:56 2nd and 10 at CLE 43: pass, 3 yards
+- 1:16 3rd and 7 at CLE 46: pass, loss of 8
+- 1:05 4th and 15 at CLE 38: punt; CIN ball at CIN 22
+- *CIN ball*
+- 0:55 1st and 10 at CIN 22: run, 5 yards
+- 0:37 2nd and 5 at CIN 27: pass, 11 yards
+- 0:16 1st and 10 at CIN 38: pass, 4 yards
+- 0:09 2nd and 6 at CIN 42: penalty, CIN moves up 5
+- 0:05 2nd and 1 at CIN 47: run, 2 yards
+
+**Q3** (CIN 31, CLE 8)
+
+- 15:00 CIN kicks off to CLE; CLE ball at CLE 30
+- *CLE ball*
+- 15:00 1st and 10 at CLE 30: run, 3 yards
+- 14:20 2nd and 7 at CLE 33: run, 3 yards
+- 13:39 3rd and 4 at CLE 36: pass, nothing gained, **turnover**, **TOUCHDOWN CIN**
+- 13:31 CIN extra point: good
+- 13:31 CIN kicks off to CLE; CLE ball at CLE 27
+- *CLE ball*
+- 13:25 1st and 10 at CLE 27: pass, nothing gained
+- 13:18 2nd and 10 at CLE 27: penalty, CLE moves up 5
+- 13:13 1st and 10 at CLE 32: run, 5 yards
+- 12:35 2nd and 5 at CLE 37: pass, 7 yards
+- 12:13 1st and 10 at CLE 44: run, 4 yards
+- 11:36 2nd and 6 at CLE 48: pass, 11 yards
+- 11:11 1st and 10 at CIN 41: run, 13 yards
+- 10:34 1st and 10 at CIN 28: run, no gain
+- 9:49 2nd and 10 at CIN 28: pass, nothing gained
+- 9:44 3rd and 10 at CIN 28: pass, 13 yards
+- 8:58 1st and 10 at CIN 15: run, loss of 4
+- 8:15 2nd and 14 at CIN 19: pass, 10 yards
+- 7:34 3rd and 4 at CIN 9: pass, nothing gained
+- 7:27 4th and 4 at CIN 9: 26-yard field goal, good
+- 7:24 CLE kicks off to CIN; CLE ball at CIN 14
+- *CLE ball*
+- 7:19 1st and 10 at CIN 14: pass, 8 yards
+- 6:47 2nd and 2 at CIN 6: run, 1 yard, **TOUCHDOWN CLE**
+- 6:45 CLE extra point: good
+- 6:45 CLE kicks off to CIN; CIN ball at CIN 30
+- *CIN ball*
+- 6:45 1st and 10 at CIN 30: pass, 9 yards
+- 6:15 2nd and 1 at CIN 39: run, no gain
+- 5:34 3rd and 1 at CIN 39: pass, loss of 6
+- 5:04 4th and 7 at CIN 33: punt; CLE ball at CLE 35
+- *CLE ball*
+- 4:54 1st and 10 at CLE 35: run, 7 yards
+- 4:31 2nd and 3 at CLE 42: pass, 9 yards
+- 3:53 1st and 10 at CIN 49: penalty, CLE moves back 5
+- 3:36 1st and 15 at CLE 46: run, 5 yards
+- 2:58 2nd and 10 at CIN 49: pass, nothing gained
+- 2:54 3rd and 10 at CIN 49: run, 4 yards
+- 2:21 4th and 6 at CIN 45: pass, 3 yards, stopped on downs
+- *CIN ball*
+- 2:14 1st and 10 at CIN 42: run, 5 yards
+- 1:38 2nd and 5 at CIN 47: run, 4 yards
+- 1:01 3rd and 1 at CLE 49: run, 1 yard
+
+**Q4** (CIN 38, CLE 18)
+
+- *CIN ball*
+- 14:48 1st and 10 at CLE 48: pass, 7 yards
+- 14:26 2nd and 3 at CLE 41: run, loss of 1
+- 13:42 3rd and 4 at CLE 42: pass, 42 yards, **TOUCHDOWN CIN**
+- 13:34 CIN extra point: good
+- 13:34 CIN kicks off to CLE; CLE ball at CLE 30
+- *CLE ball*
+- 13:34 1st and 10 at CLE 30: pass, nothing gained
+- 13:29 2nd and 10 at CLE 30: pass, 11 yards
+- 12:57 1st and 10 at CLE 41: run, 1 yard
+- 12:22 2nd and 9 at CLE 42: pass, nothing gained
+- 12:16 3rd and 9 at CLE 42: pass, nothing gained
+- 12:11 4th and 9 at CLE 42: punt; CIN ball at CIN 20
+- *CIN ball*
+- 12:03 1st and 10 at CIN 20: pass, nothing gained
+- 11:59 2nd and 10 at CIN 20: pass, 6 yards
+- 11:25 3rd and 4 at CIN 26: pass, 14 yards
+- 10:41 1st and 10 at CIN 40: run, 3 yards
+- 9:57 2nd and 7 at CIN 43: run, 19 yards
+- 9:09 1st and 10 at CLE 38: run, loss of 1
+- 8:30 2nd and 11 at CLE 39: pass, nothing gained
+- 8:22 3rd and 11 at CLE 39: run, 4 yards
+- 7:44 4th and 7 at CLE 35: 52-yard field goal, good
+- 7:39 CIN kicks off to CLE; CLE ball at CLE 12
+- *CLE ball*
+- 7:31 1st and 10 at CLE 12: pass, 5 yards
+- 7:13 2nd and 5 at CLE 17: run, 3 yards
+- 6:30 3rd and 2 at CLE 20: run, 2 yards
+- 5:57 1st and 10 at CLE 22: pass, 5 yards
+- 5:35 2nd and 5 at CLE 27: pass, 6 yards
+- 5:14 1st and 10 at CLE 33: pass, 5 yards
+- 4:33 2nd and 5 at CLE 38: pass, nothing gained
+- 4:28 3rd and 5 at CLE 38: pass, 27 yards
+- 4:03 1st and 10 at CIN 35: pass, 7 yards
+- 3:41 2nd and 3 at CIN 28: pass, nothing gained
+- 3:36 3rd and 3 at CIN 28: penalty, no change
+- 3:33 3rd and 3 at CIN 28: pass, 28 yards
+- 3:30 1st and goal at CIN 1: pass, 1 yard, **TOUCHDOWN CLE**
+- 3:26 CLE two-point try: good
+- 3:26 CLE kicks off to CIN; CIN ball at CIN 30
+- *CIN ball*
+- 3:26 1st and 10 at CIN 30: run, 6 yards
+- 2:43 2nd and 4 at CIN 36: run, loss of 2
+- 2:02 3rd and 6 at CIN 34: pass, nothing gained
+- 1:57 4th and 6 at CIN 34: punt; CLE ball at CLE 26
+- *CLE ball*
+- 1:48 1st and 10 at CLE 26: pass, 9 yards
+- 1:27 2nd and 1 at CLE 35: pass, nothing gained
+- 1:24 3rd and 1 at CLE 35: run, no gain
+- 0:38 4th and 1 at CLE 35: pass, 9 yards, **turnover**; CIN ball at CLE 31
+- *CIN ball*
+- 0:28 1st and 10 at CLE 31: kneel
+
+**Final: CIN 48, CLE 26**
+
+## Game 4: DET at SF (week 17; DET favoured by 7.0 on Elo)
+
+**Q1** (SF 0, DET 0)
+
+- 15:00 DET kicks off to SF; SF ball at SF 18
+- *SF ball*
+- 14:56 1st and 10 at SF 18: pass, nothing gained
+- 14:52 2nd and 10 at SF 18: pass, 14 yards
+- 14:14 1st and 10 at SF 32: run, 13 yards
+- 13:38 1st and 10 at SF 45: run, 4 yards
+- 13:01 2nd and 6 at SF 49: pass, 10 yards
+- 12:29 1st and 10 at DET 41: pass, 9 yards
+- 11:48 2nd and 1 at DET 32: run, 4 yards
+- 11:15 1st and 10 at DET 28: pass, 8 yards
+- 10:41 2nd and 2 at DET 20: run, 5 yards
+- 10:05 1st and 10 at DET 11: pass, nothing gained
+- 9:59 2nd and 10 at DET 11: pass, nothing gained
+- 9:17 3rd and 10 at DET 11: pass, 11 yards
+- 8:42 4th and 4 at DET 5: 22-yard field goal, good
+- 8:39 SF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 8:39 1st and 10 at DET 30: pass, 9 yards
+- 8:10 2nd and 1 at DET 39: run, 9 yards
+- 7:35 1st and 10 at DET 48: pass, 3 yards
+- 6:57 2nd and 7 at SF 49: run, 9 yards
+- 6:14 1st and 10 at SF 40: run, no gain
+- 5:29 2nd and 10 at SF 40: pass, nothing gained
+- 4:45 3rd and 10 at SF 40: pass, nothing gained, **turnover**; SF ball at SF 42
+- *SF ball*
+- 4:33 1st and 10 at SF 42: run, 12 yards
+- 3:52 1st and 10 at DET 46: run, 6 yards
+- 3:49 2nd and 4 at DET 40: run, 7 yards
+- 3:10 1st and 10 at DET 33: pass, nothing gained
+- 3:04 2nd and 10 at DET 33: run, 9 yards
+- 2:30 3rd and 1 at DET 24: pass, 7 yards
+- 1:48 1st and 10 at DET 17: pass, nothing gained
+- 1:40 2nd and 10 at DET 17: pass, nothing gained
+- 1:34 3rd and 10 at DET 17: pass, nothing gained
+- 1:29 4th and 10 at DET 17: 34-yard field goal, good
+- 1:25 SF kicks off to DET; DET ball at DET 24
+- *DET ball*
+- 1:19 1st and 10 at DET 24: run, 5 yards
+- 0:38 2nd and 5 at DET 29: pass, nothing gained
+- 0:35 3rd and 5 at DET 29: pass, loss of 8
+- 0:02 4th and 13 at DET 21: punt; SF ball at SF 39
+
+**Q2** (SF 6, DET 0)
+
+- *SF ball*
+- 14:55 1st and 10 at SF 39: run, 2 yards
+- 14:18 2nd and 8 at SF 41: pass, 12 yards
+- 13:40 1st and 10 at DET 47: run, 10 yards
+- 13:07 1st and 10 at DET 37: pass, 5 yards
+- 12:34 2nd and 5 at DET 32: run, 3 yards
+- 11:52 3rd and 2 at DET 29: pass, 8 yards
+- 11:32 1st and 10 at DET 21: run, 6 yards
+- 10:52 2nd and 4 at DET 15: run, 10 yards
+- 10:11 1st and goal at DET 8: run, 8 yards, **TOUCHDOWN SF**
+- 10:07 SF extra point: good
+- 10:07 SF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 10:07 1st and 10 at DET 30: pass, nothing gained
+- 10:03 2nd and 10 at DET 30: pass, 11 yards
+- 9:23 1st and 10 at DET 41: run, 4 yards
+- 8:47 2nd and 6 at DET 45: pass, 16 yards
+- 8:10 1st and 10 at SF 39: run, 3 yards
+- 7:33 2nd and 7 at SF 36: pass, 4 yards
+- 6:54 3rd and 3 at SF 32: pass, 8 yards
+- 6:16 1st and 10 at SF 24: pass, 5 yards
+- 5:35 2nd and 5 at SF 19: pass, nothing gained
+- 5:31 3rd and 5 at SF 19: pass, nothing gained
+- 5:26 4th and 5 at SF 19: pass, 19 yards, **TOUCHDOWN DET**
+- 5:20 DET extra point: good
+- 5:20 DET kicks off to SF; SF ball at SF 30
+- *SF ball*
+- 5:20 1st and 10 at SF 30: pass, 21 yards
+- 5:01 1st and 10 at DET 49: run, 21 yards
+- 4:20 1st and 10 at DET 28: run, 1 yard
+- 3:40 2nd and 9 at DET 27: pass, nothing gained
+- 3:35 3rd and 9 at DET 27: pass, 4 yards
+- 3:25 4th and 5 at DET 23: 40-yard field goal, good
+- 3:21 SF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 3:21 1st and 10 at DET 30: pass, 23 yards
+- 2:52 1st and 10 at SF 47: run, 6 yards
+- 2:30 1st and 10 at SF 36: run, 3 yards
+- 2:00 2nd and 7 at SF 33: pass, 19 yards
+- 1:37 1st and 10 at SF 14: pass, 14 yards, **TOUCHDOWN DET**
+- 1:31 DET extra point: good
+- 1:31 DET kicks off to SF; SF ball at SF 30
+- *SF ball*
+- 1:31 1st and 10 at SF 30: pass, nothing gained
+- 1:27 2nd and 10 at SF 30: penalty, SF moves back 5
+- 1:27 2nd and 15 at SF 25: pass, 14 yards
+- 1:22 3rd and 1 at SF 39: run, 6 yards
+- 1:02 1st and 10 at SF 45: pass, 8 yards
+- 0:39 2nd and 2 at DET 47: run, 5 yards
+- 0:35 1st and 10 at DET 42: penalty, SF moves up 5
+- 0:29 1st and 10 at DET 37: spike
+- 0:28 2nd and 10 at DET 37: pass, 24 yards, **TOUCHDOWN SF**
+- 0:20 SF two-point try: good
+- 0:20 SF kicks off to DET; DET ball at DET 25
+- *DET ball*
+- 0:16 1st and 10 at DET 25: kneel
+
+**Q3** (SF 24, DET 14)
+
+- 15:00 SF kicks off to DET; DET ball at DET 22
+- *DET ball*
+- 14:55 1st and 10 at DET 22: run, no gain
+- 14:19 2nd and 10 at DET 22: run, no gain
+- 13:42 3rd and 10 at DET 22: pass, nothing gained
+- 13:05 4th and 10 at DET 22: punt; SF ball at SF 33
+- *SF ball*
+- 12:53 1st and 10 at SF 33: run, 10 yards
+- 12:17 1st and 10 at SF 43: pass, 24 yards
+- 11:33 1st and 10 at DET 33: pass, nothing gained
+- 11:27 2nd and 10 at DET 33: pass, 16 yards
+- 10:49 1st and 10 at DET 17: pass, 7 yards
+- 10:06 2nd and 4 at DET 11: run, 5 yards
+- 9:22 1st and goal at DET 7: run, loss of 1
+- 8:44 2nd and goal at DET 8: run, loss of 2
+- 8:03 3rd and goal at DET 10: pass, 7 yards
+- 7:22 4th and goal at DET 3: 20-yard field goal, good
+- 7:18 SF kicks off to DET; DET ball at DET 24
+- *DET ball*
+- 7:11 1st and 10 at DET 24: run, 13 yards
+- 6:31 1st and 10 at DET 37: run, 9 yards
+- 5:56 2nd and 1 at DET 46: run, no gain
+- 5:11 3rd and 13 at DET 34: pass, 47 yards
+- 4:22 1st and 10 at SF 19: run, 5 yards
+- 3:49 2nd and 5 at SF 14: pass, 6 yards
+- 3:18 3rd and 1 at SF 10: run, 2 yards
+- 2:52 1st and goal at SF 7: run, 7 yards, **TOUCHDOWN DET**
+- 2:49 DET extra point: good
+- 2:49 DET kicks off to SF; SF ball at SF 30
+- *SF ball*
+- 2:49 1st and 10 at SF 30: pass, 6 yards
+- 2:31 2nd and 4 at SF 36: pass, nothing gained
+- 2:25 3rd and 4 at SF 36: pass, 18 yards
+- 1:53 1st and 10 at DET 46: pass, 3 yards
+- 1:10 2nd and 7 at DET 43: run, 15 yards
+- 0:32 1st and 10 at DET 28: run, loss of 2
+- 0:14 2nd and 12 at DET 30: run, 2 yards
+
+**Q4** (SF 27, DET 21)
+
+- *SF ball*
+- 14:35 3rd and 10 at DET 28: pass, nothing gained
+- 14:31 4th and 10 at DET 28: penalty, SF moves back 5
+- 14:31 4th and 15 at DET 33: 50-yard field goal, good
+- 14:28 SF kicks off to DET; DET ball at DET 30
+- *DET ball*
+- 14:28 1st and 10 at DET 30: pass, loss of 8
+- 13:56 2nd and 18 at DET 22: pass, 11 yards
+- 13:15 3rd and 7 at DET 33: run, 1 yard
+- 12:41 4th and 6 at DET 34: punt; SF ball at SF 26
+- *SF ball*
+- 12:32 1st and 10 at SF 26: pass, 15 yards
+- 11:50 1st and 10 at SF 41: pass, 11 yards
+- 11:07 1st and 10 at DET 48: run, no gain
+- 10:27 2nd and 10 at DET 48: run, 3 yards
+- 9:49 3rd and 7 at DET 45: pass, nothing gained
+- 9:44 4th and 7 at DET 45: punt; DET ball at DET 10
+- *DET ball*
+- 9:36 1st and 10 at DET 10: pass, 22 yards
+- 9:19 1st and 10 at DET 32: pass, nothing gained
+- 9:14 2nd and 10 at DET 32: pass, nothing gained
+- 9:08 3rd and 10 at DET 32: pass, 28 yards
+- 8:39 1st and 10 at SF 40: pass, 14 yards
+- 7:59 1st and 10 at SF 26: pass, 17 yards
+- 7:23 1st and goal at SF 9: pass, 6 yards
+- 6:38 2nd and goal at SF 3: run, no gain
+- 5:59 3rd and goal at SF 3: pass, 3 yards, **TOUCHDOWN DET**
+- 5:55 DET extra point: no good
+- 5:55 DET kicks off to SF; SF ball at SF 16
+- *SF ball*
+- 5:51 1st and 10 at SF 16: run, 6 yards
+- 5:14 2nd and 4 at SF 22: run, 2 yards
+- 4:31 3rd and 2 at SF 24: run, 15 yards
+- 4:26 1st and 10 at SF 39: pass, 2 yards
+- 3:41 2nd and 8 at SF 41: run, 2 yards
+- 2:59 3rd and 6 at SF 43: run, 3 yards
+- 2:21 4th and 3 at SF 46: punt; DET ball at DET 15
+- *DET ball*
+- 2:21 1st and 10 at DET 15: pass, 5 yards
+- 2:02 2nd and 5 at DET 20: pass, nothing gained
+- 1:56 3rd and 5 at DET 20: pass, 5 yards
+- 1:41 1st and 10 at DET 25: pass, 15 yards
+- 1:19 1st and 10 at DET 40: run, 14 yards
+- 0:59 1st and 10 at SF 46: pass, nothing gained
+- 0:53 2nd and 10 at SF 46: pass, loss of 10
+- 0:47 3rd and 20 at DET 44: pass, 1 yard
+- 0:28 4th and 19 at DET 45: pass, 20 yards
+- 0:02 1st and 10 at SF 35: run, 12 yards
+
+**Final: SF 30, DET 27**
+
+## Game 5: NYJ at BUF (week 17; BUF favoured by 13.6 on Elo)
+
+**Q1** (BUF 0, NYJ 0)
+
+- 15:00 NYJ kicks off to BUF; NYJ ball at BUF 34
+- *NYJ ball*
+- 14:51 1st and 10 at BUF 34: run, loss of 1
+- 14:15 2nd and 11 at BUF 35: pass, 8 yards
+- 13:36 3rd and 3 at BUF 27: pass, 18 yards
+- 13:11 1st and goal at BUF 9: run, 1 yard
+- 12:33 2nd and goal at BUF 8: pass, 6 yards
+- 11:55 3rd and goal at BUF 2: pass, nothing gained
+- 11:50 4th and goal at BUF 2: pass, 2 yards, **TOUCHDOWN NYJ**
+- 11:45 NYJ extra point: good
+- 11:45 NYJ kicks off to BUF; BUF ball at BUF 30
+- *BUF ball*
+- 11:45 1st and 10 at BUF 30: pass, 17 yards
+- 11:06 1st and 10 at BUF 47: penalty, BUF moves back 10
+- 10:36 1st and 20 at BUF 37: run, 3 yards
+- 9:54 2nd and 17 at BUF 40: pass, 3 yards
+- 9:11 3rd and 14 at BUF 43: pass, loss of 9
+- 8:29 4th and 23 at BUF 34: punt; NYJ ball at NYJ 19
+- *NYJ ball*
+- 8:19 1st and 10 at NYJ 19: run, 6 yards
+- 7:52 2nd and 4 at NYJ 25: run, 2 yards
+- 7:11 3rd and 2 at NYJ 27: run, no gain
+- 6:33 4th and 4 at NYJ 25: punt; BUF ball at BUF 37
+- *BUF ball*
+- 6:23 1st and 10 at BUF 37: pass, nothing gained
+- 6:20 2nd and 10 at BUF 37: pass, 3 yards
+- 5:40 3rd and 7 at BUF 40: run, 16 yards
+- 5:01 1st and 10 at NYJ 44: pass, 17 yards
+- 4:30 1st and 10 at NYJ 27: pass, 8 yards
+- 4:03 2nd and 2 at NYJ 19: run, 1 yard
+- 3:18 3rd and 2 at NYJ 19: run, 3 yards
+- 2:33 1st and 10 at NYJ 15: run, no gain
+- 1:51 2nd and 10 at NYJ 15: run, loss of 4
+- 1:06 3rd and 14 at NYJ 19: run, 3 yards
+- 0:42 1st and goal at NYJ 9: run, 7 yards
+- 0:28 2nd and goal at NYJ 2: pass, 1 yard, **TOUCHDOWN BUF**
+- 0:27 BUF extra point: good
+- 0:27 BUF kicks off to NYJ; NYJ ball at NYJ 25
+- *NYJ ball*
+- 0:27 1st and 10 at NYJ 25: penalty, NYJ moves back 5
+- 0:01 1st and 15 at NYJ 20: run, 4 yards
+
+**Q2** (BUF 7, NYJ 7)
+
+- *NYJ ball*
+- 14:27 2nd and 11 at NYJ 24: run, 3 yards
+- 13:49 3rd and 8 at NYJ 27: penalty, NYJ moves back 5
+- 13:49 3rd and 13 at NYJ 22: pass, 16 yards
+- 13:05 1st and 10 at NYJ 38: pass, nothing gained
+- 12:58 2nd and 10 at NYJ 38: run, 2 yards
+- 12:16 3rd and 8 at NYJ 40: pass, 7 yards
+- 11:24 4th and 1 at NYJ 47: run, no gain, stopped on downs
+- *BUF ball*
+- 11:17 1st and 10 at NYJ 47: pass, loss of 4
+- 10:42 2nd and 14 at BUF 49: pass, 8 yards
+- 10:10 3rd and 6 at NYJ 43: penalty, BUF moves up 5
+- 10:04 1st and 10 at NYJ 38: penalty, BUF moves back 5
+- 9:42 1st and 15 at NYJ 43: pass, 5 yards
+- 9:00 2nd and 10 at NYJ 38: pass, nothing gained
+- 8:56 3rd and 10 at NYJ 38: pass, 8 yards
+- 8:26 4th and 2 at NYJ 30: 47-yard field goal, good
+- 8:21 BUF kicks off to NYJ; NYJ ball at NYJ 26
+- *NYJ ball*
+- 8:15 1st and 10 at NYJ 26: pass, 22 yards
+- 7:35 1st and 10 at NYJ 48: run, 14 yards
+- 6:56 1st and 10 at BUF 38: run, 9 yards
+- 6:28 1st and 10 at BUF 15: pass, nothing gained
+- 6:25 2nd and 10 at BUF 15: pass, 4 yards
+- 5:49 3rd and 7 at BUF 12: penalty, NYJ moves up 6
+- 5:44 3rd and 1 at BUF 6: run, 1 yard, **TOUCHDOWN NYJ**
+- 5:41 NYJ extra point: good
+- 5:41 NYJ kicks off to BUF; BUF ball at BUF 30
+- *BUF ball*
+- 5:41 1st and 10 at BUF 30: run, no gain
+- 4:57 2nd and 10 at BUF 30: pass, 13 yards
+- 4:26 1st and 10 at BUF 43: pass, 46 yards
+- 3:53 1st and 10 at NYJ 11: run, 11 yards, **TOUCHDOWN BUF**
+- 3:44 BUF extra point: no good
+- 3:44 BUF kicks off to NYJ; NYJ ball at NYJ 30
+- *NYJ ball*
+- 3:44 1st and 10 at NYJ 30: pass, 1 yard
+- 3:04 2nd and 9 at NYJ 31: run, 7 yards
+- 2:12 3rd and 2 at NYJ 38: run, 32 yards
+- 2:00 1st and 10 at BUF 30: pass, 7 yards
+- 1:25 2nd and 3 at BUF 23: pass, 12 yards
+- 1:17 1st and 10 at BUF 11: pass, 11 yards, **TOUCHDOWN NYJ**
+- 1:12 NYJ extra point: good
+- 1:12 NYJ kicks off to BUF; BUF ball at BUF 30
+- *BUF ball*
+- 1:12 1st and 10 at BUF 30: pass, 7 yards
+- 0:47 2nd and 3 at BUF 37: pass, 18 yards
+- 0:16 1st and 10 at NYJ 45: pass, loss of 9
+
+**Q3** (BUF 16, NYJ 21)
+
+- 15:00 BUF kicks off to NYJ; NYJ ball at NYJ 30
+- *NYJ ball*
+- 15:00 1st and 10 at NYJ 30: run, no gain
+- 14:17 2nd and 10 at NYJ 30: run, 2 yards
+- 13:39 3rd and 8 at NYJ 32: pass, 11 yards
+- 13:03 1st and 10 at NYJ 43: run, 1 yard
+- 12:27 2nd and 9 at NYJ 44: run, 20 yards
+- 11:42 1st and 10 at BUF 36: run, 2 yards
+- 11:03 2nd and 8 at BUF 34: run, 1 yard
+- 10:21 3rd and 7 at BUF 33: pass, nothing gained
+- 10:12 4th and 7 at BUF 33: 50-yard field goal, no good
+- *BUF ball*
+- 10:11 1st and 10 at BUF 42: run, no gain
+- 9:35 2nd and 10 at BUF 42: pass, nothing gained
+- 9:29 3rd and 10 at BUF 42: penalty, BUF moves up 5
+- 9:04 1st and 10 at BUF 47: pass, nothing gained
+- 8:59 2nd and 10 at BUF 47: pass, nothing gained
+- 8:53 3rd and 10 at BUF 47: pass, 14 yards
+- 8:08 1st and 10 at NYJ 39: pass, 12 yards
+- 7:25 1st and 10 at NYJ 27: pass, 7 yards
+- 6:54 2nd and 3 at NYJ 20: penalty, BUF moves up 10
+- 6:50 1st and goal at NYJ 10: run, no gain
+- 6:09 2nd and goal at NYJ 10: run, 4 yards
+- 5:24 3rd and goal at NYJ 5: pass, nothing gained
+- 5:20 4th and goal at NYJ 5: penalty, BUF moves up 3
+- 5:20 4th and goal at NYJ 2: pass, nothing gained, stopped on downs
+- *NYJ ball*
+- 5:12 1st and 10 at NYJ 2: pass, 33 yards
+- 5:08 1st and 10 at NYJ 35: pass, 9 yards
+- 4:36 2nd and 1 at NYJ 44: run, no gain
+- 3:54 3rd and 1 at NYJ 44: run, 2 yards
+- 3:19 1st and 10 at NYJ 46: pass, 7 yards
+- 2:40 2nd and 3 at BUF 47: run, 11 yards
+- 2:03 1st and 10 at BUF 36: pass, nothing gained
+- 1:59 2nd and 10 at BUF 36: pass, nothing gained
+- 1:53 3rd and 10 at BUF 36: pass, 5 yards
+- 1:46 4th and 5 at BUF 31: punt; BUF ball at BUF 20
+- *BUF ball*
+- 1:40 1st and 10 at BUF 20: pass, nothing gained
+- 1:35 2nd and 10 at BUF 20: run, 5 yards
+- 1:06 3rd and 5 at BUF 25: pass, nothing gained
+- 0:35 4th and 5 at BUF 25: punt; NYJ ball at NYJ 45
+- *NYJ ball*
+- 0:22 1st and 10 at NYJ 45: pass, nothing gained
+- 0:18 2nd and 10 at NYJ 45: pass, nothing gained
+- 0:12 3rd and 10 at NYJ 45: pass, 9 yards
+
+**Q4** (BUF 16, NYJ 21)
+
+- *NYJ ball*
+- 14:29 4th and 1 at BUF 46: punt; BUF ball at BUF 2
+- *BUF ball*
+- 14:21 1st and 10 at BUF 2: pass, 23 yards
+- 13:50 1st and 10 at BUF 25: pass, 2 yards
+- 13:12 2nd and 8 at BUF 27: pass, 17 yards
+- 12:36 1st and 10 at BUF 44: pass, nothing gained
+- 12:32 2nd and 10 at BUF 44: pass, 16 yards
+- 11:57 1st and 10 at NYJ 40: pass, 19 yards
+- 11:14 1st and 10 at NYJ 21: run, no gain
+- 10:38 2nd and 10 at NYJ 21: run, 7 yards
+- 10:13 3rd and 3 at NYJ 14: pass, nothing gained
+- 10:09 4th and 3 at NYJ 14: 31-yard field goal, good
+- 10:06 BUF kicks off to NYJ; NYJ ball at NYJ 30
+- *NYJ ball*
+- 10:06 1st and 10 at NYJ 30: run, 2 yards
+- 9:30 2nd and 8 at NYJ 32: pass, loss of 7
+- 9:03 3rd and 15 at NYJ 25: pass, 10 yards
+- 8:20 4th and 5 at NYJ 35: punt; BUF ball at BUF 28
+- *BUF ball*
+- 8:10 1st and 10 at BUF 28: run, no gain
+- 7:27 2nd and 10 at BUF 28: pass, 29 yards
+- 6:52 1st and 10 at BUF 42: run, 1 yard
+- 6:16 2nd and 9 at BUF 43: pass, 14 yards
+- 5:37 1st and 10 at NYJ 43: pass, 2 yards
+- 4:52 2nd and 8 at NYJ 41: pass, 19 yards
+- 4:46 1st and 10 at NYJ 22: pass, nothing gained
+- 4:40 2nd and 10 at NYJ 22: pass, 5 yards
+- 4:35 3rd and 5 at NYJ 17: pass, loss of 2
+- 3:49 4th and 7 at NYJ 19: 36-yard field goal, good
+- 3:45 BUF kicks off to NYJ; NYJ ball at NYJ 30
+- *NYJ ball*
+- 3:45 1st and 10 at NYJ 30: pass, nothing gained
+- 3:41 2nd and 10 at NYJ 30: pass, nothing gained
+- 3:37 3rd and 10 at NYJ 30: penalty, NYJ moves back 5
+- 3:37 3rd and 15 at NYJ 25: pass, nothing gained
+- 3:32 4th and 15 at NYJ 25: punt; BUF ball at BUF 37
+- *BUF ball*
+- 3:26 1st and 10 at BUF 37: run, 8 yards
+- 2:32 2nd and 2 at BUF 45: run, 9 yards
+- 2:00 1st and 10 at NYJ 46: run, 7 yards
+- 1:54 2nd and 3 at NYJ 39: run, no gain
+- 1:47 3rd and 3 at NYJ 39: run, 2 yards
+- 1:03 4th and 1 at NYJ 37: 54-yard field goal, good
+- 0:59 BUF kicks off to NYJ; NYJ ball at NYJ 30
+- *NYJ ball*
+- 0:59 1st and 10 at NYJ 30: penalty, NYJ moves up 5
+- 0:50 1st and 10 at NYJ 35: pass, 12 yards
+- 0:34 1st and 10 at NYJ 47: spike
+- 0:33 2nd and 10 at NYJ 47: pass, nothing gained
+- 0:31 3rd and 10 at NYJ 47: penalty, NYJ moves up 5
+- 0:26 1st and 10 at BUF 48: pass, nothing gained, **turnover**; BUF ball at BUF 48
+- *BUF ball*
+- 0:24 1st and 10 at BUF 48: kneel
+
+**Final: BUF 25, NYJ 21**

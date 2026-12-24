@@ -1,0 +1,68 @@
+ok   real records give the real margin and total: 0 of 4927 games
+--- 2014: 4000 games, 165.3 rows a game, p_xp 0.991
+ok   the clock never runs backwards: 0 
+ok   each row's clock is the last one less the time used: 0 
+ok   the margin at each snap is the points so far: 0 
+ok   possession changes only when flagged: 0 
+ok   a change of possession starts first down: 0 
+ok   a first down resets the down: 0 
+ok   downs stay in 1..4: 0 
+ok   field spot stays in 1..99: 0 
+ok   to go never passes the goal: 0 
+ok   a touchdown is followed by a conversion: 0 
+ok   a conversion is followed by the other side receiving a kickoff: 0 
+ok   a field goal is followed by a kickoff to the other side: 0 
+ok   every half opens with a kickoff: 0 
+ok   the other side receives the second half: 0 
+ok   halves start at the right clock: 0 
+ok   overtime happens exactly when tied after four quarters: 0 (190 overtime games)
+ok   no tie without overtime: 0 
+     overtime ties 6.8%, punts after fourth down 5 on other downs
+ok   points-values add to the margin: 0 
+     widening level used, scrimmage (share): 0:0.487 1:0.095 2:0.079 3:0.100 4:0.039 5:0.097 6:0.039 7:0.039 8:0.021 9:0.004 10:0.001
+     total 43.5, home margin -0.16, margin sd 17.9
+--- 2019: 4000 games, 167.2 rows a game, p_xp 0.940
+ok   the clock never runs backwards: 0 
+ok   each row's clock is the last one less the time used: 0 
+ok   the margin at each snap is the points so far: 0 
+ok   possession changes only when flagged: 0 
+ok   a change of possession starts first down: 0 
+ok   a first down resets the down: 0 
+ok   downs stay in 1..4: 0 
+ok   field spot stays in 1..99: 0 
+ok   to go never passes the goal: 0 
+ok   a touchdown is followed by a conversion: 0 
+ok   a conversion is followed by the other side receiving a kickoff: 0 
+ok   a field goal is followed by a kickoff to the other side: 0 
+ok   every half opens with a kickoff: 0 
+ok   the other side receives the second half: 0 
+ok   halves start at the right clock: 0 
+ok   overtime happens exactly when tied after four quarters: 0 (179 overtime games)
+ok   no tie without overtime: 0 
+     overtime ties 16.8%, punts after fourth down 4 on other downs
+ok   points-values add to the margin: 0 
+     widening level used, scrimmage (share): 0:0.480 1:0.094 2:0.078 3:0.107 4:0.039 5:0.097 6:0.039 7:0.038 8:0.022 9:0.003 10:0.001
+     total 45.5, home margin 0.14, margin sd 16.5
+--- 2024: 4000 games, 164.2 rows a game, p_xp 0.940
+ok   the clock never runs backwards: 0 
+ok   each row's clock is the last one less the time used: 0 
+ok   the margin at each snap is the points so far: 0 
+ok   possession changes only when flagged: 0 
+ok   a change of possession starts first down: 0 
+ok   a first down resets the down: 0 
+ok   downs stay in 1..4: 0 
+ok   field spot stays in 1..99: 0 
+ok   to go never passes the goal: 0 
+ok   a touchdown is followed by a conversion: 0 
+ok   a conversion is followed by the other side receiving a kickoff: 0 
+ok   a field goal is followed by a kickoff to the other side: 0 
+ok   every half opens with a kickoff: 0 
+ok   the other side receives the second half: 0 
+ok   halves start at the right clock: 0 
+ok   overtime happens exactly when tied after four quarters: 0 (175 overtime games)
+ok   no tie without overtime: 0 
+     overtime ties 12.0%, punts after fourth down 0 on other downs
+ok   points-values add to the margin: 0 
+     widening level used, scrimmage (share): 0:0.471 1:0.097 2:0.084 3:0.104 4:0.039 5:0.098 6:0.044 7:0.039 8:0.021 9:0.004 10:0.001
+     total 45.4, home margin -0.08, margin sd 16.2
+all passed

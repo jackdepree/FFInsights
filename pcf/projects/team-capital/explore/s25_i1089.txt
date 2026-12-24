@@ -1,0 +1,71 @@
+veteran seasons on a deal signed earlier, in force, with a B forecast: 1938 | test seasons 2021-2024: 1643
+  by season and deal age (1, 2, 3+): {2020: [295, 0, 0], 2021: [237, 127, 0], 2022: [255, 103, 49], 2023: [286, 93, 55], 2024: [272, 107, 59]}
+  surprise: sd 1.98 cap points, mean +1.15; correlation with last season's snaps +0.33
+
+planted checks (first): [all, one-season-old, older] gains in % of squared error
+  [ridge, snap share] nothing planted (surprise shuffled within position and season, 19): all mean -0.14% range -0.53 to +0.22; real +0.43% beats 19 of 19; one-season-old beats 19 of 19
+      planted on shuffled surprise (+0.1 sd of the outcome per sd of surprise): all ages +2.94 / +2.85 / +3.07; one-season-old deals only +1.33 / +1.84 / +0.54
+  [ridge, value (position sd)] nothing planted (surprise shuffled within position and season, 19): all mean +0.02% range -0.11 to +0.15; real +0.33% beats 19 of 19; one-season-old beats 19 of 19
+      planted on shuffled surprise (+0.1 sd of the outcome per sd of surprise): all ages +0.53 / +0.20 / +0.94; one-season-old deals only -0.12 / -0.20 / -0.02
+  [gbm, snap share] nothing planted (surprise shuffled within position and season, 19): all mean -0.07% range -1.59 to +0.80; real +1.37% beats 19 of 19; one-season-old beats 19 of 19
+      planted on shuffled surprise (+0.1 sd of the outcome per sd of surprise): all ages +3.94 / +3.15 / +5.01; one-season-old deals only +1.37 / +1.41 / +1.32
+  [gbm, value (position sd)] nothing planted (surprise shuffled within position and season, 19): all mean -0.02% range -0.73 to +1.37; real -0.49% beats 3 of 19; one-season-old beats 12 of 19
+      planted on shuffled surprise (+0.1 sd of the outcome per sd of surprise): all ages +0.54 / -0.29 / +1.63; one-season-old deals only +0.25 / -0.10 / +0.71
+
+I1089 (pass: the surprise adds, interval above zero and beyond shuffled; stale: one-season-old gain above older, interval above zero)
+
+  [ridge, snap share, rival as written; R2 0.482] all: +0.43% (-1.05 to +1.82); by season 2021:-0.3, 2022:+1.1, 2023:+3.0, 2024:-2.1
+      one season old: +0.80% (-1.03 to +2.80), n 1050
+      two: +0.49% (-1.71 to +2.78), n 430
+      three or more: -1.89% (-5.78 to +1.77), n 163
+      stale test, one-season-old gain less older: +0.91 points (-1.57 to +3.67)
+
+  [ridge, snap share, rival stricter: + last season's value and age now; R2 0.485] all: +0.54% (-0.85 to +1.89); by season 2021:-0.3, 2022:+1.0, 2023:+3.2, 2024:-1.7
+      one season old: +1.02% (-0.70 to +2.97), n 1050
+      two: +0.19% (-1.96 to +2.45), n 430
+      three or more: -1.23% (-5.50 to +2.43), n 163
+      stale test, one-season-old gain less older: +1.19 points (-1.36 to +3.93)
+
+  [ridge, value (position sd), rival as written; R2 0.124] all: +0.33% (-0.24 to +0.90); by season 2021:+0.4, 2022:+0.8, 2023:+0.1, 2024:+0.2
+      one season old: +0.79% (+0.15 to +1.48), n 1050
+      two: +0.09% (-0.78 to +0.98), n 430
+      three or more: -0.94% (-2.30 to +0.49), n 163
+      stale test, one-season-old gain less older: +1.03 points (+0.10 to +2.06)
+
+  [ridge, value (position sd), rival stricter: + last season's value and age now; R2 0.155] all: +0.35% (-0.21 to +0.86); by season 2021:+0.4, 2022:+0.7, 2023:+0.2, 2024:+0.1
+      one season old: +0.93% (+0.33 to +1.56), n 1050
+      two: -0.08% (-0.98 to +0.80), n 430
+      three or more: -1.02% (-2.45 to +0.43), n 163
+      stale test, one-season-old gain less older: +1.31 points (+0.38 to +2.35)
+
+  [gbm, snap share, rival as written; R2 0.491] all: +1.37% (+0.04 to +2.52); by season 2021:+1.6, 2022:+1.6, 2023:+3.0, 2024:-0.6
+      one season old: +2.70% (+0.89 to +4.65), n 1050
+      two: -0.35% (-2.38 to +1.79), n 430
+      three or more: -0.78% (-4.37 to +2.57), n 163
+      stale test, one-season-old gain less older: +3.15 points (+0.60 to +5.85)
+
+  [gbm, snap share, rival stricter: + last season's value and age now; R2 0.493] all: +1.87% (+0.52 to +3.05); by season 2021:+2.1, 2022:+2.4, 2023:+2.9, 2024:+0.2
+      one season old: +2.53% (+0.68 to +4.59), n 1050
+      two: +1.80% (-0.19 to +3.77), n 430
+      three or more: -2.13% (-6.18 to +1.72), n 163
+      stale test, one-season-old gain less older: +1.60 points (-1.09 to +4.68)
+
+  [gbm, value (position sd), rival as written; R2 0.123] all: -0.49% (-1.67 to +0.65); by season 2021:-0.4, 2022:+0.3, 2023:-0.6, 2024:-1.2
+      one season old: +0.17% (-1.27 to +1.57), n 1050
+      two: -1.58% (-3.99 to +0.42), n 430
+      three or more: -0.87% (-3.00 to +1.12), n 163
+      stale test, one-season-old gain less older: +1.53 points (-0.60 to +3.85)
+
+  [gbm, value (position sd), rival stricter: + last season's value and age now; R2 0.134] all: +0.51% (-0.65 to +1.66); by season 2021:+2.0, 2022:+1.2, 2023:+0.3, 2024:-1.3
+      one season old: +1.37% (-0.12 to +2.76), n 1050
+      two: -1.20% (-3.39 to +0.77), n 430
+      three or more: +0.94% (-1.86 to +4.12), n 163
+      stale test, one-season-old gain less older: +1.91 points (-0.19 to +4.10)
+
+variant: latest earlier deal even if it has run out (a one-year deal counts as one season old)
+  [ridge, snap share] all +1.77% (+0.92 to +2.62); one-season-old +1.61% (+0.58 to +2.51); stale -0.52 (-2.49 to +1.37); rows 6514
+  [ridge, value (position sd)] all +0.68% (+0.30 to +1.07); one-season-old +0.97% (+0.55 to +1.41); stale +0.79 (-0.07 to +1.61); rows 6514
+  [gbm, snap share] all +1.70% (+0.84 to +2.66); one-season-old +1.63% (+0.49 to +2.62); stale -0.24 (-2.08 to +1.97); rows 6514
+  [gbm, value (position sd)] all +0.82% (-0.01 to +1.61); one-season-old +1.29% (+0.41 to +2.15); stale +1.37 (-0.34 to +3.26); rows 6514
+
+snap share above the rival's forecast, by fifth of the surprise (low to high): [-0.04, -0.004, -0.014, 0.009, 0.029] | mean surprise [-0.84, 0.01, 0.72, 1.84, 4.42]

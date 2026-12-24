@@ -1,0 +1,62 @@
+Season-to-season noise, real 2012-2018 (the final look uses 2012-2024 pairs).
+
+check / measure                  2012     2013     2014     2015     2016     2017     2018    sigma
+Scores: threshold 1.38 (95th percentile of the gaps), median gap 0.99
+  total_mean                   45.512   46.816   45.176   45.625   45.551   43.438   46.688    1.582
+  total_sd                     13.896   14.394   13.758   13.544   13.328   14.113   14.679    0.670
+  margin_size                  12.152   11.293   12.668   11.062   10.230   11.812   11.094    1.139
+  by3                           0.133    0.148    0.113    0.168    0.125    0.164    0.172    0.033
+  by7                           0.102    0.086    0.062    0.102    0.109    0.062    0.098    0.027
+  blowout                       0.293    0.266    0.305    0.234    0.211    0.270    0.215    0.052
+Comebacks: threshold 1.38 (95th percentile of the gaps), median gap 0.95
+  half_3                        0.243    0.232    0.242    0.223    0.186    0.154    0.182    0.050
+  half_7                        0.134    0.171    0.158    0.129    0.160    0.101    0.113    0.037
+  half_10                       0.095    0.136    0.135    0.096    0.124    0.031    0.096    0.051
+  half_14                       0.034    0.117    0.083    0.062    0.075    0.055    0.042    0.040
+  half_17                       0.049    0.091    0.114    0.043    0.036    0.029    0.022    0.048
+  q4_3                          0.155    0.161    0.148    0.169    0.147    0.104    0.165    0.031
+  q4_7                          0.111    0.101    0.091    0.065    0.102    0.065    0.110    0.028
+  q4_10                         0.062    0.077    0.079    0.048    0.071    0.041    0.047    0.022
+  q4_14                         0.000    0.025    0.024    0.012    0.025    0.023    0.047    0.020
+  q4_17                         0.000    0.000    0.000    0.019    0.000    0.000    0.035    0.020
+Drives: threshold 1.50 (95th percentile of the gaps), median gap 0.87
+  end_td                        0.196    0.199    0.202    0.204    0.211    0.192    0.226    0.016
+  end_fg                        0.143    0.141    0.141    0.141    0.146    0.148    0.141    0.004
+  end_missed                    0.028    0.022    0.027    0.026    0.027    0.027    0.025    0.003
+  end_punt                      0.405    0.405    0.397    0.403    0.395    0.409    0.382    0.013
+  end_turnover                  0.130    0.128    0.124    0.120    0.114    0.117    0.118    0.008
+  end_downs                     0.032    0.035    0.037    0.036    0.034    0.038    0.037    0.003
+  end_half                      0.065    0.067    0.068    0.068    0.069    0.068    0.070    0.002
+  drive_plays                   5.525    5.445    5.573    5.558    5.627    5.525    5.645    0.096
+  drive_minutes                 2.583    2.513    2.606    2.598    2.649    2.613    2.699    0.081
+  drives_game                  23.250   23.891   22.977   23.176   22.723   22.934   22.297    0.696
+Big plays and turnovers: threshold 1.26 (95th percentile of the gaps), median gap 0.96
+  big_mean                      3.779    3.857    3.816    3.961    3.723    3.643    3.969    0.169
+  big_bunch                     0.925    1.016    0.895    0.858    0.883    0.992    1.067    0.110
+  big_none                      0.020    0.033    0.023    0.016    0.020    0.020    0.025    0.008
+  big_many                      0.188    0.195    0.172    0.197    0.172    0.162    0.240    0.037
+  tov_mean                      1.551    1.584    1.471    1.449    1.357    1.371    1.355    0.132
+  tov_bunch                     1.245    1.110    1.017    1.066    1.159    1.102    1.080    0.104
+  tov_none                      0.240    0.229    0.250    0.260    0.297    0.275    0.279    0.034
+  tov_many                      0.203    0.219    0.219    0.191    0.172    0.170    0.168    0.032
+Late game: threshold 1.36 (95th percentile of the gaps), median gap 0.99
+  lead_run                      0.750    0.726    0.728    0.700    0.706    0.735    0.718    0.024
+  lead_nohuddle                 0.010    0.051    0.027    0.044    0.029    0.016    0.007    0.024
+  lead_seconds                 28.022   28.360   27.859   27.184   27.091   28.627   27.532    0.817
+  trail_run                     0.197    0.190    0.186    0.172    0.192    0.185    0.199    0.013
+  trail_nohuddle                0.147    0.204    0.234    0.243    0.231    0.206    0.201    0.045
+  trail_seconds                18.331   18.023   18.549   18.271   18.761   18.356   19.120    0.511
+
+Seed wobble, B over 2012-2018, 50 games a matchup, 5 seeds:
+  Scores                     distance sd 0.0158 (1.1% of threshold); worst measure total_sd sd 0.041 sigma
+  Comebacks                  distance sd 0.0155 (1.1% of threshold); worst measure q4_3 sd 0.045 sigma
+  Drives                     distance sd 0.0205 (1.4% of threshold); worst measure end_fg sd 0.072 sigma
+  Big plays and turnovers    distance sd 0.0121 (1.0% of threshold); worst measure big_none sd 0.043 sigma
+  Late game                  distance sd 0.0118 (0.9% of threshold); worst measure lead_seconds sd 0.037 sigma
+
+Seed wobble, B over 2012-2018, 200 games a matchup, 5 seeds:
+  Scores                     distance sd 0.0053 (0.4% of threshold); worst measure margin_size sd 0.020 sigma
+  Comebacks                  distance sd 0.0065 (0.5% of threshold); worst measure q4_3 sd 0.024 sigma
+  Drives                     distance sd 0.0078 (0.5% of threshold); worst measure end_downs sd 0.021 sigma
+  Big plays and turnovers    distance sd 0.0086 (0.7% of threshold); worst measure tov_many sd 0.024 sigma
+  Late game                  distance sd 0.0066 (0.5% of threshold); worst measure lead_seconds sd 0.020 sigma

@@ -1,0 +1,43 @@
+how thin the contracts are (veterans on a deal signed earlier and still in force):
+  2013: 384 players (318 played), against 1754 players with a snap that season
+  2014: 478 players (346 played), against 1816 players with a snap that season
+  2015: 579 players (400 played), against 1824 players with a snap that season
+  2016: 672 players (406 played), against 1848 players with a snap that season
+  2017: 875 players (476 played), against 1855 players with a snap that season
+
+planted checks (first)
+  [ridge, as written] nothing planted (pay shuffled within position and season, 19): mean +2.59%, range +1.32 to +4.46; real +18.24% beats 19 of 19
+  [ridge, with the season's level] nothing planted (pay shuffled within position and season, 19): mean +0.63%, range +0.02 to +0.85; real +25.05% beats 19 of 19
+  [ridge] planted +0.05 of season snaps per sd of pay unexplained by last season's snaps: on the real pay +25.05% -> +34.51%; on shuffled pay (real effect removed) +0.72% -> +2.78%; the planted part is worth about +2.1%
+  [ridge] planted +0.1 of season snaps per sd of pay unexplained by last season's snaps: on the real pay +25.05% -> +42.53%; on shuffled pay (real effect removed) +0.72% -> +8.17%; the planted part is worth about +7.9%
+  [gbm, as written] nothing planted (pay shuffled within position and season, 19): mean -0.21%, range -1.51 to +1.24; real +13.02% beats 19 of 19
+  [gbm, with the season's level] nothing planted (pay shuffled within position and season, 19): mean -0.94%, range -2.34 to +0.43; real +5.76% beats 19 of 19
+  [gbm] planted +0.05 of season snaps per sd of pay unexplained by last season's snaps: on the real pay +5.76% -> +11.81%; on shuffled pay (real effect removed) -0.09% -> +2.98%; the planted part is worth about +3.3%
+  [gbm] planted +0.1 of season snaps per sd of pay unexplained by last season's snaps: on the real pay +5.76% -> +17.74%; on shuffled pay (real effect removed) -0.09% -> +11.81%; the planted part is worth about +12.0%
+
+I1141 (pass: interval above zero, beyond shuffled pay; judged on the fit with the lower baseline error)
+  [ridge] baseline as written (R2 0.256, 2604 rows): +18.24% of squared error (90% +15.35 to +21.27); RMSE 0.3068 -> 0.2774 of season snaps; by season 2014:+19.3, 2015:+17.5, 2016:+17.5, 2017:+18.6
+      played last season: +12.69% (+9.72 to +16.16)
+      corners: +22.19% (+13.63 to +31.17)
+  [ridge] baseline with the season's level (R2 0.081, 2604 rows): +25.05% of squared error (90% +23.25 to +26.92); RMSE 0.3411 -> 0.2953 of season snaps; by season 2014:+19.0, 2015:+26.4, 2016:+18.7, 2017:+32.2
+      played last season: +23.10% (+20.98 to +25.36)
+      corners: +27.41% (+21.11 to +33.95)
+  [ridge] baseline richer: + games, both seasons' value, snaps by position (R2 0.351, 2604 rows): +12.13% of squared error (90% +9.73 to +14.53); RMSE 0.2865 -> 0.2686 of season snaps; by season 2014:+19.0, 2015:+7.4, 2016:+6.9, 2017:+13.6
+      played last season: +10.51% (+8.03 to +13.16)
+      corners: +13.90% (+6.10 to +22.11)
+  [gbm] baseline as written (R2 0.317, 2604 rows): +13.02% of squared error (90% +10.60 to +15.44); RMSE 0.2941 -> 0.2743 of season snaps; by season 2014:+14.6, 2015:+11.4, 2016:+11.1, 2017:+15.0
+      played last season: +7.56% (+5.19 to +10.02)
+      corners: +11.46% (+4.04 to +18.32)
+  [gbm] baseline with the season's level (R2 0.423, 2604 rows): +5.76% of squared error (90% +3.54 to +7.90); RMSE 0.2702 -> 0.2623 of season snaps; by season 2014:+14.2, 2015:+4.2, 2016:-1.6, 2017:+3.6
+      played last season: +5.12% (+2.94 to +7.51)
+      corners: +5.24% (-0.92 to +11.91)
+  [gbm] baseline richer: + games, both seasons' value, snaps by position (R2 0.420, 2604 rows): +5.93% of squared error (90% +3.76 to +8.09); RMSE 0.2709 -> 0.2627 of season snaps; by season 2014:+14.6, 2015:+3.7, 2016:-1.0, 2017:+3.7
+      played last season: +5.17% (+3.09 to +7.48)
+      corners: +5.63% (-0.55 to +11.84)
+  judged fit (lower error on the as-written baseline): gbm
+  by season's contract pool: 2013: mean share 0.50, played 83%, median cap share 4.10; 2014: mean share 0.41, played 72%, median cap share 3.20; 2015: mean share 0.36, played 69%, median cap share 2.80; 2016: mean share 0.30, played 60%, median cap share 2.30; 2017: mean share 0.25, played 54%, median cap share 1.30
+  [gbm, level] deals under 1% of the cap: +20.66% (+15.04 to +26.39), 934 rows
+  [gbm, level] 1% to 3%: +6.97% (+3.30 to +11.08), 537 rows
+  [gbm, level] 3% or more: +1.03% (-1.73 to +4.11), 1133 rows
+  [ridge] variant: latest earlier deal even if it has run out: +24.88% of squared error (90% +23.84 to +25.97); RMSE 0.2610 -> 0.2262 of season snaps; by season 2014:+31.0, 2015:+29.2, 2016:+26.6, 2017:+4.9
+  [gbm] variant: latest earlier deal even if it has run out: +12.10% of squared error (90% +9.82 to +14.37); RMSE 0.2057 -> 0.1929 of season snaps; by season 2014:+30.3, 2015:+7.4, 2016:-5.6, 2017:+1.5

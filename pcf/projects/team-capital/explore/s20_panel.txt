@@ -1,0 +1,12 @@
+single-season values: rows 17775 {2016: 1859, 2017: 1908, 2018: 1935, 2019: 1909, 2020: 2021, 2021: 2116, 2022: 2041, 2023: 1964, 2024: 2022}
+check against WAR's saved rate (same reader for QB..TE, OL, DL; LB and DB pool three seasons there):
+  DB: r 0.657, n 3491
+  DL: r 1.000, n 2599
+  LB: r 0.659, n 2720
+  OL: r 1.000, n 2587
+  QB: r 1.000, n 609
+  RB: r 1.000, n 1199
+  TE: r 1.000, n 960
+  WR: r 1.000, n 1751
+coverage rows 70005 | targets per coverage snap, all defenders 0.084
+snap rows 285079 | team side snaps a season (mean over teams): {2013: {'to': 1081.0, 'td': 1078.0}, 2014: {'to': 1073.0, 'td': 1069.0}, 2015: {'to': 1085.0, 'td': 1083.0}, 2016: {'to': 1074.0, 'td': 1071.0}, 2017: {'to': 1063.0, 'td': 1059.0}, 2018: {'to': 1058.0, 'td': 1055.0}, 2019: {'to': 1071.0, 'td': 1066.0}, 2020: {'to': 1074.0, 'td': 1070.0}, 2021: {'to': 1128.0, 'td': 1123.0}, 2022: {'to': 1114.0, 'td': 1111.0}, 2023: {'to': 1120.0, 'td': 1114.0}, 2024: {'to': 1112.0, 'td': 1105.0}}
