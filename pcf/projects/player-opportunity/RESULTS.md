@@ -441,7 +441,7 @@ Both look good game by game. The sign flips in aggregate because of a bias, not 
 
 > Written by Claude at the build's end. Numbers are from the scripts and outputs in `build3/`; the bets were written first ([BUILD_BETS3.md](BUILD_BETS3.md), commit 4ff59f3b). Technical calls: [decision 0113](../../docs/decisions/0113-team-adds-up.md).
 
-**Brief:** [BRIEF_round3.md](BRIEF_round3.md) · **Run:** `4acff84698fc42cfa32b43f521be9534` (history v3, `rung4_pies`; not merged, not pinned) · **Vault:** closed
+**Brief:** [BRIEF_round3.md](BRIEF_round3.md) · **Run:** `4acff84698fc42cfa32b43f521be9534` (history v3, `rung4_pies`; merged and pinned 2026-12-24) · **Vault:** closed
 
 ## In short (round three)
 
@@ -552,7 +552,7 @@ All nine are in [decision 0113](../../docs/decisions/0113-team-adds-up.md). The 
 | **Interval** | 2019-2024 walk-forward (each season fit on earlier seasons from 2017) |
 | **How to use it** | as before; a team's players now add up to the team, so don't rescale them again |
 
-## Publish steps (not run; the build chat's, after the CEO approves)
+## Publish steps (run 2026-12-24 by the build chat, on the CEO's approval)
 
 1. Copy this worktree's `pcf/data/outputs/player-opportunity/4acff84698fc42cfa32b43f521be9534/` to the main checkout's `pcf/data/outputs/player-opportunity/`.
 2. Pins to move: `registry.yaml` `player-opportunity.history_runs` add `3: 4acff84698fc42cfa32b43f521be9534`; `src/pcf/validation/adapters/truth.py` `PO_RUN` (line 27) to `player-opportunity/4acff84698fc42cfa32b43f521be9534/history.parquet`. `fantasy-projections` should read the same run.
