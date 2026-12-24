@@ -1,0 +1,44 @@
+reader scores
+  lists1   lists  0.1589
+  lists2   lists  0.1529
+  map1     map    0.2387
+  map2     map    0.2255
+  none1    none   0.2290
+  none2    none   0.2076
+by kind
+  lists  0.1559
+  map    0.2321
+  none   0.2183
+map minus lists: +0.0763 (90% +0.0429 to +0.1160); negative means map is better
+map minus none: +0.0138 (90% -0.0242 to +0.0593); negative means map is better
+lists minus none: -0.0624 (90% -0.0993 to -0.0287); negative means lists is better
+by question: answer, group, then each kind's squared gap, and map minus lists
+  Q27  1 trail    lists=0.604 map=0.434 none=0.196  diff=-0.170
+  Q12  0 slump    lists=0.303 map=0.195 none=0.303  diff=-0.107
+  Q25  0 hold     lists=0.051 map=0.030 none=0.090  diff=-0.021
+  Q13  0 trust    lists=0.081 map=0.069 none=0.090  diff=-0.012
+  Q17  0 yac      lists=0.015 map=0.007 none=0.065  diff=-0.008
+  Q14  0 trust    lists=0.022 map=0.015 none=0.090  diff=-0.007
+  Q2   0 size     lists=0.000 map=0.001 none=0.001  diff=+0.000
+  Q10  0 slump    lists=0.001 map=0.002 none=0.014  diff=+0.001
+  Q3   1 single   lists=0.002 map=0.003 none=0.004  diff=+0.002
+  Q24  0 hold     lists=0.005 map=0.010 none=0.006  diff=+0.005
+  Q20  1 time     lists=0.007 map=0.014 none=0.091  diff=+0.006
+  Q15  0 yac      lists=0.109 map=0.120 none=0.213  diff=+0.011
+  Q9   0 slump    lists=0.003 map=0.036 none=0.062  diff=+0.034
+  Q23  1 hold     lists=0.059 map=0.094 none=0.025  diff=+0.034
+  Q18  1 open     lists=0.020 map=0.055 none=0.031  diff=+0.035
+  Q11  1 slump    lists=0.002 map=0.046 none=0.173  diff=+0.044
+  Q4   0 single   lists=0.264 map=0.311 none=0.403  diff=+0.048
+  Q7   0 read     lists=0.774 map=0.847 none=0.903  diff=+0.072
+  Q26  1 hold     lists=0.032 map=0.123 none=0.090  diff=+0.090
+  Q22  1 time     lists=0.031 map=0.141 none=0.092  diff=+0.109
+  Q8   1 read     lists=0.177 map=0.293 none=0.493  diff=+0.116
+  Q1   1 pairing  lists=0.729 map=0.847 none=0.642  diff=+0.118
+  Q19  0 open     lists=0.008 map=0.141 none=0.090  diff=+0.132
+  Q29  1 field    lists=0.036 map=0.204 none=0.031  diff=+0.168
+  Q16  1 yac      lists=0.123 map=0.346 none=0.065  diff=+0.223
+  Q21  0 time     lists=0.079 map=0.314 none=0.381  diff=+0.235
+  Q28  0 trail    lists=0.489 map=0.741 none=0.837  diff=+0.253
+  Q6   1 pairing  lists=0.446 map=0.727 none=0.423  diff=+0.281
+  Q5   0 size     lists=0.047 map=0.565 none=0.425  diff=+0.518
