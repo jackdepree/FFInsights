@@ -33,6 +33,7 @@ What failed, and why. Read it before proposing or designing anything. The CEO as
 - **Holding still the thing you're testing.** A quarterback's lift read as zero because the test kept the quarterback the same.
 - **Letting a league trend pose as a trait.** A coach trait looked 11% better; without the trend it was worth nothing (F728).
 - **Shuffling in a way that keeps the signal,** or can never fail. This turned up in three retros. Plant a known effect and check that the test finds it.
+- **Shuffling weeks across the event.** Weeks after an injury carry its damage, so the shuffled answer looks as big as the real one (H335). Shuffle only what came before.
 - **Reading "we couldn't see it" as "it isn't there".** Say how small an effect the test could have found.
 - **Calling "goes together" a cause.** Look for a time football changed one thing first (W72).
 - **Judging one absence or firing by the team's points.** Clean cases are too few and too noisy (two methods, 0 kinds of change passed). Teams that fire a coach were already sliding. Measure something close to the player's job.
