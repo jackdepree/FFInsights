@@ -1,0 +1,36 @@
+Team-games 6782; snap counts matched 92.5%. Fumbles lost 47%, a lost one costs 4.16 points more than a kept one.
+Weights (points a play, average over left-out seasons): opp +0.571, qb_out -0.068, skill_out -0.006, line_out -0.011
+
+Good offenses with a slump: 197 team-seasons. Lost in the stretch: 0.177 points a play (about 11.1 points a game).
+  Worst stretch when each team's games are put in random order: 0.175 (19 copies 0.169 to 0.180).
+  Random stretches of the same offenses lose +0.071 a play on average.
+
+Share of the lost points each part explains (90% interval resampling franchises):
+  opponents: +5% [+4, +6]; +0.0090 a play, random stretches +0.0001 to +0.0054
+  injuries: +3% [+1, +4]; +0.0044 a play, random stretches -0.0005 to +0.0024
+  turnovers (wide): +25% [+21, +28]; +0.0441 a play, random stretches +0.0134 to +0.0248
+  fumble bounce (narrow): +4% [+2, +5]; +0.0063 a play, random stretches +0.0010 to +0.0043
+  all three, wide turnovers: +33% [+30, +36]
+  all three, fumble bounce only: +11% [+10, +13]
+  opponents and injuries alone: +8% [+6, +9]
+
+Read against random stretches: (part in the slump less part in a random stretch) over (slump loss less random-stretch loss):
+  opponents: +5% [+3, +7]
+  injuries: +3% [+1, +6]
+  turnovers (wide): +24% [+18, +29]
+  fumble bounce (narrow): +4% [+1, +6]
+  all three, wide turnovers: +33% [+27, +38]
+  all three, fumble bounce only: +13% [+10, +15]
+
+Planted checks (a known loss put into the games, the whole thing re-run):
+  opponents, 0.00 extra weight planted: weight moves +0.000; part now +5% of the loss
+  opponents, 1.00 extra weight planted: weight moves +1.000; part now +24% of the loss
+  injuries: backup quarterback, 0.00 extra weight planted: weight moves +0.000; part now +3% of the loss
+  injuries: backup quarterback, 0.10 extra weight planted: weight moves -0.100; part now +10% of the loss
+
+Scheme fit, last (2022-24):
+  The fit value's spread is 0.0057 points a play a game; all team-games, points scored per point of predicted fit: +0.51 [-0.66, +1.69] (1 = as predicted)
+  47 slumps, lost 0.175 a play. Scheme fit as predicted from other seasons explains +0% [-0, +0]
+  scaled by the measured slope: +0% (slope interval gives -0% to +0%)
+  planted: fit counting 2.5 times as predicted -> slope moves +2.50
+  planted: fit counting 5.0 times as predicted -> slope moves +5.00
