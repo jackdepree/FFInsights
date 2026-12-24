@@ -104,14 +104,19 @@ def history_run(project_id: str, version: int, path: Path | None = None) -> str:
         raise
 
 
-def stored_outputs(project_id: str, version: int) -> pl.DataFrame:
+def stored_outputs(
+    project_id: str, version: int, root: Path | None = None, run_id: str | None = None
+) -> pl.DataFrame:
     """A pinned model version's walk-forward history: `outputs/<id>/<run_id>/history.parquet`
-    (a variant's: `outputs/<id>/<variant>/<run_id>/`), with the run from `history_run`."""
-    run_id = history_run(project_id, version)
-    folder = get_config().zone("outputs") / project_id
+    (a variant's: `outputs/<id>/<variant>/<run_id>/`), with the run from `history_run`.
+    `root` reads another outputs folder (a worktree reading the main checkout's saved histories);
+    `run_id` names a saved run that has no registry pin yet."""
+    run_id = run_id or history_run(project_id, version)
+    base = root or get_config().zone("outputs")
+    folder = base / project_id
     if "/" in project_id and not (folder / run_id / HISTORY).exists():
         # a variant pinned to a run that saved its history under the project itself (voe's)
-        folder = get_config().zone("outputs") / project_id.partition("/")[0]
+        folder = base / project_id.partition("/")[0]
     return pl.read_parquet(folder / run_id / HISTORY)
 
 
