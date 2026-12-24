@@ -434,3 +434,113 @@ Both look good game by game. The sign flips in aggregate because of a bias, not 
 **What would change the answer.** (a) A corrected-κ reconciliation re-scored on the boards: if it adds there too (> +0.3%/+1.4%), I149 would graduate for the boards product only. (b) A κ per team-season from earlier games of the same season (team-specific share). Neither changes what ships: R2 is not reconciled, the reconciliation adds nothing measured on the target this model forecasts, and the boards' gain is small and unexplained.
 
 **Rows for the shared tables (not edited here).** F497: R1's rest-of-season gain is the participation snap forecast; the control ties R1 (−0.88%), and R2 beats the control +1.31%. F498: reconciliation's sign flip is κ's definition (game share 0.998 vs rest-of-season rostered share 0.94); fixed it ties R2 (−0.46%). Idea I149 spot-checked: keep killed for ROS, reconciliation-on-the-boards (a) above is the only open thread. New idea 7: re-score the boards with the corrected κ (≈ 1 hour).
+
+---
+
+# The third round: the team adds up (2026-12-23)
+
+> Written by Claude at the build's end. Numbers are from the scripts and outputs in `build3/`; the bets were written first ([BUILD_BETS3.md](BUILD_BETS3.md), commit 4ff59f3b). Technical calls: [decision 0113](../../docs/decisions/0113-team-adds-up.md).
+
+**Brief:** [BRIEF_round3.md](BRIEF_round3.md) · **Run:** `4acff84698fc42cfa32b43f521be9534` (history v3, `rung4_pies`; not merged, not pinned) · **Vault:** closed
+
+## In short (round three)
+
+Making a team's players add up to the team **ships**. On next game's targets plus carries (2019-2024, games he played) the new forecast removes **3.8% of the old one's squared error** (98% 3.1 to 4.6), every season. Almost all of it is **backs' carries** (+5.0%). PPR points from the volume get **1.1% closer**. These seasons chose the columns, so this confirms the wiring and is **not new evidence**; the only fresh evidence is the 2026 read below.
+
+## The bets
+
+| Bet | Odds | Result |
+|---|---|---|
+| R3-1 the rung ships | 90% | **Held** |
+| R3-2 better on 2026's games | 80%, +2.2% (80% +0.3 to +4) | see the 2026 read |
+| R3-3 fantasy points better (I1090) | 80%, +1% (80% 0 to +2) | **Held**: +0.78%, inside |
+| R3-4 room rank adds (I1091) | 50%, +0.3% (80% -0.1 to +0.7) | **Held**: +0.38%, inside |
+| R3-5 ranges meet the bands | 75% (mine, not the brief's) | **Held** |
+
+## The tests
+
+Share of the other side's squared error removed; 2019-2024, 34,920 player-games, given he plays; 98% intervals from resampling whole weeks.
+
+| Test | Targets | Carries | Both (the pass rule) | Verdict |
+|---|---|---|---|---|
+| Two columns against shipped | +0.72% (0.44 to 1.01) | +4.74% (3.71 to 5.86) | **+3.46%** (2.80 to 4.16) | pass, no season reverses |
+| Plain team pie (I1079) against shipped | +0.46% | +4.74% | +3.17% (2.57 to 3.81) | |
+| Two columns against the plain pie | +0.26% (0.00 to 0.52) | 0.00% | +0.29% (0.09 to 0.48) | two columns over the plain pie |
+| Room rank beside the two columns | +0.42% | +0.21% (-0.15 to 0.60) | +0.38% (0.12 to 0.64) | pass, included |
+| **What ships** (two columns + room rank) against the old | +1.13% | +4.95% | **+3.82%** (3.09 to 4.60) | |
+
+19 shuffled copies of the two columns all lose (best -0.06%).
+
+**Gain per season** (both targets; full tables in `build3/*_seasons.csv`):
+
+| | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|
+| Two columns | +2.46 | +3.25 | +4.10 | +4.85 | +3.28 | +1.73 | +3.20 |
+| Room rank beside | -0.15 | +0.59 | +0.33 | +0.01 | +0.32 | +0.39 | +0.66 |
+| What ships | +2.32 | +3.82 | +4.42 | +4.86 | +3.59 | +2.12 | +3.84 |
+
+2018 is the earlier-season check (W14; trained on 2017 alone): no reversal. Room rank ties there.
+
+**By position** (what ships): backs +5.40% (4.26 to 6.59), receivers +0.96% (0.49 to 1.50), tight ends +1.19% (0.47 to 1.94).
+
+**The package reproduces the pilot.** Its two columns equal the pilot's on 56,632 rows (difference 0), and the pilot's exact form gives +2.56% on 2023-2024 (98% 1.59 to 3.57, the pilot 1.58 to 3.57). The shipped rung differs on purpose: no old-forecast column, fit from 2017 (+2.49% on 2023-2024).
+
+## Fantasy points (I1090)
+
+PPR points from the volume, the same points a target and a carry on both sides (the position's averages from earlier seasons). Error is the root mean squared error in points a game.
+
+| | Two columns against old (the bet) | What ships against old | Error, old → two columns |
+|---|---|---|---|
+| All | +0.78% (0.52 to 1.04) | +1.08% (0.80 to 1.39) | 5.706 → 5.684 |
+| Backs | +1.66% (0.91 to 2.46) | +2.03% | 6.007 → 5.957 |
+| Receivers | +0.34% (0.11 to 0.58) | +0.64% | 6.192 → 6.182 |
+| Tight ends | +0.48% (0.00 to 1.02) | +0.63% | 4.389 → 4.378 |
+
+## Ranges
+
+I340's method around the new middle, rookie lift off. q10-q90 covers **78-80% overall and 77-81% by position** (randomized; bands 75-85 and 70-90). Counting both ends it reads 85-99%, as before. `build3/ranges.txt`.
+
+## The 2026 read
+
+@@READ@@
+
+## Technical calls (veto any before the merge)
+
+All nine are in [decision 0113](../../docs/decisions/0113-team-adds-up.md). The ones to look at: room rank ships, not just the two pies (call 2); the live run now waits for participation's chance he is active (call 6); the old forecast is kept beside the new one as `*_rung2` (call 5).
+
+## The case against
+
+- **The columns were picked on these seasons.** The pilot chose them on 2019-2022 and read 2023-2024 once. The build's +3.8% is that choice again, not a second test.
+- **It is shrinking.** 2019-2022 gave 3.6 to 4.9%; 2023 gave 2.1%.
+- **It is a backs' carries fix.** Receivers and tight ends gain about 1%, and fantasy points for them under 0.7%.
+- **The points test uses average points a touch**, so it says the volume got closer, not that fantasy projections will by the same amount.
+- **I1079's published +1.21% (F1004) understated the plain pie**, which was fit from 2016 where its column is empty. From 2017 its carries are identical to the carry pie, and the two columns beat it by only 0.29%, all of it targets. A vetoer who wants the simpler model loses little.
+
+## Slips and fixes
+
+- The plain pie's first read was fit with an empty season in F1004 (above); a test now checks that no training season has an empty input.
+- `ruff format` over two folders rewrote 12 unrelated files; reverted before committing.
+
+## What wasn't run
+
+- **Rest of season and next season** (out of scope; I149 failed there).
+- **The 2025 vault** (closed).
+- **The yardstick** (beside participation on receiving and rushing yards): not in the brief's tests; a fair next check.
+- **The misses lenses** and **a consistency check** of the new columns: they are rearrangements of the forecast, not a new trait.
+- **The pies at kickoff** (with the line): `*_kickoff` stays the old rung.
+- **Backlog ideas near this data:** I256 (the tax on the passing and receiving boards) belongs to night batch N11, after 2026; I1099 (poor run defense in team carries) is homed in the loop's leftovers batch and changes the team volume under the pies, so it should run on its own; I1098 (a quarterback's lift in receivers' season projections) is a season question.
+
+## Interface card (what changes)
+
+| | |
+|---|---|
+| **Inputs** | as before, plus participation's `active` forecast in the live run |
+| **Outputs** | `targets`, `carries`, `opps` and `*_if_plays` are the new rung (`rung4_pies`); `targets_rung2`, `carries_rung2`, `opps_rung2` are the old means; `*_kickoff`, `*_rung1`, team quantities unchanged |
+| **Interval** | 2019-2024 walk-forward (each season fit on earlier seasons from 2017) |
+| **How to use it** | as before; a team's players now add up to the team, so don't rescale them again |
+
+## Publish steps (not run; the build chat's, after the CEO approves)
+
+1. Copy this worktree's `pcf/data/outputs/player-opportunity/4acff84698fc42cfa32b43f521be9534/` to the main checkout's `pcf/data/outputs/player-opportunity/`.
+2. Pins to move: `registry.yaml` `player-opportunity.history_runs` add `3: 4acff84698fc42cfa32b43f521be9534`; `src/pcf/validation/adapters/truth.py` `PO_RUN` (line 27) to `player-opportunity/4acff84698fc42cfa32b43f521be9534/history.parquet`. `fantasy-projections` should read the same run.
+3. The live change (the new rung, and waiting for `participation/active`) takes effect at the merge.
