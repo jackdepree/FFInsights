@@ -286,7 +286,9 @@ def main(mode: str) -> None:
     rows.append({"row": "all, in-game mentions he played through left out", **effect(d, (), "y_alt")})
     print(rows[-1])
     pl.DataFrame(rows, infer_schema_length=None).write_csv(HERE / "n30_h335_effect.csv", float_precision=3)
-    print("planted 15%, all:", planted(d, ()))
+    check = planted(d, ())
+    pl.DataFrame([check]).write_csv(HERE / "n30_h335_planted.csv", float_precision=3)
+    print("planted 15%, all:", check)
     strain(d)
 
 

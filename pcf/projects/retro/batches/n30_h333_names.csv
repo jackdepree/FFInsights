@@ -1,0 +1,24 @@
+name,season,group,link,box_rank,value_rank,star,out_games,in_games,out_chances,in_chances,rate_out,rate_in,held_out,held_in,who
+Jahmyr Gibbs,2023,RB,QB,0.854,,neither,0,15,0.000,182.000,,5.192,,5.289,""
+Jahmyr Gibbs,2023,RB,lineman,,,neither,8,6,105.000,70.000,5.238,5.043,5.432,5.050,Frank Ragnow; Jonah Jackson; Kayode Awosika; Taylor Decker
+Jahmyr Gibbs,2024,RB,QB,0.897,0.703,neither,0,17,0.000,250.000,,5.648,,5.700,""
+Jahmyr Gibbs,2024,RB,lineman,0.707,0.683,neither,6,11,95.000,155.000,5.305,5.858,5.241,5.981,Frank Ragnow; Graham Glasgow; Kevin Zeitler; Taylor Decker
+James Cook,2022,RB,QB,,,neither,0,16,0.000,89.000,,5.697,,5.928,""
+James Cook,2022,RB,lineman,,,neither,15,1,80.000,9.000,5.775,5.000,5.963,5.623,David Quessenberry; Dion Dawkins; Greg Van Roten; Ike Boettger; Mitch Morse; Ryan Bates; Spencer Brown
+James Cook,2023,RB,QB,0.268,0.711,neither,0,17,0.000,237.000,,4.734,,4.827,""
+James Cook,2023,RB,lineman,0.268,0.711,neither,0,17,0.000,237.000,,4.734,,4.827,""
+James Cook,2024,RB,QB,0.744,0.838,neither,0,15,0.000,197.000,,4.980,,5.097,""
+James Cook,2024,RB,lineman,0.659,0.821,neither,1,15,9.000,198.000,2.222,4.995,2.720,5.073,Spencer Brown
+Ja'Marr Chase,2021,WR,QB,0.991,,neither,0,16,0.000,124.000,,11.524,,11.413,""
+Ja'Marr Chase,2021,WR,receiver,,,neither,2,15,14.000,114.000,10.143,11.518,10.066,11.429,Tee Higgins
+Ja'Marr Chase,2022,WR,QB,0.965,0.950,full,0,12,0.000,134.000,,7.806,,7.934,""
+Ja'Marr Chase,2022,WR,receiver,0.965,0.950,full,0,12,0.000,134.000,,7.806,,7.934,""
+Ja'Marr Chase,2023,WR,QB,0.971,0.689,leaner,6,10,39.000,106.000,9.821,7.858,10.206,7.975,Joe Burrow
+Ja'Marr Chase,2023,WR,receiver,0.925,0.702,leaner,5,11,44.000,101.000,9.727,7.802,9.651,8.106,Tee Higgins
+Ja'Marr Chase,2024,WR,QB,0.982,0.918,full,0,17,0.000,175.000,,9.760,,9.821,""
+Ja'Marr Chase,2024,WR,receiver,0.856,0.918,full,5,12,50.000,125.000,9.160,10.000,9.445,9.972,Tee Higgins
+Jalen Carter,2023,interior,rusher,,,neither,2,13,43.000,305.000,0.093,0.030,0.080,0.032,Fletcher Cox; Nicholas Morrow
+Jalen Carter,2024,interior,rusher,0.745,0.269,neither,0,16,0.000,507.000,,0.040,,0.049,""
+Boye Mafe,2022,edge,rusher,,,neither,1,11,9.000,140.000,0.000,0.029,-0.022,0.032,Shelby Harris
+Boye Mafe,2023,edge,rusher,,,neither,11,0,308.000,0.000,0.052,,0.046,,Jarran Reed; Uchenna Nwosu
+Boye Mafe,2024,edge,rusher,0.738,0.702,neither,10,5,284.000,93.000,0.053,0.032,0.094,0.035,Uchenna Nwosu

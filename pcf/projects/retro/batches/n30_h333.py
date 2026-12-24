@@ -380,8 +380,49 @@ def counts(units) -> pl.DataFrame:
     return d.group_by("link", "status").agg(units=pl.len(), players=c("player").n_unique(), out_games=c("out_games").sum(), games=c("games").sum()).sort("link", "status")
 
 
+def names() -> None:
+    """The CEO's five, season by season and link by link. Read after the verdict; decides nothing."""
+    rows = []
+    for name in CEO:
+        ids = sorted({g for g, s in PLAYED if W.name.get(g) == name})
+        for g in ids:
+            for season in sorted(s for k, s in PLAYED if k == g and s > FIRST):
+                games = PLAYED[(g, season)]
+                group = group_of(g, season, sorted(PLAYED.get((g, season - 1), []) + games))
+                if group is None:
+                    rows.append({"name": name, "season": season, "group": "not placed"})
+                    continue
+                kind, side = KIND[group], side_of(group)
+                for link in LINKS[group]:
+                    played = []
+                    for week, game, t in games:
+                        if (W.box[(game, t)][g][f"{side}_snaps"] or 0) > 0:
+                            st_, outs = state(g, t, season, week, link)
+                            if st_:
+                                adj, ch, raw = game_numbers(g, game, t, kind)
+                                played.append((week, st_ == "out", adj, ch, raw, outs))
+                    out = [x for x in played if x[1]]
+                    inn = [x for x in played if not x[1]]
+                    week = min((x[0] for x in out), default=max((w for w, _, _ in games), default=1))
+                    box, value = pool(season, week).get(group, {}).get(g, (None, None))
+                    rate = lambda xs, k: sum(x[k] for x in xs) / sum(x[3] for x in xs) if sum(x[3] for x in xs) else None  # noqa: E731
+                    rows.append({"name": name, "season": season, "group": group, "link": link, "box_rank": box, "value_rank": value, "star": classify(g, season, week, group) or "neither",
+                                 "out_games": len(out), "in_games": len(inn), "out_chances": sum(x[3] for x in out), "in_chances": sum(x[3] for x in inn),
+                                 "rate_out": rate(out, 4), "rate_in": rate(inn, 4), "held_out": rate(out, 2), "held_in": rate(inn, 2), "who": "; ".join(sorted({W.name.get(k, k) for x in out for k in x[5]}))})
+    d = pl.DataFrame(rows, infer_schema_length=None)
+    d.write_csv(HERE / "n30_h333_names.csv", float_precision=3)
+    pl.Config.set_tbl_cols(20)
+    pl.Config.set_tbl_width_chars(250)
+    pl.Config.set_tbl_rows(80)
+    pl.Config.set_fmt_str_lengths(60)
+    print(d)
+
+
 def main(mode: str) -> None:
     pl.Config.set_tbl_rows(60)
+    if mode == "names":
+        names()
+        return
     units = build()
     if mode == "visible":
         ct = counts(units)

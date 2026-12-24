@@ -65,4 +65,8 @@
 - Fake dates: other games only, fake out games, 500 draws; the sum clears zero in at most 15%, mean under 0.75 point. Planted: +3 on play action and screens, −3 on runs and deep.
 
 ## Log of changes after this file
-(none yet)
+**Where the code differs from the text above.** The first two were written into the code before it first ran; none was chosen from a real effect.
+1. **H333, "in":** the code counts a game as "in" when every key teammate of the link played **or missed it while on the game's roster with no health or suspension reason** (a healthy scratch or a demoted backup); a QB link still needs the main QB to start. Read strictly ("every key teammate played"), a demoted old starter would empty the in games. The strict reading was run afterwards for the smallest visible gap only (`n30_h333_visible_strict.csv`): pooled 29.5 against 28.8, the same stop.
+2. **H335, strain (a):** the regression of each strain change on the slump also holds week and season.
+3. **H335, strain (b)** (the shrinking) was not run, as written: the QB risk can't be seen at the cap.
+4. **H333, "offense links only":** a smallest-visible number added after seeing the pooled one. It decides nothing and no gap was read.

@@ -1,0 +1,5 @@
+measure,rise_per_sd,lo,hi,mean_change,sd_change
+designed_runs,-0.0166,-0.0836,0.0655,0.0340,0.8754
+scramble_rate,-0.0006,-0.0020,0.0008,0.0003,0.0239
+time_to_throw,-0.0099,-0.0224,0.0026,-0.0178,0.1859
+hit_rate,0.0123,0.0098,0.0148,-0.0021,0.0420
