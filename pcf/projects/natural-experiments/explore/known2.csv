@@ -1,0 +1,10 @@
+fit,known,sample,size,n,clusters,effect,lo,hi,miss,fair,fake_excl,fake_ok,earlier_ok,mde,passes,recovered,excludes_zero
+loso,"F633/F653 starting QB out, points a play",clean,-0.05600,208,147,-0.09404,-0.11415,-0.07489,0.00150,true,0.07000,true,true,0.03191,true,false,true
+loso,"F633/F653 starting QB out, points a play",all,-0.05600,269,175,-0.10326,-0.12078,-0.08684,0.00079,true,0.06400,true,true,0.02659,true,false,true
+loso,"F656 lineman out, time to throw (s)",clean,-0.02400,493,209,-0.01779,-0.03663,0.00318,0.01349,false,0.01800,true,true,0.04072,false,true,false
+loso,"F656 lineman out, time to throw (s)",all,-0.02400,914,261,-0.03534,-0.05199,-0.01821,0.01146,false,0.00400,true,true,0.03782,false,true,true
+loso,"F390 backup QB, pass rate over expected (points)",clean,-1.73000,208,147,-2.59123,-3.43566,-1.75592,0.02821,true,0.04800,true,true,1.16703,true,false,true
+loso,"F390 backup QB, pass rate over expected (points)",all,-1.73000,269,175,-2.28771,-3.08739,-1.53208,0.04794,true,0.06800,true,true,1.02350,true,true,true
+earlier,"F633/F653 starting QB out, points a play",clean,-0.05600,208,147,-0.09374,-0.11386,-0.07458,0.00260,true,0.07200,true,true,0.03186,true,false,true
+earlier,"F656 lineman out, time to throw (s)",clean,-0.02400,476,197,-0.01308,-0.03440,0.00783,0.00989,false,0.02800,true,true,0.04510,false,true,false
+earlier,"F390 backup QB, pass rate over expected (points)",clean,-1.73000,208,147,-2.59645,-3.44107,-1.76523,-0.02875,true,0.04800,true,true,1.17979,true,false,true

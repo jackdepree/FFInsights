@@ -63,4 +63,4 @@ Read for the three known answers only, after the grades: starting QB out or benc
 - With this many rows, some will pass or fail by chance.
 
 ## Changes after a result was seen
-(none yet)
+1. **A stricter power number, reported beside; it decides nothing.** Seen on the first grading run (no real effect had been read): large rows had almost no fake draws excluding zero (0.4% for linemen, where 10% is chance). The unchanged teams are now both the comparison and the fake pool, so the draws' means barely move, and check 3's rule (stage 1's) reads close to the interval's half-width, not the size found 80% of the time. `mde_strict` = the median half-width of the fake draws x (1.645 + 0.842)/1.645. It can only make a row look weaker. Check 3 stays as written. **It turned out to differ little** (the concern was mostly unfounded for check 3; it still applies to how easy check 2 is for large rows) and it changes no deciding row.
