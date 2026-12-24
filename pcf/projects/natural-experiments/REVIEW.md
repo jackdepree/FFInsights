@@ -33,3 +33,20 @@ Version 2's clean counts are 523 linemen, 475 key defenders and 415 players hurt
 - The coordinator list is built by hand with no second source.
 
 Script: [`review/noise.py`](review/noise.py) (needs the branch's `explore/` folder as its argument).
+
+## The second look (2026-12-24): a no-go, and the last try
+Reviewed at 617a8023 on the same branch (`EXPLORATION2.md`, `METHOD2.md`). The method was committed (6ecfc570) before any grade. **0 kinds pass of the 3 needed, and 1 of 3 known answers came back of the 2 needed.** The smaller go fails too. The table stays a lookup.
+
+**The closest row** is players hurt in the game: it sees 0.0207 points a play and needed 0.02. The rule was written first, so it's a miss.
+
+**Why a missing QB costs 0.094 here and 0.052 in stage 1: the two methods disagree about slumps.** The report left this open; the arithmetic closes most of it. Before the QB went out, these teams were 0.066 points a play behind similar teams.
+- Stage 1 counts that gap as the team's true level.
+- The forecast keeps about a third of it (weight 0.34) and expects the rest to bounce back.
+- -0.052 less two thirds of 0.066 is -0.095, against the -0.094 found.
+
+So **0.05 to 0.09 is a range set by an assumption**, not two estimates of one thing. It neither confirms nor overturns F633. Any use of it should say which reading of a slump it takes.
+
+## What this does to H334
+The CEO's sign for a lineman is the run and pass mix. The smallest shift seen for *all* linemen out is 1.18 points of pass rate, when 1.0 was needed. Splitting them into good and ordinary (210 and 407 clean) can only see a gap of roughly 2.3 points, about twice that. The quick-pass shift found for any lineman out was 1.25 (F656), so a gap *between* kinds that large isn't likely. For receivers, about 10 clean cases can't show anything.
+
+**H334 can't be tested on the free data we have.** No test was run and no real effect was read. "We can't see it" isn't "it isn't so".
