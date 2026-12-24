@@ -19,7 +19,7 @@ Full words in [HUNCHES.md](../HUNCHES.md).
 | H288 | Money by position and role follows our value | 30% | 35% | **Failed.** It follows how many players a position has |
 | H289 | Where pay and our value disagree, we're missing something | 55% | 45% | **Unclear.** Pay adds a little everywhere, not more there |
 | H290 | Teams overpay corners most, because corners swing | 40% | 20% | **Failed.** Corners are mid-pack |
-| H327 | A slipping veteran keeps playing because the money went to him, so nobody was brought in who could replace him | asked | 35% | Open: tested in this build |
+| H327 | A slipping veteran keeps playing because the money went to him, so nobody was brought in who could replace him | 40% | 35% | Open: tested in this build |
 
 **The CEO's direction:** "both A and B because they're kind of the same". *Room for more: any hunch given before the build starts is tested in it.*
 
@@ -90,7 +90,7 @@ Standard terms are in the [glossary](../../docs/GLOSSARY.md).
 | **I1145** | A separate star part cuts B's miss on deals of 5% or more, without hurting the rest | 45% | 2.2 points low becomes 1.5 (0.9 to 2.2) |
 | **I1140** | Career and recent snaps stay in B with years in the league known | 40% | +1.5% (-0.5 to +3.5) |
 
-**H327, added 2026-12-23 after the brief was agreed** (a hunch given before the build starts is tested in it; no test before the CEO's confidence is written). It runs beside the causal gate and changes neither the gate nor what ships.
+**H327, added 2026-12-23 after the brief was agreed** (a hunch given before the build starts is tested in it; the CEO's 40% was written 2026-12-24, before any test). It runs beside the causal gate and changes neither the gate nor what ships.
 - **Part 1:** teams that pay one veteran more have less invested in the others at his position (cap share plus draft slot).
 - **Part 2:** among veterans whose play fell last season, matched on pay, age, position and snaps, the less invested behind him, the more he plays next season. A cut counts as zero.
 - **It holds if** both parts are clear of zero, beyond 19 shuffled copies. Only investment made before the season he slipped counts, because a team that sees him slipping may go and get a replacement.
