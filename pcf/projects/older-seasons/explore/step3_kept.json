@@ -1,0 +1,58 @@
+{
+ "H filled": {
+  "P1 offense": false,
+  "P2 offense": false,
+  "P3 offense": false,
+  "P4 offense": true,
+  "P5 offense": true,
+  "P6 offense": false,
+  "P1 defense": false,
+  "P2 defense": false,
+  "P3 defense": false,
+  "P4 defense": true,
+  "P5 defense": true,
+  "P6 defense": false
+ },
+ "H snap count only": {
+  "P1 offense": false,
+  "P2 offense": false,
+  "P3 offense": false,
+  "P4 offense": false,
+  "P5 offense": true,
+  "P6 offense": false,
+  "P1 defense": false,
+  "P2 defense": false,
+  "P3 defense": false,
+  "P4 defense": false,
+  "P5 defense": false,
+  "P6 defense": false
+ },
+ "N filled": {
+  "P1 offense": false,
+  "P2 offense": false,
+  "P3 offense": false,
+  "P4 offense": true,
+  "P5 offense": true,
+  "P6 offense": false,
+  "P1 defense": false,
+  "P2 defense": false,
+  "P3 defense": false,
+  "P4 defense": true,
+  "P5 defense": true,
+  "P6 defense": false
+ },
+ "N snap count only": {
+  "P1 offense": false,
+  "P2 offense": false,
+  "P3 offense": false,
+  "P4 offense": false,
+  "P5 offense": true,
+  "P6 offense": false,
+  "P1 defense": false,
+  "P2 defense": false,
+  "P3 defense": false,
+  "P4 defense": false,
+  "P5 defense": false,
+  "P6 defense": false
+ }
+}

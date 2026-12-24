@@ -1,0 +1,26 @@
+{
+ "P4 defense": {
+  "recovery": 0.6153125173499788,
+  "placebo": 0.003168984704784213,
+  "verdict": "partly",
+  "placebo_ok": true
+ },
+ "P4 offense": {
+  "recovery": 0.7587240556701249,
+  "placebo": 0.028925453235279584,
+  "verdict": "partly",
+  "placebo_ok": true
+ },
+ "P5 defense": {
+  "recovery": 0.5961395309588693,
+  "placebo": -0.004692538279604397,
+  "verdict": "partly",
+  "placebo_ok": true
+ },
+ "P5 offense": {
+  "recovery": 0.4526316263835637,
+  "placebo": 0.00029345489667826036,
+  "verdict": "lost",
+  "placebo_ok": true
+ }
+}

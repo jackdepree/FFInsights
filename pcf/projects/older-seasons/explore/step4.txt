@@ -1,0 +1,24 @@
+
+=== version H: 2013-15 filled / 2016-18 filled ===
+P4 defense  old mean +0.732 SD 0.246 | new +0.733 SD 0.248 | spread x0.99 [0.96,1.03] mean x1.00 [0.98,1.01] | repeat 0.64 (n 948) vs 0.64 (n 935) -> same
+P4 offense  old mean +0.629 SD 0.272 | new +0.634 SD 0.268 | spread x1.02 [0.99,1.05] mean x0.99 [0.97,1.01] | repeat 0.70 (n 726) vs 0.66 (n 736) -> same
+P5 defense  old mean -0.003 SD 0.167 | new -0.001 SD 0.166 | spread x1.01 [0.94,1.09] | repeat 0.12 (n 648) vs 0.15 (n 567) -> same
+P5 offense  old mean -0.007 SD 0.187 | new -0.009 SD 0.179 | spread x1.04 [0.96,1.13] | repeat 0.17 (n 559) vs 0.13 (n 599) -> same
+
+=== version N: 2013-15 filled / 2016-18 filled ===
+P4 defense  old mean +0.736 SD 0.244 | new +0.739 SD 0.242 | spread x1.01 [0.97,1.05] mean x1.00 [0.98,1.01] | repeat 0.63 (n 948) vs 0.64 (n 935) -> same
+P4 offense  old mean +0.633 SD 0.271 | new +0.639 SD 0.265 | spread x1.02 [0.99,1.05] mean x0.99 [0.97,1.01] | repeat 0.70 (n 726) vs 0.67 (n 736) -> same
+P5 defense  old mean -0.003 SD 0.168 | new -0.001 SD 0.167 | spread x1.00 [0.94,1.09] | repeat 0.13 (n 648) vs 0.15 (n 567) -> same
+P5 offense  old mean -0.006 SD 0.184 | new -0.009 SD 0.179 | spread x1.03 [0.94,1.13] | repeat 0.16 (n 559) vs 0.12 (n 599) -> same
+
+The league's own drift, true lineups: 2016-18 / 2019-21
+P4 defense  mean +0.675 / +0.671  SD 0.257 / 0.253  repeat 0.63 / 0.63
+P4 offense  mean +0.610 / +0.609  SD 0.274 / 0.278  repeat 0.68 / 0.70
+P5 defense  mean -0.003 / +0.000  SD 0.175 / 0.172  repeat 0.15 / 0.18
+P5 offense  mean -0.012 / -0.017  SD 0.184 / 0.176  repeat 0.11 / 0.26
+
+Verdict (same under H and N):
+  P4 defense: looks the same
+  P4 offense: looks the same
+  P5 defense: looks the same
+  P5 offense: looks the same

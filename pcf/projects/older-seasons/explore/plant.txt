@@ -1,0 +1,4 @@
+P4 defense  units  190  true change 0.0356  recovery 0.62 [0.52,0.72]  placebo +0.00  -> partly
+P4 offense  units  191  true change 0.0844  recovery 0.76 [0.66,0.86]  placebo +0.03  -> partly
+P5 defense  units  170  true change 0.2308  recovery 0.60 [0.57,0.62]  placebo -0.00  -> partly
+P5 offense  units  160  true change 0.1924  recovery 0.45 [0.43,0.47]  placebo +0.00  -> lost
