@@ -30,4 +30,3 @@ Q26. Does the share of dropbacks on which a quarterback goes off script repeat f
 Q27. In the fourth quarter, when a team trails by 9 or more instead of 1 to 8, is the share of its passes that gain nothing at least 2 points lower?
 Q28. In the fourth quarter, when a team trails by 9 or more instead of 1 to 8, are turnovers per pass attempt higher?
 Q29. Snapping inside its own 5-yard line, does an offense pass at least 10 percentage points less often than from its own 16 to 30?
-Q30. A next-game forecast of each player's targets is changed so a team's players add up to the team (split by how the team throws to each position). Does this cut the squared error of the target forecast by at least 0.25%?

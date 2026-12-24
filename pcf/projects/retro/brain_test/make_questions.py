@@ -34,7 +34,6 @@ Q = [
  ("trail",   1, "I1124", "In the fourth quarter, when a team trails by 9 or more instead of 1 to 8, is the share of its passes that gain nothing at least 2 points lower?"),
  ("trail",   0, "I1129", "In the fourth quarter, when a team trails by 9 or more instead of 1 to 8, are turnovers per pass attempt higher?"),
  ("field",   1, "F1017", "Snapping inside its own 5-yard line, does an offense pass at least 10 percentage points less often than from its own 16 to 30?"),
- ("addup",   1, "F1050 I1090", "A next-game forecast of each player's targets is changed so a team's players add up to the team (split by how the team throws to each position). Does this cut the squared error of the target forecast by at least 0.25%?"),
 ]
 if __name__ == "__main__":
     head = ["Forecast each of these yes-or-no questions about NFL football (regular seasons, 2006-2024; 'points' means expected points added).",
