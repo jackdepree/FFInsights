@@ -13,7 +13,9 @@ from pcf.products.fantasy_projections import blend, evaluate, inputs, ranges, wa
 
 c = pl.col
 KEYS = ["gsis_id", "game_id"]
-BASE, KIND = "expert_net", "net"  # the best ECR-free rung by walk-forward score (06_ladder)
+# the final ECR-free rung: the lasso. The net scores lower but only ties it (ties go simpler),
+# and reverses against it on 2019-2021.
+BASE, KIND = "expert_lasso", "lasso"
 
 
 def main() -> None:

@@ -44,21 +44,27 @@ TABLES = {
 INPUTS = {**TABLES, **PINS}
 
 
-def outputs_reader(root: Path | None):
-    """The gateway's outputs callable: pinned histories from `root`/outputs."""
+def outputs_reader(root: Path | None, last: int | None = None, runs: dict[str, str] | None = None):
+    """The gateway's outputs callable: pinned histories from `root`/outputs, no season after
+    `last` (default: the one before the vault). `runs` names a saved run for a project in place of
+    its pin."""
     base = None if root is None else Path(root) / "outputs"
-    read = partial(stored_outputs, root=base)
+    last = get_config().seasons.vault - 1 if last is None else last
+    read = partial(stored_outputs, root=base, last=last)
+    named = {**CRUDE_RUNS, **(runs or {})}
 
     def reader(project_id: str, version: int):
-        return read(project_id, version, run_id=CRUDE_RUNS.get(project_id))
+        return read(project_id, version, run_id=named.get(project_id))
 
     return reader
 
 
-def gateway(data_root: Path | None = None) -> Gateway:
+def gateway(
+    data_root: Path | None = None, last: int | None = None, runs: dict[str, str] | None = None
+) -> Gateway:
     """A gateway over `data_root`'s tables and saved histories (default: the configured data)."""
     root = Path(data_root) if data_root else get_config().data_dir
-    return Gateway(TableSource(root / "tables"), outputs=outputs_reader(root))
+    return Gateway(TableSource(root / "tables"), outputs=outputs_reader(root, last, runs))
 
 
 def view(gw: Gateway) -> View:

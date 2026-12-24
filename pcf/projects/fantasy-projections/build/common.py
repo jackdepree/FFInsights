@@ -16,9 +16,11 @@ import polars as pl
 
 from pcf.config import get_config
 from pcf.core.log import setup_logging
+from pcf.core.seal import seal
 from pcf.products.fantasy_projections import bar, ranges
 
 setup_logging()
+seal()  # a script read of a vault-season row raises (decision 0079)
 READ = Path(os.environ.get("PCF_READ_DATA") or get_config().data_dir)
 CACHE = get_config().data_dir / "interim" / "fp_build"
 CACHE.mkdir(parents=True, exist_ok=True)
