@@ -1,0 +1,12 @@
+
+I1117: next game's points a dropback: 960 team-games; added to the team's and opponent's own record to date
+  call term: +0.011% of squared error [-0.023, +0.050]; copies max +0.255%
+  2024 alone, fit on 2023: +0.021% [-0.073, +0.124]
+  planted check: 0.00 of the target's spread tied to a shuffled call term -> -0.499%
+  planted check: 0.15 of the target's spread tied to a shuffled call term -> +1.016%
+
+I1119: next game's first-read-or-designed share: 960 team-games; added to the team's and opponent's own record to date
+  call term: -0.742% of squared error [-1.689, +0.181]; copies max +0.116%
+  2024 alone, fit on 2023: -2.003% [-4.029, +0.183]
+  planted check: 0.00 of the target's spread tied to a shuffled call term -> -0.274%
+  planted check: 0.15 of the target's spread tied to a shuffled call term -> +1.680%

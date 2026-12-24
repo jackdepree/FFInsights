@@ -1,0 +1,33 @@
+Completions scored 2009-2024: 180056; past the sticks (air yards >= yards to go): 63413.
+
+past the sticks: 558 QB-seasons with 40+ completions, 386 consecutive-season pairs.
+  all: repeat +0.089 [+0.007, +0.165] on 386 pairs; lasting spread between QBs 0.13 yards a completion
+  same team: repeat +0.090 [-0.002, +0.173] on 338 pairs; lasting spread between QBs 0.13 yards a completion
+  new team: repeat +0.087 [-0.127, +0.309] on 48 pairs; lasting spread between QBs 0.12 yards a completion
+  19 copies (QB names shuffled within season): -0.067 to +0.092
+    planted: QB trait with spread 0.0 yards added -> repeat +0.09
+    planted: QB trait with spread 0.2 yards added -> repeat +0.15
+    planted: QB trait with spread 0.4 yards added -> repeat +0.23
+
+short of them: 698 QB-seasons with 40+ completions, 465 consecutive-season pairs.
+  all: repeat +0.213 [+0.118, +0.290] on 465 pairs; lasting spread between QBs 0.20 yards a completion
+  same team: repeat +0.199 [+0.092, +0.290] on 388 pairs; lasting spread between QBs 0.20 yards a completion
+  new team: repeat +0.268 [+0.079, +0.431] on 77 pairs; lasting spread between QBs 0.21 yards a completion
+  19 copies (QB names shuffled within season): -0.088 to +0.086
+    planted: QB trait with spread 0.0 yards added -> repeat +0.21
+    planted: QB trait with spread 0.2 yards added -> repeat +0.29
+    planted: QB trait with spread 0.4 yards added -> repeat +0.37
+
+Past minus short, same 386 QB pairs:
+  difference in repeat -0.15 [-0.25, -0.04]
+  short throws cut to the same count as past-the-sticks ones: repeat +0.14 (ten draws +0.05 to +0.20); past-the-sticks +0.09
+  matched counts, past minus short: -0.054 [-0.160, +0.056] (ends averaged over the ten draws)
+
+The CEO's named QBs (read after the measure was fixed; yards after the catch a completion past the sticks, over expected, receivers and accuracy held):
+  B.Purdy (best): weighted +0.09 yards; 2022 +0.16 (13 of 36, 44 catches), 2023 +0.03 (17 of 35, 128 catches), 2024 +0.11 (12 of 37, 121 catches)
+  M.Stafford (best): weighted +0.05 yards; 2009 +0.15 (16 of 31, 65 catches), 2011 +0.07 (18 of 35, 159 catches), 2012 -0.40 (30 of 35, 168 catches), 2013 +0.06 (23 of 40, 148 catches), 2014 -0.59 (34 of 35, 125 catches), 2015 +0.12 (19 of 36, 132 catches), 2016 +0.45 (6 of 32, 128 catches), 2017 +0.52 (3 of 36, 133 catches), 2018 -0.03 (22 of 34, 107 catches), 2019 +0.51 (7 of 33, 82 catches), 2020 +0.39 (7 of 35, 138 catches), 2021 -0.01 (13 of 34, 158 catches), 2022 -0.20 (26 of 36, 64 catches), 2023 +0.19 (13 of 35, 131 catches), 2024 -0.36 (33 of 37, 112 catches)
+  J.Burrow (best): weighted +0.29 yards; 2020 -0.40 (29 of 35, 99 catches), 2021 +1.44 (1 of 34, 127 catches), 2022 +0.22 (11 of 36, 139 catches), 2023 -0.04 (19 of 35, 72 catches), 2024 +0.04 (15 of 37, 163 catches)
+  J.Goff (best): weighted +0.37 yards; 2017 +0.69 (2 of 36, 112 catches), 2018 +0.37 (7 of 34, 161 catches), 2019 +0.56 (4 of 33, 149 catches), 2020 +0.60 (2 of 35, 114 catches), 2021 -0.08 (15 of 34, 89 catches), 2022 +0.61 (3 of 36, 134 catches), 2023 +0.08 (15 of 35, 137 catches), 2024 +0.09 (14 of 37, 134 catches)
+  J.McCarthy (worst): no season with 40+ such completions through 2024 (completions: 0)
+  M.Penix (worst): no season with 40+ such completions through 2024 (completions: 26)
+  A.Richardson (worst): weighted +0.23 yards; 2024 +0.23 (8 of 37, 47 catches)
