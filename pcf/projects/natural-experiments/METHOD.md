@@ -87,4 +87,7 @@ Same estimator, clean changes (primary), all changes beside. "Recovered" = right
 - With many rows, some will pass or fail a check by chance.
 
 ## Changes after a result was seen
-None yet.
+Both seen on the first grading run. No real effect after a change had been read: only the pre windows and fake dates.
+
+1. **Version 2, a sensitivity run beside the method above (which still decides go or no-go).** The "two or more other starters" rule of §3 is dropped, for the comparison teams and for the clean flag. Why: with it, an average change had about 3 teams it could be compared with (5 were asked for), fake picks repeated the same team-games, and changed teams were compared only with teams that had had no churn, which were playing better going in. Version 1 is as written; version 2 keeps every other rule.
+2. **The end-to-end plant (§5.3) is run one fake change at a time.** Planting every fake change into the table at once also planted the comparison teams, because both come from the same few teams; a real change can't be in its own comparison team (§1). This check verifies the wiring and does not enter any pass rule.
