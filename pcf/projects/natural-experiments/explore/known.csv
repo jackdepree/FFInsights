@@ -1,0 +1,13 @@
+version,known,sample,size,n,clusters,effect,lo,hi,fake_mean,fake_excl,fake_ok,mde,earlier_n,earlier_ok,level,direction,alike,recovered,excludes_zero
+1,"F633/F653 starting QB out, points a play",clean,-0.05600,15,14,-0.08161,-0.15836,-0.00054,-0.01182,0.16000,false,0.12744,0,,-0.10213,-0.21592,false,true,true
+1,"F633/F653 starting QB out, points a play",all,-0.05600,228,160,-0.03334,-0.05616,-0.01096,0.00413,0.00800,true,0.06271,13,,-0.12522,-0.06618,false,true,true
+1,"F656 lineman out, time to throw (s)",clean,-0.02400,55,50,-0.01174,-0.05895,0.03539,-0.01383,0.09000,false,0.13809,5,,-0.06217,0.00557,false,true,false
+1,"F656 lineman out, time to throw (s)",all,-0.02400,682,236,-0.01376,-0.03308,0.00543,-0.00462,0.00800,true,0.05885,18,,-0.05497,-0.01760,false,true,false
+1,"F390 backup QB, pass rate over expected (points)",clean,-1.73000,15,14,-1.59302,-4.24605,1.31284,-0.27016,0.16800,false,5.96851,0,,-1.05515,-1.70724,true,true,false
+1,"F390 backup QB, pass rate over expected (points)",all,-1.73000,228,160,-1.72433,-2.72536,-0.76566,0.04736,0.02800,true,1.60953,13,,-2.15078,-1.45319,false,true,true
+2,"F633/F653 starting QB out, points a play",clean,-0.05600,208,147,-0.05176,-0.07659,-0.02947,-0.00023,0.07200,true,0.03602,77,true,-0.06629,-0.04079,false,true,true
+2,"F633/F653 starting QB out, points a play",all,-0.05600,269,175,-0.05769,-0.07869,-0.03860,0.00076,0.07800,true,0.03124,99,true,-0.07144,-0.04409,false,true,true
+2,"F656 lineman out, time to throw (s)",clean,-0.02400,489,210,-0.01911,-0.03881,0.00121,-0.01418,0.14600,false,0.05188,64,true,-0.00728,-0.02503,false,true,false
+2,"F656 lineman out, time to throw (s)",all,-0.02400,910,259,-0.02890,-0.04620,-0.01199,-0.01356,0.12000,false,0.04638,102,true,-0.00968,-0.01482,true,true,true
+2,"F390 backup QB, pass rate over expected (points)",clean,-1.73000,208,147,-1.61961,-2.62319,-0.65813,0.13854,0.10200,true,1.33844,77,true,-1.40691,-0.83278,false,true,true
+2,"F390 backup QB, pass rate over expected (points)",all,-1.73000,269,175,-1.53656,-2.40104,-0.70132,0.08584,0.09400,true,1.18862,99,true,-1.23751,-0.78897,false,true,true

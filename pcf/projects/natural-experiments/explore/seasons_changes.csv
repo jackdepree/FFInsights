@@ -1,0 +1,353 @@
+team,season,role,linemen_kept,same_back,back,clean
+ARI,2014,neither,2,false,Andre Ellington,false
+ARI,2015,"same line, new back",4,false,Chris Johnson,false
+ARI,2016,neither,1,false,David Johnson,true
+ARI,2017,neither,3,false,Adrian Peterson,true
+ARI,2018,neither,0,false,David Johnson,false
+ARI,2019,neither,1,false,Kenyan Drake,false
+ARI,2020,neither,3,true,Kenyan Drake,true
+ARI,2021,neither,3,false,James Conner,true
+ARI,2022,neither,3,true,James Conner,true
+ARI,2023,"same back, new line",2,true,James Conner,false
+ARI,2024,"same back, new line",2,true,James Conner,false
+ATL,2014,"same back, new line",1,true,Steven Jackson,true
+ATL,2015,neither,2,false,Devonta Freeman,false
+ATL,2016,neither,4,true,Devonta Freeman,true
+ATL,2017,neither,4,true,Devonta Freeman,true
+ATL,2018,"same line, new back",4,false,Tevin Coleman,true
+ATL,2019,neither,3,false,Devonta Freeman,true
+ATL,2020,"same line, new back",4,false,Todd Gurley,false
+ATL,2021,neither,3,false,Cordarrelle Patterson,false
+ATL,2022,neither,3,false,Tyler Allgeier,false
+ATL,2023,"same line, new back",4,false,Bijan Robinson,false
+ATL,2024,neither,4,true,Bijan Robinson,false
+BAL,2014,neither,2,false,Justin Forsett,true
+BAL,2015,neither,4,true,Justin Forsett,true
+BAL,2016,neither,3,false,Terrance West,true
+BAL,2017,neither,1,false,Alex Collins,true
+BAL,2018,neither,2,false,Gus Edwards,true
+BAL,2019,"same line, new back",4,false,Mark Ingram,false
+BAL,2020,neither,3,false,Gus Edwards,true
+BAL,2021,neither,2,false,Devonta Freeman,true
+BAL,2022,neither,2,false,Kenyan Drake,true
+BAL,2023,"same line, new back",4,false,Gus Edwards,true
+BAL,2024,neither,2,false,Derrick Henry,true
+BUF,2014,neither,4,true,Fred Jackson,false
+BUF,2015,neither,3,false,LeSean McCoy,false
+BUF,2016,neither,4,true,LeSean McCoy,true
+BUF,2017,neither,3,true,LeSean McCoy,false
+BUF,2018,neither,3,true,LeSean McCoy,false
+BUF,2019,neither,1,false,Frank Gore,true
+BUF,2020,neither,2,false,Devin Singletary,true
+BUF,2021,neither,4,true,Devin Singletary,true
+BUF,2022,neither,3,true,Devin Singletary,true
+BUF,2023,neither,3,false,James Cook,true
+BUF,2024,neither,4,true,James Cook,true
+CAR,2014,neither,3,false,Jonathan Stewart,true
+CAR,2015,neither,3,true,Jonathan Stewart,true
+CAR,2016,neither,4,true,Jonathan Stewart,true
+CAR,2017,neither,3,true,Jonathan Stewart,true
+CAR,2018,neither,1,false,Christian McCaffrey,true
+CAR,2019,neither,3,true,Christian McCaffrey,false
+CAR,2020,neither,2,false,Mike Davis,false
+CAR,2021,neither,2,false,Chuba Hubbard,false
+CAR,2022,neither,1,false,D'Onta Foreman,false
+CAR,2023,neither,3,false,Chuba Hubbard,false
+CAR,2024,neither,3,true,Chuba Hubbard,false
+CHI,2014,neither,4,true,Matt Forte,true
+CHI,2015,"same back, new line",1,true,Matt Forte,false
+CHI,2016,neither,1,false,Jordan Howard,false
+CHI,2017,neither,4,true,Jordan Howard,false
+CHI,2018,neither,3,true,Jordan Howard,false
+CHI,2019,"same line, new back",4,false,David Montgomery,true
+CHI,2020,"same back, new line",2,true,David Montgomery,true
+CHI,2021,"same back, new line",2,true,David Montgomery,false
+CHI,2022,"same back, new line",2,true,David Montgomery,false
+CHI,2023,neither,3,false,Khalil Herbert,true
+CHI,2024,neither,3,false,D'Andre Swift,false
+CIN,2014,"same line, new back",4,false,Jeremy Hill,true
+CIN,2015,neither,5,true,Jeremy Hill,true
+CIN,2016,neither,4,true,Jeremy Hill,true
+CIN,2017,neither,3,false,Joe Mixon,true
+CIN,2018,"same back, new line",2,true,Joe Mixon,true
+CIN,2019,"same back, new line",2,true,Joe Mixon,false
+CIN,2020,neither,3,false,Giovani Bernard,false
+CIN,2021,neither,3,false,Joe Mixon,true
+CIN,2022,"same back, new line",1,true,Joe Mixon,true
+CIN,2023,neither,4,true,Joe Mixon,true
+CIN,2024,neither,3,false,Chase Brown,true
+CLE,2014,neither,3,false,Terrance West,false
+CLE,2015,"same line, new back",4,false,Isaiah Crowell,false
+CLE,2016,"same back, new line",2,true,Isaiah Crowell,false
+CLE,2017,"same back, new line",1,true,Isaiah Crowell,false
+CLE,2018,neither,3,false,Nick Chubb,false
+CLE,2019,neither,3,true,Nick Chubb,false
+CLE,2020,neither,3,false,Kareem Hunt,false
+CLE,2021,"same line, new back",4,false,Nick Chubb,true
+CLE,2022,neither,3,true,Nick Chubb,false
+CLE,2023,neither,3,false,Jerome Ford,false
+CLE,2024,neither,3,true,Jerome Ford,false
+DAL,2014,neither,4,true,DeMarco Murray,true
+DAL,2015,"same line, new back",4,false,Darren McFadden,false
+DAL,2016,"same line, new back",4,false,Ezekiel Elliott,false
+DAL,2017,neither,3,true,Ezekiel Elliott,true
+DAL,2018,neither,3,true,Ezekiel Elliott,true
+DAL,2019,neither,4,true,Ezekiel Elliott,true
+DAL,2020,"same back, new line",2,true,Ezekiel Elliott,false
+DAL,2021,neither,3,true,Ezekiel Elliott,false
+DAL,2022,neither,3,true,Ezekiel Elliott,true
+DAL,2023,"same line, new back",4,false,Tony Pollard,true
+DAL,2024,neither,3,false,Rico Dowdle,true
+DEN,2014,neither,3,false,C.J. Anderson,true
+DEN,2015,neither,1,false,Ronnie Hillman,false
+DEN,2016,neither,2,false,Devontae Booker,false
+DEN,2017,neither,2,false,C.J. Anderson,false
+DEN,2018,neither,2,false,Phillip Lindsay,false
+DEN,2019,"same back, new line",2,true,Phillip Lindsay,false
+DEN,2020,neither,3,false,Melvin Gordon,false
+DEN,2021,neither,3,true,Melvin Gordon,false
+DEN,2022,neither,3,false,Latavius Murray,false
+DEN,2023,neither,2,false,Javonte Williams,false
+DEN,2024,neither,4,true,Javonte Williams,false
+DET,2014,"same line, new back",5,false,Joique Bell,false
+DET,2015,neither,2,false,Ameer Abdullah,true
+DET,2016,neither,3,false,Theo Riddick,true
+DET,2017,neither,3,false,Ameer Abdullah,true
+DET,2018,neither,3,false,LeGarrette Blount,false
+DET,2019,"same line, new back",4,false,Kerryon Johnson,true
+DET,2020,neither,2,false,Adrian Peterson,true
+DET,2021,neither,1,false,Jamaal Williams,false
+DET,2022,neither,3,true,Jamaal Williams,true
+DET,2023,"same line, new back",4,false,David Montgomery,true
+DET,2024,"same line, new back",4,false,Jahmyr Gibbs,true
+GB,2014,neither,3,true,Eddie Lacy,true
+GB,2015,neither,5,true,Eddie Lacy,true
+GB,2016,neither,4,true,Eddie Lacy,true
+GB,2017,neither,3,false,Jamaal Williams,false
+GB,2018,neither,3,false,Aaron Jones,false
+GB,2019,neither,3,true,Aaron Jones,false
+GB,2020,neither,4,true,Aaron Jones,true
+GB,2021,neither,2,false,A.J. Dillon,true
+GB,2022,neither,2,false,Aaron Jones,true
+GB,2023,neither,3,false,A.J. Dillon,false
+GB,2024,"same line, new back",4,false,Josh Jacobs,true
+HOU,2014,"same line, new back",4,false,Arian Foster,false
+HOU,2015,"same line, new back",4,false,Alfred Blue,false
+HOU,2016,neither,2,false,Lamar Miller,false
+HOU,2017,neither,3,true,Lamar Miller,false
+HOU,2018,"same back, new line",1,true,Lamar Miller,false
+HOU,2019,neither,2,false,Carlos Hyde,true
+HOU,2020,"same line, new back",5,false,David Johnson,false
+HOU,2021,neither,2,false,Rex Burkhead,false
+HOU,2022,neither,1,false,Dameon Pierce,false
+HOU,2023,neither,1,false,Devin Singletary,false
+HOU,2024,neither,2,false,Joe Mixon,true
+IND,2014,neither,3,true,Trent Richardson,true
+IND,2015,"same line, new back",4,false,Frank Gore,false
+IND,2016,"same back, new line",2,true,Frank Gore,false
+IND,2017,neither,3,true,Frank Gore,false
+IND,2018,neither,2,false,Marlon Mack,false
+IND,2019,neither,5,true,Marlon Mack,false
+IND,2020,"same line, new back",5,false,Jonathan Taylor,false
+IND,2021,neither,4,true,Jonathan Taylor,false
+IND,2022,neither,3,true,Jonathan Taylor,false
+IND,2023,"same line, new back",4,false,Zack Moss,false
+IND,2024,neither,3,false,Jonathan Taylor,false
+JAX,2014,neither,1,false,Denard Robinson,false
+JAX,2015,neither,2,false,T.J. Yeldon,true
+JAX,2016,"same back, new line",2,true,T.J. Yeldon,true
+JAX,2017,"same line, new back",4,false,Leonard Fournette,false
+JAX,2018,neither,3,true,Leonard Fournette,true
+JAX,2019,neither,3,true,Leonard Fournette,false
+JAX,2020,"same line, new back",4,false,James Robinson,true
+JAX,2021,neither,3,true,James Robinson,false
+JAX,2022,neither,2,false,Travis Etienne,false
+JAX,2023,neither,3,true,Travis Etienne,true
+JAX,2024,neither,3,false,Tank Bigsby,true
+KC,2014,"same back, new line",2,true,Jamaal Charles,true
+KC,2015,neither,1,false,Charcandrick West,true
+KC,2016,neither,3,false,Spencer Ware,true
+KC,2017,"same line, new back",4,false,Kareem Hunt,true
+KC,2018,"same back, new line",2,true,Kareem Hunt,false
+KC,2019,neither,3,false,Damien Williams,true
+KC,2020,neither,2,false,Clyde Edwards-Helaire,true
+KC,2021,neither,1,false,Darrel Williams,true
+KC,2022,"same line, new back",5,false,Isiah Pacheco,true
+KC,2023,neither,3,true,Isiah Pacheco,true
+KC,2024,"same line, new back",4,false,Kareem Hunt,true
+LA,2014,neither,3,false,Tre Mason,false
+LA,2015,neither,1,false,Todd Gurley,false
+LA,2016,neither,3,true,Todd Gurley,false
+LA,2017,"same back, new line",2,true,Todd Gurley,false
+LA,2018,neither,4,true,Todd Gurley,true
+LA,2019,neither,3,true,Todd Gurley,true
+LA,2020,neither,3,false,Cam Akers,true
+LA,2021,neither,3,false,Sony Michel,false
+LA,2022,neither,1,false,Cam Akers,true
+LA,2023,neither,3,false,Kyren Williams,true
+LA,2024,neither,4,true,Kyren Williams,true
+LAC,2014,neither,3,false,Branden Oliver,true
+LAC,2015,neither,1,false,Melvin Gordon,true
+LAC,2016,"same back, new line",2,true,Melvin Gordon,true
+LAC,2017,"same back, new line",1,true,Melvin Gordon,false
+LAC,2018,"same back, new line",2,true,Melvin Gordon,true
+LAC,2019,neither,3,true,Melvin Gordon,true
+LAC,2020,neither,2,false,Austin Ekeler,false
+LAC,2021,"same back, new line",0,true,Austin Ekeler,false
+LAC,2022,"same back, new line",2,true,Austin Ekeler,true
+LAC,2023,neither,3,true,Austin Ekeler,true
+LAC,2024,neither,3,false,J.K. Dobbins,false
+LV,2014,neither,2,false,Darren McFadden,false
+LV,2015,neither,3,false,Latavius Murray,false
+LV,2016,neither,4,true,Latavius Murray,true
+LV,2017,"same line, new back",4,false,Marshawn Lynch,true
+LV,2018,neither,3,false,Doug Martin,false
+LV,2019,neither,3,false,Josh Jacobs,true
+LV,2020,neither,3,true,Josh Jacobs,true
+LV,2021,"same back, new line",1,true,Josh Jacobs,false
+LV,2022,"same back, new line",2,true,Josh Jacobs,false
+LV,2023,neither,4,true,Josh Jacobs,false
+LV,2024,neither,3,false,Alexander Mattison,false
+MIA,2014,"same back, new line",1,true,Lamar Miller,true
+MIA,2015,"same back, new line",2,true,Lamar Miller,true
+MIA,2016,neither,1,false,Jay Ajayi,false
+MIA,2017,"same back, new line",2,true,Jay Ajayi,false
+MIA,2018,neither,3,false,Frank Gore,false
+MIA,2019,neither,1,false,Kalen Ballage,false
+MIA,2020,neither,1,false,Myles Gaskin,false
+MIA,2021,"same back, new line",2,true,Myles Gaskin,true
+MIA,2022,neither,2,false,Raheem Mostert,false
+MIA,2023,"same back, new line",2,true,Raheem Mostert,true
+MIA,2024,neither,2,false,De'Von Achane,true
+MIN,2014,"same line, new back",4,false,Matt Asiata,false
+MIN,2015,neither,2,false,Adrian Peterson,true
+MIN,2016,neither,3,false,Jerick McKinnon,false
+MIN,2017,neither,1,false,Latavius Murray,false
+MIN,2018,neither,3,true,Latavius Murray,false
+MIN,2019,neither,3,false,Dalvin Cook,true
+MIN,2020,neither,3,true,Dalvin Cook,true
+MIN,2021,neither,3,true,Dalvin Cook,true
+MIN,2022,neither,4,true,Dalvin Cook,false
+MIN,2023,"same line, new back",4,false,Alexander Mattison,true
+MIN,2024,neither,3,false,Aaron Jones,false
+NE,2014,neither,3,false,Shane Vereen,true
+NE,2015,neither,1,false,LeGarrette Blount,true
+NE,2016,neither,3,true,LeGarrette Blount,true
+NE,2017,"same line, new back",5,false,Dion Lewis,true
+NE,2018,"same line, new back",4,false,Sony Michel,true
+NE,2019,neither,3,true,Sony Michel,true
+NE,2020,neither,2,false,Damien Harris,false
+NE,2021,neither,4,true,Damien Harris,false
+NE,2022,neither,3,false,Rhamondre Stevenson,true
+NE,2023,"same line, new back",4,false,Ezekiel Elliott,true
+NE,2024,neither,1,false,Rhamondre Stevenson,false
+NO,2014,neither,3,false,Mark Ingram,true
+NO,2015,neither,3,true,Mark Ingram,true
+NO,2016,neither,3,true,Mark Ingram,true
+NO,2017,neither,3,true,Mark Ingram,true
+NO,2018,"same line, new back",4,false,Alvin Kamara,true
+NO,2019,neither,4,true,Alvin Kamara,true
+NO,2020,neither,4,true,Alvin Kamara,true
+NO,2021,neither,3,true,Alvin Kamara,false
+NO,2022,neither,4,true,Alvin Kamara,false
+NO,2023,neither,5,true,Alvin Kamara,false
+NO,2024,"same back, new line",1,true,Alvin Kamara,true
+NYG,2014,neither,2,false,Andre Williams,true
+NYG,2015,neither,2,false,Rashad Jennings,true
+NYG,2016,neither,3,true,Rashad Jennings,false
+NYG,2017,neither,3,false,Orleans Darkwa,true
+NYG,2018,neither,0,false,Saquon Barkley,false
+NYG,2019,"same back, new line",2,true,Saquon Barkley,false
+NYG,2020,neither,2,false,Wayne Gallman,false
+NYG,2021,neither,2,false,Saquon Barkley,true
+NYG,2022,"same back, new line",1,true,Saquon Barkley,false
+NYG,2023,"same back, new line",2,true,Saquon Barkley,true
+NYG,2024,neither,1,false,Tyrone Tracy Jr.,true
+NYJ,2014,neither,3,true,Chris Ivory,true
+NYJ,2015,neither,3,true,Chris Ivory,false
+NYJ,2016,neither,2,false,Matt Forte,true
+NYJ,2017,neither,3,false,Bilal Powell,false
+NYJ,2018,"same line, new back",4,false,Isaiah Crowell,false
+NYJ,2019,neither,3,false,Le'Veon Bell,false
+NYJ,2020,neither,1,false,Frank Gore,true
+NYJ,2021,neither,3,false,Michael Carter,false
+NYJ,2022,"same back, new line",2,true,Michael Carter,true
+NYJ,2023,neither,1,false,Breece Hall,true
+NYJ,2024,"same back, new line",1,true,Breece Hall,false
+PHI,2014,neither,4,true,LeSean McCoy,false
+PHI,2015,neither,3,false,DeMarco Murray,false
+PHI,2016,neither,3,false,Ryan Mathews,false
+PHI,2017,neither,3,false,LeGarrette Blount,true
+PHI,2018,"same line, new back",4,false,Josh Adams,true
+PHI,2019,"same line, new back",4,false,Miles Sanders,true
+PHI,2020,"same back, new line",2,true,Miles Sanders,true
+PHI,2021,"same back, new line",2,true,Miles Sanders,false
+PHI,2022,neither,4,true,Miles Sanders,true
+PHI,2023,"same line, new back",4,false,D'Andre Swift,true
+PHI,2024,"same line, new back",4,false,Saquon Barkley,true
+PIT,2014,neither,4,true,Le'Veon Bell,true
+PIT,2015,neither,3,false,DeAngelo Williams,true
+PIT,2016,"same line, new back",4,false,Le'Veon Bell,true
+PIT,2017,neither,4,true,Le'Veon Bell,true
+PIT,2018,"same line, new back",4,false,James Conner,true
+PIT,2019,neither,5,true,James Conner,false
+PIT,2020,neither,4,true,James Conner,false
+PIT,2021,neither,1,false,Najee Harris,true
+PIT,2022,neither,3,true,Najee Harris,false
+PIT,2023,neither,3,true,Najee Harris,true
+PIT,2024,neither,3,true,Najee Harris,false
+SEA,2014,"same back, new line",2,true,Marshawn Lynch,true
+SEA,2015,neither,3,false,Thomas Rawls,true
+SEA,2016,neither,2,false,Christine Michael,true
+SEA,2017,neither,2,false,Eddie Lacy,true
+SEA,2018,neither,2,false,Chris Carson,true
+SEA,2019,neither,3,true,Chris Carson,true
+SEA,2020,"same back, new line",1,true,Chris Carson,true
+SEA,2021,"same line, new back",4,false,Rashaad Penny,true
+SEA,2022,neither,2,false,Kenneth Walker III,false
+SEA,2023,"same back, new line",2,true,Kenneth Walker III,true
+SEA,2024,"same back, new line",2,true,Kenneth Walker III,false
+SF,2014,neither,3,true,Frank Gore,true
+SF,2015,neither,3,false,Carlos Hyde,false
+SF,2016,"same back, new line",1,true,Carlos Hyde,false
+SF,2017,neither,3,true,Carlos Hyde,false
+SF,2018,neither,2,false,Matt Breida,false
+SF,2019,"same line, new back",4,false,Raheem Mostert,false
+SF,2020,neither,2,false,Jeff Wilson,false
+SF,2021,neither,3,false,Elijah Mitchell,false
+SF,2022,neither,1,false,Christian McCaffrey,true
+SF,2023,neither,4,true,Christian McCaffrey,false
+SF,2024,"same line, new back",4,false,Jordan Mason,true
+TB,2014,neither,1,false,Doug Martin,false
+TB,2015,"same back, new line",1,true,Doug Martin,false
+TB,2016,neither,3,true,Doug Martin,false
+TB,2017,neither,4,true,Doug Martin,true
+TB,2018,neither,3,false,Peyton Barber,true
+TB,2019,"same line, new back",4,false,Ronald Jones,false
+TB,2020,neither,4,true,Ronald Jones,false
+TB,2021,"same line, new back",5,false,Leonard Fournette,true
+TB,2022,"same back, new line",2,true,Leonard Fournette,false
+TB,2023,neither,2,false,Rachaad White,false
+TB,2024,neither,3,false,Bucky Irving,true
+TEN,2014,neither,3,false,Bishop Sankey,false
+TEN,2015,neither,2,false,Antonio Andrews,false
+TEN,2016,neither,1,false,DeMarco Murray,false
+TEN,2017,neither,5,true,DeMarco Murray,true
+TEN,2018,"same line, new back",5,false,Derrick Henry,false
+TEN,2019,neither,3,true,Derrick Henry,false
+TEN,2020,neither,3,true,Derrick Henry,true
+TEN,2021,neither,4,true,Derrick Henry,true
+TEN,2022,"same back, new line",2,true,Derrick Henry,true
+TEN,2023,"same back, new line",1,true,Derrick Henry,false
+TEN,2024,neither,3,false,Tony Pollard,false
+WAS,2014,neither,3,true,Alfred Morris,false
+WAS,2015,"same back, new line",1,true,Alfred Morris,false
+WAS,2016,"same line, new back",4,false,Rob Kelley,true
+WAS,2017,"same line, new back",4,false,Samaje Perine,true
+WAS,2018,"same line, new back",4,false,Adrian Peterson,false
+WAS,2019,neither,3,true,Adrian Peterson,false
+WAS,2020,neither,3,false,Antonio Gibson,false
+WAS,2021,neither,3,true,Antonio Gibson,false
+WAS,2022,neither,2,false,Brian Robinson,true
+WAS,2023,"same back, new line",2,true,Brian Robinson,false
+WAS,2024,"same back, new line",2,true,Brian Robinson,false
