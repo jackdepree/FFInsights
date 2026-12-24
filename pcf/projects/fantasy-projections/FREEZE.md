@@ -1,13 +1,13 @@
 # The freeze before the 2025 vault
 
-Frozen 2026-12-24 at code commit `e9ab2f8b`. **The vault is closed**: nothing was scored, fitted or
+Refrozen 2026-12-24 on `player-opportunity` version 3: pin and bets at commit `563d0be4` (the model code is unchanged since `e9ab2f8b`). **The vault is closed**: nothing was scored, fitted or
 chosen on 2025. It opens once and can't be undone, so the build chat reviews first.
 
 ## Frozen choices
 | | |
 |---|---|
 | ECR-free track | R1 (starter fix, opener from 2023), the lasso, the net: inputs `inputs.EXPERT`, per position, weekly refit from 2020 |
-| Headline ECR-free | the lasso. **The net doesn't ship** unless the CEO says so (it reverses against the lasso on 2019-2021) |
+| Headline ECR-free | the lasso. The net is published and judged beside it, as the brief says; it only ties the lasso |
 | ECR bar | ridge on rank, log rank, spread and band; range method by its own past loss |
 | ECR track | the blend of the bar with the **lasso**, weight per position-week from earlier weeks |
 | Ranges | tier steps or smooth lines, the lower past loss, per model per week |
@@ -15,12 +15,12 @@ chosen on 2025. It opens once and can't be undone, so the build chat reviews fir
 | Pass rules | the brief's test table, on 2025 alone and on 2022-2025 |
 
 **One choice to confirm before opening** (decision 0110, call 1): the blend's base. The lasso is
-frozen; the net-based blend scores better on 2022-2024, mostly through 2022.
+frozen; the net-based blend scores better on 2022-2024 (+0.32%, +0.06 to +0.64, over the frozen one).
 
 ## Inputs
 | History | Version | Run | sha256 (first 16) |
 |---|---|---|---|
-| `player-opportunity` | 2 | `ab0970f2822c431e97cb3f9c1482a6fb` | `27ae07fa80815778` |
+| `player-opportunity` | 3 | `4acff84698fc42cfa32b43f521be9534` | `3e72585fcfadcb07` |
 | `participation/trees_week` | 1 | `2abc96bcab5047f5b7d505416f538b0f` | `5ec3d76a3602fc92` |
 | `participation/active` | 1 | `1a5406548afa4be181c2e88b9fa3b987` | `167a5bd1e91af9d6` |
 | `availability/next_logit` | 1 | `83fd8f3892ab42de844773a7cf3b924c` | `e2da5193d4ce4910` |
@@ -39,6 +39,14 @@ frozen; the net-based blend scores better on 2022-2024, mostly through 2022.
 Tables (`player_game`, `team_game`, `game.schedule`) are the main checkout's `pcf/data/tables`,
 which the weekly run rewrites.
 
+## Build runs (worktree `data/outputs/fantasy-projections/<variant>/<run_id>/history.parquet`)
+| Variant | Run |
+|---|---|
+| `r1` | `daaf7c92af8e47a8abf56cc14f946a95` |
+| `lasso` | `6e342b343b1f4247b1a089db0e0a2d91` |
+| `net` | `d24b87d44703485c88bf86466dbe79cc` |
+| `ecr_blend` | `df5f72a895fd4813828e141f8d9956d0` |
+
 ## The command (from `pcf/`)
 
 ```powershell
@@ -55,4 +63,4 @@ $env:PCF_READ_DATA='C:/Users/jacka/Documents/GitHub/FFInsights/pcf/data'; uv run
 3. Pass the new runs: `--runs participation/active=<run_id> ...` (one per history).
 
 Without `--season` the script is a dry run on 2024. It reproduces the build: lasso against the bar
-+0.01%, net −0.06%, R1 −0.06%, blend +0.81%.
++0.27%, net +0.17%, R1 +0.11%, blend +0.88%.
