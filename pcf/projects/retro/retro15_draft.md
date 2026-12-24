@@ -159,7 +159,7 @@ Counted by hand from the review files. A "change" is a number, a verdict or a cl
 - **15 cases** (retro 14 counted 9 over its window).
 - **The reviews bite hardest on new designs** (loop, team capital, pass map), and least on batches and builds, which run a recipe with a written rule.
 - Not comparable as rates: a "look" is a lap, a review or a batch, and I did not count how many results each look checked.
-- Three of the loop's four and most of team capital's came from **the baseline or the test design**, not from noise.
+- **Most of team capital's came from the baseline or the test design.** The loop's four were one data slip, one test design, one result we already had, and one search that fit its own games.
 
 ## Step 5: rehearsal
 
@@ -208,7 +208,7 @@ Checked in `src/` and the registry, not only the logs.
 | I1131 | own-5 playbook cell | no | game-simulator v1 brief |
 | I1081, I1082, I1140-I1142 | team-capital's graduates | no | team-capital build |
 
-**Eight graduates have no live home**: I961/I1060, I247, I54, I41, I384, I185, I612 (I495 and I431 are close to it). Six of them sit behind a parked or unscheduled project.
+**Eight graduates have no live home**: I961/I1060, I247, I54, I41, I384, I185, I612 (I495 and I431 are close to it). Five of the eight sit behind a parked or unscheduled project. **Proposal:** one batch wires or re-tests them (I961 with I1060, I185, I612 need no parked project), and the team-strength ones wait for it to unpark or move to that batch.
 
 ## What I'd distrust
 
