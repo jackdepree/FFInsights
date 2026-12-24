@@ -182,7 +182,7 @@ ADAPTERS: dict[str, str] = {
 }
 # The models an adapter reads: it starts after the job that makes them and gets their rows.
 NEEDS: dict[str, tuple[str, ...]] = {
-    "player-opportunity/next": ("participation/trees_week",),
+    "player-opportunity/next": ("participation/trees_week", "participation/active"),
     "player-opportunity/ros": ("participation/lasso_rest",),
     "vacated-live/live": ("availability/next_logit",),
     "dline-play/live": ("line-play/pressure_next_game",),

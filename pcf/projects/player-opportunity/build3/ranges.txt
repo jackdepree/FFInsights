@@ -1,0 +1,21 @@
+player-opportunity round 3: coverage of q10-q90, 2019-2024: randomized (inclusive), width.
+
+== new forecast, given he plays (games played)
+  targets  all 78.2% (89.4%) w4.7; RB 79.6% (91.1%) w3.9; WR 77.3% (87.3%) w5.7; TE 79.4% (91.0%) w4.0
+  carries  all 79.9% (93.6%) w2.9; RB 78.6% (85.6%) w9.5; WR 80.7% (95.8%) w0.5; TE 79.9% (98.6%) w0.0
+  opps     all 78.3% (87.5%) w6.8; RB 79.2% (85.3%) w11.1; WR 77.1% (86.8%) w5.9; TE 79.3% (91.0%) w4.0
+
+== new forecast, every rostered row
+  targets  all 79.0% (91.0%) w4.1; RB 79.5% (92.4%) w3.1; WR 78.8% (89.5%) w5.1; TE 79.6% (91.8%) w3.5
+  carries  all 79.9% (94.7%) w2.6; RB 79.7% (89.0%) w8.1; WR 80.5% (96.3%) w0.4; TE 79.7% (98.7%) w0.0
+  opps     all 79.2% (89.6%) w6.1; RB 80.4% (88.3%) w9.6; WR 78.7% (89.2%) w5.2; TE 79.7% (91.7%) w3.6
+
+== shipped forecast, given he plays (games played)
+  targets  all 78.1% (89.1%) w4.8; RB 79.6% (91.4%) w3.9; WR 77.0% (86.8%) w5.7; TE 79.0% (90.6%) w4.0
+  carries  all 79.9% (93.8%) w3.0; RB 78.9% (86.3%) w9.7; WR 80.6% (95.8%) w0.5; TE 79.6% (98.4%) w0.0
+  opps     all 78.2% (87.2%) w6.9; RB 79.5% (85.4%) w11.4; WR 76.7% (86.4%) w5.9; TE 78.9% (90.5%) w4.0
+
+== shipped forecast, every rostered row
+  targets  all 78.9% (91.0%) w4.1; RB 79.9% (92.6%) w3.2; WR 78.6% (89.5%) w5.1; TE 79.7% (91.5%) w3.6
+  carries  all 79.7% (94.6%) w2.7; RB 79.3% (88.8%) w8.2; WR 80.5% (96.3%) w0.4; TE 79.5% (98.6%) w0.0
+  opps     all 79.0% (89.4%) w6.2; RB 79.9% (88.1%) w9.7; WR 78.5% (89.2%) w5.2; TE 79.7% (91.5%) w3.6

@@ -1,0 +1,9 @@
+player-opportunity round 3: the live adapter against the saved history, run 4acff84698fc42cfa32b43f521be9534.
+  2022 week 5, the build's rows: 1,305 rows, without a history row 0, largest difference 8.88e-15, means off by over 0.01: 0
+  2022 week 5, rebuilt at Sat 08 Oct 16:00: 1,227 rows, without a history row 0, largest difference 1.24e-14, means off by over 0.01: 0
+  2024 week 1, the build's rows: 1,293 rows, without a history row 0, largest difference 1.29e-14, means off by over 0.01: 0
+  2024 week 1, rebuilt at Sat 07 Sep 16:00: 1,137 rows, without a history row 0, largest difference 1.42e-14, means off by over 0.01: 0
+  2024 week 10, the build's rows: 1,116 rows, without a history row 0, largest difference 7.99e-15, means off by over 0.01: 0
+  2024 week 10, rebuilt at Sat 09 Nov 17:00: 1,029 rows, without a history row 0, largest difference 1.07e-14, means off by over 0.01: 0
+  2024 week 17, the build's rows: 1,266 rows, without a history row 0, largest difference 1.78e-14, means off by over 0.01: 0
+  2024 week 17, rebuilt at Sat 28 Dec 17:00: 1,032 rows, without a history row 0, largest difference 1.33e-14, means off by over 0.01: 0

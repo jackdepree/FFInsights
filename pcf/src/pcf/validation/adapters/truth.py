@@ -24,7 +24,7 @@ from pcf.experts.vacated_opportunity import data as VD
 from pcf.validation.adapters import lines as N
 
 c = pl.col
-PO_RUN = "player-opportunity/ab0970f2822c431e97cb3f9c1482a6fb/history.parquet"
+PO_RUN = "player-opportunity/4acff84698fc42cfa32b43f521be9534/history.parquet"
 ROS_RUN = "player-opportunity/ros/07ce31971c704fc7a97c3c75973d0475/history.parquet"
 QB_RUN = "qb-talent/talent/cfa68589a8f64f238f565524d81c34f5/history.parquet"
 ENV_RUN = "environment/6fd6dfa86d524a9ab5be188c00f513d6/game.parquet"

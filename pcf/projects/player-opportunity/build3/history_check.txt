@@ -1,0 +1,28 @@
+version 3 (4acff84698fc42cfa32b43f521be9534) 902,643 rows; version 2 773,694.
+  carries                   42,983 rows,  41,104 moved,       0 new
+  carries_if_plays          42,983 rows,  41,104 moved,       0 new
+  carries_kickoff           42,983 rows,       0 moved,       0 new
+  carries_per_snap          42,983 rows,       0 moved,       0 new
+  carries_rung1             42,983 rows,       0 moved,       0 new
+  carries_rung2             42,983 rows,       0 moved,  42,983 new
+  opps                      42,983 rows,  42,982 moved,       0 new
+  opps_if_plays             42,983 rows,  42,982 moved,       0 new
+  opps_kickoff              42,983 rows,       0 moved,       0 new
+  opps_rung1                42,983 rows,       0 moved,       0 new
+  opps_rung2                42,983 rows,       0 moved,  42,983 new
+  targets                   42,983 rows,  42,982 moved,       0 new
+  targets_if_plays          42,983 rows,  42,982 moved,       0 new
+  targets_kickoff           42,983 rows,       0 moved,       0 new
+  targets_per_snap          42,983 rows,       0 moved,       0 new
+  targets_rung1             42,983 rows,       0 moved,       0 new
+  targets_rung2             42,983 rows,       0 moved,  42,983 new
+  team_carries              42,983 rows,       0 moved,       0 new
+  team_carries_kickoff      42,983 rows,       0 moved,       0 new
+  team_targets              42,983 rows,       0 moved,       0 new
+  team_targets_kickoff      42,983 rows,       0 moved,       0 new
+  targets_rung2 against version 2's targets: largest difference 5.3e-15
+  targets_if_plays against the scored forecast: 42,983 rows, largest difference 2.3e-14
+  carries_rung2 against version 2's carries: largest difference 7.1e-15
+  carries_if_plays against the scored forecast: 42,983 rows, largest difference 2.1e-14
+  opps_rung2 against version 2's opps: largest difference 7.1e-15
+  opps_if_plays against the scored forecast: 42,983 rows, largest difference 2.1e-14
