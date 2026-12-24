@@ -91,3 +91,17 @@ Both seen on the first grading run. No real effect after a change had been read:
 
 1. **Version 2, a sensitivity run beside the method above (which still decides go or no-go).** The "two or more other starters" rule of §3 is dropped, for the comparison teams and for the clean flag. Why: with it, an average change had about 3 teams it could be compared with (5 were asked for), fake picks repeated the same team-games, and changed teams were compared only with teams that had had no churn, which were playing better going in. Version 1 is as written; version 2 keeps every other rule.
 2. **The end-to-end plant (§5.3) is run one fake change at a time.** Planting every fake change into the table at once also planted the comparison teams, because both come from the same few teams; a real change can't be in its own comparison team (§1). This check verifies the wiring and does not enter any pass rule.
+
+## Addition: what kind of star was absent (asked by the strategy chat, 2026-12-24)
+**What had been read by then:** outcomes had been read for stage 1: pre-window outcomes of changed and matched teams, effects on fake dates, and the real effects for the three known answers. Nothing had been split by any rank or role. **No outcome is compared between these groups** (H333 and H334 wait for the CEO's confidence).
+
+Three columns for kinds A, B and D, each from what was known before the change (season `s`, week `w`):
+
+1. **`box_rank`:** percentile (0 to 1, higher is more) at his position of a box score a game, over all of season `s-1` plus season `s` before week `w`, regular season. The population is every player at that position with 4+ games in the window; he needs 4 too.
+   - QB, RB, WR, TE: passing yards/25 + 4 x passing TDs - 2 x interceptions + (rushing + receiving yards)/10 + 6 x (rushing + receiving TDs).
+   - DL, LB, DB: solo tackles + 0.5 x assists + 4 x sacks + 1 x tackles for loss + 1 x QB hits + 6 x interceptions + 1.5 x passes defended + 3 x forced fumbles + 6 x defensive TDs.
+   - OL: empty. The box score has nothing for a lineman.
+2. **`value_rank`:** percentile at his position of our saved walk-forward value for season `s-1`. WAR's sized season total (`forward_points`, run `a8774897…`, multipliers fit through that season) where it covers him; otherwise VOE job values version 1 (points per chance x chances, summed over jobs; run `1ac8bb36…`, the one WAR reads). The two are ranked apart, never mixed in one percentile; `value_source` says which. Empty where neither covers him, never zero.
+3. **`role`:** roles-archetypes version 1 (run `696a3f0b…`), his row for season `s-1` with the most snaps. Version 1 is used because it names roles; version 2 has codes.
+
+**Grid:** changes by position, top fifth (`rank > 0.8`) or not on each rank, for gradeable and clean changes (both versions of clean). One absence counts once, even if it sits in two rows (for example "lineman" and "hurt in game").
