@@ -1,0 +1,119 @@
+SINCE 2026-12-18T03:48 UTC. folder (-> branch)	messages	fresh M	cached M	output M	USD list	first	last	share of tokens by model
+main: strategy chat	246	2.42	43.15	0.346	34.94	2026-12-18	2026-12-24	opus:100%
+loop	125	1.12	20.71	0.154	14.38	2026-12-23	2026-12-23	opus:98% haiku:2%
+loop -> outcome-distributions	81	0.79	13.01	0.097	10.84	2026-12-23	2026-12-24	opus:100%
+od-explore	130	1.07	24.43	0.242	10.54	2026-12-22	2026-12-22	sonnet:85% opus:15%
+loop -> team-capital	80	0.67	13.77	0.120	9.50	2026-12-22	2026-12-23	opus:99% haiku:1%
+fantasy-v1-build	133	1.10	25.47	0.184	8.78	2026-12-24	2026-12-24	sonnet:100%
+main: session 6601801e	50	0.69	6.51	0.035	7.50	2026-12-21	2026-12-23	opus:100%
+loop-lap2-scorer -> game-simulator	88	0.90	14.97	0.217	7.27	2026-12-23	2026-12-23	sonnet:100%
+main-merge	51	0.49	9.75	0.037	6.59	2026-12-18	2026-12-22	opus:100%
+retro13-dream-haiku -> retro15-audit	46	1.69	6.31	0.071	6.06	2026-12-24	2026-12-24	sonnet:100%
+d13-n24-decisions -> outcome-distributions	47	0.44	6.42	0.051	5.85	2026-12-22	2026-12-24	opus:100%
+loop-lap3-scorer	75	0.61	14.09	0.183	5.66	2026-12-23	2026-12-23	sonnet:100%
+retro-14	43	0.48	7.30	0.063	5.42	2026-12-22	2026-12-22	opus:80% sonnet:20%
+funnel-misses -> team-capital	36	0.32	6.82	0.051	4.92	2026-12-22	2026-12-22	opus:100%
+vacated-build -> n27-forecasts	84	0.56	15.30	0.105	4.84	2026-12-22	2026-12-22	sonnet:100%
+loop-lap3-search	79	0.67	11.19	0.139	4.74	2026-12-23	2026-12-23	sonnet:100%
+loop-lap1-scorer -> opportunity-round3	77	0.56	14.50	0.099	4.70	2026-12-24	2026-12-24	sonnet:100%
+retro13-dream-sonnet -> outcome-distributions	24	0.41	3.84	0.034	4.70	2026-12-22	2026-12-22	opus:100%
+loop-lap2-search	68	0.72	7.59	0.142	4.48	2026-12-23	2026-12-23	sonnet:100%
+loop-lap1-scorer	94	0.31	14.96	0.141	4.17	2026-12-22	2026-12-23	sonnet:100%
+retro14-sort	56	0.60	10.40	0.072	4.16	2026-12-22	2026-12-22	sonnet:100%
+loop-lap1-search -> pass-map-tests	47	0.38	7.94	0.143	3.76	2026-12-23	2026-12-24	sonnet:100%
+vacated-build -> retro15-counts	48	0.50	8.79	0.058	3.47	2026-12-24	2026-12-24	sonnet:100%
+team-capital-explore	59	0.30	9.35	0.131	3.44	2026-12-22	2026-12-22	sonnet:100%
+funnel-deep	62	0.28	10.89	0.111	3.33	2026-12-22	2026-12-22	sonnet:100%
+n24-player-opp	54	0.45	8.38	0.065	3.29	2026-12-18	2026-12-21	sonnet:100%
+board-tidy -> fp-explore	49	0.35	8.46	0.103	3.28	2026-12-21	2026-12-21	sonnet:100%
+n26-loose-ends	48	0.38	8.61	0.079	3.17	2026-12-22	2026-12-22	sonnet:100%
+loop-lap2-scorer	46	0.35	7.20	0.092	3.04	2026-12-23	2026-12-23	sonnet:100%
+d13-sonnet-a	61	0.34	9.37	0.072	3.00	2026-12-18	2026-12-21	sonnet:100%
+d13-haiku	53	0.39	8.17	0.063	2.99	2026-12-18	2026-12-21	sonnet:100%
+team-capital-explore -> team-capital	18	0.19	3.44	0.030	2.80	2026-12-22	2026-12-22	opus:100%
+n25-voe	49	0.30	8.10	0.072	2.73	2026-12-22	2026-12-22	sonnet:100%
+loop-lap2-practice -> team-capital-second-look	32	0.32	5.28	0.087	2.68	2026-12-23	2026-12-23	sonnet:100%
+n24-context	50	0.32	8.04	0.059	2.67	2026-12-18	2026-12-21	sonnet:100%
+n6-harness-and-ranges -> fp-explore-r2	36	0.29	6.28	0.081	2.61	2026-12-21	2026-12-21	sonnet:100%
+retro13-dream-sonnet -> pilot-scorer	34	0.26	6.74	0.086	2.59	2026-12-22	2026-12-22	sonnet:100%
+retro13-dream-haiku -> n27-checks	40	0.33	6.63	0.053	2.49	2026-12-22	2026-12-22	sonnet:100%
+d13-opus	44	0.30	6.37	0.062	2.47	2026-12-18	2026-12-21	sonnet:100%
+main: session 46518544	10	0.24	1.03	0.010	2.32	2026-12-23	2026-12-23	opus:100%
+n24-ranges	43	0.31	6.47	0.044	2.31	2026-12-18	2026-12-21	sonnet:100%
+n24-line	40	0.29	5.57	0.051	2.24	2026-12-18	2026-12-21	sonnet:100%
+loop-lap3-search -> pass-map-b	33	0.28	5.42	0.045	2.11	2026-12-23	2026-12-23	sonnet:100%
+funnel-misses -> funnel-misses-prep	36	0.13	7.15	0.083	2.05	2026-12-22	2026-12-22	sonnet:100%
+d13-sonnet-b	37	0.25	4.45	0.055	2.00	2026-12-18	2026-12-21	sonnet:100%
+funnel-control	46	0.17	6.95	0.064	1.99	2026-12-22	2026-12-22	sonnet:100%
+research-site -> outcome-distributions	10	0.16	1.49	0.017	1.89	2026-12-23	2026-12-23	opus:100%
+loop-lap3-scorer -> pass-map-a	35	0.20	6.17	0.040	1.82	2026-12-23	2026-12-23	sonnet:100%
+main-merge -> outcome-distributions	23	0.07	3.71	0.016	1.66	2026-12-22	2026-12-24	opus:100%
+d13-n24-decisions -> n27-merge	14	0.10	2.66	0.009	1.55	2026-12-22	2026-12-23	opus:100%
+loop-lap1-search	30	0.13	3.93	0.056	1.45	2026-12-23	2026-12-23	sonnet:100%
+retro13-dream-sonnet -> team-capital	8	0.10	1.82	0.013	1.39	2026-12-22	2026-12-22	opus:100%
+d13-n24-decisions -> n25-n26-merge	6	0.12	0.90	0.007	1.31	2026-12-22	2026-12-22	opus:100%
+d13-n24-decisions -> retro-13	16	0.04	2.84	0.019	1.29	2026-12-21	2026-12-21	opus:100%
+d13-n24-decisions	10	0.06	1.74	0.017	1.15	2026-12-22	2026-12-22	opus:100%
+espn-news -> team-capital	13	0.14	1.97	0.019	1.07	2026-12-22	2026-12-22	opus:95% haiku:5%
+loop-lap1-scorer -> team-capital	9	0.05	1.53	0.017	1.05	2026-12-23	2026-12-23	opus:100%
+loop-lap2-search -> pass-map-c	15	0.13	2.04	0.022	0.96	2026-12-23	2026-12-23	sonnet:100%
+loop-lap3-search -> loop	7	0.07	1.49	0.005	0.92	2026-12-23	2026-12-23	opus:100%
+n24-line -> fp-brief	11	0.13	1.52	0.021	0.89	2026-12-21	2026-12-21	sonnet:100%
+main-merge -> team-capital	5	0.06	0.85	0.008	0.84	2026-12-22	2026-12-22	opus:100%
+loop-lap2-practice	13	0.10	1.42	0.027	0.82	2026-12-23	2026-12-23	sonnet:100%
+fantasy-v1-build -> outcome-distributions	4	0.07	0.63	0.007	0.82	2026-12-24	2026-12-24	opus:100%
+loop-lap2-practice -> outcome-distributions	3	0.06	0.56	0.007	0.76	2026-12-23	2026-12-23	opus:100%
+loop-lap3-scorer -> loop	4	0.06	0.86	0.005	0.73	2026-12-23	2026-12-23	opus:100%
+main-merge -> retro-13	11	0.02	1.89	0.007	0.71	2026-12-21	2026-12-21	opus:100%
+main-merge -> n25-n26-merge	8	0.02	1.53	0.009	0.67	2026-12-22	2026-12-22	opus:100%
+main: session 347d8e81	6	0.10	0.57	0.018	0.63	2026-12-18	2026-12-18	sonnet:100%
+main-merge -> d13-n24-decisions	3	0.06	0.33	0.004	0.59	2026-12-22	2026-12-22	opus:100%
+retro-14 -> espn-news	4	0.02	0.92	0.011	0.57	2026-12-22	2026-12-22	opus:100%
+loop-lap2-scorer -> outcome-distributions	4	0.04	0.54	0.008	0.57	2026-12-23	2026-12-23	opus:83% sonnet:17%
+espn-news -> outcome-distributions	3	0.03	0.53	0.011	0.52	2026-12-22	2026-12-22	opus:100%
+funnel-deep -> team-capital	4	0.02	0.93	0.007	0.51	2026-12-22	2026-12-22	opus:100%
+funnel-misses	7	0.09	0.69	0.007	0.51	2026-12-22	2026-12-22	sonnet:100%
+loop-lap2-scorer -> loop	3	0.04	0.65	0.004	0.49	2026-12-23	2026-12-23	opus:100%
+funnel-haiku-1	34	0.52	3.00	0.037	0.45	2026-12-22	2026-12-22	haiku:100%
+funnel-haiku-8	30	0.17	3.70	0.058	0.42	2026-12-22	2026-12-22	haiku:100%
+funnel-haiku-3	26	0.37	2.48	0.057	0.41	2026-12-22	2026-12-22	haiku:100%
+loop-lap2-scorer -> team-capital	2	0.03	0.38	0.005	0.39	2026-12-23	2026-12-23	opus:100%
+n6-harness-and-ranges -> batch-n21	5	0.08	0.51	0.002	0.39	2026-12-18	2026-12-18	sonnet:100%
+funnel-haiku-2	31	0.34	3.08	0.037	0.38	2026-12-22	2026-12-22	haiku:100%
+funnel-haiku-4	26	0.31	2.66	0.038	0.36	2026-12-22	2026-12-22	haiku:100%
+funnel-r2-4	19	0.15	2.33	0.045	0.30	2026-12-22	2026-12-22	haiku:100%
+main: session c19178ca	6	0.05	0.49	0.004	0.29	2026-12-23	2026-12-23	sonnet:100%
+espn-news -> retro-14	2	0.02	0.43	0.002	0.27	2026-12-22	2026-12-22	opus:100%
+loop-s2-practice -> team-capital	2	0.01	0.38	0.005	0.26	2026-12-23	2026-12-23	opus:100%
+loop-lap2-practice -> team-capital	2	0.01	0.42	0.004	0.25	2026-12-23	2026-12-23	opus:100%
+funnel-r2-2	15	0.10	1.79	0.039	0.24	2026-12-22	2026-12-22	haiku:100%
+loop-lap1-search -> team-capital	1	0.02	0.18	0.003	0.24	2026-12-23	2026-12-23	opus:100%
+loop-lap1-scorer -> outcome-distributions	2	0.02	0.25	0.001	0.23	2026-12-24	2026-12-24	opus:100%
+funnel-r2-3	14	0.11	1.67	0.030	0.21	2026-12-22	2026-12-22	haiku:100%
+n25-voe -> funnel-haiku-6	14	0.08	1.57	0.025	0.19	2026-12-22	2026-12-22	haiku:100%
+funnel-r2-1	14	0.09	1.56	0.028	0.18	2026-12-22	2026-12-22	haiku:100%
+espn-news -> prices	1	0.01	0.25	0.003	0.18	2026-12-22	2026-12-22	opus:100%
+funnel-haiku-7	19	0.08	1.95	0.025	0.16	2026-12-22	2026-12-22	haiku:100%
+n26-loose-ends -> funnel-haiku-5	16	0.08	1.72	0.022	0.16	2026-12-22	2026-12-22	haiku:100%
+od-explore -> outcome-distributions	1	0.01	0.24	0.002	0.14	2026-12-22	2026-12-22	opus:100%
+war-build -> retro13-sort	3	0.01	0.50	0.003	0.13	2026-12-18	2026-12-18	sonnet:100%
+loop-lap2-search -> team-capital	1	0.01	0.19	0.001	0.11	2026-12-23	2026-12-23	opus:100%
+d13-n24-decisions -> n27-forecasts-merge	2	0.00	0.21	0.001	0.08	2026-12-23	2026-12-23	opus:100%
+espn-news	1	0.00	0.22	0.000	0.06	2026-12-22	2026-12-22	opus:100%
+all	3366	29.33	544.46	5.277	273.57
+
+BY WAY OF WORKING	messages	tokens M	USD list
+orchestrators (Opus: both chats and reviews)	986	182.1	135.00
+night batch	608	101.0	34.60
+search loop	438	69.8	27.07
+exploration or brief	351	64.9	25.24
+retro	167	30.6	14.53
+funnel pilot	443	64.1	13.96
+build	210	41.9	13.48
+pass map	130	22.8	8.65
+other: main: session 347d8e81	6	0.7	0.63
+other: main: session c19178ca	6	0.5	0.29
+other: loop	10	0.3	0.09
+other: loop -> team-capital	7	0.2	0.02
+other: espn-news -> team-capital	4	0.1	0.01
+unpriced models (tokens): {'<synthetic>': 0}

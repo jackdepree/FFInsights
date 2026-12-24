@@ -1,0 +1,97 @@
+closed since retro 14's draft: 93 ids, all accounted for
+  excluded, closed untested (not planned, or closed by the blind read): I630, I727, I728, I1070, I1072
+  excluded, not scored: too thin, unclear or not measured: I1104, I1120, I1122, I1135
+  note I1045: failed its written rule, shipped on the CEO's word: counted as a failed bet and as a shipped gain
+  note I1114, I1115: the bet was 'passes the search', which happened; both died on the final moves
+  note I1094, I1107: the football half of a two-part bet; the 'pays' half failed (12%, 10%), listed under side bets
+  note H313: Claude's number is the revised one in REVIEW.md, written before the test
+
+=========== A. SINCE RETRO 14's DRAFT ===========
+
+== Hunches, CEO (unclear left out: 13) ==
+  all                                      n  21  held   5.0 ( 24%)  average odds  33%  Brier 0.098
+    odds 0-34%                             n  10  held   0.5 (  5%)  average odds  22%  Brier 0.054
+    odds 35-55%                            n  10  held   4.0 ( 40%)  average odds  42%  Brier 0.151
+    odds 56-100%                           n   1  held   0.5 ( 50%)  average odds  60%  Brier 0.010
+  exploration                              n   3  held   0.0 (  0%)  average odds  37%  Brier 0.137
+  search loop                              n  10  held   3.0 ( 30%)  average odds  29%  Brier 0.057
+  pass map                                 n   8  held   2.0 ( 25%)  average odds  37%  Brier 0.136
+
+== Hunches, Claude (unclear left out: 13) ==
+  all                                      n  21  held   5.0 ( 24%)  average odds  45%  Brier 0.118
+    odds 0-34%                             n   8  held   1.0 ( 12%)  average odds  25%  Brier 0.065
+    odds 35-55%                            n   7  held   0.5 (  7%)  average odds  42%  Brier 0.152
+    odds 56-100%                           n   6  held   3.5 ( 58%)  average odds  73%  Brier 0.150
+  exploration                              n   3  held   0.0 (  0%)  average odds  35%  Brier 0.137
+  search loop                              n  10  held   3.0 ( 30%)  average odds  49%  Brier 0.108
+  pass map                                 n   8  held   2.0 ( 25%)  average odds  43%  Brier 0.125
+
+== Claude's ideas ==
+  all                                      n  50  held  20.5 ( 41%)  average odds  42%  Brier 0.184
+    odds 0-34%                             n  18  held   3.0 ( 17%)  average odds  17%  Brier 0.143
+    odds 35-55%                            n  18  held   8.0 ( 44%)  average odds  42%  Brier 0.228
+    odds 56-100%                           n  14  held   9.5 ( 68%)  average odds  74%  Brier 0.178
+  night batch                              n   3  held   2.0 ( 67%)  average odds  68%  Brier 0.234
+  funnel pilot                             n   1  held   1.0 (100%)  average odds  85%  Brier 0.023
+  exploration                              n  18  held   8.0 ( 44%)  average odds  49%  Brier 0.239
+  build                                    n   2  held   2.0 (100%)  average odds  65%  Brier 0.145
+  search loop                              n  21  held   4.0 ( 19%)  average odds  23%  Brier 0.125
+  pass map                                 n   5  held   3.5 ( 70%)  average odds  61%  Brier 0.244
+
+== Claude's 80% ranges ==
+  ideas                                     35 of  49 inside ( 71%)  above 2  below 1  outside, side not recorded 11
+  night batch                                2 of   3 inside ( 67%)  above 1  below 0  outside, side not recorded 0
+  funnel pilot                               1 of   1 inside (100%)  above 0  below 0  outside, side not recorded 0
+  exploration                                7 of  17 inside ( 41%)  above 1  below 0  outside, side not recorded 9
+  build                                      2 of   2 inside (100%)  above 0  below 0  outside, side not recorded 0
+  search loop                               20 of  21 inside ( 95%)  above 0  below 0  outside, side not recorded 1
+  pass map                                   3 of   5 inside ( 60%)  above 0  below 1  outside, side not recorded 1
+
+== The runs' side bets (not ideas) ==
+  funnel pilot                             n   7  held   4.0 ( 57%)  average odds  62%  Brier 0.163
+  night batch N27                          n  10  held  10.0 (100%)  average odds  82%  Brier 0.039
+  build (player-opportunity round 3)       n   3  held   3.0 (100%)  average odds  82%  Brier 0.037
+  search loop                              n  10  held   2.0 ( 20%)  average odds  29%  Brier 0.079
+  all                                      n  30  held  19.0 ( 63%)  average odds  60%  Brier 0.081
+
+=========== B. SINCE RETRO 13's DRAFT, BY KIND (audit part 4) ===========
+
+hunches since retro 13: 52 closed, 37 scored
+
+== CEO ==
+  football                                 n  23  held   8.0 ( 35%)  average odds  35%  Brier 0.164
+  conditional                              n   8  held   1.0 ( 12%)  average odds  26%  Brier 0.036
+  method                                   n   6  held   1.5 ( 25%)  average odds  24%  Brier 0.192
+  football and conditional together        n  31  held   9.0 ( 29%)  average odds  33%  Brier 0.131
+
+== Claude ==
+  football                                 n  23  held   8.0 ( 35%)  average odds  47%  Brier 0.149
+  conditional                              n   8  held   1.0 ( 12%)  average odds  27%  Brier 0.057
+  method                                   n   6  held   1.5 ( 25%)  average odds  32%  Brier 0.080
+  football and conditional together        n  31  held   9.0 ( 29%)  average odds  42%  Brier 0.126
+  football: held H266, H278, H280, H285, H298, H319 | in part H291, H292, H293, H301 | failed H270, H271, H272, H277, H288, H290, H295, H307, H314, H315, H316, H320, H324 | unclear H279, H299, H300, H304, H308, H309, H321
+  conditional: held  | in part H313, H323 | failed H273, H281, H282, H303, H305, H318 | unclear H294, H296, H306, H317, H322
+  method: held H274 | in part H269 | failed H265, H267, H283, H302 | unclear H268, H260, H289
+
+same claim, CEO against Claude (37): Claude closer 22, CEO closer 13, level 2
+
+== Claude's ideas since retro 13, by kind (125 scored) ==
+  combine                                  n  25  held  13.0 ( 52%)  average odds  48%  Brier 0.199
+    combine sizes                           20 of  24 inside ( 83%)  above 1  below 3  outside, side not recorded 0
+  range                                    n  12  held   2.0 ( 17%)  average odds  44%  Brier 0.225
+    range sizes                              7 of  12 inside ( 58%)  above 2  below 3  outside, side not recorded 0
+  column                                   n  41  held   4.0 ( 10%)  average odds  30%  Brier 0.137
+    column sizes                            34 of  40 inside ( 85%)  above 1  below 1  outside, side not recorded 4
+  cause                                    n  31  held  10.5 ( 34%)  average odds  41%  Brier 0.152
+    cause sizes                             19 of  28 inside ( 68%)  above 2  below 1  outside, side not recorded 6
+  other                                    n  16  held   7.0 ( 44%)  average odds  48%  Brier 0.188
+    other sizes                             12 of  16 inside ( 75%)  above 2  below 1  outside, side not recorded 1
+  all                                      n 125  held  36.5 ( 29%)  average odds  40%  Brier 0.168
+
+== P42: of the next 20 ideas given 35-55% after retro 14, 35% or fewer pay ==
+  given 35-55%, closed since retro 14      n  18  held   8.0 ( 44%)  average odds  42%  Brier 0.228
+    of those, team-capital                 n  10  held   4.0 ( 40%)  average odds  44%  Brier 0.219
+
+== P43: combine and range ideas pay at least twice as often as new-column ideas (tags by hand, after the results) ==
+  combine + range, since retro 14          n   8  held   5.0 ( 62%)  average odds  52%  Brier 0.304
+  column, since retro 14                   n  19  held   3.0 ( 16%)  average odds  26%  Brier 0.139

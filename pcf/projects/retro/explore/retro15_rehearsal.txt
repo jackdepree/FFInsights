@@ -1,0 +1,12 @@
+F1050: 34920 player-games played, 2019-2024, both histories
+  targets + carries  v3 against v2: +3.82% of squared error (98% +3.07 to +4.56); by season 2019:+3.82 2020:+4.42 2021:+4.86 2022:+3.59 2023:+2.12 2024:+3.84
+  targets alone      v3 against v2: +1.13% of squared error (98% +0.78 to +1.49); by season 2019:+0.90 2020:+1.33 2021:+1.42 2022:+0.67 2023:+0.80 2024:+1.65
+  carries alone      v3 against v2: +4.95% of squared error (98% +3.69 to +6.17); by season 2019:+5.35 2020:+5.53 2021:+5.72 2022:+5.38 2023:+2.77 2024:+4.70
+
+F1017: pass share of downs 1-4 runs and passes (dropbacks count as passes; kneels, spikes and two-point tries out), regular season
+  2012-2018 (the finding's)  pass share                   own 1-5  46.4%  own 16-30  60.4%  difference -14.0 points (98% -16.4 to -11.4); 2397 and 57421 snaps
+  2012-2018 (the finding's)  20+ air-yard throws a snap   own 1-5   6.7%  own 16-30   6.3%  difference  +0.4 points (98% -0.7 to +1.7); 2397 and 57421 snaps
+  2012-2018 (the finding's)  turnovers a snap             own 1-5   2.1%  own 16-30   2.1%  difference  +0.0 points (98% -0.7 to +0.8); 2397 and 57421 snaps
+  2019-2024 (not used)       pass share                   own 1-5  46.5%  own 16-30  61.3%  difference -14.8 points (98% -17.5 to -12.1); 1850 and 46199 snaps
+  2019-2024 (not used)       20+ air-yard throws a snap   own 1-5   6.1%  own 16-30   6.6%  difference  -0.5 points (98% -1.9 to +0.9); 1850 and 46199 snaps
+  2019-2024 (not used)       turnovers a snap             own 1-5   2.1%  own 16-30   2.0%  difference  +0.0 points (98% -0.7 to +0.8); 1850 and 46199 snaps
