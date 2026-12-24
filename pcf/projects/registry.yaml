@@ -1117,6 +1117,16 @@ projects:
     depends_on: [timeline, validation-harness]
     summary: Arrests, coach quotes and media framing from free sources (RSS, Reddit, team sites). Weakest free data, so it comes last.
 
+  - id: natural-experiments
+    name: Natural experiments
+    phase: 1
+    status: exploring  # 2026-12-24, retro 15's pitch Q (the CEO: "Let's do 3 and 6 now"); stage 1: the table and its grades
+    horizon: now
+    cadence: [retrospective]
+    depends_on: [grain-tables, timeline, coaching-choices]
+    summary: "A dated table of every time football changed one thing while the rest stayed put (a starter out, a play caller replaced, a mid-season trade, a rule change), graded for how clean each kind is. Feeds the brain's pages and causal gates. KICKOFF.md"
+    kickoff: projects/natural-experiments/KICKOFF.md
+
   - id: team-capital
     name: Team capital allocation
     phase: 1
