@@ -72,6 +72,8 @@ What our tests keep saying, across every project. Start from these, and test any
 11. **A complex model usually ties a simple one.** Blending two different kinds of model can add a little.
 12. **A player's range comes from his position and projection,** not from a boom-or-bust label.
 
+**What fails, and why:** read [`projects/WHAT_NOT_TO_DO.md`](projects/WHAT_NOT_TO_DO.md) before proposing or designing anything; each retro updates it (the CEO, 2026-12-24). **Before testing "X drives Y", look for times football changed X** (W72); without one, say "goes together", not "causes".
+
 ## How we work together
 
 **Roles.** The CEO owns the vision, product calls and football calls, and brings the originality: football hunches and taste. Claude acts as the principal engineer and data scientist. It brings the conventional best practice and does the technical work: code structure, refactors, libraries, data, statistics, and model choice within a layer. The market and the consensus are already the average, so PCF's edge has to come from being different *and* right: the CEO's ideas make it different, and strict testing keeps it right (`docs/VISION.md`).

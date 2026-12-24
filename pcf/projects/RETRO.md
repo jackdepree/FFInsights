@@ -26,7 +26,7 @@
 
 **Why now:** the CEO asked for an audit of how we work: "We need to audit almost everything we do and analyze our processes", then "Please start retro 15 as that audit". One build early by the usual rule.
 
-**How it ran:** the plan and Claude's odds came first ([`retro15_plan.md`](retro/retro15_plan.md)). Two Sonnet sessions did the counting (`retro/retro15_draft.md`, branch `claude/retro15-counts-fad871`, aa331960) and the audit of rules, causes and the brain (`retro/retro15_audit.md`, `claude/retro15-audit-f862bf`, 74bc67b8). **Neither branch is merged yet.** The strategy chat rechecked the parts marked below and wrote the rest.
+**How it ran:** the plan and Claude's odds came first ([`retro15_plan.md`](retro/retro15_plan.md)). Two Sonnet sessions did the counting (`retro/retro15_draft.md`, branch `claude/retro15-counts-fad871`, aa331960) and the audit of rules, causes and the brain (`retro/retro15_audit.md`, `claude/retro15-audit-f862bf`, 74bc67b8). Both merged here 2026-12-24 (the CEO: "Yes you may merge the two branches"). The strategy chat rechecked the parts marked below and wrote the rest.
 
 ### The audit's answers
 
@@ -112,7 +112,9 @@ Eight, leaning toward causes: [`retro/dreams15/opus.md`](retro/dreams15/opus.md)
 - **S. `arrivals`: the first eight games of a new man.** How fast playing time, role and results settle after a trade, signing or call-up. **Joins** F1024, F1018, I1166, I1146. **Method:** mid-season arrivals against matched men who stayed. Go 60%; downstream 40%. **Against:** `player-opportunity` may already catch most of it by the third week.
 - **The tempting bad one: let an algorithm draw the cause map.** Feed every column to software that finds causes. It needs every important thing to be measured, and blocking and coverage aren't, so it would draw confident arrows that are wrong.
 
-### How we work: proposals for the CEO
+### How we work: proposals, all three accepted
+
+The CEO, 2026-12-24: "I approve of your three workflow proposals." The CEO added a fourth, now [`WHAT_NOT_TO_DO.md`](WHAT_NOT_TO_DO.md): "I think it would be helpful to have a short markdown that explains what to not do just as we explain everywhere else 'what to do.' This will help us remember what fails and why." The shorter charter (W73) isn't written yet; the CEO sees it before it replaces this one.
 
 - **W71: the brain, second try, built on causes.** One page for each part of football. Every arrow carries a size, the kind of evidence, and what would move if you changed it. A test runs only if it could change a line on the page. The exam is written before the page, and the page faces a summary of the lists of the same length. Claude's odds the run page wins: 45%. If two pages in a row lose, we stop making them.
 - **W72: look for the change first.** Before testing "X drives Y", list the times football changed X for us. If there are none, the page says "goes together" and we don't claim a cause.
