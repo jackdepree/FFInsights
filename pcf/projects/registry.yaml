@@ -1211,10 +1211,10 @@ projects:
   - id: fantasy-projections
     name: Fantasy projections (all formats)
     phase: 3
-    status: brief  # agreed 2026-12-21 (the CEO: "yes i agree with the brief as drafted"); the build chat's queue, the CEO says when it runs
+    status: building  # built 2026-12-24 on claude/fantasy-v1-build-531c2f; the 2025 vault closed, review and the CEO's merge to come
     horizon: later
     cadence: [in_season]
-    depends_on: [outcome-distributions, aging, prospects, crowd, kicker-dst]
+    depends_on: [player-opportunity, participation, availability, td-expert, crude-forecaster, elo, team-efficiency, vacated-live, dline-play]
     summary: "Projections with uncertainty for any scoring (PPR, half, custom) and format. v1 kicked off 2026-12-21 (the CEO: \"Merge retro 13 and kick off fantasy-projections v1\"): QB, RB, WR, TE next game, composed from built experts, two tracks (ECR-free must match ECR; R4 with ECR must beat it). Hunches H265-H271, ideas I990-I997. KICKOFF.md"
     kickoff: projects/fantasy-projections/KICKOFF.md
     brief: projects/fantasy-projections/BRIEF.md
