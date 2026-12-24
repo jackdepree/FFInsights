@@ -1,0 +1,14 @@
+version 2 rows 2016-2024: 63,775 (version 1: 63,775; without a version 1 row: 0)
+
+== 2016-2024: 63,775 rows, coverage 81.5%
+  coverage by season: 2016 77.8, 2017 83.0, 2018 81.4, 2019 79.9, 2020 81.0, 2021 81.9, 2022 83.3, 2023 83.8, 2024 81.7
+  coverage by position: RB 82.9, WR 80.8, TE 81.2
+  range score over version 1: +1.15% (90% +0.89 to +1.42); version 1's coverage 80.5%
+  by season: 2016 -0.81, 2017 +0.38, 2018 +1.86, 2019 +1.36, 2020 +1.23, 2021 +2.03, 2022 +1.04, 2023 +1.48, 2024 +1.95
+  reading, the mean's squared error over version 1's: +2.45% (90% +2.12 to +2.82)
+
+== earlier 2015 (version 1 has none): 6,415 rows, coverage 77.8%
+  coverage by season: 2015 77.8
+  coverage by position: RB 74.8, WR 79.2, TE 78.6
+
+version 2 history: C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\vacated-build-2131f0\pcf\data\outputs\opportunity-quality\eff_rest\15c8d6fd7cb74faaa668fe37614937e6\history.parquet (run 15c8d6fd7cb74faaa668fe37614937e6)

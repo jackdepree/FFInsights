@@ -17,12 +17,21 @@ import polars as pl
 from pcf.composites.player_opportunity import frame as F
 from pcf.composites.player_opportunity import model as M
 from pcf.config import get_config
+from pcf.experts.voe import data as VD
+from pcf.experts.voe import values as V
 
 c = pl.col
 AGING_RUN = "4118d457ae7a4811a0d69eac186c0782"  # aging v1 (registry history_runs)
 ROLES_RUN = "696a3f0b827f48549dfc9e3393655df1"  # roles-archetypes history
 Z = [f"z{i}" for i in range(6)]
 KEYS = ["gsis_id", "season"]
+N1_WALKS = list(range(2018, 2025))  # the seasons N1 forecasts: 2018 feeds 2019's ranges
+TRAIN_FROM = 2017  # the role table's first season, so every rung trains on the same rows
+# the job, the player id and whether it is a pass play, behind each side's efficiency (I962)
+EFFICIENCY = {
+    "targets": ("receiver", "receiver_player_id", 1),
+    "carries": ("back", "rusher_player_id", 0),
+}
 
 
 def games_in(season: int) -> int:
@@ -71,6 +80,53 @@ def roles() -> pl.DataFrame:
     r = pl.read_parquet(p).filter((c("side") == "offense") & (c("season") <= F.LAST - 0))
     r = r.sort("as_of").unique(["gsis_id", "season"], keep="last")
     return r.select("gsis_id", "season", *Z, role_asof="as_of")
+
+
+def efficiency(plays: pl.DataFrame) -> pl.DataFrame:
+    """His EPA a target and a carry over the three seasons before the target season (weights 1,
+    0.5, 0.25), pulled to 0 by VOE's amounts (60 targets, 100 carries): gsis_id, season (the
+    target season), sh_targets, sh_carries. `plays` is VOE's plays table (I962)."""
+    out = None
+    for side, (job, player, is_pass) in EFFICIENCY.items():
+        part = V.epa_xn(plays.filter(c("pass") == is_pass), player, "epa")
+        v = V.value(part, V.K[job], True)
+        v = v.select("gsis_id", season=c("season") + 1, **{f"sh_{side}": c("v")})
+        out = v if out is None else out.join(v, on=KEYS, how="full", coalesce=True)
+    return out.sort(KEYS)
+
+
+def plays() -> pl.DataFrame:
+    """VOE's saved plays through the last reported season."""
+    return pl.scan_parquet(VD.cache_dir() / "plays.parquet").filter(c("season") <= F.LAST).collect()
+
+
+def with_efficiency(x: pl.DataFrame, eff: pl.DataFrame) -> pl.DataFrame:
+    """`frame`'s rows with the two efficiency columns; a player with no such plays is 0."""
+    eff = eff.with_columns(c("season").cast(x["season"].dtype))
+    return x.join(eff, on=KEYS, how="left", maintain_order="left").with_columns(
+        c(f"sh_{side}").fill_null(0.0) for side in EFFICIENCY
+    )
+
+
+def n1_features(side: str) -> list[str]:
+    """The next-season forecast's inputs: his last two seasons' rates, years, games, and (I962)
+    his three-season efficiency at that job."""
+    return [f"o1_{side}", f"o2_{side}", "has2", "yrs", "gp1", f"sh_{side}"]
+
+
+def n1(x: pl.DataFrame, d: pl.DataFrame, test: Sequence[int] = N1_WALKS,
+       train_from: int = TRAIN_FROM) -> pl.DataFrame:  # fmt: skip
+    """The shipped next-season forecast (N1) of targets and carries a team game, and their sum.
+    `x` is `frame(d)` with `with_efficiency`."""
+    out = None
+    for side in EFFICIENCY:
+        w = walk(x, d, f"y_{side}", n1_features(side), test, train_from)
+        w = w.select(*KEYS, "pos", "yrs", "team_season", f"y_{side}", "o1_targets", "o1_carries",
+                     **{f"{side}_pred": c("pred")})  # fmt: skip
+        out = w if out is None else out.join(w.select(*KEYS, f"{side}_pred", f"y_{side}"), on=KEYS)
+    return out.with_columns(
+        pred=c("targets_pred") + c("carries_pred"), y_opps=c("y_targets") + c("y_carries")
+    )
 
 
 def frame(d: pl.DataFrame) -> pl.DataFrame:
@@ -196,4 +252,4 @@ def range_walk(pred: pl.DataFrame, truth: str, test: Sequence[int], col: str = "
     return pl.concat(out)
 
 
-__all__ = ["Z", "range_walk", "aging_next", "frame", "gain", "games_in", "roles", "season_table", "walk", "with_pulls"]  # fmt: skip
+__all__ = ["Z", "range_walk", "aging_next", "efficiency", "frame", "gain", "games_in", "n1", "n1_features", "plays", "roles", "season_table", "walk", "with_efficiency", "with_pulls"]  # fmt: skip

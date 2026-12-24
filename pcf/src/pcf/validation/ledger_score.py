@@ -107,7 +107,7 @@ BACKTESTS = {
     "td-expert/team_rest_volume": "fa0a9e01d5fe4484add2e9b760512b6e",
     "opportunity-quality/eff_trees": "3b5fd214e10d43559ad1fd21428202e8",
     "opportunity-quality/eff_h3": "fecafffe234a43688393edba702c9853",
-    "opportunity-quality/eff_rest": "e060f2f391224b7db4a9b31d9fd8518a",
+    "opportunity-quality/eff_rest": "15c8d6fd7cb74faaa668fe37614937e6",
     "opportunity-quality/eff_rec_yards": "saved-features",
     "opportunity-quality/eff_rush_yards": "saved-features",
     # the two yardsticks, run 2026-12-07 (season refits, 20 shuffles)

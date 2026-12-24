@@ -1,0 +1,10 @@
+history rows: new 773,694, version 1 773,694
+rows in both: 773,694
+rows changed against version 1 (backs = backs' carries and opportunities):
+  rookie False backs False: 523,718 rows,      0 changed, mean moved in 0
+  rookie False backs True : 118,360 rows, 36,488 changed, mean moved in 0
+  rookie True  backs False: 105,854 rows, 17,040 changed, mean moved in 17,040
+  rookie True  backs True :  25,762 rows,  9,194 changed, mean moved in 4,684
+live adapter against the history, 2024 week 1: 1,293 rows, without a history row 0, largest difference 3.55e-15
+live adapter against the history, 2024 week 10: 1,116 rows, without a history row 0, largest difference 3.55e-15
+live adapter against the history, 2022 week 5: 1,305 rows, without a history row 0, largest difference 3.55e-15

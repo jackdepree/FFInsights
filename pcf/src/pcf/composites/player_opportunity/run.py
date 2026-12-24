@@ -21,6 +21,7 @@ import polars as pl
 from pcf.composites.player_opportunity import build as B
 from pcf.composites.player_opportunity import frame as F
 from pcf.composites.player_opportunity import model as M
+from pcf.composites.player_opportunity import ranges as N
 from pcf.config import get_config
 
 c = pl.col
@@ -302,30 +303,33 @@ def save_history(d, dh, r1, r2, r2s, r2swalk, rates, yr, rng, no_log, R) -> None
     mixture. Beside it, not shipped: rung 2 with the line (`_kickoff`, as_of kickoff) and rung 1
     (`_rung1`), means only; opportunities per snap (`targets_per_snap`, `carries_per_snap`:
     his pulled share of the team's targets or carries over his snap share), means only; the team's volume (`team_*`, Saturday form; `team_*_kickoff`).
+    Since N27: backs' carries and opportunities take a dispersion per third of the forecast (`ranges`).
     as_of: participation's Saturday run (the day before kickoff where it has none)."""
     j = r2s.join(r2.select(*B.KEYS, *[c(f"{t}_pred").alias(f"{t}_kick") for t in TARGETS]), on=B.KEYS)
     j = j.join(r1.select(*B.KEYS, *[c(f"{t}_pred").alias(f"{t}_r1") for t in TARGETS]), on=B.KEYS)
     j = j.join(dh.select(*B.KEYS, "season", "pos", "kickoff", "part_as_of", "p_snap", "p_si", "team_targets_hat", "team_carries_hat", "team_targets_sat", "team_carries_sat"), on=B.KEYS)
     j = j.with_columns(p_use=c("p_snap").fill_null(c("p_si")), sat=c("part_as_of").fill_null(c("kickoff") - pl.duration(days=1)))
     long = []
+    # N27: backs' ranges by usage third (`ranges`; the rookie lift there is off), fit on the
+    # forecasts at the shipped recency weights; every other dispersion on `r2swalk`, as before
+    r2s_full, picks_s = B.pick_alpha(dh, 1, team="_sat")
+    who = N.draft_numbers(range(F.FIRST, F.LAST + 1))
+    known = yr.join(dh.select(*B.KEYS, "years_exp"), on=B.KEYS).join(who, on="gsis_id", how="left")
+    past = N.forecast_walk(dh, picks_s[B.TEST[0]], "_sat", B.WALK).join(known, on=B.KEYS)
+    one_weight = r2swalk.join(known, on=B.KEYS)
+    now = j.select(*B.KEYS, "sat", *[f"{t}_pred" for t in TARGETS]).join(known, on=B.KEYS)
     for t in TARGETS:
-        phi = {}
-        for s in B.TEST:
-            for pos in ("RB", "WR", "TE"):
-                tr = r2swalk.join(yr, on=B.KEYS).filter((c("season") < s) & (c("pos") == pos) & c("played"))
-                phi[(s, pos)] = M.dispersion(tr[t].to_numpy().astype(float), tr[f"{t}_pred"].to_numpy()) if tr.height else 0.0
-        for cond in ("", "_if_plays"):
-            for (s, pos), v in phi.items():
-                e = j.filter((c("season") == s) & (c("pos") == pos))
-                if e.height == 0:
-                    continue
-                m = e[f"{t}_pred"].to_numpy()
-                p = None if cond else e["p_use"].to_numpy()
-                q = M.quantiles(M.cdf(m, v, p))
-                mean = m if cond else m * p
-                long.append(e.select(*B.KEYS, as_of="sat").with_columns(
-                    quantity=pl.lit(f"{t}{cond}"), mean=pl.Series(mean), q10=pl.Series(q[:, 0]), q50=pl.Series(q[:, 1]), q90=pl.Series(q[:, 2]),
-                    model_version=pl.lit("rung2_saturday"), season=pl.lit(s)))
+        rows = pl.concat(
+            N.forecast(t, past.filter(c("season") < s), now.filter(c("season") == s),
+                       by_position=one_weight.filter(c("season") < s))
+            for s in B.TEST
+        )
+        for cond, end in (("", ""), ("_if_plays", "_if")):
+            long.append(rows.select(
+                *B.KEYS, as_of="sat", season="season", quantity=pl.lit(f"{t}{cond}"),
+                mean=c(f"mean{end}"), q10=c(f"q10{end}"), q50=c(f"q50{end}"), q90=c(f"q90{end}"),
+                model_version=pl.lit("rung2_saturday"),
+            ))  # fmt: skip
     for t in TARGETS:
         long.append(j.select(*B.KEYS, as_of="kickoff", season="season", quantity=pl.lit(f"{t}_kickoff"), mean=c(f"{t}_kick") * c("p_use"), model_version=pl.lit("rung2_line")))
         long.append(j.select(*B.KEYS, as_of="sat", season="season", quantity=pl.lit(f"{t}_rung1"), mean=c(f"{t}_r1") * c("p_use"), model_version=pl.lit("rung1")))
