@@ -1,5 +1,6 @@
 # large outputs: events.py rebuilds them in seconds
 changes.csv
+changes2.csv
 major.csv
 listed.csv
 __pycache__/

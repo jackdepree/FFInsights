@@ -1,0 +1,13 @@
+season,week,k,team,who_id,who,graded,report_status,report_injury,practice_injury,practice_status,roster,game_status,hurt_prev,prev_pct,now_snaps,final_week
+2017,13,11,SF,00-0033936,C.J. Beathard,true,,,Knee,Full Participation in Practice,ACT,,true,0.96,,false
+2018,17,15,JAX,00-0033104,Cody Kessler,true,,,right Shoulder,Limited Participation in Practice,ACT,,true,0.66,,true
+2019,6,4,NYJ,00-0034412,Luke Falk,true,,,,,,,true,0.93,,false
+2020,6,5,DAL,00-0033077,Dak Prescott,true,,,,,INA,INA,true,0.67,,false
+2020,12,10,DEN,00-0035704,Drew Lock,true,,,Ribs,Full Participation in Practice,INA,INA,false,1.0,,false
+2020,17,15,ARI,00-0035228,Kyler Murray,true,,,Lower Leg,Full Participation in Practice,ACT,ACT,true,1.0,25.0,true
+2021,11,10,MIA,00-0033119,Jacoby Brissett,true,,,Knee,Full Participation in Practice,ACT,ACT,true,0.54,,false
+2021,18,16,CIN,00-0036442,Joe Burrow,true,Questionable,Not injury related - resting player,Not injury related - resting player,Full Participation in Practice,INA,INA,false,0.97,,true
+2021,18,16,PHI,00-0036389,Jalen Hurts,true,,,Ankle,Full Participation in Practice,INA,INA,false,1.0,,true
+2022,17,15,LV,00-0031280,Derek Carr,true,,,Not injury related - personal matter,Did Not Participate In Practice,INA,INA,false,1.0,,false
+2023,18,16,BAL,00-0034796,Lamar Jackson,true,Out,Not injury related - resting player,Not injury related - resting player,Limited Participation in Practice,INA,INA,false,0.93,,true
+2024,18,16,HOU,00-0039163,C.J. Stroud,true,,,,,ACT,ACT,true,0.88,11.0,true
