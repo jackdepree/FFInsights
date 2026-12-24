@@ -22,3 +22,8 @@ Given before the CEO had seen the audit's run-game evidence, in answer to: "Take
 **Why only 15% that one run blocker fixes it:** "Because the second thing I would change is to add another run blocker" (H331).
 
 **Data wall, named now (axiom 10):** free data doesn't say who blocked whom, where the back was first touched on a single play, or whether an assignment was missed. Steps 2, 4 and 5 can't be seen directly.
+
+## Why runs fail, what a great back does, and the running QB (the CEO, 2026-12-24, word for word)
+> "A run fails most often when the defenders beat the offensive linemen and give the runner no chance to move the ball. A single linemen losing their gap or coverage can ruin a run play for the offense. A great runner is made of two main talents and a bonus skill. The two main skills are vision and balance, the bonus is pass blocking to protect the qb on deep passes. Vision is the runners ability to choose the path of least resistance and when they inevitably make contact with a defender they must maintain their balance and force a missed tackle; that is what makes a great back. Yes a running qb will distract the defense for the runner."
+
+Logged as H337 (one lost block), H338 (vision and balance) and H339 (the running QB). "Defenders beat the linemen" is H328 again.
