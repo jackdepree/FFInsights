@@ -1,0 +1,5 @@
+as tested            share repeats +0.69 (ceiling 0.76); points +0.30 (ceiling +0.22); movers 11: share +0.74
+no scrambles         share repeats +0.54 (ceiling 0.62); points +0.24 (ceiling +0.08); movers 10: share +0.72
+checkdowns only      share repeats +0.27 (ceiling 0.57); points -0.03 (ceiling -0.11); movers 11: share -0.54
+scramble drill only  share repeats +0.63 (ceiling 0.71); points +0.23 (ceiling +0.33); movers 11: share +0.42
+scrambles only       share repeats +0.74 (ceiling 0.83); points -0.01 (ceiling +0.29); movers 11: share +0.85

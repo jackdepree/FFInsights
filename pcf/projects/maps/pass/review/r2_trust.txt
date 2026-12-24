@@ -1,0 +1,14 @@
+100+ throws both seasons
+  caller kept, QB kept: +0.54 [+0.46,+0.62] 290 pairs, median throws 228
+  caller kept, QB new : +0.46 [+0.36,+0.56] 140 pairs, median throws 176
+  caller new , QB kept: +0.45 [+0.35,+0.54] 229 pairs, median throws 225
+  caller new , QB new : +0.41 [+0.26,+0.55] 121 pairs, median throws 177
+  caller kept: same QB less new QB +0.08 [-0.04,+0.20]; copies -0.17..+0.18
+  QB kept: same caller less new caller +0.09 [-0.02,+0.20]
+250+ both seasons
+  caller kept, QB kept: +0.59 [+0.48,+0.69] 121 pairs, median throws 336
+  caller kept, QB new : +0.45 [+0.22,+0.67] 27 pairs, median throws 291
+  caller new , QB kept: +0.51 [+0.37,+0.62] 102 pairs, median throws 334
+  caller new , QB new : +0.37 [-0.05,+0.65] 28 pairs, median throws 348
+  caller kept: same QB less new QB +0.14 [-0.11,+0.43]; copies -0.27..+0.47
+  QB kept: same caller less new caller +0.08 [-0.06,+0.21]
