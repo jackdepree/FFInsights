@@ -75,3 +75,7 @@ H341: held if A and B both pass, held in part if one does, failed if neither doe
 ## Running twice
 
 Everything runs a second time from the raw tables into `pcf/data/older-seasons-2/run2/`, and the text outputs are compared. The filled lineups are part one's (read only), not rebuilt here.
+
+## Dated changes
+
+- **2026-12-24, after a first Part A run:** weekly rosters before 2016 spell five teams ARZ, BLT, CLV, HST and SL. The first run didn't map them, so in the old era about 16% of receiver games had no team total (the same for pass-rusher hits' dropback counts). The mapping is added and Part A rerun; the first output is not kept. No rule, floor or threshold changed. The first run's headline, for the record: read (a) unclear (1 clear difference, 3 match, 15 can't tell), read (b) rank r +0.81.

@@ -21,7 +21,8 @@ c = pl.col
 RAW = os.environ["PCF_DATA_DIR"] + "/raw/nflverse/"
 FIRST, LAST = 2006, 2024
 SEASONS = range(FIRST, LAST + 1)
-FR = {"STL": "LA", "LAR": "LA", "SD": "LAC", "OAK": "LV", "JAC": "JAX", "WSH": "WAS"}
+FR = {"STL": "LA", "LAR": "LA", "SD": "LAC", "OAK": "LV", "JAC": "JAX", "WSH": "WAS",
+      "ARZ": "ARI", "BLT": "BAL", "CLV": "CLE", "HST": "HOU", "SL": "LA"}  # fmt: skip  (the last five: weekly rosters before 2016)
 GROUP = {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE",
          "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL",
          "LB": "LB", "ILB": "LB", "OLB": "LB", "MLB": "LB",
