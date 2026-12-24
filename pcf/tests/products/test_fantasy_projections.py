@@ -5,7 +5,7 @@ import polars as pl
 import pytest
 from polars.testing import assert_frame_equal
 
-from pcf.products.fantasy_projections import checks, evaluate, frame, line, ranges, walk
+from pcf.products.fantasy_projections import blend, checks, evaluate, frame, line, ranges, walk
 from pcf.products.fantasy_projections.scoring import FORMATS, STATS, preset
 
 c = pl.col
@@ -197,3 +197,19 @@ def test_a_planted_effect_is_found_and_nothing_is_without_it():
 
     assert gain(real)["lo"] > 5
     assert abs(gain(f)["gain"]) < 1
+
+
+def test_the_blend_moves_towards_the_better_forecast_only_from_earlier_weeks():
+    f = weekly(30, 40)
+    bar = f.select("gsis_id", "game_id", mean=pl.lit(10.0))
+    ours = f.select("gsis_id", "game_id", mean="x")
+    means, ks = blend.blend(bar, ours, f, [2020, 2021])
+    assert ks.filter(c("week_id") >= 202101)["k"].min() > 0.7
+    assert ks.filter(c("week_id") == f["week_id"].min())["k"].to_list() == [0.0] * 4
+    later = f.with_columns(y=pl.when(c("week_id") >= 202105).then(10.0).otherwise(c("y")))
+    _, again = blend.blend(bar, ours, later, [2020, 2021])
+    early = c("week_id") <= 202105
+    assert_frame_equal(
+        ks.filter(early).sort("position", "week_id"),
+        again.filter(early).sort("position", "week_id"),
+    )

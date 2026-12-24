@@ -24,6 +24,7 @@ LEVELS = (0.1, 0.5, 0.9)
 Q = ("q10", "q50", "q90")
 HALF_LIFE = 4.0
 MIN_PAST = 200  # earlier misses a group of rows needs before it gets a range
+MIN_CELL = 100  # ... and a finer group's cell needs before it has its own
 TIERS = (12, 30, 60)
 
 
@@ -47,8 +48,12 @@ def prepared(pred: pl.DataFrame, frame: pl.DataFrame, target: str = "y") -> pl.D
     return tiers(pred.select(*KEYS, "mean").join(info, on=KEYS, how="inner")).sort("week_id", *KEYS)
 
 
-def tier_ranges(p: pl.DataFrame, seasons: Sequence[int]) -> pl.DataFrame:
-    by = ["position", "tier"]
+def tier_ranges(
+    p: pl.DataFrame, seasons: Sequence[int], by: Sequence[str] = ("position", "tier")
+) -> pl.DataFrame:
+    """Offsets by `by`; a finer grouping's thin cells (under `MIN_CELL` past rows) fall back to
+    the overall misses."""
+    by = list(by)
     out = []
     for step in sorted(p.filter(c("season").is_in(seasons))["week_id"].unique().to_list()):
         past = p.filter((c("week_id") < step) & c("y").is_not_null())
@@ -59,7 +64,13 @@ def tier_ranges(p: pl.DataFrame, seasons: Sequence[int]) -> pl.DataFrame:
             weight=0.5 ** ((step // 100 - c("season")) / HALF_LIFE),
             resid=c("y") - c("mean"),
         )
-        out.append(with_ranges(p.filter(c("week_id") == step), fit_offsets(miss, by), by))
+        offsets = fit_offsets(miss, by)
+        if len(by) > 2:
+            thick = miss.group_by(by).len().filter(c("len") >= MIN_CELL)
+            offsets = pl.concat(
+                [offsets.join(thick, on=by, how="semi"), offsets.filter(c(by[0]).is_null())]
+            )
+        out.append(with_ranges(p.filter(c("week_id") == step), offsets, by))
     return pl.concat(out)
 
 

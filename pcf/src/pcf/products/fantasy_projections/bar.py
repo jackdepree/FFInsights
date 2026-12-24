@@ -13,7 +13,7 @@ import polars as pl
 from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import Ridge
 
-from pcf.baselines.common import POSITIONS
+from pcf.baselines.common import POSITIONS, fit_offsets, with_ranges
 from pcf.baselines.ecr import BANDS, band
 from pcf.baselines.lasso import ALPHAS, fit_lasso, predict_lasso, weighted_mse
 from pcf.products.fantasy_projections.walk import HALF_LIFE, HOLDOUT, KEYS, MIN_ROWS
@@ -58,40 +58,59 @@ def _lasso(x, y, w, alpha):
     return lambda z: predict_lasso(m, z)
 
 
+BY = ["position", "band"]
+
+
 def walk_fit(frame: pl.DataFrame, fit: str, target: str = "y") -> pl.DataFrame:
-    """One fit's out-of-sample means (keys, mean) for every ranked row from 2021."""
+    """One fit's out-of-sample means for every ranked row from 2021: keys, mean, and the coarse
+    ranges (`q10`, `q50`, `q90`: the training residuals by position and rank band), the bar as it
+    stood before the amendment."""
     g0 = ranked(frame).with_columns(band=band(c("ecr_rank"))).sort("week_id", *KEYS)
-    out = []
+    out, data = [], []
     for pos in POSITIONS:
         g = g0.filter(c("position") == pos)
         rank = g["ecr_rank"].to_numpy().astype(float)
         x = design(rank, g["ecr_sd"].fill_null(0).to_numpy().astype(float), g["band"].to_numpy())
         y = g[target].cast(pl.Float64).to_numpy()
         week, season = g["week_id"].to_numpy(), g["season"].to_numpy()
-        usable = ~np.isnan(y)
-        pred = np.full(g.height, np.nan)
-        alpha, chosen_for = None, None
-        for step in np.unique(week[week >= FIRST]):
-            train = usable & (week < step)
+        data.append((g, x, y, rank, g["week_id"].to_numpy(), g["season"].to_numpy()))
+    for step in sorted(g0.filter(c("week_id") >= FIRST)["week_id"].unique().to_list()):
+        misses, now_rows = [], []
+        for g, x, y, rank, week, season in data:
+            train = ~np.isnan(y) & (week < step)
             if train.sum() < MIN_ROWS:
                 continue
             now = week == step
             s = int(step) // 100
             w = 0.5 ** ((s - season[train]) / HALF_LIFE)
-            if fit == "iso":
-                iso = IsotonicRegression(increasing=False, out_of_bounds="clip")
-                iso.fit(rank[train], y[train], sample_weight=w)
-                pred[now] = iso.predict(rank[now])
-                continue
-            one, grid = (_ridge, RIDGE_ALPHAS) if fit == "ridge" else (_lasso, ALPHAS)
-            xt, yt = x[train], y[train]
-            if chosen_for != s:
-                cut = int(len(yt) * (1 - HOLDOUT))
-                errors = [
-                    weighted_mse(one(xt[:cut], yt[:cut], w[:cut], a)(xt[cut:]), yt[cut:], w[cut:])
-                    for a in grid
-                ]
-                alpha, chosen_for = float(grid[int(np.argmin(errors))]), s
-            pred[now] = one(xt, yt, w, alpha)(x[now])
-        out.append(g.select(*KEYS).with_columns(mean=pl.Series(pred)))
-    return pl.concat(out).filter(c("mean").is_not_nan())
+            model = _fit(fit, x[train], y[train], rank[train], w)
+            resid = y[train] - model(x[train], rank[train])
+            misses.append(
+                g.filter(pl.Series(train)).select(*BY, weight=pl.Series(w), resid=pl.Series(resid))
+            )
+            if now.any():
+                now_rows.append(
+                    g.filter(pl.Series(now))
+                    .select(*KEYS, *BY)
+                    .with_columns(mean=pl.Series(model(x[now], rank[now])))
+                )
+        if now_rows:
+            offsets = fit_offsets(pl.concat(misses), BY)
+            out.append(with_ranges(pl.concat(now_rows), offsets, BY).drop(BY))
+    return pl.concat(out)
+
+
+def _fit(fit: str, x, y, rank, w):
+    """A fitted curve `(design, rank) -> points`; lasso and ridge pick the penalty on the latest
+    20% of the training rows."""
+    if fit == "iso":
+        iso = IsotonicRegression(increasing=False, out_of_bounds="clip")
+        iso.fit(rank, y, sample_weight=w)
+        return lambda _x, r: iso.predict(r)
+    one, grid = (_ridge, RIDGE_ALPHAS) if fit == "ridge" else (_lasso, ALPHAS)
+    cut = int(len(y) * (1 - HOLDOUT))
+    errors = [
+        weighted_mse(one(x[:cut], y[:cut], w[:cut], a)(x[cut:]), y[cut:], w[cut:]) for a in grid
+    ]
+    model = one(x, y, w, float(grid[int(np.argmin(errors))]))
+    return lambda z, _r: model(z)

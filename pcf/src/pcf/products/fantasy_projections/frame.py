@@ -220,7 +220,12 @@ def derived(f: pl.DataFrame) -> pl.DataFrame:
     """R1 anchored and its variants, and the defense columns the tests read."""
     f = line.anchor(f, "imp", fix_starter=True, prefix="m_")
     f = f.with_columns(r1=line.points(f, "half", "m_"))
-    for name, imp, fix in (("r1_nofix", "imp", False), ("r1_elo", "elo_pts", False)):
+    variants = (
+        ("r1_nofix", "imp", False),
+        ("r1_elo", "elo_pts", False),
+        ("r1_elofix", "elo_pts", True),
+    )
+    for name, imp, fix in variants:
         x = line.anchor(f, imp, fix_starter=fix, prefix="v_")
         f = f.with_columns(line.points(x, "half", "v_").alias(name))
     f = f.with_columns(
