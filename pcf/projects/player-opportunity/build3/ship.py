@@ -51,7 +51,9 @@ def same_columns(R: C.Report) -> None:
     R(f"\n== The package's columns against the pilot's try, {j.height:,} rows of 2017-2024")
     for x in ("c_pie", "t_pos"):
         diff = np.abs((j[f"{x}_mine"] - j[x]).to_numpy())
-        R(f"  {x}: largest difference {np.nanmax(diff):.2e}, rows off by over 1e-9: {(diff > 1e-9).sum()}")
+        R(
+            f"  {x}: largest difference {np.nanmax(diff):.2e}, rows off by over 1e-9: {(diff > 1e-9).sum()}"
+        )
 
 
 def pilots_form(d: pl.DataFrame, base: pl.DataFrame, picks: dict, y: pl.DataFrame) -> pl.DataFrame:
@@ -67,12 +69,16 @@ def pilots_form(d: pl.DataFrame, base: pl.DataFrame, picks: dict, y: pl.DataFram
         for s in (2023, 2024):
             prep = B.prep_pull(picks[s][tgt])
             part = prep(j.filter(c("season").is_between(2016, s)), s)
-            part = part.with_columns(raw=B.rung_raw(1, "_sat")[tgt], **{x: c(x).fill_null(0.0) for x in cols})
+            part = part.with_columns(
+                raw=B.rung_raw(1, "_sat")[tgt], **{x: c(x).fill_null(0.0) for x in cols}
+            )
             for pos in ("RB", "WR", "TE"):
                 tr = part.filter((c("pos") == pos) & c("played") & (c("season") < s))
                 te = part.filter((c("pos") == pos) & (c("season") == s))
                 feats = ["raw", "nohist", *cols]
-                b = M.ols(tr.select(feats).to_numpy().astype(float), tr[tgt].to_numpy().astype(float))
+                b = M.ols(
+                    tr.select(feats).to_numpy().astype(float), tr[tgt].to_numpy().astype(float)
+                )
                 pred = np.clip(M.predict(b, te.select(feats).to_numpy().astype(float)), 0, None)
                 parts.append(te.select(*B.KEYS).with_columns(pl.Series(f"{tgt}_pred", pred)))
         got = pl.concat(parts)
@@ -83,7 +89,9 @@ def pilots_form(d: pl.DataFrame, base: pl.DataFrame, picks: dict, y: pl.DataFram
 def main() -> None:
     R = C.Report("ship")
     R("player-opportunity round 3: the ship test. 2019-2024 chose the columns (the pilot), so this")
-    R("confirms the wiring and is not new evidence. Squared error of targets + carries (opps), games")
+    R(
+        "confirms the wiring and is not new evidence. Squared error of targets + carries (opps), games"
+    )
     R("played, given he plays; 2,000 resamples of whole weeks.")
     d, _, base, picks = C.load()
     y = C.outcomes(d)
@@ -101,7 +109,9 @@ def main() -> None:
 
     R("\n== Pools the pilot reported (two columns against shipped, opps)")
     for seasons in ([2019, 2020], [2021, 2022], [2023, 2024]):
-        R(f"  {seasons[0]}-{seasons[1]}: {C.show(C.gain(j.filter(c('season').is_in(seasons)), 'opps'))}")
+        R(
+            f"  {seasons[0]}-{seasons[1]}: {C.show(C.gain(j.filter(c('season').is_in(seasons)), 'opps'))}"
+        )
     form = C.paired(pilots_form(d, base, picks, y), shipped, y)
     R("  the pilot's exact form (with the two shipped columns, fit from 2016), 2023-2024:")
     for t in C.TARGETS:
@@ -116,7 +126,9 @@ def main() -> None:
             best[t].append(C.gain(jj, t)["gain"])
     R("\n== 19 copies (the two columns moved among same-position players of the week)")
     for t in C.TARGETS:
-        R(f"  {t:8s} best {100 * max(best[t]):+.3f}%, median {100 * float(np.median(best[t])):+.3f}%")
+        R(
+            f"  {t:8s} best {100 * max(best[t]):+.3f}%, median {100 * float(np.median(best[t])):+.3f}%"
+        )
 
     same_columns(R)
     R.save()
