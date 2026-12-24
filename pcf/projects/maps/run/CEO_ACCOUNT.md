@@ -17,6 +17,8 @@ Given before the CEO had seen the audit's run-game evidence, in answer to: "Take
 
 **What they would change:** a good run blocker first (H329), then a tight end who can both catch and block (H330).
 
-**Not answered yet:** who caused an 8-yard run.
+**Who caused an 8-yard run** (the CEO, later the same day): "it seems like the line, runner, and play caller all have equal responsibility in the success, I am 20% confident" (H332).
+
+**Why only 15% that one run blocker fixes it:** "Because the second thing I would change is to add another run blocker" (H331).
 
 **Data wall, named now (axiom 10):** free data doesn't say who blocked whom, where the back was first touched on a single play, or whether an assignment was missed. Steps 2, 4 and 5 can't be seen directly.

@@ -52,3 +52,22 @@ The session may add up to three kinds of its own.
 - Free data already on disk. No downloads. 2025 and 2026 results are never read.
 - Every grade needs a planted effect and fake dates.
 - It explains. A forecast gain would be a bonus.
+
+## Stage 2 starts with injured stars (the CEO, 2026-12-24)
+
+Asked which change in football tells them the most about what causes what:
+
+> "A star player getting hurt shows a lot to me. There a different kinds of star players, some stars have different roles within the same position and some stars have impressive stat lines that actually rely heavily on the team mates. Some stars go unnoticed based on the box score because of the nature of the tracked stats and measures."
+
+**So "star" isn't one label.** Every player in the table gets three separate marks, all known before he got hurt:
+1. **By the box score:** his rank at his position on ordinary stats.
+2. **By our own value:** his rank in VOE or WAR.
+3. **By role:** what he does within his position, so a deep receiver is compared with deep receivers.
+
+| Kind of star | Box score | Our value | What his absence should show, if the CEO is right |
+|---|---|---|---|
+| Full star | high | high | The team loses the most |
+| Leans on teammates (H333) | high | lower | The team loses less than his numbers say, and his own numbers fall when a teammate is out |
+| Unnoticed (H334) | ordinary | high | The team loses more than anyone expects |
+
+**Order:** stage 1's marks and counts, then the CEO's confidence on H333 and H334, then the tests.
