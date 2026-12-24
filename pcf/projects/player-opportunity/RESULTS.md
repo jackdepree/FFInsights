@@ -445,14 +445,14 @@ Both look good game by game. The sign flips in aggregate because of a bias, not 
 
 ## In short (round three)
 
-Making a team's players add up to the team **ships**. On next game's targets plus carries (2019-2024, games he played) the new forecast removes **3.8% of the old one's squared error** (98% 3.1 to 4.6), every season. Almost all of it is **backs' carries** (+5.0%). PPR points from the volume get **1.1% closer**. These seasons chose the columns, so this confirms the wiring and is **not new evidence**; the only fresh evidence is the 2026 read below.
+Making a team's players add up to the team **ships**. On next game's targets plus carries (2019-2024, games he played) the new forecast removes **3.8% of the old one's squared error** (98% 3.1 to 4.6), every season. Almost all of it is **backs' carries** (+5.0%). PPR points from the volume get **1.1% closer**. Those seasons chose the columns, so that confirms the wiring and is **not new evidence**. The fresh evidence is 2026, weeks 1-15, read once: **+4.3%** for what ships (+4.1% for the two columns).
 
 ## The bets
 
 | Bet | Odds | Result |
 |---|---|---|
 | R3-1 the rung ships | 90% | **Held** |
-| R3-2 better on 2026's games | 80%, +2.2% (80% +0.3 to +4) | see the 2026 read |
+| R3-2 better on 2026's games | 80%, +2.2% (80% +0.3 to +4) | **Held**: +4.07%, just above the range |
 | R3-3 fantasy points better (I1090) | 80%, +1% (80% 0 to +2) | **Held**: +0.78%, inside |
 | R3-4 room rank adds (I1091) | 50%, +0.3% (80% -0.1 to +0.7) | **Held**: +0.38%, inside |
 | R3-5 ranges meet the bands | 75% (mine, not the brief's) | **Held** |
@@ -502,7 +502,19 @@ I340's method around the new middle, rookie lift off. q10-q90 covers **78-80% ov
 
 ## The 2026 read
 
-@@READ@@
+Read once, after everything else was committed (commit a2ecf35d; `build3/read2026.txt`): **224 games, weeks 1-15, 4,962 player-games**. Neither the pilot nor the build had scored 2026.
+
+| Against the old forecast | Targets | Carries | Both (98%) |
+|---|---|---|---|
+| **Two columns (the bet)** | +0.70% | +5.84% | **+4.07%** (2.14 to 6.39) |
+| Plain team pie | +0.43% | +5.84% | +3.72% (2.02 to 5.74) |
+| What ships (with room rank) | +1.17% | +5.67% | **+4.30%** (2.46 to 6.41) |
+
+- **Every week gains** (two columns: +0.3% to +11.8%; week 1 is the largest).
+- **By position** (two columns): backs +6.01% (3.04 to 9.08), receivers +1.20% (0.01 to 2.63), tight ends -0.28% (-1.14 to 0.70), a tie.
+- **PPR points from the volume:** two columns +1.29% (0.78 to 1.94), backs +2.66%, receivers +0.88%, tight ends +0.11%; what ships +1.39%.
+- **R3-2: held.** +4.1% against a middle of +2.2%, just above the 80% range (0.3 to 4).
+- **What it isn't:** the snap forecasts and chances of being active are today's replay of each week's Saturday run, not numbers published then.
 
 ## Technical calls (veto any before the merge)
 
@@ -511,7 +523,8 @@ All nine are in [decision 0113](../../docs/decisions/0113-team-adds-up.md). The 
 ## The case against
 
 - **The columns were picked on these seasons.** The pilot chose them on 2019-2022 and read 2023-2024 once. The build's +3.8% is that choice again, not a second test.
-- **It is shrinking.** 2019-2022 gave 3.6 to 4.9%; 2023 gave 2.1%.
+- **The size moves by season.** 2023 gave 2.1%, 2026 so far 4.3%; don't plan on either end.
+- **2026 is one part-season,** and its tight ends don't gain.
 - **It is a backs' carries fix.** Receivers and tight ends gain about 1%, and fantasy points for them under 0.7%.
 - **The points test uses average points a touch**, so it says the volume got closer, not that fantasy projections will by the same amount.
 - **I1079's published +1.21% (F1004) understated the plain pie**, which was fit from 2016 where its column is empty. From 2017 its carries are identical to the carry pie, and the two columns beat it by only 0.29%, all of it targets. A vetoer who wants the simpler model loses little.
