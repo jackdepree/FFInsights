@@ -47,6 +47,9 @@ def beside(*sets: Mapping[str, Sequence[str]]) -> dict[str, tuple[str, ...]]:
     return {y: tuple(x for s in sets for x in s[y]) for y in ("targets", "carries")}
 
 
+FINAL = beside(SHIPPED, RANK)  # what ships: both passed their tests (decision 0113)
+
+
 def position_mix(past: pl.DataFrame, weeks: Sequence[int]) -> pl.DataFrame:
     """Per week index `gw` and team: the share of its targets that went to each position in the
     `MIX_WEEKS` weeks before. `past`: player-games (team, pos, gw, played, targets)."""
@@ -211,6 +214,6 @@ def next_rows(
 
 
 __all__ = [
-    "NONE", "PLAIN", "RANK", "SHIPPED", "TRAIN_FROM", "beside", "check_inputs", "columns",
+    "FINAL", "NONE", "PLAIN", "RANK", "SHIPPED", "TRAIN_FROM", "beside", "check_inputs", "columns",
     "known_rows", "next_rows", "position_mix", "shipped", "walk", "with_columns",
 ]  # fmt: skip
