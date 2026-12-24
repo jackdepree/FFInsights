@@ -1,0 +1,42 @@
+Part 1: 9346 passer-receiver-seasons 2017-2024; 274 QB-seasons with 200+ throws.
+  Spread beyond chance, average: 0.047 targets a throw on the field (the average rate is 0.200).
+  Does the unevenness repeat next season?
+    same QB, same team: +0.24 [+0.10, +0.36] (146 pairs; copies up to +0.16)
+    same QB, new team (his own trait): +0.20 [-0.28, +0.69] (26 pairs; copies up to +0.60)
+    same team, new QB: +0.13 [-0.08, +0.32] (80 pairs; copies up to +0.17)
+    planted: a QB trait of 0.00 extra spread -> same-QB repeat +0.23
+    planted: a QB trait of 0.03 extra spread -> same-QB repeat +0.51
+    planted: a QB trait of 0.06 extra spread -> same-QB repeat +0.86
+  Does a favoured pair stay favoured (leftover rate, this season and next, 50+ throws on field both)?
+    same receiver, same QB: +0.44 [+0.39, +0.49] (959 pairs; copies up to +0.07)
+    same receiver, same team, new QB: +0.30 [+0.24, +0.36] (1324 pairs; copies up to +0.06)
+    same receiver and QB on a new team: 3 pairs (too few)
+    same QB less new QB: +0.14 [+0.08, +0.21]
+  Rodgers, read after the measure was fixed (rank 1 = most uneven split that season): 2017 28 of 35, 2018 23 of 33, 2019 16 of 32, 2020 2 of 36, 2021 17 of 33, 2022 24 of 32, 2024 15 of 39
+  Pays (leftover rate next season, fit on earlier seasons, scored 2019-2023): knowing the QB stays removes +0.17% of squared error [-0.46, +0.80]; copies up to +0.21%
+
+Part 2: 278793 targets 2009-2024. Effect of the pair's shared throws, per doubling-scale unit (log of 1 + throws).
+
+  shared so far, receiver-season and QB-season held:
+    points added a target: -0.034 [-0.043, -0.025]; copies -0.004 to +0.006; (278793 targets)
+      from no shared throws to 100: -0.155 points a target
+      planted: 0.00 a unit added to the real data -> estimate moves +0.000
+      planted on a shuffled history: 0.00 -> +0.000
+      planted: 0.02 a unit added to the real data -> estimate moves +0.020
+      planted on a shuffled history: 0.02 -> +0.020
+    interceptions, points of share: +0.202 [+0.110, +0.293]; copies -0.033 to +0.066; (278793 targets)
+    contested (tight-window) tries, points of share, 2022-24: +0.334 [-0.164, +0.810]; copies -0.358 to +0.250; (51802 targets)
+    points added on contested tries, 2022-24: -0.016 [-0.069, +0.043]; copies -0.037 to +0.017; (7332 targets)
+
+  shared before this season, receiver and QB careers held, plus season and years in the league:
+    points added a target: +0.001 [-0.002, +0.004]; copies -0.002 to +0.004; (278793 targets)
+      from no shared throws to 100: +0.005 points a target
+      planted: 0.00 a unit added to the real data -> estimate moves +0.000
+      planted on a shuffled history: 0.00 -> +0.000
+      planted: 0.02 a unit added to the real data -> estimate moves +0.020
+      planted on a shuffled history: 0.02 -> +0.020
+    interceptions, points of share: +0.019 [-0.009, +0.047]; copies -0.022 to +0.029; (278793 targets)
+    contested (tight-window) tries, points of share, 2022-24: -0.383 [-0.611, -0.173]; copies -0.450 to +0.252; (51802 targets)
+    points added on contested tries, 2022-24: -0.011 [-0.032, +0.012]; copies -0.017 to +0.018; (7332 targets)
+
+  Established pair (50+ throws before the season) against a brand-new one, same receiver and same QB: +0.007 [-0.007, +0.020] points a target (92335 established, 136410 new)
