@@ -2,7 +2,7 @@
 
 Run 2026-12-23 to the plan in [`TEST_PLAN.md`](TEST_PLAN.md). No 2025 or 2026 result was loaded. Every verdict below is a **proposal**: only the CEO closes hunches.
 
-**In short:** of the 18, 3 hold, 5 hold in part, 6 fail and 4 are too thin to call. Nothing improved a forecast.
+**In short:** of the 18, 2 hold, 6 hold in part, 6 fail and 4 are too thin to call. Nothing improved a forecast.
 
 ## The 18 answers
 
@@ -105,7 +105,7 @@ Script: `tests/g4_slumps.py`. 197 good offenses (top ten outside the stretch), 2
 
 ## The case against
 
-- **The three "holds" are the small ones.** I1119's pairing is a tenth of a percent of error, rests partly on sacks and scrambles counting as "not the first read", and on 2023-24 throws alone without coverage it isn't clear (+0.05% [-0.01, +0.10]). I1121's movers are 11.
+- **The two "holds" are narrow.** I1119's pairing is a tenth of a percent of error, rests partly on sacks and scrambles counting as "not the first read", and on 2023-24 throws alone without coverage it isn't clear (+0.05% [-0.01, +0.10]). I1121's movers are 11.
 - **H316's split could be the play caller or the role.** A new QB on the same team often comes with a new coordinator, and that was not held.
 - **The blitz pairing uses the throw that came out.** A QB chooses to throw deep against a blitz partly by what he sees.
 - **Many tests, no correction.** About 18 rows with several readings each: a few results at the edge of 19 copies are expected by luck.
