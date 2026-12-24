@@ -1120,7 +1120,7 @@ projects:
   - id: natural-experiments
     name: Natural experiments
     phase: 1
-    status: exploring  # 2026-12-24, retro 15's pitch Q (the CEO: "Let's do 3 and 6 now"); stage 1 reviewed 2026-12-24, REVIEW.md: a no-go by its own rule (0 kinds passed, 3 of 3 known answers back); a second look waits for the CEO
+    status: exploring  # 2026-12-24, retro 15's pitch Q (the CEO: "Let's do 3 and 6 now"); stage 1 reviewed 2026-12-24, REVIEW.md: a no-go by its own rule (0 kinds passed, 3 of 3 known answers back); the second look is running, SECOND_LOOK.md
     horizon: now
     cadence: [retrospective]
     depends_on: [grain-tables, timeline, coaching-choices]
