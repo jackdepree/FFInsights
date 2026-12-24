@@ -1,0 +1,32 @@
+Throws 2022-24: 53994; with a charted read: 52601.
+Without screens: 47010. Counts: first 27910, second 6485, checkdown 7697, scramble drill 4176, designed 742
+
+points added a throw (first read's plain average +0.282):
+  second minus first: -0.114 [-0.153, -0.075]; copies -0.038 to +0.024
+  checkdown minus second: +0.112 [+0.069, +0.157]; copies -0.043 to +0.058
+  scramble drill minus second: -0.103 [-0.159, -0.048]; copies -0.038 to +0.053
+  is the step past second bigger? (checkdown minus second) less (second minus first): +0.226 [+0.150, +0.300]
+  is the step past second bigger? (scramble drill minus second) less (second minus first): +0.011 [-0.072, +0.094]
+    planted: 0.00 points taken off checkdowns and scramble drills -> checkdown step moves +0.000, scramble drill +0.000
+    planted: 0.05 points taken off checkdowns and scramble drills -> checkdown step moves -0.050, scramble drill -0.050
+    planted: 0.10 points taken off checkdowns and scramble drills -> checkdown step moves -0.100, scramble drill -0.100
+
+catch rate, points of share (first read's plain average +64.056):
+  second minus first: -3.895 [-4.884, -2.838]; copies -0.874 to +1.310
+  checkdown minus second: +12.543 [+11.178, +13.924]; copies -1.868 to +1.545
+  scramble drill minus second: -12.149 [-14.000, -10.433]; copies -2.622 to +0.881
+  is the step past second bigger? (checkdown minus second) less (second minus first): +16.438 [+14.346, +18.551]
+  is the step past second bigger? (scramble drill minus second) less (second minus first): -8.254 [-10.927, -5.977]
+
+time to throw, seconds (first read's plain average +2.389):
+  second minus first: +0.547 [+0.529, +0.567]; copies -0.021 to +0.039
+  checkdown minus second: +0.240 [+0.211, +0.266]; copies -0.042 to +0.028
+  scramble drill minus second: +1.747 [+1.706, +1.788]; copies -0.039 to +0.012
+  is the step past second bigger? (checkdown minus second) less (second minus first): -0.308 [-0.351, -0.267]
+  is the step past second bigger? (scramble drill minus second) less (second minus first): +1.200 [+1.146, +1.251]
+
+Games resampled: 814.
+By season, points added, checkdown minus second / scramble drill minus second / second minus first:
+  2022: +0.067 / -0.270 / -0.065
+  2023: +0.191 / +0.118 / -0.209
+  2024: +0.078 / -0.162 / -0.072

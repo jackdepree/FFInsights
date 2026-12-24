@@ -1,0 +1,45 @@
+== H321: the read order, the play caller or the QB ==
+QB-seasons with 150+ labelled dropbacks and a settled staff: 85
+  QB kept, caller changed    16 pairs of seasons
+  caller kept, QB changed    10 pairs of seasons
+  both kept                  18 pairs of seasons
+
+  first read share, season to next (correlation): QB kept, caller changed +0.36; caller kept, QB changed +0.72; both kept +0.48
+  caller minus QB: +0.36, 90% [-0.10, +0.89]; 19 copies -0.67 to +0.68
+    QB kept, caller changed: +0.36, 90% [-0.13, +0.67]
+    caller kept, QB changed: +0.72, 90% [+0.38, +0.90]
+
+  designed read share, season to next (correlation): QB kept, caller changed -0.22; caller kept, QB changed +0.27; both kept +0.38
+  caller minus QB: +0.49, 90% [-0.06, +1.06]; 19 copies -0.65 to +0.71
+    QB kept, caller changed: -0.22, 90% [-0.58, +0.20]
+    caller kept, QB changed: +0.27, 90% [-0.11, +0.65]
+
+  Planted check: shares rebuilt on the real pairs from a fake caller or QB trait (repeat 0.0 or 0.6), 500 draws each
+    nothing   caller minus QB averages +0.01; middle 90% of draws -0.78 to +0.69; above the no-trait 95th percentile in 5%
+    caller's  caller minus QB averages +0.59; middle 90% of draws -0.04 to +1.13; above the no-trait 95th percentile in 40%
+    QB's      caller minus QB averages -0.59; middle 90% of draws -1.19 to +0.09; above the no-trait 95th percentile in 0%
+
+== H319: play action and open receivers ==
+Throws: 51,865; with play action 11,050
+  play action, open (not contested)   +1.13 points, 90% [+0.45, +1.94]; copies -0.89 to +0.26; raw share without play action 85.2%
+  play action, open and catchable     +3.32 points, 90% [+2.30, +4.29]; copies -0.98 to +0.68; raw share without play action 65.1%
+  play action, completed              +3.75 points, 90% [+2.83, +4.74]; copies -1.05 to +0.82; raw share without play action 66.7%
+  without screens: play action, open (not contested)   +1.48 [+0.68, +2.33]
+  without screens: play action, open and catchable     +4.13 [+3.13, +5.17]
+  without screens: play action, completed              +4.57 [+3.46, +5.68]
+
+  How much of the completion gain goes with openness (match also on contested, then on contested and catchable):
+    held contested or not                                   gain +3.75 -> +3.36; carried +0.38 points [+0.05, +0.67] (10%)
+    held catchable or not (accuracy and openness together)  gain +3.75 -> +1.64; carried +2.11 points [+1.34, +2.87] (56%)
+    held both                                               gain +3.75 -> +1.27; carried +2.48 points [+1.76, +3.27] (66%)
+
+  Planted check (shuffled play-action flags; contested throws turned open on the flagged plays):
+    +0 points planted: found +0.29 [-0.38, +1.02], copies up to +1.31
+    +1 points planted: found +1.28 [+0.61, +1.88], copies up to +1.22
+    +2 points planted: found +2.27 [+1.59, +2.95], copies up to +1.38
+    +4 points planted: found +4.27 [+3.69, +4.85], copies up to +1.11
+
+  Pays: next game's completion rate, 2023-2024, with the team's play-action rate to date beside its and the opponent's completion record (within season)
+    960 team-games: -0.119% of squared error [-0.433, +0.201], copies max +0.462%
+    planted check: 0.00 of the spread tied to a shuffled rate -> -0.199%
+    planted check: 0.15 of the spread tied to a shuffled rate -> +2.428%

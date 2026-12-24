@@ -1,6 +1,6 @@
 # The search loop (W69)
 
-**Status:** accepted 2026-12-22 (the CEO: "We can proceed with the loop format"), tried for three laps. **The trial is over (2026-12-23):** no lap gave a new gain that held on unseen games, and the rule asked for two of three, so no lap 4 is planned ([why, and what to keep](lap3/LEARN.md)). **Name:** the scrimmage (the CEO, 2026-12-22: "our scrimmage workflow loop"); one round is one scrimmage, and files keep `lap<N>`. **Does it find real edges?** The [hidden test](HIDDEN_TEST.md) says yes for big ones: two of three, no false claims. The proposal and its evidence: [`PROPOSAL.md`](PROPOSAL.md).
+**Status: parked 2026-12-24** (the CEO: "We can park the search loop as not too helpful based on your audit"). Accepted 2026-12-22 (the CEO: "We can proceed with the loop format"), tried for three laps. **The trial is over (2026-12-23):** no lap gave a new gain that held on unseen games, and the rule asked for two of three, so no lap 4 is planned ([why, and what to keep](lap3/LEARN.md)). **Name:** the scrimmage (the CEO, 2026-12-22: "our scrimmage workflow loop"); one round is one scrimmage, and files keep `lap<N>`. **Does it find real edges?** The [hidden test](HIDDEN_TEST.md) says yes for big ones: two of three, no false claims. The proposal and its evidence: [`PROPOSAL.md`](PROPOSAL.md).
 
 **What the CEO asked for, 2026-12-22**
 - "I think we should focus on weekly betting first."
