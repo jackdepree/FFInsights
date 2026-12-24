@@ -23,7 +23,7 @@ CRUDE_RUNS = {
 }
 # project (or project/variant) -> pinned version, as the registry's history_runs name them
 PINS: dict[str, int] = {
-    "player-opportunity": 2,
+    "player-opportunity": 3,
     "participation/trees_week": 1,
     "participation/active": 1,
     "availability/next_logit": 1,
