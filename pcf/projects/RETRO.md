@@ -22,6 +22,113 @@
 
 ---
 
+## Retro 15 (2026-12-24)
+
+**Why now:** the CEO asked for an audit of how we work: "We need to audit almost everything we do and analyze our processes", then "Please start retro 15 as that audit". One build early by the usual rule.
+
+**How it ran:** the plan and Claude's odds came first ([`retro15_plan.md`](retro/retro15_plan.md)). Two Sonnet sessions did the counting (`retro/retro15_draft.md`, branch `claude/retro15-counts-fad871`, aa331960) and the audit of rules, causes and the brain (`retro/retro15_audit.md`, `claude/retro15-audit-f862bf`, 74bc67b8). **Neither branch is merged yet.** The strategy chat rechecked the parts marked below and wrote the rest.
+
+### The audit's answers
+
+**1. What each way of working gave back since retro 13** (list prices, not what the plan charges)
+
+| Way | List cost | Ideas that held | What it gave |
+|---|---|---|---|
+| Ordinary projects (explore, brief, build) | $39 | 17 of 47 | player-opportunity's new version |
+| Night batches | $35 | 11 of 51 | smaller range and touchdown fixes, shipped |
+| The search loop | $27 | 4 of 21 | nothing new |
+| The funnel of small agents | $14 | 1 of 1 | the lead for our largest gain (F1050) |
+| The pass map | $9 | 3.5 of 5 | understanding; no forecast improved |
+| **The two Opus chats and their reviews** | **$135 of $273** | | direction, reviews, writing |
+
+- **Half the cost is the two Opus chats.** That share includes the reviews, which is where wrong results get caught.
+- **Cost per idea misleads.** The funnel looks worst on it and led to the largest gain. One lucky lead isn't proof of the funnel either.
+
+**2. What survived a second look.** 15 results changed at a review or re-run (9 at retro 14, over its own window). They came from new designs: the loop 4, team capital 4, the pass map 3, the simulator 2. Builds with a written rule had none. **So review belongs where the design is new.**
+
+**3. Which rules earn their place.** Of 61, 36 have a recorded save, 5 are guards that show nothing when they work, and 20 have no record. The charter could be about a quarter shorter, mostly by moving history out. One reader's judgement, not checked by a second.
+
+**4. Who is good at what** (kinds were tagged after the results, so this describes, it doesn't prove)
+- **The CEO's football claims held 35%, at an average confidence of 35%.** Since retro 14 the CEO's odds were also closer to the truth than Claude's (average squared gap 0.098 against 0.118, 21 hunches). Over the longer window Claude was closer on 22 and the CEO on 13.
+- **"It matters only when" claims:** none of 8 held in full, two in part. Axiom 5 again.
+- **Claude's ideas:** combining what we have held 13 of 25. Adding one more column held 4 of 41.
+
+**5. Does the brain work? Not this page, not yet.** *Rechecked: the scores reproduce.*
+
+| Reader had | Average squared gap (lower is better) |
+|---|---|
+| All our lists | 0.156 |
+| Nothing | 0.218 |
+| The pass map | 0.232 |
+
+- The map trailed the lists by 0.076 (0.042 to 0.118) and was better on 6 of 29 questions. Against nothing it was a tie.
+- **What I found in the packets:** no odds had leaked. But the lists carry a short evidence note ("seen before the odds") beside each tested hunch, picked for that very question. The map has none, and the lists are about 100 times longer. So this shows the page left out what matters, not that a brain can't work.
+- **The largest single miss teaches the lesson.** Asked whether the two calls explain at least half a percent of a play, the map's readers said 75% and the lists' readers 19%. The answer was no. The page said the calls matter and gave no size.
+
+**6. How causal is what we know? 115 of 594 findings, 19%,** rest on a change, a matched comparison or a person who moved. We're fair at **whose** a thing is and weak at **what moves what**: the pass map's arrows between steps have almost nothing under them. Findings from movers changed most often at a second look (7 of 10), because movers are few. Being causal doesn't make a finding sturdy.
+
+**Claude's odds, scored**
+
+| Claim | Odds | Result |
+|---|---|---|
+| Ordinary projects cost the fewest tokens per idea that held | 65% | Held, by almost nothing over the pass map |
+| A third of the rules have no recorded save | 60% | Held at 41%; 33% without the guards |
+| Under a fifth of findings are causal | 55% | Held, by four rows: a coin flip |
+| Causal findings changed less at a second look | 45% | Failed |
+| The CEO's football claims beat method suggestions | 70% | Held, 35% against 25%, on only 6 methods |
+| The map's readers beat the lists' | 40% | Failed |
+
+### The backlog and the predictions
+
+57 open ideas and 9 open hunches; 93 rows closed since retro 14.
+- **Claude's ideas** held 41% at average odds of 42%. **The CEO's hunches** held 24% at 33%. Claude gave the same hunches 45%, so Claude was too generous.
+- **Claude's 80% ranges** held 71% of results, and only 7 of 17 in explorations.
+- **New homes:** N28 (wire in what's proven) and N29 (the football checks left over). I1144 waits for 2025 deals. The ideas for the simulator's second version are decided when its first is built.
+- **Moved:** I1088, I1089, I1118, I1120 and I1122 from Graduated to Killed.
+
+### The patterns
+
+- **P42 (Claude's middle odds are too high): retired.** 8 of the next 18 held, so its limit of 35% can't be met.
+- **P43 (combining pays, one more column mostly doesn't): leaning yes.** 5 of 8 against 3 of 19 since retro 14. Ranges, which it lumped in, held 2 of 12 over the longer window, so it's combining alone. The tags it asked for were never written; they start with this retro's rows.
+- **P44 (new): new designs are where results change.** It predicts that of the next 10 results changed at a review, at least 7 come from a design used for the first time.
+- **P45 (new): a number on the page beats a word.** It predicts that a map whose every link carries a size ties or beats a page-sized summary of the lists.
+
+### Proven but not shipped
+
+Eight graduated ideas had no live home, five of them behind the parked `team-strength`. *Rechecked in the code: the QB rushing row is built, and nothing reads it.* It takes 2.8% off the squared error on QB rushing yards (F974). All go to **N28**: I961 with I1060, I185, I612, I247, I54, I41 and I384.
+
+### Rehearsal
+
+F1050 and F1017 both reproduce, and F1017 also holds on 2019-2024, which it never used (-14.8 points of pass share). The rest of the findings table had a keyword scan only, and no axiom was attacked.
+
+### Dreams
+
+Eight, leaning toward causes: [`retro/dreams15/opus.md`](retro/dreams15/opus.md). They wait for their tests and the blind read before they get rows and homes.
+
+### Pitches (unranked; the CEO picks)
+
+- **Q. `natural-experiments`: football's own experiments.** One dated table of everything that changed while the rest stayed put: a starter out, a play caller replaced, a rule changed, a mid-season trade. **Gap:** each causal test now builds its own table, and arrows go untested. **Joins** F656, F928, F390, I1143. **Feeds** every page of the brain and every causal gate. **Method:** each change beside matched teams with no change. Go 75%; used downstream 60%. **Against:** changes are rarely random; injured lines were often bad already.
+- **R. `defense-attention`: whom does a defense fear?** Where it spends its men (the box, safeties, extra rushers) as a response to the offense in front of it. **Gap:** we treat the defense's setup as its own choice. **Joins** F414, F565, I1168. **Method:** the same defense before and after an opponent loses a star. Go 50%; downstream 20%. **Against:** axioms 4 and 5, and no data on who covered whom.
+- **S. `arrivals`: the first eight games of a new man.** How fast playing time, role and results settle after a trade, signing or call-up. **Joins** F1024, F1018, I1166, I1146. **Method:** mid-season arrivals against matched men who stayed. Go 60%; downstream 40%. **Against:** `player-opportunity` may already catch most of it by the third week.
+- **The tempting bad one: let an algorithm draw the cause map.** Feed every column to software that finds causes. It needs every important thing to be measured, and blocking and coverage aren't, so it would draw confident arrows that are wrong.
+
+### How we work: proposals for the CEO
+
+- **W71: the brain, second try, built on causes.** One page for each part of football. Every arrow carries a size, the kind of evidence, and what would move if you changed it. A test runs only if it could change a line on the page. The exam is written before the page, and the page faces a summary of the lists of the same length. Claude's odds the run page wins: 45%. If two pages in a row lose, we stop making them.
+- **W72: look for the change first.** Before testing "X drives Y", list the times football changed X for us. If there are none, the page says "goes together" and we don't claim a cause.
+- **W73: cut the charter by about a quarter.** History and quotes move to a file of their own, linked from each rule. The CEO's limits don't change, and the CEO sees the cut version before it replaces this one.
+
+**Technical, decided by Claude (veto any):** the Opus chats read session summaries and recheck only what would change a decision; Opus review time goes first to new designs; rows carry a kind tag (`combine`, `range`, `column`, `cause`) when written.
+
+### The case against this retro
+
+- The kinds, the rule records and the "changed" counts are one reader's hand sorting, much of it done after the results.
+- 29 questions in 12 groups, about passing only, is a small exam.
+- Costs were assigned by folder name, and fantasy projections has spent tokens without results yet.
+- Claude proposes a second try at an idea that just failed its test. The reason given (no sizes on the page) was found after seeing the scores. That's why W71 has a stop rule.
+
+---
+
 ## Retro 14 (2026-12-22)
 
 **Why now:** the fourth-batch rule (N24, D13, N25 and N26 ran since retro 13). The CEO, 2026-12-22: "yes, let's start retro 14".
