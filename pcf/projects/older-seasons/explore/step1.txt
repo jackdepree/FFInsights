@@ -1,0 +1,49 @@
+Share of each play's true 11 named (%), play-sides with a complete true lineup.
+
+backward H 2016-18 best_sequence       offense: of_11 87.80 open 71.68 log loss 0.4050  defense: of_11 81.08 open 71.70 log loss 0.4634
+backward H 2016-18 best_share          offense: of_11 85.05 open 65.29 log loss 0.4420  defense: of_11 77.34 open 66.10 log loss 0.4920
+backward H 2016-18 likeliest_sequence  offense: of_11 89.52 open 75.70 log loss 0.4050  defense: of_11 83.88 open 75.89 log loss 0.4634
+backward N 2016-18 best_sequence       offense: of_11 87.20 open 70.29 log loss 0.4109  defense: of_11 80.06 open 70.16 log loss 0.4701
+backward N 2016-18 best_share          offense: of_11 85.05 open 65.29 log loss 0.4420  defense: of_11 77.34 open 66.10 log loss 0.4920
+backward N 2016-18 likeliest_sequence  offense: of_11 89.34 open 75.30 log loss 0.4109  defense: of_11 83.54 open 75.39 log loss 0.4701
+forward 2019-24 best_sequence         offense: of_11 87.37 open 72.12 log loss 0.4040  defense: of_11 80.89 open 70.87 log loss 0.4669
+forward 2019-24 best_share            offense: of_11 84.14 open 64.94 log loss 0.4440  defense: of_11 76.75 open 64.54 log loss 0.4988
+forward 2019-24 top_sequence          offense: of_11 89.10 open 75.96 log loss 0.4040  defense: of_11 83.49 open 74.85 log loss 0.4669
+
+By season (of_11, best lineup): offense / defense
+  backward H 2016: 87.80 / 80.69   share 85.34 / 77.36
+  backward H 2017: 87.50 / 80.81   share 84.70 / 77.06
+  backward H 2018: 88.10 / 81.74   share 85.15 / 77.62
+  backward N 2016: 87.53 / 80.11   share 85.34 / 77.36
+  backward N 2017: 86.87 / 79.82   share 84.70 / 77.06
+  backward N 2018: 87.22 / 80.25   share 85.15 / 77.62
+  forward 2019: 87.92 / 81.95
+  forward 2020: 87.25 / 81.09
+  forward 2021: 87.50 / 80.31
+  forward 2022: 87.38 / 81.05
+  forward 2023: 86.95 / 80.74
+  forward 2024: 87.24 / 80.28
+
+Pass rule: backward >= forward - 2.0 and > snap share. 95% intervals, games resampled.
+  H offense: backward 87.80, forward 87.37, gap +0.43 [+0.21, +0.66]; over snap share +2.74 [+2.62, +2.86] -> PASS
+  H defense: backward 81.08, forward 80.89, gap +0.19 [-0.04, +0.43]; over snap share +3.74 [+3.63, +3.85] -> PASS
+  N offense: backward 87.20, forward 87.37, gap -0.17 [-0.40, +0.06]; over snap share +2.14 [+2.05, +2.24] -> PASS
+  N defense: backward 80.06, forward 80.89, gap -0.83 [-1.07, -0.57]; over snap share +2.71 [+2.62, +2.82] -> PASS
+
+Open spots right by position (best lineup): backward H / forward
+  defense DB     81.4 / 80.9  (open cells 466910)
+  defense DL     63.6 / 62.3  (open cells 626272)
+  defense LB     71.4 / 71.9  (open cells 392286)
+  defense OL     13.0 / 25.9  (open cells 1905)
+  defense RB     21.6 / 20.8  (open cells 553)
+  defense TE     0.0 / 29.7  (open cells 303)
+  defense WR     3.7 / 6.2  (open cells 1958)
+  offense DB     2.9 / 21.6  (open cells 3169)
+  offense DL     18.3 / 6.2  (open cells 4714)
+  offense LB     7.7 / 19.7  (open cells 1823)
+  offense OL     78.1 / 79.7  (open cells 172582)
+  offense OTHER  0.0 / 0.0  (open cells 334)
+  offense QB     94.9 / 93.9  (open cells 23720)
+  offense RB     60.1 / 64.3  (open cells 268352)
+  offense TE     66.8 / 66.5  (open cells 254964)
+  offense WR     74.8 / 73.5  (open cells 411878)

@@ -1,0 +1,18 @@
+{
+ "P4 defense": {
+  "H": true,
+  "N": true
+ },
+ "P4 offense": {
+  "H": true,
+  "N": true
+ },
+ "P5 defense": {
+  "H": true,
+  "N": true
+ },
+ "P5 offense": {
+  "H": true,
+  "N": true
+ }
+}

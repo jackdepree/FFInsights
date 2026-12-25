@@ -1,0 +1,82 @@
+
+=== version H ===
+Share of hidden players put back on (%)
+  defense 2013  n   6432  best_sequence 74.44  likeliest 78.75  p_sequence 71.50  best_share 70.74
+  defense 2014  n   6608  best_sequence 74.00  likeliest 77.30  p_sequence 69.96  best_share 67.86
+  defense 2015  n   6924  best_sequence 73.74  likeliest 78.80  p_sequence 70.33  best_share 68.41
+  defense 2016  n   6651  best_sequence 74.05  likeliest 77.40  p_sequence 70.28  best_share 68.14
+  defense 2017  n   6713  best_sequence 73.98  likeliest 77.83  p_sequence 69.68  best_share 66.97
+  defense 2018  n   6394  best_sequence 74.01  likeliest 77.06  p_sequence 69.77  best_share 68.75
+  offense 2013  n   9421  best_sequence 75.79  likeliest 79.26  p_sequence 69.95  best_share 62.52
+  offense 2014  n   9431  best_sequence 74.74  likeliest 79.60  p_sequence 69.06  best_share 62.07
+  offense 2015  n   9594  best_sequence 75.28  likeliest 79.79  p_sequence 68.88  best_share 61.62
+  offense 2016  n   9480  best_sequence 74.93  likeliest 79.96  p_sequence 69.89  best_share 63.06
+  offense 2017  n   9328  best_sequence 73.78  likeliest 78.80  p_sequence 68.14  best_share 60.86
+  offense 2018  n   9174  best_sequence 75.81  likeliest 79.70  p_sequence 69.73  best_share 62.20
+
+Pass rule: |2013-15 - 2016-18| <= 2.0 (best lineup). 95% intervals, games resampled.
+  offense best_sequence  2013-15 75.27  2016-18 74.83  gap +0.44 [-0.44, +1.36] -> PASS
+  offense likeliest      2013-15 79.55  2016-18 79.49  gap +0.06 [-0.72, +0.89]
+  offense p_sequence     2013-15 69.29  2016-18 69.26  gap +0.04 [-0.56, +0.67]
+  offense best_share     2013-15 62.07  2016-18 62.04  gap +0.03 [-1.01, +1.09]
+  defense best_sequence  2013-15 74.05  2016-18 74.01  gap +0.04 [-0.95, +0.99] -> PASS
+  defense likeliest      2013-15 78.29  2016-18 77.44  gap +0.85 [+0.04, +1.81]
+  defense p_sequence     2013-15 70.58  2016-18 69.91  gap +0.67 [+0.14, +1.33]
+  defense best_share     2013-15 68.98  2016-18 67.94  gap +1.04 [+0.10, +2.01]
+
+By position, best lineup: 2013-15 / 2016-18 (n), snap share alone, mix reweighted
+  offense DB     0.0 / 0.0  (7 / 4)   snap share 0.0 / 0.0
+  offense DL     0.0 / 50.0  (3 / 2)   snap share 0.0 / 0.0
+  offense OL     73.5 / 67.4  (170 / 141)   snap share 65.3 / 68.1
+  offense QB     98.4 / 97.2  (1913 / 2009)   snap share 75.5 / 77.8
+  offense RB     69.9 / 69.5  (14146 / 13565)   snap share 49.0 / 49.3
+  offense TE     71.8 / 69.9  (3086 / 3155)   snap share 71.2 / 66.6
+  offense WR     80.1 / 79.7  (9120 / 9105)   snap share 76.4 / 75.9
+  offense 2013-15 at 2016-18's position mix: 75.46
+  defense DB     82.0 / 81.4  (7491 / 7370)   snap share 75.3 / 75.1
+  defense DL     66.0 / 66.1  (6414 / 6487)   snap share 62.3 / 61.1
+  defense LB     72.8 / 73.4  (6052 / 5897)   snap share 68.3 / 66.6
+  defense TE     33.3 / 0.0  (3 / 1)   snap share 33.3 / 100.0
+  defense WR     100.0 / 0.0  (1 / 1)   snap share 0.0 / 0.0
+  defense 2013-15 at 2016-18's position mix: 73.99
+
+=== version N ===
+Share of hidden players put back on (%)
+  defense 2013  n   6432  best_sequence 73.82  likeliest 78.64  p_sequence 71.49  best_share 70.74
+  defense 2014  n   6608  best_sequence 73.44  likeliest 77.57  p_sequence 69.95  best_share 67.86
+  defense 2015  n   6924  best_sequence 73.04  likeliest 78.18  p_sequence 70.18  best_share 68.41
+  defense 2016  n   6651  best_sequence 73.27  likeliest 77.07  p_sequence 70.04  best_share 68.14
+  defense 2017  n   6713  best_sequence 71.55  likeliest 76.94  p_sequence 69.10  best_share 66.97
+  defense 2018  n   6394  best_sequence 72.32  likeliest 76.54  p_sequence 69.12  best_share 68.75
+  offense 2013  n   9421  best_sequence 75.41  likeliest 79.69  p_sequence 70.24  best_share 62.52
+  offense 2014  n   9431  best_sequence 74.75  likeliest 79.98  p_sequence 69.43  best_share 62.07
+  offense 2015  n   9594  best_sequence 74.62  likeliest 79.97  p_sequence 69.05  best_share 61.62
+  offense 2016  n   9480  best_sequence 74.72  likeliest 80.17  p_sequence 70.16  best_share 63.06
+  offense 2017  n   9328  best_sequence 73.07  likeliest 78.61  p_sequence 68.13  best_share 60.86
+  offense 2018  n   9174  best_sequence 74.17  likeliest 78.60  p_sequence 68.99  best_share 62.20
+
+Pass rule: |2013-15 - 2016-18| <= 2.0 (best lineup). 95% intervals, games resampled.
+  offense best_sequence  2013-15 74.92  2016-18 73.99  gap +0.94 [+0.04, +1.91] -> PASS
+  offense likeliest      2013-15 79.88  2016-18 79.14  gap +0.74 [-0.14, +1.63]
+  offense p_sequence     2013-15 69.57  2016-18 69.10  gap +0.47 [-0.20, +1.12]
+  offense best_share     2013-15 62.07  2016-18 62.04  gap +0.03 [-1.06, +1.12]
+  defense best_sequence  2013-15 73.42  2016-18 72.38  gap +1.05 [+0.08, +1.97] -> PASS
+  defense likeliest      2013-15 78.13  2016-18 76.85  gap +1.27 [+0.34, +2.18]
+  defense p_sequence     2013-15 70.53  2016-18 69.42  gap +1.10 [+0.48, +1.73]
+  defense best_share     2013-15 68.98  2016-18 67.94  gap +1.04 [-0.02, +2.08]
+
+By position, best lineup: 2013-15 / 2016-18 (n), snap share alone, mix reweighted
+  offense DB     0.0 / 0.0  (7 / 4)   snap share 0.0 / 0.0
+  offense DL     0.0 / 0.0  (3 / 2)   snap share 0.0 / 0.0
+  offense OL     68.2 / 70.2  (170 / 141)   snap share 65.3 / 68.1
+  offense QB     98.4 / 97.4  (1913 / 2009)   snap share 75.5 / 77.8
+  offense RB     70.2 / 69.0  (14146 / 13565)   snap share 49.0 / 49.3
+  offense TE     68.5 / 65.6  (3086 / 3155)   snap share 71.2 / 66.6
+  offense WR     79.6 / 79.3  (9120 / 9105)   snap share 76.4 / 75.9
+  offense 2013-15 at 2016-18's position mix: 75.10
+  defense DB     81.8 / 81.6  (7491 / 7370)   snap share 75.3 / 75.1
+  defense DL     64.2 / 63.1  (6414 / 6487)   snap share 62.3 / 61.1
+  defense LB     72.9 / 71.1  (6052 / 5897)   snap share 68.3 / 66.6
+  defense TE     33.3 / 0.0  (3 / 1)   snap share 33.3 / 100.0
+  defense WR     0.0 / 0.0  (1 / 1)   snap share 0.0 / 0.0
+  defense 2013-15 at 2016-18's position mix: 73.35
