@@ -12,6 +12,8 @@
 
 The CEO's account of a run is in [`run/CEO_ACCOUNT.md`](run/CEO_ACCOUNT.md). The page is drafted, [`run/RUN_MAP.md`](run/RUN_MAP.md), and frozen 2026-12-24 (the CEO: "Seems like the run page is right."). Its exam came out **unclear** ([`run/EXAM_RESULT.md`](run/EXAM_RESULT.md)): a hair better than the summary, inside the noise, so it is neither a win nor a loss.
 
+**Next for the brain: chains** ([`CHAINS.md`](CHAINS.md), the CEO's question, 2026-12-24): string measured links together, forecast an end nobody measured, then check it.
+
 ## How one is made
 1. **Two starts.** Two Sonnet sessions get the same goal and two different, vague starting thoughts. Each reads the findings, ideas and hunches and writes its own case (`<map>/debate/case_a.md`, `case_b.md`) without seeing the other's (the CEO: "2 slightly different and vague prompts, and they should debate each other on where and how to use the data").
 2. **The debate.** Each reads the other's case and the CEO's account, attacks what is weakest, says what it now concedes, and lists what is still open.

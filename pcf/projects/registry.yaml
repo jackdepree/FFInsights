@@ -1127,6 +1127,16 @@ projects:
     summary: "A dated table of every time football changed one thing while the rest stayed put (a starter out, a play caller replaced, a mid-season trade, a rule change), graded for how clean each kind is. Feeds the brain's pages and causal gates. KICKOFF.md"
     kickoff: projects/natural-experiments/KICKOFF.md
 
+  - id: player-or-team
+    name: Player or team (the VOE and WAR split)
+    phase: 1
+    status: idea  # kickoff written 2026-12-24; waits for the CEO's hunches
+    horizon: now
+    cadence: [retrospective]
+    depends_on: [voe, war, known-truths, participation-late]
+    summary: "How much of a defender's value is his and how much is the team around him. A tougher fake league with skill planted in job outcomes (F752: play value can't split them), then real movers. The CEO, 2026-12-24: 'Yes we can point voe and war at the fake league first. Yes we can start with defenders.' KICKOFF.md"
+    kickoff: projects/player-or-team/KICKOFF.md
+
   - id: team-capital
     name: Team capital allocation
     phase: 1
