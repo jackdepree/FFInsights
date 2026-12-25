@@ -52,7 +52,7 @@ The first test came out unclear (+0.70%, -0.33 to +1.79), and made-up seasons sh
 - **The first test can't see this well:** with interceptions handed out at random, where the new version should win, it never called it held in 16 tries.
 - The separate code on 2018-2024 gives +2.01% (+0.68 to +3.35). It uses plain points instead of VOE's smoothed ones and splits positions more crudely. That is bigger than the first test, and it isn't the version that decides.
 
-### A hole in the old data
-**From 2003 to 2008 the play-by-play names no receiver on interceptions, and too few on incompletions** (about 10,000 targets a season against 17,000). The older-seasons rule as written ran over those years and gave -2.48% (-3.83 to -1.11). That number is broken and not used. The complete seasons are 1999-2002 and 2009 on. The choice was made on the counts, after seeing the broken result. **Any receiver stat from 2003-2008 is suspect**, including in the older-seasons and link-grid work.
+### A known hole in the old data, which I should have avoided
+**From 2003 to 2008 the play-by-play names no receiver on interceptions, and too few on incompletions** (about 10,000 targets a season against 17,000). The older-seasons rule as written ran over those years and gave -2.48% (-3.83 to -1.11). That number is broken and not used. The complete seasons are 1999-2002 and 2009 on. The choice was made on the counts, after seeing the broken result. The hole was already written down (`docs/DATA_SOURCES.md`; `older-seasons/METHOD2.md`), and the older-seasons and link-grid work already allow for it.
 
 Code: [`receivers.py`](receivers.py), [`receivers_old.py`](receivers_old.py).
