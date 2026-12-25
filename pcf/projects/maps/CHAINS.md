@@ -2,7 +2,7 @@
 
 2026-12-24. The CEO: "What would happen if we string together findings and tested ideas into a causal or associated chain and then predict what would come next? Could we build a model or expert that is trained on some findings and tested ideas to then predict the appropriate further down findings?"
 
-**Replaced the same day.** The CEO meant the order of our discoveries, not football cause and effect: see [`chains/PLAN.md`](chains/PLAN.md). Version 1 below isn't planned; 2 and 3 wait for its result. This was the brain's next step: from pages that store what we know to links that make a forecast that can be wrong.
+**Replaced the same day.** The CEO meant the order of our discoveries, not football cause and effect: see [`chains/PLAN.md`](chains/PLAN.md). What could come next: [`chains/NEXT.md`](chains/NEXT.md). Version 1 below isn't planned; 2 and 3 wait for its result. This was the brain's next step: from pages that store what we know to links that make a forecast that can be wrong.
 
 ## What we already tried
 - **A model on our logs** (I144): learned from 165 bets, scored on the next 138. It lost to Claude's own odds (error 0.250 against 0.233). It saw only simple tags, not the football.

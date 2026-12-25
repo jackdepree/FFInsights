@@ -815,3 +815,30 @@ Scrimmage 1's rows are 2016-2024, scrimmage 2's 2016-2022, scrimmage 3's as mark
 | Open throws allowed (2022-2024) | team defense | +0.04 (-0.16 to +0.20) | n/a | noise | F1014 |
 | Uncatchable throws (2022-2024) | receiver | +0.18 (+0.05 to +0.32), stayers | +0.10 (-0.13 to +0.36), 58 movers | weak | F1015 |
 | Uncatchable throws (2022-2024) | QB | +0.24 (-0.17 to +0.63), stayers | +0.55 (-0.12 to +1.50), 12 movers | unclear here; his by F186 | F1015 |
+
+## Changing teams (H343 to H346, 2026-12-25)
+
+Last season against this one, centered on position and season. Receivers 2016-2024, 30+ targets; pass rushers 2018-2024, 150+ pass-play snaps. "Kept" is movers over stayers. Detail: F1120-F1123.
+
+| Measure | Player | Stayers | Movers (90%) | Kept | Moves |
+|---|---|---|---|---|---|
+| Target share | WR, TE | 0.73 | 0.59 (0.49 to 0.67) | 81% | 174 |
+| Depth of target | WR, TE | 0.69 | 0.51 (0.40 to 0.61) | 74% | 174 |
+| Share of receiving yards | WR, TE | 0.67 | 0.51 (0.40 to 0.60) | 76% | 174 |
+| Yards per route run | WR, TE | 0.56 | 0.38 (0.25 to 0.49) | 68% | 174 |
+| Separation | WR, TE | 0.37 | 0.36 (0.23 to 0.48) | 97% | 172 |
+| Yards per catch | WR, TE | 0.43 | 0.35 (0.23 to 0.47) | 82% | 174 |
+| Screen share | WR, TE | 0.58 | 0.24 (-0.09 to 0.60) | 42% | 44 |
+| Catch rate | WR, TE | 0.41 | 0.23 (0.12 to 0.34) | 57% | 174 |
+| Drop share | WR, TE | 0.25 | 0.17 (0.05 to 0.29) | 69% | 125 |
+| 20+ yard catch rate | WR, TE | 0.24 | 0.15 (0.03 to 0.26) | 59% | 174 |
+| Yards per target | WR, TE | 0.28 | 0.14 (0.02 to 0.26) | 52% | 174 |
+| Cushion | WR, TE | 0.33 | 0.11 (-0.03 to 0.23) | 32% | 172 |
+| Share of team's pass-play snaps | DL, rushing OLB | 0.73 | 0.53 (0.44 to 0.61) | 73% | 234 |
+| Tackles | DL, rushing OLB | 0.46 | 0.41 (0.28 to 0.52) | 90% | 234 |
+| Pressure rate | DL, rushing OLB | 0.57 | 0.34 (0.24 to 0.44) | 59% | 234 |
+| QB hit rate | DL, rushing OLB | 0.51 | 0.32 (0.22 to 0.41) | 63% | 234 |
+| How often he rushes | DL, rushing OLB | 0.25 | 0.29 (0.15 to 0.41) | 115% | 234 |
+| Time to throw | DL, rushing OLB | 0.31 | 0.19 (0.07 to 0.30) | 61% | 234 |
+| Tackles for loss | DL, rushing OLB | 0.29 | 0.18 (0.06 to 0.29) | 62% | 234 |
+| Sacks | DL, rushing OLB | 0.28 | 0.13 (0.01 to 0.23) | 45% | 234 |

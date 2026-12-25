@@ -1,6 +1,6 @@
 # Player or team: kickoff
 
-**Status:** kickoff, 2026-12-24. The CEO: "Yes we can point voe and war at the fake league first. Yes we can start with defenders." No code yet. The CEO's first hunches came 2026-12-25 (H343 to H346). Tested the same day, verdicts proposed: [`PICKS_REVIEW.md`](PICKS_REVIEW.md).
+**Status:** kickoff, 2026-12-24. The CEO: "Yes we can point voe and war at the fake league first. Yes we can start with defenders." No code yet. The CEO's first hunches came 2026-12-25 (H343 to H346). Tested and closed the same day (three held, H344 unclear): [`PICKS_REVIEW.md`](PICKS_REVIEW.md).
 
 **The question:** how much of a defender's value is his, and how much is the team around him? It serves VOE and WAR, "the most black box-like product we have".
 
@@ -54,6 +54,11 @@ So "who was on the field, and what the play was worth" can't split a player from
 - *Screen share:* the part of his own targets that are screens.
 
 Receivers' screen share, separation, yards per route run and the other passing-yard stats are still unread in the grid model's sealed part, so those are fresh. The rest was partly seen; each hunch's row says what.
+
+## The CEO on the results, 2026-12-25 (H347, H348)
+> "I am 40% confident that cushion comes from scheme and alignment rather than separation. Tackles probably follow a rusher better because the tackles could have been sacks and tackles for loss but the opposing offense performed well and did not give the pass rusher opportunity to get the bigger play."
+
+Neither is tested. H348 still needs its confidence. How each would be read is in its row in [`HUNCHES.md`](../HUNCHES.md).
 
 ## What we need from the CEO
 When a good defender changes teams, what goes with him and what stays behind?

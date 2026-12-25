@@ -105,3 +105,4 @@ x=[s for s in ds if s!="time_to_throw"]; run("without time to throw",DEF,DG,150,
 x=[{"sacks":"sacks_n","tfl":"tfl_n"}.get(s,s) for s in ds]; run("season totals",DEF,DG,150,x,{"H346":(["sacks_n","tfl_n","time_to_throw"],-1)},True,True,show=False)
 x=[s for s in rs if s not in("adot",)]; run("receivers without depth",REC,RG,30,x,{"H343":(["yprr","separation"],1)},False,show=False)
 print("secs",round(time.time()-t0))
+x=[s for s in rs if s not in("adot","separation")]; run("yards per route run alone",REC,RG,30,x,{"H343":(["yprr"],1)},False,show=False)
