@@ -79,6 +79,7 @@ Rank agreement with the measured sizes (1 is a perfect order, 0 is random).
 | Top five minus the other ten, rule | +0.16 | +0.10 |
 | Top five minus the other ten, Claude | +0.12 | +0.06 |
 
+- In size, not order, the rule was no closer: it missed by 0.089 on average, Claude's middles by 0.082.
 - The rule beat Claude's order. It doesn't clearly beat a random order: 92% is short of the usual 95%.
 - The ranges come from redrawing players, not ideas. With another 15 ideas the order could easily differ.
 - **The rule was bad on three ideas built from the same plays as the job** (I1234, I1235, I1224). These were marked as overlap in advance.
