@@ -58,7 +58,10 @@ Receivers' screen share, separation, yards per route run and the other passing-y
 ## The CEO on the results, 2026-12-25 (H347, H348)
 > "I am 40% confident that cushion comes from scheme and alignment rather than separation. Tackles probably follow a rusher better because the tackles could have been sacks and tackles for loss but the opposing offense performed well and did not give the pass rusher opportunity to get the bigger play."
 
-Neither is tested. H348 still needs its confidence. How each would be read is in its row in [`HUNCHES.md`](../HUNCHES.md).
+Later the same day (H348 to H350):
+> "H348; 30%. I am 20% confident that target share will predict receptions per pass play next season. I am 20% confident that qb hit rate predicts sack rate for the next season. Please start the link grid, then start the tests of these hunches too."
+
+The rules for all four are in [`RULES_H347_H350.md`](RULES_H347_H350.md). How each would be read is in its row in [`HUNCHES.md`](../HUNCHES.md).
 
 ## What we need from the CEO
 When a good defender changes teams, what goes with him and what stays behind?

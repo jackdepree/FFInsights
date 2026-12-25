@@ -1,6 +1,6 @@
 # Where the discovery chain could go next
 
-2026-12-25. The CEO: "How can we expand or shift our process for the chain examination of findings?" **Options, nothing agreed or run.**
+2026-12-25. The CEO: "How can we expand or shift our process for the chain examination of findings?" **The CEO picked option 1 the same day** ("Please start the link grid"): the rules are in [`LINK_RULES.md`](LINK_RULES.md). The rest wait.
 
 ## What the first two models taught us
 - **The grid worked and the tree didn't.** The grid learned from about 2,000 numbers that one program measured one way. The tree learned from our verdicts: under 1,000 rows, with different tests, bars and wordings behind each "held".
@@ -20,7 +20,7 @@
 
 ## Recommended: 1, then 3, then 2
 1. **Measure the links** on 2016-2024, with the older seasons kept apart. Split by family of stats at *both* ends, so a near-copy is never in training.
-2. **Freeze forecasts** for the links left out, and measure them once. **Rivals:** the pair's plain same-season correlation times how well B repeats; the average link for that position; the same model with the pairs shuffled.
+2. **Freeze forecasts** for the links left out, and measure them once. **Rivals:** no link at all; the average link for that position; a straight-line rule on the easy answers; the same model shuffled.
 3. **The surprises:** the 20 biggest misses, checked again in seasons the model never saw, beside 20 picked at random. The ones that repeat go to the CEO.
 4. **The ladder** on the links that proved real.
 5. **Chains come last:** A to B to C, only through links that held twice, and only as a forecast to be tested. Correlations don't multiply (`../CHAINS.md`).
