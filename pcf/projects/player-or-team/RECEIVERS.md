@@ -26,3 +26,10 @@ Rules written before the test. Claude's odds are from 2026-12-23: 40%, next seas
 - **Can the test see it?** Made-up seasons on the real targets: interceptions handed out at random within a QB's season (the new version should win), and handed out by a lasting receiver trait (the old one should).
 
 Seen before: receivers who moved or changed QB, 2018-2022, carry 0.31 against 0.19 (F1011).
+
+### One more test, on older seasons (written after the first results, before this run)
+The first test came out unclear (+0.70%, -0.33 to +1.79), and made-up seasons showed it is too small to see an effect this size. So the same question goes to seasons no receiver test here has used for this:
+- Forecasting 2003-2015 from 1999-2014, separate code. Points are EPA less the season's average for the down and distance (the smoothed version starts in 2016).
+- Same scoring (the old way, interceptions included), same 50 targets, same three-season value, same resampling. Positions aren't in the old play-by-play, so runners (50+ carries) are split from the rest.
+- **Held at player level** if the range is above zero. **Failed** if all under +0.3%. The seasons 2018-2024 are run in the same code only to check the first test.
+- Whatever it says, it pays only if a team test does.
