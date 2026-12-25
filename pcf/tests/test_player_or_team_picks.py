@@ -21,7 +21,8 @@ def test_main_team_is_most_snaps_not_most_games():
     roster = pl.DataFrame({"gsis_id": ["p"] * 3, "game_id": games, "season": [2020] * 3,
                            "team": ["AAA", "AAA", "BBB"], "position": ["WR"] * 3})  # fmt: skip
     snaps = pl.DataFrame({"gsis_id": ["p"] * 3, "game_id": games,
-                          "offense_snaps": [5.0, 5.0, 60.0], "defense_snaps": [0.0] * 3})  # fmt: skip
+                          "offense_snaps": [5.0, 5.0, 60.0],
+                          "defense_snaps": [0.0] * 3})  # fmt: skip
     field = pl.DataFrame({"gsis_id": ["p"], "season": [2020], "side": ["offense"],
                           "position": ["WR"]})  # fmt: skip
     data = {"roster": roster, "snaps": snaps, "on_field": field}
