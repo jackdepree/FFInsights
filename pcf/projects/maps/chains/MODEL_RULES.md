@@ -30,6 +30,8 @@ The knowledge graph (`nodes.csv`, `edges.csv`) with Opus's blind difficulty rank
 
 **If both fail, we stop and say so.** No third angle on the same data without the CEO: enough tries would make something look true by luck.
 
+The rows left out are in [`REVIEW2.md`](REVIEW2.md).
+
 ## The order
 1. The method, the stat list, the spellings and the split: committed.
 2. The cells measured. The final part's values go to a sealed file nobody prints.
