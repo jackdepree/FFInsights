@@ -1,0 +1,178 @@
+  2006: 15374 player-games named, 0.00% without a roster row (dropped)
+  2007: 15358 player-games named, 0.00% without a roster row (dropped)
+  2008: 15270 player-games named, 0.00% without a roster row (dropped)
+  2009: 15889 player-games named, 0.00% without a roster row (dropped)
+  2010: 15802 player-games named, 0.00% without a roster row (dropped)
+  2011: 15956 player-games named, 0.00% without a roster row (dropped)
+  2012: 15891 player-games named, 0.00% without a roster row (dropped)
+  2013: 15752 player-games named, 0.00% without a roster row (dropped)
+  2014: 16148 player-games named, 0.00% without a roster row (dropped)
+  2015: 16195 player-games named, 0.00% without a roster row (dropped)
+  2016: 16113 player-games named, 0.00% without a roster row (dropped)
+  2017: 16121 player-games named, 0.00% without a roster row (dropped)
+  2018: 16052 player-games named, 0.00% without a roster row (dropped)
+  2019: 16007 player-games named, 0.00% without a roster row (dropped)
+  2020: 15971 player-games named, 0.00% without a roster row (dropped)
+  2021: 17367 player-games named, 0.00% without a roster row (dropped)
+  2022: 17188 player-games named, 0.00% without a roster row (dropped)
+  2023: 17290 player-games named, 0.00% without a roster row (dropped)
+  2024: 17360 player-games named, 0.00% without a roster row (dropped)
+
+player universe 2869; 2000 resamples of players
+done qb_depth
+done rec_depth
+done qb_hit_taken
+done qb_hit_made
+done sack_rate
+done scramble_rate
+done cpoe
+done qb_yacoe
+done yac_share
+done catch_oe
+done target_share
+done ryoe
+done stuffed
+done rb_targets
+done sacks_game
+done pd_game
+done tfl_game
+done int_rate
+done td_target
+
+=== Read (a): stayers' r, movers' r, share movers keep; difference in movers' r (old - new), 90% interval ===
+stat           | era pairs movers  stay r  move r   kept        kept 90%
+qb_depth       | old   226     24   +0.38   +0.16   0.42  -0.59 to +1.54
+qb_depth       | new   209     33   +0.44   +0.38   0.88  +0.26 to +1.63
+               | old - new movers' r -0.23 (90% -0.64 to +0.26) -> can't tell
+rec_depth      | old   679    120   +0.64   +0.42   0.66  +0.42 to +0.87
+rec_depth      | new   886    184   +0.68   +0.57   0.83  +0.69 to +0.97
+               | old - new movers' r -0.15 (90% -0.31 to +0.02) -> can't tell
+qb_hit_taken   | old   226     24   +0.58   -0.01  -0.02  -0.66 to +0.37
+qb_hit_taken   | new   209     33   +0.66   +0.51   0.77  +0.40 to +1.05
+               | old - new movers' r -0.52 (90% -0.93 to -0.19) -> clear difference
+qb_hit_made    | old  2246    367   +0.72   +0.62   0.86  +0.74 to +0.97
+qb_hit_made    | new  2005    489   +0.75   +0.66   0.89  +0.83 to +0.95
+               | old - new movers' r -0.05 (90% -0.14 to +0.04) -> match
+sack_rate      | old   226     24   +0.52   +0.25   0.48  +0.03 to +1.04
+sack_rate      | new   209     33   +0.48   +0.30   0.63  +0.01 to +1.25
+               | old - new movers' r -0.05 (90% -0.41 to +0.34) -> can't tell
+scramble_rate  | old   226     24   +0.86   +0.84   0.97  +0.87 to +1.08
+scramble_rate  | new   209     33   +0.77   +0.81   1.04  +0.85 to +1.19
+               | old - new movers' r +0.03 (90% -0.10 to +0.21) -> can't tell
+cpoe           | old   226     24   +0.24   -0.15  -0.62  -2.45 to +1.06
+cpoe           | new   209     33   +0.31   +0.11   0.35  -0.54 to +1.35
+               | old - new movers' r -0.26 (90% -0.70 to +0.21) -> can't tell
+qb_yacoe       | old   226     24   +0.27   -0.09  -0.35  -2.44 to +1.22
+qb_yacoe       | new   209     33   +0.46   -0.12  -0.26  -0.96 to +0.44
+               | old - new movers' r +0.03 (90% -0.48 to +0.53) -> can't tell
+yac_share      | old   679    120   +0.54   +0.32   0.58  +0.32 to +0.82
+yac_share      | new   886    184   +0.59   +0.45   0.77  +0.57 to +0.99
+               | old - new movers' r -0.14 (90% -0.33 to +0.04) -> can't tell
+catch_oe       | old   679    120   +0.29   +0.10   0.33  -0.21 to +0.92
+catch_oe       | new   886    184   +0.26   +0.09   0.36  -0.12 to +0.87
+               | old - new movers' r +0.00 (90% -0.19 to +0.20) -> can't tell
+target_share   | old   679    120   +0.64   +0.48   0.75  +0.50 to +0.98
+target_share   | new   886    184   +0.72   +0.60   0.83  +0.70 to +0.95
+               | old - new movers' r -0.12 (90% -0.31 to +0.05) -> can't tell
+ryoe           | old   431     72   +0.02   -0.05  -2.56 -12.20 to +13.54
+ryoe           | new   379     85   +0.10   +0.06   0.57  -3.57 to +5.11
+               | old - new movers' r -0.11 (90% -0.35 to +0.14) -> can't tell
+stuffed        | old   431     72   +0.23   +0.19   0.85  -0.13 to +1.91
+stuffed        | new   379     85   +0.19   +0.11   0.62  -0.33 to +2.08
+               | old - new movers' r +0.08 (90% -0.20 to +0.34) -> can't tell
+rb_targets     | old   282     48   +0.64   +0.43   0.67  +0.29 to +0.94
+rb_targets     | new   379     85   +0.72   +0.52   0.72  +0.51 to +0.90
+               | old - new movers' r -0.09 (90% -0.35 to +0.14) -> can't tell
+sacks_game     | old  2246    367   +0.63   +0.53   0.84  +0.71 to +0.96
+sacks_game     | new  2005    489   +0.63   +0.55   0.88  +0.78 to +0.98
+               | old - new movers' r -0.02 (90% -0.13 to +0.07) -> match
+pd_game        | old  2292    412   +0.46   +0.44   0.95  +0.80 to +1.09
+pd_game        | new  2071    472   +0.47   +0.40   0.86  +0.70 to +1.02
+               | old - new movers' r +0.04 (90% -0.06 to +0.14) -> match
+tfl_game       | old  2802    520   +0.49   +0.36   0.74  +0.57 to +0.92
+tfl_game       | new  3273    779   +0.49   +0.39   0.81  +0.67 to +0.95
+               | old - new movers' r -0.03 (90% -0.13 to +0.07) -> match
+int_rate       | old   226     24   +0.08   -0.14  -1.69 -16.33 to +12.20
+int_rate       | new   209     33   +0.20   -0.02  -0.09  -2.53 to +1.48
+               | old - new movers' r -0.12 (90% -0.64 to +0.48) -> can't tell
+td_target      | old   679    120   +0.21   +0.06   0.28  -0.48 to +1.16
+td_target      | new   886    184   +0.19   -0.05  -0.25  -0.92 to +0.30
+               | old - new movers' r +0.11 (90% -0.07 to +0.31) -> can't tell
+
+labels over 19 stats: {'clear difference': 1, 'match': 4, "can't tell": 14}; clear differences 1 of 19 (limit 4); read (a): UNCLEAR
+
+=== Read (b): does each era rank the stats the same by movers' r? ===
+  all 19: rank r +0.86 (90% +0.53 to +0.88, 2000 resamples)
+  without the two luck stats: rank r +0.87 (90% +0.52 to +0.88, 2000 resamples)
+read (b): PASS (rank r +0.86 against 0.7)
+
+PART A: UNCLEAR
+
+stats ranked by movers' r (new era):
+  scramble_rate  new +0.81  old +0.84
+  qb_hit_made    new +0.66  old +0.62
+  target_share   new +0.60  old +0.48
+  rec_depth      new +0.57  old +0.42
+  sacks_game     new +0.55  old +0.53
+  rb_targets     new +0.52  old +0.43
+  qb_hit_taken   new +0.51  old -0.01
+  yac_share      new +0.45  old +0.32
+  pd_game        new +0.40  old +0.44
+  tfl_game       new +0.39  old +0.36
+  qb_depth       new +0.38  old +0.16
+  sack_rate      new +0.30  old +0.25
+  stuffed        new +0.11  old +0.19
+  cpoe           new +0.11  old -0.15
+  catch_oe       new +0.09  old +0.10
+  ryoe           new +0.06  old -0.05
+  int_rate       new -0.02  old -0.14
+  td_target      new -0.05  old +0.06
+  qb_yacoe       new -0.12  old -0.09
+
+=== Rival story: movers' r (movers) by window ===
+  qb_depth       2006-2010 +0.07 ( 11)  2011-2015 +0.07 ( 10)  2016-2020 +0.21 ( 13)  2021-2024 +0.36 ( 14)
+  rec_depth      2006-2010 +0.40 ( 16)  2011-2015 +0.49 ( 83)  2016-2020 +0.57 ( 87)  2021-2024 +0.60 ( 73)
+  qb_hit_taken   2006-2010 -0.13 ( 11)  2011-2015 -0.07 ( 10)  2016-2020 +0.39 ( 13)  2021-2024 +0.59 ( 14)
+  qb_hit_made    2006-2010 +0.59 (156)  2011-2015 +0.64 (170)  2016-2020 +0.62 (204)  2021-2024 +0.75 (217)
+  sack_rate      2006-2010 +0.36 ( 11)  2011-2015 +0.12 ( 10)  2016-2020 +0.22 ( 13)  2021-2024 +0.51 ( 14)
+  scramble_rate  2006-2010 +0.90 ( 11)  2011-2015 +0.78 ( 10)  2016-2020 +0.80 ( 13)  2021-2024 +0.87 ( 14)
+  cpoe           2006-2010 +0.03 ( 11)  2011-2015 -0.56 ( 10)  2016-2020 -0.11 ( 13)  2021-2024 +0.29 ( 14)
+  qb_yacoe       2006-2010 +0.08 ( 11)  2011-2015 -0.44 ( 10)  2016-2020 -0.21 ( 13)  2021-2024 -0.14 ( 14)
+  yac_share      2006-2010 +0.14 ( 16)  2011-2015 +0.38 ( 83)  2016-2020 +0.57 ( 87)  2021-2024 +0.35 ( 73)
+  catch_oe       2006-2010 +0.03 ( 16)  2011-2015 +0.26 ( 83)  2016-2020 +0.16 ( 87)  2021-2024 -0.05 ( 73)
+  target_share   2006-2010 +0.60 ( 16)  2011-2015 +0.49 ( 83)  2016-2020 +0.50 ( 87)  2021-2024 +0.67 ( 73)
+  ryoe           2006-2010 -0.22 ( 32)  2011-2015 +0.16 ( 32)  2016-2020 -0.06 ( 36)  2021-2024 +0.08 ( 35)
+  stuffed        2006-2010 +0.38 ( 32)  2011-2015 -0.07 ( 32)  2016-2020 +0.17 ( 36)  2021-2024 -0.02 ( 35)
+  rb_targets     2006-2010 -0.07 (  8)  2011-2015 +0.50 ( 32)  2016-2020 +0.52 ( 36)  2021-2024 +0.54 ( 35)
+  sacks_game     2006-2010 +0.58 (156)  2011-2015 +0.47 (170)  2016-2020 +0.52 (204)  2021-2024 +0.60 (217)
+  pd_game        2006-2010 +0.47 (170)  2011-2015 +0.43 (195)  2016-2020 +0.48 (203)  2021-2024 +0.34 (204)
+  tfl_game       2006-2010 +0.26 (147)  2011-2015 +0.38 (301)  2016-2020 +0.40 (341)  2021-2024 +0.43 (331)
+  int_rate       2006-2010 -0.11 ( 11)  2011-2015 -0.41 ( 10)  2016-2020 +0.23 ( 13)  2021-2024 -0.14 ( 14)
+  td_target      2006-2010 -0.11 ( 16)  2011-2015 +0.19 ( 83)  2016-2020 +0.03 ( 87)  2021-2024 -0.09 ( 73)
+
+=== Extra look: depth of a moved receiver, his own last depth against the new team's QB's ===
+  old: n 88; own depth +0.48 (+0.31 to +0.62); new QB's depth +0.02 (-0.14 to +0.17)
+  new: n 124; own depth +0.63 (+0.53 to +0.73); new QB's depth -0.17 (-0.32 to -0.01)
+
+=== Planted checks: synthetic movers on the real players and counts, 200 draws, 300 resamples ===
+stat           | nothing planted: clear  match | gap -0.30 planted: clear (power)  mean gap
+qb_depth       |                   0.17   0.00 |                             0.33  -0.29
+rec_depth      |                   0.08   0.20 |                             0.95  -0.30
+qb_hit_taken   |                   0.09   0.00 |                             0.32  -0.29
+qb_hit_made    |                   0.03   0.96 |                             1.00  -0.30
+sack_rate      |                   0.12   0.00 |                             0.28  -0.27
+scramble_rate  |                   0.07   0.14 |                             0.72  -0.29
+cpoe           |                   0.12   0.00 |                             0.28  -0.29
+qb_yacoe       |                   0.18   0.00 |                             0.33  -0.29
+yac_share      |                   0.05   0.02 |                             0.93  -0.31
+catch_oe       |                   0.09   0.00 |                             0.81  -0.29
+target_share   |                   0.06   0.19 |                             0.96  -0.31
+ryoe           |                   0.14   0.00 |                             0.66  -0.31
+stuffed        |                   0.10   0.00 |                             0.65  -0.31
+rb_targets     |                   0.08   0.00 |                             0.58  -0.29
+sacks_game     |                   0.08   0.84 |                             1.00  -0.29
+pd_game        |                   0.12   0.69 |                             0.99  -0.30
+tfl_game       |                   0.07   0.86 |                             1.00  -0.30
+int_rate       |                   0.11   0.00 |                             0.34  -0.33
+td_target      |                   0.12   0.00 |                             0.82  -0.29
+mean: nothing planted clear 0.10, match 0.21; a 0.30 gap found 0.68 of the time
