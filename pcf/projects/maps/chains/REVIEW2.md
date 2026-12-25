@@ -1,6 +1,6 @@
 # The discovery chain: the blind ranking, reviewed
 
-2026-12-25, the strategy chat. Opus scored all 905 hunches and ideas on how obvious each was, how much it built on, and how much computing it needed (branch `claude/chain-rank-0fe667`, 6e5633e3, not merged). The scores feed only the second angle.
+2026-12-25, the strategy chat. Opus scored all 905 hunches and ideas on how obvious each was, how much it built on, and how much computing it needed (branch `claude/chain-rank-0fe667`, 6e5633e3, merged 2026-12-25 into [`rank/`](rank/)). The scores feed only the second angle.
 
 ## The 55 rows it said gave away their result
 Compared with their verdicts, the parts read (about the first 330 characters) quote **the first look that led to the idea**, written before its real test. Many were later killed despite a promising first number. They aren't leaks of the test, but such an idea isn't a fresh guess either.

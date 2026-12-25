@@ -26,6 +26,8 @@
 **Does more computing help?** The final error with 10%, 30% and 100% of the training cells.
 
 ## Angle 2, only if angle 1 fails: the family tree
+**2026-12-25: angle 1 passed, and the CEO asked for this one anyway. Its rules are now in [`TREE_RULES.md`](TREE_RULES.md).**
+
 The knowledge graph (`nodes.csv`, `edges.csv`) with Opus's blind difficulty ranks. Rules in PLAN.md's stage 2: tune on the middle dates, open the last 20% once, face the kind's past rate, Claude's odds and 19 fake trees. The bar is a 95% interval, since it's the second try. It has its own final part, so angle 1's failure can't leak into it.
 
 **If both fail, we stop and say so.** No third angle on the same data without the CEO: enough tries would make something look true by luck.
