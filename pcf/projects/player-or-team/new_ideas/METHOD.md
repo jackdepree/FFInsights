@@ -28,6 +28,9 @@ python -X utf8 projects/player-or-team/new_ideas/test.py
 | 9 | False discovery: two-sided p from link / bootstrap sd, Benjamini-Hochberg at 10% over the 15 pooled links | As the grid did it |
 | 10 | The rule's inputs for an ingredient follow the grid: both stats filtered to the position in each season; `r_ab` uses only whether a player has a job rate next season, never its size | The ranking must not see the link |
 | 11 | Claude's ranking breaks tied odds as ties (average ranks). Its top five is I1222, I1224, I1225, I1227, I1234 | No ties straddle fifth place |
+| 12 | **Walk-forward:** to forecast season t (2020-2024), fit on rows whose next season is before t, one fit per position and job (published value alone, or with the ingredient; ordinary least squares, no season centring). Gain = the drop in summed squared error, in %; two jobs are averaged by pairs. Linemen's "published value" is the one-season plus-minus | Ingredient scales differ by position |
+| 13 | **Movers:** main team (most plays on the field) differs between s and s+1. The split's links are centred on their own rows | |
+| 14 | **Ranking's score:** Spearman of each ranking against the measured sizes in the stated direction; its 90% range, and the top five against the other ten, use the same 1,000 player draws as the links. Random orders: 1,000 shuffles against the measured sizes | |
 
 ## The test, exactly
 - A row: player, season s (2016-2023; PFR ideas 2018 on). Job rate at its floor in s and s+1. Positions with under 60 pairs are left out.
