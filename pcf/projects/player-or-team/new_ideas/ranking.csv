@@ -1,0 +1,16 @@
+idea,name,sign,claude_odds,overlap,forecast,pairs,signed,rule_rank,claude_rank
+I1222,Pressures in the pass-rush value,1,0.80000,true,0.38040,589,0.38040,1,1.00000
+I1225,Pass rush speaks for run defense,1,0.40000,false,0.31827,289,0.31827,2,4.00000
+I1234,Success a dropback,1,0.40000,true,0.24480,204,0.24480,3,4.00000
+I1228,First downs a target,1,0.30000,true,0.22256,668,0.22256,4,9.00000
+I1224,Run stops steady the run value,1,0.45000,true,0.13844,678,0.13844,5,2.00000
+I1235,Sacks taken,-1,0.35000,true,-0.12523,204,0.12523,6,7.00000
+I1227,Earning throws,1,0.40000,false,0.06624,586,0.06624,7,4.00000
+I1231,Broken tackles in the back's value,1,0.35000,false,0.05183,178,0.05183,8,7.00000
+I1232,Getting stuffed,-1,0.25000,true,-0.04683,233,0.04683,9,11.00000
+I1230,Drops,-1,0.20000,false,-0.03123,505,0.03123,10,14.00000
+I1229,Separation,1,0.25000,false,0.00100,573,0.00100,11,11.00000
+I1223,Missed tackles and run defense,-1,0.25000,false,-0.00003,466,0.00003,12,11.00000
+I1233,Receivers' drops help the QB,1,0.20000,false,-0.00529,154,-0.00529,13,14.00000
+I1226,Special-teams share marks the lesser,-1,0.35000,false,0.00765,1850,-0.00765,14,7.00000
+I1236,Lineman flags,-1,0.20000,false,0.01198,1123,-0.01198,15,14.00000
