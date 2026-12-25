@@ -1,0 +1,31 @@
+run plays 122,448: scrambles 7,729 (6.3%), QB sneaks 1,555 (1.3%), kneels 0 (nflverse types them qb_kneel)
+note: the published roster sum's denominator counts distinct play_id (median 912), real team snaps median 1024
+
+=== target: success allowed (gain over last season's rate alone, % of squared error, 90% teams resampled)
+  2019-2024: v1 +3.60 (+0.21 to +6.35) | succ_chosen -3.06 (-17.05 to +9.89) | succ_one -5.60 (-16.18 to +3.32) | succ_three -2.10 (-15.67 to +10.10) | epa_chosen -1.00 (-3.12 to +1.21) | epa_one -0.35 (-1.88 to +0.93) | epa_three -1.61 (-4.46 to +1.20)
+    succ value against V1: -6.66 (-21.51 to +7.02) | both over V1 alone: -5.40 (-19.43 to +7.55)
+    epa value against V1: -4.60 (-8.05 to -0.41) | both over V1 alone: -1.10 (-3.03 to +0.93)
+    succ value by season: 2019:-44.2 2020:+13.0 2021:-6.2 2022:+14.3 2023:+8.6 2024:-1.3
+    epa value by season: 2019:-5.4 2020:-2.2 2021:+1.2 2022:+1.7 2023:+2.7 2024:-2.2
+    V1 by season: 2019:-1.3 2020:+4.1 2021:+6.7 2022:-1.6 2023:+5.5 2024:+7.4
+  2017-2018: v1 -3.69 (-11.27 to +6.15) | succ_chosen -1.03 (-7.45 to +6.02) | succ_one -1.11 (-5.89 to +4.17) | succ_three -0.68 (-7.60 to +6.64) | epa_chosen -3.67 (-6.17 to -1.06) | epa_one -3.00 (-5.06 to -0.91) | epa_three -3.76 (-6.50 to -1.12)
+    succ value against V1: +2.65 (-8.15 to +11.14) | both over V1 alone: +0.09 (-5.59 to +5.72)
+    epa value against V1: +0.02 (-10.03 to +7.64) | both over V1 alone: -2.92 (-5.01 to -0.76)
+
+=== target: EPA a run (gain over last season's rate alone, % of squared error, 90% teams resampled)
+  2019-2024: v1 +0.01 (-2.18 to +1.83) | succ_chosen +3.13 (+0.16 to +5.99) | succ_one +1.41 (-0.77 to +3.61) | succ_three +3.19 (-0.12 to +6.25) | epa_chosen -3.10 (-9.51 to +2.26) | epa_one -2.05 (-6.12 to +1.47) | epa_three -7.21 (-17.20 to +1.02)
+    succ value against V1: +3.11 (-0.65 to +7.25) | both over V1 alone: +1.58 (-1.58 to +4.73)
+    epa value against V1: -3.11 (-10.16 to +3.05) | both over V1 alone: -2.31 (-8.19 to +2.75)
+    succ value by season: 2019:-0.0 2020:+5.2 2021:-6.4 2022:+6.6 2023:+2.0 2024:+7.3
+    epa value by season: 2019:-14.5 2020:+2.6 2021:-9.5 2022:-0.7 2023:+4.4 2024:-1.0
+    V1 by season: 2019:-7.0 2020:+1.7 2021:+3.1 2022:+3.3 2023:+2.0 2024:+0.1
+  2017-2018: v1 -4.44 (-10.83 to +2.09) | succ_chosen -3.31 (-8.97 to +1.78) | succ_one -1.42 (-5.76 to +2.41) | succ_three -2.82 (-8.83 to +2.82) | epa_chosen -4.16 (-6.69 to -1.92) | epa_one -3.16 (-5.21 to -1.42) | epa_three -4.10 (-7.09 to -1.46)
+    succ value against V1: +1.12 (-5.32 to +7.30) | both over V1 alone: -1.58 (-6.01 to +2.61)
+    epa value against V1: +0.28 (-7.51 to +7.02) | both over V1 alone: -3.16 (-5.56 to -1.01)
+
+=== planted: the success rate given 0.2 sd per sd of the success-value sum
+  succ value +12.27 (-0.15 to +23.48) | V1 +4.31 (+0.49 to +7.35)
+
+=== without scrambles (same settings; reported only)
+  2019-2024: value -3.22 (-17.49 to +9.47) | V1 +3.62 (+0.20 to +6.40) | value against V1 -6.84 (-21.81 to +6.59)
+  2017-2018: value +0.53 (-5.36 to +6.47) | V1 -4.54 (-12.66 to +5.82) | value against V1 +5.06 (-6.50 to +13.33)

@@ -1,0 +1,19 @@
+missed games of defensive regulars 2017-2024: 2,156, on the week's roster 2,076
+
+== succ value, chosen reader: 681 absences with a value from last season
+  predicted change when out, mean absolute 0.0039 success over expected a run
+  slope (1 = the value is right): real +1.317 (-0.218 to +2.728) | placebo mean -0.240 | real less placebo +1.556 (-0.221 to +3.184)
+  mean change in the defense's run value when a regular is out (negative = runs succeed more): real -0.005 (-0.012 to +0.002) | placebo +0.0006 | real less placebo -0.006 (-0.014 to +0.002)
+  war build's placebo (game before): slope -0.408; real less it +1.724 (-0.476 to +3.618)
+
+== succ value, one reader: 681 absences with a value from last season
+  predicted change when out, mean absolute 0.0028 success over expected a run
+  slope (1 = the value is right): real +0.506 (-1.871 to +2.654) | placebo mean -0.360 | real less placebo +0.866 (-1.950 to +3.417)
+  mean change in the defense's run value when a regular is out (negative = runs succeed more): real -0.005 (-0.012 to +0.002) | placebo +0.0006 | real less placebo -0.006 (-0.014 to +0.002)
+  war build's placebo (game before): slope -0.265; real less it +0.771 (-2.718 to +3.923)
+
+== epa value, chosen reader: 681 absences with a value from last season
+  predicted change when out, mean absolute 0.0048 success over expected a run
+  slope (1 = the value is right): real +0.861 (-0.594 to +2.270) | placebo mean -0.197 | real less placebo +1.058 (-0.592 to +2.672)
+  mean change in the defense's run value when a regular is out (negative = runs succeed more): real -0.005 (-0.012 to +0.002) | placebo +0.0003 | real less placebo -0.005 (-0.014 to +0.003)
+  war build's placebo (game before): slope -1.208; real less it +2.069 (+0.022 to +3.755)

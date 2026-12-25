@@ -55,4 +55,4 @@ Made-up success on the real 2023 lineups (and 2021-2023 for three seasons): each
 - **Reader and Bolton:** percentile within group among players with 200+ run snaps that season, beside their runs-only tackle-for-loss percentile. Top 10 DL and LB, 2024. A look; it picks nothing.
 
 ## Changes after results
-None yet.
+No choice above was changed. One script was **added after** the I1239 and I1240 results, to explain them: `rv_diagnose.py` (how much the value's sum repeats last season's rate, the gain without 2019, and V1's partial r on next-game run success). It decides nothing.
