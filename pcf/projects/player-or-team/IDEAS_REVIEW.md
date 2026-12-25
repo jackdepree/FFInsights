@@ -24,7 +24,7 @@ It showed up because I1225's link (+0.43) was far too big to believe.
 - **VOE's defense still works.** Nearly all of it is pass rush.
 - **"Run defense follows the player" was mostly sacks following him.**
 - Offense is unaffected. Pass rush is unaffected.
-- **Nothing published was changed.** Fixing it is a new version (I1237), the CEO's call. The fix alone makes the test a little worse (-1.58, -3.52 to +0.08): sacks counted twice were giving pass rush extra weight.
+- **Nothing published was changed.** Fixing it is a new version (I1237), the CEO's call. The fix alone makes the test a little worse (-1.58, -3.52 to +0.08): probably because sacks counted twice gave pass rush extra weight (not tested).
 - H348's test had already taken sacks out of tackles for loss. H346's tackles for loss include sacks. The link grid's do too.
 
 ## The ideas
