@@ -673,7 +673,8 @@ From [`voe/RESULTS.md`](voe/RESULTS.md). Season to season, with the share kept b
 | Measure | Level | Repeat (season to season) | Movers keep | Verdict |
 |---|---|---|---|---|
 | Pass-rush value (sacks and hits over the position group) | player | 0.72 (0.68 to 0.75) | 94% | consistent, the player's |
-| Run-defense value (tackles for loss over the group) | player | 0.55 (0.45 to 0.63) | 77% | consistent, the player's |
+| Run-defense value (tackles for loss over the group) | player | 0.55 (0.45 to 0.63) | 77% | consistent, the player's; **counts sacks, see the next row** |
+| Run-defense value, runs only (F1129) | player | 0.27 | movers 0.23, stayers 0.27 | weak |
 | Coverage value (passes defended and picks over the group) | player | 0.36 (0.30 to 0.41) | 95% | consistent, the player's; kept though it adds nothing in the sum |
 | QB value (smoothed EPA a dropback) | player | 0.40 (0.29 to 0.49) | 2% | consistent, the team's |
 | Back value (smoothed EPA a carry, QBs included) | player | 0.47 (0.30 to 0.58) | -9% | consistent, the team's |

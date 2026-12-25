@@ -2,6 +2,8 @@
 
 2026-12-25. The CEO: "Can you make new ideas related to voe and war? Then pass these new ideas through the best version of our chain analysis to predict the first ones to test. Then we will test them." Written before any ranking or test. A later change gets a date and a reason here.
 
+**Done the same day:** [`IDEAS_REVIEW.md`](IDEAS_REVIEW.md).
+
 **What they share:** VOE rates a job on one thing (sacks and hits, tackles for loss, points a target). Each idea adds **one ingredient the value leaves out**. The question: does it tell his next season's job value beyond the value we already publish?
 
 ## The ideas
