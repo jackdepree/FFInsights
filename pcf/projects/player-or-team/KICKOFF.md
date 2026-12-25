@@ -1,6 +1,6 @@
 # Player or team: kickoff
 
-**Status:** kickoff, 2026-12-24. The CEO: "Yes we can point voe and war at the fake league first. Yes we can start with defenders." No code yet. The CEO's first hunches came 2026-12-25 (H343 to H346).
+**Status:** kickoff, 2026-12-24. The CEO: "Yes we can point voe and war at the fake league first. Yes we can start with defenders." No code yet. The CEO's first hunches came 2026-12-25 (H343 to H346). Tested the same day, verdicts proposed: [`PICKS_REVIEW.md`](PICKS_REVIEW.md).
 
 **The question:** how much of a defender's value is his, and how much is the team around him? It serves VOE and WAR, "the most black box-like product we have".
 
