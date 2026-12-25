@@ -48,7 +48,7 @@ So "who was on the field, and what the play was worth" can't split a player from
 
 **How it's read:** the correlation between his last season on the old team and his first on the new one, 2016-2024, on the same players where the sources allow. Also reported: the share of the stay-put repeat that survives the move (so a stat that's just noisy isn't mistaken for the team's), the numbers inside each position, and how many of the three are exactly in the top or bottom three.
 
-**Our readings of three terms (the CEO can change them before the test):**
+**Our readings of three terms** (shown to the CEO 2026-12-25, who answered "Yes, merge the family tree branch and start testing my picks"). The full rules are in [`PICKS_RULES.md`](PICKS_RULES.md):
 - *Drop share:* his part of his team's drops. Drops per catchable ball is shown beside it.
 - *Time to throw:* how long the QB held the ball on dropbacks this rusher was on the field for. We have no free timing of the rusher himself.
 - *Screen share:* the part of his own targets that are screens.
