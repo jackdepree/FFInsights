@@ -22,12 +22,12 @@ Rules written 2026-12-25, after the CEO's 20% and 15% and before the tests. Clau
 **What the data can't show:** safety shells on runs, who came down, or when.
 
 ## Results (2026-12-25, after the rules above were committed)
-**H359, proposed: unclear.** Light-box stops link to next season's stops at +0.235, heavier-box stops at +0.209: a difference of +0.026 (90% -0.092 to +0.138). 225 season pairs.
+**H359, unclear** (closed 2026-12-25). Light-box stops link to next season's stops at +0.235, heavier-box stops at +0.209: a difference of +0.026 (90% -0.092 to +0.138). 225 season pairs.
 - Linebackers who changed teams lean the other way: light +0.05, heavier +0.26, difference -0.21 (-0.48 to +0.06), 47 pairs.
 - The test can only see a big difference. When light-box stops carried all the skill it was held 11 times of 16; when both halves carried the same, 3 of 16 were called held by mistake.
 - Rebuilt in separate code: +0.237 and +0.206.
 
-**H360, proposed: held.** The same linebacker makes about 9.5% more stops a run snap with eight in the box than with seven (90% +4.9 to +14.0). 316 linebacker-seasons.
+**H360, held** (closed 2026-12-25). The same linebacker makes about 9.5% more stops a run snap with eight in the box than with seven (90% +4.9 to +14.0). 316 linebacker-seasons.
 
 **The first cut read "unclear".** Matching each situation exactly gave +6.1% (-0.4 to +12.9), and that is what these rules would have closed on. A separate regression gave +10.4% (+5.9 to +14.9). The reason: exact matching could only use 49% of the snaps. The snaps it dropped show +12.1% (+5.0 to +19.2).
 
