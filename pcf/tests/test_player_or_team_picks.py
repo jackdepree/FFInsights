@@ -8,7 +8,8 @@ import numpy as np
 import polars as pl
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "projects" / "player-or-team" / "picks"))
+PCF = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PCF / "projects" / "player-or-team" / "picks"))
 
 import analyze as A  # noqa: E402
 import build as B  # noqa: E402
@@ -16,11 +17,13 @@ import build as B  # noqa: E402
 
 def test_main_team_is_most_snaps_not_most_games():
     # two games for AAA with few snaps, one for BBB with many
-    roster = pl.DataFrame({"gsis_id": ["p"] * 3, "game_id": ["g1", "g2", "g3"], "season": [2020] * 3,
+    games = ["g1", "g2", "g3"]
+    roster = pl.DataFrame({"gsis_id": ["p"] * 3, "game_id": games, "season": [2020] * 3,
                            "team": ["AAA", "AAA", "BBB"], "position": ["WR"] * 3})  # fmt: skip
-    snaps = pl.DataFrame({"gsis_id": ["p"] * 3, "game_id": ["g1", "g2", "g3"],
+    snaps = pl.DataFrame({"gsis_id": ["p"] * 3, "game_id": games,
                           "offense_snaps": [5.0, 5.0, 60.0], "defense_snaps": [0.0] * 3})  # fmt: skip
-    field = pl.DataFrame({"gsis_id": ["p"], "season": [2020], "side": ["offense"], "position": ["WR"]})
+    field = pl.DataFrame({"gsis_id": ["p"], "season": [2020], "side": ["offense"],
+                          "position": ["WR"]})  # fmt: skip
     data = {"roster": roster, "snaps": snaps, "on_field": field}
     mt = B.main_teams(data, "offense")
     assert mt.row(0, named=True)["team"] == "BBB"
@@ -29,7 +32,8 @@ def test_main_team_is_most_snaps_not_most_games():
 
 
 def seasons_frame(rows):
-    return pl.DataFrame(rows, schema=["gsis_id", "season", "team", "position", "floor", "adot"], orient="row")
+    names = ["gsis_id", "season", "team", "position", "floor", "adot"]
+    return pl.DataFrame(rows, schema=names, orient="row")
 
 
 def test_mover_label_and_centering_within_position_and_season():
