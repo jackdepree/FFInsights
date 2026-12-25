@@ -71,3 +71,19 @@ So, by the rules: **receivers have under 60 movers with every stat, so each rece
 - **Planted check:** made-up values on the real movers, with the real pattern of missing values and repeated players, and errors correlated across stats as the real same-season values are. All stats follow at r = 0.40; the three picks get 0.10 or 0.20 more (the "least" tests: less), or nothing. 1,000 made-up leagues each.
 - **Shuffled check:** each mover's next season swapped with another mover's in the same position group and season.
 - **Known number:** target share and target depth under F1's rules (WR, TE, RB; 40+ targets; 6+ games; not centred).
+
+## Checks, run before any real number ([`checks.py`](checks.py))
+- **Known number** (`checks_known.csv`): under F1's rules, movers' target share and depth of target are 0.650 and 0.658 with F1's own code (logged: 0.65, 0.66), and 0.668 and 0.642 with these definitions.
+- **Shuffled** (`checks_shuffled.csv`, 500 swaps): every stat's average correlation is between -0.06 and +0.02.
+- **Planted** (`checks_planted.csv`, stats following at r = 0.40; at 0.20 the hit rates are lower):
+
+| | Held with nothing planted | Held, picks better by 0.10 | by 0.20 | **"Failed" with nothing planted** |
+|---|---|---|---|---|
+| H343 | 6% | 89% | 100% | 37% |
+| H344 | 4% | 51% | 93% | 22% |
+| H345 | 5% | 84% | 100% | 36% |
+| H346 | 5% | 80% | 100% | 38% |
+
+The held side is fooled about 5% of the time, as it should be. **The "failed" call is not a 5% call:** under the rules' second clause (gap points the wrong way and the interval's top is under 0.05), a list with no real difference is called failed 22-38% of the time. So "failed" means "not ahead by much", not "shown to be behind". H344 is the weakest test (screen share has 44 movers).
+
+Fixed during the checks, both in the checking code only: the known-number check had let running backs into depth of target; the shuffle could give a mover his own next season. No definition changed.
