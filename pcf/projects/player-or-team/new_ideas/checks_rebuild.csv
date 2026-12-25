@@ -1,0 +1,52 @@
+check,job,rows,largest_gap
+weekly sums equal VOE's job table,qb,975,2.842170943040401e-14
+weekly sums equal VOE's job table,back,3054,7.105427357601002e-15
+weekly sums equal VOE's job table,receiver,4545,1.4210854715202004e-14
+weekly sums equal VOE's job table,rush,8859,7.105427357601002e-15
+weekly sums equal VOE's job table,run_d,9006,3.552713678800501e-15
+published value of 2016 from plays up to 2016,qb,95,4.163336342344337e-17
+published value of 2016 from plays up to 2016,back,323,2.7755575615628914e-17
+published value of 2016 from plays up to 2016,receiver,496,0.0
+published value of 2016 from plays up to 2016,rush,908,0.0
+published value of 2016 from plays up to 2016,run_d,945,0.0
+published value of 2017 from plays up to 2017,qb,129,5.551115123125783e-17
+published value of 2017 from plays up to 2017,back,434,0.0
+published value of 2017 from plays up to 2017,receiver,632,0.0
+published value of 2017 from plays up to 2017,rush,954,0.0
+published value of 2017 from plays up to 2017,run_d,963,0.0
+published value of 2018 from plays up to 2018,qb,171,5.551115123125783e-17
+published value of 2018 from plays up to 2018,back,551,0.0
+published value of 2018 from plays up to 2018,receiver,792,0.0
+published value of 2018 from plays up to 2018,rush,947,0.0
+published value of 2018 from plays up to 2018,run_d,962,0.0
+published value of 2019 from plays up to 2019,qb,183,4.163336342344337e-17
+published value of 2019 from plays up to 2019,back,553,0.0
+published value of 2019 from plays up to 2019,receiver,808,0.0
+published value of 2019 from plays up to 2019,rush,965,0.0
+published value of 2019 from plays up to 2019,run_d,975,0.0
+published value of 2020 from plays up to 2020,qb,190,5.551115123125783e-17
+published value of 2020 from plays up to 2020,back,576,0.0
+published value of 2020 from plays up to 2020,receiver,814,0.0
+published value of 2020 from plays up to 2020,rush,1010,0.0
+published value of 2020 from plays up to 2020,run_d,1024,0.0
+published value of 2021 from plays up to 2021,qb,198,5.551115123125783e-17
+published value of 2021 from plays up to 2021,back,577,0.0
+published value of 2021 from plays up to 2021,receiver,793,0.0
+published value of 2021 from plays up to 2021,rush,1062,0.0
+published value of 2021 from plays up to 2021,run_d,1068,0.0
+published value of 2022 from plays up to 2022,qb,194,1.249000902703301e-16
+published value of 2022 from plays up to 2022,back,586,0.0
+published value of 2022 from plays up to 2022,receiver,793,0.0
+published value of 2022 from plays up to 2022,rush,1007,0.0
+published value of 2022 from plays up to 2022,run_d,1028,0.0
+published value of 2023 from plays up to 2023,qb,193,0.0
+published value of 2023 from plays up to 2023,back,569,0.0
+published value of 2023 from plays up to 2023,receiver,787,0.0
+published value of 2023 from plays up to 2023,rush,988,0.0
+published value of 2023 from plays up to 2023,run_d,1013,0.0
+published value of 2024 from plays up to 2024,qb,188,0.0
+published value of 2024 from plays up to 2024,back,559,0.0
+published value of 2024 from plays up to 2024,receiver,763,0.0
+published value of 2024 from plays up to 2024,rush,1018,0.0
+published value of 2024 from plays up to 2024,run_d,1028,0.0
+linemen plus-minus against WAR's saved rate (r 0.9998),line,2574,0.0021235650500924597
