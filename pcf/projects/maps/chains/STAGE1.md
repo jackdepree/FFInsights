@@ -98,7 +98,7 @@ Usable parents per child (children with pre-test text): 0: 520, 1: 254, 2: 86, 3
 | 4 | 5/60 (8%) | H251 grain "lineup" from the test's "lineups known before each game"; a "see CONSISTENCY.md" pointer counted as filled; "9 of 9 seasons" read as 9; two stated mover numbers left blank (F642, shotgun over expected) |
 | 5 | **1/60 (1.7%)** | three "EPA a touch" rows lost whose they are (the Group column: TE, RB, WR) |
 
-Draw 5's error was fixed after the draw, and the fix wasn't re-sampled. Its nodes 0/20, edges 0/20, cells 1/20. Edges had 1 error in all five draws (draw 1).
+Draw 5's error was fixed after the draw, and the fix wasn't re-sampled. Its nodes 0/20, edges 0/20, cells 1/20. Across all five draws the edges had one error in total (draw 1).
 
 ## What the plan got wrong or didn't foresee
 
