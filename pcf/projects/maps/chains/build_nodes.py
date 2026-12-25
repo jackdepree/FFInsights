@@ -4,6 +4,7 @@ Run: python build_nodes.py. Prints counts only, never an outcome by any trait.""
 import collections
 import re
 
+import compute
 from history import HERE, ROOT, id_rows, norm, similar, versions, write_csv
 
 LISTS = {"H": ("HUNCHES", "hunch"), "I": ("IDEAS", "idea"), "F": ("FINDINGS", "finding")}
@@ -388,6 +389,7 @@ def main():
     order = lambda s: (s[0], int(re.sub(r"\D", "", s[1:])), s)
     nodes.sort(key=lambda n: order(n["id"]))
     edges.sort(key=lambda e: (order(e["child"]), order(e["parent"])))
+    compute.add(nodes)
     write_csv("nodes.csv", list(nodes[0]), nodes)
     write_csv("edges.csv", list(edges[0]), edges)
 

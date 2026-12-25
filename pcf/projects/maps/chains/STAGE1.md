@@ -9,8 +9,10 @@ Built 2026-12-24 to [`PLAN.md`](PLAN.md). No outcome was compared by any trait: 
 | `nodes.csv` | one row an H, I or F id | `build_nodes.py` |
 | `edges.csv` | one row a cited parent (child, parent, status, field, date, commit) | `build_nodes.py` |
 | `grid.csv` | one row a cell (stat, column) from CONSISTENCY.md and FINDINGS.md | `build_grid.py` |
+| `rank_input.csv` | random key, kind and pre-test words, shuffled, for the blind ranking | `rank_input.py` |
+| `rank_key.csv` | key to id; the ranker must not see it | `rank_input.py` |
 
-`history.py` is shared. Each script runs in under 20 seconds on one thread. Run them from anywhere: `python pcf/projects/maps/chains/build_nodes.py`, then `build_grid.py`. Both read the committed files at HEAD and their git history.
+`history.py` is shared; `compute.py` adds the computing columns inside `build_nodes.py`; `coverage.py` prints the coverage counts below. `rank_input.py` draws new keys on every run, so keep its two files together. Each script runs in under 20 seconds on one thread. Run them from anywhere: `python pcf/projects/maps/chains/build_nodes.py`, then `build_grid.py`. Both read the committed files at HEAD and their git history.
 
 ## Extraction rules
 
@@ -85,6 +87,45 @@ Usable parents per child (children with pre-test text): 0: 520, 1: 254, 2: 86, 3
 | belongs_to | 130 / 353 | 0 / 594 |
 | forecasts | 326 / 177 | 436 / 158 |
 | repeat_unlabelled | 11 / none | 173 / none |
+
+## Computing columns (added after the plan changed)
+
+`nodes.csv` has `run_time`, `rows_used`, `n_fits`, each with a `_before` column (1 = known before the verdict), and `compute_source`. A figure is taken from the row's own words, or from a linked report under `pcf/projects` on a line or section naming that id and no other (a report linked by one row only is read whole). A run time given for a whole batch is kept for each row in it, marked `whole run:`.
+
+| Column | Rows with a figure | Known before the verdict |
+|---|---|---|
+| run_time | 10 (all "whole run:") | 0 |
+| rows_used | 93 | 19 |
+| n_fits | 1 | 0 |
+
+97 of 1,585 rows have any figure, so **the logs can't support a computing-cost feature.** `rows_used` is a count stated about the row, sometimes a slice and not the whole test sample. A spot check of 20 found one false count (a threshold, since excluded).
+
+## The rank file
+
+905 rows (hunch 274, idea 631): hunch and idea rows with pre-test words. Words are the claim and test fields only. Removed: ids (now "an earlier result"), dates, odds, origin tags, report links, run hashes, batch and retro names, and notes saying something was already seen or tried.
+
+**Script check** (hits left, all read except the last two, which were read in part): ids 0, dates 0; odds 1 ("odds are against you"); "beats N copies" 23 (pass rules); verdict words 130 (claim wording such as "held fixed", or an earlier result's); signed percentages 45 (earlier work quoted as motivation). One row (H213) shares 8 words with its result: its own pass rule.
+
+**Hand check:** 20 random rows against their sources and verdicts. None carried its own verdict or result. Two cosmetic flaws (a stray space; "an earlier result planted check"). Judged by Claude, who wrote the script.
+
+**Limits for the ranking:**
+- Earlier results and their numbers stay in the words, because they were there before the test. They can hint at how hard a row looked.
+- 40 claims grew by more than 15 words after their first version. Some additions report an interim reading on the same question (I196 is one), so these aren't first-thought claims.
+- Some rows are planning notes more than claims (e.g. H5, H163).
+
+## What the grid covers
+
+Filled cells cover **959 stat names** (spellings, not merged by meaning; CONSISTENCY 497, FINDINGS 462), **5 questions** (the five columns), **11 positions** (QB, RB, WR, TE, OL, DL, LB, DB, K/P, coach, team or unit) and **64 season ranges** with start years 1999 to 2024. Position comes from a word match; 751 of 2,140 filled cells name none. Era isn't a grid column: it was matched from the source row's text, and 1,301 filled cells state none (CONSISTENCY 1,253, FINDINGS 48).
+
+**Blank cells existing code could measure.** These are upper bounds: each stat still needs its per-game or per-player table, and nothing was measured.
+
+| Column | Blank: CONSISTENCY / FINDINGS | Code |
+|---|---|---|
+| repeat_within | 167 / 586 | `validation.consistency.consistency` (team, per game), `validation.stabilize` (players) |
+| repeat_next | 73 / 585 | `validation.consistency.consistency`, `validation.owners.season_pairs` + `kept` |
+| follows_mover | 323 / 553 | `validation.owners.kept`, `kept_interval` |
+| forecasts | 177 / 158 | `baselines.crude.yardstick.score_input` (yards targets only) |
+| belongs_to | 353 / 594 | none shared; only one-off splits inside experts |
 
 ## The 60-row hand check
 
