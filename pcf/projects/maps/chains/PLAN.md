@@ -48,6 +48,8 @@ From the lists' **git history**, so each row's words are the ones written *befor
 
 **Grid.** Before training, we list the stats, questions, positions and eras to measure for training, and the families kept out. The model (a matrix completion first, then a small network over the football vocabulary) learns on the rest. **Does more computing help?** Train it on 10%, 30% and 100% of the cells and see if the error still falls. Rivals: the column's average; the stat's next-season repeat alone. Then **freeze forecasts for at least 30 blank cells before any is measured**, measure them with our usual designs on 2016-2024, and score. The frozen cells give the verdict.
 
+**Stage 1 is reviewed** ([`REVIEW1.md`](REVIEW1.md)), with four changes to the plan written before any outcome was seen.
+
 **The next findings.** Whatever wins forecasts the tests still waiting (H328 to H332, H337 to H339 and the open ideas). Those are written down now and scored as they close.
 
 ## What could fool us
