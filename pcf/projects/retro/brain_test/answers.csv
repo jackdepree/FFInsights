@@ -1,0 +1,30 @@
+q,group,answer,source
+Q1,pairing,1,F1019 H313
+Q2,size,0,H313 RESULTS
+Q3,single,1,I1117
+Q4,single,0,I1117
+Q5,size,0,I1117
+Q6,pairing,1,I1119
+Q7,read,0,F1021 H314
+Q8,read,1,F1021 H314
+Q9,slump,0,F1023
+Q10,slump,0,F1023 H315
+Q11,slump,1,F1023
+Q12,slump,0,I1118
+Q13,trust,0,F1024 H316
+Q14,trust,0,F1024 H316 REVIEW
+Q15,yac,0,H318
+Q16,yac,1,I1123 H318
+Q17,yac,0,I1123
+Q18,open,1,F1020 H319
+Q19,open,0,F1020 H319
+Q20,time,1,H320
+Q21,time,0,H320
+Q22,time,1,H320
+Q23,hold,1,F1022 H323
+Q24,hold,0,H323
+Q25,hold,0,F1022
+Q26,hold,1,F1022 I1121
+Q27,trail,1,I1124
+Q28,trail,0,I1129
+Q29,field,1,F1017
