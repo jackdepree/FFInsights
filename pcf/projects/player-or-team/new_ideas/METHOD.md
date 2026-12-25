@@ -11,6 +11,8 @@ python -X utf8 projects/player-or-team/new_ideas/build.py    # once; new files u
 python -X utf8 projects/player-or-team/new_ideas/checks.py
 python -X utf8 projects/player-or-team/new_ideas/rank.py
 python -X utf8 projects/player-or-team/new_ideas/test.py
+python -X utf8 projects/player-or-team/new_ideas/team.py
+python -X utf8 projects/player-or-team/new_ideas/after.py   # exploratory, after the results
 ```
 `LINK_RULE_DIR` is a copy of the simple rule taken with `git archive claude/link-grid-347837 pcf/projects/maps/chains/link_model pcf/projects/maps/chains/grid_model`, without `sealed/` or `check_values.parquet`. None of its code is committed here. Its fitted coefficients are in [`coefficients.json`](coefficients.json).
 
