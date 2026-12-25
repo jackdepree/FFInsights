@@ -40,7 +40,8 @@ def main():
              ("difficulty: both vs family only", "both", "family"),
              ("tree works: both vs the kind's past rate", "both", "rival"),
              ("beats Claude: both vs Claude's odds", "both", "claude"),
-             ("adds to Claude: full plus Claude vs Claude", "full_plus_claude", "claude")]
+             ("adds to Claude: full plus Claude vs Claude", "full_plus_claude", "claude"),
+             ("extra reading (REVIEW5): difficulty only vs the kind's past rate", "diff", "rival")]
     for name, (y, keep) in readings.items():
         rows = keep & y.notna().to_numpy()
         sub, truth = fc[rows], y[rows].to_numpy(float)
