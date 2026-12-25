@@ -1,0 +1,11 @@
+test,part,estimate,lo,hi,found_010,call,pairs,players
+H347,"new team over own, on cushion",0.0353,-0.1258,0.2127,0.2520,unclear,172,122
+H347,"that gap, cushion over separation",0.4933,0.2735,0.7409,0.1730,held,172,122
+H347,whole hunch,,,,,unclear,172,122
+H348,other tackles add,-0.0626,-0.1087,-0.0157,0.8860,failed,952,325
+H348,near over far,0.0983,0.0207,0.1786,0.5690,held,952,325
+H348,whole hunch,,,,,failed,952,325
+H349,target share adds,0.2354,0.1631,0.3039,0.7120,held,853,299
+H349,whole hunch,,,,,held,853,299
+H350,hit rate adds,0.3287,0.2582,0.4051,0.6650,held,952,325
+H350,whole hunch,,,,,held,952,325
