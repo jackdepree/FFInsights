@@ -123,6 +123,13 @@ def rate_xn(
     )
 
 
+def run_d_credit(p: pl.DataFrame, all_plays: bool = False) -> pl.DataFrame:
+    """Run defense's credit: tackles for loss on run plays. The play-by-play names a tackle for loss
+    on most sacks, and the chances are run snaps only (F1129). `all_plays` counts every one, sacks
+    included: only to reproduce the run-defense value as published before the fix."""
+    return credit(p if all_plays else p.filter(c("play_type") == "run"), D.RUND_IDS, [1, 1])
+
+
 def value(
     t: pl.DataFrame, k: float, pooled: bool = False, floor: float | None = None
 ) -> pl.DataFrame:
@@ -141,10 +148,11 @@ def value(
 
 
 def job_tables(p: pl.DataFrame, on: pl.DataFrame, info: pl.DataFrame, *, near: bool, by_group: bool,
-               out_col: str = "sresid") -> dict[str, pl.DataFrame]:  # fmt: skip
+               out_col: str = "sresid", run_d_all_plays: bool = False) -> dict[str, pl.DataFrame]:  # fmt: skip
     """Raw (x, n) per player-season for each job. `near`: offense's jobs on the nearest outcome
     (QB: completion over expected; receivers: yards after the catch over expected; backs: yards
-    over the league's mean for the down, distance band and field band), else on smoothed EPA."""
+    over the league's mean for the down, distance band and field band), else on smoothed EPA.
+    `run_d_all_plays`: see `run_d_credit`."""
     pa, ru = p.filter(c("pass") == 1), p.filter(c("pass") == 0)
     if near:
         ru = ru.with_columns(
@@ -159,7 +167,7 @@ def job_tables(p: pl.DataFrame, on: pl.DataFrame, info: pl.DataFrame, *, near: b
              "receiver": epa_xn(pa, "receiver_player_id", out_col)}  # fmt: skip
     t["rush"] = rate_xn(on, info, credit(p, D.RUSH_IDS, D.RUSH_W), "pass", by_group)
     t["cover"] = rate_xn(on, info, credit(p, D.COVER_IDS, [1, 1, 1]), "pass", by_group)
-    t["run_d"] = rate_xn(on, info, credit(p, D.RUND_IDS, [1, 1]), "run", by_group)
+    t["run_d"] = rate_xn(on, info, run_d_credit(p, run_d_all_plays), "run", by_group)
     return t
 
 

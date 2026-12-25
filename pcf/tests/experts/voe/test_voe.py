@@ -210,3 +210,29 @@ def test_n9_dml_finds_a_planted_effect_and_not_a_null():
     n9, x, o, rot = _n9_frames(0.0)
     t = n9.dml(x, o, rot, "y", cross=True, cells=True).with_columns(e=c("x") / c("n"))
     assert t["e"].abs().max() < 0.25
+
+
+def test_run_defense_counts_run_plays_only():
+    """F1129: a sack is named a tackle for loss too, and run defense's chances are run snaps."""
+    ids = {k: [None, None] for k in {*data.RUSH_IDS, *data.COVER_IDS, *data.RUND_IDS}}
+    ids["tackle_for_loss_1_player_id"] = ["runner_stopper", "sacker"]
+    ids["sack_player_id"] = [None, "sacker"]
+    p = pl.DataFrame(
+        {"season": [2020, 2020], "play_type": ["run", "pass"], "pass": [0.0, 1.0],
+         "passer_player_id": [None, "q"], "rusher_player_id": ["r", None],
+         "receiver_player_id": [None, None], "sresid": [0.0, 0.0], **ids},
+        schema_overrides={k: pl.String for k in [*ids, "receiver_player_id"]},
+    )  # fmt: skip
+    players = ["runner_stopper", "sacker"]
+    on = pl.DataFrame(
+        {"gsis_id": players * 2, "season": [2020] * 4, "side": ["defense"] * 4,
+         "play_type": ["run", "run", "pass", "pass"]}
+    )  # fmt: skip
+    info = pl.DataFrame({"gsis_id": players, "season": [2020, 2020], "group": ["DL", "DL"]})
+
+    def over(**kw):
+        t = V.job_tables(p, on, info, near=False, by_group=True, **kw)["run_d"]
+        return dict(zip(t["gsis_id"], t["x"], strict=True))
+
+    assert over() == {"runner_stopper": 0.5, "sacker": -0.5}  # one run stop, one run snap each
+    assert over(run_d_all_plays=True) == {"runner_stopper": 0.0, "sacker": 0.0}  # as first published
