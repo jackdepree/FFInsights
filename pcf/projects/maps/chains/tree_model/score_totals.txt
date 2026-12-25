@@ -1,0 +1,64 @@
+
+== main: 123 rows, 5 dates, held share 0.301
+family: both vs difficulty only: 123 rows, error 0.2148 vs 0.2105, better by -0.0044; by dates -0.0152 to +0.0011; by date-project -0.0111 to +0.0016; dates won 2 of 5
+difficulty: both vs family only: 123 rows, error 0.2148 vs 0.2160, better by +0.0012; by dates -0.0016 to +0.0029; by date-project -0.0007 to +0.0031; dates won 3 of 5
+tree works: both vs the kind's past rate: 123 rows, error 0.2148 vs 0.2122, better by -0.0026; by dates -0.0163 to +0.0035; by date-project -0.0099 to +0.0040; dates won 3 of 5
+beats Claude: both vs Claude's odds: 116 rows, error 0.2086 vs 0.1636, better by -0.0449; by dates -0.0714 to -0.0261; by date-project -0.0727 to -0.0209; dates won 0 of 5
+adds to Claude: full plus Claude vs Claude: 116 rows, error 0.1637 vs 0.1636, better by -0.0001; by dates -0.0003 to +0.0003; by date-project -0.0008 to +0.0007; dates won 2 of 5
+extra reading (REVIEW5): difficulty only vs the kind's past rate: 123 rows, error 0.2105 vs 0.2122, better by +0.0017; by dates -0.0012 to +0.0038; by date-project -0.0004 to +0.0039; dates won 3 of 5
+'both' beats 5 of 19 fake trees
+'both' beats 17 of 19 fake difficulty
+
+== unclear as a half: 146 rows, 5 dates, held share 0.332
+family: both vs difficulty only: 146 rows, error 0.1866 vs 0.1831, better by -0.0035; by dates -0.0142 to +0.0011; by date-project -0.0094 to +0.0017; dates won 2 of 5
+difficulty: both vs family only: 146 rows, error 0.1866 vs 0.1868, better by +0.0002; by dates -0.0019 to +0.0023; by date-project -0.0013 to +0.0017; dates won 1 of 5
+tree works: both vs the kind's past rate: 146 rows, error 0.1866 vs 0.1836, better by -0.0031; by dates -0.0149 to +0.0017; by date-project -0.0093 to +0.0028; dates won 3 of 5
+beats Claude: both vs Claude's odds: 139 rows, error 0.1800 vs 0.1417, better by -0.0383; by dates -0.0562 to -0.0239; by date-project -0.0616 to -0.0175; dates won 0 of 5
+adds to Claude: full plus Claude vs Claude: 139 rows, error 0.1420 vs 0.1417, better by -0.0003; by dates -0.0005 to -0.0000; by date-project -0.0010 to +0.0004; dates won 1 of 5
+extra reading (REVIEW5): difficulty only vs the kind's past rate: 146 rows, error 0.1831 vs 0.1836, better by +0.0005; by dates -0.0018 to +0.0031; by date-project -0.0012 to +0.0023; dates won 1 of 5
+'both' beats 4 of 19 fake trees
+'both' beats 16 of 19 fake difficulty
+
+== the `real` verdict: 122 rows, 5 dates, held share 0.311
+family: both vs difficulty only: 122 rows, error 0.2187 vs 0.2145, better by -0.0042; by dates -0.0149 to +0.0012; by date-project -0.0110 to +0.0018; dates won 2 of 5
+difficulty: both vs family only: 122 rows, error 0.2187 vs 0.2196, better by +0.0010; by dates -0.0019 to +0.0028; by date-project -0.0009 to +0.0029; dates won 3 of 5
+tree works: both vs the kind's past rate: 122 rows, error 0.2187 vs 0.2159, better by -0.0027; by dates -0.0163 to +0.0033; by date-project -0.0101 to +0.0040; dates won 3 of 5
+beats Claude: both vs Claude's odds: 115 rows, error 0.2126 vs 0.1646, better by -0.0480; by dates -0.0772 to -0.0268; by date-project -0.0767 to -0.0238; dates won 0 of 5
+adds to Claude: full plus Claude vs Claude: 115 rows, error 0.1647 vs 0.1646, better by -0.0001; by dates -0.0003 to +0.0003; by date-project -0.0008 to +0.0006; dates won 2 of 5
+extra reading (REVIEW5): difficulty only vs the kind's past rate: 122 rows, error 0.2145 vs 0.2159, better by +0.0015; by dates -0.0016 to +0.0036; by date-project -0.0006 to +0.0036; dates won 3 of 5
+'both' beats 5 of 19 fake trees
+'both' beats 17 of 19 fake difficulty
+
+== without first-look rows: 121 rows, 5 dates, held share 0.289
+family: both vs difficulty only: 121 rows, error 0.2134 vs 0.2072, better by -0.0062; by dates -0.0208 to +0.0003; by date-project -0.0132 to +0.0002; dates won 1 of 5
+difficulty: both vs family only: 121 rows, error 0.2134 vs 0.2143, better by +0.0009; by dates -0.0024 to +0.0028; by date-project -0.0011 to +0.0029; dates won 2 of 5
+tree works: both vs the kind's past rate: 121 rows, error 0.2134 vs 0.2086, better by -0.0048; by dates -0.0230 to +0.0025; by date-project -0.0125 to +0.0024; dates won 2 of 5
+beats Claude: both vs Claude's odds: 114 rows, error 0.2069 vs 0.1633, better by -0.0436; by dates -0.0689 to -0.0270; by date-project -0.0706 to -0.0196; dates won 0 of 5
+adds to Claude: full plus Claude vs Claude: 114 rows, error 0.1634 vs 0.1633, better by -0.0001; by dates -0.0003 to +0.0002; by date-project -0.0009 to +0.0006; dates won 2 of 5
+extra reading (REVIEW5): difficulty only vs the kind's past rate: 121 rows, error 0.2072 vs 0.2086, better by +0.0014; by dates -0.0022 to +0.0037; by date-project -0.0008 to +0.0036; dates won 3 of 5
+'both' beats 2 of 19 fake trees
+'both' beats 17 of 19 fake difficulty
+
+== only rows with a usable parent: 52 rows, 5 dates, held share 0.385
+family: both vs difficulty only: 52 rows, error 0.2440 vs 0.2342, better by -0.0098; by dates -0.0343 to +0.0041; by date-project -0.0258 to +0.0049; dates won 2 of 5
+difficulty: both vs family only: 52 rows, error 0.2440 vs 0.2466, better by +0.0026; by dates -0.0004 to +0.0067; by date-project -0.0001 to +0.0053; dates won 4 of 5
+tree works: both vs the kind's past rate: 52 rows, error 0.2440 vs 0.2376, better by -0.0065; by dates -0.0319 to +0.0102; by date-project -0.0224 to +0.0088; dates won 2 of 5
+beats Claude: both vs Claude's odds: 49 rows, error 0.2416 vs 0.1614, better by -0.0803; by dates -0.1635 to -0.0453; by date-project -0.1457 to -0.0362; dates won 0 of 5
+adds to Claude: full plus Claude vs Claude: 49 rows, error 0.1606 vs 0.1614, better by +0.0008; by dates +0.0002 to +0.0026; by date-project -0.0002 to +0.0022; dates won 4 of 5
+extra reading (REVIEW5): difficulty only vs the kind's past rate: 52 rows, error 0.2342 vs 0.2376, better by +0.0034; by dates +0.0004 to +0.0079; by date-project +0.0003 to +0.0065; dates won 4 of 5
+'both' beats 5 of 19 fake trees
+'both' beats 16 of 19 fake difficulty
+
+== only rows with Claude's odds: 116 rows, 5 dates, held share 0.276
+family: both vs difficulty only: 116 rows, error 0.2086 vs 0.2033, better by -0.0053; by dates -0.0159 to +0.0002; by date-project -0.0123 to +0.0008; dates won 2 of 5
+difficulty: both vs family only: 116 rows, error 0.2086 vs 0.2094, better by +0.0008; by dates -0.0019 to +0.0027; by date-project -0.0011 to +0.0028; dates won 3 of 5
+tree works: both vs the kind's past rate: 116 rows, error 0.2086 vs 0.2046, better by -0.0040; by dates -0.0174 to +0.0021; by date-project -0.0115 to +0.0027; dates won 3 of 5
+beats Claude: both vs Claude's odds: 116 rows, error 0.2086 vs 0.1636, better by -0.0449; by dates -0.0714 to -0.0261; by date-project -0.0727 to -0.0209; dates won 0 of 5
+adds to Claude: full plus Claude vs Claude: 116 rows, error 0.1637 vs 0.1636, better by -0.0001; by dates -0.0003 to +0.0003; by date-project -0.0008 to +0.0007; dates won 2 of 5
+extra reading (REVIEW5): difficulty only vs the kind's past rate: 116 rows, error 0.2033 vs 0.2046, better by +0.0013; by dates -0.0016 to +0.0036; by date-project -0.0009 to +0.0034; dates won 3 of 5
+'both' beats 3 of 19 fake trees
+'both' beats 16 of 19 fake difficulty
+
+Power of the whole pipeline at a 20-point gap (METHOD.md); under 60% makes a miss 'unclear':
+  family: 2%
+  difficulty: 12%
