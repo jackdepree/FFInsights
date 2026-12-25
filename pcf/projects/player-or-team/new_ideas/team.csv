@@ -1,0 +1,13 @@
+idea,test,seasons,old,new,gain,lo,hi,unit
+I1222,"voe roster-change, defense",2019-2024,6.14321,5.03214,-1.11107,-3.00078,0.46153,points of last season's error
+I1222,"voe roster-change, defense",2017-2018,3.91211,4.38959,0.47748,-2.33403,3.82250,points of last season's error
+I1225,"voe roster-change, defense",2019-2024,6.14321,5.33269,-0.81052,-2.65820,1.06379,points of last season's error
+I1225,"voe roster-change, defense",2017-2018,3.91211,3.78403,-0.12808,-3.76957,4.13706,points of last season's error
+I1222,"war weekly gate, squared error removed",2018-2024,,,0.00228,-0.00365,0.00783,% of squared error
+I1222,"war weekly gate, squared error removed",2018-2019,,,0.00000,0.00000,0.00000,% of squared error
+I1222,"war weekly gate, squared error removed",2020-2024,,,0.00321,-0.00514,0.01100,% of squared error
+I1222,gate WAR's partial r beyond the new projection,2017-2024,0.06883,0.06876,-0.00007,0.04864,0.08672,"partial r (lo, hi are the new one's)"
+I1225,"war weekly gate, squared error removed",2018-2024,,,0.00315,-0.00024,0.00630,% of squared error
+I1225,"war weekly gate, squared error removed",2018-2019,,,0.00086,-0.00101,0.00267,% of squared error
+I1225,"war weekly gate, squared error removed",2020-2024,,,0.00408,-0.00062,0.00846,% of squared error
+I1225,gate WAR's partial r beyond the new projection,2017-2024,0.06883,0.06870,-0.00013,0.04853,0.08667,"partial r (lo, hi are the new one's)"
