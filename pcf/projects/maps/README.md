@@ -10,7 +10,7 @@
 - **A test runs only if it could change a line on the page.**
 - **If two pages in a row lose, we stop making them.** Claude's odds that the run page wins: 45%.
 
-The CEO's account of a run is in [`run/CEO_ACCOUNT.md`](run/CEO_ACCOUNT.md). The page is drafted, [`run/RUN_MAP.md`](run/RUN_MAP.md), and frozen 2026-12-24 (the CEO: "Seems like the run page is right."). Its exam is being scored ([`run/EXAM_RULES.md`](run/EXAM_RULES.md)).
+The CEO's account of a run is in [`run/CEO_ACCOUNT.md`](run/CEO_ACCOUNT.md). The page is drafted, [`run/RUN_MAP.md`](run/RUN_MAP.md), and frozen 2026-12-24 (the CEO: "Seems like the run page is right."). Its exam came out **unclear** ([`run/EXAM_RESULT.md`](run/EXAM_RESULT.md)): a hair better than the summary, inside the noise, so it is neither a win nor a loss.
 
 ## How one is made
 1. **Two starts.** Two Sonnet sessions get the same goal and two different, vague starting thoughts. Each reads the findings, ideas and hunches and writes its own case (`<map>/debate/case_a.md`, `case_b.md`) without seeing the other's (the CEO: "2 slightly different and vague prompts, and they should debate each other on where and how to use the data").

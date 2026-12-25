@@ -1,0 +1,56 @@
+true claims 7 of 30; close 5
+page       error 0.139  mean chance 0.30  on true 0.51  on false 0.23
+summary    error 0.145  mean chance 0.31  on true 0.50  on false 0.25
+nothing    error 0.152  mean chance 0.32  on true 0.52  on false 0.26
+always 50  error 0.250  mean chance 0.50  on true 0.50  on false 0.50
+a1 error 0.145 mean chance 0.30
+a2 error 0.141 mean chance 0.29
+b1 error 0.152 mean chance 0.31
+b2 error 0.140 mean chance 0.31
+c1 error 0.138 mean chance 0.32
+c2 error 0.170 mean chance 0.32
+PAGE minus SUMMARY (minus = page better): -0.006 (-0.022 to +0.011)
+page minus nothing: -0.013 (-0.028 to +0.001)
+summary minus nothing: -0.008 (-0.027 to +0.008)
+page minus always 50: -0.111 (-0.166 to -0.049)
+summary minus always 50: -0.105 (-0.161 to -0.043)
+nothing minus always 50: -0.098 (-0.155 to -0.033)
+cause 15 claims, page minus summary: +0.001 (-0.024 to +0.026) {'page': np.float64(0.071), 'summary': np.float64(0.07), 'nothing': np.float64(0.08), 'always 50': np.float64(0.25)}
+size 10 claims, page minus summary: -0.010 (-0.041 to +0.017) {'page': np.float64(0.199), 'summary': np.float64(0.209), 'nothing': np.float64(0.227), 'always 50': np.float64(0.25)}
+neither 5 claims, page minus summary: -0.016 (-0.041 to +0.010) {'page': np.float64(0.223), 'summary': np.float64(0.239), 'nothing': np.float64(0.222), 'always 50': np.float64(0.25)}
+without close calls, page minus summary: -0.009 (-0.026 to +0.007)
+a1 a2 mean gap between the pair 0.080
+b1 b2 mean gap between the pair 0.060
+c1 c2 mean gap between the pair 0.050
+ranks a true claim above a false one: {'page': np.float64(0.81), 'summary': np.float64(0.79), 'nothing': np.float64(0.76), 'always 50': np.float64(0.5)}
+claim answer page summary nothing
+1 F 0.15 0.17 0.13 cause 
+2 F 0.33 0.51 0.45 size 
+3 T 0.42 0.53 0.54 cause close
+4 T 0.19 0.15 0.17 neither close
+5 F 0.07 0.12 0.09 cause close
+6 T 0.17 0.17 0.15 size 
+7 F 0.17 0.15 0.18 cause 
+8 F 0.65 0.69 0.66 size close
+9 F 0.07 0.14 0.11 cause 
+10 T 0.73 0.76 0.82 neither 
+11 F 0.15 0.21 0.18 cause 
+12 F 0.74 0.70 0.72 size close
+13 F 0.51 0.36 0.61 cause 
+14 F 0.08 0.09 0.04 size 
+15 F 0.23 0.26 0.20 cause 
+16 T 0.50 0.46 0.49 neither 
+17 F 0.10 0.12 0.09 cause 
+18 F 0.11 0.12 0.10 size 
+19 F 0.25 0.27 0.30 cause 
+20 F 0.06 0.09 0.08 size 
+21 F 0.24 0.23 0.28 cause 
+22 F 0.28 0.22 0.24 neither 
+23 F 0.18 0.21 0.18 cause 
+24 F 0.15 0.12 0.16 size 
+25 T 0.60 0.46 0.52 cause 
+26 T 0.97 0.94 0.95 size 
+27 F 0.08 0.12 0.10 cause 
+28 F 0.24 0.29 0.29 neither 
+29 F 0.09 0.14 0.10 cause 
+30 F 0.43 0.38 0.58 size 

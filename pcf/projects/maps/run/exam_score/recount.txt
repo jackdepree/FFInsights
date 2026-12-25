@@ -1,0 +1,13 @@
+2 mine +0.3128  theirs +0.3120  FALSE
+4 mine +0.0073  theirs +0.0073  TRUE
+6 mine +0.0539  theirs +0.0539  TRUE
+10 mine +0.1292  theirs +0.1347  TRUE
+12 mine +0.1483  theirs +0.1483  FALSE
+18 mine +0.0050  theirs +0.0052  FALSE
+14 mine +0.0068  theirs +0.0078  FALSE
+24 mine +0.0008  theirs +0.0005  FALSE
+19 (backup carries as weight) mine -0.0051  theirs -0.0051  FALSE
+19 (harmonic weight) mine -0.0032  theirs -0.0051  FALSE
+25 mine -0.5652  theirs -0.5652  TRUE
+26 mine +0.0676  theirs +0.0676  TRUE
+30 mine -0.0382  theirs -0.0382  FALSE
