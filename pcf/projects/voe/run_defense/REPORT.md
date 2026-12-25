@@ -68,7 +68,7 @@ Offense +11.85% (+4.89 to +18.74) and defense +6.14% (+2.27 to +10.19) came back
 
 Linemen have too few movers (9) to read. V3's front value repeats because it is mostly pass rush. V2 repeats well for defensive backs but that didn't forecast team runs better. On raw rates, V0 and V1 match [`IDEAS_REVIEW.md`](../../player-or-team/IDEAS_REVIEW.md) (0.55 and 0.27).
 
-## Reader and Bolton (a look; it picks nothing)
+## Reader, Bolton and Williams (a look; it picks nothing)
 Percentile within position group, 200+ run snaps.
 
 | Reader (DL) | 2016 | 2017 | 2018 | 2019 | 2021 | 2023 | 2024 |
@@ -86,6 +86,18 @@ Percentile within position group, 200+ run snaps.
 | V2 | 100 | 84 | 77 |
 | V3 | 78 | 65 | 72 |
 | V4 | 99 | 80 | 97 |
+
+Quinnen Williams was added after the results: the CEO named him as Reader's opposite (tackles for loss, but poor against the run).
+
+| Williams (DL) | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|
+| V0 | 96 | 72 | 88 | 73 | 58 |
+| V1 | 88 | 67 | 55 | 88 | 70 |
+| V2 | 99 | 80 | 64 | 98 | 19 |
+| V3 | 86 | 77 | 94 | 85 | 85 |
+| V4 | 99 | 58 | 29 | 97 | 19 |
+
+His tackles for loss on runs are above the middle every season (V1, 55th to 88th). He reads poor against the run only in 2022 under V4 (29th) and in 2024 under V2 and V4 (19th). So these measures mostly don't show the weakness.
 
 **2024 top 10 under V1 (also the proposal), 200+ run snaps.**
 - **DL (of 111):** Rousseau, Crosby, Campbell, Garrett, Grover Stewart, Madubuike, Leonard Williams, Zach Allen, McGuire, Jalen Carter.

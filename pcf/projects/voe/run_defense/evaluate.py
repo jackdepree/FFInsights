@@ -347,7 +347,11 @@ def look(proposed: str = "V1"):
             rank=c("v").rank(descending=True).over("season", "group"),
             of=pl.len().over("season", "group"),
         )
-    for pid, nm in (("00-0032424", "D.J. Reader"), ("00-0036621", "Nick Bolton")):
+    for pid, nm in (
+        ("00-0032424", "D.J. Reader"),
+        ("00-0036621", "Nick Bolton"),
+        ("00-0035718", "Quinnen Williams"),
+    ):
         rows = None
         for k in MAIN:
             t = (
