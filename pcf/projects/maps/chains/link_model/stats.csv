@@ -1,0 +1,159 @@
+stat,family,positions,num,den,floor,gate,gate_floor,season_from,source,count,event,per,choices,sign,kind,events,part
+target share,targets,WR TE RB,tgt,tm_tgt,100.0,,0,0,pbp,share,target,team_total,2,good,tally,tgt,tune
+targets per game,targets,WR TE RB,tgt,g,6.0,,0,0,pbp,events,target,game,2,good,tally,tgt,tune
+air-yards share,targets,WR TE RB,rec_air,tm_air,700.0,,0,0,pbp,share,target,team_total,2,good,tally,tgt,tune
+targets per route,targets,WR TE RB,tgt_rt,routes,100.0,,0,0,part,rate,target,route,2,good,tally,tgt,tune
+targets per snap,targets,WR TE RB,tgt,off_snap,150.0,,0,0,snaps,rate,target,snap,2,good,tally,tgt,tune
+red-zone target share,targets,WR TE RB,tgt_rz,tm_tgt_rz,15.0,,0,0,pbp,share,target,team_total,2,good,tally,tgt_rz,tune
+end-zone targets per target,targets,WR TE RB,tgt_ez,tgt,30.0,,0,0,pbp,rate,target,target,2,neutral,tally,tgt_ez,tune
+third-down target share,targets,WR TE RB,tgt_3d,tm_tgt_3d,20.0,,0,0,pbp,share,target,team_total,2,good,tally,tgt_3d,tune
+middle-of-field target rate,targets,WR TE RB,tgt_mid,tgt,30.0,,0,0,pbp,rate,target,target,2,neutral,tally,tgt_mid,tune
+expected receptions per target,targets,WR TE RB,x_rec,tgt,30.0,,0,0,ffo,expected,target,target,2,good,trait,,tune
+depth of target,depth,WR TE RB,rec_air,tgt,30.0,,0,0,pbp,depth,target,target,2,neutral,trait,,final
+deep-target rate,depth,WR TE RB,tgt_deep,tgt,30.0,,0,0,pbp,rate,target,target,2,neutral,tally,tgt_deep,final
+behind-the-line target rate,depth,WR TE RB,tgt_short,tgt,30.0,,0,0,pbp,rate,target,target,2,neutral,tally,tgt_short,final
+QB depth of throw,depth,QB,pa_air,att,100.0,,0,0,pbp,depth,pass,attempt,1,neutral,trait,,final
+QB deep-throw rate,depth,QB,att_deep,att,100.0,,0,0,pbp,rate,pass,attempt,1,neutral,tally,att_deep,final
+QB short-throw rate,depth,QB,att_short,att,100.0,,0,0,pbp,rate,pass,attempt,1,neutral,tally,att_short,final
+QB past-the-sticks rate,depth,QB,att_sticks,att,100.0,,0,0,pbp,rate,pass,attempt,1,neutral,tally,att_sticks,final
+QB middle-throw rate,depth,QB,att_mid,att,100.0,,0,0,pbp,rate,pass,attempt,1,neutral,tally,att_mid,final
+QB NGS air yards to the sticks,depth,QB,ngs_ays,att_ngs,100.0,,0,0,ngs,depth,pass,attempt,1,neutral,trait,,final
+QB NGS aggressiveness,depth,QB,ngs_aggr,att_ngs,100.0,,0,0,ngs,rate,pass,attempt,1,neutral,tally,aggr,final
+catch rate,catching,WR TE RB,rec,tgt,30.0,,0,0,pbp,rate,catch,target,2,good,tally,rec,train
+drop rate (FTN),catching,WR TE RB,ftn_drop,ftn_tgt,25.0,,0,0,ftn,rate,catch,target,1,bad,tally,drop_r,train
+contested-target rate,catching,WR TE RB,ftn_contest,ftn_tgt,25.0,,0,0,ftn,rate,catch,target,2,neutral,tally,contest,train
+catchable-target rate,catching,WR TE RB,ftn_catchable,ftn_tgt,25.0,,0,0,ftn,rate,catch,target,2,good,tally,catch_r catch_q,train
+drop rate (PFR),catching,WR TE RB,pfr_drop,tgt,30.0,,0,0,pfr,rate,catch,target,1,bad,tally,drop_r,train
+QB receivers' drop rate,catching,QB,pfr_qbdrop,att,100.0,,0,0,pfr,rate,catch,attempt,2,bad,tally,qbdrop,train
+QB catchable-throw rate,catching,QB,ftn_catchable,ftn_att,100.0,,0,0,ftn,rate,catch,attempt,1,good,tally,catch_r catch_q,train
+yards per target,passyards,WR TE RB,rec_yd,tgt,30.0,,0,0,pbp,yards,target,target,2,good,tally,rec,train
+yards per catch,passyards,WR TE RB,rec_yd,rec,20.0,,0,0,pbp,yards,catch,catch,2,good,tally,rec,train
+yards per route run,passyards,WR TE RB,rec_yd_rt,routes,100.0,,0,0,part,yards,target,route,2,good,tally,rec,train
+receiving yards per game,passyards,WR TE RB,rec_yd,g,6.0,,0,0,pbp,yards,target,game,3,good,tally,rec,train
+receiving EPA per target,passyards,WR TE RB,rec_epa,tgt,30.0,,0,0,pbp,epa,target,target,3,good,tally,tgt,train
+receiving success per target,passyards,WR TE RB,rec_suc,tgt,30.0,,0,0,pbp,success,target,target,3,good,tally,tgt,train
+receiving first downs per target,passyards,WR TE RB,rec_fd,tgt,30.0,,0,0,pbp,success,target,target,3,good,tally,rec_fd,train
+receiving yards over expected per target,passyards,WR TE RB,ffo_rec_oe,tgt,30.0,,0,0,ffo,over_expected,target,target,2,good,tally,tgt,train
+20-yard catch rate,passyards,WR TE RB,rec_20,tgt,30.0,,0,0,pbp,rate,catch,target,2,good,tally,rec_20,train
+receiving yards share,passyards,WR TE RB,rec_yd,tm_rec_yd,700.0,,0,0,pbp,share,target,team_total,2,good,tally,rec,train
+third-down conversion per target,downs,WR TE RB,rec_3conv,tgt_3d,12.0,,0,0,pbp,success,target,chance,2,good,tally,rec_3conv,final
+yards after catch per catch,yac,WR TE RB,yac,rec,20.0,,0,0,pbp,yards,catch,catch,1,good,tally,rec,final
+YAC over expected per catch,yac,WR TE RB,yacoe,rec_x,20.0,,0,0,pbp,over_expected,catch,catch,1,good,tally,rec,final
+YAC share of receiving yards,yac,WR TE RB,yac,rec_yd,200.0,,0,0,pbp,share,catch,yard,1,neutral,tally,rec,final
+NGS YAC above expectation,yac,WR TE RB,ngs_yacoe,rec_ngs,20.0,,0,0,ngs,over_expected,catch,catch,1,good,tally,rec,final
+QB yards after catch per completion,yac,QB,pa_yac,cmp,60.0,,0,0,pbp,yards,catch,catch,2,neutral,tally,cmp,final
+cushion,separation,WR TE RB,ngs_cush,tgt_ngs,30.0,,0,0,ngs,depth,target,target,1,neutral,trait,,train
+separation,separation,WR TE RB,ngs_sep,tgt_ngs,30.0,,0,0,ngs,depth,target,target,1,good,trait,,train
+offensive snap share,snaps,RB WR TE QB OL,off_snap,tm_off_snap,200.0,,0,0,snaps,share,snap,team_total,1,good,tally,osnap,final
+snaps per game,snaps,RB WR TE OL QB,off_snap,g,6.0,,0,0,snaps,events,snap,game,1,good,tally,osnap,final
+defensive snap share,snaps,DL LB DB,def_snap,tm_def_snap,200.0,,0,0,snaps,share,snap,team_total,1,good,tally,dsnap,final
+special-teams snap share,snaps,RB WR TE DL LB DB,st_snap,tm_st_snap,100.0,,0,0,snaps,share,snap,team_total,1,neutral,tally,ssnap,final
+pass-play participation rate,snaps,RB WR TE,routes,tm_db_part,150.0,,0,0,part,rate,snap,team_total,1,neutral,tally,routes,final
+pass share of own snaps,snaps,RB WR TE,routes,onf_plays,200.0,,0,0,part,rate,snap,snap,1,neutral,tally,routes,final
+carry share,carries,RB QB WR,car,tm_car,100.0,,0,0,pbp,share,carry,team_total,1,good,tally,car,tune
+carries per game,carries,RB QB,car,g,6.0,,0,0,pbp,events,carry,game,1,good,tally,car,tune
+carries per snap,carries,RB,car,off_snap,150.0,,0,0,snaps,rate,carry,snap,1,neutral,tally,car,tune
+goal-line carry share,carries,RB QB,car_gl,tm_car_gl,8.0,,0,0,pbp,share,carry,team_total,1,good,tally,car_gl,tune
+red-zone carry share,carries,RB QB,car_rz,tm_car_rz,15.0,,0,0,pbp,share,carry,team_total,1,good,tally,car_rz,tune
+short-yardage carry share,carries,RB QB,car_short,tm_car_short,10.0,,0,0,pbp,share,carry,team_total,1,good,tally,car_short,tune
+inside-run rate,rundir,RB,car_in,car,50.0,,0,0,pbp,rate,carry,carry,2,neutral,tally,car_in,tune
+outside-run rate,rundir,RB,car_end,car,50.0,,0,0,pbp,rate,carry,carry,2,neutral,tally,car_end,tune
+left-run rate,rundir,RB,car_left,car,50.0,,0,0,pbp,rate,carry,carry,2,neutral,tally,car_left,tune
+yards per carry,rushyards,RB QB WR,ru_yd,car,30.0,,0,0,pbp,yards,carry,carry,3,good,tally,car,train
+rushing EPA per carry,rushyards,RB QB,ru_epa,car,30.0,,0,0,pbp,epa,carry,carry,3,good,tally,car,train
+rushing success rate,rushyards,RB QB,ru_suc,car,30.0,,0,0,pbp,success,carry,carry,3,good,tally,car,train
+rushing first downs per carry,rushyards,RB,ru_fd,car,50.0,,0,0,pbp,success,carry,carry,3,good,tally,car_fd,train
+rushing yards per game,rushyards,RB QB,ru_yd,g,6.0,,0,0,pbp,yards,carry,game,3,good,tally,car,train
+rushing yards over expected per carry,rushyards,RB,ffo_ru_oe,car,50.0,,0,0,ffo,over_expected,carry,carry,2,good,tally,car,train
+NGS yards over expected per carry,rushyards,RB,ngs_ryoe,car_ngs,50.0,,0,0,ngs,over_expected,carry,carry,2,good,tally,car,train
+NGS rush efficiency,rushyards,RB,ngs_eff,car_ngs,50.0,,0,0,ngs,rate,carry,carry,2,neutral,trait,,train
+NGS time behind the line,rushyards,RB,ngs_tlos,car_ngs,50.0,,0,0,ngs,time,carry,carry,1,neutral,trait,,train
+NGS share of carries into stacked boxes,rushyards,RB,ngs_box8,car_ngs,50.0,,0,0,ngs,rate,carry,carry,2,neutral,trait,,train
+10-yard run rate,runburst,RB QB,car_10,car,30.0,,0,0,pbp,rate,carry,carry,3,good,tally,car_10,final
+stuffed-run rate,runburst,RB QB,car_stuff,car,30.0,,0,0,pbp,rate,carry,carry,3,bad,tally,car_stuff,final
+20-yard run rate,runburst,RB,car_20,car,50.0,,0,0,pbp,rate,carry,carry,3,good,tally,car_20,final
+yards before contact per carry,contact,RB QB,pfr_ybc,car_pfr,40.0,,0,0,pfr,yards,carry,carry,3,good,tally,car,final
+yards after contact per carry,contact,RB QB,pfr_yac_c,car_pfr,40.0,,0,0,pfr,yards,carry,carry,1,good,tally,car,final
+broken tackles per carry,contact,RB QB,pfr_brk,car_pfr,40.0,,0,0,pfr,rate,carry,carry,1,good,tally,car_brk,final
+receiving TDs per target,touchdowns,WR TE RB,rec_td,tgt,30.0,,0,0,pbp,td,target,target,3,good,tally,rec_td,train
+rushing TDs per carry,touchdowns,RB QB,ru_td,car,30.0,,0,0,pbp,td,carry,carry,3,good,tally,car_td,train
+passing TDs per attempt,touchdowns,QB,pa_td,att,100.0,,0,0,pbp,td,pass,attempt,3,good,tally,pa_td,train
+TDs over expected per chance,touchdowns,RB WR TE,ffo_td_oe,chances,40.0,,0,0,ffo,over_expected,snap,chance,3,good,tally,rec_td car_td,train
+QB TDs over expected per attempt,touchdowns,QB,ffo_patd_oe,att,100.0,,0,0,ffo,over_expected,pass,attempt,3,good,tally,pa_td,train
+red-zone TD rate per red-zone throw,touchdowns,QB,td_rz,att_rz,20.0,,0,0,pbp,td,pass,chance,3,good,tally,td_rz,train
+TDs per game,touchdowns,RB WR TE,tot_td,g,6.0,,0,0,pbp,td,snap,game,3,good,tally,rec_td car_td,train
+dropbacks per game,playcall,QB,db,g,6.0,,0,0,pbp,events,dropback,game,2,neutral,tally,db,final
+pass yards per game,passyards,QB,pa_yd,g,6.0,,0,0,pbp,yards,pass,game,3,good,tally,cmp,train
+dropback share of team,playcall,QB,db,tm_db,150.0,,0,0,pbp,share,dropback,team_total,1,good,tally,db,final
+designed runs per game,carries,QB,car_design,g,6.0,,0,0,pbp,events,carry,game,1,neutral,tally,car_design,tune
+shotgun rate (QB),formation,QB,db_shot,db,100.0,,0,0,pbp,rate,dropback,dropback,1,neutral,tally,shot,tune
+no-huddle rate (QB),pace,QB,db_nh,db,100.0,,0,0,pbp,rate,dropback,dropback,1,neutral,tally,nh,train
+completion rate,catching,QB,cmp,att,100.0,,0,0,pbp,rate,pass,attempt,2,good,tally,cmp,train
+completion over expected,catching,QB,cpoe_sum,cpoe_n,100.0,,0,0,pbp,over_expected,pass,attempt,2,good,tally,att,train
+NGS completion over expected,catching,QB,ngs_cpoe,att_ngs,100.0,,0,0,ngs,over_expected,pass,attempt,2,good,tally,att,train
+bad-throw rate,catching,QB,pfr_bad,att,100.0,,0,0,pfr,rate,pass,attempt,1,bad,tally,bad,train
+throwaway rate,catching,QB,ftn_throwaway,ftn_att,100.0,,0,0,ftn,rate,pass,attempt,1,neutral,tally,away,train
+third-down conversion rate (QB),downs,QB,conv_3d,att_3d,40.0,,0,0,pbp,success,pass,chance,3,good,tally,conv_3d,final
+yards per attempt,passyards,QB,pa_yd,att,100.0,,0,0,pbp,yards,pass,attempt,3,good,tally,cmp,train
+yards per completion,passyards,QB,pa_yd,cmp,60.0,,0,0,pbp,yards,pass,catch,3,good,tally,cmp,train
+EPA per dropback,passyards,QB,db_epa,db,100.0,,0,0,pbp,epa,dropback,dropback,3,good,tally,db,train
+success per dropback,passyards,QB,db_suc,db,100.0,,0,0,pbp,success,dropback,dropback,3,good,tally,db,train
+first downs per attempt,passyards,QB,pa_fd,att,100.0,,0,0,pbp,success,pass,attempt,3,good,tally,pa_fd,train
+passing yards over expected per attempt,passyards,QB,ffo_pa_oe,att,100.0,,0,0,ffo,over_expected,pass,attempt,3,good,tally,att,train
+20-yard completion rate,passyards,QB,cmp_20,att,100.0,,0,0,pbp,rate,pass,attempt,3,good,tally,cmp_20,train
+sack rate (QB),sacks,QB,sk,db,100.0,,0,0,pbp,rate,sack,dropback,1,bad,tally,sk,train
+sack yards per sack,sacks,QB,sk_yd,sk,15.0,,0,0,pbp,yards,sack,sack,1,bad,tally,sk,train
+sacks per game (defender),sacks,DL LB DB,sk_d,g,6.0,,0,0,pbp,events,sack,game,2,good,tally,sk_d,train
+sacks per snap (defender),sacks,DL LB DB,sk_d,def_snap,200.0,,0,0,snaps,rate,sack,snap,2,good,tally,sk_d,train
+QB hit rate,pressure,QB,qbhit,db,100.0,,0,0,pbp,rate,pressure,dropback,2,bad,tally,qbhit,train
+pressure rate faced,pressure,QB,pfr_press,db,100.0,,0,0,pfr,rate,pressure,dropback,2,bad,tally,press,train
+blitz rate faced,pressure,QB,pfr_blitz,db,100.0,,0,0,pfr,rate,pressure,dropback,1,neutral,tally,blitzed,train
+hurry rate faced,pressure,QB,pfr_hurry,db,100.0,,0,0,pfr,rate,pressure,dropback,2,bad,tally,hurry,train
+QB hits per game (defender),pressure,DL LB DB,qbhit_d,g,6.0,,0,0,pbp,events,pressure,game,2,good,tally,qbhit_d,train
+pressures per snap (defender),pressure,DL LB DB,pfr_dpress,def_snap,200.0,,0,0,pfr,rate,pressure,snap,2,good,tally,press_d,train
+blitzes per snap (defender),pressure,DL LB DB,pfr_dblitz,def_snap,200.0,,0,0,pfr,rate,pressure,snap,1,neutral,tally,dblitz,train
+interception rate (QB),interceptions,QB,int,att,100.0,,0,0,pbp,rate,interception,attempt,3,bad,tally,int,final
+interception-worthy throw rate,interceptions,QB,ftn_intworthy,ftn_att,100.0,,0,0,ftn,rate,interception,attempt,1,bad,tally,intworthy,final
+interceptions per game (defender),interceptions,DL LB DB,int_d,g,6.0,,0,0,pbp,events,interception,game,3,good,tally,int_d,final
+passes defended per game,passdefense,DL LB DB,pd,g,6.0,,0,0,pbp,events,passdefense,game,2,good,tally,pd,train
+passes defended per snap,passdefense,DL LB DB,pd,def_snap,200.0,,0,0,snaps,rate,passdefense,snap,2,good,tally,pd,train
+targets faced per snap,passdefense,DL LB DB,pfr_dtgt,def_snap,200.0,,0,0,pfr,rate,passdefense,snap,2,neutral,tally,cov,train
+completion rate allowed,passdefense,DL LB DB,pfr_dcmp,pfr_dtgt,30.0,,0,0,pfr,rate,passdefense,target,2,bad,tally,dcmp,train
+yards per target allowed,passdefense,DL LB DB,pfr_dyd,pfr_dtgt,30.0,,0,0,pfr,yards,passdefense,target,3,bad,tally,dcmp,train
+depth of target faced,passdefense,DL LB DB,pfr_dadot,pfr_dtgt,30.0,,0,0,pfr,depth,passdefense,target,2,neutral,trait,,train
+tackles per game,tackles,DL LB DB,tkl,g,6.0,,0,0,pbp,events,tackle,game,2,neutral,tally,tkl,tune
+tackles per snap,tackles,DL LB DB,tkl,def_snap,200.0,,0,0,snaps,rate,tackle,snap,2,neutral,tally,tkl,tune
+solo share of tackles,tackles,DL LB DB,solo,tkl,30.0,,0,0,pbp,share,tackle,tackle,1,neutral,tally,solo,tune
+tackle depth,tackles,DL LB DB,tkl_depth,tkl,30.0,,0,0,pbp,depth,tackle,tackle,2,bad,trait,,tune
+missed-tackle rate,tackles,DL LB DB,pfr_mtkl,pfr_tkl_att,30.0,,0,0,pfr,rate,tackle,chance,1,bad,tally,mtkl,tune
+tackles on special teams per game,tackles,DL LB DB,st_tkl,g,6.0,,0,0,pbp,events,tackle,game,2,neutral,tally,st_tkl,tune
+tackles for loss per game,stops,DL LB DB,tfl,g,6.0,,0,0,pbp,events,stop,game,2,good,tally,tfl,final
+tackles for loss per snap,stops,DL LB DB,tfl,def_snap,200.0,,0,0,snaps,rate,stop,snap,2,good,tally,tfl,final
+stop share of tackles,stops,DL LB DB,stop,tkl,30.0,,0,0,pbp,share,stop,tackle,2,good,tally,stop,final
+forced fumbles per game,stops,DL LB DB,ff,g,6.0,,0,0,pbp,events,stop,game,2,good,tally,ff,final
+fumbles per touch,fumbles,RB WR TE,fum,touches,40.0,,0,0,pbp,rate,fumble,chance,2,bad,tally,fum,train
+QB fumbles per dropback,fumbles,QB,qb_fum,db,100.0,,0,0,pbp,rate,fumble,dropback,2,bad,tally,qb_fum,train
+penalties per game,penalties,OL DL LB DB,pen,g,6.0,,0,0,pbp,events,penalty,game,1,bad,tally,pen,train
+penalties per snap,penalties,OL DL LB DB,pen,any_snap,200.0,,0,0,snaps,rate,penalty,snap,1,bad,tally,pen,train
+penalty yards per penalty,penalties,OL DL LB DB,pen_yd,pen,5.0,,0,0,pbp,yards,penalty,penalty,1,bad,tally,pen,train
+scramble rate,scrambles,QB,scr,db,100.0,,0,0,pbp,rate,scramble,dropback,0,neutral,tally,scr,train
+yards per scramble,scrambles,QB,scr_yd,scr,15.0,,0,0,pbp,yards,scramble,scramble,1,good,tally,scr,train
+NGS time to throw,timethrow,QB,ngs_ttt,att_ngs,100.0,,0,0,ngs,time,pass,attempt,0,neutral,trait,,tune
+NGS intended air distance,timethrow,QB,ngs_airdist,att_ngs,100.0,,0,0,ngs,depth,pass,attempt,1,neutral,trait,,tune
+out-of-pocket rate,timethrow,QB,ftn_oop,ftn_db,100.0,,0,0,ftn,rate,dropback,dropback,0,neutral,tally,oop,tune
+play-action rate (QB),playdesign,QB,ftn_pa,ftn_db,100.0,,0,0,ftn,rate,dropback,dropback,1,neutral,tally,ftn_pa,train
+screen rate (QB),playdesign,QB,ftn_screen,ftn_att,100.0,,0,0,ftn,rate,pass,attempt,1,neutral,tally,screen_q,train
+screen-target rate,playdesign,WR TE RB,ftn_screen,ftn_tgt,25.0,,0,0,ftn,rate,target,target,2,neutral,tally,screen_q,train
+expected fantasy points per game,expected,QB RB WR TE,x_fp,g,6.0,,0,0,ffo,expected,snap,game,2,good,tally,tgt car att,train
+fantasy points over expected per chance,expected,RB WR TE,fp_oe,chances,40.0,,0,0,ffo,over_expected,snap,chance,2,good,tally,tgt car att,train
+fantasy points per game,expected,QB RB WR TE,fp,g,6.0,,0,0,ffo,points,snap,game,3,good,tally,tgt car att,train
+punt return yards per return,returns,RB WR DB,pr_yd,pr,8.0,,0,0,pbp,yards,return,attempt,2,good,tally,pr_ret,train
+kickoff return yards per return,returns,RB WR DB,kr_yd,kr,8.0,,0,0,pbp,yards,return,attempt,2,good,tally,kr_ret,train
+returns per game,returns,RB WR DB,rets,g,6.0,,0,0,pbp,events,return,game,1,neutral,tally,pr_ret kr_ret,train
+punt fair-catch rate (returner),returns,RB WR DB,ret_fc,ret_fc_chance,8.0,,0,0,pbp,rate,return,chance,1,neutral,tally,fc,train
+ceo: other tackles per snap,ceo,DL LB,tkl_other,def_snap,1,def_db,150,2018,snaps,rate,tackle,snap,2,neutral,tally,,ceo
+ceo: sacks and tackles for loss per snap,ceo,DL LB,bigplay,def_snap,1,def_db,150,2018,snaps,rate,stop,snap,2,good,tally,,ceo
+ceo: target share,ceo,WR TE,tgt,tm_tgt,1,routes,200,2016,pbp,share,target,team_total,2,good,tally,,ceo
+ceo: receptions per pass play,ceo,WR TE,rec,routes,1,routes,200,2016,part,rate,catch,route,2,good,tally,,ceo
+ceo: QB hits per pass-play snap,ceo,DL LB,qbhit_d,def_db,1,def_db,150,2018,part,rate,pressure,dropback,2,good,tally,,ceo
+ceo: sacks per pass-play snap,ceo,DL LB,sk_d,def_db,1,def_db,150,2018,part,rate,sack,dropback,2,good,tally,,ceo
