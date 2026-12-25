@@ -235,4 +235,7 @@ def test_run_defense_counts_run_plays_only():
         return dict(zip(t["gsis_id"], t["x"], strict=True))
 
     assert over() == {"runner_stopper": 0.5, "sacker": -0.5}  # one run stop, one run snap each
-    assert over(run_d_all_plays=True) == {"runner_stopper": 0.0, "sacker": 0.0}  # as first published
+    assert over(run_d_all_plays=True) == {
+        "runner_stopper": 0.0,
+        "sacker": 0.0,
+    }  # as first published
