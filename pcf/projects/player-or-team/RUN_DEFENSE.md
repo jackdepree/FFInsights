@@ -10,6 +10,11 @@ Written 2026-12-25 by the strategy chat, before either session ran. Why: F1129 a
 - **Two halves.** VOE credits whoever made the play. WAR credits whoever was on the field when runs failed. The man who wrecks the blocking and lets a teammate tackle shows up mainly in the second.
 - "Tackles for loss often rely on scheme or unblocked blitzes" is H355. **Its own test waits for the CEO's confidence. Neither session tests it.**
 
+## Added later the same day
+- **The opposite of Reader:** "Quinnen Williams is probably the opposite of dj reader" (the CEO): tackles for loss, but poor against the run. A look, like Reader and Bolton, not a gate. Added before any session result was read.
+- Claude's question to the CEO spoke of tackles "in front of" Bolton. Reader has never been one of them: he played for Houston, Cincinnati and Detroit. Chris Jones has.
+- The linebacker claim is H356 and waits for the CEO's confidence. Neither session tests it.
+
 ## Seen before these rules
 | | Published | Runs only |
 |---|---|---|
