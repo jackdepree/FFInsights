@@ -21,9 +21,9 @@ Rules written 2026-12-25, after the CEO's 45% and 20% and before the tests. Clau
 **What the data can't show:** where the run was called to go, only where it went; which gap he shot; a cutback.
 
 ## Results (2026-12-25, after the rules above were committed)
-**H357, proposed: failed.** Runs go around the end a little *less* often with the best run-defending tackle on: -0.59 points (90% -1.26 to +0.08), from 24.7%. 218 tackle-seasons.
+**H357, failed** (closed 2026-12-25)**.** Runs go around the end a little *less* often with the best run-defending tackle on: -0.59 points (90% -1.26 to +0.08), from 24.7%. 218 tackle-seasons.
 
-**H358, proposed: failed.** Gap-shooters come with *fewer* runs of 10+ yards: -0.94 points (-1.61 to -0.28), from 11.9%. 114 tackle-seasons.
+**H358, failed** (closed 2026-12-25)**.** Gap-shooters come with *fewer* runs of 10+ yards: -0.94 points (-1.61 to -0.28), from 11.9%. 114 tackle-seasons.
 
 | Change with him on, points | Strong or gap-shooting tackle | The others |
 |---|---|---|

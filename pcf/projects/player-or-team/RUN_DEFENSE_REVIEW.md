@@ -46,5 +46,5 @@ VOE's roster sum counts a team's snaps by play number, and play numbers repeat a
 - The sessions' methods were committed before their results. Their tests pass (19 and 5).
 - **Not rebuilt:** V3's values and the causal check (a regular misses a game: +1.56, -0.22 to +3.18, can't say). I1240 and the V3 test were rerun from the sessions' saved values.
 
-## What waits for the CEO
-Merging the VOE branch makes V1 the default, so the next VOE run would publish it. The published +6.14% becomes +4.56%. Nothing from the WAR branch goes into WAR.
+## The CEO's decision
+2026-12-25: "I approve the fix for voe run defense." The VOE branch is merged into `pcf/retro-15` (8f0bc010). The code now makes V1 by default. **The published table is still the old one** until VOE is run again, and WAR still reads VOE's first table. Nothing from the WAR branch goes into WAR.
