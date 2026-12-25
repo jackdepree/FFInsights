@@ -19,3 +19,16 @@
 **Later the same day:** the CEO picked receivers. Credit for earning throws (I1241) is dropped: WAR already has it. See [`RECEIVERS.md`](RECEIVERS.md).
 
 **I1116 is tested: a tie.** VOE and WAR keep their receiver values. What is left on receivers is the CEO's: gravity, clear-outs and blocking (H361 to H363).
+
+## The order after receivers (2026-12-25, for the CEO's word)
+H361 and H363 failed and H362 is unclear, so receivers are done for now ([results](H361_H363_RULES.md)).
+
+| # | Work | Why | Against it |
+|---|---|---|---|
+| **1** | **Quarterbacks: count their runs** (I1242) | WAR rates a quarterback on dropbacks where he is named the passer. Scrambles and designed runs are missing. Adding both read +0.042 beside shipped | Found on the side; one of 19 random copies did as well; the weekly error tied |
+| **2** | **Quarterbacks and receivers: count a pass once** (I1243) | WAR's season value gives both men the whole play | It changes what the season value says about players, not the weekly forecast |
+| 3 | **Defenders: the fake league** (I1213 to I1215) | The CEO's go, 2026-12-24. Our tests miss defender effects we plant | It improves how we test first |
+| 4 | **Linemen** | WAR's top four are all Ravens, and 73% of the spread is between teams; VOE has no linemen at all | No free data grades a block |
+| Any time | Publish the corrected VOE | The code is fixed, the table isn't | No forecast gain expected |
+
+1 and 2 go together: both change how WAR reads the quarterback.
