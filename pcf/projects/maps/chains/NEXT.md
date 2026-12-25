@@ -1,6 +1,6 @@
 # Where the discovery chain could go next
 
-2026-12-25. The CEO: "How can we expand or shift our process for the chain examination of findings?" **The CEO picked option 1 the same day** ("Please start the link grid"): the rules are in [`LINK_RULES.md`](LINK_RULES.md). The rest wait.
+2026-12-25. The CEO: "How can we expand or shift our process for the chain examination of findings?" **The CEO picked option 1 the same day** ("Please start the link grid"): the rules are in [`LINK_RULES.md`](LINK_RULES.md). **It ran and failed the same day:** [`REVIEW7.md`](REVIEW7.md). The rest wait.
 
 ## What the first two models taught us
 - **The grid worked and the tree didn't.** The grid learned from about 2,000 numbers that one program measured one way. The tree learned from our verdicts: under 1,000 rows, with different tests, bars and wordings behind each "held".
