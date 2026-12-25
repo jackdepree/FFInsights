@@ -14,7 +14,7 @@ Rules written 2026-12-25, after the CEO's 15% and before the test. Claude: 45%.
 Seen before: on 300+ snaps, movers 0.23 and stayers 0.27 (F1129). Coordinators weren't looked at.
 
 ## Result (2026-12-25, after the rules above were committed)
-**Proposed: unclear, leaning failed.** Defenders keep 71% of their tackle-for-loss rate in a new setup (90% range 45% to 104%).
+**Unclear, leaning failed** (closed 2026-12-25). Defenders keep 71% of their tackle-for-loss rate in a new setup (90% range 45% to 104%).
 
 | | New setup | Same setup | Kept | Pairs (new, same) |
 |---|---|---|---|---|

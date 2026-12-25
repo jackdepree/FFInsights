@@ -15,6 +15,13 @@ Written 2026-12-25 by the strategy chat, before either session ran. Why: F1129 a
 - Claude's question to the CEO spoke of tackles "in front of" Bolton. Reader has never been one of them: he played for Houston, Cincinnati and Detroit. Chris Jones has.
 - The linebacker claim is H356 and waits for the CEO's confidence. Neither session tests it.
 
+## The CEO on Williams, after the results (2026-12-25)
+The CEO now reads Williams as **a good run defender on a bad run defense**, not Reader's opposite: "Williams is actually grading out as one of the best run-defending interior linemen in football", from PFF's grade and run stops for 2026 in Dallas. Those numbers are the CEO's. We don't have PFF's data and haven't checked them.
+
+**The rule they draw:** "never assign a team-level run-defense penalty indiscriminately to every player on that unit." WAR's run-only rating is built to hold teammates and opponents fixed, but 39% to 41% of its spread still sits between teams (the WAR session), so it doesn't fully meet this yet.
+
+Two claims from the same message are H357 (offenses run away from a strong tackle) and H358 (shooting gaps leaves a hole). Both wait for the CEO's confidence.
+
 ## Seen before these rules
 | | Published | Runs only |
 |---|---|---|
