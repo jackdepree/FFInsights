@@ -12,3 +12,22 @@ Rules written 2026-12-25, after the CEO's 15% and before the test. Claude: 45%.
 - **Not testable:** "unblocked blitzes". Free data doesn't say who was blocked on a run.
 
 Seen before: on 300+ snaps, movers 0.23 and stayers 0.27 (F1129). Coordinators weren't looked at.
+
+## Result (2026-12-25, after the rules above were committed)
+**Proposed: unclear, leaning failed.** Defenders keep 71% of their tackle-for-loss rate in a new setup (90% range 45% to 104%).
+
+| | New setup | Same setup | Kept | Pairs (new, same) |
+|---|---|---|---|---|
+| **Everyone (decides)** | +0.23 | +0.33 | **71% (45 to 104)** | 805, 776 |
+| Changed teams | +0.23 | +0.33 | 69% (42 to 106) | 345, 776 |
+| New coordinator, same team | +0.24 | +0.33 | 72% (37 to 112) | 460, 776 |
+| Linemen | +0.14 | +0.35 | 40% (9 to 85) | 226, 226 |
+| Linebackers | +0.36 | +0.27 | 134% (73 to 259) | 221, 205 |
+| Defensive backs | +0.23 | +0.37 | 63% (35 to 102) | 358, 345 |
+| 300+ run snaps | +0.26 | +0.27 | 95% (52 to 172) | 312, 313 |
+| Sacks left in | +0.49 | +0.57 | 86% (69 to 105) | 805, 776 |
+
+- **The test can see it.** On made-up results that were all the scheme's it said "held" 59 times of 60; all the player's, "failed" 57 of 60; half and half, "unclear" 53 of 60. The real result looks like a mix, more his than the scheme's.
+- **Linemen lean the CEO's way,** linebackers the other way. Both ranges are wide, and positions weren't the deciding test.
+- **The bigger problem is luck.** Even in the same setup the rate carries over at only 0.33. Quinnen Williams had 3 to 7 credited tackles for loss on runs in each season from 2020 to 2024.
+- Rebuilt in separate code: 0.233, 0.330, 71%, same pairs. Code: [`h355.py`](h355.py).
