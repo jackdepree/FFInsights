@@ -1,0 +1,18 @@
+model,rows,error,better_than_rival,lo,hi
+rival (kind's past rate),173,0.21338,0.00000,0.00000,0.00000
+rival plus records,173,0.21213,0.00125,-0.00562,0.00436
+logistic,173,0.21445,-0.00107,-0.00524,0.00151
+logistic plus nearest rows,173,0.21304,0.00034,-0.00531,0.00435
+graph network,173,0.22459,-0.01121,-0.04200,0.01279
+"full model, neither",173,0.21338,0.00000,0.00000,0.00000
+"full model, family",173,0.21227,0.00111,-0.00610,0.00454
+"full model, diff",173,0.21361,-0.00023,-0.00097,0.00024
+"full model, both",173,0.21213,0.00125,-0.00562,0.00436
+Claude's odds (rows with odds),162,0.18356,0.02480,0.00358,0.05118
+"full (both), same rows",162,0.20654,0.00182,-0.00560,0.00533
+"full plus Claude, same rows",162,0.18452,0.02384,0.00159,0.05076
+"rival, same rows",162,0.20836,0.00000,0.00000,0.00000
+"neither, rows with a parent",60,0.17822,0.00000,-0.00000,0.00000
+"family, rows with a parent",60,0.17503,0.00319,-0.01772,0.01233
+"diff, rows with a parent",60,0.17875,-0.00052,-0.00191,-0.00002
+"both, rows with a parent",60,0.17539,0.00284,-0.01917,0.01240

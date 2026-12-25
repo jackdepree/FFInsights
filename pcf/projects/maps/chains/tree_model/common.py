@@ -124,5 +124,17 @@ def known(data, history=None):
     return V
 
 
+def day_project(data):
+    """Date-by-project group of each row, for resampling only. `project` is from the latest text, so it
+    is never a model input; a blank one (most ideas) takes the commit that wrote the verdict."""
+    p = pd.read_csv(CHAINS / "nodes.csv", usecols=["id", "project"], dtype=str).fillna("")
+    p = dict(zip(p.id, p.project))
+    out = []
+    for i, d, j in zip(data.rows.id, data.rows.verdict_date, data.ri):
+        name = p.get(i, "").split()
+        out.append(f"{d}|{name[0].strip('`(,;:') if name else data.node_verdict_ts[j]}")
+    return np.array(out)
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
