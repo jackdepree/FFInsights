@@ -84,7 +84,7 @@ It is a player result; for whole defenses it shows nothing.
 
 ## The checks
 - **Known numbers:** cushion's mover correlation 0.107 (logged 0.11), tackles' 0.410 (0.41).
-- **Shuffled:** every tested column, swapped within position and season, averages a weight between -0.02 and +0.02.
+- **Shuffled:** every tested column, swapped within position and season, averages a weight within 0.025 of zero.
 - **Planted** ([`checks_planted.csv`](checks_planted.csv)):
 
 | Part | Held with nothing planted | Found 0.10 | Found 0.20 |
