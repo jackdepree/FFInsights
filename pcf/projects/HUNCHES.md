@@ -334,7 +334,7 @@ Updated with each verdict. Counted by the verdict's first word: "held in part" a
 
 | Who | Held | Failed | Unclear | Open |
 |---|---|---|---|---|
-| CEO | 107 | 154 | 33 | 17 |
+| CEO | 107 | 154 | 33 | 18 |
 
 H349 and H350 closed held, H348 failed and H347 unclear, 2026-12-25: held 107, failed 154, unclear 33, open 17. H349 and H350 added, 2026-12-25: open 21. Recounted by script 2026-12-25, after H342 (in part), H343, H345 and H346 closed held, H344 closed unclear, and H347 and H348 were added: held 105, failed 153, unclear 32, open 19, plus H260 (the count before was one too high on held). H341 added and closed unclear, 2026-12-24: held 102, failed 153, unclear 31, open 17. Before it, H337-H339 added and H333, H335 and H336 closed failed, 2026-12-24 (H333 on offense; unclear for pass rushers): held 102, failed 153, unclear 30, open 17. H328-H336 added 2026-12-24, H334 closed unclear (open 9 to 17). Recounted by script over all 291 rows on 2026-12-23, after H313-H323 closed and H326 and H327 were added: 102, 150, 29 (H50's "partly" counts as unclear) and 9 open, plus H260, closed without a verdict. The count before it (100, 144, 25, 10) was one too high on held and one too low on failed. The table had stopped at 190. The real/pays table below is still the old count; the next retro redoes it.
 
