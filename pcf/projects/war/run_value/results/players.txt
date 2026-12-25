@@ -2,7 +2,7 @@
   success, one season  DL 48% (42%) | LB 51% (45%) | DB 54% (29%)
   success, chosen      DL 40% (42%) | LB 41% (46%) | DB 39% (30%)
   epa, one season      DL 55% (42%) | LB 61% (46%) | DB 64% (30%)
-  V1 runs-only TFL     DL 37% (42%) | LB 36% (46%) | DB 20% (30%)
+  V1 runs-only TFL     DL 37% (43%) | LB 36% (46%) | DB 20% (30%)
   DL: closest same-position partner on the field for a median 74% of his run snaps (90th percentile 88%)
   LB: closest same-position partner on the field for a median 85% of his run snaps (90th percentile 99%)
   DB: closest same-position partner on the field for a median 96% of his run snaps (90th percentile 100%)
@@ -41,6 +41,13 @@
     2022 LB run snaps  399: value 70 | one 29 | three 70 | epa 68 | TFL 88
     2024 LB run snaps  354: value 46 | one 84 | three 46 | epa 52 | TFL 87
     under 200 run snaps: 2023 (167)
+  Quinnen Williams
+    2020 DL run snaps  201: value 97 | one 96 | three 97 | epa 85 | TFL 88
+    2021 DL run snaps  253: value 96 | one 44 | three 96 | epa 89 | TFL 67
+    2022 DL run snaps  275: value 66 | one 18 | three 66 | epa 24 | TFL 55
+    2023 DL run snaps  325: value 48 | one 91 | three 48 | epa 32 | TFL 88
+    2024 DL run snaps  284: value 50 | one 29 | three 50 | epa 8 | TFL 70
+    under 200 run snaps: 2019 (163)
 
 === top 10, 2024, 200+ run snaps (value in points of run success over expected a run; + = fewer successes)
   DL

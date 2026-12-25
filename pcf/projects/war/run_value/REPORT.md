@@ -116,7 +116,7 @@ For linemen and linebackers, a little of the spread is the team's beyond chance;
 
 The three-season value's own repeat isn't shown (its windows overlap). The run value and V1 barely agree (r 0.09 to 0.14): they measure different things.
 
-## Reader and Bolton (a look; it picks nothing)
+## Reader, Bolton and Williams (a look; it picks nothing)
 Percentile within position group, 200+ run snaps.
 
 | D.J. Reader | 2016 | 2017 | 2018 | 2019 | 2021 | 2023 | 2024 |
@@ -134,6 +134,17 @@ Percentile within position group, 200+ run snaps.
 | Tackles for loss | 100 | 88 | 87 |
 
 (2023: under 200.)
+
+**Quinnen Williams** was added after the results (the strategy chat, passing on that the CEO named him as Reader's opposite: tackles for loss, but poor against the run).
+
+| Quinnen Williams | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|
+| Run value (chosen, success) | 97 | 96 | 66 | 48 | 50 |
+| ... one season | 96 | 44 | 18 | 91 | 29 |
+| ... EPA value | 85 | 89 | 24 | 32 | 8 |
+| Tackles for loss | 88 | 67 | 55 | 88 | 70 |
+
+(2019: under 200.) **Mixed.** On the main value he was high in 2020-2021 and average in 2023-2024, not poor. On the EPA value he is low from 2022 on (24, 32, 8). The one-season value swings from 18 to 91, which is the reader's noise.
 
 **Top 10, 2024** (value in points of run success a run; TFL = percentile on tackles for loss):
 
@@ -163,7 +174,7 @@ Teammates come in pairs (Stewart and Buckner, Phillips and Bullard), which is wh
 2. **The I1240 and causal nulls are weak evidence.** The value recovers a small share of a man's effect, so a real but modest effect of good run defenders would look like this.
 3. **The success standard is coarse.** A 3-yard gain on 2nd and 10 and a 6-yard loss both count as one failure.
 4. **The penalty was chosen to predict plays, not players.** A lighter one would keep more of the man and more noise; not tried, so it isn't chosen after the fact.
-5. **The two names prove little.** Two players picked for being known run defenders, and Bolton doesn't rank high on the value.
+5. **Three names prove little.** They were picked for what is thought of them; Bolton doesn't rank high on the value, and Williams isn't low on the main one.
 
 ## Not checked, or couldn't
 - No film: nothing shows who broke the blocking. Box counts and run gaps were not used, nor was the opponent adjusted for in the causal check beyond the fit itself.

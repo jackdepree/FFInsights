@@ -11,7 +11,7 @@ from pcf.experts.war import sizing as S
 
 c = pl.col
 MIN_SNAPS = 200
-MEN = {"00-0032424": "D.J. Reader", "00-0036621": "Nick Bolton"}
+MEN = {"00-0032424": "D.J. Reader", "00-0036621": "Nick Bolton", "00-0035718": "Quinnen Williams"}
 GROUPS = L.DEF_GROUPS
 
 
