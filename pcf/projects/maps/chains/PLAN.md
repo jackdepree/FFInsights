@@ -11,23 +11,42 @@ Their example: depth of target follows the receiver; yards per route run follows
 
 **The tree.** Every idea, hunch and finding, with what it grew from, its date, how hard it was, and how it ended. Learn from parents and their children, and forecast later children.
 
+## The CEO's addition, the same day (before any table was built)
+> "It would have to be almost like Opus would order them both by date and by how difficult they were to find and how much computation it took. So basically, as we increase computation, what will we figure out? ... I don't know if we should use like a super simple LLM, or if we should make our own tokenizer, or if we should make our own knowledge graph or some sort of model that's able to predict this, because I don't necessarily want it just to be Claude. I want it to actually be like a train and test split that we can robustly fine-tune to get what we want and to get our own unique model."
+
+So: Opus ranks the difficulty, computation is an input, and **the predictor is our own trained model. Claude's odds are only a rival to beat.**
+
+**The problem is size.** All our logs come to about 1,580 rows and 214,000 words. That's enough for a small model and far too little for a language model of our own.
+
+| Option | Verdict |
+|---|---|
+| Our own language model and tokenizer, from scratch | **No.** It would memorise our logs |
+| Fine-tune a small open language model | Later, only if the simple ones win. This computer has no NVIDIA card, and it's a download (the CEO's yes first) |
+| A small open text reader, frozen, with our own trained layer on top | Good second step for the tree. Also a download |
+| Our own knowledge graph and a model trained on it | **Yes.** `nodes.csv` and `edges.csv` are the graph |
+| **Our own model on the grid, with training data we make ourselves** | **Yes, first.** Stats x questions x positions x eras gives thousands of cells our normal code can measure, each a training row. More computation means more to learn from |
+
+In the grid model each cell is spelled in our own small football vocabulary (whose stat, built from what, which question, which position, which era). That is the useful part of "our own tokenizer".
+
+**The split, for both:** train, tune, and a final test opened once. The tree splits by date (first 60%, next 20%, last 20%). The grid splits by *family* of stats, so a near-copy of a test stat is never in training. All tuning happens on the middle part.
+
 ## Stage 1: build the two tables (no patterns looked at)
 From the lists' **git history**, so each row's words are the ones written *before* its test.
 1. **`nodes.csv`**: id, kind, first date, the words and odds (the CEO's, Claude's) in the last version before its verdict, verdict date, real? (held, failed, unclear), pays?, subject, level, the lists' own tags.
 2. **`edges.csv`**: child, parent, and where the link was written. **A parent counts only if it was cited before the child's verdict and was itself known by then.** Links added with the result are marked and never used.
-3. **How hard:** four marks, set from the pre-test words only: steps from a root; how many inputs; the grain (team, player, play, lineup); the method (a count or average, a regression, a learned model, a simulation or causal design).
+3. **How hard:** Opus ranks every row from its pre-test words alone, shuffled, with no verdicts, in a fresh session (stage 1b). Beside it, four marks set from the pre-test words only: steps from a root; how many inputs; the grain (team, player, play, lineup); the method (a count or average, a regression, a learned model, a simulation or causal design). And the computing it took, where a run's time or size was logged.
 4. **`grid.csv`**: stat, whose it is, what it's made of, column, value, interval, rows, source. From `CONSISTENCY.md` and `FINDINGS.md`. Blanks stay blank.
 5. **A hand check of 60 rows** (20 nodes, 20 edges, 20 cells) against the source, with the error count. Over 5% wrong means fix the reader and draw 60 new ones.
 6. **Counts only:** rows, dates, parents a child, blanks. **No outcome split by anything.** Stop there.
 
 ## Stage 2: the test (after the CEO's confidence on H342; rules fixed now)
-**Tree.** Walk forward by date: fit on verdicts already known, forecast the next block; the first 40% of dates only train. Squared error of the chance that it holds.
+**Tree.** Walk forward by date: tune on the middle 20% of dates, then forecast the last 20% once. Squared error of the chance that it holds.
 - Rivals: how often that kind of row has held so far; Claude's written odds, on rows that have them.
-- Models, simple first: siblings and parents' record shrunk toward the average; then a logistic with difficulty and subject; then the closest past rows by wording. Nothing larger: about 900 settled rows.
-- **Wins** if it beats Claude's odds with the 90% interval clear of zero (resampling blocks of dates). **Useful** if Claude's odds and the tree together beat Claude's odds alone.
+- Models, simple first: siblings and parents' record shrunk toward the average; then a logistic with difficulty and subject; then the closest past rows by wording. Then a small graph model. Nothing larger: about 900 settled rows.
+- **Wins** if it beats Claude's odds with the 90% interval clear of zero (resampling blocks of dates in the last 20%). **Useful** if Claude's odds and the tree together beat Claude's odds alone.
 - **Fake trees:** the same children given random parents of the same date and kind, 19 times. The real tree must beat them all, or the family history carries nothing.
 
-**Grid.** Hide a filled cell, along with everything measured on that stat in the same run, and forecast it. Rivals: the column's average; the stat's next-season repeat alone. Then **freeze forecasts for at least 30 blank cells before any is measured**, measure them with our usual designs on 2016-2024, and score. The frozen cells give the verdict.
+**Grid.** Before training, we list the stats, questions, positions and eras to measure for training, and the families kept out. The model (a matrix completion first, then a small network over the football vocabulary) learns on the rest. **Does more computing help?** Train it on 10%, 30% and 100% of the cells and see if the error still falls. Rivals: the column's average; the stat's next-season repeat alone. Then **freeze forecasts for at least 30 blank cells before any is measured**, measure them with our usual designs on 2016-2024, and score. The frozen cells give the verdict.
 
 **The next findings.** Whatever wins forecasts the tests still waiting (H328 to H332, H337 to H339 and the open ideas). Those are written down now and scored as they close.
 
