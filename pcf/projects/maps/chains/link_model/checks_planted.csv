@@ -1,0 +1,25 @@
+sample,n,planted,measured,bias,sd,mean_se,reps
+QB: NGS completion over expected / QB catchable-throw rate,60,0.00000,0.00527,0.00527,0.12467,0.12479,400
+QB: NGS completion over expected / QB catchable-throw rate,60,0.05000,0.06290,0.01290,0.13428,0.12678,400
+QB: NGS completion over expected / QB catchable-throw rate,60,0.10000,0.09975,-0.00025,0.12192,0.13189,400
+QB: NGS completion over expected / QB catchable-throw rate,60,0.20000,0.20489,0.00489,0.13124,0.12415,400
+QB: 10-yard run rate / carries per game,120,0.00000,0.00436,0.00436,0.09592,0.09291,400
+QB: 10-yard run rate / carries per game,120,0.05000,0.05034,0.00034,0.09724,0.09351,400
+QB: 10-yard run rate / carries per game,120,0.10000,0.09951,-0.00049,0.09230,0.09415,400
+QB: 10-yard run rate / carries per game,120,0.20000,0.19250,-0.00750,0.08930,0.08891,400
+QB: carry share / red-zone carry share,300,0.00000,0.00173,0.00173,0.05977,0.05740,400
+QB: carry share / red-zone carry share,300,0.05000,0.04589,-0.00411,0.05854,0.05762,400
+QB: carry share / red-zone carry share,300,0.10000,0.10379,0.00379,0.06122,0.05648,400
+QB: carry share / red-zone carry share,300,0.20000,0.20301,0.00301,0.05714,0.05652,400
+LB: QB hits per game (defender) / passes defended per snap,800,0.00000,-0.00050,-0.00050,0.03586,0.03574,400
+LB: QB hits per game (defender) / passes defended per snap,800,0.05000,0.05168,0.00168,0.03475,0.03503,400
+LB: QB hits per game (defender) / passes defended per snap,800,0.10000,0.09758,-0.00242,0.03711,0.03520,400
+LB: QB hits per game (defender) / passes defended per snap,800,0.20000,0.19990,-0.00010,0.03576,0.03489,400
+DB: penalties per snap / defensive snap share,1999,0.00000,0.00001,0.00001,0.02239,0.02254,400
+DB: penalties per snap / defensive snap share,1999,0.05000,0.05077,0.00077,0.02420,0.02230,400
+DB: penalties per snap / defensive snap share,1999,0.10000,0.10077,0.00077,0.02266,0.02229,400
+DB: penalties per snap / defensive snap share,1999,0.20000,0.20101,0.00101,0.02214,0.02132,400
+DB: special-teams snap share / defensive snap share,2193,0.00000,0.00097,0.00097,0.02094,0.02181,400
+DB: special-teams snap share / defensive snap share,2193,0.05000,0.05208,0.00208,0.02099,0.02132,400
+DB: special-teams snap share / defensive snap share,2193,0.10000,0.10015,0.00015,0.02030,0.02130,400
+DB: special-teams snap share / defensive snap share,2193,0.20000,0.20136,0.00136,0.01937,0.01996,400
