@@ -1,0 +1,41 @@
+{
+ "cold": {
+  "chosen": "ridge",
+  "lowest": "network",
+  "settings": {
+   "mean": {},
+   "ridge": {
+    "lam": 30
+   },
+   "completion": {
+    "k": 1,
+    "lam": 3
+   },
+   "network": {
+    "hidden": 16,
+    "decay": 0.1,
+    "epochs": 500
+   }
+  }
+ },
+ "warm": {
+  "chosen": "network",
+  "lowest": "network",
+  "settings": {
+   "mean": {},
+   "ridge": {
+    "lam": 3
+   },
+   "completion": {
+    "k": 3,
+    "lam": 10,
+    "lam_z": 1
+   },
+   "network": {
+    "hidden": 64,
+    "decay": 3.0,
+    "epochs": 150
+   }
+  }
+ }
+}

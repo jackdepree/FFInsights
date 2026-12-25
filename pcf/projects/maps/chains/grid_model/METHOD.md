@@ -67,3 +67,11 @@ Targets are r. Error: `sum w (forecast - r)^2 / sum w`. **Noise floor:** `sum w 
 ## Checks
 - **Against logged numbers:** at least 10 training-side numbers from `CONSISTENCY.md` or `FINDINGS.md`, by name. Their samples and floors differ, so within about 0.1 is a match; anything further is explained.
 - **Planted pattern:** +0.15 added to the r of every train and tune cell of stats with 2+ `choices`, -0.15 otherwise (a made-up fact about the spelling), then the same code. The chosen model must recover most of the 0.30 step on tune. With spellings shuffled it must find nothing.
+
+## Changes after the first commit
+All made before any final value was read; no final value has been read since.
+
+1. **Source gaps blanked** (found from season totals, before cells were measured): 2006-08 target, air-yard and direction columns (blank on most incompletions until 2009); tackles for loss 2006-07; empty-backfield rate 2023 on. Team defence penalties were mirroring the offence's and now have their own columns.
+2. **Matrix completion, warm:** the first modelling run filled the easy answers in for the forecast stats only, not the training stats. Stopped before its output was read, fixed, rerun.
+3. **Planted pattern, warm:** added to the three harder questions only, so the easy answers don't carry it straight in.
+4. **"Lose the edge" made exact** (in `score.py`, written before scoring): none of the 19 shuffled-spelling copies gains as much over the rival as the true spellings.
