@@ -484,7 +484,7 @@ def backlog(inp: L.Inputs, base: dict, out: Report) -> None:
         shares[g_] = max(k["share_kept"], 0.0) if np.isfinite(k["share_kept"]) else 0.0
         out(f"    {g_}: share kept {100 * k['share_kept']:.0f}% on {k['movers']} movers")
     tot = sum(shares.values()) or 1.0
-    cr = V.credit(inp.p, D.RUND_IDS, [1, 1])
+    cr = V.run_d_credit(inp.p)
     ip = inp.info.select("gsis_id", "season", "group")
     wgt = pl.DataFrame({"group": list(shares), "w": [shares[k] / tot for k in shares]})
     cr_w = (
