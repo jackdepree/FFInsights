@@ -1,0 +1,540 @@
+{
+ "1": {
+  "type": "cause",
+  "D": 0.000573028824067331,
+  "rule": "<= -0.02",
+  "interval90": [
+   -0.007072148826681614,
+   0.008478075458470038
+  ],
+  "rows": {
+   "units": 278,
+   "rows_A": 10873,
+   "rows_B": 64542,
+   "without_games": 462
+  },
+  "join_fail": 0.1455,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "2": {
+  "type": "size",
+  "D": 0.3119719215076826,
+  "rule": "> 0.4",
+  "interval90": [
+   0.23463646456360826,
+   0.3901247545447978
+  ],
+  "rows": {
+   "rows_A": 41483,
+   "rows_B": 61080,
+   "rows_A_used": 41450,
+   "rows_B_used": 61043
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "3": {
+  "type": "cause",
+  "D": 0.3450979623687392,
+  "rule": ">= 0.3",
+  "interval90": [
+   0.07205072853818935,
+   0.6280707730115997
+  ],
+  "rows": {
+   "units": 23,
+   "rows_A": 3494,
+   "rows_B": 4835,
+   "starts_A": 163,
+   "starts_B": 217
+  },
+  "join_fail": 0.0,
+  "verdict": "TRUE",
+  "close": true
+ },
+ "4": {
+  "type": "neither",
+  "D": 0.007284302060469455,
+  "rule": "> 0",
+  "interval90": [
+   -0.0054195862750271275,
+   0.019229433009537694
+  ],
+  "rows": {
+   "team_seasons": 288,
+   "back_runs": 103716,
+   "var_Y": 0.07424235832553708,
+   "var_X": 0.06695805626506762
+  },
+  "join_fail": 0.0,
+  "verdict": "TRUE",
+  "close": true
+ },
+ "5": {
+  "type": "cause",
+  "D": 0.12858477631196333,
+  "rule": ">= 0.3",
+  "interval90": [
+   -0.1140406143665172,
+   0.38449182632255313
+  ],
+  "rows": {
+   "units": 132,
+   "rows_A": 2716,
+   "rows_B": 17303,
+   "without_games": 218
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": true
+ },
+ "6": {
+  "type": "size",
+  "D": 0.053894743276203916,
+  "rule": "> 0.03",
+  "interval90": [
+   0.04338079974449398,
+   0.06360539307018688
+  ],
+  "rows": {
+   "rows_A": 7966,
+   "rows_B": 109366,
+   "rows_A_used": 7966,
+   "rows_B_used": 109366
+  },
+  "join_fail": 0.0,
+  "verdict": "TRUE",
+  "close": false
+ },
+ "7": {
+  "type": "cause",
+  "D": 0.1241383928181105,
+  "rule": "<= -0.2",
+  "interval90": [
+   -0.008940757567109343,
+   0.2548305386528806
+  ],
+  "rows": {
+   "units": 248,
+   "rows_A": 9639,
+   "rows_B": 29447,
+   "after_games": 552
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "8": {
+  "type": "size",
+  "D": 0.27374659734132967,
+  "rule": "> 0.3",
+  "interval90": [
+   0.17272907426147754,
+   0.38691734589087556
+  ],
+  "rows": {
+   "rows_A": 59521,
+   "rows_B": 42264,
+   "rows_A_used": 59517,
+   "rows_B_used": 41915
+  },
+  "join_fail": 0.0006,
+  "verdict": "FALSE",
+  "close": true
+ },
+ "9": {
+  "type": "cause",
+  "D": 0.06737456196774308,
+  "rule": "<= -0.5",
+  "interval90": [
+   -0.31645838283168776,
+   0.45564740542893284
+  ],
+  "rows": {
+   "units": 93,
+   "rows_A": 1184,
+   "rows_B": 9840,
+   "without_games": 123
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "10": {
+  "type": "neither",
+  "D": 0.1347105604549807,
+  "rule": "> 0",
+  "interval90": [
+   0.11727768103014348,
+   0.14961705218704166
+  ],
+  "rows": {
+   "rows_A": 3654,
+   "rows_B": 103716,
+   "rows_A_used": 3458,
+   "rows_B_used": 92281
+  },
+  "join_fail": 0.0,
+  "verdict": "TRUE",
+  "close": false
+ },
+ "11": {
+  "type": "cause",
+  "D": 0.0005213110157129354,
+  "rule": ">= 0.015",
+  "interval90": [
+   -0.006995245677071045,
+   0.008020620966578042
+  ],
+  "rows": {
+   "units": 241,
+   "rows_A": 15687,
+   "rows_B": 50454,
+   "without_games": 732
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "12": {
+  "type": "size",
+  "D": 0.1483220035109999,
+  "rule": "> 0.15",
+  "interval90": [
+   0.12067010957997738,
+   0.17638298854350656
+  ],
+  "rows": {
+   "rows_A": 653,
+   "rows_B": 1640,
+   "rows_A_used": 653,
+   "rows_B_used": 1640
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": true
+ },
+ "13": {
+  "type": "cause",
+  "D": -0.003923984164059202,
+  "rule": ">= 0.015",
+  "interval90": [
+   -0.014962459959335752,
+   0.007138836299369413
+  ],
+  "rows": {
+   "new": 54,
+   "kept": 188
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "14": {
+  "type": "size",
+  "D": 0.007755920695215565,
+  "rule": "> 0.3",
+  "interval90": [
+   -0.11531182603890498,
+   0.1263578907805703
+  ],
+  "rows": {
+   "rows_A": 17668,
+   "rows_B": 17573,
+   "rows_A_used": 17668,
+   "rows_B_used": 17573
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "15": {
+  "type": "cause",
+  "D": -0.00819244999641437,
+  "rule": "<= -0.02",
+  "interval90": [
+   -0.017902460582565716,
+   0.0012393653776081883
+  ],
+  "rows": {
+   "units": 139,
+   "rows_A": 12592,
+   "rows_B": 95117,
+   "without_games": 204
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "16": {
+  "type": "neither",
+  "D": 0.02892250290285359,
+  "rule": ">= 0.015",
+  "interval90": [
+   0.021270985521188477,
+   0.036282127043279634
+  ],
+  "rows": {
+   "rows_A": 26571,
+   "rows_B": 26092,
+   "rows_A_used": 26571,
+   "rows_B_used": 26092,
+   "player_seasons": 457
+  },
+  "join_fail": 0.0,
+  "verdict": "TRUE",
+  "close": false
+ },
+ "17": {
+  "type": "cause",
+  "D": 0.0042528990755212924,
+  "rule": ">= 0.02",
+  "interval90": [
+   -0.006329783054592551,
+   0.013663075740585201
+  ],
+  "rows": {
+   "units": 208,
+   "rows_A": 10463,
+   "rows_B": 52970,
+   "without_games": 412
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "18": {
+  "type": "size",
+  "D": 0.005242362998602285,
+  "rule": "> 0.03",
+  "interval90": [
+   -0.0056931554093610625,
+   0.015568893660057145
+  ],
+  "rows": {
+   "rows_A": 16832,
+   "rows_B": 18575,
+   "rows_A_used": 16816,
+   "rows_B_used": 18524
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "19": {
+  "type": "cause",
+  "D": -0.005128672845498268,
+  "rule": ">= 0.015",
+  "interval90": [
+   -0.012928708284775485,
+   0.0019260689670825008
+  ],
+  "rows": {
+   "units": 173,
+   "rows_A": 13439,
+   "rows_B": 48674,
+   "backup_games": 625
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "20": {
+  "type": "size",
+  "D": -0.028995910229304256,
+  "rule": "> 0.08",
+  "interval90": [
+   -0.06313617842532519,
+   0.00950036126858632
+  ],
+  "rows": {
+   "rows_A": 1505,
+   "rows_B": 1151,
+   "rows_A_used": 1505,
+   "rows_B_used": 1151
+  },
+  "join_fail": 0.0006,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "21": {
+  "type": "cause",
+  "D": 0.00611477872416417,
+  "rule": "<= -0.3",
+  "interval90": [
+   -0.17449303199287555,
+   0.17494450072242052
+  ],
+  "rows": {
+   "units": 97,
+   "rows_A": 2979,
+   "rows_B": 15879,
+   "without_games": 138
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "22": {
+  "type": "neither",
+  "D": -0.0066885543682869775,
+  "rule": ">= 0.01",
+  "interval90": [
+   -0.0156081899566423,
+   0.0021493629961270152
+  ],
+  "rows": {
+   "units": 122,
+   "rows_A": 14119,
+   "rows_B": 24823
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "23": {
+  "type": "cause",
+  "D": 0.04097318871056409,
+  "rule": ">= 0.1",
+  "interval90": [
+   0.00790727169447296,
+   0.0744530356824723
+  ],
+  "rows": {
+   "units": 173,
+   "rows_A": 7280,
+   "rows_B": 27543,
+   "backup_games": 625
+  },
+  "join_fail": 0.0003,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "24": {
+  "type": "size",
+  "D": 0.0005240715758772299,
+  "rule": "> 0.015",
+  "interval90": [
+   -0.006663884287607381,
+   0.007746897271038376
+  ],
+  "rows": {
+   "rows_A": 17293,
+   "rows_B": 18300,
+   "rows_A_used": 17293,
+   "rows_B_used": 18300
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "25": {
+  "type": "cause",
+  "D": -0.565225516751787,
+  "rule": "<= -0.3",
+  "interval90": [
+   -0.7094614626422628,
+   -0.43123547517400956
+  ],
+  "rows": {
+   "games": 2115,
+   "rows_A": 10976,
+   "rows_B": 21150
+  },
+  "join_fail": 0.0,
+  "verdict": "TRUE",
+  "close": false
+ },
+ "26": {
+  "type": "size",
+  "D": 0.06759926696624953,
+  "rule": "> 0.03",
+  "interval90": [
+   0.06272455457198602,
+   0.07224152183275671
+  ],
+  "rows": {
+   "rows_A": 20900,
+   "rows_B": 56711,
+   "rows_A_used": 20900,
+   "rows_B_used": 56711
+  },
+  "join_fail": 0.0,
+  "verdict": "TRUE",
+  "close": false
+ },
+ "27": {
+  "type": "cause",
+  "D": -0.006559320357931377,
+  "rule": ">= 0.015",
+  "interval90": [
+   -0.012411402528056394,
+   -0.000480671128747299
+  ],
+  "rows": {
+   "units": 214,
+   "rows_A": 9935,
+   "rows_B": 49371,
+   "without_games": 452
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "28": {
+  "type": "neither",
+  "D": -0.010284833873033984,
+  "rule": ">= 0.02",
+  "interval90": [
+   -0.01815450657707055,
+   -0.003444155839763801
+  ],
+  "rows": {
+   "rows_A": 15071,
+   "rows_B": 84434,
+   "rows_A_used": 15002,
+   "rows_B_used": 83180
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "29": {
+  "type": "cause",
+  "D": 0.03392351835735997,
+  "rule": ">= 0.1",
+  "interval90": [
+   -0.009835834252781306,
+   0.07570800824298435
+  ],
+  "rows": {
+   "units": 134,
+   "rows_A": 4638,
+   "rows_B": 34570,
+   "without_games": 193
+  },
+  "join_fail": 0.0002,
+  "verdict": "FALSE",
+  "close": false
+ },
+ "30": {
+  "type": "size",
+  "D": -0.03819720130360947,
+  "rule": "> 0.05",
+  "interval90": [
+   -0.062176518987796504,
+   -0.011015736388431625
+  ],
+  "rows": {
+   "rows_A": 3211,
+   "rows_B": 1610,
+   "rows_A_used": 3211,
+   "rows_B_used": 1610
+  },
+  "join_fail": 0.0,
+  "verdict": "FALSE",
+  "close": false
+ }
+}
