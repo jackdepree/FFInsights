@@ -1130,7 +1130,7 @@ projects:
   - id: player-or-team
     name: Player or team (the VOE and WAR split)
     phase: 1
-    status: idea  # kickoff written 2026-12-24; waits for the CEO's hunches
+    status: idea  # kickoff written 2026-12-24; the CEO's first hunches logged 2026-12-25 (H343 to H346), untested
     horizon: now
     cadence: [retrospective]
     depends_on: [voe, war, known-truths, participation-late]

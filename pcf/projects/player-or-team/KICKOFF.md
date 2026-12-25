@@ -1,6 +1,6 @@
 # Player or team: kickoff
 
-**Status:** kickoff, 2026-12-24. The CEO: "Yes we can point voe and war at the fake league first. Yes we can start with defenders." No code yet: the CEO's hunches come first.
+**Status:** kickoff, 2026-12-24. The CEO: "Yes we can point voe and war at the fake league first. Yes we can start with defenders." No code yet. The CEO's first hunches came 2026-12-25 (H343 to H346).
 
 **The question:** how much of a defender's value is his, and how much is the team around him? It serves VOE and WAR, "the most black box-like product we have".
 
@@ -38,6 +38,22 @@ So "who was on the field, and what the play was worth" can't split a player from
 4. A map of which jobs can be split at all. "Can't be split" counts as an answer.
 
 **Claude's odds:** some method beats the bar at the split in the fake league, 45%; it then forecasts real movers better, 20% (pass rush already keeps 94%, which leaves little room); the map finds at least one defensive job we can split and one we can't, 70%.
+
+## The CEO's picks, 2026-12-25 (H343 to H346)
+> "I am 30% confident that yards per route run, separation, and depth of target follow a receiver the most. I am 20% confident that target share, screen share, and drop share follow the receiver the least. I am 30% confident that pressure rate, qb hit rate, and snap share of pass plays follow the pass rusher the most. I am 25% confident that sacks, time to throw, and tackles for loss follow the pass rusher the least."
+
+**The fixed lists, set before anything is measured:**
+- **Receivers (WR and TE):** yards per route run, separation, depth of target, target share, screen share, drop share, yards per target, yards per catch, 20+ yard catch rate, cushion, share of receiving yards, catch rate.
+- **Pass rushers (linemen, and outside linebackers who mostly rush):** pressure rate, QB hit rate, share of his team's pass-play snaps, sacks, time to throw, tackles for loss, tackles, how often he rushes when he's on the field.
+
+**How it's read:** the correlation between his last season on the old team and his first on the new one, 2016-2024, on the same players where the sources allow. Also reported: the share of the stay-put repeat that survives the move (so a stat that's just noisy isn't mistaken for the team's), the numbers inside each position, and how many of the three are exactly in the top or bottom three.
+
+**Our readings of three terms (the CEO can change them before the test):**
+- *Drop share:* his part of his team's drops. Drops per catchable ball is shown beside it.
+- *Time to throw:* how long the QB held the ball on dropbacks this rusher was on the field for. We have no free timing of the rusher himself.
+- *Screen share:* the part of his own targets that are screens.
+
+Receivers' screen share, separation, yards per route run and the other passing-yard stats are still unread in the grid model's sealed part, so those are fresh. The rest was partly seen; each hunch's row says what.
 
 ## What we need from the CEO
 When a good defender changes teams, what goes with him and what stays behind?
