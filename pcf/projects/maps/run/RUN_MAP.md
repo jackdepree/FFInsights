@@ -1,6 +1,6 @@
-# The run map (draft for the CEO's corrections, 2026-12-24)
+# The run map (frozen 2026-12-24)
 
-**Status:** draft. It freezes after the CEO corrects it, and then its exam opens ([`EXAM_RULES.md`](EXAM_RULES.md); the writer hasn't seen the questions). Written from the CEO's account ([`CEO_ACCOUNT.md`](CEO_ACCOUNT.md)) and findings we already had. No new test was run for it.
+**Status:** frozen 2026-12-24, no corrections (the CEO: "Seems like the run page is right."). Not a word changes until its exam is scored ([`EXAM_RULES.md`](EXAM_RULES.md); the writer hasn't seen the questions). Written from the CEO's account ([`CEO_ACCOUNT.md`](CEO_ACCOUNT.md)) and findings we already had. No new test was run for it.
 
 ## In one line
 **Our best reading: the front mostly decides whether a run dies, the line how far the back gets untouched, and the back what he adds after contact.** Any one change moves a team's running only a little, and most of a single run can't be explained before the snap.

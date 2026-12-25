@@ -17,3 +17,12 @@
 2. The answers are computed by a session that hasn't read the page.
 3. Fresh readers give their chances: with the page, with a summary of the lists of the same length, and with nothing.
 4. The page wins if its readers' forecasts beat the summary's, with an interval over the questions.
+
+## The scoring, fixed 2026-12-24 before any answer or forecast
+
+- **Six fresh Sonnet readers, two an arm:** the frozen page; a summary of the lists; nothing. Each sees the 30 claims and its own material only, and gives every claim a chance from 1% to 99%.
+- **The summary** is written by a session that sees neither the page nor the claims, from `FINDINGS.md`, `HUNCHES.md`, `IDEAS.md`, `KNOWLEDGE.md` and `CONSISTENCY.md`, within 5% of the page's length.
+- **The answers** come from the session that wrote the claims (it hasn't read the page), by the rules it already wrote. A claim whose rule can't be run is dropped for every arm, with the reason. The answers aren't shown to the readers or the strategy chat until all six forecasts are in.
+- **The score:** each arm's chances are the average of its two readers. Squared error a claim, averaged. The interval is 90%, resampling claims.
+- **The page wins** if it beats the summary and the interval leaves zero. **It loses** if its error is the same or worse. Better but not clear is **unclear**, and doesn't count toward the two losses that stop the pages.
+- **Also printed, no verdict:** each arm against always saying 50%, the page against nothing, the cause claims and the size claims apart, and how far each pair of readers disagree. With 30 claims only a large gap can be clear.
