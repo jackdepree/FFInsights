@@ -37,7 +37,7 @@ Runs-only tackles for loss, from `ideas_rebuild.py` (`values(tables(P1))["run_d"
 - **The VOE fix in the gate:** replace `Pv`'s run-defense points with runs-only points (V1 x the published points per unit), as `ideas_rebuild.py` does, rewritten here.
 
 ## The causal check
-- **Front defenders:** DL and LB. **A regular's missed game:** `pcf.experts.war.sizing.absences` (50%+ of the snaps over the three games before, none this game, week 4 on), and he is on that team's weekly roster that week (so a trade or cut isn't an absence).
+- **Front defenders:** DL and LB. **A regular's missed game:** `pcf.experts.war.sizing.absences` (60%+ of the snaps over the three games before, the war build's own threshold; none this game; week 4 on), and he is on that team's weekly roster that week (so a trade or cut isn't an absence).
 - **Predicted loss:** his run value from last season x his share over those three games, against an average player (0). Players with no value last season are left out.
 - **Outcome:** the defense's run success over expected that game, less its team-season mean. The slope of outcome on prediction is 1 if the value is right, 0 if it says nothing.
 - **Placebo:** each real absence moved to a random game he did play, same team and season (1,000 draws). The result is the real slope less the placebo's mean; its range comes from resampling teams. The war build's placebo (the game before) is reported too.
