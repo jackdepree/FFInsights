@@ -1,0 +1,27 @@
+stat,position,question,logged,ours,gap,part,logged_in
+targets per route,WR,within,0.7,0.64,-0.06,train,stabilization `tprr`
+targets per route,WR,next,0.62,0.68,0.06,train,stabilization `tprr`
+depth of target,WR,within,0.69,0.64,-0.05,train,stabilization `adot`
+depth of target,WR,next,0.62,0.68,0.06,train,stabilization `adot`
+deep-target rate,WR,within,0.42,0.48,0.06,train,opportunity-quality deep-target share
+deep-target rate,WR,next,0.45,0.6,0.15,train,opportunity-quality deep-target share
+catch rate,WR,within,0.34,0.31,-0.03,train,skill-over-expected build
+catch rate,WR,next,0.35,0.45,0.1,train,skill-over-expected build
+sack rate (QB),QB,within,0.5,0.36,-0.14,train,stabilization `sack`
+sack rate (QB),QB,next,0.42,0.44,0.02,train,stabilization `sack`
+completion over expected,QB,within,0.5,0.4,-0.1,train,stabilization `cpoe`
+completion over expected,QB,next,0.46,0.4,-0.06,train,stabilization `cpoe`
+scramble rate,QB,within,0.79,0.68,-0.11,train,stabilization `scramble`
+scramble rate,QB,next,0.78,0.77,-0.01,train,stabilization `scramble`
+QB depth of throw,QB,within,0.54,0.46,-0.08,train,stabilization `qb_adot`
+QB depth of throw,QB,next,0.38,0.46,0.08,train,stabilization `qb_adot`
+yards after contact per carry,RB,within,0.33,0.16,-0.17,tune,stabilization `yaco`
+yards after contact per carry,RB,next,0.27,0.21,-0.06,tune,stabilization `yaco`
+YAC over expected per catch,WR,within,0.25,0.22,-0.03,tune,stabilization `yac_oe`
+YAC over expected per catch,WR,next,0.24,0.38,0.14,tune,stabilization `yac_oe`
+no-huddle rate,TEAM_O,within,0.89,0.89,-0.0,train,"pace, every snap"
+no-huddle rate,TEAM_O,next,0.56,0.73,0.17,train,"pace, every snap"
+pass rate over expected,TEAM_O,within,0.77,0.74,-0.03,train,"pace, PROE every play"
+pass rate over expected,TEAM_O,next,0.46,0.51,0.05,train,"pace, PROE every play"
+plays per game,TEAM_O,within,0.35,0.34,-0.01,train,pace
+plays per game,TEAM_O,next,0.38,0.27,-0.11,train,pace

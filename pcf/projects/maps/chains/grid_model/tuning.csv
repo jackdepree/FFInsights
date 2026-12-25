@@ -1,0 +1,43 @@
+way,model,error,gain,lo,hi,setting,chosen,noise_floor,cells
+cold,rival,0.07230,0.00000,0.00000,0.00000,"",false,0.00224,737
+cold,mean,0.07230,0.00000,0.00000,0.00000,{},false,0.00224,737
+cold,ridge,0.04085,0.03145,0.00944,0.04586,"{""lam"": 30}",true,0.00224,737
+cold,completion,0.03907,0.03324,0.00670,0.05047,"{""k"": 1, ""lam"": 3}",false,0.00224,737
+cold,network,0.03622,0.03609,0.01229,0.05395,"{""hidden"": 16, ""decay"": 0.1, ""epochs"": 500}",false,0.00224,737
+cold:within,mean,0.13500,0.00000,,,"",false,,167
+cold:within,ridge,0.05594,0.07906,,,"",true,,167
+cold:within,completion,0.05078,0.08422,,,"",false,,167
+cold:within,network,0.04024,0.09476,,,"",false,,167
+cold:next,mean,0.05829,0.00000,,,"",false,,161
+cold:next,ridge,0.02661,0.03168,,,"",true,,161
+cold:next,completion,0.02588,0.03241,,,"",false,,161
+cold:next,network,0.03514,0.02315,,,"",false,,161
+cold:moved,mean,0.06387,0.00000,,,"",false,,93
+cold:moved,ridge,0.03165,0.03222,,,"",true,,93
+cold:moved,completion,0.03612,0.02775,,,"",false,,93
+cold:moved,network,0.04016,0.02371,,,"",false,,93
+cold:inherit,mean,0.02182,0.00000,,,"",false,,150
+cold:inherit,ridge,0.01547,0.00634,,,"",true,,150
+cold:inherit,completion,0.01702,0.00480,,,"",false,,150
+cold:inherit,network,0.01801,0.00381,,,"",false,,150
+cold:forecast,mean,0.04834,0.00000,,,"",false,,166
+cold:forecast,ridge,0.04687,0.00147,,,"",true,,166
+cold:forecast,completion,0.04485,0.00349,,,"",false,,166
+cold:forecast,network,0.03889,0.00945,,,"",false,,166
+warm,rival,0.03817,0.00000,0.00000,0.00000,"",false,0.00245,409
+warm,mean,0.04456,-0.00640,-0.01395,0.00065,{},false,0.00245,409
+warm,ridge,0.03872,-0.00055,-0.00742,0.00339,"{""lam"": 3}",false,0.00245,409
+warm,completion,0.04167,-0.00351,-0.00994,0.00558,"{""k"": 3, ""lam"": 10, ""lam_z"": 1}",false,0.00245,409
+warm,network,0.03034,0.00783,0.00087,0.01200,"{""hidden"": 64, ""decay"": 3.0, ""epochs"": 150}",true,0.00245,409
+warm:moved,mean,0.06387,-0.05171,,,"",false,,93
+warm:moved,ridge,0.02149,-0.00933,,,"",false,,93
+warm:moved,completion,0.03494,-0.02278,,,"",false,,93
+warm:moved,network,0.01824,-0.00608,,,"",true,,93
+warm:inherit,mean,0.02182,-0.00453,,,"",false,,150
+warm:inherit,ridge,0.01694,0.00034,,,"",false,,150
+warm:inherit,completion,0.01705,0.00024,,,"",false,,150
+warm:inherit,network,0.01459,0.00270,,,"",true,,150
+warm:forecast,mean,0.04834,0.00194,,,"",false,,166
+warm:forecast,ridge,0.04939,0.00089,,,"",false,,166
+warm:forecast,completion,0.05123,-0.00095,,,"",false,,166
+warm:forecast,network,0.03799,0.01229,,,"",true,,166

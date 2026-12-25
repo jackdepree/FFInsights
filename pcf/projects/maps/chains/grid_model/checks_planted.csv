@@ -1,0 +1,13 @@
+way,check,model,gain_true,gain_shuffled,recovered_step,recovered_shuffled
+cold,"shuffled, real cells",ridge,0.03145,-0.00609,,
+cold,"shuffled, real cells",completion,0.03324,-0.00965,,
+cold,"shuffled, real cells",network,0.03609,-0.03282,,
+cold,planted,ridge,0.03903,-0.00963,0.28507,0.01267
+cold,planted,completion,0.03877,-0.00981,0.26002,0.01083
+cold,planted,network,0.04513,-0.02523,0.31806,0.02156
+warm,"shuffled, real cells",ridge,-0.00055,-0.00055,,
+warm,"shuffled, real cells",completion,-0.00351,-0.00293,,
+warm,"shuffled, real cells",network,0.00783,-0.00650,,
+warm,planted,ridge,-0.00197,-0.00197,0.08178,-0.01472
+warm,planted,completion,0.03786,0.01162,0.21884,0.01108
+warm,planted,network,0.04543,0.01123,0.28072,0.08600
