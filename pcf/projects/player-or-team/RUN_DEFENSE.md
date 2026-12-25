@@ -22,6 +22,13 @@ The CEO now reads Williams as **a good run defender on a bad run defense**, not 
 
 Two claims from the same message are H357 (offenses run away from a strong tackle) and H358 (shooting gaps leaves a hole). Both wait for the CEO's confidence.
 
+## What makes a linebacker, if not the tackles (the CEO, 2026-12-25)
+| Driver | The CEO's sign of it | Credit | Here |
+|---|---|---|---|
+| Linebacker reads | "High solo stop rate in two-high safety shells (6-man boxes) where no extra defender is rolled down." | High LB credit | H359, with the box count (no shells on runs) |
+| The play call | "Spikes in tackles for loss occurring specifically on 5+ man blitzes or defensive line stunt snaps." | Split: scheme / LB | Not testable: free data has no blitz or stunt on run plays |
+| Safety help | "Tackles made 1-2 yards off the line on outside zone runs where a safety set the outside edge first." | (cut off in the message) | H360, with the box count (it doesn't say who came down) |
+
 ## Seen before these rules
 | | Published | Runs only |
 |---|---|---|

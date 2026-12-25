@@ -17,7 +17,7 @@ Seen before the test: Chris Jones ranks 4th to 39th on a run-only rating in 2016
 **The CEO's counterexamples** (2026-12-25): "Nakobe Dean (Las Vegas Raiders) and Arvell Reese (New York Giants) are the clearest 2026 counterexamples to Nick Bolton—high-impact linebackers who generate unassisted tackles and backfield disruption behind porous defensive fronts." Our tests stop at 2024, so Reese can't be looked at, and Dean only in Philadelphia.
 
 ## Result (2026-12-25, after the rules above were committed)
-**Proposed: held, small.** With his team's best run-defending tackle on the field, a linebacker makes 3.6% more stops a run snap (90% +0.4% to +7.1%). That is 8.8 stops per 100 runs instead of 8.5. 353 linebacker-seasons.
+**Held, small** (closed 2026-12-25). With his team's best run-defending tackle on the field, a linebacker makes 3.6% more stops a run snap (90% +0.4% to +7.1%). That is 8.8 stops per 100 runs instead of 8.5. 353 linebacker-seasons.
 
 | Beside it | Lift |
 |---|---|
