@@ -17,3 +17,5 @@
 1, then 2. 3 can go any time. The CEO's take on receivers comes before any build.
 
 **Later the same day:** the CEO picked receivers. Credit for earning throws (I1241) is dropped: WAR already has it. See [`RECEIVERS.md`](RECEIVERS.md).
+
+**I1116 is tested: a tie.** VOE and WAR keep their receiver values. What is left on receivers is the CEO's: gravity, clear-outs and blocking (H361 to H363).
