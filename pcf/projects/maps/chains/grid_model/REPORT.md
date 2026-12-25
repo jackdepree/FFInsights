@@ -1,6 +1,6 @@
 # The grid model: tuning results and frozen forecasts (angle 1)
 
-2026-12-25. Rules: [`../MODEL_RULES.md`](../MODEL_RULES.md). Method: [`METHOD.md`](METHOD.md). **The final part has not been scored.** A forecast is not a finding, and nothing here goes in a shared list.
+2026-12-25. Rules: [`../MODEL_RULES.md`](../MODEL_RULES.md). Method: [`METHOD.md`](METHOD.md). **Written before scoring; the final result is in [`RESULT.md`](RESULT.md).** A forecast is not a finding, and nothing here goes in a shared list.
 
 ## In one paragraph
 On stats held back for tuning, a model that knows only how a stat is spelled (position, what it counts, per what, how many other people's decisions sit inside it) guesses whether it repeats, travels and forecasts much better than the position's average. When it's also told the easy answers, it beats the straight-line rule by less, and only the small network does. Both are tuning results, with settings picked on the same stats they're quoted on. The frozen final forecasts are the test.

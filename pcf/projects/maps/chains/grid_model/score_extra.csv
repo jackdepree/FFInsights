@@ -1,0 +1,47 @@
+way,rival,reading,part,cells,families,rival_error,error,gain,lo,hi,side
+cold,rival,all,all final,728,8,0.04329,0.02049,0.02279,-0.00130,0.04053,
+cold,rival,without passyards,all final,339,7,0.02781,0.02658,0.00122,-0.00203,0.01457,
+cold,rival,question,within,159,8,0.07808,0.03075,0.04732,0.00545,0.07280,
+cold,rival,question,next,155,8,0.04856,0.02045,0.02811,-0.00032,0.04586,
+cold,rival,question,moved,108,6,0.05809,0.02872,0.02937,-0.00172,0.05351,
+cold,rival,question,inherit,147,8,0.01624,0.01535,0.00089,-0.00192,0.00498,
+cold,rival,question,forecast,159,8,0.02281,0.01347,0.00933,-0.02042,0.02514,
+cold,rival,family,boxcount,16,,,,0.02656,,,ahead
+cold,rival,family,fourth,24,,,,0.01223,,,ahead
+cold,rival,family,passdefense,105,,,,-0.00384,,,behind
+cold,rival,family,passyards,389,,,,0.04421,,,ahead
+cold,rival,family,playdesign,39,,,,0.00534,,,ahead
+cold,rival,family,pressure,125,,,,-0.00180,,,behind
+cold,rival,family,separation,18,,,,0.02297,,,ahead
+cold,rival,family,timethrow,12,,,,,,,ahead
+cold,rival,families ahead,6 of 8,728,,,,,,,
+cold,rival2,all,all final,728,8,0.03360,0.02049,0.01310,-0.00271,0.02380,
+cold,rival2,without passyards,all final,339,7,0.02703,0.02658,0.00045,-0.00372,0.01223,
+cold,rival2,question,within,159,8,0.05626,0.03075,0.02550,0.00669,0.03770,
+cold,rival2,question,next,155,8,0.03641,0.02045,0.01596,0.00215,0.02437,
+cold,rival2,question,moved,108,6,0.04730,0.02872,0.01858,0.00403,0.02848,
+cold,rival2,question,inherit,147,8,0.01614,0.01535,0.00079,-0.00291,0.00535,
+cold,rival2,question,forecast,159,8,0.01968,0.01347,0.00620,-0.01952,0.02051,
+cold,rival2,family,boxcount,16,,,,0.03164,,,ahead
+cold,rival2,family,fourth,24,,,,-0.00012,,,behind
+cold,rival2,family,passdefense,105,,,,-0.00602,,,behind
+cold,rival2,family,passyards,389,,,,0.02566,,,ahead
+cold,rival2,family,playdesign,39,,,,0.00746,,,ahead
+cold,rival2,family,pressure,125,,,,-0.00007,,,behind
+cold,rival2,family,separation,18,,,,0.01622,,,ahead
+cold,rival2,family,timethrow,12,,,,,,,behind
+cold,rival2,families ahead,4 of 8,728,,,,,,,
+warm,rival,all,all final,414,8,0.02239,0.00857,0.01382,0.00439,0.01814,
+warm,rival,without passyards,all final,187,7,0.02040,0.00909,0.01131,0.00403,0.01949,
+warm,rival,question,moved,108,6,0.01267,0.01784,-0.00517,-0.01299,0.00233,
+warm,rival,question,inherit,147,8,0.01742,0.01231,0.00511,0.00426,0.00635,
+warm,rival,question,forecast,159,8,0.02619,0.00531,0.02088,0.00676,0.02773,
+warm,rival,family,boxcount,8,,,,,,,ahead
+warm,rival,family,fourth,12,,,,,,,ahead
+warm,rival,family,passdefense,63,,,,0.00433,,,ahead
+warm,rival,family,passyards,227,,,,0.01637,,,ahead
+warm,rival,family,playdesign,16,,,,0.00124,,,ahead
+warm,rival,family,pressure,71,,,,0.02173,,,ahead
+warm,rival,family,separation,10,,,,,,,ahead
+warm,rival,family,timethrow,7,,,,,,,ahead
+warm,rival,families ahead,8 of 8,414,,,,,,,

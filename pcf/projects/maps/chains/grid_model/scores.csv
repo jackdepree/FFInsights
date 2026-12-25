@@ -1,0 +1,17 @@
+way,cells,n,model,chosen,rival_error,error,noise_floor,gain,lo,hi,shuffled_gain_mean,shuffled_at_least_true
+cold,all final,728,mean,false,0.04329,0.04329,0.00250,0.00000,0.00000,0.00000,,
+cold,all final,728,ridge,true,0.04329,0.02049,0.00250,0.02279,-0.00130,0.04053,-0.00910,0
+cold,all final,728,completion,false,0.04329,0.02303,0.00250,0.02026,-0.00137,0.03603,-0.01222,0
+cold,all final,728,network,false,0.04329,0.02173,0.00250,0.02156,-0.00199,0.03811,-0.03129,0
+cold,never logged,317,mean,false,0.05989,0.05989,0.00273,0.00000,0.00000,0.00000,,
+cold,never logged,317,ridge,true,0.05989,0.01781,0.00273,0.04208,0.01110,0.04919,-0.01140,0
+cold,never logged,317,completion,false,0.05989,0.02100,0.00273,0.03889,0.01194,0.04450,-0.01556,0
+cold,never logged,317,network,false,0.05989,0.01670,0.00273,0.04319,0.00191,0.05089,-0.04677,0
+warm,all final,414,mean,false,0.02239,0.02597,0.00256,-0.00357,-0.01168,0.01070,,
+warm,all final,414,ridge,false,0.02239,0.01585,0.00256,0.00654,-0.00022,0.01081,0.00654,0
+warm,all final,414,completion,false,0.02239,0.01498,0.00256,0.00741,-0.00319,0.01156,0.00013,0
+warm,all final,414,network,true,0.02239,0.00857,0.00256,0.01382,0.00439,0.01814,-0.00102,0
+warm,never logged,180,mean,false,0.02566,0.03914,0.00289,-0.01348,-0.01581,0.00123,,
+warm,never logged,180,ridge,false,0.02566,0.01967,0.00289,0.00599,-0.00685,0.00862,0.00599,0
+warm,never logged,180,completion,false,0.02566,0.01655,0.00289,0.00911,-0.01959,0.01436,-0.00468,0
+warm,never logged,180,network,true,0.02566,0.00961,0.00289,0.01605,-0.00473,0.02059,-0.00689,0
