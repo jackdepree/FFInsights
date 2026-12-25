@@ -46,7 +46,7 @@ Offense +11.85% (+4.89 to +18.74) and defense +6.14% (+2.27 to +10.19) came back
 - **Run yardstick with the pass-rush column too, or with shares of run plays:** same conclusion; nothing beats V1.
 - **V2 without tackle-with-assist:** +1.25 (-1.84 to +4.24), slightly lower than V2.
 - **V3 as separate team columns, published test:** +3.26, and below V0 by -2.88 (-5.12 to -0.90).
-- **Shuffled values** gain -0.94 to +0.04 on average: no hidden leak.
+- **Shuffled values** (20 draws each) gain -1.00 to -0.69 on average: no hidden leak.
 
 ## Planted effects: how much to trust the failures
 - **In the plays.** 20% of linemen and linebackers turned some successful runs into failures while on the field, with no tackle credit.

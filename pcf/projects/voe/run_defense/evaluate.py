@@ -144,11 +144,7 @@ def decisions():
                 rt,
                 sums(
                     on,
-                    rct.shuffled(
-                        {"run_d": v[k].select("gsis_id", "season", "v").sort("season", "gsis_id")},
-                        info,
-                        seed,
-                    ),
+                    shuffle(v[k], info, seed),
                 ),
                 "defense",
                 ["run_d"],
@@ -158,6 +154,20 @@ def decisions():
         print(
             f"   {k}: mean {100 * np.mean(g):+.2f}, 5-95% {100 * np.quantile(g, 0.05):+.2f} to {100 * np.quantile(g, 0.95):+.2f}"
         )
+
+
+def shuffle(v: pl.DataFrame, info: pl.DataFrame, seed: int) -> dict[str, pl.DataFrame]:
+    """`rct.shuffled` in a fixed order, so a seed gives the same draw on every run."""
+    x = v.select("gsis_id", "season", "v").join(
+        info.select("gsis_id", "season", "group"), on=["gsis_id", "season"], how="left"
+    )
+    x = x.sort("season", "group", "gsis_id", nulls_last=True)
+    rng = np.random.default_rng(seed)
+    parts = [
+        g.with_columns(v=pl.Series(rng.permutation(g["v"].to_numpy())))
+        for g in x.partition_by("season", "group", maintain_order=True)
+    ]
+    return {"run_d": pl.concat(parts)}
 
 
 # ---------------------------------------------------------------- planted effects
