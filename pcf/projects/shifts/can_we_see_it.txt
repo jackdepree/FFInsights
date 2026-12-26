@@ -1,0 +1,24 @@
+seasons 2016-2024; 285 men; 10303 man-games; plays off 0.34, first play after he leaves 0.104
+
+| Question | Men | When | Plays | Usual level | Seeable change | Size worth finding | Can we see it? |
+|---|---|---|---|---|---|---|---|
+| H372/3 calls a run | edge | all plays off | 317,427 | 0.383 | 0.005 | 0.03 | yes |
+| H372/3 calls a run | edge | first play off | 252,699 | 0.373 | 0.008 | 0.03 | yes |
+| H372/3 calls a run | interior | all plays off | 323,943 | 0.386 | 0.005 | 0.03 | yes |
+| H372/3 calls a run | interior | first play off | 235,920 | 0.391 | 0.007 | 0.03 | yes |
+| H373 inside, of runs | edge | all plays off | 121,563 | 0.532 | 0.008 | 0.03 | yes |
+| H373 inside, of runs | edge | first play off | 94,342 | 0.532 | 0.012 | 0.03 | yes |
+| H373 inside, of runs | interior | all plays off | 125,181 | 0.521 | 0.007 | 0.03 | yes |
+| H373 inside, of runs | interior | first play off | 92,283 | 0.521 | 0.012 | 0.03 | yes |
+| H373 no-huddle | edge | all plays off | 317,427 | 0.097 | 0.004 | 0.02 | yes |
+| H373 no-huddle | edge | first play off | 252,699 | 0.089 | 0.005 | 0.02 | yes |
+| H373 no-huddle | interior | all plays off | 323,943 | 0.097 | 0.003 | 0.02 | yes |
+| H373 no-huddle | interior | first play off | 235,920 | 0.085 | 0.004 | 0.02 | yes |
+| H374 pressure | edge | all plays off | 180,480 | 0.292 | 0.007 | 0.03 | yes |
+| H374 pressure | interior | all plays off | 183,019 | 0.289 | 0.006 | 0.03 | yes |
+| H374 seconds to throw | edge | all plays off | 175,048 | 2.709 | 0.015 | 0.05 | yes |
+| H374 seconds to throw | interior | all plays off | 177,657 | 2.711 | 0.013 | 0.05 | yes |
+| H374 five or more rushers | edge | all plays off | 194,339 | 0.278 | 0.006 | 0.03 | yes |
+| H374 five or more rushers | interior | all plays off | 197,145 | 0.270 | 0.005 | 0.03 | yes |
+| H375 yards a run | edge | all plays off | 121,563 | 3.978 | 0.084 | 0.2 | yes |
+| H375 yards a run | interior | all plays off | 125,181 | 4.010 | 0.073 | 0.2 | yes |
