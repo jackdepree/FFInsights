@@ -1,0 +1,14 @@
+id: KIT-I1299
+question: "Does the offense's EPA a dropback fall more when one of VOE's top 40 receivers or tight ends sits than when another does?"
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/2c08e72bb3665ffc/table.parquet
+side: o
+groups: [wr, te]
+label: {column: voe, top: 40}
+outcome: epa
+filter: pass
+hold: [situation]
+seasons: {test: [2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.02
+odds: {claude: 0.3, middle: -0.02, range: [-0.05, 0.015]}

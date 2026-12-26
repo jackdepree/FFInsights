@@ -12,3 +12,4 @@ hold: [situation, offense]
 seasons: {test: [2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
 effect: 0.03
 odds: {claude: 0.25, middle: 0.03, range: [-0.01, 0.06]}
+closed: "can't see it: the planted check found its effect 32% of the time (needs 60%); these starters rarely sit"
