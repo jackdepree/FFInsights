@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """H369 (CREDIT_DEEPER_RULES.md, D): what a top receiver gives beyond his targets, in four parts.
 `plant` never shows a real answer: it shuffles which games he missed, then adds a known effect.
-`real` waits for the CEO's confidence."""
+`real` was first run 2026-12-26, after the CEO's 25%."""
 
 import glob
 import sys
@@ -96,4 +96,10 @@ if __name__ == "__main__":
                 W.append(q[1] - q[0])
             print(lab, "| found", dict(zip(CH, np.round(np.mean(E, 0)[:4], 2), strict=True)), "| range width", np.round(np.mean(W, 0)[:4], 1), {v: V.count(v) for v in ("held", "unclear", "failed")}, flush=True)
     if sys.argv[1] == "real":
-        sys.exit("H369 waits for the CEO's confidence")
+        a, b = parts(g, "out"), parts(g, "before")
+        print("team-seasons out", len(a), "| fake date", len(b))
+        for lab, r in (("loss without him, less the fake date (decides)", judge(a, b, 4000)), ("loss without him", judge(a, None, 4000)), ("the game before (fake date)", judge(b, None, 4000))):
+            e, q, order, v = r
+            print("\n" + lab, "|", v, "| neighbors in order", np.round(order, 2))
+            for i, k in enumerate([*CH, "own early targets", "all"]):
+                print(f"  {k:18s} {e[i]:+.2f} ({q[0, i]:+.2f} to {q[1, i]:+.2f})")
