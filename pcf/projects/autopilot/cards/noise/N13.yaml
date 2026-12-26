@@ -1,0 +1,13 @@
+id: KIT-NOISE13
+question: Does a column of pure noise improve next game's targets plus carries? It can't.
+kind: columns
+target: {table: outputs/autopilot/tables/player-opps/2f48e9892517e765/table.parquet, key: [gsis_id, game_id], y: opps, kickoff: kickoff, as_of: as_of}
+baseline: [opps_ship]
+add:
+  - {name: noise13}
+model: {by: pos}
+seasons: {train_from: 2019, test: [2020, 2021, 2022, 2023, 2024], exam: []}
+unit: week
+shuffle_within: [season, week, pos]
+effect: 0.005
+odds: {claude: 0.05, middle: 0.0, range: [-0.001, 0.001]}

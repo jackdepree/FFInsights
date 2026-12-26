@@ -1,0 +1,18 @@
+id: KIT-F1170
+question: Does letting WAR's two readers' weights bend with how well we know the lineup (a gate between VOE and WAR) improve the forecast?
+kind: columns
+target: {table: outputs/autopilot/tables/war-units/6c997e7a671336e3/table.parquet, key: [game_id, team, side], y: uvg, kickoff: kickoff, as_of: as_of}
+baseline: [uv0, std, Pv, Pg, P820, upd]
+add:
+  - {name: Pv_cumL, product: [Pv, cumL]}
+  - {name: Pv_known, product: [Pv, known]}
+  - {name: Pv_stay, product: [Pv, stay]}
+  - {name: Pg_cumL, product: [Pg, cumL]}
+  - {name: Pg_known, product: [Pg, known]}
+  - {name: Pg_stay, product: [Pg, stay]}
+model: {side_dummy: true}
+seasons: {train_from: 2018, test: [2021, 2022, 2023, 2024], exam: []}
+unit: team
+shuffle_within: [season, week, side]
+effect: 0.005
+odds: {claude: 0.05, middle: 0.0004, range: [-0.0016, 0.0023], known: true}
