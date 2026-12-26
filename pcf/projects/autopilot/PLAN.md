@@ -33,6 +33,8 @@
 
 **Claude's odds:** 45% that it passes the stop rule. 75% that it settles at least 15 of the 124 open "couldn't tell" results.
 
+**Card rule (the review, 2026-12-26):** the effect size is the middle of the card's written odds, fixed when committed; a stopped card is closed ([`REVIEW.md`](REVIEW.md)).
+
 ## Build order
 1. The shared test kit, proven on four results we already know: two that held (F1171, F1050) and two that didn't (F1170, F1172).
 2. The ranked gap list.
