@@ -2,6 +2,8 @@
 function for real and simulated games. `epa_home` is our points-value of each play (home's side),
 `game_stats` gives one row a game, `measures` turns any set of game rows into the 41 numbers."""
 
+# ruff: noqa: E501, B026
+
 from __future__ import annotations
 
 import numpy as np
@@ -12,7 +14,6 @@ from pcf.composites.game_simulator.records import (
     FG,
     KNEEL,
     PASS,
-    PEN,
     PUNT,
     RUN,
     SPIKE,
@@ -26,7 +27,9 @@ CHECKS = {
     "Scores": ["total_mean", "total_sd", "margin_size", "by3", "by7", "blowout"],
     "Comebacks": [f"{w}_{k}" for w in ("half", "q4") for k in (3, 7, 10, 14, 17)],
     "Drives": [f"end_{e}" for e in ENDS] + ["drive_plays", "drive_minutes", "drives_game"],
-    "Big plays and turnovers": [f"{w}_{m}" for w in ("big", "tov") for m in ("mean", "bunch", "none", "many")],
+    "Big plays and turnovers": [
+        f"{w}_{m}" for w in ("big", "tov") for m in ("mean", "bunch", "none", "many")
+    ],
     "Late game": [f"{s}_{m}" for s in ("lead", "trail") for m in ("run", "nohuddle", "seconds")],
     "Halftime": ["halftime"],
 }
@@ -105,7 +108,13 @@ def game_stats(ev: pl.DataFrame) -> pl.DataFrame:
             m.sum().alias(f"{s}_n"), (m & c("kind").is_in([RUN, KNEEL])).sum().alias(f"{s}_runs"), (m & rp).sum().alias(f"{s}_rp"),
             (m & rp & (c("no_huddle") == 1)).sum().alias(f"{s}_nh"), c("dt").cast(pl.Int32).filter(m & rp).sum().alias(f"{s}_used")]  # fmt: skip
     lg = late.group_by("sim").agg(aggs)
-    return g.join(dg, on="sim", how="left").join(bg, on="sim").join(lg, on="sim", how="left").fill_null(0).sort("sim")
+    return (
+        g.join(dg, on="sim", how="left")
+        .join(bg, on="sim")
+        .join(lg, on="sim", how="left")
+        .fill_null(0)
+        .sort("sim")
+    )
 
 
 def measures(g: pl.DataFrame) -> dict[str, float]:
@@ -116,7 +125,11 @@ def measures(g: pl.DataFrame) -> dict[str, float]:
     size = np.abs(m)
     out["total_mean"], out["total_sd"] = col["total"].mean(), col["total"].std()
     out["margin_size"] = size.mean()
-    out["by3"], out["by7"], out["blowout"] = (size == 3).mean(), (size == 7).mean(), (size >= 17).mean()
+    out["by3"], out["by7"], out["blowout"] = (
+        (size == 3).mean(),
+        (size == 7).mean(),
+        (size >= 17).mean(),
+    )
     for w, lead in (("half", col["half_margin"]), ("q4", col["q4_margin"])):
         for k in (3, 7, 10, 14, 17):
             behind = np.abs(lead) >= k
@@ -161,5 +174,3 @@ def give_back(col: dict[str, np.ndarray]) -> dict[str, float]:
     d = float(a @ a)
     own, allow = float(a @ mine / d), float(-(a @ theirs) / d)
     return {"total": own + allow, "lead": own, "allow": allow}
-
-

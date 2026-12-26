@@ -37,7 +37,10 @@ def rating(table: pl.DataFrame, season: int, team: str, week: int) -> tuple[floa
     a = table.filter(c("season") == season, c("team") == team, c("week") < week)
     b = table.filter(c("season") == season - 1, c("team") == team)
     w = a.height + LAST_WEIGHT * b.height + SHRINK
-    off, dfn = (float(((a[k] - mean).sum() + LAST_WEIGHT * (b[k] - mean).sum()) / w) for k in ("offv", "defv"))
+    off, dfn = (
+        float(((a[k] - mean).sum() + LAST_WEIGHT * (b[k] - mean).sum()) / w)
+        for k in ("offv", "defv")
+    )
     return off, dfn
 
 

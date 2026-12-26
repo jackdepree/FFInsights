@@ -7,6 +7,8 @@ ratings; strip=elo:s or elorate:s take the copied game's own strength out; soft=
 latestrip=0 leaves the strength in on late plays; half=a:b the pull-back after halftime; h1=N seconds of the first half drawn by the exact clock;
 deep=1 a cell of its own inside the own 5."""
 
+# ruff: noqa: E501, B023
+
 from __future__ import annotations
 
 import os
@@ -128,7 +130,9 @@ def source_strength(d: Data, cfg: Config, season: int, cal: dict, vault: bool) -
     if cfg.strip is None:
         return None
     mode, strength = cfg.strip
-    pool = d.records.filter(c("season").is_between(season - 6, season - 1)).select("game_id", "season", "off")
+    pool = d.records.filter(c("season").is_between(season - 6, season - 1)).select(
+        "game_id", "season", "off"
+    )
     per_game = d.games.select("game_id", "gap")
     if mode == "elorate":
         parts = []
@@ -195,7 +199,9 @@ def calibrate(spec: str, season: int) -> dict:
     pool = make_pool(d, plain, season)
     out = {}
     for label, t in (("zero", 0.0), ("up", 0.1)):
-        ev = simulate(pool, np.full(CAL_GAMES, t), seed=10_000 + season, opts=Options(late_min=cfg.late or 25))
+        ev = simulate(
+            pool, np.full(CAL_GAMES, t), seed=10_000 + season, opts=Options(late_min=cfg.late or 25)
+        )
         v = epa_home(ev, d.ep(season))
         live = ev["kind"].is_in([RUN, PASS, PEN]).to_numpy()
         off = ev["off"].to_numpy()
@@ -258,7 +264,11 @@ def season_events(spec: str, season: int, seed: int, reps: int, mistake: dict | 
         day = None
         if "day" in mistake:
             day = rng.choice([-1.0, 1.0], (g.size, 2)) * mistake["day"] / cal["kappa"]
-        opts = options(cfg, turnover_extra=mistake.get("turnover", 0.0), late_clock=mistake.get("late_clock", 1.0))
+        opts = options(
+            cfg,
+            turnover_extra=mistake.get("turnover", 0.0),
+            late_clock=mistake.get("late_clock", 1.0),
+        )
         ev = simulate(
             pool, t, seed=np.random.SeedSequence([seed, season, i]).generate_state(1)[0],
             day=day, opts=opts, gap=g,
@@ -277,7 +287,9 @@ def run_season(job: tuple) -> None:
     store.write_frame(sim_name(spec, version, season, seed), pl.concat(stats), vault)
 
 
-def run(specs: list[str], seasons: list[int], versions=("clean",), seeds=(0,), workers: int = 5) -> None:
+def run(
+    specs: list[str], seasons: list[int], versions=("clean",), seeds=(0,), workers: int = 5
+) -> None:
     jobs = [
         (sp, s, v, seed)
         for sp in specs for s in seasons for v in versions for seed in seeds
@@ -285,7 +297,13 @@ def run(specs: list[str], seasons: list[int], versions=("clean",), seeds=(0,), w
     ]  # fmt: skip
     if not jobs:
         return
-    cals = sorted({(j[0], j[1]) for j in jobs if not store.exists(f"cal_{safe(j[0])}_{j[1]}.json", j[1] == 2025)})
+    cals = sorted(
+        {
+            (j[0], j[1])
+            for j in jobs
+            if not store.exists(f"cal_{safe(j[0])}_{j[1]}.json", j[1] == 2025)
+        }
+    )
     with Workers(workers) as w:
         w.starmap(calibrate, cals, chunksize=1)
         w.map(run_season, jobs, chunksize=1)
@@ -296,13 +314,17 @@ def run(specs: list[str], seasons: list[int], versions=("clean",), seeds=(0,), w
 
 def real_stats(season: int) -> pl.DataFrame:
     d, _ = data(season)
-    r = d.records.filter(c("season") == season).with_columns(sim=c("game_id").rank("dense").cast(pl.Int32) - 1)
+    r = d.records.filter(c("season") == season).with_columns(
+        sim=c("game_id").rank("dense").cast(pl.Int32) - 1
+    )
     gap = season_games(d, season)["gap"].to_numpy()  # games sorted by id, as the dense rank is
     return game_stats(r).with_columns(gap=pl.Series(gap))
 
 
 def together(frames: list[pl.DataFrame]) -> pl.DataFrame:
-    return pl.concat([f.with_columns(sim=c("sim").cast(pl.Int64) + i * 10_000_000) for i, f in enumerate(frames)])
+    return pl.concat(
+        [f.with_columns(sim=c("sim").cast(pl.Int64) + i * 10_000_000) for i, f in enumerate(frames)]
+    )
 
 
 def real_window(window: str) -> pl.DataFrame:
@@ -338,7 +360,9 @@ def summary(sim: dict, real: dict, unit: dict) -> dict:
 
 def fake_games(spec: str, window: str, version: str, seed: int) -> pl.DataFrame:
     vault = window == "vault"
-    return together([store.saved_frame(sim_name(spec, version, s, seed), vault) for s in WINDOWS[window]])
+    return together(
+        [store.saved_frame(sim_name(spec, version, s, seed), vault) for s in WINDOWS[window]]
+    )
 
 
 def score(window: str, spec: str, seeds=(0,)) -> dict:
@@ -377,17 +401,31 @@ def keep(new: dict, old: dict) -> tuple[bool, str]:
     ]  # fmt: skip
     drop = old["clear"] - new["clear"]
     better = drop >= 0.5 or (abs(drop) < 0.5 and old["avg"] - new["avg"] >= 0.10)
-    why = f"clear {old['clear']:.1f} -> {new['clear']:.1f}, avg {old['avg']:.2f} -> {new['avg']:.2f}" + (f"; worse: {', '.join(worse)}" if worse else "")
+    why = (
+        f"clear {old['clear']:.1f} -> {new['clear']:.1f}, avg {old['avg']:.2f} -> {new['avg']:.2f}"
+        + (f"; worse: {', '.join(worse)}" if worse else "")
+    )
     return better and not worse, why
 
 
 def show(results: list[dict]) -> str:
     real, unit = units(results[0]["window"])
-    lines = [f"{'measure':20s}{'real':>9s}{'unit':>8s}" + "".join(f"{r['spec'][-24:]:>26s}" for r in results)]
+    lines = [
+        f"{'measure':20s}{'real':>9s}{'unit':>8s}"
+        + "".join(f"{r['spec'][-24:]:>26s}" for r in results)
+    ]
     for check, ms in CHECKS.items():
-        lines.append(f"{check:37s}" + "".join(f"{r['checks'][check]['clear']:>10.1f} clear, avg {r['checks'][check]['avg']:5.2f}" for r in results))
+        lines.append(
+            f"{check:37s}"
+            + "".join(
+                f"{r['checks'][check]['clear']:>10.1f} clear, avg {r['checks'][check]['avg']:5.2f}"
+                for r in results
+            )
+        )
         for m in ms:
             lines.append(f"  {m:18s}{real[m]:9.3f}{unit[m]:8.3f}" + "".join(f"{r['sim'][m]:14.3f}{r['z'][m]:8.1f}{' *' if abs(r['z'][m]) > CLEAR else '  '}  " for r in results))  # fmt: skip
     for r in results:
-        lines.append(f"{r['spec']}: {r['clear']:.1f} clear of {TOTAL_MEASURES} by seed {r['clear_by_seed']}, avg {r['avg']:.2f}; margin sd {r['margin_sd']:.2f}, total sd {r['total_sd']:.2f}; give-back {r['give']['total']:.3f}")
+        lines.append(
+            f"{r['spec']}: {r['clear']:.1f} clear of {TOTAL_MEASURES} by seed {r['clear_by_seed']}, avg {r['avg']:.2f}; margin sd {r['margin_sd']:.2f}, total sd {r['total_sd']:.2f}; give-back {r['give']['total']:.3f}"
+        )
     return "\n".join(lines)

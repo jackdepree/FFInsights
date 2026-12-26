@@ -97,16 +97,26 @@ def _levels_fourth():
     lv = []
     d, f, s, t, o = DIST[0], FIELD[0], SCORE[0], TIME[0], TO[0]
     lv.append((d, f, s, t, o))
-    o = TO[1]; lv.append((d, f, s, t, o))  # noqa: E702
-    s = SCORE[1]; lv.append((d, f, s, t, o))  # noqa: E702
-    t = TIME[1]; lv.append((d, f, s, t, o))  # noqa: E702
-    s = SCORE[2]; lv.append((d, f, s, t, o))  # noqa: E702
-    d = DIST[1]; lv.append((d, f, s, t, o))  # noqa: E702
-    f = FIELD[1]; lv.append((d, f, s, t, o))  # noqa: E702
-    t = T5; lv.append((d, f, s, t, o))  # noqa: E702
-    f = FIELD[2]; lv.append((d, f, s, t, o))  # noqa: E702
-    s = SCORE[3]; lv.append((d, f, s, t, o))  # noqa: E702
-    t = TIME[3]; lv.append((d, f, s, t, o))  # noqa: E702
+    o = TO[1]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    s = SCORE[1]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    t = TIME[1]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    s = SCORE[2]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    d = DIST[1]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    f = FIELD[1]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    t = T5
+    lv.append((d, f, s, t, o))  # noqa: E702
+    f = FIELD[2]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    s = SCORE[3]
+    lv.append((d, f, s, t, o))  # noqa: E702
+    t = TIME[3]
+    lv.append((d, f, s, t, o))  # noqa: E702
     return [[("togo", d), ("yl", f), ("sd", s), ("t", t), ("to", o)] for d, f, s, t, o in lv]
 
 
@@ -126,12 +136,39 @@ LEVELS = [_levels_early(), _levels_fourth(), _levels_kick(), _levels_conv()]
 def _levels_late():
     """Round two, fix 1 (MEASURES2.md): the last 2:00 of the first half, the last 5:00 of the game."""
     dist = [bins([2, 6, 10, 99], 100), bins([6, 99], 100), ONE100]
-    field = [bins([2, 10, 20, 35, 45, 60, 80, 90, 99], 100), bins([10, 35, 60, 99], 100), bins([35, 99], 100), ONE100]
-    score = [sbins([-17, -9, -4, -3, -1, 0, 2, 3, 8, 16, 60]), sbins([-9, -4, -1, 0, 3, 8, 60]), sbins([-9, -1, 0, 8, 60])]
-    secs = [bins([10, 20, 30, 45, 60, 90, 120, 180, 240, 300], 301), bins([30, 60, 120, 180, 300], 301), bins([30, 120, 300], 301)]
+    field = [
+        bins([2, 10, 20, 35, 45, 60, 80, 90, 99], 100),
+        bins([10, 35, 60, 99], 100),
+        bins([35, 99], 100),
+        ONE100,
+    ]
+    score = [
+        sbins([-17, -9, -4, -3, -1, 0, 2, 3, 8, 16, 60]),
+        sbins([-9, -4, -1, 0, 3, 8, 60]),
+        sbins([-9, -1, 0, 8, 60]),
+    ]
+    secs = [
+        bins([10, 20, 30, 45, 60, 90, 120, 180, 240, 300], 301),
+        bins([30, 60, 120, 180, 300], 301),
+        bins([30, 120, 300], 301),
+    ]
     to = [np.arange(4), np.array([0, 1, 1, 1]), np.zeros(4, np.int64)]
     at = {"d": 0, "f": 0, "s": 0, "c": 0, "o": 0, "e": 0}
-    steps = [{}, {"d": 1}, {"f": 1}, {"o": 1, "e": 1}, {"c": 1}, {"s": 1}, {"d": 2}, {"e": 2}, {"f": 2}, {"s": 2}, {"o": 2}, {"c": 2}, {"f": 3}]
+    steps = [
+        {},
+        {"d": 1},
+        {"f": 1},
+        {"o": 1, "e": 1},
+        {"c": 1},
+        {"s": 1},
+        {"d": 2},
+        {"e": 2},
+        {"f": 2},
+        {"s": 2},
+        {"o": 2},
+        {"c": 2},
+        {"f": 3},
+    ]
     out = []
     for step in steps:
         at |= step
@@ -158,7 +195,9 @@ def late_feats(half, clock, down, togo, yl, sd, to_off, to_def) -> dict:
 
 
 def fine_time(half: np.ndarray, clock: np.ndarray) -> np.ndarray:
-    first = np.select([clock > 900, clock > 300, clock > 120, clock > 60, clock > 30], [0, 1, 2, 3, 4], 5)
+    first = np.select(
+        [clock > 900, clock > 300, clock > 120, clock > 60, clock > 30], [0, 1, 2, 3, 4], 5
+    )
     second = np.select([clock > 900, clock > 600, clock > 300, clock > 120, clock > 60, clock > 30], [6, 7, 8, 9, 10, 11], 12)  # fmt: skip
     return np.where(half == 1, first, second)
 
@@ -197,7 +236,9 @@ class Index:
 def _pick(cw: np.ndarray, start: np.ndarray, count: np.ndarray, u: np.ndarray) -> np.ndarray:
     """A position in start..start+count-1, in proportion to the weights."""
     lo, hi = cw[start], cw[start + count]
-    return np.clip(np.searchsorted(cw, lo + u * (hi - lo), side="right") - 1, start, start + count - 1)
+    return np.clip(
+        np.searchsorted(cw, lo + u * (hi - lo), side="right") - 1, start, start + count - 1
+    )
 
 
 def _group(keys: np.ndarray, size: int):
@@ -220,7 +261,18 @@ def uncut_dt(col: dict, season: int) -> np.ndarray:
 
 
 class Pool:
-    def __init__(self, records: pl.DataFrame, season: int, ep: np.ndarray, decay: float = 1.0, late: bool = False, deep: bool = False, h1_window: int = 120, src=None, late_src: bool = True):
+    def __init__(
+        self,
+        records: pl.DataFrame,
+        season: int,
+        ep: np.ndarray,
+        decay: float = 1.0,
+        late: bool = False,
+        deep: bool = False,
+        h1_window: int = 120,
+        src=None,
+        late_src: bool = True,
+    ):
         """`src`: for each record of the pool's seasons (in the order of `records`), the strength the
         play already carries in tilt units, from the offense's side; the tilt takes it out (I1136), in
         the late cells too unless `late_src` is off."""
@@ -237,7 +289,9 @@ class Pool:
         assert self.src is None or self.src.size == col["kind"].size
         self.h1_window = h1_window
         self.late_src = late_src
-        self.epa =(epa_home(r, ep) * (1 - 2 * col["off"])).astype(np.float64)  # from the offense's side
+        self.epa = (epa_home(r, ep) * (1 - 2 * col["off"])).astype(
+            np.float64
+        )  # from the offense's side
         t = fine_time(col["half"], col["clock"])
         self.feats = {
             "togo": np.clip(col["togo"], 0, 99), "yl": np.clip(col["yl"], 0, 99), "sd": np.clip(col["sd"], -60, 60) + 60,
@@ -245,7 +299,12 @@ class Pool:
         }  # fmt: skip
         # I1131: inside the own 5 is a cell of its own, never widened away
         extra = [("deep", np.arange(2))] if deep else []
-        self.levels = [[lv + extra for lv in LEVELS[0]], [lv + extra for lv in LEVELS[1]], LEVELS[2], LEVELS[3]]
+        self.levels = [
+            [lv + extra for lv in LEVELS[0]],
+            [lv + extra for lv in LEVELS[1]],
+            LEVELS[2],
+            LEVELS[3],
+        ]
         late_levels = [lv + extra for lv in LATE]
         kind, down = col["kind"], col["down"]
         scrim = (kind <= 6) & (down >= 1)
@@ -269,16 +328,36 @@ class Pool:
                 t_start, t_count = _group(keys[srt][tm], size)
                 cw = np.concatenate([[0.0], np.cumsum(weight[order])])
                 t_cw = np.concatenate([[0.0], np.cumsum(weight[order[tm]])])
-                out.append(Index(order, start, count, start_c, count_c, order[tm], t_start, t_count, cw, t_cw))
+                out.append(
+                    Index(
+                        order, start, count, start_c, count_c, order[tm], t_start, t_count, cw, t_cw
+                    )
+                )
             return out
 
-        self.index: list[list[Index]] = [build(np.flatnonzero(mask), self.levels[fam], self.feats) for fam, mask in enumerate(fams)]
+        self.index: list[list[Index]] = [
+            build(np.flatnonzero(mask), self.levels[fam], self.feats)
+            for fam, mask in enumerate(fams)
+        ]
         self.late, self.late_levels = None, late_levels
         if late:
             deep_late = (col["yl"] >= 95).astype(np.int64)
-            lf = late_feats(col["half"], col["clock"], col["down"], col["togo"], col["yl"], col["sd"], col["to_off"], col["to_def"])
+            lf = late_feats(
+                col["half"],
+                col["clock"],
+                col["down"],
+                col["togo"],
+                col["yl"],
+                col["sd"],
+                col["to_off"],
+                col["to_def"],
+            )
             lf["deep"] = deep_late
-            self.late = build(np.flatnonzero(scrim & is_late(col["half"], col["clock"], h1_window)), late_levels, lf)
+            self.late = build(
+                np.flatnonzero(scrim & is_late(col["half"], col["clock"], h1_window)),
+                late_levels,
+                lf,
+            )
         # the extra point, at the simulated season's distance
         window = col["season"]
         xp = kind == XP
@@ -296,11 +375,16 @@ class Pool:
 
 @dataclass
 class Options:
-    turnover_extra: float = 0.0  # planted: a drawn play swapped for a turnover at this x the cell's share
+    turnover_extra: float = (
+        0.0  # planted: a drawn play swapped for a turnover at this x the cell's share
+    )
     late_clock: float = 1.0  # planted: leading sides' clock use in the last ten minutes, times this
     min_n: int = MIN_N
     late_min: int = MIN_N  # plays needed in a late cell
-    halftime: tuple[float, float] = (0.0, 0.0)  # tilt per point of first-half surprise: (off the leader, onto the other)
+    halftime: tuple[float, float] = (
+        0.0,
+        0.0,
+    )  # tilt per point of first-half surprise: (off the leader, onto the other)
 
 
 def draw(levels_spec: list, indexes: list[Index], pool: Pool, feats: dict, rng, t: np.ndarray, opts: Options,
@@ -334,7 +418,9 @@ def draw(levels_spec: list, indexes: list[Index], pool: Pool, feats: dict, rng, 
             second = np.flatnonzero(rng.random(m.size) < np.abs(tm))
             if second.size:
                 ck = k[second] * 10 + pool.col["kind"][rec[second]]
-                alt = ix.order[_pick(ix.cw, ix.start_c[ck], ix.count_c[ck], rng.random(second.size))]
+                alt = ix.order[
+                    _pick(ix.cw, ix.start_c[ck], ix.count_c[ck], rng.random(second.size))
+                ]
                 a, b = pool.epa[alt], pool.epa[rec[second]]
                 better = np.where(tm[second] > 0, a > b, a < b)
                 rec[second[better]] = alt[better]
@@ -343,7 +429,9 @@ def draw(levels_spec: list, indexes: list[Index], pool: Pool, feats: dict, rng, 
                 swap = np.flatnonzero(rng.random(m.size) < opts.turnover_extra * tc / cnt)
                 if swap.size:
                     ks = k[swap]
-                    rec[swap] = ix.t_order[_pick(ix.t_cw, ix.t_start[ks], ix.t_count[ks], rng.random(swap.size))]
+                    rec[swap] = ix.t_order[
+                        _pick(ix.t_cw, ix.t_start[ks], ix.t_count[ks], rng.random(swap.size))
+                    ]
         out[m] = rec
     return out, chosen
 
@@ -390,7 +478,9 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
         live = np.flatnonzero(~done)
         if live.size == 0:
             break
-        fam_all = np.where(phase[live] == 0, np.where(down[live] == 4, 1, 0), np.where(phase[live] == 1, 2, 3))
+        fam_all = np.where(
+            phase[live] == 0, np.where(down[live] == 4, 1, 0), np.where(phase[live] == 1, 2, 3)
+        )
         for fam in range(4):
             a = live[fam_all == fam]
             if a.size == 0:
@@ -410,15 +500,45 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
             if pool.late is not None and fam <= 1:
                 m = np.flatnonzero(is_late(h, cl, pool.h1_window))
                 if m.size:
-                    lf = late_feats(h[m], cl[m], down[a[m]], togo[a[m]], yl[a[m]], sd[m], tos[a[m], o[m]], tos[a[m], d[m]])
+                    lf = late_feats(
+                        h[m],
+                        cl[m],
+                        down[a[m]],
+                        togo[a[m]],
+                        yl[a[m]],
+                        sd[m],
+                        tos[a[m], o[m]],
+                        tos[a[m], d[m]],
+                    )
                     lf["deep"] = (yl[a[m]] >= 95).astype(np.int64)
-                    rec[m], lv = draw(pool.late_levels, pool.late, pool, lf, rng, tt[m], opts, True, opts.late_min, pool.late_src)
+                    rec[m], lv = draw(
+                        pool.late_levels,
+                        pool.late,
+                        pool,
+                        lf,
+                        rng,
+                        tt[m],
+                        opts,
+                        True,
+                        opts.late_min,
+                        pool.late_src,
+                    )
                     level[m] = 100 + lv
                     used_late[m] = rec[m] >= 0
             m = np.flatnonzero(rec < 0)
             if m.size:
                 sub = {k: v[m] for k, v in feats.items()}
-                rec[m], level[m] = draw(pool.levels[fam], pool.index[fam], pool, sub, rng, tt[m], opts, fam <= 1, opts.min_n)
+                rec[m], level[m] = draw(
+                    pool.levels[fam],
+                    pool.index[fam],
+                    pool,
+                    sub,
+                    rng,
+                    tt[m],
+                    opts,
+                    fam <= 1,
+                    opts.min_n,
+                )
             R = {k: v[rec] for k, v in pool.col.items()}
             kind = R["kind"]
             pre_down, pre_togo, pre_yl = down[a].copy(), togo[a].copy(), yl[a].copy()
@@ -426,7 +546,12 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
             flip = np.zeros(a.size, bool)
             new = np.zeros(a.size, bool)
             yards = np.zeros(a.size, np.int64)
-            new_off, new_yl, new_down, new_togo = o.copy(), pre_yl.copy(), pre_down.copy(), pre_togo.copy()
+            new_off, new_yl, new_down, new_togo = (
+                o.copy(),
+                pre_yl.copy(),
+                pre_down.copy(),
+                pre_togo.copy(),
+            )
             new_phase = np.zeros(a.size, np.int64)
             new_safety = np.zeros(a.size, np.int64)
             if fam == 3:
@@ -451,7 +576,9 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
                     rflip = R["flip"] == 1
                     kick_like = (kind == PUNT) | (kind == FG)
                     change = rflip & ((R["tov"] == 1) | kick_like)
-                    yards = np.where((kind == RUN) | (kind == PASS), np.minimum(R["yards"], pre_yl), 0)
+                    yards = np.where(
+                        (kind == RUN) | (kind == PASS), np.minimum(R["yards"], pre_yl), 0
+                    )
                     # possession changes hands: the net advance of the real play, from the simulated spot
                     net = y0 - (100 - y1)
                     cy = np.clip(100 - (pre_yl - net), 1, 99)
@@ -465,9 +592,15 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
                     real_new = (R["new"] == 1) & ~rflip
                     auto = real_new & ((y0 - y1) < R["togo"])
                     first = auto | (gain >= pre_togo)
-                    step = np.where(real_new | rflip, (kind != PEN).astype(np.int64), np.clip(R["d1"] - R["down"], 0, 1))
+                    step = np.where(
+                        real_new | rflip,
+                        (kind != PEN).astype(np.int64),
+                        np.clip(R["d1"] - R["down"], 0, 1),
+                    )
                     kd = np.where(first, 1, pre_down + step)
-                    kt = np.where(first, np.minimum(10, ky), np.clip(np.minimum(pre_togo - gain, ky), 1, 99))
+                    kt = np.where(
+                        first, np.minimum(10, ky), np.clip(np.minimum(pre_togo - gain, ky), 1, 99)
+                    )
                     downs = ~change & (kd > 4)
                     flip = (change | downs) & ~score_play
                     new_off = np.where(change | downs, d, o)
@@ -478,7 +611,9 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
                 # scores
                 td_off, td_def, fg, saf = po == 6, pd == 6, po == 3, pd == 2
                 new_phase = np.where(td_off | td_def, 2, np.where(fg | saf, 1, 0))
-                new_off = np.where(td_off, o, np.where(td_def, d, np.where(fg, d, np.where(saf, d, new_off))))
+                new_off = np.where(
+                    td_off, o, np.where(td_def, d, np.where(fg, d, np.where(saf, d, new_off)))
+                )
                 new_safety = saf.astype(np.int64)
             # points
             score[a, o] += po
@@ -511,7 +646,11 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
                 if pool.ot_any_score:
                     over = ot & ((po > 0) | (pd > 0))
                 else:
-                    over = ot & (((po == 6) | (pd == 6) | (pd == 2)) | ((po == 3) & had[a, d] & lead_now) | (flip & lead_now))
+                    over = ot & (
+                        ((po == 6) | (pd == 6) | (pd == 2))
+                        | ((po == 3) & had[a, d] & lead_now)
+                        | (flip & lead_now)
+                    )
                 done[a[over]] = True
         # half ends
         live = np.flatnonzero(~done)
@@ -526,14 +665,20 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
                 half[g] += 1
                 clock[g] = np.where(second, 1800, pool.ot_len)
                 tos[g] = np.where(second, 3, 2)[:, None]
-                off[g] = np.where(second, 1 - opening[g], (rng.random(g.size) < 0.5).astype(np.int64))
+                off[g] = np.where(
+                    second, 1 - opening[g], (rng.random(g.size) < 0.5).astype(np.int64)
+                )
                 phase[g], safety[g], down[g], togo[g], yl[g] = 1, 0, 0, 0, 65
                 if any(opts.halftime):
                     j = g[half[g] == 2]
                     a1 = score[j, 0] - score[j, 1] - 0.5 * gap[j]
                     lead = np.where(a1 > 0, 0, 1)
-                    side_t[j, lead] = np.clip(side_t[j, lead] - opts.halftime[0] * np.abs(a1), -1, 1)
-                    side_t[j, 1 - lead] = np.clip(side_t[j, 1 - lead] + opts.halftime[1] * np.abs(a1), -1, 1)
+                    side_t[j, lead] = np.clip(
+                        side_t[j, lead] - opts.halftime[0] * np.abs(a1), -1, 1
+                    )
+                    side_t[j, 1 - lead] = np.clip(
+                        side_t[j, 1 - lead] + opts.halftime[1] * np.abs(a1), -1, 1
+                    )
     assert done.all(), f"{(~done).sum()} games never ended"
     ev = pl.DataFrame({k: np.concatenate(v) for k, v in logs.items()})
     return ev.sort("sim", maintain_order=True)

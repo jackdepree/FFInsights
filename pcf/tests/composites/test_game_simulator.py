@@ -125,7 +125,9 @@ def test_score_and_possession(played):
     assert plain.filter(c("flip") == 1, c("ndown") != 1).height == 0
     assert ev.filter(scrim, (c("down") > 4) | (c("yl") < 1) | (c("yl") > 99)).height == 0
     assert ev.filter(scrim, c("togo") > c("yl")).height == 0
-    points = pl.DataFrame({"sim": ev["sim"], "v": epa_home(ev, ep)}).group_by("sim").agg(c("v").sum())
+    points = (
+        pl.DataFrame({"sim": ev["sim"], "v": epa_home(ev, ep)}).group_by("sim").agg(c("v").sum())
+    )
     margins = game_stats(ev)["margin"].to_numpy()
     assert np.allclose(points.sort("sim")["v"].to_numpy(), margins, atol=1e-6)
 

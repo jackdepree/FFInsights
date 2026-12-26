@@ -1,5 +1,7 @@
 """The commands that answer questions: from here, fake games and the vault."""
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 import argparse
@@ -21,7 +23,9 @@ def fromhere_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--yl", type=int, default=75, help="yards to the goal")
     p.add_argument("--score", default="0,0", help="home,away")
     p.add_argument("--timeouts", default="3,3", help="home,away")
-    p.add_argument("--gap", type=float, help="Elo's expected home margin, for an unscheduled matchup")
+    p.add_argument(
+        "--gap", type=float, help="Elo's expected home margin, for an unscheduled matchup"
+    )
     p.add_argument("--week", type=int)
     p.add_argument("--n", type=int, default=20_000)
     p.add_argument("--spec", default=harness.FINAL_SPEC)
@@ -42,13 +46,24 @@ def state(a) -> dict:
 
 def fromhere_cmd(a) -> None:
     r = fromhere.from_here(a.spec, a.season, a.home, a.away, state(a), a.gap, a.week, a.n)
-    print(f"{a.away} at {a.home}, {a.season}; Elo home margin {r['elo_home_margin']:+.1f}; {r['games']:,} fake games")
-    print(f"  {a.home} wins {r['home_wins']:.1%}, {a.away} wins {r['away_wins']:.1%}, tie {r['ties']:.1%}")
+    print(
+        f"{a.away} at {a.home}, {a.season}; Elo home margin {r['elo_home_margin']:+.1f}; {r['games']:,} fake games"
+    )
+    print(
+        f"  {a.home} wins {r['home_wins']:.1%}, {a.away} wins {r['away_wins']:.1%}, tie {r['ties']:.1%}"
+    )
     h, w = r["mean_score"]
     q = r["margin_q10_50_90"]
-    print(f"  average final {h:.1f}-{w:.1f}; home margin 10th/50th/90th {q[0]:.0f} / {q[1]:.0f} / {q[2]:.0f}")
-    print(f"  overtime {r['overtime']:.1%}; a score in the last 2:00 {r['scored_in_last_2_min']:.1%}; ends on a kneel {r['kneel_ends_it']:.1%}")
-    print("  most common finals (home-away): " + ", ".join(f"{s} {p:.1%}" for s, p in r["common_finals"]))
+    print(
+        f"  average final {h:.1f}-{w:.1f}; home margin 10th/50th/90th {q[0]:.0f} / {q[1]:.0f} / {q[2]:.0f}"
+    )
+    print(
+        f"  overtime {r['overtime']:.1%}; a score in the last 2:00 {r['scored_in_last_2_min']:.1%}; ends on a kneel {r['kneel_ends_it']:.1%}"
+    )
+    print(
+        "  most common finals (home-away): "
+        + ", ".join(f"{s} {p:.1%}" for s, p in r["common_finals"])
+    )
 
 
 def games_cmd(season: int, n: int, seed: int, spec: str | None = None) -> str:
@@ -63,7 +78,9 @@ def games_cmd(season: int, n: int, seed: int, spec: str | None = None) -> str:
         tilt, _ = fromhere.matchup_tilt(spec, season, home, away, gap, row["week"])
         ev = fromhere.play_on(spec, season, tilt, None, 1, seed + i)
         fav = home if gap >= 0 else away
-        out += [f"## Game {i + 1}: {away} at {home} (week {row['week']}; {fav} favoured by {abs(gap):.1f} on Elo)"]
+        out += [
+            f"## Game {i + 1}: {away} at {home} (week {row['week']}; {fav} favoured by {abs(gap):.1f} on Elo)"
+        ]
         out += tell.tell(ev.to_dicts(), home, away) + [""]
     return "\n".join(out)
 
@@ -71,7 +88,9 @@ def games_cmd(season: int, n: int, seed: int, spec: str | None = None) -> str:
 def vault_cmd(opened: bool) -> None:
     """Open the 2025 vault once, on the CEO's word, and score the shipped setup beside round one."""
     if not opened:
-        raise SystemExit("The 2025 vault stays closed until the CEO says to open it (--the-ceo-says-open).")
+        raise SystemExit(
+            "The 2025 vault stays closed until the CEO says to open it (--the-ceo-says-open)."
+        )
     from pcf.config import get_config
     from pcf.core import tracking
 
@@ -80,5 +99,7 @@ def vault_cmd(opened: bool) -> None:
     seeds = list(range(5))
     harness.run(specs, harness.WINDOWS["vault"], ["clean"], seeds)
     print(harness.show([harness.score("vault", s, seeds) for s in specs]))
-    with tracking.attempt("game-simulator", name="vault", params={"season": get_config().seasons.vault}):
+    with tracking.attempt(
+        "game-simulator", name="vault", params={"season": get_config().seasons.vault}
+    ):
         tracking.mark_vault_opened("game-simulator")

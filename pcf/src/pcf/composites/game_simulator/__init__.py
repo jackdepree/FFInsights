@@ -14,3 +14,5 @@ timeouts) out of the six seasons before, tilted by the two teams. In the order d
 | `tell` | a fake game told play by play |
 | `store` | the only module that reads or writes files (the inputs it built through the gateway) |
 """
+
+# ruff: noqa: E501

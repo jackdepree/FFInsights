@@ -22,7 +22,9 @@ def world() -> Gateway:
 @pytest.mark.parametrize("mode", ["delete", "scramble"])
 def test_the_future_moves_neither_the_plays_nor_elo(mode):
     cutoff = datetime(SEASON, 10, 15, tzinfo=UTC)
-    before = R.games_table(world(), [SEASON]).filter(c("kickoff") < datetime(SEASON, 10, 8, tzinfo=UTC))
+    before = R.games_table(world(), [SEASON]).filter(
+        c("kickoff") < datetime(SEASON, 10, 8, tzinfo=UTC)
+    )
     ids = before["game_id"]
     later = future_world(world(), cutoff, mode)
 
@@ -30,7 +32,9 @@ def test_the_future_moves_neither_the_plays_nor_elo(mode):
         return R.records_season(g, SEASON).filter(c("game_id").is_in(ids.implode()))
 
     def gaps(g: Gateway) -> pl.DataFrame:
-        return R.elo_gaps(g, [2014, SEASON]).filter(c("game_id").is_in(ids.implode())).sort("game_id")
+        return (
+            R.elo_gaps(g, [2014, SEASON]).filter(c("game_id").is_in(ids.implode())).sort("game_id")
+        )
 
     assert plays(world()).equals(plays(later))
     assert gaps(world()).equals(gaps(later))

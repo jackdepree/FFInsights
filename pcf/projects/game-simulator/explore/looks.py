@@ -90,7 +90,7 @@ def variety(x: pl.DataFrame, what: str, flag: str, rng, draws: int = 20) -> tupl
 def i1125() -> None:
     seasons = range(2016, 2025)
     p = with_part(plays(seasons), "participation", seasons, ["offense_formation", "offense_personnel", "defense_coverage_type", "defense_personnel"])
-    p = p.filter(c("play_type").is_in(["run", "pass"]), c("down").is_in([1, 2, 3]))
+    p = p.filter(c("play_type").is_in(["run", "pass"]), c("down") <= 3)
     p = p.with_columns(nh=c("no_huddle") == 1, two=c("half_seconds_remaining") <= 120)
     rng = np.random.default_rng(0)
     print("I1125: variety with the flag on against off, 2016-2024 (-0.15 = 15% fewer choices)")
@@ -152,7 +152,7 @@ def i1126() -> None:
 
 
 def front_snaps(p: pl.DataFrame, seasons: range) -> pl.DataFrame:
-    """For each play, the mean snaps the defensive linemen on the field have already played in the game."""
+    """For each play, how far the defensive linemen on the field are past their usual snap count."""
     ros = pl.concat([pl.read_parquet(f"{ROOT}/player_game/roster/season={s}/*.parquet") for s in seasons], how="diagonal_relaxed")
     pos = "position" if "position" in ros.columns else "pos"
     pid = "gsis_id" if "gsis_id" in ros.columns else "player_id"
@@ -164,7 +164,11 @@ def front_snaps(p: pl.DataFrame, seasons: range) -> pl.DataFrame:
         .with_columns(before=pl.int_range(pl.len()).over("game_id", "player"))
         .join(dl, on=["season", "player"], how="semi", maintain_order="left")
     )
-    return on.group_by("game_id", "play_id", maintain_order=True).agg(front=c("before").mean(), n=pl.len())
+    # each lineman against his own usual count at that quarter, so starters and backups don't differ
+    q = p.select("game_id", "play_id", "qtr")
+    on = on.join(q, on=["game_id", "play_id"], how="left", maintain_order="left")
+    on = on.with_columns(extra=c("before") - c("before").mean().over("season", "player", "qtr"))
+    return on.group_by("game_id", "play_id", maintain_order=True).agg(front=c("extra").mean(), n=pl.len())
 
 
 def slope(x: pl.DataFrame, y: str, xs: list[str], cells: list[str]) -> list[tuple[float, float, float]]:
@@ -194,11 +198,11 @@ def i1127() -> None:
     p = p.join(front_snaps(p, seasons), on=["game_id", "play_id"], how="left", maintain_order="left")
     d = p.filter(c("qtr") == 4, c("qb_dropback") == 1, c("down").is_not_null(), c("front").is_not_null())
     d = d.with_columns(pressure=c("was_pressure").cast(pl.Float64), front10=c("front") / 10)
-    cells = ["season", "down", "dist", "score"]
+    cells = ["season", "posteam", "down", "dist", "score"]
     print(f"I1127: fourth-quarter pressure rate, 2016-2024, {d.drop_nulls('pressure').height} dropbacks")
     a, b = slope(d, "pressure", ["run_so_far", "front10"], cells)
     show("per 10 more plays the offense has run", a)
-    show("per 10 more snaps the linemen on the field have played", b)
+    show("per 10 snaps more than his usual, linemen on the field", b)
     rng = np.random.default_rng(0)
     planted = d.with_columns(pressure=c("pressure") + 0.01 * c("front10") + pl.Series(rng.normal(0, 1e-9, d.height)))
     show("planted: +0.01 per 10 linemen snaps (the change)", tuple(u - v for u, v in zip(slope(planted, "pressure", ["run_so_far", "front10"], cells)[1], (b[0], b[0], b[0]))))

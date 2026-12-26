@@ -1,6 +1,8 @@
 """One play-by-play table for real and simulated games, and what else the simulator reads
 (projects/game-simulator/explore/MEASURES.md). Everything comes through the `as_of` gateway."""
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -38,8 +40,15 @@ def games_table(gateway: Gateway, seasons: Sequence[int]) -> pl.DataFrame:
     return (
         g.filter(c("game_type") == "REG")
         .select(
-            "game_id", "season", "week", "kickoff", "home_team", "away_team",
-            "home_score", "away_score", "location",
+            "game_id",
+            "season",
+            "week",
+            "kickoff",
+            "home_team",
+            "away_team",
+            "home_score",
+            "away_score",
+            "location",
         )  # fmt: skip
         .sort("season", "week", "kickoff", "game_id")
     )
@@ -72,9 +81,16 @@ def records_season(gateway: Gateway, season: int) -> pl.DataFrame:
         p.filter((scr | ko | xp | two) & c("posteam").is_not_null())
         .with_columns(
             kind=kind.cast(pl.Int8),
-            half=pl.when(c("qtr") <= 2).then(1).when(c("qtr") <= 4).then(2).otherwise(3).cast(pl.Int8),
-            clock=pl.when(c("qtr") <= 4).then(c("half_seconds_remaining"))
-            .otherwise(c("quarter_seconds_remaining")).cast(pl.Int32),
+            half=pl.when(c("qtr") <= 2)
+            .then(1)
+            .when(c("qtr") <= 4)
+            .then(2)
+            .otherwise(3)
+            .cast(pl.Int8),
+            clock=pl.when(c("qtr") <= 4)
+            .then(c("half_seconds_remaining"))
+            .otherwise(c("quarter_seconds_remaining"))
+            .cast(pl.Int32),
         )  # fmt: skip
         .sort("game_id", "half", "order_sequence", "play_id")
     )
@@ -87,7 +103,10 @@ def records_season(gateway: Gateway, season: int) -> pl.DataFrame:
     dup = (
         (c("game_id") == "2011_13_DET_NO")
         & (c("off") == 1)
-        & (((c("clock") == 710) & (c("pts_def") == 6)) | ((c("clock") == 152) & (c("pts_off") == 6)))
+        & (
+            ((c("clock") == 710) & (c("pts_def") == 6))
+            | ((c("clock") == 152) & (c("pts_off") == 6))
+        )
     )
     r = r.filter(~dup)
     k = ["game_id", "half"]
@@ -115,8 +134,15 @@ def records_season(gateway: Gateway, season: int) -> pl.DataFrame:
         # sudden death ends the half at the deciding play: it did not use the rest of the clock
         new=(c("series1") != c("series")).fill_null(False),
     )
-    decided = c("end") & (c("half") == 3) & (
-        (c("pts_off") > 0) | (c("pts_def") > 0) | c("tov") | ((c("down") == 4) & (c("kind") != PUNT))
+    decided = (
+        c("end")
+        & (c("half") == 3)
+        & (
+            (c("pts_off") > 0)
+            | (c("pts_def") > 0)
+            | c("tov")
+            | ((c("down") == 4) & (c("kind") != PUNT))
+        )
     )
     r = r.with_columns(
         dt=pl.when(decided).then(pl.min_horizontal(c("dt"), pl.lit(OT_LAST_PLAY)))
@@ -143,7 +169,9 @@ def records_season(gateway: Gateway, season: int) -> pl.DataFrame:
     r = r.with_columns(
         used_off=own.then(c("used_h")).otherwise(c("used_a")),
         used_def=own.then(c("used_a")).otherwise(c("used_h")),
-        safety_kick=((c("kind") == KICKOFF) & (c("pts_def").shift(1).over(k) == 2)).fill_null(False),
+        safety_kick=((c("kind") == KICKOFF) & (c("pts_def").shift(1).over(k) == 2)).fill_null(
+            False
+        ),
     )
     ko_line = 30 if season < 2011 else 35
     return r.select(
@@ -202,7 +230,11 @@ def elo_rows(gateway: Gateway, last: int) -> pl.DataFrame:
     feats = ex.features_history(v, moments)
     y = ex.target(v).select("game_id", "y")
     drop = [x for x in ("season", "week") if x in feats.columns]
-    return feats.drop(drop).join(moments.select("game_id", "season"), on="game_id").join(y, on="game_id")
+    return (
+        feats.drop(drop)
+        .join(moments.select("game_id", "season"), on="game_id")
+        .join(y, on="game_id")
+    )
 
 
 def elo_gaps(gateway: Gateway, seasons: Sequence[int]) -> pl.DataFrame:
@@ -219,7 +251,9 @@ def elo_gaps(gateway: Gateway, seasons: Sequence[int]) -> pl.DataFrame:
         if s > EP_LAST:
             train = train.filter(c("season") >= ROUND_TWO_ELO_FIRST)
         train = train.with_columns(weight=pl.lit(1.0)).drop_nulls(list(ex.x))
-        out.append(ex.predict(ex.fit(train), rows.filter(c("season") == s)).select("game_id", gap="mean"))
+        out.append(
+            ex.predict(ex.fit(train), rows.filter(c("season") == s)).select("game_id", gap="mean")
+        )
     pinned = [s for s in seasons if s >= FIRST_PINNED]
     if pinned:
         hist = gateway.view(END_OF_TIME, "in_season", ELO_OUTPUT).output("elo/margin")

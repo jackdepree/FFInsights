@@ -1,4 +1,4 @@
-""""From here": play many games on from one spot and count how they end (BRIEF.md, outputs)."""
+""" "From here": play many games on from one spot and count how they end (BRIEF.md, outputs)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,9 @@ def matchup_tilt(spec: str, season: int, home: str, away: str, gap: float | None
     row = games.filter(c("home_team") == home, c("away_team") == away)
     if gap is None:
         if row.is_empty():
-            raise ValueError(f"{away} at {home} isn't on the {season} schedule: give --gap (Elo's home margin)")
+            raise ValueError(
+                f"{away} at {home} isn't on the {season} schedule: give --gap (Elo's home margin)"
+            )
         gap = float(row["gap"][0])
     if week is None:
         week = int(row["week"][0]) if row.height else int(games["week"].max()) + 1
@@ -40,7 +42,9 @@ def matchup_tilt(spec: str, season: int, home: str, away: str, gap: float | None
     return np.clip(np.array([base, -base]) + rate, -1, 1), gap
 
 
-def play_on(spec: str, season: int, tilt: np.ndarray, start: dict | None, n: int, seed: int) -> pl.DataFrame:
+def play_on(
+    spec: str, season: int, tilt: np.ndarray, start: dict | None, n: int, seed: int
+) -> pl.DataFrame:
     """`n` fake games of one matchup from `start` (the opening kickoff when None)."""
     d = store.inputs()
     cfg = harness.parse(spec)
@@ -48,7 +52,9 @@ def play_on(spec: str, season: int, tilt: np.ndarray, start: dict | None, n: int
     pool = harness.make_pool(d, cfg, season, harness.source_strength(d, cfg, season, cal, False))
     gap = tilt[0] * cal["k"]
     opts = harness.options(cfg)
-    return simulate(pool, np.tile(tilt, (n, 1)), seed=seed, opts=opts, gap=np.full(n, gap), start=start)
+    return simulate(
+        pool, np.tile(tilt, (n, 1)), seed=seed, opts=opts, gap=np.full(n, gap), start=start
+    )
 
 
 def summarise(ev: pl.DataFrame, start: dict | None, n: int) -> dict:
@@ -61,7 +67,11 @@ def summarise(ev: pl.DataFrame, start: dict | None, n: int) -> dict:
     away = before[1] + np.bincount(sim, weights=np.where(off == 0, pd, po), minlength=n).astype(int)
     margin = home - away
     last = ev.group_by("sim", maintain_order=True).last()
-    last_score = ev.filter((c("pts_off") > 0) | (c("pts_def") > 0)).group_by("sim", maintain_order=True).last()
+    last_score = (
+        ev.filter((c("pts_off") > 0) | (c("pts_def") > 0))
+        .group_by("sim", maintain_order=True)
+        .last()
+    )
     late = last_score.filter(c("half") >= 2, c("clock") <= 120)
     scores = Counter(zip(home.tolist(), away.tolist(), strict=True))
     ot = last.filter(c("half") == 3).height
@@ -83,4 +93,10 @@ def from_here(spec: str, season: int, home: str, away: str, start: dict, gap: fl
               week: int | None = None, n: int = 20_000, seed: int = 0) -> dict:  # fmt: skip
     tilt, gap = matchup_tilt(spec, season, home, away, gap, week)
     out = summarise(play_on(spec, season, tilt, start, n, seed), start, n)
-    return out | {"season": season, "home": home, "away": away, "elo_home_margin": gap, "spec": spec}
+    return out | {
+        "season": season,
+        "home": home,
+        "away": away,
+        "elo_home_margin": gap,
+        "spec": spec,
+    }

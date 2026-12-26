@@ -8,6 +8,8 @@
 
 WINDOW is build (2012-2018), fresh (2006-2011), final (2019-2024) or all. See `harness` for SPEC."""
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 import argparse
