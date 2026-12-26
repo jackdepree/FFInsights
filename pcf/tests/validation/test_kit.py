@@ -21,9 +21,7 @@ def world(tmp_path):
     rng = np.random.default_rng(3)
     rows = [(s, w, t) for s in SEASONS for w in WEEKS for t in range(TEAMS)]
     n = len(rows)
-    kickoff = [
-        datetime(s, 9, 1, 17, tzinfo=UTC) + timedelta(weeks=w - 1) for s, w, _ in rows
-    ]
+    kickoff = [datetime(s, 9, 1, 17, tzinfo=UTC) + timedelta(weeks=w - 1) for s, w, _ in rows]
     base, x = rng.standard_normal(n), rng.standard_normal(n)
     y = base + 0.4 * x + rng.standard_normal(n)
     table = pl.DataFrame(
@@ -111,6 +109,13 @@ def test_unversioned_and_repeated_keys_are_refused(world):
     assert "two rows" in go(world, card())["why"]
 
 
+def test_a_season_with_no_values_is_refused(world):
+    src = pl.read_parquet(world / SOURCE)
+    src.filter(pl.col("season") > 2019).write_parquet(world / SOURCE)
+    row = go(world, card())
+    assert row["verdict"] == "refused" and "2019" in row["why"]
+
+
 def test_a_real_column_passes_and_noise_does_not(world):
     row = go(world, card())
     assert row["verdict"] == "pass" and row["beaten"] == 19 and row["power"] >= kit.SEEN
@@ -151,5 +156,9 @@ def test_one_fit_per_group(world):
     )
     out = kit.walk(d, ["base"], [2020], "y", {"by": "pos", "side_dummy": False})
     assert out["team"].equals(d["team"])  # row order kept
-    one = kit.walk(d.filter(pl.col("pos") == "a"), ["base"], [2020], "y", {"by": None, "side_dummy": False})
-    assert np.allclose(out.filter(pl.col("pos") == "a")["pred"].drop_nulls(), one["pred"].drop_nulls())
+    one = kit.walk(
+        d.filter(pl.col("pos") == "a"), ["base"], [2020], "y", {"by": None, "side_dummy": False}
+    )
+    assert np.allclose(
+        out.filter(pl.col("pos") == "a")["pred"].drop_nulls(), one["pred"].drop_nulls()
+    )

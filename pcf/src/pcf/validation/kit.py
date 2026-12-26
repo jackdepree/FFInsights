@@ -57,21 +57,41 @@ def need(ok: bool, why: str) -> None:
 
 def check_card(card: dict) -> dict:
     """The card with defaults filled, or `Refused`. Reads no data."""
-    for k in ("id", "question", "kind", "target", "baseline", "add", "seasons", "unit", "effect", "odds"):
+    for k in (
+        "id",
+        "question",
+        "kind",
+        "target",
+        "baseline",
+        "add",
+        "seasons",
+        "unit",
+        "effect",
+        "odds",
+    ):
         need(k in card, f"the card has no `{k}`")
     need(card["kind"] == "columns", f"the kit can't run a `{card['kind']}` card yet")
     odds = card["odds"] or {}
-    need(all(k in odds for k in ("claude", "middle", "range")), "no odds: `odds` needs claude, middle and range")
+    need(
+        all(k in odds for k in ("claude", "middle", "range")),
+        "no odds: `odds` needs claude, middle and range",
+    )
     need(0 <= odds["claude"] <= 1, "odds.claude is a chance from 0 to 1")
     lo, hi = odds["range"]
     need(lo <= odds["middle"] <= hi, "odds.middle must sit inside odds.range")
-    need(0 < card["effect"] < 0.5, "effect is the share of squared error worth finding, such as 0.005")
+    need(
+        0 < card["effect"] < 0.5,
+        "effect is the share of squared error worth finding, such as 0.005",
+    )
     s = card["seasons"]
     test, exam = list(s.get("test") or []), list(s.get("exam") or [])
     need(bool(test), "no test seasons")
     need("train_from" in s, "no seasons.train_from")
     every = [s["train_from"], *test, *exam]
-    need(max(every) <= MAX_SEASON, f"season {max(every)} is after {MAX_SEASON}: the vault and live seasons stay closed")
+    need(
+        max(every) <= MAX_SEASON,
+        f"season {max(every)} is after {MAX_SEASON}: the vault and live seasons stay closed",
+    )
     need(s["train_from"] < min(test), "train_from must be before the first test season")
     need(not exam or min(exam) > max(test), "exam seasons must come after every test season")
     need(bool(card["add"]) and bool(card["baseline"]), "no columns")
@@ -106,7 +126,19 @@ def _check_stamps(d: pl.DataFrame, stamp: str, value: str, what: str) -> None:
     need(late == 0, f"{what}: {late} values stamped after kickoff")
 
 
-def build(card: dict, root: Path, seasons: Sequence[int]) -> tuple[pl.DataFrame, list[str], list[str]]:
+def _check_covered(d: pl.DataFrame, values: pl.Series, name: str, only: dict) -> None:
+    """A column with nothing in a whole season would be filled with `missing` and read as data."""
+    have = d.select("season", *only).with_columns(_v=values)
+    empty = _matching(have, only).group_by("season").agg(n=c("_v").count()).filter(c("n") == 0)
+    need(
+        empty.height == 0,
+        f"{name}: no values at all in {sorted(empty['season'].to_list())}; start later",
+    )
+
+
+def build(
+    card: dict, root: Path, seasons: Sequence[int]
+) -> tuple[pl.DataFrame, list[str], list[str]]:
     """The card's rows from train_from to the last of `seasons`, with baseline and added columns."""
     t = card["target"]
     d = _read(root, t["table"])
@@ -118,7 +150,7 @@ def build(card: dict, root: Path, seasons: Sequence[int]) -> tuple[pl.DataFrame,
     stamp = t.get("as_of", "as_of")
     names: dict[str, list[str]] = {"baseline": [], "add": []}
     for part in names:
-        for n, col in enumerate(card[part]):
+        for col in card[part]:
             col = {"name": col} if isinstance(col, str) else col
             name = col["name"]
             need(name not in names["baseline"] + names["add"], f"column {name} is named twice")
@@ -132,14 +164,17 @@ def build(card: dict, root: Path, seasons: Sequence[int]) -> tuple[pl.DataFrame,
                     c(col["as_of"]).alias("_stamp"),
                 )
                 keys = [f"_k{i}" for i in range(len(right))]
-                need(not src.select(keys).is_duplicated().any(), f"{name}: the source has two rows for one key")
+                need(
+                    not src.select(keys).is_duplicated().any(),
+                    f"{name}: the source has two rows for one key",
+                )
                 on = d.with_columns([c(x).alias(k) for x, k in zip(left, keys, strict=True)])
                 only = col.get("only") or {}
                 for k, v in only.items():
                     on = on.with_columns([pl.when(c(k) == v).then(c(x)).alias(x) for x in keys])
                 got = on.join(src, on=keys, how="left", maintain_order="left")
                 _check_stamps(got, "_stamp", "_v", name)
-                need(got["_v"].count() > 0, f"{name}: no row of the target found it")
+                _check_covered(d, got["_v"], name, only)
                 d = d.with_columns(got["_v"].alias(name))
             else:
                 if "product" in col:
@@ -149,10 +184,14 @@ def build(card: dict, root: Path, seasons: Sequence[int]) -> tuple[pl.DataFrame,
                     d = d.with_columns(c(col["column"]).alias(name))
                 need(name in d.columns, f"no column {name} in the target table")
                 _check_stamps(d, stamp, name, name)
+                _check_covered(d, d[name], name, col.get("only") or {})
             if "missing" in col:
                 d = d.with_columns(c(name).fill_null(col["missing"]).fill_nan(col["missing"]))
             elif part == "add":
-                need(d[name].null_count() == 0, f"{name} has empty rows and the card names no `missing` value")
+                need(
+                    d[name].null_count() == 0,
+                    f"{name} has empty rows and the card names no `missing` value",
+                )
             names[part].append(name)
     if card["unit"] == "week":
         d = d.with_columns(_unit=c("season") * 100 + c("week"))
@@ -166,7 +205,9 @@ def build(card: dict, root: Path, seasons: Sequence[int]) -> tuple[pl.DataFrame,
 # ---- the test
 
 
-def walk(d: pl.DataFrame, cols: Sequence[str], seasons: Sequence[int], y: str, model: dict) -> pl.DataFrame:
+def walk(
+    d: pl.DataFrame, cols: Sequence[str], seasons: Sequence[int], y: str, model: dict
+) -> pl.DataFrame:
     """Least squares on earlier seasons, one fit per group when the card names one; adds `pred`."""
     side = bool(model["side_dummy"])
     if not model["by"]:
@@ -176,34 +217,62 @@ def walk(d: pl.DataFrame, cols: Sequence[str], seasons: Sequence[int], y: str, m
     return pl.concat(parts).sort("_i").drop("_i")
 
 
-def shuffle_block(d: pl.DataFrame, cols: Sequence[str], seed: int, within: Sequence[str]) -> pl.DataFrame:
+def shuffle_block(
+    d: pl.DataFrame, cols: Sequence[str], seed: int, within: Sequence[str]
+) -> pl.DataFrame:
     """`cols` handed together to another row of the same group."""
-    idx = d.with_row_index("_i").with_columns(_j=c("_i").shuffle(seed=seed).over(list(within)))["_j"]
+    idx = d.with_row_index("_i").with_columns(_j=c("_i").shuffle(seed=seed).over(list(within)))[
+        "_j"
+    ]
     return d.with_columns([d[x].gather(idx).alias(x) for x in cols])
 
 
-def gain(a: pl.DataFrame, b: pl.DataFrame, seasons: Sequence[int], y: str, draws: int = 2000) -> tuple[float, float, float]:
+def gain(
+    a: pl.DataFrame, b: pl.DataFrame, seasons: Sequence[int], y: str, draws: int = 2000
+) -> tuple[float, float, float]:
     keep = c("season").is_in(list(seasons))
     return G.error_gain(a.filter(keep), b.filter(keep), y=y, cluster="_unit", nb=draws)
 
 
-def judge(d: pl.DataFrame, base: list[str], add: list[str], seasons: list[int], card: dict, seed: int = 0) -> dict:
+def judge(
+    d: pl.DataFrame, base: list[str], add: list[str], seasons: list[int], card: dict, seed: int = 0
+) -> dict:
     """The pass rule on one set of rows: the interval above zero and enough shuffled copies beaten."""
     y, model, rule = card["target"]["y"], card["model"], card["pass"]
     without = walk(d, base, seasons, y, model)
     withit = walk(d, [*base, *add], seasons, y, model)
     for s in seasons:
-        need(withit.filter((c("season") == s) & c("pred").is_not_null()).height > 0, f"no forecast for {s}: too few earlier rows")
+        need(
+            withit.filter((c("season") == s) & c("pred").is_not_null()).height > 0,
+            f"no forecast for {s}: too few earlier rows",
+        )
     g, lo, hi = gain(without, withit, seasons, y)
     beaten, best, needed = 0, -np.inf, rule["beat"]
     for i in range(rule["copies"]):
         fake = shuffle_block(d, add, seed + i, card["shuffle_within"])
         k = gain(without, walk(fake, [*base, *add], seasons, y, model), seasons, y, draws=2)[0]
         beaten, best = beaten + (g > k), max(best, k)
-    return {"gain": g, "lo": lo, "hi": hi, "beaten": beaten, "best_copy": float(best), "passed": bool(lo > 0 and beaten >= needed), "without": without, "withit": withit}
+    return {
+        "gain": g,
+        "lo": lo,
+        "hi": hi,
+        "beaten": beaten,
+        "best_copy": float(best),
+        "passed": bool(lo > 0 and beaten >= needed),
+        "without": without,
+        "withit": withit,
+    }
 
 
-def _planted(d: pl.DataFrame, base: list[str], add: list[str], seasons: list[int], card: dict, mse: float, seed: int) -> pl.DataFrame:
+def _planted(
+    d: pl.DataFrame,
+    base: list[str],
+    add: list[str],
+    seasons: list[int],
+    card: dict,
+    mse: float,
+    seed: int,
+) -> pl.DataFrame:
     """Shuffled columns (no real signal), with `y` given an effect through them that should remove
     `effect` of the squared error."""
     y, model = card["target"]["y"], card["model"]
@@ -226,10 +295,16 @@ def _planted(d: pl.DataFrame, base: list[str], add: list[str], seasons: list[int
     return fake.with_columns((c(y) + pl.Series(np.sqrt(share * mse) * z)).alias(y))
 
 
-def power(d: pl.DataFrame, base: list[str], add: list[str], card: dict, plants: int = PLANTS) -> float:
+def power(
+    d: pl.DataFrame, base: list[str], add: list[str], card: dict, plants: int = PLANTS
+) -> float:
     """How often the pass rule finds a planted effect of the card's size. Never reads the real adds."""
     y, seasons = card["target"]["y"], card["seasons"]["test"]
-    without = walk(d, base, seasons, y, card["model"]).filter(c("season").is_in(seasons)).drop_nulls("pred")
+    without = (
+        walk(d, base, seasons, y, card["model"])
+        .filter(c("season").is_in(seasons))
+        .drop_nulls("pred")
+    )
     need(without.height > 0, "no baseline forecast on the test seasons")
     mse = float(((without[y] - without["pred"]) ** 2).mean())
     found = 0
@@ -280,8 +355,22 @@ def run(
         if exam:
             past = read_log(log)
             need(bool(card["seasons"]["exam"]), "the card names no exam seasons")
-            need(not any(r["id"] == card["id"] and r["exam"] and r["verdict"] != "refused" for r in past), "this card's exam was already read")
-            need(any(r["hash"] == row["hash"] and not r["exam"] and r["gate"] and r["verdict"] == "pass" for r in past), "the exam is read only after this exact card passed")
+            need(
+                not any(
+                    r["id"] == card["id"] and r["exam"] and r["verdict"] != "refused" for r in past
+                ),
+                "this card's exam was already read",
+            )
+            need(
+                any(
+                    r["hash"] == row["hash"]
+                    and not r["exam"]
+                    and r["gate"]
+                    and r["verdict"] == "pass"
+                    for r in past
+                ),
+                "the exam is read only after this exact card passed",
+            )
             seasons = card["seasons"]["exam"]
         d, base, add = build(card, root, seasons)
         row |= {"rows": d.height, "claude": card["odds"]["claude"], "effect": card["effect"]}
@@ -293,7 +382,9 @@ def run(
             r = judge(d, base, add, seasons, card)
             y = card["target"]["y"]
             row |= {k: r[k] for k in ("gain", "lo", "hi", "beaten", "best_copy")}
-            row["by_season"] = {str(s): gain(r["without"], r["withit"], [s], y, draws=2)[0] for s in seasons}
+            row["by_season"] = {
+                str(s): gain(r["without"], r["withit"], [s], y, draws=2)[0] for s in seasons
+            }
             row["verdict"] = "pass" if r["passed"] else "fail"
     except Refused as e:
         row |= {"verdict": "refused", "why": str(e)}
@@ -315,9 +406,18 @@ def report(card: dict, row: dict) -> str:
         "cannot_see": "**Can't see it.** The test misses a planted effect of this size too often, so the real answer was not opened.",
         "refused": f"**Refused:** {row.get('why')}.",
     }
-    lines = [f"# {row['id']}{' (exam seasons)' if row['exam'] else ''}", "", str(card.get("question", "")), "", words[row["verdict"]], ""]
+    lines = [
+        f"# {row['id']}{' (exam seasons)' if row['exam'] else ''}",
+        "",
+        str(card.get("question", "")),
+        "",
+        words[row["verdict"]],
+        "",
+    ]
     if "power" in row:
-        lines.append(f"- Planted effect of {pc(card['effect'])} found {row['power']:.0%} of the time (needs {SEEN:.0%}).")
+        lines.append(
+            f"- Planted effect of {pc(card['effect'])} found {row['power']:.0%} of the time (needs {SEEN:.0%})."
+        )
     if "gain" in row:
         lines += [
             f"- Squared error removed: {pc(row['gain'])} (90% {pc(row['lo'])} to {pc(row['hi'])}); beat {row['beaten']} of {(card.get('pass') or {}).get('copies', COPIES)} shuffled copies (best copy {pc(row['best_copy'])}).",
@@ -325,22 +425,33 @@ def report(card: dict, row: dict) -> str:
         ]
     if card.get("odds"):
         o = card["odds"]
-        lines.append(f"- Odds written first: {o.get('claude', 0):.0%}, middle {pc(o.get('middle', 0))}" + (" (a known answer: not a prediction)." if o.get("known") else "."))
+        lines.append(
+            f"- Odds written first: {o.get('claude', 0):.0%}, middle {pc(o.get('middle', 0))}"
+            + (" (a known answer: not a prediction)." if o.get("known") else ".")
+        )
     lines.append(f"- {row.get('rows', 0):,} rows, {row['seconds']} s, card {row['hash']}.")
     return "\n".join(lines) + "\n"
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    home = Path(__file__).resolve().parents[3] / "projects" / "autopilot"  # this checkout's, not the data folder's
+    home = (
+        Path(__file__).resolve().parents[3] / "projects" / "autopilot"
+    )  # this checkout's, not the data folder's
     a = argparse.ArgumentParser(description="Run test cards.")
     a.add_argument("cards", nargs="+", type=Path)
-    a.add_argument("--exam", action="store_true", help="read the card's exam seasons, once, after a pass")
+    a.add_argument(
+        "--exam", action="store_true", help="read the card's exam seasons, once, after a pass"
+    )
     a.add_argument("--log", type=Path, default=home / "results.jsonl")
     a.add_argument("--reports", type=Path, default=home / "reports")
     args = a.parse_args(argv)
     for path in args.cards:
         row = run(path, args.log, args.reports, exam=args.exam)
-        print(f"{row['id']}: {row['verdict']}" + (f" {100 * row['gain']:+.2f}%" if "gain" in row else "") + f" ({row['seconds']} s)")
+        print(
+            f"{row['id']}: {row['verdict']}"
+            + (f" {100 * row['gain']:+.2f}%" if "gain" in row else "")
+            + f" ({row['seconds']} s)"
+        )
     return 0
 
 

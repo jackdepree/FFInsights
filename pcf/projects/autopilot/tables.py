@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """Builds the saved tables the proof cards read, once each, into outputs/autopilot/tables/<name>/<hash>/.
 
-    PYTHONPATH=src python projects/autopilot/tables.py war|opps
+    PYTHONPATH=src python projects/autopilot/tables.py war|opps|out
 
 `war`: one row per unit-game (MIXTURE.md's, decides F1170 to F1172) with WAR's shipped columns and
 20 columns of pure noise. `opps`: one row per player-game with the next-game forecast shipped before
@@ -22,9 +22,10 @@ HERE = Path(__file__).resolve().parent
 NOISE = 20
 
 
-def save(name: str, d: pl.DataFrame) -> None:
+def save(name: str, d: pl.DataFrame, noise: bool = True) -> None:
     rng = np.random.default_rng(20261226)
-    d = d.with_columns([pl.Series(f"noise{i:02d}", rng.standard_normal(d.height)) for i in range(1, NOISE + 1)])
+    if noise:
+        d = d.with_columns([pl.Series(f"noise{i:02d}", rng.standard_normal(d.height)) for i in range(1, NOISE + 1)])
     buf = io.BytesIO()
     d.write_parquet(buf)
     digest = hashlib.sha1(buf.getvalue()).hexdigest()[:16]
@@ -75,5 +76,33 @@ def opps() -> None:
     save("player-opps", u.sort("season", "week", "game_id", "gsis_id"))
 
 
+def regulars_out(f, games: pl.DataFrame) -> pl.DataFrame:
+    """(game_id, team, side, grp): position groups with a regular out: at least half the unit's snaps
+    in the team's earlier games that season, and not on the active list this game."""
+    from pcf.experts.war import project as W
+
+    played = W.played_from_snaps(f)
+    total = played.group_by("team", "season", "week", "side").agg(total=c("snaps").max())
+    cum = games.join(total.rename({"week": "w2"}), on=["team", "season", "side"]).filter(c("w2") < c("week"))
+    cum = cum.group_by("game_id", "team", "side", "season").agg(T=c("total").sum())
+    mine = games.join(played.select("pid", "team", "season", "side", "snaps", w2="week"), on=["team", "season", "side"]).filter(c("w2") < c("week"))
+    mine = mine.group_by("game_id", "team", "side", "season", "pid").agg(s=c("snaps").sum()).join(cum, on=["game_id", "team", "side", "season"])
+    act = f.roster.filter(c("status") == "ACT").select(pid="gsis_id", game_id="game_id").unique()
+    out = mine.filter(c("s") >= 0.5 * c("T")).join(act, on=["pid", "game_id"], how="anti")
+    pos = f.positions.unique(["gsis_id", "season"]).select(pid="gsis_id", season="season", grp="grp")
+    return out.join(pos, on=["pid", "season"], how="left").select("game_id", "team", "side", "grp").unique()
+
+
+def out() -> None:
+    """One row per unit-game: whether a tight end regular is out (`out_te`), for the draft cards."""
+    from pcf.experts.war import data as D
+
+    saved = get_config().zone("outputs") / "war" / "a8774897749247efa568f2b4e8a69108"
+    u = pl.read_parquet(saved / "units.parquet").select("game_id", "team", "side", "season", "week", "as_of")
+    hit = regulars_out(D.frames(), u.drop("as_of")).filter((c("grp") == "TE") & (c("side") == "o"))
+    u = u.join(hit.select("game_id", "team", "side", out_te=pl.lit(1.0)), on=["game_id", "team", "side"], how="left")
+    save("war-out", u.with_columns(c("out_te").fill_null(0.0)).filter(c("season") <= 2024).sort("season", "week", "game_id", "team", "side"), noise=False)
+
+
 if __name__ == "__main__":
-    {"war": war, "opps": opps}[sys.argv[1]]()
+    {"war": war, "opps": opps, "out": out}[sys.argv[1]]()

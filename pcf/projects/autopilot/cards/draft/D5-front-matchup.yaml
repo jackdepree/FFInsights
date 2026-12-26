@@ -1,0 +1,15 @@
+id: D5-front-matchup
+# Gaps F1132, F1133: richer run-defense credit hasn't beaten tackles for loss. This tries the front's forecasts against this opponent instead. Draft, not run.
+question: Do the defensive front expert's forecasts for this opponent improve WAR's forecast of the defense?
+kind: columns
+target: {table: outputs/autopilot/tables/war-units/6c997e7a671336e3/table.parquet, key: [game_id, team, side], y: uvg, kickoff: kickoff, as_of: as_of, where: {side: d}}
+baseline: [uv0, std, Pv, Pg, P820, upd]
+add:
+  - {name: m_stuff, source: outputs/dline-play/in_season/5cd497c7e16c4290aec6fe94e0a6efb7/history.parquet, column: mean, "on": {game_id: game_id, team: defteam}, where: {quantity: matchup_stuff_next_game}, as_of: as_of, missing: 0}
+  - {name: m_sack, source: outputs/dline-play/in_season/5cd497c7e16c4290aec6fe94e0a6efb7/history.parquet, column: mean, "on": {game_id: game_id, team: defteam}, where: {quantity: matchup_sack_next_game}, as_of: as_of, missing: 0}
+  - {name: m_press, source: outputs/dline-play/in_season/5cd497c7e16c4290aec6fe94e0a6efb7/history.parquet, column: mean, "on": {game_id: game_id, team: defteam}, where: {quantity: matchup_pressure_next_game_own}, as_of: as_of, missing: 0}
+model: {side_dummy: false}
+seasons: {train_from: 2018, test: [2020, 2021, 2022, 2023], exam: [2024]}
+unit: team
+effect: 0.005
+odds: {claude: 0.2, middle: 0.001, range: [-0.002, 0.007]}

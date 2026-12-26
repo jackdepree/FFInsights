@@ -1,0 +1,21 @@
+id: D1-qb-backup
+# Gap: WAR misses the offense more when a quarterback regular is out. Draft, not run. Read beside I1258.
+question: Beyond the seated quarterback value, does knowing that a backup starts, and how much he has played, improve WAR's forecast of the offense?
+kind: columns
+target: {table: outputs/autopilot/tables/war-units/6c997e7a671336e3/table.parquet, key: [game_id, team, side], y: uvg, kickoff: kickoff, as_of: as_of, where: {side: o}}
+baseline:
+  - uv0
+  - std
+  - Pv
+  - Pg
+  - P820
+  - upd
+  - {name: qb, source: outputs/qb-talent/value/f31eed14ffa84ed88df83d4c144693e6/history.parquet, column: mean, "on": {game_id: game_id, team: team}, where: {quantity: value_points_game}, only: {side: o}, as_of: as_of, missing: 0}
+add:
+  - {name: backup, source: outputs/qb-talent/value/f31eed14ffa84ed88df83d4c144693e6/history.parquet, column: backup, "on": {game_id: game_id, team: team}, where: {quantity: value_points_game}, as_of: as_of, missing: 0}
+  - {name: exp_db, source: outputs/qb-talent/value/f31eed14ffa84ed88df83d4c144693e6/history.parquet, column: exp_db, "on": {game_id: game_id, team: team}, where: {quantity: value_points_game}, as_of: as_of, missing: 0}
+model: {side_dummy: false}
+seasons: {train_from: 2018, test: [2020, 2021, 2022, 2023], exam: [2024]}
+unit: team
+effect: 0.005
+odds: {claude: 0.2, middle: 0.001, range: [-0.002, 0.007]}
