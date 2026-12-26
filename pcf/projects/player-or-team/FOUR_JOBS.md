@@ -6,7 +6,7 @@
 1. **The corrected VOE table exists as version 3. Nothing reads it yet.** Only run defense changes, and it changes a lot. **Recommendation: switch, as one planned step that rebuilds WAR and compares it first.**
 2. **Both ideas missed their pass rules** (I1251, I1252) and are in Killed.
 3. **WAR's board has a version 2** with the team's part beside each player. No value changed.
-4. **The stuffed-run rules and code are written, and they can't yet judge H370.** On made-up plays they read a planted order wrong. No data was opened.
+4. **The stuffed-run rules and code are written and revised after review, and H370 still can't come out "held".** No data was opened.
 
 ## 1. VOE version 3
 Run `dbad2fdd4a5d4363808b90ba7ce8955f` (build `792bba1776724e6fbaabd941d579dd9e` plus next-season ranges). Registered as `job_values` 3; decision 0116. Versions 1 and 2 are untouched. Full report: [`voe_v3/report.txt`](voe_v3/report.txt).
@@ -79,22 +79,30 @@ Rules committed before the runs ([`I1251_I1252_RULES.md`](I1251_I1252_RULES.md))
 - A rerun of WAR doesn't refresh version 2; rerun the module after it.
 
 ## 4. Stuffed runs (H370, H371)
-[`../truth-data/STUFF_RULES.md`](../truth-data/STUFF_RULES.md) and `stuff_rules.py`, on made-up plays only. **Stopped here for your review.**
+[`../truth-data/STUFF_RULES.md`](../truth-data/STUFF_RULES.md), `stuff_rules.py` and `made_up_2.py`, on made-up plays only.
 
-- **One frame can't separate:** a block lost a while ago from no block (reads "unblocked" 99 times in 100), or a designed free man from a missed one.
-- **"The back picked the wrong hole" is weak:** it fires on 32% of made-up plays with nothing wrong.
-- **So H370's order comes out wrong on planted data:** 45/35/20 reads 52/19/25.
+**After the strategy chat's review:** shortest pair first; each share also reported net of its false alarms; "unblocked above beaten" reads unclear, not failed; all three causes kept. Then a second set of six new plays, committed before it was scored once.
+
+| Planted: beaten, unblocked, wrong hole | Read on the second set, raw | Read net of false alarms |
+|---|---|---|
+| 45, 35, 20 (the hunch) | 51, 39, 22 | 27, 28, -18 |
+| 35, 45, 20 | 45, 47, 25 | 22, 37, -15 |
+
+- **The order still comes out wrong net of false alarms,** so the verdict reads unclear.
+- **Found when planted:** unblocked defender 0.94, beaten lineman 0.82 (0.24 on the toss), wrong hole 0.55.
+- **Fired with nothing planted:** unblocked 0.10, beaten 0.25 (0.76 on the draw), wrong hole 0.40.
+- **One frame can't separate** a block lost long ago from no block, or a designed free man from a missed one.
 - **H371's estimator works** on made-up backs for a 4-point difference; a 2-point one usually reads unclear. The model that describes the picture at the handoff isn't built.
-- Column names and angle conventions are from memory and untested against the file. `standardise` has never run.
+- Column names, team codes and angle conventions are from memory and unchecked. `standardise` has never run.
 
 ## Tests
 VOE: 22 pass, 2 fail (the pinned-version test above). WAR: 20 pass. Core, layout and config: 96 pass.
 
 ## Noticed, not fixed
-- `CREDIT_DEEPER_RULES.md`'s "what a unit loses" joins snap counts (OAK, SD) to plays (LV, LAC) by team code, which seems to drop the Raiders 2016-2019 and Chargers 2016. I didn't rerun it.
+- `CREDIT_DEEPER_RULES.md`'s "what a unit loses" joins snap counts (OAK, SD) to plays (LV, LAC) by team code, which drops the Raiders 2016-2019 and Chargers 2016. The strategy chat reran it with the codes fixed: no conclusion changes.
 - `rct.shuffled` isn't repeatable from its seed (an unordered `group_by`).
 - `projects/voe/explore/first_look.py` and `games_missed.py` have the same play-number snap count (old explorations).
 
 ## For the CEO
 1. **Switch readers to VOE version 3?** Claude says yes, with a WAR rebuild compared first.
-2. **H370, after the strategy chat's review:** if the wrong-hole flag can't be made to work, may the test judge only "beaten lineman over unblocked defender"? That narrows the claim as worded.
+2. **H370:** from one frame it will most likely read "unclear", because the wrong-hole flag can't be made reliable. Run it on the 2020 file anyway, or hold its verdict until a source shows the back's path? Claude suggests running it for the beaten and unblocked shares, and holding the verdict.
