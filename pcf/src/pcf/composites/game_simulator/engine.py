@@ -220,9 +220,10 @@ def uncut_dt(col: dict, season: int) -> np.ndarray:
 
 
 class Pool:
-    def __init__(self, records: pl.DataFrame, season: int, ep: np.ndarray, decay: float = 1.0, late: bool = False, deep: bool = False, h1_window: int = 120, src=None):
+    def __init__(self, records: pl.DataFrame, season: int, ep: np.ndarray, decay: float = 1.0, late: bool = False, deep: bool = False, h1_window: int = 120, src=None, late_src: bool = True):
         """`src`: for each record of the pool's seasons (in the order of `records`), the strength the
-        play already carries in tilt units, from the offense's side; the tilt takes it out (I1136)."""
+        play already carries in tilt units, from the offense's side; the tilt takes it out (I1136), in
+        the late cells too unless `late_src` is off."""
         r = records.filter(pl.col("season").is_between(season - 6, season - 1))
         self.season = season
         self.col = {
@@ -235,6 +236,7 @@ class Pool:
         self.src = None if src is None else np.asarray(src, dtype=np.float64)
         assert self.src is None or self.src.size == col["kind"].size
         self.h1_window = h1_window
+        self.late_src = late_src
         self.epa =(epa_home(r, ep) * (1 - 2 * col["off"])).astype(np.float64)  # from the offense's side
         t = fine_time(col["half"], col["clock"])
         self.feats = {
@@ -302,7 +304,7 @@ class Options:
 
 
 def draw(levels_spec: list, indexes: list[Index], pool: Pool, feats: dict, rng, t: np.ndarray, opts: Options,
-         scrim: bool, min_n: int):  # fmt: skip
+         scrim: bool, min_n: int, take_out: bool = True):  # fmt: skip
     """A record for each state in `feats`, with the tilt `t` of the side snapping. -1 where even the last
     cell is empty (late cells only: the caller then draws as usual)."""
     n = t.size
@@ -327,7 +329,7 @@ def draw(levels_spec: list, indexes: list[Index], pool: Pool, feats: dict, rng, 
         rec = ix.order[_pick(ix.cw, ix.start[k], cnt, rng.random(m.size))]
         if scrim:
             tm = t[m]
-            if pool.src is not None:
+            if pool.src is not None and take_out:
                 tm = np.clip(tm - pool.src[rec], -1, 1)
             second = np.flatnonzero(rng.random(m.size) < np.abs(tm))
             if second.size:
@@ -410,7 +412,7 @@ def simulate(pool: Pool, tilt: np.ndarray, seed: int, day: np.ndarray | None = N
                 if m.size:
                     lf = late_feats(h[m], cl[m], down[a[m]], togo[a[m]], yl[a[m]], sd[m], tos[a[m], o[m]], tos[a[m], d[m]])
                     lf["deep"] = (yl[a[m]] >= 95).astype(np.int64)
-                    rec[m], lv = draw(pool.late_levels, pool.late, pool, lf, rng, tt[m], opts, True, opts.late_min)
+                    rec[m], lv = draw(pool.late_levels, pool.late, pool, lf, rng, tt[m], opts, True, opts.late_min, pool.late_src)
                     level[m] = 100 + lv
                     used_late[m] = rec[m] >= 0
             m = np.flatnonzero(rec < 0)

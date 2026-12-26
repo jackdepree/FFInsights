@@ -4,7 +4,7 @@ A configuration is a spec string: `A` (round one, no teams), `base` (round one, 
 comma-joined settings, e.g. `late=10,decay=0.4,rate=shared:1,strip=elo:1,h1=240,deep=1`:
 late=N plays needed in a late cell; decay=h weight a season back; rate=shared:g offense and defense
 ratings; strip=elo:s or elorate:s take the copied game's own strength out; soft=1 a softer team tilt;
-half=a:b the pull-back after halftime; h1=N seconds of the first half drawn by the exact clock;
+latestrip=0 leaves the strength in on late plays; half=a:b the pull-back after halftime; h1=N seconds of the first half drawn by the exact clock;
 deep=1 a cell of its own inside the own 5."""
 
 from __future__ import annotations
@@ -67,6 +67,7 @@ class Config:
     half: tuple[float, float] = (0.0, 0.0)
     strip: tuple[str, float] | None = None
     h1: int = 120
+    latestrip: bool = True
 
 
 def parse(spec: str) -> Config:
@@ -79,7 +80,7 @@ def parse(spec: str) -> Config:
             cfg = replace(cfg, **{k: int(v)})
         elif k == "decay":
             cfg = replace(cfg, decay=float(v))
-        elif k in ("soft", "deep"):
+        elif k in ("soft", "deep", "latestrip"):
             cfg = replace(cfg, **{k: v == "1"})
         elif k == "rate":
             form, g = v.split(":")
@@ -150,7 +151,7 @@ def source_strength(d: Data, cfg: Config, season: int, cal: dict, vault: bool) -
 def make_pool(d: Data, cfg: Config, season: int, src: np.ndarray | None = None) -> Pool:
     return Pool(
         d.records, season, d.ep(season), decay=cfg.decay, late=cfg.late > 0, deep=cfg.deep,
-        h1_window=cfg.h1, src=src,
+        h1_window=cfg.h1, src=src, late_src=cfg.latestrip,
     )  # fmt: skip
 
 

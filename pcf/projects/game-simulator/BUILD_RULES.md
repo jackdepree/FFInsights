@@ -49,3 +49,12 @@ The brief's odds are in `IDEAS.md`; these are this session's own, on the same be
 | Smallest good-or-bad day the checks see | | 0.05 points-value a play (0.03 to 0.08) |
 | Margin range score against Elo's simple curve | | 0.7% worse (0.3% better to 2.5% worse) |
 | Total range score against the simple curve | | 0.8% worse (0.5% better to 3% worse) |
+
+## Added after I1136's first result (2026-12-26)
+
+All three settings were rejected: they close the halftime number (-0.078 against a real -0.099 at
+`strip=elo:1`) but break the late game, more the stronger the setting. One more setting is tried,
+**chosen after seeing that result**: `strip=elo:1,latestrip=0` (the strength stays in on the late
+plays, which are chosen for the clock). Same keep rule. Odds it is kept: 35% (the big-play bunching
+may still fail); late-game clear misses back to 0: 75%.
+
