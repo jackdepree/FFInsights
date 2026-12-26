@@ -1,0 +1,13 @@
+id: KIT-NS-F532
+question: "F532 (no gain): does a new head coach add to this season's target share as a forecast of next season's?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/85411fe6dedd6ec7/table.parquet, key: [season, gsis_id], y: next_tgt_share, where: {position: [wr, rb]}}
+baseline: [tgt_share]
+add: [{name: new_hc, missing: 0}]
+min_chances: {tgt_share: 0.02, next_tgt_share: 0.001}
+position: position
+movers: moved
+model: {by: position}
+seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.01
+odds: {claude: 0.1, middle: 0.01, range: [-0.002, 0.02], known: true}

@@ -72,6 +72,12 @@ def from_pbp(y: int) -> list[pl.DataFrame]:
     touch = pl.concat(who).group_by("gsis_id").agg(
         touch_n=pl.len(), touch_epa=c("epa").mean(), clutch_over=c("epa").filter(c("clutch")).mean() - c("epa").filter(~c("clutch")).mean()
     )  # fmt: skip
+    tgt = p.filter((c("play_type") == "pass") & c("receiver_player_id").is_not_null())
+    tgt = tgt.group_by(gsis_id="receiver_player_id").agg(
+        targets=pl.len(), tgt_team=c("posteam").first()
+    )
+    tgt = tgt.join(tgt.group_by("tgt_team").agg(total=c("targets").sum()), on="tgt_team")
+    tgt = tgt.select("gsis_id", tgt_share=c("targets") / c("total"))
     half = {"sack_player_id": 1.0, "half_sack_1_player_id": 0.5, "half_sack_2_player_id": 0.5}
     return [
         credit(p, half, "sacks"),
@@ -90,6 +96,7 @@ def from_pbp(y: int) -> list[pl.DataFrame]:
         car,
         qb,
         touch,
+        tgt,
     ]
 
 
@@ -154,6 +161,7 @@ NEXT = [
     "snap_share",
     "touch_epa",
     "touch_n",
+    "tgt_share",
     "team",
 ]
 
@@ -204,6 +212,37 @@ def main() -> None:
     nxt = d.select(c("season") - 1, "gsis_id", *[c(x).alias(f"next_{x}") for x in NEXT])
     d = d.filter(c("season") < max(SEASONS)).join(nxt, on=["season", "gsis_id"], how="left")
     d = d.with_columns(moved=(c("team") != c("next_team")).cast(pl.Int8))
+    # a new head coach: next season's team opens with a coach it didn't finish this season under
+    games = raw(
+        "schedules",
+        columns=[
+            "season",
+            "game_type",
+            "gameday",
+            "home_team",
+            "away_team",
+            "home_coach",
+            "away_coach",
+        ],
+    )
+    games = games.filter((c("game_type") == "REG") & (c("season") <= 2024))
+    coach = pl.concat(
+        [
+            games.select("season", "gameday", team=f"{a}_team", coach=f"{a}_coach")
+            for a in ("home", "away")
+        ]
+    ).sort("gameday")
+    coach = coach.with_columns(c("season").cast(pl.Int64))
+    last = coach.group_by("season", "team").agg(coach=c("coach").last())
+    first = (
+        coach.group_by("season", "team")
+        .agg(next_coach=c("coach").first())
+        .with_columns(c("season") - 1)
+    )
+    d = d.join(last, left_on=["season", "next_team"], right_on=["season", "team"], how="left").join(
+        first, left_on=["season", "next_team"], right_on=["season", "team"], how="left"
+    )
+    d = d.with_columns(new_hc=(c("coach") != c("next_coach")).cast(pl.Int8))
     # known when the season ended; the forecast is for the next season's first kickoff
     sch = raw("schedules", columns=["season", "game_type", "gameday"]).filter(
         (c("game_type") == "REG") & (c("season") <= 2024)
