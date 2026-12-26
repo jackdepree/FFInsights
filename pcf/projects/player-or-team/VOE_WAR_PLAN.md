@@ -20,3 +20,7 @@ The strategy chat, answering the CEO: "Should expand our search? Should we apply
 
 ## The CEO's eye, 2024
 Daniels about 8th (the board says 5th) and Hurts about 14th (the board says 14th). Kept as a check on 1, never as something to fit to.
+
+## Where it stands (2026-12-25)
+- **Step 1, started on the CEO's yes:** quarterbacks and pass catchers done ([`TEAM_PART_RULES.md`](TEAM_PART_RULES.md)). Left: receivers who change teams (I1250), linemen and defenders (I1249).
+- **Step 2:** the CEO's split of a 5-yard run is H368: line 45, back 30, call 15, quarterback's threat 10; with a mobile quarterback about 35, 25 to 30, 15, 20 to 25. It waits for their confidence.
