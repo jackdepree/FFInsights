@@ -6,4 +6,4 @@ Noise, does a random set of 40 linemen a group differ in yds when they sit?
 
 - Planted effect of size +0.0900 found 50% of the time (needs 60%).
 - Odds written first: 5%, middle +0.0900 (a known answer: not a prediction).
-- 658,216 rows, 9.2 s, card b6861cc5e8a1.
+- 658,216 rows, 7.9 s, card b6861cc5e8a1.

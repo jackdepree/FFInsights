@@ -1,0 +1,15 @@
+id: SHIFT-S1
+question: "Does pressure drop more when a man with last season's 40 biggest pressure drops sits than when another lineman at his position does?"
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/3edeb429baf24816/table.parquet
+side: d
+groups: [edge, interior]
+label: {column: press_drop, top: 40}
+keep: stayed
+outcome: press
+filter: pass
+hold: [situation, offense]
+seasons: {test: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.008
+odds: {claude: 0.35, middle: -0.008, range: [-0.015, 0.002]}

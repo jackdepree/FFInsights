@@ -79,6 +79,7 @@ class Data:
     hy: np.ndarray  # man-games x k
     groups: int = 1
     rows: int = 0
+    ids: tuple = ()  # gsis_id of each `man` number
 
 
 def build(card: dict, root: Path, seasons: list[int], need) -> Data:
@@ -152,7 +153,19 @@ def build(card: dict, root: Path, seasons: list[int], need) -> Data:
     tt, th, ty, hy, hh = (np.array([x[j] for x in sums]) for j in range(5))
     need(0 < s.sum() < len(s), "the label splits nothing: every man-game or none is labelled")
     return Data(
-        game, man, grp, season, s.astype(float), tt, th, ty, hh, hy, len(card["groups"]), rows
+        game,
+        man,
+        grp,
+        season,
+        s.astype(float),
+        tt,
+        th,
+        ty,
+        hh,
+        hy,
+        len(card["groups"]),
+        rows,
+        tuple(man_id),
     )
 
 

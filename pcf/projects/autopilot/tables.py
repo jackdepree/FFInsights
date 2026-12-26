@@ -233,17 +233,17 @@ def plays() -> None:
     )
 
 
-def _press_gap(p: pl.DataFrame) -> pl.DataFrame:
-    """Each defender's own on/off pressure gap in one season (dropbacks, same game, off 10-60%),
-    shrunk toward 0 by off plays / (off plays + 100)."""
-    p = p.filter((c("defense_players") != "") & c("press").is_not_null() & (c("dropback") == 1))
+def _gap(p: pl.DataFrame, y: str, kind: str, name: str) -> pl.DataFrame:
+    """Each defender's own on/off gap in `y` (off minus on) in one season, same game, off 10-60%,
+    plays of `kind` (the dropback or rush flag), shrunk toward 0 by off / (off + 100)."""
+    p = p.filter((c("defense_players") != "") & c(y).is_not_null() & (c(kind) == 1))
     long = p.select(
         "game_id", "defteam", "play_id", pid=c("defense_players").str.split(";")
     ).explode("pid")
     span = long.group_by("game_id", "defteam", "pid").agg(
         a=c("play_id").min(), b=c("play_id").max()
     )
-    d = span.join(p.select("game_id", "defteam", "play_id", "press"), on=["game_id", "defteam"])
+    d = span.join(p.select("game_id", "defteam", "play_id", y), on=["game_id", "defteam"])
     d = d.filter(c("play_id").is_between(c("a"), c("b")))
     d = d.join(
         long.select("game_id", "pid", "play_id", on=pl.lit(1)),
@@ -256,11 +256,19 @@ def _press_gap(p: pl.DataFrame) -> pl.DataFrame:
         td=c("t") - c("t").mean().over(k)
     )
     g = d.group_by("pid").agg(
-        num=(c("td") * c("press")).sum(), den=(c("td") ** 2).sum(), off=c("t").sum()
+        num=(c("td") * c(y)).sum(), den=(c("td") ** 2).sum(), off=c("t").sum()
     )
     return g.filter(c("den") > 0).select(
-        "pid", press_gap=c("num") / c("den") * c("off") / (c("off") + 100)
+        "pid", (c("num") / c("den") * c("off") / (c("off") + 100)).alias(name)
     )
+
+
+def _teams(p: pl.DataFrame) -> pl.DataFrame:
+    """pid, team: every team a man has a play for."""
+    sides = (("offense_players", "posteam"), ("defense_players", "defteam"))
+    return pl.concat(
+        [p.select(pid=c(x).str.split(";"), team=c(t)).explode("pid") for x, t in sides]
+    ).unique()
 
 
 def men() -> None:
@@ -303,10 +311,36 @@ def men() -> None:
                 right_on="pid",
                 how="left",
             )
-            r = r.join(_press_gap(old), left_on="gsis_id", right_on="pid", how="left")
+            r = r.join(
+                _gap(old, "press", "dropback", "press_gap"),
+                left_on="gsis_id",
+                right_on="pid",
+                how="left",
+            )
+            r = r.join(
+                _gap(old, "yds", "rush", "run_gap"), left_on="gsis_id", right_on="pid", how="left"
+            )
+            # stayed: one team for all his plays last season and this one (which men are compared, not a label)
+            now = _teams(_plays(y))
+            was = _teams(old)
+            one = pl.concat([was, now]).unique().group_by("pid").agg(teams=c("team").n_unique())
+            one = one.join(was.select("pid").unique(), on="pid", how="semi").join(
+                now.select("pid").unique(), on="pid", how="semi"
+            )
+            r = r.join(
+                one.select("pid", stayed=(c("teams") == 1).cast(pl.Int8)),
+                left_on="gsis_id",
+                right_on="pid",
+                how="left",
+            )
             r = r.with_columns(c("snaps").fill_null(0))
         else:
-            r = r.with_columns(snaps=pl.lit(None, pl.UInt32), press_gap=pl.lit(None, pl.Float64))
+            r = r.with_columns(
+                snaps=pl.lit(None, pl.UInt32),
+                press_gap=pl.lit(None, pl.Float64),
+                run_gap=pl.lit(None, pl.Float64),
+                stayed=pl.lit(None, pl.Int8),
+            )
         for name, src, col in (("war", war, "season_points"), ("voe", voe, "points")):
             v = src.filter(c("season") == y - 1).group_by("gsis_id").agg(c(col).sum().alias(name))
             r = r.join(v, on="gsis_id", how="left")
@@ -331,6 +365,10 @@ def men() -> None:
             "war",
             "voe",
             "press_gap",
+            # biggest drop in pressure with him off ranks first
+            (-c("press_gap")).alias("press_drop"),
+            "run_gap",
+            "stayed",
             c("^noise.*$"),
         ),
         noise=False,

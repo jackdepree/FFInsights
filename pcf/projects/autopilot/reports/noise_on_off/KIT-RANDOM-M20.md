@@ -6,4 +6,4 @@ Noise, does a random set of 40 linemen a group differ in ttt when they sit?
 
 - Planted effect of size +0.0150 found 40% of the time (needs 60%).
 - Odds written first: 5%, middle +0.0150 (a known answer: not a prediction).
-- 926,892 rows, 7.4 s, card 5abe03516682.
+- 926,892 rows, 8.0 s, card 5abe03516682.
