@@ -4,6 +4,7 @@
 
 ## Short version
 
+- **A third kind, `next_season`** (2026-12-26): one row per player-season, next season's outcome; fields `target`, `baseline`, `add`, `min_chances`, `position`, `movers`; proofs and limits in [`ROUND3.md`](ROUND3.md).
 - **Two kinds of card run with no model in the loop:** `columns` (do these columns improve this saved forecast?) and `on_off` (when a labelled man sits, does more change than when another man at his position sits?). A card takes 2 to 16 seconds.
 - **Fixed after the second review:** `on_off` compared edge men with interior men. It now compares within position, random labels centre on zero, and near copies of a stopped card are refused.
 - **Play-level proof, rerun:** F1190 passes, F1191's claimed rise fails, F1192 passes. 0 of 20 random-men cards passed, with the planted check on and off.
