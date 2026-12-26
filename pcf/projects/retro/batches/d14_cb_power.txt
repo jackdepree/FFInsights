@@ -1,0 +1,10 @@
+I1073 power, 2019-2024: 3198 team-games, 308 with a starting corner out (absences moved within the defense-season, then planted)
+  planted +0.0 points of share: rule passes 5%; recovered +0.00
+  planted +0.5 points of share: rule passes 31%; recovered +0.50
+  planted +1.0 points of share: rule passes 57%; recovered +1.00; comes back within 0.5 of +1.0 in 57% of draws
+  planted +1.5 points of share: rule passes 86%; recovered +1.50
+I1073 power, 2014-2024: 5758 team-games, 398 with a starting corner out (absences moved within the defense-season, then planted)
+  planted +0.0 points of share: rule passes 13%; recovered +0.00
+  planted +0.5 points of share: rule passes 33%; recovered +0.50
+  planted +1.0 points of share: rule passes 73%; recovered +1.00; comes back within 0.5 of +1.0 in 66% of draws
+  planted +1.5 points of share: rule passes 95%; recovered +1.50

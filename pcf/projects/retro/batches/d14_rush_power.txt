@@ -1,0 +1,4 @@
+I1071 power: 1464 player-seasons (2018-2023), rate shuffled so it carries nothing, then planted
+  planted +0.00 points of share a sd: gain -0.17% (sd 0.25%), rule passes 0%; recovered +0.00 points
+  planted +1.25 points of share a sd: gain +0.06% (sd 0.41%), rule passes 3%; recovered +1.25 points
+  planted +3.00 points of share a sd: gain +1.27% (sd 0.77%), rule passes 39%; recovered +3.00 points

@@ -1,0 +1,9 @@
+I900 power: 268 pairs, 75 with a new OC; depth r over all pairs +0.50
+  planted depth drop 0.00: recovered -0.014 (sd 0.104); held 2%, unclear 42%, failed 56%; the dream's own rule (0.15) passes 2%
+  planted depth drop 0.12: recovered +0.113 (sd 0.123); held 20%, unclear 62%, failed 18%; the dream's own rule (0.15) passes 17%
+  planted depth drop 0.25: recovered +0.265 (sd 0.123); held 68%, unclear 31%, failed 2%; the dream's own rule (0.15) passes 49%
+I904 power (simulated pairs at the real group sizes {'same': 254, 'forced': 16, 'chosen': 107}):
+  F844 is the QB's (forced 0.35): the dream's rule says 'breaks' in 28%; the interval rule breaks 9%, stands 30%, unclear 62%
+  the stated middle (forced 0.48): the dream's rule says 'breaks' in 52%; the interval rule breaks 22%, stands 12%, unclear 66%
+  the plan did it (forced 0.59): the dream's rule says 'breaks' in 72%; the interval rule breaks 37%, stands 5%, unclear 58%
+  planted QB-owned lean (sd 3 points): the same-QB minus new-QB gap widens by +0.157 forced and +0.214 chosen (above zero in 78% and 100% of 200)

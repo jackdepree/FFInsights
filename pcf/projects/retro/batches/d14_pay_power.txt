@@ -1,0 +1,5 @@
+I1076 power: 197 movers 2016-2024; leftover shuffled within position, then planted
+  planted +0.0 points a sd: rule passes 2%; recovered +0.00
+  planted +1.2 points a sd: rule passes 86%; recovered +1.20
+  planted +2.0 points a sd: rule passes 100%; recovered +2.00
+  planted +3.0 points a sd: rule passes 100%; recovered +3.00
