@@ -8,7 +8,7 @@ The twelve lines are in [`CLAUDE.md`](../CLAUDE.md) ("Axioms"). This page says w
 
 | # | Evidence | How sure | What would break it | Last checked |
 |---|---|---|---|---|
-| 1 | F1 (movers keep most of target share and depth), F442 and F626 (values mostly don't follow a mover). Exceptions: a back's carry share stays with his backfield (F2); his yards after contact are his (F11) | High for receivers | A bigger set of movers whose efficiency carries as well as their usage | 2026-12-22 |
+| 1 | F1 (movers keep most of target share and depth), F442 and F626 (values mostly don't follow a mover). Exceptions: a back's carry share stays with his backfield (F2); his yards after contact are his (F11). **Attacked at retro 16 and stronger:** depth of target follows a mover (0.60), yards beyond it don't (0.06) (F1173) | High for receivers | A bigger set of movers whose efficiency carries as well as their usage | 2026-12-26 |
 | 2 | F53 (games played is most of the room in rest-of-season yards for QBs, about a quarter for backs and receivers), F15 (yards per carry is barely forecastable), F951. Past efficiency still earns a little work (F36) | High | An efficiency input that beats volume on the yardstick | 2026-12-22 |
 | 3 | F110 (shrinking beat the raw rate for 14 of 15 trait groups), F121 | High | A trait whose raw rate forecasts better on held-out seasons | 2026-12-22 |
 | 4 | P31: no team input has paid at the margin beside Elo or the market since retro 7; F585 | High | One input that clears beside both, in most seasons | 2026-12-22 |
@@ -16,11 +16,12 @@ The twelve lines are in [`CLAUDE.md`](../CLAUDE.md) ("Axioms"). This page says w
 | 6 | P38 (RETRO.md); W38 sets the bet at a fifth of the exploration's size | High | Builds that keep half or more of the explored gain | 2026-12-22 |
 | 7 | F10 (movers keep none of it), F446 | High | Blocker-level data | 2026-12-22 |
 | 8 | F3 (no clutch trait), F64 and F68 (a season's touchdowns over expected are mostly dice). Expected touchdowns do repeat (F60) | High | A repeat across seasons above the shuffled copies | 2026-12-22 |
-| 9 | F633 (3.1 points once games are matched; a lead back's 1.5 is flagged), F587 | Medium | A matched design that finds a non-QB absence clearly above zero | 2026-12-22 |
+| 9 | F633 (3.1 points once games are matched, and 3.0 in a new plain rebuild on 2009-2024, retro 16; a lead back's 1.5 is flagged), F587 | Medium | A matched design that finds a non-QB absence clearly above zero | 2026-12-22 |
 | 10 | F507 (no free source names the blocker), P28. Charting does name a defender on each target, summed by week, so "coverage" is partly visible | High | A free source that names them by play | 2026-12-22 |
-| 11 | F46, F47, F79 (learned interactions and autoencoders didn't beat simple forms), rule k. Exception: blending a lasso with trees pays a little (F895) | Medium | A complex model that wins on held-out seasons in most projects. The funnel pilot is a fair test of it | 2026-12-22 |
+| 11 | F46, F47, F79 (learned interactions and autoencoders didn't beat simple forms), rule k. Exception: blending a lasso with trees pays a little (F895). **Attacked at retro 16 and held:** a learned gate between VOE and WAR lost to WAR alone (F1170). Our own experts placed in fixed seats did pay (F1171), which is combining, not complexity | Medium | A complex model that wins on held-out seasons in most projects. The funnel pilot is a fair test of it | 2026-12-26 |
 | 12 | H55 (boom-or-bust repeats but didn't improve the range), F932, outcome-distributions' exploration (roles, matchups and script tied; smooth ranges by projection gained 1.7%) | Medium to high | A player-level input that narrows ranges and keeps 75-85% coverage | 2026-12-22 |
 
 ## Changes
 
+- 2026-12-26: retro 16 attacked 1 and 11. Both held; no line changed.
 - 2026-12-22: first twelve (retro 14, W66).

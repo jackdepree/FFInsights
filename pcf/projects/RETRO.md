@@ -22,6 +22,99 @@
 
 ---
 
+## Retro 16 (2026-12-26)
+
+**Why now:** four night batches since retro 15 (N20, N28, N29, D14), and the CEO: "can you start the next retro and report findings here?"
+
+**How it ran:** in the strategy chat. Every bet closed since retro 15 was scored from its own row ([`scores.csv`](retro/retro16/scores.csv), sorted by hand). The CEO's mixture-of-experts question got its own test, rules and odds first ([`MIXTURE.md`](player-or-team/MIXTURE.md)).
+
+### In short
+- **The CEO's odds matched the results on average:** 32% held, at an average confidence of 32% (retro 15: 24% at 33%).
+- **Claude's ideas held 21% at average odds of 40%.** Far too hopeful, mostly on new stats and new methods.
+- **Joining what we already have pays; adding a stat or a method almost never does.**
+- **A third of the CEO's hunches couldn't be settled.** We ran tests too weak to see the answer.
+- **The mixture idea is half right, and the half that's right is worth having:** our quarterback expert in WAR's quarterback seat takes 1.56% off the offense's error, 4.2% when a backup starts.
+
+### The predictions, scored
+
+| Who | Closed | Settled | Held | Average odds | Average squared gap |
+|---|---|---|---|---|---|
+| The CEO's hunches | 53 | 34 | **32%** | 32% | 0.249 |
+| Claude, on the same 34 | | | | 41% | 0.159 |
+| Claude's ideas | | 72 | **21%** | 40% | |
+
+- **Two different skills.** The CEO's average is right, but their higher odds don't mark the better hunches: above 40% confidence, 1 of 6 held. Claude's average is too high, but Claude sorts them better (gap 0.090, 90% 0.037 to 0.144).
+- **Where the CEO's eye is best:** whose a thing is, the player's or the team's: 7 of 15 held at 33%.
+- **Claude's 80% ranges** caught 27 of 40 results (68%).
+
+| Claude's ideas, by kind | Held | Average odds |
+|---|---|---|
+| Combine what we have | **3 of 4** | |
+| Football claims | 7 of 20 | 44% |
+| Causes | 2 of 5 | |
+| One more column | **4 of 34** | 36% |
+| A new method | **1 of 13** | 43% |
+
+Dreams, counted across those kinds: 3 of 9. **N28, wiring in what was already proven, is scored apart: 6 of 7 shipped**, against 3 expected.
+
+### The CEO's question: should VOE or WAR be a mixture of experts?
+"should we think of either voe or war as a mixture of experts to help strengthen the two respective models and experts?"
+
+- **Yes, by position.** WAR already has one reader for each position group. Swapping in our best expert at quarterback gains 1.56% (1.08 to 2.03), in all five seasons, and a separate rebuild gives 1.51%.
+- **No, as a referee.** A model that learns when to trust VOE and when WAR loses to WAR alone (-0.24%).
+- The two line experts: +0.16%, not shown.
+
+### The backlog
+Six closed rows left Open: I1216 to I1218 (already decided) and I1211, I1212, I1220 (no unrun home, or answered). I1221 gets a home, night batch N31. H325 has a proposed verdict: real, doesn't pay.
+
+**Proven, not shipped:** the quarterback's seat (F1171), whose home is I1258. N28 shipped six of the seven retro 15 listed.
+
+### Patterns
+- **P43 (combining pays at least twice as often as one more column): held.** 3 of 4 against 4 of 34.
+- **P44 (results change in new designs): not settled.** 7 changed results by a hand count, 5 of them in first-time designs. It needs 10.
+- **P45 (a number beats a word): unclear.** The run page's exam couldn't separate the two.
+- **P46 (new): a new column or method is about a 1 in 8 bet, whatever Claude's gut says.** It predicts that at most 4 of the next 20 hold. The CEO ruled out fixed shading (W20), so Claude reads this rate before writing odds and the odds stay a gut call.
+- **P47 (new): unsettled hunches come from tests we could have known were too weak.** It predicts that with W74 below, under a fifth of the next 20 hunches end unsettled.
+
+### Rehearsal ([`rehearsal.txt`](retro/retro16/rehearsal.txt), new code, 2009-2024)
+- **F1, target share follows the receiver: reproduces** (0.72 stayed, 0.60 moved).
+- **F15, yards a carry barely repeats: reproduces** (0.23).
+- **F633, a quarterback's absence: reproduces** (-3.0 points, 2.3 to 3.6; it said 3.1).
+- **Axiom 1 attacked, came out stronger.** Depth of target follows a receiver to a new team (0.60). What he gains beyond that depth doesn't (0.06).
+- **Axiom 11 attacked, held:** the learned gate lost.
+- **F14 is now unclear:** F661 contradicts it with a stronger test. The rest of the table was not re-read.
+
+### Dreams
+Eight, leaning on VOE and WAR: [`dreams16/opus.md`](retro/dreams16/opus.md). They wait, with retro 15's eight, for their tests and the blind read. **That step is one retro behind.**
+
+### Pitches (unranked; the CEO picks)
+**Retro 15's, scored:** Q was picked and explored; its table of causes passed 0 kinds of change, so nothing downstream uses it. R and S weren't picked.
+
+- **T. `seats`: WAR's weekly forecast as a team of specialists.** Each position's seat goes to our best expert for it, and every seat must earn its place. **Gap:** the experts are built and WAR doesn't read them. **Joins** F1171, F1172, F1050. **Feeds** the game simulator and betting. In season. Go 85%; used downstream 60%. **Against:** after the quarterback the gains may be tiny.
+- **U. `shifts`: what a defender does to the same game when he sits.** Defensive linemen rotate, so compare one defense with him on and off the field on the same day. **Gap:** we can't split a defender from his team (F752, F1144). **A design we haven't used.** Between seasons, since it needs who was on the field. Go 40%; downstream 25%. **Against:** coaches rest men on certain downs, and one game holds few plays.
+- **V. `lineup-odds`: a forecast that knows who might not play.** Draw many Sundays from the injury report, each with its own lineup, and pass the whole spread down. **Gap:** we treat the starter as known, and backup weeks are where the quarterback's seat gained most. **Joins** F53, F633, F1171. In season. Go 65%; downstream 55%. **Against:** outside quarterback, most absences barely move the score (axiom 9).
+- **The tempting bad one: one big network that weighs every expert on every play.** It's the textbook mixture of experts. We have about 500 team-games a season, the small version just lost, and it would hide which expert was wrong.
+
+### How we work: proposals
+- **W73, the shorter charter, is drafted:** [`CHARTER_DRAFT.md`](retro/retro16/CHARTER_DRAFT.md). It's over 40% shorter, more than the quarter agreed. The current wording is kept in full in [`CHARTER_HISTORY_DRAFT.md`](retro/retro16/CHARTER_HISTORY_DRAFT.md). `CLAUDE.md` is unchanged until the CEO says so.
+- **W74 (new): can we see it?** Before a hunch or idea is tested, plant an effect of the size we expect. If the test can't find it, say so and look for a better test, rather than run it and call it unclear.
+
+### What it cost
+About $272 at list prices since retro 15 (33 sessions, two days). The strategy chat was 34% and the build chat 12%, so 46% together, against half at retro 15.
+
+### What we expected, and what went against it
+- **Expected:** combining pays, columns don't, Claude's odds run high. All three held.
+- **Against:** Claude gave the quarterback's seat +0.9% and got +1.56%. And WAR alone matches WAR plus VOE, so for next week's game VOE adds nothing we can see.
+
+### The case against this retro
+- Outcomes and kinds were sorted by one reader, after the results. "In part" counts as half.
+- Dropping 19 unsettled hunches could flatter or hurt the CEO's record; we can't tell which.
+- 3 of 4 is a tiny sample for "combining pays". It leans on N28 and earlier retros.
+- The quarterback expert was improved on the same seasons the seat was tested on.
+- The dreams skipped their blind read again.
+
+---
+
 ## Retro 15 (2026-12-24)
 
 **Why now:** the CEO asked for an audit of how we work: "We need to audit almost everything we do and analyze our processes", then "Please start retro 15 as that audit". One build early by the usual rule.
@@ -678,7 +771,7 @@ Train an agent on 1.2 million plays to learn the best call in every situation, a
 - hunches H194-H213 (H197-H202 live on the unmerged `pcf/scorekeeper` and `pcf/market` branches) and H214 (open, on `pcf/scheme-ambiguity`);
 - every idea closed since retro 10;
 - findings F650-F673;
-- D10's report, player-style's RESULTS.md and REOPEN.md, qb-talent's RESULTS2.md, roles-archetypes v2's EXPLORATION.md and its build's RESULTS.md and BUILD_BETS.md, and [`docs/COMPLEX_METHODS.md`](../docs/COMPLEX_METHODS.md) (on `pcf/complex-methods`).
+- D10's report, player-style's RESULTS.md and REOPEN.md, qb-talent's RESULTS2.md, roles-archetypes v2's EXPLORATION.md and its build's RESULTS.md and BUILD_BETS.md, and `docs/COMPLEX_METHODS.md` (on `pcf/complex-methods`).
 
 **What we expected (W16):** retro 10 again. Claude's ideas pay about half their odds; P33 (style travels) predicts the movers results; P34 predicts new sources, outcomes and designs pay at least twice as often as new methods on old columns. Only what went against that is told in detail.
 - **Against the frame: P34's first forward test failed.** New source, outcome or design paid 6 of 27 (22%); new features or methods on old columns paid 3 of 13 (23%). Even without market's ten (all new by their outcome, the line), new paid 29%: not twice.
@@ -838,7 +931,7 @@ Eight dreams (W25), at least one through each lens. All are in `IDEAS.md` with o
 
 **The record: 3 of 3 picked, 2 go, 1 built, 0 used downstream.** Too early to say pitches beat projects chosen the old way; the honest read is that all three were picked at once, so the CEO's pick didn't filter. The bad one (the end-to-end model) was passed over, as meant.
 
-**This retro's pitches.** The four from [`docs/COMPLEX_METHODS.md`](../docs/COMPLEX_METHODS.md) (written 2026-12-09 at the CEO's request, on `pcf/complex-methods`, not yet picked) carry over unchanged and are summarized here; three new ones follow. All are unranked (a taste call: question 1).
+**This retro's pitches.** The four from `docs/COMPLEX_METHODS.md` (written 2026-12-09 at the CEO's request, on `pcf/complex-methods`, not yet picked) carry over unchanged and are summarized here; three new ones follow. All are unranked (a taste call: question 1).
 
 **Carried from COMPLEX_METHODS.md** (full text there):
 - **A. PCF WAR:** every player in points and wins, through a team model, validated by knockouts (the matched-absence design must find the team losing about what the player was worth), movers and unannounced absences; two of three designs must agree. Go 70%; used 40%.
