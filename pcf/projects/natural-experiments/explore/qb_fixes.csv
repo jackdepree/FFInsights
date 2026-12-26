@@ -1,0 +1,14 @@
+season,week,k,team,who_id,who,graded,report_status,report_injury,practice_injury,practice_status,roster,game_status,hurt_prev,prev_pct,now_snaps,final_week
+2019,17,15,BAL,00-0034796,Lamar Jackson,true,,,,,INA,INA,false,1.0,,true
+2020,5,4,SF,00-0033319,Nick Mullens,true,,,,,INA,INA,false,0.68,,false
+2020,5,4,WAS,00-0035232,Dwayne Haskins,true,,,,,INA,INA,false,1.0,,false
+2020,17,15,KC,00-0033873,Patrick Mahomes,true,,,,,INA,INA,false,1.0,,true
+2022,12,10,NYJ,00-0037013,Zach Wilson,true,,,,,INA,INA,false,1.0,,false
+2022,14,12,HOU,00-0034577,Kyle Allen,true,,,,,INA,INA,false,1.0,,false
+2022,16,14,IND,00-0026143,Matt Ryan,true,,,,,INA,INA,false,1.0,,false
+2022,17,15,NYJ,00-0037013,Zach Wilson,true,,,,,INA,INA,false,0.49,,false
+2023,12,10,NYJ,00-0037013,Zach Wilson,true,,,,,INA,INA,false,0.67,,false
+2023,15,13,MIN,00-0033949,Joshua Dobbs,true,,,,,INA,INA,false,0.74,,false
+2023,17,15,HOU,00-0028986,Case Keenum,true,,,,,INA,INA,false,0.49,,false
+2023,18,16,SF,00-0037834,Brock Purdy,true,,,,,INA,INA,false,0.93,,true
+2024,9,8,NO,00-0039376,Spencer Rattler,true,,,,,INA,INA,false,0.62,,false

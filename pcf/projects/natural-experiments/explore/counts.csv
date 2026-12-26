@@ -1,0 +1,22 @@
+kind,role,all,gradeable,clean,clean_zero_others,first,last
+A,QB,264,210,10,3,2013,2024
+A,hurt in game,963,749,92,28,2013,2024
+A,key defender,1129,968,91,32,2013,2024
+A,lead back,309,260,28,4,2013,2024
+A,lineman,1361,1165,101,32,2013,2024
+A,tight end,224,182,20,3,2013,2024
+A,top receiver,209,184,17,6,2013,2024
+B,starter,40,40,3,2,2013,2024
+C,defensive coordinator,11,8,2,1,2012,2023
+C,head coach,21,21,2,2,2012,2023
+C,offensive coordinator,25,23,4,1,2012,2024
+D,giving team,62,62,4,1,2013,2024
+D,"giving team, not a starter",267,0,0,0,2013,2024
+D,receiving team,62,62,7,1,2013,2024
+D,"receiving team, not a starter",262,0,0,0,2013,2024
+E,listed only,8,,,,2012,2024
+F,"same back, new line",52,52,21,21,2014,2024
+F,"same line, new back",52,52,31,31,2014,2024
+G,listed only,2193,,,,2012,2024
+H,QB benched,134,131,8,3,2014,2024
+I,starter back,899,744,40,8,2013,2024
