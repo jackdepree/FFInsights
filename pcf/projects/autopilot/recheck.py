@@ -241,7 +241,8 @@ WHY = {
     "F1174": REBUILD,
     "F1177": REBUILD,
     "F1139": REBUILD,
-    "F1135": "the interval: not traced. The offense test reads VOE's shipped sums, which likely moved with the run-defense fix",
+    "F1135": "the interval moves from run to run of the same code (its resampling isn't pinned). The offense test reads VOE's shipped sums, which likely moved with the run-defense fix",
+    "F901": "the same code change moved the shipped sums it is added to (offense +11.85% to +11.94%)",
     "F591": "movers kept 97% today against 96%; not traced",
 }
 
