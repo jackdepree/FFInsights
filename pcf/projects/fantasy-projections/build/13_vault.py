@@ -13,8 +13,8 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 
 import polars as pl
-
 from common import CACHE, READ
+
 from pcf.baselines import scored as baseline
 from pcf.baselines.averages import LastSeason, RollingAverage, SeasonAverage
 from pcf.baselines.lasso import Lasso
@@ -46,7 +46,7 @@ def missing(season: int, runs: dict[str, str]) -> list[str]:
     """Input histories with no row of `season` (counted at the read, nothing else read)."""
     out = []
     for pid, version in sources.PINS.items():
-        run = runs.get(pid) or sources.CRUDE_RUNS.get(pid) or history_run(pid, version)
+        run = runs.get(pid) or history_run(pid, version)
         folder = READ / "outputs" / pid
         if "/" in pid and not (folder / run / "history.parquet").exists():
             folder = READ / "outputs" / pid.partition("/")[0]

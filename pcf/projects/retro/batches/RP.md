@@ -2,7 +2,7 @@
 
 Sonnet 5.6 session, branch `claude/run-page-tests-b4f07f`, from `main`. Rules and odds: [`RP_rules.md`](RP_rules.md),
 committed (`183b118a`) before any scored run. Seasons end at 2024; the 2025 vault stayed closed. Expected values are fit on
-earlier seasons only. Scripts `rp_*.py`, printed output beside each as `.txt`. **Every verdict is proposed; the CEO closes.**
+earlier seasons only. Scripts `rp_*.py`, printed output beside each as `.txt`. **The verdicts closed as proposed on 2026-12-26 (W39).**
 
 ## In plain words
 

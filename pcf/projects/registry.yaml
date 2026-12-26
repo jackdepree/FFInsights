@@ -267,6 +267,11 @@ projects:
     horizon: next
     depends_on: [baselines, validation-harness, elo, team-efficiency, participation, pace, schemes-v2]
     cadence: [in_season]
+    history_runs:  # the next-game lassos fantasy-projections v1 was trained on (the QB rushing one is from before I1060 was wired)
+      receiving_next_lasso: {1: 1e66e90ae44746c6890ac143ffdf22d5}
+      rushing_next_lasso: {1: 43a6d6b7b0354c438ad9a186a68213c9}
+      passing_next_lasso: {1: 4f33e228c0eb4f5ab3c407e968333397}
+      qb_rushing_next_lasso: {1: 2cd4858ae70f4e31848551567d9f7142}
     summary: "The CEO's idea, 2026-11-15: \"draft a crude and simple forecaster to measure incremental gains\", so ideas, hunches and experts are all scored the same way until the real products exist (CLAUDE.md, \"One yardstick for incremental gains\"). A deliberately simple forecast of yards (QBs' passing, RBs' rushing, WRs', TEs' and RBs' receiving, a team's gained and, mirrored, allowed) for the next game, the next 3 and the rest of the season, at the Saturday run, on players expected to play (participation's chance of a snap 50%+); any saved expert output is added as an input and its worth read two ways, added alone and its exact Shapley share of held-out error. Not a product. Exploration 2026-11-15: GO. Brief agreed 2026-11-15. Built 2026-11-17 (decision 0037): the lasso is the champion in all 12 targets and horizons (the CEO, 2026-11-19: \"We can keep lasso everywhere\"; the mix was 0.4-0.9% better on three tables); all 12 beat the season average and 20 of 20 shuffled refits, pass 9 of 9 leakage checks, and hold 77-80% in their 80% ranges. The yardstick: participation first on every player table (next game passing 10.6%, rushing 3.3%, receiving 3.7%), Elo then team efficiency for team yards (1.9%, 1.1%), pace and schemes one small clear gain each. A gain is read when its interval clears zero and it beats 19 shuffled copies of itself (the CEO's spot-check of R7, 2026-11-19). Vault kept closed (the CEO, 2026-11-19): the live 2026 ledger is the test. No vetoes; merge approved 2026-11-19. Next (the CEO, 2026-11-23, retro 3): the yardstick batch, eight backlog ideas scored on the yardstick in the build chat (projects/crude-forecaster/YARDSTICK_BATCH.md). Run 2026-11-23 (decision 0042): I60, I67, I84, I114 graduated; I48, I59, I70, I75 killed; I115 new. The CEO, 2026-11-23: QB rushing published as a yardstick target (I67); the yardstick stays market-free for now (I114's line isn't a standard input); spot-check (a) of I114 held; no vetoes. Merged 2026-11-23 (the CEO: \"Yes please merge\")."
     interface:
       inputs: "player_game roster, stats, snaps (QB rushing also the QB rushing row from the same quarterback games, I1060); team_game schedule, stats (gateway only); 15 pinned histories (history_runs): participation trees_week, lasso_h3, lasso_rest; elo margin, total; team-efficiency off_next3_change; pace plays_full, dropbacks_full, runs_full, proe_shrunk, pace_oe_shrunk; schemes-v2 pass_oe_rung2, shotgun_rung2, depth_rung2, tempo_shrunk"
@@ -1211,13 +1216,18 @@ projects:
   - id: fantasy-projections
     name: Fantasy projections (all formats)
     phase: 3
-    status: building  # built 2026-12-24 on claude/fantasy-v1-build-531c2f, rerun on player-opportunity version 3, ecr_blend on the net (the CEO, 2026-12-26); the 2025 vault closed, review and the CEO's merge to come
+    status: validating  # merged 2026-12-26 (the CEO); ecr_blend on the net (the CEO, 2026-12-26). To reach done: the CEO's spot-check and the 2025 vault, still closed
     horizon: later
     cadence: [in_season]
     depends_on: [player-opportunity, participation, availability, td-expert, crude-forecaster, elo, team-efficiency, vacated-live, dline-play]
     summary: "Projections with uncertainty for any scoring (PPR, half, custom) and format. v1 kicked off 2026-12-21 (the CEO: \"Merge retro 13 and kick off fantasy-projections v1\"): QB, RB, WR, TE next game, composed from built experts, two tracks (ECR-free must match ECR; R4 with ECR must beat it). Hunches H265-H271, ideas I990-I997. KICKOFF.md"
     kickoff: projects/fantasy-projections/KICKOFF.md
     brief: projects/fantasy-projections/BRIEF.md
+    history_runs:  # version 1, merged 2026-12-26; ecr_blend is the net-based blend (decision 0110, call 1)
+      r1: {1: daaf7c92af8e47a8abf56cc14f946a95}
+      lasso: {1: 6e342b343b1f4247b1a089db0e0a2d91}
+      net: {1: d24b87d44703485c88bf86466dbe79cc}
+      ecr_blend: {1: 8a6c54ee28b2497987d382dbb069c24c}
 
   - id: start-sit
     name: Start/sit
