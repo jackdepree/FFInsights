@@ -88,3 +88,20 @@ range score; all bets are Claude's.
 
 Narrower side bets: RB gains most on the lasso (70%); at tight end the blend stays behind ECR (85%);
 no ladder choice, kept or killed column, or hunch verdict changes (80%).
+
+## Addendum, 2026-12-26: the blend's base moves to the net
+The CEO, in the build chat: "Switch the fantasy blend to the neural net". Written before the net blend
+is scored in PPR or standard scoring, or on 2021. **Already seen:** half-PPR 2022-2024 (+0.87%
+against the ECR bar, 90% 0.57 to 1.15, mostly 2022), the lasso blend in all three formats (PPR
++0.66%, standard +0.81%) and the net against the lasso without ECR. All bets are Claude's, on the
+12,650 yardstick rows, 2022-2024, as a gain in the range score.
+
+| Bet | Middle | 80% range | Odds the 90% interval sits above zero |
+|---|---|---|---|
+| PPR: net blend against the ECR bar | +0.90% | +0.60% to +1.20% | 95% |
+| Standard: net blend against the ECR bar | +1.10% | +0.80% to +1.40% | 97% |
+| PPR: net blend over the lasso blend | +0.25% | −0.05% to +0.55% | 40% |
+| Standard: net blend over the lasso blend | +0.25% | −0.05% to +0.55% | 40% |
+
+Side bets: tight end stays behind ECR in PPR (85%); on 2021 the net blend does not reverse against
+the ECR bar (90%); the gain over the lasso blend is smaller in 2023-2024 than in 2022 (70%).
