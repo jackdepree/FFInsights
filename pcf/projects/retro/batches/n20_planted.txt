@@ -1,0 +1,54 @@
+player-seasons 10265
+  screen share: applies to 2642 player-seasons
+  road assisted share: applies to 6790 player-seasons
+  man share: applies to 4172 player-seasons
+  shotgun share: applies to 5424 player-seasons
+  NGS separation: 1657
+I709 no-noise (targets a pass snap, from screen share) | planted screen share
+   column beside the codes: +7.03% (90% +4.35 to +9.73; 825 rows, 362 players)
+   through the revised space: +2.46% (90% -2.57 to +6.21; 825 rows, 362 players)
+   the same, columns shuffled: -0.03% (90% -0.69 to +0.66; 825 rows, 362 players)
+I709 no-noise (pressures, from man share) | planted man share
+   column beside the codes: +5.30% (90% +3.74 to +6.97; 1732 rows, 734 players)
+   through the revised space: +2.04% (90% +1.18 to +2.90; 1732 rows, 734 players)
+   the same, columns shuffled: +0.41% (90% -0.55 to +1.32; 1732 rows, 734 players)
+I709 movers (targets a dropback, from screen share) | planted screen share
+   column beside the codes: -3.40% (90% -7.95 to +1.16; 111 rows, 90 players)
+   through the revised space: -2.39% (90% -5.96 to +1.10; 111 rows, 90 players)
+   the same, columns shuffled: -0.94% (90% -3.19 to +1.01; 111 rows, 90 players)
+I709 movers (all three, from shotgun share) | planted shotgun share
+   column beside the codes: +7.77% (90% +1.90 to +14.05; 331 rows, 90 players)
+   through the revised space: +3.58% (90% +1.21 to +6.17; 331 rows, 90 players)
+   the same, columns shuffled: -0.31% (90% -1.26 to +0.64; 331 rows, 90 players)
+I700 movers' yards (from separation above average) | planted separation above average
+   column beside the codes: +4.92% (90% -0.76 to +10.83; 146 rows, 113 players)
+   through the revised space: +5.15% (90% -0.78 to +11.18; 146 rows, 113 players)
+   the same, columns shuffled: +1.65% (90% -1.36 to +4.58; 146 rows, 113 players)
+I700 all pass-catchers' yards | planted separation above average
+   column beside the codes: +5.33% (90% +2.78 to +7.94; 645 rows, 294 players)
+   through the revised space: +4.22% (90% +1.54 to +6.96; 645 rows, 294 players)
+   the same, columns shuffled: -1.27% (90% -2.75 to +0.30; 645 rows, 294 players)
+POWER I709 no-noise, four targets pooled (shotgun share)
+   5% planted: passes 4/20, median gain +0.40%
+   10% planted: passes 12/20, median gain +1.07%
+   0% planted: passes 0/20, median gain -0.42%
+POWER I709 movers, three targets pooled (shotgun share)
+   5% planted: passes 9/20, median gain +1.95%
+   10% planted: passes 16/20, median gain +3.97%
+   0% planted: passes 0/20, median gain -0.36%
+POWER I709 movers, three targets pooled (screen share)
+   5% planted: passes 7/20, median gain +1.77%
+   10% planted: passes 12/20, median gain +3.36%
+   0% planted: passes 0/20, median gain -0.36%
+POWER I700 movers' yards
+   5% planted: passes 6/20, median gain +4.98%
+   10% planted: passes 14/20, median gain +9.32%
+   0% planted: passes 0/20, median gain -0.44%
+POWER I700 all pass-catchers' yards
+   5% planted: passes 18/20, median gain +4.45%
+   10% planted: passes 20/20, median gain +9.09%
+   0% planted: passes 0/20, median gain -0.85%
+I729 planted: halves noise pulled 5% toward the season code -> H 0.598 against 0.562
+I729 planted: halves noise pulled 10% toward the season code -> H 0.634 against 0.562
+I729 planted: halves noise pulled 20% toward the season code -> H 0.702 against 0.562
+I729: PCA's H 0.562, sampling sd over players 0.013 (6 active codes)
