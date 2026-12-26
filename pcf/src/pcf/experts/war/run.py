@@ -6,7 +6,8 @@ outputs (projects/war/BRIEF.md; bets in BUILD_BETS.md; decision 0098).
     python -m pcf.experts.war.run --no-log   # the report only
 
 Then `war.split` and `war.team_part` finish the board (`BOARD`). Version 5 (decision 0118): the
-quarterback expert's seat in the weekly forecast, and VOE's job values version 3.
+quarterback expert's seat in the weekly forecast, and VOE's job values version 3. Version 6
+(decision 0130): the weekly forecast knows the opponent (`war.opponent`).
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from pcf.data.timeline.moments import season_ends
 from pcf.experts.war import board as B
 from pcf.experts.war import data as D
 from pcf.experts.war import gate as T
+from pcf.experts.war import opponent as OPP
 from pcf.experts.war import priors as PR
 from pcf.experts.war import project as P
 from pcf.experts.war import ratings as R
@@ -35,7 +37,7 @@ from pcf.validation import calibration
 
 c = pl.col
 PROJECT = "war"
-VERSION = 5  # the saved outputs' model_version; pinned in registry.yaml, war.history_runs
+VERSION = 6  # the saved outputs' model_version; pinned in registry.yaml, war.history_runs
 BOARD = "board_2024_v3.csv"  # v1 (board_2024.csv) and v2 (its team labels) are war version 1's
 FOLDER = Path(__file__).resolve().parents[4] / "projects" / PROJECT / "build"
 ALL = tuple(range(2017, 2025))
@@ -244,6 +246,39 @@ def ranges(df: pl.DataFrame, cols: list[str]) -> pl.DataFrame:
     return pl.concat(out)
 
 
+def opponent_step(out: Report, fc: pl.DataFrame) -> pl.DataFrame:
+    """I1275 and I1276 as the last step (`war.opponent`): what it adds by season and side, the
+    opponents-shuffled null, and the ranges' coverage on the new misses."""
+    out("\n== rung 7: I1275 + I1276, the opponent and the opposing quarterback ==")
+    new = OPP.add(fc)
+    sides = {"both": pl.lit(True), "offense": c("side") == "o", "defense": c("side") == "d"}
+    spans = [(str(s), c("season") == s) for s in WALK] + [("2021-2024", c("season") >= 2021)]
+    for label, when in spans:
+        out(
+            f"  {label}: "
+            + "; ".join(f"{k} {fmt_pct(OPP.gain(new.filter(when & v)))}" for k, v in sides.items())
+        )
+    late = c("season") >= 2021
+    real = OPP.gain(new.filter(late), draws=2)[0]
+    null = [OPP.gain(OPP.add(fc, shuffle=s).filter(late), draws=2)[0] for s in range(1, 20)]
+    out(
+        f"  opponents shuffled within season and side, 19 copies (2021-2024): best {100 * max(null):+.2f}%; real {100 * real:+.2f}% beats {sum(real > x for x in null)}"
+    )
+    rep = calibration.coverage(new.rename({"uvg": "y"}), ["side", "season"])
+    out(
+        f"  ranges with the opponent: q10-q90 holds {rep['inside']:.1%}, above q50 {rep['above']:.1%}, width {rep['width']:.3f} EPA a play -> {'passes' if rep['passed'] else 'flags'}"
+    )
+    with pl.Config(tbl_rows=20):
+        out(str(rep["groups"]))
+    out.metrics["opponent_err_gain_2021_2024"] = real
+    out.metrics["opponent_coverage"] = rep["inside"]
+    return new
+
+
+def fmt_pct(g: tuple[float, float, float]) -> str:
+    return f"{100 * g[0]:+.2f}% ({100 * g[1]:+.2f} to {100 * g[2]:+.2f})"
+
+
 # ---------------------------------------------------------------- the run
 def main(log: bool = True) -> None:
     out = Report()
@@ -428,6 +463,7 @@ def main(log: bool = True) -> None:
     )
     out(str(rep["groups"]))
     out.metrics["unit_coverage"] = rep["inside"]
+    fc = opponent_step(out, fc)
 
     out("\n== the margin above (I829) ==")
     margin_test(out, f, units)
@@ -765,7 +801,7 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> No
     kick = games.filter(c("home")).select("game_id", "kickoff")
     FOLDER.mkdir(parents=True, exist_ok=True)
     run_id = "no-log"
-    shipped = "+".join(x for x in feats if x not in ("uv0", "std"))
+    shipped = "+".join([x for x in feats if x not in ("uv0", "std")] + ["opp", "opp_qb"])
 
     def tables(rid: str) -> tuple[pl.DataFrame, pl.DataFrame]:
         common = {
@@ -782,7 +818,7 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> No
         prev = seasons.select(season=c("season") + 1, prev="at")
         uni = fc.join(kick, on="game_id").join(prev, on="season", how="left")
         uni = uni.select(
-            "game_id", "team", "side", "season", "week", "Pv", "Pg", "P820", "Pgu", "qb", actual="uvg",
+            "game_id", "team", "side", "season", "week", "Pv", "Pg", "P820", "Pgu", "qb", *OPP.OWN, "opp", "opp_qb", actual="uvg",
             quantity=pl.lit("war_unit_epa"), mean="mean", q10="q10", q50="q50", q90="q90",
             as_of=(c("kickoff") - pl.duration(hours=1)).cast(pl.Datetime("us", "UTC")),
             train_end="prev", cadence=pl.lit("in_season"), **common,
