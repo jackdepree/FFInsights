@@ -1,0 +1,24 @@
+throws 2017-2024 with rushers charted: 142,934; blitz share 27.1%; deep share 20.2% (vs blitz 21.2%, expected 21.8%)
+
+== planted checks (deep flags shuffled within season, then a fixed extra chance of a deep throw added, sd 4 points)
+  planted nothing: mean gap +0.024 (QB r +0.022, caller r -0.001); interval above zero 7 of 100, below zero 6 of 100
+  planted by QB: mean gap +0.469 (QB r +0.515, caller r +0.046); interval above zero 89 of 100, below zero 0 of 100
+  planted by caller: mean gap -0.581 (QB r -0.005, caller r +0.576); interval above zero 0 of 100, below zero 100 of 100
+
+== H326: deep share over expected against the blitz
+  QB repeats +0.018 with a new caller (n=95), caller repeats +0.130 with a new QB (n=63); gap -0.113 (90% -0.318 to +0.143)
+  copies (caller names shuffled within season): max gap +0.243, mean +0.106; real beats 0 of 19
+  head coach as the caller throughout: QB repeats +0.081 with a new caller (n=53), caller repeats +0.136 with a new QB (n=69); gap -0.056 (90% -0.338 to +0.269)
+  all throws, not only against the blitz (a reading): QB repeats +0.271 with a new caller (n=145), caller repeats +0.210 with a new QB (n=62); gap +0.061 (90% -0.158 to +0.301)
+  QBs who changed team: r +0.045 (90% -0.243 to +0.300, n=27)
+  QBs with the same caller: r +0.176 (90% -0.067 to +0.400, n=72)
+  crossed reading: sd that follows the QB to a new caller +0.001 (n=93), the caller with a new QB +0.022 (n=70), same pair +0.020 (n=72); share of throws, signed root of the covariance
+
+== I1147: habit, cost, and whether it forecasts
+  habit repeats, all QBs: r +0.087 (90% -0.058 to +0.219, n=167); spread of a season's habit 0.049
+  cost: EPA a blitz dropback per +10 points of habit, QB's earlier EPA held: +0.024 (90% -0.022 to +0.072), n=266
+  beside: EPA on all dropbacks per +10 points +0.033
+  planted cost +0.000 per 10 points: mean estimate -0.000, found 9 of 100
+  planted cost -0.050 per 10 points: mean estimate -0.050, found 70 of 100
+  pays: next season EPA a dropback, habit added, 2019-2024: -4.70% (90% -8.11 to -1.73); by season 19:-19.14 20:-3.03 21:+2.81 22:-4.49 23:-2.31 24:+0.19  (2 of 6 positive)
+  copies max +1.73%; real beats 3 of 19

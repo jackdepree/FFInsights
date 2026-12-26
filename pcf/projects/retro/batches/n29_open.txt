@@ -1,0 +1,23 @@
+== (a) repeat, season to season
+  scheme score (2022-24), all: r +0.485 (90% +0.367 to +0.585, n=226)
+  scheme score (2022-24), changed team: r +0.105 (90% -0.160 to +0.344, n=44)
+  own score (2017-24), all: r +0.407 (90% +0.318 to +0.488, n=586)
+  own score (2017-24), changed team: r +0.403 (90% +0.246 to +0.545, n=107)
+  designed share, raw, all: r +0.639 (90% +0.562 to +0.707, n=226)
+  designed share, raw, changed team: r +0.504 (90% +0.280 to +0.686, n=44)
+  the two scores against each other, same season: r +0.293 (n=366); sd scheme 0.116 of targets, own 0.399 yards
+
+== (b) the CEO's names, read once after the scores were frozen
+  schemed  Deebo Samuel: mean scheme +0.243 (above 98% of receivers that season). 2022: scheme +0.267 (77% designed), own -0.16; 2023: scheme +0.234 (81% designed), own +0.39; 2024: scheme +0.230 (85% designed), own -0.24
+  schemed  Rashee Rice: mean scheme +0.178 (above 94% of receivers that season). 2023: scheme +0.178 (77% designed), own +0.54
+  schemed  Luther Burden: no season with 40+ charted targets by 2024: not readable
+  own-open Justin Jefferson: mean scheme +0.061 (above 65% of receivers that season). 2022: scheme -0.034 (44% designed), own +0.27; 2023: scheme +0.085 (59% designed), own +0.05; 2024: scheme +0.131 (72% designed), own +0.33
+  own-open Amon-Ra St. Brown: mean scheme +0.032 (above 60% of receivers that season). 2022: scheme +0.037 (53% designed), own -0.27; 2023: scheme -0.013 (55% designed), own +0.04; 2024: scheme +0.072 (69% designed), own -0.04
+  lowest schemed +0.178 against highest own-open +0.061: every schemed name above every own-open name: True
+
+== (c) receivers whose team or caller changed (outcome seasons 2023-24): n=156, top third on scheme score 44
+  extra loss of the top third: +0.388 yards a target (90% -0.124 to +0.886); change top -0.335, rest +0.053
+  beside: unchanged receivers, extra loss +0.079 (n=98)
+  planted loss 0.0: mean estimate +0.013, interval above zero 11 of 200
+  planted loss 0.5: mean estimate +0.507, interval above zero 93 of 200
+  planted 0.5 on the real labels: +0.888

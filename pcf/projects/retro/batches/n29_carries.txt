@@ -1,0 +1,15 @@
+team-games 6238 (2013-2024); carries a team-game 26.7; opponent's yards a carry allowed, sd 0.52
+
+== planted checks (+1 carry per sd of the opponent's weakness, on a shuffled weakness)
+  planted 0: mean gain -0.02%; interval above zero 0 of 100
+  planted 1: mean gain +1.76%; interval above zero 100 of 100
+  planted 1 on the real rows: +2.95% (90% +2.23 to +3.69)
+
+== 2018-2024: team carries, opponent's yards a carry added to the shipped forecast (n=3710): squared error +0.13% (90% +0.06 to +0.22); MAE 5.954 -> 5.951
+  by season 18:+0.01 19:+0.04 20:+0.15 21:+0.01 22:+0.19 23:+0.19 24:+0.34  (7 of 7 positive)
+  copies max +0.105%; real beats 19 of 19
+
+== earlier 2014-2017: team carries, opponent's yards a carry added to the shipped forecast (n=2048): squared error -0.31% (90% -0.52 to -0.09); MAE 5.967 -> 5.980
+  by season 14:+0.37 15:-1.15 16:+0.04 17:-0.62  (2 of 4 positive)
+
+carries per sd of weakness, all rows: +0.229
