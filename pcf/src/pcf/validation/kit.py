@@ -5,8 +5,8 @@
 
 One kind of card so far, `kind: columns`: do these saved columns improve this saved forecast? The
 forecast is least squares on earlier seasons (the walk in `experts/war/gate.py`), with and without
-the columns. In order: (a) refuse a card with no odds, a season after 2024 or a column stamped at or
-after kickoff; (b) plant an effect of the card's size in shuffled copies of the columns and count how
+the columns. In order: (a) refuse a card with no odds, a season after 2024 or a column stamped after
+kickoff; (b) plant an effect of the card's size in shuffled copies of the columns and count how
 often the pass rule finds it: under 60%, stop without reading the real answer; (c) the real
 comparison: gain (share of squared error removed), 90% interval, gain by season, shuffled copies;
 (d) the exam seasons stay out unless `--exam`, once, after a pass; (e) one line in the results log
@@ -97,12 +97,13 @@ def _matching(df: pl.DataFrame, where: dict | None) -> pl.DataFrame:
 
 
 def _check_stamps(d: pl.DataFrame, stamp: str, value: str, what: str) -> None:
-    """Every row with a value must be stamped before its game's kickoff."""
+    """No row with a value may be stamped after its game's kickoff. At kickoff is allowed: PCF's
+    "known by kickoff" (qb-talent stamps its rows there, for the listed starter)."""
     used = d.filter(c(value).is_not_null())
     need(used[stamp].null_count() == 0, f"{what}: values with no as_of")
     need(used["kickoff"].null_count() == 0, f"{what}: rows with no kickoff")
-    late = used.filter(c(stamp) >= c("kickoff")).height
-    need(late == 0, f"{what}: {late} values stamped at or after kickoff")
+    late = used.filter(c(stamp) > c("kickoff")).height
+    need(late == 0, f"{what}: {late} values stamped after kickoff")
 
 
 def build(card: dict, root: Path, seasons: Sequence[int]) -> tuple[pl.DataFrame, list[str], list[str]]:
