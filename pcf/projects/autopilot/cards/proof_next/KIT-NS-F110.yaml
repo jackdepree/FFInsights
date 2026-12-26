@@ -8,6 +8,6 @@ min_chances: {qb_db: 50, next_qb_db: 100}
 position: position
 movers: moved
 model: {by: null, min_rows: 80}
-seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+seasons: {train_from: 2016, test: [2019, 2020, 2021, 2022, 2023], exam: []}
 effect: 0.05
 odds: {claude: 0.8, middle: 0.05, range: [0.01, 0.3], known: true}
