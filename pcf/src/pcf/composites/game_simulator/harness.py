@@ -102,7 +102,7 @@ def safe(spec: str) -> str:
 
 def data(season: int) -> tuple[Data, bool]:
     vault = season == 2025
-    return store.load(vault), vault
+    return store.inputs(vault), vault
 
 
 def season_games(d: Data, season: int) -> pl.DataFrame:
@@ -112,7 +112,7 @@ def season_games(d: Data, season: int) -> pl.DataFrame:
 @cache
 def _team_table(vault: bool, season: int, ep_season: int) -> pl.DataFrame:
     """`season`'s and the one before's team-game values, at the points-value table of `ep_season`."""
-    d = store.load(vault)
+    d = store.inputs(vault)
     r = d.records.filter(c("season").is_in([season - 1, season]))
     return team_games(r, d.games, d.ep(ep_season))
 
@@ -186,7 +186,7 @@ def calibrate(spec: str, season: int) -> dict:
     tilt, lambda. All from simulations of the season's own pool: no result of the season."""
     d, vault = data(season)
     name = f"cal_{safe(spec)}_{season}.json"
-    if (got := store.read_json(name, vault)) is not None:
+    if (got := store.saved_json(name, vault)) is not None:
         return got
     cfg = parse(spec)
     # the unit sizes are measured with no strength taken out, and no pull-back
@@ -312,7 +312,7 @@ def units(window: str) -> tuple[dict, dict]:
     """The real numbers of the window and each one's luck unit."""
     vault = window == "vault"
     name = f"units_{window}.json"
-    if (d := store.read_json(name, vault)) is not None:
+    if (d := store.saved_json(name, vault)) is not None:
         return d["real"], d["unit"]
     rp = real_window(window)
     real = measures(rp)
@@ -337,7 +337,7 @@ def summary(sim: dict, real: dict, unit: dict) -> dict:
 
 def fake_games(spec: str, window: str, version: str, seed: int) -> pl.DataFrame:
     vault = window == "vault"
-    return together([store.read_frame(sim_name(spec, version, s, seed), vault) for s in WINDOWS[window]])
+    return together([store.saved_frame(sim_name(spec, version, s, seed), vault) for s in WINDOWS[window]])
 
 
 def score(window: str, spec: str, seeds=(0,)) -> dict:

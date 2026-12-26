@@ -68,7 +68,7 @@ def build(open_vault: bool = False) -> Data:
 
 
 @cache
-def load(vault: bool = False) -> Data:
+def inputs(vault: bool = False) -> Data:
     out = folder(vault)
     return Data(pl.read_parquet(out / "records.parquet"), pl.read_parquet(out / "games.parquet"))
 
@@ -82,7 +82,7 @@ def path(name: str, vault: bool = False) -> Path:
     return out / name
 
 
-def read_json(name: str, vault: bool = False) -> dict | None:
+def saved_json(name: str, vault: bool = False) -> dict | None:
     p = path(name, vault)
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
@@ -91,7 +91,7 @@ def write_json(name: str, value: dict, vault: bool = False) -> None:
     path(name, vault).write_text(json.dumps(value, indent=1), encoding="utf-8")
 
 
-def read_frame(name: str, vault: bool = False) -> pl.DataFrame:
+def saved_frame(name: str, vault: bool = False) -> pl.DataFrame:
     return pl.read_parquet(path(name, vault))
 
 

@@ -17,7 +17,7 @@ c = pl.col
 def matchup_tilt(spec: str, season: int, home: str, away: str, gap: float | None, week: int | None):
     """(tilt for home and away, Elo gap used) for one matchup. `gap` is Elo's expected home
     margin; when left out, the game must be on the season's schedule."""
-    d = store.load()
+    d = store.inputs()
     cfg = harness.parse(spec)
     cal = harness.calibrate(spec, season)
     games = harness.season_games(d, season)
@@ -42,7 +42,7 @@ def matchup_tilt(spec: str, season: int, home: str, away: str, gap: float | None
 
 def play_on(spec: str, season: int, tilt: np.ndarray, start: dict | None, n: int, seed: int) -> pl.DataFrame:
     """`n` fake games of one matchup from `start` (the opening kickoff when None)."""
-    d = store.load()
+    d = store.inputs()
     cfg = harness.parse(spec)
     cal = harness.calibrate(spec, season)
     pool = harness.make_pool(d, cfg, season, harness.source_strength(d, cfg, season, cal, False))

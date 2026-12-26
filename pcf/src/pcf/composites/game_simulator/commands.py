@@ -54,7 +54,7 @@ def fromhere_cmd(a) -> None:
 def games_cmd(season: int, n: int, seed: int, spec: str | None = None) -> str:
     """`n` of the season's matchups picked at random, each played once, told play by play."""
     spec = spec or harness.FINAL_SPEC
-    d = store.load()
+    d = store.inputs()
     games = harness.season_games(d, season)
     pick = np.sort(np.random.default_rng(seed).choice(games.height, n, replace=False))
     out = [f"# {n} fake games", "", f"{season} matchups drawn at random (seed {seed}), each played once; none was picked for how it came out. Home team first. There are no players, and \"pass, nothing gained\" covers incompletions.", ""]  # fmt: skip
