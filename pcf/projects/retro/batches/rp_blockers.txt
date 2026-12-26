@@ -1,0 +1,7 @@
+bad running team-seasons: 66 seasons [2018, 2019, 2020, 2021, 2022, 2023] -> the season after
+  good proven linemen added (count: teams): {0: 49, 1: 12, 2: 5}
+  any proven linemen added: {0: 14, 1: 24, 2: 13, 3: 9, 4: 3, 5: 3}
+  H329 one or more good against none: groups 17 and 49; spread of changes 0.297; smallest visible gap 0.208 yards a carry (bound 0.2) -> CANNOT see: stop, no gap read
+  H331 two or more good against exactly one: groups 5 and 12; spread of changes 0.297; smallest visible gap 0.394 yards a carry (bound 0.2) -> CANNOT see: stop, no gap read
+  (reading) H329 with any proven lineman: groups 52 and 14; spread of changes 0.297; smallest visible gap 0.223 yards a carry (bound 0.2) -> CANNOT see: stop, no gap read
+  (reading) H331 with any proven lineman: groups 28 and 24; spread of changes 0.297; smallest visible gap 0.206 yards a carry (bound 0.2) -> CANNOT see: stop, no gap read

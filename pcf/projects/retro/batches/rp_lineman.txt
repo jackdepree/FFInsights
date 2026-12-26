@@ -1,0 +1,38 @@
+H337: team-games 4181 seasons [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] ; stuff rate 0.188
+  shortfall: mean 0.81, sd 0.31; correlation with average quality 0.33
+  stuffs over expected (points): n 4181; per standard step, average quality -0.233 (-0.525 to +0.044); shortfall -0.049 (-0.319 to +0.222)
+    shortfall beats 39.6% of shuffles; 95th of shuffles +0.212
+    planted 0.0 points per step: held 2% of the time
+    planted 0.25 points per step: held 35% of the time
+    planted 0.5 points per step: held 93% of the time
+    planted 1.0 points per step: held 100% of the time
+    shortfall slope beyond average's (per step, weakest says more): share of draws with |shortfall| > |average|: 0.286
+    season 2017: shortfall +0.196, average -0.281
+    season 2018: shortfall -0.482, average -0.051
+    season 2019: shortfall -0.758, average -0.687
+    season 2020: shortfall -0.191, average +0.344
+    season 2021: shortfall +0.144, average -0.817
+    season 2022: shortfall +0.149, average +0.401
+    season 2023: shortfall +0.205, average -0.198
+    season 2024: shortfall +0.153, average -0.412
+  yards before contact a carry (2018-2024): n 3669; per standard step, average quality +0.060 (+0.024 to +0.097); shortfall +0.057 (+0.021 to +0.092)
+    shortfall beats 99.6% of shuffles; 95th of shuffles +0.032
+    only the worst man is a backup: 748 games, stuffs over expected -0.67 points (90% -1.36 to -0.01)
+    no backup playing: 1683 games, stuffs over expected -1.32 points (90% -1.75 to -0.89)
+    one backup, not the worst: 994 games, stuffs over expected -0.36 points (90% -0.91 to +0.20)
+  pays: next game's stuff rate, squared error removed by adding the shortfall -0.021% (90% -0.079 to +0.037)
+    2019: -0.009%
+    2020: +0.053%
+    2021: -0.052%
+    2022: -0.083%
+    2023: +0.003%
+    2024: -0.032%
+shape: (2, 6)
+┌───────────┬──────────┬──────────┬──────────┬───────────┬─────────┐
+│ measure   ┆ week_r   ┆ week_lo  ┆ season_r ┆ season_lo ┆ verdict │
+│ ---       ┆ ---      ┆ ---      ┆ ---      ┆ ---       ┆ ---     │
+│ str       ┆ f64      ┆ f64      ┆ f64      ┆ f64       ┆ str     │
+╞═══════════╪══════════╪══════════╪══════════╪═══════════╪═════════╡
+│ shortfall ┆ 0.957683 ┆ 0.948212 ┆ 0.358317 ┆ 0.258319  ┆ trait   │
+│ mean_q    ┆ 0.965505 ┆ 0.957746 ┆ 0.499063 ┆ 0.411495  ┆ trait   │
+└───────────┴──────────┴──────────┴──────────┴───────────┴─────────┘
