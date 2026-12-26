@@ -20,6 +20,18 @@ INPUTS = {
     "team_game": ("schedule", "pregame"),
     "player_game": ("roster", "injury", "stats"),
 }
+# the player_game columns `flags` reads (the live run asks for them once per week of history)
+COLUMNS = (
+    "gsis_id",
+    "game_id",
+    "known_at",
+    "on_roster",
+    "report_status",
+    "injury_known_at",
+    "attempts",
+    "sacks_suffered",
+    "stats_known_at",
+)
 FLAGS = ("qb_changed", "backup_few", "backup_seen")
 CHANGE_GAMES = 4  # the games after a change that count, the first one included
 SEEN = 100  # career dropbacks under which a backup counts as little seen (F382)
@@ -53,22 +65,30 @@ def flags(tg: pl.DataFrame, pg: pl.DataFrame, targets: pl.DataFrame) -> pl.DataF
         "team", "season", "week", "qb_id", "pregame_known_at"
     ).iter_rows():
         starts.setdefault((team, season), []).append((week, qb, known))
+    # Only the target games' rows and the starters' own: a live run asks once per week of history,
+    # and going through every roster row each time took minutes.
+    here = pg.join(targets.select("game_id").unique(), on="game_id", how="semi")
+    passers = games.select(gsis_id="qb_id").unique()
     hurt = {
         (pid, gid): known
-        for pid, gid, known in pg.filter(c("report_status").is_in(OUT))
+        for pid, gid, known in here.filter(c("report_status").is_in(OUT))
         .select("gsis_id", "game_id", "injury_known_at")
         .iter_rows()
     }
-    listed = pg.filter(c("on_roster").fill_null(False))
+    listed = here.filter(c("on_roster").fill_null(False))
     rostered = {
         (pid, gid): known
-        for pid, gid, known in listed.select("gsis_id", "game_id", "known_at").iter_rows()
+        for pid, gid, known in listed.join(passers, on="gsis_id", how="semi")
+        .select("gsis_id", "game_id", "known_at")
+        .iter_rows()
     }
-    posted: dict[str, object] = {}
-    for (_, gid), known in rostered.items():
-        if gid not in posted or known < posted[gid]:
-            posted[gid] = known
-    career = _career(pg)
+    posted = dict(
+        listed.group_by("game_id")
+        .agg(c("known_at").min())
+        .select("game_id", "known_at")
+        .iter_rows()
+    )
+    career = _career(pg.join(passers, on="gsis_id", how="semi"))
 
     rows = []
     for gid, team, season, week, moment in targets.select(

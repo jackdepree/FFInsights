@@ -192,8 +192,11 @@ class View:
         self.cadence = cadence
         self.inputs = dict(inputs)
 
-    def table(self, name: str, seasons: Sequence[int] | None = None) -> pl.DataFrame:
-        """A declared table at this moment: its spine and declared parts (`seasons`: only these)."""
+    def table(
+        self, name: str, seasons: Sequence[int] | None = None, columns: Sequence[str] | None = None
+    ) -> pl.DataFrame:
+        """A declared table at this moment: its spine and declared parts (`seasons`, `columns`:
+        only these; a caller that asks once per week of history should name its columns)."""
         declared = self.inputs.get(name)
         if declared is None or isinstance(declared, int):
             raise UndeclaredInput(f"table {name!r} isn't in this model's inputs")
@@ -210,7 +213,7 @@ class View:
             if hidden is not None and part in t.post_season:
                 frame = frame.filter(c("season").is_in(hidden))
             frames[part] = frame
-        return assemble(name, frames)
+        return assemble(name, frames, columns)
 
     def output(self, project_id: str) -> pl.DataFrame:
         """A declared model's outputs made by this moment (`as_of` ≤ it). An in-season view sees a

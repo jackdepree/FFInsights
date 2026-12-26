@@ -48,12 +48,13 @@ class _Pace(Expert):
     run = "saturday"
     kind_of: ClassVar[str]  # "habit" or "volume"
     trait: ClassVar[str]
+    shift_on: ClassVar[tuple[str, ...]] = ()  # the flags it shifts on (`SHIFTS`)
 
     def features(self, view, games: pl.DataFrame) -> pl.DataFrame:
-        return F.at_moment(view, games, self.kind_of)
+        return F.at_moment(view, games, self.kind_of, bool(self.shift_on))
 
     def features_history(self, view, moments: pl.DataFrame) -> pl.DataFrame:
-        return F.history(view, moments, self.kind_of)
+        return F.history(view, moments, self.kind_of, bool(self.shift_on))
 
     def target(self, view) -> pl.DataFrame:
         value, weight = {**F.HABITS, **F.VOLUME}[self.trait]
@@ -73,7 +74,6 @@ class _HabitBlend(_Pace, S._Blend):
     """Rung 1: schemes-v2's blend, on a habit, with the variant's flat shifts (`SHIFTS`)."""
 
     kind_of = "habit"
-    shift_on: ClassVar[tuple[str, ...]] = ()
 
     def fit(self, train: pl.DataFrame) -> dict[str, Any]:
         model = super().fit(train)
@@ -170,6 +170,7 @@ def _habit_variants(habit: str) -> list[type[Expert]]:
         {
             **common,
             "shift_on": SHIFTS.get(f"{habit}_shrunk", ()),
+            "inputs": F.BACKUP_INPUTS if f"{habit}_shrunk" in SHIFTS else F.INPUTS,
             "variant": f"{habit}_shrunk",
             "baselines": _yardsticks([made[p] for p in AVERAGES]),
         },

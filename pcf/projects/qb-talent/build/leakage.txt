@@ -1,6 +1,6 @@
 # qb-talent build: the leakage checks
 
-Started 2026-12-26 02:41 local.
+Started 2026-12-26 11:07 local.
 
 - code scan: 17 files; imports around the gateway or random splitters: none; 48 reads, each a named read of the package's own cache (built through the gateway), its reports or its source -> pass
 - known-at: QB games whose previous game was known after this kickoff 0 of 12,014; spreads or starters known after kickoff 0 of 9,854; roster rows read that were known after kickoff 0 of 526,413 (79 late rows in the raw roster, left out by D.roster()) -> pass
@@ -8,4 +8,4 @@ Started 2026-12-26 02:41 local.
 - test labels: forecasts that moved when their own season's outcomes were shuffled: 0 of 4; next season's forecasts that moved (the check can see a leak): 4 of 4 -> pass
 - the vault: latest season in each of 11 cached tables: 2024 -> pass
 
-Ended 2026-12-26 02:42 local.
+Ended 2026-12-26 11:07 local.

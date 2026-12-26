@@ -39,6 +39,8 @@ INPUTS = {
     "team_game": ("schedule", "efficiency", *X.INPUTS["team_game"][1:]),
     "player_game": (*X.INPUTS["player_game"], "injury", "stats"),
 }
+# the player_game columns read here: the live run asks for them once per week of history
+PLAYER_COLUMNS = (*Q.COLUMNS, "team", "depth_position", "depth", "depth_mean", "depth_known_at")
 NEW_COACH_GAMES = 4  # a new coach's first games, where his defense's forecast is shifted (I41)
 KEYS = ["game_id", "team"]
 MOMENT = pl.Datetime("us", "UTC")
@@ -97,11 +99,12 @@ def _rows(tg: pl.DataFrame, targets: pl.DataFrame, pg: pl.DataFrame) -> pl.DataF
     names = R.teams(sched)
     x = R.prepare(tg, names)
     requests = targets.select("season", "week", "moment").unique()
-    ch = R.change_arrays(X.season_changes(tg, pg), names)
+    changes = X.season_changes(tg, pg)
+    ch = R.change_arrays(changes, names)
     rat = R.ratings(x, requests, [*RUNGS, *EXTRA], names, ch)
     at = ["season", "week", "moment"]
     flagged = Q.flags(tg, pg, targets)
-    coach = X.season_changes(tg, pg).select("season", "team", "new_coach", "coach_known_at")
+    coach = changes.select("season", "team", "new_coach", "coach_known_at")
     opening = sched.select(
         "game_id", "team", game_no=c("week").rank("ordinal").over("team", "season")
     )
@@ -156,14 +159,14 @@ def at_moment(view, games: pl.DataFrame) -> pl.DataFrame:
     """The moment's `games` (game_id, season, week, kickoff), from a view at `view.at`."""
     tg = view.table("team_game")
     moment = games.with_columns(moment=pl.lit(view.at).cast(MOMENT))
-    return _rows(tg, _targets(tg, moment), view.table("player_game"))
+    return _rows(tg, _targets(tg, moment), view.table("player_game", columns=PLAYER_COLUMNS))
 
 
 def history(view, moments: pl.DataFrame) -> pl.DataFrame:
     """Every game in `moments` (game_id, …, moment) at its own moment, in one pass, from a view
     that sees everything (each moment's ratings use only rows known by it)."""
     tg = view.table("team_game")
-    return _rows(tg, _targets(tg, moments), view.table("player_game"))
+    return _rows(tg, _targets(tg, moments), view.table("player_game", columns=PLAYER_COLUMNS))
 
 
 def targets(tg: pl.DataFrame, side: str, horizon: str) -> pl.DataFrame:

@@ -27,10 +27,9 @@ from pcf.experts import qb_starts as Q
 from pcf.experts.schemes_v2 import features as S
 
 c = pl.col
-INPUTS = {
-    "team_game": ("schedule", "pregame", "opening_coach", "tendencies", "pace"),
-    "player_game": Q.INPUTS["player_game"],
-}
+INPUTS = {"team_game": ("schedule", "pregame", "opening_coach", "tendencies", "pace")}
+# what a variant with the backup shift reads as well (`_with_backup`)
+BACKUP_INPUTS = {**INPUTS, "player_game": Q.INPUTS["player_game"]}
 KEYS = S.KEYS
 KNOWN = "pace_known_at"
 MOMENT = S.MOMENT
@@ -114,21 +113,25 @@ def _with_backup(
     return rows.join(found, on=KEYS, how="left", maintain_order="left")
 
 
-def at_moment(view, games: pl.DataFrame, kind: str) -> pl.DataFrame:
+def at_moment(view, games: pl.DataFrame, kind: str, backup: bool = False) -> pl.DataFrame:
     """The moment's `games` (game_id, season, week, kickoff), from a view at `view.at`. `kind`:
-    "habit" or "volume"."""
+    "habit" or "volume". `backup` adds whether a backup is expected to start."""
     season = int(games["season"].max())
     tg = view.table("team_game", seasons=list(range(season - COACH_SEASONS, season + 1)))
     moment = games.with_columns(moment=pl.lit(view.at).cast(MOMENT))
     targets = _targets(tg, moment)
     rows = habit_features(tg, targets) if kind == "habit" else volume_features(tg, targets)
-    return _with_backup(rows, tg, view.table("player_game"), moment)
+    if not backup:
+        return rows
+    return _with_backup(rows, tg, view.table("player_game", columns=Q.COLUMNS), moment)
 
 
-def history(view, moments: pl.DataFrame, kind: str) -> pl.DataFrame:
+def history(view, moments: pl.DataFrame, kind: str, backup: bool = False) -> pl.DataFrame:
     """Every game in `moments` (game_id, …, moment) at its own moment, in one pass, from a view
     that sees everything."""
     tg = view.table("team_game")
     targets = _targets(tg, moments)
     rows = habit_features(tg, targets) if kind == "habit" else volume_features(tg, targets)
-    return _with_backup(rows, tg, view.table("player_game"), moments)
+    if not backup:
+        return rows
+    return _with_backup(rows, tg, view.table("player_game", columns=Q.COLUMNS), moments)
