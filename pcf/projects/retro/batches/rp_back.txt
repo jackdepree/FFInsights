@@ -1,0 +1,42 @@
+H338: back-seasons 375 ; pairs 205 ; scored pairs (target 2020-2024) 172
+  correlation of vision with balance 0.01
+  both against average: squared error removed +4.20% (90% -2.25 to +10.48)
+  both against vision: squared error removed +4.43% (90% -1.53 to +10.26)
+  both against balance: squared error removed -0.21% (90% -3.12 to +2.59)
+  vision against average: squared error removed -0.24% (90% -2.96 to +2.54)
+  balance against average: squared error removed +4.40% (90% -1.47 to +10.09)
+  past+both against past: squared error removed +0.85% (90% -2.68 to +4.07)
+  past against average: squared error removed +2.98% (90% -4.16 to +9.54)
+    2020: n 32, both against average +5.60%, against vision +9.46%, against balance -4.26%
+    2021: n 33, both against average +3.54%, against vision +0.73%, against balance +2.34%
+    2022: n 34, both against average +9.93%, against vision +9.58%, against balance +0.21%
+    2023: n 36, both against average +0.56%, against vision +0.04%, against balance +1.29%
+    2024: n 37, both against average +5.66%, against vision +6.46%, against balance -1.74%
+  held by the rule: False
+    planted correlation 0.0 each: held 0% of the time
+    planted correlation 0.15 each: held 2% of the time
+    planted correlation 0.25 each: held 12% of the time
+    planted correlation 0.35 each: held 52% of the time
+readings
+  vision repeats, same team (160 pairs): r +0.23 (90% +0.11 to +0.33)
+  balance repeats, same team (160 pairs): r +0.29 (90% +0.16 to +0.42)
+  vision repeats, new team (45 pairs): r +0.05 (90% -0.27 to +0.34)
+  balance repeats, new team (45 pairs): r +0.42 (90% +0.20 to +0.60)
+  both against size, speed, carries (backs with a forty, 140 pairs): +9.39% (90% +1.86 to +16.29)
+  all five against size, speed, carries (backs with a forty, 140 pairs): +3.93% (90% -4.38 to +11.84)
+shape: (4, 9)
+┌─────────┬──────────┬──────────┬──────────┬──────────┬───────────┬───────────┬──────────────┬─────────┐
+│ measure ┆ week_r   ┆ week_lo  ┆ week_hi  ┆ season_r ┆ season_lo ┆ season_hi ┆ unit_seasons ┆ verdict │
+│ ---     ┆ ---      ┆ ---      ┆ ---      ┆ ---      ┆ ---       ┆ ---       ┆ ---          ┆ ---     │
+│ str     ┆ f64      ┆ f64      ┆ f64      ┆ f64      ┆ f64       ┆ f64       ┆ i64          ┆ str     │
+╞═════════╪══════════╪══════════╪══════════╪══════════╪═══════════╪═══════════╪══════════════╪═════════╡
+│ vision  ┆ 0.177925 ┆ 0.089991 ┆ 0.263106 ┆ 0.118499 ┆ 0.002161  ┆ 0.231673  ┆ 340          ┆ trait   │
+│ balance ┆ 0.168117 ┆ 0.083553 ┆ 0.250278 ┆ 0.256901 ┆ 0.146002  ┆ 0.361423  ┆ 369          ┆ trait   │
+│ yac_att ┆ 0.174289 ┆ 0.089863 ┆ 0.256227 ┆ 0.252093 ┆ 0.140967  ┆ 0.356946  ┆ 369          ┆ trait   │
+│ br_att  ┆ 0.127518 ┆ 0.04221  ┆ 0.210979 ┆ 0.179665 ┆ 0.065806  ┆ 0.288905  ┆ 369          ┆ trait   │
+└─────────┴──────────┴──────────┴──────────┴──────────┴───────────┴───────────┴──────────────┴─────────┘
+the CEO's names (read after everything above)
+  Jonathan Taylor (named for vision); percentile among that season's backs: [(2020, 'vision 92', 'balance 41', 232.0), (2021, 'vision 71', 'balance 89', 332.0), (2022, 'vision 67', 'balance 94', 192.0), (2023, 'vision 17', 'balance 94', 169.0), (2024, 'vision 88', 'balance 25', 303.0)]
+  Kenneth Walker (named for balance); percentile among that season's backs: [(2022, 'vision 37', 'balance 65', 228.0), (2023, 'vision 38', 'balance 51', 219.0), (2024, 'vision 10', 'balance 63', 153.0)]
+  top five career vision (3+ seasons of 62): ['Phillip Lindsay', 'Breece Hall', 'Christian McCaffrey', 'Isiah Pacheco', "D'Andre Swift"]
+  top five career balance (3+ seasons of 62): ['Derrick Henry', 'J.K. Dobbins', 'Nick Chubb', 'Rhamondre Stevenson', 'Khalil Herbert']

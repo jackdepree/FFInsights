@@ -1,0 +1,9 @@
+H328 movers
+  a back who changed team, his stuffs over expected before and after: r +0.14 (90% -0.02 to +0.30), 84 pairs
+  the same backs, after against what their new team's backs did the season before: r +0.27 (90% +0.06 to +0.45), 84 pairs
+  a line with 3+ of its five back and a new lead back, team stuffs before and after: r +0.34 (90% +0.19 to +0.49), 89 pairs
+  the same with fewer than 3 of the five back: r +0.22 (90% -0.05 to +0.45), 53 pairs
+H330 label inputs, tight-end games: 11266
+  run_share: week r 0.84 (lo 0.82), season r 0.58 (lo 0.54), unit-seasons 996, pairs 727, trait
+  pass_share: week r 0.93 (lo 0.92), season r 0.69 (lo 0.65), unit-seasons 996, pairs 727, trait
+  target_rate: week r 0.48 (lo 0.44), season r 0.53 (lo 0.49), unit-seasons 954, pairs 694, trait

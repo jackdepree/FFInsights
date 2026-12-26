@@ -815,3 +815,14 @@ Scrimmage 1's rows are 2016-2024, scrimmage 2's 2016-2022, scrimmage 3's as mark
 | Open throws allowed (2022-2024) | team defense | +0.04 (-0.16 to +0.20) | n/a | noise | F1014 |
 | Uncatchable throws (2022-2024) | receiver | +0.18 (+0.05 to +0.32), stayers | +0.10 (-0.13 to +0.36), 58 movers | weak | F1015 |
 | Uncatchable throws (2022-2024) | QB | +0.24 (-0.17 to +0.63), stayers | +0.55 (-0.12 to +1.50), 12 movers | unclear here; his by F186 | F1015 |
+
+## The run page's tests (2026-12-26)
+
+| Measure | Project | What it is | Week r (90%) | Season r | Verdict | Helps its target? | Note |
+|---|---|---|---|---|---|---|---|
+| Vision | run page's tests (H338) | a back's yards before contact a carry minus his teammate backs' | 0.18 (0.09 to 0.26) | 0.12 (low end 0.002) | trait, weak | No clear gain | not shown to follow him; [`RP.md`](retro/batches/RP.md) |
+| Balance | run page's tests (H338) | broken tackles and yards after contact a carry, standardized | 0.17 (0.08 to 0.25) | 0.26 | trait | No clear gain | follows him to a new team; [`RP.md`](retro/batches/RP.md) |
+| Line shortfall | run page's tests (H337) | average quality of the five linemen minus the worst man's | 0.96 | 0.36 | trait | No (next game's stuff rate) | mostly the same men starting; [`RP.md`](retro/batches/RP.md) |
+| Tight end's share of designed runs on the field | run page's tests (H330) | per game | 0.84 (low end 0.82) | 0.58 | trait | Not tested | input to the two-way label; [`RP.md`](retro/batches/RP.md) |
+| Tight end's share of dropbacks on the field | run page's tests (H330) | per game | 0.93 (low end 0.92) | 0.69 | trait | Not tested | [`RP.md`](retro/batches/RP.md) |
+| Tight end's targets a dropback on the field | run page's tests (H330) | games with 5+ dropbacks | 0.48 (low end 0.44) | 0.53 | trait | Not tested | [`RP.md`](retro/batches/RP.md) |

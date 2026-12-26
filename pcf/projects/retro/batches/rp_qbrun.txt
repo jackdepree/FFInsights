@@ -1,0 +1,33 @@
+H339: backs' runs 103360 ; starting QBs' designed runs a game: mean 1.15, sd 1.51
+  team-seasons with more than one starting passer: 180 of 288
+  yards over expected a carry per 2.2 more QB runs, call held: -0.0396 (90% -0.1210 to +0.0418) ; spread of x left after the groups 0.277 steps
+  outcome residual slope check: y residualized gives -0.0396
+  beats 22.5% of shuffles (mean +0.0015); 95th of shuffles +0.0800
+  planted 0.0 yards per step: held 6% of the time
+  planted 0.1 yards per step: held 60% of the time
+  planted 0.2 yards per step: held 100% of the time
+  planted 0.3 yards per step: held 100% of the time
+    season 2016: +0.1068 (90% -0.6670 to +0.8805)
+    season 2017: -0.2043 (90% -0.7258 to +0.3171)
+    season 2018: -0.0978 (90% -0.3498 to +0.1543)
+    season 2019: +0.0438 (90% -0.2845 to +0.3722)
+    season 2020: +0.0501 (90% -0.1304 to +0.2306)
+    season 2021: -0.1869 (90% -0.3460 to -0.0279)
+    season 2022: -0.0431 (90% -0.2797 to +0.1935)
+    season 2023: -0.2686 (90% -0.4545 to -0.0827)
+    season 2024: +0.1119 (90% -0.0504 to +0.2742)
+readings
+  call not held: -0.0427 (90% -0.1242 to +0.0387)
+  stuff rate, call held (share per step): +0.0053 (90% -0.0045 to +0.0150)
+  points a carry, call held: -0.0037 (90% -0.0164 to +0.0090)
+  men in the box, call held (2016-2024): +0.0088 (90% -0.0237 to +0.0414)
+  yards before contact a carry, same team-season, game level (2018-2024): -0.0257 per step (not call-held)
+  between seasons, same back and team (297 pairs): +0.149 per step (90% +0.058 to +0.223)
+  pays: next game's backs' yards, squared error removed +0.079% (90% -0.192 to +0.347)
+    2018: -0.821%
+    2019: +0.370%
+    2020: +0.598%
+    2021: -0.640%
+    2022: +0.275%
+    2023: -0.034%
+    2024: +0.879%
