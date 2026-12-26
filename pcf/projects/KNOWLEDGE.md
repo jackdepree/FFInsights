@@ -699,3 +699,14 @@
 | `known-truths#F754` | The opponent averages out over a season: offense team-season effects with and without the defense's team-seasons correlate +0.989; the schedule is 2.2% of their variance | strong | [RESULTS.md](known-truths/RESULTS.md) |
 | `known-truths#F755` | A roster's arrivals minus departures add to Elo for next season, not to the closing line: point-in-time (week-1 rosters, models fit through the season before): next season's margin a game, beside this season's and Elo's week-1 rating, partial r +0.147 (+0.036 to +0.264); beside the closing spread in weeks 1-4, −0.004 (−0.089 to +0.083); the pooled two-way model's values do twice the player-only ridge's (+0.136 against +0.062) | suggestive (one test, point-in-time) | [RESULTS.md](known-truths/RESULTS.md) |
 | `known-truths#F756` | Jersey number isn't a zero control: r +0.185 with the outcome, +0.165 with position held; punter and alphabetical order are true zeros | strong (method) | [RESULTS.md](known-truths/RESULTS.md) |
+
+## game-simulator v1 (2026-12-26)
+
+Whole fake games by copying real plays from the same spot, tilted by the two teams ([`RESULTS.md`](game-simulator/RESULTS.md)). Status: validating.
+
+- **What works:** comebacks match real ones on two held-out windows; the "from here" answers and whole games are usable with printed warnings.
+- **What doesn't:** totals 0.7-1.4 points low and too narrow, blowouts too often, no halftime give-back, drives die at the half too often.
+- **The fixes that didn't pass** (2012-2018, keep rule): taking the copied game's strength out, a softer tilt with a pull-back, an earlier exact clock, an own-5 cell. The first two close the halftime gap and are stopped by the late game.
+- **Don't redo:** an exact clock further out before the half (drives get worse).
+- **Watch:** a copied play keeps its own yards, so touchdowns can print short (I1300).
+- **Football looks:** no-huddle narrows the offense's menu (F1205); false starts bunch a little within a drive, not road-and-late.
