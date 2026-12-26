@@ -21,6 +21,9 @@ Rules: [`TEST_PLAN.md`](TEST_PLAN.md), locked before any real gap was seen. Numb
 - **H375, it depends on who left: unclear.** By the locked rule it just held: anchors cost +0.10 yards a run beyond other interior men (+0.005 to +0.19), and edge stars' +0.07 stayed under the 0.2 limit. **Claude proposes unclear instead**, because the rule was too easy: it let a 0.07 rise count as "stays the same" and a 0.10 rise as "a drop-off". With the defense's package held, edge stars cost +0.10 too (+0.03 to +0.17), and the 315-pound anchors slip to +0.08 (-0.01 to +0.17). The heaviest men, 325 and up, cost more: +0.17 (+0.04 to +0.30), a lead found after the fact.
 - **I1268, any interior man: held.** +0.29 yards a run (+0.26 to +0.32), above the range Claude gave. This one has no comparison group, so part of it may be when coaches rest men.
 
+## Correction, the same day
+**"Stars matter more" on run yards is unsettled.** Runs gain more when an interior man rests than an edge man, and the comparison mixed the two. Random sets of men average +0.03 yards a run, not zero, and 11 of 300 matched or beat the stars' +0.10 ([`random_men.py`](random_men.py)). `first_look.txt` had already shown it: stars beat only 14 of 19 shuffled copies there, and Claude should have said so. By position the star gaps are +0.07 (edge) and +0.05 (interior), each touching zero. The pressure result is the same in both positions, so it stands, as do the verdicts on H372 to H375.
+
 ## The case against
 - **Coaches choose when to rest a man.** We hold the situation, the package and the offense's personnel, not fatigue or a plan we can't see.
 - **No-huddle runs both ways.** It also keeps a resting star on the sideline, so its rise may be that, not an attack.

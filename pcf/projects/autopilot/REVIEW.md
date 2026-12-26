@@ -14,3 +14,14 @@ Its 12 tests pass here. 0 of 20 noise cards passed, neither known null passed, a
 - **What that shows:** WAR's weekly forecast can only see gains near 0.9% on offense, and most ideas are smaller. All five draft cards bet on 0.25% or less, so **none is worth running**.
 - **So the kit needs questions with more data behind them.** `shifts` could see a 0.6 point change in pressure, because it uses plays and not team-games. The next kind of card is play level: the same man, on and off the field.
 - **The gap list** ranks its first places sensibly, but 9 of its top 20 tie, on keyword rules. "Can our data see it" should come from a real planted check.
+
+## Second round (45da79ee and 90b15ef3), 2026-12-26
+
+**WAR's switches are made right, but the seat has a reversal the CEO hadn't seen.** The first review scored 2020-2024 only, and Claude asked for the go on that. On 2018-19 the offense's error is 2.1% *larger* (0.8 to 3.5), nearly all 2018 (4.4%); 2019 is level. The charter blocks shipping until the CEO gives the go, so version 5 isn't merged.
+
+- **2018 was learned from one season.** Taught by every other season instead, the seat costs nothing there (+0.10%, -2.5 to +2.7). That is a diagnosis, not a forecast.
+- **Its worth climbs year by year,** from about nothing in 2018-19 to its best in 2024. Not a leak: each season's values were fit before it began. A plain quarterback record shows the same climb, so it isn't the expert's tuning. WAR's own play-value column told offenses apart less well by 2024 (0.34 with the result in 2018, 0.13 in 2024). Why is unknown.
+- **A plain record ties the expert** for the listed starter: +2.55% against +2.35% in a simpler fit, difference +0.21% (-0.29 to +0.70). I1271.
+- **Claude's call: keep it.** A live week learns from every earlier season, and 2020-2024 gains in all five.
+
+**The kit: ready for play-level cards after one fix.** Its three proofs match, and 0 of 20 random-men cards passed. It must compare edge with edge and interior with interior: see F1192. It should also close near copies of a stopped card, not just exact ones.
