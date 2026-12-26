@@ -110,7 +110,7 @@ Some sources get corrected after the fact: stat corrections, roster moves, updat
 Collected data (lines, snapshots) can't be re-downloaded, so it lives in the private `jackdepree/pcf-data` repo (rule g). Everything else is cached locally in `pcf/data/` and can be rebuilt.
 
 ### Research-only exception: Big Data Bowl
-The NFL's free full-tracking samples: every player's position 10 times a second, for a few weeks of a season. **A one-time manual download from Kaggle, for case studies only** (e.g. exploring context, roles, separation). Never a dependency of the weekly pipeline.
+The NFL's free full-tracking samples: every player's position 10 times a second, for a few weeks of a season. **A one-time manual download from Kaggle, for case studies only** (e.g. exploring context, roles, separation). Never a dependency of the weekly pipeline. **Terms read 2026-12-26: non-commercial use only, no passing the data on;** the plan, editions and handling are in [`../projects/truth-data/PLAN.md`](../projects/truth-data/PLAN.md). The CEO wants it for experiments only (2026-12-26).
 
 ### Looked for: charting before 2016 (2026-12-23)
 The CEO asked for a one-time download of participation, play calls or routes before 2016. **None found free.** Searched and opened pages only; nothing downloaded.
@@ -129,7 +129,7 @@ What we do have before 2016: shotgun, no-huddle, throw depth and side, run gap, 
 
 | Source | Why not |
 |---|---|
-| PFF exports | Paid, and redistributing them breaks their terms |
+| PFF exports | Paid, and redistributing them breaks their terms. Reopened by the CEO for experiments only, 2026-12-26; Claude advises against: their terms (read that day) bar giving the data to generative AI tools and building a competing product |
 | Scraping Pro Football Reference | Blocks scrapers and limits request rates. nflverse already serves much of PFR's advanced data. |
 | X / Twitter | The API is paid |
 | Sportsbooks' internal endpoints | The most terms-of-service-sensitive option. ESPN and The Odds API cover what we need. |

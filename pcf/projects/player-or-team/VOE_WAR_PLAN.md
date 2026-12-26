@@ -24,4 +24,4 @@ Daniels about 8th (the board says 5th) and Hurts about 14th (the board says 14th
 ## Where it stands (2026-12-25)
 - **Step 1, started on the CEO's yes:** quarterbacks and pass catchers done ([`TEAM_PART_RULES.md`](TEAM_PART_RULES.md)). Left: receivers who change teams (I1250), linemen and defenders (I1249).
 - **Step 2:** the CEO's split of a 5-yard run is H368: line 45, back 30, call 15, quarterback's threat 10; with a mobile quarterback about 35, 25 to 30, 15, 20 to 25. It waits for their confidence.
-- **Later the same day** ([`CREDIT_DEEPER_RULES.md`](CREDIT_DEEPER_RULES.md)): step 1 done for defenders and linemen; step 2's split measured (H368 unclear, sizes close to the CEO's). Left: H369 once the CEO gives a confidence, I1251, I1252. WAR unchanged.
+- **Later the same day** ([`CREDIT_DEEPER_RULES.md`](CREDIT_DEEPER_RULES.md)): step 1 done for defenders and linemen; step 2's split measured (H368 unclear, sizes close to the CEO's). H369 run 2026-12-26: unclear, leaning toward moving the chains first. Left: I1251, I1252. Step 4 has its own plan: [`../truth-data/PLAN.md`](../truth-data/PLAN.md). WAR unchanged.

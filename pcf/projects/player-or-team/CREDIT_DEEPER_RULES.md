@@ -91,6 +91,20 @@ Not run: it waits for the CEO's confidence. The offense's loss without him, same
 **Receivers who stayed** (899, not the deciding number): his teammates' points a target beside his own removes 2.50% of the error (+0.47 to +4.37), beating 19 of 19. That is F1143 seen from the other side: next season's points a target follow the offense.
 
 ## D. The CEO's receiver ranking (H369)
-**Built, not run.** On made-up games in the CEO's order, a true 3 points is held about 1 time in 16 and a true 6 points 7 in 16, so it can turn the order down more easily than confirm it. Chains first is caught every time.
+**Unclear by the rule, leaning toward moving the chains first** (run 2026-12-26, after the CEO's 25%). 2012-2024, 868 games without him, 152 team-seasons.
 
-Code: [`run_credit.py`](run_credit.py), [`run_credit_draws.py`](run_credit_draws.py), [`defense_part.py`](defense_part.py), [`defense_check.py`](defense_check.py), [`receiver_channels.py`](receiver_channels.py).
+| Points a game lost without him | Out | Less the fake date (decides) | Rebuild |
+|---|---|---|---|
+| Pull on coverage | +0.61 (-0.05 to +1.27) | -0.07 (-1.08 to +0.92) | -0.08 |
+| Quarterback comfort | +0.16 (-0.21 to +0.54) | -0.20 (-0.80 to +0.41) | -0.17 |
+| Moving the chains | **+1.33 (+0.74 to +1.92)** | +0.51 (-0.44 to +1.46) | +0.59 |
+| Blocking | +0.34 (+0.06 to +0.62) | -0.03 (-0.43 to +0.39) | -0.06 |
+| His own early targets | +0.56 (+0.35 to +0.77) | 0.00 (-0.31 to +0.30) | not split out |
+| All | +3.14 (+1.99 to +4.25) | +0.80 (-0.98 to +2.53) | +0.90 |
+
+- **Most of the loss is there the game before he goes out** (+2.34), so little of it can be pinned on his absence. That game may be the one he was hurt in, which hides some of the real loss.
+- **Without the fake date it would read failed:** the chains beat comfort in every draw.
+- **The rebuild agrees,** though its own filters kept 292 games without him and 172 team-seasons.
+- **The test is weak.** On made-up games in the CEO's order, a true 3 points is held about 1 time in 16 and a true 6 points 7 in 16, so it can turn the order down more easily than confirm it. Chains first is caught every time.
+
+Code: [`run_credit.py`](run_credit.py), [`run_credit_draws.py`](run_credit_draws.py), [`defense_part.py`](defense_part.py), [`defense_check.py`](defense_check.py), [`receiver_channels.py`](receiver_channels.py), [`receiver_channels_check.py`](receiver_channels_check.py).
