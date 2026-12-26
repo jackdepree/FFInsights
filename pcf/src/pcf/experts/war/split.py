@@ -2,7 +2,7 @@
 """war's pass split (third round, decision 0100): each targeted dropback's EPA is shared between
 the passer and the targeted receiver in the board's season value. Dropbacks with no target stay
 the passer's whole; rushes stay the runner's. Since decision 0114 a quarterback's own runs (scrambles
-and designed runs, fumbled snaps out) count for him too. It changes `season_points` for QB, WR and TE only:
+and designed runs, fumbled snaps out) count half for him too. It changes `season_points` for QB, WR and TE only:
 the forward value, the multipliers and the shipped forecast never read it."""
 
 from __future__ import annotations
@@ -201,8 +201,8 @@ def main() -> None:
     board = old.select(keep).join(new, on=["name", "grp", "team"], how="left")
     board = board.with_columns(
         war_whole=c("war_season"),
-        war_season=pl.when(c("war_split_runs").is_not_null())
-        .then(c("war_split_runs"))
+        war_season=pl.when(c("war_split_runs_half").is_not_null())
+        .then(c("war_split_runs_half"))
         .otherwise(c("war_season")),
     ).sort("war_forward", descending=True)
     board.write_csv(path.with_name("board_2024.csv"), float_precision=3)
