@@ -82,7 +82,9 @@ class Data:
     ids: tuple = ()  # gsis_id of each `man` number
 
 
-def build(card: dict, root: Path, seasons: list[int], need) -> Data:
+def build(card: dict, root: Path, seasons: list[int], need, per_man=None) -> Data:
+    """`per_man(pid, play rows)` gives an outcome that depends on the man (his teammates' sacks, say),
+    in place of the plays table's column; `rows` are positions in the plays sorted as below."""
     from pcf.validation.kit import _read
 
     plays = _read(root, card["plays"]).filter(c("season").is_in(seasons))
@@ -139,7 +141,7 @@ def build(card: dict, root: Path, seasons: list[int], need) -> Data:
             if sel.sum() < 2:
                 continue
             ix = a + first + np.flatnonzero(sel)
-            Z = np.column_stack([t[sel], H[ix], Y[ix]])
+            Z = np.column_stack([t[sel], H[ix], Y[ix] if per_man is None else per_man(p, ix)])
             Z -= Z.mean(0)
             S = Z.T @ Z
             label, group = who[season, p]
@@ -169,7 +171,9 @@ def build(card: dict, root: Path, seasons: list[int], need) -> Data:
     )
 
 
-def fit(d: Data, s: np.ndarray, ty=None, hy=None, only: np.ndarray | None = None) -> dict:
+def fit(
+    d: Data, s: np.ndarray, ty=None, hy=None, only: np.ndarray | None = None, infl: bool = False
+) -> dict:
     """Least squares within man-game of the outcome on off-field x label, off-field x group (each
     group its own gap for unlabelled men) and the held columns. `gain` is the labelled men's extra
     gap over their own group's. The error is clustered by game and by man together: the label
@@ -211,7 +215,10 @@ def fit(d: Data, s: np.ndarray, ty=None, hy=None, only: np.ndarray | None = None
     e, se = float(b[0]), float(np.sqrt(var))
     share = (s * tt) @ E / (s * tt).sum()
     other = float(share @ b[1 : 1 + G])
-    return {"gain": e, "lo": e - 1.645 * se, "hi": e + 1.645 * se, "own": e + other, "other": other}
+    out = {"gain": e, "lo": e - 1.645 * se, "hi": e + 1.645 * se, "own": e + other, "other": other}
+    if infl:  # for a contrast of two fits on the same man-games (game and man numbers are shared)
+        out["infl"] = (game, man, u)
+    return out
 
 
 def draw(d: Data, seed: int) -> np.ndarray:
