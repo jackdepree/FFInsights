@@ -1,7 +1,8 @@
 """What the product reads, all through the `as_of` gateway.
 
 `PINS` names each expert history by its pinned version in the registry.
-`data_root` is the folder holding `tables/` and `outputs/` (a worktree reads the main checkout's; nothing is written there).
+`data_root` is the folder holding `tables/` and `outputs/` (a worktree reads the main
+checkout's; nothing is written there).
 """
 
 from __future__ import annotations
