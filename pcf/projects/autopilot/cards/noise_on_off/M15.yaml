@@ -1,5 +1,5 @@
 id: KIT-RANDOM-M15
-question: Noise: does a random set of 40 linemen a group differ in inside when they sit?
+question: Noise, does a random set of 40 linemen a group differ in inside when they sit?
 kind: on_off
 plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
 men: outputs/autopilot/tables/men/2c08e72bb3665ffc/table.parquet
