@@ -216,3 +216,13 @@ Receivers' values fall by exactly half (their order is unchanged, rank r 1.000: 
 **What changed on the 2024 board** (`build/board_2024_v3.csv`): season value, forward value and ranks are unchanged for all 1,154 players. VOE's column moved for 584 defenders, and the disagreement flags went from 157 to 160 (21 changed).
 
 **The case against:** the seat does worse on 2018-19 (-1.33% of squared error, 90% -2.07 to -0.66), mostly 2018, when the fit had one season to learn it from. Over 2018-2024 it is level (+0.02%); the whole gain is 2020 on.
+
+## The weekly forecast knows the opponent (version 6, 2026-12-26)
+
+Full report: [`opponent/REPORT.md`](opponent/REPORT.md). Decision 0130.
+
+- **2018-2020:** 2018 unchanged, 2019 a tie (-0.43%), 2020 +9.46%. No interval below zero.
+- **2021-2024, against version 5:** +4.95% of squared error (+3.68 to +6.23). Defense +9.60%, offense -0.12% (a tie).
+- **Below the study's +5.4%** because the study's baseline was version 5 refitted alone, itself 1.13% worse than version 5.
+- **Player values, board and grades are unchanged.** `own*` columns keep each unit without the opponent.
+- **The case against:** nothing on offense, and 2021's offense leans 3% worse.

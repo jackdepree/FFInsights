@@ -70,16 +70,16 @@ shipped columns: ['uv0', 'std', 'Pv', 'Pg', 'P820', 'Pgu', 'qb']
 == the side rungs ==
   I828: 4,289 player-seasons given a draft-slot prior
   i828_all_weeks (n 8,444): partial r +0.020 (90% +0.001 to +0.042) -> PASSES; test 2020-24 +0.030 (90% +0.002 to +0.055); earlier 2017-19 +0.007 (90% -0.017 to +0.034)
-    by season 2017 +0.000, 2018 +0.007, 2019 +0.037, 2020 +0.063, 2021 +0.036, 2022 +0.048, 2023 -0.015, 2024 +0.037
+    by season 2017 +nan, 2018 +0.007, 2019 +0.037, 2020 +0.063, 2021 +0.036, 2022 +0.048, 2023 -0.015, 2024 +0.037
     walk-forward squared error removed +0.012% (90% -0.038 to +0.066)
   i828_weeks_1_8 (n 3,880): partial r +0.010 (90% -0.016 to +0.039) -> fails; test 2020-24 +0.058 (90% +0.022 to +0.097); earlier 2017-19 -0.026 (90% -0.061 to +0.010)
     by season 2017 +nan, 2018 -0.044, 2019 +0.007, 2020 +0.046, 2021 +0.055, 2022 +0.051, 2023 +0.065, 2024 +0.080
     walk-forward squared error removed -0.209% (90% -0.411 to -0.037)
   I823 snapshot check: share of lineup weight with no contract signed by last season: 2017 12.6%, 2018 10.3%, 2019 10.1%, 2020 9.5%, 2021 9.2%, 2022 9.9%, 2023 9.0%, 2024 9.1%
     -> passes
-  i823_contracts (n 8,444): partial r +0.039 (90% +0.022 to +0.056) -> PASSES; test 2020-24 +0.054 (90% +0.034 to +0.074); earlier 2017-19 +0.032 (90% -0.000 to +0.061)
-    by season 2017 +0.048, 2018 +0.014, 2019 +0.035, 2020 +0.063, 2021 +0.080, 2022 +0.069, 2023 +0.044, 2024 +0.044
-    walk-forward squared error removed +0.163% (90% -0.066 to +0.388)
+  i823_contracts (n 8,444): partial r +0.039 (90% +0.022 to +0.056) -> PASSES; test 2020-24 +0.054 (90% +0.034 to +0.074); earlier 2017-19 +0.032 (90% +0.000 to +0.062)
+    by season 2017 +0.048, 2018 +0.014, 2019 +0.035, 2020 +0.063, 2021 +0.080, 2022 +0.068, 2023 +0.044, 2024 +0.043
+    walk-forward squared error removed +0.161% (90% -0.071 to +0.387)
   i809_leverage (n 8,444): partial r +0.001 (90% -0.017 to +0.019) -> fails; test 2020-24 -0.000 (90% -0.023 to +0.025); earlier 2017-19 +0.001 (90% -0.030 to +0.029)
     by season 2017 -0.013, 2018 +0.037, 2019 -0.028, 2020 -0.020, 2021 -0.011, 2022 +0.027, 2023 -0.009, 2024 +0.013
     walk-forward squared error removed +0.024% (90% -0.063 to +0.145)
@@ -118,6 +118,34 @@ shape: (11, 6)
 │ wk     ┆ 5+    ┆ 5640 ┆ 0.795567 ┆ true   ┆ true │
 └────────┴───────┴──────┴──────────┴────────┴──────┘
 
+== rung 7: I1275 + I1276, the opponent and the opposing quarterback ==
+  2018: both +0.00% (+0.00 to +0.00); offense +0.00% (+0.00 to +0.00); defense +0.00% (+0.00 to +0.00)
+  2019: both -0.43% (-3.34 to +2.66); offense -0.76% (-3.28 to +1.86); defense -0.10% (-4.10 to +4.02)
+  2020: both +9.46% (+7.05 to +11.96); offense +6.88% (+3.58 to +9.89); defense +11.94% (+8.70 to +15.14)
+  2021: both +1.74% (-1.68 to +5.10); offense -3.14% (-6.76 to +0.42); defense +6.28% (+1.55 to +10.81)
+  2022: both +3.40% (+1.08 to +5.57); offense +0.78% (-2.07 to +3.47); defense +5.90% (+2.32 to +9.36)
+  2023: both +5.89% (+3.42 to +8.18); offense +0.12% (-1.39 to +1.64); defense +11.08% (+6.28 to +15.51)
+  2024: both +8.46% (+7.06 to +9.90); offense +2.07% (+0.86 to +3.27); defense +14.13% (+11.34 to +16.87)
+  2021-2024: both +4.95% (+3.68 to +6.23); offense -0.12% (-1.41 to +1.13); defense +9.60% (+7.56 to +11.63)
+  opponents shuffled within season and side, 19 copies (2021-2024): best -0.99%; real +4.95% beats 19
+  ranges with the opponent: q10-q90 holds 80.1%, above q50 49.6%, width 0.499 EPA a play -> passes
+shape: (9, 6)
+┌────────┬───────┬──────┬──────────┬────────┬──────┐
+│ group  ┆ value ┆ rows ┆ inside   ┆ judged ┆ ok   │
+│ ---    ┆ ---   ┆ ---  ┆ ---      ┆ ---    ┆ ---  │
+│ str    ┆ str   ┆ u32  ┆ f64      ┆ bool   ┆ bool │
+╞════════╪═══════╪══════╪══════════╪════════╪══════╡
+│ side   ┆ d     ┆ 3710 ┆ 0.797844 ┆ true   ┆ true │
+│ side   ┆ o     ┆ 3710 ┆ 0.804313 ┆ true   ┆ true │
+│ season ┆ 2018  ┆ 1024 ┆ 0.767578 ┆ true   ┆ true │
+│ season ┆ 2019  ┆ 1024 ┆ 0.798828 ┆ true   ┆ true │
+│ season ┆ 2020  ┆ 1024 ┆ 0.80957  ┆ true   ┆ true │
+│ season ┆ 2021  ┆ 1088 ┆ 0.790441 ┆ true   ┆ true │
+│ season ┆ 2022  ┆ 1084 ┆ 0.849631 ┆ true   ┆ true │
+│ season ┆ 2023  ┆ 1088 ┆ 0.811581 ┆ true   ┆ true │
+│ season ┆ 2024  ┆ 1088 ┆ 0.778493 ┆ true   ┆ true │
+└────────┴───────┴──────┴──────────┴────────┴──────┘
+
 == the margin above (I829) ==
   2,111 games: corr(edge, margin) +0.250; corr(spread, margin) -0.443; corr(elo, margin) +0.404
   edge beyond elo: partial r +0.051 (90% +0.011 to +0.091)
@@ -126,16 +154,16 @@ shape: (11, 6)
 == the board (ratings) ==
 
 == the contract as a skill prior (thin histories: grade under 0.5; forecast seasons 2020-2024) ==
-  against plain: squared error -4.64% lower (90% -8.37 to -1.08); 4,435 player-seasons, 1,974 players
-  against intercept: squared error -0.72% lower (90% -2.70 to +1.23); 4,435 player-seasons, 1,974 players
+  against plain: squared error -4.60% lower (90% -8.30 to -1.04); 4,435 player-seasons, 1,974 players
+  against intercept: squared error -0.67% lower (90% -2.79 to +1.37); 4,435 player-seasons, 1,974 players
   (the intercept alone against plain: -3.90%)
-    2020: against plain +2.20%, against intercept +1.51% (923)
-    2021: against plain -4.31%, against intercept +0.09% (918)
-    2022: against plain +1.22%, against intercept +5.95% (817)
-    2023: against plain -2.85%, against intercept -2.08% (866)
-    2024: against plain -13.12%, against intercept -4.96% (911)
-  (reported) full histories, grade 0.5+: against plain +2.20% (1,315)
-  (after the fact, not the rule) by group, against plain / against intercept: DB -0.1%/+0.0% (951), DL +0.0%/+0.0% (959), LB -0.0%/+0.1% (708), OL +0.5%/+0.1% (289), QB -18.2%/-2.6% (82), RB +0.3%/+0.2% (395), TE -1.4%/-1.4% (372), WR +0.8%/+0.4% (679)
+    2020: against plain +2.14%, against intercept +1.45% (923)
+    2021: against plain -4.38%, against intercept +0.02% (918)
+    2022: against plain +1.53%, against intercept +6.25% (817)
+    2023: against plain -2.82%, against intercept -2.05% (866)
+    2024: against plain -13.08%, against intercept -4.93% (911)
+  (reported) full histories, grade 0.5+: against plain +2.23% (1,315)
+  (after the fact, not the rule) by group, against plain / against intercept: DB -0.1%/+0.0% (951), DL +0.0%/+0.0% (959), LB -0.0%/+0.1% (708), OL +0.5%/+0.1% (289), QB -18.0%/-2.5% (82), RB +0.3%/+0.2% (395), TE -1.3%/-1.3% (372), WR +0.8%/+0.4% (679)
   -> next season's rates and ranges use the plain prior
   next-season rate ranges (5,750 pairs 2019-2024): q10-q90 holds 78.7%, above q50 50.6% -> passes
 shape: (13, 6)
@@ -319,8 +347,8 @@ shape: (8, 11)
 │ Amani Hooker       ┆ DB  ┆ TEN  ┆ 798  ┆ -0.06       ┆ -0.07      ┆ 0.30    ┆ 0.41  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
 │ Jaycee Horn        ┆ DB  ┆ CAR  ┆ 963  ┆ -0.04       ┆ -0.05      ┆ 0.27    ┆ 0.46  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
 │ Renardo Green      ┆ DB  ┆ SF   ┆ 648  ┆ -0.03       ┆ -0.04      ┆ 0.22    ┆ 0.37  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-│ Christian Gonzalez ┆ DB  ┆ NE   ┆ 919  ┆ -0.04       ┆ -0.05      ┆ 0.16    ┆ 0.45  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
 │ Derek Stingley Jr. ┆ DB  ┆ HOU  ┆ 960  ┆ -0.00       ┆ -0.01      ┆ 0.46    ┆ 0.46  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
+│ Christian Gonzalez ┆ DB  ┆ NE   ┆ 919  ┆ -0.04       ┆ -0.05      ┆ 0.16    ┆ 0.45  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
 │ Derwin James       ┆ DB  ┆ LAC  ┆ 924  ┆ -0.02       ┆ -0.03      ┆ 0.20    ┆ 0.45  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
 └────────────────────┴─────┴──────┴──────┴─────────────┴────────────┴─────────┴───────┴───────────┴──────────┴──────────┘
   spread of forward value by group (sd of wins): QB 0.52, LB 0.22, TE 0.22, RB 0.21, DL 0.20, OL 0.16, DB 0.07, WR 0.04
@@ -356,9 +384,9 @@ shape: (8, 6)
     WR: 0.51, 0.51, 0.04, 0.58
   groups (not OL) whose forward spread is over twice VOE's: none
   OL: share of the war_forward spread between teams 73% (teams shuffled, 95th percentile 20%)
-  DL: share of the war_forward spread between teams 14% (teams shuffled, 95th percentile 20%)
+  DL: share of the war_forward spread between teams 14% (teams shuffled, 95th percentile 21%)
   OL: share of the war_season spread between teams 73% (teams shuffled, 95th percentile 20%)
-  DL: share of the war_season spread between teams 14% (teams shuffled, 95th percentile 20%)
+  DL: share of the war_season spread between teams 14% (teams shuffled, 95th percentile 21%)
 
 == stabilization (share of a rating expected to hold) ==
 shape: (9, 6)
@@ -378,4 +406,4 @@ shape: (9, 6)
 │ 2024   ┆ hits ┆ 0.478869 ┆ 146.117394 ┆ 159.012975  ┆ 3139  │
 └────────┴──────┴──────────┴────────────┴─────────────┴───────┘
 
-outputs: history 15,916 rows, units 7,420 rows, run d846b05cdf274a33af1d2236ceb404b1
+outputs: history 15,916 rows, units 7,420 rows, run 0dd7d31d25374e8eb704771858a52abc
