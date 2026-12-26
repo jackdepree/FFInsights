@@ -1,4 +1,4 @@
-"""Plain repeat cards (SHIFT-S3, S4): each lineman's own on/off gap this season against last
+# ruff: noqa: E501
 season's, for men who played for one team in both. Run a card after committing it:
 
     PYTHONPATH=src python projects/shifts/repeat.py <card.yaml>
@@ -120,7 +120,7 @@ def main(path: str) -> None:
     man = p["man"].to_numpy()
     a, b = p["was"].to_numpy(), p["gap"].to_numpy()
     # how much one season says about one man: the share of the spread that isn't his own error
-    one = g.filter((c("w") >= card["min_weight"]))
+    one = g.filter(c("w") >= card["min_weight"])
     spread = float(
         one.select((c("gap") - c("gap").mean().over("season", "grp")).pow(2).mean()).item()
     )
