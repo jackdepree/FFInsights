@@ -1,0 +1,13 @@
+id: COV3
+question: "Coverage: do passes defensed per dropback on the field add?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/1ef6982bca2963d0/table.parquet, key: [season, gsis_id], y: next_cover, where: {position: db}}
+baseline: [cover]
+add: [{name: pd_db, missing: 0}]
+min_chances: {cover_chances: 200, next_cover_chances: 200}
+position: position
+movers: moved
+model: {by: null, min_rows: 80}
+seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.015
+odds: {claude: 0.3, middle: 0.015, range: [-0.003, 0.03]}

@@ -137,7 +137,7 @@ def rates(d: pl.DataFrame) -> pl.DataFrame:
         run_share=c("run_on") / c("run_on").max().over("season", "team"),
         snap_share=(c("db_on") + c("run_on")) / (c("db_on") + c("run_on")).max().over("season", "team"),
         tgt_rate=zero("tgt", "db_on"), cmp_rate=zero("cmp", "tgt"), yds_tgt=zero("yds", "tgt"), int_rate=zero("int", "tgt"),
-        pd_rate=per("pd", "tgt"), yac_cmp=zero("yac", "cmp"),
+        pd_rate=per("pd", "tgt"), pd_db=per("pd", "db_on"), yac_cmp=zero("yac", "cmp"),
         comp_rate=zero("comp", "att"), qb_sack_rate=zero("qb_sacks", "qb_db"),
     )  # fmt: skip
     league = (c("qb_sacks").sum() / c("qb_db").sum()).over("season")

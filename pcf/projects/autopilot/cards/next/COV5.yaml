@@ -1,0 +1,13 @@
+id: COV5
+question: "Coverage: do yards allowed per target (PFR) add?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/1ef6982bca2963d0/table.parquet, key: [season, gsis_id], y: next_cover, where: {position: db}}
+baseline: [cover]
+add: [{name: yds_tgt, missing: 7.5}]
+min_chances: {cover_chances: 200, next_cover_chances: 200}
+position: position
+movers: moved
+model: {by: null, min_rows: 80}
+seasons: {train_from: 2018, test: [2020, 2021, 2022, 2023], exam: []}
+effect: 0.01
+odds: {claude: 0.15, middle: 0.01, range: [-0.005, 0.03]}
