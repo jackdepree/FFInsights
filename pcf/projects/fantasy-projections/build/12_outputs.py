@@ -1,13 +1,15 @@
 """The other scoring formats, the checks left over, and every published variant's walk-forward
 history in the standard schema, tracked in MLflow (all under this checkout's data folder).
 
-Variants: `r1` (the stat line and its points), `lasso`, `net`, `ecr_blend`. A custom format is
+Variants: `r1` (the stat line and its points), `lasso`, `net`, `ecr_blend` (name some to save only
+those). A custom format is
 the stored line scored, with ranges from the stored walk-forward lines and actuals.
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from datetime import timedelta
 
@@ -23,6 +25,7 @@ from pcf.products.fantasy_projections.scoring import FORMATS, STATS
 c = pl.col
 KEYS = ["gsis_id", "game_id"]
 PROJECT = "fantasy-projections"
+VARIANTS = ("r1", "lasso", "net", "ecr_blend")
 TARGET = {"half": "y", "ppr": "y_ppr", "standard": "y_standard"}
 
 
@@ -42,7 +45,7 @@ def means(f: pl.DataFrame, pool) -> tuple[dict, dict]:
             chosen = {k: ranges.with_both(v, g, SEASONS)["chosen"] for k, v in fits.items()}
             best = min(chosen, key=lambda k: evaluate.summary(evaluate.on_rows(chosen[k], V["yardstick"]))["score"])
             b = fits[best]
-            mix, _ = blend.blend(b, m["lasso"], g, SEASONS)
+            mix, _ = blend.blend(b, m[blend.BASE], g, SEASONS)
             report[f"{fmt} bar fit"] = best
         out[fmt] = {"r1": g.select(*KEYS, mean=c("r1")), **m, "bar": b, "ecr_blend": mix}
         d = {k: ranges.with_both(v, g, SEASONS)["chosen"] for k, v in out[fmt].items()}
@@ -72,7 +75,7 @@ def means(f: pl.DataFrame, pool) -> tuple[dict, dict]:
 
 def checks(f: pl.DataFrame, pool) -> dict:
     """Left over from the brief: the lasso against the four box-score baselines, and the ECR track
-    built on the net instead of the lasso (reported, not chosen)."""
+    built on the lasso instead of the net (reported, not shipped)."""
     V = views(f)
     report = {}
     lasso = scored("expert_lasso", f)
@@ -83,9 +86,9 @@ def checks(f: pl.DataFrame, pool) -> dict:
                 evaluate.on_rows(lasso, V[view]), evaluate.on_rows(b, V[view])
             )
     the_bar = pl.read_parquet(CACHE / "bar.parquet")
-    mix, _ = blend.blend(load("bar_ridge").select(*KEYS, "mean"), load("mean_expert_net"), f, SEASONS)
+    mix, _ = blend.blend(load("bar_ridge").select(*KEYS, "mean"), load("mean_expert_lasso"), f, SEASONS)
     r4 = walk.walk(f.filter(c("ecr_rank").is_not_null()), [*inputs.EXPERT, *inputs.ECR], "net", first=202101, pool=pool)
-    for name, mean in (("blend on net", mix), ("r4 net", r4)):
+    for name, mean in (("blend on lasso", mix), ("r4 net", r4)):
         x = ranges.with_both(mean, f, SEASONS)["chosen"]
         report[f"{name} vs bar"] = evaluate.gain(
             evaluate.on_rows(x, V["yardstick"]), evaluate.on_rows(the_bar, V["yardstick"])
@@ -130,12 +133,12 @@ def stat_line(f: pl.DataFrame) -> dict[str, pl.DataFrame]:
     return out
 
 
-def write(f: pl.DataFrame, report: dict) -> None:
+def write(f: pl.DataFrame, report: dict, variants: tuple[str, ...]) -> None:
     tracking.use_store(get_config().data_dir / "mlflow")
     line_parts = stat_line(f)
     root = get_config().zone("outputs") / PROJECT
     last = f["kickoff"].max() + timedelta(hours=12)
-    for variant in ("r1", "lasso", "net", "ecr_blend"):
+    for variant in variants:
         with tracking.attempt(PROJECT, variant=variant, name=variant, train_end=last) as run:
             run_id = run.info.run_id
             parts = [
@@ -175,7 +178,7 @@ def main() -> None:
     with ProcessPoolExecutor(max_workers=3) as pool:
         out, report = means(f, pool)
         report |= checks(f, pool)
-    write(f, report)
+    write(f, report, tuple(sys.argv[1:]) or VARIANTS)
     gains().write_csv(get_config().zone("outputs") / PROJECT / "gains.csv")
     (CACHE / "outputs.json").write_text(json.dumps(report, default=str), encoding="utf-8")
     for k, v in report.items():

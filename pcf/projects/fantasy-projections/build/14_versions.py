@@ -2,6 +2,8 @@
 score, its gain over the ECR bar under each version, and the paired v3-less-v2 gain (90%, weeks
 resampled) by view, season and position.
 
+Run before the blend's base moved to the net (2026-12-26): its `blend` rows are the lasso blend.
+
 Version 2's run is the cache of the build at pin 2, moved to `data/interim/fp_build_v2`."""
 
 import json

@@ -82,7 +82,7 @@ def main() -> None:
             "net": walk.walk(f, inputs.EXPERT, "net", pool=pool),
             "bar": bar.walk_fit(f, BAR_FIT).select(*KEYS, "mean"),
         }
-    means["ecr_blend"], _ = blend.blend(means["bar"], means["lasso"], f, seasons)
+    means["ecr_blend"], _ = blend.blend(means["bar"], means[blend.BASE], f, seasons)
     for name, cls in BOX.items():
         v = baseline(cls, "half")
         sat = type(f"{v.__name__}Sat", (v,), {"run": "saturday"})

@@ -13,8 +13,8 @@ from pcf.products.fantasy_projections import blend, evaluate, inputs, ranges, wa
 
 c = pl.col
 KEYS = ["gsis_id", "game_id"]
-# the final ECR-free rung: the lasso. The net scores lower but only ties it (ties go simpler),
-# and reverses against it on 2019-2021.
+# the final ECR-free rung: the lasso (the net only ties it, and ties go simpler). R4 builds on it.
+# The blend's base is its own choice (`blend.BASE`).
 BASE, KIND = "expert_lasso", "lasso"
 
 
@@ -23,7 +23,7 @@ def main() -> None:
     V = views(f)
     bar_mean = load("bar_ridge").select(*KEYS, "mean")
     bar = pl.read_parquet(CACHE / "bar.parquet")
-    means, ks = blend.blend(bar_mean, load(f"mean_{BASE}"), f, SEASONS)
+    means, ks = blend.blend(bar_mean, load(f"mean_expert_{blend.BASE}"), f, SEASONS)
     save(means, "mean_blend")
     save(ks, "blend_k")
     with ProcessPoolExecutor(max_workers=3) as pool:

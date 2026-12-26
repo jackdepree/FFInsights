@@ -11,6 +11,9 @@ import polars as pl
 from pcf.products.fantasy_projections import ranges
 
 c = pl.col
+# the fitted rung the shipped blend moves the bar towards: the net (the CEO, 2026-12-26;
+# decision 0110, call 1). The ECR-free ladder is separate: there the net only ties the lasso.
+BASE = "net"
 KEYS = ["gsis_id", "game_id"]
 GRID = tuple(np.round(np.linspace(0, 1, 21), 2).tolist())
 
