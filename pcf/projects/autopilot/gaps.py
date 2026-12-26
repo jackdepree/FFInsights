@@ -9,12 +9,11 @@ where we don't know something, best first.
   far above average its squared error is;
 - **see**: how often a planted effect is found in the saved table that could answer it (`see.py`,
   `see.json`), or 0.5 and "not measured"; which table is read from the row's words (`TABLES`);
-- **held**: how often that kind of idea held, retro 16's Claude ideas (`scores.csv`), pulled toward
-  a third when there are few.
+- **held**: how often that kind of idea held (`score.py`: every scored idea of Claude's), pulled
+  toward a third when there are few.
 """
 
 import collections
-import csv
 import json
 import re
 import sys
@@ -27,6 +26,7 @@ import yaml
 P = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from score import held_rates  # noqa: E402
 from tables import regulars_out  # noqa: E402
 
 c = pl.col
@@ -70,17 +70,6 @@ def rows(f: str, k: str) -> list[list[str]]:
 def clean(s: str, n: int = 150) -> str:
     s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", re.sub(r"[*`]", "", s)).strip()
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "..."
-
-
-def held_rates() -> tuple[dict[str, float], dict[str, tuple[float, int]]]:
-    """Share held per kind, pulled toward a third by three imaginary ideas; and the raw counts."""
-    by = collections.defaultdict(list)
-    with (P / "retro/retro16/scores.csv").open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["id"].startswith("I") and r["outcome"] not in ("", "u", "?"):
-                by[r["kind"]].append(float(r["outcome"]))
-    raw = {k: (sum(v), len(v)) for k, v in by.items()}
-    return {k: (h + 1) / (n + 3) for k, (h, n) in raw.items()}, raw
 
 
 def kind_of(text: str, tag: str = "") -> str:
@@ -378,7 +367,7 @@ def main() -> None:
     for name, m in json.loads((HERE / "see.json").read_text(encoding="utf-8")).items():
         print(f"| {name} | " + ", ".join(f"{k}: {v:.0%}" for k, v in m["found"].items()) + " |")
     positions()
-    print("\n## How often each kind of idea has held (Claude's ideas, retro 16)\n")
+    print("\n## How often each kind of idea has held (Claude's ideas, `score.py`)\n")
     for k, (h, n_) in sorted(raw.items(), key=lambda kv: -rate[kv[0]]):
         print(f"- {k}: {h:g} of {n_} (used as {rate[k]:.2f})")
 
