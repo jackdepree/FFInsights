@@ -3,8 +3,11 @@
 
     PYTHONPATH=src python -m pcf.validation.kit CARD.yaml [--exam] [--log FILE] [--reports DIR]
 
-Two kinds of card. `kind: on_off` (`on_off.py`): do labelled men matter more when off the field
-than the others? `kind: columns`: do these saved columns improve this saved forecast? The
+Three kinds of card. `kind: on_off` (`on_off.py`): do labelled men matter more when off the field
+than the others? `kind: next_season`: one row per player-season, the outcome is next season's; does a
+column, beside today's value, forecast it better? Run as a `columns` card with players resampled,
+copies shuffled within season and position, a minimum of chances, and men who changed teams
+reported beside. `kind: columns`: do these saved columns improve this saved forecast? The
 forecast is least squares on earlier seasons (the walk in `experts/war/gate.py`), with and without
 the columns. In order: (a) refuse a card with no odds, a season after 2024 or a column stamped after
 kickoff; (b) plant an effect of the card's size in shuffled copies of the columns and count how
@@ -51,6 +54,7 @@ VERDICTS = ("pass", "fail", "cannot_see")
 KINDS = {
     "columns": ("target", "baseline", "add", "unit"),
     "on_off": ("plays", "men", "side", "groups", "label", "outcome"),
+    "next_season": ("target", "baseline", "add", "min_chances", "position"),
 }
 
 
@@ -90,7 +94,7 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
     s = card["seasons"]
     test, exam = list(s.get("test") or []), list(s.get("exam") or [])
     need(bool(test), "no test seasons")
-    if kind == "columns":
+    if kind != "on_off":
         need("train_from" in s, "no seasons.train_from")
     every = [s.get("train_from", min(test)), *test, *exam]
     need(
@@ -98,6 +102,11 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
         f"season {max(every)} is after {MAX_SEASON}: the vault and live seasons stay closed",
     )
     need(not exam or min(exam) > max(test), "exam seasons must come after every test season")
+    if kind == "next_season":  # a row's outcome is the season after its own
+        need(
+            max(test + exam) < MAX_SEASON,
+            f"season {max(test + exam)}'s outcome is after {MAX_SEASON}: it stays closed",
+        )
     out = dict(card)
     out["pass"] = {"copies": COPIES, "beat": COPIES, **(card.get("pass") or {})}
     if kind == "on_off":
@@ -106,6 +115,11 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
     need(s["train_from"] < min(test), "train_from must be before the first test season")
     need(bool(card["add"]) and bool(card["baseline"]), "no columns")
     out["seasons"] = {"train_from": s["train_from"], "test": test, "exam": exam}
+    if kind == "next_season":
+        need(bool(card["min_chances"]), "no minimum chances")
+        out["unit"] = card["target"]["key"][-1]  # the player
+        out["shuffle_within"] = ["season", card["position"]]
+        card = {**card, "model": {"min_rows": 100, **(card.get("model") or {})}}
     out["model"] = {"by": None, "side_dummy": False, "min_rows": 200, **(card.get("model") or {})}
     out.setdefault("shuffle_within", ["season", "week"])
     return out
@@ -120,7 +134,7 @@ def _read(root: Path, rel: str) -> pl.DataFrame:
 
 def _matching(df: pl.DataFrame, where: dict | None) -> pl.DataFrame:
     for k, v in (where or {}).items():
-        df = df.filter(c(k) == v)
+        df = df.filter(c(k).is_in(v) if isinstance(v, list) else c(k) == v)
     return df
 
 
@@ -152,6 +166,9 @@ def build(
     d = _read(root, t["table"])
     d = _matching(d, t.get("where"))
     d = d.filter(c("season").is_between(card["seasons"]["train_from"], max(seasons)))
+    for col, least in (card.get("min_chances") or {}).items():
+        need(col in d.columns, f"no column {col}")
+        d = d.filter(c(col) >= least)
     d = d.rename({t.get("kickoff", "kickoff"): "kickoff"})
     need(d.height > 0, "no rows")
     need(not d.select(t["key"]).is_duplicated().any(), "the target table's key repeats")
@@ -282,6 +299,14 @@ def _columns(
     r = judge(d, base, add, seasons, card)
     y = card["target"]["y"]
     r["by_season"] = {str(s): gain(r["without"], r["withit"], [s], y, draws=2)[0] for s in seasons}
+    if card.get("movers"):  # reported beside, never deciding
+        for name, value in (("movers", 1), ("stayers", 0)):
+            keep = (d[card["movers"]] == value).fill_null(False)
+            a, b = r["without"].filter(keep), r["withit"].filter(keep)
+            n = b.filter(c("season").is_in(seasons)).drop_nulls("pred").height
+            if n > 1:
+                g, lo, hi = gain(a, b, seasons, y)
+                r[name] = {"rows": n, "gain": g, "lo": lo, "hi": hi}
     return r
 
 
@@ -360,7 +385,7 @@ def closed_key(card: dict) -> dict:
         else:
             adds.append(["", str(col.get("product") or col.get("column") or col["name"])])
     return {
-        "kind": "columns", "target": [_stem(t["table"]), json.dumps(t.get("where"), sort_keys=True)],
+        "kind": card["kind"], "target": [_stem(t["table"]), json.dumps(t.get("where"), sort_keys=True)],
         "outcome": t["y"], "label": sorted(adds),
     }  # fmt: skip
 
@@ -461,7 +486,7 @@ def run(
         else:
             r = test()
             row |= {k: r[k] for k in ("gain", "lo", "hi", "beaten", "best_copy", "by_season")}
-            row |= {k: r[k] for k in ("own", "other") if k in r}
+            row |= {k: r[k] for k in ("own", "other", "movers", "stayers") if k in r}
             row["verdict"] = "pass" if r["passed"] else "fail"
     except Refused as e:
         row |= {"verdict": "refused", "why": str(e)}
@@ -509,6 +534,12 @@ def report(card: dict, row: dict) -> str:
         if "own" in row:
             lines.append(
                 f"- Labelled men's own gap {pc(row['own'])}; the others' {pc(row['other'])}."
+            )
+    for name in ("movers", "stayers"):
+        if name in row:
+            m = row[name]
+            lines.append(
+                f"- Beside, {name} only ({m['rows']} rows): {pc(m['gain'])} ({pc(m['lo'])} to {pc(m['hi'])})."
             )
     if card.get("odds"):
         o = card["odds"]

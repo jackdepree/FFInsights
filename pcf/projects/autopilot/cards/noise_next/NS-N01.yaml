@@ -1,0 +1,13 @@
+id: NS-N01
+question: "random column 1 beside the sack rate (must not pass)"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/5af30d952f864683/table.parquet, key: [season, gsis_id], y: next_sack_rate, where: {position: [edge, interior]}}
+baseline: [sack_rate]
+add: [noise01]
+min_chances: {db_on: 150, next_db_on: 150}
+position: position
+movers: moved
+model: {by: position, min_rows: 80}
+seasons: {train_from: 2018, test: [2020, 2021, 2022, 2023], exam: []}
+effect: 0.09
+odds: {claude: 0.02, middle: 0.09, range: [-0.01, 0.2], known: true}

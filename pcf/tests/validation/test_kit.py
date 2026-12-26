@@ -300,3 +300,67 @@ def test_onoff_refuses_a_label_from_the_same_season(field):
     men.with_columns(from_season=pl.lit(2020)).write_parquet(field / MEN)
     row = go(field, onoff())
     assert row["verdict"] == "refused" and "earlier seasons" in row["why"]
+
+
+@pytest.fixture
+def careers(tmp_path):
+    """Player-seasons whose next value follows today's value and, for real, `x`."""
+    rng = np.random.default_rng(5)
+    rows = [(s, p) for s in SEASONS for p in range(300)]
+    n = len(rows)
+    value, x = rng.standard_normal(n), rng.standard_normal(n)
+    table = pl.DataFrame(
+        {
+            "season": [r[0] for r in rows],
+            "gsis_id": [f"P{r[1]}" for r in rows],
+            "position": ["a" if r[1] % 2 else "b" for r in rows],
+            "value": value,
+            "x": x,
+            "next_value": value + 0.4 * x + rng.standard_normal(n),
+            "chances": [10 if r[1] < 20 else 200 for r in rows],
+            "moved": [int(r[1] % 5 == 0) for r in rows],
+            "as_of": [datetime(r[0] + 1, 1, 8, tzinfo=UTC) for r in rows],
+            "kickoff": [datetime(r[0] + 1, 9, 8, tzinfo=UTC) for r in rows],
+        }
+    )
+    (tmp_path / TABLE).parent.mkdir(parents=True)
+    table.write_parquet(tmp_path / TABLE)
+    return tmp_path
+
+
+def next_card(**over):
+    out = {
+        "kind": "next_season",
+        "target": {"table": TABLE, "key": ["season", "gsis_id"], "y": "next_value"},
+        "baseline": ["value"],
+        "add": ["x"],
+        "min_chances": {"chances": 100},
+        "position": "position",
+        "movers": "moved",
+        **over,
+    }
+    return card(**{k: v for k, v in out.items() if k != "unit"}) | {"unit": "gsis_id"}
+
+
+def test_next_season_passes_a_real_column_and_reports_movers(careers):
+    row = go(careers, next_card())
+    assert row["verdict"] == "pass"
+    assert row["rows"] == 280 * 3  # 2019-2021 (2022 is the exam); the 20 under the minimum left out
+    assert row["movers"]["rows"] + row["stayers"]["rows"] == 280 * 2
+
+
+def test_next_season_shuffles_within_season_and_position(careers):
+    out = kit.check_card(next_card())
+    assert out["shuffle_within"] == ["season", "position"]
+    assert out["unit"] == "gsis_id"
+
+
+def test_next_season_never_reads_a_closed_season(careers):
+    row = go(careers, next_card(seasons={"train_from": 2019, "test": [kit.MAX_SEASON], "exam": []}))
+    assert row["verdict"] == "refused" and "stays closed" in row["why"]
+
+
+def test_next_season_needs_a_minimum(careers):
+    spec = next_card()
+    del spec["min_chances"]
+    assert go(careers, spec)["verdict"] == "refused"

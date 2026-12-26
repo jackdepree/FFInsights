@@ -1,0 +1,13 @@
+id: KIT-NS-F110
+question: "F110 (held): does a quarterback's sack rate pulled toward the league forecast next season's better than the raw rate?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/5af30d952f864683/table.parquet, key: [season, gsis_id], y: next_qb_sack_rate, where: {position: qb}}
+baseline: [qb_sack_rate]
+add: [qb_sack_pulled]
+min_chances: {qb_db: 50, next_qb_db: 100}
+position: position
+movers: moved
+model: {by: null, min_rows: 80}
+seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.05
+odds: {claude: 0.8, middle: 0.05, range: [0.01, 0.3], known: true}
