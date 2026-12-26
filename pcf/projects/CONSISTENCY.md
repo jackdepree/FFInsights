@@ -815,3 +815,18 @@ Scrimmage 1's rows are 2016-2024, scrimmage 2's 2016-2022, scrimmage 3's as mark
 | Open throws allowed (2022-2024) | team defense | +0.04 (-0.16 to +0.20) | n/a | noise | F1014 |
 | Uncatchable throws (2022-2024) | receiver | +0.18 (+0.05 to +0.32), stayers | +0.10 (-0.13 to +0.36), 58 movers | weak | F1015 |
 | Uncatchable throws (2022-2024) | QB | +0.24 (-0.17 to +0.63), stayers | +0.55 (-0.12 to +1.50), 12 movers | unclear here; his by F186 | F1015 |
+
+## Night batch N29 (2026-12-26)
+
+Week r is odd against even weeks, season r is season to season ([`retro/batches/N29.md`](retro/batches/N29.md), `n29_consistency.py` and the tests' scripts).
+
+| Measure | Level | Repeats | When he moves | Verdict | From |
+|---|---|---|---|---|---|
+| Deep share against the blitz (over the season's share) | QB | week +0.16 (+0.06 to +0.25), season +0.06 (-0.06 to +0.18) | +0.05 over expected (-0.24 to +0.30), 27 team changes | state | F1260 |
+| Deep share against the blitz | team offense | week +0.14, season +0.09 (-0.01 to +0.19) | n/a | state | F1260 |
+| Yards after a short catch over expected | receiver | week +0.18, season +0.30 per game-means, +0.37 on season values | +0.33 (+0.19 to +0.47), 166 movers | trait | F1265 |
+| Designed share of targets (screen, play action, motion, behind the line) | receiver | week +0.60, season +0.61 | +0.50 (+0.28 to +0.69), 44 movers | trait, partly the offense's | F1266 |
+| Scheme score (designed share beyond depth and position) | receiver | season +0.49 (+0.37 to +0.59) | +0.11 (-0.16 to +0.34), 44 movers | the offense's | F1266 |
+| Separation beyond depth and position | receiver | season +0.41 (+0.32 to +0.49) | +0.40 (+0.25 to +0.55), 107 movers | trait | F1266 |
+| Drops per catchable uncontested ball (2022-2024) | receiver | week +0.04, season +0.10 (-0.02 to +0.22) | -0.03 (-0.26 to +0.18) | noise (PFR's longer series repeats +0.16) | F1263 |
+| The same, thrown by him | QB | week +0.05, season -0.14 (-0.38 to +0.11) | n/a | noise | F1264 |
