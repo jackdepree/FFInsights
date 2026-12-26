@@ -1,0 +1,26 @@
+I900: 268 QB-season pairs 2006-2024, 75 with a new OC (head coach and team kept)
+  depth: r +0.59 OC kept, +0.22 OC changed; drop +0.368 (90% +0.154 to +0.593)
+  sacks per dropback: r +0.58 kept, +0.47 changed; drop +0.109 (90% -0.052 to +0.278)
+  depth check, OC kept: sd 0.91 then 0.91 yards, slope +0.59, mean absolute change 0.64
+  depth check, OC changed: sd 0.89 then 0.79 yards, slope +0.20, mean absolute change 0.83
+  scramble (reported): r +0.83 kept, +0.77 changed; drop +0.060 (90% -0.015 to +0.126)
+  proe (reported): r +0.58 kept, +0.51 changed; drop +0.069 (90% -0.096 to +0.253)
+  shotgun (reported): r +0.80 kept, +0.63 changed; drop +0.178 (90% +0.022 to +0.327)
+  verdict by the rule: held
+  19 copies (label shuffled within season): depth drop -0.235 to +0.186; real beats 19
+  first season 2006-2011: pairs 80 (new OC 19), depth drop +0.129, sack drop -0.226
+  first season 2012-2017: pairs 106 (new OC 30), depth drop +0.301, sack drop +0.119
+  first season 2018-2023: pairs 82 (new OC 26), depth drop +0.524, sack drop +0.395
+I904: same head coach, 2009-2024 season pairs: 254 same QB, 16 forced new, 107 chosen new
+  same: r +0.542 (90% +0.458 to +0.620)
+  forced: r +0.128 (90% -0.392 to +0.503)
+  chosen: r +0.294 (90% +0.096 to +0.489)
+  same minus forced: +0.414 (90% +0.033 to +0.949)
+  same minus chosen: +0.248 (90% +0.039 to +0.459)
+  forced minus chosen: -0.166 (90% -0.740 to +0.239)
+  verdict by the rule: stands (the dream's point rule: stands)
+  19 copies (forced label shuffled among new-QB pairs): forced minus chosen -0.650 to +0.263; real -0.166 beats 4
+  first season 2009-2014: n [109, 4, 39], r same +0.55, forced -0.92, chosen +0.28
+  first season 2015-2019: n [83, 9, 35], r same +0.46, forced +0.11, chosen +0.35
+  first season 2020-2023: n [62, 3, 33], r same +0.61, forced +0.80, chosen +0.26
+  sensitivity, OC kept too: n [163, 11, 60], r same +0.57, forced +0.02, chosen +0.20

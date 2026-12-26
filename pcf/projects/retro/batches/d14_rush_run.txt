@@ -1,0 +1,8 @@
+I1071: 1464 front player-seasons with 150+ dropbacks on the field (2018-2023); 995 forecasts of 2021-2024
+  next-season snap share, pressure rate added: +0.16% of squared error (90% -0.31% to +0.61%); verdict: failed
+  real? rate's coefficient, all pairs in sample: +1.38 points of share a sd (90% +0.09 to +2.76)
+  by season: 2021 +0.24% (n 254), 2022 +0.36% (n 255), 2023 -0.56% (n 250), 2024 +0.58% (n 236)
+  mean absolute error: base 0.1706, with the rate 0.1705
+  19 copies (rate shuffled within position and share fifth): gain -0.45% to +0.02%; real beats 19
+  second outcome, next-season sacks a game: +5.52% (+2.50% to +8.15%)
+  reported: one season's raw pressure rate in place of the pooled one: +0.51% (-0.11% to +1.11%)

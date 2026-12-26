@@ -1,0 +1,4 @@
+Week 1 targets, 126 movers from 2019: left +2.60 points of share a sd (+1.97 to +3.20); walk-forward squared error -21.9%
+Week 1 targets, 126 movers from 2019: lpay +3.34 points of share a sd (+2.52 to +4.17); walk-forward squared error -26.5%
+first fantasy projection, 71 movers from 2021: left +1.07 points of share a sd (+0.02 to +2.07); walk-forward squared error -3.1%
+first fantasy projection, 71 movers from 2021: lpay +0.91 points of share a sd (-0.71 to +2.40); walk-forward squared error -0.0%

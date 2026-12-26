@@ -1,0 +1,21 @@
+== planted checks
+  planted [PFR, 2018-24] skill sd 0.000: real share +0% (it adds 0%), repeat -0.003; repeat's interval above zero 4 of 50
+  planted [PFR, 2018-24] skill sd 0.020: real share +28% (it adds 29%), repeat +0.304; repeat's interval above zero 50 of 50
+  planted [FTN, 2022-24] skill sd 0.000: real share -0% (it adds 0%), repeat -0.015; repeat's interval above zero 1 of 50
+  planted [FTN, 2022-24] skill sd 0.020: real share +29% (it adds 30%), repeat +0.327; repeat's interval above zero 49 of 50
+  planted [the QB, PFR 2018-24] skill sd 0.000: real share -2% (it adds 0%), repeat +0.017; repeat's interval above zero 4 of 50
+  planted [the QB, PFR 2018-24] skill sd 0.005: real share +8% (it adds 10%), repeat +0.119; repeat's interval above zero 18 of 50
+  planted [the QB, PFR 2018-24] skill sd 0.010: real share +30% (it adds 31%), repeat +0.312; repeat's interval above zero 47 of 50
+
+== the receiver
+  by week, PFR 2018-24, 40+ (the longer series): 832 seasons, 66 balls each, drop rate 6.4%; real share of the spread +19% (90% +12% to +24%); repeat r +0.157 (90% +0.085 to +0.220, n=449)
+     on a new team: r +0.071 (90% -0.106 to +0.241, n=65)
+  throw by throw, FTN 2022-24, catchable and not contested, 30+: 451 seasons, 55 balls each, drop rate 4.8%; real share of the spread +15% (90% +4% to +23%); repeat r +0.094 (90% -0.042 to +0.222, n=190)
+     on a new team: r -0.031 (90% -0.260 to +0.182, n=30)
+
+== the quarterback: his receivers' drops per catch or drop, 200+ attempts
+  PFR 2018-24: 242 seasons, 315 balls each, drop rate 6.6%; real share of the spread +29% (90% +15% to +36%); repeat r +0.085 (90% -0.068 to +0.223, n=152)
+
+rule: mostly luck True (real share under 50% with its interval); can be a skill True (repeat's interval above zero); never the QB's True
+pays, next season's completion rate (2020-2024, n=128): drops counted as catches +3.43% (90% -1.44 to +7.94); by season 20:+3.21 21:-3.03 22:+3.57 23:+16.18 24:-0.82  (3 of 5 positive)
+pays, next season's yards a throw (2020-2024, n=128): drops counted as catches -0.25% (90% -1.62 to +1.15); by season 20:-0.17 21:-1.23 22:+1.89 23:-0.74 24:-2.62  (1 of 5 positive)

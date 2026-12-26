@@ -128,7 +128,23 @@ def _people(sides: pl.DataFrame) -> dict:
             "team",
             gsis_id="qb_id",
             position=pl.lit("QB"),
+            on_roster=pl.lit(True),
             known_at="start",
+        ),  # fmt: skip
+        ("player_game", "injury"): people.select(
+            "game_id",
+            "season",
+            gsis_id="qb_id",
+            report_status=pl.lit(None, pl.String),
+            known_at="start",
+        ),  # fmt: skip
+        ("player_game", "stats"): people.select(
+            "game_id",
+            "season",
+            gsis_id="qb_id",
+            attempts=pl.lit(30, pl.Int32),
+            sacks_suffered=pl.lit(2, pl.Int32),
+            known_at=(c("kickoff") + pl.duration(days=1)).cast(UTC_T),
         ),  # fmt: skip
         ("player_game", "depth"): people.select(
             "game_id",

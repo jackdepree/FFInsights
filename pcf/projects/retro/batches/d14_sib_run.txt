@@ -1,0 +1,12 @@
+I1075: 256 WR season pairs with a changed QB and a 40+ teammate, target seasons 2016-2024, 144 receivers
+  sibling difference against raw catches over expected: +0.23% of squared error (90% -6.75% to +7.16%)
+  sibling difference against plain catch rate: +4.00% of squared error (90% -2.91% to +10.56%)
+  verdict by the rule: failed
+  r with next season, sib: +0.105
+  r with next season, raw: +0.190
+  r with next season, rate: +0.145
+  19 copies (teammates' average from a random other team): sibling over raw -2.42% to +2.93%; real beats 7
+  by season, sibling over raw: 2016 +13.0% (n 21), 2017 -13.4% (n 28), 2018 +9.3% (n 32), 2019 +12.4% (n 27), 2020 -6.8% (n 27), 2021 +11.2% (n 31), 2022 -17.1% (n 31), 2023 -10.1% (n 29), 2024 +0.3% (n 30)
+  earlier, targets 2012-2015: over raw -32.11% (-54.42% to -12.12%), over catch rate -26.32% (-49.64% to -5.93%)
+  second outcome, next season's yards a target: over raw +1.96% (-1.54% to +5.24%), over catch rate +4.09% (+1.18% to +6.95%)
+  reported: next season on his raw and his teammates' together (all 455 pairs, in sample): raw +0.333 (+0.231 to +0.438), teammates +0.064 (-0.040 to +0.165)

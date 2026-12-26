@@ -175,7 +175,7 @@ def _log_history(inp, res: dict, metrics: dict, passed: bool, copies: int, no_lo
     with tracking.attempt(
         K.PROJECT,
         train_end=train_end,
-        name="stabilization v1",
+        name="stabilization v2",
         params={
             "copies": copies,
             "test": "2018-2024",

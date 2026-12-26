@@ -1,0 +1,12 @@
+I1076: 210 movers 2016-2024 (154 players); pay line uses up to 615 contracts of earlier years; old share 15.2%, new 11.8%
+  new target share per sd of unexplained pay, beside old share: +3.23 points (90% +2.78 to +3.68)
+  verdict by the rule: held
+  also beside age, position and yards a target: +3.21 (+2.79 to +3.66)
+  second outcome, target depth (should not move): -0.63 yards a sd (-1.40 to +0.06)
+  19 copies (leftover shuffled within position): -1.05 to +1.51; real beats 19
+  planted +2 points a sd: found +2.00 beyond the unplanted
+  2016-2019: +3.86 (+3.12 to +4.60), n 86
+  2020-2024: +2.81 (+2.24 to +3.39), n 124
+  counting those who signed but did not play as share 0 (n 241): +3.83 (+3.36 to +4.31)
+  walk-forward 2019-2024 (fit on earlier move seasons): squared error +31.6% against old share alone (+18.1 to +42.6)
+  by season, %: 2019 +36.6 (n 24), 2020 +30.5 (n 15), 2021 +50.2 (n 24), 2022 +30.7 (n 30), 2023 +34.9 (n 34), 2024 -2.0 (n 21)

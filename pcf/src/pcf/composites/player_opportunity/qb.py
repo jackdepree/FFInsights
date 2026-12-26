@@ -120,3 +120,21 @@ def rushing_row(
         raw=pl.Series(raw),
         k=pl.Series(pull).fill_nan(None).cast(pl.Int32),
     )
+
+
+ROW_K = 8  # the pull of the moment's form (night batch N28)
+
+
+def moment_row(rows: pl.DataFrame, games: pl.DataFrame, k: int = ROW_K) -> pl.DataFrame:
+    """The row as a forecaster builds it at one moment (I1060, night batch N28): `rows` (gsis_id,
+    game_id, season, week, part_play) of one season, `games` `qb_games` of that season so far and
+    the one before. The pulled product with no line (the forecaster's own weights scale it):
+    gsis_id, game_id, carries."""
+    if rows.is_empty():
+        return rows.select("gsis_id", "game_id", carries=pl.lit(None, pl.Float64))
+    season = int(rows["season"].max())
+    if games.filter(c("season") < season).is_empty():
+        raise ValueError(f"no quarterback games before {season} to take the average from")
+    part = rows["part_play"].to_numpy().astype(float)
+    carries = _pulled(_state(rows, games), games, part, season, k)[0]
+    return rows.select("gsis_id", "game_id").with_columns(carries=pl.Series(carries))

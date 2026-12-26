@@ -19,9 +19,11 @@ The validation harness (`validation-harness` project): everything that decides w
 | `inputs.py` | The input check: each input's fill rates in a live run against a backtest. It catches data that never arrives, which the leakage checks can't |
 | `sanity.py` | Shared football-sanity rules and the CEO's review lists |
 | `consistency.py` | The second test every new measure gets: does it repeat week to week (odd against even weeks) and season to season, with a 90% interval; `noise` when the week-to-week interval reaches 0. Results go in `projects/CONSISTENCY.md` |
+| `crossed.py` | Splitting a number between two owners (passer and receiver, QB and coach): one side's effects with the other's removed, the pair's own variance from adjacent seasons, earlier-seasons expected values, the share of a rate's spread beyond binomial luck (night batch N29) |
 | `pullback.py` | The pull-back null (I188, aging): does a label's effect on a measure survive his own level (his earlier seasons' walk-forward forecast)? `pullback_null` gives the raw effect, the effect beyond his level (90% intervals from resampling players) and a verdict: beyond the pull-back, the pull-back, or no effect |
 | `misses.py` | Where a model misses: the dated lens list (`LENS_LIST`), the tags that stand out, `misses.parquet`. On every player-game scorecard; `pcf misses <id>` for a saved run. A new list is a new date, never an edit |
 | `scorecard.py`, `validate.py` | One validation run and its HTML scorecard, recorded in MLflow (`pcf backtest <id> [--variant v]`). Baselines rerun at the model's run (`at_run`), benchmarks at their own |
+| `attribution.py` | Whose doing is an outcome: the outcome expected from earlier seasons, crossed random effects fitted together with each one's share of the lasting difference, and fixed effects taken out for within-group slopes (the run page's tests) |
 | `toy.py` | The harness's own toy expert (`validation-harness`): recent PPR points |
 
 - **Random splitters (`KFold`, `train_test_split`) are banned everywhere else**, and a test scans the package for them.

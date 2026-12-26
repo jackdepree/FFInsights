@@ -1,0 +1,25 @@
+H330: tight-end labels by season (two-way, one-way): [(2017, 26, 56), (2018, 21, 68), (2019, 18, 69), (2020, 23, 67), (2021, 21, 62), (2022, 27, 69), (2023, 20, 76), (2024, 23, 70)]
+  runs with one labeled tight end: 42283 ; two-way share 0.38
+  team-seasons with both kinds: 130 runs 23667
+  yards over expected a run, two-way minus one-way, same team-season: +0.1372 (90% +0.0036 to +0.2708)
+  beats 89.7% of shuffles; 95th of shuffles +0.1782
+  planted 0.0 yards: held 5% of the time
+  planted 0.2 yards: held 59% of the time
+  planted 0.3 yards: held 89% of the time
+    season 2017: +0.033 (16 team-seasons)
+    season 2018: +0.459 (13 team-seasons)
+    season 2019: -0.062 (15 team-seasons)
+    season 2020: -0.062 (16 team-seasons)
+    season 2021: +0.411 (14 team-seasons)
+    season 2022: +0.341 (20 team-seasons)
+    season 2023: -0.089 (17 team-seasons)
+    season 2024: +0.088 (19 team-seasons)
+readings
+  across teams (defense and last season's run game held): +0.0277 (90% -0.0790 to +0.1343)
+  men in the box, situation held, same team-season: -0.1294 (90% -0.1813 to -0.0775)
+  points added a run, situation held, same team-season: +0.0203 (90% -0.0000 to +0.0405)
+  stuff rate, situation held, same team-season: +0.0031 (90% -0.0071 to +0.0133)
+  points added, all plays (82418), same team-season: +0.0143 (90% -0.0019 to +0.0305)
+  points added, dropbacks (55630), same team-season: -0.0019 (90% -0.0252 to +0.0215)
+  play-action gain, extra with the two-way man, points a dropback (2022-2024): +0.006 (-0.068 to +0.092)
+  games he plays against games he misses (433 games missed, all backs' runs): -0.0432 (90% -0.1484 to +0.0621)

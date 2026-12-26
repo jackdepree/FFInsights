@@ -1,0 +1,21 @@
+player-season pairs 1135, movers 166; sd of a season's value 1.27 yards a short catch
+planted [nothing planted]: mean own +0.010, others +0.025; rule holds 7 of 100 draws
+planted [receiver trait sd 0.5]: mean own +0.192, others +0.001; rule holds 25 of 100 draws
+planted [team trait sd 0.5 (kept across seasons)]: mean own -0.020, others +0.598; rule holds 0 of 100 draws
+
+== yards after the catch over expected, short completions
+  movers (the rule): own +0.384, others +0.246; own - others +0.138 (90% -0.190 to +0.452); his share 61% (90% 36% to 100%), n=166; per sd of each: own +0.434, others +0.131 yards
+     season to season r +0.333 (90% +0.187 to +0.468, n=166)
+  stayers: own +0.366, others +0.081; own - others +0.285 (90% +0.152 to +0.417); his share 82% (90% 65% to 100%), n=969; per sd of each: own +0.468, others +0.048 yards
+     season to season r +0.377 (90% +0.311 to +0.441, n=969)
+  everyone: own +0.362, others +0.104; own - others +0.258 (90% +0.117 to +0.380); his share 78% (90% 61% to 100%), n=1135; per sd of each: own +0.460, others +0.060 yards
+     season to season r +0.368 (90% +0.300 to +0.428, n=1135)
+  second reading, the new passer's last season in place of the team, movers: own +0.280, others +0.261; own - others +0.019 (90% -0.277 to +0.335); his share 52% (90% 23% to 95%), n=138; per sd of each: own +0.321, others +0.162 yards
+  second reading, everyone who changed main passer: own +0.291, others +0.004; own - others +0.287 (90% +0.139 to +0.427); his share 99% (90% 75% to 100%), n=346; per sd of each: own +0.358, others +0.005 yards
+  movers' pairs by the first season: 10:+0.33(5) 11:+0.50(5) 12:-0.10(15) 13:+0.53(15) 14:+0.12(18) 15:+0.37(11) 16:-0.58(8) 17:+0.46(9) 18:+0.12(10) 19:-0.14(14) 20:+0.34(11) 21:+0.16(17) 22:+0.20(10) 23:+0.73(18)
+
+== the rate of 20+ yard gains over expected
+  movers: own +0.059, others +0.249; own - others -0.190 (90% -0.535 to +0.189); his share 19% (90% 0% to 100%), n=166; per sd of each: own +0.002, others +0.004 yards
+  season to season, movers r +0.052 (90% -0.088 to +0.189, n=166)
+
+movers' repeat of the main measure +0.333 (+0.187 to +0.468)

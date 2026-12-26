@@ -46,6 +46,7 @@ from pcf.validation import stabilize as st
 c = pl.col
 SEASON_GAMES = 17
 SHRINK_GAMES = 4.0
+SEEN = 100  # dropbacks seen: under it a backup's offset is its own (F382)
 RUNS_PRIOR_GAMES = 2.0
 
 
@@ -152,8 +153,14 @@ def values(o: dict | None = None) -> dict:
                          us_rate=us_["rate"], us_runs=us_["runs_g"])  # fmt: skip
     seasons = sorted(tg["season"].unique().to_list())
     sb = starter_games(o, tg, g)
+    seen = tg.select("game_id", c("team").alias("posteam"), "st_seen")
+    sb = sb.join(seen, on=["game_id", "posteam"], how="left")
     off = backup_offsets(sb, seasons)
-    tg = tg.with_columns(bk_off=pl.when(c("backup")).then(c("season").replace_strict(off, default=0.0)).otherwise(0.0).fill_null(0.0))
+    bins = {few: backup_offsets(sb, seasons, few=few, fallback=off) for few in (True, False)}
+    little = c("st_seen").fill_null(0.0) <= SEEN
+    tg = tg.with_columns(bk_off=pl.when(c("backup") & little).then(c("season").replace_strict(bins[True], default=0.0))
+                         .when(c("backup")).then(c("season").replace_strict(bins[False], default=0.0))
+                         .otherwise(0.0).fill_null(0.0))  # fmt: skip
     tg = tg.with_columns(st_rate=c("st_rate") + c("bk_off"))
     # replacement level and premium, from earlier seasons only
     bk = tg.filter(c("backup"), c("st_rate").is_finite())
@@ -197,12 +204,21 @@ def starter_games(o: dict, tg: pl.DataFrame, g: pl.DataFrame) -> pl.DataFrame:
     return fr.with_columns(bstart=((c("id") == c("qb_id")) & c("backup")).fill_null(False))
 
 
-def backup_offsets(sb: pl.DataFrame, seasons, first: int = D.FIRST + 1) -> dict[int, float]:
-    """Per season T: the mean miss (y - r2) of backup starters in seasons first..T-1 (0 if under 20)."""
+def backup_offsets(
+    sb: pl.DataFrame, seasons, first: int = D.FIRST + 1, few: bool | None = None,
+    fallback: dict[int, float] | None = None,
+) -> dict[int, float]:  # fmt: skip
+    """Per season T: the mean miss (y - r2) of backup starters in seasons first..T-1. `few` keeps
+    one bin: under `SEEN` dropbacks seen (True) or more (False) (night batch N28, F382). Under 20
+    starts: `fallback`'s value for the season, else 0."""
+    if few is not None:
+        seen = c("st_seen").fill_null(0.0)
+        sb = sb.filter((seen <= SEEN) if few else (seen > SEEN))
     out = {}
     for T in seasons:
         e = sb.filter(c("bstart"), c("season") < T, c("season") >= first)
-        out[int(T)] = float((e["y"] - e["r2"]).mean()) if e.height >= 20 else 0.0
+        small = (fallback or {}).get(int(T), 0.0)
+        out[int(T)] = float((e["y"] - e["r2"]).mean()) if e.height >= 20 else small
     return out
 
 

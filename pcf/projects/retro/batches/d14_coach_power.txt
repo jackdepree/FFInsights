@@ -1,0 +1,7 @@
+I903 power: 41 mid-season changes; pseudo-firings drawn from unchanged teams with the same kind of stretch (true difference 0)
+  true bump +0.00: recovered +0.0042 (sd 0.0316); held 50%, unclear 40%, failed 10%
+  true bump +0.01: recovered +0.0142 (sd 0.0316); held 40%, unclear 45%, failed 16%
+  true bump +0.04: recovered +0.0442 (sd 0.0316); held 18%, unclear 36%, failed 46%
+I1077 power (random drives as the opening ones, so no real signal; coach effect planted on them)
+  nothing planted: rule passes 2%; split-half r mean -0.013
+  coach effect sd 0.03 planted: rule passes 38%; split-half r mean +0.151; above all 19 copies in 1/10

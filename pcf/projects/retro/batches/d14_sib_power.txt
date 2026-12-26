@@ -1,0 +1,3 @@
+I1075 power: 455 season pairs 2007-2024, 256 scored (target seasons 2016-2024)
+  planted receiver skill 3 points, QB 3 points (the dream's plant): rule passes 2%; sibling's gain over raw -1.98%, over catch rate -0.02%
+  planted receiver skill 3, QB 6: rule passes 5%; sibling's gain over raw +0.05%, over catch rate +0.80%

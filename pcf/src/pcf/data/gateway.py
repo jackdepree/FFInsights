@@ -104,15 +104,28 @@ def history_run(project_id: str, version: int, path: Path | None = None) -> str:
         raise
 
 
-def stored_outputs(project_id: str, version: int) -> pl.DataFrame:
+def stored_outputs(
+    project_id: str,
+    version: int,
+    root: Path | None = None,
+    run_id: str | None = None,
+    last: int | None = None,
+) -> pl.DataFrame:
     """A pinned model version's walk-forward history: `outputs/<id>/<run_id>/history.parquet`
-    (a variant's: `outputs/<id>/<variant>/<run_id>/`), with the run from `history_run`."""
-    run_id = history_run(project_id, version)
-    folder = get_config().zone("outputs") / project_id
+    (a variant's: `outputs/<id>/<variant>/<run_id>/`), with the run from `history_run`.
+    `root` reads another outputs folder (a worktree reading the main checkout's saved histories);
+    `run_id` names a saved run that has no registry pin yet. `last` leaves every later season on
+    disk (rows are filtered at the read, by the year `game_id` starts with)."""
+    run_id = run_id or history_run(project_id, version)
+    base = root or get_config().zone("outputs")
+    folder = base / project_id
     if "/" in project_id and not (folder / run_id / HISTORY).exists():
         # a variant pinned to a run that saved its history under the project itself (voe's)
-        folder = get_config().zone("outputs") / project_id.partition("/")[0]
-    return pl.read_parquet(folder / run_id / HISTORY)
+        folder = base / project_id.partition("/")[0]
+    if last is None:
+        return pl.read_parquet(folder / run_id / HISTORY)
+    year = pl.col("game_id").str.slice(0, 4).cast(pl.Int32)
+    return pl.scan_parquet(folder / run_id / HISTORY).filter(year <= last).collect()
 
 
 class Gateway:
@@ -179,8 +192,11 @@ class View:
         self.cadence = cadence
         self.inputs = dict(inputs)
 
-    def table(self, name: str, seasons: Sequence[int] | None = None) -> pl.DataFrame:
-        """A declared table at this moment: its spine and declared parts (`seasons`: only these)."""
+    def table(
+        self, name: str, seasons: Sequence[int] | None = None, columns: Sequence[str] | None = None
+    ) -> pl.DataFrame:
+        """A declared table at this moment: its spine and declared parts (`seasons`, `columns`:
+        only these; a caller that asks once per week of history should name its columns)."""
         declared = self.inputs.get(name)
         if declared is None or isinstance(declared, int):
             raise UndeclaredInput(f"table {name!r} isn't in this model's inputs")
@@ -197,7 +213,7 @@ class View:
             if hidden is not None and part in t.post_season:
                 frame = frame.filter(c("season").is_in(hidden))
             frames[part] = frame
-        return assemble(name, frames)
+        return assemble(name, frames, columns)
 
     def output(self, project_id: str) -> pl.DataFrame:
         """A declared model's outputs made by this moment (`as_of` ≤ it). An in-season view sees a

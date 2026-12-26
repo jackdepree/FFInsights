@@ -1,0 +1,24 @@
+team-efficiency/def_next3_ridge: 9,854 feature rows, walked 2008-2024
+
+== I41: shift on ['coach_new'], beside def_next3_ridge
+  today's saved history against this walk: 4,734 rows, largest gap 0.00e+00
+  flagged rows, 2016-2024: rows 244: +3.44% (90% +1.01% to +5.94%); every row +0.16% (+0.04% to +0.27%); seasons [16:-0.3 17:-0.5 18:+0.4 19:+1.2 20:-0.9 21:+10.0 22:-0.8 23:+13.1 24:+3.7]
+  flagged rows, earlier 2009-2015: rows 192: -0.84% (90% -2.25% to +0.43%); every row -0.05% (-0.12% to +0.02%); seasons [09:-1.1 10:+3.4 11:-1.8 12:+4.7 13:-4.6 14:-0.6 15:-2.8]
+      2016-2024: 4 of 9 seasons negative
+      earlier: 5 of 7 seasons negative
+  coach_new: 244 rows 2016-2024, mean miss today +0.0272, with the shift +0.0175, shift +0.0097
+  19 shuffled copies: best +0.65% against +3.44%: beats all
+  planted +0.04 on the real flagged rows, real flags: the forecast on its flagged rows moves +0.0400
+  planted +0.04 on the real flagged rows, shuffled flags: the forecast on its flagged rows moves +0.0022
+team-efficiency/off_next3_change: 9,854 feature rows, walked 2008-2024
+
+== I54: shift on ['qb_changed'], beside off_next3_change
+  today's saved history against this walk: 4,734 rows, largest gap 0.00e+00
+  flagged rows, 2016-2024: rows 971: +2.55% (90% +1.20% to +3.90%); every row +0.61% (+0.28% to +0.94%); seasons [16:+3.6 17:-0.6 18:+4.2 19:+6.6 20:+3.1 21:+4.4 22:-0.6 23:+1.4 24:+0.4]
+  flagged rows, earlier 2009-2015: rows 668: +1.43% (90% -0.15% to +2.97%); every row +0.26% (-0.03% to +0.57%); seasons [09:-1.3 10:-1.9 11:+5.9 12:+9.5 13:+1.2 14:+2.2 15:+1.3]
+      2016-2024: 2 of 9 seasons negative
+      earlier: 2 of 7 seasons negative
+  qb_changed: 971 rows 2016-2024, mean miss today -0.0221, with the shift +0.0004, shift -0.0225
+  19 shuffled copies: best -0.02% against +2.55%: beats all
+  planted -0.03 on the real flagged rows, real flags: the forecast on its flagged rows moves -0.0299
+  planted -0.03 on the real flagged rows, shuffled flags: the forecast on its flagged rows moves -0.0059

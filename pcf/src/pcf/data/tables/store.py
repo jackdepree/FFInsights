@@ -101,9 +101,12 @@ def visible(frame: pl.LazyFrame, at: datetime | None) -> pl.LazyFrame:
     return frame.filter(pl.col("known_at") <= pl.lit(at).cast(KNOWN_AT))
 
 
-def assemble(name: str, frames: Mapping[str, pl.LazyFrame]) -> pl.DataFrame:
+def assemble(
+    name: str, frames: Mapping[str, pl.LazyFrame], columns: Sequence[str] | None = None
+) -> pl.DataFrame:
     """Join parts onto the spine (the first frame): `known_at` is the spine's, and each other
-    part's is `<part>_known_at`. Used by `load` and by the gateway (validation-harness)."""
+    part's is `<part>_known_at`. Used by `load` and by the gateway (validation-harness).
+    `columns` keeps only these, so a wide table is joined and copied only as far as needed."""
     t = table(name)
     chosen = list(frames)
     if not chosen or chosen[0] != t.spine:
@@ -114,6 +117,8 @@ def assemble(name: str, frames: Mapping[str, pl.LazyFrame]) -> pl.DataFrame:
         if "season" not in t.key_names:  # a key in `team_season`
             rows = rows.drop("season")
         out = out.join(rows, on=t.key_names, how="left", maintain_order="left")
+    if columns is not None:
+        out = out.select(columns)
     return out.collect()
 
 

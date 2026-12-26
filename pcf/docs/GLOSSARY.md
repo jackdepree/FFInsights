@@ -93,6 +93,11 @@
 | **PCF** | Principal Component Football | VISION.md |
 | **Layer**: data, expert, composite, product | The four levels of the system. Experts model one part of football, composites combine experts, products are what users see. | CLAUDE.md |
 | **Registry** | `projects/registry.yaml`: every project's status, dependencies, cadence and interface | CLAUDE.md |
+| **Luck unit** | How much a real number moves if the same number of real games is redrawn (its standard deviation over 2,000 redraws) | game-simulator |
+| **Clear miss** | A simulated number more than 3 luck units from the real one | game-simulator |
+| **Halftime number** | How much of a first-half surprise (margin less what Elo expected) carries into the second half. Real: about -0.1 a point | game-simulator |
+| **Tilt** | How far the two teams' strength pushes the copied plays toward better or worse ones | game-simulator |
+| **Good or bad day** | One team playing above or below itself for a whole game | game-simulator |
 | **Trait** (schemes) | A team's tendency (pass rate over expected, shotgun rate, tempo, throw depth) as a lasting property, forecast for its next game | schemes-v2 RESULTS |
 | **Anti-trait** | A team's low use of an option, read as a possible limit: do low users gain less from it? Retired as a forecast (the CEO, 2026-11-10) after failing the vault | decision 0024 |
 | **Gain from an option** | EPA per play with the option less without, in neutral situations | decision 0024 |

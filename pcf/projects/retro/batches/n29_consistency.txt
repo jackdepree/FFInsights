@@ -1,0 +1,6 @@
+deep share against the blitz, QB (less the season's share): week r +0.16 (+0.06 to +0.25, 299 unit-seasons); season r +0.06 (-0.06 to +0.18, 192 pairs): state
+deep share against the blitz, offense: week r +0.14 (+0.04 to +0.24, 288 unit-seasons); season r +0.09 (-0.01 to +0.19, 256 pairs): state
+yards after the catch over expected, short completions, receiver: week r +0.18 (+0.15 to +0.22, 2002 unit-seasons); season r +0.30 (+0.25 to +0.34, 1135 pairs): trait
+designed share of targets, receiver (2022-24): week r +0.60 (+0.55 to +0.64, 499 unit-seasons); season r +0.61 (+0.54 to +0.67, 226 pairs): trait
+drops per catchable uncontested ball, receiver (2022-24): week r +0.04 (-0.04 to +0.11, 451 unit-seasons); season r +0.10 (-0.02 to +0.22, 190 pairs): noise
+drops per catchable uncontested ball, QB (2022-24): week r +0.05 (-0.12 to +0.21, 98 unit-seasons); season r -0.14 (-0.38 to +0.11, 44 pairs): noise

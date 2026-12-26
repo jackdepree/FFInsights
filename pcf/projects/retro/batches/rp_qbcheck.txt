@@ -1,0 +1,2 @@
+  QB's own-season average, constant within the season, call held: -0.0369 (90% -0.1196 to +0.0458)
+  only team-seasons with two or more starting passers: -0.0486 (90% -0.1310 to +0.0338)

@@ -1,0 +1,29 @@
+rows 2003 (30+ targets both seasons), of which week-1 QB1 is not last season's main passer: 811
+
+== I1098: yards per target, receivers whose QB changes (week-1 QB1), baseline with and without the lift gap
+  2018-2024: gain +0.52% (90% -1.03 to +2.03) n=432; MAE 1.120 -> 1.116 yards a target (-0.40%)
+    by season 18:+3.50 19:-1.71 20:+1.57 21:+2.10 22:-0.78 23:-0.52 24:-1.47  (3 of 7 positive)
+  earlier 2012-2017: gain -0.08% (90% -2.52 to +2.49) n=280; MAE 1.156 -> 1.154 yards a target (-0.17%)
+    by season 12:-0.10 13:+4.16 14:-5.56 15:+5.38 16:-2.83 17:-3.01  (2 of 6 positive)
+  spread of the lift gap among changers: sd 0.564 yards a target
+  the gap's coefficient on all rows 2010-2024: +0.21 yards a target per yard of gap
+  ceiling (the passer he in fact had most, hindsight, not usable): +0.72% (90% -1.12 to +2.45)
+  copies (the gap shuffled among changers within season): max +0.29%, mean -0.17%; real beats 19 of 19
+  planted +0.25 yards per yard of gap: gain +2.84% (90% -0.02 to +5.59)
+  planted +0.5 yards per yard of gap: gain +6.71% (90% +2.70 to +10.50)
+  power: a planted +0.5 effect (on a shuffled gap, 100 draws) clears the interval rule 73 of 100 times
+  nothing planted (shuffled gap) clears it 0 of 100 times
+  season receiving yards (player-opportunity's targets x yards a target): -0.31% (90% -0.78 to +0.18) n=738
+    2024 Noah Brown: C.J. Stroud -> Jayden Daniels, gap -0.55, yards a target 8.59 expected, 8.09 got
+    2024 Javonte Williams: Russell Wilson -> Bo Nix, gap -0.54, yards a target 4.89 expected, 4.94 got
+    2024 Courtland Sutton: Russell Wilson -> Bo Nix, gap -0.53, yards a target 8.08 expected, 8.01 got
+    2024 David Njoku: Joe Flacco -> Deshaun Watson, gap +0.91, yards a target 7.40 expected, 5.21 got
+    2024 Michael Wilson: Joshua Dobbs -> Kyler Murray, gap +1.03, yards a target 8.76 expected, 7.72 got
+    2024 Joe Mixon: Joe Burrow -> C.J. Stroud, gap +1.15, yards a target 5.91 expected, 5.94 got
+
+== H311 pays: his yards after the catch over expected on short throws (last season) added to the baseline
+  2018-2024: -0.13% (90% -0.97 to +0.61); by season 18:+1.15 19:-0.29 20:+0.12 21:-1.26 22:+0.98 23:+0.80 24:-2.29  (4 of 7 positive)
+  earlier 2012-2017: -0.26% (90% -1.51 to +1.00); by season 12:+0.67 13:-0.87 14:-1.36 15:-1.13 16:+0.06 17:+0.72  (3 of 6 positive)
+
+== H312 pays: the scheme score (last season) added to the baseline; FTN from 2022, so only 2024 has a fit on an earlier season
+  2024 only, n=128: -0.52% (90% -5.69 to +3.76)

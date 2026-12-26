@@ -70,6 +70,8 @@ def next_frame(
     """Pairs with every candidate input, for one player measure (`open_last`: with the last
     season's rows, whose target isn't known yet)."""
     sm = inp.sm(m.name)
+    if m.name in N.PER_POSITION:
+        sm = N.position_m1(sm, inp.rows[m.name], inp.games[m.name])
     p = N.pairs(
         sm, inp.rows[m.name], first_team=N.first_teams(inp.games[m.name]), open_last=open_last
     )

@@ -1,0 +1,10 @@
+stuff 92268 runs; base rate 0.1825 ; seasons [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+draws kept [np.float64(0.39), np.float64(0.23), np.float64(0.22)]
+  back     share 54% (37% to 73%); one step better = 1.87 points of the rate
+  line     share 34% (10% to 53%); one step better = 1.53 points of the rate
+  qb       share 2% (0% to 13%); one step better = 0.33 points of the rate
+  caller   share 7% (0% to 27%); one step better = 0.56 points of the rate
+  as a part of everything fitted: {'back': '21%', 'line': '14%', 'qb': '1%', 'caller': '2%', 'tight end/fullback': '11%', 'front': '52%'}
+  lasting part of one run's variance: 1.15%
+  draws: line>back 0.190, line>qb 0.970, line>caller 0.883; back>line 0.810, qb>line 0.030, caller>line 0.117
+  line minus back share: -0.21 (-0.58 to 0.14)

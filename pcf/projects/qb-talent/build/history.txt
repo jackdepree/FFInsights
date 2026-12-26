@@ -1,6 +1,6 @@
 # qb-talent's walk-forward history (the standard schema)
 
-Started 2026-11-30 08:29 local.
+Started 2026-12-26 11:07 local.
 
 - talent: 45,572 rows; quantities ['next_game_epa_per_dropback', 'next_game_epa_per_dropback_rung2', 'rest_epa_per_dropback', 'talent_epa_per_dropback']; seasons 2007-2024
 - rating: 22,786 rows; quantities ['rating_opponent_defense', 'rating_qb']; seasons 2007-2024
@@ -11,6 +11,6 @@ Started 2026-11-30 08:29 local.
 
   80% ranges' coverage on the test seasons 2016-2024: next_game_epa_per_dropback 81.5%; rest_epa_per_dropback 75.7%; next_season_coverage 82.6%; rows_2025_priors 47
 
-run cfa68589a8f64f238f565524d81c34f5; leakage passed: True; saved 2026-11-30 13:29 UTC
+run f31eed14ffa84ed88df83d4c144693e6; leakage passed: True; saved 2026-12-26 16:07 UTC
 
-Ended 2026-11-30 08:29 local.
+Ended 2026-12-26 11:07 local.

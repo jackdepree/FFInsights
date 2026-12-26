@@ -1,0 +1,16 @@
+QB-seasons (150+ throws) 2010-2024: 577; QBs 146; coaches 108; QBs with 2+ coaches 73; sd of the value 0.775 yards a target
+
+== planted checks (simulated on the real QB-coach-season graph; a pair part added)
+  planted pair sd 0.00: mean estimate sd +0.039; rule holds 1 of 200
+  planted pair sd 0.20: mean estimate sd +0.197; rule holds 5 of 200
+  planted pair sd 0.35: mean estimate sd +0.342; rule holds 35 of 200
+  planted pair sd 0.50: mean estimate sd +0.487; rule holds 136 of 200
+
+== H297: the pair's own part, yards a target above the receivers' work with other passers
+  same QB and coach: cov +0.2555 (n=258); same QB, new coach +0.1000 (n=129); same coach, new QB +0.0208 (n=227)
+  pair variance +0.1347 (90% +0.0121 to +0.2598), as an sd +0.367 yards (90% +0.110 to +0.510)
+  copies with no pair part: max +0.1880, mean +0.0149; real beats 17 of 19
+  beside, EPA a dropback: pair variance +0.00253 (90% -0.00242 to +0.00749), sd +0.050; pair +0.01012, QB +0.00329, coach +0.00429
+
+== pays: next season's yards a target, QB with a returning coach, 2013-2024 (n=229): the pair's part added: -4.44% (90% -10.57 to -0.35)
+  by season 13:-50.69 14:+3.70 15:-4.24 16:-0.72 17:+1.24 18:-2.47 19:-4.64 20:-2.51 21:-0.36 22:-0.16 23:+0.38 24:+1.34  (4 of 12 positive)

@@ -843,3 +843,30 @@ Last season against this one, centered on position and season. Receivers 2016-20
 | Time to throw | DL, rushing OLB | 0.31 | 0.19 (0.07 to 0.30) | 61% | 234 |
 | Tackles for loss | DL, rushing OLB | 0.29 | 0.18 (0.06 to 0.29) | 62% | 234 |
 | Sacks | DL, rushing OLB | 0.28 | 0.13 (0.01 to 0.23) | 45% | 234 |
+
+## Night batch N29 (2026-12-26)
+
+Week r is odd against even weeks, season r is season to season ([`retro/batches/N29.md`](retro/batches/N29.md), `n29_consistency.py` and the tests' scripts).
+
+| Measure | Level | Repeats | When he moves | Verdict | From |
+|---|---|---|---|---|---|
+| Deep share against the blitz (over the season's share) | QB | week +0.16 (+0.06 to +0.25), season +0.06 (-0.06 to +0.18) | +0.05 over expected (-0.24 to +0.30), 27 team changes | state | F1260 |
+| Deep share against the blitz | team offense | week +0.14, season +0.09 (-0.01 to +0.19) | n/a | state | F1260 |
+| Yards after a short catch over expected | receiver | week +0.18, season +0.30 per game-means, +0.37 on season values | +0.33 (+0.19 to +0.47), 166 movers | trait | F1265 |
+| Designed share of targets (screen, play action, motion, behind the line) | receiver | week +0.60, season +0.61 | +0.50 (+0.28 to +0.69), 44 movers | trait, partly the offense's | F1266 |
+| Scheme score (designed share beyond depth and position) | receiver | season +0.49 (+0.37 to +0.59) | +0.11 (-0.16 to +0.34), 44 movers | the offense's | F1266 |
+| Separation beyond depth and position | receiver | season +0.41 (+0.32 to +0.49) | +0.40 (+0.25 to +0.55), 107 movers | trait | F1266 |
+| Drops per catchable uncontested ball (2022-2024) | receiver | week +0.04, season +0.10 (-0.02 to +0.22) | -0.03 (-0.26 to +0.18) | noise (PFR's longer series repeats +0.16) | F1263 |
+| The same, thrown by him | QB | week +0.05, season -0.14 (-0.38 to +0.11) | n/a | noise | F1264 |
+## The run page's tests (2026-12-26)
+
+| Measure | Project | What it is | Week r (90%) | Season r | Verdict | Helps its target? | Note |
+|---|---|---|---|---|---|---|---|
+| Vision | run page's tests (H338) | a back's yards before contact a carry minus his teammate backs' | 0.18 (0.09 to 0.26) | 0.12 (low end 0.002) | trait, weak | No clear gain | not shown to follow him; [`RP.md`](retro/batches/RP.md) |
+| Balance | run page's tests (H338) | broken tackles and yards after contact a carry, standardized | 0.17 (0.08 to 0.25) | 0.26 | trait | No clear gain | follows him to a new team; [`RP.md`](retro/batches/RP.md) |
+| Line shortfall | run page's tests (H337) | average quality of the five linemen minus the worst man's | 0.96 | 0.36 | trait | No (next game's stuff rate) | mostly the same men starting; [`RP.md`](retro/batches/RP.md) |
+| Tight end's share of designed runs on the field | run page's tests (H330) | per game | 0.84 (low end 0.82) | 0.58 | trait | Not tested | input to the two-way label; [`RP.md`](retro/batches/RP.md) |
+| Tight end's share of dropbacks on the field | run page's tests (H330) | per game | 0.93 (low end 0.92) | 0.69 | trait | Not tested | [`RP.md`](retro/batches/RP.md) |
+| Tight end's targets a dropback on the field | run page's tests (H330) | games with 5+ dropbacks | 0.48 (low end 0.44) | 0.53 | trait | Not tested | [`RP.md`](retro/batches/RP.md) |
+| Opening-drive edge | night batch D14 (I1077) | EPA over down, distance and field expectation on the first two drives minus the rest | 0.00 (-0.05 to 0.06) | 0.02 | noise | Not tested | [`D14.md`](retro/batches/D14.md) |
+| Catches over expected minus teammates' | night batch D14 (I1075) | a receiver's, minus his quarterback's other 40+ target receivers' | not measured | 0.11 (with a new QB; raw 0.19) | weaker than the raw number | No | player measure; [`D14.md`](retro/batches/D14.md) |

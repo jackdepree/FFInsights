@@ -1,0 +1,13 @@
+I1073 2019-2024 (the dream's seasons): 3198 team-games, 308 facing a defense with a starting corner out
+  opposing WR target share over expected, corner out minus not: +0.38 points (90% -0.68 to +1.48)
+  second outcome, opposing WR yards over expected: +3.2 yards (-3.5 to +9.9)
+  19 copies (each absence moved to another game of the defense-season): -0.80 to +1.00; real beats 17
+  planted +1 point in the absence games: found +1.00 beyond the unplanted
+  verdict by the rule: unclear
+  by season, points: 2019 +4.30 (n out 52), 2020 -0.52 (n out 54), 2021 +2.21 (n out 54), 2022 -1.65 (n out 54), 2023 +0.37 (n out 55), 2024 -2.92 (n out 39)
+I1073 2014-2024 (every season with snap counts): 5758 team-games, 398 facing a defense with a starting corner out
+  opposing WR target share over expected, corner out minus not: +0.85 points (90% -0.08 to +1.79)
+  second outcome, opposing WR yards over expected: +3.6 yards (-1.7 to +8.9)
+  19 copies (each absence moved to another game of the defense-season): -0.64 to +1.26; real beats 17
+  planted +1 point in the absence games: found +1.00 beyond the unplanted
+  earlier seasons 2014-2018 alone: +2.32 points (+0.40 to +4.15), n out 90
