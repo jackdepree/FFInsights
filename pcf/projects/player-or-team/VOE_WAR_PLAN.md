@@ -25,3 +25,17 @@ Daniels about 8th (the board says 5th) and Hurts about 14th (the board says 14th
 - **Step 1, started on the CEO's yes:** quarterbacks and pass catchers done ([`TEAM_PART_RULES.md`](TEAM_PART_RULES.md)). Left: receivers who change teams (I1250), linemen and defenders (I1249).
 - **Step 2:** the CEO's split of a 5-yard run is H368: line 45, back 30, call 15, quarterback's threat 10; with a mobile quarterback about 35, 25 to 30, 15, 20 to 25. It waits for their confidence.
 - **Later the same day** ([`CREDIT_DEEPER_RULES.md`](CREDIT_DEEPER_RULES.md)): step 1 done for defenders and linemen; step 2's split measured (H368 unclear, sizes close to the CEO's). H369 run 2026-12-26: unclear, leaning toward moving the chains first. Left: I1251, I1252. Step 4 has its own plan: [`../truth-data/PLAN.md`](../truth-data/PLAN.md). WAR unchanged.
+
+## Deepen or broaden? (2026-12-26, offered to the CEO, not started)
+The CEO: "Should we broaden or deepen our experimentation for voe and war?" **Deepen.** More stats on the same free data keep failing (F1013, F1132, F1133, F1135, F1138). The one broadening worth it is tracking data, because it shows blocks.
+
+| # | Work | Why | Needs |
+|---|---|---|---|
+| 1 | **Corrected VOE:** runs only for run defense, and the snap count fix (F1134); compared with the old table before any switch | The published table is known to be wrong | The CEO's go to start |
+| 2 | **I1251 and I1252** | The two leads left from the team's-part work | Nothing |
+| 3 | **Show the team's part beside each value** on the board: quarterbacks about 40% (F1142), receivers' points a target about 90% (F1143), front defenders' own numbers about none (F1144) | A reader now can't tell a player's value from his team's. A label, not a change to the value: taking it out hasn't been shown to forecast better (I1250) | 1 first |
+| 4 | **Stuffed runs from tracking** (H370, H371), then line credit (I1253, I1254) | The line is WAR's weakest position: 73% of the spread is between teams (F745) | The 2020 file |
+
+**One scoreboard for all of it:** does the rating say what a unit loses when the man is out, fake dates taken off (F743: slope 0.21 to 0.54 where 1 is right)?
+
+**Retro 16 is due** by the charter's rule: four batches have run since retro 15 (N20, N28, N29, D14). Offered small: score the predictions, sort the backlog, dream on VOE and WAR, draft the shorter charter (W73).

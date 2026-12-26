@@ -1,6 +1,6 @@
 # Truth seasons: learn from data we can't use live
 
-Proposed 2026-12-26. Nothing downloaded, nothing started.
+**The CEO agreed to download the 2020 file, 2026-12-26** ("Yes I can download the file when I get back to my computer"). H370 is at 30%, H371 at 40%. The tests' rules are written before the file is opened. Nothing downloaded yet.
 
 ## The CEO's idea (2026-12-26, word for word)
 > "Yes we should look into both big data bowl and pff data. I can download old pff data to use as training data but we will not use it in production models. Same thing for the big data bowl, we will use these two data types as basis for experiments - almost like we are given the truth of real data for a select few seasons but we will never be able to use the data live, we can only discover patterns or tricks in our live data to use in our experts."
