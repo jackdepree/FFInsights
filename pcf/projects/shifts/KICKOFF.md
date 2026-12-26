@@ -42,3 +42,6 @@ Asked: when a great defensive lineman goes to the sideline for a few plays, what
 > - Nose tackle / interior anchor exits: If a space-eating defensive tackle leaves, the drop-off is immediate. Without someone commanding double teams in the middle, offensive linemen quickly climb to the second level and wall off the linebackers, turning 2-yard gains into 6-yard chunks.
 
 Logged as H372 to H375. The CEO's confidence, 2026-12-26, before any data: H372 30%, H373 45%, H374 35%, H375 40%. How they get tested: [`TEST_PLAN.md`](TEST_PLAN.md).
+
+## Started, 2026-12-26
+The CEO: "Yes start with shifts. I like all of your proposals, please proceed." The autopilot explores it, at most 12 cards. **H376** (pass rush travels better than run stopping) waits for the CEO's confidence, so no card touches men who changed teams until then.

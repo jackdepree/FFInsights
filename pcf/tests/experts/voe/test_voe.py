@@ -239,3 +239,15 @@ def test_run_defense_counts_run_plays_only():
         "runner_stopper": 0.0,
         "sacker": 0.0,
     }  # as first published
+
+
+def test_a_teams_snaps_are_counted_by_game_and_play():
+    """Play numbers repeat across games (F1134): two games of two plays are four snaps, not two."""
+    on = pl.DataFrame(
+        [(g, k, "T", 2020, "offense", "p", "WR") for g in ("g1", "g2") for k in (1, 2)],
+        schema=["game_id", "play_id", "team", "season", "side", "gsis_id", "group"],
+        orient="row",
+    )
+    vals = pl.DataFrame({"gsis_id": ["p"], "season": [2019], "v": [1.0]})
+    got = rct.roster_sum(on, vals).row(0, named=True)
+    assert got["roster"] == pytest.approx(1.0)  # on every snap: a share of one, not two

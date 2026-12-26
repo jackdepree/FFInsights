@@ -208,3 +208,7 @@ Receivers' values fall by exactly half (their order is unchanged, rank r 1.000: 
 **Against my bets:** QB falls (98%) held at 44%, inside the 30% to 55% range; receivers fell by 50%, inside 25% to 55%; QBs still at the top (90%) held; QB sd above 1.0 held at 1.20 (range 0.8 to 1.6, middle 1.2); at least 4 QBs in the top 10 held (8); the share differing from 0.5 by more than 0.1 held (0.62); the repeat share beating 50/50 with an interval above zero (25%) did not.
 
 **Vetoable calls:** 50/50 shipped over the repeat share (tie rule); sacks stay the passer's whole; a pass is split only when a receiver is targeted; the saved history keeps the old whole credit (new `split` step rebuilds the board, no new run). The yaml is unchanged.
+
+## The quarterback's seat and VOE version 3 (2026-12-26)
+
+Candidates, nothing switched: [`QB_SEAT.md`](QB_SEAT.md). The seat passes (1.18% less squared error on the offense); VOE 3 is a correction that changes the board's VOE column for defenders; qb-talent's next-season number isn't shown to beat WAR's own.

@@ -46,3 +46,28 @@
 - **Linebackers and defensive backs are nearly blank:** 5 findings each on forecasting and 1 each on causes. Quarterbacks have 86 and 9.
 - **Seven built experts aren't read by any finished project,** WAR among them.
 - **Known faults:** it counts keywords, so the numbers are rough, and part 3 still lists I961, I1060 and I612, which N28 dealt with.
+
+## Where it goes next (a proposal, 2026-12-26)
+The CEO: "How else can we improve the autopilot researcher and where else can we deploy it? Should we start an expert with the autopilot?"
+
+**Better at its job**
+1. **Bundles.** Most gains are too small to see alone. Join several small ideas, chosen before any is scored, and test them once together. If the bundle holds, take pieces out one at a time.
+2. **It keeps score of itself.** Each kind of idea's odds come from how that kind has really done, so it stops proposing what keeps failing.
+3. **It learns from being wrong.** Each week it reads WAR's biggest misses and asks what they share, on 2016-2020 only; the later seasons stay for the test.
+4. **More kinds of question,** in this order: play by play (being built), next season, then ranges and chances.
+
+**Where else to use it**
+
+| Place | Why | When |
+|---|---|---|
+| VOE and WAR's defenders, play by play | Fewest findings, plenty of plays | First |
+| Rechecking old findings | Code only: rerun each settled number, flag what no longer holds | Next |
+| Weekly player forecasts (snaps, targets, yards) | Many more rows than team games, so small gains show | After that |
+| The CEO's hunches | Confidence in, answer the next morning, when a card fits; the CEO still closes them | Once two kinds of card are proven |
+| Betting lines | **No.** The search loop spent a lap there and nothing passed | |
+
+**An expert built by it: yes, `shifts`, as the trial.** Its data is play by play, its kickoff and first look are done, and WAR needs a defensive line specialist. Not `seats` (it needs that specialist first) and not `lineup-odds` (it forecasts chances, which the kit can't score yet).
+- **The autopilot explores:** at most 12 cards. The first two decide most of it: does a lineman's own on/off gap repeat the next season, and does it follow him to a new team?
+- **Then Opus writes a go or no-go,** and the CEO agrees a brief before anything is built, as always.
+- **Stop early** if neither of the first two holds.
+- **Claude's odds:** 35% that a lineman's own gap repeats well enough to use, 20% that `shifts` ends up in WAR.
