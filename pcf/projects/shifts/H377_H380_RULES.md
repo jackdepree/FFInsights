@@ -1,0 +1,10 @@
+# H377 to H380: rules, before any result (2026-12-26)
+
+The CEO's odds: 40%, 25%, 15%, 40%. Claude's: 55%, 35%, 35%, 25%. All use the fixed on/off kit: same man, same game, situation held, compared within position, 2016-2024, 90% intervals, 19 shuffled copies. Stars are the kit's label (40 edge and 40 interior men with the most sacks, hits and tackles for loss last season).
+
+**Planted check first, for each deciding number:** the size named below, found 60% of the time, or the answer isn't opened and the hunch is **unclear**. **Held:** the interval is past zero the claimed way and beats 19 of 19 copies. **Failed:** otherwise.
+
+- **H377, quick and late pressure.** Two outcomes over all dropbacks: a pressure with the ball held 2.5 seconds or less, and a pressure at 3.5 seconds or more. Each change is divided by that outcome's average rate. Two parts: (a) when a star lineman sits, quick falls by a larger share than late; (b) when a star defensive back sits (last season's top 40 by VOE's coverage value), late falls by a larger share than quick. Planted: 10 points of share. Held needs both; one of two is **unclear**, saying which. First check that time to throw is filled in on sacks; if not, report how many pressures drop out.
+- **H378, freeing the others.** Sacks and hits a dropback by the *other* defensive linemen and edge men on the field, per such man, when a star sits against when an ordinary man sits. Planted: 5% of the average rate. This reads "the others do better beside him", not double teams.
+- **H379, tackle or edge.** Offense's EPA a dropback: the star tackle's gap (against ordinary tackles) minus the star edge's (against ordinary edges). Planted: 0.02. Beside it: completion rate and pressure.
+- **H380, the anchor and scrambles.** Anchors as in `first_look.py` (interior, 315 lb or more, top 64 in snaps last season) against other interior men. Two outcomes: scrambles a dropback and scramble yards a dropback. Planted: 10% of the average. Held if either passes at a 95% interval (two tries); failed if neither does and both could be seen.
