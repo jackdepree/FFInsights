@@ -1,0 +1,9 @@
+link,status,units,players,out_games,games
+QB,full,65,54,195,869
+QB,leaner,35,28,121,496
+lineman,full,20,15,134,292
+lineman,leaner,14,12,67,171
+receiver,full,129,67,553,1857
+receiver,leaner,45,35,185,618
+rusher,full,121,64,682,1768
+rusher,leaner,44,36,298,669

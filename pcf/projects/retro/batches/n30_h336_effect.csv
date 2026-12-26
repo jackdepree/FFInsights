@@ -1,0 +1,19 @@
+row,measure,points,lo,hi,segments,team_seasons,out_games,other_games
+"primary: good lineman, 2022-2024",play_action,0.228,-1.013,1.437,83,70,380,540
+"primary: good lineman, 2022-2024",screens,0.907,0.273,1.615,83,70,380,540
+"primary: good lineman, 2022-2024",runs,-0.478,-1.492,0.554,83,70,380,540
+"primary: good lineman, 2022-2024",deep,-0.144,-0.976,0.695,83,70,380,540
+"primary: good lineman, 2022-2024",sum,1.758,-0.044,3.653,83,70,380,540
+"beside: good lineman, 2016-2021",screen_stand_in,0.012,-0.637,0.661,154,131,828,856
+"beside: good lineman, 2016-2021",runs,0.166,-0.628,0.943,154,131,828,856
+"beside: good lineman, 2016-2021",deep,-0.446,-0.914,0.004,154,131,828,856
+"beside: good lineman, 2016-2021",sum,0.292,-0.963,1.663,154,131,828,856
+"beside: any starting lineman, 2022-2024",play_action,0.348,-1.814,2.497,29,27,163,132
+"beside: any starting lineman, 2022-2024",screens,0.158,-1.349,1.573,29,27,163,132
+"beside: any starting lineman, 2022-2024",runs,0.850,-1.103,2.625,29,27,163,132
+"beside: any starting lineman, 2022-2024",deep,-1.048,-2.819,0.701,29,27,163,132
+"beside: any starting lineman, 2022-2024",sum,0.705,-3.432,4.850,29,27,163,132
+"beside: any starting lineman, 2016-2021",screen_stand_in,-0.261,-1.377,0.894,65,59,344,270
+"beside: any starting lineman, 2016-2021",runs,0.415,-0.859,1.747,65,59,344,270
+"beside: any starting lineman, 2016-2021",deep,-0.004,-0.820,0.820,65,59,344,270
+"beside: any starting lineman, 2016-2021",sum,-0.672,-2.822,1.371,65,59,344,270
