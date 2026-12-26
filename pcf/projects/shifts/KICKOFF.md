@@ -41,4 +41,4 @@ Asked: when a great defensive lineman goes to the sideline for a few plays, what
 > - Pass-rush specialist exits: If a high-motor edge rusher sits down, the run defense might actually stay the same—or even improve—because the backup is often a heavier, more disciplined edge-setter.
 > - Nose tackle / interior anchor exits: If a space-eating defensive tackle leaves, the drop-off is immediate. Without someone commanding double teams in the middle, offensive linemen quickly climb to the second level and wall off the linebackers, turning 2-yard gains into 6-yard chunks.
 
-Logged as H372 to H375. **They wait for the CEO's confidence; nothing runs before that.**
+Logged as H372 to H375. The CEO's confidence, 2026-12-26, before any data: H372 30%, H373 45%, H374 35%, H375 40%. How they get tested: [`TEST_PLAN.md`](TEST_PLAN.md).

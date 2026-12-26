@@ -165,6 +165,7 @@ Every new project gets an entry in [`projects/registry.yaml`](projects/registry.
    - **Earlier-seasons fits** for every fitted transform (W27).
    - **The obvious-input check:** each new trait beside the input most likely to carry it already.
    - **A planted check for every new null** (W37): it finds a known fake effect at about its size, and nothing when nothing is planted.
+   - **Can we see it?** (W74, accepted 2026-12-26) Before a hunch or idea is tested, plant an effect of the size we expect. If the test can't find it, say so and look for a better test; don't run it and call it unclear.
    - **Read the open ideas** and check any that fit the data.
    - **Infrastructure projects** get a light profile of the data they touch instead.
 3. **Brief:** a one-pager ([template](projects/_templates/BRIEF.md)) with the usual way, analogies, hunches, question, terms, assumptions, tests of success and failure, inputs, outputs and what it builds on. Read [`KNOWLEDGE.md`](projects/KNOWLEDGE.md) first.
