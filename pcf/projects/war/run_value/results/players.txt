@@ -1,0 +1,74 @@
+=== team share: share of a season's spread between teams (teams shuffled, 95th percentile), mean over seasons
+  success, one season  DL 48% (42%) | LB 51% (45%) | DB 54% (29%)
+  success, chosen      DL 40% (42%) | LB 41% (46%) | DB 39% (30%)
+  epa, one season      DL 55% (42%) | LB 61% (46%) | DB 64% (30%)
+  V1 runs-only TFL     DL 37% (43%) | LB 36% (46%) | DB 20% (30%)
+  DL: closest same-position partner on the field for a median 74% of his run snaps (90th percentile 88%)
+  LB: closest same-position partner on the field for a median 85% of his run snaps (90th percentile 99%)
+  DB: closest same-position partner on the field for a median 96% of his run snaps (90th percentile 100%)
+
+=== repeats: next season's correlation, 200+ run snaps in both (90%, players resampled)
+  success, one season  all all +0.15 (+0.11 to +0.19) n=1716 | stayers +0.15 (+0.10 to +0.20) n=1371 | movers +0.13 (+0.05 to +0.22) n=345
+  success, one season  DL  all +0.16 (+0.08 to +0.24) n=492 | stayers +0.15 (+0.06 to +0.24) n=399 | movers +0.17 (+0.00 to +0.31) n=93
+  success, one season  LB  all +0.15 (+0.08 to +0.23) n=461 | stayers +0.16 (+0.07 to +0.24) n=368 | movers +0.14 (-0.03 to +0.31) n=93
+  success, one season  DB  all +0.11 (+0.05 to +0.17) n=763 | stayers +0.13 (+0.06 to +0.19) n=604 | movers +0.08 (-0.07 to +0.22) n=159
+  epa, one season      all all +0.13 (+0.09 to +0.17) n=1716 | stayers +0.15 (+0.11 to +0.19) n=1371 | movers +0.06 (-0.03 to +0.14) n=345
+  epa, one season      DL  all +0.12 (+0.05 to +0.19) n=492 | stayers +0.15 (+0.06 to +0.24) n=399 | movers +0.04 (-0.11 to +0.19) n=93
+  epa, one season      LB  all +0.13 (+0.06 to +0.20) n=461 | stayers +0.13 (+0.05 to +0.20) n=368 | movers +0.12 (-0.06 to +0.28) n=93
+  epa, one season      DB  all +0.14 (+0.08 to +0.19) n=763 | stayers +0.17 (+0.10 to +0.23) n=604 | movers +0.02 (-0.13 to +0.15) n=159
+  V1 runs-only TFL     all all +0.29 (+0.24 to +0.35) n=1716 | stayers +0.30 (+0.24 to +0.36) n=1371 | movers +0.22 (+0.13 to +0.31) n=345
+  V1 runs-only TFL     DL  all +0.28 (+0.19 to +0.37) n=492 | stayers +0.29 (+0.19 to +0.38) n=399 | movers +0.08 (-0.10 to +0.24) n=93
+  V1 runs-only TFL     LB  all +0.29 (+0.19 to +0.37) n=461 | stayers +0.28 (+0.19 to +0.39) n=368 | movers +0.31 (+0.15 to +0.44) n=93
+  V1 runs-only TFL     DB  all +0.32 (+0.23 to +0.40) n=763 | stayers +0.33 (+0.24 to +0.43) n=604 | movers +0.27 (+0.12 to +0.38) n=159
+
+=== link of the run value with V1, same season, 200+ run snaps
+  DL: r +0.14 (n 906)
+  LB: r +0.12 (n 833)
+  DB: r +0.09 (n 1315)
+
+=== percentile within position group, 200+ run snaps (value: chosen, one season, three seasons, EPA; TFL = V1)
+  D.J. Reader
+    2016 DL run snaps  204: value 78 | one 78 | three 78 | epa 75 | TFL 31
+    2017 DL run snaps  271: value 62 | one 62 | three 80 | epa 57 | TFL 7
+    2018 DL run snaps  289: value 86 | one 88 | three 86 | epa 67 | TFL 32
+    2019 DL run snaps  262: value 95 | one 99 | three 95 | epa 98 | TFL 44
+    2021 DL run snaps  243: value 99 | one 63 | three 99 | epa 100 | TFL 23
+    2023 DL run snaps  235: value 74 | one 43 | three 74 | epa 87 | TFL 26
+    2024 DL run snaps  200: value 92 | one 95 | three 92 | epa 94 | TFL 37
+    under 200 run snaps: 2020 (118), 2022 (164)
+  Nick Bolton
+    2021 LB run snaps  296: value 68 | one 53 | three 68 | epa 67 | TFL 100
+    2022 LB run snaps  399: value 70 | one 29 | three 70 | epa 68 | TFL 88
+    2024 LB run snaps  354: value 46 | one 84 | three 46 | epa 52 | TFL 87
+    under 200 run snaps: 2023 (167)
+  Quinnen Williams
+    2020 DL run snaps  201: value 97 | one 96 | three 97 | epa 85 | TFL 88
+    2021 DL run snaps  253: value 96 | one 44 | three 96 | epa 89 | TFL 67
+    2022 DL run snaps  275: value 66 | one 18 | three 66 | epa 24 | TFL 55
+    2023 DL run snaps  325: value 48 | one 91 | three 48 | epa 32 | TFL 88
+    2024 DL run snaps  284: value 50 | one 29 | three 50 | epa 8 | TFL 70
+    under 200 run snaps: 2019 (163)
+
+=== top 10, 2024, 200+ run snaps (value in points of run success over expected a run; + = fewer successes)
+  DL
+     1. Grover Stewart           IND  +2.32  run snaps  349  one-season pctile 100  TFL pctile 96
+     2. Harrison Phillips        MIN  +1.92  run snaps  302  one-season pctile 81  TFL pctile 1
+     3. Jonathan Bullard         MIN  +1.68  run snaps  286  one-season pctile 92  TFL pctile 88
+     4. John Jenkins             LV  +1.66  run snaps  329  one-season pctile 88  TFL pctile 49
+     5. DeForest Buckner         IND  +1.65  run snaps  240  one-season pctile 98  TFL pctile 23
+     6. Zach Sieler              MIA  +1.51  run snaps  274  one-season pctile 67  TFL pctile 55
+     7. Malcolm Roach            DEN  +1.50  run snaps  203  one-season pctile 93  TFL pctile 68
+     8. Greg Rousseau            BUF  +1.39  run snaps  265  one-season pctile 99  TFL pctile 100
+     9. Micheal Clemons          NYJ  +1.37  run snaps  288  one-season pctile 70  TFL pctile 2
+    10. D.J. Reader              DET  +1.36  run snaps  200  one-season pctile 95  TFL pctile 37
+  LB
+     1. Elandon Roberts          PIT  +2.29  run snaps  242  one-season pctile 94  TFL pctile 78
+     2. Ernest Jones             SEA  +1.75  run snaps  383  one-season pctile 95  TFL pctile 41
+     3. Robert Spillane          LV  +1.71  run snaps  425  one-season pctile 80  TFL pctile 82
+     4. Nate Landman             ATL  +1.47  run snaps  238  one-season pctile 62  TFL pctile 3
+     5. Jahlani Tavai            NE  +1.38  run snaps  453  one-season pctile 77  TFL pctile 44
+     6. Jordan Hicks             CLE  +1.26  run snaps  251  one-season pctile 99  TFL pctile 31
+     7. Yaya Diaby               TB  +1.15  run snaps  262  one-season pctile 100  TFL pctile 100
+     8. T.J. Watt                PIT  +1.07  run snaps  340  one-season pctile 56  TFL pctile 99
+     9. Lavonte David            TB  +1.02  run snaps  374  one-season pctile 81  TFL pctile 16
+    10. Darius Muasau            NYG  +1.02  run snaps  214  one-season pctile 97  TFL pctile 63

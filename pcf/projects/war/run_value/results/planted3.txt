@@ -1,0 +1,5 @@
+== planted check, 3 season(s) ending 2023, penalty 1000, 42,622 run plays
+  most snaps: median run snaps 950 | recovered 0.268 of the planted effect (sd across draws 0.125) | nothing planted: mean +0.007, sd 0.107
+  rotating: median run snaps 422 | recovered 0.220 of the planted effect (sd across draws 0.132) | nothing planted: mean +0.004, sd 0.117
+  everyone has a true effect (sd 0.02), correlation of value with truth: {'all': 0.59, 'most snaps': 0.73, 'rotating': 0.54}
+  closest pair: shared 303 run snaps of 529 and 1201 | planted on the first: first gets 0.238, partner gets 0.036
