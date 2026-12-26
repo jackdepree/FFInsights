@@ -23,10 +23,14 @@ from __future__ import annotations
 
 import polars as pl
 
+from pcf.experts import qb_starts as Q
 from pcf.experts.schemes_v2 import features as S
 
 c = pl.col
-INPUTS = {"team_game": ("schedule", "pregame", "opening_coach", "tendencies", "pace")}
+INPUTS = {
+    "team_game": ("schedule", "pregame", "opening_coach", "tendencies", "pace"),
+    "player_game": Q.INPUTS["player_game"],
+}
 KEYS = S.KEYS
 KNOWN = "pace_known_at"
 MOMENT = S.MOMENT
@@ -98,6 +102,18 @@ def _targets(tg: pl.DataFrame, games: pl.DataFrame) -> pl.DataFrame:
     return tg.select(*KEYS, "season").join(games.select("game_id", "moment"), on="game_id")
 
 
+def _with_backup(
+    rows: pl.DataFrame, tg: pl.DataFrame, pg: pl.DataFrame, moments: pl.DataFrame
+) -> pl.DataFrame:
+    """`rows` with whether a backup is expected to start (`qb_starts`), known at each moment."""
+    targets = tg.select(*KEYS, "season", "week").join(
+        moments.select("game_id", "moment"), on="game_id"
+    )
+    targets = targets.join(rows.select(KEYS), on=KEYS, how="semi")
+    found = Q.flags(tg, pg, targets).select(*KEYS, "backup_few", "backup_seen")
+    return rows.join(found, on=KEYS, how="left", maintain_order="left")
+
+
 def at_moment(view, games: pl.DataFrame, kind: str) -> pl.DataFrame:
     """The moment's `games` (game_id, season, week, kickoff), from a view at `view.at`. `kind`:
     "habit" or "volume"."""
@@ -105,7 +121,8 @@ def at_moment(view, games: pl.DataFrame, kind: str) -> pl.DataFrame:
     tg = view.table("team_game", seasons=list(range(season - COACH_SEASONS, season + 1)))
     moment = games.with_columns(moment=pl.lit(view.at).cast(MOMENT))
     targets = _targets(tg, moment)
-    return habit_features(tg, targets) if kind == "habit" else volume_features(tg, targets)
+    rows = habit_features(tg, targets) if kind == "habit" else volume_features(tg, targets)
+    return _with_backup(rows, tg, view.table("player_game"), moment)
 
 
 def history(view, moments: pl.DataFrame, kind: str) -> pl.DataFrame:
@@ -113,4 +130,5 @@ def history(view, moments: pl.DataFrame, kind: str) -> pl.DataFrame:
     that sees everything."""
     tg = view.table("team_game")
     targets = _targets(tg, moments)
-    return habit_features(tg, targets) if kind == "habit" else volume_features(tg, targets)
+    rows = habit_features(tg, targets) if kind == "habit" else volume_features(tg, targets)
+    return _with_backup(rows, tg, view.table("player_game"), moments)

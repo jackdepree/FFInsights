@@ -35,7 +35,7 @@ from pcf.experts.stabilization import inseason as I
 from pcf.experts.stabilization import walks as W
 
 c = pl.col
-MODEL, VERSION = "stabilization", "v1"
+MODEL, VERSION = "stabilization", "v2"  # v2: a constant per position for one rate (I185)
 CPS_ALL = tuple(range(1, 17))
 H = float(K.HORIZON)
 

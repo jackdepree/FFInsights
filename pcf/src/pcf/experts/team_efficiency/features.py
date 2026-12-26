@@ -30,14 +30,16 @@ from __future__ import annotations
 
 import polars as pl
 
+from pcf.experts import qb_starts as Q
 from pcf.experts.team_efficiency import changes as X
 from pcf.experts.team_efficiency import ratings as R
 
 c = pl.col
 INPUTS = {
     "team_game": ("schedule", "efficiency", *X.INPUTS["team_game"][1:]),
-    "player_game": X.INPUTS["player_game"],
+    "player_game": (*X.INPUTS["player_game"], "injury", "stats"),
 }
+NEW_COACH_GAMES = 4  # a new coach's first games, where his defense's forecast is shifted (I41)
 KEYS = ["game_id", "team"]
 MOMENT = pl.Datetime("us", "UTC")
 RUNGS = ("usual", "ridge", "change", "dml", "combo")
@@ -98,6 +100,11 @@ def _rows(tg: pl.DataFrame, targets: pl.DataFrame, pg: pl.DataFrame) -> pl.DataF
     ch = R.change_arrays(X.season_changes(tg, pg), names)
     rat = R.ratings(x, requests, [*RUNGS, *EXTRA], names, ch)
     at = ["season", "week", "moment"]
+    flagged = Q.flags(tg, pg, targets)
+    coach = X.season_changes(tg, pg).select("season", "team", "new_coach", "coach_known_at")
+    opening = sched.select(
+        "game_id", "team", game_no=c("week").rank("ordinal").over("team", "season")
+    )
     own = rat.select(
         *at,
         "team",
@@ -110,6 +117,21 @@ def _rows(tg: pl.DataFrame, targets: pl.DataFrame, pg: pl.DataFrame) -> pl.DataF
         def_rating_sd="ridge_d_sd",
     )
     out = targets.join(own, on=[*at, "team"], how="left")
+    out = out.join(flagged.select(*KEYS, "moment", "qb_changed"), on=[*KEYS, "moment"], how="left")
+    out = (
+        out.join(coach, on=["season", "team"], how="left")
+        .join(opening, on=KEYS, how="left")
+        .with_columns(
+            coach_new=(
+                (c("new_coach") == 1)
+                & (c("coach_known_at") <= c("moment"))
+                & (c("game_no") <= NEW_COACH_GAMES)
+            )
+            .fill_null(False)
+            .cast(pl.Float64)
+        )
+        .drop("new_coach", "coach_known_at", "game_no")
+    )
     for h, n in HORIZONS.items():
         w = _windows(sched, targets, n)
         # an offense row faces its opponents' defenses; a defense row their offenses

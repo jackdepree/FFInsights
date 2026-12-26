@@ -71,6 +71,11 @@ class Crude(Expert):
         return [f"{side}_{k}" for side in ("off", "def") for k in F.CRUDE]
 
     @classmethod
+    def qb_row(cls) -> bool:
+        """Whether the QB rushing row is an input (I1060): the next game's lasso, as tested."""
+        return (cls.target_spec.name, cls.horizon, cls.method) == ("qb_rushing", "next", "lasso")
+
+    @classmethod
     def expert_groups(cls) -> dict[str, list[str]]:
         return F.experts(cls.horizon, cls.players())
 
@@ -82,6 +87,8 @@ class Crude(Expert):
             raise ValueError(f"{self.label()}: no expert group {sorted(unknown)}")
         added = [col for g in self.added for col in groups[g]]
         crude = [col for col in self.crude_columns() if self.keep is None or col in self.keep]
+        if self.qb_row():
+            crude.append(F.QB_ROW)
         return [*crude, *added, *self.extra]
 
     @property
@@ -131,6 +138,8 @@ class Crude(Expert):
         known = played_games(pg).join(sides.select("game_id", "team"), on=["game_id", "team"])
         crude = F.crude_inputs(F.unit_games(known, spec), "gsis_id", season)
         rows = F.with_crude(rows, crude, "gsis_id", "gsis_id")
+        if spec.name == "qb_rushing":
+            rows = F.with_qb_row(rows, known.filter(c("position").is_in(list(spec.positions))))
         return rows.with_columns(
             (c("position") == p).cast(pl.Float64).alias(f"is_{p}") for p in spec.positions[1:]
         )

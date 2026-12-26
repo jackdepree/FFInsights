@@ -26,7 +26,7 @@ from pcf.validation import live
 from pcf.validation.adapters import common as A
 
 c = pl.col
-VERSION = "v2"
+VERSION = "v3"
 NEXT, VALUE = "qb-talent/next_game", "qb-talent/value"
 VALUE_COLUMNS = ("gsis_id", "usual", "backup", "pass_value", "run_value", "exp_db", "usual_value")
 

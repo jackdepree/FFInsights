@@ -83,6 +83,7 @@ def _frames(seed: int = 7, noise_only: bool = False) -> dict:
     )
     pregame = sides.select(
         "game_id", "team", "season",
+        qb_id=pl.lit("QB_") + c("team"),
         coach=pl.concat_str(pl.lit("Coach "), c("team")),
         spread=pl.Series(-spread), total_line=pl.lit(44.0),
         known_at=(c("kickoff") - pl.duration(days=3)).cast(UTC_T),
@@ -98,7 +99,25 @@ def _frames(seed: int = 7, noise_only: bool = False) -> dict:
             known_at=(c("first_kick") - pl.duration(days=3)).cast(UTC_T),
         )
     )  # fmt: skip
+    # each team's one QB: on the roster, never hurt, 32 dropbacks a game
+    qbs = sides.select(
+        "game_id", "season", "week", "team", gsis_id=pl.lit("QB_") + c("team"),
+        start=(c("kickoff") - pl.duration(days=3)).cast(UTC_T),
+        after=(c("kickoff") + pl.duration(days=1)).cast(UTC_T),
+    )  # fmt: skip
+    ids = ("game_id", "season", "week", "team", "gsis_id")
     return {
+        ("player_game", "roster"): qbs.select(*ids, position=pl.lit("QB"), on_roster=pl.lit(True),
+                                          known_at="start"),
+        ("player_game", "injury"): qbs.select(
+            "game_id", "season", "gsis_id", report_status=pl.lit(None, pl.String),
+            known_at="start",
+        ),
+        ("player_game", "stats"): qbs.select(
+            "game_id", "season", "gsis_id", attempts=pl.lit(30, pl.Int32),
+            sacks_suffered=pl.lit(2, pl.Int32),
+            known_at="after",
+        ),  # fmt: skip
         ("game", "schedule"): sched,
         ("team_game", "schedule"): sides,
         ("team_game", "pregame"): pregame,

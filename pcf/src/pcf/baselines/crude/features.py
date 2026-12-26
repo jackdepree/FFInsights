@@ -17,6 +17,7 @@ from dataclasses import dataclass
 
 import polars as pl
 
+from pcf.composites.player_opportunity import qb
 from pcf.core.log import get_logger
 
 log = get_logger(__name__)
@@ -96,6 +97,16 @@ def crude_inputs(games: pl.DataFrame, unit: str, season: int) -> pl.DataFrame:
         no_history=pl.lit(0.0),
     ).with_columns(y_trend=c("y_l4") - c("y_s"))
     return agg.select(unit, *CRUDE)
+
+
+QB_ROW = "qb_row"  # player-opportunity's QB rushing row (I961, I1060)
+
+
+def with_qb_row(rows: pl.DataFrame, games: pl.DataFrame) -> pl.DataFrame:
+    """Rows with the QB rushing row's carries, from the quarterbacks' known regular-season games
+    of the moment's season and the one before."""
+    row = qb.moment_row(rows, qb.qb_games(games)).rename({"carries": QB_ROW})
+    return rows.join(row, on=["gsis_id", "game_id"], how="left", maintain_order="left")
 
 
 def with_crude(

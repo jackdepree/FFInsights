@@ -23,7 +23,7 @@ from typing import Any, ClassVar
 import numpy as np
 import polars as pl
 
-from pcf.baselines.common import fit_offsets, with_ranges
+from pcf.baselines.common import fit_offsets, fit_shifts, shifts, with_ranges
 from pcf.core.contract import Expert
 from pcf.experts.pace import features as F
 from pcf.experts.schemes_v2 import model as S
@@ -36,6 +36,8 @@ HISTORY = ("shrunk", "last4", "last_season", "coach")
 ALLOWED = {"plays": "def_plays", "dropbacks": "def_dropbacks", "runs": "def_runs"}
 EFFICIENCY = ("epa", "ppd")  # with the opponent's defense: def_epa, def_ppd
 HABIT_SETS = {"neutral": tuple(F.NEUTRAL), "full": F.FULL_HABITS}
+# A flat shift on flagged rows, fit on the training rows (night batch N28, decision 0121)
+SHIFTS: dict[str, tuple[str, ...]] = {"proe_shrunk": ("backup_few", "backup_seen")}  # I384
 
 
 class _Pace(Expert):
@@ -68,9 +70,26 @@ class _HabitAverage(_Pace, S._Average):
 
 
 class _HabitBlend(_Pace, S._Blend):
-    """Rung 1: schemes-v2's blend, on a habit."""
+    """Rung 1: schemes-v2's blend, on a habit, with the variant's flat shifts (`SHIFTS`)."""
 
     kind_of = "habit"
+    shift_on: ClassVar[tuple[str, ...]] = ()
+
+    def fit(self, train: pl.DataFrame) -> dict[str, Any]:
+        model = super().fit(train)
+        miss = train["y"].to_numpy() - self._design(train) @ model["beta"]
+        model["shifts"] = fit_shifts(train, miss, self.shift_on)
+        resid = pl.Series(miss - shifts(train, model["shifts"]))
+        model["offsets"] = fit_offsets(train.select("weight").with_columns(resid=resid))
+        return model
+
+    def predict(self, model: dict[str, Any], rows: pl.DataFrame) -> pl.DataFrame:
+        mean = self._design(rows) @ model["beta"] + shifts(rows, model["shifts"])
+        out = rows.select(F.KEYS).with_columns(mean=pl.Series(mean))
+        return with_ranges(out, model["offsets"])
+
+    def explain(self, model: dict[str, Any]) -> dict[str, Any]:
+        return {**super().explain(model), "shifts": model["shifts"]}
 
 
 class _VolumeAverage(_Pace, S._Average):
@@ -150,6 +169,7 @@ def _habit_variants(habit: str) -> list[type[Expert]]:
         (_HabitBlend,),
         {
             **common,
+            "shift_on": SHIFTS.get(f"{habit}_shrunk", ()),
             "variant": f"{habit}_shrunk",
             "baselines": _yardsticks([made[p] for p in AVERAGES]),
         },
