@@ -183,7 +183,7 @@ def pairs(s: pl.DataFrame, target: str, positions: list[str], need: pl.Expr | No
         a = a.filter(need)
     b = s if need is None else s.filter(need)
     nx = b.select("gsis_id", season=c("season") - 1, y=c(target), team_n=c("team"))
-    p = a.select("gsis_id", "season", "team", "pos", own=c(target), *extra).join(nx, on=["gsis_id", "season"])
+    p = a.select("gsis_id", "season", "team", "pos", *extra, own=c(target)).join(nx, on=["gsis_id", "season"])
     p = p.drop_nulls(["own", "y", *extra])
     return p.with_columns(moved=c("team") != c("team_n"), t=c("season") + 1)
 

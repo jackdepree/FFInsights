@@ -72,7 +72,7 @@ def i729_power(s: pl.DataFrame) -> None:
     boots = []
     for _ in range(200):
         pick = pl.DataFrame({"gsis_id": ids.gather(rng.integers(0, len(ids), len(ids)))}).with_columns(copy=pl.int_range(pl.len()).cast(pl.Utf8))
-        relabel = lambda d: d.join(pick, on="gsis_id").with_columns(gsis_id=c("gsis_id") + "_" + c("copy")).drop("copy")
+        relabel = lambda d, pick=pick: d.join(pick, on="gsis_id").with_columns(gsis_id=c("gsis_id") + "_" + c("copy")).drop("copy")
         boots.append(med(relabel(sz), relabel(hz)))
     print(f"I729: PCA's H {base:.3f}, sampling sd over players {np.std(boots):.3f} ({len(act)} active codes)")
 
