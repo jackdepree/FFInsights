@@ -30,7 +30,7 @@ from pcf.composites.player_opportunity import season as S
 from pcf.validation.crossed import crossed_effects
 
 out = Out("n29_receivers")
-CELLS_FROM = 2009  # receiver ids are incomplete before (F1136)
+CELLS_FROM = 2009  # no ids on incompletions before (DATA_SOURCES.md, targets 2003-2008)
 TEST, EARLIER, TRAIN_FROM = list(range(2018, LAST + 1)), list(range(2012, 2018)), 2010
 
 d = pbp(CELLS_FROM)

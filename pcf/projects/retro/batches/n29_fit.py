@@ -1,6 +1,6 @@
 # ruff: noqa: E501
 """N29: H297 (some quarterbacks fit a coach beyond what each brings alone). Rules: N29_bets.md.
-Writes n29_fit.txt and _seasons.csv. Receiver ids are near empty on incompletions before 2009 (F1136), so
+Writes n29_fit.txt and _seasons.csv. Before 2009 an incompletion's receiver has no id (docs/DATA_SOURCES.md, targets 2003-2008), so
 targets start in 2009 and QB-seasons in 2010 (the rules said 2006)."""
 
 from __future__ import annotations
