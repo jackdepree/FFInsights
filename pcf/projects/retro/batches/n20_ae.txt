@@ -1,0 +1,14 @@
+PCA: active 6, repeat 4, follow 3 (share 0.50), median halves r 0.562, persist 0.496, position 83.7%
+   per season (median halves r): 2021 0.527, 2022 0.600, 2023 0.583, 2024 0.535
+ensemble 0-4: matched codes correlate 0.57 with the first seed's
+ensemble 0-4: active 5, repeat 3, follow 3 (share 0.60), median halves r 0.501, persist 0.472, position 82.7%
+   per season (median halves r): 2021 0.494, 2022 0.541, 2023 0.481, 2024 0.393
+ensemble 5-9: matched codes correlate 0.62 with the first seed's
+ensemble 5-9: active 6, repeat 5, follow 3 (share 0.50), median halves r 0.610, persist 0.505, position 82.7%
+   per season (median halves r): 2021 0.592, 2022 0.644, 2023 0.584, 2024 0.607
+ensemble 0-4 against PCA: H -0.061, beats() False, more codes False -> FAIL
+ensemble 5-9 against PCA: H +0.048, beats() True, more codes False -> FAIL
+ensemble 0-4 less PCA, median halves r, players resampled: 90% -0.109 to -0.027
+ensemble 5-9 less PCA, median halves r, players resampled: 90% +0.015 to +0.092
+earlier (fit 2016-2018, scored 2019-2020), PCA: active 6, median halves r 0.578
+earlier (fit 2016-2018, scored 2019-2020), ensemble 0-4: active 4, median halves r 0.609

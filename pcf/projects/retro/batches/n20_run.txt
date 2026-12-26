@@ -1,0 +1,106 @@
+
+who is left out: of 817 pass-catcher seasons with 30+ targets (2020-2023), 552 had 30+ again (111 on a new team); 265 did not and are not scored
+
+=== I709: version 2's space with the four leftover columns
+
+ no-noise target
+  2021-2024: -0.51% (90% -0.93 to -0.11; 5114 rows, 1096 players)
+      2021: -0.36% (1276 rows)
+      2022: -0.53% (1276 rows)
+      2023: -0.87% (1296 rows)
+      2024: -0.25% (1266 rows)
+      carries a run snap: -4.36% (825 rows)
+      pass tackles a pass snap: +0.39% (1732 rows)
+      pressures a pass snap: -0.69% (1732 rows)
+      targets a pass snap: -0.86% (825 rows)
+  earlier 2018-2020: -1.18% (90% -1.91 to -0.54; 3658 rows, 932 players)
+  ridge strength 1 (not deciding): -0.31%
+  ridge strength 100 (not deciding): -0.78%
+
+ movers' usage
+  2021-2024: +0.49% (90% -0.33 to +1.17; 331 rows, 90 players)
+      2021: +0.03% (81 rows)
+      2022: +1.87% (78 rows)
+      2023: -0.52% (83 rows)
+      2024: +0.58% (89 rows)
+      depth of target: -0.02% (111 rows)
+      screen share: +1.13% (109 rows)
+      targets a dropback: +0.12% (111 rows)
+  earlier 2018-2020: +0.22% (90% -1.28 to +1.65; 216 rows, 63 players)
+  ridge strength 1 (not deciding): +0.26%
+  ridge strength 100 (not deciding): +0.74%
+
+ movers' receiving yards (reported)
+  2021-2024: +0.17% (90% -1.26 to +1.40; 146 rows, 113 players)
+      2021: -1.26% (29 rows)
+      2022: +1.81% (38 rows)
+      2023: +0.21% (38 rows)
+      2024: -0.93% (41 rows)
+      receiving yards a dropback: +0.17% (146 rows)
+  earlier 2018-2020: +0.82% (90% -0.66 to +2.21; 95 rows, 83 players)
+  ridge strength 1 (not deciding): -0.03%
+  ridge strength 100 (not deciding): +1.00%
+ copies, no-noise target: real -0.51%, beats 16/19; copies median -0.72%, best -0.44%
+ copies, movers' usage: real +0.49%, beats 13/19; copies median +0.35%, best +1.11%
+ copies, movers' receiving yards (reported): real +0.17%, beats 19/19; copies median -1.43%, best +0.16%
+
+=== I700: version 2's space with NGS separation, depth of target held in both arms
+
+ all pass-catchers' yards
+  2021-2024: -2.09% (90% -3.70 to -0.39; 645 rows, 294 players)
+      2021: -0.43% (154 rows)
+      2022: -3.30% (158 rows)
+      2023: -4.89% (164 rows)
+      2024: +0.24% (169 rows)
+      receiving yards a dropback: -2.09% (645 rows)
+  earlier 2018-2020: +1.90% (90% -4.21 to +9.14; 462 rows, 255 players)
+  ridge strength 1 (not deciding): -2.67%
+  ridge strength 100 (not deciding): -1.99%
+
+ movers' yards
+  2021-2024: -2.13% (90% -5.43 to +0.76; 146 rows, 113 players)
+      2021: -2.04% (29 rows)
+      2022: -5.43% (38 rows)
+      2023: -2.77% (38 rows)
+      2024: +2.50% (41 rows)
+      receiving yards a dropback: -2.13% (146 rows)
+  earlier 2018-2020: -1.50% (90% -7.10 to +3.22; 95 rows, 83 players)
+  ridge strength 1 (not deciding): -2.39%
+  ridge strength 100 (not deciding): -1.17%
+
+ movers' usage, depth held (reported)
+  2021-2024: -1.29% (90% -3.98 to +0.99; 331 rows, 90 players)
+      2021: +5.04% (81 rows)
+      2022: -1.27% (78 rows)
+      2023: -5.17% (83 rows)
+      2024: -3.24% (89 rows)
+      depth of target: -0.03% (111 rows)
+      screen share: -0.54% (109 rows)
+      targets a dropback: -2.28% (111 rows)
+  earlier 2018-2020: -3.18% (90% -7.22 to +0.87; 216 rows, 63 players)
+  ridge strength 1 (not deciding): -1.64%
+  ridge strength 100 (not deciding): -0.28%
+
+ no-noise target (reported)
+  2021-2024: -1.10% (90% -1.64 to -0.56; 5114 rows, 1096 players)
+      2021: -1.28% (1276 rows)
+      2022: -0.73% (1276 rows)
+      2023: -1.59% (1296 rows)
+      2024: -0.70% (1266 rows)
+      carries a run snap: +0.75% (825 rows)
+      pass tackles a pass snap: +0.02% (1732 rows)
+      pressures a pass snap: -0.22% (1732 rows)
+      targets a pass snap: -3.30% (825 rows)
+  earlier 2018-2020: +1.68% (90% -0.32 to +4.19; 3658 rows, 932 players)
+  ridge strength 1 (not deciding): -0.81%
+  ridge strength 100 (not deciding): -0.94%
+ copies, all pass-catchers' yards: real -2.09%, beats 9/19; copies median -2.08%, best +0.16%
+ copies, movers' yards: real -2.13%, beats 12/19; copies median -2.85%, best -1.05%
+ copies, movers' usage, depth held (reported): real -1.29%, beats 6/19; copies median -0.58%, best +0.15%
+ copies, no-noise target (reported): real -1.10%, beats 1/19; copies median -0.71%, best -0.16%
+
+=== I700 reported: raw separation beside the shipped codes and depth (not through the space)
+  all pass-catchers: -0.13% (90% -0.38 to +0.11; 645 rows, 294 players)
+      rows with a separation figure: 996/1263
+  movers: -0.08% (90% -0.48 to +0.30; 146 rows, 113 players)
+      rows with a separation figure: 996/1263
