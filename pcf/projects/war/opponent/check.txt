@@ -1,0 +1,13 @@
+unit-games 7420 of 7420
+
+I1275 the opponent: planted 3.0% found 100%
+  +5.38% (+4.32 to +6.45); beat 19 of 19, best copy +0.10
+  by season {2021: 2.51, 2022: 4.4, 2023: 7.0, 2024: 7.48} by side {'d': 9.38, 'o': 1.0}
+
+I1276 the opposing quarterback, defense: planted 0.8% found 70%
+  +1.35% (+0.74 to +1.97); beat 19 of 19, best copy +0.14
+  by season {2021: 2.42, 2022: 0.35, 2023: 1.27, 2024: 1.07} by side {'d': 1.35}
+
+I1278 the league's miss so far: planted 0.3% found 100%
+  +0.34% (-0.88 to +1.29); beat 0 of 19, best copy +1.17
+  by season {2021: 1.01, 2022: 1.26, 2023: -0.63, 2024: -0.17} by side {'d': 0.5, 'o': 0.17}
