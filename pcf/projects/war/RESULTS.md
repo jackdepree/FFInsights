@@ -114,7 +114,7 @@ Other misses:
 
 **The line is flagged** (`note` column): 73% of the spread of linemen's values lies between teams, against 20% at most with teams shuffled. Faalele, Stanley and Linderbaum (all Baltimore) lead at 0.54, Mekari (Baltimore) is fourth.
 
-**Season value double-counts a pass:** the quarterback and the receiver each get the whole play's EPA. It isn't split between them.
+**[Fixed on the 2024 board since 2026-12-15, decision 0100: split 50/50; the saved history still has the old value]** **Season value double-counts a pass:** the quarterback and the receiver each get the whole play's EPA. It isn't split between them.
 
 **The spot-check's three extra checks** (its odds): the 2023 board's DL and LB agree with VOE at r 0.89 and 0.82 (held, 70%); no group but the line spreads more than twice VOE's (held, 55%); the weekly forecast is unchanged (held, 95%).
 

@@ -32,3 +32,5 @@ H361 and H363 failed and H362 is unclear, so receivers are done for now ([result
 | Any time | Publish the corrected VOE | The code is fixed, the table isn't | No forecast gain expected |
 
 1 and 2 go together: both change how WAR reads the quarterback.
+
+**Row 2 was a mistake:** the board already splits a pass 50/50 (decision 0100). See [`QB_RUNS.md`](QB_RUNS.md).
