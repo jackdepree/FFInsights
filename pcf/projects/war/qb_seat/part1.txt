@@ -1,0 +1,24 @@
+DECIDES offense, expected starter: +1.18% (90% +0.79 to +1.58)
+  seasons 2020 +0.44 2021 +0.79 2022 +0.87 2023 +1.29 2024 +2.41; negative in 0 of 5
+  beats 19 of 19 shuffled copies (best copy +0.04%)
+  teams resampled: +1.18% (90% +0.78 to +1.57)
+listed starter: +1.60% (90% +0.98 to +2.24); seasons 2020 +1.27 2021 +0.84 2022 +1.04 2023 +1.71 2024 +3.01
+no depth chart: +0.89% (90% +0.59 to +1.22); seasons 2020 +0.33 2021 +0.41 2022 +0.70 2023 +0.96 2024 +2.01
+  a backup started (491 games): expected +2.52% (90% +1.37 to +3.68); listed +4.20% (90% +2.39 to +5.93)
+  the usual starter started (2195 games): expected +0.85% (90% +0.48 to +1.24); listed +0.96% (90% +0.39 to +1.53)
+  expected = listed (2487 games): expected +0.99% (90% +0.58 to +1.42); listed +1.32% (90% +0.75 to +1.92)
+  expected was not the starter (199 games): expected +3.40% (90% +1.45 to +5.36); listed +4.86% (90% +2.31 to +7.40)
+  weeks 1-4 (638 games): expected +1.79% (90% +0.86 to +2.75); listed +2.51% (90% +1.19 to +3.84)
+  weeks 5 on (2048 games): expected +0.97% (90% +0.61 to +1.35); listed +1.29% (90% +0.64 to +1.95)
+defense: -0.00% (90% -0.05 to +0.05); both sides: +0.57% (90% +0.38 to +0.76)
+offense fit alone (MIXTURE's design): +1.45% (90% +0.96 to +1.97)
+offense fit alone, listed starter: +1.76% (90% +1.01 to +2.54)
+WAR's quarterback taken out of Pg (Pgu keeps his in-season rate), nothing in: -0.35% (90% -0.63 to -0.07); qb-talent in: +0.97% (90% +0.48 to +1.47)
+  coverage today, side o: q10-q90 holds 79.9%, width 0.504
+  coverage today, side d: q10-q90 holds 78.8%, width 0.504
+  offense mean miss today: 0.15513
+  coverage candidate, side o: q10-q90 holds 80.4%, width 0.503
+  coverage candidate, side d: q10-q90 holds 78.8%, width 0.503
+  offense mean miss candidate: 0.15420
+planted check, planted 0.1 sd: made-up seat +1.42% (90% +0.56 to +2.27)
+planted check, nothing planted: made-up seat -0.03% (90% -0.13 to +0.06)

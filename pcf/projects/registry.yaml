@@ -1072,7 +1072,7 @@ projects:
     depends_on: [voe, qb-talent, line-play, dline-play, availability, elo]
     summary: "What every player is worth, in points and wins, in one currency across positions (the CEO, 2026-12-13: \"the next thing that I want to work on is the wins above replacement model\"). Pitch A of docs/COMPLEX_METHODS.md (pcf/complex-methods): credited values turned into points through a team model, checked by knockouts (the matched-absence design should find a team losing about what a missing player was worth), movers and unannounced absences; two of three designs must agree. Joins VOE's job values (F440-F443), qb-talent's points, the line ratings, availability, I603/F633 and replacement level (F445). Go 70%; used downstream 40%."
     brief: projects/war/BRIEF.md
-    history_runs: {1: a8774897749247efa568f2b4e8a69108}  # no MLflow model; decision 0033
+    history_runs: {1: a8774897749247efa568f2b4e8a69108, 2: 213ff20814184e2096ec34508389266b, 3: f07611da7c6c4e3b8dd8b426a8f668ac, 4: f355aac502b140ff9c11204f0dc7cb70}  # no MLflow model; decision 0033. 2 (quarterback's seat), 3 (voe 3), 4 (both): candidates nothing reads (decision 0118)
     interface:
       inputs: "play.pbp, on-field participation (ratings, completed seasons), snap counts, weekly rosters, team_game, draft picks, contracts (tests only; none in WAR); voe/job_values v1, elo/margin (history_runs); 2016-2024, the 2025 vault closed"
       outputs: "outputs/war/<run_id>/: history.parquet (player-season rates, season and forward points, multiplier, next season mean q10 q50 q90), units.parquet (unit-game columns uv0, std, Pv, Pg, P820, Pgu; mean q10 q50 q90), board.parquet, multipliers.parquet"

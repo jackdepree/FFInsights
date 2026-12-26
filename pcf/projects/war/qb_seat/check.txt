@@ -1,0 +1,11 @@
+expected starter is the listed starter in 93.2% of 4,222 team-games
+unit-game target against raw play-by-play (offense): largest difference 1.1e-16 over 4,222 rows
+predictors against today's saved units: Pv 2.2e-16, Pg 1.1e-16, P820 1.4e-17, Pgu 1.7e-16
+PART 1 offense, expected starter: +1.18% (90% +0.79 to +1.56)
+  seasons 2020 +0.44 2021 +0.79 2022 +0.87 2023 +1.29 2024 +2.41
+  beats 19 of 19 shuffled copies (best +0.01%)
+  listed starter: +1.60% (90% +0.98 to +2.21)
+PART 2 version 3 against today, both sides: -0.005% (90% -0.009 to -0.001)
+ALL TOGETHER, both sides: +0.566% (90% +0.371 to +0.761)
+ALL TOGETHER, offense: +1.182% (90% +0.794 to +1.571)
+PART 3 qb-talent against WAR's own: -2.0% (90% -6.6 to +2.2); 213 pairs

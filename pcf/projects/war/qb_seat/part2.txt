@@ -1,0 +1,54 @@
+job_values 1 -> 3: rows 59,677 and 59,677, matched 59,677
+  changed points by job: back 0/4,728 (r 1.00), cover 0/8,859 (r 1.00), line 0/2,786 (r 1.00), qb 0/1,541 (r 1.00), receiver 0/6,678 (r 1.00), run_d 8,624/9,006 (r 0.69), rush 0/8,859 (r 1.00), unit 0/17,220 (r 1.00)
+
+shipped forecast: squared error version 3 removes from version 1's, 2020-2024
+  both sides: teams -0.005% (90% -0.009 to -0.001); weeks -0.005% (90% -0.009 to -0.001)
+  offense: teams -0.000% (90% -0.005 to +0.005); weeks -0.000% (90% -0.004 to +0.004)
+  defense: teams -0.009% (90% -0.015 to -0.004); weeks -0.009% (90% -0.016 to -0.003)
+  by season, both sides: 2018 +0.256 2019 +0.004 2020 -0.009 2021 -0.008 2022 +0.002 2023 -0.006 2024 -0.003
+  against the unit's own rate alone, 2018-2024: version 1 +1.107% (90% +0.551 to +1.645); version 3 +1.140% (90% +0.611 to +1.661)
+
+VOE's projection beside the unit's own rate: squared error version 3 removes from version 1's, 2020-2024
+  both sides: teams -0.011% (90% -0.017 to -0.005); weeks -0.011% (90% -0.016 to -0.005)
+  offense: teams -0.003% (90% -0.010 to +0.007); weeks -0.003% (90% -0.008 to +0.003)
+  defense: teams -0.018% (90% -0.025 to -0.010); weeks -0.018% (90% -0.027 to -0.009)
+  by season, both sides: 2018 -0.008 2019 -0.004 2020 -0.013 2021 -0.012 2022 -0.007 2023 -0.011 2024 -0.009
+  against the unit's own rate alone, 2018-2024: version 1 +0.222% (90% +0.035 to +0.390); version 3 +0.213% (90% +0.029 to +0.381)
+planted 0.1 sd of (new - old forecast): version 3 -0.007% (90% -0.015 to +0.001)
+  coverage version 1: q10-q90 holds 79.3%
+  coverage version 3: q10-q90 holds 79.3%
+
+ratings and next-season ranges, largest change: 1.8e-13 over 6 columns
+2024 board: 1154 and 1154 players, matched 1154; largest change war_forward 1.0e-15, war_season 0.0e+00
+by position: players, rank agreement war_forward, voe_war, old voe top 10 still top 10, voe_war total old -> new, sd, disagreement flags
+  DB: 237, 1.000, 0.970, 10, +15.2 -> +14.2 MOVED, 0.121 -> 0.119, 58 -> 59
+  DL: 212, 1.000, 0.958, 10, +17.4 -> +12.5 MOVED, 0.145 -> 0.110, 8 -> 10
+  LB: 152, 1.000, 0.962, 9, +13.6 -> +10.6 MOVED, 0.153 -> 0.114, 11 -> 11
+  OL: 220, 1.000, 1.000, 10, +0.0 -> +0.0, 0.000 -> 0.000, 44 -> 44
+  QB: 46, 1.000, 1.000, 10, +13.8 -> +13.8, 1.505 -> 1.505, 1 -> 1
+  RB: 67, 1.000, 1.000, 10, -12.4 -> -12.4, 0.447 -> 0.447, 17 -> 17
+  TE: 80, 1.000, 1.000, 10, +19.9 -> +19.9, 0.360 -> 0.360, 10 -> 10
+  WR: 140, 1.000, 1.000, 10, +68.4 -> +68.4, 0.582 -> 0.582, 8 -> 8
+ten biggest risers by voe_war rank within position:
+  John Jenkins (DL) 191 -> 122; -0.04 -> +0.02 wins; WAR's own +0.07
+  Demario Davis (LB) 131 -> 77; -0.03 -> +0.04 wins; WAR's own +0.21
+  Mazi Smith (DL) 194 -> 148; -0.04 -> +0.00 wins; WAR's own -0.00
+  Tremaine Edmunds (LB) 127 -> 83; -0.02 -> +0.03 wins; WAR's own +0.26
+  Bobby Brown III (DL) 189 -> 145; -0.03 -> +0.00 wins; WAR's own -0.05
+  Jonathan Bullard (DL) 101 -> 60; +0.05 -> +0.08 wins; WAR's own +0.10
+  Geno Stone (DB) 149 -> 112; +0.01 -> +0.04 wins; WAR's own +0.18
+  Tyrann Mathieu (DB) 164 -> 128; +0.00 -> +0.03 wins; WAR's own +0.10
+  Germaine Pratt (LB) 128 -> 92; -0.02 -> +0.03 wins; WAR's own +0.20
+  D.J. Jones (DL) 164 -> 130; -0.01 -> +0.01 wins; WAR's own +0.06
+ten biggest fallers by voe_war rank within position:
+  Braden Fiske (DL) 52 -> 159; +0.13 -> -0.00 wins; WAR's own +0.25
+  Roger McCreary (DB) 92 -> 195; +0.07 -> -0.02 wins; WAR's own +0.02
+  Jeremy Chinn (DB) 78 -> 171; +0.09 -> -0.00 wins; WAR's own +0.06
+  Budda Baker (DB) 94 -> 168; +0.07 -> -0.00 wins; WAR's own -0.03
+  Andru Phillips (DB) 116 -> 184; +0.04 -> -0.01 wins; WAR's own -0.03
+  Nick Cross (DB) 119 -> 183; +0.04 -> -0.01 wins; WAR's own -0.04
+  Preston Smith (DL) 112 -> 173; +0.04 -> -0.01 wins; WAR's own +0.11
+  Donovan Wilson (DB) 68 -> 117; +0.11 -> +0.04 wins; WAR's own +0.11
+  Dante Stills (DL) 122 -> 164; +0.03 -> -0.01 wins; WAR's own +0.12
+  Lavonte David (LB) 47 -> 88; +0.12 -> +0.03 wins; WAR's own +0.32
+(after) planted 0.1 sd of what only version 3's Pv carries: version 3 +0.012% (90% +0.006 to +0.018)

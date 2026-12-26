@@ -10,6 +10,7 @@ import pytest
 from pcf.baselines.common import MIN_FLAGGED, fit_shifts, shifts
 from pcf.composites.player_opportunity import qb
 from pcf.experts import qb_starts as Q
+from pcf.experts.war import seat
 
 c = pl.col
 T0 = datetime(2023, 9, 1, tzinfo=UTC)
@@ -118,3 +119,57 @@ def test_the_moments_qb_row_reads_earlier_weeks_only():
     got = qb.moment_row(rows, games, k=2)["carries"][0]
     # his 2 earlier games (4, 6) pulled toward 2022's average QB (3) by 2 / (2 + 2), times 0.5
     assert got == pytest.approx(0.5 * (0.5 * 5 + 0.5 * 3))
+
+
+def _with_depth(pg: pl.DataFrame, depth: dict[str, int]) -> pl.DataFrame:
+    return pg.with_columns(
+        team=pl.lit("A"),
+        position=pl.lit("QB"),
+        depth_position=pl.lit("QB"),
+        depth=c("gsis_id").replace_strict(depth, return_dtype=pl.Int64),
+    )
+
+
+def _expected(starters, pg, weeks, chart=True) -> list[str]:
+    got = Q.expected_starters(_tg(starters), pg, _targets(weeks), chart=chart)
+    return got.sort("moment")["expected"].to_list()
+
+
+def test_the_expected_starter_is_the_last_one_unless_out_and_the_chart_opens_a_season():
+    starters = ["one", "one", "one", "two", "two"]
+    pg = _with_depth(_pg(starters, out_week=4), {"one": 2, "two": 1})
+    # week 1: no game yet, so the depth chart; weeks 2-3: the last starter, chart or not;
+    # week 4: "one" is ruled out; week 5: the last starter again
+    assert _expected(starters, pg, [1, 2, 3, 4, 5]) == ["two", "one", "one", "two", "two"]
+    # without the chart, week 1 has no dropbacks to rank by: the tie goes to the id
+    assert _expected(starters, pg, [1, 2], chart=False) == ["one", "one"]
+
+
+def test_the_expected_starter_never_reads_the_games_own_starter():
+    starters = ["one"] * 4
+    pg = _with_depth(_pg(starters), {"one": 1, "two": 2})
+    swapped = ["one"] * 3 + ["two"]
+    assert _expected(starters, pg, [4]) == _expected(swapped, pg, [4]) == ["one"]
+
+
+def test_a_seats_value_is_the_games_own_row_else_an_earlier_one_else_zero():
+    values = pl.DataFrame(
+        {
+            "game_id": ["g1", "g2", "g3"],
+            "team": "A",
+            "gsis_id": ["one", "one", "two"],
+            "as_of": [_kick(1), _kick(2), _kick(3)],
+            "mean": [1.0, 2.0, 5.0],
+        }
+    )
+    expected = pl.DataFrame(
+        {
+            "game_id": ["g2", "g3", "g4"],
+            "team": "A",
+            "expected": ["one", "one", "nobody"],
+            "moment": [_kick(2), _kick(3), _kick(4)],
+        }
+    )
+    got = seat.value_for(expected, values).sort("moment")["qb"].to_list()
+    # g2 lists him: its own row. g3 lists "two": his latest earlier row. g4: no row at all
+    assert got == [2.0, 2.0, 0.0]
