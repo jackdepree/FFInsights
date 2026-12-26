@@ -1,0 +1,35 @@
+| Change | Check | Star's (or anchor's) own | Minus the others | 90% interval | Seasons up |
+|---|---|---|---|---|---|
+| run | star, same | +0.0002 | +0.0025 | -0.0006 to +0.0056 | 7 of 9 |
+| run | star, package | +0.0004 | +0.0019 | -0.0011 to +0.0050 | 5 of 9 |
+| run | star, nogoal | -0.0006 | +0.0017 | -0.0015 to +0.0049 | 5 of 9 |
+| inside | star, same | -0.0101 | -0.0119 | -0.0180 to -0.0058 | 1 of 9 |
+| inside | star, package | -0.0096 | -0.0116 | -0.0177 to -0.0055 | 1 of 9 |
+| inside | star, nogoal | -0.0064 | -0.0098 | -0.0162 to -0.0033 | 1 of 9 |
+| press | star, same | -0.0134 | -0.0146 | -0.0184 to -0.0107 | 0 of 9 |
+| press | star, package | -0.0131 | -0.0148 | -0.0187 to -0.0110 | 0 of 9 |
+| press | star, nogoal | -0.0140 | -0.0151 | -0.0190 to -0.0111 | 0 of 9 |
+| nohud | star, same | +0.0292 | +0.0072 | +0.0046 to +0.0099 | 9 of 9 |
+| nohud | star, package | +0.0284 | +0.0078 | +0.0051 to +0.0104 | 9 of 9 |
+| nohud | star, nogoal | +0.0266 | +0.0060 | +0.0033 to +0.0088 | 8 of 9 |
+| ttt | star, same | +0.0185 | +0.0142 | +0.0052 to +0.0232 | 7 of 9 |
+| ttt | star, package | +0.0194 | +0.0116 | +0.0027 to +0.0206 | 7 of 9 |
+| ttt | star, nogoal | +0.0159 | +0.0115 | +0.0024 to +0.0206 | 7 of 9 |
+| blitz | star, same | +0.0006 | +0.0114 | +0.0078 to +0.0151 | 9 of 9 |
+| blitz | star, package | +0.0043 | +0.0093 | +0.0057 to +0.0130 | 7 of 9 |
+| blitz | star, nogoal | +0.0027 | +0.0121 | +0.0084 to +0.0159 | 9 of 9 |
+| yds | star, same | +0.2481 | +0.0997 | +0.0478 to +0.1516 | 7 of 9 |
+| yds | starE, same | +0.1513 | +0.0685 | -0.0034 to +0.1403 | 7 of 9 |
+| yds | star, package | +0.2276 | +0.1225 | +0.0708 to +0.1741 | 7 of 9 |
+| yds | starE, package | +0.1562 | +0.0978 | +0.0264 to +0.1691 | 8 of 9 |
+| yds | star, nogoal | +0.1991 | +0.0764 | +0.0217 to +0.1311 | 7 of 9 |
+| yds | starE, nogoal | +0.1194 | +0.0486 | -0.0279 to +0.1250 | 7 of 9 |
+| yds | anchor305, same | +0.3480 | +0.0865 | +0.0123 to +0.1607 | 5 of 9 |
+| yds | anchor315, same | +0.3723 | +0.0965 | +0.0045 to +0.1885 | 5 of 9 |
+| yds | anchor325, same | +0.4501 | +0.1712 | +0.0411 to +0.3013 | 5 of 9 |
+| yds | anchor305, package | +0.2811 | +0.0842 | +0.0102 to +0.1581 | 5 of 9 |
+| yds | anchor315, package | +0.2950 | +0.0822 | -0.0095 to +0.1740 | 5 of 9 |
+| yds | anchor325, package | +0.3642 | +0.1490 | +0.0187 to +0.2793 | 5 of 9 |
+| yds | anchor305, nogoal | +0.2830 | +0.0717 | -0.0070 to +0.1504 | 6 of 9 |
+| yds | anchor315, nogoal | +0.3048 | +0.0820 | -0.0149 to +0.1788 | 5 of 9 |
+| yds | anchor325, nogoal | +0.3977 | +0.1744 | +0.0366 to +0.3122 | 5 of 9 |
