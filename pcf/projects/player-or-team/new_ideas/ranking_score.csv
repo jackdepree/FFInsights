@@ -1,0 +1,13 @@
+set,measure,value,lo,hi,share_of_random_orders_below
+all 15,spearman rule,0.39643,0.17857,0.65000,0.92400
+all 15,"top five minus the rest, rule",0.16141,0.10935,0.21270,
+all 15,spearman claude,0.19930,0.01449,0.53629,0.74800
+all 15,"top five minus the rest, claude",0.12253,0.07766,0.16688,
+all 15,spearman rule minus claude,0.19713,0.01484,0.27803,
+all 15,spearman of random orders,0.01031,-0.43589,0.44304,
+without I1222,spearman rule,0.26154,-0.00681,0.56945,0.79300
+without I1222,"top five minus the rest, rule",0.10051,0.04464,0.14923,
+without I1222,spearman claude,0.02461,-0.20361,0.43631,0.53300
+without I1222,"top five minus the rest, claude",0.06019,0.01177,0.10297,
+without I1222,spearman rule minus claude,0.23693,0.01274,0.33612,
+without I1222,spearman of random orders,0.01593,-0.46374,0.49011,
