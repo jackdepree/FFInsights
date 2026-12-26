@@ -37,7 +37,7 @@ INPUTS = {
     "team_game": ("schedule", "pregame", "result"),
     "draft_pick": ("pick",),
     "contract": ("signed",),
-    "voe/job_values": 1,
+    "voe/job_values": 3,  # run defense on runs only (F1134); war read 1 until version 5
     "elo/margin": 1,
 }
 JOBS_O = ("qb", "back", "receiver")

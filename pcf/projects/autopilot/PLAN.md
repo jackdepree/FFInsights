@@ -71,3 +71,19 @@ The CEO: "How else can we improve the autopilot researcher and where else can we
 - **Then Opus writes a go or no-go,** and the CEO agrees a brief before anything is built, as always.
 - **Stop early** if neither of the first two holds.
 - **Claude's odds:** 35% that a lineman's own gap repeats well enough to use, 20% that `shifts` ends up in WAR.
+
+## What to point it at next (2026-12-26)
+
+The CEO: "What else should we point the autopilot at? Let us continue to dive deeper into voe and war, please."
+
+**Where the values are weakest.** How well a VOE value repeats the next season (2016-2024, players in the top 60% by chances): backs 0.80, quarterbacks 0.75, receivers 0.74, pass rush 0.64, **coverage 0.30, run defense 0.26, and linemen have no value of their own.**
+
+| Order | Target | Why it can work |
+|---|---|---|
+| 1 | **A next-season card for players:** does this stat, beside today's value, forecast his next season? | Hundreds to thousands of player-seasons; the weekly WAR test has too few games to see small gains |
+| 2 | **Coverage, then run defense, then backs' yards after contact (I1245)** on that card | The two weakest values, and the CEO's credit question |
+| 3 | **Matchups:** a good rush against a poor line, good corners against good receivers, beyond both teams' forecasts | The opponent was WAR's big gap (F1180); this asks which part of him |
+| 4 | **WAR's misses again** once the opponent is in (read 2018-2020, test 2021-2024) | The first study paid |
+| 5 | **Weekly player forecasts** (targets, yards) reading VOE and WAR | WAR is built and little reads it |
+
+**The CEO's hunches H377 to H380 go first:** they fit the on/off card. More stats for receivers stay off the list: 22 designs failed (F1013).

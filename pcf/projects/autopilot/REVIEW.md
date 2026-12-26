@@ -35,3 +35,11 @@ Its 12 tests pass here. 0 of 20 noise cards passed, neither known null passed, a
 - **What it decides:** one season's gap is never used for one man. The group result (stars' absences cost pressure) stands. The pooled gap gets one proper test, beside WAR's line value (I1270). If that fails, Shifts closes.
 - **Receivers (I1295, I1299) are one result, not two,** and small: -0.02 points a dropback. It says WAR's and VOE's lists of top receivers pick men whose absence hurts. It doesn't improve either forecast by itself.
 - **The kit's position fix works:** random labels now average zero on all four outcomes.
+
+## Fourth round (d9db6877), 2026-12-26
+
+- **Shifts is parked.** The pooled test can't see a 0.3% gain (0 of 40), so its answer wasn't opened. That is "can't tell", not "false".
+- **The bundle couldn't be seen either** (2%). WAR's 32 teams a week are too few rows for gains this small, joined or not. Bundles need bigger pieces or a target with more rows, such as weekly player forecasts.
+- **Recheck: nothing alarming.** 17 of 29 old numbers match. Of the 12 that don't, eight sit after a VOE fix (six of them only likely so), three are a second script a hair off the first, and one isn't traced. F1129's and F1134's "before" numbers can no longer be rebuilt.
+- **WAR's misses paid.** The study read 2018-2020 and pointed at the opponent. Claude tested it on 2021-2024: +5.38% (F1180). The gap was plain once someone looked: the forecast never knew who a unit was playing.
+- **I1277** (the opponent's receivers out) is still open.

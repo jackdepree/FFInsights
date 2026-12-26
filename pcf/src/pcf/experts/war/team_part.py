@@ -74,15 +74,18 @@ def label(board: pl.DataFrame) -> pl.DataFrame:
     return out.with_columns(pl.col("team_part_stat").fill_null(NOT_MEASURED))
 
 
-def write(board_csv: Path, folder: Path) -> tuple[Path, Path]:
-    """Version 2 of the board and its companion table, beside version 1, which is left as it is."""
-    board = label(pl.read_csv(board_csv))
-    out, companion = folder / "board_2024_v2.csv", folder / "team_part_2024.csv"
+def write(board_csv: Path, folder: Path, name: str = "board_2024_v2.csv") -> tuple[Path, Path]:
+    """`board_csv` with the labels, written as `name`, and the companion table."""
+    board = pl.read_csv(board_csv, infer_schema_length=None)
+    board = label(board.drop([k for k in board.columns if k.startswith("team_part_")]))
+    out, companion = folder / name, folder / "team_part_2024.csv"
     board.write_csv(out, float_precision=3)
     table().write_csv(companion, float_precision=2)
     return out, companion
 
 
 if __name__ == "__main__":
+    from pcf.experts.war.run import BOARD
+
     build = Path(__file__).resolve().parents[4] / "projects" / "war" / "build"
-    print(*write(build / "board_2024.csv", build))
+    print(*write(build / BOARD, build, BOARD))

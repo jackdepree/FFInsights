@@ -1,0 +1,13 @@
+Planted check, the expected size (95% against 60% kept) found: 0.65
+DECIDES, sacks and hits against short-run tackles: 334 moves, 1124 stays
+  kept share: pass rush 0.84, run stopping 0.94, difference -0.09 (-0.42 to +0.22)
+  correlation: {'P moved': 0.48, 'P stayed': 0.61, 'R moved': 0.34, 'R stayed': 0.37}
+edge: 206 moves, 679 stays
+  kept share: pass rush 0.94, run stopping 1.13, difference -0.19 (-0.65 to +0.24)
+  correlation: {'P moved': 0.54, 'P stayed': 0.62, 'R moved': 0.36, 'R stayed': 0.34}
+interior: 128 moves, 445 stays
+  kept share: pass rush 0.47, run stopping 0.74, difference -0.26 (-0.73 to +0.26)
+  correlation: {'P moved': 0.3, 'P stayed': 0.57, 'R moved': 0.32, 'R stayed': 0.4}
+VOE job values: 334 moves, 1124 stays
+  kept share: pass rush 0.79, run stopping 1.09, difference -0.30 (-0.83 to +0.14)
+  correlation: {'P moved': 0.43, 'P stayed': 0.59, 'R moved': 0.28, 'R stayed': 0.27}
