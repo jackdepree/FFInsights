@@ -8,6 +8,6 @@ min_chances: {snap_share: 0.1, next_snap_share: 0.001}
 position: position
 movers: moved
 model: {by: position}
-seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+seasons: {train_from: 2017, test: [2019, 2020, 2021, 2022, 2023], exam: []}
 effect: 0.02
 odds: {claude: 0.15, middle: 0.02, range: [-0.005, 0.03], known: true}
