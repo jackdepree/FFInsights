@@ -1,0 +1,142 @@
+test,reading,term,estimate,lo,hi,pairs,players,first_season
+H347,"deciding weights, cush",a_cush,0.1164,-0.0243,0.2508,172,122,2016
+H347,"deciding weights, cush",b_cush,0.1518,0.0286,0.2888,172,122,2016
+H347,plain correlation with y_cush,a_cush,0.1066,-0.0359,0.2290,172,122,2016
+H347,plain correlation with y_cush,b_cush,0.1442,0.0211,0.2764,172,122,2016
+H347,"team-mates the season before he arrived, cush",a_cush,0.0974,-0.0451,0.2279,172,122,2016
+H347,"team-mates the season before he arrived, cush",p_cush,0.0641,-0.0607,0.1899,172,122,2016
+H347,"both team-mate seasons, cush",a_cush,0.1112,-0.0294,0.2455,172,122,2016
+H347,"both team-mate seasons, cush",b_cush,0.1448,0.0138,0.2855,172,122,2016
+H347,"both team-mate seasons, cush",p_cush,0.0333,-0.0954,0.1645,172,122,2016
+H347,"coverage rows, without coverage, cush",a_cush,0.0917,-0.0527,0.2409,147,105,2017
+H347,"coverage rows, without coverage, cush",b_cush,0.1977,0.0762,0.3339,147,105,2017
+H347,"with man share and depth, cush",a_cush,0.0656,-0.0755,0.2050,147,105,2017
+H347,"with man share and depth, cush",b_cush,0.2453,0.1295,0.3746,147,105,2017
+H347,"with man share and depth, cush",man,0.0335,-0.0756,0.1499,147,105,2017
+H347,"with man share and depth, cush",depth,-0.3650,-0.5142,-0.2099,147,105,2017
+H347,"with man share and depth, cush",new team minus own,0.1798,0.0372,0.3338,147,105,2017
+H347,reliability (split weeks),a_cush,0.2022,,,172,122,2016
+H347,reliability (split weeks),b_cush,0.5975,,,172,122,2016
+H347,"noise-corrected, cush",a_cush,0.6262,-0.4927,3.2223,172,122,2016
+H347,"noise-corrected per true SD, cush",a_cush,0.2815,-0.2215,1.4488,172,122,2016
+H347,"noise-corrected, cush",b_cush,0.3091,0.0167,0.9583,172,122,2016
+H347,"noise-corrected per true SD, cush",b_cush,0.2389,0.0129,0.7408,172,122,2016
+H347,"noise-corrected, cush",new team minus own,-0.3171,-2.3529,0.6828,172,122,2016
+H347,"deciding weights, sep",a_sep,0.3571,0.2124,0.5063,172,122,2016
+H347,"deciding weights, sep",b_sep,-0.1009,-0.1945,-0.0053,172,122,2016
+H347,plain correlation with y_sep,a_sep,0.3564,0.2213,0.4841,172,122,2016
+H347,plain correlation with y_sep,b_sep,-0.0986,-0.1953,-0.0023,172,122,2016
+H347,"team-mates the season before he arrived, sep",a_sep,0.3550,0.2076,0.5042,172,122,2016
+H347,"team-mates the season before he arrived, sep",p_sep,0.0440,-0.0660,0.1528,172,122,2016
+H347,"both team-mate seasons, sep",a_sep,0.3547,0.2075,0.5043,172,122,2016
+H347,"both team-mate seasons, sep",b_sep,-0.1234,-0.2246,-0.0222,172,122,2016
+H347,"both team-mate seasons, sep",p_sep,0.0790,-0.0388,0.1965,172,122,2016
+H347,"coverage rows, without coverage, sep",a_sep,0.3293,0.1799,0.4876,147,105,2017
+H347,"coverage rows, without coverage, sep",b_sep,-0.1094,-0.2079,-0.0109,147,105,2017
+H347,"with man share and depth, sep",a_sep,0.2083,0.0282,0.3880,147,105,2017
+H347,"with man share and depth, sep",b_sep,-0.0536,-0.1581,0.0441,147,105,2017
+H347,"with man share and depth, sep",man,-0.0410,-0.1575,0.0624,147,105,2017
+H347,"with man share and depth, sep",depth,-0.3410,-0.5216,-0.1333,147,105,2017
+H347,"with man share and depth, sep",new team minus own,-0.2619,-0.4816,-0.0517,147,105,2017
+H347,reliability (split weeks),a_sep,0.5804,,,172,122,2016
+H347,reliability (split weeks),b_sep,0.5885,,,172,122,2016
+H347,"noise-corrected, sep",a_sep,0.6160,0.3504,0.9729,172,122,2016
+H347,"noise-corrected per true SD, sep",a_sep,0.4693,0.2670,0.7412,172,122,2016
+H347,"noise-corrected, sep",b_sep,-0.1744,-0.3710,0.0014,172,122,2016
+H347,"noise-corrected per true SD, sep",b_sep,-0.1338,-0.2846,0.0010,172,122,2016
+H347,"noise-corrected, sep",new team minus own,-0.7904,-1.2160,-0.4954,172,122,2016
+H347,noise-corrected,"gap, cushion over separation",0.4733,-1.4975,1.6470,172,122,2016
+H347,old separation alone,a_sep,0.0738,-0.0507,0.2049,172,122,2016
+H347,own cushion and own separation,a_cush,0.0945,-0.0531,0.2282,172,122,2016
+H347,own cushion and own separation,a_sep,0.0515,-0.0711,0.1895,172,122,2016
+H347,with team-mates and own separation,a_cush,0.1073,-0.0451,0.2438,172,122,2016
+H347,with team-mates and own separation,b_cush,0.1484,0.0229,0.2866,172,122,2016
+H347,with team-mates and own separation,a_sep,0.0375,-0.0817,0.1751,172,122,2016
+H348,carries to a new team,tackles,0.4097,0.2801,0.5222,234,158,2018
+H348,carries to a new team,other,0.4697,0.3426,0.5769,234,158,2018
+H348,carries to a new team,sack,0.1286,0.0112,0.2344,234,158,2018
+H348,carries to a new team,tfl,0.1775,0.0609,0.2888,234,158,2018
+H348,carries to a new team,big,0.2468,0.1347,0.3524,234,158,2018
+H348,carries to a new team,tackles thinned to a sack's rarity (mean),0.0906,0.0550,0.1261,234,158,2018
+H348,across the thinnings (5th to 95th),tackles thinned,0.0887,-0.0209,0.1958,234,158,2018
+H348,plain correlation with next big plays,x_big,0.3091,0.2341,0.3804,952,325,2018
+H348,plain correlation with next big plays,x_press,0.3749,0.3037,0.4383,952,325,2018
+H348,plain correlation with next big plays,x_other,-0.1398,-0.1967,-0.0812,952,325,2018
+H348,plain correlation with next big plays,x_near,-0.0587,-0.1139,-0.0016,952,325,2018
+H348,plain correlation with next big plays,x_far,-0.1622,-0.2198,-0.1035,952,325,2018
+H348,"deciding weights, part 1",x_big,0.1209,0.0499,0.1868,952,325,2018
+H348,"deciding weights, part 1",x_press,0.2896,0.2245,0.3526,952,325,2018
+H348,"deciding weights, part 1",x_other,-0.0626,-0.1087,-0.0157,952,325,2018
+H348,"deciding weights, part 2",x_big,0.1150,0.0436,0.1816,952,325,2018
+H348,"deciding weights, part 2",x_press,0.2898,0.2257,0.3524,952,325,2018
+H348,"deciding weights, part 2",x_near,0.0113,-0.0367,0.0613,952,325,2018
+H348,"deciding weights, part 2",x_far,-0.0870,-0.1364,-0.0402,952,325,2018
+H348,run plays only,other tackles add,-0.0703,-0.1160,-0.0249,952,325,2018
+H348,run plays only,near over far,0.1196,0.0412,0.2050,952,325,2018
+H348,pass plays only,other tackles add,0.0182,-0.0313,0.0660,952,325,2018
+H348,pass plays only,near over far,0.0004,-0.0743,0.0723,952,325,2018
+H348,linemen only,other tackles add,-0.0834,-0.1513,-0.0169,385,126,2018
+H348,linemen only,near over far,0.0772,-0.0554,0.2189,385,126,2018
+H348,edge only,other tackles add,-0.0449,-0.1054,0.0135,567,199,2018
+H348,edge only,near over far,0.1211,0.0192,0.2213,567,199,2018
+H348,"per tackle, not per standard deviation",near minus far (big plays per tackle),0.0555,0.0101,0.1033,952,325,2018
+H349,deciding weights,x_rprr,0.4391,0.3581,0.5175,853,299,2016
+H349,deciding weights,x_share,0.2354,0.1631,0.3039,853,299,2016
+H349,plain correlation,x_share,0.5876,0.5384,0.6298,853,299,2016
+H349,plain correlation,x_rprr,0.6279,0.5804,0.6688,853,299,2016
+H349,plain correlation,x_share minus x_rprr,-0.0403,-0.0702,-0.0120,853,299,2016
+H349,"gain in squared error, season by season (share of it)",x_share,0.0313,0.0109,0.0504,853,299,2016
+H349,targets per pass play in the base,x_rprr,0.5764,0.4656,0.6886,853,299,2016
+H349,targets per pass play in the base,x_tprr,-0.2252,-0.3636,-0.1002,853,299,2016
+H349,targets per pass play in the base,x_share,0.3217,0.2357,0.4066,853,299,2016
+H349,gain in squared error over targets per pass play too,x_share,0.0402,0.0185,0.0612,853,299,2016
+H349,running backs,x_rprr,0.5698,0.4348,0.6843,199,88,2016
+H349,running backs,x_share,-0.0071,-0.1671,0.1293,199,88,2016
+H349 running backs,plain correlation,x_share,0.3917,0.2117,0.5171,199,88,2016
+H349 running backs,plain correlation,x_rprr,0.5648,0.4398,0.6525,199,88,2016
+H349 running backs,plain correlation,x_share minus x_rprr,-0.1731,-0.2730,-0.0957,199,88,2016
+H349 running backs,"gain in squared error, season by season (share of it)",x_share,-0.0117,-0.0180,-0.0044,199,88,2016
+H349,movers,x_rprr,0.2729,0.0921,0.4534,174,124,2016
+H349,movers,x_share,0.2678,0.0898,0.4369,174,124,2016
+H349 movers,plain correlation,x_share,0.4840,0.3604,0.5862,174,124,2016
+H349 movers,plain correlation,x_rprr,0.4850,0.3762,0.5822,174,124,2016
+H349 movers,plain correlation,x_share minus x_rprr,-0.0011,-0.0699,0.0673,174,124,2016
+H349 movers,"gain in squared error, season by season (share of it)",x_share,0.0250,-0.0220,0.0715,174,124,2016
+H349,stayers,x_rprr,0.4640,0.3736,0.5534,679,273,2016
+H349,stayers,x_share,0.2307,0.1465,0.3127,679,273,2016
+H349 stayers,plain correlation,x_share,0.6033,0.5510,0.6459,679,273,2016
+H349 stayers,plain correlation,x_rprr,0.6493,0.5997,0.6914,679,273,2016
+H349 stayers,plain correlation,x_share minus x_rprr,-0.0460,-0.0783,-0.0134,679,273,2016
+H349 stayers,"gain in squared error, season by season (share of it)",x_share,0.0313,0.0075,0.0546,679,273,2016
+H350,deciding weights,x_sack,0.0106,-0.0780,0.0911,952,325,2018
+H350,deciding weights,x_hit,0.3287,0.2582,0.4051,952,325,2018
+H350,plain correlation,x_hit,0.3364,0.2675,0.3982,952,325,2018
+H350,plain correlation,x_sack,0.2492,0.1727,0.3216,952,325,2018
+H350,plain correlation,x_hit minus x_sack,0.0872,0.0505,0.1257,952,325,2018
+H350,"gain in squared error, season by season (share of it)",x_hit,0.0522,0.0296,0.0752,952,325,2018
+H350,hits without sacks,x_sack,0.1953,0.1252,0.2606,952,325,2018
+H350,hits without sacks,x_hit_nosack,0.2275,0.1767,0.2821,952,325,2018
+H350,play-by-play hit credit only,x_sack,0.0304,-0.0561,0.1085,952,325,2018
+H350,play-by-play hit credit only,x_hit_pbp,0.3113,0.2425,0.3835,952,325,2018
+H350,pressure rate in the base,x_sack,-0.0320,-0.1166,0.0460,952,325,2018
+H350,pressure rate in the base,x_press,0.3361,0.2271,0.4423,952,325,2018
+H350,pressure rate in the base,x_hit,0.0681,-0.0380,0.1805,952,325,2018
+H350,gain in squared error over pressure rate too,x_hit,0.0013,-0.0022,0.0049,952,325,2018
+H350,linemen only,x_sack,0.0236,-0.1164,0.1506,385,126,2018
+H350,linemen only,x_hit,0.3957,0.2813,0.5058,385,126,2018
+H350 linemen,plain correlation,x_hit,0.4138,0.3189,0.4963,385,126,2018
+H350 linemen,plain correlation,x_sack,0.3265,0.2082,0.4309,385,126,2018
+H350 linemen,plain correlation,x_hit minus x_sack,0.0873,0.0314,0.1502,385,126,2018
+H350 linemen,"gain in squared error, season by season (share of it)",x_hit,0.0710,0.0306,0.1107,385,126,2018
+H350,edge only,x_sack,0.0063,-0.1010,0.0995,567,199,2018
+H350,edge only,x_hit,0.2942,0.1977,0.3944,567,199,2018
+H350 edge,plain correlation,x_hit,0.2987,0.2077,0.3787,567,199,2018
+H350 edge,plain correlation,x_sack,0.2141,0.1164,0.2984,567,199,2018
+H350 edge,plain correlation,x_hit minus x_sack,0.0846,0.0376,0.1335,567,199,2018
+H350 edge,"gain in squared error, season by season (share of it)",x_hit,0.0415,0.0131,0.0690,567,199,2018
+H350,team defenses,x_sack,0.0752,-0.1241,0.2504,192,32,2018
+H350,team defenses,x_hit,0.0943,-0.0984,0.2790,192,32,2018
+H350 team defenses,plain correlation,x_hit,0.1451,-0.0379,0.3032,192,32,2018
+H350 team defenses,plain correlation,x_sack,0.1389,-0.0408,0.2993,192,32,2018
+H350 team defenses,plain correlation,x_hit minus x_sack,0.0062,-0.1017,0.1084,192,32,2018
+H350 team defenses,"gain in squared error, season by season (share of it)",x_hit,-0.0023,-0.0242,0.0172,192,32,2018
