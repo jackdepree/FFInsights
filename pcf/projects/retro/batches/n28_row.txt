@@ -1,0 +1,10 @@
+I961/I1060. board rows 5,147; QB games read 9,250 (262 quarterbacks, every one with a QB roster row)
+  this run without the row against the saved published forecast: mean absolute difference 0.000 yards (five seeds averaged here)
+  as wired beside N27's lined row, 2019-2024: -0.19% (90% -0.81 to +0.38)
+  2019-2024, 3,413 rows, squared error removed: +2.60% (90% +1.45 to +3.69); seasons 19:+4.83 20:-0.73 21:+2.22 22:+5.02 23:-0.28 24:+3.98; negative 2 of 6
+  2019-2024: range score removed +1.40% (90% +0.72 to +2.06); 80% range coverage 78.9% -> 79.4%
+  19 shuffled copies (carries moved among QBs of the week): best +0.03%, mean -0.05%: beats all
+  earlier 2017-2018, 1,058 rows: +3.33% (90% +1.60 to +5.24); seasons 17:+4.71 18:+2.20; negative 0 of 2
+  2017-2018: range score removed +5.54% (90% +4.02 to +7.07); 80% range coverage 72.9% -> 75.7%
+  planted 2%: the twin adds +2.87% (90% +2.05 to +3.75)
+  nothing planted: the twin adds -0.00% (90% -0.09 to +0.09)

@@ -52,7 +52,7 @@ from pcf.experts.qb_talent import inseason as I
 from pcf.experts.qb_talent import value as V
 
 c = pl.col
-MODEL, VERSION = "qb-talent", "v2"  # v2: the CEO's spot-check (2026-11-30), calls 43-44
+MODEL, VERSION = "qb-talent", "v3"  # v2: the CEO's spot-check (calls 43-44); v3: the offset in two bins (I247)
 STD = ["as_of", "quantity", "mean", "q10", "q50", "q90", "model", "model_version", "run_id", "train_end", "cadence"]
 # the CEO's product rule and the map's corners, as the card shows them
 LUCK = {"interception", "int_not_worthy", "fumble_lost"}

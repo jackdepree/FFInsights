@@ -93,3 +93,26 @@ def weighted_quantiles(x: np.ndarray, w: np.ndarray, levels: Sequence[float]) ->
     x, w = x[order], w[order]
     cum = np.cumsum(w) / w.sum()
     return [float(x[min(np.searchsorted(cum, q), len(x) - 1)]) for q in levels]
+
+
+# ---------------------------------------------------------------- flat shifts on flagged rows
+MIN_FLAGGED = 10  # training rows a flag needs before its shift is fitted
+
+
+def fit_shifts(train: pl.DataFrame, resid: np.ndarray, flags: Sequence[str]) -> dict[str, float]:
+    """For each 0/1 column in `flags`, the flagged training rows' weighted mean miss (0 with
+    fewer than `MIN_FLAGGED` of them): a forecast's known lean in one situation."""
+    out = {}
+    for flag in flags:
+        on = train[flag].fill_null(0.0).to_numpy() > 0
+        w = train["weight"].to_numpy()[on]
+        out[flag] = float(np.average(resid[on], weights=w)) if on.sum() >= MIN_FLAGGED else 0.0
+    return out
+
+
+def shifts(rows: pl.DataFrame, fitted: dict[str, float]) -> np.ndarray:
+    """Each row's total shift: the sum of its flags' fitted shifts."""
+    total = np.zeros(rows.height)
+    for flag, value in fitted.items():
+        total += value * rows[flag].fill_null(0.0).to_numpy()
+    return total

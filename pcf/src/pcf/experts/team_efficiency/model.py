@@ -24,7 +24,7 @@ from typing import Any, ClassVar
 import numpy as np
 import polars as pl
 
-from pcf.baselines.common import fit_offsets, with_ranges
+from pcf.baselines.common import fit_offsets, fit_shifts, shifts, with_ranges
 from pcf.core.contract import Expert
 from pcf.experts.team_efficiency import features as F
 
@@ -36,6 +36,12 @@ BELOW = {"usual": ("league",), "ridge": ("usual", "league"), "change": ("ridge",
 # The champion carries the published ratings for higher layers: every play, counted equally (the
 # CEO, 2026-11-13), with P3's weaker pull on offense (the CEO, 2026-11-14); defense is `ridge`
 PUBLISHER = ("off", "next3", "change")
+# A flat shift on flagged rows of a champion's forecast, fit on the training rows (night batch N28,
+# decision 0121). The published ratings don't move.
+SHIFTS: dict[tuple[str, str, str], tuple[str, ...]] = {
+    ("def", "next3", "ridge"): ("coach_new",),  # I41
+    ("off", "next3", "change"): ("qb_changed",),  # I54
+}
 
 
 class _Efficiency(Expert):
@@ -48,6 +54,7 @@ class _Efficiency(Expert):
     side: ClassVar[str]
     horizon: ClassVar[str]
     rung: ClassVar[str]
+    shift_on: ClassVar[tuple[str, ...]] = ()
 
     def features(self, view, games: pl.DataFrame) -> pl.DataFrame:
         return F.at_moment(view, games)
@@ -71,18 +78,22 @@ class _Efficiency(Expert):
         sw = np.sqrt(w)
         beta = np.linalg.lstsq(x * sw[:, None], y * sw, rcond=None)[0]
         by = list(self.groups)
-        resid = train.select(*by, "weight").with_columns(resid=pl.Series(y - x @ beta))
-        return {"beta": beta, "offsets": fit_offsets(resid, by)}
+        fitted = fit_shifts(train, y - x @ beta, self.shift_on)
+        miss = y - x @ beta - shifts(train, fitted)
+        resid = train.select(*by, "weight").with_columns(resid=pl.Series(miss))
+        return {"beta": beta, "shifts": fitted, "offsets": fit_offsets(resid, by)}
 
     def predict(self, model: dict[str, Any], rows: pl.DataFrame) -> pl.DataFrame:
         by = list(self.groups)
-        out = rows.select(*F.KEYS, *by).with_columns(mean=pl.Series(self._x(rows) @ model["beta"]))
+        mean = self._x(rows) @ model["beta"] + shifts(rows, model["shifts"])
+        out = rows.select(*F.KEYS, *by).with_columns(mean=pl.Series(mean))
         return with_ranges(out, model["offsets"], by).drop(by)
 
     def explain(self, model: dict[str, Any]) -> dict[str, Any]:
         names = ["intercept"] + ([] if self.rung == "league" else ["own", "opp", "home"])
         return {
             "coefficients": dict(zip(names, map(float, model["beta"]), strict=True)),
+            "shifts": model["shifts"],
             "offsets": model["offsets"].to_dicts(),
         }
 
@@ -96,6 +107,7 @@ def _make(side: str, horizon: str, rung: str, below: list[type[Expert]]) -> type
         "horizon": horizon,
         "rung": rung,
         "groups": (f"left_{horizon}",),
+        "shift_on": SHIFTS.get((side, horizon, rung), ()),
         "variant": variant,
         "quantity": f"{side}_epa_{horizon}",
         "baselines": classmethod(lambda cls, b=tuple(below): list(b)),

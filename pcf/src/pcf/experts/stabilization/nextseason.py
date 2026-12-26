@@ -32,6 +32,10 @@ from pcf.validation import stabilize as S
 
 c = pl.col
 ALPHAS = np.logspace(-3, 3, 13)
+# Rates whose own m1 takes a constant per position in the next-season rungs (I185, night batch
+# N28). Only the target's own m1: the other rates' m1 as inputs stay pooled, the form tested.
+PER_POSITION = ("tgt_per_cov",)
+POSITION_ROWS = 60  # player-seasons a position needs for its own k
 
 
 def season_m1(
@@ -51,6 +55,29 @@ def season_m1(
                 n=c("den"), k=pl.lit(f["k"]), sigma2=pl.lit(f["sigma2"]), tau2=pl.lit(f["tau2"])
             ).with_columns(m1=S.shrink_expr("x", "n", "k"))
         )
+    return pl.concat(out)
+
+
+def position_m1(
+    pooled: pl.DataFrame, rows: pl.DataFrame, games: pl.DataFrame, ent: str = "gsis_id",
+    cls: str = "pos",
+) -> pl.DataFrame:  # fmt: skip
+    """`season_m1`'s frame with k fit within each class (seasons up to the row's), the pooled k
+    where a class has under `POSITION_ROWS` player-seasons."""
+    out = []
+    for s in sorted(pooled["season"].unique().to_list()):
+        a = pooled.filter(c("season") == s)
+        ks = {}
+        for v in a[cls].unique().to_list():
+            rp = rows.filter((c(cls) == v) & (c("season") <= s))
+            k = float(a["k"][0])
+            if R.centred(rp, cls).height >= POSITION_ROWS:
+                gp = games.filter(c(ent).is_in(rp[ent].unique().implode()))
+                f = R.fit_k(rp, gp, s, ent, cls)
+                k = f["k"] if np.isfinite(f["k"]) and f["k"] > 0 else k
+            ks[v] = k
+        a = a.with_columns(k=c(cls).replace_strict(ks, return_dtype=pl.Float64))
+        out.append(a.with_columns(m1=S.shrink_expr("x", "n", "k")))
     return pl.concat(out)
 
 

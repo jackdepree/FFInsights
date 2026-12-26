@@ -1,0 +1,7 @@
+I247: two bins beside today's flat offset (v2). Rows matched 9,506 of 9,506
+  rows that move 1,321, of them backup starts 1,321; on other rows the largest change 1.39e-16
+  backup starts, 2016-2024: +2.39% (+1.05 to +3.63), n 721; seasons [16:+2.4 17:+3.4 18:+3.6 19:+1.7 20:+1.5 21:+0.8 22:+3.9 23:+0.7 24:+4.2]; negative 0 of 9
+  every QB game, 2016-2024: +0.37% (+0.17 to +0.58), n 4821; seasons [16:+0.3 17:+0.5 18:+0.5 19:+0.2 20:+0.3 21:+0.1 22:+0.8 23:+0.1 24:+0.5]; negative 0 of 9
+  backup starts, earlier 2010-2015: -0.07% (-1.65 to +1.38), n 450; seasons [10:+2.9 11:+0.8 12:-2.2 13:-0.6 14:+1.4 15:-4.0]; negative 3 of 6
+  every QB game, earlier 2010-2015: -0.01% (-0.26 to +0.23), n 3122; seasons [10:+0.5 11:+0.1 12:-0.2 13:-0.1 14:+0.2 15:-0.5]; negative 3 of 6
+  19 shuffled copies (which backup was little seen, moved within a season): best +0.33% against +2.57% (the same shift built on v2's misses): beats all

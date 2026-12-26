@@ -1,0 +1,6 @@
+
+I612 2023-2024, beside 4-live-trees: 37,689 plays; squared error removed +0.058% (90% -0.077 to +0.183); seasons 23:-0.052 24:+0.175; negative 1 of 2
+  19 shuffled copies (depth moved between passers of a season): best +0.057%, mean -0.207%: beats all
+  planted (0.3 yards of target depth per yard of the passer's earlier depth): +0.113% (90% -0.081 to +0.291); y moved 0.175 yards on average
+
+I612 earlier 2019-2022, beside the back-history's situation trees: 75,892 plays; squared error removed +0.012% (90% -0.057 to +0.078); seasons 19:-0.067 20:-0.038 21:+0.119 22:+0.027; negative 2 of 4
