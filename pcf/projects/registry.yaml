@@ -1154,7 +1154,7 @@ projects:
   - id: shifts
     name: Shifts (on and off the field)
     phase: 1
-    status: exploring  # 2026-12-26, the CEO: "Yes start with shifts"; 4 cards run, waits for the strategy chat's review
+    status: parked  # 2026-12-26: a lineman's own gap doesn't repeat, and I1270 couldn't be seen; shifts/EXPLORATION.md
     horizon: next
     cadence: [retrospective]
     depends_on: [voe, war, participation-late]

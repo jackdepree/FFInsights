@@ -41,7 +41,7 @@ A star rests and the pressure drops 1.5 points on average (F1190). One man's sea
 - The one-season table counts every lineman-season, not split by anything.
 
 ## What follows
-- **I1270** (his shrunk gap beside WAR's line value) was not run: a gap that doesn't repeat has little to add.
+- **I1270** (the pooled gap beside WAR's line value) got its one test and **can't be seen** (192 team-seasons; a planted +0.3% found 0 of 40 times). Shifts closes. The pooled repeat of +0.08 (0.02 to 0.15) stays a lead: it was seen once, unplanned ([`pooled_repeat.py`](pooled_repeat.py)).
 - The group result (F1190: stars' absences cost pressure) stands. It says something about 80 men together, not about one of them.
 - Untried, if the review wants more: several seasons pooled; run and pass gaps by where he lines up; men who missed whole games.
 
