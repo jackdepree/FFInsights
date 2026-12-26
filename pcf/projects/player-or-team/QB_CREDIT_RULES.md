@@ -85,4 +85,4 @@ Every deciding number was rebuilt in separate code ([`qb_credit_check.py`](qb_cr
 | Patrick Mahomes | 2.7 | 3.0 | 2.6 | 6, 6, 6 |
 | Jalen Hurts | 0.9 | 2.5 | 1.7 | 20, 11, 14 |
 
-**Shipped at full credit** ([decision 0114](../../docs/decisions/0114-war-qb-runs.md)). The numbers in `QB_RUNS.md` included fumbled snaps and are replaced by these. Backs also get all of a run with nothing for the blockers, so H367's answer would touch them too.
+**At half credit since later the same day, the CEO's call.** First shipped at full credit ([decision 0114](../../docs/decisions/0114-war-qb-runs.md)). The numbers in `QB_RUNS.md` included fumbled snaps and are replaced by these. Backs also get all of a run with nothing for the blockers, so H367's answer would touch them too.
