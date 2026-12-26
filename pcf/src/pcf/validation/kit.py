@@ -217,7 +217,7 @@ def walk(
     d: pl.DataFrame, cols: Sequence[str], seasons: Sequence[int], y: str, model: dict
 ) -> pl.DataFrame:
     """Least squares on earlier seasons, one fit per group when the card names one; adds `pred`."""
-    fit = dict(y=y, side=bool(model["side_dummy"]), min_rows=model["min_rows"])
+    fit = dict(y=y, side=bool(model["side_dummy"]), min_rows=model.get("min_rows", 200))
     if not model["by"]:
         return G.walk_forward(d, cols, seasons, **fit)
     d = d.with_row_index("_i")

@@ -29,4 +29,4 @@ Made by `score.py`. "Said" is the average odds written before the test.
 
 2 of 4 passed, said 40%: KIT-I1295 pass (40%), KIT-I1299 pass (30%), SHIFT-S1 fail (35%), SHIFT-S3 fail (55%).
 
-Can't see it (not scored): SHIFT-S2, SHIFT-S4.
+Can't see it (not scored): KIT-I1270, KIT-I1279, SHIFT-S2, SHIFT-S4.
