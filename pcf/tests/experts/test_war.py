@@ -267,3 +267,32 @@ def test_a_split_pass_gives_the_passer_a_share_and_the_receiver_the_rest_and_sac
     assert np.ptp(wr) == pytest.approx(
         0.5 * 60 / 60 * 1.0 * 2, rel=1e-6
     )  # epa 1..3 halved, 60 of 60 plays
+
+
+def test_a_quarterbacks_runs_count_for_him_and_a_fumbled_snap_does_not():
+    rows = []
+    for i in range(3):  # each: 60 sacks at 0, 20 runs at +i, 5 fumbled snaps at -2; a back runs too
+        rows += [(f"q{i}", None, 0.0, 1, 0)] * 60
+        rows += [(None, f"q{i}", float(i), 0, 0)] * 20
+        rows += [(None, f"q{i}", -2.0, 0, 1)] * 5
+        rows += [(None, "b0", 5.0, 0, 0)] * 30
+    plays = pl.DataFrame(
+        rows,
+        schema=["passer_player_id", "rusher_player_id", "epa", "qb_dropback", "aborted_play"],
+        orient="row",
+    ).with_columns(season=pl.lit(2024, pl.Int32), receiver_player_id=pl.lit(None, pl.String))
+    meta = pl.DataFrame(
+        {
+            "pid": ["q0", "q1", "q2", "b0"],
+            "season": [2024] * 4,
+            "side": ["o"] * 4,
+            "grp": ["QB"] * 3 + ["RB"],
+            "n": [80] * 4,
+        }
+    ).with_columns(c("season").cast(pl.Int32))
+    get = lambda r: split.split_rates(plays, meta, 0.5, r).sort("pid")  # noqa: E731
+    assert get(None)["rate_split"].to_list() == [0.0, 0.0, 0.0]
+    whole, half = get(1.0), get(0.5)
+    assert whole["pid"].to_list() == ["q0", "q1", "q2"]
+    assert np.ptp(whole["rate_split"].to_numpy()) == pytest.approx(2 * 20 / 80)
+    assert np.ptp(half["rate_split"].to_numpy()) == pytest.approx(20 / 80)

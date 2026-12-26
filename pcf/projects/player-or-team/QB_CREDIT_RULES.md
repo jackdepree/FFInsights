@@ -34,3 +34,55 @@ The CEO, on Daniels third and Hurts tenth: "I think we might be assigning too mu
 
 ## The board
 The CEO said yes, so the season value counts his runs. Today he gets half of a targeted pass and would get all of a run, while his blockers get nothing. The board is shown with his runs at full and at half credit; H367 decides which is right.
+
+---
+
+# Results (2026-12-25)
+
+Every deciding number was rebuilt in separate code ([`qb_credit_check.py`](qb_credit_check.py)) and agrees closely.
+
+## I1244: a quarterback's run against a back's
+| Same team, season and situation | Points a run, quarterback less back |
+|---|---|
+| **As the rule was written** (4,728 runs) | **-0.17 (-0.22 to -0.13): failed** |
+| **Fumbled snaps out** (4,033 runs) | **+0.13 (+0.10 to +0.15)** |
+| 1 yard to go, sneaks included | +0.22 (+0.16 to +0.28) |
+| Scramble less a back's run | +0.44 (+0.42 to +0.45) |
+| Scramble less his other dropbacks | +0.40 (+0.38 to +0.42) |
+
+- **My rule missed a trap.** The play-by-play books a fumbled snap as the quarterback's run, at -1.8 points each. They aren't runs. I took them out after seeing the first number, so the second is not a pre-registered result. It matches F183 (+0.11).
+- In win chance, fumbled snaps out: +0.36 points of percent a run better than a back's.
+- **Is running bad in general?** For backs, a little: about -0.04 points a play, against +0.02 for a dropback that isn't a scramble. Points added already charges for that, so a poor run lowers his value. A quarterback's runs are the exception.
+- A scramble looks better than it is: the plays where he gets caught are counted as sacks.
+- **A point from running carries into his offense's next season about as well as a point from passing:** 0.36 (0.08 to 0.62) against 0.31 (0.24 to 0.36), 472 pairs.
+
+## The hunches (verdicts proposed)
+| Hunch | The number that decides | By the rules |
+|---|---|---|
+| **H364, credit by depth** | -0.69% (-1.56 to +0.17); quarterbacks -0.31%, receivers -1.07% (-1.96 to -0.22) | **Failed** |
+| **H365, his legs mostly help others** | The total doesn't clear zero, so no share can be read | **Unclear**, leaning failed |
+| **H366, less man coverage** | +0.40 points of man rate (-0.81 to +1.62); below 3 of 19 shuffles | **Failed** |
+
+- **H364:** the reverse table reads -0.29%, and 12 of 19 random tables did better than the CEO's. With made-up seasons where the table is true, the test never said held (8 unclear of 8), but it never said failed either. This tests which split forecasts better; it can't say who deserves the credit on one throw.
+- **H365,** points a game, a running quarterback against a pocket passer on the same team, accuracy held:
+
+| | Same season | Neighboring seasons |
+|---|---|---|
+| His own runs | +0.5 (+0.3 to +0.7) | +0.8 (+0.6 to +1.0) |
+| The backs' runs | +0.1 (-0.2 to +0.4) | +0.5 (+0.2 to +0.8) |
+| Passes and sacks | -1.5 (-2.2 to -0.7) | -0.7 (-1.5 to 0.0) |
+
+  The backs do gain across seasons, as the CEO said (H339's subject, not its test). The passing doesn't. Runners may simply be weaker passers in ways accuracy doesn't show, so this can't prove that legs don't help the passing.
+- **H366:** no season-to-season pattern (2024 +3.3, 2021 -1.2). Spies aren't in the data.
+
+## The 2024 board, passes split 50/50, fumbled snaps out
+| Quarterback | Without runs | Runs at full credit (now) | Runs at half credit | Rank |
+|---|---|---|---|---|
+| Josh Allen | 3.4 | 4.7 | 4.0 | 3, 1, 2 |
+| Lamar Jackson | 3.8 | 4.6 | 4.1 | 1, 2, 1 |
+| Jayden Daniels | 1.9 | 3.7 | 2.8 | 14, 3, 5 |
+| Jared Goff | 3.7 | 3.3 | 3.2 | 2, 4, 3 |
+| Patrick Mahomes | 2.7 | 3.0 | 2.6 | 6, 6, 6 |
+| Jalen Hurts | 0.9 | 2.5 | 1.7 | 20, 11, 14 |
+
+**Shipped at full credit** ([decision 0114](../../docs/decisions/0114-war-qb-runs.md)). The numbers in `QB_RUNS.md` included fumbled snaps and are replaced by these. Backs also get all of a run with nothing for the blockers, so H367's answer would touch them too.

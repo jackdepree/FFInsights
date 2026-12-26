@@ -50,6 +50,8 @@ Recorded as **H364** (the split by depth), **H365** (60-70% is what his legs ope
 - Claude's 40%: not shown. The middle (+1%) was right; 403 pairs can't tell +1% from nothing.
 
 ## As credit for the season: a real hole
+**Replaced 2026-12-25:** these numbers charge fumbled snaps as runs. The board now leaves them out: [`QB_CREDIT_RULES.md`](QB_CREDIT_RULES.md).
+
 WAR's season value is meant to be credit as it happened. Today a quarterback's runs are credited to nobody. The 2024 board, passes split 50/50 as shipped (it rebuilds to within rounding for 46 quarterbacks):
 
 | Quarterback | Wins now | With his runs | Rank | His runs |
@@ -64,6 +66,6 @@ WAR's season value is meant to be credit as it happened. Today a quarterback's r
 - The largest fall: Kirk Cousins, 1.40 to 0.66 (12 runs, -10 points).
 - A quarterback can fall with a small gain on his runs, because the replacement level rises too.
 - Runs count as they went, fumbles included. That is what season value means.
-- **Not changed yet.** It alters what WAR's board says, so it waits for the CEO's yes. `war_forward` and the weekly forecast would not move.
+- **Changed 2026-12-25 on the CEO's yes** (decision 0114). `war_forward` and the weekly forecast did not move.
 
 Code: [`qb_runs.py`](qb_runs.py), [`qb_runs_check.py`](qb_runs_check.py).

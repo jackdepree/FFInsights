@@ -1,7 +1,8 @@
 # ruff: noqa: E501
 """war's pass split (third round, decision 0100): each targeted dropback's EPA is shared between
 the passer and the targeted receiver in the board's season value. Dropbacks with no target stay
-the passer's whole; rushes stay the runner's. It changes `season_points` for QB, WR and TE only:
+the passer's whole; rushes stay the runner's. Since decision 0114 a quarterback's own runs (scrambles
+and designed runs, fumbled snaps out) count for him too. It changes `season_points` for QB, WR and TE only:
 the forward value, the multipliers and the shipped forecast never read it."""
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from pcf.experts.war import ratings as R
 
 c = pl.col
 SPLIT_GROUPS = ("QB", "WR", "TE")
+ADDED = ("war_split", "war_split_repeat", "war_split_runs", "war_split_runs_half")
 
 
 def touches(plays: pl.DataFrame) -> pl.DataFrame:
@@ -27,17 +29,40 @@ def touches(plays: pl.DataFrame) -> pl.DataFrame:
     return pl.concat([q, r]).drop_nulls("pid")
 
 
-def split_rates(plays: pl.DataFrame, m: pl.DataFrame, share: pl.DataFrame | float) -> pl.DataFrame:
+def qb_runs(plays: pl.DataFrame, m: pl.DataFrame) -> pl.DataFrame:
+    """One row per run by a quarterback: (pid, season, grp, epa, targeted). A fumbled snap isn't a
+    run: the play-by-play books it to him at about -1.8 points."""
+    qbs = m.filter((c("side") == "o") & (c("grp") == "QB")).select("pid", "season")
+    x = plays.filter(
+        c("passer_player_id").is_null()
+        & c("rusher_player_id").is_not_null()
+        & (c("aborted_play").fill_null(0) == 0)
+    )
+    x = x.select(
+        pid="rusher_player_id", season="season", epa="epa", targeted=pl.lit(False), grp=pl.lit("QB")
+    )
+    return x.join(qbs, on=["pid", "season"], how="semi")
+
+
+def split_rates(
+    plays: pl.DataFrame,
+    m: pl.DataFrame,
+    share: pl.DataFrame | float,
+    run_share: float | None = None,
+) -> pl.DataFrame:
     """(pid, season, side, grp, rate_split): EPA a touch over the group's 25th percentile (players
     with 50+ touches), times touches, a play on the field, with the QB's share `a` of a targeted
-    dropback (`share`: one number, or a table (season, a)) and the receiver's 1 - a."""
-    t = touches(plays)
+    dropback (`share`: one number, or a table (season, a)) and the receiver's 1 - a. `run_share`:
+    his share of his own runs (None leaves them out)."""
+    t = touches(plays).with_columns(rw=pl.lit(1.0))
+    if run_share is not None:
+        t = pl.concat([t, qb_runs(plays, m).with_columns(rw=pl.lit(float(run_share)))])
     if isinstance(share, float):
         a = pl.lit(share)
         t = t.with_columns(a=a)
     else:
         t = t.join(share, on="season", how="left")
-    w = pl.when(~c("targeted")).then(1.0).when(c("grp") == "QB").then(c("a")).otherwise(1 - c("a"))
+    w = pl.when(~c("targeted")).then(c("rw")).when(c("grp") == "QB").then(c("a")).otherwise(1 - c("a"))
     x = (
         t.with_columns(w=w)
         .group_by("pid", "season", "grp")
@@ -135,6 +160,8 @@ def main() -> None:
     shares = repeat_share(plays, m, list(D.SEASONS))
     fixed = split_rates(plays, m, 0.5)
     learned = split_rates(plays, m, shares.select("season", "a"))
+    runs = split_rates(plays, m, 0.5, 1.0)
+    runs_half = split_rates(plays, m, 0.5, 0.5)
     lines = ["shares (season, a, rQ, rR):", str(shares)]
     for row in repeat_gain(fixed, learned):
         g, k, r0, r1, d, lo, hi = row
@@ -150,22 +177,32 @@ def main() -> None:
             learned.filter(c("season") == D.LAST).select("pid", "grp", rs="rate_split"),
             on=["pid", "grp"],
         )
+        .join(
+            runs.filter(c("season") == D.LAST).select("pid", "grp", rr="rate_split"),
+            on=["pid", "grp"],
+        )
+        .join(
+            runs_half.filter(c("season") == D.LAST).select("pid", "grp", rh="rate_split"),
+            on=["pid", "grp"],
+        )
         .join(n24, on=["pid", "grp"])
         .join(names, on="pid", how="left")
         .with_columns(
-            war_split=c("rate_split") * c("n") / ppw, war_split_repeat=c("rs") * c("n") / ppw
+            war_split=c("rate_split") * c("n") / ppw, war_split_repeat=c("rs") * c("n") / ppw,
+            war_split_runs=c("rr") * c("n") / ppw,
+            war_split_runs_half=c("rh") * c("n") / ppw,
         )
-        .select("name", "grp", "team", "war_split", "war_split_repeat")
+        .select("name", "grp", "team", *ADDED)
     )
     old = pl.read_csv(path)
     if "war_whole" in old.columns:  # a rerun: start from the whole-credit column again
         old = old.with_columns(war_season=c("war_whole"))
-    keep = [x for x in old.columns if x not in ("war_split", "war_split_repeat")]
+    keep = [x for x in old.columns if x not in ADDED]
     board = old.select(keep).join(new, on=["name", "grp", "team"], how="left")
     board = board.with_columns(
         war_whole=c("war_season"),
-        war_season=pl.when(c("war_split").is_not_null())
-        .then(c("war_split"))
+        war_season=pl.when(c("war_split_runs").is_not_null())
+        .then(c("war_split_runs"))
         .otherwise(c("war_season")),
     ).sort("war_forward", descending=True)
     board.write_csv(path.with_name("board_2024.csv"), float_precision=3)

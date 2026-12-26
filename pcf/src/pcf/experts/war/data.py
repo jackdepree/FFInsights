@@ -27,7 +27,7 @@ PBP = [
     "two_point_attempt", "qb_dropback", "sack", "yardline_100", "passer_player_id",
     "receiver_player_id", "rusher_player_id", "qb_hit_1_player_id", "qb_hit_2_player_id",
     "sack_player_id", "half_sack_1_player_id", "half_sack_2_player_id", "kicker_player_id",
-    "punter_player_id", "field_goal_result", "extra_point_result", "kick_distance", "punt_attempt",
+    "punter_player_id", "field_goal_result", "extra_point_result", "kick_distance", "punt_attempt", "aborted_play",
 ]  # fmt: skip
 INPUTS = {
     "play": ("pbp", "participation", "leverage"),

@@ -90,7 +90,7 @@ The standard lenses (list 2026-11-15) are for player-games and were not run on t
 Other misses:
 - **Linemen and defenders on the board.** The one-season plus-minus is shrunk hard, so wins by group spread (standard deviation) from 2.03 for QBs to 0.12 (OL), 0.09 (DB), 0.07 (LB) and 0.04 (DL). Maxx Crosby reads -0.03 wins (VOE +0.48), Brian Burns -0.10, Josh Hines-Allen -0.08. Good enough to add to a team forecast, not to rank these players.
 - **Players with a handful of plays** can show extreme rates (-2.7 EPA a play on one or two plays); 46 of 15,916 player-season rows are beyond 0.5. Their weight in any sum is negligible.
-- **The QB reader leaves out scrambles** (rates are by passer id).
+- **The QB reader leaves out scrambles** (rates are by passer id). *[Since 2026-12-25 the board's season value counts his runs, decision 0114; the forecast still doesn't.]*
 
 ## The board (2024)
 `build/board_2024.csv` (1,154 players with 200+ plays) shows, side by side: **forward value** (`war_forward`, the sized wins: what his rating is worth in next games), **season value** (`war_season`, credit as it happened), the old number (`war_before`) and VOE's. 157 players differ from VOE by 40+ percentile points in season value (225 before). `build/multipliers.csv` has each season's multipliers; `build/specialists_2024.csv` kickers and punters.

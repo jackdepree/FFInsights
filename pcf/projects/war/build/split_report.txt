@@ -18,25 +18,25 @@ shape: (9, 4)
 repeat QB: pairs 453, fixed r 0.246, repeat-share r 0.264, gain +0.017 (90% -0.006 to +0.030)
 repeat WR: pairs 1258, fixed r 0.056, repeat-share r 0.059, gain +0.003 (90% -0.014 to +0.018)
 repeat TE: pairs 706, fixed r 0.115, repeat-share r 0.126, gain +0.010 (90% -0.017 to +0.029)
-QB: n 46, sd whole 2.03 -> split 1.20; mean +1.93 -> +1.08; total +89.0 -> +49.8
+QB: n 46, sd whole 2.03 -> split 1.38; mean +1.93 -> +1.19; total +89.0 -> +54.9
 WR: n 140, sd whole 0.51 -> split 0.26; mean +0.18 -> +0.09; total +24.7 -> +12.3
 TE: n 80, sd whole 0.36 -> split 0.18; mean +0.12 -> +0.06; total +9.5 -> +4.8
 RB: n 67, sd whole 0.61 -> split 0.61; mean +0.46 -> +0.46; total +30.8 -> +30.8
-QB: rank r whole vs split 0.968
+QB: rank r whole vs split 0.903
 shape: (8, 7)
 ┌─────────────────┬──────┬───────────┬────────────┬──────────────────┬─────────────┬─────────┐
 │ name            ┆ team ┆ war_whole ┆ war_season ┆ war_split_repeat ┆ war_forward ┆ voe_war │
 │ ---             ┆ ---  ┆ ---       ┆ ---        ┆ ---              ┆ ---         ┆ ---     │
 │ str             ┆ str  ┆ f64       ┆ f64        ┆ f64              ┆ f64         ┆ f64     │
 ╞═════════════════╪══════╪═══════════╪════════════╪══════════════════╪═════════════╪═════════╡
-│ Lamar Jackson   ┆ BAL  ┆ 6.67      ┆ 3.81       ┆ 4.33             ┆ 1.72        ┆ 4.20    │
-│ Jared Goff      ┆ DET  ┆ 6.57      ┆ 3.66       ┆ 4.17             ┆ 1.70        ┆ 3.89    │
-│ Josh Allen      ┆ BUF  ┆ 5.54      ┆ 3.41       ┆ 3.76             ┆ 1.43        ┆ 4.13    │
-│ Baker Mayfield  ┆ TB   ┆ 5.40      ┆ 3.16       ┆ 3.49             ┆ 1.39        ┆ 1.48    │
-│ Joe Burrow      ┆ CIN  ┆ 5.59      ┆ 2.79       ┆ 3.23             ┆ 1.44        ┆ 1.43    │
-│ Patrick Mahomes ┆ KC   ┆ 4.33      ┆ 2.67       ┆ 2.86             ┆ 1.12        ┆ 1.92    │
-│ Brock Purdy     ┆ SF   ┆ 4.09      ┆ 2.42       ┆ 2.65             ┆ 1.06        ┆ 2.54    │
-│ Tua Tagovailoa  ┆ MIA  ┆ 3.99      ┆ 2.28       ┆ 2.55             ┆ 1.03        ┆ 2.46    │
+│ Josh Allen      ┆ BUF  ┆ 5.54      ┆ 4.75       ┆ 3.76             ┆ 1.43        ┆ 4.13    │
+│ Lamar Jackson   ┆ BAL  ┆ 6.67      ┆ 4.56       ┆ 4.33             ┆ 1.72        ┆ 4.20    │
+│ Jayden Daniels  ┆ WAS  ┆ 3.54      ┆ 3.70       ┆ 2.14             ┆ 0.92        ┆ 0.84    │
+│ Jared Goff      ┆ DET  ┆ 6.57      ┆ 3.29       ┆ 4.17             ┆ 1.70        ┆ 3.89    │
+│ Baker Mayfield  ┆ TB   ┆ 5.40      ┆ 3.24       ┆ 3.49             ┆ 1.39        ┆ 1.48    │
+│ Patrick Mahomes ┆ KC   ┆ 4.33      ┆ 3.01       ┆ 2.86             ┆ 1.12        ┆ 1.92    │
+│ Brock Purdy     ┆ SF   ┆ 4.09      ┆ 2.80       ┆ 2.65             ┆ 1.06        ┆ 2.54    │
+│ Kyler Murray    ┆ ARI  ┆ 3.47      ┆ 2.65       ┆ 2.29             ┆ 0.90        ┆ 0.73    │
 └─────────────────┴──────┴───────────┴────────────┴──────────────────┴─────────────┴─────────┘
 WR: rank r whole vs split 1.000
 shape: (10, 7)
@@ -74,7 +74,7 @@ shape: (10, 7)
 │ Sam LaPorta    ┆ DET  ┆ 0.54      ┆ 0.27       ┆ 0.20             ┆ 0.33        ┆ 0.75    │
 │ Isaiah Likely  ┆ BAL  ┆ 0.54      ┆ 0.27       ┆ 0.20             ┆ 0.33        ┆ 0.58    │
 └────────────────┴──────┴───────────┴────────────┴──────────────────┴─────────────┴─────────┘
-top 10 by split season value: Lamar Jackson (QB) 3.81, Jared Goff (QB) 3.66, Josh Allen (QB) 3.41, Baker Mayfield (QB) 3.16, Joe Burrow (QB) 2.79, Patrick Mahomes (QB) 2.67, Derrick Henry (RB) 2.56, Saquon Barkley (RB) 2.46, Brock Purdy (QB) 2.42, Tua Tagovailoa (QB) 2.28
+top 10 by split season value: Josh Allen (QB) 4.75, Lamar Jackson (QB) 4.56, Jayden Daniels (QB) 3.70, Jared Goff (QB) 3.29, Baker Mayfield (QB) 3.24, Patrick Mahomes (QB) 3.01, Brock Purdy (QB) 2.80, Kyler Murray (QB) 2.65, Joe Burrow (QB) 2.65, Derrick Henry (RB) 2.56
 top 10 before: Lamar Jackson (QB) 6.67, Jared Goff (QB) 6.57, Joe Burrow (QB) 5.59, Josh Allen (QB) 5.54, Baker Mayfield (QB) 5.40, Patrick Mahomes (QB) 4.33, Brock Purdy (QB) 4.09, Tua Tagovailoa (QB) 3.99, Justin Herbert (QB) 3.86, Jayden Daniels (QB) 3.54
-biggest movers up: Andy Dalton (QB) +100, Anthony Richardson (QB) +99, Cooper Rush (QB) +53, Jameis Winston (QB) +28, Mason Rudolph (QB) +21, Dak Prescott (QB) +19, Aidan O'Connell (QB) +11, Mac Jones (QB) +10
-biggest movers down: Caleb Williams (QB) -155, Drake Maye (QB) -106, Gardner Minshew (QB) -72, Tyler Huntley (QB) -43, Daniel Jones (QB) -25, Russell Wilson (QB) -16, Justin Fields (QB) -11, Jacoby Brissett (QB) -11
+biggest movers up: Anthony Richardson (QB) +192, Drew Lock (QB) +55, Jameis Winston (QB) +47, Drake Maye (QB) +46, Mason Rudolph (QB) +28, Justin Fields (QB) +26, Malik Willis (QB) +20, Daniel Jones (QB) +15
+biggest movers down: Cooper Rush (QB) -104, Gardner Minshew (QB) -82, Caleb Williams (QB) -43, Russell Wilson (QB) -38, C.J. Stroud (QB) -32, Joe Flacco (QB) -26, Will Levis (QB) -14, Jacoby Brissett (QB) -12
