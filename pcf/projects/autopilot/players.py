@@ -66,6 +66,12 @@ def from_pbp(y: int) -> list[pl.DataFrame]:
         qb_db=pl.len(), qb_sacks=c("sack").sum(), att=(c("complete_pass") + c("incomplete_pass") + c("interception")).sum(),
         comp=c("complete_pass").sum(), cpoe=c("cpoe").mean(),
     )  # fmt: skip
+    # every pass, carry and target of his, and his EPA in close 4th quarters less the rest (F3's stand-in)
+    who = [p.filter(c(x).is_not_null() & c("epa").is_not_null()).select(gsis_id=c(x), epa="epa", clutch=(c("qtr") == 4) & (c("score_differential").abs() <= 8))
+           for x in ("passer_player_id", "rusher_player_id", "receiver_player_id")]  # fmt: skip
+    touch = pl.concat(who).group_by("gsis_id").agg(
+        touch_n=pl.len(), touch_epa=c("epa").mean(), clutch_over=c("epa").filter(c("clutch")).mean() - c("epa").filter(~c("clutch")).mean()
+    )  # fmt: skip
     half = {"sack_player_id": 1.0, "half_sack_1_player_id": 0.5, "half_sack_2_player_id": 0.5}
     return [
         credit(p, half, "sacks"),
@@ -83,6 +89,7 @@ def from_pbp(y: int) -> list[pl.DataFrame]:
         credit(p, {"pass_defense_1_player_id": 1.0, "pass_defense_2_player_id": 1.0}, "pd"),
         car,
         qb,
+        touch,
     ]
 
 
@@ -121,6 +128,7 @@ def rates(d: pl.DataFrame) -> pl.DataFrame:
         sack_rate=per("sacks", "db_on"), press_rate=zero("prss", "db_on"),
         tfl_rate=per("tfl_run", "run_on"), tkl_rate=per("tkl_run", "run_on"), ff_rate=per("ff", "run_on"),
         run_share=c("run_on") / c("run_on").max().over("season", "team"),
+        snap_share=(c("db_on") + c("run_on")) / (c("db_on") + c("run_on")).max().over("season", "team"),
         tgt_rate=zero("tgt", "db_on"), cmp_rate=zero("cmp", "tgt"), yds_tgt=zero("yds", "tgt"), int_rate=zero("int", "tgt"),
         pd_rate=per("pd", "tgt"), yac_cmp=zero("yac", "cmp"),
         comp_rate=zero("comp", "att"), qb_sack_rate=zero("qb_sacks", "qb_db"),
@@ -143,6 +151,9 @@ NEXT = [
     "run_on",
     "qb_db",
     "att",
+    "snap_share",
+    "touch_epa",
+    "touch_n",
     "team",
 ]
 

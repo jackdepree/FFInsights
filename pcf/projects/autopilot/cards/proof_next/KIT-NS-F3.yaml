@@ -1,0 +1,13 @@
+id: KIT-NS-F3
+question: "F3 (no trait): does EPA in close fourth quarters, over his other plays, add to his EPA a play as a forecast of next season's?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/bec57d1e4a5b7b16/table.parquet, key: [season, gsis_id], y: next_touch_epa, where: {position: [qb, rb, wr, te]}}
+baseline: [touch_epa]
+add: [{name: clutch_over, missing: 0}]
+min_chances: {touch_n: 60, next_touch_n: 60}
+position: position
+movers: moved
+model: {by: position}
+seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.02
+odds: {claude: 0.05, middle: 0.02, range: [-0.005, 0.03], known: true}
