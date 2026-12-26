@@ -8,7 +8,7 @@ import polars as pl
 import pytest
 import yaml
 
-from pcf.validation import kit
+from pcf.validation import kit, on_off
 
 SEASONS, WEEKS, TEAMS = range(2019, 2023), range(1, 13), 30
 TABLE = "outputs/t/0123456789abcdef/table.parquet"
@@ -250,6 +250,49 @@ def test_onoff_finds_the_planted_men_and_not_random_ones(field):
     assert wrong_way["verdict"] == "fail"
     noise = go(field, onoff(id="O3", label={"column": "junk", "top": 20}))
     assert noise["verdict"] == "fail"
+
+
+def test_near_copies_of_a_stopped_onoff_card_are_closed(field):
+    assert (
+        go(
+            field, onoff(effect=0.001, odds={"claude": 0.5, "middle": -0.001, "range": [-0.2, 0.1]})
+        )["verdict"]
+        == "cannot_see"
+    )
+    again = go(field, onoff(id="O9", label={"column": "prod", "top": 10}, seasons={"test": [2020]}))
+    assert again["verdict"] == "refused" and "closed" in again["why"]
+    assert go(field, onoff(id="O10", label={"column": "junk", "top": 20}))["verdict"] != "refused"
+
+
+def test_random_labels_centre_on_zero_when_groups_differ(field):
+    """Group b has the bigger gap: comparing within group must not read that as the label."""
+    men = pl.read_parquet(field / MEN)
+    ids = np.arange(men.height)
+    men.with_columns(group=pl.Series(np.where(ids % 2 == 0, "edge", "interior"))).write_parquet(
+        field / MEN
+    )
+    plays = pl.read_parquet(field / PLAYS)
+    odd = [f"m{i}" for i in ids if i % 2]
+    rng = np.random.default_rng(1)
+    out = plays["defense_players"].str.split(";").to_list()
+    extra = np.array(
+        [
+            sum(
+                f"m{6 * int(t[1:]) + j}" in odd and f"m{6 * int(t[1:]) + j}" not in set(x)
+                for j in range(6)
+            )
+            for t, x in zip(plays["defteam"], out, strict=True)
+        ]
+    )
+    plays.with_columns(
+        press=pl.Series(
+            (plays["press"].to_numpy() + 0.3 * extra + 0 * rng.random(len(extra))).astype(float)
+        )
+    ).write_parquet(field / PLAYS)
+    card = kit.check_card(onoff(groups=["edge", "interior"], label={"column": "junk", "top": 8}))
+    d = on_off.build(card, field, [2020], kit.need)
+    got = np.array([on_off.fit(d, on_off.draw(d, i))["gain"] for i in range(200)])
+    assert abs(got.mean()) < got.std() / 4
 
 
 def test_onoff_refuses_a_label_from_the_same_season(field):

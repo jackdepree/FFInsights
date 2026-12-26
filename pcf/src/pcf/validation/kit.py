@@ -14,8 +14,8 @@ comparison: gain (share of squared error removed), 90% interval, gain by season,
 for every run, stops and refusals too.
 
 Two rules close the door on picking a size after the fact: a card's `effect` must equal the size of
-the middle of its written odds, and once a card stops at "can't see it" no card with the same
-target, test seasons and added columns (or label) runs again.
+the middle of its written odds, and once a card stops at "can't see it" no near copy of it runs: the
+same target, outcome, filter and label column or added columns (`closed_key`).
 
 Paths in a card are relative to the data folder, and each must sit in a version folder (a run id or
 a content hash). See `projects/autopilot/KIT.md`.
@@ -343,40 +343,32 @@ def _stem(rel: str) -> str:
     return "/".join(x for x in Path(rel).parts if not VERSION.match(x))
 
 
-def signature(card: dict) -> str:
-    """What a card asks of the data: the target, the test seasons and the added columns or label.
-    Not its id, effect, odds or held columns."""
-    test = sorted(card["seasons"]["test"])
+def closed_key(card: dict) -> dict:
+    """What makes a near copy: the target, outcome, filter and label (or added columns). Not the id,
+    effect, odds, seasons, label size or held columns."""
     if card["kind"] == "on_off":
-        what = [
-            "on_off", _stem(card["plays"]), card["side"], card["outcome"], card["filter"],
-            sorted(card["groups"]), card["label"], test,
-        ]  # fmt: skip
-    else:
-        t = card["target"]
-        adds = []
-        for col in card["add"]:
-            col = {"name": col} if isinstance(col, str) else col
-            if "source" in col:
-                adds.append(
-                    [
-                        _stem(col["source"]),
-                        col.get("column", col["name"]),
-                        col.get("where"),
-                        col.get("only"),
-                    ]
-                )
-            else:
-                adds.append(
-                    [
-                        "",
-                        col.get("product") or col.get("column") or col["name"],
-                        None,
-                        col.get("only"),
-                    ]
-                )
-        what = ["columns", _stem(t["table"]), t.get("where"), t["y"], sorted(adds, key=str), test]
-    return hashlib.sha1(json.dumps(what, sort_keys=True, default=str).encode()).hexdigest()[:12]
+        return {
+            "kind": "on_off", "target": [_stem(card["plays"]), card["side"]], "outcome": card["outcome"],
+            "filter": card["filter"], "label": card["label"]["column"], "groups": sorted(card["groups"]),
+        }  # fmt: skip
+    t = card["target"]
+    adds = []
+    for col in card["add"]:
+        col = {"name": col} if isinstance(col, str) else col
+        if "source" in col:
+            adds.append([_stem(col["source"]), col.get("column", col["name"])])
+        else:
+            adds.append(["", str(col.get("product") or col.get("column") or col["name"])])
+    return {
+        "kind": "columns", "target": [_stem(t["table"]), json.dumps(t.get("where"), sort_keys=True)],
+        "outcome": t["y"], "label": sorted(adds),
+    }  # fmt: skip
+
+
+def near_copy(a: dict, b: dict) -> bool:
+    """The same key; for position groups any overlap counts."""
+    same = all(a.get(k) == b.get(k) for k in ("kind", "target", "outcome", "filter", "label"))
+    return same and (a["kind"] != "on_off" or bool(set(a["groups"]) & set(b["groups"])))
 
 
 def card_hash(card: dict) -> str:
@@ -415,7 +407,7 @@ def run(
     ran = any(r.get("hash") == row["hash"] and r["verdict"] in VERDICTS for r in past)
     try:
         card = check_card(raw, effect_rule=not ran)
-        row["sig"] = signature(card)
+        row["key"] = closed_key(card)
         seasons = card["seasons"]["test"]
         if exam:
             need(bool(card["seasons"]["exam"]), "the card names no exam seasons")
@@ -442,13 +434,14 @@ def run(
                 r["id"]
                 for r in past
                 if gate  # off only in the false-pass count, which reruns a stopped card
-                and r.get("sig") == row["sig"]
+                and "key" in r
+                and near_copy(r["key"], row["key"])
                 and r["verdict"] in ("cannot_see", "closed")
             ]
             need(
                 not shut,
                 f'closed: {shut[:1]} already stopped at "can\'t see it" on this target, '
-                "test seasons and columns",
+                "outcome, filter and label",
             )
         row |= {"claude": card["odds"]["claude"], "effect": card["effect"]}
         if card["kind"] == "on_off":

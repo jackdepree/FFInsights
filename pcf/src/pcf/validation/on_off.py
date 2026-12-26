@@ -65,7 +65,7 @@ def labelled(men: pl.DataFrame, card: dict, need) -> pl.DataFrame:
 
 @dataclass
 class Data:
-    """Per man-game (sorted by game): the label and the running sums. Per game: the held columns' sums."""
+    """Per man-game: the label and the running sums of (off field, held columns, outcome)."""
 
     game: np.ndarray
     man: np.ndarray
@@ -75,8 +75,9 @@ class Data:
     tt: np.ndarray
     th: np.ndarray
     ty: np.ndarray
-    hh: np.ndarray  # games x k x k
+    hh: np.ndarray  # man-games x k x k
     hy: np.ndarray  # man-games x k
+    groups: int = 1
     rows: int = 0
 
 
@@ -86,6 +87,14 @@ def build(card: dict, root: Path, seasons: list[int], need) -> Data:
     plays = _read(root, card["plays"]).filter(c("season").is_in(seasons))
     men, empty = labelled(_read(root, card["men"]).filter(c("season").is_in(seasons)), card, need)
     need(not empty, f"the label has nobody in {empty}; start later")
+    if card.get("keep"):  # only these men, labelled or not
+        all_men = _read(root, card["men"])
+        need(card["keep"] in all_men.columns, f"no column {card['keep']}")
+        men = men.join(
+            all_men.filter(c(card["keep"]) == 1).select("season", "gsis_id"),
+            on=["season", "gsis_id"],
+            how="semi",
+        )
     side = card["side"]
     team, players = (
         ("defteam", "defense_players") if side == "d" else ("posteam", "offense_players")
@@ -110,8 +119,7 @@ def build(card: dict, root: Path, seasons: list[int], need) -> Data:
         a=c("i").min(), n=pl.len()
     )
     games: dict[str, int] = {}
-    meta, sums, hh, rows = [], [], {}, 0
-    k = len(hold)
+    meta, sums, rows = [], [], 0
     for season, game_id, _, a, n in blocks.iter_rows():
         here = on[a : a + n]
         g = games.setdefault(game_id, len(games))
@@ -135,64 +143,62 @@ def build(card: dict, root: Path, seasons: list[int], need) -> Data:
             S = Z.T @ Z
             label, group = who[season, p]
             meta.append((g, man_id.setdefault(p, len(man_id)), grp_id[group], season, label))
-            sums.append((S[0, 0], S[0, 1:-1].copy(), S[0, -1], S[1:-1, -1].copy()))
-            hh[g] = hh.get(g, 0) + S[1:-1, 1:-1]
+            sums.append(
+                (S[0, 0], S[0, 1:-1].copy(), S[0, -1], S[1:-1, -1].copy(), S[1:-1, 1:-1].copy())
+            )
             rows += len(ix)
     need(bool(meta), "no man-games")
     game, man, grp, season, s = (np.array(x) for x in zip(*meta, strict=True))
-    order = np.argsort(game, kind="stable")
-    used, game = np.unique(game[order], return_inverse=True)
-    HH = np.stack([hh[g] for g in used]) if k else np.zeros((len(used), 0, 0))
-    tt, th, ty, hy = (np.array([x[j] for x in sums])[order] for j in range(4))
+    tt, th, ty, hy, hh = (np.array([x[j] for x in sums]) for j in range(5))
     need(0 < s.sum() < len(s), "the label splits nothing: every man-game or none is labelled")
     return Data(
-        game,
-        man[order],
-        grp[order],
-        season[order],
-        s[order].astype(float),
-        tt,
-        th,
-        ty,
-        HH,
-        hy,
-        rows,
+        game, man, grp, season, s.astype(float), tt, th, ty, hh, hy, len(card["groups"]), rows
     )
 
 
 def fit(d: Data, s: np.ndarray, ty=None, hy=None, only: np.ndarray | None = None) -> dict:
-    """Least squares of the outcome on off-field x label, off-field x not, and the held columns,
-    within man-game; the error clustered by game."""
+    """Least squares within man-game of the outcome on off-field x label, off-field x group (each
+    group its own gap for unlabelled men) and the held columns. `gain` is the labelled men's extra
+    gap over their own group's. The error is clustered by game and by man together: the label
+    belongs to men, who recur across games."""
     ty = d.ty if ty is None else ty
     hy = d.hy if hy is None else hy
-    game, tt, th, hh = d.game, d.tt, d.th, d.hh
-    if only is not None:
-        used, game = np.unique(game[only], return_inverse=True)
-        s, tt, th, ty, hy, hh = s[only], tt[only], th[only], ty[only], hy[only], d.hh[used]
-    starts = np.flatnonzero(np.r_[True, np.diff(game) != 0])
-    add = lambda x: np.add.reduceat(x, starts, axis=0)  # noqa: E731
-    Lt, Ot, Ly, Oy = add(s * tt), add((1 - s) * tt), add(s * ty), add((1 - s) * ty)
-    Lh, Oh, Hy = add(s[:, None] * th), add((1 - s)[:, None] * th), add(hy)
-    k = th.shape[1]
-    A = np.zeros((k + 2, k + 2))
-    A[0, 0], A[1, 1] = Lt.sum(), Ot.sum()
-    A[0, 2:], A[1, 2:] = Lh.sum(0), Oh.sum(0)
-    A[2:, 0], A[2:, 1] = A[0, 2:], A[1, 2:]
-    A[2:, 2:] = hh.sum(0)
-    rhs = np.r_[Ly.sum(), Oy.sum(), Hy.sum(0)]
+    m = slice(None) if only is None else only
+    s, tt, th, ty, hy, hh = s[m], d.tt[m], d.th[m], ty[m], hy[m], d.hh[m]
+    game, man, grp = d.game[m], d.man[m], d.grp[m]
+    G, k = d.groups, th.shape[1]
+    E = np.zeros((len(s), G))
+    E[np.arange(len(s)), grp] = 1.0
+    p = 1 + G + k
+    A = np.zeros((p, p))
+    A[0, 0] = (s * tt).sum()
+    A[0, 1 : 1 + G] = A[1 : 1 + G, 0] = (s * tt) @ E
+    A[1 : 1 + G, 1 : 1 + G] = np.diag(tt @ E)
+    A[0, 1 + G :] = A[1 + G :, 0] = s @ th
+    A[1 : 1 + G, 1 + G :] = E.T @ th
+    A[1 + G :, 1 : 1 + G] = A[1 : 1 + G, 1 + G :].T
+    A[1 + G :, 1 + G :] = hh.sum(0)
+    rhs = np.r_[(s * ty).sum(), ty @ E, hy.sum(0)]
     inv = np.linalg.pinv(A)
     b = inv @ rhs
-    w = inv[0] - inv[1]
-    score = w[0] * (Ly - Lt * b[0] - Lh @ b[2:]) + w[1] * (Oy - Ot * b[1] - Oh @ b[2:])
-    score += (Hy - Lh * b[0] - Oh * b[1] - hh @ b[2:]) @ w[2:]
-    e, se = float(b[0] - b[1]), float(np.sqrt((score**2).sum()))
-    return {
-        "gain": e,
-        "lo": e - 1.645 * se,
-        "hi": e + 1.645 * se,
-        "own": float(b[0]),
-        "other": float(b[1]),
-    }
+    w, bh = inv[0], b[1 + G :]
+    wh = w[1 + G :]
+    at = s * w[0] + E @ w[1 : 1 + G]  # this man-game's weight on its own off-field column
+    vt = s * b[0] + E @ b[1 : 1 + G]  # and its fitted gap
+    u = (
+        at * (ty - tt * vt - th @ bh)
+        + hy @ wh
+        - vt * (th @ wh)
+        - np.einsum("i,nij,j->n", wh, hh, bh)
+    )
+    by_game = np.bincount(game, u)
+    by_man = np.bincount(man, u)
+    var = (by_game**2).sum() + (by_man**2).sum() - (u**2).sum()  # two-way clusters
+    var = max(var, (by_game**2).sum())
+    e, se = float(b[0]), float(np.sqrt(var))
+    share = (s * tt) @ E / (s * tt).sum()
+    other = float(share @ b[1 : 1 + G])
+    return {"gain": e, "lo": e - 1.645 * se, "hi": e + 1.645 * se, "own": e + other, "other": other}
 
 
 def draw(d: Data, seed: int) -> np.ndarray:
