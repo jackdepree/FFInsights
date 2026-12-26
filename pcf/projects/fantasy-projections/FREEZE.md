@@ -1,6 +1,6 @@
 # The freeze before the 2025 vault
 
-Refrozen 2026-12-24 on `player-opportunity` version 3: pin and bets at commit `563d0be4` (the model code is unchanged since `e9ab2f8b`). **The vault is closed**: nothing was scored, fitted or
+Refrozen 2026-12-24 on `player-opportunity` version 3: pin and bets at commit `563d0be4`; refrozen 2026-12-26 with the blend on the net, code commit `fa980e55` (the fitted models are unchanged since `e9ab2f8b`). **The vault is closed**: nothing was scored, fitted or
 chosen on 2025. It opens once and can't be undone, so the build chat reviews first.
 
 ## Frozen choices
@@ -9,13 +9,10 @@ chosen on 2025. It opens once and can't be undone, so the build chat reviews fir
 | ECR-free track | R1 (starter fix, opener from 2023), the lasso, the net: inputs `inputs.EXPERT`, per position, weekly refit from 2020 |
 | Headline ECR-free | the lasso. The net is published and judged beside it, as the brief says; it only ties the lasso |
 | ECR bar | ridge on rank, log rank, spread and band; range method by its own past loss |
-| ECR track | the blend of the bar with the **lasso**, weight per position-week from earlier weeks |
+| ECR track | the blend of the bar with the **net** ("Switch the fantasy blend to the neural net" (the CEO, in the build chat, 2026-12-26)), weight per position-week from earlier weeks |
 | Ranges | tier steps or smooth lines, the lower past loss, per model per week |
 | Box-score baselines | 4-week average, season so far, last season, lasso |
 | Pass rules | the brief's test table, on 2025 alone and on 2022-2025 |
-
-**One choice to confirm before opening** (decision 0110, call 1): the blend's base. The lasso is
-frozen; the net-based blend scores better on 2022-2024 (+0.32%, +0.06 to +0.64, over the frozen one).
 
 ## Inputs
 | History | Version | Run | sha256 (first 16) |
@@ -45,7 +42,7 @@ which the weekly run rewrites.
 | `r1` | `daaf7c92af8e47a8abf56cc14f946a95` |
 | `lasso` | `6e342b343b1f4247b1a089db0e0a2d91` |
 | `net` | `d24b87d44703485c88bf86466dbe79cc` |
-| `ecr_blend` | `df5f72a895fd4813828e141f8d9956d0` |
+| `ecr_blend` | `8a6c54ee28b2497987d382dbb069c24c` |
 
 ## The command (from `pcf/`)
 
@@ -63,4 +60,4 @@ $env:PCF_READ_DATA='C:/Users/jacka/Documents/GitHub/FFInsights/pcf/data'; uv run
 3. Pass the new runs: `--runs participation/active=<run_id> ...` (one per history).
 
 Without `--season` the script is a dry run on 2024. It reproduces the build: lasso against the bar
-+0.27%, net +0.17%, R1 +0.11%, blend +0.88%.
++0.27%, net +0.17%, R1 +0.11%, blend +1.02%.

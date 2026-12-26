@@ -1211,7 +1211,7 @@ projects:
   - id: fantasy-projections
     name: Fantasy projections (all formats)
     phase: 3
-    status: building  # built 2026-12-24 on claude/fantasy-v1-build-531c2f, rerun on player-opportunity version 3; the 2025 vault closed, review and the CEO's merge to come
+    status: building  # built 2026-12-24 on claude/fantasy-v1-build-531c2f, rerun on player-opportunity version 3, ecr_blend on the net (the CEO, 2026-12-26); the 2025 vault closed, review and the CEO's merge to come
     horizon: later
     cadence: [in_season]
     depends_on: [player-opportunity, participation, availability, td-expert, crude-forecaster, elo, team-efficiency, vacated-live, dline-play]
