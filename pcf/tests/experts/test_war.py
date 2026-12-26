@@ -296,3 +296,15 @@ def test_a_quarterbacks_runs_count_for_him_and_a_fumbled_snap_does_not():
     assert whole["pid"].to_list() == ["q0", "q1", "q2"]
     assert np.ptp(whole["rate_split"].to_numpy()) == pytest.approx(2 * 20 / 80)
     assert np.ptp(half["rate_split"].to_numpy()) == pytest.approx(20 / 80)
+
+
+def test_the_team_part_label_changes_no_value():
+    from pcf.experts.war import team_part as TP
+
+    board = pl.DataFrame({"grp": ["OL", "K", "WR"], "war_forward": [0.5, 0.1, 1.0]})
+    got = TP.label(board)
+    assert got.select(board.columns).equals(board)
+    assert got["team_part_finding"].to_list() == ["F753", None, "F1143"]
+    assert got["team_part_stat"][1] == TP.NOT_MEASURED and got["team_part_share"][1] is None
+    heads = TP.table().filter("headline")
+    assert sorted(heads["grp"].to_list()) == sorted(TP.GROUPS)

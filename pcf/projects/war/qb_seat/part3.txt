@@ -1,0 +1,15 @@
+pairs with WAR's forecast and a target, test seasons: 256; of them with both forecasts: 213
+DECIDES, qb-talent against WAR's own: -2.0% less error (90% -6.5 to +2.2; 213 pairs, 68 players)
+  by season 2018 -36.5 2019 +5.1 2020 +0.8 2021 +1.4 2022 +4.7 2023 -6.1 2024 +0.3
+  WAR's own: mean miss 0.0711 EPA a play, correlation 0.42
+  qb-talent: mean miss 0.0718 EPA a play, correlation 0.40
+  beats 19 of 19 copies with qb-talent shuffled within season (best copy -22.9%)
+  both forecasts together against WAR's own: -0.2% less error (90% -2.4 to +2.0; 213 pairs, 68 players)
+  target = next season's WAR rate: +0.5% less error (90% -3.0 to +4.2; 213 pairs, 68 players)
+  planted check, planted 0.3 sd: +4.6% less error (90% -5.0 to +14.6; 213 pairs, 68 players)
+  planted check, nothing planted: -3.3% less error (90% -6.6 to +0.1; 213 pairs, 68 players)
+board candidate: WAR rate = +0.0715 +1.222 x qb-talent's (fit on 309 pairs); 2025 rows 47
+  (after) planted 0.4 sd: +10.3% less error (90% -0.9 to +21.5; 213 pairs, 68 players)
+  (after) planted 0.5 sd: +16.6% less error (90% +4.3 to +28.4; 213 pairs, 68 players)
+  (after) planted 0.7 sd: +30.0% less error (90% +16.8 to +42.0; 213 pairs, 68 players)
+  (after) without 2018, whose map is fit on one season: +0.8% less error (90% -3.4 to +4.6; 185 pairs, 64 players)

@@ -1,0 +1,29 @@
+grp,stat,share,lo,hi,finding,years,headline,note
+QB,points added a play (dropbacks and runs),0.39,0.21,0.60,F1142,2009-2024,true,0.41 (0.17 to 0.67) on 1999-2008
+QB,"lineup value, one season",-0.39,-0.74,-0.10,F753,2016-2024,false,below 0: teammates at the position trade credit off
+QB,WAR itself,,,,"","",false,not measured
+RB,points a carry,0.43,0.18,0.72,F1143,2009-2024,true,""
+RB,points a target,0.92,0.34,3.09,F1143,2009-2024,false,too wide to read
+RB,"lineup value, one season",-0.21,-0.36,-0.04,F753,2016-2024,false,below 0: teammates at the position trade credit off
+RB,WAR itself,,,,"","",false,not measured
+WR,points a target (quarterback included),0.91,0.71,1.22,F1143,2009-2024,true,""
+WR,"lineup value, one season",0.42,0.35,0.48,F753,2016-2024,false,""
+WR,WAR itself,,,,"","",false,not measured
+TE,points a target (quarterback included),0.55,0.25,0.99,F1143,2009-2024,true,""
+TE,"lineup value, one season",0.05,-0.07,0.16,F753,2016-2024,false,""
+TE,WAR itself,,,,"","",false,not measured
+OL,"lineup value, one season",0.60,0.56,0.64,F753,2016-2024,true,""
+OL,spread of one-season plus-minus lying between teams,0.73,,,F745,2016-2024,false,no range; teams shuffled reach 0.20
+OL,WAR itself,,,,"","",false,not measured
+DL,"lineup value, one season",0.15,0.11,0.20,F753,2016-2024,true,""
+DL,spread of one-season plus-minus lying between teams,0.14,,,F745,2016-2024,false,no range
+DL,hits and sacks a pass snap,-0.01,-0.06,0.03,F1144,2016-2024,false,""
+DL,stops a run snap,0.14,0.08,0.20,F1144,2016-2024,false,""
+DL,WAR itself,,,,"","",false,not measured
+LB,"lineup value, one season",0.23,0.17,0.28,F753,2016-2024,true,WAR pools seasons for linebackers; the share is one season's
+LB,hits and sacks a pass snap,0.03,-0.01,0.07,F1144,2016-2024,false,""
+LB,stops a run snap,-0.12,-0.18,-0.06,F1144,2016-2024,false,""
+LB,WAR itself,,,,"","",false,not measured
+DB,"lineup value, one season",0.38,0.34,0.43,F753,2016-2024,true,WAR pools seasons for defensive backs; the share is one season's
+DB,passes broken up a pass snap,-0.10,-0.15,-0.06,F1144,2016-2024,false,""
+DB,WAR itself,,,,"","",false,not measured

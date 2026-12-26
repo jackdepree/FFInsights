@@ -14,7 +14,7 @@ Rules: [`TEST_PLAN.md`](TEST_PLAN.md), locked before any real gap was seen. Numb
 | Runs called, points | +0.1 | -0.3 | +0.3 (0.0 to +0.6) |
 | Inside share of runs, points | -1.0 | +0.2 | **-1.2 (-1.8 to -0.6)** |
 
-## The hunches (proposed; the CEO closes them)
+## The hunches (closed as proposed, 2026-12-26)
 - **H372, the order: failed.** In units of each one's usual spread: pass rush 0.032, run defense 0.019, calls 0.007. The rush falls more than the calls change (gap past zero). Rush ahead of run defense, as the CEO said, is likely but just short (+0.013, -0.000 to +0.027).
 - **H373, offenses attack at once: failed.** They run inside *less*, not more. No-huddle does rise, by under a point. The free data can't see audibles.
 - **H374, the whole rush drops and the defense makes up for it: held, but small.** All three parts pass and hold in the rebuild. The "extra half-second" is about a fiftieth of a second. And the blitz part is only beside ordinary men: with a star off, defenses blitz about as often as with him on.

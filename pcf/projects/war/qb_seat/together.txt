@@ -1,0 +1,12 @@
+squared error removed from today's forecast, 2020-2024, season-weeks resampled
+  seat: offense +1.178% (90% +0.794 to +1.581); defense -0.005% (90% -0.054 to +0.047); both +0.567% (90% +0.376 to +0.764); both sides by season 2020 +0.17 2021 +0.36 2022 +0.45 2023 +0.61 2024 +1.20
+  voe3: offense -0.000% (90% -0.004 to +0.004); defense -0.009% (90% -0.016 to -0.003); both -0.005% (90% -0.009 to -0.001); both sides by season 2020 -0.01 2021 -0.01 2022 +0.00 2023 -0.01 2024 -0.00
+  both: offense +1.182% (90% +0.797 to +1.588); defense -0.011% (90% -0.062 to +0.042); both +0.566% (90% +0.372 to +0.765); both sides by season 2020 +0.16 2021 +0.35 2022 +0.45 2023 +0.60 2024 +1.21
+saved war candidate version 2 (seat): 213ff20814184e2096ec34508389266b
+saved war candidate version 3 (voe3): f07611da7c6c4e3b8dd8b426a8f668ac
+saved war candidate version 4 (both): f355aac502b140ff9c11204f0dc7cb70
+2024 quarterbacks on the board: 46, with qb-talent's number 45; rank agreement of next_rate with WAR's own 0.923
+  biggest rise: Justin Fields 29 -> 16; Drake Maye 34 -> 23; Mason Rudolph 30 -> 21; Drew Lock 43 -> 34; Tyler Huntley 38 -> 31
+  biggest fall: Malik Willis 24 -> 39; Kirk Cousins 18 -> 28; Aaron Rodgers 22 -> 30; C.J. Stroud 25 -> 33; Justin Herbert 9 -> 14
+  top 8 by the new number: Lamar Jackson, Josh Allen, Jared Goff, Baker Mayfield, Tua Tagovailoa, Brock Purdy, Jayden Daniels, Joe Burrow
+  top 8 by WAR's own: Lamar Jackson, Jared Goff, Josh Allen, Tua Tagovailoa, Joe Burrow, Baker Mayfield, Brock Purdy, Patrick Mahomes

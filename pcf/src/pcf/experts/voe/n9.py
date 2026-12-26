@@ -155,7 +155,7 @@ def dml(
 def rotating(inp: L.Inputs) -> pl.DataFrame:
     """Players 10-70% of their side's plays in a team-season, in the groups that come on and off."""
     ts = ["team", "season", "side"]
-    tot = inp.on.group_by(*ts).agg(Nt=c("play_id").n_unique().cast(pl.Float64))
+    tot = inp.on.group_by(*ts).agg(Nt=pl.struct("game_id", "play_id").n_unique().cast(pl.Float64))
     g = (
         inp.on.filter(c("group").is_in(ROT))
         .group_by(*ts, "gsis_id")
@@ -459,7 +459,7 @@ def i78(inp, v0, p, out: Report) -> pl.DataFrame:
 def snap_table(inp: L.Inputs, v0: dict) -> pl.DataFrame:
     ts = ["team", "season", "side"]
     tot = inp.on.group_by(*ts).agg(
-        Nt=c("play_id").n_unique().cast(pl.Float64), G=c("game_id").n_unique().cast(pl.Float64)
+        Nt=pl.struct("game_id", "play_id").n_unique().cast(pl.Float64), G=c("game_id").n_unique().cast(pl.Float64)
     )
     x = (
         inp.on.filter(c("group").is_in(list(JOB)))

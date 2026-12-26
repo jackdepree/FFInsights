@@ -128,3 +128,64 @@ def flags(tg: pl.DataFrame, pg: pl.DataFrame, targets: pl.DataFrame) -> pl.DataF
         },
         orient="row",
     )
+
+
+def expected_starters(
+    tg: pl.DataFrame, pg: pl.DataFrame, targets: pl.DataFrame, chart: bool = True
+) -> pl.DataFrame:
+    """`targets` (game_id, team, season, week, moment) → game_id, team, moment, `expected`: the
+    quarterback expected to start, as known at each moment (projects/war/QB_SEAT_RULES.md). The
+    starter of the team's last game, unless he is ruled out or off the roster; in the team's first
+    game, and when he is out, the lowest depth-chart quarterback available (ties: the last starter,
+    then most career dropbacks). `chart=False` ignores the depth chart: the last starter unless
+    out, then most career dropbacks. Null when no quarterback is listed.
+
+    `tg`: team_game with schedule and pregame; `pg`: player_game with roster, injury, stats and
+    depth."""
+    starts: dict[tuple, list[tuple]] = {}
+    games = tg.filter((c("game_type") == "REG") & c("qb_id").is_not_null()).sort("season", "week")
+    for team, season, week, qb, known in games.select(
+        "team", "season", "week", "qb_id", "pregame_known_at"
+    ).iter_rows():
+        starts.setdefault((team, season), []).append((week, qb, known))
+    qbs = pg.filter((c("position") == "QB") | (c("depth_position") == "QB"))
+    here: dict[tuple, list[dict]] = {}
+    for r in qbs.iter_rows(named=True):
+        here.setdefault((r["game_id"], r["team"]), []).append(r)
+    career = _career(qbs)
+
+    rows = []
+    for gid, team, season, week, moment in targets.select(
+        "game_id", "team", "season", "week", "moment"
+    ).iter_rows():
+        open_ = {
+            r["gsis_id"]: r
+            for r in here.get((gid, team), [])
+            if r["on_roster"]
+            and r["known_at"] <= moment
+            and not (r["report_status"] in OUT and r["injury_known_at"] <= moment)
+        }
+        past = [qb for w, qb, k in starts.get((team, season), []) if w < week and k <= moment]
+        before = [qb for _, qb, k in starts.get((team, season - 1), []) if k <= moment]
+        last = past[-1] if past else (before[-1] if before else None)
+
+        def rank(p, last=last, moment=moment, open_=open_):
+            depth = open_[p]["depth"] if chart and open_[p]["depth"] is not None else 99
+            db = sum(n for k, n in career.get(p, []) if k <= moment)
+            return depth, p != last, -db, p
+
+        if last in open_ and (past or not chart):
+            expected = last
+        else:
+            expected = min(open_, key=rank) if open_ else None
+        rows.append((gid, team, moment, expected))
+    return pl.DataFrame(
+        rows,
+        schema={
+            "game_id": pl.String,
+            "team": pl.String,
+            "moment": targets.schema["moment"],
+            "expected": pl.String,
+        },
+        orient="row",
+    )
