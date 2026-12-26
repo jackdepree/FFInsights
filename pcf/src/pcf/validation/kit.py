@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -408,8 +409,20 @@ def read_log(log: Path) -> list[dict]:
 
 def _append(log: Path, row: dict) -> None:
     log.parent.mkdir(parents=True, exist_ok=True)
-    with log.open("a", encoding="utf-8", newline="") as f:
-        f.write(json.dumps(row) + "\n")
+    lock = log.with_suffix(".lock")  # two cards ending together lost a row on Windows
+    for _ in range(600):
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except (FileExistsError, PermissionError):
+            time.sleep(0.05)
+    else:
+        raise RuntimeError(f"{lock} is held; delete it if no card is running")
+    try:
+        with log.open("a", encoding="utf-8", newline="") as f:
+            f.write(json.dumps(row) + "\n")
+    finally:
+        lock.unlink()
 
 
 def run(

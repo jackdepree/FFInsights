@@ -197,6 +197,10 @@ def main() -> None:
         [season_rows(y, plays, groups, ids, *pfr, voe) for y in SEASONS], how="diagonal_relaxed"
     )
     d = rates(d)
+    # last season's snap share, and the snaps he played from 2016 through this season (F143's mileage)
+    prev = d.select(c("season") + 1, "gsis_id", share_prev="snap_share")
+    d = d.join(prev, on=["season", "gsis_id"], how="left").sort("gsis_id", "season")
+    d = d.with_columns(mileage=(c("db_on") + c("run_on")).cum_sum().over("gsis_id") / 1000)
     nxt = d.select(c("season") - 1, "gsis_id", *[c(x).alias(f"next_{x}") for x in NEXT])
     d = d.filter(c("season") < max(SEASONS)).join(nxt, on=["season", "gsis_id"], how="left")
     d = d.with_columns(moved=(c("team") != c("next_team")).cast(pl.Int8))

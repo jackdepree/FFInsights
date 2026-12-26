@@ -10,4 +10,4 @@ random column 15 beside the sack rate (must not pass)
 - Beside, movers only (188 rows): -1.27% (-2.33% to -0.28%).
 - Beside, stayers only (559 rows): +0.41% (-0.15% to +0.94%).
 - Odds written first: 2%, middle +9.00% (a known answer: not a prediction).
-- 1,093 rows, 4.9 s, card 52075a45e6c4.
+- 1,093 rows, 3.1 s, card 52075a45e6c4.
