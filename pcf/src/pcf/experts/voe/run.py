@@ -514,7 +514,7 @@ def live_edition(inp: L.Inputs, base: dict, out: Report) -> None:
     )
     g = inp.on.select("gsis_id", "season", "group").unique(["gsis_id", "season"])
     w = h.group_by("team", "season", "side", "gsis_id").agg(n_on=c("mean").sum())
-    tot = h.group_by("team", "season", "side").agg(n_team=c("play_id").n_unique().cast(pl.Float64))
+    tot = h.group_by("team", "season", "side").agg(n_team=pl.struct("game_id", "play_id").n_unique().cast(pl.Float64))
     w = w.join(tot, on=["team", "season", "side"]).join(g, on=["gsis_id", "season"], how="left")
     v = L.ship_vals(inp)
     s = rct.sums_of(inp.on, v, weights=w)
@@ -697,7 +697,7 @@ def main(argv=None) -> None:
         return
     from pcf.core import tracking
 
-    with tracking.attempt(PROJECT, train_end=table["train_end"].max(), name="voe-retro v1",
+    with tracking.attempt(PROJECT, train_end=table["train_end"].max(), name="voe-retro v3",
                           params={"rungs": len(L.RUNGS), "seasons": "2016-2024"}) as run:  # fmt: skip
         folder = get_config().zone("outputs") / PROJECT / run.info.run_id
         folder.mkdir(parents=True, exist_ok=True)

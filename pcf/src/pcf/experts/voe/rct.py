@@ -48,7 +48,7 @@ def roster_sum(on: pl.DataFrame, vals: pl.DataFrame, value: str = "v", replaceme
             n_on=pl.len().cast(pl.Float64)
         )
         tot = on.group_by("team", "season", "side").agg(
-            n_team=c("play_id").n_unique().cast(pl.Float64)
+            n_team=pl.struct("game_id", "play_id").n_unique().cast(pl.Float64)
         )
         x = used.join(tot, on=["team", "season", "side"])
     else:
