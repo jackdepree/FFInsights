@@ -2,7 +2,7 @@
 
 **The CEO, 2026-12-26:** "I still want to pursue some sort of automated workflow that can discover gaps in our knowledge and guess at how to properly fill in those gaps and then asks Claude to reason about the next steps. The more that we can handoff from me to Claude, the better. Plus, the more we can handoff from Claude to code and automated workflows, the better."
 
-**Status: proposed.** Only the first gap finder exists ([`gaps.py`](gaps.py), its list in [`GAPS.md`](GAPS.md)). Nothing is scheduled.
+**Status: accepted 2026-12-26** (the CEO: "Please start building the autopilot", and "My main goal is to continue to strengthen voe and war", so VOE and WAR gaps rank first). Only the first gap finder exists ([`gaps.py`](gaps.py), its list in [`GAPS.md`](GAPS.md)). Nothing is scheduled.
 
 ## Who does what
 

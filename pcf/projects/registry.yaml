@@ -1159,6 +1159,7 @@ projects:
     cadence: [retrospective]
     depends_on: [voe, war, participation-late]
     summary: "What a defender does to the same game when he sits: the same defense, day, down and distance, with him on and off the field. The way to a defensive line specialist for seats (dream I1263)."
+    kickoff: projects/shifts/KICKOFF.md
 
   - id: lineup-odds
     name: Lineup odds
