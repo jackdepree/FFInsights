@@ -1,0 +1,28 @@
+{
+ "chosen": "ridge",
+ "smart": [
+  "both",
+  false
+ ],
+ "settings": {
+  "ridge": {
+   "lam": 1000
+  },
+  "lowrank": {
+   "lam": 1000,
+   "k": 1,
+   "lam_uv": 10
+  },
+  "trees": {
+   "lr": 0.02,
+   "leaves": 31,
+   "min_leaf": 20,
+   "iters": 400
+  },
+  "network": {
+   "hidden": 64,
+   "decay": 3.0,
+   "epochs": 150
+  }
+ }
+}

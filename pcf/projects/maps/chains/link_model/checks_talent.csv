@@ -1,0 +1,9 @@
+sample,n,repeat,shared_luck,expected,measured
+DB: penalties per snap / defensive snap share,1999,0.20000,0.00000,0.16667,0.16557
+DB: penalties per snap / defensive snap share,1999,0.20000,0.50000,0.10206,0.10500
+DB: penalties per snap / defensive snap share,1999,0.40000,0.00000,0.28571,0.28178
+DB: penalties per snap / defensive snap share,1999,0.40000,0.50000,0.18334,0.18296
+DB: penalties per snap / defensive snap share,1999,0.60000,0.00000,0.37500,0.37493
+DB: penalties per snap / defensive snap share,1999,0.60000,0.50000,0.25000,0.25307
+DB: penalties per snap / defensive snap share,1999,0.80000,0.00000,0.44444,0.44218
+DB: penalties per snap / defensive snap share,1999,0.80000,0.50000,0.30589,0.30715

@@ -1,0 +1,17 @@
+set,model,against,gain,lo,hi,copies_gaining_as_much,copies_mean_gain,copies_best_gain
+final,ridge,zero,0.003893,0.000938,0.006754,,,
+final,ridge,average,0.003653,0.000692,0.006420,,,
+final,ridge,smart,0.000028,-0.000228,0.000592,8,-0.000013,0.000134
+final,lowrank,smart,0.000047,-0.000224,0.001051,5,-0.000087,0.000159
+final,trees,smart,0.000197,-0.000431,0.000842,5,-0.000144,0.000586
+final,network,smart,-0.000220,-0.001165,0.000739,0,-0.001093,-0.000361
+final,smart,zero,0.003866,0.000635,0.006867,,,
+final,smart,average,0.003625,0.000549,0.006548,,,
+half,ridge,zero,0.005114,0.001760,0.008118,,,
+half,ridge,average,0.004516,0.001449,0.007488,,,
+half,ridge,smart,0.000065,-0.000127,0.000429,14,0.000128,0.000235
+half,lowrank,smart,0.000070,-0.000188,0.000615,14,0.000146,0.000319
+half,trees,smart,0.000785,0.000246,0.001504,4,0.000577,0.001022
+half,network,smart,0.001007,0.000034,0.002011,0,-0.000003,0.000815
+half,smart,zero,0.005049,0.001459,0.008087,,,
+half,smart,average,0.004451,0.001186,0.007432,,,
