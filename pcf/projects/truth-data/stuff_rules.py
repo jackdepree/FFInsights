@@ -15,7 +15,6 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 import polars as pl
-from scipy.optimize import linear_sum_assignment
 
 LINE = ("T", "G", "C", "OT", "OG", "TE")  # "lineman" for H370; LINE_STRICT is reported beside it
 LINE_STRICT = ("T", "G", "C", "OT", "OG")
@@ -90,6 +89,19 @@ def _between(d, b, r):
     return t, float(np.linalg.norm(b - d - min(max(t, 0.0), 1.0) * line))
 
 
+def _match(ok, dist, s):
+    """(blocker, defender) pairs, who holds whom: the shortest eligible pair first, then the next
+    among those still free. Making as many pairs as possible instead handed a spare lineman a
+    man he wasn't blocking, and unblocked defenders were missed."""
+    pairs, busy, held = [], set(), set()
+    for _, i, j in sorted((dist[i, j], i, j) for i, j in zip(*np.nonzero(ok), strict=True)):
+        if i not in busy and j not in held:
+            pairs.append((i, j))
+            busy.add(i)
+            held.add(j)
+    return pairs
+
+
 def causes(frame: pl.DataFrame, s: Settings = Settings()) -> dict:
     """{"beaten", "unblocked", "better_hole"}: True or False; better_hole is None where the
     back's heading can't be read."""
@@ -110,9 +122,7 @@ def causes(frame: pl.DataFrame, s: Settings = Settings()) -> dict:
             t, off = _between(at[d], at[b], r)
             in_way = 0.05 < t < 0.95 and off <= s.between and dist[i, j] <= s.block_reach
             ok[i, j] = dist[i, j] <= s.engage or in_way
-    # one blocker holds one defender: as many pairs as can be, then the shortest
-    rows, cols = linear_sum_assignment(np.where(ok, dist, 1000.0))
-    holds = {int(defs[j]): int(blockers[i]) for i, j in zip(rows, cols, strict=True) if ok[i, j]}
+    holds = {int(defs[j]): int(blockers[i]) for i, j in _match(ok, dist, s)}
 
     def passed(d, b):
         t, off = _between(at[d], at[b], r)
@@ -190,50 +200,73 @@ def _better_hole(at, heading, back, threats, held, s: Settings):
 CAUSES = ("beaten", "unblocked", "better_hole")
 
 
-def h370(stuffs: pl.DataFrame, draws: int = 2000, seed: int = 370) -> dict:
-    """`stuffs`: one row per stuffed run with game_id and the three flags (None counts as not
-    shown). A play with two causes counts in both (primary) and half in each (beside it).
-    Ranges by resampling games."""
-    x = stuffs.with_columns(pl.col(CAUSES).fill_null(False).cast(pl.Float64))
-    n = x.select(pl.sum_horizontal(CAUSES)).to_series()
-    split = x.with_columns([(pl.col(k) / n.replace(0, 1)) for k in CAUSES])
-    rng = np.random.default_rng(seed)
-    out = {}
-    for name, t in (("every", x), ("split", split)):
+def h370(stuffs: pl.DataFrame, gains: pl.DataFrame, draws: int = 2000, seed: int = 370) -> dict:
+    """`stuffs` and `gains` (runs of 4 yards or more): one row a run with game_id and the three
+    flags (None counts as not shown). `raw` is the share of stuffs showing a cause; `net` takes
+    off the same flag's share on gains, which is its false-alarm rate. A run with two causes
+    counts in both (`every`) or half in each (`split`). Ranges by resampling games."""
+    games = sorted(set(stuffs["game_id"].to_list()) | set(gains["game_id"].to_list()))
+    pick = np.random.default_rng(seed).integers(0, len(games), (draws, len(games)))
+    base = pl.DataFrame({"game_id": games}, schema={"game_id": stuffs["game_id"].dtype})
+
+    def sums(t: pl.DataFrame, split: bool):
+        t = t.with_columns(pl.col(CAUSES).fill_null(False).cast(pl.Float64))
+        if split:
+            n = pl.sum_horizontal(CAUSES)
+            t = t.with_columns([pl.col(k) / pl.when(n > 0).then(n).otherwise(1) for k in CAUSES])
         g = t.group_by("game_id").agg(*[pl.col(k).sum() for k in CAUSES], n=pl.len())
-        g = g.sort("game_id")
-        m = g.select(CAUSES).to_numpy()
-        sizes = g["n"].to_numpy()
-        pick = rng.integers(0, g.height, (draws, g.height))
-        share = m[pick].sum(1) / sizes[pick].sum(1)[:, None]
-        a, b, c = share.T
-        out[name] = {
-            "share": dict(zip(CAUSES, m.sum(0) / sizes.sum(), strict=True)),
-            "order": float(np.mean((a > b) & (b > c))),
-            "beaten_first": float(np.mean(a > b)),
-            "unblocked_second": float(np.mean(b > c)),
-        }
+        g = base.join(g, on="game_id", how="left", maintain_order="left").fill_null(0)
+        return g.select(CAUSES).to_numpy(), g["n"].to_numpy()
+
+    out = {}
+    for name, split in (("every", False), ("split", True)):
+        got = {}
+        for label, t in (("stuffs", stuffs), ("gains", gains)):
+            m, n = sums(t, split)
+            got[label] = (m.sum(0) / n.sum(), m[pick].sum(1) / n[pick].sum(1)[:, None])
+        point = {"raw": got["stuffs"][0], "net": got["stuffs"][0] - got["gains"][0]}
+        drawn = {"raw": got["stuffs"][1], "net": got["stuffs"][1] - got["gains"][1]}
+        out[name] = {}
+        for k in ("raw", "net"):
+            a, b, c = drawn[k].T
+            out[name][k] = {
+                "share": dict(zip(CAUSES, point[k].tolist(), strict=True)),
+                "order": float(np.mean((a > b) & (b > c))),
+                "beaten_first": float(np.mean(a > b)),
+                "unblocked_second": float(np.mean(b > c)),
+            }
     return out
 
 
-def marks_stuffs(stuffs: pl.DataFrame, gains: pl.DataFrame) -> bool:
-    """True if every cause shows more often on stuffs than on runs of 4 yards or more (`gains`,
-    the same columns). A flag that doesn't can't be what gives a stuffed run away."""
-    on = lambda t, k: float(t[k].fill_null(False).cast(pl.Float64).mean())  # noqa: E731
-    return all(on(stuffs, k) > on(gains, k) for k in CAUSES)
+def h370_verdict(primary: dict, grid: list[dict]) -> str:
+    """`primary` is `h370(...)` at the main settings; `grid` holds its "every" part at each other
+    setting. Held: the order in 90% of draws, raw and net, counted both ways; every cause's net
+    share above 0; and the order, raw and net, in 8 of 10 other settings.
+    Failed: only the wrong hole above the unblocked defender, raw and net, in 90% of draws and in
+    8 of 10 other settings. An unblocked defender above a beaten lineman reads unclear: a block
+    lost long ago looks like no block, so that reversal can't be trusted."""
 
+    def ordered(part):
+        return all(
+            part[k]["beaten_first"] > 0.5 and part[k]["unblocked_second"] > 0.5
+            for k in ("raw", "net")
+        )
 
-def h370_verdict(primary: dict, grid: list[dict], marks: bool) -> str:
-    """Held: the order in 90% of draws, counted both ways, and in 8 of 10 other settings.
-    Failed: either step reversed in 90% of draws at the main settings and in 8 of 10 others.
-    Held also needs `marks` (`marks_stuffs`)."""
-    ordered = [all(v > 0.5 for v in (g["beaten_first"], g["unblocked_second"])) for g in grid]
-    steps = ("beaten_first", "unblocked_second")
-    if marks and all(primary[w]["order"] >= 0.9 for w in ("every", "split")) and np.mean(ordered) >= 0.8:
+    def reversed_(part):
+        return all(part[k]["unblocked_second"] < 0.5 for k in ("raw", "net"))
+
+    every = primary["every"]
+    if (
+        all(primary[w][k]["order"] >= 0.9 for w in ("every", "split") for k in ("raw", "net"))
+        and all(v > 0 for v in every["net"]["share"].values())
+        and np.mean([ordered(g) for g in grid]) >= 0.8
+    ):
         return "held"
-    for step in steps:
-        if primary["every"][step] <= 0.1 and np.mean([g[step] < 0.5 for g in grid]) >= 0.8:
-            return "failed"
+    if (
+        all(every[k]["unblocked_second"] <= 0.1 for k in ("raw", "net"))
+        and np.mean([reversed_(g) for g in grid]) >= 0.8
+    ):
+        return "failed"
     return "unclear"
 
 
@@ -375,13 +408,19 @@ def made_up_backs(stuff_sd: float, short_sd: float, seed: int, backs=90, carries
     return out
 
 
-def mixture(mix: dict[str, float], n: int = 4000, noise: float = 0.35, seed: int = 2) -> pl.DataFrame:
+def mixture(
+    mix: dict[str, float],
+    n: int = 4000,
+    noise: float = 0.35,
+    seed: int = 2,
+    s: Settings = Settings(),
+) -> pl.DataFrame:
     """Flags for `n` made-up stuffed runs, each a jittered copy of a planted play drawn with the
     shares in `mix`, over 200 made-up games."""
     rng = np.random.default_rng(seed)
     kinds = rng.choice(list(mix), n, p=list(mix.values()))
     rows = {k: plant(k) for k in mix}
-    got = [causes(frame(rows[k], noise, rng)) for k in kinds]
+    got = [causes(frame(rows[k], noise, rng), s) for k in kinds]
     return pl.DataFrame(got).with_columns(game_id=pl.Series(rng.integers(0, 200, n)))
 
 
@@ -400,16 +439,18 @@ def main() -> None:
             *[pl.format("{}-{}", pl.col(k).min().round(2), pl.col(k).max().round(2)).alias(k) for k in CAUSES]
         )
     )
-    print("== H370 on made-up mixtures of stuffed runs: planted shares -> shares read")
+    print("== H370 on made-up mixtures of stuffed runs; gains are the play with nothing planted")
+    gains = mixture({"nothing": 1.0}, seed=3)
     for label, mix in (
         ("the hunch's order", {"beaten": 0.45, "unblocked": 0.35, "bad hole": 0.20}),
         ("unblocked first", {"beaten": 0.35, "unblocked": 0.45, "bad hole": 0.20}),
         ("half the beaten long ago", {"beaten": 0.225, "beaten long ago": 0.225, "unblocked": 0.35, "bad hole": 0.20}),
         ("no bad holes at all", {"beaten": 0.55, "unblocked": 0.45}),
     ):
-        got = h370(mixture(mix))["every"]
-        share = ", ".join(f"{k} {v:.2f}" for k, v in got["share"].items())
-        print(f"{label:26s} {share}; the order in {got['order']:.2f} of draws")
+        got = h370(mixture(mix), gains)["every"]
+        for k in ("raw", "net"):
+            share = ", ".join(f"{c} {v:+.2f}" for c, v in got[k]["share"].items())
+            print(f"{label:26s} {k}: {share}; the order in {got[k]['order']:.2f} of draws")
     print("== H371 on made-up backs: 40 runs of each planted pair")
     for label, st, sh in (
         ("no difference in either", 0.0, 0.0),
