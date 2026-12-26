@@ -24,3 +24,9 @@ The work is on `claude/voe-war-four-9debcf` (1c1d8808), not merged; its report i
 **The session also caught a slip of mine.** The "what a unit loses" test (`defense_part.py`) dropped the Raiders of 2016-2019 and the Chargers of 2016, because two files name those teams differently. Rerun with the codes fixed: no conclusion changes. Pass-rushing linemen's gap is 1.88 points (0.45 to 3.31), where it was 1.84.
 
 **Not checked by anyone yet:** WAR rebuilt on version 3, and which older findings lean on the faulty run defense.
+
+## Correction, the same day: the second round (e2c80801)
+**H370 most likely can't be settled from one frame, so "H370 needn't be narrowed" above was too hopeful.** On a second set of made-up plays, scored once, 45/35/20 read 51/39/22: the right order. But the wrong-hole flag fires on 40% of plays with nothing wrong, so its 22% means nothing. Taking false alarms off, as I had asked, gives it a share below zero, which is impossible: that correction overshoots, and was my mistake to ask for as a deciding rule.
+- **What the 2020 file can tell us:** how often a beaten lineman and an unblocked defender show at the handoff.
+- **What it can't:** the back's wrong hole, or a block lost long ago. The wrong hole needs the back's path, frame by frame, which the 2025 Big Data Bowl file has.
+- **Claude's proposal:** report the two shares from 2020, and hold H370's verdict until the path has been read.

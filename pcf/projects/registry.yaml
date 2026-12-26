@@ -1142,6 +1142,33 @@ projects:
     summary: "How much of a defender's value is his and how much is the team around him. A tougher fake league with skill planted in job outcomes (F752: play value can't split them), then real movers. The CEO, 2026-12-24: 'Yes we can point voe and war at the fake league first. Yes we can start with defenders.' KICKOFF.md"
     kickoff: projects/player-or-team/KICKOFF.md
 
+  - id: seats
+    name: Seats (specialists in WAR)
+    phase: 1
+    status: idea  # 2026-12-26, retro 16's pitch, picked by the CEO; waits for its kickoff
+    horizon: next
+    cadence: [in_season]
+    depends_on: [war, qb-talent, line-play, dline-play, player-opportunity]
+    summary: "WAR's weekly forecast with our best expert for each position in that position's seat; every seat must earn its place. The quarterback's works (F1171). The CEO wants the offensive or defensive line next; today's line experts add only +0.16%, not shown (F1172), so that seat needs a better one."
+
+  - id: shifts
+    name: Shifts (on and off the field)
+    phase: 1
+    status: idea  # 2026-12-26, retro 16's pitch, picked by the CEO; waits for its kickoff
+    horizon: next
+    cadence: [retrospective]
+    depends_on: [voe, war, participation-late]
+    summary: "What a defender does to the same game when he sits: the same defense, day, down and distance, with him on and off the field. The way to a defensive line specialist for seats (dream I1263)."
+
+  - id: lineup-odds
+    name: Lineup odds
+    phase: 1
+    status: idea  # 2026-12-26, retro 16's pitch, picked by the CEO; waits for its kickoff
+    horizon: next
+    cadence: [in_season]
+    depends_on: [availability, participation-live, qb-talent, war]
+    summary: "A forecast that allows for who might not play: many Sundays drawn from the injury report, each with its own lineup, and the whole spread passed down."
+
   - id: team-capital
     name: Team capital allocation
     phase: 1

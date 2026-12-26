@@ -93,11 +93,15 @@ Eight, leaning on VOE and WAR: [`dreams16/opus.md`](retro/dreams16/opus.md). The
 - **T. `seats`: WAR's weekly forecast as a team of specialists.** Each position's seat goes to our best expert for it, and every seat must earn its place. **Gap:** the experts are built and WAR doesn't read them. **Joins** F1171, F1172, F1050. **Feeds** the game simulator and betting. In season. Go 85%; used downstream 60%. **Against:** after the quarterback the gains may be tiny.
 - **U. `shifts`: what a defender does to the same game when he sits.** Defensive linemen rotate, so compare one defense with him on and off the field on the same day. **Gap:** we can't split a defender from his team (F752, F1144). **A design we haven't used.** Between seasons, since it needs who was on the field. Go 40%; downstream 25%. **Against:** coaches rest men on certain downs, and one game holds few plays.
 - **V. `lineup-odds`: a forecast that knows who might not play.** Draw many Sundays from the injury report, each with its own lineup, and pass the whole spread down. **Gap:** we treat the starter as known, and backup weeks are where the quarterback's seat gained most. **Joins** F53, F633, F1171. In season. Go 65%; downstream 55%. **Against:** outside quarterback, most absences barely move the score (axiom 9).
+**T, U and V are all picked** (the CEO, 2026-12-26: "All three of the proposed experts from the retro are interesting and I would love to pursue them."). In the registry as `idea`; each still gets its kickoff and the CEO's hunches.
+
 - **The tempting bad one: one big network that weighs every expert on every play.** It's the textbook mixture of experts. We have about 500 team-games a season, the small version just lost, and it would hide which expert was wrong.
 
 ### How we work: proposals
-- **W73, the shorter charter, is drafted:** [`CHARTER_DRAFT.md`](retro/retro16/CHARTER_DRAFT.md). It's over 40% shorter, more than the quarter agreed. The current wording is kept in full in [`CHARTER_HISTORY_DRAFT.md`](retro/retro16/CHARTER_HISTORY_DRAFT.md). `CLAUDE.md` is unchanged until the CEO says so.
+- **W73, the shorter charter: accepted and in force** (the CEO, 2026-12-26: "Yes we should replace the current charter with the shorter one."). It is over 40% shorter; the old wording is kept in full in [`CHARTER_HISTORY.md`](../docs/CHARTER_HISTORY.md).
 - **W74 (new): can we see it?** Before a hunch or idea is tested, plant an effect of the size we expect. If the test can't find it, say so and look for a better test, rather than run it and call it unclear.
+
+- **W75 (new): the autopilot.** Code finds the gaps and runs the tests, Claude writes the cards and reasons about results, the CEO reads one page a week. Plan: [`autopilot/PLAN.md`](autopilot/PLAN.md).
 
 ### What it cost
 About $272 at list prices since retro 15 (33 sessions, two days). The strategy chat was 34% and the build chat 12%, so 46% together, against half at retro 15.
