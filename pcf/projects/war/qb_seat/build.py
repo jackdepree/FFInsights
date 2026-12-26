@@ -11,6 +11,8 @@ from pathlib import Path
 
 from pcf.config import get_config
 from pcf.core.seal import seal
+# A record: it rebuilt versions 1 and 3 of the voe pin at c93c8d60 to a25b12cb. Since war version 5 the
+# run adds the quarterback's seat itself, so it no longer rebuilds "today's WAR" without it.
 from pcf.experts.war import data as D
 from pcf.experts.war import run as W
 

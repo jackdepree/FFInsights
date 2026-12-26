@@ -21,7 +21,9 @@ SEASONS = tuple(range(2016, 2025))
 DATA = Path(os.environ.get("PCF_DATA_DIR", r"C:\Users\jacka\Documents\GitHub\FFInsights\pcf\data"))
 os.environ["PCF_DATA_DIR"] = str(DATA)
 CACHE = DATA / "interim" / "voe_new_ideas"
-VOE_RUN = "5d26b18289d74b24b9430fca2c84cdad"  # published job values v2 (registry, decision 0103)
+# job values v3 (run defense on runs only), moved from v2 on 2026-12-26 so the no-later-plays test checks
+# today's code. The committed results here were made on v2 (run 5d26b182), and so were the caches.
+VOE_RUN = "dbad2fdd4a5d4363808b90ba7ce8955f"
 WAR_RUN = "a8774897749247efa568f2b4e8a69108"
 LINE_FLOOR = 300  # plays on the field; VOE has no floor for linemen
 JOB_FLOOR = {"qb": 200, "back": 100, "receiver": 50, "rush": 300, "run_d": 300, "line": LINE_FLOOR}

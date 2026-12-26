@@ -4,6 +4,9 @@ outputs (projects/war/BRIEF.md; bets in BUILD_BETS.md; decision 0098).
 
     python -m pcf.experts.war.run            # everything, logged to MLflow
     python -m pcf.experts.war.run --no-log   # the report only
+
+Then `war.split` and `war.team_part` finish the board (`BOARD`). Version 5 (decision 0118): the
+quarterback expert's seat in the weekly forecast, and VOE's job values version 3.
 """
 
 from __future__ import annotations
@@ -26,11 +29,14 @@ from pcf.experts.war import gate as T
 from pcf.experts.war import priors as PR
 from pcf.experts.war import project as P
 from pcf.experts.war import ratings as R
+from pcf.experts.war import seat as SEAT
 from pcf.experts.war import sizing as S
 from pcf.validation import calibration
 
 c = pl.col
 PROJECT = "war"
+VERSION = 5  # the saved outputs' model_version; pinned in registry.yaml, war.history_runs
+BOARD = "board_2024_v3.csv"  # v1 (board_2024.csv) and v2 (its team labels) are war version 1's
 FOLDER = Path(__file__).resolve().parents[4] / "projects" / PROJECT / "build"
 ALL = tuple(range(2017, 2025))
 EARLIER, TEST = tuple(range(2017, 2020)), tuple(range(2020, 2025))
@@ -317,6 +323,12 @@ def main(log: bool = True) -> None:
     if carried(r5):
         feats.append("Pp")
         below.append("Pp")
+    out("\n-- rung 6: I1258, qb-talent in the quarterback's seat (the starter expected on Saturday)")
+    units = SEAT.add(units, SEAT.seats(ALL[0], ALL[-1]))
+    r6 = column_test(out, "rung6_qb_seat", units, below, "qb")
+    if carried(r6):
+        feats.append("qb")
+        below.append("qb")
     out(f"\nshipped columns: {feats}")
 
     out("\n== the shipped forecast against VOE's alone (walk-forward, 2018-2024) ==")
@@ -758,7 +770,7 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> No
     def tables(rid: str) -> tuple[pl.DataFrame, pl.DataFrame]:
         common = {
             "model": pl.lit(f"{PROJECT}:{shipped}"),
-            "model_version": pl.lit("1"),
+            "model_version": pl.lit(str(VERSION)),
             "run_id": pl.lit(rid),
         }
         hist = ratings.join(seasons, on="season").select(
@@ -770,7 +782,7 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> No
         prev = seasons.select(season=c("season") + 1, prev="at")
         uni = fc.join(kick, on="game_id").join(prev, on="season", how="left")
         uni = uni.select(
-            "game_id", "team", "side", "season", "week", "Pv", "Pg", "P820", "Pgu", actual="uvg",
+            "game_id", "team", "side", "season", "week", "Pv", "Pg", "P820", "Pgu", "qb", actual="uvg",
             quantity=pl.lit("war_unit_epa"), mean="mean", q10="q10", q50="q50", q90="q90",
             as_of=(c("kickoff") - pl.duration(hours=1)).cast(pl.Datetime("us", "UTC")),
             train_end="prev", cadence=pl.lit("in_season"), **common,
@@ -829,7 +841,7 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> No
         "disagree",
         "flag",
         "note",
-    ).sort("war_forward", descending=True).write_csv(FOLDER / "board_2024.csv", float_precision=3)
+    ).sort("war_forward", descending=True).write_csv(FOLDER / BOARD, float_precision=3)
     spec.write_csv(FOLDER / "specialists_2024.csv", float_precision=3)
     (FOLDER / "report.txt").write_text("\n".join(out.lines) + "\n", encoding="utf-8")
 

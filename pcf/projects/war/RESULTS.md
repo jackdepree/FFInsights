@@ -211,4 +211,8 @@ Receivers' values fall by exactly half (their order is unchanged, rank r 1.000: 
 
 ## The quarterback's seat and VOE version 3 (2026-12-26)
 
-Candidates, nothing switched: [`QB_SEAT.md`](QB_SEAT.md). The seat passes (1.18% less squared error on the offense); VOE 3 is a correction that changes the board's VOE column for defenders; qb-talent's next-season number isn't shown to beat WAR's own.
+**Switched in as WAR version 5** (the CEO, 2026-12-26), decision 0118: [`QB_SEAT.md`](QB_SEAT.md). The seat passes (1.18% less squared error on the offense); VOE 3 is a correction that changes the board's VOE column for defenders; on qb-talent's next-season number the test can't see it.
+
+**What changed on the 2024 board** (`build/board_2024_v3.csv`): season value, forward value and ranks are unchanged for all 1,154 players. VOE's column moved for 584 defenders, and the disagreement flags went from 157 to 160 (21 changed).
+
+**The case against:** the seat does worse on 2018-19 (-1.33% of squared error, 90% -2.07 to -0.66), mostly 2018, when the fit had one season to learn it from. Over 2018-2024 it is level (+0.02%); the whole gain is 2020 on.

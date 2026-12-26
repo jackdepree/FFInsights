@@ -1,6 +1,6 @@
 # The quarterback's seat, and WAR rebuilt on VOE version 3
 
-2026-12-26. The CEO: "Yes put the quarterback expert into wars weekly forecast and rebuild war". Rules and odds were committed before any score ([`QB_SEAT_RULES.md`](QB_SEAT_RULES.md)). Seasons through 2024. Everything here is a candidate: no pin, champion, published board or default run has changed.
+2026-12-26. The CEO: "Yes put the quarterback expert into wars weekly forecast and rebuild war". Rules and odds were committed before any score ([`QB_SEAT_RULES.md`](QB_SEAT_RULES.md)). Seasons through 2024. **Status: the seat and VOE 3 are switched in** as WAR version 5, the default run (run `d846b05cdf274a33af1d2236ceb404b1`), on the CEO's word, 2026-12-26: "Merge war work, and make the two switches". Part 3 is not switched. The body below is what was found when both were still candidates, except the section on 2018-19, added at the switch.
 
 ## In short
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | **1. The quarterback expert in the weekly forecast** | **Passes.** 1.18% less squared error on the offense (90% 0.79 to 1.58), knowing only what Saturday knows. All 5 seasons, 19 of 19 shuffled copies | **Switch it in** |
 | **2. WAR on VOE version 3** | A correction. The weekly forecast is **very slightly worse** (0.005% more squared error), which by the rule I wrote counts as worse. The board's VOE column changes for defenders | **Switch it in**, as a fix to what the number means, not as a gain |
-| **3. The expert's next-season number on the board** | **Not shown.** 2.0% more error than WAR's own (90% -6.5 to +2.2), and the test is too weak to see a gain under about 15% | **Don't switch** |
+| **3. The expert's next-season number on the board** | **Can't see it.** 2.0% more error than WAR's own (90% -6.5 to +2.2), but the planted check failed before the verdict: the test can't see a gain under about 15% (W74) | **Don't switch** |
 
 All together (1 and 2), against today's WAR: offense 1.18% less squared error (0.80 to 1.59), defense unchanged, both sides 0.57% (0.37 to 0.77). Nearly all of it is change 1.
 
@@ -84,8 +84,8 @@ The values behind these moves are small (mostly under 0.15 wins), so ranks jump 
 
 - **By season:** 2018 -36.5 (the map is fit on one season), 2019 +5.1, 2020 +0.8, 2021 +1.4, 2022 +4.7, 2023 -6.1, 2024 +0.3. Without 2018: +0.8% (-3.4 to +4.6).
 - **Target = next season's WAR rate instead:** +0.5% (-3.0 to +4.2).
-- **The planted check failed.** A made-up column worth 0.3 of a standard deviation wasn't detected (+4.6%, -5.0 to +14.6). Run after the result: 0.5 is detected (+16.6%), 0.4 isn't. So the test can't see a gain under about 15%, and the +3% bet couldn't have been settled by it.
-- **Odds:** 55% not shown. -2.0% is at the low edge of the range (-2 to +8).
+- **Can't see it (W74). The planted check failed.** A made-up column worth 0.3 of a standard deviation wasn't detected (+4.6%, -5.0 to +14.6). Run after the result: 0.5 is detected (+16.6%), 0.4 isn't. So the test can't see a gain under about 15%, and the +3% bet couldn't have been settled by it.
+- **Odds:** the 55% isn't settled, since the test couldn't see a gain of the size bet. -2.0% is at the low edge of the range (-2 to +8).
 - The candidate board with `qb-talent`'s quarterback number is shown anyway, as the rules said: [`qb_seat/board_2024_candidate.csv`](qb_seat/board_2024_candidate.csv) (`next_rate_war` keeps WAR's own). The two orders agree at 0.92. Biggest rises: Justin Fields 29th to 16th, Drake Maye 34th to 23rd; biggest falls: Malik Willis 24th to 39th, Kirk Cousins 18th to 28th.
 
 ## The case against
@@ -99,10 +99,25 @@ The values behind these moves are small (mostly under 0.15 wins), so ranks jump 
 ## What wasn't checked
 
 - **No live run.** I found no weekly WAR run for a live season, and `qb-talent`'s value history ends in 2024. Switching changes the saved history; forecasting 2026 weeks needs both built for those weeks.
-- **Not wired into the default run.** `pcf.experts.war.seat` builds the column and the candidate is saved, but `war.run` still writes today's model. Switching means adding the column there and repinning.
+- **Readers still on version 1.** `war.run` writes version 5, but every script that reads a saved WAR run is pinned to version 1.
 - **The rebuild** ([`qb_seat/check.py`](qb_seat/check.py)) redid the expected starter, value lookup, target, fits and resampling from the files and matched every deciding number (intervals within 0.03, as its draws differ). It did not rebuild WAR's own predictor columns, including version 3's `Pv`; it read them from the saved builds. Part 3's map for 2018 needs the build's ratings, since the saved history starts a season later.
 - **Part 2's planted check was badly designed** and didn't show the plant (-0.007%). A better one, added after the result, does (+0.012%, 0.006 to 0.018).
 - Margin forecasts, `team-strength` and `game-simulator` weren't rerun on the candidate.
+
+## The seat does worse on 2018-19 (found at the switch)
+
+The review above scored 2020-2024 and didn't report the two earlier walk-forward seasons, which the charter asks for (W14). Scored against the same build without the seat:
+
+| Seasons | Offense | Both sides |
+|---|---|---|
+| 2018 | -4.93% | -2.58% |
+| 2019 | -0.07% | -0.17% |
+| **2018-19** | **-2.31% (-3.81 to -0.97)** | **-1.33% (-2.07 to -0.66)** |
+| 2018-2024 | +0.17% | +0.02% |
+
+- **This is a reversal:** the interval is below zero, which under W14 blocks shipping until it's fixed or the CEO gives the go. The CEO's go came before this was known, so **it needs their word again before the merge.**
+- **The likely cause, not tested:** 2018's fit learns the seat from 2017 alone, and gives it 0.013 where 2020 on gives 0.003 to 0.007. 2019, with two seasons to learn from, is near level.
+- **What a live week uses:** a fit on every earlier season, so the 2018 problem doesn't carry forward.
 
 ## The saved candidates
 

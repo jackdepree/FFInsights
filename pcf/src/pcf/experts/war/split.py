@@ -152,7 +152,7 @@ def main() -> None:
     from pcf.experts.war import data as D
     from pcf.experts.war import run as X
 
-    path = X.FOLDER / "board_2024.csv"
+    path = X.FOLDER / X.BOARD
     f = D.frames()
     on = R.on_field(f)
     m = R.meta(on)
@@ -205,7 +205,7 @@ def main() -> None:
         .then(c("war_split_runs_half"))
         .otherwise(c("war_season")),
     ).sort("war_forward", descending=True)
-    board.write_csv(path.with_name("board_2024.csv"), float_precision=3)
+    board.write_csv(path, float_precision=3)
     for g in ("QB", "WR", "TE", "RB"):
         x = board.filter(c("grp") == g)
         lines.append(
