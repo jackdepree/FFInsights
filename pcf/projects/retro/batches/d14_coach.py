@@ -1,7 +1,7 @@
 """D14: I903 (the bump after a mid-season coach change against matched controls) and I1077 (the
 opening-drives edge as the head coach's). `python d14_coach.py power` or `run`."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001, B023
 
 from __future__ import annotations
 
@@ -164,7 +164,7 @@ def edges(p: pl.DataFrame, opening: np.ndarray, extra: np.ndarray | None = None)
     res = p["resid"].to_numpy() if extra is None else p["resid"].to_numpy() + extra
     q = p.select("team", "season").with_columns(res=pl.Series(res), open=pl.Series(opening))
     return q.group_by("team", "season").agg(edge=c("res").filter(c("open")).mean() - c("res").filter(~c("open")).mean(),
-                                            open_epa=c("res").filter(c("open")).mean(), all_epa=c("res").mean())
+                                            open_epa=c("res").filter(c("open")).mean(), all_epa=c("res").mean()).sort("team", "season")
 
 
 def halves(cs: pl.DataFrame, e: pl.DataFrame) -> pl.DataFrame:

@@ -1,7 +1,7 @@
 """D14: I1071 (a pass rusher's pooled pressure rate and next season's snap share).
 `python d14_rush.py power` or `run`. Pressures are PFR's (2018 on), dropbacks on the field from participation."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def player_seasons() -> pl.DataFrame:
     snaps = part("player_game", "snaps", 2018, ["gsis_id", "game_id", "season", "defense_snaps", "defense_pct"]).join(reg, on="game_id", how="semi")
     team_snaps = snaps.join(ros.select("gsis_id", "game_id", "team"), on=["gsis_id", "game_id"], how="left").filter(c("defense_pct") > 0.2)
     team_snaps = team_snaps.with_columns(total=c("defense_snaps") / c("defense_pct")).group_by("game_id", "team").agg(total=c("total").median())
-    season_snaps = team_snaps.join(reg, on="game_id", how="semi").with_columns(season=c("game_id").str.slice(0, 4).cast(pl.Int32)).group_by("team", "season").agg(team_snaps=c("total").sum())
+    season_snaps = team_snaps.join(reg, on="game_id", how="semi").with_columns(season=c("game_id").str.slice(0, 4).cast(pl.Int32)).group_by("team", "season").agg(team_snaps=c("total").sum().round(1))
     mine = snaps.group_by("gsis_id", "season").agg(snaps=c("defense_snaps").sum())
     pfr = part("player_game", "pfr", 2018, ["gsis_id", "game_id", "season", "pfr_def_def_pressures", "pfr_def_def_sacks"]).join(reg, on="game_id", how="semi")
     pfr = pfr.group_by("gsis_id", "season").agg(press=c("pfr_def_def_pressures").sum(), sacks=c("pfr_def_def_sacks").sum(), games=c("pfr_def_def_sacks").count())
@@ -41,7 +41,7 @@ def player_seasons() -> pl.DataFrame:
 
 
 def contracts() -> pl.DataFrame:
-    return part("contract", "signed", 1999, ["contract_id", "gsis_id", "season", "guaranteed"]).drop_nulls("gsis_id").sort("gsis_id", "season", "contract_id")
+    return part("contract", "signed", 1999, ["contract_id", "gsis_id", "season", "guaranteed"]).drop_nulls("gsis_id").sort("gsis_id", "season", "contract_id", "guaranteed")
 
 
 def rows() -> pl.DataFrame:
@@ -52,8 +52,8 @@ def rows() -> pl.DataFrame:
     x = d.filter(c("pos").is_in(FRONT) & (c("db") >= 150) & (c("season") < LAST)).join(pooled, on=["gsis_id", "season"])
     nxt = d.select("gsis_id", season=c("season") - 1, next_share="share", next_team="first_team", next_sacks="sacks", next_games="games")
     x = x.join(nxt, on=["gsis_id", "season"], how="left")
-    money = contracts().select("gsis_id", signed=c("season"), gtd="guaranteed")
-    m = x.select("gsis_id", "season").join(money, on="gsis_id").filter(c("signed") <= c("season")).sort("gsis_id", "season", "signed")
+    money = contracts().select("gsis_id", signed=c("season"), cid="contract_id", gtd="guaranteed")
+    m = x.select("gsis_id", "season").join(money, on="gsis_id").filter(c("signed") <= c("season")).sort("gsis_id", "season", "signed", "cid", "gtd", nulls_last=True)
     m = m.group_by("gsis_id", "season", maintain_order=True).agg(gtd=c("gtd").last())
     x = x.join(m, on=["gsis_id", "season"], how="left")
     age = c("season") - c("birth").cast(pl.String).str.slice(0, 4).cast(pl.Int32)

@@ -1,7 +1,7 @@
 """D14: I1076 (does pay a receiver's past doesn't explain forecast the target share his new team
 gives him?). `python d14_pay.py power` or `run`."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001
 
 from __future__ import annotations
 
@@ -48,7 +48,8 @@ def sample():
     j = prior.join(k, on=["gsis_id", "season"]).filter(c("season") <= LAST)
     j = j.with_columns(age=c("season") - c("birth").dt.year() - 0.0, te=(c("position") == "TE").cast(pl.Float64), ypt=c("yds") / c("tgt"))
     j = j.with_columns(age2=c("age") ** 2, lpay=(c("apy") / c("season").replace_strict(scale, return_dtype=pl.Float64)).log()).drop_nulls(["age", "lpay"])
-    j = j.sort("apy", descending=True).unique(["gsis_id", "season", "team"], keep="first").sort("season", "gsis_id")
+    order = dict(by=["apy", "contract_id"], descending=[True, False])
+    j = j.sort(**order).unique(["gsis_id", "season", "team"], keep="first", maintain_order=True).sort("season", "gsis_id", "team")
     cols = ["share", "age", "age2", "te", "ypt"]
     out = []
     for y in MOVES:
@@ -57,11 +58,12 @@ def sample():
         B = np.column_stack([np.ones(te.height), te.select(cols).to_numpy()])
         out.append(te.with_columns(left=pl.Series(te["lpay"].to_numpy() - B @ ols(A, tr["lpay"].to_numpy()))))
     m = pl.concat(out)
-    m = m.filter(c("team") != c("last_team")).sort("apy", descending=True).unique(["gsis_id", "season"], keep="first")
     after = s.select("gsis_id", "season", new_share="share", new_team="first_team", new_tgt="tgt", new_air="air")
-    m = m.join(after, on=["gsis_id", "season"], how="left").sort("season", "gsis_id")
-    everyone = m
-    m = m.filter(c("new_team") == c("team"))
+    moved = m.filter(c("team") != c("last_team")).join(after, on=["gsis_id", "season"], how="left").sort(**order)
+    def one(x):
+        return x.unique(["gsis_id", "season"], keep="first", maintain_order=True).sort("season", "gsis_id")
+    everyone = one(moved.filter((c("new_team") == c("team")) | c("new_team").is_null()).sort("new_team", nulls_last=True, maintain_order=True))
+    m = one(moved.filter(c("new_team") == c("team")))
     m = m.with_columns(z=(c("left") - c("left").mean()) / c("left").std())
     return m, everyone, j.height
 
@@ -140,7 +142,7 @@ def run(m: pl.DataFrame, everyone: pl.DataFrame, fit_n: int, R: Out) -> None:
         h = coefs(m.filter(pl.Series(mask)), z[mask], y[mask])
         R(f"  {label}: {100*h[0]:+.2f} ({100*h[1]:+.2f} to {100*h[2]:+.2f}), n {int(mask.sum())}")
     # movers who signed there but never played count as no share
-    ev = everyone.filter((c("new_team") == c("team")) | c("new_team").is_null()).with_columns(c("new_share").fill_null(0.0))
+    ev = everyone.with_columns(c("new_share").fill_null(0.0))
     ze = ((ev["left"] - ev["left"].mean()) / ev["left"].std()).to_numpy()
     f = coefs(ev, ze, ev["new_share"].to_numpy())
     R(f"  counting those who signed but did not play as share 0 (n {ev.height}): {100*f[0]:+.2f} ({100*f[1]:+.2f} to {100*f[2]:+.2f})")

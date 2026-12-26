@@ -1,7 +1,7 @@
 """Night batch D14: shared loading (seasons stop at 2024, the vault stays closed), a printer and
 cluster-bootstrap helpers. Run from pcf/ with PYTHONPATH=src and PCF_DATA_DIR at the main data."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001
 
 from __future__ import annotations
 

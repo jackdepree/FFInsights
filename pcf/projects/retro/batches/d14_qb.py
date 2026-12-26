@@ -1,7 +1,7 @@
 """D14: I900 (a QB's traits with and without a new offensive coordinator) and I904 (F844 through
 injury-forced QB changes). `python d14_qb.py power` (real signal destroyed, then planted) or `run`."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import sys
 import numpy as np
 import polars as pl
 
-from d14_common import SEED, Out, c, data_root, part, plays, r, raw_status, staff, team_games
+from d14_common import SEED, Out, c, data_root, ols, part, plays, r, raw_status, staff, team_games
 
 TRAITS = ("depth", "sack", "scramble", "proe", "shotgun")
 
@@ -117,6 +117,9 @@ def i900_run(x: pl.DataFrame, R: Out) -> None:
     R(f"I900: {len(ch)} QB-season pairs 2006-2024, {int(ch.sum())} with a new OC (head coach and team kept)")
     R(f"  depth: r {r(a_d[~ch], b_d[~ch]):+.2f} OC kept, {r(a_d[ch], b_d[ch]):+.2f} OC changed; drop {dd:+.3f} (90% {ci[0,0]:+.3f} to {ci[1,0]:+.3f})")
     R(f"  sacks per dropback: r {r(a_s[~ch], b_s[~ch]):+.2f} kept, {r(a_s[ch], b_s[ch]):+.2f} changed; drop {ds:+.3f} (90% {ci[0,1]:+.3f} to {ci[1,1]:+.3f})")
+    for mask, label in ((~ch, "OC kept"), (ch, "OC changed")):  # added after the first run: is it a narrower range?
+        slope = ols(np.column_stack([np.ones(mask.sum()), a_d[mask]]), b_d[mask])[1]
+        R(f"  depth check, {label}: sd {a_d[mask].std():.2f} then {b_d[mask].std():.2f} yards, slope {slope:+.2f}, mean absolute change {np.abs(a_d[mask] - b_d[mask]).mean():.2f}")
     for t in ("scramble", "proe", "shotgun"):
         a, b = x[t].to_numpy(), x[f"{t}_1"].to_numpy()
         (d1, _), c1 = i900_stat(a, b, a, b, ch)

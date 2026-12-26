@@ -1,7 +1,7 @@
 """D14: I921 (backup starts against the spread). `python d14_line.py power` or `run`.
 The line: nflverse `spread_line` (near the closing line, known at kickoff)."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001
 
 from __future__ import annotations
 
@@ -109,7 +109,7 @@ def run(f: pl.DataFrame, R: Out) -> None:
         sub = b.filter(c("season").is_between(lo, hi))
         mm, rr, _, nn = stat(sub)
         R(f"  {lo}-{hi}: {sub.height} games, margin {mm[0]:+.2f} ({mm[1]:+.2f} to {mm[2]:+.2f}), cover {rr[0]:.1%}")
-    R(f"  by season, cover %: " + ", ".join(f"{row['season']} {100*row['value']:.0f}" for row in R.seasons))
+    R("  by season, cover %: " + ", ".join(f"{row['season']} {100*row['value']:.0f}" for row in R.seasons))
 
 
 if __name__ == "__main__":

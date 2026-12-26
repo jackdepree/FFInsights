@@ -1,0 +1,21 @@
+I903: 41 mid-season head coach changes 1999-2024 (regular season, 4+ games before), 5 matched controls each
+  matching: before (season to date) fired -0.134 vs controls -0.146 EPA a play; last 4 -0.163; win rate 0.268; games after 6.4
+  fired after minus before: +0.0393 (90% -0.0038 to +0.0836)
+  controls after minus before: +0.0497 (90% +0.0263 to +0.0739)
+  fired minus controls: -0.0104 (90% -0.0604 to +0.0407); verdict by the rule: held
+  sensitivity, changes weighted n/(n+4) by games after: difference -0.0083
+  sensitivity, changes weighted n/(n+8) by games after: difference -0.0065
+  cover margin after the change, points a game: fired -0.66 (90% -2.56 to +1.27); minus controls -0.39 (-2.64 to +1.80); line is nflverse spread_line (near closing)
+  19 copies with random unchanged teams as controls: their after-minus-before -0.0194 to +0.0241; fired minus them +0.0152 to +0.0587
+  planted +0.04 on the fired teams' games after: found +0.0400 beyond the unplanted
+  1999-2007: 9 changes, fired -0.0945, controls -0.0017, difference -0.0929; cover -3.58
+  2008-2015: 15 changes, fired +0.1212, controls +0.0705, difference +0.0507; cover +1.83
+  2016-2024: 17 changes, fired +0.0380, controls +0.0586, difference -0.0206; cover -1.30
+I1077: 85 head coaches with 4+ seasons, 2000-2024 (expectation fit on earlier seasons)
+  odd-season opening edge to even-season: r +0.146 (90% -0.082 to +0.347); slope beside his teams' other coaches +0.192 (90% -0.097 to +0.457)
+  verdict by the rule: unclear
+  19 copies (two random drives a game): r -0.284 to +0.213; real beats 16
+  2000-2012: 45 coaches with 4+ seasons, r -0.090, slope -0.128 (-0.444 to +0.185)
+  2013-2024: 39 coaches with 4+ seasons, r -0.013, slope -0.098 (-0.676 to +0.312)
+  the league's opening edge, EPA a play: -0.016 (seasons -0.056 to +0.013)
+  next season's opening-drive EPA on this season's, beside the team's whole-season EPA (766 team-seasons): +0.027 (90% -0.054 to +0.112)

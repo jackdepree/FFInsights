@@ -1,7 +1,7 @@
 """D14: I1073 (with a starting cornerback out, do opposing wide receivers get more of the targets?).
 `python d14_cb.py power` or `run`. Descriptive: "out" is read from the game's snap counts."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001
 
 from __future__ import annotations
 

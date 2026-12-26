@@ -1,6 +1,6 @@
 """D14: I1075 (a receiver's catches over expected minus his teammates'). `python d14_sib.py power` or `run`."""
 
-# ruff: noqa: E501
+# ruff: noqa: E501, I001
 
 from __future__ import annotations
 

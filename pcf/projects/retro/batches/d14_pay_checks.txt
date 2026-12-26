@@ -1,0 +1,6 @@
+I1076 checks on the 210 movers
+  free-agent signings only (unrestricted or street), no extensions or tags (n 187): +2.67 points a sd (90% +2.13 to +3.19)
+  movers with one contract with the new team that year (n 189): +2.93 points a sd (90% +2.43 to +3.45)
+  cheap deals out (apy of 2m or more) (n 147): +2.00 points a sd (90% +1.32 to +2.66)
+  cheap deals only (under 2m) (n 63): +1.77 points a sd (90% +0.95 to +2.56)
+  the pay itself beside old share: +3.88 a sd (+3.38 to +4.41)

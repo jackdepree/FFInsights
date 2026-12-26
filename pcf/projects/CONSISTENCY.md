@@ -840,3 +840,5 @@ Week r is odd against even weeks, season r is season to season ([`retro/batches/
 | Tight end's share of designed runs on the field | run page's tests (H330) | per game | 0.84 (low end 0.82) | 0.58 | trait | Not tested | input to the two-way label; [`RP.md`](retro/batches/RP.md) |
 | Tight end's share of dropbacks on the field | run page's tests (H330) | per game | 0.93 (low end 0.92) | 0.69 | trait | Not tested | [`RP.md`](retro/batches/RP.md) |
 | Tight end's targets a dropback on the field | run page's tests (H330) | games with 5+ dropbacks | 0.48 (low end 0.44) | 0.53 | trait | Not tested | [`RP.md`](retro/batches/RP.md) |
+| Opening-drive edge | night batch D14 (I1077) | EPA over down, distance and field expectation on the first two drives minus the rest | 0.00 (-0.05 to 0.06) | 0.02 | noise | Not tested | [`D14.md`](retro/batches/D14.md) |
+| Catches over expected minus teammates' | night batch D14 (I1075) | a receiver's, minus his quarterback's other 40+ target receivers' | not measured | 0.11 (with a new QB; raw 0.19) | weaker than the raw number | No | player measure; [`D14.md`](retro/batches/D14.md) |

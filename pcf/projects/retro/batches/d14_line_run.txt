@@ -1,0 +1,9 @@
+I921: 557 backup-start games 2009-2024 (539 without a push); regular starter out (injury report Out, or reserve/inactive 2016 on); line nflverse spread_line, near closing, known at kickoff
+  cover margin of the backup's team -1.22 points (90% -2.14 to -0.33); cover rate 50.6% (90% 47.1% to 54.0%; 80% low end 48.0%)
+  verdict: real failed; pays (54.5% and 80% low end above 52.4%) no
+  19 copies (as many random team-games a season): cover rate 44.2% to 54.9%; real beats 12
+  planted +1.6 points on the real backup games: cover rate 56.6% (+5.9%); margin +1.60
+  strict (injury report Out only, every season): 262 games, margin -1.68 (-3.09 to -0.34), cover 48.4%
+  2009-2015: 143 games, margin -1.49 (-3.32 to +0.51), cover 52.5%
+  2016-2024: 414 games, margin -1.13 (-2.16 to -0.09), cover 50.0%
+  by season, cover %: 2009 62, 2010 67, 2011 44, 2012 39, 2013 52, 2014 47, 2015 58, 2016 48, 2017 42, 2018 48, 2019 61, 2020 53, 2021 43, 2022 59, 2023 50, 2024 46
