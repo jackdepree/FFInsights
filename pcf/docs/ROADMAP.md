@@ -24,6 +24,8 @@ Phase 0, starting with the one item that can't wait:
 
 ## Next
 
+**For WAR and VOE, from retro 16** (the CEO, 2026-12-26: all three "are interesting and I would love to pursue them"): `seats` (a line specialist in WAR), `shifts` (explored 2026-12-26: one season's on/off gap says nothing about one lineman; one pooled test left, I1270) and `lineup-odds`. Status is in the registry.
+
 The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-calling · environment · stabilization · Context (in-season) · participation & snaps**
 
 **Opportunity quality** (`opportunity-quality`, built 2026-11-21 to 22, validating): expected fantasy points per chance as a table, a forecast of next game's opportunity (trees, with efficiency) and a regression-to-the-mean measure (one pull-back rate per position ships); waiting for the CEO's spot-check. `td-expert` builds on it.
