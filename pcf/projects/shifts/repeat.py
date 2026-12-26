@@ -1,4 +1,5 @@
 # ruff: noqa: E501
+"""Plain repeat cards (SHIFT-S3, S4): each lineman's own on/off gap this season against last
 season's, for men who played for one team in both. Run a card after committing it:
 
     PYTHONPATH=src python projects/shifts/repeat.py <card.yaml>
