@@ -25,3 +25,13 @@ Its 12 tests pass here. 0 of 20 noise cards passed, neither known null passed, a
 - **Claude's call: keep it.** A live week learns from every earlier season, and 2020-2024 gains in all five.
 
 **The kit: ready for play-level cards after one fix.** Its three proofs match, and 0 of 20 random-men cards passed. It must compare edge with edge and interior with interior: see F1192. It should also close near copies of a stopped card, not just exact ones.
+
+## Third round: Shifts explored (7ecce888), 2026-12-26
+
+**No expert from Shifts now.** The autopilot used 4 of 12 cards and stopped by its rule. Claude rebuilt the main number with separate code ([`pooled_repeat.py`](../shifts/pooled_repeat.py)).
+
+- **One season against the next: nothing.** Rebuilt -0.01 (-0.06 to +0.04) on 1,081 pairs; the session has +0.02 (-0.04 to +0.08).
+- **All his earlier seasons (two or more, same team) against this one: a little.** +0.08 (+0.02 to +0.15), 645 seasons of 288 men. Claude looked at this after seeing the first result, once, with no planted check or odds written first, so it is a lead, not a finding. The noise is so large that even a fixed trait would show a small number here.
+- **What it decides:** one season's gap is never used for one man. The group result (stars' absences cost pressure) stands. The pooled gap gets one proper test, beside WAR's line value (I1270). If that fails, Shifts closes.
+- **Receivers (I1295, I1299) are one result, not two,** and small: -0.02 points a dropback. It says WAR's and VOE's lists of top receivers pick men whose absence hurts. It doesn't improve either forecast by itself.
+- **The kit's position fix works:** random labels now average zero on all four outcomes.
