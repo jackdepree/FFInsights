@@ -1,11 +1,13 @@
 # ruff: noqa: E501
 """Builds the saved tables the proof cards read, once each, into outputs/autopilot/tables/<name>/<hash>/.
 
-    PYTHONPATH=src python projects/autopilot/tables.py war|opps|out
+    PYTHONPATH=src python projects/autopilot/tables.py war|opps|out|plays|men
 
 `war`: one row per unit-game (MIXTURE.md's, decides F1170 to F1172) with WAR's shipped columns and
 20 columns of pure noise. `opps`: one row per player-game with the next-game forecast shipped before
-F1050, F1050's two columns and 20 of noise."""
+F1050, F1050's two columns and 20 of noise. `plays` and `men`: the play-level cards' tables
+(`on_off.py`), 2016-2024; `men` has each man's label columns from the season before, and 20 random
+ones."""
 
 import hashlib
 import io
@@ -20,19 +22,24 @@ from pcf.config import get_config
 c = pl.col
 HERE = Path(__file__).resolve().parent
 NOISE = 20
+FIRST = 2016
 
 
 def save(name: str, d: pl.DataFrame, noise: bool = True) -> None:
     rng = np.random.default_rng(20261226)
     if noise:
-        d = d.with_columns([pl.Series(f"noise{i:02d}", rng.standard_normal(d.height)) for i in range(1, NOISE + 1)])
+        d = d.with_columns(
+            [pl.Series(f"noise{i:02d}", rng.standard_normal(d.height)) for i in range(1, NOISE + 1)]
+        )
     buf = io.BytesIO()
     d.write_parquet(buf)
     digest = hashlib.sha1(buf.getvalue()).hexdigest()[:16]
     folder = get_config().zone("outputs") / "autopilot" / "tables" / name / digest
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "table.parquet").write_bytes(buf.getvalue())
-    print(f"outputs/autopilot/tables/{name}/{digest}/table.parquet  {d.shape}  seasons {d['season'].min()}-{d['season'].max()}")
+    print(
+        f"outputs/autopilot/tables/{name}/{digest}/table.parquet  {d.shape}  seasons {d['season'].min()}-{d['season'].max()}"
+    )
 
 
 def war() -> None:
@@ -47,13 +54,19 @@ def war() -> None:
     U = P.unit_games(f.plays)
     W = P.weigh(P.lineup(f, U), P.played_from_snaps(f), U)
     m = R.meta(R.on_field(f))
-    W = W.join(m.select("pid", "side", season=c("season") + 1, n="n", old="team"), on=["pid", "season", "side"], how="left")
+    W = W.join(
+        m.select("pid", "side", season=c("season") + 1, n="n", old="team"),
+        on=["pid", "season", "side"],
+        how="left",
+    )
     key = ["game_id", "team", "side"]
     clue = W.group_by(key).agg(
         known=(c("w") * (c("n").fill_null(0) >= 300)).sum() / c("w").sum(),
         stay=(c("w") * (c("old") == c("team")).fill_null(False)).sum() / c("w").sum(),
     )
-    u = pl.read_parquet(saved / "units.parquet").select(*key, "season", "week", "Pv", "Pg", "P820", "Pgu", "as_of")
+    u = pl.read_parquet(saved / "units.parquet").select(
+        *key, "season", "week", "Pv", "Pg", "P820", "Pgu", "as_of"
+    )
     u = u.join(U.select(*key, "uvg", "uv0", "std", "cumK"), on=key).join(clue, on=key)
     games = Gateway(TableSource()).calendar.games.select("game_id", "kickoff")
     u = u.join(games, on="game_id", how="left")
@@ -68,9 +81,30 @@ def opps() -> None:
 
     d, _, base, _ = C.load()
     base = base.select("gsis_id", "game_id", opps_ship="opps_pred")
-    hist = get_config().zone("outputs") / "player-opportunity" / "4acff84698fc42cfa32b43f521be9534" / "history.parquet"
-    stamp = pl.read_parquet(hist).filter(c("quantity") == "carries").select("gsis_id", "game_id", "as_of")
-    u = d.select("gsis_id", "game_id", "season", "week", "team", "pos", "played", "kickoff", "opps", "c_pie", "t_pos")
+    hist = (
+        get_config().zone("outputs")
+        / "player-opportunity"
+        / "4acff84698fc42cfa32b43f521be9534"
+        / "history.parquet"
+    )
+    stamp = (
+        pl.read_parquet(hist)
+        .filter(c("quantity") == "carries")
+        .select("gsis_id", "game_id", "as_of")
+    )
+    u = d.select(
+        "gsis_id",
+        "game_id",
+        "season",
+        "week",
+        "team",
+        "pos",
+        "played",
+        "kickoff",
+        "opps",
+        "c_pie",
+        "t_pos",
+    )
     u = u.join(base, on=["gsis_id", "game_id"]).join(stamp, on=["gsis_id", "game_id"], how="left")
     u = u.filter(c("played") & (c("season") <= 2024) & c("as_of").is_not_null())
     save("player-opps", u.sort("season", "week", "game_id", "gsis_id"))
@@ -83,14 +117,29 @@ def regulars_out(f, games: pl.DataFrame) -> pl.DataFrame:
 
     played = W.played_from_snaps(f)
     total = played.group_by("team", "season", "week", "side").agg(total=c("snaps").max())
-    cum = games.join(total.rename({"week": "w2"}), on=["team", "season", "side"]).filter(c("w2") < c("week"))
+    cum = games.join(total.rename({"week": "w2"}), on=["team", "season", "side"]).filter(
+        c("w2") < c("week")
+    )
     cum = cum.group_by("game_id", "team", "side", "season").agg(T=c("total").sum())
-    mine = games.join(played.select("pid", "team", "season", "side", "snaps", w2="week"), on=["team", "season", "side"]).filter(c("w2") < c("week"))
-    mine = mine.group_by("game_id", "team", "side", "season", "pid").agg(s=c("snaps").sum()).join(cum, on=["game_id", "team", "side", "season"])
+    mine = games.join(
+        played.select("pid", "team", "season", "side", "snaps", w2="week"),
+        on=["team", "season", "side"],
+    ).filter(c("w2") < c("week"))
+    mine = (
+        mine.group_by("game_id", "team", "side", "season", "pid")
+        .agg(s=c("snaps").sum())
+        .join(cum, on=["game_id", "team", "side", "season"])
+    )
     act = f.roster.filter(c("status") == "ACT").select(pid="gsis_id", game_id="game_id").unique()
     out = mine.filter(c("s") >= 0.5 * c("T")).join(act, on=["pid", "game_id"], how="anti")
-    pos = f.positions.unique(["gsis_id", "season"]).select(pid="gsis_id", season="season", grp="grp")
-    return out.join(pos, on=["pid", "season"], how="left").select("game_id", "team", "side", "grp").unique()
+    pos = f.positions.unique(["gsis_id", "season"]).select(
+        pid="gsis_id", season="season", grp="grp"
+    )
+    return (
+        out.join(pos, on=["pid", "season"], how="left")
+        .select("game_id", "team", "side", "grp")
+        .unique()
+    )
 
 
 def out() -> None:
@@ -98,11 +147,201 @@ def out() -> None:
     from pcf.experts.war import data as D
 
     saved = get_config().zone("outputs") / "war" / "a8774897749247efa568f2b4e8a69108"
-    u = pl.read_parquet(saved / "units.parquet").select("game_id", "team", "side", "season", "week", "as_of")
+    u = pl.read_parquet(saved / "units.parquet").select(
+        "game_id", "team", "side", "season", "week", "as_of"
+    )
     hit = regulars_out(D.frames(), u.drop("as_of")).filter((c("grp") == "TE") & (c("side") == "o"))
-    u = u.join(hit.select("game_id", "team", "side", out_te=pl.lit(1.0)), on=["game_id", "team", "side"], how="left")
-    save("war-out", u.with_columns(c("out_te").fill_null(0.0)).filter(c("season") <= 2024).sort("season", "week", "game_id", "team", "side"), noise=False)
+    u = u.join(
+        hit.select("game_id", "team", "side", out_te=pl.lit(1.0)),
+        on=["game_id", "team", "side"],
+        how="left",
+    )
+    save(
+        "war-out",
+        u.with_columns(c("out_te").fill_null(0.0))
+        .filter(c("season") <= 2024)
+        .sort("season", "week", "game_id", "team", "side"),
+        noise=False,
+    )
+
+
+GROUPS = {
+    "interior": ["DT", "NT"], "edge": ["DE", "OLB", "EDGE"], "lb": ["ILB", "MLB", "LB"],
+    "db": ["CB", "S", "SS", "FS", "DB", "SAF"], "qb": ["QB"], "rb": ["RB", "HB", "FB"],
+    "wr": ["WR"], "te": ["TE"], "ol": ["T", "G", "C", "OT", "OG", "OL"],
+}  # fmt: skip
+CREDIT = [
+    "sack_player_id", "half_sack_1_player_id", "half_sack_2_player_id", "qb_hit_1_player_id",
+    "qb_hit_2_player_id", "tackle_for_loss_1_player_id", "tackle_for_loss_2_player_id",
+]  # fmt: skip
+SEASONS = range(2016, 2025)
+
+
+def _raw(kind: str, season: int, columns: list[str]) -> pl.DataFrame:
+    files = sorted(
+        (get_config().zone("raw") / "nflverse" / kind / f"season={season}").glob("*.parquet")
+    )
+    return pl.read_parquet(files[0], columns=columns)
+
+
+def _plays(season: int) -> pl.DataFrame:
+    """projects/shifts/first_look.py's plays and held columns, with both sides' players."""
+    b = _raw("pbp", season, [
+        "season", "week", "game_id", "play_id", "posteam", "defteam", "down", "ydstogo", "score_differential",
+        "game_seconds_remaining", "yardline_100", "play_type", "qb_dropback", "qb_scramble", "no_huddle",
+        "run_location", "run_gap", "yards_gained", "epa", "success", "xpass", "qb_kneel", "qb_spike",
+    ])  # fmt: skip
+    p = _raw("participation", season, [
+        "nflverse_game_id", "play_id", "offense_personnel", "defense_personnel", "offense_players",
+        "defense_players", "number_of_pass_rushers", "time_to_throw", "was_pressure",
+    ]).rename({"nflverse_game_id": "game_id"})  # fmt: skip
+    b = b.filter(c("play_type").is_in(["run", "pass"]) & (c("qb_kneel") == 0) & (c("qb_spike") == 0)
+                 & c("down").is_not_null() & c("xpass").is_not_null())  # fmt: skip
+    b = b.with_columns(c("season", "play_id").cast(pl.Int64)).join(
+        p.with_columns(c("play_id").cast(pl.Int64)), on=["game_id", "play_id"]
+    )
+    op, dp = c("offense_personnel").fill_null(""), c("defense_personnel").fill_null("")
+    dl, db = (dp.str.extract(rf"(\d+) {x}").cast(pl.Int32).fill_null(0) for x in ("DL", "DB"))
+    rush = (c("play_type") == "run") & (c("qb_scramble") == 0)
+    flag = lambda e: e.fill_null(False).cast(pl.Float64)  # noqa: E731
+    num = lambda x: c(x).cast(pl.Float64)  # noqa: E731
+    return b.select(
+        "season", "week", "game_id", "play_id", "posteam", "defteam",
+        c("offense_players").fill_null(""), c("defense_players").fill_null(""),
+        dropback=num("qb_dropback"), rush=flag(rush), run=flag(rush),
+        inside=flag((c("run_location") == "middle") | (c("run_gap") == "guard")),
+        nohud=num("no_huddle"), press=num("was_pressure"), ttt=num("time_to_throw").clip(0, 8),
+        blitz=(c("number_of_pass_rushers") >= 5).cast(pl.Float64), yds=num("yards_gained").clip(-5, 20),
+        epa=num("epa"), success=num("success"),
+        xpass=num("xpass"), xpass2=num("xpass") ** 2,
+        down2=flag(c("down") == 2), down3=flag(c("down") == 3), down4=flag(c("down") == 4),
+        togo=num("ydstogo").clip(0, 20), third_long=flag((c("down") == 3) & (c("ydstogo") >= 6)),
+        score=num("score_differential").fill_null(0) / 10, clock=num("game_seconds_remaining").fill_null(0) / 900,
+        field=num("yardline_100") / 50,
+        p11=flag(op.str.contains("1 RB, 1 TE")), p12=flag(op.str.contains("1 RB, 2 TE")),
+        p2=flag(op.str.contains("2 RB")), p10=flag(op.str.contains("1 RB, 0 TE")),
+        **{f"l{i}": flag(dl == i) for i in (1, 2, 3, 5, 6)},
+        **{f"b{i}": flag(db == i) for i in (2, 3, 4, 6, 7)},
+    )  # fmt: skip
+
+
+def plays() -> None:
+    save(
+        "plays",
+        pl.concat([_plays(y) for y in SEASONS]).sort("season", "game_id", "play_id"),
+        noise=False,
+    )
+
+
+def _press_gap(p: pl.DataFrame) -> pl.DataFrame:
+    """Each defender's own on/off pressure gap in one season (dropbacks, same game, off 10-60%),
+    shrunk toward 0 by off plays / (off plays + 100)."""
+    p = p.filter((c("defense_players") != "") & c("press").is_not_null() & (c("dropback") == 1))
+    long = p.select(
+        "game_id", "defteam", "play_id", pid=c("defense_players").str.split(";")
+    ).explode("pid")
+    span = long.group_by("game_id", "defteam", "pid").agg(
+        a=c("play_id").min(), b=c("play_id").max()
+    )
+    d = span.join(p.select("game_id", "defteam", "play_id", "press"), on=["game_id", "defteam"])
+    d = d.filter(c("play_id").is_between(c("a"), c("b")))
+    d = d.join(
+        long.select("game_id", "pid", "play_id", on=pl.lit(1)),
+        on=["game_id", "pid", "play_id"],
+        how="left",
+    )
+    d = d.with_columns(t=(c("on").is_null()).cast(pl.Float64))
+    k = ["game_id", "pid"]
+    d = d.filter(c("t").mean().over(k).is_between(0.10, 0.60)).with_columns(
+        td=c("t") - c("t").mean().over(k)
+    )
+    g = d.group_by("pid").agg(
+        num=(c("td") * c("press")).sum(), den=(c("td") ** 2).sum(), off=c("t").sum()
+    )
+    return g.filter(c("den") > 0).select(
+        "pid", press_gap=c("num") / c("den") * c("off") / (c("off") + 100)
+    )
+
+
+def men() -> None:
+    outputs = get_config().zone("outputs")
+    war = pl.read_parquet(outputs / "war" / "a8774897749247efa568f2b4e8a69108" / "history.parquet")
+    voe = pl.read_parquet(outputs / "voe" / "1ac8bb36ae324e7fb24a2ab84b54a9e6" / "history.parquet")
+    group = None
+    for name, at in GROUPS.items():
+        cond = c("depth_chart_position").is_in(at)
+        group = (
+            pl.when(cond).then(pl.lit(name))
+            if group is None
+            else group.when(cond).then(pl.lit(name))
+        )
+    out = []
+    for y in SEASONS:
+        r = _raw_roster(y).with_columns(group=group).drop_nulls(["gsis_id", "group"])
+        r = r.sort("gsis_id").unique("gsis_id", keep="first", maintain_order=True)
+        before = _raw("pbp", y - 1, CREDIT)
+        prod = (
+            pl.concat([before.select(pid=c(x)) for x in CREDIT])
+            .drop_nulls()
+            .group_by("pid")
+            .agg(prod=pl.len())
+        )
+        r = r.join(prod, left_on="gsis_id", right_on="pid", how="left").with_columns(
+            c("prod").fill_null(0)
+        )
+        if y > FIRST:
+            old = _plays(y - 1)
+            snaps = pl.concat(
+                [
+                    old.select(pid=c(x).str.split(";")).explode("pid")
+                    for x in ("offense_players", "defense_players")
+                ]
+            )
+            r = r.join(
+                snaps.group_by("pid").agg(snaps=pl.len()),
+                left_on="gsis_id",
+                right_on="pid",
+                how="left",
+            )
+            r = r.join(_press_gap(old), left_on="gsis_id", right_on="pid", how="left")
+            r = r.with_columns(c("snaps").fill_null(0))
+        else:
+            r = r.with_columns(snaps=pl.lit(None, pl.UInt32), press_gap=pl.lit(None, pl.Float64))
+        for name, src, col in (("war", war, "season_points"), ("voe", voe, "points")):
+            v = src.filter(c("season") == y - 1).group_by("gsis_id").agg(c(col).sum().alias(name))
+            r = r.join(v, on="gsis_id", how="left")
+        out.append(r.with_columns(season=pl.lit(y), from_season=pl.lit(y - 1)))
+    d = pl.concat(out, how="diagonal_relaxed").sort("season", "gsis_id")
+    ids = d["gsis_id"].unique().sort()
+    rng = np.random.default_rng(20261226)
+    draws = pl.DataFrame(
+        {"gsis_id": ids, **{f"noise{i:02d}": rng.random(len(ids)) for i in range(1, NOISE + 1)}}
+    )
+    d = d.join(draws, on="gsis_id", how="left", maintain_order="left")
+    save(
+        "men",
+        d.select(
+            "season",
+            "from_season",
+            "gsis_id",
+            "group",
+            "weight",
+            "prod",
+            "snaps",
+            "war",
+            "voe",
+            "press_gap",
+            c("^noise.*$"),
+        ),
+        noise=False,
+    )
+
+
+def _raw_roster(season: int) -> pl.DataFrame:
+    path = sorted(get_config().zone("raw").glob(f"**/*roster*/season={season}/*.parquet"))[0]
+    r = pl.read_parquet(path, columns=["gsis_id", "depth_chart_position", "weight"])
+    return r.with_columns(c("weight").cast(pl.Float64, strict=False))
 
 
 if __name__ == "__main__":
-    {"war": war, "opps": opps, "out": out}[sys.argv[1]]()
+    {"war": war, "opps": opps, "out": out, "plays": plays, "men": men}[sys.argv[1]]()

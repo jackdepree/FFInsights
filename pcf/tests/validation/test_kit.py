@@ -63,9 +63,11 @@ def card(**over):
         "seasons": {"train_from": 2019, "test": [2020, 2021], "exam": [2022]},
         "unit": "team",
         "effect": 0.03,
-        "odds": {"claude": 0.5, "middle": 0.02, "range": [-0.01, 0.1]},
     }
     out.update(over)
+    if "odds" not in over:  # the rule: effect is the size of odds.middle
+        size = out["effect"]
+        out["odds"] = {"claude": 0.5, "middle": size, "range": [-size, 3 * size]}
     return out
 
 
@@ -143,7 +145,7 @@ def test_exam_needs_a_pass_and_is_read_once(world):
 
 def test_every_try_is_logged(world):
     go(world, card(odds={}))
-    go(world, card(effect=0.0005))
+    go(world, card(id="T2", add=[{"name": "junk"}], effect=0.0005))
     go(world, card())
     log = [json.loads(x) for x in (world / "log.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [r["verdict"] for r in log] == ["refused", "cannot_see", "pass"]
@@ -162,3 +164,96 @@ def test_one_fit_per_group(world):
     assert np.allclose(
         out.filter(pl.col("pos") == "a")["pred"].drop_nulls(), one["pred"].drop_nulls()
     )
+
+
+def test_effect_must_be_the_middle_of_the_odds(world):
+    bad = card(odds={"claude": 0.5, "middle": 0.02, "range": [0.0, 0.1]})
+    assert "is not the size of odds.middle" in go(world, bad)["why"]
+
+
+def test_a_card_that_could_not_see_is_closed_under_any_id(world):
+    assert go(world, card(effect=0.0005))["verdict"] == "cannot_see"
+    again = go(world, card(id="T9", effect=0.03))
+    assert again["verdict"] == "refused" and "closed" in again["why"]
+    other = go(world, card(id="T10", add=[{"name": "junk"}]))
+    assert other["verdict"] != "refused"
+
+
+def test_a_card_that_ran_before_the_rule_may_run_again(world):
+    old = card(odds={"claude": 0.5, "middle": 0.02, "range": [0.0, 0.1]})
+    log = world / "log.jsonl"
+    line = {
+        "id": "T1",
+        "hash": kit.card_hash(yaml.safe_load(yaml.safe_dump(old))),
+        "verdict": "pass",
+    }
+    log.write_text(json.dumps(line) + "\n", encoding="utf-8")
+    assert go(world, old)["verdict"] == "pass"
+
+
+# ---- on/off cards
+
+PLAYS = "outputs/p/0123456789abcdef/table.parquet"
+MEN = "outputs/m/fedcba9876543210/table.parquet"
+
+
+@pytest.fixture
+def field(tmp_path):
+    """Ten defenses of six men, each sitting a fifth of plays; pressure drops when men 0-19 sit."""
+    rng = np.random.default_rng(5)
+    teams, per, plays, games = 10, 6, 40, 30
+    rows = []
+    for g in range(games):
+        for t in range(teams):
+            off = rng.random((plays, per)) < 0.2
+            drop = 0.15 * (off & (np.arange(t * per, (t + 1) * per) < 20)).sum(1)
+            press = (rng.random(plays) < 0.35 - drop).astype(float)
+            for i in range(plays):
+                on = ";".join(f"m{t * per + j}" for j in range(per) if not off[i, j])
+                rows.append((2020, f"g{g}-{t}", i, f"T{t}", on, press[i]))
+    cols = ["season", "game_id", "play_id", "defteam", "defense_players", "press"]
+    table = pl.DataFrame(rows, schema=cols, orient="row").with_columns(
+        dropback=pl.lit(1.0),
+        rush=pl.lit(0.0),
+        p11=pl.lit(0.0),
+        p12=pl.lit(0.0),
+        p2=pl.lit(0.0),
+        p10=pl.lit(0.0),
+    )
+    ids = np.arange(teams * per)
+    men = pl.DataFrame(
+        {"season": 2020, "from_season": 2019, "gsis_id": [f"m{i}" for i in ids], "group": "edge",
+         "prod": (ids < 20).astype(float), "junk": rng.random(len(ids))}
+    )  # fmt: skip
+    for rel, frame in ((PLAYS, table), (MEN, men)):
+        (tmp_path / rel).parent.mkdir(parents=True)
+        frame.write_parquet(tmp_path / rel)
+    return tmp_path
+
+
+def onoff(**over):
+    out = {
+        "id": "O1", "question": "does pressure drop?", "kind": "on_off", "plays": PLAYS, "men": MEN,
+        "side": "d", "groups": ["edge"], "label": {"column": "prod", "top": 20}, "outcome": "press",
+        "filter": "pass", "hold": ["offense"], "seasons": {"test": [2020]}, "effect": 0.1,
+        "odds": {"claude": 0.5, "middle": -0.1, "range": [-0.2, 0.0]},
+    }  # fmt: skip
+    out.update(over)
+    return out
+
+
+def test_onoff_finds_the_planted_men_and_not_random_ones(field):
+    row = go(field, onoff())
+    assert row["verdict"] == "pass" and row["gain"] < -0.05 and row["beaten"] == 19
+    assert row["power"] >= kit.SEEN and row["by_season"].keys() == {"2020"}
+    wrong_way = go(field, onoff(id="O2", odds={"claude": 0.5, "middle": 0.1, "range": [0.0, 0.2]}))
+    assert wrong_way["verdict"] == "fail"
+    noise = go(field, onoff(id="O3", label={"column": "junk", "top": 20}))
+    assert noise["verdict"] == "fail"
+
+
+def test_onoff_refuses_a_label_from_the_same_season(field):
+    men = pl.read_parquet(field / MEN)
+    men.with_columns(from_season=pl.lit(2020)).write_parquet(field / MEN)
+    row = go(field, onoff())
+    assert row["verdict"] == "refused" and "earlier seasons" in row["why"]

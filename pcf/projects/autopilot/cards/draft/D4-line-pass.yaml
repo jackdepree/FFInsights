@@ -18,3 +18,4 @@ seasons: {train_from: 2019, test: [2020, 2021, 2022, 2023], exam: [2024]}
 unit: team
 effect: 0.005
 odds: {claude: 0.12, middle: 0.0005, range: [-0.002, 0.005]}
+closed: "not worth running (REVIEW.md): it bets 0.25% or less and WAR's unit table only sees gains near 0.9% on offense; its effect also isn't its odds' middle"
