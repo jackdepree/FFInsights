@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """Builds the saved tables the proof cards read, once each, into outputs/autopilot/tables/<name>/<hash>/.
 
-    PYTHONPATH=src python projects/autopilot/tables.py war|opps|out|plays|men
+    PYTHONPATH=src python projects/autopilot/tables.py war|opps|out|plays|men|line_gap
 
 `war`: one row per unit-game (MIXTURE.md's, decides F1170 to F1172) with WAR's shipped columns and
 20 columns of pure noise. `opps`: one row per player-game with the next-game forecast shipped before
@@ -375,6 +375,106 @@ def men() -> None:
     )
 
 
+def line_gap() -> None:
+    """I1270, one row per team-season 2018-2024: the defense's pressure rate, WAR's saved line value
+    (version 1) of the linemen back with the team, and those linemen's own pressure gap from earlier
+    seasons with that team, pooled and pulled hard toward their position's average."""
+    from datetime import timedelta
+
+    from pcf.data.gateway import Gateway, TableSource
+    from pcf.experts.war import data as D
+
+    sys.path.insert(0, str(HERE.parent / "shifts"))
+    import repeat as R
+
+    outputs = get_config().zone("outputs")
+    root = outputs.parent
+    hist = pl.read_parquet(outputs / "war" / "a8774897749247efa568f2b4e8a69108" / "history.parquet")
+    hist = hist.filter(c("group") == "DL")
+    plays = _plays_saved(root)
+    press = (
+        plays.filter((c("dropback") == 1) & c("press").is_not_null())
+        .group_by("season", team="defteam")
+        .agg(y=c("press").mean())
+    )
+    mans = (
+        plays.filter(c("defense_players") != "")
+        .select("season", team="defteam", gsis_id=c("defense_players").str.split(";"))
+        .explode("gsis_id")
+        .unique()
+    )
+    one = (
+        mans.group_by("season", "gsis_id")
+        .agg(n=c("team").len(), team=c("team").first())
+        .filter(c("n") == 1)
+        .drop("n")
+    )
+    group = _groups(root)
+    seasons = list(range(2018, 2025))
+    roster = (
+        D.frames(range(2018, 2025))
+        .roster.filter((c("week") == 1) & (c("status") == "ACT"))
+        .select("season", "team", gsis_id="gsis_id")
+        .unique()
+    )
+    games = Gateway(TableSource()).calendar.games.select(
+        "game_id", "season", "kickoff", "home_team", "away_team"
+    )
+    first = (
+        pl.concat([games.select("season", "kickoff", team=x) for x in ("home_team", "away_team")])
+        .group_by("season", "team")
+        .agg(kickoff=c("kickoff").min())
+    )
+    spec = {"outcome": "press", "filter": "pass"}
+    out = []
+    for s in seasons:
+        g = R.gaps(spec, root, range(2016, s))  # held effects from earlier seasons only
+        k = 10 * g["w"].median()  # one season is about a tenth signal (F1194)
+        g = g.join(group, on=["season", "gsis_id"], how="left").join(
+            one, on=["season", "gsis_id"], how="inner"
+        )
+        pooled = g.group_by("gsis_id", "team").agg(
+            gap=(c("gap") * c("w")).sum() / c("w").sum(),
+            W=c("w").sum(),
+            pos=c("pos").sort_by("season").last(),
+        )
+        mu = pooled.group_by("pos").agg(mu=(c("gap") * c("W")).sum() / c("W").sum())
+        pooled = pooled.join(mu, on="pos").with_columns(
+            own=(c("gap") - c("mu")) * c("W") / (c("W") + k)
+        )
+        back = hist.filter(c("season") == s - 1).select(
+            "gsis_id", "team", "forward_points", "plays"
+        )
+        back = back.join(roster.filter(c("season") == s), on=["gsis_id", "team"], how="semi")
+        back = back.join(
+            pooled.select("gsis_id", "team", "own"), on=["gsis_id", "team"], how="left"
+        ).with_columns(c("own").fill_null(0))
+        team = back.group_by("team").agg(
+            line=c("forward_points").sum(),
+            gap=(c("own") * c("plays")).sum() / c("plays").sum(),
+            men=pl.len(),
+            with_gap=(c("own") != 0).sum(),
+        )
+        out.append(team.with_columns(season=pl.lit(s, pl.Int32)))
+    d = pl.concat(out).join(press, on=["season", "team"]).join(first, on=["season", "team"])
+    d = d.with_columns(as_of=c("kickoff") - timedelta(days=1))
+    save("line-gap", d.sort("season", "team"), noise=False)
+    print(
+        d.group_by("season")
+        .agg(teams=pl.len(), men=c("men").mean(), with_gap=c("with_gap").mean())
+        .sort("season")
+    )
+
+
+def _plays_saved(root: Path) -> pl.DataFrame:
+    return pl.read_parquet(root / "outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet")
+
+
+def _groups(root: Path) -> pl.DataFrame:
+    men = pl.read_parquet(root / "outputs/autopilot/tables/men/3edeb429baf24816/table.parquet")
+    return men.select(c("season").cast(pl.Int32), "gsis_id", pos="group")
+
+
 def _raw_roster(season: int) -> pl.DataFrame:
     path = sorted(get_config().zone("raw").glob(f"**/*roster*/season={season}/*.parquet"))[0]
     r = pl.read_parquet(path, columns=["gsis_id", "depth_chart_position", "weight"])
@@ -382,4 +482,6 @@ def _raw_roster(season: int) -> pl.DataFrame:
 
 
 if __name__ == "__main__":
-    {"war": war, "opps": opps, "out": out, "plays": plays, "men": men}[sys.argv[1]]()
+    {"war": war, "opps": opps, "out": out, "plays": plays, "men": men, "line_gap": line_gap}[
+        sys.argv[1]
+    ]()

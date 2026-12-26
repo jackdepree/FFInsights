@@ -24,7 +24,7 @@ H = Path(__file__).resolve().parents[1] / "autopilot"
 TABLES = "outputs/autopilot/tables"
 
 
-def gaps(card: dict, root: Path) -> pl.DataFrame:
+def gaps(card: dict, root: Path, seasons=range(2016, 2025)) -> pl.DataFrame:
     """One row per lineman and season: gap, its error, the weight behind it and `stayed`."""
     spec = {
         "plays": f"{TABLES}/plays/9524a1ae5f273a34/table.parquet",
@@ -33,7 +33,7 @@ def gaps(card: dict, root: Path) -> pl.DataFrame:
         "outcome": card["outcome"], "filter": card["filter"], "hold": ["situation", "offense"],
         "skip_first": False, "off_share": [0.10, 0.60],
     }  # fmt: skip
-    d = on_off.build(spec, root, list(range(2016, 2025)), kit.need)
+    d = on_off.build(spec, root, list(seasons), kit.need)
     k = d.th.shape[1]
     A = np.zeros((1 + k, 1 + k))
     A[0, 0], A[0, 1:], A[1:, 0], A[1:, 1:] = d.tt.sum(), d.th.sum(0), d.th.sum(0), d.hh.sum(0)

@@ -106,7 +106,7 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
     need(s["train_from"] < min(test), "train_from must be before the first test season")
     need(bool(card["add"]) and bool(card["baseline"]), "no columns")
     out["seasons"] = {"train_from": s["train_from"], "test": test, "exam": exam}
-    out["model"] = {"by": None, "side_dummy": False, **(card.get("model") or {})}
+    out["model"] = {"by": None, "side_dummy": False, "min_rows": 200, **(card.get("model") or {})}
     out.setdefault("shuffle_within", ["season", "week"])
     return out
 
@@ -217,11 +217,11 @@ def walk(
     d: pl.DataFrame, cols: Sequence[str], seasons: Sequence[int], y: str, model: dict
 ) -> pl.DataFrame:
     """Least squares on earlier seasons, one fit per group when the card names one; adds `pred`."""
-    side = bool(model["side_dummy"])
+    fit = dict(y=y, side=bool(model["side_dummy"]), min_rows=model["min_rows"])
     if not model["by"]:
-        return G.walk_forward(d, cols, seasons, y=y, side=side)
+        return G.walk_forward(d, cols, seasons, **fit)
     d = d.with_row_index("_i")
-    parts = [G.walk_forward(g, cols, seasons, y=y, side=side) for g in d.partition_by(model["by"])]
+    parts = [G.walk_forward(g, cols, seasons, **fit) for g in d.partition_by(model["by"])]
     return pl.concat(parts).sort("_i").drop("_i")
 
 
