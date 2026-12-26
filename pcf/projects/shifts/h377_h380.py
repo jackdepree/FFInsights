@@ -265,7 +265,9 @@ def run(name: str) -> dict:
                     "mean": m,
                 }
     elif name == "h378":
-        cd = card(["edge", "interior"], "prod", "press", -0.005, 0.005)
+        cd = card(
+            ["edge", "interior"], "prod", "dropback", -0.005, 0.005
+        )  # any column with no gaps: per_man replaces it
         per_man, mean = others(cd)
         data = on_off.build(cd, root(), SEASONS, need, per_man=per_man)
         res = decide(data, one_fit, -1.0, 0.05 * mean) | {"mean": mean}
