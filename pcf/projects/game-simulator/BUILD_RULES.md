@@ -58,3 +58,12 @@ All three settings were rejected: they close the halftime number (-0.078 against
 plays, which are chosen for the clock). Same keep rule. Odds it is kept: 35% (the big-play bunching
 may still fail); late-game clear misses back to 0: 75%.
 
+
+## The freeze (2026-12-26, before 2006-2011 was looked at)
+
+None of I1136, I1137, I1138 or I1131 passed the keep rule on 2012-2018. The frozen engine is round
+two's, `late=10,decay=0.4,rate=shared:1` (`harness.FINAL_SPEC`). The commit holding this section is
+the freeze: no change to the engine, the measures or the spec after it.
+
+Round one's comparator is whichever of its two versions (`A`, no teams; `base`, two teams) has fewer
+clear misses on the window: the harder of the two to beat.
