@@ -1,0 +1,15 @@
+F1. Does target share travel, and yards a target?
+  stayed, target share: r +0.72 (90% +0.70 to +0.74), 1353 pairs
+  stayed, yards a target: r +0.43 (90% +0.40 to +0.47), 1353 pairs
+  moved, target share: r +0.60 (90% +0.52 to +0.67), 259 pairs
+  moved, yards a target: r +0.25 (90% +0.15 to +0.35), 259 pairs
+F15. Does yards a carry repeat?
+  yards a carry: r +0.23 (90% +0.16 to +0.31), 434 pairs
+  carries: r +0.38 (90% +0.31 to +0.45), 434 pairs
+F633 and axiom 9. A team's points with its usual quarterback out, same team and season, opponent's average allowed taken off
+  -3.0 points a game (90% -3.7 to -2.3), 943 games, 275 team-seasons
+Axiom 1 attacked: does efficiency travel once depth of target is out of it? (wideouts and tight ends by depth, 6+ air yards)
+  stayed, depth: r +0.74 (90% +0.72 to +0.77), 1037 pairs
+  stayed, yards a target beyond his depth: r +0.30 (90% +0.25 to +0.35), 1037 pairs
+  moved, depth: r +0.60 (90% +0.53 to +0.68), 207 pairs
+  moved, yards a target beyond his depth: r +0.06 (90% -0.06 to +0.18), 207 pairs

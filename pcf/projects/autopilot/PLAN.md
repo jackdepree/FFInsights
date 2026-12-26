@@ -1,0 +1,46 @@
+# Autopilot: research that runs without the CEO steering it (a proposal, 2026-12-26)
+
+**The CEO, 2026-12-26:** "I still want to pursue some sort of automated workflow that can discover gaps in our knowledge and guess at how to properly fill in those gaps and then asks Claude to reason about the next steps. The more that we can handoff from me to Claude, the better. Plus, the more we can handoff from Claude to code and automated workflows, the better."
+
+**Status: accepted 2026-12-26** (the CEO: "Please start building the autopilot", and "My main goal is to continue to strengthen voe and war", so VOE and WAR gaps rank first). Only the first gap finder exists ([`gaps.py`](gaps.py), its list in [`GAPS.md`](GAPS.md)). Nothing is scheduled.
+
+## Who does what
+
+| Step | Who | How often |
+|---|---|---|
+| 1. Find gaps: things we looked at and couldn't tell, built experts nobody reads, positions with few findings, where forecasts miss most | **Code** | every night |
+| 2. Rank them by room to improve, whether our data can see it, and how often that kind of idea has held | **Code** | every night |
+| 3. Turn the top gaps into test cards: the question, the test, the odds | **Claude (Sonnet)** | every night, 3 to 5 cards |
+| 4. Run each card: can the test see a planted effect? If not, stop. Then unseen seasons, 19 shuffled copies, gain by season | **Code**, one shared test kit | every night |
+| 5. Reason about what came back: attack the winners, rebuild them, choose the next direction | **Claude (Opus)** | weekly |
+| 6. Answer up to three football questions and one yes/no list | **The CEO** | weekly, one page |
+
+## What it may do alone, if the CEO agrees
+- Test and close **Claude's ideas**, on data we already have, on its own branch.
+- Write findings, new ideas and dreams, and rerun old tests that were too weak.
+
+**What still needs the CEO:** closing a hunch, a new expert, a new data source, anything shipped or merged, anything pushed. The 2025 vault stays closed.
+
+## Why it should beat the search loop, which found nothing new in three laps
+- The loop tried up to 40 versions of one forecast and kept the best, which is how luck wins. This runs **one test for each gap**.
+- It checks first whether a test can see the answer. 19 of the last 53 hunches failed on that.
+- It favors joining what we already have (3 of 4 held) over new columns (4 of 34).
+
+## Guards
+- **Luck:** every try is counted. A winner gets one exam on seasons its card never touched, plus a separate rebuild.
+- **Cost:** a nightly limit on cards, and it stops for the week once 60% of the weekly allowance is used.
+- **Stop rule:** after four weeks, stop unless at least one result is good enough to go into something we use.
+
+**Claude's odds:** 45% that it passes the stop rule. 75% that it settles at least 15 of the 124 open "couldn't tell" results.
+
+## Build order
+1. The shared test kit, proven on four results we already know: two that held (F1171, F1050) and two that didn't (F1170, F1172).
+2. The ranked gap list.
+3. One week with Opus reading every card, before anything runs on a schedule.
+4. The nightly schedule. It needs this computer on, with the app open.
+
+## What the first gap list says
+- **84 findings and ideas and 40 hunches ended in "couldn't tell".** The biggest pile of unfinished work we have.
+- **Linebackers and defensive backs are nearly blank:** 5 findings each on forecasting and 1 each on causes. Quarterbacks have 86 and 9.
+- **Seven built experts aren't read by any finished project,** WAR among them.
+- **Known faults:** it counts keywords, so the numbers are rough, and part 3 still lists I961, I1060 and I612, which N28 dealt with.

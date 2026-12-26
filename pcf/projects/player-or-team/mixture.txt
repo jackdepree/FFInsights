@@ -1,0 +1,46 @@
+2026/12/26 14:17:11 INFO mlflow.agent.hint: Load the `instrumenting-with-mlflow-tracing` skill at C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\mlflow\assistant\skills\instrumenting-with-mlflow-tracing\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+frames 13s
+fp rows keyed by the defense: 0.0
+fr rows keyed by the defense: 0.0
+rows 7420 check: rebuilt WAR column against the saved one r 1.0
+qb missing 0.0%
+ol missing 0.0%
+fp missing 0.0%
+fr missing 0.0%
+
+I1255, the gate (gain over WAR's shipped columns refit walk-forward)
+  team form alone: -1.48% (90% -1.90 to -1.06); seasons -2.16 -1.37 -1.52 -0.83
+  VOE alone: -1.26% (90% -1.64 to -0.87); seasons -1.77 -1.12 -1.13 -0.99
+  WAR alone: -0.03% (90% -0.14 to +0.09); seasons -0.27 +0.09 -0.15 +0.23
+  plain average of VOE and WAR: -0.44% (90% -0.64 to -0.24); seasons -0.81 -0.30 -0.49 -0.13
+  weights that bend with the clues: +0.04% (90% -0.16 to +0.23); seasons -0.04 -0.58 +0.19 +0.44
+  learned gate, penalty 0.1: -0.30% (90% -0.50 to -0.08); seasons -1.05 -0.12 -0.07 +0.11
+  learned gate, penalty 1.0: -0.24% (90% -0.43 to -0.03); seasons -0.74 -0.22 -0.25 +0.25
+  learned gate, penalty 10.0: -0.47% (90% -0.69 to -0.24); seasons -0.98 -0.38 -0.53 +0.02
+  ceiling (fit on the test seasons, flattered by about 0.14%): +0.55%
+  beats 19 of 19 copies (best copy -0.27%)
+  planted 0.05 sd:  learned gate: -0.31% (90% -0.54 to -0.07); seasons -0.96 -0.21 -0.36 +0.29
+      bending weights: +0.53% (90% +0.34 to +0.72); seasons +0.59 -0.03 +0.29 +1.11
+  planted 0.1 sd:  learned gate: -0.38% (90% -0.64 to -0.11); seasons -1.15 -0.22 -0.47 +0.35
+      bending weights: +1.34% (90% +0.97 to +1.70); seasons +1.77 +0.77 +0.64 +2.02
+  planted 0.2 sd:  learned gate: -0.52% (90% -0.82 to -0.21); seasons -1.38 -0.15 -0.75 +0.26
+      bending weights: +3.86% (90% +2.96 to +4.76); seasons +5.56 +3.01 +2.02 +4.51
+
+I1256, qb-talent in the seat (offense, 2020-2024)
+  beside everything shipped (decides): +1.56% (90% +1.08 to +2.03); seasons +0.91 +1.04 +1.05 +1.46 +3.18
+  the seat swapped: WAR without its quarterback, plus qb-talent: +1.47% (90% +0.86 to +2.10); seasons +1.35 +0.92 +0.58 +0.55 +3.69
+  WAR with its own quarterback taken out: -1.04% (90% -1.62 to -0.36); seasons -0.11 -1.72 -1.54 -2.12 +0.19
+  beats 19 of 19 copies (best +0.23%)
+    a backup starts (491 games): +4.20% (90% +2.58 to +5.71)
+    the usual starter (2195 games): +0.91% (90% +0.41 to +1.42)
+    weeks 1-4 (638 games): +2.80% (90% +1.84 to +3.66)
+    weeks 5 on (2048 games): +1.13% (90% +0.64 to +1.64)
+  planted 0.1 sd in a made-up seat: +1.67% (90% +0.87 to +2.44); seasons +1.66 +2.30 +3.76 -0.11 +1.11
+
+I1257, line-play and dline-play in the line seats (both sides, beside the quarterback)
+  both sides (decides): +0.16% (90% -0.15 to +0.46); seasons +0.60 -0.24 +0.04 +0.07 +0.33
+  offense: +0.16% (90% +0.01 to +0.32); seasons +0.18 +0.33 -0.13 +0.01 +0.35
+  defense: +0.15% (90% -0.38 to +0.68); seasons +1.00 -0.77 +0.20 +0.12 +0.31
+  beats 19 of 19 copies
+  all specialists over shipped: +0.77% (90% +0.47 to +1.08); seasons +0.82 +0.04 +0.44 +0.67 +1.79
+20s

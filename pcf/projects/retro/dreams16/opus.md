@@ -1,0 +1,14 @@
+# Retro 16's dreams (Opus, the strategy chat, 2026-12-26)
+
+Leaning on VOE and WAR, as the CEO has been. Written before any test. Under W64 a Sonnet session writes each test and a fresh reader scores it blind before any of these gets a row in `IDEAS.md` or a home. Retro 15's eight ([`../dreams15/opus.md`](../dreams15/opus.md)) still wait for the same step, so both rounds should be read together. Odds are Claude's.
+
+| Id | Lens | The dream | Odds | Middle (80% range) |
+|---|---|---|---|---|
+| I1260 | a, a pattern that pays, taken further | **The receivers' seat.** The quarterback's seat paid (F1171). Put `player-opportunity`'s expected work, times each man's shrunk value a target, in WAR's receiver seat, beside the quarterback | 25% | +0.2% of the offense's squared error (-0.2 to +0.7) |
+| I1261 | b, a failed bet flipped | **Disagreement is a warning, not a tiebreaker.** VOE against WAR can't say who is right (F1170). It may say how wrong we'll be: units the two disagree on most have wider misses | 30% | misses 3% larger in the top third (-1 to +8) |
+| I1262 | c, two findings from different levels | **The price of a thin quarterback room.** Expected games missed (player) times the drop to his own backup (team) improves a preseason forecast of wins beside Elo | 15% | +0.3% of squared error (-0.8 to +1.5) |
+| I1263 | d, hockey's line changes | **Pass rushers skate in shifts.** Compare the same defense, same game, same down and distance, with the man on and off the field. The game, the opponent and most teammates hold still, which no season-long lineup model could do (F752) | 20% | the within-game value repeats next season at r 0.15 (0.00 to 0.30) |
+| I1264 | e, a settled finding attacked | **The seat is only a backup penalty.** One flat drop on every backup start gets at least two thirds of F1171's gain. If so, we don't need the expert in that seat | 30% | 45% of the gain (20 to 80) |
+| I1265 | f, a long shot | **Holding names the blocker.** Free data never says who blocked whom (axiom 10), but a holding flag names the lineman. Linemen who hold more in earlier seasons allow more pressure this season | 12% | +0.5 points of pressure rate for the top fifth (-0.6 to +1.8) |
+| I1266 | g, a source we haven't read | **The voters' eye.** All-Pro teams are public and judge linemen, WAR's weakest seat, by watching. Last season's selection adds to a line's forecast beside its own past. A new source: needs the CEO's yes first | 15% | +0.3% of squared error (-0.5 to +1.2) |
+| I1267 | c, two findings from different levels | **The new quarterback changes the board.** Receivers' points a target are about 90% the team's (F1143). So a receiver whose quarterback changes this summer should move toward the new man's level, and one whose quarterback stays should not | 30% | +1.5% less error on those receivers (-2 to +5) |
