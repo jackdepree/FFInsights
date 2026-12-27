@@ -73,9 +73,8 @@ def runs() -> pl.DataFrame:
     return situation(x)
 
 
-def situation(x: pl.DataFrame) -> pl.DataFrame:
+def situation(x: pl.DataFrame, keys=("d", "tg", "yl", "bx")) -> pl.DataFrame:
     """`res` = EPA less least-squares expected EPA from earlier seasons' backs' runs."""
-    keys = ["d", "tg", "yl", "bx"]
     levels = {k: sorted(x[k].unique().to_list()) for k in keys}
 
     def design(df):

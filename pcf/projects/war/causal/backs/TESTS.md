@@ -113,3 +113,32 @@ I1540 (Claude, 35%, +1% less error): not scored, the forecast wasn't opened. Slo
 gap (15%): not scored. A share the data can support (25%): it could.
 
 **Nothing changes:** no VOE, WAR or `src/` change.
+
+## Second reading: the CEO's three reasons held (run after everything above)
+The CEO, 2026-12-26: "Coaches tend to take the lead back off the field when they believe the next rb
+can pass protect better, when the lead back had multiple touches in a row so that they can rest, or
+when they think that the next back is better at short yardage when there are little yards to go."
+
+Also held: down with distance, score, quarter and last 2 minutes, shotgun; the runner's touches in a
+row, coming on after another back's 2+, the drive's play number; short runs (1-2 to go or from the 3)
+read with, without and alone ([`second.py`](second.py), [`second.txt`](second.txt), rules added after
+the first answers). It decides nothing and has no second build. These are situations held, not a test
+of why coaches swap.
+
+**The answer doesn't change.**
+
+| | First reading | With the three held |
+|---|---|---|
+| Gap beside the whole run | +0.11 (-0.33 to +0.55) | +0.12 (-0.33 to +0.55) |
+| Back's share of lasting differences | 0.20 (0.00 to 0.40) | 0.20 (0.00 to 0.39) |
+| Fall with the lead back out | +0.014 (-0.002 to +0.030) | +0.015 (-0.001 to +0.031) |
+| Gap rank: Henry, Barkley, Kamara, Ekeler, Jacobs, Conner | 1, 2, 4, 7, 15, 24 | 1, 2, 4, 6, 17, 23 |
+
+| The gap beside the whole run, by which runs the gap uses | Weight |
+|---|---|
+| All runs | +0.12 (-0.33 to +0.55) |
+| Without short runs | +0.23 (-0.20 to +0.64) |
+| Short runs alone (14% of runs) | -0.15 (-0.72 to +0.37) |
+
+Short-yardage runs say the least about who a back is next season, though no row here is shown to
+differ from zero.
