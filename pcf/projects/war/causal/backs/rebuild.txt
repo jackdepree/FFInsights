@@ -1,0 +1,24 @@
+## The gap beside the whole run
+season pairs 426: whole +0.362 (-0.022 to +0.755), gap +0.113 (-0.324 to +0.542)
+## Lead back out
+all: 356 games, real +0.0101, fake -0.0043, real less fake +0.0144 (-0.0016 to +0.0303)
+hurt: 314 games, real +0.0039, fake -0.0043, real less fake +0.0083 (-0.0076 to +0.0240)
+## The back's share
+share 0.20 (0.00 to 0.41); back 0.00035, team 0.00143
+## Ranking, whole runs, 2021-2024
+ 1 Derrick Henry           148.6
+ 2 James Conner            105.3
+ 3 Jonathan Taylor          94.0
+ 4 Christian McCaffrey      93.6
+ 5 Jahmyr Gibbs             88.7
+ 6 Aaron Jones              87.7
+ 7 Tony Pollard             80.3
+ 8 James Cook               77.1
+ 9 Saquon Barkley           73.8
+10 Kyren Williams           72.5
+11 Nick Chubb               71.0
+12 David Montgomery         66.9
+17 Austin Ekeler            54.0
+18 De'Von Achane            52.8
+19 Josh Jacobs              51.7
+46 Alvin Kamara             21.1

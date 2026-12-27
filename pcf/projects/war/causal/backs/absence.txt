@@ -1,0 +1,13 @@
+lead-back games: played 3027, out 356 (hurt 314, not hurt 42)
+
+## all absences: 356 games
+  mean fall, EPA a run: real +0.0101 (-0.0042 to +0.0241); fake -0.0043 (-0.0076 to -0.0010); real less fake +0.0144 (-0.0018 to +0.0301)
+  slope on share x gap: can't see it, closed
+
+## hurt: 314 games
+  mean fall, EPA a run: real +0.0039 (-0.0107 to +0.0183); fake -0.0043 (-0.0076 to -0.0010); real less fake +0.0083 (-0.0080 to +0.0241)
+  slope on share x gap: can't see it, closed
+
+## not hurt: 42 games
+  mean fall: can't see it, closed
+  slope on share x gap: can't see it, closed

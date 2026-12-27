@@ -1,0 +1,33 @@
+season pairs 426 (2016->17 to 2023->24), movers 95
+
+## Deciding: the gap beside the whole run
+all backs                                            pairs  426 | whole +0.362 (-0.045 to +0.754) | gap +0.113 (-0.328 to +0.547)
+
+## Reported, deciding nothing
+whole alone                                          pairs  426 | whole +0.418 (+0.140 to +0.697)
+gap alone                                            pairs  426 | gap +0.406 (+0.105 to +0.680)
+without goal-line and short-yardage runs             pairs  426 | whole +0.332 (-0.023 to +0.687) | gap +0.223 (-0.200 to +0.648)
+adjusted for teammates' other teams and seasons      pairs  426 | whole +0.358 (-0.035 to +0.740) | adj gap +0.122 (-0.313 to +0.537)
+with his own situation-held runs also in             pairs  426 | whole -0.806 (-1.977 to +0.524) | held +1.220 (-0.154 to +2.407) | gap +0.083 (-0.352 to +0.513)
+situation-held runs beside whole, no teammates       pairs  426 | whole -0.786 (-1.964 to +0.554) | held +1.241 (-0.122 to +2.410)
+leaving out target season 2017                       pairs  378 | whole +0.335 (-0.123 to +0.778) | gap +0.102 (-0.404 to +0.589)
+leaving out target season 2018                       pairs  375 | whole +0.340 (-0.085 to +0.781) | gap +0.090 (-0.404 to +0.566)
+leaving out target season 2019                       pairs  373 | whole +0.381 (-0.060 to +0.817) | gap +0.107 (-0.336 to +0.550)
+leaving out target season 2020                       pairs  368 | whole +0.306 (-0.123 to +0.712) | gap +0.127 (-0.350 to +0.601)
+leaving out target season 2021                       pairs  367 | whole +0.372 (-0.061 to +0.798) | gap +0.002 (-0.434 to +0.439)
+leaving out target season 2022                       pairs  377 | whole +0.305 (-0.114 to +0.726) | gap +0.286 (-0.180 to +0.710)
+leaving out target season 2023                       pairs  373 | whole +0.350 (-0.073 to +0.766) | gap +0.193 (-0.317 to +0.670)
+leaving out target season 2024                       pairs  371 | whole +0.518 (+0.142 to +0.882) | gap -0.010 (-0.459 to +0.439)
+
+## Each target season alone (small)
+target 2017                                          pairs   48 | whole +0.489 (-0.212 to +1.499) | gap +0.344 (-0.506 to +1.141)
+target 2018                                          pairs   51 | whole +0.513 (-0.797 to +1.532) | gap +0.284 (-0.919 to +1.538)
+target 2019                                          pairs   53 | whole +0.224 (-0.436 to +1.190) | gap +0.182 (-1.050 to +0.964)
+target 2020                                          pairs   58 | whole +0.907 (-0.022 to +2.049) | gap -0.105 (-1.534 to +1.043)
+target 2021                                          pairs   59 | whole +0.333 (-0.521 to +1.242) | gap +0.681 (-0.603 to +1.667)
+target 2022                                          pairs   49 | whole +0.601 (-0.296 to +1.485) | gap -1.111 (-2.126 to -0.114)
+target 2023                                          pairs   53 | whole +0.337 (-0.902 to +1.606) | gap -0.349 (-1.461 to +0.691)
+target 2024                                          pairs   55 | whole -0.317 (-1.307 to +1.158) | gap +0.760 (-0.918 to +2.067)
+
+## Fake change: gaps shuffled among backs within a season (must show nothing)
+200 shuffles: low end above zero 1.5%; mean slope -0.016, 2.5% to 97.5% -0.297 to +0.258

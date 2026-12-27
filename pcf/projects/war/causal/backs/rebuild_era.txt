@@ -1,0 +1,9 @@
+## 1999-2015
+season pairs 808: whole +0.572 (+0.325 to +0.796), gap -0.220 (-0.482 to +0.042)
+share 0.33 (0.16 to 0.50); back 0.00050, team 0.00103
+## 2016-2024
+season pairs 426: whole +0.365 (-0.032 to +0.765), gap +0.105 (-0.317 to +0.520)
+share 0.15 (0.00 to 0.37); back 0.00021, team 0.00125
+## pooled
+season pairs 1286: whole +0.536 (+0.338 to +0.721), gap -0.181 (-0.399 to +0.045)
+share 0.09 (0.00 to 0.25); back 0.00011, team 0.00111

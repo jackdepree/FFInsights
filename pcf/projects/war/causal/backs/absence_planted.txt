@@ -1,0 +1,7 @@
+lead-back games: played 3027, out 356 (hurt 314, not hurt 42)
+all absences: 356 games (266 with a gap from earlier seasons)
+  sd of share x gap 0.0204; found: mean 0: 7%, mean 0.02: 70%, slope 0: 6%, slope 0.5: 24%, slope 1: 54%
+hurt: 314 games (239 with a gap from earlier seasons)
+  sd of share x gap 0.0204; found: mean 0: 4%, mean 0.02: 64%, slope 0: 5%, slope 0.5: 22%, slope 1: 54%
+not hurt: 42 games (27 with a gap from earlier seasons)
+  sd of share x gap 0.0205; found: mean 0: 8%, mean 0.02: 20%, slope 0: 9%, slope 0.5: 16%, slope 1: 24%
