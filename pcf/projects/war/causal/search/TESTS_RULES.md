@@ -28,5 +28,6 @@ The shared rules are [`../RULES.md`](../RULES.md). Regular season only, 2016-202
 - **Who:** ends, tackles and off-ball linebackers apart. 300+ snaps in the season.
 - **Conditions:** down, distance, field, score, clock, offense personnel, shotgun, no-huddle, home, the offense's earlier strength, the team's best run tackle or best rusher on the field (by earlier seasons). Never the man's own alignment, and never the box count.
 - **Method:** every condition and every pair of two, inside man-season and the same set of front teammates (conditions about teammates excepted). The best on 2016-2020 for each position is carried to 2021-2024. Depth-2 boosted trees can't find a pair this exhaustive list misses.
+- **Added before I1526 was run (no result of it seen):** what the situation itself gives every man is taken out first (boosted trees on down, distance, field, score, clock, personnel and shotgun), or third-and-long would "change stops" for everyone. Teammate conditions compare the same man in the same game.
 - **Deciding number:** the carried condition's score on 2021-2024, against the 95th percentile of the best score from the same search run on shuffled data (one bar for the whole list). **Held:** above it.
 - **Planted:** a pair that lifts a man's plays 3.6% (H356's size) when both hold. Found means that pair, or one of its halves, clears the bar.
