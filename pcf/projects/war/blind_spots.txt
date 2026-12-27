@@ -1,0 +1,12 @@
+plays 135340
+1st and 10, gain of 4, 5, 6: average points {4: -0.1, 5: 0.06, 6: 0.17}
+drives starting inside the opponent's 10: 156, points added a drive +0.07, a play +0.032
+drives starting inside the opponent's 20: 402, points added a drive +0.02, a play +0.008
+drives starting all others: 22499, points added a drive +0.03, a play +0.005
+plays beyond 3.5 points either way: 2.0%  beyond 4: 1.2%
+plays with win chance under 5% or over 95%: 15.3%
+dropbacks down 17+ in the 4th: 5.2%, points each -0.090; all dropbacks +0.024
+wind 0-10: 28870 dropbacks (35.1% of all), points each +0.032, games 382
+wind 10-15: 11267 dropbacks (13.7% of all), points each +0.010, games 150
+wind 15-20: 4108 dropbacks (5.0% of all), points each -0.043, games 55
+wind 20-99: 959 dropbacks (1.2% of all), points each +0.019, games 14
