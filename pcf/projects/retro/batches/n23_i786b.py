@@ -18,11 +18,39 @@ SIMS, SEED, SIZE = 4000, 20261227, 0.05
 out = Out("n23_i786b")
 cfg = get_config()
 hist = sorted((cfg.zone("outputs") / "draft-slot").glob("*/history.parquet"))
-h = pl.scan_parquet(hist[0]).filter((c("season") <= 2024) & (c("career_year") == 1) & c("group").is_in(["WR", "TE"]) & (c("quantity") == "draft_slot_usage") & c("cls").is_between(2014, 2024)).collect()
+h = (
+    pl.scan_parquet(hist[0])
+    .filter(
+        (c("season") <= 2024)
+        & (c("career_year") == 1)
+        & c("group").is_in(["WR", "TE"])
+        & (c("quantity") == "draft_slot_usage")
+        & c("cls").is_between(2014, 2024)
+    )
+    .collect()
+)
 h = h.select("cls", "gsis_id", team=c("team").replace(D.FRANCHISE), prior="mean")
-ps = DS.player_seasons(DS.Frames().view()).filter(c("season") <= 2024).with_columns(actual=DS.usage_of(pl.lit("off")))
-j = h.join(ps.select("gsis_id", "season", "actual"), left_on=["gsis_id", "cls"], right_on=["gsis_id", "season"], how="left").with_columns(actual=c("actual").fill_null(0.0))
-hh = pl.scan_parquet(cfg.zone("outputs") / "coaching-choices" / "2f4aaa9eb54740dbbf18842de6ef5631" / "history.parquet").filter((c("key_kind") == "hc") & (c("measure") == "proe") & (c("season") <= 2024)).collect()
+ps = (
+    DS.player_seasons(DS.Frames().view())
+    .filter(c("season") <= 2024)
+    .with_columns(actual=DS.usage_of(pl.lit("off")))
+)
+j = h.join(
+    ps.select("gsis_id", "season", "actual"),
+    left_on=["gsis_id", "cls"],
+    right_on=["gsis_id", "season"],
+    how="left",
+).with_columns(actual=c("actual").fill_null(0.0))
+hh = (
+    pl.scan_parquet(
+        cfg.zone("outputs")
+        / "coaching-choices"
+        / "2f4aaa9eb54740dbbf18842de6ef5631"
+        / "history.parquet"
+    )
+    .filter((c("key_kind") == "hc") & (c("measure") == "proe") & (c("season") <= 2024))
+    .collect()
+)
 hh = hh.select(cls="season", team="team", lean=c("mean") - c("league")).unique(["cls", "team"])
 d = j.join(hh, on=["cls", "team"], how="inner").sort("gsis_id", "cls")
 cls = d["cls"].to_numpy()
@@ -48,9 +76,15 @@ def power(n_mult: int, size: float) -> float:
     return hits / SIMS
 
 
-out(f"rookie WR/TE rows with a lean: {d.height}, classes {cls.min()}-{cls.max()}; residual sd {res.std():.3f}; lean sd {1000 * d['lean'].std():.1f} thousandths")
-out(f"planted {SIZE} sd of the residual per sd of lean = {100 * SIZE * res.std():.2f} points of snap share")
-out(f"  found, all rows: {100 * power(1, SIZE):.0f}% of {SIMS} draws; nothing planted: {100 * power(1, 0.0):.0f}%")
+out(
+    f"rookie WR/TE rows with a lean: {d.height}, classes {cls.min()}-{cls.max()}; residual sd {res.std():.3f}; lean sd {1000 * d['lean'].std():.1f} thousandths"
+)
+out(
+    f"planted {SIZE} sd of the residual per sd of lean = {100 * SIZE * res.std():.2f} points of snap share"
+)
+out(
+    f"  found, all rows: {100 * power(1, SIZE):.0f}% of {SIMS} draws; nothing planted: {100 * power(1, 0.0):.0f}%"
+)
 for m in (2, 4, 5):
     out(f"  with {m}x the rows ({m * d.height}): {100 * power(m, SIZE):.0f}%")
 out.save()

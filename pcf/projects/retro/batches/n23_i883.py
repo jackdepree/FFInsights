@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import n21_common as M  # noqa: E402
 import n21_i411 as T  # noqa: E402
 import n21_qb as Q  # noqa: E402
+
 from pcf.data.tables.store import load  # noqa: E402
 
 c = pl.col
@@ -46,11 +47,24 @@ def saturday_flags(out) -> tuple[pl.DataFrame, pl.DataFrame]:
     f = M.flags(src)
     p = Q.probable_starters().select("game_id", "team", "p")
     d = load("player_game", parts=["depth", "roster"], seasons=list(range(M.FIRST, M.LAST + 1)))
-    inj = M.part(src, "player_game", "injury").filter(c("report_status").is_in(["Out", "Doubtful"])).select("gsis_id", "game_id")
+    inj = (
+        M.part(src, "player_game", "injury")
+        .filter(c("report_status").is_in(["Out", "Doubtful"]))
+        .select("gsis_id", "game_id")
+    )
     hurt = set(inj.iter_rows())
-    here = set(M.part(src, "player_game", "roster").filter(c("on_roster")).select("game_id", "team", "gsis_id").iter_rows())
+    here = set(
+        M.part(src, "player_game", "roster")
+        .filter(c("on_roster"))
+        .select("game_id", "team", "gsis_id")
+        .iter_rows()
+    )
     qb1: dict = {}
-    for gid, team, pid in d.filter((c("depth_position") == "QB") & (c("depth") == 1)).select("game_id", "team", "gsis_id").iter_rows():
+    for gid, team, pid in (
+        d.filter((c("depth_position") == "QB") & (c("depth") == 1))
+        .select("game_id", "team", "gsis_id")
+        .iter_rows()
+    ):
         qb1.setdefault((gid, team), []).append(pid)
     f = f.join(p, on=["game_id", "team"], how="left").sort("team", "season", "week")
     rows, how = [], {"chance": 0, "depth chart": 0, "injury or roster": 0}
@@ -63,21 +77,43 @@ def saturday_flags(out) -> tuple[pl.DataFrame, pl.DataFrame]:
                 gone = (last, gid) in hurt or (gid, team, last) not in here
                 chance = r["p"] is not None and r["p"] < 0.5
                 listed = qb1.get((gid, team), [])
-                chart = bool(listed) and last not in listed and any((q, gid) not in hurt and (gid, team, q) in here for q in listed)
+                chart = (
+                    bool(listed)
+                    and last not in listed
+                    and any((q, gid) not in hurt and (gid, team, q) in here for q in listed)
+                )
                 rule = r["p"] is None and gone
                 if chance or chart or rule:
                     n = 1
                     how["chance" if chance else "depth chart" if chart else "injury or roster"] += 1
                 elif prev["since_qb"]:
                     n = prev["since_qb"] + 1
-            rows.append({"game_id": r["game_id"], "team": r["team"], "n_sat": n, "real1": r["since_qb"] == 1})
+            rows.append(
+                {
+                    "game_id": r["game_id"],
+                    "team": r["team"],
+                    "n_sat": n,
+                    "real1": r["since_qb"] == 1,
+                }
+            )
             prev = r
-    s = f.join(pl.DataFrame(rows, infer_schema_length=None), on=["game_id", "team"], how="left", maintain_order="left")
+    s = f.join(
+        pl.DataFrame(rows, infer_schema_length=None),
+        on=["game_id", "team"],
+        how="left",
+        maintain_order="left",
+    )
     real = s.filter(c("real1") & (c("game_no") > 1))
     called = s.filter(c("n_sat") == 1)
-    out(f"real first games of a new starter: {real.height}; called by Saturday: {100 * real.select((c('n_sat') == 1).fill_null(False).mean()).item():.0f}%. Calls: {called.height}, right {100 * called['real1'].fill_null(False).mean():.0f}%; by {how}")
+    out(
+        f"real first games of a new starter: {real.height}; called by Saturday: {100 * real.select((c('n_sat') == 1).fill_null(False).mean()).item():.0f}%. Calls: {called.height}, right {100 * called['real1'].fill_null(False).mean():.0f}%; by {how}"
+    )
     # coordinators: the opening one against last season's final one, without blanking a mid-season change
-    co = pl.read_parquet(M.get_config().zone("interim") / "coordinators" / "coordinators.parquet").filter(c("season") <= M.LAST).to_dicts()
+    co = (
+        pl.read_parquet(M.get_config().zone("interim") / "coordinators" / "coordinators.parquet")
+        .filter(c("season") <= M.LAST)
+        .to_dicts()
+    )
     last = {(r["team"], r["season"]): r for r in co}
     new = []
     for r in co:
@@ -112,7 +148,9 @@ def score_one(t, y: np.ndarray, years, copies: int = M.COPIES, arrays=None, shuf
     miss = t.team_miss(y)
     fc = t.apply(c1(t, a, miss, years))
     base = ((t.mean - y) ** 2)[m].sum()
-    cp = [1 - ((t.apply(c1(t, s, miss, years)) - y) ** 2)[m].sum() / base for s in shuffles[:copies]]
+    cp = [
+        1 - ((t.apply(c1(t, s, miss, years)) - y) ** 2)[m].sum() / base for s in shuffles[:copies]
+    ]
     g = M.gain(fc[m], t.mean[m], y[m], t.key[m])
     return {"gain": g, "copy": max(cp), "pass": g[1] > 0 and g[0] > max(cp), "fc": fc, "m": m}
 
@@ -140,16 +178,27 @@ def power(t, out) -> None:
             r = score_one(t, t.mean + k * eff + noise, M.TEST, shuffles=shuffles)
             got.append(r["pass"])
             gains.append(r["gain"][0])
-        label = "nothing planted" if target == 0 else f"planted {100 * target:.1f}% of squared error (new QB {-1.5 * k:+.2f} points, new head coach {-1.0 * k:+.2f})"
-        out(f"  {label}: mean gain {100 * np.mean(gains):+.2f}%; passes in {100 * np.mean(got):.0f}% of {SIMS} draws")
+        label = (
+            "nothing planted"
+            if target == 0
+            else f"planted {100 * target:.1f}% of squared error (new QB {-1.5 * k:+.2f} points, new head coach {-1.0 * k:+.2f})"
+        )
+        out(
+            f"  {label}: mean gain {100 * np.mean(gains):+.2f}%; passes in {100 * np.mean(got):.0f}% of {SIMS} draws"
+        )
 
 
 def main(mode: str) -> None:
     out = Out(f"n23_i883_{mode}")
     old, sat = saturday_flags(out)
     t = T.Target("margin", sat)
-    out(f"flagged team games (change at most 8 games old), Saturday: " + str({k: int(sat[f'n_{k}'].is_between(1, 8).sum()) for k in T.KINDS}))
-    out(f"  as N21 had them: " + str({k: int(old[f'n_{k}'].is_between(1, 8).sum()) for k in T.KINDS}))
+    out(
+        "flagged team games (change at most 8 games old), Saturday: "
+        + str({k: int(sat[f"n_{k}"].is_between(1, 8).sum()) for k in T.KINDS})
+    )
+    out(
+        "  as N21 had them: " + str({k: int(old[f"n_{k}"].is_between(1, 8).sum()) for k in T.KINDS})
+    )
     if mode == "power":
         power(t, out)
         out.save()
@@ -162,20 +211,37 @@ def main(mode: str) -> None:
         m = r["m"]
         rows = M.season_rows("I883", label, t.gseason[m], r["fc"][m], t.mean[m], t.y[m], r["gain"])
         pl.DataFrame(rows).write_csv(HERE / f"n23_i883_{label.split()[0]}_seasons.csv")
-        out(f"{label}: {m.sum():,} games; over Elo {M.fmt(r['gain'])}; copies' best {100 * r['copy']:+.2f}%")
-        out("  by season: " + " ".join(f"{x['season'] % 100:02d}:{x['gain_pct']:+.2f}" for x in rows))
+        out(
+            f"{label}: {m.sum():,} games; over Elo {M.fmt(r['gain'])}; copies' best {100 * r['copy']:+.2f}%"
+        )
+        out(
+            "  by season: "
+            + " ".join(f"{x['season'] % 100:02d}:{x['gain_pct']:+.2f}" for x in rows)
+        )
     # own rows per kind
     r = res["test 2016-2024"]
     for j, k in enumerate(T.ON["margin"]):
         rr = t.rows_of(j) & r["m"]
         if rr.sum() >= 30:
-            out(f"  games with a {k} flag ({rr.sum():,}): {M.fmt(M.gain(r['fc'][rr], t.mean[rr], t.y[rr], t.key[rr]))}")
+            out(
+                f"  games with a {k} flag ({rr.sum():,}): {M.fmt(M.gain(r['fc'][rr], t.mean[rr], t.y[rr], t.key[rr]))}"
+            )
     # second outcome and the yardstick: home win, and the closing spread
-    sp = load("game", parts=["pregame"], seasons=list(range(2009, M.LAST + 1))).select("game_id", "spread_line")
+    sp = load("game", parts=["pregame"], seasons=list(range(2009, M.LAST + 1))).select(
+        "game_id", "spread_line"
+    )
     ids = t.f.head(len(t.mean)).select("game_id")
-    line = ids.join(sp.unique("game_id"), on="game_id", how="left", maintain_order="left")["spread_line"].to_numpy().astype(float)
+    line = (
+        ids.join(sp.unique("game_id"), on="game_id", how="left", maintain_order="left")[
+            "spread_line"
+        ]
+        .to_numpy()
+        .astype(float)
+    )
     shift = r["fc"] - t.mean
-    walked = t.apply(c1(t, t.a, t.team_miss(t.y), range(2011, M.LAST + 1))) - t.mean  # each season's shift from earlier seasons
+    walked = (
+        t.apply(c1(t, t.a, t.team_miss(t.y), range(2011, M.LAST + 1))) - t.mean
+    )  # each season's shift from earlier seasons
     have = np.isfinite(line)
     m = r["m"] & have
     both, alone = np.full(len(shift), np.nan), np.full(len(shift), np.nan)
@@ -184,10 +250,16 @@ def main(mode: str) -> None:
         for cols, store in (([line, walked], both), ([line], alone)):
             X = np.column_stack([np.ones(len(line)), *cols])
             store[now] = X[now] @ np.linalg.lstsq(X[past], t.y[past], rcond=None)[0]
-    out(f"beside the closing spread: Elo plus the shift misses by {np.mean((r['fc'][m] - t.y[m]) ** 2):.1f}, Elo alone {np.mean((t.mean[m] - t.y[m]) ** 2):.1f}, the spread {np.mean((line[m] - t.y[m]) ** 2):.1f}")
-    out(f"  the shift added to the spread (fit on earlier seasons): {M.fmt(M.gain(both[m], alone[m], t.y[m], t.key[m]))}")
+    out(
+        f"beside the closing spread: Elo plus the shift misses by {np.mean((r['fc'][m] - t.y[m]) ** 2):.1f}, Elo alone {np.mean((t.mean[m] - t.y[m]) ** 2):.1f}, the spread {np.mean((line[m] - t.y[m]) ** 2):.1f}"
+    )
+    out(
+        f"  the shift added to the spread (fit on earlier seasons): {M.fmt(M.gain(both[m], alone[m], t.y[m], t.key[m]))}"
+    )
     g = r["gain"]
-    out(f"\nPASS RULE (2016-2024 interval above 0, beats 19 copies, 2011-2015 not below 0): {'YES' if r['pass'] and res['earlier 2011-2015']['gain'][2] >= 0 else 'no'} (gain {100 * g[0]:+.2f}%)")
+    out(
+        f"\nPASS RULE (2016-2024 interval above 0, beats 19 copies, 2011-2015 not below 0): {'YES' if r['pass'] and res['earlier 2011-2015']['gain'][2] >= 0 else 'no'} (gain {100 * g[0]:+.2f}%)"
+    )
     out.save()
 
 

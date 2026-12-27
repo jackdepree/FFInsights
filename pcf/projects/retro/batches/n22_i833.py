@@ -24,7 +24,10 @@ from pcf.experts.war import priors as PR  # noqa: E402
 
 c = pl.col
 HERE = Path(__file__).parent
-TESTS, EARLIER = (2019, 2020, 2021, 2022, 2023), (2018,)  # the season the rating is from; the forecast is the next
+TESTS, EARLIER = (
+    (2019, 2020, 2021, 2022, 2023),
+    (2018,),
+)  # the season the rating is from; the forecast is the next
 THIN, MIN_NEXT, MIN_ROWS, COPIES, DRAWS, SIMS, SEED = 0.5, 100, 30, 19, 2000, 300, 20261227
 mode = sys.argv[1]
 lines: list[str] = []
@@ -38,15 +41,34 @@ def out(*a):
 
 reg = yaml.safe_load(Path("projects/registry.yaml").read_text(encoding="utf-8"))
 run = next(p for p in reg["projects"] if p["id"] == "war")["history_runs"][7]
-h = pl.read_parquet(get_config().zone("outputs") / "war" / run / "history.parquet").filter(c("season") <= 2024)
-h = h.rename({"gsis_id": "pid"}).with_columns(cr=c("rate") - c("rate").mean().over("season", "group"), grade=c("grade").fill_null(0))
+h = pl.read_parquet(get_config().zone("outputs") / "war" / run / "history.parquet").filter(
+    c("season") <= 2024
+)
+h = h.rename({"gsis_id": "pid"}).with_columns(
+    cr=c("rate") - c("rate").mean().over("season", "group"), grade=c("grade").fill_null(0)
+)
 gap = float((h["mean"] - h["grade"] * h["cr"]).abs().max())
-pos = h.select(gsis_id="pid", grp="group").unique("gsis_id", keep="first", maintain_order=True).with_columns(grp_any=c("grp"))
-con = WD._view(None).table("contract").select("gsis_id", "season", "apy", "known_at").drop_nulls("gsis_id")
-ct = PR.contract_prior(SimpleNamespace(positions=pos, contracts=con), range(2018, 2026)).unique(["pid", "side", "season"])
+pos = (
+    h.select(gsis_id="pid", grp="group")
+    .unique("gsis_id", keep="first", maintain_order=True)
+    .with_columns(grp_any=c("grp"))
+)
+con = (
+    WD._view(None)
+    .table("contract")
+    .select("gsis_id", "season", "apy", "known_at")
+    .drop_nulls("gsis_id")
+)
+ct = PR.contract_prior(SimpleNamespace(positions=pos, contracts=con), range(2018, 2026)).unique(
+    ["pid", "side", "season"]
+)
 h = h.join(ct.select("pid", "side", "season", pct="x"), on=["pid", "side", "season"], how="left")
 nxt = h.select("pid", "side", season=c("season") - 1, y="cr", plays_next="plays")
-d = h.join(nxt, on=["pid", "side", "season"]).filter((c("plays_next") >= MIN_NEXT) & (c("grade") < THIN)).sort("season", "group", "pid", "side")
+d = (
+    h.join(nxt, on=["pid", "side", "season"])
+    .filter((c("plays_next") >= MIN_NEXT) & (c("grade") < THIN))
+    .sort("season", "group", "pid", "side")
+)
 has = d["pct"].is_not_null().to_numpy()
 season, grp, grade = d["season"].to_numpy(), d["group"].to_numpy(), d["grade"].to_numpy()
 cr, pct = d["cr"].to_numpy(), d["pct"].fill_null(0.0).to_numpy()
@@ -55,7 +77,9 @@ w, plain = 1 - grade, grade * cr
 groups = sorted(set(grp))
 cells = [np.where((season == s) & (grp == g))[0] for s in sorted(set(season)) for g in groups]
 out(f"WAR version 7 (run {run}); its saved forecast is grade x centred rate to within {gap:.2e}")
-out(f"thin histories (grade under {THIN}) with {MIN_NEXT}+ plays next season: {d.height} player-seasons {season.min()}-{season.max()}; with a contract {100 * has.mean():.0f}%")
+out(
+    f"thin histories (grade under {THIN}) with {MIN_NEXT}+ plays next season: {d.height} player-seasons {season.min()}-{season.max()}; with a contract {100 * has.mean():.0f}%"
+)
 
 
 def fit(y: np.ndarray, x: np.ndarray, years) -> dict[str, np.ndarray]:
@@ -162,21 +186,47 @@ if mode == "power":
             r = judge(plain + w * level + k * shape + e, TESTS, copies)
             got += r["ok"]["plain"]
             seen.append(r["r"]["plain"][0])
-        out(f"  planted {100 * target:.1f}% lower error from the contract: mean gain over the group mean {100 * np.mean(seen):+.2f}%; passes {100 * got / SIMS:.0f}% of {SIMS} draws")
+        out(
+            f"  planted {100 * target:.1f}% lower error from the contract: mean gain over the group mean {100 * np.mean(seen):+.2f}%; passes {100 * got / SIMS:.0f}% of {SIMS} draws"
+        )
 else:
-    for label, years in (("forecast seasons 2020-2024", TESTS), ("earlier: forecast season 2019", EARLIER)):
+    for label, years in (
+        ("forecast seasons 2020-2024", TESTS),
+        ("earlier: forecast season 2019", EARLIER),
+    ):
         r = judge(y, years, copies)
         out(f"\n{label}: {r['m'].sum()} player-seasons")
-        for base, name in (("plain", "group mean"), ("intercept", "a fitted shift, no contract (not in the rule)")):
+        for base, name in (
+            ("plain", "group mean"),
+            ("intercept", "a fitted shift, no contract (not in the rule)"),
+        ):
             g = r["r"][base]
-            out(f"  against {name}: {100 * g[0]:+.2f}% lower scaled squared error (90% {100 * g[1]:+.2f} to {100 * g[2]:+.2f}); best copy {100 * r['best'][base]:+.2f}%; pass {r['ok'][base]}")
-        both = gains({"contract": r["se"]["shift"], "plain": r["se"]["plain"]}, r["m"], "plain", np.random.default_rng(SEED))
-        out(f"  (shift and tilt together, F746's form, against group mean: {100 * both[0]:+.2f}%, 90% {100 * both[1]:+.2f} to {100 * both[2]:+.2f})")
+            out(
+                f"  against {name}: {100 * g[0]:+.2f}% lower scaled squared error (90% {100 * g[1]:+.2f} to {100 * g[2]:+.2f}); best copy {100 * r['best'][base]:+.2f}%; pass {r['ok'][base]}"
+            )
+        both = gains(
+            {"contract": r["se"]["shift"], "plain": r["se"]["plain"]},
+            r["m"],
+            "plain",
+            np.random.default_rng(SEED),
+        )
+        out(
+            f"  (shift and tilt together, F746's form, against group mean: {100 * both[0]:+.2f}%, 90% {100 * both[1]:+.2f} to {100 * both[2]:+.2f})"
+        )
         ic = 1 - r["se"]["intercept"][r["m"]].sum() / r["se"]["plain"][r["m"]].sum()
         out(f"  (the fitted shift alone against the group mean: {100 * ic:+.2f}%)")
         for s in years:
             i = (season == s) & r["m"]
-            out(f"    {s + 1}: against group mean {100 * (1 - r['se']['contract'][i].sum() / r['se']['plain'][i].sum()):+.2f}%, against shift {100 * (1 - r['se']['contract'][i].sum() / r['se']['intercept'][i].sum()):+.2f}% ({i.sum()})")
+            out(
+                f"    {s + 1}: against group mean {100 * (1 - r['se']['contract'][i].sum() / r['se']['plain'][i].sum()):+.2f}%, against shift {100 * (1 - r['se']['contract'][i].sum() / r['se']['intercept'][i].sum()):+.2f}% ({i.sum()})"
+            )
         if years == TESTS:
-            out("  by group, against group mean / against shift: " + ", ".join(f"{g} {100 * (1 - r['se']['contract'][i].sum() / r['se']['plain'][i].sum()):+.1f}%/{100 * (1 - r['se']['contract'][i].sum() / r['se']['intercept'][i].sum()):+.1f}% ({i.sum()})" for g in groups if (i := (grp == g) & r["m"]).sum()))
+            out(
+                "  by group, against group mean / against shift: "
+                + ", ".join(
+                    f"{g} {100 * (1 - r['se']['contract'][i].sum() / r['se']['plain'][i].sum()):+.1f}%/{100 * (1 - r['se']['contract'][i].sum() / r['se']['intercept'][i].sum()):+.1f}% ({i.sum()})"
+                    for g in groups
+                    if (i := (grp == g) & r["m"]).sum()
+                )
+            )
 (HERE / f"n22_i833_{mode}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
