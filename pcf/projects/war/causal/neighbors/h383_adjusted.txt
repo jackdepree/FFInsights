@@ -1,0 +1,66 @@
+
+## secondary, in season: 873 changes, 1838 neighbor records, 4074 control records; control base rate 7.597, planted 0.500
+Placebo (nothing changed), average drop: -0.027 (-0.155 to +0.101)
+- all new men: 820 changes. Planted check: drop found 100%, fade 100%; false alarms 0%, 0%.
+    drop +0.100 (-0.062 to +0.262) on 1815 records; fade +0.235 (-0.034 to +0.504) on 1028
+    drop by season: 2018 +0.12 (-0.28 to +0.51); 2019 +0.36 (-0.09 to +0.82); 2020 +0.16 (-0.31 to +0.63); 2021 -0.19 (-0.50 to +0.12); 2022 +0.04 (-0.35 to +0.44); 2023 -0.01 (-0.51 to +0.49); 2024 +0.29 (-0.17 to +0.75)
+    made-up date (3 games early): drop -0.175 (-0.352 to +0.002) on 1215 records
+- rookie new man: 234 changes. Planted check: drop found 98%, fade 54%; false alarms 0%, 0%.
+    drop -0.078 (-0.393 to +0.237) on 499 records; fade -0.020 (-0.533 to +0.492) on 273
+    drop by season: 2018 -0.38 (-1.18 to +0.43); 2019 +0.32 (-0.58 to +1.22); 2020 -0.20 (-1.03 to +0.63); 2021 -0.89 (-1.57 to -0.20); 2022 +0.09 (-0.62 to +0.80); 2023 +0.17 (-0.80 to +1.13); 2024 +0.18 (-0.70 to +1.07)
+    made-up date (3 games early): drop -0.109 (-0.402 to +0.183) on 351 records
+- veteran new man: 586 changes. Planted check: drop found 100%, fade 93%; false alarms 0%, 0%.
+    drop +0.169 (-0.016 to +0.353) on 1316 records; fade +0.331 (+0.014 to +0.649) on 755
+    drop by season: 2018 +0.29 (-0.21 to +0.79); 2019 +0.38 (-0.16 to +0.92); 2020 +0.27 (-0.29 to +0.82); 2021 +0.04 (-0.31 to +0.39); 2022 +0.03 (-0.43 to +0.48); 2023 -0.09 (-0.62 to +0.44); 2024 +0.32 (-0.18 to +0.82)
+    made-up date (3 games early): drop -0.203 (-0.423 to +0.017) on 864 records
+- rookie for veteran: 216 changes. Planted check: drop found 96%, fade 48%; false alarms 0%, 0%.
+    drop -0.069 (-0.387 to +0.248) on 463 records; fade -0.024 (-0.550 to +0.501) on 259
+    drop by season: 2018 -0.50 (-1.25 to +0.25); 2019 +0.24 (-0.63 to +1.11); 2020 +0.11 (-0.89 to +1.10); 2021 -1.00 (-1.69 to -0.31); 2022 +0.13 (-0.62 to +0.87); 2023 +0.21 (-0.69 to +1.12); 2024 +0.19 (-0.72 to +1.11)
+    made-up date (3 games early): drop -0.141 (-0.435 to +0.152) on 327 records
+- replaced man hurt: 400 changes. Planted check: drop found 100%, fade 76%; false alarms 0%, 0%.
+    drop +0.126 (-0.107 to +0.359) on 844 records; fade +0.208 (-0.138 to +0.555) on 482
+    drop by season: 2018 +0.37 (-0.05 to +0.78); 2019 +0.43 (-0.22 to +1.08); 2020 +0.36 (-0.22 to +0.93); 2021 -0.21 (-0.70 to +0.28); 2022 -0.15 (-0.74 to +0.44); 2023 -0.28 (-1.18 to +0.62); 2024 +0.49 (-0.08 to +1.07)
+    made-up date (3 games early): drop -0.188 (-0.440 to +0.064) on 593 records
+- replaced man benched: 420 changes. Planted check: drop found 100%, fade 80%; false alarms 0%, 0%.
+    drop +0.076 (-0.122 to +0.274) on 971 records; fade +0.259 (-0.138 to +0.656) on 546
+    drop by season: 2018 -0.10 (-0.78 to +0.57); 2019 +0.32 (-0.26 to +0.90); 2020 -0.09 (-0.76 to +0.57); 2021 -0.16 (-0.53 to +0.20); 2022 +0.23 (-0.24 to +0.70); 2023 +0.20 (-0.20 to +0.60); 2024 +0.06 (-0.47 to +0.60)
+    made-up date (3 games early): drop -0.164 (-0.406 to +0.078) on 622 records
+
+## secondary, week 1: 147 changes, 185 neighbor records, 75 control records; control base rate 7.786, planted 0.500
+Placebo (nothing changed), average drop: -0.055 (-0.909 to +0.799)
+- all new men: 117 changes. Too few unchanged teams to run the planted check: not opened.
+- rookie new man: 25 changes. Too few unchanged teams to run the planted check: not opened.
+- veteran new man: 92 changes. Too few unchanged teams to run the planted check: not opened.
+
+## line, in season: 1084 changes, 3280 neighbor records, 8339 control records; control base rate 0.482, planted 0.120
+Placebo (nothing changed), average drop: -0.005 (-0.021 to +0.010)
+- all new men: 1074 changes. Planted check: drop found 100%, fade 100%; false alarms 0%, 0%.
+    drop -0.012 (-0.033 to +0.009) on 3280 records; fade -0.035 (-0.065 to -0.005) on 1830
+    drop by season: 2016 -0.03 (-0.09 to +0.03); 2017 -0.01 (-0.07 to +0.05); 2018 +0.03 (-0.06 to +0.11); 2019 -0.04 (-0.11 to +0.03); 2020 +0.02 (-0.05 to +0.08); 2021 -0.01 (-0.06 to +0.04); 2022 -0.01 (-0.07 to +0.04); 2023 +0.01 (-0.06 to +0.08); 2024 -0.05 (-0.10 to +0.01)
+    made-up date (3 games early): drop -0.005 (-0.028 to +0.017) on 2345 records
+- rookie new man: 236 changes. Planted check: drop found 100%, fade 100%; false alarms 2%, 3%.
+    drop -0.024 (-0.070 to +0.023) on 673 records; fade -0.082 (-0.154 to -0.010) on 399
+    drop by season: 2016 -0.10 (-0.21 to +0.01); 2017 +0.05 (-0.10 to +0.21); 2018 +0.19 (+0.05 to +0.33); 2019 -0.05 (-0.19 to +0.10); 2020 -0.11 (-0.24 to +0.01); 2021 +0.08 (+0.00 to +0.16); 2022 -0.19 (-0.26 to -0.12); 2023 -0.21 (-0.32 to -0.09); 2024 +0.01 (-0.13 to +0.14)
+    made-up date (3 games early): drop +0.019 (-0.027 to +0.064) on 479 records
+- veteran new man: 838 changes. Planted check: drop found 100%, fade 100%; false alarms 0%, 0%.
+    drop -0.009 (-0.031 to +0.013) on 2607 records; fade -0.022 (-0.055 to +0.011) on 1431
+    drop by season: 2016 -0.00 (-0.06 to +0.05); 2017 -0.02 (-0.08 to +0.04); 2018 -0.01 (-0.10 to +0.08); 2019 -0.04 (-0.10 to +0.03); 2020 +0.04 (-0.03 to +0.11); 2021 -0.04 (-0.10 to +0.02); 2022 +0.01 (-0.04 to +0.06); 2023 +0.06 (-0.01 to +0.13); 2024 -0.07 (-0.13 to +0.00)
+    made-up date (3 games early): drop -0.011 (-0.037 to +0.014) on 1866 records
+- rookie for veteran: 229 changes. Planted check: drop found 100%, fade 98%; false alarms 0%, 3%.
+    drop -0.027 (-0.075 to +0.020) on 651 records; fade -0.079 (-0.151 to -0.007) on 395
+    drop by season: 2016 -0.13 (-0.25 to -0.01); 2017 +0.05 (-0.10 to +0.20); 2018 +0.19 (+0.05 to +0.33); 2019 -0.05 (-0.20 to +0.10); 2020 -0.09 (-0.20 to +0.03); 2021 +0.08 (+0.00 to +0.16); 2022 -0.19 (-0.26 to -0.12); 2023 -0.21 (-0.32 to -0.09); 2024 +0.00 (-0.14 to +0.14)
+    made-up date (3 games early): drop +0.024 (-0.020 to +0.068) on 459 records
+- replaced man hurt: 542 changes. Planted check: drop found 100%, fade 100%; false alarms 1%, 0%.
+    drop -0.006 (-0.035 to +0.023) on 1619 records; fade -0.037 (-0.078 to +0.005) on 859
+    drop by season: 2016 -0.02 (-0.12 to +0.09); 2017 +0.01 (-0.09 to +0.12); 2018 +0.02 (-0.07 to +0.10); 2019 -0.07 (-0.17 to +0.02); 2020 +0.05 (-0.06 to +0.16); 2021 -0.00 (-0.07 to +0.07); 2022 +0.01 (-0.07 to +0.09); 2023 +0.01 (-0.06 to +0.07); 2024 -0.03 (-0.11 to +0.04)
+    made-up date (3 games early): drop +0.000 (-0.032 to +0.032) on 1221 records
+- replaced man benched: 532 changes. Planted check: drop found 100%, fade 100%; false alarms 0%, 3%.
+    drop -0.018 (-0.044 to +0.008) on 1661 records; fade -0.034 (-0.079 to +0.010) on 971
+    drop by season: 2016 -0.04 (-0.10 to +0.02); 2017 -0.03 (-0.09 to +0.03); 2018 +0.04 (-0.06 to +0.14); 2019 -0.01 (-0.09 to +0.07); 2020 -0.02 (-0.08 to +0.05); 2021 -0.02 (-0.09 to +0.04); 2022 -0.03 (-0.11 to +0.05); 2023 +0.01 (-0.09 to +0.12); 2024 -0.06 (-0.13 to +0.02)
+    made-up date (3 games early): drop -0.010 (-0.040 to +0.020) on 1124 records
+
+## line, week 1: 207 changes, 305 neighbor records, 138 control records; control base rate 0.393, planted 0.098
+Placebo (nothing changed), average drop: -0.002 (-0.113 to +0.110)
+- all new men: 139 changes. Too few unchanged teams to run the planted check: not opened.
+- rookie new man: 43 changes. Too few unchanged teams to run the planted check: not opened.
+- veteran new man: 96 changes. Too few unchanged teams to run the planted check: not opened.
