@@ -1,0 +1,17 @@
+{"v": 2, "time": "2026-12-27T16:45:49+00:00", "type": "step_in", "id": "I1271", "kind": "new_builder", "why": "war_forecasts.py written: no saved table held both seats' forecasts"}
+{"v": 2, "time": "2026-12-27T16:45:49+00:00", "type": "step_in", "id": "I1290-d", "kind": "new_builder", "why": "war_forecasts.py written: the refit on misses didn't exist"}
+{"v": 2, "time": "2026-12-27T16:45:49+00:00", "type": "step_in", "id": "I1271", "kind": "judgment", "why": "offense units decide, and a range wholly below zero fails even inside the 0.5% margin"}
+{"v": 2, "time": "2026-12-27T16:45:49+00:00", "type": "step_in", "id": "I1271", "kind": "judgment", "why": "added a forecasts card kind: the kit's gain rule can't score a no-worse-than claim"}
+{"v": 2, "time": "2026-12-27T16:45:49+00:00", "type": "step_in", "id": "I1290-d", "kind": "surprise", "why": "war-units table lacked 2017 rows, so the shipped forecast didn't rebuild until the full 2017 table was used"}
+{"v": 2, "time": "2026-12-27T16:46:24+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F735"}
+{"v": 2, "time": "2026-12-27T16:46:24+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1170"}
+{"v": 2, "time": "2026-12-27T16:46:24+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1171"}
+{"v": 2, "time": "2026-12-27T16:46:24+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1174"}
+{"v": 2, "time": "2026-12-27T16:46:25+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1180"}
+{"v": 2, "time": "2026-12-27T16:46:25+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1181"}
+{"v": 2, "time": "2026-12-27T16:46:25+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1182"}
+{"v": 2, "time": "2026-12-27T16:46:25+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1520"}
+{"v": 2, "time": "2026-12-27T16:46:25+00:00", "type": "earlier_use", "family": "war-weekly", "seasons": [2021, 2022, 2023, 2024], "ref": "F1521"}
+{"v": 2, "time": "2026-12-27T16:47:05+00:00", "type": "step_in", "id": "I1290-d", "kind": "surprise", "why": "planted check found 100% though the forecasts barely differ: the truth had to lie 9 times past the new one; the kit now records that and the report flags it"}
+{"v": 2, "time": "2026-12-27T16:47:05+00:00", "type": "step_in", "id": "I1271", "kind": "surprise", "why": "failed where an earlier one-off check had it a tie (+0.21%, listed starter, simpler fit)"}
+{"v": 2, "time": "2026-12-27T16:47:05+00:00", "type": "step_in", "id": "I1271", "kind": "judgment", "why": "tries counts in the three card lines lack the 9 earlier uses logged after them; the report adds them"}

@@ -421,7 +421,9 @@ def _called(card: dict, lo: float, hi: float) -> str:
     return "pass" if lo > -card["margin"] else "unclear"
 
 
-def planted_forecasts(d: pl.DataFrame, card: dict, size: float, plants: int = FORECAST_PLANTS) -> dict[str, float]:
+def planted_forecasts(
+    d: pl.DataFrame, card: dict, size: float, plants: int = FORECAST_PLANTS, at: list | None = None
+) -> dict[str, float]:
     """Share of planted runs given each verdict, when `new` really removes `size` of `ref`'s
     squared error (negative: adds it). The truth is put on the line between the two forecasts
     (halfway is a tie). The misses are `ref`'s, with whatever lines up with `new - ref` taken out
@@ -447,6 +449,8 @@ def planted_forecasts(d: pl.DataFrame, card: dict, size: float, plants: int = FO
         if disc < 0:  # the two forecasts differ too little for that size to exist
             return {"pass": 0.0, "fail": 0.0, "unclear": 0.0}
         lam = (1 - np.sqrt(disc)) / size
+    if at is not None:  # where the truth sits: 0 is `ref`, 1 is `new`, past 1 is beyond `new`
+        at.append(float(lam))
     units, idx = np.unique(d["_unit"].to_numpy(), return_inverse=True)
     rng = np.random.default_rng(10_000)
     out = {"pass": 0, "fail": 0, "unclear": 0}
@@ -464,8 +468,9 @@ def see_forecasts(d: pl.DataFrame, card: dict, plants: int = FORECAST_PLANTS) ->
     how often a planted loss of `effect` is not."""
     d = d.filter(c("season").is_in(card["seasons"]["test"]))
     if card["rule"] == "gain":
-        got = planted_forecasts(d, card, card["effect"], plants)
-        return got["pass"], {"gain_found": got["pass"]}
+        at: list = []
+        got = planted_forecasts(d, card, card["effect"], plants, at)
+        return got["pass"], {"gain_found": got["pass"], "truth_at": round(at[0], 2) if at else None}
     tie, loss = planted_forecasts(d, card, 0.0, plants), planted_forecasts(d, card, -card["effect"], plants)
     detail = {"tie_called_tie": tie["pass"], "tie_called_worse": tie["fail"], "loss_called_tie": loss["pass"], "loss_called_worse": loss["fail"]}
     return min(tie["pass"], 1 - loss["pass"]), detail

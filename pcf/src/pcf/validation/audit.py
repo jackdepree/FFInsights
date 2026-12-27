@@ -183,6 +183,9 @@ def check(rows: list[dict], events: list[dict], home: Path, data: Path | None = 
                 flags.append((i, "card changed after it ran (committed again since)"))
         if i in seen and r.get("verdict") != "refused" and not r.get("why_rerun"):
             flags.append((i, "rerun with no reason given"))
+        at = (r.get("see") or {}).get("truth_at")
+        if at is not None and at > 1.5:
+            flags.append((i, f"the planted size needs the truth {at:.1f} times as far as the new forecast goes: the visibility check flatters this card"))
         if r.get("verdict") in OPENED and r.get("gate") and not r.get("exam") and r.get("power") is None:
             flags.append((i, "answer opened with no visibility check"))
         if max(r.get("seasons") or [0]) > 2024:
@@ -261,7 +264,8 @@ def report(log: Path, data: Path | None = None) -> str:
     for r in new:
         t = r.get("tries_before")
         if t and r.get("verdict") in OPENED:
-            out.append(f"| {r['id']} | {t['family']} | {t['in_log']} | {t['outside_log']} |")
+            outside = max(t["outside_log"], tries_before([], events, t["family"], r.get("seasons") or [])["outside_log"])
+            out.append(f"| {r['id']} | {t['family']} | {t['in_log']} | {outside} |")
 
     out += ["", "## Odds against results", "", "| Card | Kind | From | Odds | Middle | Result (90%) | Verdict |", "|---|---|---|---|---|---|---|"]
     for r in new:
