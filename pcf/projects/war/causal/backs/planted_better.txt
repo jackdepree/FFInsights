@@ -1,0 +1,5 @@
+planted nothing            (back sd 0.05, team sd 0.0): found, all backs 5%, movers 4%
+planted 1%                 (back sd 0.05, team sd 0.066): found, all backs 62%, movers 22%
+planted 1% (spread backs)  (back sd 0.07, team sd 0.047): found, all backs 66%, movers 19%
+planted 2%                 (back sd 0.07, team sd 0.064): found, all backs 86%, movers 30%
+planted 3%                 (back sd 0.07, team sd 0.095): found, all backs 94%, movers 39%

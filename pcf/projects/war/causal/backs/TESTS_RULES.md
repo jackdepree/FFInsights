@@ -106,3 +106,29 @@ slope above zero with its range: 15% (middle 0.4, 80% -0.5 to 1.5). A share the 
 
 ## Second build
 Every deciding number is rebuilt by separate code (`rebuild.py`: its own loading and fitting).
+
+## Amendment 1, after the planted check and before any answer
+[`planted.txt`](planted.txt): the walk-forward forecast **can't see** the expected size. At a true 1%
+gain it is found 13% of the time or less; at 3%, 34%. False alarms 1%. The planted world also had to
+change to hold a 1% gain at all: a franchise's team effect now carries nothing to the next season
+(with 40% carrying, whole-run credit already holds it and no gain exists), and the backs' talent
+spread is larger than first set (0.05 to 0.07 EPA a run; at 0.03 no world reaches 1%).
+
+**This file's line "the task asks for the deciding test regardless of power" was wrong.** The task
+says to follow the shared rules, so **the forecast, its movers split, (b2), its fake change and the
+movers' season-to-season repeats stay closed.** `forecast.py` is not run on real targets.
+
+**The sharper test** ([`planted_better.py`](planted_better.py), W74): all eight season pairs at once,
+next season's EPA a run on the pulled whole and the pulled gap (both pulled with k = 200, a constant
+per target season), weighted by next season's runs. It asks whether the teammates' part of a back's
+run carries forward less than his own part, which is I1540's claim of "says more than the whole run".
+It is **not** a forecast test: it says whether the difference is real, not that VOE or WAR would
+forecast better.
+- **The deciding number:** the gap's slope beside the whole run; 95% range, whole teams resampled.
+  **Held:** low end above zero. Otherwise **not shown** (62% found at the 1% size, so a miss is weak
+  evidence, not a failure). False alarms 5%.
+- Movers alone are found 22% of the time: **closed**.
+- Reported beside it, deciding nothing: the slope without goal-line and short-yardage runs; the
+  adjusted gap's slope; the gap's slope when his own situation-held runs are also in (is it the
+  teammates, or just the situation held?); each target season left out; gaps shuffled within a
+  season (must show nothing).

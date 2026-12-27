@@ -1,0 +1,14 @@
+backs' runs 103751; stints 1409; play sd of the residual 0.761; box charted 0.999
+back sd 0.03: most the gap or both can remove +0.51% (team sd 0.10)
+  planted nothing (team sd 0.000): gap removes -2.08%, gap+whole -0.54%; found: gap 0%, both 1%, either 1%
+  planted largest (team sd 0.100): gap removes +0.42%, gap+whole -0.25%; found: gap 9%, both 4%, either 10%
+back sd 0.05: most the gap or both can remove +1.54% (team sd 0.13)
+  planted nothing (team sd 0.000): gap removes -8.70%, gap+whole -0.51%; found: gap 0%, both 1%, either 1%
+  planted 1% (team sd 0.066): gap removes -0.46%, gap+whole +0.72%; found: gap 6%, both 12%, either 13%
+  planted largest (team sd 0.130): gap removes +1.30%, gap+whole +0.84%; found: gap 16%, both 14%, either 22%
+back sd 0.07: most the gap or both can remove +3.10% (team sd 0.10)
+  planted nothing (team sd 0.000): gap removes -19.53%, gap+whole -0.52%; found: gap 0%, both 1%, either 1%
+  planted 1% (team sd 0.047): gap removes -7.00%, gap+whole +0.74%; found: gap 0%, both 14%, either 14%
+  planted 2% (team sd 0.064): gap removes -2.68%, gap+whole +1.70%; found: gap 2%, both 24%, either 24%
+  planted 3% (team sd 0.095): gap removes +1.16%, gap+whole +2.60%; found: gap 11%, both 34%, either 34%
+  planted largest (team sd 0.100): gap removes +1.48%, gap+whole +2.65%; found: gap 14%, both 34%, either 34%
