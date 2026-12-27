@@ -217,12 +217,12 @@ Receivers' values fall by exactly half (their order is unchanged, rank r 1.000: 
 
 **The case against:** the seat does worse on 2018-19 (-1.33% of squared error, 90% -2.07 to -0.66), mostly 2018, when the fit had one season to learn it from. Over 2018-2024 it is level (+0.02%); the whole gain is 2020 on.
 
-## The weekly forecast knows the opponent (version 6, 2026-12-26)
+## A defense's weekly forecast knows the opponent (version 6, 2026-12-26)
 
 Full report: [`opponent/REPORT.md`](opponent/REPORT.md). Decision 0130.
 
-- **2018-2020:** 2018 unchanged, 2019 a tie (-0.43%), 2020 +9.46%. No interval below zero.
-- **2021-2024, against version 5:** +4.95% of squared error (+3.68 to +6.23). Defense +9.60%, offense -0.12% (a tie).
-- **Below the study's +5.4%** because the study's baseline was version 5 refitted alone, itself 1.13% worse than version 5.
+- **Defenses only.** 2018 unchanged, 2019 a tie (-0.10%), 2020 +11.94%, 2021-2024 **+9.60%** (+7.56 to +11.63). No interval below zero.
+- **Offenses keep version 5.** Built first on both sides, the step removed -0.12% (-1.41 to +1.13) over 2021-2024: a tie goes to the simpler model (the CEO: "Yes war version 6 should be changed").
+- **A game margin built from both sides ties version 5's** (+0.27%, -1.08 to +1.59, 2021-2024).
 - **Player values, board and grades are unchanged.** `own*` columns keep each unit without the opponent.
-- **The case against:** nothing on offense, and 2021's offense leans 3% worse.
+- **The case against:** the better defense forecast doesn't move the margin, and the two sides' rules were chosen on the test seasons.

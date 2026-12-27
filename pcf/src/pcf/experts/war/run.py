@@ -249,7 +249,7 @@ def ranges(df: pl.DataFrame, cols: list[str]) -> pl.DataFrame:
 def opponent_step(out: Report, fc: pl.DataFrame) -> pl.DataFrame:
     """I1275 and I1276 as the last step (`war.opponent`): what it adds by season and side, the
     opponents-shuffled null, and the ranges' coverage on the new misses."""
-    out("\n== rung 7: I1275 + I1276, the opponent and the opposing quarterback ==")
+    out("\n== rung 7: I1275 + I1276, the opponent and the opposing quarterback, defenses only ==")
     new = OPP.add(fc)
     sides = {"both": pl.lit(True), "offense": c("side") == "o", "defense": c("side") == "d"}
     spans = [(str(s), c("season") == s) for s in WALK] + [("2021-2024", c("season") >= 2021)]
@@ -258,11 +258,15 @@ def opponent_step(out: Report, fc: pl.DataFrame) -> pl.DataFrame:
             f"  {label}: "
             + "; ".join(f"{k} {fmt_pct(OPP.gain(new.filter(when & v)))}" for k, v in sides.items())
         )
-    late = c("season") >= 2021
+    tried = OPP.add(fc, sides=("o",))
+    out("  dropped (decision 0130), offenses had they taken the step:")
+    for label, when in spans:
+        out(f"    {label}: {fmt_pct(OPP.gain(tried.filter(when & sides['offense'])))}")
+    late = (c("season") >= 2021) & sides["defense"]
     real = OPP.gain(new.filter(late), draws=2)[0]
     null = [OPP.gain(OPP.add(fc, shuffle=s).filter(late), draws=2)[0] for s in range(1, 20)]
     out(
-        f"  opponents shuffled within season and side, 19 copies (2021-2024): best {100 * max(null):+.2f}%; real {100 * real:+.2f}% beats {sum(real > x for x in null)}"
+        f"  opponents shuffled within season and side, 19 copies (defense, 2021-2024): best {100 * max(null):+.2f}%; real {100 * real:+.2f}% beats {sum(real > x for x in null)}"
     )
     rep = calibration.coverage(new.rename({"uvg": "y"}), ["side", "season"])
     out(
@@ -270,7 +274,7 @@ def opponent_step(out: Report, fc: pl.DataFrame) -> pl.DataFrame:
     )
     with pl.Config(tbl_rows=20):
         out(str(rep["groups"]))
-    out.metrics["opponent_err_gain_2021_2024"] = real
+    out.metrics["opponent_err_gain_def_2021_2024"] = real
     out.metrics["opponent_coverage"] = rep["inside"]
     return new
 
@@ -801,7 +805,7 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> No
     kick = games.filter(c("home")).select("game_id", "kickoff")
     FOLDER.mkdir(parents=True, exist_ok=True)
     run_id = "no-log"
-    shipped = "+".join([x for x in feats if x not in ("uv0", "std")] + ["opp", "opp_qb"])
+    shipped = "+".join([x for x in feats if x not in ("uv0", "std")] + ["opp(d)", "opp_qb(d)"])
 
     def tables(rid: str) -> tuple[pl.DataFrame, pl.DataFrame]:
         common = {

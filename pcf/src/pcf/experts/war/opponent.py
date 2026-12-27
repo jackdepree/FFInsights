@@ -1,11 +1,12 @@
 # ruff: noqa: E501
-"""war version 6: the weekly forecast knows who the unit is playing (I1275, I1276; decision 0130).
+"""war version 6: a defense's weekly forecast knows who it is playing (I1275, I1276; decision 0130).
 
-A last step on the unit-game forecast, fitted per side on earlier seasons' saved forecasts:
-actual on the unit's own forecast plus the opposing unit's own forecast, and for a defense the
-opposing quarterback's seat value (the starter expected on Saturday, the `qb` column). Both inputs
-are the other unit's pre-kickoff forecast for the same game, so nothing later than the unit's own
-forecast is read. It changes no player's value.
+A last step on the unit-game forecast, for defenses only, fitted on earlier seasons' saved
+forecasts: actual on the defense's own forecast plus the opposing offense's own forecast and the
+opposing quarterback's seat value (the starter expected on Saturday, the `qb` column). An offense
+keeps version 5's forecast: the step ties it there, and a tie goes to the simpler model. Both
+inputs are the other unit's pre-kickoff forecast for the same game, so nothing later than the
+unit's own forecast is read. It changes no player's value.
 
 `own`, `own_q10`, `own_q50`, `own_q90` keep the unit's forecast without the opponent: team
 strength. Anything that pairs two units itself must read those, or it counts the opponent twice.
@@ -21,6 +22,7 @@ KEYS = ["game_id", "team", "side"]
 # thin early seasons, a rule set before this was built and not tuned (decision 0130)
 FIRST_OPPONENT = 2019  # one earlier season of saved forecasts (2018)
 FIRST_QB = 2020  # two: with one it made 2019 worse, which was seen before this rule was set
+SIDES = ("d",)  # the sides that take the step (the CEO, 2026-12-26)
 QUANTILES = {"q10": 0.1, "q50": 0.5, "q90": 0.9}
 OWN = ["own", "own_q10", "own_q50", "own_q90"]
 
@@ -46,10 +48,11 @@ def attach(fc: pl.DataFrame) -> pl.DataFrame:
     return own.join(found, on=KEYS, how="left", maintain_order="left", validate="1:1")
 
 
-def add(fc: pl.DataFrame, shuffle: int | None = None) -> pl.DataFrame:
+def add(fc: pl.DataFrame, shuffle: int | None = None, sides: tuple[str, ...] = SIDES) -> pl.DataFrame:
     """`fc` (game_id, team, side, season, uvg, qb, mean, q10, q50, q90) with the step applied to
-    `mean` and the quantiles, the unit's own kept in `own*`. A season or a unit-game the step
-    doesn't reach keeps its own forecast. `shuffle` (a seed): the null, opponents permuted among
+    `mean` and the quantiles of the units on `sides`, the unit's own kept in `own*`. A side, season
+    or unit-game the step doesn't reach keeps its own forecast (`sides` other than the default is
+    for reporting what a side would have got). `shuffle` (a seed): the null, opponents permuted among
     the unit-games of the same season and side."""
     x = attach(fc)
     season, side = x["season"].to_numpy(), x["side"].to_numpy()
@@ -64,7 +67,7 @@ def add(fc: pl.DataFrame, shuffle: int | None = None) -> pl.DataFrame:
                 p = rng.permutation(q)
                 opp[q], qb[q] = opp[p], qb[p]
     new = {k: x[k].to_numpy().astype(float).copy() for k in ("mean", *QUANTILES)}
-    for a in np.unique(side):
+    for a in sides:
         for s in np.unique(season[season >= FIRST_OPPONENT]):
             cols = [own, opp] + ([qb] if a == "d" and s >= FIRST_QB else [])
             X = np.column_stack([np.ones(len(y)), *cols])

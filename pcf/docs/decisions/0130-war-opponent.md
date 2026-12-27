@@ -1,10 +1,10 @@
-# 0130: WAR's weekly forecast knows the opponent (version 6)
+# 0130: WAR's weekly forecast knows a defense's opponent (version 6)
 
-2026-12-26. The CEO: "Yes have the opponent and opposing qb built into war's forecast." Report: [`war/opponent/REPORT.md`](../../projects/war/opponent/REPORT.md).
+2026-12-26. The CEO: "Yes have the opponent and opposing qb built into war's forecast", then "Yes war version 6 should be changed" (defenses only). Report: [`war/opponent/REPORT.md`](../../projects/war/opponent/REPORT.md).
 
-1. **A last step, per side:** actual on the unit's version 5 forecast plus the opposing unit's, fitted on earlier seasons' saved forecasts; a defense adds the opposing quarterback's `qb` value.
-2. **Thin seasons:** opponent from 2019, quarterback from 2020. The quarterback's rule was set after seeing 2019.
-3. **Ranges** come from the step's training misses on that side, as version 5's come from its training fit.
-4. **A unit-game with no opponent forecast keeps the unit's own** and its own ranges.
-5. **`own*` columns** keep the unit alone. Readers pairing units read them.
-6. **Built on both sides as asked,** though on offense it ties version 5 over 2021-2024. Keeping the offense on version 5 is open for the CEO.
+1. **A last step, defenses only:** actual on the defense's version 5 forecast, the opposing offense's and the opposing quarterback's `qb` value, fitted on earlier seasons' saved forecasts.
+2. **Offenses keep version 5.** Built first on both sides, the step removed -0.12% (-1.41 to +1.13) of the offense's squared error over 2021-2024 (2019 -0.76, 2020 +6.88, 2021 -3.14, 2022 +0.78, 2023 +0.12, 2024 +2.07). A tie goes to the simpler model. Against it: 2020 and 2024 were above zero. The call was made on the test seasons' results.
+3. **Thin seasons:** opponent from 2019, quarterback from 2020. The quarterback's rule was set after seeing 2019.
+4. **Ranges** of a defense come from the step's training misses, as version 5's come from its training fit.
+5. **A defense with no opponent forecast keeps its own** and its own ranges.
+6. **`own*` columns** keep each unit alone; on an offense they equal `mean`. Readers pairing units read them.

@@ -46,7 +46,16 @@ def test_the_step_starts_one_season_in_and_the_quarterback_two():
     assert moved.filter(x["season"] < OPP.FIRST_QB).max() == 0
     assert moved.filter((x["season"] >= OPP.FIRST_QB) & (x["side"] == "d")).max() > 0
     assert moved.filter(x["side"] == "o").max() == 0
+    assert OPP.add(fc, sides=("o", "d")).filter(c("side") == "o")["mean"].to_list() != fc.filter(c("side") == "o")["mean"].to_list()
     assert OPP.gain(x.filter(c("season") >= 2020))[1] > 0
+
+
+def test_an_offense_keeps_its_own_forecast_and_ranges():
+    fc = toy()
+    x = OPP.add(fc)
+    keep = ["mean", "q10", "q50", "q90"]
+    assert_frame_equal(x.filter(c("side") == "o").select(keep), fc.filter(c("side") == "o").select(keep))
+    assert x.filter((c("side") == "d") & (c("season") >= OPP.FIRST_OPPONENT))["mean"].to_list() != fc.filter((c("side") == "d") & (c("season") >= OPP.FIRST_OPPONENT))["mean"].to_list()
 
 
 def test_no_later_result_reaches_a_season():
