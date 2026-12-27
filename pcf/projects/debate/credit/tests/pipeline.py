@@ -163,6 +163,7 @@ def main(out: Path) -> None:
         units = units.filter(c("season").is_in(list(X.ALL)) & c("uv0").is_not_null())
         units = P.add(units, P.project(W, gu, "g", "Pgu", by_row=True))
         units = SEAT.add(units, seats)
+        units.write_parquet(out / f"train_{name}.parquet")
         walk(units).write_parquet(out / f"units_{name}.parquet")
 
         # player values (forward value), as war's board sizes them
