@@ -1,0 +1,5 @@
+WAR version 7 (run 2793e2786d7645f1a76142f18ca3629c); its saved forecast is grade x centred rate to within 0.00e+00
+thin histories (grade under 0.5) with 100+ plays next season: 6157 player-seasons 2017-2023; with a contract 99%
+  planted 0.0% lower error from the contract: mean gain over intercept -0.03%; passes against group mean 0%, intercept 1%, both 0% of 300 draws
+  planted 0.5% lower error from the contract: mean gain over intercept +0.43%; passes against group mean 0%, intercept 65%, both 0% of 300 draws
+  planted 2.0% lower error from the contract: mean gain over intercept +1.93%; passes against group mean 96%, intercept 100%, both 96% of 300 draws
