@@ -153,3 +153,22 @@ position and box:
 Read again: the sharper test's weights, the back's share, the gap ranking, and the two absence falls
 that were opened (planted check re-run first). What stayed closed stays closed. No second build: it
 decides nothing.
+
+## Third reading: more seasons, 1999-2015 (written after the 2016-2024 answers, before any 1999-2015 one)
+Asked by the strategy chat for the CEO's question of a bigger sample. The first reading's rule and
+pass mark don't change and stay the result for 2016-2024.
+- **Coverage, checked first:** play-by-play has EPA, down, to go, yard line, rusher id, scramble and
+  aborted-play flags for every season 1999-2015, and rosters give every runner a position. So the
+  older era starts in 1999. Team codes are already one per franchise (31 teams to 2001).
+- **Same design, less held:** box count isn't recorded, so the situation is down, to go and yard
+  line. 2016-2024 is **rerun the same way**, so the eras match. Expected points are fitted on earlier
+  seasons of the same block (1999 and 2016 with the team left out).
+- **The sharper test's deciding number** (the gap's weight beside the whole run, 95% range,
+  franchises resampled, held if the low end is above zero) for 1999-2015 (pairs 1999→2000 to
+  2014→2015), then 2016-2024, then pooled (1999→2000 to 2023→2024, 2015→2016 included).
+- **Planted first, per sample.** Movers alone, and the walk-forward forecast (targets 2002-2015 for
+  the older era, 2002-2024 pooled; same rule as before), are opened in a sample **only if found 60%
+  or more at the 1% size**. The back's share is read per sample under its own made-up check.
+- **An older-era weight with its range below zero goes at the top.**
+- The lead-back-out design isn't extended: it needs snap counts, which start in 2012. The 2021-2024
+  ranking doesn't change; a pooled pass would be a reason to revisit it, for the CEO.
