@@ -1,0 +1,22 @@
+id: I1271
+row: I1271
+idea_kind: method
+origin: check of an earlier test (Claude's check of the seat, 2026-12-26)
+question: "I1271: in WAR's quarterback seat, is a plain record of the Saturday starter (earlier EPA a dropback, halved a season, pulled by 300 average dropbacks) a tie or better against qb-talent?"
+# Held: the range stays above -0.5% of squared error against the expert's seat. Failed: the whole
+# range is below zero (this wins if both hold). Otherwise unclear. A tie goes to the plain record.
+# Offense units decide (the seat sits on offense; pooling defense would halve any difference and
+# make a tie easy). Both arms are the whole chain, so defenses reading the seat are reported apart.
+# Planted: a true tie must be called held, and a true 1% loss must not be, each at least 60% of runs.
+kind: forecasts
+rule: no_worse
+margin: 0.005
+effect: 0.01
+target: {table: outputs/autopilot/tables/war-forecasts/6bb05ddb0ace3c94/table.parquet, key: [game_id, team, side], y: uvg, where: {side: o}}
+ref: shipped
+new: plain
+unit: [season, week]
+family: war-weekly
+seasons: {test: [2020, 2021, 2022, 2023, 2024], context: [2018, 2019]}
+see_expected: 0.7
+odds: {claude: 0.7, middle: 0.001, range: [-0.004, 0.006]}
