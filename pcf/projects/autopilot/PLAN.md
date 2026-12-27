@@ -99,8 +99,8 @@ The CEO: "What are our next best options for the autopilot? Where should we poin
 |---|---|---|---|
 | 1 | **A plain quarterback record in WAR's seat** (I1271): his earlier points a dropback against `qb-talent` | 70% (a tie counts) | A simpler WAR; not a stronger one |
 | 2 | **Fit the opponent on WAR's leftover misses** (I1290), so the unit keeps its own weight (the refit alone costs 1.1%, F1182) | 65% | The likeliest real gain: +0.7% (-0.3 to +1.2) |
-| 3 | **Do WAR's and VOE's top men get missed when they sit?** Linemen on both sides, corners and safeties, backs (I1293, I1294, I1296, I1298) | About 60% that at least one holds; 20% to 30% each | Says which position's credit to trust and which to fix. The card kind that passed for receivers |
-| 4 | **WAR's biggest misses again**, now that it knows the opponent and the quarterback. Read 2018-2020, test one lead on 2021-2024 | 35% | How the opponent gap (F1180) was found. The easy gap is gone, and 2021-2024 has been used once |
+| 3 | **WAR's biggest misses again**, now that it knows the opponent and the quarterback. Read 2018-2020, test one lead on 2021-2024 | 35% | How the opponent gap (F1180) was found. The easy gap is gone, and 2021-2024 has been used once |
+| 4 | **Do teams miss WAR's top defensive linemen when they sit?** (I1293) | 30% | Says whether WAR's credit to linemen can be trusted. Corners, backs and offensive linemen (I1294, I1296, I1298) already stopped at the planted check ([`KIT.md`](KIT.md)) |
 | 5 | **Rushers on leading teams** (H384; the CEO 50%, Claude 45% for the hunch): an even game script in place of raw snaps | 25% that it betters WAR's next-season value | Fixes the volume bias in pass rushers |
 | 6 | **Coverage and run defense, two or three seasons pooled,** with throws a corner prevents (I1521) and stops above the box (I1525) | 25% | The two weakest values we have (they repeat 0.30 and 0.26) |
 | 7 | **A strong rush against a weak line, play by play** (I1280) | 15% | A matchup part for WAR |
@@ -111,4 +111,8 @@ The CEO: "What are our next best options for the autopilot? Where should we poin
 
 **One change first:** code checks whether a target can be seen before Claude writes its card. It would have stopped 14 of the 20 cards early.
 
-**In batches of at most five cards:** first 1, 2 and 5; then the four in 3; then 4; then 6 and 7 if the check says they can be seen. 1, 2 and 4 score on the same seasons, so every try is counted, and a winner gets a separate rebuild. Nothing goes into WAR or VOE without the CEO.
+**Corrected the same day:** target 3 was first four checks at "about 60%"; three of them were already closed, so only the linemen are left.
+
+**Agreed (the CEO, 2026-12-27):** "Yes please start a sonnet session to use autopilot targeted at 1,2,5. Please make sure the sonnet session has a plan to record meta-data so that we can audit and improve the autopilot workflow."
+
+**In batches of at most five cards:** first 1, 2 and 5; then 3 and 4; then 6 and 7 if the check says they can be seen. 1, 2 and 3 score on the same seasons, so every try is counted, and a winner gets a separate rebuild. Nothing goes into WAR or VOE without the CEO.
