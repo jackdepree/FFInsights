@@ -1,0 +1,64 @@
+# outcome-distributions v1: bets and rules, written before any build score
+
+2026-12-27. Odds and ranges are the [brief](BRIEF.md)'s rows, unchanged. Anything below that the
+brief didn't fix is a build call, made here before scoring. A rule that has to change later is
+recorded at the bottom with the reason.
+
+## The forecasts the ranges sit on
+
+- **Pinned histories** (registry `history_runs`, fantasy-projections v1): `lasso` (our shipped
+  model without rankings) and `ecr_blend` (the shipped blend). Half-PPR.
+- **2020-2021 coverage, known before scoring:** `lasso` covers both (from 2020 week 2). `ecr_blend`
+  starts in 2021, so it has **no 2020**. `r1` (pinned, from 2019) is reported beside `lasso`
+  because it brings 2019's misses to 2020's first weeks. The exploration's own R1 isn't used: the
+  pinned histories cover the seasons.
+- **What changes from the exploration's numbers:** different middles (the lasso, not R1; the net
+  blend, not the old blend), and no 2019 misses for the lasso, so its early 2020 ranges are
+  missing or thin. The exploration's gains aren't expected to reproduce to the digit.
+- **Scored rows:** ECR's Saturday rows for Sunday and Monday games (fantasy-projections'
+  yardstick), players who played. Past misses come from every earlier history row that played.
+- **Top 30:** rank of projected points within position and week, 1-30.
+- **Intervals:** 90%, resampling weeks. Gains are also reported by season. A tie goes to the
+  simpler side. The ECR blend gets the same ranges as ours.
+
+## Tests
+
+| Test | Odds | Expected (80% range) | Pass rule (as built) | Planted / nothing planted |
+|---|---|---|---|---|
+| Ranges below the top 30 ship (split against tier ranges) | 80% clears | +2% below the top 30 (+0.5% to +4%) | On 2020-2021: interval above zero on rows ranked below 30; 80% ranges hold 75-85%; top-30 rows not clearly worse | widths scaled by player in a planted world; tier ranges against themselves |
+| I1031 split against smooth everywhere | 65% | +0.3% (0% to +0.7%) | 2020-2021, all rows: interval above zero. A tie goes to smooth everywhere, **unless** smooth is clearly worse than tiers for the top 30 | outcomes of top-30 rows stretched away from smooth's middle |
+| I1029 all-in ranges | 75% | +9% on all listed players (+3% to +12%) | Every listed player (no-show = 0), 2020-2021 and all seasons reported: interval above zero against position-and-tier ranges fit on the same rows, and 80% ranges hold 75-85% | chance of playing shuffled among players of the same week and position |
+| I1032 ceiling-only opponent tie | 30% | +0.3% on q90 (-0.6% to +1.2%) | 2020-2021: q90 score of opposing pairs' sums, interval above zero and above 19 shuffled copies | a shared shock in both teams' outcomes |
+| I1017 recheck, QB touchdown share | (no new odds; exploration +0.48%) | | Used only if on 2020-2021 QB rows the interval is above zero and it beats 19 shuffled copies | a width effect on the share |
+| I1018 far tail | (graduated) | | Fitted tail beats counted quantiles at q95+q99 on 2020-2021, interval above zero; otherwise counted | known tail on made-up data |
+| QB-receiver totals | | | Combined 80% range holds 75-85% on 2020-2021 | independent draws shown beside |
+| Matched swap (the tool ships) | | | Real DraftKings salaries 2014-2021, QB + 1 receiver, top-1% rate: interval above zero, above all 19 null worlds, mean points level | shared shocks 0-8 points, 200 worlds each |
+| H286 cheap against expensive tight end | CEO 35%, Claude 40% | -3% relative (-25% to +20%) | Same salary cap, best-projected lineups: top-1% rate, cheap minus expensive, interval above zero. Then each against its own matched swap. Smallest visible difference reported **first**; if above 20% and the rule fails: "unclear" | shock shared by QB and the cheap tight end (equal spread on the other arm); null worlds |
+| H287 hot underpriced QB | CEO 20%, Claude 25% | +1.0 points (-0.6 to +2.4) | 2014-2021: points above salary-implied, flagged QB-weeks against other QB-weeks at the same salary, interval above zero | +3 points added to flagged weeks; flags shuffled |
+| I1061 each part of H287 alone | 45% | +0.3% (-0.2% to +0.9%) | Each part added to salary alone, forecast on later seasons: range score, interval above zero, above 19 shuffled copies | a known effect of each part |
+| I1078 FanDuel adds to DraftKings | 45% | +0.3% squared error (0% to +0.9%) | As written in `retro/dreams14/final.md`: by position, walk-forward 2016-2021, interval by player above zero and gain at least 0.2% | as written there: 19 swaps within position, week and price band; +0.4 points per $500 comes back within 0.2 |
+| Salary model (lasso) against the price curve | 85% | misses by 20% less (5% to 35%) | Fit 2014-2020, scored on 2021: mean absolute miss in dollars lower, interval above zero. Otherwise the curve stays | |
+
+## Build calls
+
+- **Salary-test projection (2014-2021):** our histories start in 2019, so matched swaps and H286
+  use a walk-forward fit of DraftKings points on salary, last-8 DraftKings points and the closing
+  team total, by position, on earlier weeks only. It stands in for "a like projection".
+- **Lineups:** QB, 2 RB, 3 WR, TE, FLEX, no defense; cap 47,000, floor 42,000 (round two's). Pool:
+  the week's 20 QB, 40 RB, 50 WR, 20 TE highest salaries among players who played.
+- **Cheap / expensive tight end:** bottom half of that week's pool tight end salaries / top five.
+- **H287's flag:** at least 3 earlier games this season; last 3 games' average at least 4 points
+  above the season average to date; opponent among the 7 worst in passing yards allowed per game
+  to date; salary no more than $1,000 above the salary before those 3 games. "Good quarterback"
+  isn't a filter: the data can't see it.
+- **All-in ranges:** the mixture of "plays" (past misses on his position and tier around his
+  projection) and "doesn't" (zero), weighted by the pinned chance he plays. I1016's coverage
+  problem is met by one width factor per week chosen on earlier weeks only (to 80% coverage),
+  shrinking q10 and q90 toward q50.
+- **Name matching** RotoGuru to nflverse by season, week, team, position and cleaned name;
+  unmatched rows are dropped and the share reported.
+- **The vault** (2025) stays closed. The build ends at the command that would open it.
+
+## Changes made after a score
+
+None yet.
