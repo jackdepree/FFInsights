@@ -1,0 +1,4 @@
+Hurts, points a dropback, raw: {False: 0.096, True: -0.1} adjusted gap -0.158
+luck does as much: 0.061
+Hill and Waddle, yards a dropback, raw: {False: 2.92, True: 2.17} adjusted gap -0.981 luck 0.113
+a game: {False: 118.0, True: 73.0}

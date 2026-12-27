@@ -1,0 +1,24 @@
+Tagovailoa  games out 5, in 11; plays out 168, in 444
+McCaffrey   games out 12, in 3; plays out 78, in 14
+Jefferson   games out 3, in 5; plays out 23, in 29
+Kelce       games out 1, in 27; plays out 6, in 96
+Johnson     games out 6, in 54; plays out 236, in 1640
+Jones       games out 1, in 15; plays out 35, in 554
+Hutchinson  games out 11, in 5; plays out 287, in 158
+Greenlaw    games out 16, in 16; plays out 415, in 301
+Diggs       games out 14, in 18; plays out 356, in 466
+planted size 1.05 luck-spreads a case: strong 3.9 of 9
+nine together found 92%; false alarms 5% by design
+luck alone, strong cases 0..5: ['36%', '39%', '19%', '6%', '1%', '0%'] 4+: 0.9%
+
+case        with    without  damage  luck does as much
+Tagovailoa  +1.078  +2.061  +0.984  11%
+McCaffrey   +0.126  -0.233  -0.359  85%
+Jefferson   -0.661  -2.677  -2.016  79%
+Kelce       +0.269  +0.636  +0.367  26%
+Johnson     -0.064  +0.094  +0.158  6%  STRONG
+Jones       -0.003  +0.022  +0.025  39%
+Hutchinson  -0.089  +0.004  +0.093  28%
+Greenlaw    +0.009  +0.060  +0.051  20%
+Diggs       -0.080  -0.062  +0.018  42%
+strong 1 of 9; leaning 7; together +0.45 luck-spreads, luck does as much 9%

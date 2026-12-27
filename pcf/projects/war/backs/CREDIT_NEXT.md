@@ -43,3 +43,13 @@ Asked what puts Barkley or Jacobs ahead of Conner. Not logged as a hunch: no con
 | Saquon Barkley | Elite breakaway burst | Runs past pursuit angles for 20+ yard explosives |
 | Josh Jacobs | High-speed lateral jump-cut | Forces a clean whiff in space to extend the run |
 | James Conner | Contact balance & forward lean | Trucks or drags the defender for +4 hard yards |
+
+**Against free counts, 2021-2024** ([`traits.py`](traits.py), [`traits.txt`](traits.txt); ranks among 40 backs with 400+ runs; a look, not a test):
+
+| Back | Runs of 20+ | Runs of 4+ | Yards before contact | Yards after contact | Tackles broken per 100 runs |
+|---|---|---|---|---|---|
+| Barkley | 3.4% (4th) | 25th | 2.74 (6th) | 1.91 (25th) | 4.5 (36th) |
+| Jacobs | 1.7% (29th) | 14th | 2.11 (32nd) | 2.16 (10th) | 8.8 (7th) |
+| Conner | 2.8% (12th) | 15th | 2.27 (25th) | 2.15 (11th) | 9.0 (6th) |
+
+The traits match the counts. But Conner equals Jacobs at breaking tackles and gaining after contact, and has more long runs, so the traits put Barkley above him, not Jacobs. Jacobs ran with less room before contact (32nd), which may hide him.

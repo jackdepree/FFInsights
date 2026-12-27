@@ -1,0 +1,8 @@
+rows per man-season above one: 4
+backs with 400+ runs: 40
+Saquon Barkley | 1053 | 1049.0 | long20 3.43 (#4) | four 44.61 (#25) | epa -0.02 (#20) | before 2.74 (#6) | after 1.91 (#25) | broken 4.48 (#36)
+Josh Jacobs | 1094 | 1091.0 | long20 1.74 (#29) | four 46.47 (#14) | epa -0.04 (#27) | before 2.11 (#32) | after 2.16 (#10) | broken 8.80 (#7)
+James Conner | 834 | 829.0 | long20 2.77 (#12) | four 46.44 (#15) | epa 0.03 (#4) | before 2.27 (#25) | after 2.15 (#11) | broken 9.05 (#6)
+Derrick Henry | 1174 | 1173.0 | long20 3.15 (#8) | four 45.35 (#22) | epa 0.03 (#5) | before 2.36 (#19) | after 2.38 (#3) | broken 9.38 (#4)
+Alvin Kamara | 874 | 871.0 | long20 1.03 (#37) | four 45.46 (#20) | epa -0.06 (#33) | before 2.25 (#27) | after 1.70 (#36) | broken 5.63 (#30)
+Austin Ekeler | 668 | 666.0 | long20 2.10 (#25) | four 43.54 (#29) | epa -0.01 (#16) | before 2.35 (#21) | after 1.89 (#26) | broken 4.50 (#35)
