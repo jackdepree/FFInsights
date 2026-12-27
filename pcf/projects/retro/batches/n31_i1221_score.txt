@@ -1,0 +1,42 @@
+THE RULE: off the rule the same way, 90% interval clear: misses 18 of 20 (90%)
+    matched random 38.2%, excess +51.8 points (90% -38 to +74)
+    plain random 21.3%, excess +68.7 points (90% -21 to +79)
+same, 95% interval: misses 18 of 20 (90%)
+    matched random 31.5%, excess +58.5 points (90% -32 to +76)
+    plain random 15.5%, excess +74.5 points (90% -15 to +85)
+same direction only: misses 20 of 20 (100%)
+    matched random 75.1%, excess +24.9 points (90% +21 to +40)
+    plain random 64.3%, excess +35.7 points (90% +36 to +36)
+the link itself: same sign as main era, clear of zero (90%): misses 10 of 20 (50%)
+    matched random 48.0%, excess +2.0 points (90% -20 to +46)
+    plain random 27.7%, excess +22.3 points (90% +2 to +72)
+the rule's measure, random links matched on position too: misses 18 of 20 (90%)
+    matched random 42.3%, excess +47.7 points (90% -34 to +74)
+    plain random 21.3%, excess +68.7 points (90% -21 to +79)
+random sets of 20 with a share at least the misses': matched 0.000, plain 0.000
+one plain set of 20 random links: 5 of 20
+how much of a miss is left in 2006-2015: median 107%, mean size 0.21 against 0.20
+
+the 20, in the check era (2006-2015):
+   1 LB | defensive snap share -> tackles per game | rule +0.16; 2016-24 -0.04; 2006-15 -0.09 (90% -0.16 to -0.01) | REPEATS
+   2 DB | interceptions per game (defender) -> special-teams snap share | rule +0.01; 2016-24 -0.16; 2006-15 -0.18 (90% -0.24 to -0.12) | REPEATS
+   3 WR | snaps per game -> expected fantasy points per game | rule +0.19; 2016-24 -0.07; 2006-15 -0.13 (90% -0.24 to -0.03) | REPEATS
+   4 RB | snaps per game -> expected fantasy points per game | rule +0.19; 2016-24 -0.11; 2006-15 -0.08 (90% -0.18 to +0.02) | REPEATS
+   5 WR | offensive snap share -> expected fantasy points per game | rule +0.18; 2016-24 -0.06; 2006-15 -0.12 (90% -0.23 to -0.01) | REPEATS
+   6 DB | passes defended per game -> special-teams snap share | rule -0.07; 2016-24 -0.20; 2006-15 -0.18 (90% -0.24 to -0.12) | REPEATS
+   7 RB | offensive snap share -> expected fantasy points per game | rule +0.18; 2016-24 -0.09; 2006-15 -0.09 (90% -0.20 to +0.01) | REPEATS
+   8 DB | interceptions per game (defender) -> defensive snap share | rule +0.02; 2016-24 +0.17; 2006-15 +0.06 (90% -0.01 to +0.12) | no
+   9 WR | snaps per game -> targets per game | rule +0.18; 2016-24 -0.05; 2006-15 -0.11 (90% -0.22 to +0.00) | REPEATS
+  10 RB | snaps per game -> fantasy points per game | rule +0.20; 2016-24 -0.07; 2006-15 -0.09 (90% -0.19 to +0.01) | REPEATS
+  11 WR | offensive snap share -> target share | rule +0.18; 2016-24 -0.05; 2006-15 -0.09 (90% -0.19 to +0.00) | REPEATS
+  12 WR | offensive snap share -> targets per game | rule +0.18; 2016-24 -0.03; 2006-15 -0.11 (90% -0.22 to +0.00) | REPEATS
+  13 LB | tackles for loss per game -> special-teams snap share | rule -0.08; 2016-24 -0.22; 2006-15 -0.18 (90% -0.26 to -0.10) | REPEATS
+  14 TE | TDs per game -> special-teams snap share | rule -0.05; 2016-24 -0.25; 2006-15 -0.23 (90% -0.31 to -0.15) | REPEATS
+  15 RB | offensive snap share -> fantasy points per game | rule +0.20; 2016-24 -0.06; 2006-15 -0.09 (90% -0.20 to +0.01) | REPEATS
+  16 LB | tackles for loss per game -> tackles on special teams per game | rule -0.16; 2016-24 -0.29; 2006-15 -0.16 (90% -0.20 to -0.13) | no
+  17 DB | interceptions per game (defender) -> tackles on special teams per game | rule -0.06; 2016-24 -0.17; 2006-15 -0.11 (90% -0.14 to -0.08) | REPEATS
+  18 WR | offensive snap share -> fantasy points per game | rule +0.19; 2016-24 +0.01; 2006-15 -0.09 (90% -0.19 to +0.02) | REPEATS
+  19 LB | sacks per game (defender) -> special-teams snap share | rule -0.07; 2016-24 -0.18; 2006-15 -0.16 (90% -0.22 to -0.09) | REPEATS
+  20 WR | snaps per game -> target share | rule +0.18; 2016-24 -0.03; 2006-15 -0.07 (90% -0.17 to +0.02) | REPEATS
+
+PASS RULE: no

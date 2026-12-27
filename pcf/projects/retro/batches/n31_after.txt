@@ -1,0 +1,25 @@
+misses with the snaps family at one end: 18 of 20. A family draw leaves it out about 35% of the time, and then only the other 2 decide.
+  with snaps: 17 of 18 repeat, matched random 39%
+  without snaps: 1 of 2 repeat, matched random 32%
+
+one miss per pair of families (20 biggest such): 17 of 20 repeat; matched random 34%; random sets reaching it 0.0000 (treats links as independent)
+  LB | defensive snap share -> tackles per game | rule +0.16, 2016-24 -0.04, 2006-15 -0.09 | repeats
+  DB | interceptions per game (defender) -> special-teams snap share | rule +0.01, 2016-24 -0.16, 2006-15 -0.18 | repeats
+  WR | snaps per game -> expected fantasy points per game | rule +0.19, 2016-24 -0.07, 2006-15 -0.13 | repeats
+  DB | passes defended per game -> special-teams snap share | rule -0.07, 2016-24 -0.20, 2006-15 -0.18 | repeats
+  WR | snaps per game -> targets per game | rule +0.18, 2016-24 -0.05, 2006-15 -0.11 | repeats
+  LB | tackles for loss per game -> special-teams snap share | rule -0.08, 2016-24 -0.22, 2006-15 -0.18 | repeats
+  TE | TDs per game -> special-teams snap share | rule -0.05, 2016-24 -0.25, 2006-15 -0.23 | repeats
+  LB | tackles for loss per game -> tackles on special teams per game | rule -0.16, 2016-24 -0.29, 2006-15 -0.16 | no
+  DB | interceptions per game (defender) -> tackles on special teams per game | rule -0.06, 2016-24 -0.17, 2006-15 -0.11 | repeats
+  LB | sacks per game (defender) -> special-teams snap share | rule -0.07, 2016-24 -0.18, 2006-15 -0.16 | repeats
+  RB | fantasy points over expected per chance -> snaps per game | rule +0.02, 2016-24 +0.29, 2006-15 +0.13 | no
+  RB | snaps per game -> carries per game | rule +0.17, 2016-24 -0.08, 2006-15 -0.07 | repeats
+  LB | defensive snap share -> QB hits per game (defender) | rule +0.13, 2016-24 +0.01, 2006-15 -0.03 | repeats
+  TE | red-zone target share -> special-teams snap share | rule -0.08, 2016-24 -0.27, 2006-15 -0.30 | repeats
+  TE | snaps per game -> receiving yards per game | rule +0.16, 2016-24 -0.07, 2006-15 -0.17 | repeats
+  DB | tackles per game -> defensive snap share | rule +0.11, 2016-24 -0.01, 2006-15 -0.02 | repeats
+  RB | snaps per game -> rushing yards per game | rule +0.18, 2016-24 -0.07, 2006-15 -0.06 | repeats
+  WR | receiving yards per game -> special-teams snap share | rule -0.12, 2016-24 -0.25, 2006-15 -0.20 | repeats
+  LB | QB hits per game (defender) -> special-teams snap share | rule -0.11, 2016-24 -0.20, 2006-15 -0.17 | no
+  RB | rushing yards over expected per carry -> offensive snap share | rule +0.01, 2016-24 +0.25, 2006-15 +0.29 | repeats
