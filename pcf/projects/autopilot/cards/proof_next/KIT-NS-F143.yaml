@@ -1,0 +1,13 @@
+id: KIT-NS-F143
+question: "F143 (no gain): does mileage (snaps since 2016) add to a back's, receiver's or quarterback's snap share and years as a forecast of next season's share?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/af27627fec1c5fc0/table.parquet, key: [season, gsis_id], y: next_snap_share, where: {position: [qb, rb, wr]}}
+baseline: [snap_share, {name: share_prev, missing: 0}, {name: years_exp, missing: 0}]
+add: [mileage]
+min_chances: {snap_share: 0.1, next_snap_share: 0.001}
+position: position
+movers: moved
+model: {by: position}
+seasons: {train_from: 2017, test: [2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.02
+odds: {claude: 0.15, middle: 0.02, range: [-0.005, 0.03], known: true}

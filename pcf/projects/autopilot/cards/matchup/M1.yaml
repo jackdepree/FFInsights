@@ -1,0 +1,12 @@
+id: M1
+question: "Matchup: does rush value against line value add to WAR's weekly unit forecast beside both teams' forecasts and both values on their own?"
+kind: columns
+target: {table: outputs/autopilot/tables/matchup/2da8b5a7533e7fb2/table.parquet, key: [game_id, team, side], y: uvg, kickoff: kickoff, as_of: as_of}
+baseline: [uv0, std, Pv, Pg, P820, upd, opp_uv0, opp_std, opp_Pv, opp_Pg, opp_P820, opp_upd, own_front, their_front]
+add: [front_match]
+model: {by: side}
+seasons: {train_from: 2018, test: [2021, 2022, 2023, 2024], exam: []}
+unit: team
+shuffle_within: [season, week, side]
+effect: 0.003
+odds: {claude: 0.08, middle: 0.003, range: [-0.001, 0.006]}

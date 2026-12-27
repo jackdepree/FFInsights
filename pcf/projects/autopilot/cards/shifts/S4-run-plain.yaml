@@ -1,0 +1,9 @@
+id: SHIFT-S4
+question: "Does a lineman's own run gap this season go with his gap last season?"
+kind: repeat
+outcome: yds
+filter: run
+min_weight: 15
+effect: 0.04
+odds: {claude: 0.2, middle: 0.04, range: [-0.06, 0.14]}
+pass: "correlation's 90% interval (men resampled) above zero and beats all 19 shuffles; the planted check finds it 60% of the time first"

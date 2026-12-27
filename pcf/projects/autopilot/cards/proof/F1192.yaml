@@ -1,0 +1,14 @@
+id: KIT-F1192
+question: Do runs gain more when a star lineman sits than when an ordinary one does?
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/2c08e72bb3665ffc/table.parquet
+side: d
+groups: [edge, interior]
+label: {column: prod, top: 40}
+outcome: yds
+filter: run
+skip_first: false
+seasons: {test: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.09
+odds: {claude: 0.97, middle: 0.09, range: [0.04, 0.14], known: true}

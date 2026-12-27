@@ -1,0 +1,9 @@
+{
+ "plays": "outputs/shifts/plays/550ebd7005812d15/table.parquet",
+ "men": "outputs/shifts/men/ea7f22c65f751e41/table.parquet",
+ "mean_quick": 0.06148968214125294,
+ "mean_late": 0.075023119401802,
+ "pressures": 49796,
+ "pressures_no_ttt": 3829,
+ "of_them_sacks": 2448
+}

@@ -1,0 +1,13 @@
+id: KIT-NS-F1007
+question: "F1007 (no gain): do size and weight add to a receiver's target share and draft slot as a forecast of next season's share?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/85411fe6dedd6ec7/table.parquet, key: [season, gsis_id], y: next_tgt_share, where: {position: [wr]}}
+baseline: [tgt_share, draft]
+add: [{name: weight, missing: 200}, {name: height, missing: 73}]
+min_chances: {tgt_share: 0.02, next_tgt_share: 0.001}
+position: position
+movers: moved
+model: {min_rows: 80}
+seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.02
+odds: {claude: 0.1, middle: 0.02, range: [-0.005, 0.03], known: true}

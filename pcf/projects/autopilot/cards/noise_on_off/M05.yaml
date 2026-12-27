@@ -1,0 +1,14 @@
+id: KIT-RANDOM-M05
+question: Noise, does a random set of 40 linemen a group differ in press when they sit?
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/2c08e72bb3665ffc/table.parquet
+side: d
+groups: [edge, interior]
+label: {column: noise05, top: 40}
+outcome: press
+filter: pass
+skip_first: false
+seasons: {test: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.015
+odds: {claude: 0.05, middle: -0.015, range: [-0.02, -0.01], known: true}

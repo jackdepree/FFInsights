@@ -1,0 +1,9 @@
+id: SHIFT-S3
+question: "Does a lineman's own pressure gap this season go with his gap last season?"
+kind: repeat
+outcome: press
+filter: pass
+min_weight: 15
+effect: 0.1
+odds: {claude: 0.55, middle: 0.1, range: [-0.02, 0.2]}
+pass: "correlation's 90% interval (men resampled) above zero and beats all 19 shuffles; the planted check finds it 60% of the time first"

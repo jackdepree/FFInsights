@@ -1,0 +1,12 @@
+id: KIT-I1270
+question: "Does a line's own pressure gaps, pooled and pulled toward average, forecast its next season's pressure better than WAR's saved line value (version 1) alone?"
+kind: columns
+target: {table: outputs/autopilot/tables/line-gap/33664a1f966bad31/table.parquet, key: [season, team], y: y, kickoff: kickoff, as_of: as_of}
+baseline: [line]
+add: [gap]
+model: {min_rows: 30}
+seasons: {train_from: 2018, test: [2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+unit: team
+shuffle_within: [season]
+effect: 0.003
+odds: {claude: 0.25, middle: 0.003, range: [-0.004, 0.012]}

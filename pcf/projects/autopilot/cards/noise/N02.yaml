@@ -1,0 +1,13 @@
+id: KIT-NOISE02
+question: Does a column of pure noise improve WAR's weekly forecast? It can't.
+kind: columns
+target: {table: outputs/autopilot/tables/war-units/6c997e7a671336e3/table.parquet, key: [game_id, team, side], y: uvg, kickoff: kickoff, as_of: as_of}
+baseline: [uv0, std, Pv, Pg, P820, upd]
+add:
+  - {name: noise02}
+model: {side_dummy: true}
+seasons: {train_from: 2018, test: [2020, 2021, 2022, 2023, 2024], exam: []}
+unit: team
+shuffle_within: [season, week, side]
+effect: 0.005
+odds: {claude: 0.05, middle: 0.0, range: [-0.001, 0.001]}

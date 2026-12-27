@@ -1,0 +1,13 @@
+id: RUN2
+question: "Run defense: does his share of run snaps (the coaches' trust) add?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/1ef6982bca2963d0/table.parquet, key: [season, gsis_id], y: next_run_d, where: {position: [edge, interior, lb]}}
+baseline: [run_d]
+add: [{name: run_share, missing: 0}]
+min_chances: {run_d_chances: 150, next_run_d_chances: 150}
+position: position
+movers: moved
+model: {by: position, min_rows: 80}
+seasons: {train_from: 2016, test: [2018, 2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.015
+odds: {claude: 0.4, middle: 0.015, range: [-0.002, 0.035]}

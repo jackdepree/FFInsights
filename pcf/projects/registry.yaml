@@ -1154,12 +1154,13 @@ projects:
   - id: shifts
     name: Shifts (on and off the field)
     phase: 1
-    status: idea  # 2026-12-26, retro 16's pitch, picked by the CEO; waits for its kickoff
+    status: parked  # 2026-12-26: a lineman's own gap doesn't repeat, and I1270 couldn't be seen; shifts/EXPLORATION.md
     horizon: next
     cadence: [retrospective]
     depends_on: [voe, war, participation-late]
     summary: "What a defender does to the same game when he sits: the same defense, day, down and distance, with him on and off the field. The way to a defensive line specialist for seats (dream I1263)."
     kickoff: projects/shifts/KICKOFF.md
+    exploration: projects/shifts/EXPLORATION.md
 
   - id: lineup-odds
     name: Lineup odds

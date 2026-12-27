@@ -1,0 +1,14 @@
+id: KIT-RANDOM-M06
+question: Noise, does a random set of 40 linemen a group differ in yds when they sit?
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/2c08e72bb3665ffc/table.parquet
+side: d
+groups: [edge, interior]
+label: {column: noise06, top: 40}
+outcome: yds
+filter: run
+skip_first: false
+seasons: {test: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.09
+odds: {claude: 0.05, middle: 0.09, range: [0.06, 0.12], known: true}

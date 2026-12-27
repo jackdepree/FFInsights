@@ -1,0 +1,10 @@
+# KIT-NOISE04
+
+Does a column of pure noise improve WAR's weekly forecast? It can't.
+
+**Not shown.** It missed the pass rule.
+
+- Squared error removed: -0.04% (90% -0.08% to +0.01%); beat 5 of 19 shuffled copies (best copy +0.05%).
+- By season: 2020 +0.03%, 2021 +0.00%, 2022 -0.18%, 2023 +0.01%, 2024 -0.08%.
+- Odds written first: 5%, middle +0.00%.
+- 7,420 rows, 0.1 s, card c1eab56263c6.

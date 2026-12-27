@@ -1,0 +1,13 @@
+id: I1245
+question: "I1245: do a back's yards after contact a carry add to all of his run (EPA a carry) as a forecast of next season's EPA a carry?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/1ef6982bca2963d0/table.parquet, key: [season, gsis_id], y: next_epa_carry, where: {position: rb}}
+baseline: [epa_carry]
+add: [{name: yac_att, missing: 3}]
+min_chances: {carries: 60, next_carries: 60}
+position: position
+movers: moved
+model: {by: null, min_rows: 80}
+seasons: {train_from: 2018, test: [2020, 2021, 2022, 2023], exam: []}
+effect: 0.01
+odds: {claude: 0.35, middle: 0.01, range: [-0.01, 0.03]}

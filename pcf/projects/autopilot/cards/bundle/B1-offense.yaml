@@ -1,0 +1,25 @@
+id: KIT-I1279
+# Four draft cards never run because each was too small to see alone (D1 backup quarterback, D2 tight
+# end out, D3 quarterback runs, D4 line pass blocking), tested once together. Pieces come out only if it passes.
+question: Do four small offense additions together (backup quarterback, his runs, line pass blocking, a tight end regular out) improve WAR's forecast of the offense beyond the seated quarterback?
+kind: columns
+target: {table: outputs/autopilot/tables/war-units/6c997e7a671336e3/table.parquet, key: [game_id, team, side], y: uvg, kickoff: kickoff, as_of: as_of, where: {side: o}}
+baseline:
+  - uv0
+  - std
+  - Pv
+  - Pg
+  - P820
+  - upd
+  - {name: qb, source: outputs/qb-talent/value/f31eed14ffa84ed88df83d4c144693e6/history.parquet, column: mean, "on": {game_id: game_id, team: team}, where: {quantity: value_points_game}, only: {side: o}, as_of: as_of, missing: 0}
+add:
+  - {name: backup, source: outputs/qb-talent/value/f31eed14ffa84ed88df83d4c144693e6/history.parquet, column: backup, "on": {game_id: game_id, team: team}, where: {quantity: value_points_game}, as_of: as_of, missing: 0}
+  - {name: exp_db, source: outputs/qb-talent/value/f31eed14ffa84ed88df83d4c144693e6/history.parquet, column: exp_db, "on": {game_id: game_id, team: team}, where: {quantity: value_points_game}, as_of: as_of, missing: 0}
+  - {name: run_value, source: outputs/qb-talent/value/f31eed14ffa84ed88df83d4c144693e6/history.parquet, column: run_value, "on": {game_id: game_id, team: team}, where: {quantity: value_points_game}, as_of: as_of, missing: 0}
+  - {name: ol_pass, source: outputs/line-play/in_season/41efe33c1f1f469d85ff81b03e2d330e/history.parquet, column: mean, "on": {game_id: game_id, team: team}, where: {quantity: line_pass_next_game}, as_of: as_of, missing: 0}
+  - {name: out_te, source: outputs/autopilot/tables/war-out/181d01cde44f5886/table.parquet, column: out_te, "on": {game_id: game_id, team: team, side: side}, as_of: as_of, missing: 0}
+model: {side_dummy: false}
+seasons: {train_from: 2019, test: [2020, 2021, 2022, 2023], exam: [2024]}
+unit: team
+effect: 0.003
+odds: {claude: 0.2, middle: 0.003, range: [-0.004, 0.012]}

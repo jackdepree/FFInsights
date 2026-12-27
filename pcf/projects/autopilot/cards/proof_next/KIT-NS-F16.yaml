@@ -1,0 +1,13 @@
+id: KIT-NS-F16
+question: "F16 (no gain): does completion over expected add to a quarterback's completion rate as a forecast of next season's?"
+kind: next_season
+target: {table: outputs/autopilot/tables/players/5af30d952f864683/table.parquet, key: [season, gsis_id], y: next_comp_rate, where: {position: qb}}
+baseline: [comp_rate]
+add: [{name: cpoe, missing: 0}]
+min_chances: {att: 100, next_att: 100}
+position: position
+movers: moved
+model: {by: null, min_rows: 80}
+seasons: {train_from: 2016, test: [2019, 2020, 2021, 2022, 2023], exam: []}
+effect: 0.05
+odds: {claude: 0.1, middle: 0.05, range: [-0.02, 0.05], known: true}

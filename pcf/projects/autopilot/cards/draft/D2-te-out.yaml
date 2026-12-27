@@ -1,0 +1,14 @@
+id: D2-te-out
+# Gap: WAR misses the offense 1.16 times as much when a tight end regular is out. Draft, not run.
+question: Does telling WAR's forecast that a tight end regular is out improve it?
+kind: columns
+target: {table: outputs/autopilot/tables/war-units/6c997e7a671336e3/table.parquet, key: [game_id, team, side], y: uvg, kickoff: kickoff, as_of: as_of, where: {side: o}}
+baseline: [uv0, std, Pv, Pg, P820, upd]
+add:
+  - {name: out_te, source: outputs/autopilot/tables/war-out/181d01cde44f5886/table.parquet, column: out_te, "on": {game_id: game_id, team: team, side: side}, as_of: as_of, missing: 0}
+model: {side_dummy: false}
+seasons: {train_from: 2018, test: [2020, 2021, 2022, 2023], exam: [2024]}
+unit: team
+effect: 0.005
+odds: {claude: 0.07, middle: -0.0003, range: [-0.002, 0.003]}
+closed: "not worth running (REVIEW.md): it bets 0.25% or less and WAR's unit table only sees gains near 0.9% on offense; its effect also isn't its odds' middle"

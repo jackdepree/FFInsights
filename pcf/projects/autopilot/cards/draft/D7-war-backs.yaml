@@ -1,0 +1,15 @@
+id: KIT-I1294
+question: "Does the opponent's EPA a dropback rise more when one of WAR's top 40 corners and safeties sits than when another does?"
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/2c08e72bb3665ffc/table.parquet
+side: d
+groups: [db]
+label: {column: war, top: 40}
+outcome: epa
+filter: pass
+hold: [situation, offense]
+seasons: {test: [2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.03
+odds: {claude: 0.25, middle: 0.03, range: [-0.01, 0.06]}
+closed: "can't see it: the planted check found its effect 32% of the time (needs 60%); these starters rarely sit"

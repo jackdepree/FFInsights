@@ -1,0 +1,15 @@
+id: KIT-I1297
+question: "Does pressure drop more when a man with last season's 40 biggest pressure gaps sits than when another lineman does?"
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/2c08e72bb3665ffc/table.parquet
+side: d
+groups: [edge, interior]
+label: {column: press_gap, top: 40}
+outcome: press
+filter: pass
+hold: [situation, offense]
+seasons: {test: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.008
+odds: {claude: 0.35, middle: -0.008, range: [-0.015, 0.002]}
+closed: "wrong end: press_gap ranks the men whose teams pressured more without them; replaced by cards/shifts/S1 before running"

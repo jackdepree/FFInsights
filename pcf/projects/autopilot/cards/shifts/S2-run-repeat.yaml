@@ -1,0 +1,15 @@
+id: SHIFT-S2
+question: "Do runs gain more when a man who was one of last season's 40 costliest to lose on runs sits than when another lineman at his position does?"
+kind: on_off
+plays: outputs/autopilot/tables/plays/9524a1ae5f273a34/table.parquet
+men: outputs/autopilot/tables/men/3edeb429baf24816/table.parquet
+side: d
+groups: [edge, interior]
+label: {column: run_gap, top: 40}
+keep: stayed
+outcome: yds
+filter: run
+hold: [situation, offense]
+seasons: {test: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], exam: []}
+effect: 0.08
+odds: {claude: 0.25, middle: 0.08, range: [-0.05, 0.2]}
