@@ -53,3 +53,20 @@ Asked what puts Barkley or Jacobs ahead of Conner. Not logged as a hunch: no con
 | Conner | 2.8% (12th) | 15th | 2.27 (25th) | 2.15 (11th) | 9.0 (6th) |
 
 The traits match the counts. But Conner equals Jacobs at breaking tackles and gaining after contact, and has more long runs, so the traits put Barkley above him, not Jacobs. Jacobs ran with less room before contact (32nd), which may hide him.
+
+## Jacobs over Conner: the CEO's table (2026-12-27, word for word)
+"How to Separate Them in Your Model"
+
+| Factor | Josh Jacobs | James Conner | Impact on Credit Attribution |
+|---|---|---|---|
+| Offensive Line Help | Poor in LV (2021–23), average in GB (2024) | Consistently below-average in ARI | Neutral — Neither back was carried by blocking |
+| Tackle-Breaking Style | Lateral evasion (keeps momentum) | Heavy contact / stiff-arms (absorbs hits) | Edge: Jacobs — Evasion creates 15+ yard explosives |
+| Workload & Durability | ~1,240+ touches across 62 games | ~986 touches across 57 games | Edge: Jacobs — Handles higher volume without losing efficiency |
+
+Logged as H389 (evasion) and H390 (volume).
+
+**Against free counts, 2021-2024** ([`jacobs_conner.py`](jacobs_conner.py), [`jacobs_conner.txt`](jacobs_conner.txt); two men, a look, not a test):
+- **Workload: right.** Jacobs 1,274 touches in 62 games, Conner 991 in 57.
+- **Line: Jacobs had less room.** Yards before contact against the average back: Jacobs below in all four seasons (1.98, 2.45, 1.94, 1.97 against 2.26, 2.58, 2.26, 2.26). Conner below in 2021 and 2022 (1.64, 2.43), above in 2023 (2.79), average in 2024 (2.24). Yards before contact is partly the back's own.
+- **15+ yard runs: the other way.** Conner 5.1 per 100 runs (14th of 43), Jacobs 3.5 (32nd).
+- **Volume: mixed.** After his 15th run of a game, Jacobs goes from 4.22 to 4.43 yards but from -0.03 to -0.10 points a run (252 runs). Conner goes from 4.49 to 4.00 yards and +0.04 to +0.02 points (117 runs). Late runs come with leads, which isn't held.

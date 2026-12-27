@@ -1,0 +1,10 @@
+runs of 15+, of 43 [('James Conner', 834, 5.066344993968637, 14), ('Josh Jacobs', 1094, 3.4830430797433545, 32)]
+Josh Jacobs carries 1094 catches 180 touches 1274 games 62
+[(2021, 'LV', 217, 4.02, -0.095, 3.2), (2022, 'LV', 341, 4.86, 0.031, 4.4), (2023, 'LV', 233, 3.45, -0.118, 2.1), (2024, 'GB', 303, 4.42, -0.036, 3.7)]
+  runs 1-15 and 16+ in a game: [(False, 842, 4.22, -0.027, 3.2), (True, 252, 4.43, -0.1, 4.4)]
+James Conner carries 834 catches 157 touches 991 games 57
+[(2021, 'ARI', 202, 3.72, 0.009, 3.5), (2022, 'ARI', 183, 4.27, 0.011, 3.3), (2023, 'ARI', 210, 5.0, 0.075, 6.2), (2024, 'ARI', 239, 4.64, 0.034, 6.8)]
+  runs 1-15 and 16+ in a game: [(False, 717, 4.49, 0.036, 5.2), (True, 117, 4.0, 0.018, 4.3)]
+yards before contact against the average back:
+[('James Conner', 2021, 'ARI', 202.0, 1.64, 2.26, 2.08, 19.0), ('James Conner', 2022, 'ARI', 183.0, 2.43, 2.58, 1.85, 5.0), ('James Conner', 2023, 'ARI', 208.0, 2.79, 2.26, 2.21, 27.0), ('James Conner', 2024, 'ARI', 236.0, 2.24, 2.26, 2.4, 24.0), ('Josh Jacobs', 2021, 'LV', 217.0, 1.98, 2.26, 2.04, 20.0), ('Josh Jacobs', 2022, 'LV', 340.0, 2.45, 2.58, 2.41, 31.0), ('Josh Jacobs', 2023, 'LV', 233.0, 1.94, 2.26, 1.52, 10.0), ('Josh Jacobs', 2024, 'GB', 301.0, 1.97, 2.26, 2.45, 35.0)]
+teammates' yards before contact: [('James Conner', 461.0, 2.62), ('Josh Jacobs', 434.0, 2.38)]
