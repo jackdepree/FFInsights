@@ -173,12 +173,16 @@ def gain(a: pl.DataFrame, b: pl.DataFrame, value: str = "loss") -> dict:
     }
 
 
+SHOWN: list[str] = []
+
+
 def show(name: str, g: dict, extra: str = "") -> str:
     line = (
         f"{name}: {g['gain']:+.2f}% ({g['lo']:+.2f} to {g['hi']:+.2f}), rows {g['rows']}, "
         f"by season {g['seasons']}{extra}"
     )
     print(line, flush=True)
+    SHOWN.append(line)
     return line
 
 

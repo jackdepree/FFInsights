@@ -59,6 +59,26 @@ recorded at the bottom with the reason.
   unmatched rows are dropped and the share reported.
 - **The vault** (2025) stays closed. The build ends at the command that would open it.
 
+## Power checks, run before the real range tests (`build/ranges_tests.py power`, lasso)
+
+Planted worlds swap each row's miss within week, position and tier, then add the effect.
+
+| Test | Nothing planted | Planted | Read |
+|---|---|---|---|
+| Split against tiers, below top 30 | -0.34% to +0.00% (3 seeds) | widths following projection (0.10, 0.15, 0.20 per sd): +0.31%, +0.84%, +1.53% on 2020-21 | sees 0.3%: can see the bet's +2% |
+| I1031 split against smooth, all rows | -0.02% to +0.17% (split really is a bit better when tiers are the truth) | the effect under the top 30 only: +0.09% (0.15), +0.19% (0.30) | **weak**: the planted effect is no bigger than the floor, so a pass under 0.2% shows little |
+| I1029 all-in (chance shuffled) | -15% / -13% | played with the stated chance: +6.7% | no false pass; sees the effect |
+| I1017 QB touchdown share | -0.07% (beats 2 of 5) | 15% wider per sd of share: +0.11% 2020-21 (interval spans zero) | **can't see it** on 750 rows: a miss is "unclear" |
+| I1018 tail, made-up data | (not applicable) | known tail: fitted error 1.52/2.88 against counted 1.72/3.68 (q95/q99, n 150) | sound |
+| I1032 opponent tie, q90 | -0.25% / +0.17% | shared shock of 0.3, 0.5 sd: -0.45%, -0.74% on 2020-21 | **can't see it** on 2020-21: a miss is "unclear" |
+
+The planted I1031 effect differs from the one named in the table above (top-30 outcomes stretched
+away from smooth's middle): a smooth line has the tier steps in it, so the effect that favours the
+split is one below the top 30 that drags the shared line.
+
 ## Changes made after a score
 
-None yet.
+None to any rule. One slip: the first I1032 "nothing planted" run used a shock of zero on the real
+outcomes, so it was the real test. Its two numbers (q90 score -0.17% on 2020-21, +1.25% on
+2022-24) were seen before this file's power section was committed. The rule above was already
+committed and is unchanged; the planted worlds were redone on swapped misses.
