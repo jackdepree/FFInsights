@@ -1,0 +1,2 @@
+salary model, 2021, 5572 listed players with an ECR rank: mean miss curve $419, lasso $381; lasso misses by 8.9% less (5.8 to 12.0)
+  by position: QB $314 vs $421, RB $328 vs $404, WR $499 vs $419, TE $431 vs $272

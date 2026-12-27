@@ -231,7 +231,7 @@ def salary_model(d: pl.DataFrame) -> None:
     price = pl.lit(None, dtype=pl.Float64)
     for p, (top, floor, k) in CURVE.items():
         price = pl.when(c("position") == p).then(
-            floor + (top - floor) * (-(c("erank") - 1) / k).exp()).otherwise(price)
+            floor + (top - floor) * (-(c("erank").cast(pl.Float64) - 1) / k).exp()).otherwise(price)
     got = s.with_columns(model=pl.Series(pred), curve=price).filter(
         (c("season") == 2021) & c("erank").is_not_null() & c("model").is_not_nan())
     y = got["salary"].to_numpy()
