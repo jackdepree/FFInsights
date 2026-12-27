@@ -1,0 +1,34 @@
+pool: 2879 counted sealed links (final 373, half-new 2506) that have a check-era value
+the 20 biggest misses (main era 2016-2024; miss = measured less the rule, in noise units):
+   1 LB | defensive snap share -> tackles per game | rule +0.16, measured -0.04, miss -0.20 (9.7 noise units) | pairs 1370, check 327 | half
+   2 DB | interceptions per game (defender) -> special-teams snap share | rule +0.01, measured -0.16, miss -0.17 (9.5 noise units) | pairs 2078, check 494 | final
+   3 WR | snaps per game -> expected fantasy points per game | rule +0.19, measured -0.07, miss -0.26 (9.4 noise units) | pairs 1089, check 253 | half
+   4 RB | snaps per game -> expected fantasy points per game | rule +0.19, measured -0.11, miss -0.30 (9.3 noise units) | pairs 754, check 194 | half
+   5 WR | offensive snap share -> expected fantasy points per game | rule +0.18, measured -0.06, miss -0.24 (8.7 noise units) | pairs 1089, check 253 | half
+   6 DB | passes defended per game -> special-teams snap share | rule -0.07, measured -0.20, miss -0.14 (8.5 noise units) | pairs 2078, check 494 | half
+   7 RB | offensive snap share -> expected fantasy points per game | rule +0.18, measured -0.09, miss -0.28 (8.4 noise units) | pairs 754, check 194 | half
+   8 DB | interceptions per game (defender) -> defensive snap share | rule +0.02, measured +0.17, miss +0.14 (8.2 noise units) | pairs 2108, check 503 | final
+   9 WR | snaps per game -> targets per game | rule +0.18, measured -0.05, miss -0.23 (8.1 noise units) | pairs 1089, check 253 | half
+  10 RB | snaps per game -> fantasy points per game | rule +0.20, measured -0.07, miss -0.27 (8.0 noise units) | pairs 754, check 194 | half
+  11 WR | offensive snap share -> target share | rule +0.18, measured -0.05, miss -0.23 (7.7 noise units) | pairs 1215, check 273 | half
+  12 WR | offensive snap share -> targets per game | rule +0.18, measured -0.03, miss -0.21 (7.5 noise units) | pairs 1089, check 253 | half
+  13 LB | tackles for loss per game -> special-teams snap share | rule -0.08, measured -0.22, miss -0.15 (7.4 noise units) | pairs 1462, check 342 | final
+  14 TE | TDs per game -> special-teams snap share | rule -0.05, measured -0.25, miss -0.20 (7.3 noise units) | pairs 669, check 155 | half
+  15 RB | offensive snap share -> fantasy points per game | rule +0.20, measured -0.06, miss -0.26 (7.2 noise units) | pairs 754, check 194 | half
+  16 LB | tackles for loss per game -> tackles on special teams per game | rule -0.16, measured -0.29, miss -0.12 (7.1 noise units) | pairs 1370, check 1066 | half
+  17 DB | interceptions per game (defender) -> tackles on special teams per game | rule -0.06, measured -0.17, miss -0.10 (7.1 noise units) | pairs 1978, check 1880 | half
+  18 WR | offensive snap share -> fantasy points per game | rule +0.19, measured +0.01, miss -0.19 (6.7 noise units) | pairs 1089, check 253 | half
+  19 LB | sacks per game (defender) -> special-teams snap share | rule -0.07, measured -0.18, miss -0.11 (6.7 noise units) | pairs 1462, check 342 | half
+  20 WR | snaps per game -> target share | rule +0.18, measured -0.03, miss -0.21 (6.7 noise units) | pairs 1158, check 265 | half
+families at the two ends: ['expected', 'interceptions', 'passdefense', 'sacks', 'snaps', 'stops', 'tackles', 'targets', 'touchdowns']; positions {'WR': 7, 'RB': 4, 'TE': 1, 'LB': 4, 'DB': 4}
+median pairs: misses 1124 / check 259; matched pools 1159 / 265; all 313 / 192
+
+power check:
+background spread of true misses (main era, noise removed): sd 0.067; median check-era se (guessed from n) 0.073
+  nothing planted: share misses 18%, matched random 16%, excess +2 points; passes in 1% of 400 draws
+  planted: every miss is real as far as main-era noise allows: share misses 93%, matched random 31%, excess +63 points; passes in 100% of 400 draws
+  planted: misses keep 25% of their main-era miss: share misses 27%, matched random 31%, excess -4 points; passes in 1% of 400 draws
+  planted: misses keep 35% of their main-era miss: share misses 43%, matched random 31%, excess +12 points; passes in 19% of 400 draws
+  planted: misses keep 40% of their main-era miss: share misses 51%, matched random 31%, excess +20 points; passes in 41% of 400 draws
+  planted: misses keep 50% of their main-era miss: share misses 66%, matched random 31%, excess +35 points; passes in 84% of 400 draws
+  planted: misses keep 75% of their main-era miss: share misses 90%, matched random 31%, excess +60 points; passes in 100% of 400 draws
