@@ -1,0 +1,15 @@
+ends: 748,903 man-snaps, a stop, sack or hit on 6.2%; 221 conditions and pairs
+tackles: 388,647 man-snaps, a stop, sack or hit on 6.2%; 217 conditions and pairs
+linebackers: 381,656 man-snaps, a stop, sack or hit on 7.0%; 242 conditions and pairs
+
+one bar for the whole list (95th percentile of the best carried score in 200 shuffled searches): 2.04
+  planted pair, ends: 3.6% found 14%; 10.8% found 98%; 18.0% found 100%; 36.0% found 100%
+  planted pair, tackles: 3.6% found 0%; 10.8% found 72%; 18.0% found 100%; 36.0% found 100%
+  planted pair, linebackers: 3.6% found 0%; 10.8% found 80%; 18.0% found 100%; 36.0% found 100%
+  nothing planted: 9% false alarms
+
+ends: CAN'T SEE a pair of H356's size; the real search is not run.
+
+tackles: CAN'T SEE a pair of H356's size; the real search is not run.
+
+linebackers: CAN'T SEE a pair of H356's size; the real search is not run.

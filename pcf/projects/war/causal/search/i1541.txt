@@ -1,0 +1,47 @@
+2016 rated
+2017 rated
+2018 rated
+2019 rated
+2020 rated
+2021 rated
+2022 rated
+2023 rated
+2024 rated
+
+== backs: 873 player-seasons, 473 test pairs (117 movers)
+rating, DML against raw rate, correlation 0.949; forecasts 0.903; men on the field 90%+ of team plays: 2
+  most DML could gain if its forecast were exactly right: 2.0% less error
+  nothing planted: found 5%
+  planted 0.2% (Claude's middle): found 7%
+  planted 1.5% (top of Claude's range): found 26%
+  planted: DML exactly right: found 38%
+  planted 3%: found 65%
+
+== receivers: 1,037 player-seasons, 570 test pairs (118 movers)
+rating, DML against raw rate, correlation 0.952; forecasts 0.926; men on the field 90%+ of team plays: 62
+  most DML could gain if its forecast were exactly right: 0.7% less error
+  nothing planted: found 3%
+  planted 0.2% (Claude's middle): found 6%
+  planted 1.5% (top of Claude's range): found 56%
+  planted: DML exactly right: found 16%
+  planted 3%: found 99%
+
+== tight ends: 395 player-seasons, 205 test pairs (37 movers)
+rating, DML against raw rate, correlation 0.944; forecasts 0.925; men on the field 90%+ of team plays: 13
+  most DML could gain if its forecast were exactly right: 3.2% less error
+  nothing planted: found 2%
+  planted 0.2% (Claude's middle): found 3%
+  planted 1.5% (top of Claude's range): found 9%
+  planted: DML exactly right: found 25%
+  planted 3%: found 23%
+
+backs 2021-2024, points a touch against the position (ratings, not a forecast): raw / DML / against teammates / on-off the field, and rank of N
+  53 backs with 400+ touches; DML against raw rank correlation 0.84, against teammates 0.55, on-off 0.28
+  Derrick Henry         1292 +0.076 (6)  +0.070 (3)  +0.062 (12)  +0.072 (8)
+  James Conner          1014 +0.078 (5)  +0.090 (1)  +0.072 (6)  +0.081 (4)
+  Saquon Barkley        1285 -0.000 (29)  +0.004 (25)  +0.069 (7)  +0.051 (14)
+  Josh Jacobs           1316 -0.013 (34)  -0.025 (43)  +0.011 (25)  -0.000 (34)
+  Alvin Kamara          1190 -0.022 (39)  -0.029 (46)  +0.052 (16)  +0.028 (23)
+  Austin Ekeler         1002 +0.029 (13)  -0.006 (34)  +0.088 (2)  -0.053 (49)
+  Christian McCaffrey    916 +0.105 (4)  +0.069 (4)  +0.088 (3)  +0.069 (9)
+situation: down, ydstogo, yardline_100, score_differential, game_seconds_remaining, half_seconds_remaining, posteam_timeouts_remaining, shotgun, no_huddle, n_rb, n_te, n_wr, box, is_run, def_prior, qb_prior

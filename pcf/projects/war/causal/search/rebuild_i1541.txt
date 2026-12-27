@@ -1,0 +1,3 @@
+backs: 873 player-seasons here, 873 first build, 873 matched; touches equal in 100%
+raw rate correlation between builds 1.000; DML rating 0.991; DML against raw here 0.958
+ceiling (rough, one split: fit before 2020, forecasts from 2020 on): 1.8% less error
