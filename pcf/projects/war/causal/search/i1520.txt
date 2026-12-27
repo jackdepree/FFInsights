@@ -1,0 +1,48 @@
+
+== star ends: 3,653 man-games, 124,979 dropbacks (65,409 in 2016-2020), off share 0.27
+  planted check: flat gap only 3% false alarms; extra gap on 3rd/4th down found 6%; three times that 85%
+  forest's gap, 2016-2020, average -0.0171; by group:
+   1st down -0.0171; 2nd down -0.0164; 3rd or 4th down -0.0177; 3 yards or less -0.0159; 8 yards or more -0.0174; ahead by 8+ -0.0165; within 7 -0.0173; behind by 8+ -0.0168; last 5 minutes -0.0174; pass very likely (xpass 75%+) -0.0178; run likely (xpass under 50%) -0.0168; red zone -0.0162; shotgun -0.0173; under center -0.0162; 3+ receivers -0.0172; 2+ tight ends -0.0167
+  the forest's gaps summed up in two questions:
+|--- xpass <= 0.8003
+   |   |--- yardline_100 <= 71.5000
+   |   |   |--- value: [-0.0151]
+   |   |--- yardline_100 >  71.5000
+   |   |   |--- value: [-0.0191]
+   |--- xpass >  0.8003
+   |   |--- game_seconds_remaining <= 2214.5000
+   |   |   |--- value: [-0.0178]
+   |   |--- game_seconds_remaining >  2214.5000
+   |   |   |--- value: [-0.0194]
+   
+  CAN'T SEE IT: 2021-2024 not opened.
+
+== star tackles: 3,980 man-games, 133,017 dropbacks (66,945 in 2016-2020), off share 0.33
+  planted check: flat gap only 4% false alarms; extra gap on 3rd/4th down found 10%; three times that 92%
+  forest's gap, 2016-2020, average -0.0123; by group:
+   1st down -0.0132; 2nd down -0.0125; 3rd or 4th down -0.0106; 3 yards or less -0.0118; 8 yards or more -0.0125; ahead by 8+ -0.0072; within 7 -0.0124; behind by 8+ -0.0142; last 5 minutes -0.0131; pass very likely (xpass 75%+) -0.0116; run likely (xpass under 50%) -0.0124; red zone -0.0100; shotgun -0.0114; under center -0.0156; 3+ receivers -0.0119; 2+ tight ends -0.0131
+  the forest's gaps summed up in two questions:
+|--- score_differential <= 6.5000
+   |   |--- shotgun <= 0.5000
+   |   |   |--- value: [-0.0169]
+   |   |--- shotgun >  0.5000
+   |   |   |--- value: [-0.0122]
+   |--- score_differential >  6.5000
+   |   |--- value: [-0.0082]
+   
+  CAN'T SEE IT: 2021-2024 not opened.
+
+== star receivers: 1,815 man-games, 67,219 dropbacks (35,180 in 2016-2020), off share 0.20
+  planted check: flat gap only 2% false alarms; extra gap on 3rd/4th down found 3%; three times that 10%
+  forest's gap, 2016-2020, average -0.0233; by group:
+   1st down -0.0239; 2nd down -0.0260; 3rd or 4th down -0.0193; 3 yards or less -0.0300; 8 yards or more -0.0224; ahead by 8+ -0.0308; within 7 -0.0251; behind by 8+ -0.0148; last 5 minutes -0.0061; pass very likely (xpass 75%+) -0.0176; run likely (xpass under 50%) -0.0314; red zone -0.0306; shotgun -0.0212; under center -0.0302; 3+ receivers -0.0214; 2+ tight ends -0.0289
+  the forest's gaps summed up in two questions:
+|--- xpass <= 0.9581
+   |   |--- score_differential <= -0.5000
+   |   |   |--- value: [-0.0221]
+   |   |--- score_differential >  -0.5000
+   |   |   |--- value: [-0.0313]
+   |--- xpass >  0.9581
+   |   |--- value: [-0.0055]
+   
+  CAN'T SEE IT: 2021-2024 not opened.
