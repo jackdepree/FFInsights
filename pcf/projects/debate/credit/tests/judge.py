@@ -238,7 +238,7 @@ def results(out: Path) -> None:
                 d, lo, hi = rct.versus(b_, a_)
                 return {"ref": a_.gain, "new": b_.gain, "diff": d, "lo": lo, "hi": hi}
 
-            early = EARLY_R if col == "forward" else (2017, 2018, 2019, 2020)
+            early = EARLY_R
             r[f"roster {col}"] = {"main": diff(MAIN), "earlier": diff(early), **{str(s): diff((s,)) for s in (*early, *MAIN)}}
         res[key] = r
         print(f"\n=== {key}")
