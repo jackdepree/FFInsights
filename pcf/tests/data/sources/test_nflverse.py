@@ -449,3 +449,16 @@ def test_rate_limit_message_says_what_to_do():
     up = nflverse.GitHubUpstream(token="", session=Limited(None))
     with pytest.raises(RuntimeError, match="GITHUB_TOKEN"):
         up.list_files(DATASETS["players"])
+
+
+def test_files_that_disagree_on_a_time_zone_are_read_as_utc():
+    at = datetime(2026, 9, 20, 6, 30)
+    plain = pl.LazyFrame({"pulled": [at], "agree": [at]})
+    stamped = pl.LazyFrame({"pulled": [at.replace(tzinfo=UTC)], "agree": [at]}).with_columns(
+        pl.col("pulled").dt.convert_time_zone("Etc/UTC")
+    )
+    out = pl.concat(nflverse._same_time_zone([plain, stamped]), how="diagonal_relaxed").collect()
+    assert out["pulled"].to_list() == [at.replace(tzinfo=UTC)] * 2
+    assert out["agree"].dtype == pl.Datetime("us")
+    alone = nflverse._same_time_zone([stamped])[0].collect_schema()
+    assert alone["pulled"] == pl.Datetime("us", "Etc/UTC")

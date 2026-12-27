@@ -587,7 +587,39 @@ def scan(
         else pl.scan_parquet(p)
         for p in paths
     ]
-    return pl.concat(frames, how="diagonal_relaxed")
+    return pl.concat(_same_time_zone(frames), how="diagonal_relaxed")
+
+
+def _is_datetime(dtype: pl.DataType | None) -> bool:
+    return isinstance(dtype, pl.Datetime)
+
+
+def _same_time_zone(frames: list[pl.LazyFrame]) -> list[pl.LazyFrame]:
+    """Read plain datetimes as UTC where another season's file stamps the same column UTC
+    (`ftn_charting.date_pulled` from 2026). Columns whose files agree are left alone."""
+    schemas = [f.collect_schema() for f in frames]
+    utc = {
+        name
+        for s in schemas
+        for name, dtype in s.items()
+        if isinstance(dtype, pl.Datetime) and dtype.time_zone in ("UTC", "Etc/UTC")
+    }
+    utc = {n for n in utc if len({s[n].time_zone for s in schemas if _is_datetime(s.get(n))}) > 1}
+    if not utc:
+        return frames
+    out = []
+    for f, s in zip(frames, schemas, strict=True):
+        fixes = []
+        for name in utc & set(s):
+            dtype = s[name]
+            if not _is_datetime(dtype):
+                continue
+            if dtype.time_zone is None:
+                fixes.append(pl.col(name).dt.replace_time_zone("UTC"))
+            elif dtype.time_zone == "Etc/UTC":
+                fixes.append(pl.col(name).dt.convert_time_zone("UTC"))
+        out.append(f.with_columns(fixes) if fixes else f)
+    return out
 
 
 def snapshot(
