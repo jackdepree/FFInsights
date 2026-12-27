@@ -53,3 +53,16 @@ Its 12 tests pass here. 0 of 20 noise cards passed, neither known null passed, a
 **The next-season card works but is weak.** It passed two settled findings and 0 of 20 random columns; no settled "no gain" claim could be shown as a fail, since all five were too small to see. Eight of ten VOE cards couldn't see their size. One season of a value that repeats 0.3 is mostly noise.
 
 **What this says about the autopilot:** the sizes left in VOE and WAR are mostly below what one season or one week can show. The wins came from missing football (the quarterback, the opponent), not from one more column. Next: look for what the models leave out, and pool two or three seasons before asking about coverage and run defense.
+
+## Batch one and the checkdown tests, reviewed (Opus, 2026-12-27)
+
+Branches `claude/autopilot-batch-one-48ce22` (29a686b3) and `claude/screens-checkdowns-5c1ba4` (3a4e6702), neither merged yet.
+
+**Both stand.** Rules were committed before the answers in each.
+
+- **Rechecked for batch one:** I1271 and I1290's defense scored again from the saved forecasts in separate code: the same numbers, every season. 456 kit and layout tests pass.
+- **The plain quarterback record** ([`seat_review.py`](seat_review.py); needs that branch's builder): an earlier check had called it a tie, so it was tried other ways, after the answer. Centred on the week's starters it still loses 0.79% (0.53 to 1.05). With no quarterback at all the forecast loses 1.20% (0.83 to 1.59). So the plain record brings back about four tenths of what the expert brings.
+- **Rechecked for the checkdown tests:** its separate rebuild was rerun and gives the same output. The planted checks weren't rebuilt.
+- **H388's limit:** the charge is shared equally, so teammates get nearly the same one. The test speaks to that version only, and can't see a gain of +0.01.
+- **Claude's odds were too high.** The strategy chat gave I1271 70% and I1290 65%, both on one earlier look. An idea resting on one unrepeated check starts at 40% or less from here.
+- **To fix before the next batch:** the visibility check must never plant a truth beyond the new forecast itself. A card where that makes the size impossible stops as "can't see it".

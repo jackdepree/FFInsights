@@ -118,3 +118,5 @@ The CEO: "What are our next best options for the autopilot? Where should we poin
 **In batches of at most five cards:** first 1, 2 and 5; then 3 and 4; then 6 and 7 if the check says they can be seen. 1, 2 and 3 score on the same seasons, so every try is counted, and a winner gets a separate rebuild. Nothing goes into WAR or VOE without the CEO.
 
 **Added from the CEO's document (2026-12-27, [`war/BLIND_SPOTS.md`](../war/BLIND_SPOTS.md)):** capping any one play at 4 points (I1543, 25%) and leaving out decided plays (I1544, 10%). They share rows, so they go in one batch, the cap first.
+
+**Results (2026-12-27, batch one, on its own branch until merged):** target 1 failed (0.74% worse), target 2 not shown on defense (-0.03%) and can't be seen on offense, target 5's snaps step not shown (-0.18%) and its WAR step can't be seen. Next in line: the cap on one play (I1543) with I1544, then target 3, once the visibility check is fixed ([`REVIEW.md`](REVIEW.md)).
