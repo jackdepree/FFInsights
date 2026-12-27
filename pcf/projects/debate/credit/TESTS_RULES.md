@@ -20,7 +20,7 @@
 - "Better forecast": the weekly 90% range is wholly above zero.
 - **Block:** any earlier season, or the earlier seasons pooled, with a 90% range wholly below zero, on either judge.
 
-**Planted checks** (200 draws each, before the variant's own result is read). The made-up outcome is version 5's forecast, plus k x a hidden part, plus version 5's own residuals resampled by season-week (team rows for the roster-change test, resampled by team). For a planted gain the hidden part is what version 5's columns can't rebuild of the variant's forecast; for a planted loss it is what the variant's columns can't rebuild of version 5's. Both forecasts are refit on each draw, and k (zero or more) is set so the variant's **average** gain over the draws is the planted size. (Changed once, before any result: the first construction, k x (variant - version 5), can't plant a loss because the refit learns either sign.) "Found" = the 90% range lies wholly on the planted side of zero. Seen = found in at least 60% of draws.
+**Planted checks** (200 draws each, before the variant's own result is read). Both forecasts stay as they are and only the outcome is made up: version 5's forecast, plus k x (variant's forecast - version 5's), plus version 5's own residuals (each season's mean taken out) resampled by season-week (by team for the roster-change test). k is set so the variant's expected gain is exactly the planted size. (Changed before any result: the two constructions first tried refit the forecasts on the made-up outcome, and a refit can't be made to lose a set amount.) "Found" = the 90% range lies wholly on the planted side of zero. Seen = found in at least 60% of draws.
 
 | Claim | Planted |
 |---|---|
