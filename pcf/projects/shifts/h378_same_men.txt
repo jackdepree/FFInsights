@@ -1,0 +1,10 @@
+SAME TEAMMATES
+rows 3413259 teammate pairs in a game 187808 rate 0.0274
+star's extra effect on the same teammates: -0.015 points (-0.087 to +0.058)
+size the test sees 60% of the time, about 0.084
+beats 12 of 19 shuffled labels
+REPLACEMENT COUNTED (the first design)
+rows 3635087 teammate pairs in a game 26379 rate 0.0272
+star's extra effect on the same teammates: -0.122 points (-0.191 to -0.053)
+size the test sees 60% of the time, about 0.08
+beats 19 of 19 shuffled labels

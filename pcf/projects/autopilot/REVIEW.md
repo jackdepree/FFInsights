@@ -43,3 +43,13 @@ Its 12 tests pass here. 0 of 20 noise cards passed, neither known null passed, a
 - **Recheck: nothing alarming.** 17 of 29 old numbers match. Of the 12 that don't, eight sit after a VOE fix (six of them only likely so), three are a second script a hair off the first, and one isn't traced. F1129's and F1134's "before" numbers can no longer be rebuilt.
 - **WAR's misses paid.** The study read 2018-2020 and pointed at the opponent. Claude tested it on 2021-2024: +5.38% (F1180). The gap was plain once someone looked: the forecast never knew who a unit was playing.
 - **I1277** (the opponent's receivers out) is still open.
+
+## Fifth round (4bea9087) and WAR version 6 (81519235), 2026-12-26
+
+**WAR version 6 is right, and Claude's first number was too kind to the offense.** Rechecked from the saved runs: defense +9.60%, offense -0.12%, both +4.95%. Claude's test compared against a refit that was worse than what ships. A tie goes to the simpler model, so **Claude's call is to keep the opponent for defenses and leave offenses on version 5.** That needs the CEO's word: they asked for both.
+
+**H378 passes its rule and still doesn't show its claim.** The rule, which Claude wrote, counted the replacement among "the others". Compared with themselves, the same teammates lose 0.015 points (-0.087 to +0.058), not 0.086. Proposed unclear, not held. A test of "helps the others" must follow the same men.
+
+**The next-season card works but is weak.** It passed two settled findings and 0 of 20 random columns; no settled "no gain" claim could be shown as a fail, since all five were too small to see. Eight of ten VOE cards couldn't see their size. One season of a value that repeats 0.3 is mostly noise.
+
+**What this says about the autopilot:** the sizes left in VOE and WAR are mostly below what one season or one week can show. The wins came from missing football (the quarterback, the opponent), not from one more column. Next: look for what the models leave out, and pool two or three seasons before asking about coverage and run defense.
