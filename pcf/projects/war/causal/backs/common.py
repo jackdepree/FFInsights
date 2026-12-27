@@ -37,7 +37,7 @@ def backs() -> pl.DataFrame:
     )
 
 
-def runs() -> pl.DataFrame:
+def runs(box_held: bool = True) -> pl.DataFrame:
     """One row per back's run, with `res`: EPA less the situation's expected EPA."""
     cols = ["game_id", "play_id", "season", "week", "season_type", "posteam", "defteam", "play_type", "epa",
             "two_point_attempt", "qb_scramble", "aborted_play", "down", "ydstogo", "yardline_100",
@@ -53,11 +53,14 @@ def runs() -> pl.DataFrame:
             & (c("aborted_play").fill_null(0) == 0)
             & (c("qb_scramble").fill_null(0) == 0)
         )
+        p = p.with_columns(play_id=c("play_id").cast(pl.Float64), season=c("season").cast(pl.Int32))
+        if not box_held:  # not recorded before 2016 (the third reading)
+            out.append(p.with_columns(box=pl.lit(None, pl.Int32)))
+            continue
         box = raw("participation", s, ["nflverse_game_id", "play_id", "defenders_in_box"])
         box = box.select(
             game_id="nflverse_game_id", play_id=c("play_id").cast(pl.Float64), box=c("defenders_in_box")
         ).unique(["game_id", "play_id"])
-        p = p.with_columns(play_id=c("play_id").cast(pl.Float64), season=c("season").cast(pl.Int32))
         out.append(p.join(box, on=["game_id", "play_id"], how="left"))
     x = pl.concat(out, how="diagonal_relaxed").rename({"rusher_player_id": "pid", "posteam": "team"})
     x = x.join(backs(), on=["pid", "season"])
@@ -70,7 +73,7 @@ def runs() -> pl.DataFrame:
         .otherwise(c("box").clip(6, 9).cast(pl.Int32).cast(pl.String)),
         short=(c("yardline_100") <= 3) | ((c("down") >= 3) & (c("ydstogo") <= 2)),
     )
-    return situation(x)
+    return situation(x) if box_held else situation(x, ("d", "tg", "yl"))
 
 
 def situation(x: pl.DataFrame, keys=("d", "tg", "yl", "bx")) -> pl.DataFrame:

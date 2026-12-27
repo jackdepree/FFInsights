@@ -5,9 +5,13 @@ keeps paying him the whole run, so under the best supported credit James Conner 
 2021-2024. The free data is too thin to settle it either way: next season's points a run are mostly
 noise.
 
-**One thing leans the CEO's way.** Of the lasting differences between backs' runs, only about a fifth
-follows the back (0.20, range 0.00 to 0.40). The rest goes with the team: line, scheme, quarterback,
-schedule.
+**With 26 seasons (1999-2024, added later) the answer is firmer:** the gap adds nothing beside the
+whole run (-0.18, range -0.40 to +0.05), while the whole run carries (+0.54, +0.34 to +0.72). See the
+last section.
+
+**Corrected:** this page first said only about a fifth of the lasting difference between backs follows
+the back. That mixes seasons far apart. Between back-to-back seasons it is about half (0.49, range 0.33
+to 0.61, looked at afterwards).
 
 **Say this first:** one season on its own reverses. For 2022, the gap's weight beside the whole run
 is -1.11 (-2.13 to -0.11). It is one of eight small seasons, and leaving it out gives +0.29 (-0.18 to
@@ -67,7 +71,8 @@ From one back's seasons on different teams (the back) against two backs on the s
 team), situation held ([`share.txt`](share.txt)). Made-up draws recover a planted share within 0.25
 in 88% or more.
 
-**Back's share of the lasting differences: 0.20 (0.00 to 0.40).**
+**Back's share of the lasting differences: 0.20 (0.00 to 0.40).** It depends strongly on how far apart
+the seasons are (see the last section), so don't quote it alone.
 
 - It is a share of the differences between backs that last, not of each run's points.
 - It probably leans low: the back's part must survive years and a move, while the team's part is
@@ -142,3 +147,42 @@ of why coaches swap.
 
 Short-yardage runs say the least about who a back is next season, though no row here is shown to
 differ from zero.
+
+## Third reading: more seasons, 1999-2015 (run last)
+Asked for the CEO's bigger sample. Play-by-play has every needed column back to 1999. Box count isn't
+recorded then, so 2016-2024 was rerun without it too. Rules committed before any older-era answer;
+the pass mark didn't change ([`era.py`](era.py), [`era.txt`](era.txt)).
+
+**Planted first** ([`era_planted.txt`](era_planted.txt)): at the 1% size the sharper test now finds the
+gap's effect 80% of the time in 1999-2015, and 94% pooled (62% before). Movers alone (28% pooled) and
+the season-by-season forecast (26%) **still can't be seen** and stay closed.
+
+| Weight on next season, beside each other (95%) | Season pairs | Gap to teammates | Whole run |
+|---|---|---|---|
+| 1999-2015 | 808 | -0.22 (-0.48 to +0.05) | +0.57 (+0.33 to +0.79) |
+| 2016-2024, box dropped | 426 | +0.11 (-0.32 to +0.54) | +0.37 (-0.06 to +0.76) |
+| **Pooled** | 1,286 | **-0.18 (-0.40 to +0.05)** | **+0.54 (+0.34 to +0.72)** |
+
+- **Not shown in either era or pooled.** Neither era reverses as a whole.
+- The pooled range is **47% narrower** than 2016-2024 alone.
+- Alone, pooled: whole run +0.45 (+0.27 to +0.63), gap +0.23 (+0.00 to +0.47).
+- Dropping box count barely moved 2016-2024 (+0.11 both ways).
+- Single seasons that reverse with their range below zero: 2001, 2004, 2009 (and 2022). Small years.
+
+**The back's share, and why it moved.** By the rule set for it: 0.33 (0.15 to 0.50) in 1999-2015,
+0.15 (0.00 to 0.36) in 2016-2024, 0.09 (0.00 to 0.26) pooled. Pooled sits under both eras because
+pooling adds many pairs of seasons far apart, and those share nothing. Looked at afterwards
+([`share_apart.txt`](share_apart.txt)), share by the gap between a back's two seasons, on different
+teams:
+
+| | Next season | 2-3 seasons | 4 or more |
+|---|---|---|---|
+| 1999-2015 | 0.56 (0.37 to 0.72) | 0.45 (0.30 to 0.61) | 0.06 (0.00 to 0.32) |
+| 2016-2024 | 0.35 (0.00 to 0.57) | 0.00 (0.00 to 0.08) | 0.31 (0.00 to 0.59) |
+| Pooled | 0.49 (0.33 to 0.61) | 0.21 (0.00 to 0.37) | 0.00 (0.00 to 0.06) |
+
+So: **right after a move, about half of what sets backs apart goes with the back; it fades as years
+pass.** 2016-2024 alone is too thin to say.
+
+- The separate rebuild matches the weights and shares ([`rebuild_era.py`](rebuild_era.py)).
+- Not extended: the lead-back-out design (snap counts start in 2012) and the 2021-2024 ranking.

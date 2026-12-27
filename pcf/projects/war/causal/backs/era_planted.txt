@@ -1,0 +1,18 @@
+
+## 1999-2015: stints 2569, play sd 0.825
+planted nothing            found: sharper 3%, movers 1%, forecast 1%
+planted 1%                 found: sharper 80%, movers 18%, forecast 17%
+planted 1% (spread backs)  found: sharper 83%, movers 20%, forecast 15%
+planted 3%                 found: sharper 100%, movers 40%, forecast 55%
+
+## 2016-2024: stints 1409, play sd 0.763
+planted nothing            found: sharper 5%, movers 4%
+planted 1%                 found: sharper 62%, movers 22%
+planted 1% (spread backs)  found: sharper 66%, movers 18%
+planted 3%                 found: sharper 94%, movers 39%
+
+## pooled: stints 3978, play sd 0.805
+planted nothing            found: sharper 3%, movers 2%, forecast 0%
+planted 1%                 found: sharper 94%, movers 28%, forecast 26%
+planted 1% (spread backs)  found: sharper 95%, movers 30%, forecast 26%
+planted 3%                 found: sharper 100%, movers 63%, forecast 78%
