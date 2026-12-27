@@ -1,0 +1,14 @@
+Run plays in cells with him both on and off: 86,194 rows, 251 deep and 544 ordinary man-seasons; man-games 7,580 (2,626 deep). Off share: deep 0.33, ordinary 0.44
+
+## box: planted -0.08 found 100%; false alarms 4%; shuffled labels average -0.0003, spread 0.0115
+Deciding: -0.014 (-0.034 to +0.006)  (deep threats' on less off +0.010, ordinary men's +0.024); beats 175 of 200 shuffled
+By season: 2017 +0.007 (-0.035 to +0.049); 2018 -0.036 (-0.101 to +0.029); 2019 -0.018 (-0.068 to +0.032); 2020 -0.028 (-0.093 to +0.038); 2021 +0.008 (-0.043 to +0.059); 2022 +0.020 (-0.030 to +0.070); 2023 -0.034 (-0.091 to +0.023); 2024 -0.043 (-0.092 to +0.005)
+Not held (same man and game only): -0.039 (-0.077 to -0.001)
+All plays, held: -0.026 (-0.041 to -0.011)
+
+## yds: planted +0.10 found 40%; false alarms 6%; shuffled labels average +0.0093, spread 0.0791
+CAN'T SEE IT: not opened.
+
+## Fake outcomes (should be near zero)
+togo: -0.036 (-0.154 to +0.081)
+xpass: +0.012 (+0.006 to +0.018)
