@@ -34,3 +34,18 @@ The odds in a row aren't all for the same claim: the limits side changed the pas
 
 ## Was the debate worth it?
 It found one hole in WAR that no test or review had caught, corrected both sides on the code, and killed the best-case side's own main idea before any test was spent on it. The new hole came from the limits side, in round 3, when it was told to propose something for offense. Next time, ask both sides to read the code for what a model leaves out. Score the odds once the tests are in.
+
+## The first three tests, reviewed (Opus, 2026-12-26)
+Write-up and rules: `TESTS.md`, `TESTS_RULES.md` on `claude/debate-tests-bb9063` (not merged yet).
+
+| Idea | The session's result | After my check |
+|---|---|---|
+| **I1523, backs' catches** | Weekly error +0.03% (-0.03 to +0.10), a tie; the roster-change test can't see it (+0.49 points, -0.39 to +1.40) | Stands. No forecast gain. 2018 reads 3.4% worse, below zero with season-weeks resampled (-4.6 to -2.3), which is how version 6 was judged: so it shouldn't go into the weekly forecast. Player values are a separate choice |
+| **I1524, one payment** | Can't see it | Stands. The -14 points on roster changes is mostly 2022, from a sizing rule that switched itself off (F1523) |
+| **I1522, hurries** | Passes, +2.75% (+1.16 to +4.44) | **Overturned: a tie.** The test pooled defensive ends with tackles. With each man set against his own position: **+0.60% (-0.40 to +1.63)**; ends +0.78 (-0.94 to +2.35), inside men +1.19 (-0.25 to +2.48). Hurries mostly said who plays end ([`hurry_positions.py`](hurry_positions.py)) |
+
+- **The same trap as F1192:** edge and inside men mixed. Any test on "linemen" must hold the position.
+- **A side reading, not a verdict:** the back credited whole reads +3.85 points on roster changes (+2.20 to +5.45), better than half. It leans toward the CEO's view that a checkdown is mostly the back's (H387), but it was seen after the fact.
+- **Scoring the odds:** hurries, best case 70%, limits 65%, Opus 60%: all three wrong. Backs do no harm (85%): held on the weekly error only. One payment does no harm (75% to 85%): no verdict.
+
+**WAR version 6** (opponent for defenses only) checked from the saved files and merged into local main: offense and every player's value equal version 5's; defense +9.60% (+7.50 to +11.59), 2021-2024. A game margin built from it only ties (+0.27%, -1.08 to +1.59).
