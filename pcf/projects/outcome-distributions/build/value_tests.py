@@ -1,7 +1,7 @@
 """H287, I1061, I1078 and the salary model on real salaries 2014-2021 (bets: BUILD_BETS.md).
 
-    uv run python projects/outcome-distributions/build/value_tests.py power
-    uv run python projects/outcome-distributions/build/value_tests.py real
+uv run python projects/outcome-distributions/build/value_tests.py power
+uv run python projects/outcome-distributions/build/value_tests.py real
 """
 
 from __future__ import annotations
@@ -17,8 +17,12 @@ from pcf.composites.outcome_distributions.ranges import LEVELS, fit_q
 
 c = pl.col
 COPIES = 19
-CURVE = {"QB": (8000, 5000, 10), "RB": (9000, 4000, 12), "WR": (9000, 3500, 18),
-         "TE": (7000, 3000, 8)}
+CURVE = {
+    "QB": (8000, 5000, 10),
+    "RB": (9000, 4000, 12),
+    "WR": (9000, 3500, 18),
+    "TE": (7000, 3000, 8),
+}
 
 
 def say(text: str) -> None:
@@ -30,8 +34,10 @@ def boot(stat, groups: np.ndarray, reps: int = 2000) -> tuple[float, float]:
     """90% interval of stat(row indices), resampling whole groups."""
     rng = np.random.default_rng(0)
     ids = [np.flatnonzero(groups == g) for g in np.unique(groups)]
-    got = [stat(np.concatenate([ids[i] for i in rng.integers(len(ids), size=len(ids))]))
-           for _ in range(reps)]
+    got = [
+        stat(np.concatenate([ids[i] for i in rng.integers(len(ids), size=len(ids))]))
+        for _ in range(reps)
+    ]
     return tuple(np.quantile(got, [0.05, 0.95]))
 
 
@@ -41,8 +47,9 @@ def qbs(d: pl.DataFrame, players: pl.DataFrame) -> pl.DataFrame:
     this season: the flag, its parts and what his salary implied."""
     allowed = players.group_by("season", "week", "opponent").agg(yards=c("passing_yards").sum())
     allowed = allowed.sort("opponent", "season", "week").with_columns(
-        to_date=(c("yards").cum_sum().shift(1) / (c("yards").cum_count() - 1))
-        .over("opponent", "season")
+        to_date=(c("yards").cum_sum().shift(1) / (c("yards").cum_count() - 1)).over(
+            "opponent", "season"
+        )
     )
     allowed = allowed.with_columns(
         place=c("to_date").rank("ordinal", descending=True).over("season", "week")
@@ -55,9 +62,12 @@ def qbs(d: pl.DataFrame, players: pl.DataFrame) -> pl.DataFrame:
         last3=c("points").shift(1).rolling_mean(3).over(over),
         before=c("salary").shift(3).over(over),
     )
-    q = q.join(allowed.select("season", "week", "opponent", "place"),
-               left_on=["season", "week", "opp"], right_on=["season", "week", "opponent"],
-               how="left")
+    q = q.join(
+        allowed.select("season", "week", "opponent", "place"),
+        left_on=["season", "week", "opp"],
+        right_on=["season", "week", "opponent"],
+        how="left",
+    )
     q = q.sort("salary", "gid", descending=[True, False]).unique(["week_id", "team"], keep="first")
     q = q.filter(c("games") >= 3).sort("week_id", "gid")
     q = q.with_columns(
@@ -106,8 +116,9 @@ def shuffled(values: np.ndarray, week: np.ndarray, seed: int) -> np.ndarray:
 def range_loss(q: pl.DataFrame, y: np.ndarray, part: np.ndarray | None) -> np.ndarray:
     """Range score of q10/q50/q90 lines of points on salary (and `part`), each season from earlier
     seasons; NaN for 2014."""
-    x = np.column_stack([np.ones(q.height), q["ksal"].to_numpy()]
-                        + ([] if part is None else [part.astype(float)]))
+    x = np.column_stack(
+        [np.ones(q.height), q["ksal"].to_numpy()] + ([] if part is None else [part.astype(float)])
+    )
     season = q["season"].to_numpy()
     out = np.full(q.height, np.nan)
     for s in np.unique(season)[1:]:
@@ -135,9 +146,11 @@ def part_gain(q: pl.DataFrame, y: np.ndarray, part: np.ndarray, base: np.ndarray
 
 # ------------------------------------------------------------------ FanDuel
 def band(q: pl.DataFrame) -> np.ndarray:
-    return q.select(
-        pl.struct("week_id", "position", (c("salary") // 500)).rank("dense")
-    ).to_series().to_numpy()
+    return (
+        q.select(pl.struct("week_id", "position", (c("salary") // 500)).rank("dense"))
+        .to_series()
+        .to_numpy()
+    )
 
 
 def gap(q: pl.DataFrame) -> np.ndarray:
@@ -151,8 +164,9 @@ def gap(q: pl.DataFrame) -> np.ndarray:
     return out
 
 
-def sq_gain(q: pl.DataFrame, base_cols: list[str], add_cols: list[str], y: np.ndarray,
-            seasons) -> tuple:
+def sq_gain(
+    q: pl.DataFrame, base_cols: list[str], add_cols: list[str], y: np.ndarray, seasons
+) -> tuple:
     g = q.with_columns(points=pl.Series(y))
     a, b = S.walk_ols(g, base_cols), S.walk_ols(g, add_cols)
     ok = np.isin(g["season"].to_numpy(), list(seasons)) & ~np.isnan(a) & ~np.isnan(b)
@@ -172,7 +186,8 @@ def gap_coefficient(q: pl.DataFrame, y: np.ndarray, g: np.ndarray) -> float:
     for pos in C.POSITIONS:
         at = (q["position"].to_numpy() == pos) & q["team_total"].is_not_null().to_numpy()
         x = np.column_stack(
-            [np.ones(at.sum())] + [q[k].fill_null(0).to_numpy()[at] for k in BASE] + [g[at] / 500])
+            [np.ones(at.sum())] + [q[k].fill_null(0).to_numpy()[at] for k in BASE] + [g[at] / 500]
+        )
         out += np.linalg.lstsq(x, y[at], rcond=None)[0][-1] * at.sum()
         n += at.sum()
     return out / n
@@ -182,8 +197,11 @@ BASE = ["ksal", "last8", "new", "team_total"]
 
 
 def fd_rows(d: pl.DataFrame) -> pl.DataFrame:
-    return d.filter(c("played") & (c("fd") > 0)).with_columns(kfd=c("fd") / 1000).sort(
-        "week_id", "gid")
+    return (
+        d.filter(c("played") & (c("fd") > 0))
+        .with_columns(kfd=c("fd") / 1000)
+        .sort("week_id", "gid")
+    )
 
 
 def moved_fd(q: pl.DataFrame, seed: int) -> np.ndarray:
@@ -194,7 +212,8 @@ def moved_fd(q: pl.DataFrame, seed: int) -> np.ndarray:
 def salary_frame(d: pl.DataFrame) -> pl.DataFrame:
     """Listed rows (played or not: a price is set before the game)."""
     d = d.sort("gid", "season", "week").with_columns(
-        earlier=(c("gid").cum_count().over("gid") - 1).clip(0, 32).cast(pl.Float64))
+        earlier=(c("gid").cum_count().over("gid") - 1).clip(0, 32).cast(pl.Float64)
+    )
     d = d.with_columns(
         lrank=c("last8").rank("ordinal", descending=True).over("week_id", "position"),
         erank=c("ecr_rank").rank("ordinal").over("week_id", "position"),
@@ -230,10 +249,14 @@ def salary_model(d: pl.DataFrame) -> None:
         pred[test] = m.predict(x[test])
     price = pl.lit(None, dtype=pl.Float64)
     for p, (top, floor, k) in CURVE.items():
-        price = pl.when(c("position") == p).then(
-            floor + (top - floor) * (-(c("erank").cast(pl.Float64) - 1) / k).exp()).otherwise(price)
+        price = (
+            pl.when(c("position") == p)
+            .then(floor + (top - floor) * (-(c("erank").cast(pl.Float64) - 1) / k).exp())
+            .otherwise(price)
+        )
     got = s.with_columns(model=pl.Series(pred), curve=price).filter(
-        (c("season") == 2021) & c("erank").is_not_null() & c("model").is_not_nan())
+        (c("season") == 2021) & c("erank").is_not_null() & c("model").is_not_nan()
+    )
     y = got["salary"].to_numpy()
     a, b = (np.abs(got[n].to_numpy() - y) for n in ("curve", "model"))
     w = got["week_id"].to_numpy()
@@ -242,19 +265,28 @@ def salary_model(d: pl.DataFrame) -> None:
         return 100 * (a[i].sum() - b[i].sum()) / a[i].sum()
 
     lo, hi = boot(stat, w)
-    say(f"salary model, 2021, {got.height} listed players with an ECR rank: mean miss curve "
+    say(
+        f"salary model, 2021, {got.height} listed players with an ECR rank: mean miss curve "
         f"${a.mean():.0f}, lasso ${b.mean():.0f}; lasso misses by {stat(np.arange(len(a))):.1f}% less "
-        f"({lo:.1f} to {hi:.1f})")
-    say("  by position: " + ", ".join(
-        f"{p} ${a[got['position'].to_numpy() == p].mean():.0f} vs "
-        f"${b[got['position'].to_numpy() == p].mean():.0f}" for p in C.POSITIONS))
+        f"({lo:.1f} to {hi:.1f})"
+    )
+    say(
+        "  by position: "
+        + ", ".join(
+            f"{p} ${a[got['position'].to_numpy() == p].mean():.0f} vs "
+            f"${b[got['position'].to_numpy() == p].mean():.0f}"
+            for p in C.POSITIONS
+        )
+    )
 
 
 # ------------------------------------------------------------------ runs
 def power(d, players) -> None:
     q = qbs(d, players)
-    say(f"H287: {q.height} QB-weeks, {int(q['flag'].sum())} flagged; parts hot "
-        f"{int(q['hot'].sum())}, soft {int(q['soft'].sum())}, lag {int(q['lag'].sum())}")
+    say(
+        f"H287: {q.height} QB-weeks, {int(q['flag'].sum())} flagged; parts hot "
+        f"{int(q['hot'].sum())}, soft {int(q['soft'].sum())}, lag {int(q['lag'].sum())}"
+    )
     flag, resid = q["flag"].to_numpy(), q["resid"].to_numpy()
     week = q["week_id"].to_numpy()
     for plant in (0.0, 1.0, 2.0, 3.0):
@@ -263,8 +295,10 @@ def power(d, players) -> None:
             f = shuffled(flag, week, seed)
             got.append(flag_gap(q, f, resid + plant * f)[:3])
         x = np.array(got)
-        say(f"  planted +{plant} on shuffled flags: mean gap {x[:, 0].mean():+.2f}, interval above "
-            f"zero in {100 * (x[:, 1] > 0).mean():.0f}% of 100 worlds")
+        say(
+            f"  planted +{plant} on shuffled flags: mean gap {x[:, 0].mean():+.2f}, interval above "
+            f"zero in {100 * (x[:, 1] > 0).mean():.0f}% of 100 worlds"
+        )
     say("I1061: a part planted +3 points, shuffled within week")
     pts = q["points"].to_numpy()
     base_world = shuffled(pts, week, 3)
@@ -279,13 +313,19 @@ def power(d, players) -> None:
     fake = f.with_columns(kfd=pl.Series(moved_fd(f, 1))).with_columns(fd=c("kfd") * 1000)
     g = gap(fake)
     y = f["points"].to_numpy().astype(float)
-    say(f"  nothing planted (FanDuel swapped): {gap_coefficient(fake, y, g):+.3f} points per $500; "
+    say(
+        f"  nothing planted (FanDuel swapped): {gap_coefficient(fake, y, g):+.3f} points per $500; "
         "gain {:+.2f}% ({:+.2f} to {:+.2f})".format(
-            *sq_gain(fake, BASE, [*BASE, "kfd"], y, range(2016, 2022))[:3]))
+            *sq_gain(fake, BASE, [*BASE, "kfd"], y, range(2016, 2022))[:3]
+        )
+    )
     planted = y + 0.4 * g / 500
-    say(f"  planted +0.4 per $500: {gap_coefficient(fake, planted, g):+.3f} points per $500; gain "
+    say(
+        f"  planted +0.4 per $500: {gap_coefficient(fake, planted, g):+.3f} points per $500; gain "
         "{:+.2f}% ({:+.2f} to {:+.2f})".format(
-            *sq_gain(fake, BASE, [*BASE, "kfd"], planted, range(2016, 2022))[:3]))
+            *sq_gain(fake, BASE, [*BASE, "kfd"], planted, range(2016, 2022))[:3]
+        )
+    )
 
 
 def real(d, players) -> None:
@@ -293,12 +333,18 @@ def real(d, players) -> None:
     flag, resid = q["flag"].to_numpy(), q["resid"].to_numpy()
     week = q["week_id"].to_numpy()
     g, lo, hi, n, m = flag_gap(q, flag, resid)
-    say(f"H287: flagged QB-weeks {n}, others {m}: {g:+.2f} points against what salary implies "
-        f"({lo:+.2f} to {hi:+.2f}); flagged mean {np.nanmean(resid[flag]):+.2f}")
-    say("  by season: " + ", ".join(
-        f"{s} {np.nanmean(resid[flag & (q['season'].to_numpy() == s)]):+.1f} (n "
-        f"{int((flag & (q['season'].to_numpy() == s)).sum())})"
-        for s in np.unique(q["season"].to_numpy())))
+    say(
+        f"H287: flagged QB-weeks {n}, others {m}: {g:+.2f} points against what salary implies "
+        f"({lo:+.2f} to {hi:+.2f}); flagged mean {np.nanmean(resid[flag]):+.2f}"
+    )
+    say(
+        "  by season: "
+        + ", ".join(
+            f"{s} {np.nanmean(resid[flag & (q['season'].to_numpy() == s)]):+.1f} (n "
+            f"{int((flag & (q['season'].to_numpy() == s)).sum())})"
+            for s in np.unique(q["season"].to_numpy())
+        )
+    )
     null = [flag_gap(q, shuffled(flag, week, s), resid)[0] for s in range(1, COPIES + 1)]
     say(f"  above {sum(g > v for v in null)}/{COPIES} shuffled flags (largest {max(null):+.2f})")
     lasso = C.frame().select("gsis_id", "game_id", "lasso")
@@ -318,21 +364,30 @@ def real(d, players) -> None:
         for s in range(1, COPIES + 1):
             x = range_loss(q, pts, shuffled(part, week, s))
             null.append(100 * np.nansum(base - x) / np.nansum(base))
-        say(f"  {name}: {g:+.2f}% ({lo:+.2f} to {hi:+.2f}), above {sum(g > v for v in null)}/"
-            f"{COPIES} shuffled (largest {max(null):+.2f}%)")
+        say(
+            f"  {name}: {g:+.2f}% ({lo:+.2f} to {hi:+.2f}), above {sum(g > v for v in null)}/"
+            f"{COPIES} shuffled (largest {max(null):+.2f}%)"
+        )
 
     f = fd_rows(d)
     y = f["points"].to_numpy().astype(float)
     cols = [*BASE, "kfd"]
     g, lo, hi, n = sq_gain(f, BASE, cols, y, range(2016, 2022))
-    null = [sq_gain(f.with_columns(kfd=pl.Series(moved_fd(f, s))), BASE, cols, y,
-                    range(2016, 2022))[0] for s in range(1, COPIES + 1)]
-    say(f"I1078: FanDuel added, squared error 2016-2021: {g:+.2f}% ({lo:+.2f} to {hi:+.2f}), rows "
-        f"{n}, above {sum(g > v for v in null)}/{COPIES} swaps (largest {max(null):+.2f}%)")
-    say("  by season: " + ", ".join(
-        f"{s} {sq_gain(f, BASE, cols, y, [s])[0]:+.2f}%" for s in range(2016, 2022)))
+    null = [
+        sq_gain(f.with_columns(kfd=pl.Series(moved_fd(f, s))), BASE, cols, y, range(2016, 2022))[0]
+        for s in range(1, COPIES + 1)
+    ]
+    say(
+        f"I1078: FanDuel added, squared error 2016-2021: {g:+.2f}% ({lo:+.2f} to {hi:+.2f}), rows "
+        f"{n}, above {sum(g > v for v in null)}/{COPIES} swaps (largest {max(null):+.2f}%)"
+    )
+    say(
+        "  by season: "
+        + ", ".join(f"{s} {sq_gain(f, BASE, cols, y, [s])[0]:+.2f}%" for s in range(2016, 2022))
+    )
     ours = f.join(lasso, on=["gsis_id", "game_id"], how="inner", maintain_order="left").filter(
-        c("lasso").is_not_null())
+        c("lasso").is_not_null()
+    )
     y = ours["points"].to_numpy().astype(float)
     g, lo, hi, n = sq_gain(ours, [*BASE, "lasso"], [*cols, "lasso"], y, [2020, 2021])
     say(f"  beside our projection 2020-21: {g:+.2f}% ({lo:+.2f} to {hi:+.2f}), rows {n}")

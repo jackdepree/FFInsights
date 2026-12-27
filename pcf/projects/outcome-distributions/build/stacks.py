@@ -207,10 +207,14 @@ def te_arms(ws: list[Week]) -> dict[str, list[dict]]:
     for w in ws:
         te = w.idx["TE"]
         order = te[np.argsort(-w.price[te], kind="stable")]
-        sets = {"expensive": set(order[:5]), "cheap": set(te[w.price[te] <= np.median(w.price[te])])}
+        sets = {
+            "expensive": set(order[:5]),
+            "cheap": set(te[w.price[te] <= np.median(w.price[te])]),
+        }
         pairs = {
-            arm: np.array([(q, t) for q in w.idx["QB"] for t in sorted(s)
-                           if w.team[t] == w.team[q]])
+            arm: np.array(
+                [(q, t) for q in w.idx["QB"] for t in sorted(s) if w.team[t] == w.team[q]]
+            )
             for arm, s in sets.items()
         }
         if any(len(p) == 0 for p in pairs.values()):
@@ -221,8 +225,15 @@ def te_arms(ws: list[Week]) -> dict[str, list[dict]]:
             lu = build(w, groups, DRAWN, np.random.default_rng([w.week, 31]))
             lu = lu[np.argsort(-w.mean[lu].sum(axis=1), kind="stable")[:BEST]]
             matched, sw, mask = swap(w, lu, [1])
-            arms[arm] = {"w": w, "best": lu, "base": matched, "sw": sw, "mask": mask,
-                         "field": field, "tes": sets[arm]}
+            arms[arm] = {
+                "w": w,
+                "best": lu,
+                "base": matched,
+                "sw": sw,
+                "mask": mask,
+                "field": field,
+                "tes": sets[arm],
+            }
         for arm in out:
             out[arm].append(arms[arm])
     return out
@@ -282,9 +293,11 @@ def te_world(prep: dict, seed: int, shock: float) -> list[np.ndarray]:
 
 
 def power_line(name: str, shock: float, x: np.ndarray) -> str:
-    return (f"  {name} shock {shock}: true effect {x[:, 0].mean():+6.1f}%, interval above zero in "
-            f"{100 * (x[:, 1] > 0).mean():3.0f}% of worlds, below in {100 * (x[:, 2] < 0).mean():3.0f}%, "
-            f"half-width {((x[:, 2] - x[:, 1]) / 2).mean():.1f}%")
+    return (
+        f"  {name} shock {shock}: true effect {x[:, 0].mean():+6.1f}%, interval above zero in "
+        f"{100 * (x[:, 1] > 0).mean():3.0f}% of worlds, below in {100 * (x[:, 2] < 0).mean():3.0f}%, "
+        f"half-width {((x[:, 2] - x[:, 1]) / 2).mean():.1f}%"
+    )
 
 
 def say(text: str) -> None:
@@ -296,8 +309,10 @@ def power_swap(ws, kind: str) -> None:
     prep = prepare(ws, kind)
     say(f"matched swap, QB + {kind}: {len(prep)} weeks, {WORLDS} worlds per shock")
     for shock in SHOCKS:
-        got = [effect(score(prep, [p["w"].world(100 + i, shock) for p in prep]), "top1")
-               for i in range(WORLDS)]
+        got = [
+            effect(score(prep, [p["w"].world(100 + i, shock) for p in prep]), "top1")
+            for i in range(WORLDS)
+        ]
         say(power_line(f"QB+{kind} top1", shock, np.array(got)))
 
 
@@ -321,20 +336,28 @@ def real_swap(ws, kind: str) -> None:
     s = score(prep, real_y)
     nulls = [score(prep, [p["w"].world(seed) for p in prep]) for seed in range(1, COPIES + 1)]
     season = np.array([p["w"].week // 100 for p in prep])
-    say(f"matched swap, QB + {kind}: {len(prep)} weeks, lineups with a match "
-        f"{100 * np.mean([len(p['base']) / BASES for p in prep]):.0f}%")
+    say(
+        f"matched swap, QB + {kind}: {len(prep)} weeks, lineups with a match "
+        f"{100 * np.mean([len(p['base']) / BASES for p in prep]):.0f}%"
+    )
     d = s["stack_pts"] - s["swap_pts"]
     lo, hi = block_interval(d, np.ones(len(d)), seed=0)
-    say(f"  mean points {s['stack_pts'].mean():.2f} vs {s['swap_pts'].mean():.2f}: {d.mean():+.2f} "
-        f"({lo:+.2f} to {hi:+.2f})")
+    say(
+        f"  mean points {s['stack_pts'].mean():.2f} vs {s['swap_pts'].mean():.2f}: {d.mean():+.2f} "
+        f"({lo:+.2f} to {hi:+.2f})"
+    )
     for name in TARGETS:
         e, a, b = effect(s, name)
         null = [effect(x, name)[0] for x in nulls]
-        say(f"  {name}: {100 * s[f'stack_{name}'].mean():.3f}% vs "
+        say(
+            f"  {name}: {100 * s[f'stack_{name}'].mean():.3f}% vs "
             f"{100 * s[f'swap_{name}'].mean():.3f}%, relative {e:+.1f}% ({a:+.1f} to {b:+.1f}), "
-            f"above {sum(e > v for v in null)}/{COPIES} null worlds (largest {max(null):+.1f}%)")
-        say("    by season: " + ", ".join(
-            f"{y} {effect(s, name, season == y)[0]:+.0f}%" for y in np.unique(season)))
+            f"above {sum(e > v for v in null)}/{COPIES} null worlds (largest {max(null):+.1f}%)"
+        )
+        say(
+            "    by season: "
+            + ", ".join(f"{y} {effect(s, name, season == y)[0]:+.0f}%" for y in np.unique(season))
+        )
 
 
 def real_te(ws) -> None:
@@ -345,19 +368,27 @@ def real_te(ws) -> None:
     say(f"H286: {len(season)} weeks")
     for name in TARGETS:
         e, lo, hi = arms_effect(a, b, name)
-        say(f"  {name}: cheap {100 * a[f'best_{name}'].mean():.3f}% vs expensive "
+        say(
+            f"  {name}: cheap {100 * a[f'best_{name}'].mean():.3f}% vs expensive "
             f"{100 * b[f'best_{name}'].mean():.3f}%, cheap minus expensive {e:+.1f}% relative "
-            f"({lo:+.1f} to {hi:+.1f})")
-        say("    by season: " + ", ".join(
-            f"{y} {arms_effect(a, b, name, season == y)[0]:+.0f}%" for y in np.unique(season)))
+            f"({lo:+.1f} to {hi:+.1f})"
+        )
+        say(
+            "    by season: "
+            + ", ".join(
+                f"{y} {arms_effect(a, b, name, season == y)[0]:+.0f}%" for y in np.unique(season)
+            )
+        )
         for arm, s in (("cheap", a), ("expensive", b)):
             e, lo, hi = effect(s, name)
             say(f"    {arm} against its own matched swap: {e:+.1f}% ({lo:+.1f} to {hi:+.1f})")
     d = a["best_top1"]
     pts = [p["w"].mean[p["best"]].sum(axis=1).mean() for p in prep["cheap"]]
     pts2 = [p["w"].mean[p["best"]].sum(axis=1).mean() for p in prep["expensive"]]
-    say(f"  projected points of the best lineups: cheap {np.mean(pts):.2f}, expensive "
-        f"{np.mean(pts2):.2f} ({len(d)} weeks)")
+    say(
+        f"  projected points of the best lineups: cheap {np.mean(pts):.2f}, expensive "
+        f"{np.mean(pts2):.2f} ({len(d)} weeks)"
+    )
 
 
 if __name__ == "__main__":

@@ -14,9 +14,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PCF = HERE.parents[2]
 MAIN = os.environ.get("PCF_DATA_DIR", "C:/Users/jacka/Documents/GitHub/FFInsights/pcf/data")
-for stream in (sys.stdout, sys.stderr):
-    stream.reconfigure(encoding="utf-8")
-
 import numpy as np
 import polars as pl
 
@@ -24,6 +21,9 @@ from pcf.composites.outcome_distributions import ranges
 from pcf.data.gateway import END_OF_TIME, Gateway, TableSource, stored_outputs
 from pcf.validation.compare import block_interval
 from pcf.validation.splits import steps
+
+for stream in (sys.stdout, sys.stderr):
+    stream.reconfigure(encoding="utf-8")
 
 c = pl.col
 KEYS = ["gsis_id", "game_id"]
@@ -85,9 +85,7 @@ def build() -> pl.DataFrame:
     st = st.select(*KEYS, y=((c("fantasy_points") + c("fantasy_points_ppr")) / 2))
     roster = pg.select(*KEYS, "team", "position", "full_name")
     tg = view.table("team_game", seasons=SEASONS)
-    sched = tg.select(
-        "game_id", "team", "opponent", "season", "week", "kickoff", "game_type"
-    )
+    sched = tg.select("game_id", "team", "opponent", "season", "week", "kickoff", "game_type")
     f = f.join(roster, on=KEYS, how="left").join(sched, on=["game_id", "team"], how="left")
     f = f.filter((c("game_type") == "REG") & c("position").is_in(POSITIONS))
     f = f.join(st, on=KEYS, how="left").with_columns(week_id=c("season") * 100 + c("week"))
@@ -105,9 +103,7 @@ def build() -> pl.DataFrame:
     day = c("kickoff").dt.convert_time_zone("America/New_York").dt.weekday()
     f = f.with_columns(
         scoring=(
-            c("ecr_rank").is_not_null()
-            & (c("ecr_known_at") <= c("moment"))
-            & day.is_in([7, 1])
+            c("ecr_rank").is_not_null() & (c("ecr_known_at") <= c("moment")) & day.is_in([7, 1])
         ).fill_null(False)
     ).drop("ecr_known_at", "as_of_lasso", "as_of_r1", "as_of_ecr_blend")
 
@@ -151,12 +147,16 @@ def scoring_keys(f: pl.DataFrame) -> pl.DataFrame:
 def gain(a: pl.DataFrame, b: pl.DataFrame, value: str = "loss") -> dict:
     """a against b on the rows both have (% of b's score a removes), resampling whole weeks,
     with each season's gain."""
-    j = a.select(*KEYS, "week_id", "season", value).join(
-        b.select(*KEYS, other=value), on=KEYS, how="inner"
-    ).drop_nulls([value, "other"])
-    per = j.group_by("week_id").agg(
-        d=(c("other") - c(value)).sum(), n=pl.len(), base=c("other").sum()
-    ).sort("week_id")
+    j = (
+        a.select(*KEYS, "week_id", "season", value)
+        .join(b.select(*KEYS, other=value), on=KEYS, how="inner")
+        .drop_nulls([value, "other"])
+    )
+    per = (
+        j.group_by("week_id")
+        .agg(d=(c("other") - c(value)).sum(), n=pl.len(), base=c("other").sum())
+        .sort("week_id")
+    )
     d, n = per["d"].to_numpy(), per["n"].to_numpy().astype(float)
     lo, hi = block_interval(d, n, seed=0)
     base = per["base"].sum() / n.sum()

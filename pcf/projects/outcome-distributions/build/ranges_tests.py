@@ -52,16 +52,19 @@ def three(f: pl.DataFrame, model: str, target: str = "y") -> dict[str, pl.DataFr
 
 
 # ------------------------------------------------------------------ worlds
-def swapped_misses(f: pl.DataFrame, model: str, seed: int, width: float = 0.0,
-                   below: bool = False) -> pl.DataFrame:
+def swapped_misses(
+    f: pl.DataFrame, model: str, seed: int, width: float = 0.0, below: bool = False
+) -> pl.DataFrame:
     """Each played row's miss swapped with another's of the same week, position and tier (nothing
     planted). `width` > 0 then stretches it by exp(width * z), z the within-tier spread of the
     square root of the projection: an effect a smooth line can follow and tier steps can't."""
     rng = np.random.default_rng(seed)
-    p = ranges.tiers(f.filter(c(model).is_not_null()).select(
-        *KEYS, "position", "week_id", "y", mean=c(model)))
-    p = p.filter(c("y").is_not_null()).with_columns(res=c("y") - c("mean"), _r=pl.Series(
-        rng.random(p.filter(c("y").is_not_null()).height)))
+    p = ranges.tiers(
+        f.filter(c(model).is_not_null()).select(*KEYS, "position", "week_id", "y", mean=c(model))
+    )
+    p = p.filter(c("y").is_not_null()).with_columns(
+        res=c("y") - c("mean"), _r=pl.Series(rng.random(p.filter(c("y").is_not_null()).height))
+    )
     group = ["week_id", "position", "tier"]
     p = p.sort(*group, *KEYS)
     moved = p.sort(*group, "_r")["res"]
@@ -72,8 +75,11 @@ def swapped_misses(f: pl.DataFrame, model: str, seed: int, width: float = 0.0,
     if below:
         z = pl.when(c("tier") > ranges.TOP).then(z).otherwise(0.0)
     p = p.with_columns(yy=c("mean") + c("res") * (width * z).exp())
-    return f.join(p.select(*KEYS, "yy"), on=KEYS, how="left", maintain_order="left").with_columns(
-        y=c("yy")).drop("yy")
+    return (
+        f.join(p.select(*KEYS, "yy"), on=KEYS, how="left", maintain_order="left")
+        .with_columns(y=c("yy"))
+        .drop("yy")
+    )
 
 
 def tied_world(f: pl.DataFrame, model: str, seed: int, size: float) -> pl.DataFrame:
@@ -96,15 +102,21 @@ def below_and_split(f: pl.DataFrame, label: str, keys: pl.DataFrame, models=MODE
             got = {k: on(v, keys, seasons) for k, v in r.items()}
             if not got["tiers"].height:
                 continue
-            C.show(f"  {label}{model} {name} split vs tiers, below top 30",
-                   C.gain(on(got["split"], keys, tiers=[3, 4]), on(got["tiers"], keys, tiers=[3, 4])),
-                   f", cover split {C.cover(on(got['split'], keys, tiers=[3, 4])):.3f}")
-            C.show(f"  {label}{model} {name} smooth vs tiers, top 30",
-                   C.gain(on(got["smooth"], keys, tiers=[1, 2]), on(got["tiers"], keys, tiers=[1, 2])))
-            C.show(f"  {label}{model} {name} I1031 split vs smooth, all rows",
-                   C.gain(got["split"], got["smooth"]),
-                   f", cover split {C.cover(got['split']):.3f} smooth {C.cover(got['smooth']):.3f} "
-                   f"tiers {C.cover(got['tiers']):.3f}")
+            C.show(
+                f"  {label}{model} {name} split vs tiers, below top 30",
+                C.gain(on(got["split"], keys, tiers=[3, 4]), on(got["tiers"], keys, tiers=[3, 4])),
+                f", cover split {C.cover(on(got['split'], keys, tiers=[3, 4])):.3f}",
+            )
+            C.show(
+                f"  {label}{model} {name} smooth vs tiers, top 30",
+                C.gain(on(got["smooth"], keys, tiers=[1, 2]), on(got["tiers"], keys, tiers=[1, 2])),
+            )
+            C.show(
+                f"  {label}{model} {name} I1031 split vs smooth, all rows",
+                C.gain(got["split"], got["smooth"]),
+                f", cover split {C.cover(got['split']):.3f} smooth {C.cover(got['smooth']):.3f} "
+                f"tiers {C.cover(got['tiers']):.3f}",
+            )
 
 
 def listed_keys(f: pl.DataFrame) -> pl.DataFrame:
@@ -124,8 +136,11 @@ def allin_test(f: pl.DataFrame, label: str, model: str = "lasso", chance: str = 
         a, b = got.filter(c("season").is_in(seasons)), base.filter(c("season").is_in(seasons))
         g = C.gain(a, b)
         out[name] = (g, C.cover(a))
-        C.show(f"  {label}{model} {name} all-in vs tiers, every listed player", g,
-               f", cover all-in {C.cover(a):.3f} tiers {C.cover(b):.3f}")
+        C.show(
+            f"  {label}{model} {name} all-in vs tiers, every listed player",
+            g,
+            f", cover all-in {C.cover(a):.3f} tiers {C.cover(b):.3f}",
+        )
     return out
 
 
@@ -146,8 +161,11 @@ def tdshare_test(f: pl.DataFrame, model: str, keys: pl.DataFrame, copies: int = 
             x = ranges.scored(ranges.smooth_ranges(sh.drop("_r", "_i"), TEST, ("tdshare",)))
             null.append(C.gain(on(x, k, seasons), b)["gain"])
         g = C.gain(a, b)
-        C.show(f"  I1017 {model} QB {name} with touchdown share", g,
-               f", beats {sum(g['gain'] > v for v in null)}/{copies} copies (largest {max(null):+.2f}%)")
+        C.show(
+            f"  I1017 {model} QB {name} with touchdown share",
+            g,
+            f", beats {sum(g['gain'] > v for v in null)}/{copies} copies (largest {max(null):+.2f}%)",
+        )
 
 
 def pin(y, q, tau):
@@ -159,17 +177,24 @@ def tail_test(f: pl.DataFrame, model: str, keys: pl.DataFrame) -> None:
     d = d.join(keys, on=KEYS, how="semi").filter(c("y").is_not_null())
     y = d["y"].to_numpy()
     for name, a, b in (("fitted", "q95", "q99"), ("counted", "q95c", "q99c")):
-        d = d.with_columns(pl.Series(
-            f"l_{name}", (pin(y, d[a].to_numpy(), 0.95) + pin(y, d[b].to_numpy(), 0.99)) / 2))
+        d = d.with_columns(
+            pl.Series(
+                f"l_{name}", (pin(y, d[a].to_numpy(), 0.95) + pin(y, d[b].to_numpy(), 0.99)) / 2
+            )
+        )
     for name, seasons in (("2020-21", EARLY), ("2022-24", LATE)):
         x = d.filter(c("season").is_in(seasons))
         share = [float(np.mean(x["y"].to_numpy() <= x[n].to_numpy())) for n in ("q95", "q99")]
-        C.show(f"  I1018 {model} {name} fitted tail vs counted (q95+q99)",
-               C.gain(x.rename({"l_fitted": "loss"}), x.rename({"l_counted": "loss"})),
-               f", share at or below q95 {share[0]:.3f}, q99 {share[1]:.3f}")
+        C.show(
+            f"  I1018 {model} {name} fitted tail vs counted (q95+q99)",
+            C.gain(x.rename({"l_fitted": "loss"}), x.rename({"l_counted": "loss"})),
+            f", share at or below q95 {share[0]:.3f}, q99 {share[1]:.3f}",
+        )
     dud = d.filter(c("season").is_in(TEST))
-    say(f"  dud/boom {model}: mean predicted dud {dud['p_dud'].mean():.3f}, boom "
-        f"{dud['p_boom'].mean():.3f}")
+    say(
+        f"  dud/boom {model}: mean predicted dud {dud['p_dud'].mean():.3f}, boom "
+        f"{dud['p_boom'].mean():.3f}"
+    )
 
 
 def pair_inputs(f: pl.DataFrame, model: str):
@@ -201,27 +226,36 @@ def totals_test(f: pl.DataFrame, model: str, keys: pl.DataFrame) -> None:
     for name, seasons in (("2020-21", EARLY), ("2022-24", LATE)):
         a = ranges.scored(tied.filter(c("season").is_in(seasons)).with_columns(season=c("season")))
         b = ranges.scored(indep.filter(c("season").is_in(seasons)))
-        C.show(f"  totals {model} {name} QB+receivers tied vs independent", C.gain(a, b),
-               f", cover tied {C.cover(a):.3f} independent {C.cover(b):.3f}")
+        C.show(
+            f"  totals {model} {name} QB+receivers tied vs independent",
+            C.gain(a, b),
+            f", cover tied {C.cover(a):.3f} independent {C.cover(b):.3f}",
+        )
 
 
-def ceiling_test(f: pl.DataFrame, model: str, keys: pl.DataFrame, copies: int = COPIES,
-                 label: str = "") -> None:
+def ceiling_test(
+    f: pl.DataFrame, model: str, keys: pl.DataFrame, copies: int = COPIES, label: str = ""
+) -> None:
     z, grids, roles, pairs, weeks = pair_inputs(f, model)
     us = ties.units(z, roles, OPPONENTS, keys)
     indep = ties.draw_sums(us, grids, None)
     tied = ties.draw_sums(us, grids, ties.rho_by_week(pairs, weeks))
     for name, seasons in (("2020-21", EARLY), ("2022-24", LATE)):
+
         def pick(d):
             return q90_loss(d.filter(c("season").is_in(seasons)))
+
         a, b = pick(tied), pick(indep)
         null = []
         for s in range(1, copies + 1):
             r = ties.rho_by_week(ties.shuffle_partner(pairs, s), weeks)
             null.append(C.gain(pick(ties.draw_sums(us, grids, r)), b)["gain"])
         g = C.gain(a, b)
-        tail_ = (f", beats {sum(g['gain'] > v for v in null)}/{copies} (largest {max(null):+.2f}%)"
-                 if null else "")
+        tail_ = (
+            f", beats {sum(g['gain'] > v for v in null)}/{copies} (largest {max(null):+.2f}%)"
+            if null
+            else ""
+        )
         C.show(f"  {label}I1032 {model} {name} opponents tied at the ceiling (q90)", g, tail_)
 
 
@@ -235,9 +269,11 @@ def gpd_synthetic() -> None:
             true = 4.0 * np.array([4.7439, 6.6384])
             err["counted"].append(tail.wq(s, np.ones(n), taus) - true)
             err["gpd"].append(tail.gpd_tail(s, np.ones(n), taus) - true)
-        say(f"  I1018 known tail, n {n}: rmse q95/q99 counted "
+        say(
+            f"  I1018 known tail, n {n}: rmse q95/q99 counted "
             f"{np.sqrt(np.mean(np.square(err['counted']), 0)).round(2)}, fitted "
-            f"{np.sqrt(np.mean(np.square(err['gpd']), 0)).round(2)}")
+            f"{np.sqrt(np.mean(np.square(err['gpd']), 0)).round(2)}"
+        )
 
 
 # ------------------------------------------------------------------ runs
@@ -251,8 +287,9 @@ def power(f: pl.DataFrame) -> None:
         below_and_split(swapped_misses(f, "lasso", 1, width), f"planted {width} ", keys, ("lasso",))
     say("== I1031 planted for the split: widths follow the projection below the top 30 only")
     for width in (0.15, 0.3):
-        below_and_split(swapped_misses(f, "lasso", 1, width, below=True), f"below {width} ", keys,
-                        ("lasso",))
+        below_and_split(
+            swapped_misses(f, "lasso", 1, width, below=True), f"below {width} ", keys, ("lasso",)
+        )
     say("== all-in: nothing planted (chance of playing shuffled within week and position)")
     rng = np.random.default_rng(1)
     sh = f.with_columns(_r=pl.Series(rng.random(f.height))).with_row_index("_i")
@@ -261,14 +298,20 @@ def power(f: pl.DataFrame) -> None:
     allin_test(sh, "null ")
     say("== all-in: planted (played with the stated chance, else zero; misses swapped)")
     w = swapped_misses(f, "lasso", 5)
-    world = w.with_columns(_u=pl.Series(np.random.default_rng(7).random(w.height))).with_columns(
-        y=pl.when(c("_u") < c("p_play")).then(pl.coalesce("y", c("lasso"))).otherwise(None)
-    ).with_columns(y0=c("y").fill_null(0.0)).drop("_u")
+    world = (
+        w.with_columns(_u=pl.Series(np.random.default_rng(7).random(w.height)))
+        .with_columns(
+            y=pl.when(c("_u") < c("p_play")).then(pl.coalesce("y", c("lasso"))).otherwise(None)
+        )
+        .with_columns(y0=c("y").fill_null(0.0))
+        .drop("_u")
+    )
     allin_test(world, "planted ")
     say("== I1017: planted width effect on the touchdown share")
     z = (c("tdshare") - c("tdshare").mean().over("position")) / c("tdshare").std().over("position")
     g = swapped_misses(f, "lasso", 2).with_columns(
-        y=c("lasso") + (c("y") - c("lasso")) * (0.15 * z.clip(-3, 3).fill_nan(0)).exp())
+        y=c("lasso") + (c("y") - c("lasso")) * (0.15 * z.clip(-3, 3).fill_nan(0)).exp()
+    )
     tdshare_test(g, "lasso", keys, copies=5)
     say("== I1017: nothing planted")
     tdshare_test(swapped_misses(f, "lasso", 2), "lasso", keys, copies=5)
@@ -276,9 +319,13 @@ def power(f: pl.DataFrame) -> None:
     gpd_synthetic()
     say("== I1032: planted shared shock per game")
     for size in (0.0, 0.3, 0.5):
-        ceiling_test(tied_world(swapped_misses(f, "lasso", 3), "lasso", 3, size), "lasso", keys,
-                     copies=0,
-                     label=f"planted {size} ")
+        ceiling_test(
+            tied_world(swapped_misses(f, "lasso", 3), "lasso", 3, size),
+            "lasso",
+            keys,
+            copies=0,
+            label=f"planted {size} ",
+        )
 
 
 def real(f: pl.DataFrame) -> None:

@@ -32,7 +32,7 @@ NOTE = (
 
 
 def clean(name: str) -> str:
-    """"Smith Jr., Steve" and "Steve Smith" -> "steve smith"."""
+    """ "Smith Jr., Steve" and "Steve Smith" -> "steve smith"."""
     if "," in name:
         last, first = name.split(",", 1)
         name = f"{first} {last}"
@@ -49,8 +49,10 @@ def _xlsx_rows(path: Path) -> list[list[str]]:
         shared: list[str] = []
         if "xl/sharedStrings.xml" in z.namelist():
             root = ElementTree.fromstring(z.read("xl/sharedStrings.xml"))
-            shared = ["".join(t.text or "" for t in si.iter(f"{{{ns['m']}}}t"))
-                      for si in root.findall("m:si", ns)]
+            shared = [
+                "".join(t.text or "" for t in si.iter(f"{{{ns['m']}}}t"))
+                for si in root.findall("m:si", ns)
+            ]
         sheets = sorted(n for n in z.namelist() if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n))
         for sheet in sheets:
             root = ElementTree.fromstring(z.read(sheet))
@@ -103,8 +105,14 @@ def read_salaries(path: str | Path) -> pl.DataFrame:
         player, position = get("player", "name"), get("position").upper()
         team = get("teamabbrev", "team").upper()
         if player and position and re.fullmatch(r"\d+(\.\d+)?", salary):
-            out.append((player, "DST" if position in ("DEF", "D") else position,
-                        TEAMS.get(team, team), int(float(salary))))
+            out.append(
+                (
+                    player,
+                    "DST" if position in ("DEF", "D") else position,
+                    TEAMS.get(team, team),
+                    int(float(salary)),
+                )
+            )
     if head is None:
         raise ValueError(f"{path.name}: no header row with Player (or Name) and Salary")
     got = pl.DataFrame(out, schema=["player", "position", "team", "salary"], orient="row")
@@ -122,8 +130,10 @@ def read_projections(path: str | Path) -> pl.DataFrame:
     if name is None or points is None or not {"position", "team"} <= set(d.columns):
         raise ValueError("projections need a name, position, team and proj (or mean)")
     return d.select(
-        player=c(name), position=c("position").str.to_uppercase(),
-        team=c("team").str.to_uppercase().replace(TEAMS), proj=c(points).cast(pl.Float64),
+        player=c(name),
+        position=c("position").str.to_uppercase(),
+        team=c("team").str.to_uppercase().replace(TEAMS),
+        proj=c(points).cast(pl.Float64),
     )
 
 
@@ -145,10 +155,16 @@ def stack_ranking(projections: pl.DataFrame, top: int = 10) -> pl.DataFrame:
     rec = projections.filter(c("position").is_in(RECEIVERS)).sort("proj", descending=True)
     rec = rec.unique("team", keep="first", maintain_order=True)
     got = qb.join(rec, on="team", suffix="_receiver")
-    return got.select(
-        "team", qb="player", receiver="player_receiver",
-        combined=(c("proj") + c("proj_receiver")).round(1),
-    ).sort("combined", descending=True).head(top)
+    return (
+        got.select(
+            "team",
+            qb="player",
+            receiver="player_receiver",
+            combined=(c("proj") + c("proj_receiver")).round(1),
+        )
+        .sort("combined", descending=True)
+        .head(top)
+    )
 
 
 def best_lineup(players: pl.DataFrame, locked: list[int], cap: int) -> list[int] | None:
@@ -167,14 +183,19 @@ def best_lineup(players: pl.DataFrame, locked: list[int], cap: int) -> list[int]
     low = np.zeros(n)
     low[locked] = 1
     got = milp(
-        -players["proj"].to_numpy(), integrality=np.ones(n), bounds=Bounds(low, 1),
+        -players["proj"].to_numpy(),
+        integrality=np.ones(n),
+        bounds=Bounds(low, 1),
         constraints=LinearConstraint(np.array(rows), lo, hi),
     )
     return None if not got.success else np.flatnonzero(got.x > 0.5).tolist()
 
 
 def stacked_lineups(
-    players: pl.DataFrame, salaries: pl.DataFrame, receivers: int = 1, top: int = 3,
+    players: pl.DataFrame,
+    salaries: pl.DataFrame,
+    receivers: int = 1,
+    top: int = 3,
     cap: int = CAP,
 ) -> list[pl.DataFrame]:
     """One lineup per quarterback, stacked with his `receivers` best-projected receivers, the
@@ -184,17 +205,21 @@ def stacked_lineups(
     players = players.with_row_index("row")
     out = []
     for q in players.filter(c("position") == "QB").iter_rows(named=True):
-        mates = players.filter(
-            (c("team") == q["team"]) & c("position").is_in(RECEIVERS)
-        ).sort("proj", descending=True).head(receivers)
+        mates = (
+            players.filter((c("team") == q["team"]) & c("position").is_in(RECEIVERS))
+            .sort("proj", descending=True)
+            .head(receivers)
+        )
         if mates.height < receivers:
             continue
         got = best_lineup(players, [q["row"], *mates["row"].to_list()], room)
         if got is None:
             continue
         stacked = [q["row"], *mates["row"].to_list()]
-        lineup = players.filter(c("row").is_in(got)).with_columns(
-            stacked=c("row").is_in(stacked)
-        ).drop("row")
+        lineup = (
+            players.filter(c("row").is_in(got))
+            .with_columns(stacked=c("row").is_in(stacked))
+            .drop("row")
+        )
         out.append(lineup.sort("stacked", "position", "proj", descending=[True, False, True]))
     return sorted(out, key=lambda x: -x["proj"].sum())[:top]

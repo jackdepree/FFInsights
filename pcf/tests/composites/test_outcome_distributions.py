@@ -27,12 +27,38 @@ def history(seed: int = 0) -> tuple[pl.DataFrame, pl.DataFrame]:
                 pid, game, team = f"p{i:02d}", f"{season}_{week:02d}_{i % 4}", f"T{i % 8}"
                 y = max(0.0, mean + rng.normal(0, 1 + mean / 3))
                 pred.append((pid, game, mean))
-                frame.append((pid, game, pos, season, season * 100 + week, y, team,
-                              f"T{(i + 4) % 8}", float(i), 0.9))
+                frame.append(
+                    (
+                        pid,
+                        game,
+                        pos,
+                        season,
+                        season * 100 + week,
+                        y,
+                        team,
+                        f"T{(i + 4) % 8}",
+                        float(i),
+                        0.9,
+                    )
+                )
     return (
         pl.DataFrame(pred, schema=["gsis_id", "game_id", "mean"], orient="row"),
-        pl.DataFrame(frame, schema=["gsis_id", "game_id", "position", "season", "week_id", "y",
-                                    "team", "opponent", "volume", "p_play"], orient="row"),
+        pl.DataFrame(
+            frame,
+            schema=[
+                "gsis_id",
+                "game_id",
+                "position",
+                "season",
+                "week_id",
+                "y",
+                "team",
+                "opponent",
+                "volume",
+                "p_play",
+            ],
+            orient="row",
+        ),
     )
 
 
@@ -69,9 +95,11 @@ def test_split_takes_tiers_at_the_top_and_the_line_below():
     pred, frame = history()
     p = ranges.prepared(pred, frame)
     t, s = ranges.tier_ranges(p, SEASONS), ranges.smooth_ranges(p, SEASONS)
-    got = ranges.split_ranges(t, s).join(
-        t.select(*ranges.KEYS, t="q90"), on=ranges.KEYS
-    ).join(s.select(*ranges.KEYS, s="q90"), on=ranges.KEYS)
+    got = (
+        ranges.split_ranges(t, s)
+        .join(t.select(*ranges.KEYS, t="q90"), on=ranges.KEYS)
+        .join(s.select(*ranges.KEYS, s="q90"), on=ranges.KEYS)
+    )
     # 8 passers and 24 receivers a week are all in the top 30
     assert got.filter((c("tier") <= ranges.TOP) & (c("q90") != c("t"))).height == 0
     assert got.filter((c("tier") > ranges.TOP) & (c("q90") != c("s"))).height == 0
@@ -106,9 +134,17 @@ def test_tied_totals_are_wider_than_independent_ones():
     pred, frame = history()
     f = frame.join(pred, on=ranges.KEYS)
     z, grids = ties.marginals(f)
-    unit = {"combo": "pair", "game_id": "g", "team": "T0", "week_id": STEP, "season": 2021,
-            "members": [("QB1", 0), ("WR1", 0)], "mean": [10.0, 10.0],
-            "group": [z["group"].first()] * 2, "y": 20.0}
+    unit = {
+        "combo": "pair",
+        "game_id": "g",
+        "team": "T0",
+        "week_id": STEP,
+        "season": 2021,
+        "members": [("QB1", 0), ("WR1", 0)],
+        "mean": [10.0, 10.0],
+        "group": [z["group"].first()] * 2,
+        "y": 20.0,
+    }
     free = ties.draw_sums([unit], grids, None)
     tied = ties.draw_sums([unit], grids, {(STEP, "same", "QB1", "WR1"): 0.8})
     assert tied["q90"][0] - tied["q10"][0] > free["q90"][0] - free["q10"][0]

@@ -1,4 +1,4 @@
-"""    uv run python -m pcf.products.stacking PROJECTIONS [--salaries FILE] [--lineups 3]
+"""uv run python -m pcf.products.stacking PROJECTIONS [--salaries FILE] [--lineups 3]
 
 PROJECTIONS: csv or parquet with player, position, team, proj. FILE: DraftKings' CSV download or
 the hand-filled xlsx, saved by hand. Without it, the week's stacks are ranked by projection."""
@@ -16,10 +16,14 @@ from pcf.products.stacking import tool
 def show(lineup: pl.DataFrame) -> None:
     for r in lineup.iter_rows(named=True):
         mark = "*" if r["stacked"] else " "
-        print(f"  {mark} {r['position']:3s} {r['player']:28s} {r['team']:4s} ${r['salary']:>6,d} "
-              f"{r['proj']:5.1f}")
-    print(f"    total ${lineup['salary'].sum():,d}, {lineup['proj'].sum():.1f} points projected "
-          "(defense not included)")
+        print(
+            f"  {mark} {r['position']:3s} {r['player']:28s} {r['team']:4s} ${r['salary']:>6,d} "
+            f"{r['proj']:5.1f}"
+        )
+    print(
+        f"    total ${lineup['salary'].sum():,d}, {lineup['proj'].sum():.1f} points projected "
+        "(defense not included)"
+    )
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -39,8 +43,10 @@ def main(argv: list[str] | None = None) -> None:
     salaries = tool.read_salaries(args.salaries)
     players, missing = tool.pool(salaries, proj)
     if missing:
-        print(f"{len(missing)} salaried players have no projection and were left out, e.g. "
-              f"{', '.join(missing[:5])}.")
+        print(
+            f"{len(missing)} salaried players have no projection and were left out, e.g. "
+            f"{', '.join(missing[:5])}."
+        )
     for receivers, title in ((1, "QB + 1 receiver"), (2, "QB + 2 receivers (riskier)")):
         print(f"\n{title}  (* = stacked)")
         for lineup in tool.stacked_lineups(players, salaries, receivers, args.lineups):

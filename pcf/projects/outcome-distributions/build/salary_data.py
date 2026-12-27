@@ -18,14 +18,24 @@ from pcf.data.gateway import END_OF_TIME, Gateway, TableSource
 c = pl.col
 POSITIONS = list(C.POSITIONS)
 TEAMS = {
-    "gnb": "GB", "jac": "JAX", "kan": "KC", "lar": "LA", "lvr": "LV", "nor": "NO", "nwe": "NE",
-    "oak": "LV", "sdg": "LAC", "sfo": "SF", "stl": "LA", "tam": "TB",
+    "gnb": "GB",
+    "jac": "JAX",
+    "kan": "KC",
+    "lar": "LA",
+    "lvr": "LV",
+    "nor": "NO",
+    "nwe": "NE",
+    "oak": "LV",
+    "sdg": "LAC",
+    "sfo": "SF",
+    "stl": "LA",
+    "tam": "TB",
 }
 MIN_FIT = 200
 
 
 def clean(name: str) -> str:
-    """"Smith Jr., Steve" and "Steve Smith" -> "steve smith"."""
+    """ "Smith Jr., Steve" and "Steve Smith" -> "steve smith"."""
     if "," in name:
         last, first = name.split(",", 1)
         name = f"{first} {last}"
@@ -37,7 +47,8 @@ def clean(name: str) -> str:
 def nflverse() -> tuple[pl.DataFrame, pl.DataFrame]:
     g = Gateway(TableSource(C.Path(C.MAIN) / "tables", seasons=list(range(2014, 2022))))
     v = g.view(
-        END_OF_TIME, "in_season",
+        END_OF_TIME,
+        "in_season",
         {"player_game": ("roster", "stats", "ecr"), "team_game": ("schedule", "pregame")},
     )
     p, t = v.table("player_game"), v.table("team_game")
@@ -60,21 +71,30 @@ def matched(dk: pl.DataFrame, players: pl.DataFrame) -> pl.DataFrame:
     """Each salary row's nflverse player: same season, week, team and cleaned name; failing that
     the same season, week, team, position, last name and first initial (if only one)."""
     who = players.filter(c("position").is_in(POSITIONS)).select(
-        "gsis_id", "game_id", "season", "week", "team", "position",
+        "gsis_id",
+        "game_id",
+        "season",
+        "week",
+        "team",
+        "position",
         played=c("stats_known_at").is_not_null(),
         key=c("full_name").map_elements(clean, return_dtype=pl.String),
     )
     short = c("key").str.slice(0, 1) + " " + c("key").str.split(" ").list.last()
     exact = who.unique(["season", "week", "team", "key"], keep="none").drop("position")
     got = dk.join(exact, on=["season", "week", "team", "key"], how="left")
-    loose = who.with_columns(short=short).unique(
-        ["season", "week", "team", "position", "short"], keep="none"
-    ).drop("key")
+    loose = (
+        who.with_columns(short=short)
+        .unique(["season", "week", "team", "position", "short"], keep="none")
+        .drop("key")
+    )
     rest = got.filter(c("gsis_id").is_null()).drop("gsis_id", "game_id", "played")
     rest = rest.with_columns(short=short).join(
         loose, on=["season", "week", "team", "position", "short"], how="left"
     )
-    got = pl.concat([got.filter(c("gsis_id").is_not_null()), rest.drop("short").select(got.columns)])
+    got = pl.concat(
+        [got.filter(c("gsis_id").is_not_null()), rest.drop("short").select(got.columns)]
+    )
     return got.sort("season", "week", "gid")
 
 
@@ -84,8 +104,9 @@ def last8(d: pl.DataFrame) -> pl.DataFrame:
     played = played.with_columns(
         last8=c("points").shift(1).rolling_mean(8, min_samples=1).over("gid")
     )
-    return d.join(played.select("gid", "season", "week", "last8"), on=["gid", "season", "week"],
-                  how="left")
+    return d.join(
+        played.select("gid", "season", "week", "last8"), on=["gid", "season", "week"], how="left"
+    )
 
 
 def walk_ols(d: pl.DataFrame, cols: list[str], y: str = "points") -> np.ndarray:
@@ -123,14 +144,19 @@ def table() -> tuple[pl.DataFrame, pl.DataFrame]:
     fd = site("fd").select("season", "week", "gid", fd="salary").unique(["season", "week", "gid"])
     d = dk.join(fd, on=["season", "week", "gid"], how="left")
     share = d.filter(c("points") != 0)
-    print(f"salary rows {d.height}; with points {share.height}, matched to nflverse "
-          f"{share['gsis_id'].is_not_null().mean():.3%} of them, "
-          f"{share.filter(c('salary') >= share['salary'].median())['gsis_id'].is_not_null().mean():.3%}"
-          " of the dearer half")
+    print(
+        f"salary rows {d.height}; with points {share.height}, matched to nflverse "
+        f"{share['gsis_id'].is_not_null().mean():.3%} of them, "
+        f"{share.filter(c('salary') >= share['salary'].median())['gsis_id'].is_not_null().mean():.3%}"
+        " of the dearer half"
+    )
     d = d.filter(c("gsis_id").is_not_null())
     d = last8(d.with_columns(played=c("played").fill_null(False)))
     totals = teams.select(
-        "game_id", "team", team_total=c("total_line") / 2 - c("spread") / 2, spread="spread",
+        "game_id",
+        "team",
+        team_total=c("total_line") / 2 - c("spread") / 2,
+        spread="spread",
         opp="opponent",
     )
     d = d.join(totals, on=["game_id", "team"], how="left")

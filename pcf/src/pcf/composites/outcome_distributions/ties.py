@@ -26,7 +26,10 @@ def depth_roles(f: pl.DataFrame) -> pl.DataFrame:
     the inactives); the volume itself is a pre-game forecast."""
     r = f.filter(c("y").is_not_null())
     r = r.with_columns(
-        k=c("volume").fill_null(0).rank("ordinal", descending=True).over("game_id", "team", "position")
+        k=c("volume")
+        .fill_null(0)
+        .rank("ordinal", descending=True)
+        .over("game_id", "team", "position")
     ).with_columns(role=c("position") + c("k").cast(pl.String))
     return r.filter(c("role").is_in(ROLES)).select(*KEYS, "role")
 
@@ -79,8 +82,12 @@ def rho_by_week(pairs: pl.DataFrame, weeks: Sequence[int], shrink: float = 100.0
     """(week, kind, role, role_b) -> correlation of the two roles' normal scores on earlier weeks,
     shrunk toward zero as if by `shrink` uncorrelated pairs."""
     g = pairs.group_by("kind", "role", "role_b", "week_id", "season").agg(
-        n=pl.len(), xy=(c("z") * c("z_b")).sum(), x=c("z").sum(), y=c("z_b").sum(),
-        xx=(c("z") ** 2).sum(), yy=(c("z_b") ** 2).sum(),
+        n=pl.len(),
+        xy=(c("z") * c("z_b")).sum(),
+        x=c("z").sum(),
+        y=c("z_b").sum(),
+        xx=(c("z") ** 2).sum(),
+        yy=(c("z_b") ** 2).sum(),
     )
     out = {}
     for (kind, a, b), part in g.partition_by(["kind", "role", "role_b"], as_dict=True).items():
@@ -127,8 +134,10 @@ def units(z: pl.DataFrame, roles: pl.DataFrame, combos: dict, rows: pl.DataFrame
             "game_id", "team", "role", "mean", "group", "y"
         ).rows()
     }
-    sides = r.select("game_id", "team", "opponent", "week_id", "season").unique().sort(
-        "week_id", "game_id", "team"
+    sides = (
+        r.select("game_id", "team", "opponent", "week_id", "season")
+        .unique()
+        .sort("week_id", "game_id", "team")
     )
     out = []
     for game, team, opp, week, season in sides.rows():
@@ -137,15 +146,24 @@ def units(z: pl.DataFrame, roles: pl.DataFrame, combos: dict, rows: pl.DataFrame
             if all(k in look for k in keys):
                 got = [look[k] for k in keys]
                 out.append(
-                    {"combo": name, "game_id": game, "team": team, "week_id": week,
-                     "season": season, "members": members, "mean": [x[0] for x in got],
-                     "group": [x[1] for x in got], "y": sum(x[2] for x in got)}
+                    {
+                        "combo": name,
+                        "game_id": game,
+                        "team": team,
+                        "week_id": week,
+                        "season": season,
+                        "members": members,
+                        "mean": [x[0] for x in got],
+                        "group": [x[1] for x in got],
+                        "y": sum(x[2] for x in got),
+                    }
                 )
     return out
 
 
-def draw_sums(us: list[dict], grids: dict, rhos: dict | None, draws: int = 8000, seed: int = 0
-              ) -> pl.DataFrame:
+def draw_sums(
+    us: list[dict], grids: dict, rhos: dict | None, draws: int = 8000, seed: int = 0
+) -> pl.DataFrame:
     """q10, q50, q90 of each unit's summed points; rhos=None draws players independently. The same
     base normals are used whatever the correlation."""
     rng = np.random.default_rng(seed)
@@ -165,8 +183,17 @@ def draw_sums(us: list[dict], grids: dict, rhos: dict | None, draws: int = 8000,
             e = np.linalg.cholesky(nearest_corr(r)) @ e
         idx = np.minimum((norm.cdf(e) * len(GRID)).astype(int), len(GRID) - 1)
         total = sum(u["mean"][i] + grids[(u["week_id"], u["group"][i])][idx[i]] for i in range(k))
-        out.append((u["combo"], u["game_id"], u["team"], u["week_id"], u["season"], u["y"],
-                    *np.quantile(total, LEVELS)))
+        out.append(
+            (
+                u["combo"],
+                u["game_id"],
+                u["team"],
+                u["week_id"],
+                u["season"],
+                u["y"],
+                *np.quantile(total, LEVELS),
+            )
+        )
     return pl.DataFrame(
         out,
         schema=["combo", "game_id", "team", "week_id", "season", "y", "q10", "q50", "q90"],

@@ -3,6 +3,7 @@ same listed rows with a no-show scored as 0. Smooth is what ships below I1031's 
 fairer baseline than the pre-registered position-and-tier one."""
 
 import common as C
+
 from pcf.composites.outcome_distributions import allin, ranges
 
 f, c = C.frame(), C.c
@@ -14,6 +15,9 @@ for model in ("lasso", "ecr_blend"):
     base = ranges.scored(base.join(got.select(C.KEYS), on=C.KEYS, how="semi"))
     for name, seasons in (("2020-21", [2020, 2021]), ("all", [2020, 2021, 2022, 2023, 2024])):
         a, b = got.filter(c("season").is_in(seasons)), base.filter(c("season").is_in(seasons))
-        C.show(f"{model} {name} all-in vs smooth, every listed player", C.gain(a, b),
-               f", cover all-in {C.cover(a):.3f} smooth {C.cover(b):.3f}")
+        C.show(
+            f"{model} {name} all-in vs smooth, every listed player",
+            C.gain(a, b),
+            f", cover all-in {C.cover(a):.3f} smooth {C.cover(b):.3f}",
+        )
 (C.OUT / "allin_vs_smooth.txt").write_text("\n".join(C.SHOWN) + "\n", encoding="utf8")
