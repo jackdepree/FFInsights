@@ -1,0 +1,13 @@
+H287: flagged QB-weeks 59, others 2886: +1.85 points against what salary implies (+0.27 to +3.45); flagged mean +2.18
+  by season: 2014 +5.9 (n 5), 2015 +4.9 (n 9), 2016 -0.5 (n 5), 2017 -0.5 (n 11), 2018 +2.6 (n 7), 2019 +7.2 (n 10), 2020 +0.7 (n 8), 2021 -5.4 (n 5)
+  above 18/19 shuffled flags (largest +1.95)
+  beside our projection, 2020-21: -1.87 (-5.54 to +1.45), flagged 13
+I1061: each part added to salary alone, range score of QB points, 2015-2021
+  hot: -0.18% (-0.33 to -0.06), above 6/19 shuffled (largest +0.07%)
+  soft: +0.12% (-0.04 to +0.29), above 19/19 shuffled (largest +0.10%)
+  lag: -0.01% (-0.16 to +0.16), above 18/19 shuffled (largest +0.02%)
+I1078: FanDuel added, squared error 2016-2021: +1.06% (+0.81 to +1.34), rows 32542, above 19/19 swaps (largest +0.18%)
+  by season: 2016 +1.59%, 2017 +0.29%, 2018 +0.60%, 2019 +1.08%, 2020 +1.63%, 2021 +1.11%
+  beside our projection 2020-21: +0.10% (-0.18 to +0.36), rows 9855
+salary model, 2021, 5572 listed players with an ECR rank: mean miss curve $419, lasso $381; lasso misses by 8.9% less (5.8 to 12.0)
+  by position: QB $314 vs $421, RB $328 vs $404, WR $499 vs $419, TE $431 vs $272

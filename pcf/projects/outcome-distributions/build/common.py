@@ -49,24 +49,38 @@ INPUTS = {
 POSITIONS = ("QB", "RB", "WR", "TE")
 
 
-def gateway() -> Gateway:
+def gateway(last: int = 2024, runs: dict[str, str] | None = None) -> Gateway:
+    """`last` above 2024 opens the vault: only `vault.py --open` passes it."""
     root = Path(MAIN)
 
     def outputs(project_id: str, version: int) -> pl.DataFrame:
-        return stored_outputs(project_id, version, root=root / "outputs", last=2024)
+        run = (runs or {}).get(project_id)
+        return stored_outputs(project_id, version, root=root / "outputs", run_id=run, last=last)
 
-    return Gateway(TableSource(root / "tables", seasons=SEASONS), outputs=outputs)
+    tables = TableSource(root / "tables", seasons=range(SEASONS[0], last + 1))
+    return Gateway(tables, outputs=outputs)
 
 
-def build() -> pl.DataFrame:
+def build(
+    last: int = 2024,
+    means: dict[str, pl.DataFrame] | None = None,
+    runs: dict[str, str] | None = None,
+) -> pl.DataFrame:
     """One row per listed player-game of the lasso history, with each forecast's mean in its own
-    column (`lasso`, `ecr_blend`, `r1`)."""
-    view = gateway().view(END_OF_TIME, "in_season", INPUTS)
+    column (`lasso`, `ecr_blend`, `r1`). `means` replaces a forecast's saved history (the vault's)."""
+    seasons = list(range(SEASONS[0], last + 1))
+    view = gateway(last, runs).view(END_OF_TIME, "in_season", INPUTS)
     half = "fantasy_points_half"
     f = None
     for name in ("lasso", "r1", "ecr_blend"):
-        h = view.output(f"fantasy-projections/{name}").filter(c("quantity") == half)
-        h = h.select(*KEYS, c("mean").alias(name), c("as_of").alias(f"as_of_{name}"))
+        if means and name in means:
+            h = means[name]
+        else:
+            h = view.output(f"fantasy-projections/{name}")
+        if "quantity" in h.columns:
+            h = h.filter(c("quantity") == half)
+        made = c("as_of") if "as_of" in h.columns else pl.lit(None, pl.Datetime("us", "UTC"))
+        h = h.select(*KEYS, c("mean").alias(name), made.alias(f"as_of_{name}"))
         f = h if f is None else f.join(h, on=KEYS, how="full", coalesce=True)
     r1 = view.output("fantasy-projections/r1")
     parts = r1.filter(c("quantity").is_in(["td", "pass_td", half])).pivot(
@@ -80,11 +94,11 @@ def build() -> pl.DataFrame:
     )
     f = f.join(parts, on=KEYS, how="left")
 
-    pg = view.table("player_game", seasons=SEASONS)
+    pg = view.table("player_game", seasons=seasons)
     st = pg.filter(c("stats_known_at").is_not_null() & c("fantasy_points").is_not_null())
     st = st.select(*KEYS, y=((c("fantasy_points") + c("fantasy_points_ppr")) / 2))
     roster = pg.select(*KEYS, "team", "position", "full_name")
-    tg = view.table("team_game", seasons=SEASONS)
+    tg = view.table("team_game", seasons=seasons)
     sched = tg.select("game_id", "team", "opponent", "season", "week", "kickoff", "game_type")
     f = f.join(roster, on=KEYS, how="left").join(sched, on=["game_id", "team"], how="left")
     f = f.filter((c("game_type") == "REG") & c("position").is_in(POSITIONS))
@@ -92,8 +106,8 @@ def build() -> pl.DataFrame:
 
     ecr = pg.filter(c("ecr_known_at").is_not_null()).select(*KEYS, "ecr_rank", "ecr_known_at")
     f = f.join(ecr, on=KEYS, how="left")
-    gw = gateway()
-    every = steps(gw.calendar, "in_season", SEASONS, "saturday", None)
+    gw = gateway(last, runs)
+    every = steps(gw.calendar, "in_season", seasons, "saturday", None)
     at = pl.concat([x.games.select("game_id", "moment") for x in every])
     f = f.join(at, on="game_id", how="left")
     assert f["moment"].null_count() == 0, "games without a prediction moment"

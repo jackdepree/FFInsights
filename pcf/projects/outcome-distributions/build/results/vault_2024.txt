@@ -1,0 +1,15 @@
+outcome-distributions ranges, season 2024
+lasso smooth vs tiers, below the top 30: +4.12% (+3.46 to +4.77), 2419 rows
+lasso smooth vs tiers, top 30: -0.23% (-0.52 to +0.05), 1397 rows
+lasso 80% range holds: smooth 0.811, tiers 0.818
+lasso share at or below q95: 0.947
+lasso share at or below q99: 0.989
+lasso QB+receivers totals, tied: holds 0.790
+lasso QB+receivers totals, independent: holds 0.735
+ecr_blend smooth vs tiers, below the top 30: +3.93% (+3.17 to +4.70), 2265 rows
+ecr_blend smooth vs tiers, top 30: -0.05% (-0.27 to +0.17), 1551 rows
+ecr_blend 80% range holds: smooth 0.807, tiers 0.813
+ecr_blend share at or below q95: 0.947
+ecr_blend share at or below q99: 0.990
+ecr_blend QB+receivers totals, tied: holds 0.784
+ecr_blend QB+receivers totals, independent: holds 0.721
