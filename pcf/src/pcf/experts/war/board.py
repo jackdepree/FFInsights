@@ -36,10 +36,12 @@ def replacement(rates: pl.DataFrame) -> pl.DataFrame:
     return rates.join(q, on=["season", "grp"], how="left").with_columns(c("repl").fill_null(0))
 
 
-def volume(plays: pl.DataFrame, rates: pl.DataFrame) -> pl.DataFrame:
+def volume(
+    plays: pl.DataFrame, rates: pl.DataFrame, counted: pl.DataFrame | None = None
+) -> pl.DataFrame:
     """Each row's `vol`, the plays its rate stands on: touches for the touch groups, plays on the
     field otherwise."""
-    t = R.involvements(plays).group_by("pid", "season", "grp").agg(k=pl.len())
+    t = (R.involvements(plays) if counted is None else counted).group_by("pid", "season", "grp").agg(k=pl.len())
     x = rates.join(t, on=["pid", "season", "grp"], how="left")
     return x.with_columns(
         vol=pl.when(c("grp").is_in(list(R.TOUCH))).then(c("k").fill_null(0)).otherwise(c("n"))
@@ -54,12 +56,13 @@ def ratings_table(
     voe_raw: pl.DataFrame,
     k: pl.DataFrame,
     names: pl.DataFrame | None = None,
+    counted: pl.DataFrame | None = None,
 ) -> pl.DataFrame:
     """Per player-season: rate, replacement, points, the stabilization grade, the group's mean rate
     and VOE's points over its own replacement."""
     x = raw_gate.select("pid", "season", "side", "grp", "n", "rate", "team")
     x = replacement(x)
-    x = volume(f.plays, x)
+    x = volume(f.plays, x, counted)
     x = x.with_columns(
         points=(c("rate") - c("repl")) * c("n"), gmean=c("rate").mean().over("season", "grp")
     )

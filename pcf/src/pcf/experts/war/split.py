@@ -54,15 +54,35 @@ def split_rates(
     with 50+ touches), times touches, a play on the field, with the QB's share `a` of a targeted
     dropback (`share`: one number, or a table (season, a)) and the receiver's 1 - a. `run_share`:
     his share of his own runs (None leaves them out)."""
-    t = touches(plays).with_columns(rw=pl.lit(1.0))
+    # On a target to a back the passer keeps 1 - BACK_TARGET_SHARE, so with the back's share in the
+    # history's `season_points` the two sum to the play (decision 0140).
+    backs = m.filter((c("side") == "o") & (c("grp") == "RB")).select("pid", "season")
+    mine = c("receiver_player_id").is_not_null()
+    keyed = plays.join(
+        backs.with_columns(to_back=pl.lit(True)),
+        left_on=["receiver_player_id", "season"], right_on=["pid", "season"], how="left",
+    ).with_columns(c("to_back").fill_null(False))
+    t = pl.concat(
+        [touches(keyed.filter(~(mine & c("to_back")))).with_columns(to_back=pl.lit(False)),
+         touches(keyed.filter(mine & c("to_back"))).with_columns(to_back=pl.lit(True))]
+    ).with_columns(rw=pl.lit(1.0))
     if run_share is not None:
-        t = pl.concat([t, qb_runs(plays, m).with_columns(rw=pl.lit(float(run_share)))])
+        runs = qb_runs(plays, m).with_columns(to_back=pl.lit(False), rw=pl.lit(float(run_share)))
+        t = pl.concat([t, runs])
     if isinstance(share, float):
         a = pl.lit(share)
         t = t.with_columns(a=a)
     else:
         t = t.join(share, on="season", how="left")
-    w = pl.when(~c("targeted")).then(c("rw")).when(c("grp") == "QB").then(c("a")).otherwise(1 - c("a"))
+    w = (
+        pl.when(~c("targeted"))
+        .then(c("rw"))
+        .when(c("to_back") & (c("grp") == "QB"))
+        .then(1 - R.BACK_TARGET_SHARE)
+        .when(c("grp") == "QB")
+        .then(c("a"))
+        .otherwise(1 - c("a"))
+    )
     x = (
         t.with_columns(w=w)
         .group_by("pid", "season", "grp")

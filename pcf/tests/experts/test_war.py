@@ -308,3 +308,71 @@ def test_the_team_part_label_changes_no_value():
     assert got["team_part_stat"][1] == TP.NOT_MEASURED and got["team_part_share"][1] is None
     heads = TP.table().filter("headline")
     assert sorted(heads["grp"].to_list()) == sorted(TP.GROUPS)
+
+
+def _backs():
+    """Two targets to a back, one to a receiver, two runs; `q` passes."""
+    plays = pl.DataFrame(
+        {
+            "season": [2020] * 5, "week": [1] * 5, "game_id": ["g"] * 5, "play_id": list(range(5)),
+            "qb_dropback": [1, 1, 1, 0, 0], "epa": [1.0, 0.4, 0.2, -0.2, 0.6], "aborted_play": [0] * 5,
+            "passer_player_id": ["q", "q", "q", None, None],
+            "receiver_player_id": ["rb", "rb", "wr", None, None],
+            "rusher_player_id": [None, None, None, "rb", "rb"],
+        }
+    )  # fmt: skip
+    meta = pl.DataFrame(
+        {"pid": ["q", "rb", "wr"], "season": [2020] * 3, "side": ["o"] * 3, "grp": ["QB", "RB", "WR"], "n": [10] * 3}
+    )
+    return plays, meta
+
+
+def test_the_values_count_a_backs_targets_at_the_share_and_the_two_shares_make_the_play():
+    plays, meta = _backs()
+    x = R.value_involvements(plays, meta, back_share=0.3)
+    got = {(g, p, i): w for g, p, i, w in x.select("grp", "pid", "play_id", "w").iter_rows()}
+    for play in (0, 1):
+        assert got[("RB", "rb", play)] + got[("QB", "q", play)] == pytest.approx(1.0)
+        assert got[("RB", "rb", play)] == pytest.approx(0.3)
+    assert got[("QB", "q", 2)] == got[("WR", "wr", 2)] == got[("RB", "rb", 3)] == 1.0
+    assert R.BACK_TARGET_SHARE == 0.5
+
+
+def test_the_weekly_forecasts_touches_do_not_see_a_backs_targets():
+    plays, meta = _backs()
+    weekly = R.involvements(plays).filter(pl.col("grp") == "RB")
+    assert sorted(weekly["play_id"].to_list()) == [3, 4] and "w" not in weekly.columns
+    value = R.value_involvements(plays, meta).filter(pl.col("grp") == "RB")
+    assert sorted(value["play_id"].to_list()) == [0, 1, 3, 4]
+
+
+def test_a_backs_value_rate_is_the_share_weighted_mean_and_the_floor_counts_whole_touches():
+    plays, meta = _backs()
+    plays = pl.concat([plays.with_columns(play_id=pl.col("play_id") + 5 * i) for i in range(20)])
+    one = R.touch(plays, meta, counted=R.value_involvements(plays, meta))
+    rate = dict(zip(one["pid"], one["rate"], strict=True))
+    # alone in his group, the back is his own replacement; 80 touches clear the floor
+    assert rate["rb"] == pytest.approx(0.0)
+    two = pl.concat([plays, plays.with_columns(play_id=pl.col("play_id") + 1000, rusher_player_id=pl.when(pl.col("rusher_player_id") == "rb").then(pl.lit("rb2")), receiver_player_id=pl.when(pl.col("receiver_player_id") == "rb").then(pl.lit("rb2")).otherwise("receiver_player_id"), epa=pl.col("epa") - 1)])
+    meta2 = pl.concat([meta, meta.filter(pl.col("pid") == "rb").with_columns(pid=pl.lit("rb2"))])
+    got = R.touch(two, meta2, counted=R.value_involvements(two, meta2))
+    rate = dict(zip(got["pid"], got["rate"], strict=True))
+    mine = (0.5 * (1.0 + 0.4) - 0.2 + 0.6) / 3.0  # two half targets and two runs
+    theirs = mine - 1.0
+    low = theirs  # the 25th percentile of two players is the lower one
+    assert rate["rb"] == pytest.approx((mine - low) * 60 / 10)
+
+
+def test_the_season_board_leaves_the_passer_what_the_back_does_not_take():
+    plays, meta = _backs()
+    plays = pl.concat([plays.with_columns(play_id=pl.col("play_id") + 5 * i) for i in range(20)])
+    # a second passer, worse, so the first has a replacement below him
+    worse = plays.filter(pl.col("qb_dropback") == 1).with_columns(
+        play_id=pl.col("play_id") + 1000, passer_player_id=pl.lit("q2"), receiver_player_id=pl.lit(None, pl.String), epa=pl.lit(-1.0)
+    )
+    meta = pl.concat([meta, meta.filter(pl.col("pid") == "q").with_columns(pid=pl.lit("q2"))])
+    got = split.split_rates(pl.concat([plays, worse]), meta, 0.5)
+    rate = dict(zip(got["pid"], got["rate_split"], strict=True))
+    # to the back: the passer keeps 1 - BACK_TARGET_SHARE of 1.0 and 0.4; to the receiver: a = 0.5 of 0.2
+    mine = ((1.0 + 0.4) * (1 - R.BACK_TARGET_SHARE) + 0.2 * 0.5) / 3
+    assert rate["q"] == pytest.approx((mine + 1.0) * 60 / 10)

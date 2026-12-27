@@ -23,6 +23,9 @@ ONE_SEASON, POOLED = ("OL", "DL"), ("LB", "DB")
 RUSHERS = ("DL", "LB")
 FLOOR = 50  # touches a player needs to set his group's replacement level
 REPL_Q = 0.25
+# A back's share of the play on a target to him, in the PLAYER VALUES only (decision 0140, the CEO:
+# half); the passer keeps 1 minus it. One number, so a split by kind of throw can replace it.
+BACK_TARGET_SHARE = 0.5
 
 
 def on_field(f: Frames) -> pl.DataFrame:
@@ -77,9 +80,48 @@ def involvements(plays: pl.DataFrame) -> pl.DataFrame:
     return pl.concat(parts)
 
 
-def touch(plays: pl.DataFrame, m: pl.DataFrame, weight: str | None = None) -> pl.DataFrame:
+# Two sets of touches (decision 0140). The WEEKLY FORECAST reads `involvements`, above, unchanged since
+# version 1: a back is his runs, the passer has each dropback whole. The PLAYER VALUES read
+# `value_involvements`. Don't feed the second to the forecast.
+def value_involvements(
+    plays: pl.DataFrame, m: pl.DataFrame, back_share: float = BACK_TARGET_SHARE
+) -> pl.DataFrame:
+    """`involvements` with a share `w` of each play, plus backs' targets: on a target to a back (his
+    group that season is RB) the back counts `back_share` of the play and the passer 1 minus it."""
+    backs = m.filter((c("side") == "o") & (c("grp") == "RB")).select(
+        pid="pid", season="season", back=pl.lit(True)
+    )
+    keys = ["season", "week", "game_id", "play_id", "epa"]
+    to_back = (
+        plays.filter(c("qb_dropback").fill_null(0) == 1)
+        .join(backs, left_on=["receiver_player_id", "season"], right_on=["pid", "season"])
+        .select(*keys, pid="receiver_player_id")
+    )
+    passer = to_back.select("game_id", "play_id", grp=pl.lit("QB"), shared=pl.lit(1 - back_share))
+    old = (
+        involvements(plays)
+        .join(passer, on=["game_id", "play_id", "grp"], how="left")
+        .with_columns(w=c("shared").fill_null(1.0))
+        .drop("shared")
+    )
+    new = to_back.with_columns(grp=pl.lit("RB"), w=pl.lit(float(back_share)))
+    return pl.concat([old, new], how="diagonal_relaxed").select(old.columns)
+
+
+def touch(
+    plays: pl.DataFrame,
+    m: pl.DataFrame,
+    weight: str | None = None,
+    counted: pl.DataFrame | None = None,
+) -> pl.DataFrame:
     """EPA a touch over the group's 25th percentile, times touches, a play on the field. `weight`:
-    weight each touch (I809's leverage)."""
+    weight each touch (I809's leverage). `counted`: the player values' touches
+    (`value_involvements`), where a touch counts for its share `w`; the floor counts whole touches."""
+    if counted is not None:
+        x = counted.group_by("pid", "season", "grp").agg(
+            k=pl.len(), kw=c("w").sum(), e=(c("epa") * c("w")).sum() / c("w").sum()
+        )
+        return _over_replacement(x, m, "kw")
     x = involvements(plays)
     if weight:
         w = c(weight).fill_null(1.0)
@@ -87,9 +129,13 @@ def touch(plays: pl.DataFrame, m: pl.DataFrame, weight: str | None = None) -> pl
     else:
         e = c("epa").mean()
     x = x.group_by("pid", "season", "grp").agg(k=pl.len(), e=e)
+    return _over_replacement(x, m, "k")
+
+
+def _over_replacement(x: pl.DataFrame, m: pl.DataFrame, times: str) -> pl.DataFrame:
     x = x.join(m.filter(c("side") == "o"), on=["pid", "season", "grp"])
     repl = x.filter(c("k") >= FLOOR).group_by("season", "grp").agg(repl=c("e").quantile(REPL_Q))
-    x = x.join(repl, on=["season", "grp"]).with_columns(rate=(c("e") - c("repl")) * c("k") / c("n"))
+    x = x.join(repl, on=["season", "grp"]).with_columns(rate=(c("e") - c("repl")) * c(times) / c("n"))
     return x.select(*KEYS, "rate")
 
 
@@ -175,6 +221,22 @@ def gate_raw(plays, on, m, seasons) -> pl.DataFrame:
         .filter(c("season").is_in(list(seasons)))
         .join(m, on=KEYS)
     )
+
+
+def value_halves(
+    h: pl.DataFrame, counted: pl.DataFrame, m: pl.DataFrame, seasons, min_half: int = 30
+) -> pl.DataFrame:
+    """`halves` for the player values: the touch groups' halves recounted from `counted`."""
+    x = (
+        counted.filter(c("season").is_in(list(seasons)))
+        .with_columns(half=(c("week") % 2).cast(pl.Int32))
+        .group_by("grp", "pid", "season", "half")
+        .agg(n=pl.len().cast(pl.Int64), v=(c("epa") * c("w")).sum() / c("w").sum())
+        .join(m.filter(c("side") == "o").select("pid", "season", "grp"), on=["pid", "season", "grp"], how="semi")
+        .filter(c("n") >= min_half)
+        .select(h.columns)
+    )
+    return pl.concat([h.filter(~c("grp").is_in(list(TOUCH))), x], how="vertical_relaxed")
 
 
 # ---------------------------------------------------------------- I820: rushers' hits or sacks

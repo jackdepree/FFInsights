@@ -7,7 +7,9 @@ outputs (projects/war/BRIEF.md; bets in BUILD_BETS.md; decision 0098).
 
 Then `war.split` and `war.team_part` finish the board (`BOARD`). Version 5 (decision 0118): the
 quarterback expert's seat in the weekly forecast, and VOE's job values version 3. Version 6
-(decision 0130): the weekly forecast knows the opponent (`war.opponent`).
+(decision 0130): the weekly forecast knows the opponent (`war.opponent`). Version 7 (decision
+0140): in the player values only, a back's targets count at `ratings.BACK_TARGET_SHARE`; the weekly
+forecast still reads the old rates.
 """
 
 from __future__ import annotations
@@ -37,8 +39,8 @@ from pcf.validation import calibration
 
 c = pl.col
 PROJECT = "war"
-VERSION = 6  # the saved outputs' model_version; pinned in registry.yaml, war.history_runs
-BOARD = "board_2024_v3.csv"  # v1 (board_2024.csv) and v2 (its team labels) are war version 1's
+VERSION = 7  # the saved outputs' model_version; pinned in registry.yaml, war.history_runs
+BOARD = "board_2024_v4.csv"  # v1 and v2 are war version 1's, v3 versions 5 and 6's
 FOLDER = Path(__file__).resolve().parents[4] / "projects" / PROJECT / "build"
 ALL = tuple(range(2017, 2025))
 EARLIER, TEST = tuple(range(2017, 2020)), tuple(range(2020, 2025))
@@ -472,9 +474,19 @@ def main(log: bool = True) -> None:
     out("\n== the margin above (I829) ==")
     margin_test(out, f, units)
 
+    # ---- the player values' own path (decision 0140). Everything above, the weekly forecast, reads
+    # G, K and `R.involvements`; everything below, the values, reads the value_* twins.
     out("\n== the board (ratings) ==")
+    value_raw, value_G, value_K, counted = player_values(f, on, m, raw, h)
+    out(
+        f"  player values: a back's targets count {R.BACK_TARGET_SHARE:g} of the play beside his runs, the passer "
+        f"{1 - R.BACK_TARGET_SHARE:g} on them ({counted.filter((c('grp') == 'RB') & (c('w') < 1)).height:,} targets)"
+    )
     voe_raw = R.voe(f.voe, m, raw=True)
-    ratings = B.ratings_table(f, on, m, raw, voe_raw, K)
+    # the reliability grade counts every touch, as it did before: participation listed or not
+    ratings = B.ratings_table(
+        f, on, m, value_raw, voe_raw, value_K, counted=R.value_involvements(f.plays, m)
+    )
     ct_next = PR.contract_prior(f, range(D.FIRST + 1, D.LAST + 2))
     form = contract_prior_test(out, ratings, ct_next)
     ratings, scored = B.next_ranges(ratings, tests=range(2019, 2025), contracts=ct_next, form=form)
@@ -485,7 +497,7 @@ def main(log: bool = True) -> None:
     out(str(rep["groups"]))
     out.metrics["rating_coverage"] = rep["inside"]
     pos = f.positions.select(pid="gsis_id", season="season", grp=pl.coalesce("grp", "grp_any"))
-    su = S.unit_columns(units, W, G, pos)
+    su = S.unit_columns(units, W, value_G, pos)
     out(
         "\n== I831: one scale for every position (the board only; the shipped forecast is unchanged) =="
     )
@@ -694,6 +706,25 @@ def margin_test(out: Report, f: D.Frames, units: pl.DataFrame) -> None:
         r = T.partial(x, base, "edge", y="margin", cluster="wk", side=False)
         out(f"  edge beyond {' and '.join(base)}: partial r {fmt(r)}")
         out.metrics[f"margin_beyond_{'_'.join(base)}"] = r[0]
+
+
+def player_values(f: D.Frames, on: pl.DataFrame, m: pl.DataFrame, raw: pl.DataFrame, h: pl.DataFrame):
+    """The player values' rates (decision 0140): (raw rates, centred rates, K, the touches counted).
+    `raw` and `h` are the weekly forecast's raw rates and split halves; only the touch groups differ."""
+    field = R.with_field(f.plays, on)
+    counted = R.value_involvements(field, m)
+    touched = (
+        R.touch(field, m, counted=counted)
+        .filter(c("season").is_in(list(D.SEASONS)))
+        .join(m, on=R.KEYS)
+    )
+    value_raw = pl.concat(
+        [touched.select(raw.columns), raw.filter(~c("grp").is_in(list(R.TOUCH)))],
+        how="vertical_relaxed",
+    )
+    value_G = R.centre(value_raw, "rate").select(*R.KEYS, g="rate")
+    value_K = R.k_table(R.value_halves(h, counted, m, D.SEASONS[:-1]), D.SEASONS)
+    return value_raw, value_G, value_K, counted
 
 
 def names_of() -> pl.DataFrame:
