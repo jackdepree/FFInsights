@@ -1,0 +1,267 @@
+{
+ "weights": {
+  "v5": {
+   "targets": 156659,
+   "pay one play": 31142,
+   "shares (passer, receiver) and count": [
+    [
+     0.0,
+     0.0,
+     148
+    ],
+    [
+     0.0,
+     1.0,
+     195
+    ],
+    [
+     1.0,
+     0.0,
+     30947
+    ],
+    [
+     1.0,
+     1.0,
+     125369
+    ]
+   ]
+  },
+  "A": {
+   "targets": 156659,
+   "pay one play": 31142,
+   "shares (passer, receiver) and count": [
+    [
+     0.0,
+     0.0,
+     72
+    ],
+    [
+     0.0,
+     0.5,
+     76
+    ],
+    [
+     0.0,
+     1.0,
+     195
+    ],
+    [
+     0.5,
+     0.5,
+     30558
+    ],
+    [
+     1.0,
+     0.0,
+     389
+    ],
+    [
+     1.0,
+     1.0,
+     125369
+    ]
+   ]
+  },
+  "B": {
+   "targets": 156659,
+   "pay one play": 156316,
+   "shares (passer, receiver) and count": [
+    [
+     0.0,
+     0.0,
+     72
+    ],
+    [
+     0.0,
+     0.5,
+     271
+    ],
+    [
+     0.5,
+     0.5,
+     155927
+    ],
+    [
+     1.0,
+     0.0,
+     389
+    ]
+   ]
+  },
+  "planted double payment": {
+   "over one before": 0,
+   "over one after": 1,
+   "caught the planted play": true
+  }
+ },
+ "backs": {
+  "floor": "backs with 200+ plays on the field",
+  "rank correlation with v5": {
+   "2021": {
+    "backs": 72,
+    "r": 0.945
+   },
+   "2022": {
+    "backs": 68,
+    "r": 0.939
+   },
+   "2023": {
+    "backs": 67,
+    "r": 0.944
+   },
+   "2024": {
+    "backs": 67,
+    "r": 0.962
+   },
+   "2021-2024": {
+    "backs": 274,
+    "r": 0.945
+   }
+  },
+  "2024 biggest fallers": [
+   {
+    "name": "Miles Sanders",
+    "pid": "00-0035243",
+    "rank": 53,
+    "rank_A": 67,
+    "up": -14
+   },
+   {
+    "name": "Tony Pollard",
+    "pid": "00-0035261",
+    "rank": 32,
+    "rank_A": 44,
+    "up": -12
+   },
+   {
+    "name": "Jonathan Taylor",
+    "pid": "00-0036223",
+    "rank": 14,
+    "rank_A": 25,
+    "up": -11
+   },
+   {
+    "name": "Nick Chubb",
+    "pid": "00-0034791",
+    "rank": 60,
+    "rank_A": 70,
+    "up": -10
+   },
+   {
+    "name": "Zach Charbonnet",
+    "pid": "00-0039165",
+    "rank": 36,
+    "rank_A": 45,
+    "up": -9
+   },
+   {
+    "name": "J.K. Dobbins",
+    "pid": "00-0036158",
+    "rank": 9,
+    "rank_A": 16,
+    "up": -7
+   }
+  ],
+  "2024 biggest risers": [
+   {
+    "name": "De'Von Achane",
+    "pid": "00-0039040",
+    "rank": 24,
+    "rank_A": 10,
+    "up": 14
+   },
+   {
+    "name": "Ty Johnson",
+    "pid": "00-0035537",
+    "rank": 41,
+    "rank_A": 29,
+    "up": 12
+   },
+   {
+    "name": "Samaje Perine",
+    "pid": "00-0033526",
+    "rank": 49,
+    "rank_A": 38,
+    "up": 11
+   },
+   {
+    "name": "Justice Hill",
+    "pid": "00-0034975",
+    "rank": 40,
+    "rank_A": 31,
+    "up": 9
+   },
+   {
+    "name": "Ameer Abdullah",
+    "pid": "00-0032104",
+    "rank": 48,
+    "rank_A": 39,
+    "up": 9
+   },
+   {
+    "name": "Austin Ekeler",
+    "pid": "00-0033699",
+    "rank": 29,
+    "rank_A": 20,
+    "up": 9
+   }
+  ],
+  "2024 moved 5+ places": 24,
+  "McCaffrey": [
+   {
+    "season": 2017,
+    "n": 709,
+    "rank": 1,
+    "rank_A": 19,
+    "pts": 0.0,
+    "pts_A": 2.6,
+    "backs ranked": 69
+   },
+   {
+    "season": 2018,
+    "n": 907,
+    "rank": 4,
+    "rank_A": 2,
+    "pts": 23.2,
+    "pts_A": 39.8,
+    "backs ranked": 68
+   },
+   {
+    "season": 2019,
+    "n": 1002,
+    "rank": 9,
+    "rank_A": 1,
+    "pts": 17.0,
+    "pts_A": 36.9,
+    "backs ranked": 65
+   },
+   {
+    "season": 2021,
+    "n": 255,
+    "rank": 23,
+    "rank_A": 11,
+    "pts": 9.4,
+    "pts_A": 17.2,
+    "backs ranked": 72
+   },
+   {
+    "season": 2022,
+    "n": 734,
+    "rank": 6,
+    "rank_A": 2,
+    "pts": 13.4,
+    "pts_A": 24.6,
+    "backs ranked": 68
+   },
+   {
+    "season": 2023,
+    "n": 770,
+    "rank": 2,
+    "rank_A": 1,
+    "pts": 24.6,
+    "pts_A": 30.7,
+    "backs ranked": 67
+   }
+  ]
+ }
+}
