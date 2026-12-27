@@ -132,3 +132,24 @@ forecast better.
   adjusted gap's slope; the gap's slope when his own situation-held runs are also in (is it the
   teammates, or just the situation held?); each target season left out; gaps shuffled within a
   season (must show nothing).
+
+## Second reading (2026-12-26, added AFTER the first answers were open)
+The first reading above is the result and came first. This one adds the CEO's football knowledge,
+word for word, passed on by the strategy chat (not a claim to score):
+
+> Coaches tend to take the lead back off the field when they believe the next rb can pass protect
+> better, when the lead back had multiple touches in a row so that they can rest, or when they think
+> that the next back is better at short yardage when there are little yards to go.
+
+Same tests, same groups and ranges; only the situation held changes. Added to down, distance, field
+position and box:
+1. **Passing downs:** down by distance together; score (behind 15+, 8-14, 1-7, level, ahead 1-7,
+   8-14, 15+); quarter, with the last 2 minutes of each half apart; shotgun.
+2. **Rest:** the runner's own touches (runs or targets) on the plays just before, same drive (0, 1,
+   2+); whether another back just had 2+ in a row; the drive's play number (1, 2-3, 4-6, 7-9, 10+).
+3. **Short yardage:** the gap shown with all runs, without short runs (1-2 to go, or from the 3 or
+   closer), and on short runs alone.
+
+Read again: the sharper test's weights, the back's share, the gap ranking, and the two absence falls
+that were opened (planted check re-run first). What stayed closed stays closed. No second build: it
+decides nothing.
