@@ -34,3 +34,12 @@ The three tests run (backs' catches, one payment, hurries) were about bookkeepin
 2. **Receiver:** WAR's sizing step keeps only about 14% of his value (2021-2024), the least of any position, so his rating says little about his next team. H381, H382, H385, H388.
 3. **Corner and safety:** the smallest spread of any position, and nothing for throws that never come (I1521).
 4. **Offensive line:** also a small spread; free data doesn't name who blocked whom (I485), so a lineman resting or hurt is the way in.
+
+## What the CEO sees on film (2026-12-27, their table)
+Asked what puts Barkley or Jacobs ahead of Conner. Not logged as a hunch: no confidence given.
+
+| Back | Signature film trait | Typical outcome against an unblocked safety |
+|---|---|---|
+| Saquon Barkley | Elite breakaway burst | Runs past pursuit angles for 20+ yard explosives |
+| Josh Jacobs | High-speed lateral jump-cut | Forces a clean whiff in space to extend the run |
+| James Conner | Contact balance & forward lean | Trucks or drags the defender for +4 hard yards |
