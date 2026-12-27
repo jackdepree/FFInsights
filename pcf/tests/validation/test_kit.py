@@ -1,6 +1,7 @@
 """The autopilot's test kit on made-up data: what it refuses, when it stops, and what it logs."""
 
 import json
+import subprocess
 from datetime import UTC, datetime, timedelta
 
 import numpy as np
@@ -8,7 +9,7 @@ import polars as pl
 import pytest
 import yaml
 
-from pcf.validation import kit, on_off
+from pcf.validation import audit, kit, on_off, see
 
 SEASONS, WEEKS, TEAMS = range(2019, 2023), range(1, 13), 30
 TABLE = "outputs/t/0123456789abcdef/table.parquet"
@@ -364,3 +365,118 @@ def test_next_season_needs_a_minimum(careers):
     spec = next_card()
     del spec["min_chances"]
     assert go(careers, spec)["verdict"] == "refused"
+
+
+# ---- two saved forecasts, and the audit log
+
+
+def _forecast_table(world, gain_true=True):
+    """`ref` misses a real signal that `new` carries; `copy_*` carry a random one."""
+    rng = np.random.default_rng(5)
+    t = pl.read_parquet(world / TABLE)
+    n = t.height
+    x = rng.standard_normal(n)
+    y = t["base"].to_numpy() + (0.4 * x if gain_true else 0) + rng.standard_normal(n)
+    t = t.with_columns(
+        y=pl.Series(y),
+        ref=pl.col("base"),
+        new=pl.col("base") + pl.Series(0.4 * x),
+        **{f"copy_{i:02d}": pl.col("base") + pl.Series(0.4 * rng.standard_normal(n)) for i in range(19)},
+    )
+    rel = "outputs/f/abcdef0123456789/table.parquet"
+    (world / rel).parent.mkdir(parents=True, exist_ok=True)
+    t.write_parquet(world / rel)
+    return rel
+
+
+def forecast_card(rel, **over):
+    out = {
+        "id": "F1",
+        "question": "is new better than ref?",
+        "kind": "forecasts",
+        "target": {"table": rel, "key": ["season", "week", "team"], "y": "y"},
+        "ref": "ref",
+        "new": "new",
+        "copies": "copy_",
+        "unit": ["season", "week"],
+        "seasons": {"test": [2020, 2021, 2022], "context": [2019]},
+        "effect": 0.05,
+        "odds": {"claude": 0.5, "middle": 0.05, "range": [-0.05, 0.15]},
+    }
+    out.update(over)
+    return out
+
+
+def test_forecasts_gain_rule(world):
+    rel = _forecast_table(world)
+    row = go(world, forecast_card(rel))
+    assert row["verdict"] == "pass" and row["beaten"] == 19
+    assert set(row["season_ranges"]) == {"2019", "2020", "2021", "2022"}
+    assert set(row["by_season"]) == {"2020", "2021", "2022"}  # context never decides
+    assert row["v"] == 2 and row["inputs"][0]["sha"] and row["stage"] == "score"
+    assert row["tokens"] is None and row["code"]["kit_version"] == "2"
+
+
+def test_forecasts_no_worse_rule(world):
+    rel = _forecast_table(world, gain_true=False)  # `new` only adds noise: it is worse
+    rule = dict(rule="no_worse", margin=0.005, effect=0.01, copies=None)
+    worse = forecast_card(rel, id="F2", **rule)
+    row = go(world, worse)
+    assert row["verdict"] == "cannot_see" or row["verdict"] == "fail"
+    same = forecast_card(rel, id="F3", new="ref2", **rule)
+    t = pl.read_parquet(world / rel).with_columns(ref2=pl.col("ref") + 0.001)
+    t.write_parquet(world / rel)
+    row = go(world, same)
+    assert row["verdict"] == "pass" and row["see"]["tie_called_tie"] >= kit.SEEN
+
+
+def test_audit_catches_a_card_changed_after_its_commit(world):
+    def git(*args):
+        subprocess.run(["git", "-C", str(world), *args], check=True, capture_output=True)
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.test")
+    git("config", "user.name", "t")
+    cards = world / "cards"
+    cards.mkdir()
+    path = cards / "T1.yaml"
+    path.write_text(yaml.safe_dump(card()), encoding="utf-8")
+    log = world / "log.jsonl"
+    row = kit.run(path, log, root=world, plants=8, require_commit=True)
+    assert row["verdict"] == "refused" and "not committed" in row["why"]
+    git("add", "cards/T1.yaml")
+    git("commit", "-qm", "card")
+    row = kit.run(path, log, root=world, plants=8, require_commit=True, why="now committed")
+    assert row["verdict"] == "pass" and row["card_commit"]["clean"]
+    home_flags = audit.check(audit.read_log(log), [], world)
+    assert not any("changed after" in why for _, why in home_flags)
+    path.write_text(yaml.safe_dump(card(effect=0.05)), encoding="utf-8")
+    flags = audit.check(audit.read_log(log), [], world)
+    assert any("card changed after it ran" in why for _, why in flags)
+    assert any("no rebuild" in why for _, why in flags)
+    git("commit", "-qam", "edited after the answer")
+    flags = audit.check(audit.read_log(log), [], world)
+    assert any("card changed after it ran" in why for _, why in flags)
+
+
+def test_reruns_tries_events_and_old_lines(world):
+    log = world / "log.jsonl"
+    log.write_text(json.dumps({"time": "2026-12-26T00:00:00+00:00", "id": "OLD", "hash": "x", "verdict": "fail", "gate": True, "seconds": 1.0}) + "\n", encoding="utf-8")
+    go(world, card())
+    row = go(world, card())
+    assert row["tries_before"]["in_log"] == 1
+    audit.event(log, "step_in", id="T1", kind="judgment", why="picked the rule")
+    audit.main(["followup", "--log", str(log), "--id", "T1", "--kind", "rebuild", "--result", "matched"])
+    audit.main(["report", "--log", str(log), "--out", str(world / "AUDIT.md")])
+    text = (world / "AUDIT.md").read_text(encoding="utf-8")
+    assert "rerun with no reason given" in text and "picked the rule" in text
+    assert "`code` on 1" in text and "rebuild: matched" in text
+    assert not any("no rebuild" in why for _, why in audit.check(audit.read_log(log), audit.read_log(world / "events.jsonl"), world))
+
+
+def test_see_reads_no_answer_and_logs_itself(world):
+    log = world / "log.jsonl"
+    r = see.can_see(TABLE, "y", ["base"], [2020, 2021], 0.05, 2019, world, log, plants=8)
+    assert r["power"] >= kit.SEEN and "gain" not in r
+    assert audit.read_log(world / "events.jsonl")[0]["type"] == "see"
+    assert not log.is_file()
