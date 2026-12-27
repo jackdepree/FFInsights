@@ -164,7 +164,10 @@ TABLES: dict[str, Table] = {
         Table("roster_week", (_PLAYER, _GAME), ("status",)),
         # One row per draft pick and per contract (draft-slot, decision 0096)
         Table("draft_pick", (_SEASON, ("pick", pl.Int32)), ("pick",)),
-        Table("contract", (("contract_id", pl.Int32),), ("signed",)),
+        Table("contract", (("contract_id", pl.Int32),), ("signed", "terms")),
+        # Veteran money and the transaction wire (team-capital, decision 0127)
+        Table("cap_year", (_PLAYER, _SEASON, _TEAM), ("cash",)),
+        Table("transaction", (("transaction_id", pl.Int32),), ("wire",)),
     ]
 }
 
