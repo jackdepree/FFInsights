@@ -82,3 +82,8 @@ None to any rule. One slip: the first I1032 "nothing planted" run used a shock o
 outcomes, so it was the real test. Its two numbers (q90 score -0.17% on 2020-21, +1.25% on
 2022-24) were seen before this file's power section was committed. The rule above was already
 committed and is unchanged; the planted worlds were redone on swapped misses.
+
+**Added after the range scores (a stricter comparison, not a loosened rule):** I1029 was also
+compared with smooth ranges fit on the same listed rows (`build/allin_vs_smooth.py`), because
+smooth, not tiers, is what ships after I1031's tie. All-in passes its written rule and loses this
+one on our forecast, so it isn't the shipped range.
