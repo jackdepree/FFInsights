@@ -1,0 +1,21 @@
+WAR version 7 (run 2793e2786d7645f1a76142f18ca3629c); its saved forecast is grade x centred rate to within 0.00e+00
+thin histories (grade under 0.5) with 100+ plays next season: 6157 player-seasons 2017-2023; with a contract 99%
+
+forecast seasons 2020-2024: 4423 player-seasons
+  against group mean: +0.19% lower scaled squared error (90% -0.09 to +0.45); best copy +0.05%; pass False
+  against a fitted shift, no contract (not in the rule): +0.77% lower scaled squared error (90% +0.31 to +1.22); best copy +0.64%; pass True
+  (shift and tilt together, F746's form, against group mean: -0.57%, 90% -1.17 to -0.02)
+  (the fitted shift alone against the group mean: -0.59%)
+    2020: against group mean +0.46%, against shift +2.74% (914)
+    2021: against group mean +0.12%, against shift +0.88% (912)
+    2022: against group mean +0.40%, against shift -1.57% (817)
+    2023: against group mean +0.29%, against shift -0.52% (866)
+    2024: against group mean -0.36%, against shift +0.62% (914)
+  by group, against group mean / against shift: DB +0.5%/+0.6% (951), DL +0.1%/+0.2% (959), LB +0.5%/+0.7% (708), OL -0.8%/-0.9% (289), QB +0.4%/+1.8% (81), RB +0.1%/+0.7% (384), TE -1.1%/+4.2% (372), WR +0.8%/+0.7% (679)
+
+earlier: forecast season 2019: 884 player-seasons
+  against group mean: +0.47% lower scaled squared error (90% +0.18 to +0.77); best copy +0.27%; pass True
+  against a fitted shift, no contract (not in the rule): +1.63% lower scaled squared error (90% +0.50 to +2.74); best copy +1.44%; pass True
+  (shift and tilt together, F746's form, against group mean: -0.72%, 90% -1.86 to +0.43)
+  (the fitted shift alone against the group mean: -1.18%)
+    2019: against group mean +0.47%, against shift +1.63% (884)
