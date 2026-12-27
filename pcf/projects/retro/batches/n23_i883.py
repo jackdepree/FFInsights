@@ -184,7 +184,7 @@ def main(mode: str) -> None:
         for cols, store in (([line, walked], both), ([line], alone)):
             X = np.column_stack([np.ones(len(line)), *cols])
             store[now] = X[now] @ np.linalg.lstsq(X[past], t.y[past], rcond=None)[0]
-    out(f"beside the closing spread ({col}): Elo plus the shift misses by {np.mean((r['fc'][m] - t.y[m]) ** 2):.1f}, Elo alone {np.mean((t.mean[m] - t.y[m]) ** 2):.1f}, the spread {np.mean((line[m] - t.y[m]) ** 2):.1f}")
+    out(f"beside the closing spread: Elo plus the shift misses by {np.mean((r['fc'][m] - t.y[m]) ** 2):.1f}, Elo alone {np.mean((t.mean[m] - t.y[m]) ** 2):.1f}, the spread {np.mean((line[m] - t.y[m]) ** 2):.1f}")
     out(f"  the shift added to the spread (fit on earlier seasons): {M.fmt(M.gain(both[m], alone[m], t.y[m], t.key[m]))}")
     g = r["gain"]
     out(f"\nPASS RULE (2016-2024 interval above 0, beats 19 copies, 2011-2015 not below 0): {'YES' if r['pass'] and res['earlier 2011-2015']['gain'][2] >= 0 else 'no'} (gain {100 * g[0]:+.2f}%)")
