@@ -1,0 +1,20 @@
+
+screen: 2152 plays, 165 backs, 104 quarterbacks, sd of residual 1.134; weighted False
+  carried 2% planted CEO     [0.54 0.33 0.13]: held 0.10  failed 0.03
+  carried 2% planted Claude  [0.55 0.3  0.15]: held 0.08  failed 0.03
+  carried 2% planted even    [0.33 0.33 0.33]: held 0.03  failed 0.07
+  carried 2% planted half    [0.5  0.25 0.25]: held 0.10  failed 0.03
+  carried 1% planted CEO     [0.54 0.33 0.13]: held 0.08  failed 0.03
+  carried 1% planted Claude  [0.55 0.3  0.15]: held 0.05  failed 0.04
+  carried 4% planted CEO     [0.54 0.33 0.13]: held 0.08  failed 0.02
+  carried 4% planted Claude  [0.55 0.3  0.15]: held 0.14  failed 0.05
+
+D1: 14922 plays, 405 backs, 165 quarterbacks, sd of residual 0.975; weighted False
+  carried 2% planted CEO     [0.13 0.6  0.27]: held 0.53  failed 0.01
+  carried 2% planted Claude  [0.35 0.3  0.35]: held 0.03  failed 0.29
+  carried 2% planted even    [0.33 0.33 0.33]: held 0.04  failed 0.29
+  carried 2% planted half    [0.25 0.5  0.25]: held 0.27  failed 0.03
+  carried 1% planted CEO     [0.13 0.6  0.27]: held 0.24  failed 0.03
+  carried 1% planted Claude  [0.35 0.3  0.35]: held 0.02  failed 0.21
+  carried 4% planted CEO     [0.13 0.6  0.27]: held 0.67  failed 0.00
+  carried 4% planted Claude  [0.35 0.3  0.35]: held 0.02  failed 0.44
