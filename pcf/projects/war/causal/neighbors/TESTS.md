@@ -1,10 +1,12 @@
 # H383 and H382: what came out (2026-12-26)
 
-**In plain words.** A new man didn't make his neighbors look worse, in any way free data can see. And with the same personnel on the field, a top deep receiver didn't bring a lighter box. Claude proposes **failed** for both. Neither changes WAR or VOE.
+**In plain words.** A new man didn't make his neighbors look worse, in any way free data can see. And with the same personnel on the field, a top deep receiver didn't bring a lighter box. Claude proposes **failed in the secondary; can't be seen on the line** for H383, and **failed** for H382's box, with its yards part **can't be seen**. A dip of up to 0.25 yards a throw isn't ruled out. Neither changes WAR or VOE.
 
 Rules, committed first: [`TESTS_RULES.md`](TESTS_RULES.md). Ranges are 90%.
 
-## H383: a new man makes his neighbors look worse for a while — proposed: failed
+## H383: a new man makes his neighbors look worse for a while — proposed: failed in the secondary; can't be seen on the line
+
+For the CEO's case (rookie for veteran) the range reaches +0.25: **a dip of up to 0.25 yards a throw isn't ruled out.** A collapse of the planted +0.5 is.
 
 **Corners and safeties** (2018-2024): yards allowed on throws at the neighbor, first three games after the change, against unchanged secondaries. Positive means worse. The test was sized to find +0.5 yards a throw.
 
@@ -33,7 +35,7 @@ Rules, committed first: [`TESTS_RULES.md`](TESTS_RULES.md). Ranges are 90%.
 ### A lead, not a finding
 With a **veteran** coming in, the dip is near +0.17 and fades (+0.33). It was found after the fact, it isn't the CEO's rookie, and these neighbors were playing about 0.2 better than matched men just before the change. Part of it may be them coming back to normal.
 
-## H382: a deep threat creates the light box — proposed: failed
+## H382: a deep threat creates the light box — proposed: failed for the box; yards can't be seen
 
 Run plays, 2017-2024, the same man sitting in the same game, personnel and formation. 251 deep-threat seasons against 544 ordinary ones.
 
