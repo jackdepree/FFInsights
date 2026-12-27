@@ -1,0 +1,6 @@
+real first games of a new starter: 796; called by Saturday: 64%. Calls: 716, right 72%; by {'chance': 328, 'depth chart': 308, 'injury or roster': 80}
+flagged team games (change at most 8 games old), Saturday: {'qb': 2440, 'hc': 1022, 'oc': 1512, 'dc': 1360, 'ol': 1630, 'wr': 303}
+  as N21 had them: {'qb': 2559, 'hc': 1022, 'oc': 1472, 'dc': 1320, 'ol': 1630, 'wr': 303}
+  nothing planted: mean gain -0.19%; passes in 0% of 300 draws
+  planted 0.2% of squared error (new QB -0.84 points, new head coach -0.56): mean gain -0.01%; passes in 5% of 300 draws
+  planted 0.5% of squared error (new QB -1.33 points, new head coach -0.89): mean gain +0.24%; passes in 22% of 300 draws

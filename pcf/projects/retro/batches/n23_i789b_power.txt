@@ -1,0 +1,3 @@
+games 4927; one-score non-tie 2501; card difference sd 20.11 thousandths; higher = harder to read
+  planted 0.0 logit on one-score wins (found -0.000) and 0.0 points on margin: win test passes 4%, margin test 3% of 500 draws
+  planted 0.1 logit on one-score wins (found +0.101) and 0.8 points on margin: win test passes 67%, margin test 97% of 500 draws

@@ -1,0 +1,6 @@
+rookie WR/TE rows with a lean: 514, classes 2014-2024; residual sd 0.193; lean sd 22.1 thousandths
+planted 0.05 sd of the residual per sd of lean = 0.96 points of snap share
+  found, all rows: 36% of 4000 draws; nothing planted: 6%
+  with 2x the rows (1028): 60%
+  with 4x the rows (2056): 84%
+  with 5x the rows (2570): 92%
