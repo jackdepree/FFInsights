@@ -1,0 +1,21 @@
+id: H384b
+row: H384
+idea_kind: column
+origin: the CEO's hunch
+question: "H384, step 2 (the one that decides for WAR): does a rusher's next season come out better when this season's value is reset to an even game script?"
+# Gain rule: the 90% range above zero and all 19 copies (the reset factor handed to another man of the
+# season and group) beaten. Season s's row forecasts season s+1. The CEO's hunch: propose only.
+kind: forecasts
+rule: gain
+effect: 0.003
+target: {table: outputs/autopilot/tables/rusher-next/2319f949d7c9033c/table.parquet, key: [season, gsis_id], y: next_value}
+ref: ref
+new: new
+copies: copy_
+unit: gsis_id
+by_group: group
+outcome_next: true
+family: rusher-next-war
+seasons: {test: [2019, 2020, 2021, 2022, 2023]}
+see_expected: 0.6
+odds: {claude: 0.25, middle: 0.003, range: [-0.005, 0.012]}

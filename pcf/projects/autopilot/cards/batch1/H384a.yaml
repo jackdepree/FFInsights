@@ -1,0 +1,21 @@
+id: H384a
+row: H384
+idea_kind: cause
+origin: the CEO's hunch
+question: "H384, step 1: do teams that lead by two scores give their rushers more pass-rush snaps a game than his last season's snaps say?"
+# Gain rule: the 90% range above zero and all 19 copies (the lead share handed to another team of the
+# season) beaten. The lead share is of the same season, so this says "goes together", not "causes".
+# The CEO's hunch: a result here proposes a verdict and closes nothing.
+kind: forecasts
+rule: gain
+effect: 0.015
+target: {table: outputs/autopilot/tables/rusher-snaps/e6b642616680521c/table.parquet, key: [season, gsis_id], y: pass_pg}
+ref: ref
+new: new
+copies: copy_
+unit: [season, team]
+by_group: group
+family: rusher-snaps
+seasons: {test: [2018, 2019, 2020, 2021, 2022, 2023, 2024]}
+see_expected: 0.9
+odds: {claude: 0.8, middle: 0.015, range: [0.003, 0.05]}
