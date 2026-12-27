@@ -1,0 +1,14 @@
+mover pairs 1294, teammate pairs 2972
+planted share 0.25: within 0.25 in 99%; middle 0.26, 80% of draws 0.10 to 0.39
+planted share 0.50: within 0.25 in 99%; middle 0.51, 80% of draws 0.38 to 0.63
+planted share 0.75: within 0.25 in 100%; middle 0.76, 80% of draws 0.65 to 0.89
+
+back variance 0.00035, team 0.00143; share 0.20 (0.00 to 0.40)
+
+## After seeing the number: the same check at the spread the data shows (0.042, not 0.06)
+mover pairs 1294, teammate pairs 2972
+planted share 0.25: within 0.25 in 96%; middle 0.26, 80% of draws 0.02 to 0.45
+planted share 0.50: within 0.25 in 88%; middle 0.53, 80% of draws 0.31 to 0.70
+planted share 0.75: within 0.25 in 98%; middle 0.78, 80% of draws 0.60 to 0.97
+
+back variance 0.00035, team 0.00143; share 0.20 (0.00 to 0.40)

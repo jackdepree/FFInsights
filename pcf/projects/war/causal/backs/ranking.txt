@@ -1,0 +1,86 @@
+backs with 200+ runs in 2021-2024: 72. 'both' weights: whole +0.36, gap +0.11 (ranges include zero)
+
+## The named backs
+| name                | runs | per_run | gap_run | whole | rank whole | rank war7 | rank gap | rank adj gap | rank both |
+|---------------------|------|---------|---------|-------|------------|-----------|----------|--------------|-----------|
+| Derrick Henry       | 1171 | 0.067   | 0.104   | 148.6 | 1          | 1         | 1        | 1            | 1         |
+| James Conner        | 829  | 0.066   | 0.014   | 105.3 | 2          | 2         | 24       | 27           | 4         |
+| Jonathan Taylor     | 996  | 0.033   | 0.075   | 94.0  | 3          | 5         | 3        | 3            | 2         |
+| Christian McCaffrey | 665  | 0.083   | 0.083   | 93.6  | 4          | 3         | 11       | 9            | 3         |
+| Saquon Barkley      | 1049 | 0.01    | 0.092   | 73.8  | 9          | 12        | 2        | 2            | 6         |
+| Austin Ekeler       | 666  | 0.023   | 0.099   | 54.0  | 17         | 14        | 7        | 13           | 15        |
+| De'Von Achane       | 306  | 0.103   | 0.245   | 52.8  | 18         | 15        | 8        | 5            | 17        |
+| Josh Jacobs         | 1091 | -0.012  | 0.017   | 51.7  | 19         | 22        | 15       | 14           | 25        |
+| Alvin Kamara        | 871  | -0.036  | 0.069   | 21.1  | 46         | 48        | 4        | 6            | 42        |
+
+## Top 20 under whole runs
+| name                | runs | per_run | gap_run | whole | rank whole | rank war7 | rank gap | rank adj gap | rank both |
+|---------------------|------|---------|---------|-------|------------|-----------|----------|--------------|-----------|
+| Derrick Henry       | 1171 | 0.067   | 0.104   | 148.6 | 1          | 1         | 1        | 1            | 1         |
+| James Conner        | 829  | 0.066   | 0.014   | 105.3 | 2          | 2         | 24       | 27           | 4         |
+| Jonathan Taylor     | 996  | 0.033   | 0.075   | 94.0  | 3          | 5         | 3        | 3            | 2         |
+| Christian McCaffrey | 665  | 0.083   | 0.083   | 93.6  | 4          | 3         | 11       | 9            | 3         |
+| Jahmyr Gibbs        | 432  | 0.136   | 0.114   | 88.7  | 5          | 11        | 16       | 15           | 5         |
+| Aaron Jones         | 781  | 0.052   | 0.05    | 87.7  | 6          | 4         | 13       | 8            | 7         |
+| Tony Pollard        | 835  | 0.035   | 0.053   | 80.3  | 7          | 6         | 9        | 10           | 10        |
+| James Cook          | 533  | 0.08    | 0.058   | 77.1  | 8          | 8         | 21       | 16           | 11        |
+| Saquon Barkley      | 1049 | 0.01    | 0.092   | 73.8  | 9          | 12        | 2        | 2            | 6         |
+| Kyren Williams      | 579  | 0.058   | 0.081   | 72.5  | 10         | 19        | 10       | 12           | 8         |
+| Nick Chubb          | 660  | 0.054   | 0.07    | 71.0  | 11         | 7         | 17       | 20           | 9         |
+| David Montgomery    | 829  | 0.021   | -0.036  | 66.9  | 12         | 10        | 45       | 57           | 16        |
+| Joe Mixon           | 1004 | 0.001   | 0.03    | 62.4  | 13         | 9         | 12       | 17           | 14        |
+| Chuba Hubbard       | 755  | 0.012   | 0.072   | 57.3  | 14         | 28        | 5        | 7            | 12        |
+| Bijan Robinson      | 515  | 0.038   | 0.044   | 55.1  | 15         | 20        | 23       | 23           | 13        |
+| Tyler Allgeier      | 533  | 0.044   | 0.015   | 54.6  | 16         | 18        | 33       | 34           | 18        |
+| Austin Ekeler       | 666  | 0.023   | 0.099   | 54.0  | 17         | 14        | 7        | 13           | 15        |
+| De'Von Achane       | 306  | 0.103   | 0.245   | 52.8  | 18         | 15        | 8        | 5            | 17        |
+| Josh Jacobs         | 1091 | -0.012  | 0.017   | 51.7  | 19         | 22        | 15       | 14           | 25        |
+| Kareem Hunt         | 536  | 0.034   | 0.038   | 51.5  | 20         | 17        | 26       | 24           | 20        |
+
+## Top 12 under gap
+| name                | runs | gap   | rank whole |
+|---------------------|------|-------|------------|
+| Derrick Henry       | 1171 | 193.2 | 1          |
+| Saquon Barkley      | 1049 | 162.3 | 9          |
+| Jonathan Taylor     | 996  | 136.3 | 3          |
+| Alvin Kamara        | 871  | 112.4 | 46         |
+| Chuba Hubbard       | 755  | 102.8 | 14         |
+| Devin Singletary    | 694  | 101.7 | 25         |
+| Austin Ekeler       | 666  | 100.9 | 17         |
+| De'Von Achane       | 306  | 99.8  | 18         |
+| Tony Pollard        | 835  | 96.6  | 7          |
+| Kyren Williams      | 579  | 90.5  | 10         |
+| Christian McCaffrey | 665  | 89.4  | 4          |
+| Joe Mixon           | 1004 | 89.4  | 13         |
+
+## Top 12 under adj gap
+| name                | runs | adj gap | rank whole |
+|---------------------|------|---------|------------|
+| Derrick Henry       | 1171 | 182.3   | 1          |
+| Saquon Barkley      | 1049 | 164.0   | 9          |
+| Jonathan Taylor     | 996  | 117.3   | 3          |
+| Devin Singletary    | 694  | 101.2   | 25         |
+| De'Von Achane       | 306  | 100.7   | 18         |
+| Alvin Kamara        | 871  | 97.9    | 46         |
+| Chuba Hubbard       | 755  | 96.2    | 14         |
+| Aaron Jones         | 781  | 94.8    | 6          |
+| Christian McCaffrey | 665  | 90.9    | 4          |
+| Tony Pollard        | 835  | 89.4    | 7          |
+| Breece Hall         | 512  | 88.0    | 30         |
+| Kyren Williams      | 579  | 78.7    | 10         |
+
+## Top 12 under both
+| name                | runs | both | rank whole |
+|---------------------|------|------|------------|
+| Derrick Henry       | 1171 | 31.5 | 1          |
+| Jonathan Taylor     | 996  | 19.7 | 3          |
+| Christian McCaffrey | 665  | 19.0 | 4          |
+| James Conner        | 829  | 18.3 | 2          |
+| Jahmyr Gibbs        | 432  | 18.2 | 5          |
+| Saquon Barkley      | 1049 | 17.0 | 9          |
+| Aaron Jones         | 781  | 15.9 | 6          |
+| Kyren Williams      | 579  | 14.9 | 10         |
+| Nick Chubb          | 660  | 14.8 | 11         |
+| Tony Pollard        | 835  | 14.1 | 7          |
+| James Cook          | 533  | 13.8 | 8          |
+| Chuba Hubbard       | 755  | 11.1 | 14         |
