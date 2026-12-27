@@ -381,7 +381,10 @@ def _forecast_table(world, gain_true=True):
         y=pl.Series(y),
         ref=pl.col("base"),
         new=pl.col("base") + pl.Series(0.4 * x),
-        **{f"copy_{i:02d}": pl.col("base") + pl.Series(0.4 * rng.standard_normal(n)) for i in range(19)},
+        **{
+            f"copy_{i:02d}": pl.col("base") + pl.Series(0.4 * rng.standard_normal(n))
+            for i in range(19)
+        },
     )
     rel = "outputs/f/abcdef0123456789/table.parquet"
     (world / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -461,17 +464,37 @@ def test_audit_catches_a_card_changed_after_its_commit(world):
 
 def test_reruns_tries_events_and_old_lines(world):
     log = world / "log.jsonl"
-    log.write_text(json.dumps({"time": "2026-12-26T00:00:00+00:00", "id": "OLD", "hash": "x", "verdict": "fail", "gate": True, "seconds": 1.0}) + "\n", encoding="utf-8")
+    log.write_text(
+        json.dumps(
+            {
+                "time": "2026-12-26T00:00:00+00:00",
+                "id": "OLD",
+                "hash": "x",
+                "verdict": "fail",
+                "gate": True,
+                "seconds": 1.0,
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     go(world, card())
     row = go(world, card())
     assert row["tries_before"]["in_log"] == 1
     audit.event(log, "step_in", id="T1", kind="judgment", why="picked the rule")
-    audit.main(["followup", "--log", str(log), "--id", "T1", "--kind", "rebuild", "--result", "matched"])
+    audit.main(
+        ["followup", "--log", str(log), "--id", "T1", "--kind", "rebuild", "--result", "matched"]
+    )
     audit.main(["report", "--log", str(log), "--out", str(world / "AUDIT.md")])
     text = (world / "AUDIT.md").read_text(encoding="utf-8")
     assert "rerun with no reason given" in text and "picked the rule" in text
     assert "`code` on 1" in text and "rebuild: matched" in text
-    assert not any("no rebuild" in why for _, why in audit.check(audit.read_log(log), audit.read_log(world / "events.jsonl"), world))
+    assert not any(
+        "no rebuild" in why
+        for _, why in audit.check(
+            audit.read_log(log), audit.read_log(world / "events.jsonl"), world
+        )
+    )
 
 
 def test_see_reads_no_answer_and_logs_itself(world):

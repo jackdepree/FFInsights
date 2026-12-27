@@ -30,7 +30,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import re
 import sys
 import time
@@ -121,9 +120,14 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
         need(rule == "gain" or 0 < card.get("margin", 0) < 0.5, "no_worse needs a margin")
         need(rule == "no_worse" or bool(card.get("copies")), "the gain rule needs shuffled copies")
         context = list(s.get("context") or [])
-        need(not context or max(context) < min(test), "context seasons come before the test seasons")
+        need(
+            not context or max(context) < min(test), "context seasons come before the test seasons"
+        )
         if card.get("outcome_next"):
-            need(max(test) < MAX_SEASON, f"season {max(test)}'s outcome is after {MAX_SEASON}: it stays closed")
+            need(
+                max(test) < MAX_SEASON,
+                f"season {max(test)}'s outcome is after {MAX_SEASON}: it stays closed",
+            )
         out |= {"rule": rule, "seasons": {"test": test, "exam": exam, "context": context}}
         return out
     if kind == "on_off":
@@ -407,7 +411,9 @@ def _copy_cols(card: dict, d: pl.DataFrame) -> list[str]:
     return sorted(x for x in d.columns if card.get("copies") and x.startswith(card["copies"]))
 
 
-def _gain_of(d: pl.DataFrame, ref: str, new: str, y: str, draws: int = 2000) -> tuple[float, float, float]:
+def _gain_of(
+    d: pl.DataFrame, ref: str, new: str, y: str, draws: int = 2000
+) -> tuple[float, float, float]:
     a, b = d.select("_unit", y, pred=ref), d.select("_unit", y, pred=new)
     return G.error_gain(a, b, y=y, cluster="_unit", nb=draws)
 
@@ -454,7 +460,7 @@ def planted_forecasts(
     units, idx = np.unique(d["_unit"].to_numpy(), return_inverse=True)
     rng = np.random.default_rng(10_000)
     out = {"pass": 0, "fail": 0, "unclear": 0}
-    for i in range(plants):
+    for _ in range(plants):
         fake = r + lam * step + miss * rng.choice([-1.0, 1.0], len(units))[idx]
         f = d.with_columns(pl.Series(y, fake))
         _, lo, hi = _gain_of(f, ref, new, y, draws=600)
@@ -471,8 +477,16 @@ def see_forecasts(d: pl.DataFrame, card: dict, plants: int = FORECAST_PLANTS) ->
         at: list = []
         got = planted_forecasts(d, card, card["effect"], plants, at)
         return got["pass"], {"gain_found": got["pass"], "truth_at": round(at[0], 2) if at else None}
-    tie, loss = planted_forecasts(d, card, 0.0, plants), planted_forecasts(d, card, -card["effect"], plants)
-    detail = {"tie_called_tie": tie["pass"], "tie_called_worse": tie["fail"], "loss_called_tie": loss["pass"], "loss_called_worse": loss["fail"]}
+    tie, loss = (
+        planted_forecasts(d, card, 0.0, plants),
+        planted_forecasts(d, card, -card["effect"], plants),
+    )
+    detail = {
+        "tie_called_tie": tie["pass"],
+        "tie_called_worse": tie["fail"],
+        "loss_called_tie": loss["pass"],
+        "loss_called_worse": loss["fail"],
+    }
     return min(tie["pass"], 1 - loss["pass"]), detail
 
 
@@ -483,15 +497,30 @@ def judge_forecasts(d: pl.DataFrame, card: dict) -> dict:
     out: dict = {"gain": g, "lo": lo, "hi": hi, "beaten": 0, "best_copy": None}
     copies = [_gain_of(test, ref, k, y, draws=2)[0] for k in _copy_cols(card, d)]
     if copies:
-        out |= {"beaten": int(sum(g > k for k in copies)), "best_copy": float(max(copies)), "copies": len(copies)}
+        out |= {
+            "beaten": int(sum(g > k for k in copies)),
+            "best_copy": float(max(copies)),
+            "copies": len(copies),
+        }
     out["verdict"] = _called(card, lo, hi)
     if card["rule"] == "gain" and out["beaten"] < len(copies):
         out["verdict"] = "fail"
-    part = lambda f: dict(zip(("gain", "lo", "hi"), _gain_of(f, ref, new, y), strict=True), rows=f.height)  # noqa: E731
-    out["by_season"] = {str(s): part(test.filter(c("season") == s))["gain"] for s in card["seasons"]["test"]}
-    out["season_ranges"] = {str(s): part(d.filter(c("season") == s)) for s in [*card["seasons"]["context"], *card["seasons"]["test"]]}
+
+    def part(f: pl.DataFrame) -> dict:
+        return dict(zip(("gain", "lo", "hi"), _gain_of(f, ref, new, y), strict=True), rows=f.height)
+
+    out["by_season"] = {
+        str(s): part(test.filter(c("season") == s))["gain"] for s in card["seasons"]["test"]
+    }
+    out["season_ranges"] = {
+        str(s): part(d.filter(c("season") == s))
+        for s in [*card["seasons"]["context"], *card["seasons"]["test"]]
+    }
     if card.get("by_group"):
-        out["groups"] = {str(k[0]): part(f) for k, f in sorted(test.partition_by(card["by_group"], as_dict=True).items())}
+        out["groups"] = {
+            str(k[0]): part(f)
+            for k, f in sorted(test.partition_by(card["by_group"], as_dict=True).items())
+        }
     return out
 
 
@@ -588,7 +617,9 @@ def run(
         row["key"] = closed_key(card)
         seasons = card["seasons"]["test"]
         row |= {"seasons": list(seasons), "family": audit.family_of(row["key"], raw.get("family"))}
-        row["tries_before"] = audit.tries_before(past, read_log(audit.events_path(log)), row["family"], seasons)
+        row["tries_before"] = audit.tries_before(
+            past, read_log(audit.events_path(log)), row["family"], seasons
+        )
         if exam:
             need(bool(card["seasons"]["exam"]), "the card names no exam seasons")
             need(
@@ -634,7 +665,10 @@ def run(
             test = lambda: judge_forecasts(d, card)  # noqa: E731
         elif card["kind"] == "on_off":
             data = timed("build", lambda: on_off.build(card, root, seasons, need))
-            used += [{"path": Path(card[k]).as_posix(), "sha": audit.file_sha(root / card[k])} for k in ("plays", "men")]
+            used += [
+                {"path": Path(card[k]).as_posix(), "sha": audit.file_sha(root / card[k])}
+                for k in ("plays", "men")
+            ]
             row["rows"] = data.rows
             find = lambda: (on_off.power(data, card, plants), None)  # noqa: E731
             test = lambda: on_off.judge(data, card)  # noqa: E731
@@ -710,20 +744,37 @@ def report(card: dict, row: dict) -> str:
     if "gain" in row:
         what = "Labelled men minus the others, off minus on" if on else "Squared error removed"
         n = row.get("copies", (card.get("pass") or {}).get("copies", COPIES))
-        beat = "" if row["best_copy"] is None else f"; beat {row['beaten']} of {n} shuffled copies (most extreme copy {pc(row['best_copy'])})"
+        beat = (
+            ""
+            if row["best_copy"] is None
+            else f"; beat {row['beaten']} of {n} shuffled copies (most extreme copy {pc(row['best_copy'])})"
+        )
         lines.append(f"- {what}: {pc(row['gain'])} (90% {pc(row['lo'])} to {pc(row['hi'])}){beat}.")
         ranges = row.get("season_ranges")
         if ranges:
             test = (card.get("seasons") or {}).get("test", [])
-            lines += ["", "| Season | Deciding? | Gain | 90% range | Rows |", "|---|---|---|---|---|"]
-            lines += [f"| {s} | {'yes' if int(s) in test else 'no'} | {pc(v['gain'])} | {pc(v['lo'])} to {pc(v['hi'])} | {v['rows']} |" for s, v in ranges.items()]
+            lines += [
+                "",
+                "| Season | Deciding? | Gain | 90% range | Rows |",
+                "|---|---|---|---|---|",
+            ]
+            lines += [
+                f"| {s} | {'yes' if int(s) in test else 'no'} | {pc(v['gain'])} | {pc(v['lo'])} to {pc(v['hi'])} | {v['rows']} |"
+                for s, v in ranges.items()
+            ]
             lines.append("")
         else:
-            lines.append("- By season: " + ", ".join(f"{s} {pc(v)}" for s, v in row["by_season"].items()) + ".")
+            lines.append(
+                "- By season: "
+                + ", ".join(f"{s} {pc(v)}" for s, v in row["by_season"].items())
+                + "."
+            )
         for name, v in (row.get("groups") or {}).items():
             seen_at = row.get("power_by_group", {}).get(name)
             seen_at = "" if seen_at is None else f"; its own visibility {seen_at:.0%}"
-            lines.append(f"- {name} only ({v['rows']} rows): {pc(v['gain'])} ({pc(v['lo'])} to {pc(v['hi'])}){seen_at}.")
+            lines.append(
+                f"- {name} only ({v['rows']} rows): {pc(v['gain'])} ({pc(v['lo'])} to {pc(v['hi'])}){seen_at}."
+            )
         if "own" in row:
             lines.append(
                 f"- Labelled men's own gap {pc(row['own'])}; the others' {pc(row['other'])}."
@@ -756,10 +807,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     a.add_argument("--log", type=Path, default=home / "results.jsonl")
     a.add_argument("--reports", type=Path, default=home / "reports")
     a.add_argument("--why", help="why a card is being run again; the audit log keeps it")
-    a.add_argument("--uncommitted", action="store_true", help="run a card that isn't committed (logged as such)")
+    a.add_argument(
+        "--uncommitted",
+        action="store_true",
+        help="run a card that isn't committed (logged as such)",
+    )
     args = a.parse_args(argv)
     for path in args.cards:
-        row = run(path, args.log, args.reports, exam=args.exam, why=args.why, require_commit=not args.uncommitted)
+        row = run(
+            path,
+            args.log,
+            args.reports,
+            exam=args.exam,
+            why=args.why,
+            require_commit=not args.uncommitted,
+        )
         print(
             f"{row['id']}: {row['verdict']}"
             + (f" {row['gain']:+.4f}" if "gain" in row else "")

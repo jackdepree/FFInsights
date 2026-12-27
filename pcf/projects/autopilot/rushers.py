@@ -18,7 +18,6 @@ score and quarter of each of his team's defensive plays. `copy_*` hand the facto
 the season and group.
 Both are fitted on earlier seasons only, edge and interior apart."""
 
-from datetime import UTC, datetime
 
 import numpy as np
 import polars as pl

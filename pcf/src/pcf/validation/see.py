@@ -66,7 +66,9 @@ def can_see(
         "power": kit.power(d, base, add, card, plants),
     }
     if log:
-        audit.event(log, "see", id=id, inputs=used, plants=plants, seed=seed, code=audit.code_state(), **out)
+        audit.event(
+            log, "see", id=id, inputs=used, plants=plants, seed=seed, code=audit.code_state(), **out
+        )
     return out
 
 
@@ -88,9 +90,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     x = a.parse_args(argv)
     where = dict(w.split("=", 1) for w in x.where) or None
     root = get_config().zone("outputs").parent
-    r = can_see(x.table, x.y, x.baseline, x.seasons, x.effect, x.train_from, root, x.log, x.unit, x.by, where, x.key, id=x.id)
+    r = can_see(
+        x.table,
+        x.y,
+        x.baseline,
+        x.seasons,
+        x.effect,
+        x.train_from,
+        root,
+        x.log,
+        x.unit,
+        x.by,
+        where,
+        x.key,
+        id=x.id,
+    )
     verdict = "can be seen" if r["power"] >= kit.SEEN else "can't be seen"
-    print(f"planted {x.effect:.2%} found {r['power']:.0%} of the time on {r['rows']:,} rows: {verdict}")
+    print(
+        f"planted {x.effect:.2%} found {r['power']:.0%} of the time on {r['rows']:,} rows: {verdict}"
+    )
     return 0
 
 

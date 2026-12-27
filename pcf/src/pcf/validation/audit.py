@@ -89,7 +89,9 @@ def file_sha(path: Path) -> str:
 
 def _git(where: Path, *args: str) -> str | None:
     try:
-        r = subprocess.run(["git", "-C", str(where), *args], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(
+            ["git", "-C", str(where), *args], capture_output=True, text=True, timeout=60
+        )
     except (OSError, subprocess.TimeoutExpired):
         return None
     return r.stdout.strip() if r.returncode == 0 else None
@@ -103,8 +105,17 @@ def code_state() -> dict:
     kit = hashlib.sha1("".join(text_sha(f) for f in files if f.is_file()).encode()).hexdigest()[:12]
     commit = _git(here, "rev-parse", "HEAD")
     top = _git(here, "rev-parse", "--show-toplevel")
-    status = _git(Path(top), "status", "--porcelain", "--", "pcf/src", "pcf/projects/autopilot/*.py") if top else None
-    return {"commit": commit, "dirty": None if status is None else bool(status), "kit_sha": kit, "kit_version": KIT_VERSION}
+    status = (
+        _git(Path(top), "status", "--porcelain", "--", "pcf/src", "pcf/projects/autopilot/*.py")
+        if top
+        else None
+    )
+    return {
+        "commit": commit,
+        "dirty": None if status is None else bool(status),
+        "kit_sha": kit,
+        "kit_version": KIT_VERSION,
+    }
 
 
 def card_commit(path: Path) -> dict:
@@ -144,7 +155,13 @@ def tries_before(past: list[dict], events: list[dict], family: str, seasons: Seq
             old = r.get("seasons") or [int(s) for s in r.get("by_season", {})]
             fam = r.get("family") or family_of(r["key"])
             got += fam == family and bool(seen & set(old))
-    outside = sum(1 for e in events if e["type"] == "earlier_use" and e.get("family") == family and seen & set(e.get("seasons", [])))
+    outside = sum(
+        1
+        for e in events
+        if e["type"] == "earlier_use"
+        and e.get("family") == family
+        and seen & set(e.get("seasons", []))
+    )
     return {"family": family, "in_log": got, "outside_log": outside}
 
 
@@ -155,10 +172,14 @@ def _card_files(home: Path) -> dict[str, Path]:
     return {p.name: p for p in sorted((home / "cards").rglob("*.yaml"))}
 
 
-def check(rows: list[dict], events: list[dict], home: Path, data: Path | None = None) -> list[tuple[str, str]]:
+def check(
+    rows: list[dict], events: list[dict], home: Path, data: Path | None = None
+) -> list[tuple[str, str]]:
     """(card id, broken rule) for every v2 line."""
     files, flags, seen = _card_files(home), [], set()
-    followed = {e.get("id") for e in events if e["type"] == "followup" and e.get("kind") == "rebuild"}
+    followed = {
+        e.get("id") for e in events if e["type"] == "followup" and e.get("kind") == "rebuild"
+    }
     for r in rows:
         i = r.get("id", "?")
         if r.get("v", 1) < 2:
@@ -171,22 +192,36 @@ def check(rows: list[dict], events: list[dict], home: Path, data: Path | None = 
             flags.append((i, "ran with uncommitted code"))
         cc = r.get("card_commit") or {}
         if not cc.get("clean"):
-            flags.append((i, "the card was not committed, or differed from its commit, when it ran"))
+            flags.append(
+                (i, "the card was not committed, or differed from its commit, when it ran")
+            )
         elif cc.get("at") and datetime.fromisoformat(cc["at"]) > datetime.fromisoformat(r["time"]):
             flags.append((i, "the card's commit is later than its run"))
         path = files.get(r.get("card", ""))
         path = Path(r["card_path"]) if not path and r.get("card_path") else path
         if path and path.is_file() and r.get("card_sha"):
             if text_sha(path) != r["card_sha"]:
-                flags.append((i, "card changed after it ran (its file differs from what was scored)"))
+                flags.append(
+                    (i, "card changed after it ran (its file differs from what was scored)")
+                )
             elif cc.get("commit") and later_commits(path, cc["commit"]):
                 flags.append((i, "card changed after it ran (committed again since)"))
         if i in seen and r.get("verdict") != "refused" and not r.get("why_rerun"):
             flags.append((i, "rerun with no reason given"))
         at = (r.get("see") or {}).get("truth_at")
         if at is not None and at > 1.5:
-            flags.append((i, f"the planted size needs the truth {at:.1f} times as far as the new forecast goes: the visibility check flatters this card"))
-        if r.get("verdict") in OPENED and r.get("gate") and not r.get("exam") and r.get("power") is None:
+            flags.append(
+                (
+                    i,
+                    f"the planted size needs the truth {at:.1f} times as far as the new forecast goes: the visibility check flatters this card",
+                )
+            )
+        if (
+            r.get("verdict") in OPENED
+            and r.get("gate")
+            and not r.get("exam")
+            and r.get("power") is None
+        ):
             flags.append((i, "answer opened with no visibility check"))
         if max(r.get("seasons") or [0]) > 2024:
             flags.append((i, "read a closed season"))
@@ -227,7 +262,12 @@ def report(log: Path, data: Path | None = None) -> str:
     rows, events = read_log(log), read_log(events_path(log))
     new = [r for r in rows if r.get("v", 1) >= 2]
     old = [r for r in rows if r.get("v", 1) < 2]
-    out = ["# The autopilot's audit report", "", f"Printed by `python -m pcf.validation.audit` on {now()[:10]}. {len(rows)} run lines ({len(old)} from before the audit log, {len(new)} with it), {len(events)} event lines.", ""]
+    out = [
+        "# The autopilot's audit report",
+        "",
+        f"Printed by `python -m pcf.validation.audit` on {now()[:10]}. {len(rows)} run lines ({len(old)} from before the audit log, {len(new)} with it), {len(events)} event lines.",
+        "",
+    ]
 
     out += ["## Broken rules and gaps (lines with the audit log)", ""]
     flags = check(rows, events, home, data)
@@ -235,16 +275,33 @@ def report(log: Path, data: Path | None = None) -> str:
 
     out += ["", "## Old lines: what they lack", ""]
     lack = collections.Counter(k for r in old for k in NEEDS if k not in r)
-    out.append("- " + (", ".join(f"`{k}` on {n}" for k, n in sorted(lack.items())) or "nothing") + ".")
+    out.append(
+        "- " + (", ".join(f"`{k}` on {n}" for k, n in sorted(lack.items())) or "nothing") + "."
+    )
     yes, no, unk = _old_commit_times(rows, home)
-    out.append(f"- Rules set first, recovered from git for old opened answers: card committed before the run {yes}, only after {no}, can't tell {unk}. A later commit doesn't show the card was changed; it can't show it wasn't.")
-    out.append(f"- Old lines that are random-men or noise runs with the check off: {sum(not r.get('gate', True) for r in old)}.")
+    out.append(
+        f"- Rules set first, recovered from git for old opened answers: card committed before the run {yes}, only after {no}, can't tell {unk}. A later commit doesn't show the card was changed; it can't show it wasn't."
+    )
+    out.append(
+        f"- Old lines that are random-men or noise runs with the check off: {sum(not r.get('gate', True) for r in old)}."
+    )
 
-    out += ["", "## Where cards stop", "", "| Verdict | Old lines | New lines | Seconds (all) |", "|---|---|---|---|"]
+    out += [
+        "",
+        "## Where cards stop",
+        "",
+        "| Verdict | Old lines | New lines | Seconds (all) |",
+        "|---|---|---|---|",
+    ]
     for v in ("pass", "fail", "unclear", "cannot_see", "closed", "refused"):
-        o, n = [r for r in old if r.get("verdict") == v and r.get("gate", True)], [r for r in new if r.get("verdict") == v]
+        o, n = (
+            [r for r in old if r.get("verdict") == v and r.get("gate", True)],
+            [r for r in new if r.get("verdict") == v],
+        )
         if o or n:
-            out.append(f"| {v} | {len(o)} | {len(n)} | {sum(r.get('seconds', 0) for r in o + n):.0f} |")
+            out.append(
+                f"| {v} | {len(o)} | {len(n)} | {sum(r.get('seconds', 0) for r in o + n):.0f} |"
+            )
     whys = collections.Counter(r.get("why", "") for r in rows if r.get("verdict") == "refused")
     if whys:
         out += ["", "Refusals: " + "; ".join(f"{w} ({n})" for w, n in whys.most_common()) + "."]
@@ -252,54 +309,117 @@ def report(log: Path, data: Path | None = None) -> str:
     for r in new:
         stage.update(r.get("stage_seconds") or {})
     if stage:
-        out += ["", "Seconds by stage (new lines): " + ", ".join(f"{k} {v:.0f}" for k, v in stage.items()) + "."]
+        out += [
+            "",
+            "Seconds by stage (new lines): "
+            + ", ".join(f"{k} {v:.0f}" for k, v in stage.items())
+            + ".",
+        ]
 
-    out += ["", "## Seeing the effect: expected against measured", "", "| Card | Expected | Measured | Verdict |", "|---|---|---|---|"]
+    out += [
+        "",
+        "## Seeing the effect: expected against measured",
+        "",
+        "| Card | Expected | Measured | Verdict |",
+        "|---|---|---|---|",
+    ]
     for r in new:
         if r.get("power") is not None:
             e = r.get("see_expected")
-            out.append(f"| {r['id']} | {'not written' if e is None else f'{e:.0%}'} | {r['power']:.0%} | {r['verdict']} |")
+            out.append(
+                f"| {r['id']} | {'not written' if e is None else f'{e:.0%}'} | {r['power']:.0%} | {r['verdict']} |"
+            )
 
-    out += ["", "## How many tries (new lines)", "", "| Card | Family | Opened before, in the log | Outside it (a floor) |", "|---|---|---|---|"]
+    out += [
+        "",
+        "## How many tries (new lines)",
+        "",
+        "| Card | Family | Opened before, in the log | Outside it (a floor) |",
+        "|---|---|---|---|",
+    ]
     for r in new:
         t = r.get("tries_before")
         if t and r.get("verdict") in OPENED:
-            outside = max(t["outside_log"], tries_before([], events, t["family"], r.get("seasons") or [])["outside_log"])
+            outside = max(
+                t["outside_log"],
+                tries_before([], events, t["family"], r.get("seasons") or [])["outside_log"],
+            )
             out.append(f"| {r['id']} | {t['family']} | {t['in_log']} | {outside} |")
 
-    out += ["", "## Odds against results", "", "| Card | Kind | From | Odds | Middle | Result (90%) | Verdict |", "|---|---|---|---|---|---|---|"]
+    out += [
+        "",
+        "## Odds against results",
+        "",
+        "| Card | Kind | From | Odds | Middle | Result (90%) | Verdict |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for r in new:
         if r.get("verdict") in OPENED or r.get("verdict") == "cannot_see":
             d = r.get("idea") or {}
-            got = f"{100 * r['gain']:+.2f}% ({100 * r['lo']:+.2f} to {100 * r['hi']:+.2f})" if "gain" in r else "not opened"
+            got = (
+                f"{100 * r['gain']:+.2f}% ({100 * r['lo']:+.2f} to {100 * r['hi']:+.2f})"
+                if "gain" in r
+                else "not opened"
+            )
             mid = d.get("middle")
-            out.append(f"| {r['id']} | {d.get('kind') or '?'} | {d.get('origin') or '?'} | {d.get('claude', 0):.0%} | {'' if mid is None else f'{100 * mid:+.2f}%'} | {got} | {r['verdict']} |")
-    old_done = [r for r in old if r.get("verdict") in ("pass", "fail") and r.get("gate", True) and "claude" in r and not r["id"].startswith(("KIT-F", "KIT-R", "KIT-N"))]
+            out.append(
+                f"| {r['id']} | {d.get('kind') or '?'} | {d.get('origin') or '?'} | {d.get('claude', 0):.0%} | {'' if mid is None else f'{100 * mid:+.2f}%'} | {got} | {r['verdict']} |"
+            )
+    old_done = [
+        r
+        for r in old
+        if r.get("verdict") in ("pass", "fail")
+        and r.get("gate", True)
+        and "claude" in r
+        and not r["id"].startswith(("KIT-F", "KIT-R", "KIT-N"))
+    ]
     if old_done:
         last = {r["id"]: r for r in old_done}
-        out += ["", f"Old lines (last run of each real card): {sum(r['verdict'] == 'pass' for r in last.values())} of {len(last)} passed, odds averaged {sum(r['claude'] for r in last.values()) / len(last):.0%}. Kind and source were not recorded."]
+        out += [
+            "",
+            f"Old lines (last run of each real card): {sum(r['verdict'] == 'pass' for r in last.values())} of {len(last)} passed, odds averaged {sum(r['claude'] for r in last.values()) / len(last):.0%}. Kind and source were not recorded.",
+        ]
 
     out += ["", "## What a person or Claude stepped in for", ""]
     steps = [e for e in events if e["type"] == "step_in"]
-    out += [f"- {', '.join(f'{k} {n}' for k, n in collections.Counter(e['kind'] for e in steps).items()) or 'Nothing logged'}."]
+    out += [
+        f"- {', '.join(f'{k} {n}' for k, n in collections.Counter(e['kind'] for e in steps).items()) or 'Nothing logged'}."
+    ]
     out += [f"  - {e.get('id', '')} ({e['kind']}): {e['why']}" for e in steps]
 
     out += ["", "## What happened next", ""]
     follow = [e for e in events if e["type"] == "followup"]
-    out += [f"- {e.get('id')} {e['kind']}: {e['result']}" + (f" ({e['why']})" if e.get("why") else "") for e in follow] or ["- Nothing recorded yet."]
+    out += [
+        f"- {e.get('id')} {e['kind']}: {e['result']}" + (f" ({e['why']})" if e.get("why") else "")
+        for e in follow
+    ] or ["- Nothing recorded yet."]
     sees = [e for e in events if e["type"] == "see"]
     if sees:
         out += ["", "## Visibility checks before a card", ""]
-        out += [f"- {e.get('id') or e.get('table')}: size {100 * e['effect']:.2f}% found {e['power']:.0%} of the time ({e['rows']:,} rows, seasons {e['seasons'][0]}-{e['seasons'][-1]})." for e in sees]
+        out += [
+            f"- {e.get('id') or e.get('table')}: size {100 * e['effect']:.2f}% found {e['power']:.0%} of the time ({e['rows']:,} rows, seasons {e['seasons'][0]}-{e['seasons'][-1]})."
+            for e in sees
+        ]
 
-    out += ["", "## Not measured", "", "- Tokens and session cost: nothing the kit can call measures them per card. Left empty.", "- Steps nobody logged, and looks at an answer made outside the kit."]
+    out += [
+        "",
+        "## Not measured",
+        "",
+        "- Tokens and session cost: nothing the kit can call measures them per card. Left empty.",
+        "- Steps nobody logged, and looks at an answer made outside the kit.",
+    ]
     return "\n".join(out) + "\n"
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     home = Path(__file__).resolve().parents[3] / "projects" / "autopilot"
     a = argparse.ArgumentParser(description="The autopilot's audit log.")
-    a.add_argument("what", nargs="?", default="report", choices=["report", "step_in", "followup", "earlier_use"])
+    a.add_argument(
+        "what",
+        nargs="?",
+        default="report",
+        choices=["report", "step_in", "followup", "earlier_use"],
+    )
     a.add_argument("--log", type=Path, default=home / "results.jsonl")
     a.add_argument("--out", type=Path, default=home / "AUDIT.md")
     for f in ("id", "kind", "why", "result", "family", "ref"):
@@ -308,7 +428,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     x = a.parse_args(argv)
     if x.what == "report":
         data = os.environ.get("PCF_DATA_DIR")
-        x.out.write_text(report(x.log, Path(data) if data else None), encoding="utf-8", newline="\n")
+        x.out.write_text(
+            report(x.log, Path(data) if data else None), encoding="utf-8", newline="\n"
+        )
         print(f"wrote {x.out}")
     elif x.what == "step_in":
         if x.kind not in STEP_KINDS or not x.why:
@@ -320,7 +442,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         last = [r for r in read_log(x.log) if r.get("id") == x.id]
         if not last:
             a.error(f"no run of {x.id} in the log")
-        event(x.log, "followup", id=x.id, kind=x.kind, result=x.result, why=x.why, hash=last[-1]["hash"], run_time=last[-1]["time"])
+        event(
+            x.log,
+            "followup",
+            id=x.id,
+            kind=x.kind,
+            result=x.result,
+            why=x.why,
+            hash=last[-1]["hash"],
+            run_time=last[-1]["time"],
+        )
     else:
         if not (x.family and x.seasons and x.ref):
             a.error("earlier_use needs --family, --seasons and --ref")

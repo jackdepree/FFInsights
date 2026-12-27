@@ -11,6 +11,12 @@
 - **First real use:** [Shifts](../shifts/EXPLORATION.md) (4 cards: a lineman's own gap doesn't repeat) and two receiver cards, both held.
 - **The kit keeps score:** `score.py` writes [`SCORE.md`](SCORE.md); the gap list's "held" comes from it.
 
+## Added 2026-12-27: forecasts cards and the audit log
+
+- **`forecasts`:** two saved forecasts (`ref`, `new`) of one target, under `rule: gain` or `no_worse` (with a `margin`). No model is fitted in the kit. Builders: `war_forecasts.py`, `rushers.py`.
+- **See it first:** `python -m pcf.validation.see` answers "is an effect of this size found?" from a table, without opening an answer.
+- **Audit:** every run and stop is logged; `python -m pcf.validation.audit` writes [`AUDIT.md`](AUDIT.md). The kit refuses an uncommitted card (`--uncommitted` to override, and it is flagged). Plan: [`AUDIT_PLAN.md`](AUDIT_PLAN.md). First batch: [`ROUND6.md`](ROUND6.md).
+
 ## The two rules
 
 - **Effect size:** `effect` must equal `|odds.middle|`, or the card is refused. A card already in the log (the first proof and noise cards) may run again unchanged.
