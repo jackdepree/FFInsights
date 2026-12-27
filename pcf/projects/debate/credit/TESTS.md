@@ -8,9 +8,9 @@
 |---|---|---|
 | **I1523** | Give running backs their catches in WAR, half each with the passer | **Passes on the weekly forecast; the roster-change test can't see it.** No harm, and no clear gain. It moves the good receiving backs up |
 | **I1524** | Pay every targeted pass once (passer half, receiver half) | **Can't see it.** Neither test can find a loss of the size we set, so no verdict |
-| **I1522** | Do PFR's hurries add to a rusher's hits and sacks? | **Yes, for linemen and edge rushers together, carried by the linemen.** 2.8% less error on next season's hits and sacks (1.2 to 4.4) |
+| **I1522** | Do PFR's hurries add to a rusher's hits and sacks? | **Not settled.** The first test read 2.8% less error (1.2 to 4.4), but much of that was hurries telling ends from tackles. With position held it is 1.4% (0.3 to 2.6) or 0.6% (-0.4 to 1.7), depending on how (corrected after the strategy chat's review) |
 
-**For whoever decides about I1523.** The tie rule says version 5 keeps shipping: the change is allowed, not proven better. The case against it is 2018, where the weekly offense error is 3.4% worse. The range my rules decide on (teams resampled) includes zero, so it isn't a block; with season-weeks resampled the range is wholly below zero (-4.6 to -2.3). 2018 is the season WAR learns from 2017 alone.
+**I1523 is not for the weekly forecast** (the strategy chat's review, 2026-12-26). In 2018 the weekly offense error is 3.4% worse, and with season-weeks resampled the range is wholly below zero (-4.6 to -2.3). That is the range WAR version 6 was judged by. My rules, fixed before the results, decided on the range with teams resampled, which includes zero, so by them it isn't a block. 2018 is the season WAR learns from 2017 alone. Either way there's no clear gain on 2021-2024, so version 5 keeps shipping.
 
 ## How to read the numbers
 
@@ -91,7 +91,25 @@ Next season's hits and sacks a dropback, from this season's hits and sacks, with
 
 The planted +3% was found 71% of the time; with nothing planted it was found 0% of the time. For linemen, next season's rate (against the group's mean) = 0.47 x hits and sacks + 0.26 x hurries; 0.55 x hits and sacks alone.
 
-**Team defense can't see it.** With hurries in the rusher's value the defense roster change gains +2.08 points (+0.15 to +3.90, 2021-2024). But a planted 1-point gain was found only 25% of the time (31% for a loss), so it gets no verdict. A test that coarse tends to overstate whatever it does find.
+### Corrected: position was mixed in
+
+The first test's "line" group held ends and tackles together, with rates taken against the group. Ends get more hurries and more hits and sacks than tackles, so hurries also told the forecast who plays end. The strategy chat found it. Both readings below keep the first test's target (next season's rate against the group) and were run after the result was known, so neither is a pre-registered result ([`tests/position.py`](tests/position.py)).
+
+| Linemen and edge, error removed by adding hurries | Result |
+|---|---|
+| As first tested (no position) | +2.75% (+1.16 to +4.44) |
+| Both forecasts get a marker for ends | +1.41% (+0.27 to +2.57) |
+| Ends and tackles fit apart | +1.30% (+0.22 to +2.42) |
+| Each rate taken against its position that season, with the marker | +0.64% (-0.41 to +1.73) |
+| The strategy chat's: the target by position too | +0.60% (-0.40 to +1.63), reproduced |
+
+- **Planted +3% with the marker:** found 70% of the time (nothing planted: 0%). A real gain of that size would still be seen; one near 1% mostly wouldn't.
+- **Where the two readings part:** the gap in hit rate between ends and tackles moves by season (0.010 to 0.015). A marker holds the average gap; taking rates against the position that season removes each year's gap.
+- **Which hits-only forecast is better:** against the first hits-alone forecast, the marker removes 2.05% (-1.05 to +5.02) and rates by position 0.99% (-2.92 to +4.71). With hurries: 3.43% and 1.62%. The marker reads better, but the two can't be told apart.
+- **Movers** fall from +3.3% to +0.9% (-1.7 to +3.1) with the marker.
+- **My reading:** the first number was about twice too big or more. What's left is small, and whether it is above zero depends on a choice made after seeing results. It is not a settled finding.
+
+**Team defense can't see it** (first test's numbers; with the end marker it reads +1.36 points, +0.38 to +2.24). With hurries in the rusher's value the defense roster change gains +2.08 points (+0.15 to +3.90, 2021-2024). But a planted 1-point gain was found only 25% of the time (31% for a loss), so it gets no verdict. A test that coarse tends to overstate whatever it does find.
 
 **Live timing** (not tested): PFR's weekly file arrives about 8-9 days after the game. A weekly forecast could use hurries only through the week before last. Values carried between seasons aren't affected.
 
@@ -112,7 +130,7 @@ The planted +3% was found 71% of the time; with nothing planted it was found 0% 
 | I1523 roster change | +0.49 | +0.49 |
 | I1524 weekly | +0.210% | +0.210% |
 | I1524 roster change | -14.43 | -14.43 |
-| I1522 linemen and edge | +2.75% | +2.75% |
+| I1522 linemen and edge, as first tested | +2.75% | +2.75% |
 
 The rebuild shares the package (data loading, plus-minus, the lineup, the multipliers), so it can't catch a fault there. It didn't redo the planted checks, the earlier seasons, the side readings or I1522's other groups.
 

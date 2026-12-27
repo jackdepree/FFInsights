@@ -62,7 +62,7 @@ def rates() -> tuple[pl.DataFrame, dict]:
     note["left out: other outside linebackers or positions"] = x.filter(c("group").is_null()).height
     x = x.drop_nulls("group").with_columns(h=c("h") / c("drop"), u=c("hur") / c("drop"))
     x = x.with_columns(h=c("h") - c("h").mean().over("season", "group"), u=c("u") - c("u").mean().over("season", "group"))
-    return x.select("pid", "season", "group", "team", "drop", "h", "u").sort("season", "pid"), note
+    return x.select("pid", "season", "group", "pos", "team", "drop", "h", "u").sort("season", "pid"), note
 
 
 def pairs_of(x: pl.DataFrame) -> pl.DataFrame:
