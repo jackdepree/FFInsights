@@ -710,3 +710,26 @@ Whole fake games by copying real plays from the same spot, tilted by the two tea
 - **Don't redo:** an exact clock further out before the half (drives get worse).
 - **Watch:** a copied play keeps its own yards, so touchdowns can print short (I1300).
 - **Football looks:** no-huddle narrows the offense's menu (F1205); false starts bunch a little within a drive, not road-and-late.
+
+## team-capital v1 (2026-12-27)
+
+Pay as a second opinion on who plays, and a contract forecaster ([`RESULTS.md`](team-capital/RESULTS.md)). Status: validating; 2025 vault closed.
+
+| Id | Finding | Strength | Where |
+|---|---|---|---|
+| `team-capital#F1360` | Guarantees paid out: the next season's snap share falls 4.9 points further than matched players' (-6.6 to -3.3; 1,184 matched; holds with deal year and share guaranteed matched) | strong (money as the cause: suggestive) | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1361` | Pay in force adds to aging's next-season snap share: +3.3% against aging refit without pay, +2.7% with last season's share, age and years held | strong | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1362` | Deals dated between 1 March and kickoff add +5.3% more; 53% of veteran deals can be dated from the ESPN wire | strong | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1363` | Guaranteed money left adds nothing beside pay | strong | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1364` | aging/next_share is 3.1 points of snap share high on veterans | strong | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1365` | A veteran's next deal: +28% over comparables, +53% over a plain line on last deal, age, position, snaps | strong | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1366` | An 80% price range doesn't hold (86% on small deals, 57% on deals of 5%+; 2021's cap fall) | strong | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1367` | A star correction cuts the miss on 5%+ deals from 2.48 to 2.12 cap points; all deals gain swings by year | suggestive | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1368` | Career and recent snaps don't clearly add to a price beside years in the league (+2.1%, -1.4 to +5.4); a 1.5% effect couldn't be seen | weak | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1369` | A mover's new pay: +14% on target share beside player-opportunity; a tie beside the ranked blend | suggestive | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1370` | Teams paying one veteran invest less behind him; a slipping veteran with less behind keeps more snaps (H327) | suggestive, goes together | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1371` | What is invested behind a slipping veteran adds nothing to the snap forecast (+0.04%) | strong | [`RESULTS.md`](team-capital/RESULTS.md) |
+| `team-capital#F1372` | Pay's lift over aging repeats per player (r 0.49), a price surprise partly (0.31), a team's average surprise not (0.01) | suggestive | [`RESULTS.md`](team-capital/RESULTS.md) |
+
+- **Don't redo:** guaranteed money left beside pay; investment behind a veteran as a forecast input.
+- **Watch:** score any add-on to a saved forecast against that forecast refit without it.

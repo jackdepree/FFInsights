@@ -162,20 +162,23 @@ def wear_test(b: pl.DataFrame, y: np.ndarray, full: np.ndarray, copies: int = F.
     return out
 
 
+def star_columns(b: pl.DataFrame, full: np.ndarray) -> np.ndarray:
+    """What the star correction reads. The rank is among all players at the position, not among
+    the year's signers, who aren't known until the year's signings are over."""
+    return np.column_stack([
+        full, np.nan_to_num(b["top3"].to_numpy().astype(float)),
+        np.nan_to_num(b["war_rank_1"].to_numpy().astype(float)),
+        np.nan_to_num(b["war_z_1"].to_numpy().astype(float)),
+        np.nan_to_num(b["age"].to_numpy().astype(float), nan=27.0),
+    ])  # fmt: skip
+
+
 def star_part(b: pl.DataFrame, y: np.ndarray, full: np.ndarray, draws: int = F.DRAWS) -> dict:
     """I1145: for those B first prices at STAR_PRICE or more, a second least-squares part fit on
     what B missed by in earlier seasons' such players: the price of the position's biggest recent
     deals and where the player ranks at it."""
     season, ids = b["Y"].to_numpy(), b["gsis_id"].to_numpy()
-    rank = b.select(
-        r=pl.col("war_z_1").rank("average", descending=False).over("Y", "group")
-        / pl.col("war_z_1").count().over("Y", "group")
-    )["r"].to_numpy()
-    cols = np.column_stack([
-        full, np.nan_to_num(b["top3"].to_numpy().astype(float)), np.nan_to_num(rank),
-        np.nan_to_num(b["war_z_1"].to_numpy().astype(float)),
-        np.nan_to_num(b["age"].to_numpy().astype(float), nan=27.0),
-    ])  # fmt: skip
+    cols = star_columns(b, full)
     eligible = np.nan_to_num(full, nan=0.0) >= STAR_PRICE
     new = full.copy()
     for t in B_TESTS:

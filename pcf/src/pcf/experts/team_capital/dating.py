@@ -11,7 +11,10 @@ import unicodedata
 import polars as pl
 
 # Every verb that can govern a name; a name belongs to the last verb before it in its sentence.
-SIGNS = r"re-signed|resigned|signed|agreed to terms|agreed to a|agreed with|extended|came to terms|inked"
+SIGNS = (
+    r"re-signed|resigned|signed|agreed to terms|agreed to a|agreed with"
+    r"|extended|came to terms|inked"
+)
 TAGS = r"franchise|transition"
 OTHERS = (
     r"released|waived|placed|activated|traded|acquired|claimed|terminated|promoted|elevated|"
@@ -30,7 +33,12 @@ def normalize(text: str) -> str:
     # initials and suffixes first, so their periods don't end a sentence
     text = re.sub(r"\b([a-z])\.", r"\1", text)
     text = re.sub(r"\b(jr|sr|st)\.", r"\1", text)
-    text = re.sub(r"'s\b", "", text).replace("'", "").replace("-", " ").replace("re signed", "re-signed")
+    text = (
+        re.sub(r"'s\b", "", text)
+        .replace("'", "")
+        .replace("-", " ")
+        .replace("re signed", "re-signed")
+    )
     return re.sub(r"\s+", " ", SUFFIX.sub("", text)).strip()
 
 

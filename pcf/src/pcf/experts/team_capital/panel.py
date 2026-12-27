@@ -73,10 +73,14 @@ def in_force(deals: pl.DataFrame, season: int) -> pl.DataFrame:
 
 def war_values(view) -> pl.DataFrame:
     """WAR's saved player values by season: forward points, and their z within position group."""
-    w = view.output("war").group_by("gsis_id", "season").agg(
-        war_fwd=c("forward_points").sum(),
-        war_pts=c("points").sum(),
-        war_group=c("group").sort_by("plays").last(),
+    w = (
+        view.output("war")
+        .group_by("gsis_id", "season")
+        .agg(
+            war_fwd=c("forward_points").sum(),
+            war_pts=c("points").sum(),
+            war_group=c("group").sort_by("plays").last(),
+        )
     )
     z = (c("war_fwd") - c("war_fwd").mean().over("war_group", "season")) / c("war_fwd").std().over(
         "war_group", "season"
@@ -119,9 +123,11 @@ def a_rows(shares: pl.DataFrame, gateway: Gateway, years: range) -> pl.DataFrame
         dated = new.filter((c("season") == year) & (c("signed_on") < kickoff(year, gateway).date()))
         march_force = in_force(old.filter(c("season") < year), year)
         eve_force = in_force(pl.concat([old.filter(c("season") < year), dated]), year)
-        fc = early.output("aging/next_share").filter(
-            (c("quantity") == "snap_share_next_season") & (c("season") == year)
-        ).select("gsis_id", "pos", aging="mean")
+        fc = (
+            early.output("aging/next_share")
+            .filter((c("quantity") == "snap_share_next_season") & (c("season") == year))
+            .select("gsis_id", "pos", aging="mean")
+        )
         prior = shares.filter(c("season") == year - 1).select(
             "gsis_id", "yrs", prior_share="u", age="age", y="yraw"
         )
@@ -156,29 +162,39 @@ def a_rows(shares: pl.DataFrame, gateway: Gateway, years: range) -> pl.DataFrame
 
 
 def b_rows(
-    shares: pl.DataFrame, birth: pl.DataFrame, gateway: Gateway, years: range, end: datetime
-) -> pl.DataFrame:
+    shares: pl.DataFrame, birth: pl.DataFrame, gateway: Gateway, years: range,
+    end: datetime | None = None, players: pl.DataFrame | None = None,
+) -> pl.DataFrame:  # fmt: skip
     """One row per veteran deal signed in year Y (the largest if a player signed twice), with
     what was known on 1 March Y. `y`: the deal's cap share. `between`: dated before Y's first
-    game. `inseason`: dated on or after it."""
-    final = veteran_deals(gateway.view(end, "offseason_events", INPUTS))
+    game. `inseason`: dated on or after it.
+
+    With `players` (gsis_id, position, group, Y) the rows are those players instead, signed or
+    not, and nothing after 1 March is read."""
+    if players is None:
+        final = veteran_deals(gateway.view(end, "offseason_events", INPUTS))
     out = []
     for year in years:
         view = march(year, gateway)
         first = kickoff(year, gateway).date()
-        signed = final.filter(c("season") == year).sort("gsis_id", "apy", "signed_on")
-        signed = signed.unique("gsis_id", keep="last", maintain_order=True).select(
-            "gsis_id",
-            "position",
-            "group",
-            y=c("cap_pct"),
-            signed_on="signed_on",
-            between=(c("signed_on") < first).fill_null(False),
-            inseason=(c("signed_on") >= first).fill_null(False),
-        )
+        if players is None:
+            signed = final.filter(c("season") == year).sort("gsis_id", "apy", "signed_on")
+            signed = signed.unique("gsis_id", keep="last", maintain_order=True).select(
+                "gsis_id",
+                "position",
+                "group",
+                y=c("cap_pct"),
+                signed_on="signed_on",
+                between=(c("signed_on") < first).fill_null(False),
+                inseason=(c("signed_on") >= first).fill_null(False),
+            )
+        else:
+            signed = players.filter(c("Y") == year).drop("Y")
         prior = D.deals(view).filter((c("season") < year) & (c("contract_type") != "Practice"))
-        last = prior.sort("gsis_id", "season", "apy").group_by("gsis_id", maintain_order=True).agg(
-            last_cap=c("cap_pct").last(), n_deals=pl.len()
+        last = (
+            prior.sort("gsis_id", "season", "apy")
+            .group_by("gsis_id", maintain_order=True)
+            .agg(last_cap=c("cap_pct").last(), n_deals=pl.len())
         )
         seasons = [s for s in range(year - 3, year) if s >= 2013]
         stats = box(view, seasons)
@@ -194,9 +210,15 @@ def b_rows(
                 "gsis_id", **{f"share_{back}": c("u")}
             )
             rows = rows.join(s, on="gsis_id", how="left")
-            w = war_values(view).filter(c("season") == year - back).select(
-                "gsis_id", **{f"war_z_{back}": c("war_z"), f"war_fwd_{back}": c("war_fwd")}
+            values = war_values(view).filter(c("season") == year - back)
+            # his place at the position among every player WAR valued: 0 worst, 1 best
+            place = c("war_z").rank("average").over("war_group") / c("war_z").count().over(
+                "war_group"
             )
+            w = values.with_columns(war_rank=place).select(
+                "gsis_id", **{f"war_z_{back}": c("war_z"), f"war_fwd_{back}": c("war_fwd"),
+                              f"war_rank_{back}": c("war_rank")}
+            )  # fmt: skip
             rows = rows.join(w, on="gsis_id", how="left")
             st = stats.filter(c("season") == year - back).drop("season")
             if back == 1:
@@ -225,7 +247,6 @@ def b_rows(
     return pl.concat(out, how="diagonal_relaxed")
 
 
-
 def gate_rows(
     shares: pl.DataFrame, team_shares: pl.DataFrame, birth: pl.DataFrame, gateway: Gateway,
     years: range,
@@ -251,14 +272,14 @@ def gate_rows(
             )
             rows = rows.join(s, on="gsis_id", how="left")
         for back in (1, 2):
-            w = war_values(view).filter(c("season") == year - back).select(
-                "gsis_id", **{f"war_{back}": c("war_z")}
+            w = (
+                war_values(view)
+                .filter(c("season") == year - back)
+                .select("gsis_id", **{f"war_{back}": c("war_z")})
             )
             rows = rows.join(w, on="gsis_id", how="left")
         rows = rows.join(
-            team_shares.filter(c("season") == year).select(
-                "gsis_id", own_team="team", y_team="u"
-            ),
+            team_shares.filter(c("season") == year).select("gsis_id", own_team="team", y_team="u"),
             on=["gsis_id", "own_team"],
             how="left",
         ).with_columns(c("y_team").fill_null(0.0))

@@ -35,8 +35,8 @@ from pcf.data.tables.charted import PARTICIPATION_COLUMNS, charted_rows
 from pcf.data.tables.charted import PBP_COLUMNS as CHARTED_PBP
 from pcf.data.tables.draft import contract_rows, draft_pick_rows
 from pcf.data.tables.frames import on_spine
-from pcf.data.tables.money import cash_rows, contract_term_rows, read_wire, wire_rows
 from pcf.data.tables.games import game_parts, opener_lines, openers_rows, team_game_parts
+from pcf.data.tables.money import cash_rows, contract_term_rows, read_wire, wire_rows
 from pcf.data.tables.player_game import DAILY_CHARTS_FROM, player_game_parts
 from pcf.data.tables.player_pace import ON_FIELD_COLUMNS, player_pace_rows, player_season_rows
 from pcf.data.tables.plays import play_parts, player_play_parts

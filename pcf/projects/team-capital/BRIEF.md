@@ -19,7 +19,7 @@ Full words in [HUNCHES.md](../HUNCHES.md).
 | H288 | Money by position and role follows our value | 30% | 35% | **Failed.** It follows how many players a position has |
 | H289 | Where pay and our value disagree, we're missing something | 55% | 45% | **Unclear.** Pay adds a little everywhere, not more there |
 | H290 | Teams overpay corners most, because corners swing | 40% | 20% | **Failed.** Corners are mid-pack |
-| H327 | A slipping veteran keeps playing because the money went to him, so nobody was brought in who could replace him | 40% | 35% | Open: tested in this build |
+| H327 | A slipping veteran keeps playing because the money went to him, so nobody was brought in who could replace him | 40% | 35% | Proposed held, doesn't pay ([RESULTS.md](RESULTS.md)) |
 
 **The CEO's direction:** "both A and B because they're kind of the same". *Room for more: any hunch given before the build starts is tested in it.*
 

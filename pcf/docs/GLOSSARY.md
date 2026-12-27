@@ -312,3 +312,7 @@
 | **Split pass credit** (WAR's season value) | A targeted dropback's EPA shared 50/50 between the QB and the targeted WR or TE; sacks and throwaways stay the QB's, rushes the runner's | war decision 0100 |
 | **Season value** (WAR's board) | The same credit as it happened, in wins, unsized (hits and sacks added for DL and LB); the passer and the receiver each get the whole pass | war RESULTS |
 | **Group multiplier** | How much a unit's next-game EPA a play moves per unit of a group's lineup-weighted rating, fit on earlier games and shrunk toward 1 | war RESULTS |
+| **Fair price** (team-capital) | The cap share a veteran's next deal would be forecast at, on what was known on 1 March: trees over age, position, snaps, WAR and the last deal, plus a star correction | team-capital RESULTS |
+| **Guarantees used up** (team-capital) | The first season in which the cash already paid on a deal covers its guaranteed money (our estimate from cash paid, not the contract's terms) | team-capital RESULTS |
+| **Pay-aware snap share** (team-capital) | Aging's next-season snap share refit with what a veteran is paid, in March or on the season's eve | team-capital RESULTS |
+| **Strange-deals list** (team-capital) | Signed deals furthest from their fair price | team-capital RESULTS |

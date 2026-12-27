@@ -1,6 +1,6 @@
 """The scored run, once, after BETS.md is committed. Order: the gate, then A, then B.
 
-    PYTHONPATH=src uv run python projects/team-capital/run.py gate|a|b
+    PYTHONPATH=src uv run python projects/team-capital/run.py gate|a|b|b_ship
 
 Numbers go to `projects/team-capital/results/<step>.json`; forecasts to
 `data/outputs/team-capital/v1/`.
@@ -113,13 +113,16 @@ def coverage(y, lo, hi, season, mask) -> dict:
             "by": {int(t): float(inside[m & (season == t)].mean()) for t in S.B_TESTS}}  # fmt: skip
 
 
-def b_step() -> None:
+def b_step(ship: bool = False) -> None:
+    """`ship`: the configuration that ships after I1140 tied, so without career and recent snaps."""
+    if ship:
+        S.B_COLS = [k for k in S.B_COLS if k not in S.WEAR]
     every = S.b_frame(R.b_panel())
     b = every.filter(c("between"))
     y, season = b["y"].to_numpy(), b["Y"].to_numpy()
     r = S.b_test(b, y)
     preds = r["preds"]
-    wear = S.wear_test(b, y, preds["b"])
+    wear = None if ship else S.wear_test(b, y, preds["b"])
     star = S.star_part(b, y, preds["b"])
     lo, hi = b_range(b, y)
     big = y >= 5
@@ -159,11 +162,13 @@ def b_step() -> None:
     loose = every.filter(~c("inseason"))
     rr = S.b_test(loose, loose["y"].to_numpy())
     r["not_midseason"] = {k: v for k, v in rr.items() if k != "preds"}
-    save("b", r)
+    name_out = "b_ship" if ship else "b"
+    save(name_out, r)
     for k in ("vs_comps", "vs_line", "line_vs_comps"):
         print(k, F.show(r[k]))
-    print("wear", F.show(wear["wear"]), "| no 2023", F.show(wear["no_2023"]), "| copies max",
-          max(wear["copies"]))  # fmt: skip
+    if wear:
+        print("wear", F.show(wear["wear"]), "| no 2023", F.show(wear["no_2023"]), "| copies max",
+              max(wear["copies"]))  # fmt: skip
     print("star", json.dumps({k: v for k, v in r["star"].items() if k not in ("eligible", "all")}))
     print("star eligible", F.show(star["eligible"]), "| all", F.show(star["all"]), r["star_ships"])
     print("range", json.dumps(r["range"]))
@@ -175,8 +180,8 @@ def b_step() -> None:
     print(json.dumps(by))
     keep(b.select("gsis_id", "Y", "position", "group", "y", "signed_on").with_columns(
         fair=pl.Series(preds["b"]), comps=pl.Series(preds["comps"]), line=pl.Series(preds["line"]),
-        star=pl.Series(star["preds"]), lo=pl.Series(lo), hi=pl.Series(hi)), "b")  # fmt: skip
+        star=pl.Series(star["preds"]), lo=pl.Series(lo), hi=pl.Series(hi)), name_out)  # fmt: skip
 
 
 if __name__ == "__main__":
-    {"gate": gate_step, "a": a_step, "b": b_step}[sys.argv[1]]()
+    {"gate": gate_step, "a": a_step, "b": b_step, "b_ship": lambda: b_step(True)}[sys.argv[1]]()
