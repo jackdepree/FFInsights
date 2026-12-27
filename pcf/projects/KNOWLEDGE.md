@@ -710,3 +710,12 @@ Whole fake games by copying real plays from the same spot, tilted by the two tea
 - **Don't redo:** an exact clock further out before the half (drives get worse).
 - **Watch:** a copied play keeps its own yards, so touchdowns can print short (I1300).
 - **Football looks:** no-huddle narrows the offense's menu (F1205); false starts bunch a little within a drive, not road-and-late.
+
+## outcome-distributions v1 (2026-12-27)
+
+Floors and ceilings from any forecast and its past misses, and a QB stacking tool ([`RESULTS.md`](outcome-distributions/RESULTS.md)). Status: validating, 2025 unopened.
+
+- **What works:** ranges that move smoothly with the projection (+2.6 to +3.6% below the top 30, the top 30 tie); ties between a QB and his receivers; stacking, +35% on the top-1% rate on real salaries (the matched swap).
+- **What doesn't:** splitting tiers from smooth (tie), ties between opponents (test too weak), a QB's touchdown share, any sign for cheap over expensive tight ends.
+- **Salaries:** the hot-QB flag and FanDuel's price add to DraftKings' price and nothing to our projection.
+- **Don't redo:** an all-in range judged against tiers only; hunting H286 on 2014-2021.

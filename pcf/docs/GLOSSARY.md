@@ -312,3 +312,12 @@
 | **Split pass credit** (WAR's season value) | A targeted dropback's EPA shared 50/50 between the QB and the targeted WR or TE; sacks and throwaways stay the QB's, rushes the runner's | war decision 0100 |
 | **Season value** (WAR's board) | The same credit as it happened, in wins, unsized (hits and sacks added for DL and LB); the passer and the receiver each get the whole pass | war RESULTS |
 | **Group multiplier** | How much a unit's next-game EPA a play moves per unit of a group's lineup-weighted rating, fit on earlier games and shrunk toward 1 | war RESULTS |
+
+## Ranges and stacking (outcome-distributions)
+
+- **Range function:** takes any forecast and its past misses and returns floors and ceilings.
+- **All-in range:** a range that counts a game the player misses as zero.
+- **Split range:** tier ranges for the top 30 at a position, smooth ranges below.
+- **Stack:** a quarterback with one or more of his own receivers or tight ends.
+- **Matched swap:** the same lineup with the stacked receiver swapped for one of like price and projection from another game.
+- **Top-1% rate:** how often a lineup reaches the score the best 1% of random valid lineups reached that week.

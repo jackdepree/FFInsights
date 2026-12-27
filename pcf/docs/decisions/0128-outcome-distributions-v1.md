@@ -21,3 +21,9 @@ veto any call.
    for the cheapest listed defense (it has no defense projection).
 7. **Salary-test projection for 2014-2021** is a walk-forward least squares of DraftKings points on
    salary, last-8 points and team total, because our forecasts start in 2019.
+8. **The registry's dependency is turned round:** `outcome-distributions` no longer depends on
+   `game-simulator` (it reads nothing of it), and `fantasy-projections` now depends on
+   `outcome-distributions`.
+9. **The all-in comparison with smooth ranges was added after the first result.** No written rule
+   was loosened; this one is stricter.
+10. **The vault** is `build/vault.py`, with its four pass rules written before 2025. Not opened.

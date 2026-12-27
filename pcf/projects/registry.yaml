@@ -1262,13 +1262,23 @@ projects:
   - id: outcome-distributions
     name: Outcome distributions
     phase: 2
-    status: brief  # agreed 2026-12-22 (the CEO: "yeah, I agree with the outcome distributions brief"); the build chat's queue, after fantasy-projections v1; the CEO says when it runs
+    status: validating  # v1 built 2026-12-27; 2025 vault unopened
     horizon: later
     cadence: [in_season]
-    depends_on: [game-simulator]
-    summary: "Floor, median and ceiling for every player and stat. Kicked off 2026-12-21 (the CEO: \"let us do outcome-distributions next\"; retro 13's pitch M). KICKOFF.md"
+    depends_on: []  # a function: it reads no project's code. The saved histories apply it to fantasy-projections'
+    summary: "Floor, median and ceiling for every player and stat. Kicked off 2026-12-21 (the CEO: \"let us do outcome-distributions next\"; retro 13's pitch M). KICKOFF.md. v1 built 2026-12-27 (RESULTS.md): smooth ranges beat tiers below the top 30; the stacking tool ships."
     kickoff: projects/outcome-distributions/KICKOFF.md
     brief: projects/outcome-distributions/BRIEF.md
+    history_runs:  # version 1: the range function on fantasy-projections' pinned lasso and ecr_blend
+      lasso: {1: 9003702c00234c11982f1fc0d25e1098}
+      ecr_blend: {1: 078cbfe51972481b9315a427cd3c8518}
+    interface:
+      inputs: "any walk-forward forecast (mean) with outcomes; the saved histories use fantasy-projections lasso v1 and ecr_blend v1"
+      outputs: "data/outputs/outcome-distributions/{lasso,ecr_blend}: q10, q50, q90, q95, q99, p_dud, p_boom (half-PPR). Stacking tool: python -m pcf.products.stacking PROJECTIONS --salaries FILE"
+      grain: player-game
+      interval: weekly, 2020-2024 (ecr_blend from 2021)
+      cadence: in_season
+      known_at: when the base forecast is
 
   # ---------------------------------------------------------------- Phase 3: products
   - id: fantasy-projections
@@ -1277,7 +1287,7 @@ projects:
     status: validating  # merged 2026-12-26 (the CEO); ecr_blend on the net (the CEO, 2026-12-26). To reach done: the CEO's spot-check and the 2025 vault, still closed
     horizon: later
     cadence: [in_season]
-    depends_on: [player-opportunity, participation, availability, td-expert, crude-forecaster, elo, team-efficiency, vacated-live, dline-play]
+    depends_on: [player-opportunity, participation, availability, td-expert, crude-forecaster, elo, team-efficiency, vacated-live, dline-play, outcome-distributions]
     summary: "Projections with uncertainty for any scoring (PPR, half, custom) and format. v1 kicked off 2026-12-21 (the CEO: \"Merge retro 13 and kick off fantasy-projections v1\"): QB, RB, WR, TE next game, composed from built experts, two tracks (ECR-free must match ECR; R4 with ECR must beat it). Hunches H265-H271, ideas I990-I997. KICKOFF.md"
     kickoff: projects/fantasy-projections/KICKOFF.md
     brief: projects/fantasy-projections/BRIEF.md
