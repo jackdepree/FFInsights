@@ -120,3 +120,13 @@ interval is above zero.
 | **H286**, cheap minus expensive | +0.4% (4%) | +8% (16%), +18% (30%), +30% (54%) | **can't see 20%**; half-width 19-28%: a miss is "unclear" |
 | H286, cheap against its own swap | +0.6% (4%) | +11% (48%), +22% (91%) | sees about 20% |
 
+
+### H286's side bet (rule written before its score; odds: Claude 60%, `HUNCHES.md`)
+
+"A tight end's chance of a touchdown is flatter across the ranking and harder to forecast than both
+a back's and a wide receiver's." 2015-2021, players with a DraftKings salary who played; the
+forecast is a logistic curve on salary, fit by position on earlier seasons. **Harder:** the share of
+Brier score it removes (against the position's earlier touchdown rate) is lower for TE than for RB
+and for WR, both differences' 90% intervals (weeks resampled) below zero. **Flatter:** touchdown rate
+of salary ranks 13-30 over ranks 1-6 is higher for TE than for both. **Nothing planted:** salary
+shuffled within week and position removes about 0%.
