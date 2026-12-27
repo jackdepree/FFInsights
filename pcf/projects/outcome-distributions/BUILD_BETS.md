@@ -87,3 +87,24 @@ committed and is unchanged; the planted worlds were redone on swapped misses.
 compared with smooth ranges fit on the same listed rows (`build/allin_vs_smooth.py`), because
 smooth, not tiers, is what ships after I1031's tie. All-in passes its written rule and loses this
 one on our forecast, so it isn't the shipped range.
+
+## Salary tests: build calls and power, before their real scores
+
+- **Salary rows:** DraftKings 2014-2021, matched to nflverse 98.8% of rows with points (99.8% of the
+  dearer half). "Played" = has an nflverse stat line.
+- **H286 "best-projected lineups":** per week and arm, the 500 highest-projected of 20,000 random
+  valid lineups holding a QB and his own team's tight end. Cheap = pool tight ends at or below the
+  pool's median salary.
+- **H287 comparison rows:** each team's dearest QB who played, with at least 3 earlier games.
+- **Salary model:** lasso per position on last-8 points and its rank, earlier games, team total,
+  spread and ECR rank where there is one. Last week's salary is left out, because the seasons it
+  would stand in for have none.
+
+| Test (`build/value_tests.py power`) | Nothing planted | Planted | Read |
+|---|---|---|---|
+| H287 (60 flagged of 3,072) | interval above zero in 4% of 100 | +1: 18%; +2: 53%; +3: 86% | sees about +3 points; the expected +1 is mostly invisible, so a miss is "unclear" |
+| I1061 hot form (on 11%) | -0.43% | +3 points: +0.24% (spans zero) | **weak** |
+| I1061 soft defense (on 24%) | 0.00% | +1.5: +0.40% (above zero) | sound |
+| I1061 lagging salary (on 96%) | -0.10% | +3: 0.00% | **can't be tested**: almost every QB-week has it |
+| I1078 | +0.19 points per $500, gain +0.18% (+0.10 to +0.26) | +0.4 comes back as +0.59, +0.40 above the empty world | the swap isn't empty (a price band still carries level), so the real gain has to beat the 19 swaps, not only zero |
+
