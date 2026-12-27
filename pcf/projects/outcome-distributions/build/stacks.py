@@ -266,8 +266,10 @@ def relative(d: np.ndarray, base: float) -> tuple[float, float, float]:
 
 
 def effect(s: dict, name: str, pick=slice(None)) -> tuple[float, float, float]:
-    swapped = s[f"swap_{name}"][pick]
-    return relative(s[f"stack_{name}"][pick] - swapped, swapped.mean())
+    """Against the matched swap; a week whose lineups found no stand-in is left out."""
+    stack, swapped = s[f"stack_{name}"][pick], s[f"swap_{name}"][pick]
+    ok = ~np.isnan(swapped)
+    return relative(stack[ok] - swapped[ok], swapped[ok].mean())
 
 
 def arms_effect(cheap: dict, dear: dict, name: str, pick=slice(None)):

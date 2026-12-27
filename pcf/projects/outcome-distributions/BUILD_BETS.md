@@ -108,3 +108,15 @@ one on our forecast, so it isn't the shipped range.
 | I1061 lagging salary (on 96%) | -0.10% | +3: 0.00% | **can't be tested**: almost every QB-week has it |
 | I1078 | +0.19 points per $500, gain +0.18% (+0.10 to +0.26) | +0.4 comes back as +0.59, +0.40 above the empty world | the swap isn't empty (a price band still carries level), so the real gain has to beat the 19 swaps, not only zero |
 
+### Stacking power (`build/stacks.py power`, 131 weeks, 200 worlds per shock), before the real runs
+
+A shock is points added to a QB and his tied players together; "found" is the share of worlds whose
+interval is above zero.
+
+| Test | Nothing planted | Planted: true effect (found) | Read |
+|---|---|---|---|
+| Matched swap, QB + 1, top-1% | -0.1% (3%) | +3% (46%), +12% (100%), +26%, +41% | sees about 10% |
+| Matched swap, QB + 2 | +0.3% (6%) | +10% (57%), +39% (100%) | sees about 20% |
+| **H286**, cheap minus expensive | +0.4% (4%) | +8% (16%), +18% (30%), +30% (54%) | **can't see 20%**; half-width 19-28%: a miss is "unclear" |
+| H286, cheap against its own swap | +0.6% (4%) | +11% (48%), +22% (91%) | sees about 20% |
+
