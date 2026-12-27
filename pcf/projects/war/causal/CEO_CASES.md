@@ -14,7 +14,7 @@ The last column is Claude's check of the snap counts: regular-season weeks with 
 | RB | 2024 49ers, Christian McCaffrey out | Brock Purdy (play-action EPA) | Thin: played only 4 |
 | WR | 2023 Vikings, Justin Jefferson out | Jordan Addison (separation vs. brackets) | Mixed up: Kirk Cousins was out too for 4 of the 7 games. We hold no separation by coverage |
 | TE | 2023-24 Chiefs, Travis Kelce out/limited | Slot WRs (middle-field zone congestion) | Thin: missed 3 games, two of them in week 18 |
-| OL | 2021-24 Eagles, Lane Johnson out | Jalen Hurts & TEs (chip-block tax) | Fair: 8 games over four seasons, three of them in week 18 |
+| OL | 2021-24 Eagles, Lane Johnson out | Jalen Hurts & TEs (chip-block tax) | Fair: 10 games over four seasons, three of them in week 18 |
 | IDL | 2023 week 1 Chiefs, Chris Jones out | Edge rushers (loss of interior push) | One game |
 | Edge | 2024 Lions, Aidan Hutchinson out | Outside CBs (extended coverage duration) | Good: played 5, out 12 |
 | LB | 2024 49ers, Dre Greenlaw out | Fred Warner & Safeties (wider run lanes) | Only against 2023: played 1 game in 2024 |
