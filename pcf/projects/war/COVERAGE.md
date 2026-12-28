@@ -36,3 +36,13 @@ The CEO's rule (2026-12-26) and the contest's non-commercial terms keep this fil
 - A defender's targets per pass snap, against his group, repeat 0.80 from season to season (0.57 within corners and each safety spot), and movers keep 96%. His yards per target, given depth, has no real spread. It added nothing clear to VOE's defense (F591).
 - A corner's share of throws on his side repeats 0.33, and doesn't forecast (I822).
 - Charging receivers for checkdowns told us nothing once the team's habit was removed (F1570, unmerged branch). H402 is the same logic for the defense, so the caller's and quarterback's habits must come off first.
+
+## The first results, and the strategy chat's recheck (2026-12-28)
+
+The session's results sit on the branch `claude/coverage-hunches-3d858e` (`war/coverage/RESULTS.md`), not merged. Two rechecks here, made after seeing its answers, so they explain and don't decide. Code: [`coverage_review/`](coverage_review/).
+
+**The throw table (I1599) failed its 70% bet at 36.6%, but unevenly.** Where the known man was a corner, its first guess is right 55% of the time and one of its first two 78%; a corner on a wide receiver, 59% and 82%. Safeties 23%, linebackers 26%, linemen 4% (batted balls). My count over all of them is 35.3%, a little under the session's 36.6%; the difference isn't traced. These splits are by who the man turned out to be, which nobody knows beforehand, and only on incompletions a defender reached.
+
+**Sacks when the offense must pass (H394): +2.90 per 100 dropbacks, matched. With down and distance also the same, +0.78** (95% +0.48 to +1.09; by season +1.08, +1.09, +0.08, +0.77, -0.07, +0.22, +1.44, +0.73, +1.63). About three quarters of the gap comes with the down and distance themselves: third and long. What is left is the score and the clock. The claim holds as the CEO worded it (pass chance above 80%); the size to quote for "the defense knows it's coming" is the smaller one, and neither is proof of cause.
+
+**Hand charting.** The session advises against charting to rate corners: Pro Football Reference already has each corner's season totals, and a few hundred notes can't fix the table. Agreed. The CEO's pilot goes ahead for what no free source has: deep help, and whose play it was.

@@ -40,3 +40,9 @@ One quarter from each of three games: about 45 throws, 30 to 45 minutes plus the
 - The defender's number names him through the weekly roster (99.98% of numbers are unique on a team's active roster), so no film is stored, only the CEO's notes.
 - 2026 games: the notes are saved now. They grade the throw table (I1599) only after the season, when the list of players on the field for each play comes out. No test reads 2026 before that.
 - An older game works as well, and can be graded right away. 2024 is best.
+
+## What the charting is for (updated 2026-12-28, after the coverage results)
+
+- **Questions 2 and 3 are the point.** No free source says whether there was deep help or whose play it was.
+- **Question 1 stays because it is quick**, and it says whom questions 2 and 3 are about. It won't be used to rate corners over a season: Pro Football Reference's totals already do that, and a few hundred notes are too few.
+- The coverage session also made a sheet of 40 single throws from 2024, spread over 31 games. **Skip it for now:** finding 40 plays in 31 games is far more work than watching one quarter.

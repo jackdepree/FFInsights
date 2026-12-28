@@ -51,3 +51,7 @@ The minutes below assume 40 seconds a throw. That is a guess, and the pilot time
 1. Set 2 and the worth-of-accuracy check (I1599, I1621), with H400 to H404, in the coverage session.
 2. If accuracy pays: that session's list of unsure throws comes next. The pilot itself starts now with whole quarters ([`CHARTING.md`](CHARTING.md)).
 3. If the pilot is clear and quick: 300, then a second go or stop.
+
+## Update (2026-12-28)
+
+Set 2, the table of who was thrown at, came back at 36.6% right against a 70% bet, so it can't stand in for charting: see [`COVERAGE.md`](COVERAGE.md). Set 3 goes ahead as a pilot, aimed at deep help and whose play it was.
