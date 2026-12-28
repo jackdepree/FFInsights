@@ -136,7 +136,7 @@ def board(b: Base, md: Mend) -> tuple[pl.DataFrame, pl.DataFrame]:
     return x.select("pid", "side", "grp", "team", "n", "war_season", "war_forward"), mults
 
 
-def voe_board(b: Base, **kw) -> pl.DataFrame:
+def voe_board(b: Base, one_rule: bool = False, **kw) -> pl.DataFrame:
     """(pid, side, voe_war) 2024: VOE's points over the board's replacement (ratings_table)."""
     v = K.voe_job_values(b.w, **kw).filter(c("season") == S24)
     off = v.with_columns(
@@ -147,6 +147,13 @@ def voe_board(b: Base, **kw) -> pl.DataFrame:
     own = off.group_by("pid", "side").agg(own=c("total").sum())
     x = b.w.m.filter(c("season") == S24).join(own, on=["pid", "side"], how="left")
     x = B.replacement(x.with_columns(rate=c("own").fill_null(0) / c("n")))
+    if one_rule:  # skill groups over replacement too, as the column's other groups are
+        jobs = K.voe_job_values(b.w, **kw).filter(c("season") == S24)
+        jobs = jobs.group_by("pid").agg(chances=c("chances").sum())
+        x = x.join(jobs, on="pid", how="left")
+        q = x.filter(c("grp").is_in(list(K.TOUCH)) & (c("chances") >= R.FLOOR))
+        q = q.group_by("grp").agg(touch=c("rate").quantile(R.REPL_Q))
+        x = x.join(q, on="grp", how="left").with_columns(repl=c("repl") + c("touch").fill_null(0))
     return x.select(
         "pid", "side", "grp", "n", voe_war=(c("rate") - c("repl")) * c("n") / b.ppw, own=c("own")
     )
@@ -254,12 +261,17 @@ def main() -> None:
         "VOE's board column rebuilt, largest gap:",
         float((check["mine"] - check["voe_war"]).abs().max()),
     )
+    # (c) mends are faults inside VOE; a what-if pulls it towards WAR and is no mend (RULES.md)
     voe_mends = {
         "VOE: one share a target": dict(one_target=True),
-        "VOE: quarterback keeps half his run": dict(qb_share=0.5),
         "VOE: a sack counted once": dict(once_a_sack=True),
-        "VOE: priced at raw EPA": dict(price="epa"),
-        "VOE: ALL MENDS": dict(one_target=True, qb_share=0.5, once_a_sack=True, price="epa"),
+        "VOE: ALL MENDS": dict(one_target=True, once_a_sack=True),
+        "option: VOE column, one replacement rule alone": dict(one_rule=True),
+        "option: VOE ALL MENDS plus one replacement rule": dict(
+            one_target=True, once_a_sack=True, one_rule=True
+        ),
+        "what-if, not a mend: VOE at raw EPA": dict(price="epa"),
+        "what-if, not a mend: VOE quarterback half his run": dict(qb_share=0.5),
     }
     voe_all = None
     base_v = keys.join(voe0.select("pid", "side", "voe_war"), on=["pid", "side"], how="left")
@@ -299,9 +311,7 @@ def main() -> None:
     shown = flags(x, "war_season", "voe_war").rename({"f": "f_shown"}).select("key", "f_shown")
     mended = flags(x, "ws1", "v1").rename({"f": "f_mended"}).select("key", "f_mended")
     # step 3: one definition: VOE over replacement by WAR's touch rule too (25th percentile a play, 50+ plays credited)
-    jobs = K.voe_job_values(w, one_target=True, qb_share=0.5, once_a_sack=True, price="epa").filter(
-        c("season") == S24
-    )
+    jobs = K.voe_job_values(w, one_target=True, once_a_sack=True).filter(c("season") == S24)
     jobs = jobs.group_by("pid").agg(chances=c("chances").sum())
     y = x.join(jobs, on="pid", how="left")
     q = y.filter(c("grp").is_in(list(K.TOUCH)) & (c("chances") >= R.FLOOR)).with_columns(
@@ -318,9 +328,8 @@ def main() -> None:
     )
     bin_ = (
         pl.when(c("own").is_null() | (c("own") == 0)).then(pl.lit("1 VOE has no value for him"))
-        .when(~c("f_mended")).then(pl.lit("2 cleared by mending the breaks"))
-        .when(~c("f_same")).then(pl.lit("3 cleared by one definition"))
-        .otherwise(pl.lit("4 stands: the evidence differs"))
+        .when(~c("f_mended")).then(pl.lit("2 cleared by mending faults"))
+        .otherwise(pl.lit("3 stands"))
     )  # fmt: skip
     z = z.with_columns(bin=bin_)
     z = z.join(flags(y, "ws1", "v2").select("key", "p_war", "p_voe"), on="key")
@@ -332,6 +341,7 @@ def main() -> None:
             "n",
             "bin",
             "f_shown",
+            "f_same",
             "war_season",
             "voe_war",
             war_mended="ws1",
@@ -349,6 +359,10 @@ def main() -> None:
         .fill_null(0)
     )
     K.save(counts, "flags_by_bin")
+    print(
+        "standing flags that one replacement rule would also clear:",
+        z.filter((c("bin") == "3 stands") & ~c("f_same")).height,
+    )
     print(counts)
     print(
         "flags shipped:",
@@ -365,7 +379,7 @@ def main() -> None:
     print("new flags on the shown column that the file does not have:", new_flags)
     steps = []
     for label, a, v in (("the file's two columns as shown", "war_season", "voe_war"), ("WAR mended only", "ws1", "voe_war"),
-                        ("VOE mended only", "war_season", "v1"), ("both mended", "ws1", "v1"), ("both mended, one definition", "ws1", "v2")):  # fmt: skip
+                        ("VOE mended only", "war_season", "v1"), ("both mended", "ws1", "v1"), ("both mended, plus one replacement rule (not a mend)", "ws1", "v2")):  # fmt: skip
         g = flags(y, a, v).join(y.select("key", "flag"), on="key")
         steps.append({"columns": label, "of the 155 still flagged": int((g["f"] & g["flag"]).sum()),
                       "not flagged in the file, flagged now": int((g["f"] & ~g["flag"]).sum()), "flags on the board": int(g["f"].sum())})  # fmt: skip

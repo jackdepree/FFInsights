@@ -22,7 +22,9 @@ price: VOE's smoothed EPA over situation,war_forward,32,26,1067,152.6400,0.9601
 rushers' hits bonus kept,war_season,0,0,147,0.4800,0.5603
 rushers' hits bonus kept,war_forward,6,2,243,4.2200,0.6119
 VOE: one share a target,voe_war,18,16,952,128.5400,3.5071
-VOE: quarterback keeps half his run,voe_war,3,2,12,1.9200,1.0237
 VOE: a sack counted once,voe_war,0,0,799,0.0000,0.2528
-VOE: priced at raw EPA,voe_war,10,6,624,5.8600,1.9529
-VOE: ALL MENDS,voe_war,16,9,861,116.7400,3.0924
+VOE: ALL MENDS,voe_war,12,11,790,125.3800,3.5071
+"option: VOE column, one replacement rule alone",voe_war,41,17,630,17.6600,2.8093
+option: VOE ALL MENDS plus one replacement rule,voe_war,40,27,1063,47.5400,2.2176
+"what-if, not a mend: VOE at raw EPA",voe_war,10,6,624,5.8600,1.9529
+"what-if, not a mend: VOE quarterback half his run",voe_war,3,2,12,1.9200,1.0237

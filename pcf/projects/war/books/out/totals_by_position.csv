@@ -183,14 +183,6 @@ QB,13.7868,-26.3542,-40.1410,VOE: one share a target,voe_war
 RB,-12.4331,-11.8815,0.5516,VOE: one share a target,voe_war
 TE,19.8980,7.7191,-12.1789,VOE: one share a target,voe_war
 WR,68.3608,26.9083,-41.4525,VOE: one share a target,voe_war
-DB,14.1825,14.1825,0.0000,VOE: quarterback keeps half his run,voe_war
-DL,12.4908,12.4908,0.0000,VOE: quarterback keeps half his run,voe_war
-LB,10.6187,10.6187,0.0000,VOE: quarterback keeps half his run,voe_war
-OL,0.0006,0.0006,0.0000,VOE: quarterback keeps half his run,voe_war
-QB,13.7868,6.4509,-7.3359,VOE: quarterback keeps half his run,voe_war
-RB,-12.4331,-12.4331,0.0000,VOE: quarterback keeps half his run,voe_war
-TE,19.8980,19.7586,-0.1394,VOE: quarterback keeps half his run,voe_war
-WR,68.3608,68.3608,0.0000,VOE: quarterback keeps half his run,voe_war
 DB,14.1825,10.3206,-3.8619,VOE: a sack counted once,voe_war
 DL,12.4908,10.9868,-1.5040,VOE: a sack counted once,voe_war
 LB,10.6187,9.3674,-1.2513,VOE: a sack counted once,voe_war
@@ -199,19 +191,43 @@ QB,13.7868,13.7868,0.0000,VOE: a sack counted once,voe_war
 RB,-12.4331,-12.4331,0.0000,VOE: a sack counted once,voe_war
 TE,19.8980,19.8980,0.0000,VOE: a sack counted once,voe_war
 WR,68.3608,68.3608,0.0000,VOE: a sack counted once,voe_war
-DB,14.1825,14.1825,0.0000,VOE: priced at raw EPA,voe_war
-DL,12.4908,12.4908,0.0000,VOE: priced at raw EPA,voe_war
-LB,10.6187,10.6187,0.0000,VOE: priced at raw EPA,voe_war
-OL,0.0006,0.0009,0.0004,VOE: priced at raw EPA,voe_war
-QB,13.7868,36.0246,22.2378,VOE: priced at raw EPA,voe_war
-RB,-12.4331,-14.8310,-2.3979,VOE: priced at raw EPA,voe_war
-TE,19.8980,23.1554,3.2574,VOE: priced at raw EPA,voe_war
-WR,68.3608,78.1695,9.8086,VOE: priced at raw EPA,voe_war
 DB,14.1825,10.3206,-3.8619,VOE: ALL MENDS,voe_war
 DL,12.4908,10.9868,-1.5040,VOE: ALL MENDS,voe_war
 LB,10.6187,9.3674,-1.2513,VOE: ALL MENDS,voe_war
-OL,0.0006,0.0001,-0.0004,VOE: ALL MENDS,voe_war
-QB,13.7868,-23.0736,-36.8604,VOE: ALL MENDS,voe_war
-RB,-12.4331,-15.9504,-3.5172,VOE: ALL MENDS,voe_war
-TE,19.8980,8.7895,-11.1085,VOE: ALL MENDS,voe_war
-WR,68.3608,30.7195,-37.6413,VOE: ALL MENDS,voe_war
+OL,0.0006,-0.0001,-0.0007,VOE: ALL MENDS,voe_war
+QB,13.7868,-26.3542,-40.1410,VOE: ALL MENDS,voe_war
+RB,-12.4331,-11.8815,0.5516,VOE: ALL MENDS,voe_war
+TE,19.8980,7.7191,-12.1789,VOE: ALL MENDS,voe_war
+WR,68.3608,26.9083,-41.4525,VOE: ALL MENDS,voe_war
+DB,14.1825,14.1825,0.0000,"option: VOE column, one replacement rule alone",voe_war
+DL,12.4908,12.4908,0.0000,"option: VOE column, one replacement rule alone",voe_war
+LB,10.6187,10.6187,0.0000,"option: VOE column, one replacement rule alone",voe_war
+OL,0.0006,0.0006,0.0000,"option: VOE column, one replacement rule alone",voe_war
+QB,13.7868,97.0160,83.2292,"option: VOE column, one replacement rule alone",voe_war
+RB,-12.4331,17.1652,29.5983,"option: VOE column, one replacement rule alone",voe_war
+TE,19.8980,6.3608,-13.5372,"option: VOE column, one replacement rule alone",voe_war
+WR,68.3608,50.7547,-17.6061,"option: VOE column, one replacement rule alone",voe_war
+DB,14.1825,10.3206,-3.8619,option: VOE ALL MENDS plus one replacement rule,voe_war
+DL,12.4908,10.9868,-1.5040,option: VOE ALL MENDS plus one replacement rule,voe_war
+LB,10.6187,9.3674,-1.2513,option: VOE ALL MENDS plus one replacement rule,voe_war
+OL,0.0006,-0.0001,-0.0007,option: VOE ALL MENDS plus one replacement rule,voe_war
+QB,13.7868,55.0918,41.3050,option: VOE ALL MENDS plus one replacement rule,voe_war
+RB,-12.4331,16.2761,28.7092,option: VOE ALL MENDS plus one replacement rule,voe_war
+TE,19.8980,1.8248,-18.0732,option: VOE ALL MENDS plus one replacement rule,voe_war
+WR,68.3608,9.2344,-59.1265,option: VOE ALL MENDS plus one replacement rule,voe_war
+DB,14.1825,14.1825,0.0000,"what-if, not a mend: VOE at raw EPA",voe_war
+DL,12.4908,12.4908,0.0000,"what-if, not a mend: VOE at raw EPA",voe_war
+LB,10.6187,10.6187,0.0000,"what-if, not a mend: VOE at raw EPA",voe_war
+OL,0.0006,0.0009,0.0004,"what-if, not a mend: VOE at raw EPA",voe_war
+QB,13.7868,36.0246,22.2378,"what-if, not a mend: VOE at raw EPA",voe_war
+RB,-12.4331,-14.8310,-2.3979,"what-if, not a mend: VOE at raw EPA",voe_war
+TE,19.8980,23.1554,3.2574,"what-if, not a mend: VOE at raw EPA",voe_war
+WR,68.3608,78.1695,9.8086,"what-if, not a mend: VOE at raw EPA",voe_war
+DB,14.1825,14.1825,0.0000,"what-if, not a mend: VOE quarterback half his run",voe_war
+DL,12.4908,12.4908,0.0000,"what-if, not a mend: VOE quarterback half his run",voe_war
+LB,10.6187,10.6187,0.0000,"what-if, not a mend: VOE quarterback half his run",voe_war
+OL,0.0006,0.0006,0.0000,"what-if, not a mend: VOE quarterback half his run",voe_war
+QB,13.7868,6.4509,-7.3359,"what-if, not a mend: VOE quarterback half his run",voe_war
+RB,-12.4331,-12.4331,0.0000,"what-if, not a mend: VOE quarterback half his run",voe_war
+TE,19.8980,19.7586,-0.1394,"what-if, not a mend: VOE quarterback half his run",voe_war
+WR,68.3608,68.3608,0.0000,"what-if, not a mend: VOE quarterback half his run",voe_war

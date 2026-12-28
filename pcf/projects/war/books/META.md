@@ -21,6 +21,11 @@
 - Mending both makes more flags, not fewer.
 - The built play table (2026-11-14) and the raw play-by-play download (2026-12-22) differ in EPA on almost every play (mean absolute gap 0.20). Not looked into.
 
+## Added after the first report
+- The CEO's "distinct models" call arrived after all counts. RULES.md carries the amendment and says what had been seen.
+- VOE's "all mends" first included raw EPA and half a quarterback's run; both are now labelled what-ifs.
+- Sorting differences into chosen, accidental and faults needed reading briefs and decisions by hand.
+
 ## What code could do alone next time
 - `check.py`, `count.py`, `mends.py`, `recount.py` run unattended; change the two run ids in `common.py`.
 - Turn into tests: ledger rebuilds the board; no play paid over 1; flags computed on the shown column.
