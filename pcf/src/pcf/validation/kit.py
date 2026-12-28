@@ -3,7 +3,8 @@
 
     PYTHONPATH=src python -m pcf.validation.kit CARD.yaml [--exam] [--log FILE] [--reports DIR]
 
-Three kinds of card. `kind: on_off` (`on_off.py`): do labelled men matter more when off the field
+Four kinds of card. `kind: forecasts`: two saved point-in-time forecasts of one outcome (`ref` and
+`new`), judged by the gain rule or the "no worse than" rule (`no_worse`). `kind: on_off` (`on_off.py`): do labelled men matter more when off the field
 than the others? `kind: next_season`: one row per player-season, the outcome is next season's; does a
 column, beside today's value, forecast it better? Run as a `columns` card with players resampled,
 copies shuffled within season and position, a minimum of chances, and men who changed teams
@@ -14,7 +15,7 @@ kickoff; (b) plant an effect of the card's size in shuffled copies of the column
 often the pass rule finds it: under 60%, stop without reading the real answer; (c) the real
 comparison: gain (share of squared error removed), 90% interval, gain by season, shuffled copies;
 (d) the exam seasons stay out unless `--exam`, once, after a pass; (e) one line in the results log
-for every run, stops and refusals too.
+for every run, stops and refusals too, with what an audit needs (`audit.py`).
 
 Two rules close the door on picking a size after the fact: a card's `effect` must equal the size of
 the middle of its written odds, and once a card stops at "can't see it" no near copy of it runs: the
@@ -29,7 +30,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import re
 import sys
 import time
@@ -43,7 +43,8 @@ import yaml
 
 from pcf.config import get_config
 from pcf.experts.war import gate as G
-from pcf.validation import on_off
+from pcf.validation import audit, on_off
+from pcf.validation.audit import read_log
 
 c = pl.col
 MAX_SEASON = 2024  # 2025 is the vault and 2026 is live: the kit never opens either
@@ -51,12 +52,14 @@ SEEN = 0.60
 PLANTS = 40
 COPIES = 19
 VERSION = re.compile(r"^[0-9a-f]{8,}$")
-VERDICTS = ("pass", "fail", "cannot_see")
+VERDICTS = ("pass", "fail", "unclear", "cannot_see")
 KINDS = {
     "columns": ("target", "baseline", "add", "unit"),
     "on_off": ("plays", "men", "side", "groups", "label", "outcome"),
     "next_season": ("target", "baseline", "add", "min_chances", "position"),
+    "forecasts": ("target", "ref", "new", "unit"),
 }
+FORECAST_PLANTS = 200
 
 
 class Refused(ValueError):
@@ -88,14 +91,15 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
     lo, hi = odds["range"]
     need(lo <= odds["middle"] <= hi, "odds.middle must sit inside odds.range")
     need(0 < card["effect"] < 0.5, "effect is the size worth finding, above 0 and under 0.5")
+    margin = card.get("rule") == "no_worse"  # its planted size is a loss, not the odds' middle
     need(
-        not effect_rule or abs(card["effect"] - abs(odds["middle"])) < 1e-9,
+        margin or not effect_rule or abs(card["effect"] - abs(odds["middle"])) < 1e-9,
         f"effect {card['effect']} is not the size of odds.middle ({abs(odds['middle'])})",
     )
     s = card["seasons"]
     test, exam = list(s.get("test") or []), list(s.get("exam") or [])
     need(bool(test), "no test seasons")
-    if kind != "on_off":
+    if kind not in ("on_off", "forecasts"):
         need("train_from" in s, "no seasons.train_from")
     every = [s.get("train_from", min(test)), *test, *exam]
     need(
@@ -110,6 +114,22 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
         )
     out = dict(card)
     out["pass"] = {"copies": COPIES, "beat": COPIES, **(card.get("pass") or {})}
+    if kind == "forecasts":
+        rule = card.get("rule", "gain")
+        need(rule in ("gain", "no_worse"), "rule is gain or no_worse")
+        need(rule == "gain" or 0 < card.get("margin", 0) < 0.5, "no_worse needs a margin")
+        need(rule == "no_worse" or bool(card.get("copies")), "the gain rule needs shuffled copies")
+        context = list(s.get("context") or [])
+        need(
+            not context or max(context) < min(test), "context seasons come before the test seasons"
+        )
+        if card.get("outcome_next"):
+            need(
+                max(test) < MAX_SEASON,
+                f"season {max(test)}'s outcome is after {MAX_SEASON}: it stays closed",
+            )
+        out |= {"rule": rule, "seasons": {"test": test, "exam": exam, "context": context}}
+        return out
     if kind == "on_off":
         out["seasons"] = {"test": test, "exam": exam}
         return on_off.check(out, need)
@@ -126,10 +146,13 @@ def check_card(card: dict, effect_rule: bool = True) -> dict:
     return out
 
 
-def _read(root: Path, rel: str) -> pl.DataFrame:
+def _read(root: Path, rel: str, seen: list | None = None) -> pl.DataFrame:
     path = root / rel
     need(any(VERSION.match(p) for p in Path(rel).parts), f"{rel} is not in a version folder")
     need(path.is_file(), f"no saved file {rel}")
+    if seen is not None:
+        run_id = next(p for p in Path(rel).parts if VERSION.match(p))
+        seen.append({"path": Path(rel).as_posix(), "run": run_id, "sha": audit.file_sha(path)})
     return pl.read_parquet(path)
 
 
@@ -160,11 +183,11 @@ def _check_covered(d: pl.DataFrame, values: pl.Series, name: str, only: dict) ->
 
 
 def build(
-    card: dict, root: Path, seasons: Sequence[int]
+    card: dict, root: Path, seasons: Sequence[int], seen: list | None = None
 ) -> tuple[pl.DataFrame, list[str], list[str]]:
     """The card's rows from train_from to the last of `seasons`, with baseline and added columns."""
     t = card["target"]
-    d = _read(root, t["table"])
+    d = _read(root, t["table"], seen)
     d = _matching(d, t.get("where"))
     d = d.filter(c("season").is_between(card["seasons"]["train_from"], max(seasons)))
     for col, least in (card.get("min_chances") or {}).items():
@@ -182,7 +205,7 @@ def build(
             need(name not in names["baseline"] + names["add"], f"column {name} is named twice")
             if "source" in col:
                 need("as_of" in col, f"{name}: a source needs an as_of column")
-                src = _matching(_read(root, col["source"]), col.get("where"))
+                src = _matching(_read(root, col["source"], seen), col.get("where"))
                 left, right = list(col["on"]), list(col["on"].values())
                 src = src.select(
                     *[c(r).alias(f"_k{i}") for i, r in enumerate(right)],
@@ -361,6 +384,146 @@ def power(
     return found / plants
 
 
+# ---- two saved forecasts
+
+
+def build_forecasts(card: dict, root: Path, seen: list | None = None) -> pl.DataFrame:
+    """The table's rows for the test and context seasons, with `_unit` for resampling."""
+    t = card["target"]
+    d = _matching(_read(root, t["table"], seen), t.get("where"))
+    seasons = [*card["seasons"]["context"], *card["seasons"]["test"]]
+    d = d.filter(c("season").is_in(seasons))
+    d = d.rename({t.get("kickoff", "kickoff"): "kickoff"})
+    need(d.height > 0, "no rows")
+    need(not d.select(t["key"]).is_duplicated().any(), "the target table's key repeats")
+    cols = [card["ref"], card["new"], *_copy_cols(card, d)]
+    for col in cols:
+        need(col in d.columns, f"no column {col}")
+        _check_stamps(d, t.get("as_of", "as_of"), col, col)
+    unit = card["unit"] if isinstance(card["unit"], list) else [card["unit"]]
+    d = d.with_columns(_unit=pl.concat_str([c(u).cast(pl.String) for u in unit], separator="_"))
+    d = d.drop_nulls([t["y"], *cols]).sort(t["key"])
+    need(d.filter(c("season").is_in(card["seasons"]["test"])).height > 1, "no test rows")
+    return d
+
+
+def _copy_cols(card: dict, d: pl.DataFrame) -> list[str]:
+    return sorted(x for x in d.columns if card.get("copies") and x.startswith(card["copies"]))
+
+
+def _gain_of(
+    d: pl.DataFrame, ref: str, new: str, y: str, draws: int = 2000
+) -> tuple[float, float, float]:
+    a, b = d.select("_unit", y, pred=ref), d.select("_unit", y, pred=new)
+    return G.error_gain(a, b, y=y, cluster="_unit", nb=draws)
+
+
+def _called(card: dict, lo: float, hi: float) -> str:
+    """The verdict of an interval under the card's rule (copies apart)."""
+    if card["rule"] == "gain":
+        return "pass" if lo > 0 else "fail"
+    if hi < 0:  # reliably worse: failed even inside the margin
+        return "fail"
+    return "pass" if lo > -card["margin"] else "unclear"
+
+
+def planted_forecasts(
+    d: pl.DataFrame, card: dict, size: float, plants: int = FORECAST_PLANTS, at: list | None = None
+) -> dict[str, float]:
+    """Share of planted runs given each verdict, when `new` really removes `size` of `ref`'s
+    squared error (negative: adds it). The truth is put on the line between the two forecasts
+    (halfway is a tie). The misses are `ref`'s, with whatever lines up with `new - ref` taken out
+    season by season (computed and thrown away, so the real comparison neither shows nor leaks into
+    the result), and each unit's get a random sign. Shuffled copies are left out."""
+    y, ref, new = card["target"]["y"], card["ref"], card["new"]
+    r, n, t = (d[x].cast(pl.Float64).to_numpy() for x in (ref, new, y))
+    step, miss = n - r, t - r
+    dd = float(step @ step)
+    if dd == 0:
+        return {"pass": 0.0, "fail": 0.0, "unclear": 0.0}
+    season = d["season"].to_numpy()
+    for s in np.unique(season):
+        q = season == s
+        s_dd = float(step[q] @ step[q])
+        if s_dd > 0:
+            miss[q] -= float(miss[q] @ step[q]) / s_dd * step[q]
+    x = float(miss @ miss) / dd
+    if abs(size) < 1e-12:
+        lam = 0.5
+    else:
+        disc = 1 - size * (1 + size * x)
+        if disc < 0:  # the two forecasts differ too little for that size to exist
+            return {"pass": 0.0, "fail": 0.0, "unclear": 0.0}
+        lam = (1 - np.sqrt(disc)) / size
+    if at is not None:  # where the truth sits: 0 is `ref`, 1 is `new`, past 1 is beyond `new`
+        at.append(float(lam))
+    units, idx = np.unique(d["_unit"].to_numpy(), return_inverse=True)
+    rng = np.random.default_rng(10_000)
+    out = {"pass": 0, "fail": 0, "unclear": 0}
+    for _ in range(plants):
+        fake = r + lam * step + miss * rng.choice([-1.0, 1.0], len(units))[idx]
+        f = d.with_columns(pl.Series(y, fake))
+        _, lo, hi = _gain_of(f, ref, new, y, draws=600)
+        out[_called(card, lo, hi)] += 1
+    return {k: v / plants for k, v in out.items()}
+
+
+def see_forecasts(d: pl.DataFrame, card: dict, plants: int = FORECAST_PLANTS) -> tuple[float, dict]:
+    """(the chance the card's question is answered right, the detail). Gain rule: how often a gain
+    of `effect` is found. No-worse rule: the smaller of how often a true tie is called a tie and
+    how often a planted loss of `effect` is not."""
+    d = d.filter(c("season").is_in(card["seasons"]["test"]))
+    if card["rule"] == "gain":
+        at: list = []
+        got = planted_forecasts(d, card, card["effect"], plants, at)
+        return got["pass"], {"gain_found": got["pass"], "truth_at": round(at[0], 2) if at else None}
+    tie, loss = (
+        planted_forecasts(d, card, 0.0, plants),
+        planted_forecasts(d, card, -card["effect"], plants),
+    )
+    detail = {
+        "tie_called_tie": tie["pass"],
+        "tie_called_worse": tie["fail"],
+        "loss_called_tie": loss["pass"],
+        "loss_called_worse": loss["fail"],
+    }
+    return min(tie["pass"], 1 - loss["pass"]), detail
+
+
+def judge_forecasts(d: pl.DataFrame, card: dict) -> dict:
+    y, ref, new = card["target"]["y"], card["ref"], card["new"]
+    test = d.filter(c("season").is_in(card["seasons"]["test"]))
+    g, lo, hi = _gain_of(test, ref, new, y)
+    out: dict = {"gain": g, "lo": lo, "hi": hi, "beaten": 0, "best_copy": None}
+    copies = [_gain_of(test, ref, k, y, draws=2)[0] for k in _copy_cols(card, d)]
+    if copies:
+        out |= {
+            "beaten": int(sum(g > k for k in copies)),
+            "best_copy": float(max(copies)),
+            "copies": len(copies),
+        }
+    out["verdict"] = _called(card, lo, hi)
+    if card["rule"] == "gain" and out["beaten"] < len(copies):
+        out["verdict"] = "fail"
+
+    def part(f: pl.DataFrame) -> dict:
+        return dict(zip(("gain", "lo", "hi"), _gain_of(f, ref, new, y), strict=True), rows=f.height)
+
+    out["by_season"] = {
+        str(s): part(test.filter(c("season") == s))["gain"] for s in card["seasons"]["test"]
+    }
+    out["season_ranges"] = {
+        str(s): part(d.filter(c("season") == s))
+        for s in [*card["seasons"]["context"], *card["seasons"]["test"]]
+    }
+    if card.get("by_group"):
+        out["groups"] = {
+            str(k[0]): part(f)
+            for k, f in sorted(test.partition_by(card["by_group"], as_dict=True).items())
+        }
+    return out
+
+
 # ---- the run
 
 
@@ -372,6 +535,12 @@ def _stem(rel: str) -> str:
 def closed_key(card: dict) -> dict:
     """What makes a near copy: the target, outcome, filter and label (or added columns). Not the id,
     effect, odds, seasons, label size or held columns."""
+    if card["kind"] == "forecasts":
+        t = card["target"]
+        return {
+            "kind": "forecasts", "target": [_stem(t["table"]), json.dumps(t.get("where"), sort_keys=True)],
+            "outcome": t["y"], "label": [[card["ref"], card["new"]]],
+        }  # fmt: skip
     if card["kind"] == "on_off":
         return {
             "kind": "on_off", "target": [_stem(card["plays"]), card["side"]], "outcome": card["outcome"],
@@ -401,30 +570,6 @@ def card_hash(card: dict) -> str:
     return hashlib.sha1(json.dumps(card, sort_keys=True, default=str).encode()).hexdigest()[:12]
 
 
-def read_log(log: Path) -> list[dict]:
-    if not log.is_file():
-        return []
-    return [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()]
-
-
-def _append(log: Path, row: dict) -> None:
-    log.parent.mkdir(parents=True, exist_ok=True)
-    lock = log.with_suffix(".lock")  # two cards ending together lost a row on Windows
-    for _ in range(600):
-        try:
-            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
-            break
-        except (FileExistsError, PermissionError):
-            time.sleep(0.05)
-    else:
-        raise RuntimeError(f"{lock} is held; delete it if no card is running")
-    try:
-        with log.open("a", encoding="utf-8", newline="") as f:
-            f.write(json.dumps(row) + "\n")
-    finally:
-        lock.unlink()
-
-
 def run(
     path: Path,
     log: Path,
@@ -433,6 +578,8 @@ def run(
     exam: bool = False,
     gate: bool = True,
     plants: int = PLANTS,
+    why: str | None = None,
+    require_commit: bool = False,
 ) -> dict:
     """Run one card, log it, write its report, and return the log row. `gate=False` skips the
     planted check; only the kit's own false-pass measurement uses it, and the log says so."""
@@ -442,11 +589,37 @@ def run(
     row = {"time": datetime.now(UTC).isoformat(timespec="seconds"), "id": str(raw.get("id")), "card": Path(path).name,
            "hash": card_hash(raw), "exam": exam, "gate": gate}  # fmt: skip
     past = read_log(log)
+    committed = audit.card_commit(Path(path))
+    odds = raw.get("odds") or {}
+    used: list[dict] = []
+    stages: dict[str, float] = {}
+    row |= {
+        "v": audit.SCHEMA, "code": audit.code_state(), "card_sha": audit.text_sha(Path(path)),
+        "card_path": Path(path).resolve().as_posix().split("/pcf/", 1)[-1], "card_commit": committed,
+        "inputs": used, "seeds": {"plant": 10_000, "copy": 0, "bootstrap": 2}, "stage": "check",
+        "stage_seconds": stages, "see_expected": raw.get("see_expected"), "why_rerun": why,
+        "idea": {"row": raw.get("row"), "kind": raw.get("idea_kind"), "origin": raw.get("origin"),
+                 "claude": odds.get("claude"), "middle": odds.get("middle"), "range": odds.get("range")},
+        "tokens": None, "session_cost": None,
+    }  # fmt: skip
+
+    def timed(stage: str, f):
+        row["stage"], start = stage, time.time()
+        try:
+            return f()
+        finally:
+            stages[stage] = round(time.time() - start, 1)
+
     ran = any(r.get("hash") == row["hash"] and r["verdict"] in VERDICTS for r in past)
     try:
         card = check_card(raw, effect_rule=not ran)
+        need(not require_commit or committed["clean"], "the card is not committed as it stands")
         row["key"] = closed_key(card)
         seasons = card["seasons"]["test"]
+        row |= {"seasons": list(seasons), "family": audit.family_of(row["key"], raw.get("family"))}
+        row["tries_before"] = audit.tries_before(
+            past, read_log(audit.events_path(log)), row["family"], seasons
+        )
         if exam:
             need(bool(card["seasons"]["exam"]), "the card names no exam seasons")
             need(
@@ -467,6 +640,7 @@ def run(
                 "the exam is read only after this exact card passed",
             )
             seasons = card["seasons"]["exam"]
+            row["seasons"] = list(seasons)
         else:
             shut = [
                 r["id"]
@@ -482,30 +656,50 @@ def run(
                 "outcome, filter and label",
             )
         row |= {"claude": card["odds"]["claude"], "effect": card["effect"]}
-        if card["kind"] == "on_off":
-            data = on_off.build(card, root, seasons, need)
+        if card["kind"] == "forecasts":
+            d = timed("build", lambda: build_forecasts(card, root, used))
+            row["rows"] = d.filter(c("season").is_in(seasons)).height
+            row["seasons_read"] = sorted(d["season"].unique().to_list())
+            row["seeds"] = {"plant": 10_000, "bootstrap": 2}
+            find = lambda: see_forecasts(d, card)  # noqa: E731
+            test = lambda: judge_forecasts(d, card)  # noqa: E731
+        elif card["kind"] == "on_off":
+            data = timed("build", lambda: on_off.build(card, root, seasons, need))
+            used += [
+                {"path": Path(card[k]).as_posix(), "sha": audit.file_sha(root / card[k])}
+                for k in ("plays", "men")
+            ]
             row["rows"] = data.rows
-            find = lambda: on_off.power(data, card, plants)  # noqa: E731
+            find = lambda: (on_off.power(data, card, plants), None)  # noqa: E731
             test = lambda: on_off.judge(data, card)  # noqa: E731
         else:
-            d, base, add = build(card, root, seasons)
+            d, base, add = timed("build", lambda: build(card, root, seasons, used))
             row["rows"] = d.height
-            find = lambda: power(d, base, add, card, plants)  # noqa: E731
+            row["seasons_read"] = sorted(d["season"].unique().to_list())
+            find = lambda: (power(d, base, add, card, plants), None)  # noqa: E731
             test = lambda: _columns(d, base, add, seasons, card)  # noqa: E731
         if gate and not exam:
-            row["power"] = find()
+            row["power"], detail = timed("see", find)
+            if detail:
+                row["see"] = detail
+            if card["kind"] == "forecasts" and card.get("by_group"):
+                row["power_by_group"] = {
+                    str(k[0]): see_forecasts(f, card)[0]
+                    for k, f in sorted(d.partition_by(card["by_group"], as_dict=True).items())
+                }
         if row.get("power", 1.0) < SEEN:
             row["verdict"] = "cannot_see"
         else:
-            r = test()
+            r = timed("score", test)
             row |= {k: r[k] for k in ("gain", "lo", "hi", "beaten", "best_copy", "by_season")}
-            row |= {k: r[k] for k in ("own", "other", "movers", "stayers") if k in r}
-            row["verdict"] = "pass" if r["passed"] else "fail"
+            extra = ("own", "other", "movers", "stayers", "groups", "season_ranges", "copies")
+            row |= {k: r[k] for k in extra if k in r}
+            row["verdict"] = r.get("verdict") or ("pass" if r["passed"] else "fail")
     except Refused as e:
         row |= {"verdict": "refused", "why": str(e)}
         card = raw
     row["seconds"] = round(time.time() - t0, 1)
-    _append(log, row)
+    audit.append_line(log, row)
     if reports is not None:
         reports.mkdir(parents=True, exist_ok=True)
         name = f"{row['id']}{'-exam' if exam else ''}.md"
@@ -519,6 +713,7 @@ def report(card: dict, row: dict) -> str:
     words = {
         "pass": "**It helps.** The interval is above zero and the shuffled copies were beaten.",
         "fail": "**Not shown.** It missed the pass rule.",
+        "unclear": "**Unclear.** The range allows both a tie and a loss past the margin.",
         "cannot_see": "**Can't see it.** The test misses a planted effect of this size too often, so the real answer was not opened. The card is closed.",
         "refused": f"**Refused:** {row.get('why')}.",
     }
@@ -526,6 +721,9 @@ def report(card: dict, row: dict) -> str:
         words["pass"] = (
             "**Held.** The gap is past zero the claimed way and beat the shuffled copies."
         )
+    if card.get("kind") == "forecasts" and card.get("rule") == "no_worse":
+        words["pass"] = "**Held.** No worse than the reference by the card's margin."
+        words["fail"] = "**Failed.** The whole range is below zero."
     lines = [
         f"# {row['id']}{' (exam seasons)' if row['exam'] else ''}",
         "",
@@ -534,16 +732,49 @@ def report(card: dict, row: dict) -> str:
         words[row["verdict"]],
         "",
     ]
-    if "power" in row:
+    if "see" in row and "tie_called_tie" in row["see"]:
+        v = row["see"]
+        lines.append(
+            f"- Visibility: a true tie was called a tie {v['tie_called_tie']:.0%} of the time; a planted {card['effect']:.1%} loss was wrongly called a tie {v['loss_called_tie']:.0%} of the time (both need {SEEN:.0%} right)."
+        )
+    elif "power" in row:
         lines.append(
             f"- Planted effect of size {pc(card['effect'])} found {row['power']:.0%} of the time (needs {SEEN:.0%})."
         )
     if "gain" in row:
         what = "Labelled men minus the others, off minus on" if on else "Squared error removed"
-        lines += [
-            f"- {what}: {pc(row['gain'])} (90% {pc(row['lo'])} to {pc(row['hi'])}); beat {row['beaten']} of {(card.get('pass') or {}).get('copies', COPIES)} shuffled copies (most extreme copy {pc(row['best_copy'])}).",
-            "- By season: " + ", ".join(f"{s} {pc(v)}" for s, v in row["by_season"].items()) + ".",
-        ]
+        n = row.get("copies", (card.get("pass") or {}).get("copies", COPIES))
+        beat = (
+            ""
+            if row["best_copy"] is None
+            else f"; beat {row['beaten']} of {n} shuffled copies (most extreme copy {pc(row['best_copy'])})"
+        )
+        lines.append(f"- {what}: {pc(row['gain'])} (90% {pc(row['lo'])} to {pc(row['hi'])}){beat}.")
+        ranges = row.get("season_ranges")
+        if ranges:
+            test = (card.get("seasons") or {}).get("test", [])
+            lines += [
+                "",
+                "| Season | Deciding? | Gain | 90% range | Rows |",
+                "|---|---|---|---|---|",
+            ]
+            lines += [
+                f"| {s} | {'yes' if int(s) in test else 'no'} | {pc(v['gain'])} | {pc(v['lo'])} to {pc(v['hi'])} | {v['rows']} |"
+                for s, v in ranges.items()
+            ]
+            lines.append("")
+        else:
+            lines.append(
+                "- By season: "
+                + ", ".join(f"{s} {pc(v)}" for s, v in row["by_season"].items())
+                + "."
+            )
+        for name, v in (row.get("groups") or {}).items():
+            seen_at = row.get("power_by_group", {}).get(name)
+            seen_at = "" if seen_at is None else f"; its own visibility {seen_at:.0%}"
+            lines.append(
+                f"- {name} only ({v['rows']} rows): {pc(v['gain'])} ({pc(v['lo'])} to {pc(v['hi'])}){seen_at}."
+            )
         if "own" in row:
             lines.append(
                 f"- Labelled men's own gap {pc(row['own'])}; the others' {pc(row['other'])}."
@@ -575,9 +806,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     a.add_argument("--log", type=Path, default=home / "results.jsonl")
     a.add_argument("--reports", type=Path, default=home / "reports")
+    a.add_argument("--why", help="why a card is being run again; the audit log keeps it")
+    a.add_argument(
+        "--uncommitted",
+        action="store_true",
+        help="run a card that isn't committed (logged as such)",
+    )
     args = a.parse_args(argv)
     for path in args.cards:
-        row = run(path, args.log, args.reports, exam=args.exam)
+        row = run(
+            path,
+            args.log,
+            args.reports,
+            exam=args.exam,
+            why=args.why,
+            require_commit=not args.uncommitted,
+        )
         print(
             f"{row['id']}: {row['verdict']}"
             + (f" {row['gain']:+.4f}" if "gain" in row else "")

@@ -24,6 +24,7 @@ The validation harness (`validation-harness` project): everything that decides w
 | `misses.py` | Where a model misses: the dated lens list (`LENS_LIST`), the tags that stand out, `misses.parquet`. On every player-game scorecard; `pcf misses <id>` for a saved run. A new list is a new date, never an edit |
 | `scorecard.py`, `validate.py` | One validation run and its HTML scorecard, recorded in MLflow (`pcf backtest <id> [--variant v]`). Baselines rerun at the model's run (`at_run`), benchmarks at their own |
 | `attribution.py` | Whose doing is an outcome: the outcome expected from earlier seasons, crossed random effects fitted together with each one's share of the lasting difference, and fixed effects taken out for within-group slopes (the run page's tests) |
+| `kit.py`, `on_off.py`, `audit.py`, `see.py` | The autopilot's test cards, their audit log and report (`projects/autopilot/AUDIT_PLAN.md`), and the "can we see it?" check before a card |
 | `toy.py` | The harness's own toy expert (`validation-harness`): recent PPR points |
 
 - **Random splitters (`KFold`, `train_test_split`) are banned everywhere else**, and a test scans the package for them.

@@ -27,6 +27,6 @@ Made by `score.py`. "Said" is the average odds written before the test.
 
 ## Test cards (autopilot's own, gated runs)
 
-2 of 6 passed, said 41%: COV1 fail (45%), COV2 fail (40%), KIT-I1295 pass (40%), KIT-I1299 pass (30%), SHIFT-S1 fail (35%), SHIFT-S3 fail (55%).
+2 of 9 passed, said 51%: COV1 fail (45%), COV2 fail (40%), H384a fail (80%), I1271 fail (70%), I1290-d fail (65%), KIT-I1295 pass (40%), KIT-I1299 pass (30%), SHIFT-S1 fail (35%), SHIFT-S3 fail (55%).
 
-Can't see it (not scored): COV3, COV4, COV5, I1245, KIT-I1270, KIT-I1279, M1, M2, RUN1, RUN2, RUN3, RUN4, SHIFT-S2, SHIFT-S4.
+Can't see it (not scored): COV3, COV4, COV5, H384b, I1245, I1290-o, KIT-I1270, KIT-I1279, M1, M2, RUN1, RUN2, RUN3, RUN4, SHIFT-S2, SHIFT-S4.

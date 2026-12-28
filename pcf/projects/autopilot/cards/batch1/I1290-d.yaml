@@ -1,0 +1,20 @@
+id: I1290-d
+row: I1290
+idea_kind: method
+origin: an earlier test (the opponent step, F1182)
+question: "I1290, defense (against version 6, which ships): does the opponent fitted on the unit's earlier forecast misses, the unit keeping its own weight, beat what ships?"
+# Gain rule: the 90% range above zero and all 19 copies (opponents shuffled within season and side)
+# beaten. Weights are fitted on earlier seasons only. Earlier seasons are shown and never decide;
+# a clear reversal there goes at the top of the report.
+kind: forecasts
+rule: gain
+effect: 0.007
+target: {table: outputs/autopilot/tables/war-forecasts/6bb05ddb0ace3c94/table.parquet, key: [game_id, team, side], y: uvg, where: {side: d}}
+ref: shipped
+new: onmiss
+copies: copy_
+unit: [season, week]
+family: war-weekly
+seasons: {test: [2021, 2022, 2023, 2024], context: [2019, 2020]}
+see_expected: 0.6
+odds: {claude: 0.65, middle: 0.007, range: [-0.003, 0.012]}
