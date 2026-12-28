@@ -1,0 +1,16 @@
+reproduces version 7: largest gap in the forecast 1.39e-15
+offense 2020-24: removes +0.049% (90% -0.026 to +0.134) -> harmless
+    2020: -0.210%
+    2021: -0.078%
+    2022: +0.205%
+    2023: +0.010%
+    2024: +0.351%
+defense 2020-24: removes -0.475% (90% -0.798 to -0.169) -> NOT harmless
+    2020: -0.263%
+    2021: -1.925%
+    2022: -0.098%
+    2023: -0.049%
+    2024: +0.161%
+planted loss 0.25%: called harmless in 5.0% of draws (offense), 8.0% (defense)
+planted loss 0.50%: called harmless in 0.5% of draws (offense), 1.0% (defense)
+109 s
