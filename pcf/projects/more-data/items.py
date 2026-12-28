@@ -385,20 +385,6 @@ def F1543():
 # ---------------------------------------------------------------- game items
 
 
-def _games(cols: list[str], n: int = 8) -> pl.DataFrame:
-    """One row per game: home minus away of each team's trailing means, and the home margin."""
-    t = tg().sort("team", "season", "week")
-    t = t.with_columns([trail(k, ["team"], n).alias(f"t_{k}") for k in cols])
-    h = t.filter(c("home")).select("season", "week", "game_id", y="margin", **{f"h_{k}": f"t_{k}" for k in cols})
-    a = t.filter(~c("home")).select("game_id", **{f"a_{k}": f"t_{k}" for k in cols})
-    d = h.join(a, on="game_id").with_columns([(c(f"h_{k}") - c(f"a_{k}")).alias(k) for k in cols])
-    return d.with_columns(y=c("y").cast(pl.Float64), cl=c("season"))
-
-
-def _with_def() -> None:
-    """Adds each team's allowed-side columns to the team-game table (once)."""
-
-
 def _off_def() -> pl.DataFrame:
     t = load("tg")
     cols = ["passepa", "passn", "runepa", "runn", "epa", "plays", "series", "wpa"]

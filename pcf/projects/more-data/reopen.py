@@ -108,7 +108,7 @@ def estimate(kind, d, spec, mask_of, draws, seed=1):
     if kind == "gain":
         e0, e1 = gain_rows(d, spec)
         return gain_stat(e0, e1, cl, mask, draws, seed)
-    if mask.sum() < 10 or len(np.unique(cl[mask])) < 5:
+    if mask.sum() < 5 or len(np.unique(cl[mask])) < 5:
         return np.nan, np.full(draws, np.nan), int(mask.sum())
     y = d["y"].to_numpy().astype(float)[mask]
     if kind == "coef":
