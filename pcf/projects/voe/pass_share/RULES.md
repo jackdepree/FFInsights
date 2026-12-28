@@ -94,3 +94,11 @@ The CEO's rule: the fault is 80% to 90% the receiver's. We use **85% receiver, 1
 The CEO's rule: 90% to 100% of the cost to the receiver, and the passer's credit untouched. We charge **all of it to the man who fumbled** (599 of the 620 were the receiver) and none to the passer. The cost is the play's real EPA less its value as a kept catch.
 - This closes a hole: today nobody pays.
 - Side line only, for the new VOE version. It doesn't enter stages 1 and 2.
+
+## 5. H407, the playbook shrinks for a backup (the CEO 50%, given 2026-12-28 before any test)
+Run it in stage 4, after I1625 is read. It replaces the "don't print" line above from that point on.
+- **Who:** the usual passer out for health against his own games, same team-season, by the design's definitions. Benchings are shown beside, not pooled.
+- **Three parts, each over the situation** (down, distance, field, score, time): air yards a throw, 2016-2024; the share of his passes that are screens, 2022-2024; the share thrown to the first read (`read_thrown`), 2022-2024. Check first, from counts, what `read_thrown` holds and how often it is blank. If "first read" can't be told from it, the third part is "can't see it".
+- **Planted first, each part:** 0.3 yards shorter, +1.5 points of screens, +3 points of first reads. Ranges resample teams. Under 60% found, that part stays closed.
+- **Held:** all three have their 90% range on the CEO's side of zero. **Failed:** any part's range is wholly on the other side, or a part that could be seen is shown to be under a third of its planted size. **Anything else: unclear,** naming the parts that were shown.
+- The throws' length was seen before (F390, −0.20 yards), so it is a repeat, not new support. Say so.
