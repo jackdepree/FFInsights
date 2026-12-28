@@ -1,0 +1,23 @@
+corners with 200+ coverage snaps: 796 seasons, 463 season pairs, 181 men
+named throws: 81,264 (81% completions, named by the tackle)
+
+season-to-season repeat (correlation), by share of throws charged to the right man
+  right                    target rate       yards a coverage snap    man-coverage target rate
+   60%                          0.111                       0.064                       0.046
+   70%                          0.125                       0.088                       0.068
+   80%                          0.144                       0.129                       0.084
+   90%                          0.174                       0.175                       0.112
+  100%                          0.216                       0.222                       0.147
+
+lift in repeat from 70% to 90% right, resampling men
+  target rate                +0.049  95% +0.008 to +0.087; 80% +0.023 to +0.075; planted +0.04 seen 51%
+  yards a coverage snap      +0.086  95% +0.043 to +0.127; 80% +0.057 to +0.115; planted +0.04 seen 44%
+  man-coverage target rate   +0.044  95% +0.005 to +0.081; 80% +0.019 to +0.069; planted +0.04 seen 53%
+
+by season pair, target rate / yards: repeat at 70% and 90%
+  2018->2019: 0.091 0.113 | 0.125 0.248  (76 corners)
+  2019->2020: 0.094 0.093 | 0.002 0.051  (82 corners)
+  2020->2021: 0.186 0.280 | 0.039 0.101  (73 corners)
+  2021->2022: 0.117 0.164 | 0.102 0.163  (73 corners)
+  2022->2023: 0.116 0.142 | 0.159 0.203  (80 corners)
+  2023->2024: 0.194 0.259 | 0.139 0.266  (79 corners)
