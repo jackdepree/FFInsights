@@ -7,7 +7,7 @@
 ## The CEO's splits (H405, H406)
 > "On a deep ball into tight coverage, split the credit roughly 55% to the quarterback and 45% to the receiver as a baseline, then shift the share based on ball placement versus catch difficulty. On a short catch taken 40 yards, assign roughly 65% of the credit to the receiver, 20% to the play design (and downfield blockers), and 15% to the quarterback as a baseline, then adjust based on whether the play succeeded through scheme space or individual tackle-breaking."
 
-**Neither is tested until the CEO's confidence is written in its row.** Until then they may be used only as one fixed candidate in the design, not scored on their own.
+**The CEO's confidence (2026-12-28, before any test): H405 25%, H406 40%.** Both can be tested once the rules are settled.
 
 ## What we want
 1. The shares of one pass always add up to the whole play: passer, receiver, and a third part for the design, the blockers and luck.
@@ -51,3 +51,8 @@ The sessions may add their own causal ideas, at most two each.
 - Show passers, receivers, tight ends and backs apart; show each season; show men who changed teams.
 - One try each. A second look after seeing the result is labelled as one.
 - Nothing in `src/` changes, and nothing is merged or pushed.
+
+## What depends on VOE (the build chat's search, checked here, 2026-12-28)
+- **`player_opportunity/season.py` runs VOE's own code** (`epa_xn`, `value`, the `K` constants) and reads its cached `plays.parquet`. So a new VOE version **adds new functions and constants beside the old ones**, and leaves that cache alone. Otherwise player-opportunity's numbers change without anyone noticing.
+- **WAR reads VOE's saved values** (`voe/job_values`). A new VOE version reaches WAR only when WAR is pointed at it.
+- By the build chat's search, no other shipped build reads VOE's saved values.
