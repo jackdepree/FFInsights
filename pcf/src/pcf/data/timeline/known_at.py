@@ -303,6 +303,18 @@ def trades(df: pl.DataFrame, cal: Calendar, **_: object) -> pl.DataFrame:
     return df.with_columns(known_at=_day_after("trade_date", df.schema["trade_date"]))
 
 
+def espn_transactions(df: pl.DataFrame, cal: Calendar, **_: object) -> pl.DataFrame:
+    """ESPN's transaction wire: the end of `date`."""
+    return df.with_columns(known_at=_day_after("date", df.schema["date"]))
+
+
+def season_cash(df: pl.DataFrame, cal: Calendar, **_: object) -> pl.DataFrame:
+    """A season's cash paid: known once that season has ended (needs `season`)."""
+    out = df.join(_season_end(cal), on="season", how="left", maintain_order="left")
+    _require(out, "season_end", "a season without a Super Bowl yet")
+    return out.rename({"season_end": "known_at"})
+
+
 def ecr(df: pl.DataFrame, cal: Calendar, **_: object) -> pl.DataFrame:
     """FantasyPros rankings: the end of `scrape_date`."""
     return df.with_columns(known_at=_day_after("scrape_date", df.schema["scrape_date"]))
@@ -364,6 +376,8 @@ RULES: dict[str, Rule] = {
     "draft_picks": draft_picks,
     "trades": trades,
     "espn_openers": espn_openers,
+    "espn_transactions": espn_transactions,
+    "season_cash": season_cash,
     **{d: ecr for d in ["ecr_archive", "ecr_draft", "ecr_week"]},
     **{d: state for d in ["players", "rosters", "contracts", "player_ids", "teams"]},
 }

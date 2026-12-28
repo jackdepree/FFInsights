@@ -40,18 +40,29 @@ def _codes(team: pl.Expr) -> pl.Expr:
     return team.str.split("/").list.eval(pl.element().replace(NICKNAMES)).list.join("/")
 
 
+def contract_base(raw: pl.DataFrame) -> pl.DataFrame:
+    """The raw contracts file's rows with a player and a year, numbered: `contract_id` is the
+    key every contract part shares."""
+    rows = raw.filter(c("gsis_id").is_not_null() & (c("year_signed") > 0)).with_columns(
+        season=c("year_signed").cast(pl.Int32),
+        team=_codes(c("team")),
+        value=c("value").cast(pl.Float64),
+    )
+    rows = rows.sort("season", "gsis_id", "team", "value", nulls_last=True, maintain_order=True)
+    return rows.with_row_index("contract_id").with_columns(c("contract_id").cast(pl.Int32))
+
+
 def contract_rows(raw: pl.DataFrame, cal: Calendar) -> pl.DataFrame:
     """The raw contracts file → the `contract.signed` part (key contract_id, season = year
     signed). Rows with no player id or year are dropped."""
-    rows = raw.filter(c("gsis_id").is_not_null() & (c("year_signed") > 0)).select(
+    rows = contract_base(raw).select(
+        "contract_id",
         "gsis_id",
-        season=c("year_signed").cast(pl.Int32),
-        team=_codes(c("team")),
+        "season",
+        "team",
         years=c("years").cast(pl.Int32),
-        value=c("value").cast(pl.Float64),
+        value="value",
         apy=c("apy").cast(pl.Float64),
         guaranteed=c("guaranteed").cast(pl.Float64),
     )
-    rows = rows.sort("season", "gsis_id", "team", "value", nulls_last=True)
-    rows = rows.with_row_index("contract_id").with_columns(c("contract_id").cast(pl.Int32))
     return known_at("draft_picks", rows, cal)

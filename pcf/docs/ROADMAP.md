@@ -65,7 +65,7 @@ The first experts: **Team Elo · opponent-adjusted efficiency · pace & play-cal
 - **Scorekeeper** (`scorekeeper`): who recorded each charted stat, with the stadium's and season's effects taken out of the columns every expert reads.
 
 **Retro 14's picks** (the CEO, 2026-12-22): each goes through the normal kickoff.
-- **Team capital allocation** (`team-capital`, first): where teams put their money and picks, by position and role, and whether it follows the value VOE and WAR measure. The CEO's direction, split off from `prices` 2026-12-22 ([kickoff](../projects/team-capital/KICKOFF.md)).
+- **Team capital allocation** (`team-capital`, first): where teams put their money and picks, by position and role, and whether it follows the value VOE and WAR measure. The CEO's direction, split off from `prices` 2026-12-22 ([kickoff](../projects/team-capital/KICKOFF.md)). v1 built 2026-12-27 and validating: pay sharpens next season's snap share, and a contract forecaster ([results](../projects/team-capital/RESULTS.md)); 2025 vault closed.
 - **Betting price reaction** (`price-reaction`, first named `prices`; second): how betting lines, expert rankings and salaries react to news, and which one lags. It starts from `market`'s lead that the line under-moves after news (+0.52 points per point of movement, 443 games).
 - **Team intent** (`team-intent`, later): what contracts, picks and depth charts say a team plans for a player.
 

@@ -36,6 +36,7 @@ from pcf.data.tables.charted import PBP_COLUMNS as CHARTED_PBP
 from pcf.data.tables.draft import contract_rows, draft_pick_rows
 from pcf.data.tables.frames import on_spine
 from pcf.data.tables.games import game_parts, opener_lines, openers_rows, team_game_parts
+from pcf.data.tables.money import cash_rows, contract_term_rows, read_wire, wire_rows
 from pcf.data.tables.player_game import DAILY_CHARTS_FROM, player_game_parts
 from pcf.data.tables.player_pace import ON_FIELD_COLUMNS, player_pace_rows, player_season_rows
 from pcf.data.tables.plays import play_parts, player_play_parts
@@ -667,20 +668,37 @@ def build_draft_pick(seasons: Sequence[int], cal: Calendar, root: Path | None) -
 
 
 def build_contract(seasons: Sequence[int], cal: Calendar, root: Path | None) -> None:
-    rows = contract_rows(scan("contracts").collect(), cal)
-    write_parts({"signed": rows.filter(pl.col("season").is_in(list(seasons)))}, "contract",
+    raw = scan("contracts").collect()
+    rows = contract_rows(raw, cal)
+    terms = contract_term_rows(raw, cal)
+    wanted = pl.col("season").is_in(list(seasons))
+    write_parts({"signed": rows.filter(wanted), "terms": terms.filter(wanted)}, "contract",
                 seasons, root)  # fmt: skip
+
+
+def build_cap_year(seasons: Sequence[int], cal: Calendar, root: Path | None) -> None:
+    rows = cash_rows(scan("contracts").collect(), cal)
+    write_parts({"cash": rows.filter(pl.col("season").is_in(list(seasons)))}, "cap_year",
+                seasons, root)  # fmt: skip
+
+
+def build_transaction(seasons: Sequence[int] | None, cal: Calendar, root: Path | None) -> None:
+    rows = wire_rows(read_wire(), cal)
+    chosen = sorted(s for s in rows["season"].unique() if seasons is None or s in seasons)
+    write_parts({"wire": rows.filter(pl.col("season").is_in(chosen))}, "transaction",
+                chosen, root)  # fmt: skip
 
 
 # One file for every season: the dataset, its season column, and a builder for all seasons at once
 ONE_FILE = {
     "draft_pick": ("draft_picks", "season", build_draft_pick),
     "contract": ("contracts", "year_signed", build_contract),
+    "cap_year": ("contracts", "year_signed", build_cap_year),
 }
 ALL_SEASONS = {"game", "team_game"}
 TABLE_ORDER = [
     "game", "team_game", "team_season", "play", "player_play", "player_game", "player_season",
-    "roster_week", "draft_pick", "contract",
+    "roster_week", "draft_pick", "contract", "cap_year", "transaction",
 ]  # fmt: skip
 
 
@@ -702,6 +720,9 @@ def build(
     schedules = _schedules()
     cal = calendar(schedules)
     for name in names:
+        if name == "transaction":
+            build_transaction(seasons, cal, root)
+            continue
         if name in ONE_FILE:
             dataset, column, builder = ONE_FILE[name]
             found = scan(dataset).select(pl.col(column).cast(pl.Int32).unique()).collect()
