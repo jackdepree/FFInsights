@@ -35,7 +35,7 @@ Gains are the fall in squared error. Intervals are 90%.
 ## Findings
 | # | Finding | Evidence | Confidence | Applies to |
 |---|---|---|---|---|
-| F1360 | The first season after a veteran's guaranteed money is paid out, his snap share falls 4.9 points further than matched players' whose guarantees run on; he is off the team 10 points more often | 1,184 matched player-seasons, 2018-2024; -4.6 to -6.1 with deal year and share guaranteed also matched | strong that it happens; suggestive that money causes it | veterans; largest at OL (-12) and DB (-9), none at RB or LB |
+| F1360 | The first season after a veteran's guaranteed money is paid out, his snap share falls 4.9 points further than matched players' whose guarantees run on; he is off the team 10 points more often | 1,184 matched player-seasons, 2018-2024; -4.6 to -6.1 with deal year and share guaranteed also matched | strong that it happens; suggestive that money causes it | veterans; largest at OL (-12) and DB (-9), none at RB or LB; QB, RB, WR and TE together -0.2 (-2.7 to +2.4) |
 | F1361 | Pay in March adds to aging's next-season snap share | +3.3% (2.7 to 3.8), 9,819 rows; +2.7% with last season's share, age and years also in the line; 2017 +3.1% | strong | veterans; +8.1% with a deal in force, +2.4% without |
 | F1362 | This offseason's dated deals add more again by the season's eve | +5.3% (4.5 to 6.0); 2017 +5.0%; 2018 -0.4% | strong, partly "who has a contract at all" | veterans |
 | F1363 | Guaranteed money left adds nothing beside pay | -0.01% March, 0.00% eve | strong | A |
@@ -48,6 +48,12 @@ Gains are the fall in squared error. Intervals are 90%.
 | F1370 | A team that pays one veteran has less behind him, and a slipping veteran with less behind him keeps more snaps | H327 both parts | suggestive; goes together, not shown to cause | veterans, 2018-2024 |
 | F1371 | What is invested behind a slipping veteran adds nothing to the snap forecast | +0.04% | strong | A |
 | F1372 | Pay's lift over aging repeats for a player (r 0.49) and a player's price surprise partly (r 0.31); a team's average surprise does not (r 0.01) | season to season | suggestive | no team is a consistent over- or under-payer |
+
+## Review checks (build chat, 2026-12-28)
+- **The gate is narrower than its headline.** Quarterbacks, backs, receivers and tight ends together: -0.2 points (-2.7 to +2.4). The effect comes mainly from the offensive line and defensive backs.
+- **The guarantee column changed meaning, not the deals.** Against an older OverTheCap copy (about 2024), on deals of 1% of the cap or more, years and value differ on 0.2%, the guarantee on 22%, nearly all lower. The site moved from total guarantees to money guaranteed at signing (Mahomes 141 to 63, $ millions). With the older totals, skill players show -4.9 points (-8.4 to -1.2) against -2.1 (-5.0 to +0.8) on the same rows, so their answer depends on the definition.
+- **Missing contract rows don't drive the eve gain.** 31 of 3,282 veterans who signed by the wire have no contract row; filling them leaves it at +5.29%. The wire flag alone adds 0.19%.
+- The gate, A, the shipped B, the leak checks, H327 and I1390 reran the same.
 
 ## Calibration and ranges
 - **A's range** (10-90%, from earlier seasons' misses) holds 80% in March and 81% on the eve, every season 78-84%. It is wide: 53 points of snap share. It is narrow for offensive linemen (70%).

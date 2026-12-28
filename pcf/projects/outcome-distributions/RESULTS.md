@@ -68,6 +68,11 @@ Range score (mean pinball of q10, q50, q90), 90% intervals resampling weeks; + i
 2018 +22%, 2019 +46%, 2020 +33%, 2021 +33%. **H286:** -36, -35, -22, -25, -28, -5, +1, +51%.
 **H287** (points): +5.9, +4.9, -0.5, -0.5, +2.6, +7.2, +0.7, -5.4 (5 to 11 QB-weeks a season).
 
+## Review checks (build chat, 2026-12-28)
+- **Good lineups, not only random ones.** The 500 best-projected stacked lineups a week, 131 weeks: top-1% rate 2.30%, against 1.84% for their matched swaps (+25%, 17 to 31) and 1.96% for the best unstacked lineups (+17%, 9 to 25), with the same average points. Smaller than the +35% on random lineups, but it holds. Run after the build's score, so it changes no verdict.
+- **Leakage:** scrambling every outcome from 2023 week 10 on moved earlier ranges by 0.0.
+- The range, stack, value and touchdown tests reran the same, and a fresh fit matches the saved histories.
+
 ## Hunch verdicts
 Proposed; the CEO closes them.
 
@@ -116,7 +121,8 @@ results inside the 80% range: QB 80%, RB 81%, WR 81%, TE 83%; tiers 80-82%; seas
 ## The case against
 - **The headline gain is in bench players**, whose ranges few decisions use.
 - **The stacking result is about random lineups**, not real opponents, who stack too. No claim about
-  money follows. The tool takes the best-projected stacked lineup, which the test didn't score.
+  money follows. The tool takes the best-projected stacked lineup, which the build's test didn't score;
+  the review check above scored the 500 best a week (+25%).
 - **Round two's edge fell each season** (+54, +41, +34%); 2014-2021 here shows no trend, but today's
   prices may differ, and 2025 salaries don't exist for free.
 - **All-in's pass rule named the weak rival.** It passed against tiers and would have shipped a worse
@@ -138,7 +144,7 @@ lineups, the CEO's hand-saved salary weeks against 2014-2021 (none are filled in
 ## Could be improved
 1. Try the stacking tool on a real DraftKings file the CEO saves.
 2. Combine the chance he plays with smooth ranges, so the all-in question has a fair answer.
-3. Score the tool's own optimized lineups on the matched swap.
+3. Score the tool's single best lineup a week (the 500 best are done: Review checks).
 
 ## Don't redo
 Split ranges, all-in mixtures over tiers, ties between opponents on 2020-2021 data, the touchdown
