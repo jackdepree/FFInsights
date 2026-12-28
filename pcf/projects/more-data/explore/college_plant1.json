@@ -56,8 +56,8 @@
     "stayers": 2536
    },
    "nfl": {
-    "movers": 127,
-    "stayers": 604
+    "movers": 128,
+    "stayers": 603
    }
   },
   "yards_carry": {
@@ -66,8 +66,8 @@
     "stayers": 2536
    },
    "nfl": {
-    "movers": 127,
-    "stayers": 604
+    "movers": 128,
+    "stayers": 603
    }
   },
   "rush_td_rate": {
@@ -76,8 +76,8 @@
     "stayers": 2536
    },
    "nfl": {
-    "movers": 127,
-    "stayers": 604
+    "movers": 128,
+    "stayers": 603
    }
   },
   "catch_share": {
@@ -126,7 +126,7 @@
     "stayers": 7129
    },
    "nfl": {
-    "movers": 748,
+    "movers": 749,
     "stayers": 3175
    }
   },
@@ -136,7 +136,7 @@
     "stayers": 7129
    },
    "nfl": {
-    "movers": 748,
+    "movers": 749,
     "stayers": 3175
    }
   },
@@ -146,7 +146,7 @@
     "stayers": 7129
    },
    "nfl": {
-    "movers": 667,
+    "movers": 668,
     "stayers": 2668
    }
   },
@@ -156,7 +156,7 @@
     "stayers": 7129
    },
    "nfl": {
-    "movers": 748,
+    "movers": 749,
     "stayers": 3175
    }
   },
@@ -166,7 +166,7 @@
     "stayers": 7129
    },
    "nfl": {
-    "movers": 748,
+    "movers": 749,
     "stayers": 3175
    }
   },
@@ -176,7 +176,7 @@
     "stayers": 7101
    },
    "nfl": {
-    "movers": 748,
+    "movers": 749,
     "stayers": 3175
    }
   },
@@ -186,7 +186,7 @@
     "stayers": 7078
    },
    "nfl": {
-    "movers": 748,
+    "movers": 749,
     "stayers": 3175
    }
   }
@@ -213,6 +213,6 @@
   "hurry_share"
  ],
  "line": 0.387719298245614,
- "found": 0.30175,
- "nothing_planted": 0.04475
+ "found": 0.30225,
+ "nothing_planted": 0.045
 }

@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B007, B023, B026, B905, SIM905  (exploration scripts)
 """Filled-in pressure (I1549), by RULES_B.md. Modes: build, match, plant, open.
 
 Run from pcf/: python projects/more-data/fill.py <mode>
@@ -19,24 +20,43 @@ OUT = Path("data/more-data")
 EXPLORE = Path(__file__).parent / "explore"
 EARLY, LATE = [2016, 2017, 2018, 2019], [2020, 2021, 2022, 2023, 2024]
 INPUTS = [
-    "qb_hit", "qb_scramble", "air_yards", "down", "ydstogo", "yardline_100", "qtr",
-    "half_seconds_remaining", "score_differential", "shotgun", "no_huddle",
+    "qb_hit",
+    "qb_scramble",
+    "air_yards",
+    "down",
+    "ydstogo",
+    "yardline_100",
+    "qtr",
+    "half_seconds_remaining",
+    "score_differential",
+    "shotgun",
+    "no_huddle",
 ]
 KEYS = ["season", "week", "game_id", "play_id", "posteam", "defteam"]
 GROUPS = {"qb": "qb", "rush": "defteam"}
 
 
 def dropbacks(season: int) -> pl.DataFrame:
-    cols = KEYS + INPUTS + ["sack", "qb_dropback", "season_type", "passer_player_id", "rusher_player_id"]
+    cols = (
+        KEYS
+        + INPUTS
+        + ["sack", "qb_dropback", "season_type", "passer_player_id", "rusher_player_id"]
+    )
     pbp = pl.read_parquet(next((RAW / "pbp" / f"season={season}").glob("*.parquet")), columns=cols)
     d = pbp.filter((c("qb_dropback") == 1) & (c("season_type") == "REG")).with_columns(
         qb=pl.coalesce("passer_player_id", "rusher_player_id")
     )
     part = RAW / "participation" / f"season={season}"
     if part.exists():
-        flags = pl.read_parquet(next(part.glob("*.parquet")), columns=["nflverse_game_id", "play_id", "was_pressure"])
+        flags = pl.read_parquet(
+            next(part.glob("*.parquet")), columns=["nflverse_game_id", "play_id", "was_pressure"]
+        )
         d = d.join(
-            flags.select(game_id=c("nflverse_game_id"), play_id=c("play_id").cast(pl.Float64), flag=c("was_pressure").cast(pl.Float64)),
+            flags.select(
+                game_id=c("nflverse_game_id"),
+                play_id=c("play_id").cast(pl.Float64),
+                flag=c("was_pressure").cast(pl.Float64),
+            ),
             on=["game_id", "play_id"],
             how="left",
         )
@@ -49,7 +69,12 @@ def dropbacks(season: int) -> pl.DataFrame:
 def model(train: pl.DataFrame) -> HistGradientBoostingClassifier:
     t = train.filter((c("sack") == 0) & c("truth").is_not_null())
     m = HistGradientBoostingClassifier(
-        max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=200, early_stopping=False, random_state=0
+        max_iter=200,
+        learning_rate=0.05,
+        max_leaf_nodes=15,
+        min_samples_leaf=200,
+        early_stopping=False,
+        random_state=0,
     )
     return m.fit(t.select(INPUTS).to_numpy(), t["truth"].to_numpy())
 
@@ -76,7 +101,13 @@ def scored() -> pl.DataFrame:
     return pl.read_parquet(OUT / "pressure.parquet").filter(c("truth").is_not_null())
 
 
-RATES = [c("truth").mean(), c("filled").mean(), c("qb_hit").mean().alias("hit"), c("sack").mean(), pl.len().alias("n")]
+RATES = [
+    c("truth").mean(),
+    c("filled").mean(),
+    c("qb_hit").mean().alias("hit"),
+    c("sack").mean(),
+    pl.len().alias("n"),
+]
 
 
 def season_units(unit: str) -> pl.DataFrame:
@@ -93,12 +124,21 @@ def pairs(unit: str) -> pl.DataFrame:
 
 def games(unit: str) -> pl.DataFrame:
     """Test B: a game's truth beside the unit's trailing 8 games."""
-    d = scored().group_by(unit, "season", "week").agg(RATES).rename({unit: "unit"}).drop_nulls("unit")
+    d = (
+        scored()
+        .group_by(unit, "season", "week")
+        .agg(RATES)
+        .rename({unit: "unit"})
+        .drop_nulls("unit")
+    )
     d = d.filter(c("n") >= 15).sort("unit", "season", "week")
     cols = ["filled", "hit", "sack"]
     # trailing windows stay inside 2016-2019 or 2020-2024, so fills from the two never mix
     d = d.with_columns(era=c("season") >= 2020)
-    total = [(c(k) * c("n")).shift(1).rolling_sum(8, min_samples=4).over("unit", "era").alias(k) for k in cols]
+    total = [
+        (c(k) * c("n")).shift(1).rolling_sum(8, min_samples=4).over("unit", "era").alias(k)
+        for k in cols
+    ]
     weight = c("n").shift(1).rolling_sum(8, min_samples=4).over("unit", "era")
     d = d.with_columns(*total, w=weight, y=c("truth"), y_sack=c("sack"))
     d = d.with_columns([(c(k) / c("w")).alias(k) for k in cols])
@@ -118,7 +158,12 @@ def split(d: pl.DataFrame, target: str = "y"):
     test = d.filter(last <= (2018 if "w" not in d.columns else 2019))
     take = lambda f, cols: f.select(cols).to_numpy()
     units = test["unit"].to_numpy()
-    return (take(fit, BASE), take(fit, ALT), fit[target].to_numpy()), (take(test, BASE), take(test, ALT), test[target].to_numpy(), units)
+    return (take(fit, BASE), take(fit, ALT), fit[target].to_numpy()), (
+        take(test, BASE),
+        take(test, ALT),
+        test[target].to_numpy(),
+        units,
+    )
 
 
 def ols(x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -183,15 +228,24 @@ def match() -> dict:
         out["plays"][name] = {"auc": roc_auc_score(y, p), "brier": brier_score_loss(y, p)}
     for group, unit in GROUPS.items():
         s = season_units(unit).with_columns(hitsack=c("hit") + c("sack"))
-        dm = s.with_columns([c(k) - c(k).mean().over("season") for k in ("truth", "filled", "hitsack", "sack")])
+        dm = s.with_columns(
+            [c(k) - c(k).mean().over("season") for k in ("truth", "filled", "hitsack", "sack")]
+        )
         e = dm.filter(c("season").is_in(EARLY))
         row = {"n": e.height}
-        row["link_with_truth"] = {k: float(np.corrcoef(e[k], e["truth"])[0, 1]) for k in ("filled", "hitsack")}
-        nxt = dm.select("unit", season=c("season") - 1, **{f"n_{k}": c(k) for k in ("truth", "filled", "hitsack", "sack")})
+        row["link_with_truth"] = {
+            k: float(np.corrcoef(e[k], e["truth"])[0, 1]) for k in ("filled", "hitsack")
+        }
+        nxt = dm.select(
+            "unit",
+            season=c("season") - 1,
+            **{f"n_{k}": c(k) for k in ("truth", "filled", "hitsack", "sack")},
+        )
         for label, seasons in (("2016_19", EARLY[:-1]), ("2020_24", LATE[:-1])):
             j = dm.filter(c("season").is_in(seasons)).join(nxt, on=["unit", "season"])
             row[f"repeat_{label}"] = {"n": j.height} | {
-                k: float(np.corrcoef(j[k], j[f"n_{k}"])[0, 1]) for k in ("truth", "filled", "hitsack", "sack")
+                k: float(np.corrcoef(j[k], j[f"n_{k}"])[0, 1])
+                for k in ("truth", "filled", "hitsack", "sack")
             }
         out[group] = row
     return out
@@ -207,7 +261,13 @@ def open_tests(which: list[str]) -> dict:
             fit, (xb, xa, y, units) = split(d, target)
             base, alt = errors(fit[:2], (xb, xa), fit[2], y)
             est, lo, hi = interval(base, alt, units, draws(units, 2000, 3))
-            row[target] = {"gain": est, "lo": lo, "hi": hi, "n": len(y), "units": len(np.unique(units))}
+            row[target] = {
+                "gain": est,
+                "lo": lo,
+                "hi": hi,
+                "n": len(y),
+                "units": len(np.unique(units)),
+            }
         out[key] = row
     return out
 

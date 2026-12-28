@@ -1,8 +1,9 @@
+# ruff: noqa: E501, E731, B007, B023, B026, B905, SIM905  (exploration scripts)
 """Runs the reopened items (RULES.md, part A).
 
-    python -X utf8 projects/more-data/reopen.py count   # rows per era, no answer computed
-    python -X utf8 projects/more-data/reopen.py plant   # planted checks, no answer computed
-    python -X utf8 projects/more-data/reopen.py open    # answers, only for items the check passed
+python -X utf8 projects/more-data/reopen.py count   # rows per era, no answer computed
+python -X utf8 projects/more-data/reopen.py plant   # planted checks, no answer computed
+python -X utf8 projects/more-data/reopen.py open    # answers, only for items the check passed
 """
 
 import json
@@ -133,7 +134,6 @@ def plant(kind, d, spec, size, mask_of, sims=100, draws=400) -> float:
     season = d["season"].to_numpy()
     if d.height < 10:
         return 0.0
-    cl = d["cl"].cast(pl.String).to_numpy()
     y = d["y"].to_numpy().astype(float)
     sign = spec.get("sign", 1)
     keep = lambda s: np.ones(len(s), bool)
@@ -199,18 +199,29 @@ def main(mode: str) -> None:
                 season = season[np.isfinite(e0)]
             r = {"old": int(OLD(season).sum()), "new": int(NEW(season).sum())}
         elif mode == "plant":
-            r = {"old": plant(kind, d, spec, size, OLD), "pooled": plant(kind, d, spec, size, lambda s: s > 0, sims=50)}
+            r = {
+                "old": plant(kind, d, spec, size, OLD),
+                "pooled": plant(kind, d, spec, size, lambda s: s > 0, sims=50),
+            }
         else:
             if checks[name]["old"] < 0.6:
                 continue
             sign = spec.get("sign", 1)
-            r = {"kind": kind, "sign": sign, "two": spec.get("two", False), "size": size, "matters": matters}
+            r = {
+                "kind": kind,
+                "sign": sign,
+                "two": spec.get("two", False),
+                "size": size,
+                "matters": matters,
+            }
             eras = {}
             for era, f in (("old", OLD), ("new", NEW), ("pooled", lambda s: s > 0)):
                 est, boot, n = estimate(kind, d, spec, f, 20000)
                 eras[era] = sign * boot
                 r[era] = {
-                    "est": float(est), "lo": float(np.quantile(boot, 0.05)), "hi": float(np.quantile(boot, 0.95)),
+                    "est": float(est),
+                    "lo": float(np.quantile(boot, 0.05)),
+                    "hi": float(np.quantile(boot, 0.95)),
                     "n": n,
                 }
             b = eras["pooled"]
@@ -221,7 +232,8 @@ def main(mode: str) -> None:
             diff = eras["new"] - eras["old"][np.random.default_rng(3).permutation(len(b))]
             r["diff"] = {
                 "est": float(sign * (r["new"]["est"] - r["old"]["est"])),
-                "lo": float(np.quantile(diff, 0.05)), "hi": float(np.quantile(diff, 0.95)),
+                "lo": float(np.quantile(diff, 0.05)),
+                "hi": float(np.quantile(diff, 0.95)),
             }
         out[name] = r
         print(name, json.dumps(r), flush=True)

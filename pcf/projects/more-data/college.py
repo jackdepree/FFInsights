@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B007, B023, B026, B905, SIM905  (exploration scripts)
 """College data: who keeps a stat after a move (I1591) and college beside the pick (I1592).
 
 By RULES_C.md. Run from pcf/: python projects/more-data/college.py plant1|open1|plant2|open2
@@ -20,24 +21,86 @@ EXPLORE = Path(__file__).parent / "explore"
 YEARS = range(2010, 2025)
 POWER = ["ACC", "Big 12", "Big Ten", "Pac-12", "SEC"]
 GROUP = {
-    "QB": "QB", "RB": "RB", "FB": "RB", "WR": "WR", "TE": "TE", "DE": "DL", "DT": "DL", "DL": "DL", "NT": "DL",
-    "EDGE": "DL", "LB": "LB", "ILB": "LB", "OLB": "LB", "MLB": "LB", "CB": "DB", "S": "DB", "DB": "DB",
-    "SAF": "DB", "FS": "DB", "SS": "DB",
+    "QB": "QB",
+    "RB": "RB",
+    "FB": "RB",
+    "WR": "WR",
+    "TE": "TE",
+    "DE": "DL",
+    "DT": "DL",
+    "DL": "DL",
+    "NT": "DL",
+    "EDGE": "DL",
+    "LB": "LB",
+    "ILB": "LB",
+    "OLB": "LB",
+    "MLB": "LB",
+    "CB": "DB",
+    "S": "DB",
+    "DB": "DB",
+    "SAF": "DB",
+    "FS": "DB",
+    "SS": "DB",
 }
 # base counts, the same names in college and NFL
-COUNTS = ["att", "cmp", "pyd", "ptd", "pint", "car", "ryd", "rtd", "rec", "recyd", "rectd", "tot", "solo", "tfl", "sk", "pd", "intc", "hur"]
+COUNTS = [
+    "att",
+    "cmp",
+    "pyd",
+    "ptd",
+    "pint",
+    "car",
+    "ryd",
+    "rtd",
+    "rec",
+    "recyd",
+    "rectd",
+    "tot",
+    "solo",
+    "tfl",
+    "sk",
+    "pd",
+    "intc",
+    "hur",
+]
 CFBD_NAMES = {
-    ("passing", "ATT"): "att", ("passing", "COMPLETIONS"): "cmp", ("passing", "YDS"): "pyd", ("passing", "TD"): "ptd",
-    ("passing", "INT"): "pint", ("rushing", "CAR"): "car", ("rushing", "YDS"): "ryd", ("rushing", "TD"): "rtd",
-    ("receiving", "REC"): "rec", ("receiving", "YDS"): "recyd", ("receiving", "TD"): "rectd", ("defensive", "TOT"): "tot",
-    ("defensive", "SOLO"): "solo", ("defensive", "TFL"): "tfl", ("defensive", "SACKS"): "sk", ("defensive", "PD"): "pd",
-    ("defensive", "QB HUR"): "hur", ("interceptions", "INT"): "intc",
+    ("passing", "ATT"): "att",
+    ("passing", "COMPLETIONS"): "cmp",
+    ("passing", "YDS"): "pyd",
+    ("passing", "TD"): "ptd",
+    ("passing", "INT"): "pint",
+    ("rushing", "CAR"): "car",
+    ("rushing", "YDS"): "ryd",
+    ("rushing", "TD"): "rtd",
+    ("receiving", "REC"): "rec",
+    ("receiving", "YDS"): "recyd",
+    ("receiving", "TD"): "rectd",
+    ("defensive", "TOT"): "tot",
+    ("defensive", "SOLO"): "solo",
+    ("defensive", "TFL"): "tfl",
+    ("defensive", "SACKS"): "sk",
+    ("defensive", "PD"): "pd",
+    ("defensive", "QB HUR"): "hur",
+    ("interceptions", "INT"): "intc",
 }
 NFL_NAMES = {
-    "att": "attempts", "cmp": "completions", "pyd": "passing_yards", "ptd": "passing_tds", "pint": "passing_interceptions",
-    "car": "carries", "ryd": "rushing_yards", "rtd": "rushing_tds", "rec": "receptions", "recyd": "receiving_yards",
-    "rectd": "receiving_tds", "solo": "def_tackles_solo", "tfl": "def_tackles_for_loss", "sk": "def_sacks",
-    "pd": "def_pass_defended", "intc": "def_interceptions", "hur": "def_qb_hits",
+    "att": "attempts",
+    "cmp": "completions",
+    "pyd": "passing_yards",
+    "ptd": "passing_tds",
+    "pint": "passing_interceptions",
+    "car": "carries",
+    "ryd": "rushing_yards",
+    "rtd": "rushing_tds",
+    "rec": "receptions",
+    "recyd": "receiving_yards",
+    "rectd": "receiving_tds",
+    "solo": "def_tackles_solo",
+    "tfl": "def_tackles_for_loss",
+    "sk": "def_sacks",
+    "pd": "def_pass_defended",
+    "intc": "def_interceptions",
+    "hur": "def_qb_hits",
 }
 MIN = {"att": 100, "car": 50, "rec": 20, "tot": 20}
 # stat: (numerator, denominator count, or None for a share of the team's total, minimum on)
@@ -70,31 +133,71 @@ def college() -> pl.DataFrame:
             for r in json.loads((CFBD / f"player_{cat}_{y}.json").read_text(encoding="utf-8")):
                 k = CFBD_NAMES.get((cat, r["statType"]))
                 if k and int(r["playerId"]) > 0:
-                    rows.append((y, str(r["playerId"]), r["player"], r["team"], r["position"], k, float(r["stat"])))
+                    rows.append(
+                        (
+                            y,
+                            str(r["playerId"]),
+                            r["player"],
+                            r["team"],
+                            r["position"],
+                            k,
+                            float(r["stat"]),
+                        )
+                    )
         t = json.loads((CFBD / f"team_{y}.json").read_text(encoding="utf-8"))
         teams += list({(y, r["team"], r["conference"]) for r in t})
-    long = pl.DataFrame(rows, schema=["season", "pid", "name", "team", "pos", "k", "v"], orient="row")
-    d = long.pivot(on="k", index=["season", "pid", "name", "team", "pos"], values="v", aggregate_function="sum")
-    d = d.with_columns([c(k).fill_null(0.0) if k in d.columns else pl.lit(0.0).alias(k) for k in COUNTS])
-    d = shares(d).with_columns(group=c("pos").replace_strict(GROUP, default="other", return_dtype=pl.String))
-    conf = pl.DataFrame(teams, schema=["season", "team", "conference"], orient="row").unique(["season", "team"])
+    long = pl.DataFrame(
+        rows, schema=["season", "pid", "name", "team", "pos", "k", "v"], orient="row"
+    )
+    d = long.pivot(
+        on="k", index=["season", "pid", "name", "team", "pos"], values="v", aggregate_function="sum"
+    )
+    d = d.with_columns(
+        [c(k).fill_null(0.0) if k in d.columns else pl.lit(0.0).alias(k) for k in COUNTS]
+    )
+    d = shares(d).with_columns(
+        group=c("pos").replace_strict(GROUP, default="other", return_dtype=pl.String)
+    )
+    conf = pl.DataFrame(teams, schema=["season", "team", "conference"], orient="row").unique(
+        ["season", "team"]
+    )
     d = d.join(conf, on=["season", "team"], how="left")
-    return d.with_columns(fbs=c("conference").is_not_null(), power=c("conference").is_in(POWER) | (c("team") == "Notre Dame"))
+    return d.with_columns(
+        fbs=c("conference").is_not_null(),
+        power=c("conference").is_in(POWER) | (c("team") == "Notre Dame"),
+    )
 
 
 def nfl() -> pl.DataFrame:
     frames = []
-    cols = ["player_id", "position_group", "season", "week", "season_type", "team", "def_tackles_with_assist", *NFL_NAMES.values()]
+    cols = [
+        "player_id",
+        "position_group",
+        "season",
+        "week",
+        "season_type",
+        "team",
+        "def_tackles_with_assist",
+        *NFL_NAMES.values(),
+    ]
     for y in YEARS:
-        d = pl.read_parquet(next((RAW / "player_stats" / f"season={y}").glob("*.parquet")), columns=cols)
+        d = pl.read_parquet(
+            next((RAW / "player_stats" / f"season={y}").glob("*.parquet")), columns=cols
+        )
         frames.append(d.filter(c("season_type") == "REG"))
-    d = pl.concat(frames, how="vertical_relaxed").with_columns([c(v).fill_null(0).cast(pl.Float64) for v in NFL_NAMES.values()])
+    d = pl.concat(frames, how="vertical_relaxed").with_columns(
+        [c(v).fill_null(0).cast(pl.Float64) for v in NFL_NAMES.values()]
+    )
     d = d.with_columns(tot=c("def_tackles_solo") + c("def_tackles_with_assist").fill_null(0))
     agg = [c(v).sum().alias(k) for k, v in NFL_NAMES.items()] + [c("tot").sum()]
     # one row per player-team-season, so shares are of the right team's total
-    d = d.group_by("player_id", "season", "team").agg(*agg, group=c("position_group").first(), games=c("week").n_unique())
+    d = d.group_by("player_id", "season", "team").agg(
+        *agg, group=c("position_group").first(), games=c("week").n_unique()
+    )
     d = shares(d)
-    main = d.sort("games", descending=True).unique(["player_id", "season"], keep="first", maintain_order=True)
+    main = d.sort("games", "team", descending=[True, False]).unique(
+        ["player_id", "season"], keep="first", maintain_order=True
+    )
     return main.rename({"player_id": "pid"}).with_columns(fbs=True, power=True)
 
 
@@ -102,7 +205,9 @@ def pairs(d: pl.DataFrame, stat: str, level: bool, same_level: bool = False) -> 
     """Consecutive seasons, each value scored within season, level and position."""
     cell = ["season", "group"] + (["power"] if level else [])
     q = d.filter(c(stat).is_not_null() & c("fbs") & c("group").is_not_null())
-    q = q.with_columns(n=pl.len().over(cell), z=(c(stat) - c(stat).mean().over(cell)) / c(stat).std().over(cell))
+    q = q.with_columns(
+        n=pl.len().over(cell), z=(c(stat) - c(stat).mean().over(cell)) / c(stat).std().over(cell)
+    )
     q = q.filter((c("n") >= 3) & c("z").is_finite()).select("pid", "season", "team", "power", "z")
     nxt = q.select("pid", season=c("season") - 1, team2=c("team"), power2=c("power"), z2=c("z"))
     j = q.join(nxt, on=["pid", "season"]).with_columns(mover=c("team") != c("team2"))
@@ -145,7 +250,8 @@ def plant1() -> dict:
     k = len(used)
     rho = 2 * np.sin(np.pi * 0.5 / 6)
     se = {
-        n: np.sqrt([1 / counts[s][n]["movers"] + 0.49 / counts[s][n]["stayers"] for s in used]) / 0.4
+        n: np.sqrt([1 / counts[s][n]["movers"] + 0.49 / counts[s][n]["stayers"] for s in used])
+        / 0.4
         for n in leagues
     }  # kept share about 0.7, stayers' link about 0.4, both assumed
     rng = np.random.default_rng(5)
@@ -154,12 +260,22 @@ def plant1() -> dict:
     for _ in range(sims):
         u = rng.standard_normal(k)
         for planted in (True, False):
-            v = (rho * u + np.sqrt(1 - rho**2) * rng.standard_normal(k)) if planted else rng.standard_normal(k)
+            v = (
+                (rho * u + np.sqrt(1 - rho**2) * rng.standard_normal(k))
+                if planted
+                else rng.standard_normal(k)
+            )
             a = np.clip(0.7 + 0.2 * u + se["college"] * rng.standard_normal(k), 0, 1.2)
             b = np.clip(0.7 + 0.2 * v + se["nfl"] * rng.standard_normal(k), 0, 1.2)
             hit = rank_link(a, b) > line
             found, null = found + (hit and planted), null + (hit and not planted)
-    return {"counts": counts, "used": used, "line": line, "found": found / sims, "nothing_planted": null / sims}
+    return {
+        "counts": counts,
+        "used": used,
+        "line": line,
+        "found": found / sims,
+        "nothing_planted": null / sims,
+    }
 
 
 def boot_link(j: pl.DataFrame, rng, b: int = 2000) -> tuple[list[float], np.ndarray]:
@@ -198,13 +314,19 @@ def open1() -> dict:
             "movers_link": link(*(same.filter(c("mover"))[k].to_numpy() for k in ("z", "z2"))),
         }
         stats[stat] = row
-    ok = [s for s, r in stats.items() if min(r["college"]["stayers_link"], r["nfl"]["stayers_link"]) >= 0.15]
+    ok = [
+        s
+        for s, r in stats.items()
+        if min(r["college"]["stayers_link"], r["nfl"]["stayers_link"]) >= 0.15
+    ]
     take = lambda name, key, names: np.array([stats[s][name][key] for s in names])
     out = {"stats": stats, "compared": ok}
     if plan["found"] >= 0.6:
         out["rank_link_kept"] = rank_link(take("college", "kept", ok), take("nfl", "kept", ok))
         out["line"] = critical(len(ok))
-    out["secondary_rank_link_movers"] = rank_link(take("college", "movers_link", ok), take("nfl", "movers_link", ok))
+    out["secondary_rank_link_movers"] = rank_link(
+        take("college", "movers_link", ok), take("nfl", "movers_link", ok)
+    )
     return out
 
 
@@ -228,15 +350,32 @@ def norm(s: str) -> str:
 
 def school(s: str) -> str:
     s = (s or "").lower().replace("&", "and").replace(".", "").replace("-", " ")
-    s = re.sub(r"\bst\b$", "state", s).replace("(fl)", "").replace("col", "college") if s.endswith(" col") else re.sub(r"\bst\b$", "state", s)
+    s = (
+        re.sub(r"\bst\b$", "state", s).replace("(fl)", "").replace("col", "college")
+        if s.endswith(" col")
+        else re.sub(r"\bst\b$", "state", s)
+    )
     return " ".join(re.sub(r"[^a-z ]", "", s).split()).replace("miami fl", "miami")
 
 
 def rookies() -> pl.DataFrame:
     """Drafted skill and defensive players, their college index and first-season values."""
     path = next((RAW / "draft_picks").rglob("*.parquet"))
-    picks = pl.read_parquet(path, columns=["season", "pick", "gsis_id", "pfr_player_id", "pfr_player_name", "college", "category"])
-    picks = picks.filter(c("season").is_between(2016, 2024) & c("category").is_in(GROUPS)).rename({"category": "group"})
+    picks = pl.read_parquet(
+        path,
+        columns=[
+            "season",
+            "pick",
+            "gsis_id",
+            "pfr_player_id",
+            "pfr_player_name",
+            "college",
+            "category",
+        ],
+    )
+    picks = picks.filter(c("season").is_between(2016, 2024) & c("category").is_in(GROUPS)).rename(
+        {"category": "group"}
+    )
     picks = picks.with_columns(
         nm=c("pfr_player_name").map_elements(norm, return_dtype=pl.String),
         sch=c("college").map_elements(school, return_dtype=pl.String),
@@ -258,25 +397,39 @@ def rookies() -> pl.DataFrame:
         col.select(season=c("season") + 1, nm="nm", csch="sch", pid="pid", *[c(f) for f in feats]),
         on=["season", "nm"], how="left",
     )  # fmt: skip
-    cand = cand.with_columns(same=(c("sch") == c("csch")).fill_null(False), names=c("pid").n_unique().over("rid"))
-    cand = cand.filter(c("pid").is_null() | c("same") | (c("names") == 1)).sort("rid", "same", "pid", descending=[False, True, False])
+    cand = cand.with_columns(
+        same=(c("sch") == c("csch")).fill_null(False), names=c("pid").n_unique().over("rid")
+    )
+    cand = cand.filter(c("pid").is_null() | c("same") | (c("names") == 1)).sort(
+        "rid", "same", "pid", descending=[False, True, False]
+    )
     best = cand.unique("rid", keep="first", maintain_order=True)
     d = picks.join(best.select("rid", "pid", "same", *feats), on="rid", how="left")
     z = []
     for f in feats:
-        z.append(((c(f) - c(f).mean().over("season", "group")) / c(f).std().over("season", "group")).alias(f"z_{f}"))
+        z.append(
+            (
+                (c(f) - c(f).mean().over("season", "group")) / c(f).std().over("season", "group")
+            ).alias(f"z_{f}")
+        )
     d = d.with_columns(z)
     parts = {g: pl.mean_horizontal([c(f"z_{f}") * s for f, s in v]) for g, v in INDEX.items()}
     index = pl.when(c("group") == GROUPS[0]).then(parts[GROUPS[0]])
     for g in GROUPS[1:]:
         index = index.when(c("group") == g).then(parts[g])
     d = d.with_columns(index=index.fill_nan(None).fill_null(0.0))
-    voe = pl.read_parquet(DATA / "outputs" / "voe" / VOE_RUN / "history.parquet").filter(c("shipped"))
+    voe = pl.read_parquet(DATA / "outputs" / "voe" / VOE_RUN / "history.parquet").filter(
+        c("shipped")
+    )
     voe = voe.group_by("gsis_id", "season").agg(voe=(c("points") * c("chances")).sum())
     war = pl.read_parquet(DATA / "outputs" / "war" / WAR_RUN / "history.parquet")
     war = war.group_by("gsis_id", "season").agg(war=c("season_points").sum())
-    d = d.join(voe, on=["gsis_id", "season"], how="left").join(war, on=["gsis_id", "season"], how="left")
-    return d.with_columns(c("voe").fill_null(0.0).fill_nan(0.0), c("war").fill_null(0.0).fill_nan(0.0)).sort("season", "pick")
+    d = d.join(voe, on=["gsis_id", "season"], how="left").join(
+        war, on=["gsis_id", "season"], how="left"
+    )
+    return d.with_columns(
+        c("voe").fill_null(0.0).fill_nan(0.0), c("war").fill_null(0.0).fill_nan(0.0)
+    ).sort("season", "pick")
 
 
 def design(d: pl.DataFrame) -> np.ndarray:
@@ -314,7 +467,13 @@ OUTCOMES = {"voe": 2016, "war": 2017}
 
 def arrays(d: pl.DataFrame, outcome: str):
     s = d.filter(c("season") >= OUTCOMES[outcome])
-    return design(s), s["index"].to_numpy(), s[outcome].to_numpy(), s["season"].to_numpy(), s["group"].to_numpy()
+    return (
+        design(s),
+        s["index"].to_numpy(),
+        s[outcome].to_numpy(),
+        s["season"].to_numpy(),
+        s["group"].to_numpy(),
+    )
 
 
 def plant2(sims: int = 200) -> dict:
@@ -352,8 +511,18 @@ def open2(outcomes: list[str]) -> dict:
         x, idx, y, season, group = arrays(d, outcome)
         base, alt, keep = walk(x, idx, y, season, OUTCOMES[outcome])
         est, lo, hi = interval(base, alt, resamples(len(base), 2000, 9))
-        by = lambda key: {str(k): float(100 * (1 - alt[key == k].sum() / base[key == k].sum())) for k in np.unique(key)}
-        out[outcome] = {"gain": est, "lo": lo, "hi": hi, "n": len(base), "by_group": by(group[keep]), "by_class": by(season[keep])}
+        by = lambda key: {
+            str(k): float(100 * (1 - alt[key == k].sum() / base[key == k].sum()))
+            for k in np.unique(key)
+        }
+        out[outcome] = {
+            "gain": est,
+            "lo": lo,
+            "hi": hi,
+            "n": len(base),
+            "by_group": by(group[keep]),
+            "by_class": by(season[keep]),
+        }
     return out
 
 
