@@ -1,4 +1,3 @@
-OL   1579 player-seasons  +0.04
 DB   1647 player-seasons  +0.12
 LB   1035 player-seasons  +0.21
 DL   1273 player-seasons  +0.24

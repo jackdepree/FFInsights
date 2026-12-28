@@ -9,6 +9,7 @@ w = pl.read_parquet(RUN).filter(
     c("voe_points").is_not_null()
     & c("rate").is_not_null()
     & (c("plays") >= 300)
+    & (c("group") != "OL")  # VOE rates no linemen: their column is zeros
     & c("season").is_between(2017, 2024)
 )
 

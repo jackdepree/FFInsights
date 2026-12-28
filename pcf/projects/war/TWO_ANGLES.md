@@ -20,9 +20,9 @@ Both ask how good a player is, use the same free plays, pull small samples towar
 ## How alike they are
 [`two_angles.py`](two_angles.py): the two rankings within a position and season, 300+ plays, 2017-2024 (1 = same order, 0 = unrelated).
 
-QB 0.87, WR 0.79, RB 0.72, TE 0.72; DL 0.24, LB 0.21, DB 0.12, OL 0.04.
+QB 0.87, WR 0.79, RB 0.72, TE 0.72; DL 0.24, LB 0.21, DB 0.12. **No number for the offensive line:** VOE rates no linemen (corrected 2026-12-28; an earlier version said OL 0.04, a comparison with blanks).
 
-On offense they mostly agree. On defense and the line they barely do: either two useful views or two noisy ones. This can't say which.
+On offense they mostly agree. On defense they barely do: either two useful views or two noisy ones. This can't say which.
 
 ## They aren't independent yet
 WAR's weekly forecast reads VOE's values as an input. Leaving them out changes nothing (-0.03%, -0.14 to +0.09, F1170). So VOE can come out of WAR at no cost seen, and the two become a fair check on each other. Needs the CEO's word.
