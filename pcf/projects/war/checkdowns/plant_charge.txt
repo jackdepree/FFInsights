@@ -1,0 +1,15 @@
+pairs 1218, movers 286, scored movers 207
+
+deciding: movers
+  WR: 124 pairs; today's real carry 0.064; charge sd 0.0043, rating sd 0.0235
+  TE: 83 pairs; today's real carry -0.125; charge sd 0.0052, rating sd 0.0197
+  planted +0.00 (beta +0.070, mean gain +0.0000, sd 0.0179): found 0.02
+  planted +0.01 (beta +0.110, mean gain +0.0100, sd 0.0178): found 0.07
+  planted +0.03 (beta +0.191, mean gain +0.0300, sd 0.0173): found 0.34
+
+fallback: all receivers, within team
+  WR: 579 pairs; today's real carry 0.287; charge sd 0.0021, rating sd 0.0247
+  TE: 335 pairs; today's real carry 0.212; charge sd 0.0031, rating sd 0.0201
+  planted +0.00 (beta +0.065, mean gain -0.0000, sd 0.0081): found 0.04
+  planted +0.01 (beta +0.107, mean gain +0.0100, sd 0.0081): found 0.22
+  planted +0.03 (beta +0.192, mean gain +0.0300, sd 0.0079): found 0.96

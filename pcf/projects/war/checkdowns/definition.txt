@@ -1,0 +1,7 @@
+screen 2152 fast pressure share 0.168
+D1 14922 fast pressure share 0.062
+D2 4836 fast pressure share 0.063
+D3 6627 fast pressure share 0.071
+2022-2024: D1 4190 D2 (charted) 4836 both 2927
+charted checkdowns to backs behind the line 0.36 ; past 5 yards 0.035
+screens flagged among backs targets at 0-5, 2022-2024 0.025
