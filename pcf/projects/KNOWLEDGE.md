@@ -742,3 +742,14 @@ Pay as a second opinion on who plays, and a contract forecaster ([`RESULTS.md`](
 
 - **Don't redo:** guaranteed money left beside pay; investment behind a veteran as a forecast input.
 - **Watch:** score any add-on to a saved forecast against that forecast refit without it.
+
+## WAR version 8: VOE out of the forecast (2026-12-28, not switched in)
+
+| Id | Finding | Strength | Where |
+|---|---|---|---|
+| `war#F1635` | Without VOE the defense forecast loses 0.48% on 2020-24 and 1.47% on 2018-19; the offense loses nothing | strong | [`RESULTS.md`](war/RESULTS.md) |
+| `war#F1636` | The opponent step's weight is too strong when learned from few seasons | suggestive | [`RESULTS.md`](war/RESULTS.md) |
+| `war#F1637` | The play table's EPA differs from today's download on nearly every play | strong | [`v8_rebuild.py`](war/v8_rebuild.py) |
+
+- **Don't redo:** a small stand-in for VOE (I1598).
+- **Watch:** check a removed input on the seasons before the test window too; the research script measured only 2020-24.

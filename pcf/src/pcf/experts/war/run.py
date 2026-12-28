@@ -364,7 +364,7 @@ def main(log: bool = True) -> None:
         below.append("qb")
     out(f"\nshipped columns: {feats}")
 
-    out("\n== the shipped forecast against last value and season to date (walk-forward, 2018-2024) ==")
+    out("\n== shipped forecast against last value and season to date (walk-forward, 2018-2024) ==")
     base_fc = T.walk_forward(units, BASE, WALK)
     for label, cols in (
         ("gate WAR", [*BASE, "Pg"]),

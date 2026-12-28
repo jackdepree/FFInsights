@@ -226,3 +226,44 @@ Full report: [`opponent/REPORT.md`](opponent/REPORT.md). Decision 0130.
 - **A game margin built from both sides ties version 5's** (+0.27%, -1.08 to +1.59, 2021-2024).
 - **Player values, board and grades are unchanged.** `own*` columns keep each unit without the opponent.
 - **The case against:** the better defense forecast doesn't move the margin, and the two sides' rules were chosen on the test seasons.
+
+## VOE leaves the weekly forecast (version 8, 2026-12-28, not switched in)
+
+Decision 0150. Rules and odds: [`V8_RULES.md`](V8_RULES.md). Run `87e1a3b2d8f4459b8435c795aff3d400`. **Version 7 stays in use.**
+
+**Error against version 7** (share of version 7's squared error removed; negative is worse; teams resampled, 90%):
+
+| Seasons | Offense | Defense |
+|---|---|---|
+| 2018 | +2.58% (-1.34 to +7.45) | +0.25% (-0.24 to +0.73) |
+| 2019 | -0.08% (-0.18 to +0.03) | **-3.20% (-5.05 to -1.44)** |
+| 2020 | -0.21% (-0.33 to -0.10) | -0.26% (-1.56 to +1.02) |
+| 2021 | -0.08% (-0.22 to +0.05) | -1.93% (-2.86 to -1.05) |
+| 2022 | +0.21% (-0.00 to +0.48) | -0.10% (-0.31 to +0.11) |
+| 2023 | +0.01% (-0.12 to +0.14) | -0.05% (-0.21 to +0.11) |
+| 2024 | +0.35% (+0.04 to +0.74) | +0.16% (-0.06 to +0.39) |
+| **2020-24 (test)** | +0.05% (-0.03 to +0.14) | **-0.48% (-0.81 to -0.17)** |
+| 2020-24 without 2021 | +0.09% (-0.01 to +0.19) | -0.06% (-0.40 to +0.26) |
+| 2018-19 (before) | +1.18% (-0.67 to +3.62) | **-1.47% (-2.42 to -0.56)** |
+| 2018-24 | +0.39% (-0.17 to +1.09) | -0.79% (-1.16 to -0.43) |
+
+- **The test seasons cost what was expected,** to 0.01 point of the research script.
+- **2018-19 was not measured before and reverses on defense.** 2019 carries it.
+- **The other gains are unchanged in kind:** the shipped columns still remove 1.35% (0.91 to 1.79) of squared error beside last value and season to date; rungs 1-3 and the quarterback's seat pass, rungs 4-5 fail, as before.
+- **Leakage checks pass:** 100 shuffles (none beats the real column), planted effect found, deleting the future changes nothing, ranges cover 79-80%.
+- **Scrambling every VOE value** changes only `voe_points`; the forecast moves at most 1.2e-15 and season and forward values 1.1e-13 (float rounding; the rule said exactly 0).
+- **Player values are version 7's.** Every history column except `voe_points`, `model`, `model_version` and `run_id` matches.
+- **A separate rebuild** ([`v8_rebuild.py`](v8_rebuild.py), its own code) matches the forecast to 1.5e-15 on all 7,420 unit-games.
+
+**Why it may cost more early (not tested by trying alternatives).** The opponent step learns its weight on the opposing offense from earlier seasons' forecasts. Without VOE that weight sits further from where it settles: 2019 -0.81 to -1.29 (512 training rows), 2020 -0.51 to -1.01, 2021 -0.55 to -0.86, then -0.58, -0.55, -0.54 against version 7's -0.47, -0.46, -0.47 (all seasons: -0.50 and -0.58). The step's own gain in 2019 goes from -0.10% to -3.33%. 2019 and 2021 fit this; 2020 loses little despite a weight as far off.
+
+**The board** (`build/board_2024_v5.csv`, 1,157 rows):
+- Season value, forward value and ranks are unchanged.
+- **VOE's column changes for 285 players** (receivers, backs, quarterbacks): it was about 1.5 times too large. Largest moves in wins: Allen 4.13 to 2.20, Goff 3.89 to 2.14, Lamar Jackson 4.20 to 2.48, St. Brown 3.00 to 1.63, Tagovailoa 2.46 to 1.26.
+- **Flags: 155 to 157** (12 change). Fixing the timing adds 5 and removes 3; the play counts add 2 and remove 2.
+  - Added: Wirfs, Graham Barton, Jerome Ford, Ricard, C.J. Ham, Tyler Smith, Conklin.
+  - Removed: Caliendo, Keenan Allen, Olave, Kupp, Ifedi.
+
+**The case against switching it in:** the defense forecast is worse on the test seasons (mostly 2021) and clearly worse on 2018-19, and nothing replaces what VOE added. What it buys is two models that don't read each other, which no forecast score measures.
+
+**Unverified:** why VOE helps 2021 so much; whether the thin-season explanation holds (I1640); the 2025 vault (closed). The play tables WAR reads differ from today's download (F1637).

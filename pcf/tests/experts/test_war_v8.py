@@ -59,7 +59,9 @@ def test_voe_is_read_only_for_the_boards_comparison_column():
 def test_the_forecasts_other_modules_never_name_voe(module):
     tree = ast.parse((WAR / f"{module}.py").read_text(encoding="utf-8"))
     names = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
-    text = {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+    text = {
+        n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+    }
     assert "voe" not in names and "Pv" not in text and not any(t.startswith("voe/") for t in text)
 
 
@@ -122,6 +124,14 @@ def test_the_flags_are_computed_on_the_split_season_value():
     assert got.sort("name")["war_season"].to_list() == [float(n - i) for i in range(n)]
     assert got["war_whole"].sum() == sum(range(n))
     assert B.flags(got)["flag"].to_list() == got["flag"].to_list()
+
+
+def test_a_gap_of_exactly_forty_points_is_flagged():
+    n = 5  # percentile gaps come in fifths, and 0.6 - 1.0 is just under 0.4 in floats
+    board = pl.DataFrame(
+        {"grp": ["QB"] * n, "war_season": [1.0, 2.0, 3.0, 4.0, 5.0], "voe_war": [1.0, 2.0, 5.0, 4.0, 3.0]}
+    )  # fmt: skip
+    assert B.flags(board)["flag"].to_list() == [False, False, True, False, True]
 
 
 def test_the_saved_boards_flags_agree_with_its_war_season():

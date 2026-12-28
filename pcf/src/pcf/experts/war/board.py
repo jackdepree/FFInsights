@@ -87,7 +87,8 @@ def flags(board: pl.DataFrame) -> pl.DataFrame:
         for k in ("war_season", "voe_war")
     }
     x = board.with_columns(disagree=pct["war_season"] - pct["voe_war"])
-    return x.with_columns(flag=c("disagree").abs() >= FLAG_GAP)
+    # rounded, so exactly 40 points (0.39999999999999997 in floats) counts
+    return x.with_columns(flag=c("disagree").abs().round(9) >= FLAG_GAP)
 
 
 PRIORS = ("plain", "intercept", "contract")
