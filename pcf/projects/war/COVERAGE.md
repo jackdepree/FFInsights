@@ -1,5 +1,7 @@
 # Who covered whom: rating corners on real coverage (2026-12-28)
 
+**Results (2026-12-28):** [`coverage/RESULTS.md`](coverage/RESULTS.md). The table names the right man on 37% of known throws, the five corner claims could not be tested, and sacks do come easier when the offense must pass.
+
 ## The CEO's idea, in short
 Find a one-time set that says who covered whom, learn the pattern, fill in the other years, then judge corners on yards per coverage snap and completion percentage over expected, "because that's what a true top tier cornerback actually provides."
 
