@@ -1,6 +1,6 @@
-"""College Football Data (tier 3, free key; approved by the CEO 2026-12-18, retro 13). A one-time
-research pull for I940: player season stats (receiving, rushing) and team season stats, saved raw
-as JSON under `<out>/<kind>_<year>.json`. The key comes from `get_secret("CFBD_API_KEY")` and is
+"""College Football Data (tier 3, free key; approved by the CEO 2026-12-18, retro 13). One-time
+research pulls (I940; I1591 and I1592): player season stats by category and team season stats, saved
+raw as JSON under `<out>/<kind>_<year>.json`. The key comes from `get_secret("CFBD_API_KEY")` and is
 never logged. College stats are known once the college season ends, before the April draft."""
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pcf.core.log import get_logger
 
 log = get_logger(__name__)
 HOST = "https://api.collegefootballdata.com"
-CATEGORIES = ("receiving", "rushing")
+CATEGORIES = ("receiving", "rushing", "passing", "defensive", "interceptions")
 
 
 def _get(path: str, params: dict, key: str):
