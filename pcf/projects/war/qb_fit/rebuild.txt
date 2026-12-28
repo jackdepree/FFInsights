@@ -1,0 +1,14 @@
+H398 1-20: spread 3.30 points over 288 team-seasons
+H398 21+: spread 1.83 points over 288 team-seasons
+H398 1-5: spread 3.95 points over 288 team-seasons
+H398 6-20: spread 3.14 points over 288 team-seasons
+H398 deciding number, inside 20 minus elsewhere: +1.47 points (1.80 times)
+H396: 67 movers, 43 quarterbacks; a link of +0.15 seen about 33% of the time (formula)
+H396: 67 movers, 43 quarterbacks; a link of +0.25 seen about 65% of the time (formula)
+H396: 67 movers, 43 quarterbacks; a link of +0.35 seen about 90% of the time (formula)
+H397: about 77 rows, 50 quarterbacks; leftover spread 0.104 points a dropback; one standard error of a slope 0.0119
+H397: +0.010 a standard deviation of fit seen about 21% of the time (formula)
+H397: +0.020 a standard deviation of fit seen about 51% of the time (formula)
+H397: +0.030 a standard deviation of fit seen about 81% of the time (formula)
+I1545: 0.4% planted: error fell 6% of the time, mean gain -12.1%
+I1545: 8.0% planted: error fell 39% of the time, mean gain -3.6%

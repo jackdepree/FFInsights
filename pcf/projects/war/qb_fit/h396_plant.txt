@@ -1,0 +1,31 @@
+long from (seconds), by season: 2016:2.90 2017:2.95 2018:3.01 2019:3.04 2020:3.01 2021:3.07 2022:3.07 2023:2.90 2024:2.90
+throws 161382; long 49428, 30.6%; of long throws, short 32.9%, deep 34.9%
+
+== movers to a new team: 67 QB-seasons, 43 quarterbacks; planted link -> how often the rule passes
+  +0.00: 3% of 500
+  +0.15: 24% of 500
+  +0.25: 59% of 500
+  +0.30: 69% of 500
+  +0.35: 78% of 500
+  +0.40: 93% of 500
+  +0.45: 98% of 500
+  +0.50: 100% of 500
+movers find the planted +0.15 24% of the time: under 60%, the wider sample is checked
+
+== wider: new team or new play caller: 166 QB-seasons, 68 quarterbacks; planted link -> how often the rule passes
+  +0.00: 4% of 500
+  +0.15: 53% of 500
+  +0.25: 88% of 500
+  +0.30: 97% of 500
+  +0.35: 100% of 500
+  +0.40: 100% of 500
+  +0.45: 100% of 500
+  +0.50: 100% of 500
+wider sample finds the planted +0.15 53% of the time
+
+== forecast: 209 QB-season pairs, 159 scored (2019-2024); planted less squared error -> how often the rule passes
+  0%: passes 0% of 300 (mean gain measured -1.15%)
+  1%: passes 4% of 300 (mean gain measured -0.06%)
+  2%: passes 11% of 300 (mean gain measured +0.99%)
+  4%: passes 19% of 300 (mean gain measured +2.63%)
+  8%: passes 47% of 300 (mean gain measured +6.79%)

@@ -872,3 +872,12 @@ Week r is odd against even weeks, season r is season to season ([`retro/batches/
 | Opening-drive edge | night batch D14 (I1077) | EPA over down, distance and field expectation on the first two drives minus the rest | 0.00 (-0.05 to 0.06) | 0.02 | noise | Not tested | [`D14.md`](retro/batches/D14.md) |
 | Catches over expected minus teammates' | night batch D14 (I1075) | a receiver's, minus his quarterback's other 40+ target receivers' | not measured | 0.11 (with a new QB; raw 0.19) | weaker than the raw number | No | player measure; [`D14.md`](retro/batches/D14.md) |
 | Own on/off pressure gap | shifts (I1273) | a lineman's pressure with him off minus on, same game | not measured | 0.02 (-0.04 to 0.08) | noise from season to season | No (F1193) | player measure; one season's error is about as big as the spread between men |
+
+## Quarterback fit (2026-12-28)
+
+Season's mean taken out, sneaks left out ([`war/qb_fit/TESTS.md`](war/qb_fit/TESTS.md)).
+
+| Measure | Level | Repeats | When the caller or QB changes | Verdict | From |
+|---|---|---|---|---|---|
+| Designed QB runs, share of plays inside the 20 | team offense | week +0.66 (0.60 to 0.71), season +0.49 (0.41 to 0.57) | same QB, new caller +0.49; same caller, new QB -0.06 | trait, the quarterback's | F1591 |
+| Designed QB runs, share of all plays | team offense | week +0.90 (0.89 to 0.92), season +0.66 (0.60 to 0.72) | same QB, new caller +0.53; same caller, new QB -0.01 | trait, the quarterback's | F1591 |
