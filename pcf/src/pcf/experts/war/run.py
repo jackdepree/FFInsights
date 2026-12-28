@@ -9,9 +9,9 @@ Then `war.split` and `war.team_part` finish the board (`BOARD`). Version 5 (deci
 quarterback expert's seat in the weekly forecast, and VOE's job values version 3. Version 6
 (decision 0130): the weekly forecast knows the opponent (`war.opponent`). Version 7 (decision
 0140): in the player values only, a back's targets count at `ratings.BACK_TARGET_SHARE`; the weekly
-forecast still reads the old rates. Version 8 (decision 0150): VOE is no input of the weekly
-forecast; it is only the board's comparison column, on this season's plays. `war.split` computes the
-board's flags, after its final `war_season`.
+forecast still reads the old rates. Version 8 (decision 0150, a candidate): VOE is no input of the
+weekly forecast; `VOE_IN_FORECAST` chooses between 7 (in use) and 8. In both, the board's VOE column
+counts this season's plays and `war.split` computes the flags, after its final `war_season`.
 """
 
 from __future__ import annotations
@@ -41,13 +41,23 @@ from pcf.validation import calibration
 
 c = pl.col
 PROJECT = "war"
-VERSION = 8  # the saved outputs' model_version; pinned in registry.yaml, war.history_runs
-BOARD = "board_2024_v5.csv"  # v1, v2: war version 1's; v3: versions 5 and 6's; v4: version 7's
+# The one place VOE can enter the weekly forecast (decision 0150). True is version 7, in use.
+VOE_IN_FORECAST = True
+
+
+def setting(voe: bool) -> tuple[list[str], int]:
+    """(the forecast's base columns, the version) with or without VOE."""
+    return (["uv0", "std", "Pv"], 7) if voe else (["uv0", "std"], 8)
+
+
 FOLDER = Path(__file__).resolve().parents[4] / "projects" / PROJECT / "build"
 ALL = tuple(range(2017, 2025))
 EARLIER, TEST = tuple(range(2017, 2020)), tuple(range(2020, 2025))
 WALK = tuple(range(2018, 2025))
-BASE = ["uv0", "std"]  # never VOE (decision 0150)
+BASE, VERSION = setting(VOE_IN_FORECAST)
+# v1, v2: war version 1's; v3: versions 5 and 6's; v4: version 7's as first shipped; v5: the VOE
+# column and flags fixed, the same board under 7 and 8 (the setting moves no player value)
+BOARD = "board_2024_v5.csv"
 BOARD_SEASON = D.LAST
 SHUFFLES = 100
 
@@ -166,9 +176,14 @@ def group_columns(
     return units, names
 
 
-def reproject(units: pl.DataFrame, weights: pl.DataFrame, G: pl.DataFrame) -> pl.DataFrame:
-    """Gate WAR's projection rebuilt on other lineup weights."""
-    return P.add(units.drop("Pg"), P.project(weights, G, "g", "Pg"))
+def reproject(
+    units: pl.DataFrame, weights: pl.DataFrame, V: pl.DataFrame | None, G: pl.DataFrame
+) -> pl.DataFrame:
+    """Gate WAR's projection, and VOE's where the forecast has it (`V`), on other lineup weights."""
+    x = units.drop("Pg")
+    if V is not None:
+        x = P.add(x.drop("Pv"), P.project(weights, V, "v", "Pv"))
+    return P.add(x, P.project(weights, G, "g", "Pg"))
 
 
 def lineup_check(out: Report, rows: pl.DataFrame, played: pl.DataFrame) -> None:
@@ -292,6 +307,7 @@ def main(log: bool = True) -> None:
     m = R.meta(on)
     raw = R.gate_raw(f.plays, on, m, D.SEASONS)
     G = R.centre(raw, "rate").select(*R.KEYS, g="rate")
+    V = R.voe(f.voe, m) if VOE_IN_FORECAST else None
     H = R.hits(f.plays, on, D.SEASONS)
     out("ratings fit")
     all_units = P.unit_games(f.plays)
@@ -299,12 +315,16 @@ def main(log: bool = True) -> None:
     rows = P.lineup(f, all_units)
     W = P.weigh(rows, played, all_units)
     units = all_units
+    if V is not None:
+        units = P.add(units, P.project(W, V, "v", "Pv"))
     units = P.add(units, P.project(W, G, "g", "Pg"))
     units = P.add(units, P.project(W, H, "x", "P820"))
     units = units.filter(c("season").is_in(list(ALL)) & c("uv0").is_not_null())
     out(f"unit-games {units.height:,}")
 
-    out("\n== the ladder at the weekly gate (rung 0: last value and season to date) ==")
+    out("\n== the ladder at the weekly gate (rung 0: the base over last value and season to date) ==")
+    if V is not None:
+        column_test(out, "rung0_voe", units, ["uv0", "std"], "Pv")
     feats = list(BASE)
     r1 = column_test(out, "rung1_gate_war", units, feats, "Pg")
     for sd, label in (("o", "offense"), ("d", "defense")):
@@ -341,7 +361,10 @@ def main(log: bool = True) -> None:
     out("\n-- rung 4: I827, a learned blend per group (earlier seasons only, 2018 on)")
     pos = f.positions.select(pid="gsis_id", season="season", grp=pl.coalesce("grp", "grp_any"))
     units, gn = group_columns(units, W, G, "g", pos, "g")
-    blend = T.walk_forward(units, ["uv0", "std", *gn, "P820"], WALK)
+    vn = []
+    if V is not None:
+        units, vn = group_columns(units, W, V, "v", pos, "v")
+    blend = T.walk_forward(units, ["uv0", "std", *gn, *vn, "P820"], WALK)
     units = units.with_columns(blend=blend["pred"])
     r4 = column_test(out, "rung4_i827", units.drop_nulls("blend"), feats, "blend", seasons=WALK)
     if carried(r4):
@@ -364,7 +387,7 @@ def main(log: bool = True) -> None:
         below.append("qb")
     out(f"\nshipped columns: {feats}")
 
-    out("\n== shipped forecast against last value and season to date (walk-forward, 2018-2024) ==")
+    out(f"\n== shipped forecast against {' + '.join(BASE)} (walk-forward, 2018-2024) ==")
     base_fc = T.walk_forward(units, BASE, WALK)
     for label, cols in (
         ("gate WAR", [*BASE, "Pg"]),
@@ -421,7 +444,7 @@ def main(log: bool = True) -> None:
     column_test(out, "i809_leverage", units, below, "Pgl")
 
     out("\n== I830: snap-count shares against participation shares ==")
-    alt = reproject(units, P.weigh(rows, P.played_from_field(on, f), all_units), G)
+    alt = reproject(units, P.weigh(rows, P.played_from_field(on, f), all_units), V, G)
     a_ = T.partial(alt, BASE, "Pg")
     ok = abs(r1["r"][0] - a_[0]) <= 0.02 and r1["r"][1] > 0
     out(
@@ -430,7 +453,7 @@ def main(log: bool = True) -> None:
 
     out("\n== the lineup: the ACT rule against who played ==")
     lineup_check(out, rows, played)
-    act = reproject(units, P.weigh(played.select(P.LINEUP), played, all_units), G)
+    act = reproject(units, P.weigh(played.select(P.LINEUP), played, all_units), V, G)
     out(
         f"  gate WAR with the lineup that actually played (the ceiling): {fmt(T.partial(act, BASE, 'Pg'))}"
     )
@@ -835,8 +858,9 @@ def finish(out: Report, log: bool, fc, ratings, board, spec, feats, mults) -> No
         ).drop_nulls(["mean", "q10"])  # fmt: skip
         prev = seasons.select(season=c("season") + 1, prev="at")
         uni = fc.join(kick, on="game_id").join(prev, on="season", how="left")
+        voe_col = [x for x in ("Pv",) if x in uni.columns]
         uni = uni.select(
-            "game_id", "team", "side", "season", "week", "Pg", "P820", "Pgu", "qb", *OPP.OWN, "opp", "opp_qb", actual="uvg",
+            "game_id", "team", "side", "season", "week", *voe_col, "Pg", "P820", "Pgu", "qb", *OPP.OWN, "opp", "opp_qb", actual="uvg",
             quantity=pl.lit("war_unit_epa"), mean="mean", q10="q10", q50="q50", q90="q90",
             as_of=(c("kickoff") - pl.duration(hours=1)).cast(pl.Datetime("us", "UTC")),
             train_end="prev", cadence=pl.lit("in_season"), **common,

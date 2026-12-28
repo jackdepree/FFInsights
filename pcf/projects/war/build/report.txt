@@ -11,17 +11,20 @@ read 2024
 ratings fit
 unit-games 8,444
 
-== the ladder at the weekly gate (rung 0: last value and season to date) ==
-  rung1_gate_war (n 8,444): partial r +0.079 (90% +0.062 to +0.099) -> PASSES; test 2020-24 +0.077 (90% +0.057 to +0.098); earlier 2017-19 +0.088 (90% +0.055 to +0.127)
-    by season 2017 +0.020, 2018 +0.125, 2019 +0.045, 2020 +0.088, 2021 +0.128, 2022 +0.070, 2023 +0.109, 2024 +0.029
-    walk-forward squared error removed +0.514% (90% +0.219 to +0.779)
-    offense alone: +0.100 (90% +0.075 to +0.127)
-    defense alone: +0.059 (90% +0.032 to +0.085)
-    weeks 1-4: +0.033 (90% -0.002 to +0.067)
-    weeks 5-18: +0.081 (90% +0.062 to +0.104)
-  rung2_i820 (n 4,222): partial r +0.062 (90% +0.040 to +0.084) -> PASSES; test 2020-24 +0.077 (90% +0.054 to +0.099); earlier 2017-19 +0.047 (90% -0.002 to +0.101)
-    by season 2017 +0.074, 2018 +0.002, 2019 +0.070, 2020 +0.092, 2021 +0.018, 2022 +0.107, 2023 +0.033, 2024 +0.112
-    walk-forward squared error removed +0.244% (90% -0.101 to +0.572)
+== the ladder at the weekly gate (rung 0: the base over last value and season to date) ==
+  rung0_voe (n 8,444): partial r +0.044 (90% +0.027 to +0.068) -> PASSES; test 2020-24 +0.065 (90% +0.039 to +0.101); earlier 2017-19 +0.023 (90% -0.003 to +0.069)
+    by season 2017 +0.013, 2018 -0.010, 2019 +0.033, 2020 +0.065, 2021 +0.123, 2022 +0.063, 2023 +0.116, 2024 +0.019
+    walk-forward squared error removed +0.213% (90% +0.029 to +0.381)
+  rung1_gate_war (n 8,444): partial r +0.069 (90% +0.049 to +0.087) -> PASSES; test 2020-24 +0.049 (90% +0.028 to +0.068); earlier 2017-19 +0.086 (90% +0.050 to +0.121)
+    by season 2017 +0.017, 2018 +0.133, 2019 +0.034, 2020 +0.069, 2021 +0.084, 2022 +0.034, 2023 +0.045, 2024 +0.024
+    walk-forward squared error removed +0.299% (90% -0.038 to +0.648)
+    offense alone: +0.091 (90% +0.066 to +0.116)
+    defense alone: +0.055 (90% +0.027 to +0.083)
+    weeks 1-4: +0.029 (90% -0.011 to +0.061)
+    weeks 5-18: +0.071 (90% +0.050 to +0.093)
+  rung2_i820 (n 4,222): partial r +0.045 (90% +0.021 to +0.071) -> PASSES; test 2020-24 +0.050 (90% +0.030 to +0.073); earlier 2017-19 +0.043 (90% -0.011 to +0.100)
+    by season 2017 +0.081, 2018 -0.001, 2019 +0.061, 2020 +0.074, 2021 -0.018, 2022 +0.078, 2023 -0.015, 2024 +0.096
+    walk-forward squared error removed +0.042% (90% -0.313 to +0.371)
 
 -- rung 3: I826, in-season updating by stabilization (weeks 5 on)
     stabilization K DB: 1127 (split-half r +0.20, 2223 pairs, 279 a half)
@@ -33,123 +36,123 @@ unit-games 8,444
     stabilization K TE: 171 (split-half r +0.21, 146 pairs, 47 a half)
     stabilization K WR: 416 (split-half r +0.11, 499 pairs, 53 a half)
     stabilization K hits: 159 (split-half r +0.48, 3139 pairs, 146 a half)
-  rung3_i826 (n 6,412): partial r +0.053 (90% +0.031 to +0.072) -> PASSES; test 2020-24 +0.063 (90% +0.030 to +0.087); earlier 2017-19 +0.048 (90% +0.016 to +0.083)
-    by season 2017 +0.081, 2018 +0.035, 2019 +0.032, 2020 +0.032, 2021 +0.009, 2022 +0.038, 2023 +0.062, 2024 +0.121
-    walk-forward squared error removed +0.236% (90% -0.106 to +0.560)
-    (reported) updated hits beyond the same, defense: +0.032 (90% +0.002 to +0.058)
+  rung3_i826 (n 6,412): partial r +0.057 (90% +0.031 to +0.077) -> PASSES; test 2020-24 +0.066 (90% +0.026 to +0.090); earlier 2017-19 +0.051 (90% +0.017 to +0.086)
+    by season 2017 +0.084, 2018 +0.035, 2019 +0.034, 2020 +0.022, 2021 +0.015, 2022 +0.038, 2023 +0.062, 2024 +0.121
+    walk-forward squared error removed -0.226% (90% -1.363 to +0.609)
+    (reported) updated hits beyond the same, defense: +0.028 (90% -0.001 to +0.052)
 
 -- rung 4: I827, a learned blend per group (earlier seasons only, 2018 on)
-  rung4_i827 (n 7,420): partial r +0.001 (90% -0.017 to +0.019) -> fails; test 2020-24 -0.020 (90% -0.042 to +0.001); earlier 2017-19 +0.008 (90% -0.028 to +0.047)
-    by season 2018 -0.027, 2019 +0.036, 2020 -0.022, 2021 +0.029, 2022 +0.043, 2023 +0.030, 2024 -0.009
-    walk-forward squared error removed -0.082% (90% -0.142 to -0.028)
+  rung4_i827 (n 7,420): partial r +0.001 (90% -0.014 to +0.028) -> fails; test 2020-24 -0.015 (90% -0.034 to +0.013); earlier 2017-19 -0.005 (90% -0.034 to +0.059)
+    by season 2018 -0.011, 2019 +0.032, 2020 -0.031, 2021 +0.030, 2022 +0.005, 2023 -0.004, 2024 -0.053
+    walk-forward squared error removed +0.000% (90% -0.061 to +0.093)
 
 -- rung 5: I825, pressure plus-minus for the line
   pressure plus-minus: 166,416 dropbacks, seasons 2016-2024
   I825 holds: carry s to s+1, OL (1291 pairs): EPA plus-minus r +0.311, pressure +0.245; difference -0.066 (90% -0.131 to +0.005)
   I825 holds: carry s to s+1, DL (1169 pairs): EPA plus-minus r +0.158, pressure +0.298; difference +0.141 (90% +0.072 to +0.209)
   I825 holds: carry s to s+1, OL and DL (2460 pairs): EPA plus-minus r +0.265, pressure +0.260; difference -0.005 (90% -0.055 to +0.047)
-  rung5_i825 (n 8,444): partial r +0.011 (90% -0.005 to +0.027) -> fails; test 2020-24 +0.016 (90% -0.007 to +0.037); earlier 2017-19 +0.004 (90% -0.019 to +0.032)
-    by season 2017 +0.055, 2018 -0.011, 2019 -0.023, 2020 +0.022, 2021 -0.010, 2022 +0.044, 2023 +0.050, 2024 -0.015
-    walk-forward squared error removed -0.102% (90% -0.179 to -0.021)
+  rung5_i825 (n 8,444): partial r +0.014 (90% -0.002 to +0.030) -> fails; test 2020-24 +0.023 (90% -0.001 to +0.045); earlier 2017-19 +0.006 (90% -0.017 to +0.033)
+    by season 2017 +0.057, 2018 -0.009, 2019 -0.020, 2020 +0.027, 2021 +0.006, 2022 +0.047, 2023 +0.069, 2024 -0.011
+    walk-forward squared error removed -0.210% (90% -0.429 to -0.041)
 
 -- rung 6: I1258, qb-talent in the quarterback's seat (the starter expected on Saturday)
-  rung6_qb_seat (n 8,444): partial r +0.068 (90% +0.052 to +0.081) -> PASSES; test 2020-24 +0.091 (90% +0.071 to +0.111); earlier 2017-19 +0.023 (90% -0.016 to +0.051)
-    by season 2017 +0.081, 2018 +0.019, 2019 -0.012, 2020 +0.060, 2021 +0.081, 2022 +0.086, 2023 +0.096, 2024 +0.138
-    walk-forward squared error removed +0.131% (90% -0.059 to +0.312)
+  rung6_qb_seat (n 8,444): partial r +0.063 (90% +0.047 to +0.075) -> PASSES; test 2020-24 +0.086 (90% +0.063 to +0.106); earlier 2017-19 +0.018 (90% -0.017 to +0.044)
+    by season 2017 +0.086, 2018 -0.014, 2019 -0.014, 2020 +0.058, 2021 +0.052, 2022 +0.086, 2023 +0.091, 2024 +0.136
+    walk-forward squared error removed +0.019% (90% -0.204 to +0.244)
 
-shipped columns: ['uv0', 'std', 'Pg', 'P820', 'Pgu', 'qb']
+shipped columns: ['uv0', 'std', 'Pv', 'Pg', 'P820', 'Pgu', 'qb']
 
-== the shipped forecast against last value and season to date (walk-forward, 2018-2024) ==
-  gate WAR: squared error +0.514% lower (90% +0.219 to +0.779); mean absolute error 0.1609 -> 0.1604 EPA a play
-  + rushers: squared error +0.654% lower (90% +0.322 to +0.988); mean absolute error 0.1609 -> 0.1603 EPA a play
-  shipped: squared error +1.353% lower (90% +0.912 to +1.788); mean absolute error 0.1609 -> 0.1598 EPA a play
+== shipped forecast against uv0 + std + Pv (walk-forward, 2018-2024) ==
+  gate WAR: squared error +0.299% lower (90% -0.038 to +0.648); mean absolute error 0.1606 -> 0.1604 EPA a play
+  + rushers: squared error +0.429% lower (90% +0.035 to +0.833); mean absolute error 0.1606 -> 0.1603 EPA a play
+  shipped: squared error +0.947% lower (90% +0.471 to +1.398); mean absolute error 0.1606 -> 0.1600 EPA a play
 
 == the side rungs ==
   I828: 4,289 player-seasons given a draft-slot prior
-  i828_all_weeks (n 8,444): partial r +0.020 (90% +0.001 to +0.042) -> PASSES; test 2020-24 +0.029 (90% +0.002 to +0.055); earlier 2017-19 +0.008 (90% -0.017 to +0.035)
-    by season 2017 +0.000, 2018 +0.007, 2019 +0.036, 2020 +0.062, 2021 +0.039, 2022 +0.048, 2023 -0.019, 2024 +0.037
-    walk-forward squared error removed +0.019% (90% -0.034 to +0.075)
-  i828_weeks_1_8 (n 3,880): partial r +0.010 (90% -0.016 to +0.039) -> fails; test 2020-24 +0.056 (90% +0.018 to +0.094); earlier 2017-19 -0.025 (90% -0.061 to +0.010)
-    by season 2017 -0.000, 2018 -0.047, 2019 +0.007, 2020 +0.039, 2021 +0.060, 2022 +0.042, 2023 +0.053, 2024 +0.081
-    walk-forward squared error removed -0.212% (90% -0.405 to -0.050)
+  i828_all_weeks (n 8,444): partial r +0.020 (90% +0.001 to +0.042) -> PASSES; test 2020-24 +0.030 (90% +0.002 to +0.055); earlier 2017-19 +0.007 (90% -0.017 to +0.034)
+    by season 2017 +nan, 2018 +0.007, 2019 +0.037, 2020 +0.063, 2021 +0.036, 2022 +0.048, 2023 -0.015, 2024 +0.037
+    walk-forward squared error removed +0.012% (90% -0.038 to +0.066)
+  i828_weeks_1_8 (n 3,880): partial r +0.010 (90% -0.016 to +0.039) -> fails; test 2020-24 +0.058 (90% +0.022 to +0.097); earlier 2017-19 -0.026 (90% -0.061 to +0.010)
+    by season 2017 +nan, 2018 -0.044, 2019 +0.007, 2020 +0.046, 2021 +0.055, 2022 +0.051, 2023 +0.065, 2024 +0.080
+    walk-forward squared error removed -0.209% (90% -0.411 to -0.037)
   I823 snapshot check: share of lineup weight with no contract signed by last season: 2017 12.6%, 2018 10.3%, 2019 10.1%, 2020 9.5%, 2021 9.2%, 2022 9.9%, 2023 9.0%, 2024 9.1%
     -> passes
-  i823_contracts (n 8,444): partial r +0.039 (90% +0.022 to +0.056) -> PASSES; test 2020-24 +0.053 (90% +0.033 to +0.073); earlier 2017-19 +0.033 (90% +0.000 to +0.061)
-    by season 2017 +0.049, 2018 +0.018, 2019 +0.036, 2020 +0.063, 2021 +0.084, 2022 +0.068, 2023 +0.046, 2024 +0.043
-    walk-forward squared error removed +0.179% (90% -0.048 to +0.404)
-  i809_leverage (n 8,444): partial r +0.000 (90% -0.017 to +0.017) -> fails; test 2020-24 -0.001 (90% -0.024 to +0.024); earlier 2017-19 -0.002 (90% -0.030 to +0.026)
-    by season 2017 -0.020, 2018 +0.040, 2019 -0.034, 2020 -0.020, 2021 -0.010, 2022 +0.027, 2023 -0.007, 2024 +0.010
-    walk-forward squared error removed -0.067% (90% -0.132 to -0.007)
+  i823_contracts (n 8,444): partial r +0.039 (90% +0.022 to +0.056) -> PASSES; test 2020-24 +0.054 (90% +0.034 to +0.074); earlier 2017-19 +0.032 (90% +0.000 to +0.061)
+    by season 2017 +0.048, 2018 +0.014, 2019 +0.035, 2020 +0.063, 2021 +0.080, 2022 +0.068, 2023 +0.044, 2024 +0.044
+    walk-forward squared error removed +0.161% (90% -0.068 to +0.385)
+  i809_leverage (n 8,444): partial r +0.001 (90% -0.017 to +0.019) -> fails; test 2020-24 -0.000 (90% -0.023 to +0.025); earlier 2017-19 +0.001 (90% -0.030 to +0.029)
+    by season 2017 -0.013, 2018 +0.037, 2019 -0.028, 2020 -0.020, 2021 -0.011, 2022 +0.027, 2023 -0.009, 2024 +0.013
+    walk-forward squared error removed +0.024% (90% -0.063 to +0.145)
 
 == I830: snap-count shares against participation shares ==
-  participation shares: +0.080 (90% +0.063 to +0.099); snap counts: +0.079 (90% +0.062 to +0.099); difference -0.000 -> holds
+  participation shares: +0.069 (90% +0.050 to +0.087); snap counts: +0.069 (90% +0.049 to +0.087); difference -0.000 -> holds
 
 == the lineup: the ACT rule against who played ==
   lineup rule (roster ACT): share of the snaps actually played by listed players 2016 95.7%, 2017 95.7%, 2018 95.7%, 2019 95.9%, 2020 95.2%, 2021 95.5%, 2022 95.4%, 2023 95.4%, 2024 95.5%
     listed players who played on offense or defense: 75.0%
-  gate WAR with the lineup that actually played (the ceiling): +0.086 (90% +0.068 to +0.107)
+  gate WAR with the lineup that actually played (the ceiling): +0.075 (90% +0.053 to +0.094)
 
 == signal, planted effect, future deletion ==
-  Pg shuffled within week and side, 100 times: largest +0.035; real +0.079 beats 100
-  W37: planted +0.1 sd of the projection -> +0.149 (about real + 0.1)
+  Pg shuffled within week and side, 100 times: largest +0.033; real +0.069 beats 100
+  W37: planted +0.1 sd of the projection -> +0.135 (about real + 0.1)
   future deletion (2022, weeks 1, 5, 12): largest change in a projection 0.00e+00 -> pass
 
 == calibration of the weekly forecast (shipped columns) ==
-  unit-game ranges: q10-q90 holds 79.4%, above q50 49.7%, width 0.503 EPA a play -> passes
+  unit-game ranges: q10-q90 holds 79.3%, above q50 49.7%, width 0.504 EPA a play -> passes
 shape: (11, 6)
 ┌────────┬───────┬──────┬──────────┬────────┬──────┐
 │ group  ┆ value ┆ rows ┆ inside   ┆ judged ┆ ok   │
 │ ---    ┆ ---   ┆ ---  ┆ ---      ┆ ---    ┆ ---  │
 │ str    ┆ str   ┆ u32  ┆ f64      ┆ bool   ┆ bool │
 ╞════════╪═══════╪══════╪══════════╪════════╪══════╡
-│ side   ┆ d     ┆ 3710 ┆ 0.785714 ┆ true   ┆ true │
-│ side   ┆ o     ┆ 3710 ┆ 0.802965 ┆ true   ┆ true │
-│ season ┆ 2018  ┆ 1024 ┆ 0.772461 ┆ true   ┆ true │
-│ season ┆ 2019  ┆ 1024 ┆ 0.798828 ┆ true   ┆ true │
-│ season ┆ 2020  ┆ 1024 ┆ 0.786133 ┆ true   ┆ true │
+│ side   ┆ d     ┆ 3710 ┆ 0.784906 ┆ true   ┆ true │
+│ side   ┆ o     ┆ 3710 ┆ 0.800809 ┆ true   ┆ true │
+│ season ┆ 2018  ┆ 1024 ┆ 0.767578 ┆ true   ┆ true │
+│ season ┆ 2019  ┆ 1024 ┆ 0.797852 ┆ true   ┆ true │
+│ season ┆ 2020  ┆ 1024 ┆ 0.787109 ┆ true   ┆ true │
 │ …      ┆ …     ┆ …    ┆ …        ┆ …      ┆ …    │
-│ season ┆ 2022  ┆ 1084 ┆ 0.851476 ┆ true   ┆ true │
-│ season ┆ 2023  ┆ 1088 ┆ 0.79136  ┆ true   ┆ true │
-│ season ┆ 2024  ┆ 1088 ┆ 0.763787 ┆ true   ┆ true │
+│ season ┆ 2022  ┆ 1084 ┆ 0.853321 ┆ true   ┆ true │
+│ season ┆ 2023  ┆ 1088 ┆ 0.790441 ┆ true   ┆ true │
+│ season ┆ 2024  ┆ 1088 ┆ 0.761949 ┆ true   ┆ true │
 │ wk     ┆ 1-4   ┆ 1780 ┆ 0.78427  ┆ true   ┆ true │
-│ wk     ┆ 5+    ┆ 5640 ┆ 0.797518 ┆ true   ┆ true │
+│ wk     ┆ 5+    ┆ 5640 ┆ 0.795567 ┆ true   ┆ true │
 └────────┴───────┴──────┴──────────┴────────┴──────┘
 
 == rung 7: I1275 + I1276, the opponent and the opposing quarterback, defenses only ==
   2018: both +0.00% (+0.00 to +0.00); offense +0.00% (+0.00 to +0.00); defense +0.00% (+0.00 to +0.00)
-  2019: both -1.67% (-4.64 to +1.38); offense +0.00% (+0.00 to +0.00); defense -3.33% (-9.32 to +2.72)
-  2020: both +5.97% (+4.18 to +7.82); offense +0.00% (+0.00 to +0.00); defense +11.70% (+8.29 to +15.17)
-  2021: both +2.33% (-0.23 to +4.90); offense +0.00% (+0.00 to +0.00); defense +4.50% (-0.45 to +9.29)
-  2022: both +2.99% (+1.10 to +4.87); offense +0.00% (+0.00 to +0.00); defense +5.83% (+2.20 to +9.35)
-  2023: both +5.81% (+3.20 to +8.38); offense +0.00% (+0.00 to +0.00); defense +11.06% (+6.23 to +15.54)
-  2024: both +7.60% (+5.98 to +9.24); offense +0.00% (+0.00 to +0.00); defense +14.30% (+11.50 to +17.06)
-  2021-2024: both +4.78% (+3.65 to +5.95); offense +0.00% (+0.00 to +0.00); defense +9.15% (+7.05 to +11.26)
+  2019: both -0.05% (-2.03 to +2.03); offense +0.00% (+0.00 to +0.00); defense -0.10% (-4.10 to +4.02)
+  2020: both +6.10% (+4.38 to +7.83); offense +0.00% (+0.00 to +0.00); defense +11.94% (+8.70 to +15.14)
+  2021: both +3.25% (+0.79 to +5.68); offense +0.00% (+0.00 to +0.00); defense +6.28% (+1.55 to +10.81)
+  2022: both +3.02% (+1.16 to +4.88); offense +0.00% (+0.00 to +0.00); defense +5.90% (+2.32 to +9.36)
+  2023: both +5.83% (+3.24 to +8.35); offense +0.00% (+0.00 to +0.00); defense +11.08% (+6.28 to +15.51)
+  2024: both +7.49% (+5.90 to +9.11); offense +0.00% (+0.00 to +0.00); defense +14.13% (+11.34 to +16.87)
+  2021-2024: both +5.01% (+3.91 to +6.13); offense +0.00% (+0.00 to +0.00); defense +9.60% (+7.56 to +11.63)
   dropped (decision 0130), offenses had they taken the step:
     2018: +0.00% (+0.00 to +0.00)
-    2019: -3.91% (-7.90 to -0.08)
-    2020: +7.97% (+4.70 to +11.03)
-    2021: -4.05% (-7.87 to -0.43)
-    2022: +0.31% (-2.46 to +2.91)
-    2023: +0.42% (-0.91 to +1.71)
-    2024: +2.42% (+1.22 to +3.50)
-    2021-2024: -0.30% (-1.64 to +0.99)
-  opponents shuffled within season and side, 19 copies (defense, 2021-2024): best -0.76%; real +9.15% beats 19
-  ranges with the opponent: q10-q90 holds 79.8%, above q50 53.5%, width 0.499 EPA a play -> passes
+    2019: -0.76% (-3.28 to +1.86)
+    2020: +6.88% (+3.58 to +9.89)
+    2021: -3.14% (-6.76 to +0.42)
+    2022: +0.78% (-2.07 to +3.47)
+    2023: +0.12% (-1.39 to +1.64)
+    2024: +2.07% (+0.86 to +3.27)
+    2021-2024: -0.12% (-1.41 to +1.13)
+  opponents shuffled within season and side, 19 copies (defense, 2021-2024): best -0.93%; real +9.60% beats 19
+  ranges with the opponent: q10-q90 holds 79.9%, above q50 53.0%, width 0.500 EPA a play -> passes
 shape: (9, 6)
 ┌────────┬───────┬──────┬──────────┬────────┬──────┐
 │ group  ┆ value ┆ rows ┆ inside   ┆ judged ┆ ok   │
 │ ---    ┆ ---   ┆ ---  ┆ ---      ┆ ---    ┆ ---  │
 │ str    ┆ str   ┆ u32  ┆ f64      ┆ bool   ┆ bool │
 ╞════════╪═══════╪══════╪══════════╪════════╪══════╡
-│ side   ┆ d     ┆ 3710 ┆ 0.793531 ┆ true   ┆ true │
-│ side   ┆ o     ┆ 3710 ┆ 0.802965 ┆ true   ┆ true │
-│ season ┆ 2018  ┆ 1024 ┆ 0.772461 ┆ true   ┆ true │
-│ season ┆ 2019  ┆ 1024 ┆ 0.783203 ┆ true   ┆ true │
-│ season ┆ 2020  ┆ 1024 ┆ 0.800781 ┆ true   ┆ true │
-│ season ┆ 2021  ┆ 1088 ┆ 0.800551 ┆ true   ┆ true │
-│ season ┆ 2022  ┆ 1084 ┆ 0.846863 ┆ true   ┆ true │
+│ side   ┆ d     ┆ 3710 ┆ 0.797844 ┆ true   ┆ true │
+│ side   ┆ o     ┆ 3710 ┆ 0.800809 ┆ true   ┆ true │
+│ season ┆ 2018  ┆ 1024 ┆ 0.767578 ┆ true   ┆ true │
+│ season ┆ 2019  ┆ 1024 ┆ 0.796875 ┆ true   ┆ true │
+│ season ┆ 2020  ┆ 1024 ┆ 0.801758 ┆ true   ┆ true │
+│ season ┆ 2021  ┆ 1088 ┆ 0.797794 ┆ true   ┆ true │
+│ season ┆ 2022  ┆ 1084 ┆ 0.849631 ┆ true   ┆ true │
 │ season ┆ 2023  ┆ 1088 ┆ 0.809743 ┆ true   ┆ true │
-│ season ┆ 2024  ┆ 1088 ┆ 0.772059 ┆ true   ┆ true │
+│ season ┆ 2024  ┆ 1088 ┆ 0.770221 ┆ true   ┆ true │
 └────────┴───────┴──────┴──────────┴────────┴──────┘
 
 == the margin above (I829) ==
@@ -161,16 +164,16 @@ shape: (9, 6)
   player values: a back's targets count 0.5 of the play beside his runs, the passer 0.5 on them (30,632 targets)
 
 == the contract as a skill prior (thin histories: grade under 0.5; forecast seasons 2020-2024) ==
-  against plain: squared error -4.67% lower (90% -7.95 to -1.34); 4,423 player-seasons, 1,975 players
-  against intercept: squared error -0.72% lower (90% -2.59 to +0.96); 4,423 player-seasons, 1,975 players
+  against plain: squared error -4.67% lower (90% -7.96 to -1.35); 4,423 player-seasons, 1,975 players
+  against intercept: squared error -0.73% lower (90% -2.59 to +0.95); 4,423 player-seasons, 1,975 players
   (the intercept alone against plain: -3.92%)
-    2020: against plain -5.95%, against intercept +1.46% (914)
-    2021: against plain -4.28%, against intercept -0.35% (912)
-    2022: against plain +4.91%, against intercept +5.33% (817)
-    2023: against plain -1.46%, against intercept -1.45% (866)
+    2020: against plain -5.94%, against intercept +1.47% (914)
+    2021: against plain -4.31%, against intercept -0.38% (912)
+    2022: against plain +4.90%, against intercept +5.32% (817)
+    2023: against plain -1.47%, against intercept -1.46% (866)
     2024: against plain -11.99%, against intercept -4.51% (914)
   (reported) full histories, grade 0.5+: against plain +0.76% (1,343)
-  (after the fact, not the rule) by group, against plain / against intercept: DB -0.1%/+0.0% (951), DL +0.0%/+0.0% (959), LB -0.1%/+0.1% (708), OL +0.5%/+0.1% (289), QB -15.7%/-2.9% (81), RB -3.9%/+0.0% (384), TE -1.4%/-1.4% (372), WR +0.8%/+0.4% (679)
+  (after the fact, not the rule) by group, against plain / against intercept: DB -0.1%/+0.0% (951), DL +0.0%/+0.0% (959), LB -0.1%/+0.1% (708), OL +0.5%/+0.1% (289), QB -15.7%/-2.9% (81), RB -3.9%/+0.0% (384), TE -1.4%/-1.3% (372), WR +0.8%/+0.4% (679)
   -> next season's rates and ranges use the plain prior
   next-season rate ranges (5,766 pairs 2019-2024): q10-q90 holds 78.7%, above q50 50.4% -> passes
 shape: (13, 6)
@@ -219,7 +222,7 @@ shape: (13, 6)
     sized, fake dates: slope +0.38 (90% +0.01 to +0.78)
   sized nearer 1 by (raw): +0.46 (90% +0.04 to +0.60) -> holds
   sized nearer 1 by (net of the placebo): +0.27 (90% -0.22 to +0.65) -> fails
-  (reported) the sized sum as one gate column, 2018-2024: partial r +0.085 (90% +0.067 to +0.102); gate WAR's column on the same games: +0.084 (90% +0.067 to +0.102)
+  (reported) the sized sum as one gate column, 2018-2024: partial r +0.078 (90% +0.056 to +0.100); gate WAR's column on the same games: +0.075 (90% +0.053 to +0.094)
   points a win costs (team-seasons before 2024): 35.9
   2024 board: 1157 players with 200+ plays (flags: war.split)
   top 15 by forward value:
@@ -360,9 +363,9 @@ shape: (8, 6)
     WR: 0.51, 0.51, 0.04, 0.34
   groups (not OL) whose forward spread is over twice VOE's: none
   OL: share of the war_forward spread between teams 73% (teams shuffled, 95th percentile 20%)
-  DL: share of the war_forward spread between teams 14% (teams shuffled, 95th percentile 22%)
+  DL: share of the war_forward spread between teams 14% (teams shuffled, 95th percentile 20%)
   OL: share of the war_season spread between teams 73% (teams shuffled, 95th percentile 20%)
-  DL: share of the war_season spread between teams 14% (teams shuffled, 95th percentile 22%)
+  DL: share of the war_season spread between teams 14% (teams shuffled, 95th percentile 20%)
 
 == stabilization (share of a rating expected to hold) ==
 shape: (9, 6)
@@ -382,4 +385,4 @@ shape: (9, 6)
 │ 2024   ┆ hits ┆ 0.478869 ┆ 146.117394 ┆ 159.012975  ┆ 3139  │
 └────────┴──────┴──────────┴────────────┴─────────────┴───────┘
 
-outputs: history 15,976 rows, units 7,420 rows, run 87e1a3b2d8f4459b8435c795aff3d400
+outputs: history 15,976 rows, units 7,420 rows, run no-log

@@ -1,6 +1,7 @@
 # ruff: noqa: E501
 """war on the yardstick (charter): what its lineup projections add to the crude forecast of a team's
-yards, the team's offense and the opponent's defense. Runs from version 8 on have no VOE projection.
+yards, the team's offense and the opponent's defense, VOE's beside it where the run has it (version 8
+has none).
 
     python -m pcf.experts.war.downstream <run_id>
 """
@@ -46,7 +47,9 @@ def main(run_id: str) -> None:
     board = Y.load_board("team", "next")
     keys = board.features.select(*board.keys, *(["team"] if "team" not in board.keys else []))
     lines = []
-    sets = (("gate war + rushers", ["Pg", "P820"]),)
+    sets = [("gate war + rushers", ["Pg", "P820"])]
+    if "Pv" in units.columns:
+        sets = [("voe projection", ["Pv"]), *sets, ("voe and war", ["Pv", "Pg", "P820"])]
     for name, cols in sets:
         fr = frame(keys, units, cols)
         for beside in ((), ("elo", "efficiency")):

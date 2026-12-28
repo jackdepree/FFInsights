@@ -1,6 +1,7 @@
 # ruff: noqa: E501
-"""war version 8 (decision 0150): VOE is no input of the forecast, the board's VOE column counts
-one season's plays, and the board's flags agree with its final `war_season`."""
+"""war decision 0150: with `VOE_IN_FORECAST` off (version 8) VOE is no input of the forecast; in
+both versions the board's VOE column counts one season's plays and the flags agree with its final
+`war_season`."""
 
 import ast
 from pathlib import Path
@@ -27,23 +28,28 @@ def _calls(node) -> set[str]:
     }
 
 
-def test_voe_is_read_only_for_the_boards_comparison_column():
-    tree = ast.parse((WAR / "run.py").read_text(encoding="utf-8"))
-    column = [
+def _assigns(tree, name):
+    return [
         n for n in ast.walk(tree)
-        if isinstance(n, ast.Assign) and [getattr(t, "id", None) for t in n.targets] == ["voe_raw"]
+        if isinstance(n, ast.Assign) and [getattr(t, "id", None) for t in n.targets] == [name]
     ]  # fmt: skip
-    assert len(column) == 1
+
+
+def test_voe_reaches_the_forecast_only_behind_the_setting():
+    tree = ast.parse((WAR / "run.py").read_text(encoding="utf-8"))
+    column, gated = _assigns(tree, "voe_raw"), _assigns(tree, "V")
+    assert len(column) == 1 and len(gated) == 1
     assert {"R.voe", "R.season_chances"} <= _calls(column[0])
-    inside = {id(n) for n in ast.walk(column[0])}
+    # the forecast's VOE values exist only when the setting is on
+    assert isinstance(gated[0].value, ast.IfExp)
+    assert gated[0].value.test.id == "VOE_IN_FORECAST" and gated[0].value.orelse.value is None
+    inside = {id(n) for a in (column[0], gated[0]) for n in ast.walk(a)}
     for n in ast.walk(tree):
         if id(n) in inside:
             continue
         if isinstance(n, ast.Attribute):
-            assert n.attr != "voe", f"f.voe read outside the comparison column, line {n.lineno}"
+            assert n.attr != "voe", f"f.voe read outside the two allowed places, line {n.lineno}"
             assert not (getattr(n.value, "id", "") == "R" and n.attr == "season_chances")
-        if isinstance(n, ast.Constant):
-            assert n.value != "Pv", f"VOE's projection column is back, line {n.lineno}"
     used = [
         n for n in ast.walk(tree)
         if isinstance(n, ast.Name) and n.id == "voe_raw" and isinstance(n.ctx, ast.Load)
@@ -65,8 +71,10 @@ def test_the_forecasts_other_modules_never_name_voe(module):
     assert "voe" not in names and "Pv" not in text and not any(t.startswith("voe/") for t in text)
 
 
-def test_the_base_columns_hold_no_voe():
-    assert X.BASE == ["uv0", "std"]
+def test_the_setting_off_leaves_voe_out_of_the_base_and_on_is_the_version_in_use():
+    assert X.setting(False) == (["uv0", "std"], 8)
+    assert X.setting(True) == (["uv0", "std", "Pv"], 7)
+    assert X.VOE_IN_FORECAST and X.setting(True) == (X.BASE, X.VERSION)
 
 
 def _plays():

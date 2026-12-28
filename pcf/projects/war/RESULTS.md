@@ -264,6 +264,8 @@ Decision 0150. Rules and odds: [`V8_RULES.md`](V8_RULES.md). Run `87e1a3b2d8f445
   - Added: Wirfs, Graham Barton, Jerome Ford, Ricard, C.J. Ham, Tyler Smith, Conklin.
   - Removed: Caliendo, Keenan Allen, Olave, Kupp, Ifedi.
 
+**The two board fixes without version 8.** `run.VOE_IN_FORECAST` is True, so `python -m pcf.experts.war.run` gives version 7's forecast with the corrected column and flags. Checked with [`setting_check.py`](setting_check.py): against version 7's saved run, only `voe_points` moves (and the board's `voe_war`); forecast, season values and history match to 4e-13. The saved board's flag columns are gone (the pass split writes them to the CSV). With the setting off it matches version 8's run to 4e-13. A few side-rung figures in `build/report.txt` move by about 0.01 to 0.1 of a point between runs.
+
 **The case against switching it in:** the defense forecast is worse on the test seasons (mostly 2021) and clearly worse on 2018-19, and nothing replaces what VOE added. What it buys is two models that don't read each other, which no forecast score measures.
 
 **Unverified:** why VOE helps 2021 so much; whether the thin-season explanation holds (I1640); the 2025 vault (closed). The play tables WAR reads differ from today's download (F1637).
