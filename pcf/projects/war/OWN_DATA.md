@@ -10,7 +10,7 @@
 |---|---|---|---|
 | **1. Things that vanish** | Code, on a schedule | Betting lines, injury notes, news and forecasts, each with the time we saw it. Nobody can rebuild these later | Already running (`collect-odds`, `collect-news`, the ledger) |
 | **2. Who was thrown at** (I1599) | Code, from data we already use | One row for each throw since 2018: the defender charged and how sure we are | Starts now |
-| **3. The CEO's eye** | The CEO, a little each week | Who was beaten and whether he had help, on the throws set 2 is unsure of. Needs the CEO's sign-off as a new data source | Waits for set 2's results |
+| **3. The CEO's eye** | The CEO, a little each week | Who was beaten and whether he had help, on the throws set 2 is unsure of. The CEO signed off 2026-12-28 ("Yes, I can start making my own charting"); how: [`CHARTING.md`](CHARTING.md) | The pilot can start |
 
 ## How much hand work
 
@@ -49,5 +49,5 @@ The minutes below assume 40 seconds a throw. That is a guess, and the pilot time
 
 ## Order
 1. Set 2 and the worth-of-accuracy check (I1599, I1621), with H400 to H404, in the coverage session.
-2. If accuracy pays: that session's list of 40 unsure throws becomes the pilot, once the CEO signs off.
+2. If accuracy pays: that session's list of unsure throws comes next. The pilot itself starts now with whole quarters ([`CHARTING.md`](CHARTING.md)).
 3. If the pilot is clear and quick: 300, then a second go or stop.
