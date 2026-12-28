@@ -64,7 +64,7 @@ Does VOE share a targeted pass by **learned** shares, or by a **flat half each**
 
 ---
 
-# Additions after the CEO's answers (2026-12-28, 18:40)
+# Additions after the CEO's answers (2026-12-28, 18:34)
 Written while stage 1's planted check was running and **before any real answer was opened** (the designer's branch at 713b2855). They don't change what stages 1 and 2 decide.
 
 > "When a backup quarterback takes over, the passing game shifts simultaneously toward shorter throws, more screens, and fewer reads—which acts as a major structural confounder in a simple starter-versus-backup causal test. Because play-callers immediately shrink the playbook to protect the backup, a naive comparison of the same receivers with and without the starter attributes scheme simplification directly to the quarterback's individual talent. In causal terms, the coach's play-calling response is a post-treatment mediator: the backup QB causes the coach to call simpler plays, which in turn changes the receivers' target depth, volume, and efficiency. The receiver should definitely share the blame—and on a catchable pass that bounces off his hands, the fault belongs primarily to the receiver (typically 80%–90%), not the quarterback. Yes—on a standard completion, the receiver should take 90% to 100% of the negative value from a lost fumble, while the quarterback keeps his full credit for generating the catch-point EPA."
