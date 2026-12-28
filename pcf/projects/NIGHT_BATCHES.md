@@ -40,7 +40,7 @@
 | **`team-capital`'s exploration** | I1080-I1087 (the role sets the price, pay for what repeats, the winner's curse, picks beside cash, money in the room, a front office's type, money arrives late, clusters that never see the pay), and the CEO's H288, H289 | Exploring, started 2026-12-22 |
 | **`team-capital`'s build** | I1390 (a mover's new contract in his preseason target share; D14's follow-up, F1303) | Brief agreed 2026-12-23; unrun |
 | **`game-simulator`, v2** | I1300 (a copied touchdown covers the whole way), I1301 (finer margins in the late clock cells) | v1 built 2026-12-26, validating; v2 unrun |
-| **`market`'s exploration** | I150 (the market's update from open to close as a target), I241 (the margin beyond the spread on QB changes, by qb-talent's value) | Waits for odds-collection's lines (free lines only) |
+| **`market`** (parked by the CEO, 2026-12-08) | I150 (the market's update from open to close as a target), I241 (the margin beyond the spread on QB changes, by qb-talent's value) | Explored 2026-12-08 (I679-I688 closed there; I684 graduated, flagged fading). Parked: waits for a season of our own timed lines (odds-collection, 2026 on) |
 
 ## The night batches
 

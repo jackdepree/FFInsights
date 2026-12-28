@@ -917,3 +917,7 @@ Team-season calls over a situation model fit on earlier seasons only, neutral sn
 | Blitz rate (5+ rushers) over expected | play-caller | Defense, neutral dropbacks, 2017 on | 0.66 (0.59–0.71) | 0.42 | trait | Yes: the coordinator's history beats the head coach's | Carry 0.67 with head coach and DC kept, 0.17 with a new DC (I892) |
 | Box count over expected | play-caller | Defense, neutral, 2017 on | 0.77 (0.72–0.81) | 0.41 | trait | Input | Carry 0.56 kept, 0.42 with a new DC |
 | Pass rate faced over expected | play-caller | Defense: what offenses choose against it | 0.28 (0.22–0.33) | 0.23 | trait | Yes, on defense (F391) | Carry 0.27 kept, -0.01 with a new DC |
+## The market's second look (market's exploration, 2026-12-08)
+| A referee's penalties a game, against the league that season (I685) | referee | r +0.30 (283 referee pairs, 8+ games each, 2006-2024) | n/a | consistent, a referee's trait; adds nothing to the closing total (−0.09 points a sd, a tie) |
+| A referee's home-minus-away penalty yards a game (I685) | referee | r +0.04 | n/a | noise |
+| A team's margin beyond the closing spread, odd weeks against even (market's first look) | team | r −0.015 within a season (829 team-seasons) | n/a | noise |

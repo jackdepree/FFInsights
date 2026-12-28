@@ -1,0 +1,49 @@
+== schedules: closing lines by season (share of regular-season and playoff games filled)
+games 1999-2024: 6,991; first season over 90% filled: spread_line 1999, total_line 1999, home_moneyline 2007, home_spread_odds 2007, over_odds 2007
+spread: mean +2.28 (home favoured), sd 5.95; total: mean 43.5, sd 4.9
+result minus spread: sd 13.24 points; total minus line: sd 13.43
+
+== ESPN odds (collected by odds-collection): one file per game, open / close / current, with prices
+providers (game rows): ESPN BET 853, Caesars Sportsbook (Colorado) 569, Caesars Sportsbook (New Jersey) 569, Titanbets 569, DraftKings 568, MGM 568, Unibet 568, Caesars Sportsbook (New Jersey) - Live Odds 557, SugarHouse 557, accuscore 552, Caesars Sportsbook 533, Bet 365 527, PointsBet 488, ESPN Bet - Live Odds 362, teamrankings 301, Holland Casino 300, consensus 300, Caesars Sportsbook (Tennessee) 286, Westgate 74, FanDuel 24
+shape: (41, 5)
+┌────────┬─────────────────────────────────┬───────┬───────────┬────────────┐
+│ season ┆ provider                        ┆ games ┆ with_open ┆ with_close │
+│ ---    ┆ ---                             ┆ ---   ┆ ---       ┆ ---        │
+│ i64    ┆ str                             ┆ u32   ┆ f64       ┆ f64        │
+╞════════╪═════════════════════════════════╪═══════╪═══════════╪════════════╡
+│ 2022   ┆ Bet 365                         ┆ 250   ┆ 0.0       ┆ 0.0        │
+│ 2022   ┆ Caesars Sportsbook              ┆ 273   ┆ 0.0       ┆ 0.0        │
+│ 2022   ┆ Caesars Sportsbook (Colorado)   ┆ 284   ┆ 0.0       ┆ 0.0        │
+│ 2022   ┆ Caesars Sportsbook (New Jersey… ┆ 284   ┆ 0.0       ┆ 0.0        │
+│ 2022   ┆ Caesars Sportsbook (New Jersey… ┆ 272   ┆ 0.0       ┆ 0.0        │
+│ …      ┆ …                               ┆ …     ┆ …         ┆ …          │
+│ 2023   ┆ consensus                       ┆ 16    ┆ 0.0       ┆ 0.0        │
+│ 2023   ┆ teamrankings                    ┆ 17    ┆ 0.0       ┆ 0.0        │
+│ 2024   ┆ Bet 365                         ┆ 26    ┆ 0.0       ┆ 0.0        │
+│ 2024   ┆ ESPN BET                        ┆ 284   ┆ 1.0       ┆ 1.0        │
+│ 2024   ┆ ESPN Bet - Live Odds            ┆ 283   ┆ 1.0       ┆ 0.0        │
+└────────┴─────────────────────────────────┴───────┴───────────┴────────────┘
+open block keys (first provider rows): [('', 6396), ('over,total,under', 2714), ('over,under', 15)]
+
+== injuries: report rows with a time (date_modified), 2009-2024
+season | rows | share with date_modified | ruled Out
+2009.0 | 4821 | 0.0 | 709
+2010.0 | 4491 | 0.99 | 751
+2011.0 | 4971 | 1.0 | 877
+2012.0 | 5533 | 1.0 | 836
+2013.0 | 5070 | 1.0 | 785
+2014.0 | 5078 | 1.0 | 913
+2015.0 | 5232 | 1.0 | 979
+2016.0 | 5115 | 1.0 | 1043
+2017.0 | 5104 | 1.0 | 897
+2018.0 | 5133 | 1.0 | 920
+2019.0 | 5392 | 1.0 | 1036
+2020.0 | 5661 | 1.0 | 901
+2021.0 | 5587 | 1.0 | 888
+2022.0 | 5682 | 1.0 | 1078
+2023.0 | 5599 | 1.0 | 996
+2024.0 | 6215 | 1.0 | 1116
+
+== Open-Meteo: archived forecasts and observed weather
+archive: 5268 files; seasons []
+forecast: 584 files; seasons []
