@@ -1,0 +1,4 @@
+H402 plant +0.01: found 13%, nothing 0% (567 test pairs, 260 men)
+I1597 plant +0.4%: found 32% (818 pairs, 543 tested)
+H399 blitz: plant gap 0.05 found 11% (standard error 0.049; 951 pairs)
+H399 likely: plant gap 0.05 found 13% (standard error 0.045; 1105 pairs)
