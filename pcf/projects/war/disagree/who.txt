@@ -1,0 +1,116 @@
+followed into the next season: 4589 player-seasons (rating seasons 2017-2023); split among them 682, of which movers 167, with a missed game next season 466
+planted 0.4%: the right rule is worth 0.40% (strength 0.05); the learned rule is found in 1/200 draws; its gain there: middle -0.12%
+planted 1.8%: the right rule is worth 1.80% (strength 0.22); the learned rule is found in 36/200 draws; its gain there: middle +0.70%
+rule test: CANNOT SEE the middle size (found under 60%); the real answer is not opened
+
+== judge: success rate, his plays | share siding with WAR (90% range), n; a cell is read only if it could find a true 65%
+  all                    n  682  50% (47% to 53%)
+  offense                n  146  50% (43% to 57%)
+  defense                n  536  50% (47% to 54%)
+  QB                     n    7  can't tell
+  RB                     n   35  can't tell (finds a true 65% in 60%)
+  WR                     n   52  54% (43% to 65%)
+  TE                     n   52  60% (48% to 71%)
+  DL                     n   79  54% (45% to 64%)
+  LB                     n   78  40% (32% to 49%)
+  DB                     n  379  52% (48% to 56%)
+  reason: baseline       n   22  can't tell (finds a true 65% in 44%)
+  reason: events         n  481  52% (48% to 56%)
+  reason: hits           n   55  36% (26% to 47%)
+  reason: luck           n   16  can't tell (finds a true 65% in 28%)
+  reason: pass           n    4  can't tell
+  reason: seasons        n   69  64% (54% to 73%)
+  reason: shrink         n   34  can't tell (finds a true 65% in 52%)
+  reason: situation      n    1  can't tell
+  WAR up                 n  332  52% (47% to 56%)
+  VOE up                 n  350  49% (44% to 53%)
+
+== judge: success rate, movers | share siding with WAR (90% range), n; a cell is read only if it could find a true 65%
+  all                    n  167  56% (49% to 62%)
+  offense                n   38  can't tell (finds a true 65% in 59%)
+  defense                n  129  52% (45% to 59%)
+  QB                     n    0  can't tell
+  RB                     n    7  can't tell
+  WR                     n   15  can't tell (finds a true 65% in 32%)
+  TE                     n   16  can't tell (finds a true 65% in 28%)
+  DL                     n   24  can't tell (finds a true 65% in 41%)
+  LB                     n   17  can't tell (finds a true 65% in 40%)
+  DB                     n   88  53% (45% to 62%)
+  reason: baseline       n    2  can't tell
+  reason: events         n  116  55% (48% to 62%)
+  reason: hits           n   13  can't tell (finds a true 65% in 28%)
+  reason: luck           n    3  can't tell
+  reason: pass           n    1  can't tell
+  reason: seasons        n   21  can't tell (finds a true 65% in 45%)
+  reason: shrink         n   10  can't tell (finds a true 65% in 26%)
+  reason: situation      n    1  can't tell
+  WAR up                 n   89  53% (44% to 62%)
+  VOE up                 n   78  59% (50% to 68%)
+
+== judge: unit without him | share siding with WAR (90% range), n; a cell is read only if it could find a true 65%
+  all                    n  466  47% (44% to 51%)
+  offense                n   90  42% (34% to 51%)
+  defense                n  376  48% (45% to 53%)
+  QB                     n    4  can't tell
+  RB                     n   22  can't tell (finds a true 65% in 44%)
+  WR                     n   33  can't tell (finds a true 65% in 56%)
+  TE                     n   31  can't tell (finds a true 65% in 52%)
+  DL                     n   46  50% (38% to 62%)
+  LB                     n   48  46% (35% to 57%)
+  DB                     n  282  49% (44% to 53%)
+  reason: baseline       n   12  can't tell (finds a true 65% in 22%)
+  reason: events         n  344  49% (45% to 54%)
+  reason: hits           n   32  can't tell (finds a true 65% in 56%)
+  reason: luck           n   11  can't tell (finds a true 65% in 30%)
+  reason: pass           n    2  can't tell
+  reason: seasons        n   45  40% (28% to 52%)
+  reason: shrink         n   19  can't tell (finds a true 65% in 47%)
+  reason: situation      n    1  can't tell
+  WAR up                 n  229  48% (42% to 53%)
+  VOE up                 n  237  47% (42% to 52%)
+
+== judge: WAR's own next value | share siding with WAR (90% range), n; a cell is read only if it could find a true 65%
+  all                    n  682  67% (64% to 70%)
+  offense                n  146  53% (46% to 60%)
+  defense                n  536  71% (68% to 74%)
+  QB                     n    7  can't tell
+  RB                     n   35  can't tell (finds a true 65% in 60%)
+  WR                     n   52  60% (49% to 70%)
+  TE                     n   52  50% (39% to 61%)
+  DL                     n   79  53% (44% to 62%)
+  LB                     n   78  74% (66% to 83%)
+  DB                     n  379  74% (71% to 78%)
+  reason: baseline       n   22  can't tell (finds a true 65% in 44%)
+  reason: events         n  481  72% (68% to 75%)
+  reason: hits           n   55  64% (53% to 75%)
+  reason: luck           n   16  can't tell (finds a true 65% in 28%)
+  reason: pass           n    4  can't tell
+  reason: seasons        n   69  52% (43% to 62%)
+  reason: shrink         n   34  can't tell (finds a true 65% in 52%)
+  reason: situation      n    1  can't tell
+  WAR up                 n  332  75% (71% to 79%)
+  VOE up                 n  350  60% (55% to 65%)
+
+== judge: VOE's own next value | share siding with WAR (90% range), n; a cell is read only if it could find a true 65%
+  all                    n  682  43% (39% to 46%)
+  offense                n  146  35% (28% to 41%)
+  defense                n  536  45% (41% to 48%)
+  QB                     n    7  can't tell
+  RB                     n   35  can't tell (finds a true 65% in 60%)
+  WR                     n   52  46% (36% to 57%)
+  TE                     n   52  37% (26% to 48%)
+  DL                     n   79  43% (35% to 51%)
+  LB                     n   78  62% (53% to 71%)
+  DB                     n  379  42% (37% to 46%)
+  reason: baseline       n   22  can't tell (finds a true 65% in 44%)
+  reason: events         n  481  44% (40% to 48%)
+  reason: hits           n   55  55% (43% to 65%)
+  reason: luck           n   16  can't tell (finds a true 65% in 28%)
+  reason: pass           n    4  can't tell
+  reason: seasons        n   69  39% (30% to 49%)
+  reason: shrink         n   34  can't tell (finds a true 65% in 52%)
+  reason: situation      n    1  can't tell
+  WAR up                 n  332  48% (44% to 52%)
+  VOE up                 n  350  38% (33% to 42%)
+
+plain check, success percentile next season (middle = 50): QB: WAR up 37, VOE up 43; RB: WAR up 48, VOE up 79; WR: WAR up 42, VOE up 39; TE: WAR up 53, VOE up 42; DL: WAR up 57, VOE up 51; LB: WAR up 46, VOE up 55; DB: WAR up 53, VOE up 51

@@ -1,0 +1,4 @@
+  only the opposing offense's forecast loses VOE: defense removes -0.479% (90% -0.796 to -0.174)
+  only the defense's own forecast loses VOE: defense removes +0.007% (90% -0.026 to +0.040)
+  offense: forecasts with and without match r 0.999
+  defense: forecasts with and without match r 0.992

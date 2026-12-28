@@ -1,0 +1,114 @@
+quarterback case: Matthew Stafford, the widest quarterback split with a following season
+
+== Kyle Juszczyk: split 5 of 8 rated seasons
+2017 SF RB VOE up: WAR pct 30, VOE pct 77, plays 376; runs 7 (EPA -0.27), targets 42 (EPA +0.03)
+    WAR pct with one switch: situation 21, luck 49, seasons 26, shrink 41, pass 36, runs 29, baseline 80; best pair seasons+baseline
+    next: success pct 99, unit without him pct -, WAR pct 25, VOE pct 63, team SF
+2020 SF RB VOE up: WAR pct 46, VOE pct 76, plays 447; runs 17 (EPA +0.28), targets 29 (EPA -0.03)
+    WAR pct with one switch: situation 40, luck 57, seasons 60, shrink 38, pass 49, runs 46, baseline 83; best pair (under the flag line)
+    next: success pct 95, unit without him pct -, WAR pct 37, VOE pct 77, team SF
+2021 SF RB VOE up: WAR pct 37, VOE pct 77, plays 579; runs 8 (EPA -0.23), targets 38 (EPA +0.37)
+    WAR pct with one switch: situation 40, luck 37, seasons 42, shrink 47, pass 58, runs 38, baseline 74; best pair (under the flag line)
+    next: success pct 97, unit without him pct 2, WAR pct 32, VOE pct 75, team SF
+2022 SF RB VOE up: WAR pct 32, VOE pct 75, plays 484; runs 7 (EPA +0.27), targets 23 (EPA +0.29)
+    WAR pct with one switch: situation 32, luck 36, seasons 48, shrink 39, pass 48, runs 32, baseline 83; best pair shrink+baseline
+    next: success pct 99, unit without him pct -, WAR pct 34, VOE pct 82, team SF
+2023 SF RB VOE up: WAR pct 34, VOE pct 82, plays 463; runs 5 (EPA -0.38), targets 17 (EPA +0.55)
+    WAR pct with one switch: situation 37, luck 35, seasons 43, shrink 43, pass 43, runs 34, baseline 87; best pair luck+baseline
+    next: success pct 67, unit without him pct -, WAR pct 13, VOE pct 66, team SF
+
+== Kareem Hunt: split 2 of 8 rated seasons
+2023 CLE RB WAR up: WAR pct 74, VOE pct 16, plays 322; runs 135 (EPA -0.04), targets 21 (EPA -0.13)
+    WAR pct with one switch: situation 57, luck 63, seasons 68, shrink 76, pass 66, runs 74, baseline 59; best pair situation+baseline
+    next: success pct 65, unit without him pct 86, WAR pct 84, VOE pct 40, team KC
+2024 KC RB WAR up: WAR pct 84, VOE pct 40, plays 452; runs 200 (EPA +0.01), targets 32 (EPA +0.09)
+    WAR pct with one switch: situation 86, luck 79, seasons 79, shrink 87, pass 81, runs 84, baseline 79; best pair luck+baseline
+    no following season read
+
+== Cooper Kupp: split 2 of 8 rated seasons
+2020 LA WR VOE up: WAR pct 41, VOE pct 83, plays 812; runs 4 (EPA +0.55), targets 124 (EPA +0.23)
+    WAR pct with one switch: situation 42, luck 35, seasons 73, shrink 61, pass 41, runs 49, baseline 49; best pair seasons+shrink
+    next: success pct 96, unit without him pct -, WAR pct 99, VOE pct 100, team LA
+2023 LA WR VOE up: WAR pct 40, VOE pct 79, plays 674; runs 1 (EPA -0.94), targets 95 (EPA +0.10)
+    WAR pct with one switch: situation 35, luck 50, seasons 67, shrink 47, pass 40, runs 34, baseline 43; best pair (under the flag line)
+    next: success pct 18, unit without him pct 62, WAR pct 16, VOE pct 47, team LA
+
+== Evan Engram: split 2 of 8 rated seasons
+2019 NYG TE VOE up: WAR pct 23, VOE pct 79, plays 413; runs 3 (EPA -0.20), targets 68 (EPA +0.05)
+    WAR pct with one switch: situation 35, luck 33, seasons 31, shrink 25, pass 23, runs 20, baseline 33; best pair luck+baseline
+    next: success pct 10, unit without him pct -, WAR pct 4, VOE pct 1, team NYG
+2023 JAX TE VOE up: WAR pct 29, VOE pct 80, plays 870; targets 143 (EPA +0.08)
+    WAR pct with one switch: situation 28, luck 38, seasons 44, shrink 38, pass 29, runs 32, baseline 47; best pair seasons+shrink
+    next: success pct 11, unit without him pct 37, WAR pct 9, VOE pct 65, team JAX
+
+== David Onyemata: split 2 of 8 rated seasons
+2019 NO DL WAR up: WAR pct 78, VOE pct 42, plays 525; sacks+hits 14, passes defended/interceptions 1, tackles for loss (runs) 3
+    WAR pct with one switch: hits 93, situation 78, luck 75, seasons 78, teammates 80, events 53, shrink 78; best pair (under the flag line)
+    next: success pct 74, unit without him pct 98, WAR pct 90, VOE pct 94, team NO
+2021 NO DL WAR up: WAR pct 90, VOE pct 54, plays 401; sacks+hits 13, passes defended/interceptions 0, tackles for loss (runs) 2
+    WAR pct with one switch: hits 98, situation 90, luck 89, seasons 90, teammates 91, events 69, shrink 90; best pair (under the flag line)
+    next: success pct 68, unit without him pct -, WAR pct 66, VOE pct 36, team NO
+
+== Jeffery Simmons: split 2 of 6 rated seasons
+2022 TEN DL VOE up: WAR pct 46, VOE pct 84, plays 777; sacks+hits 22, passes defended/interceptions 7, tackles for loss (runs) 9
+    WAR pct with one switch: hits 22, situation 46, luck 49, seasons 46, teammates 45, events 70, shrink 46; best pair (under the flag line)
+    next: success pct 64, unit without him pct 32, WAR pct 53, VOE pct 66, team TEN
+2024 TEN DL VOE up: WAR pct 33, VOE pct 73, plays 768; sacks+hits 14, passes defended/interceptions 4, tackles for loss (runs) 11
+    WAR pct with one switch: hits 23, situation 32, luck 35, seasons 33, teammates 31, events 58, shrink 33; best pair (under the flag line)
+    no following season read
+
+== Deion Jones: split 4 of 7 rated seasons
+2017 ATL LB VOE up: WAR pct 12, VOE pct 77, plays 946; sacks+hits 1, passes defended/interceptions 13, tackles for loss (runs) 10
+    WAR pct with one switch: hits 52, situation 11, luck 7, seasons 13, teammates 7, events 44, shrink 12; best pair hits+events
+    next: success pct 81, unit without him pct 97, WAR pct 55, VOE pct 86, team ATL
+2018 ATL LB VOE up: WAR pct 55, VOE pct 86, plays 346; sacks+hits 1, passes defended/interceptions 8, tackles for loss (runs) 1
+    WAR pct with one switch: hits 93, situation 53, luck 42, seasons 46, teammates 31, events 72, shrink 55; best pair (under the flag line)
+    next: success pct 19, unit without him pct -, WAR pct 51, VOE pct 45, team ATL
+2022 CLE LB VOE up: WAR pct 33, VOE pct 78, plays 395; sacks+hits 6, passes defended/interceptions 4, tackles for loss (runs) 6
+    WAR pct with one switch: hits 27, situation 30, luck 35, seasons 56, teammates 12, events 68, shrink 33; best pair hits+events
+    next: success pct 77, unit without him pct 40, WAR pct 15, VOE pct 88, team CAR
+2023 CAR LB VOE up: WAR pct 15, VOE pct 88, plays 291; sacks+hits 2, passes defended/interceptions 7, tackles for loss (runs) 4
+    WAR pct with one switch: hits 29, situation 17, luck 17, seasons 26, teammates 8, events 71, shrink 15; best pair hits+events
+    no following season read
+
+== Jordan Poyer: split 5 of 8 rated seasons
+2017 BUF DB VOE up: WAR pct 25, VOE pct 91, plays 976; sacks+hits 4, passes defended/interceptions 18, tackles for loss (runs) 4
+    WAR pct with one switch: hits 25, situation 26, luck 30, seasons 13, teammates 12, events 88, shrink 25; best pair events+shrink
+    next: success pct 72, unit without him pct -, WAR pct 72, VOE pct 78, team BUF
+2019 BUF DB WAR up: WAR pct 78, VOE pct 11, plays 914; sacks+hits 2, passes defended/interceptions 5, tackles for loss (runs) 4
+    WAR pct with one switch: hits 78, situation 83, luck 85, seasons 83, teammates 85, events 19, shrink 78; best pair events+shrink
+    next: success pct 28, unit without him pct -, WAR pct 84, VOE pct 41, team BUF
+2020 BUF DB WAR up: WAR pct 84, VOE pct 41, plays 959; sacks+hits 6, passes defended/interceptions 7, tackles for loss (runs) 4
+    WAR pct with one switch: hits 84, situation 85, luck 90, seasons 56, teammates 93, events 43, shrink 84; best pair events+shrink
+    next: success pct 87, unit without him pct 1, WAR pct 80, VOE pct 94, team BUF
+2023 BUF DB WAR up: WAR pct 95, VOE pct 5, plays 924; sacks+hits 3, passes defended/interceptions 4, tackles for loss (runs) 2
+    WAR pct with one switch: hits 95, situation 96, luck 97, seasons 77, teammates 98, events 10, shrink 95; best pair events+shrink
+    next: success pct 60, unit without him pct 28, WAR pct 95, VOE pct 2, team MIA
+2024 MIA DB WAR up: WAR pct 95, VOE pct 2, plays 903; sacks+hits 1, passes defended/interceptions 3, tackles for loss (runs) 0
+    WAR pct with one switch: hits 95, situation 95, luck 99, seasons 66, teammates 94, events 4, shrink 95; best pair events+shrink
+    no following season read
+
+== Jaire Alexander: split 6 of 7 rated seasons
+2018 GB DB VOE up: WAR pct 41, VOE pct 79, plays 711; sacks+hits 2, passes defended/interceptions 12, tackles for loss (runs) 3
+    WAR pct with one switch: hits 41, situation 39, luck 39, seasons 34, teammates 31, events 76, shrink 41; best pair (under the flag line)
+    next: success pct 39, unit without him pct -, WAR pct 44, VOE pct 88, team GB
+2019 GB DB VOE up: WAR pct 44, VOE pct 88, plays 975; sacks+hits 0, passes defended/interceptions 19, tackles for loss (runs) 2
+    WAR pct with one switch: hits 44, situation 40, luck 41, seasons 66, teammates 43, events 81, shrink 44; best pair events+shrink
+    next: success pct 29, unit without him pct 7, WAR pct 43, VOE pct 81, team GB
+2020 GB DB VOE up: WAR pct 43, VOE pct 81, plays 850; sacks+hits 2, passes defended/interceptions 14, tackles for loss (runs) 2
+    WAR pct with one switch: hits 43, situation 33, luck 39, seasons 36, teammates 51, events 78, shrink 43; best pair (under the flag line)
+    next: success pct 1, unit without him pct 26, WAR pct 25, VOE pct 73, team GB
+2021 GB DB VOE up: WAR pct 25, VOE pct 73, plays 211; sacks+hits 0, passes defended/interceptions 4, tackles for loss (runs) 0
+    WAR pct with one switch: hits 25, situation 18, luck 22, seasons 23, teammates 45, events 82, shrink 25; best pair events+shrink
+    next: success pct 21, unit without him pct 44, WAR pct 6, VOE pct 98, team GB
+2022 GB DB VOE up: WAR pct 6, VOE pct 98, plays 852; sacks+hits 0, passes defended/interceptions 19, tackles for loss (runs) 4
+    WAR pct with one switch: hits 6, situation 5, luck 5, seasons 13, teammates 11, events 96, shrink 6; best pair events+shrink
+    next: success pct 51, unit without him pct 68, WAR pct 19, VOE pct 60, team GB
+2024 GB DB VOE up: WAR pct 47, VOE pct 96, plays 344; sacks+hits 0, passes defended/interceptions 9, tackles for loss (runs) 0
+    WAR pct with one switch: hits 47, situation 55, luck 58, seasons 76, teammates 48, events 97, shrink 47; best pair events+shrink
+    no following season read
+
+== Matthew Stafford: split 1 of 8 rated seasons
+2022 LA QB VOE up: WAR pct 17, VOE pct 72, plays 515; dropbacks 332 (EPA -0.09), runs 7 (EPA -0.01)
+    WAR pct with one switch: situation 15, luck 36, seasons 57, shrink 17, pass 28, runs 21, baseline 17; best pair luck+seasons
+    next: success pct 56, unit without him pct 94, WAR pct 79, VOE pct 75, team LA

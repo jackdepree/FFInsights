@@ -1,0 +1,77 @@
+
+===== side o: 2642 rated player-seasons, 135 flagged (5.1%); with the board's own VOE column (pooled chances) 166
+by position: rated | flagged | WAR up | VOE up | explained (WAR->VOE) | explained (VOE->WAR)
+  QB: 346 | 3 (1%) | 4 | 7 | 100% | 67%
+  RB: 556 | 42 (8%) | 21 | 25 | 100% | 100%
+  WR: 1110 | 45 (4%) | 49 | 37 | 100% | 98%
+  TE: 630 | 45 (7%) | 49 | 33 | 93% | 98%
+  side: explained 97.8% (WAR->VOE), 97.8% (VOE->WAR); a single switch closes half for 71.1%
+average share of the gap, every order (WAR->VOE; VOE->WAR in brackets), by position
+  switch                  QB             RB             WR             TE           side
+  situation        +3% (+5%)      -0% (-6%)      -1% (-1%)      +1% (+1%)      -0% (-2%)
+  luck             +9% (+8%)    +17% (+19%)    +13% (+13%)    +17% (+17%)    +15% (+16%)
+  seasons        +40% (+43%)    +22% (+23%)    +49% (+49%)    +46% (+47%)    +39% (+40%)
+  shrink           +7% (-3%)    +10% (+10%)    +25% (+24%)    +14% (+16%)    +16% (+16%)
+  pass           +29% (+22%)      +6% (+4%)      +0% (-1%)      +0% (-0%)      +3% (+2%)
+  runs             +2% (+4%)      +0% (+0%)      +1% (+3%)      +2% (+2%)      +1% (+2%)
+  baseline       +10% (+21%)    +46% (+51%)    +13% (+13%)    +20% (+17%)    +26% (+26%)
+  forward ladder: situation -0%, luck +14%, seasons +39%, shrink +17%, pass +2%, runs +0%, baseline +28%
+  reverse ladder: baseline +28%, runs +2%, pass -1%, shrink +19%, seasons +36%, luck +8%, situation +9%
+share of flagged whose gap each single switch closes by half: situation 0%, luck 7%, seasons 39%, shrink 10%, pass 1%, runs 3%, baseline 21%
+best one or two switches among the explained: seasons+shrink 28, seasons+baseline 24, luck+seasons 19, shrink+baseline 14, luck+baseline 14, luck+shrink 7, baseline 7, situation+seasons 4, seasons+pass 4, seasons 3
+flagged left unexplained, by position and direction: QB WAR-higher 0, VOE-higher 0, RB WAR-higher 0, VOE-higher 0, WR WAR-higher 0, VOE-higher 0, TE WAR-higher 0, VOE-higher 3
+luck: position | split-half r WAR, VOE | full-season reliability | flag share by luck alone (same truth, independent noise) | observed
+  QB: r +0.50, +0.57 | R 0.67, 0.73 | by luck 9% | observed 1% (correlation observed 0.88, if same truth at most 0.70)
+  RB: r +0.24, +0.25 | R 0.38, 0.40 | by luck 23% | observed 8% (correlation observed 0.72, if same truth at most 0.39)
+  WR: r +0.15, +0.40 | R 0.26, 0.57 | by luck 23% | observed 4% (correlation observed 0.81, if same truth at most 0.39)
+  TE: r +0.14, +0.31 | R 0.24, 0.48 | by luck 25% | observed 7% (correlation observed 0.74, if same truth at most 0.34)
+  flagged: gap keeps its sign in both halves 90% of 134; keeps it next season 77% of 77; still 0.40+ next season 14%
+planted check (made-up VOE = WAR with one switch + noise): share of 20 draws where it comes first; flagged; mean share
+  situation: first in 0/20; flagged about 351; its share +0%; rows it moves 100%
+  luck: first in 19/20; flagged about 377; its share +6%; rows it moves 100%
+  seasons: first in 20/20; flagged about 470; its share +12%; rows it moves 100%
+  shrink: first in 1/20; flagged about 605; its share +4%; rows it moves 100%
+  pass: first in 0/20; flagged about 125; its share +4%; rows it moves 99%
+  runs: first in 0/20; flagged about 330; its share +2%; rows it moves 73%
+  baseline: first in 20/20; flagged about 346; its share +8%; rows it moves 100%
+  without noise: situation flags nobody, luck first (5 flagged), seasons first (27 flagged), shrink flags nobody, pass first (2 flagged), runs first (8 flagged), baseline first (30 flagged)
+
+===== side d: 4709 rated player-seasons, 789 flagged (16.8%); with the board's own VOE column (pooled chances) 789
+by position: rated | flagged | WAR up | VOE up | explained (WAR->VOE) | explained (VOE->WAR)
+  DL: 1596 | 65 (4%) | 59 | 55 | 100% | 100%
+  LB: 1220 | 116 (10%) | 49 | 65 | 100% | 100%
+  DB: 1893 | 608 (32%) | 292 | 277 | 100% | 98%
+  side: explained 100.0% (WAR->VOE), 98.2% (VOE->WAR); a single switch closes half for 96.5%
+average share of the gap, every order (WAR->VOE; VOE->WAR in brackets), by position
+  switch                  DL             LB             DB           side
+  hits           +33% (+54%)    +22% (+39%)      +0% (+0%)     +6% (+10%)
+  situation        +0% (+1%)      +0% (+1%)      +0% (+1%)      +0% (+1%)
+  luck             +2% (+1%)      +1% (+1%)      +1% (+3%)      +1% (+3%)
+  seasons          +0% (+0%)      +5% (+6%)     +9% (+13%)     +8% (+11%)
+  teammates        +0% (+2%)      -1% (+3%)      +1% (+3%)      +1% (+3%)
+  events         +65% (+43%)    +72% (+54%)    +85% (+79%)    +82% (+73%)
+  shrink           +0% (-1%)      +0% (-2%)      +3% (+0%)      +3% (-0%)
+  forward ladder: hits +1%, situation +1%, luck +3%, seasons +14%, teammates +0%, events +73%, shrink +7%
+  reverse ladder: shrink +0%, events +88%, teammates +0%, seasons +0%, luck +0%, situation +0%, hits +12%
+share of flagged whose gap each single switch closes by half: hits 5%, situation 0%, luck 1%, seasons 16%, teammates 1%, events 94%, shrink 0%
+best one or two switches among the explained: events+shrink 572, hits+events 145, events 49, hits+luck 6, hits+teammates 4, hits+situation 4, hits+seasons 3, luck+seasons 2, hits 2, situation+seasons 1
+flagged left unexplained, by position and direction: DL WAR-higher 0, VOE-higher 0, LB WAR-higher 0, VOE-higher 0, DB WAR-higher 0, VOE-higher 0
+luck: position | split-half r WAR, VOE | full-season reliability | flag share by luck alone (same truth, independent noise) | observed
+  DL: r +0.43, +0.35 | R 0.61, 0.51 | by luck 16% | observed 4% (correlation observed 0.78, if same truth at most 0.56)
+  LB: r +0.59, +0.30 | R 0.74, 0.46 | by luck 15% | observed 10% (correlation observed 0.69, if same truth at most 0.59)
+  DB: r +0.23, +0.13 | R 0.37, 0.23 | by luck 26% | observed 32% (correlation observed 0.11, if same truth at most 0.29)
+  flagged: gap keeps its sign in both halves 88% of 787; keeps it next season 76% of 484; still 0.40+ next season 28%
+planted check (made-up VOE = WAR with one switch + noise): share of 20 draws where it comes first; flagged; mean share
+  hits: first in 20/20; flagged about 948; its share +22%; rows it moves 58%
+  situation: first in 0/20; flagged about 263; its share +1%; rows it moves 100%
+  luck: first in 0/20; flagged about 280; its share +3%; rows it moves 100%
+  seasons: first in 20/20; flagged about 539; its share +15%; rows it moves 66%
+  teammates: first in 0/20; flagged about 196; its share +4%; rows it moves 100%
+  events: first in 20/20; flagged about 728; its share +75%; rows it moves 100%
+  shrink: moves nothing on its own, not planted
+  without noise: hits first (552 flagged), situation flags nobody, luck first (2 flagged), seasons first (184 flagged), teammates first (3 flagged), events first (651 flagged), shrink flags nobody
+
+===== both sides: 924 flagged of 7351; explained 99.7%; null copies explain 30%, 32%, 34%, 33%, 30%, 33%, 33%, 31%, 33%, 28%, 33%, 31%, 30%, 31%, 29%, 30%, 32%, 32%, 31% (highest 33.5%)
+claim (60%+ explained and above all 19 null copies): holds
+split both ways in 2+ seasons each: 4; repeat splits: DB VOE up 49, DB WAR up 76, DL VOE up 5, DL WAR up 6, LB VOE up 8, LB WAR up 8, RB VOE up 4, RB WAR up 3, TE VOE up 6, TE WAR up 3, WR VOE up 2, WR WAR up 4
+repeat player-and-direction pairs: 174 seen, against 134 (95th percentile 146) with labels shuffled within position and season

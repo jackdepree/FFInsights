@@ -1,0 +1,6 @@
+rated 7354, flagged 924: DB 608, DL 65, LB 116, QB 3, RB 42, TE 45, WR 45
+  backs' WAR rebuilt from the plays: largest gap 4.9e-04
+offense flagged 135: the replacement level alone closes half for 21%
+offense flagged 135: three pooled seasons alone closes half for 40%
+defense flagged 789: named events with the hits bonus kept close half for 86%; with it dropped too, 100%
+next season: 4589 followed, 686 split; side with WAR 50%; offense 50% of 146, defense 50% of 540, LB 39% of 80

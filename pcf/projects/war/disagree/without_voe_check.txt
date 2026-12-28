@@ -1,0 +1,13 @@
+version 7 rebuilt, largest gap: 2.6506574712925612e-15
+offense, final, by team: +0.049% (90% -0.028 to +0.136)
+offense, final, by season+week: +0.049% (90% -0.048 to +0.150)
+offense, unit alone, by team: +0.049% (90% -0.026 to +0.134)
+offense, unit alone, by season+week: +0.049% (90% -0.052 to +0.152)
+defense, final, by team: -0.475% (90% -0.798 to -0.163)
+defense, final, by season+week: -0.475% (90% -0.785 to -0.144)
+defense, unit alone, by team: -0.024% (90% -0.040 to -0.009)
+defense, unit alone, by season+week: -0.024% (90% -0.038 to -0.010)
+both, final, by team: -0.209% (90% -0.375 to -0.057)
+both, final, by season+week: -0.209% (90% -0.361 to -0.043)
+both, unit alone, by team: +0.011% (90% -0.027 to +0.055)
+both, unit alone, by season+week: +0.011% (90% -0.037 to +0.059)
