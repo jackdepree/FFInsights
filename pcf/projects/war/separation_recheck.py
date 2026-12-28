@@ -2,9 +2,13 @@
 """AFTER THE ANSWER: I1593 rechecked (REVIEW_SPLIT_AND_DATA.md). Needs `without_voe.py` from
 `claude/war-voe-disagreements-12978f` (projects/war/disagree) on the path. About 80 seconds."""
 
-import sys
-import without_voe as Q, polars as pl, numpy as np
-from pcf.experts.war import data as D, ratings as R, project as P, opponent as OPP
+
+import numpy as np
+import polars as pl
+import without_voe as Q
+
+from pcf.experts.war import data as D
+from pcf.experts.war import ratings as R
 
 c = pl.col
 Q.seal()
