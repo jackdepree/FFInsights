@@ -120,3 +120,30 @@ The CEO: "What are our next best options for the autopilot? Where should we poin
 **Added from the CEO's document (2026-12-27, [`war/BLIND_SPOTS.md`](../war/BLIND_SPOTS.md)):** capping any one play at 4 points (I1543, 25%) and leaving out decided plays (I1544, 10%). They share rows, so they go in one batch, the cap first.
 
 **Results (2026-12-27, batch one, on its own branch until merged):** target 1 failed (0.74% worse), target 2 not shown on defense (-0.03%) and can't be seen on offense, target 5's snaps step not shown (-0.18%) and its WAR step can't be seen. Next in line: the cap on one play (I1543) with I1544, then target 3, once the visibility check is fixed ([`REVIEW.md`](REVIEW.md)).
+
+## Make VOE and WAR one system first (a proposal, 2026-12-28)
+
+The CEO: "where can we point the autopilot next? I want to keep focusing on VOE and war models"; "both experts are still kind of scattered. They're not super coherent"; "I still want to explore causal methods, especially at the play level."
+
+**Claude agrees they are scattered.** Known cases:
+- Receivers and runners are priced on different measures: VOE takes a throw apart (completion and yards after the catch over expected), WAR takes the play's whole points.
+- WAR's player values (version 7) and its weekly forecast (version 6's rates) credit a back's catches differently.
+- Replacement level is set two ways inside WAR (F1524), and its sizing step can jump to "no shrinking" (F1523).
+- Half of a quarterback's run goes to nobody, and linemen and defenders are paid through a second method that sees the same plays again.
+- 160 of the 1,154 players on WAR's 2024 board carry a flag that VOE disagrees.
+
+**The record says small forecast columns are the wrong target.** Autopilot cards so far: 25, of which 9 could be answered and 2 passed. The gains came from missing football (the opponent, the quarterback's seat).
+
+| Order | Work | Who | Why |
+|---|---|---|---|
+| 1 | **Balance the books (I1546):** code follows every play's points through VOE and WAR and lists what is paid twice, paid to nobody, or priced two ways | The autopilot | Exact answers, no luck in them, so nothing ends as "can't see it" |
+| 2 | **A second debate, one question:** what should VOE and WAR each mean, and how is one play shared among the men on it? Both sides get the books first | Two Sonnet sessions, Opus judges | The first debate's wins were accounting: backs' catches (now version 7) and the faults F1523 and F1524. It found no shown forecast gain |
+| 3 | **The play-level causal scoreboard (I1547):** when a man leaves the field, does his own job's result drop by what his value says? | The autopilot's on/off cards | The design that has worked (F1190); it judges VOE and WAR on the same test |
+
+**Then** the cap on one play (I1543) with I1544, and WAR's biggest misses again. Before any forecast card: the visibility check gets its fix ([`REVIEW.md`](REVIEW.md)).
+
+**Causal methods, by record.** Worked: the same man on and off in the same game (F1190), a missing quarterback against matched games (F633). Couldn't see the sizes we expect: double machine learning, causal forests, the wide search (they see about three times that size). Points a play were too noisy for corners, linemen and backs (I1294, I1296, I1298), so I1547 uses each job's own result.
+
+**Audits.** Worth it: they caught odds set too high, a visibility check that flatters, and cards run before they were committed. Next one after two more batches, not after each.
+
+**Nothing here is started.**
