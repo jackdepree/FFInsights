@@ -54,3 +54,24 @@ A mend is a stated convention applied in a scratch copy only. Where it needs a f
 
 ## The flags
 Each flagged player on the 2024 board is put in one bin, by the first step that clears the flag: VOE has no value at his position; mending the breaks; putting both numbers on one definition. A flag that survives is a difference in the evidence about the player.
+
+## Amendment, 2026-12-28 (after the first counts)
+**The CEO, relayed by the strategy chat:** "I want them to be distinct, but both aimed at the same thing ... I want their measures and their calculations and their assumptions to be slightly different so that they're coming at the same problem from a different angle."
+
+**Seen by then:** every count, mend and flag result of commit `5e93a960`, including that I1546 held on `war_season` and that the flags rose from 155 to 212.
+
+**The sort.** Every VOE-against-WAR difference is one of:
+- **(a) chosen:** a brief, decision or code comment gives a reason for it;
+- **(b) accidental:** no reason found;
+- **(c) a fault inside one model:** points paid twice or to nobody, or two rules in the same model. A reason written down does not turn a double payment into (a) unless it says the model means to pay it twice.
+
+A difference is not a break by itself. Only (c) is.
+
+**What changes.**
+- The mended boards mend (c) only. Nothing is mended to bring the models closer: not VOE's price, its quarterback runs or its replacement level.
+- "One price" and "one rule" in "Balanced" above now apply **inside** each model, not between them.
+- The price option on WAR's board stays only as a labelled what-if, not a mend.
+- The flags are re-sorted: no VOE value; cleared by mending (c); stands. Among those standing, the old "one replacement rule" step is reported as a difference of definition, not a mend.
+- Every place where one model reads the other's output is listed.
+
+**I1546's reading does not change:** every mend in the table above is on WAR and is (c).
