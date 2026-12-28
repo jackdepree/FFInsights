@@ -7,7 +7,7 @@
 ## The CEO's splits (H405, H406)
 > "On a deep ball into tight coverage, split the credit roughly 55% to the quarterback and 45% to the receiver as a baseline, then shift the share based on ball placement versus catch difficulty. On a short catch taken 40 yards, assign roughly 65% of the credit to the receiver, 20% to the play design (and downfield blockers), and 15% to the quarterback as a baseline, then adjust based on whether the play succeeded through scheme space or individual tackle-breaking."
 
-**Neither is tested until the CEO's confidence is written in its row.** Until then they may be used only as one fixed candidate in the design, not scored on their own.
+**The CEO's confidence (2026-12-28, before any test): H405 25%, H406 40%.** Both can be tested once the rules are settled.
 
 ## What we want
 1. The shares of one pass always add up to the whole play: passer, receiver, and a third part for the design, the blockers and luck.
