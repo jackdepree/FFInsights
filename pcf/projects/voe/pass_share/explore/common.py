@@ -197,12 +197,14 @@ def shares(var: dict) -> dict:
 
 # ---------------------------------------------------------------- planting
 def shuffle_games(values: np.ndarray, game: np.ndarray, rng) -> np.ndarray:
-    """Noise in whole team-games: the games' blocks of values, in a random order, poured back into
-    the plays in place. `values` rows must be grouped by `game` (sorted plays are)."""
-    starts = np.flatnonzero(np.r_[True, game[1:] != game[:-1]])
-    blocks = np.split(np.arange(len(values)), starts[1:])
-    order = rng.permutation(len(blocks))
-    return values[np.concatenate([blocks[i] for i in order])]
+    """Noise in whole team-games: each team-game's block of values, the blocks in a random order,
+    poured back into the plays team-game by team-game (the rows need not be grouped)."""
+    index = np.argsort(game, kind="stable")
+    g = game[index]
+    blocks = np.split(index, np.flatnonzero(g[1:] != g[:-1]) + 1)
+    out = np.empty_like(values)
+    out[index] = values[np.concatenate([blocks[i] for i in rng.permutation(len(blocks))])]
+    return out
 
 
 def effects(d: Design, var: dict, rng) -> np.ndarray:
