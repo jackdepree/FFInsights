@@ -269,3 +269,30 @@ Decision 0150. Rules and odds: [`V8_RULES.md`](V8_RULES.md). Run `87e1a3b2d8f445
 **The case against switching it in:** the defense forecast is worse on the test seasons (mostly 2021) and clearly worse on 2018-19, and nothing replaces what VOE added. What it buys is two models that don't read each other, which no forecast score measures.
 
 **Unverified:** why VOE helps 2021 so much; whether the thin-season explanation holds (I1640); the 2025 vault (closed). The play tables WAR reads differ from today's download (F1637).
+
+## Holding the opponent step back on few seasons (I1640, 2026-12-28): fails
+
+Rules and odds, committed first: [`I1640_RULES.md`](I1640_RULES.md). Code [`i1640.py`](i1640.py), separate rebuild [`i1640_rebuild.py`](i1640_rebuild.py). One formula: the step's opponent part counts S / (S + K), S the earlier seasons, K chosen on earlier seasons (2019: K = 1, fixed). **2019 and 2021 suggested the fix,** so anything they carry is weaker proof than usual. Nothing is changed in the package.
+
+**Defense** (share of squared error removed, teams resampled, 90%; negative is worse):
+
+| Seasons | v8 held against v7 (decision) | v8 held against v8 | v7 held against v7 |
+|---|---|---|---|
+| 2018 | +0.25% (-0.24 to +0.73) | no change | no change |
+| 2019 | -0.28% (-0.86 to +0.34) | +2.83% (+0.61 to +5.07) | -1.05% (-2.43 to +0.43) |
+| 2020 | **-2.13% (-3.44 to -0.97)** | -1.87% (-3.16 to -0.76) | -0.00% |
+| 2021 | -1.66% (-2.54 to -0.81) | +0.26% (-0.41 to +0.99) | -0.00% |
+| 2022 | +0.23% (-0.35 to +0.82) | +0.33% (-0.17 to +0.85) | -0.00% |
+| 2023 | -0.48% (-0.88 to -0.08) | -0.43% (-0.90 to +0.02) | -0.00% |
+| 2024 | -0.32% (-0.70 to +0.05) | -0.48% (-0.81 to -0.18) | +0.00% |
+| 2018-19 | -0.02% (-0.40 to +0.39) | +1.44% (+0.31 to +2.58) | -0.52% (-1.22 to +0.21) |
+| **2020-24** | **-0.91% (-1.28 to -0.56)** | -0.44% (-0.70 to -0.18) | -0.00% |
+| 2019-24 | -0.80% (-1.10 to -0.50) | +0.19% (-0.24 to +0.61) | -0.20% (-0.46 to +0.08) |
+
+- **It fails.** 2018-19 is no longer clearly worse than version 7, but 2020-24 goes from -0.48% to -0.91%.
+- **Against version 8 the test can't see it:** a planted +0.3% was found in 22% of worlds on 2019-24 (10% on 2018-19, 50% on 2020-24; nothing planted: 5-7%). The middle is +0.19%.
+- **Why 2020 is worse:** its K was chosen on 2019 alone, where holding back pays, and 2020 wanted the full weight. Later seasons still chose K = 0.5.
+- **The gain isn't general:** on version 7 the same formula chooses K = 0 from 2020 (no change) and loses in the middle in 2019.
+- **Offense** is version 8's, untouched by this (not clearly worse than version 7 in 2018-19 or 2020-24).
+- **Rebuild:** the forecasts match to 2e-15; the intervals match to 0.04 of a point (its own resampling).
+- **Claude's odds:** passes 15%: failed. Beats version 8 on 2019-24, 35%: not shown (size inside the range). 2018-19 no longer clearly worse, 45%: held. 2020-24 no longer clearly worse, 20%: failed (size outside the range). Plant found 60%+, 35%: it wasn't. Version 7 gains as much, 25%: it didn't.

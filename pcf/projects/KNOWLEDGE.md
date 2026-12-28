@@ -751,5 +751,5 @@ Pay as a second opinion on who plays, and a contract forecaster ([`RESULTS.md`](
 | `war#F1636` | The opponent step's weight is too strong when learned from few seasons | suggestive | [`RESULTS.md`](war/RESULTS.md) |
 | `war#F1637` | The play table's EPA differs from today's download on nearly every play | strong | [`v8_rebuild.py`](war/v8_rebuild.py) |
 
-- **Don't redo:** a small stand-in for VOE (I1598).
+- **Don't redo:** a small stand-in for VOE (I1598); holding the opponent weight back as S / (S + K) (I1640, F1638: 2020-24 gets worse).
 - **Watch:** check a removed input on the seasons before the test window too; the research script measured only 2020-24.

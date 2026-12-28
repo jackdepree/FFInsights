@@ -11,3 +11,5 @@
 5. **A gap of exactly 40 percentile points is flagged:** it is rounded first (in floats it came to 0.39999999999999997). One player on the 2024 board.
 6. **`downstream.py` runs its two VOE comparisons only where the run has `Pv`.**
 7. **The board is `build/board_2024_v5.csv`, the same under 7 and 8** (the setting moves no player value). `board_2024_v4.csv`, as version 7 first shipped, is untouched.
+
+One repair was tried and failed (I1640, F1638): holding the opponent step's weight back on few seasons closes 2018-19 but leaves 2020-24 0.91% worse than version 7. Nothing in the package changed for it.
