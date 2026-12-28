@@ -51,3 +51,8 @@ The sessions may add their own causal ideas, at most two each.
 - Show passers, receivers, tight ends and backs apart; show each season; show men who changed teams.
 - One try each. A second look after seeing the result is labelled as one.
 - Nothing in `src/` changes, and nothing is merged or pushed.
+
+## What depends on VOE (the build chat's search, checked here, 2026-12-28)
+- **`player_opportunity/season.py` runs VOE's own code** (`epa_xn`, `value`, the `K` constants) and reads its cached `plays.parquet`. So a new VOE version **adds new functions and constants beside the old ones**, and leaves that cache alone. Otherwise player-opportunity's numbers change without anyone noticing.
+- **WAR reads VOE's saved values** (`voe/job_values`). A new VOE version reaches WAR only when WAR is pointed at it.
+- By the build chat's search, no other shipped build reads VOE's saved values.
