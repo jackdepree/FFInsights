@@ -147,3 +147,5 @@ The CEO: "where can we point the autopilot next? I want to keep focusing on VOE 
 **Audits.** Worth it: they caught odds set too high, a visibility check that flatters, and cards run before they were committed. Next one after two more batches, not after each.
 
 **Nothing here is started.**
+
+**Changed by the CEO the same day:** VOE and WAR stay **distinct**, two angles on one question ([`war/TWO_ANGLES.md`](../war/TWO_ANGLES.md)). Step 1 (started 2026-12-28) sorts each difference into chosen or accidental; the debate asks which differences to keep; I1548 joins after it. For more data: real older seasons first, filled-in numbers second (I1549).
