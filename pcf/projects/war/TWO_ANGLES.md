@@ -25,7 +25,7 @@ QB 0.87, WR 0.79, RB 0.72, TE 0.72; DL 0.24, LB 0.21, DB 0.12. **No number for t
 On offense they mostly agree. On defense they barely do: either two useful views or two noisy ones. This can't say which.
 
 ## They aren't independent yet
-WAR's weekly forecast reads VOE's values as an input. Leaving them out changes nothing (-0.03%, -0.14 to +0.09, F1170). So VOE can come out of WAR at no cost seen, and the two become a fair check on each other. Needs the CEO's word.
+WAR's weekly forecast reads VOE's values as an input. Leaving them out changes nothing (-0.03%, -0.14 to +0.09, F1170). So VOE can come out of WAR at no cost seen, and the two become a fair check on each other. **The CEO, 2026-12-28: "I think we can separate them, and I think it's a good idea"** (I1593).
 
 ## Using both
 1. **Agreement as confidence (I1548):** trust a rating more when both say it.
@@ -40,3 +40,9 @@ WAR's weekly forecast reads VOE's values as an input. Leaving them out changes n
 - **Real older plays help:** 1999-2015 cut one range by 47% (I1540). Going from 9 seasons to 26 narrows a range by about 40% by plain counting; the real cut depends on the question. It only works for questions that need no lineup.
 - **Outside downloads** work the way the CEO describes, if they hold real observations we lack and overlap our seasons, so we can check them. None found free for before 2016. The Kaggle 2004-2019 set was reopened today: its snap counts start in 2014 (by game number), so it adds nothing.
 - **Best order:** reopen the "couldn't tell" pile with 1999-2015; then filled-in pressure for 2006-2015 (I1549); then college data (approved source), which adds real players and moves.
+
+# Next: learn from the disagreements (the CEO, 2026-12-28)
+
+"War might say that they're positive and VOE might say they're negative. Let's do a deep dive into their disagreements and why these players happen to disagree, and maybe not how we can reconcile the difference, but how can we learn and improve the models based on these differences. I think that would be a good spot for autopilot to go next."
+
+Why they split (I1594), who turns out right (I1595), and what each model should learn, without pulling them together.
