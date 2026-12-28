@@ -900,3 +900,7 @@ College movers keep less in receiving and defense and about the same in rushing 
 | Tackles-for-loss share | 0.16 / 0.35 | 0.26 / 0.39 |
 | Sack share | 0.14 / 0.30 | 0.43 / 0.46 |
 | Passes-defended share | 0.13 / 0.29 | 0.32 / 0.40 |
+**Outcome-distributions measures** (exploration, 2026-12-21): per **player**. Week r is the split-half within a player-season, season r his next season. 90% intervals resample players' seasons.
+| Script hedge size, WR and TE | outcome-distributions (H279) | How much more his efficiency than his targets rises as his team plays better | -0.01 (-0.04 to 0.03) | 0.06 (0.00 to 0.11) | noise | No: -0.01% of the range score | True of the average receiver, owned by none; backs 0.02 and -0.04 |
+| Miss size, WR | outcome-distributions | His miss from the projection divided by the width of his range | 0.29 (0.22 to 0.36) | 0.20 (0.08 to 0.32) | trait | No: past spread doesn't improve his range (I996) | RB 0.26 (0.17 to 0.35), next season 0.19 (-0.00 to 0.36); QB 0.28 (0.06 to 0.46), 0.13 (-0.26 to 0.42) |
+| Miss size, TE | outcome-distributions | The same | 0.02 (-0.09 to 0.12) | 0.07 (-0.08 to 0.23) | noise | Not tested apart | |

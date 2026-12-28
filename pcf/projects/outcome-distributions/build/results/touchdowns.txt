@@ -1,0 +1,5 @@
+RB: salary removes 9.98% of Brier score (shuffled +0.01%); touchdown rate ranks 1-6 0.536, 13-30 0.355, ratio 0.66
+WR: salary removes 6.47% of Brier score (shuffled -0.01%); touchdown rate ranks 1-6 0.407, 13-30 0.321, ratio 0.79
+TE: salary removes 3.67% of Brier score (shuffled -0.11%); touchdown rate ranks 1-6 0.339, 13-30 0.204, ratio 0.60
+TE minus RB: -6.32 points of Brier score removed (-7.76 to -4.96)
+TE minus WR: -2.80 points of Brier score removed (-4.04 to -1.50)

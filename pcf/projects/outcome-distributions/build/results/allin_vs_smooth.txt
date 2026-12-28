@@ -1,0 +1,4 @@
+lasso 2020-21 all-in vs smooth, every listed player: -3.69% (-4.43 to -2.96), rows 15450, by season {2020: -4.42, 2021: -3.11}, cover all-in 0.802 smooth 0.829
+lasso all all-in vs smooth, every listed player: -2.77% (-3.33 to -2.21), rows 41314, by season {2020: -4.42, 2021: -3.11, 2022: -4.27, 2023: -1.55, 2024: -0.75}, cover all-in 0.809 smooth 0.837
+ecr_blend 2020-21 all-in vs smooth, every listed player: +1.19% (+0.01 to +2.58), rows 4428, by season {2021: 1.19}, cover all-in 0.802 smooth 0.820
+ecr_blend all all-in vs smooth, every listed player: +0.78% (+0.28 to +1.28), rows 20990, by season {2021: 1.19, 2022: 0.72, 2023: 0.83, 2024: 0.4}, cover all-in 0.810 smooth 0.837

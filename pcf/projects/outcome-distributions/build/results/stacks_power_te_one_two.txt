@@ -1,0 +1,23 @@
+H286: 131 weeks, 200 worlds per shock
+  H286 cheap minus expensive shock 0: true effect   +0.4%, interval above zero in   4% of worlds, below in   4%, half-width 19.4%
+  H286 cheap against its own swap shock 0: true effect   +0.6%, interval above zero in   4% of worlds, below in   6%, half-width 9.5%
+  H286 cheap minus expensive shock 2: true effect   +2.4%, interval above zero in   6% of worlds, below in   4%, half-width 19.9%
+  H286 cheap against its own swap shock 2: true effect   +3.2%, interval above zero in  12% of worlds, below in   2%, half-width 9.8%
+  H286 cheap minus expensive shock 4: true effect   +8.4%, interval above zero in  16% of worlds, below in   0%, half-width 21.6%
+  H286 cheap against its own swap shock 4: true effect  +10.6%, interval above zero in  48% of worlds, below in   0%, half-width 10.9%
+  H286 cheap minus expensive shock 6: true effect  +18.0%, interval above zero in  30% of worlds, below in   0%, half-width 24.2%
+  H286 cheap against its own swap shock 6: true effect  +22.4%, interval above zero in  91% of worlds, below in   0%, half-width 13.0%
+  H286 cheap minus expensive shock 8: true effect  +30.1%, interval above zero in  54% of worlds, below in   0%, half-width 27.6%
+  H286 cheap against its own swap shock 8: true effect  +37.6%, interval above zero in  98% of worlds, below in   0%, half-width 15.9%
+matched swap, QB + one: 131 weeks, 200 worlds per shock
+  QB+one top1 shock 0: true effect   -0.1%, interval above zero in   3% of worlds, below in   8%, half-width 3.2%
+  QB+one top1 shock 2: true effect   +3.1%, interval above zero in  46% of worlds, below in   0%, half-width 3.3%
+  QB+one top1 shock 4: true effect  +12.1%, interval above zero in 100% of worlds, below in   0%, half-width 3.7%
+  QB+one top1 shock 6: true effect  +25.5%, interval above zero in 100% of worlds, below in   0%, half-width 4.3%
+  QB+one top1 shock 8: true effect  +41.3%, interval above zero in 100% of worlds, below in   0%, half-width 5.0%
+matched swap, QB + two: 131 weeks, 200 worlds per shock
+  QB+two top1 shock 0: true effect   +0.3%, interval above zero in   6% of worlds, below in   4%, half-width 7.8%
+  QB+two top1 shock 2: true effect   +9.9%, interval above zero in  57% of worlds, below in   0%, half-width 8.5%
+  QB+two top1 shock 4: true effect  +38.5%, interval above zero in 100% of worlds, below in   0%, half-width 10.9%
+  QB+two top1 shock 6: true effect  +84.3%, interval above zero in 100% of worlds, below in   0%, half-width 15.0%
+  QB+two top1 shock 8: true effect +142.9%, interval above zero in 100% of worlds, below in   0%, half-width 20.3%
