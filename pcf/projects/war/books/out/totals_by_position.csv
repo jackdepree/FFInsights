@@ -1,0 +1,217 @@
+grp,before,after,change,mend,value
+DB,12.0477,12.0477,0.0000,one share a target (war_forward only),war_season
+DL,38.3612,38.8069,0.4457,one share a target (war_forward only),war_season
+LB,35.2955,35.6700,0.3745,one share a target (war_forward only),war_season
+OL,11.4872,11.4872,0.0000,one share a target (war_forward only),war_season
+QB,45.3778,45.3778,0.0000,one share a target (war_forward only),war_season
+RB,37.0810,37.0810,0.0000,one share a target (war_forward only),war_season
+TE,4.7647,4.7647,0.0000,one share a target (war_forward only),war_season
+WR,12.3300,12.3300,0.0000,one share a target (war_forward only),war_season
+DB,9.9847,10.2813,0.2966,one share a target (war_forward only),war_forward
+DL,38.2345,38.7081,0.4736,one share a target (war_forward only),war_forward
+LB,36.6547,36.7720,0.1174,one share a target (war_forward only),war_forward
+OL,14.3012,14.6044,0.3032,one share a target (war_forward only),war_forward
+QB,16.9489,17.0428,0.0939,one share a target (war_forward only),war_forward
+RB,15.1862,15.3653,0.1791,one share a target (war_forward only),war_forward
+TE,6.0928,5.4782,-0.6146,one share a target (war_forward only),war_forward
+WR,2.0732,3.1029,1.0296,one share a target (war_forward only),war_forward
+DB,12.0477,12.0477,0.0000,quarterback keeps half his run (war_forward; war_season has it),war_season
+DL,38.3612,38.3921,0.0309,quarterback keeps half his run (war_forward; war_season has it),war_season
+LB,35.2955,35.3214,0.0259,quarterback keeps half his run (war_forward; war_season has it),war_season
+OL,11.4872,11.4872,0.0000,quarterback keeps half his run (war_forward; war_season has it),war_season
+QB,45.3778,45.3778,0.0000,quarterback keeps half his run (war_forward; war_season has it),war_season
+RB,37.0810,37.0810,0.0000,quarterback keeps half his run (war_forward; war_season has it),war_season
+TE,4.7647,4.7647,0.0000,quarterback keeps half his run (war_forward; war_season has it),war_season
+WR,12.3300,12.3300,0.0000,quarterback keeps half his run (war_forward; war_season has it),war_season
+DB,9.9847,10.0078,0.0231,quarterback keeps half his run (war_forward; war_season has it),war_forward
+DL,38.2345,38.2677,0.0332,quarterback keeps half his run (war_forward; war_season has it),war_forward
+LB,36.6547,36.6596,0.0049,quarterback keeps half his run (war_forward; war_season has it),war_forward
+OL,14.3012,13.9465,-0.3547,quarterback keeps half his run (war_forward; war_season has it),war_forward
+QB,16.9489,21.7085,4.7595,quarterback keeps half his run (war_forward; war_season has it),war_forward
+RB,15.1862,15.1309,-0.0553,quarterback keeps half his run (war_forward; war_season has it),war_forward
+TE,6.0928,5.9607,-0.1320,quarterback keeps half his run (war_forward; war_season has it),war_forward
+WR,2.0732,2.0579,-0.0153,quarterback keeps half his run (war_forward; war_season has it),war_forward
+DB,12.0477,12.0477,0.0000,"other runners paid (receivers, tight ends)",war_season
+DL,38.3612,38.3252,-0.0360,"other runners paid (receivers, tight ends)",war_season
+LB,35.2955,35.2652,-0.0303,"other runners paid (receivers, tight ends)",war_season
+OL,11.4872,11.4872,0.0000,"other runners paid (receivers, tight ends)",war_season
+QB,45.3778,45.3778,0.0000,"other runners paid (receivers, tight ends)",war_season
+RB,37.0810,37.0810,0.0000,"other runners paid (receivers, tight ends)",war_season
+TE,4.7647,6.9134,2.1487,"other runners paid (receivers, tight ends)",war_season
+WR,12.3300,10.1824,-2.1476,"other runners paid (receivers, tight ends)",war_season
+DB,9.9847,9.9572,-0.0275,"other runners paid (receivers, tight ends)",war_forward
+DL,38.2345,38.1956,-0.0389,"other runners paid (receivers, tight ends)",war_forward
+LB,36.6547,36.6498,-0.0049,"other runners paid (receivers, tight ends)",war_forward
+OL,14.3012,14.4645,0.1633,"other runners paid (receivers, tight ends)",war_forward
+QB,16.9489,16.9300,-0.0190,"other runners paid (receivers, tight ends)",war_forward
+RB,15.1862,15.1834,-0.0028,"other runners paid (receivers, tight ends)",war_forward
+TE,6.0928,7.1985,1.1058,"other runners paid (receivers, tight ends)",war_forward
+WR,2.0732,1.6085,-0.4647,"other runners paid (receivers, tight ends)",war_forward
+DB,12.0477,12.0477,0.0000,aborted snaps to the team,war_season
+DL,38.3612,38.3504,-0.0109,aborted snaps to the team,war_season
+LB,35.2955,35.2863,-0.0091,aborted snaps to the team,war_season
+OL,11.4872,11.4872,0.0000,aborted snaps to the team,war_season
+QB,45.3778,45.3807,0.0028,aborted snaps to the team,war_season
+RB,37.0810,37.1619,0.0809,aborted snaps to the team,war_season
+TE,4.7647,4.7647,0.0000,aborted snaps to the team,war_season
+WR,12.3300,12.3508,0.0208,aborted snaps to the team,war_season
+DB,9.9847,9.9765,-0.0082,aborted snaps to the team,war_forward
+DL,38.2345,38.2228,-0.0117,aborted snaps to the team,war_forward
+LB,36.6547,36.6531,-0.0016,aborted snaps to the team,war_forward
+OL,14.3012,14.3808,0.0796,aborted snaps to the team,war_forward
+QB,16.9489,17.0121,0.0631,aborted snaps to the team,war_forward
+RB,15.1862,15.0010,-0.1853,aborted snaps to the team,war_forward
+TE,6.0928,6.0531,-0.0397,aborted snaps to the team,war_forward
+WR,2.0732,2.1053,0.0321,aborted snaps to the team,war_forward
+DB,12.0477,12.0477,0.0000,no hits bonus on top of plus-minus,war_season
+DL,38.3612,3.9429,-34.4183,no hits bonus on top of plus-minus,war_season
+LB,35.2955,6.3713,-28.9242,no hits bonus on top of plus-minus,war_season
+OL,11.4872,11.4872,0.0000,no hits bonus on top of plus-minus,war_season
+QB,45.3778,45.3778,0.0000,no hits bonus on top of plus-minus,war_season
+RB,37.0810,37.0810,0.0000,no hits bonus on top of plus-minus,war_season
+TE,4.7647,4.7647,0.0000,no hits bonus on top of plus-minus,war_season
+WR,12.3300,12.3300,0.0000,no hits bonus on top of plus-minus,war_season
+DB,9.9847,10.7398,0.7551,no hits bonus on top of plus-minus,war_forward
+DL,38.2345,4.6226,-33.6119,no hits bonus on top of plus-minus,war_forward
+LB,36.6547,7.5100,-29.1447,no hits bonus on top of plus-minus,war_forward
+OL,14.3012,14.4720,0.1708,no hits bonus on top of plus-minus,war_forward
+QB,16.9489,16.8374,-0.1116,no hits bonus on top of plus-minus,war_forward
+RB,15.1862,14.9867,-0.1995,no hits bonus on top of plus-minus,war_forward
+TE,6.0928,6.0362,-0.0566,no hits bonus on top of plus-minus,war_forward
+WR,2.0732,1.9844,-0.0888,no hits bonus on top of plus-minus,war_forward
+DB,12.0477,12.0477,0.0000,one replacement rule: per share of a touch,war_season
+DL,38.3612,38.3612,0.0000,one replacement rule: per share of a touch,war_season
+LB,35.2955,35.2955,0.0000,one replacement rule: per share of a touch,war_season
+OL,11.4872,11.4872,0.0000,one replacement rule: per share of a touch,war_season
+QB,45.3778,46.4435,1.0657,one replacement rule: per share of a touch,war_season
+RB,37.0810,37.0810,0.0000,one replacement rule: per share of a touch,war_season
+TE,4.7647,4.7647,0.0000,one replacement rule: per share of a touch,war_season
+WR,12.3300,12.3300,0.0000,one replacement rule: per share of a touch,war_season
+DB,9.9847,9.9847,0.0000,one replacement rule: per share of a touch,war_forward
+DL,38.2345,38.2345,0.0000,one replacement rule: per share of a touch,war_forward
+LB,36.6547,36.6547,0.0000,one replacement rule: per share of a touch,war_forward
+OL,14.3012,14.3012,0.0000,one replacement rule: per share of a touch,war_forward
+QB,16.9489,16.9489,0.0000,one replacement rule: per share of a touch,war_forward
+RB,15.1862,15.1862,0.0000,one replacement rule: per share of a touch,war_forward
+TE,6.0928,6.0928,0.0000,one replacement rule: per share of a touch,war_forward
+WR,2.0732,2.0732,0.0000,one replacement rule: per share of a touch,war_forward
+DB,12.0477,12.0477,0.0000,ALL MENDS (the reading),war_season
+DL,38.3612,3.9429,-34.4183,ALL MENDS (the reading),war_season
+LB,35.2955,6.3713,-28.9242,ALL MENDS (the reading),war_season
+OL,11.4872,11.4872,0.0000,ALL MENDS (the reading),war_season
+QB,45.3778,46.4466,1.0688,ALL MENDS (the reading),war_season
+RB,37.0810,37.1619,0.0809,ALL MENDS (the reading),war_season
+TE,4.7647,6.8832,2.1185,ALL MENDS (the reading),war_season
+WR,12.3300,10.0211,-2.3089,ALL MENDS (the reading),war_season
+DB,9.9847,10.8612,0.8765,ALL MENDS (the reading),war_forward
+DL,38.2345,4.5183,-33.7162,ALL MENDS (the reading),war_forward
+LB,36.6547,7.3641,-29.2906,ALL MENDS (the reading),war_forward
+OL,14.3012,15.2748,0.9736,ALL MENDS (the reading),war_forward
+QB,16.9489,17.3923,0.4434,ALL MENDS (the reading),war_forward
+RB,15.1862,14.8517,-0.3345,ALL MENDS (the reading),war_forward
+TE,6.0928,7.4362,1.3434,ALL MENDS (the reading),war_forward
+WR,2.0732,1.6035,-0.4697,ALL MENDS (the reading),war_forward
+DB,12.0477,12.0477,0.0000,QB run: all his,war_season
+DL,38.3612,3.9429,-34.4183,QB run: all his,war_season
+LB,35.2955,6.3713,-28.9242,QB run: all his,war_season
+OL,11.4872,11.4872,0.0000,QB run: all his,war_season
+QB,45.3778,50.8239,5.4460,QB run: all his,war_season
+RB,37.0810,37.1619,0.0809,QB run: all his,war_season
+TE,4.7647,6.8832,2.1185,QB run: all his,war_season
+WR,12.3300,10.0211,-2.3089,QB run: all his,war_season
+DB,9.9847,10.8186,0.8339,QB run: all his,war_forward
+DL,38.2345,4.5533,-33.6812,QB run: all his,war_forward
+LB,36.6547,7.4140,-29.2407,QB run: all his,war_forward
+OL,14.3012,15.8781,1.5770,QB run: all his,war_forward
+QB,16.9489,16.5956,-0.3533,QB run: all his,war_forward
+RB,15.1862,14.8948,-0.2915,QB run: all his,war_forward
+TE,6.0928,7.5529,1.4601,QB run: all his,war_forward
+WR,2.0732,1.6568,-0.4164,QB run: all his,war_forward
+DB,12.0477,12.0477,0.0000,pass split: passer 0.62 (split.py's repeat share),war_season
+DL,38.3612,3.9429,-34.4183,pass split: passer 0.62 (split.py's repeat share),war_season
+LB,35.2955,6.3713,-28.9242,pass split: passer 0.62 (split.py's repeat share),war_season
+OL,11.4872,11.4872,0.0000,pass split: passer 0.62 (split.py's repeat share),war_season
+QB,45.3778,54.0744,8.6966,pass split: passer 0.62 (split.py's repeat share),war_season
+RB,37.0810,37.1619,0.0809,pass split: passer 0.62 (split.py's repeat share),war_season
+TE,4.7647,5.6938,0.9291,pass split: passer 0.62 (split.py's repeat share),war_season
+WR,12.3300,7.9658,-4.3642,pass split: passer 0.62 (split.py's repeat share),war_season
+DB,9.9847,10.8171,0.8324,pass split: passer 0.62 (split.py's repeat share),war_forward
+DL,38.2345,4.5545,-33.6800,pass split: passer 0.62 (split.py's repeat share),war_forward
+LB,36.6547,7.4157,-29.2390,pass split: passer 0.62 (split.py's repeat share),war_forward
+OL,14.3012,15.1681,0.8669,pass split: passer 0.62 (split.py's repeat share),war_forward
+QB,16.9489,18.8354,1.8865,pass split: passer 0.62 (split.py's repeat share),war_forward
+RB,15.1862,14.8497,-0.3365,pass split: passer 0.62 (split.py's repeat share),war_forward
+TE,6.0928,7.1694,1.0766,pass split: passer 0.62 (split.py's repeat share),war_forward
+WR,2.0732,1.3855,-0.6878,pass split: passer 0.62 (split.py's repeat share),war_forward
+DB,12.0477,12.0477,0.0000,price: VOE's smoothed EPA over situation,war_season
+DL,38.3612,3.9429,-34.4183,price: VOE's smoothed EPA over situation,war_season
+LB,35.2955,6.3713,-28.9242,price: VOE's smoothed EPA over situation,war_season
+OL,11.4872,11.4872,0.0000,price: VOE's smoothed EPA over situation,war_season
+QB,45.3778,36.6298,-8.7480,price: VOE's smoothed EPA over situation,war_season
+RB,37.0810,28.1447,-8.9363,price: VOE's smoothed EPA over situation,war_season
+TE,4.7647,5.7647,1.0000,price: VOE's smoothed EPA over situation,war_season
+WR,12.3300,11.3148,-1.0152,price: VOE's smoothed EPA over situation,war_season
+DB,9.9847,10.8030,0.8183,price: VOE's smoothed EPA over situation,war_forward
+DL,38.2345,4.5665,-33.6680,price: VOE's smoothed EPA over situation,war_forward
+LB,36.6547,7.4326,-29.2221,price: VOE's smoothed EPA over situation,war_forward
+OL,14.3012,17.4160,3.1148,price: VOE's smoothed EPA over situation,war_forward
+QB,16.9489,12.3717,-4.5773,price: VOE's smoothed EPA over situation,war_forward
+RB,15.1862,10.9135,-4.2727,price: VOE's smoothed EPA over situation,war_forward
+TE,6.0928,5.3850,-0.7077,price: VOE's smoothed EPA over situation,war_forward
+WR,2.0732,3.4227,1.3495,price: VOE's smoothed EPA over situation,war_forward
+DB,12.0477,12.0477,0.0000,rushers' hits bonus kept,war_season
+DL,38.3612,38.6943,0.3330,rushers' hits bonus kept,war_season
+LB,35.2955,35.5753,0.2799,rushers' hits bonus kept,war_season
+OL,11.4872,11.4872,0.0000,rushers' hits bonus kept,war_season
+QB,45.3778,46.4466,1.0688,rushers' hits bonus kept,war_season
+RB,37.0810,37.1619,0.0809,rushers' hits bonus kept,war_season
+TE,4.7647,6.8832,2.1185,rushers' hits bonus kept,war_season
+WR,12.3300,10.0211,-2.3089,rushers' hits bonus kept,war_season
+DB,9.9847,10.2132,0.2285,rushers' hits bonus kept,war_forward
+DL,38.2345,38.5895,0.3550,rushers' hits bonus kept,war_forward
+LB,36.6547,36.7339,0.0793,rushers' hits bonus kept,war_forward
+OL,14.3012,15.0066,0.7054,rushers' hits bonus kept,war_forward
+QB,16.9489,17.5854,0.6364,rushers' hits bonus kept,war_forward
+RB,15.1862,15.1255,-0.0607,rushers' hits bonus kept,war_forward
+TE,6.0928,7.4038,1.3111,rushers' hits bonus kept,war_forward
+WR,2.0732,1.7052,-0.3681,rushers' hits bonus kept,war_forward
+DB,14.1825,14.1825,0.0000,VOE: one share a target,voe_war
+DL,12.4908,12.4908,0.0000,VOE: one share a target,voe_war
+LB,10.6187,10.6187,0.0000,VOE: one share a target,voe_war
+OL,0.0006,-0.0001,-0.0007,VOE: one share a target,voe_war
+QB,13.7868,-26.3542,-40.1410,VOE: one share a target,voe_war
+RB,-12.4331,-11.8815,0.5516,VOE: one share a target,voe_war
+TE,19.8980,7.7191,-12.1789,VOE: one share a target,voe_war
+WR,68.3608,26.9083,-41.4525,VOE: one share a target,voe_war
+DB,14.1825,14.1825,0.0000,VOE: quarterback keeps half his run,voe_war
+DL,12.4908,12.4908,0.0000,VOE: quarterback keeps half his run,voe_war
+LB,10.6187,10.6187,0.0000,VOE: quarterback keeps half his run,voe_war
+OL,0.0006,0.0006,0.0000,VOE: quarterback keeps half his run,voe_war
+QB,13.7868,6.4509,-7.3359,VOE: quarterback keeps half his run,voe_war
+RB,-12.4331,-12.4331,0.0000,VOE: quarterback keeps half his run,voe_war
+TE,19.8980,19.7586,-0.1394,VOE: quarterback keeps half his run,voe_war
+WR,68.3608,68.3608,0.0000,VOE: quarterback keeps half his run,voe_war
+DB,14.1825,10.3206,-3.8619,VOE: a sack counted once,voe_war
+DL,12.4908,10.9868,-1.5040,VOE: a sack counted once,voe_war
+LB,10.6187,9.3674,-1.2513,VOE: a sack counted once,voe_war
+OL,0.0006,0.0006,0.0000,VOE: a sack counted once,voe_war
+QB,13.7868,13.7868,0.0000,VOE: a sack counted once,voe_war
+RB,-12.4331,-12.4331,0.0000,VOE: a sack counted once,voe_war
+TE,19.8980,19.8980,0.0000,VOE: a sack counted once,voe_war
+WR,68.3608,68.3608,0.0000,VOE: a sack counted once,voe_war
+DB,14.1825,14.1825,0.0000,VOE: priced at raw EPA,voe_war
+DL,12.4908,12.4908,0.0000,VOE: priced at raw EPA,voe_war
+LB,10.6187,10.6187,0.0000,VOE: priced at raw EPA,voe_war
+OL,0.0006,0.0009,0.0004,VOE: priced at raw EPA,voe_war
+QB,13.7868,36.0246,22.2378,VOE: priced at raw EPA,voe_war
+RB,-12.4331,-14.8310,-2.3979,VOE: priced at raw EPA,voe_war
+TE,19.8980,23.1554,3.2574,VOE: priced at raw EPA,voe_war
+WR,68.3608,78.1695,9.8086,VOE: priced at raw EPA,voe_war
+DB,14.1825,10.3206,-3.8619,VOE: ALL MENDS,voe_war
+DL,12.4908,10.9868,-1.5040,VOE: ALL MENDS,voe_war
+LB,10.6187,9.3674,-1.2513,VOE: ALL MENDS,voe_war
+OL,0.0006,0.0001,-0.0004,VOE: ALL MENDS,voe_war
+QB,13.7868,-23.0736,-36.8604,VOE: ALL MENDS,voe_war
+RB,-12.4331,-15.9504,-3.5172,VOE: ALL MENDS,voe_war
+TE,19.8980,8.7895,-11.1085,VOE: ALL MENDS,voe_war
+WR,68.3608,30.7195,-37.6413,VOE: ALL MENDS,voe_war

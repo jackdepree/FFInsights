@@ -1,0 +1,9 @@
+check,rows,within_tolerance,largest_gap,tolerance
+"WAR history, QB RB WR TE season_points, 2021-2024",2309,2309,0.0000,0.0000
+"WAR history, OL DL LB DB: (plus-minus over replacement + hits bonus) x plays",5857,5857,0.0000,0.0010
+"board_2024_v4.csv war_season, every row (file has 3 decimals)",1157,1157,0.0005,0.0006
+"board_2024_v4.csv war_forward, every row",1157,1157,0.0005,0.0006
+"VOE history, offense jobs: chances",6200,6200,0.0000,0.0000
+"VOE history, offense jobs: points x chances",6200,6200,0.0000,0.0000
+"VOE history, defense jobs: chances",12287,12287,0.0000,0.0000
+"VOE history, defense jobs: points x chances",12287,12287,0.0000,0.0000
