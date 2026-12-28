@@ -1,48 +1,83 @@
-# Charting guide: what to note on each throw (2026-12-28)
+# Charting guide: what happened on each throw, and who played well (rewritten 2026-12-28)
 
-The CEO agreed to chart on 2026-12-28: "Yes, I can start making my own charting and proprietary data set from a game that I watch." They asked for two or three things a play, and the easiest way to match a play to our data. This is that sign-off for a new source, by hand, from games the CEO watches.
+The CEO charts games by eye and talks; a note-taking session writes it down. Two goals:
+1. **The facts no free source has:** was there deep help, and whose play was it?
+2. **How well the pivotal players did,** in words that can become a grade later, the way PFF grades players.
 
 ## Which plays
-**Every pass thrown to someone, in one whole quarter.** About 16 a quarter. Don't pick the interesting ones: a table of only big plays makes every corner look worse than he is. Skip sacks, runs, spikes and throwaways.
+**Every pass thrown to someone, by both teams, in one whole quarter.** About 16. Include the dull ones: a table of only big plays makes everyone look better or worse than he is. Charting one offense only is fine if you say so at the start. Skip runs, sacks, spikes and throwaways, unless one is worth a note.
 
-## Find the play
-Off the TV score bar, before the snap: **quarter, clock, offense, down.** Then the **number of the man thrown to**.
+## What to say on each throw
+**1. Find the play.** Quarter, clock at the snap, offense, down, and the number thrown to.
 
-On 2024's throws, those five find the exact play 99.7% of the time, even with the clock 10 seconds off. Without the receiver's number it is 98%. So guess the clock if you missed it, and skip the number if you can't read it.
+**2. Three quick answers.** "Can't tell" is always fine.
+- **Who had him?** The closest defender's number when the ball arrived, or "nobody".
+- **Deep help?** Was a safety over the top and close enough to matter? Yes, no, or can't tell.
+- **Whose play was it?** One answer.
+  - Caught: **corner** (whoever had him), **safety**, **scheme** (left open by the call), or **offense** (good coverage, better play).
+  - Not caught: **defender**, **bad throw**, **drop**, or **pressure**.
 
-## The three things
-1. **Who had him?** The number of the closest defender when the ball arrived. Say "nobody" if he was alone in a zone.
-2. **Was there help deep?** Yes, no, or can't tell. "Yes" means a safety was over the top of that receiver and close enough to matter.
-3. **Whose play was it?** One name:
-   - Caught: **corner** (whoever had him), **safety**, **scheme** (he was left open by the call), or **offense** (good coverage, better play).
-   - Not caught: **defender**, **bad throw**, **drop**, or **pressure**.
+**3. The pivotal players.** The one to three who decided the play, on either side. For each: **his number, what he did, and one grade word.**
 
-**"Can't tell" is a good answer.** A guess is fine too: add "guess".
+| Say | Meaning | Becomes |
+|---|---|---|
+| **Great** | Won the play; few players do that | +2 |
+| **Good** | Better than his job asked | +1 |
+| **Fine** | Did his job | 0 |
+| **Poor** | Lost his part of the play | -1 |
+| **Terrible** | His mistake decided the play | -2 |
 
-## How to send it
-Say or type one line a throw, in any order:
+**4. Then talk as long as you like.** Blocking, the read, what else was open.
 
-> Week 17, Chiefs at Broncos.
-> Q2, 8:14, Chiefs, 3rd down, to 87. Had him: 2. Help: no. Whose: offense.
-> Q2, 7:31, Chiefs, 1st down, to 4. Had him: nobody. Help: can't tell. Whose: scheme. Guess.
+## What your first two plays already do well
+- **The numbers are right.** All six match the rosters.
+- **You name the man and what he did.** "23 failed to follow Bowers" can be graded. "Bad defense" can't.
+- **You see the players the stats miss:** the blocks by 34 and 80, and 23 leaving his man.
+- **You see what didn't happen:** Mendoza had one more second and could have thrown deeper.
 
-(The teams and numbers are made up.) Claude turns the lines into the table and looks up the names.
+## Four ways to make it better
+1. **Answer the three questions every time.** Both plays are missing deep help and whose play it was.
+2. **What you saw first, then why.** "23 rushed and Bowers was open" is what you saw. "He chose to" is a guess, since he may have been told to blitz. Add "guess" to the why.
+3. **Grade the job, not the result.** A perfect throw that gets dropped is still a good throw. An easy catch by an uncovered man is "fine", not "great".
+4. **Give "fine" often.** Most players on most plays just do their job. If everyone is great or terrible, the grades can't separate anyone.
+
+## Your Bowers play in the full shape
+The facts are yours. **The grade words, and the "whose" answer, are Claude's reading of your words, to show the shape. Change any of them.**
+
+> Q1, 14:26, Raiders, 2nd down, to 89 (Bowers). Had him: nobody. Help: not said. Whose: safety (23), guess.
+> - 23 (Titans): left Bowers and rushed, no chance to get there. Terrible. Why: chose to, or a called blitz (guess).
+> - 57 (Titans): got pressure on Mendoza. Good.
+> - 34 and 80 (Raiders): strong blocks after the catch. Good.
+> Notes: Bowers had an easy run up the field.
 
 ## To keep it honest
-- Don't look up the stats or a grade first.
-- Judge the coverage, not the player's name.
-- Later, chart one quarter a second time without looking at the first. That shows how steady the answers are.
+- Don't look up stats or a PFF grade first. These are your grades, on our own scale.
+- Judge the play, not the name on the jersey.
+- Say so when TV didn't show enough. A missing answer is better than a made-up one.
+- Later, chart one quarter again without looking at the first. If the two agree, the grades can be trusted.
 
-## The pilot
-One quarter from each of three games: about 45 throws, 30 to 45 minutes plus the watching. It answers three things: how often the TV angle shows enough, how long a throw takes, and whether question 3 can be answered at all.
+## Note to the note-taker: the mission
+You are helping the CEO build **our own data set**: things a person can see in a game that no free source records. It feeds two player-value models, VOE and WAR.
 
-## How it will be used
-- The defender's number names him through the weekly roster (99.98% of numbers are unique on a team's active roster), so no film is stored, only the CEO's notes.
-- 2026 games: the notes are saved now. They grade the throw table (I1599) only after the season, when the list of players on the field for each play comes out. No test reads 2026 before that.
-- An older game works as well, and can be graded right away. 2024 is best.
+**It is an experiment.** It may grow to more games, more kinds of play and grades for many players. It may also be parked after a few quarters as a one-time trial. Both are fine outcomes. So write every play as if a stranger will read it in a year: complete, in the same shape, clear without the film.
 
-## What the charting is for (updated 2026-12-28, after the coverage results)
+- **The CEO's eye is the data.** Write what they said. Never add a grade, a reason or an answer of your own, and don't look anything up.
+- **Only the CEO gives a grade word.** If they describe a player without one, write `grade not said` and keep their exact words about him ("slow to reach", "definite weak point"). Those words can be turned into a grade later, so don't soften them or swap in others.
+- **Keep the seen apart from the guessed.** Reasons go after "Why:", marked `(guess)` if they sound unsure.
+- **Ask at most one short question a play,** the most important thing missing: first the clock or receiver, then deep help, then whose play, then a grade word. Then move on.
+- **Leave the plays the CEO typed as they are,** unless they ask you to change them.
 
-- **Questions 2 and 3 are the point.** No free source says whether there was deep help or whose play it was.
-- **Question 1 stays because it is quick**, and it says whom questions 2 and 3 are about. It won't be used to rate corners over a season: Pro Football Reference's totals already do that, and a few hundred notes are too few.
-- The coverage session also made a sheet of 40 single throws from 2024, spread over 31 games. **Skip it for now:** finding 40 plays in 31 games is far more work than watching one quarter.
+## What happens to it afterwards
+- **Pilot:** one quarter from each of three games, about 45 throws.
+- **Matching:** quarter, clock, offense, down and receiver found the exact play 99.7% of the time on 2024's throws, even with the clock 10 seconds off. No film is stored, only the notes.
+- **Words to grades:** Claude turns the CEO's words into the -2 to +2 scale without seeing the play's result, and the CEO checks a sample.
+- **Grow it or park it (I1624)?** Grow it if a second look gives the same deep-help and whose-play answers at least 80% of the time, and the same grade or one step away at least 80%, and fewer than a third of answers are "can't tell". Otherwise park it.
+- **Limits:** 45 throws can't rate a player; most will be seen only a few times. The pilot tests the method. 2026 notes are saved now, and no test uses them until the season is over.
+- **Who had him** isn't used to rate corners over a season, since free season totals already do that. It says whom the other answers are about.
+
+## CEO Charting (below)
+
+> Week 16, 2026, Tennessee titans at Las Vegas Raiders
+> q1, 15:00, raiders, 1st down. mendoza throws early to 80. covered by 18, 18 was slow to reach ian thomas. mendoza had one more second before he could have thrown the ball deeper into the middle of the field. the offensive line held well. the defense read the play and and only left 80 [ian thomas] open.
+> q1, 14:26, raiders 2nd down. mendoza pressured by 57, threw to bowers. bowers had an easy run up the field due to the strong blocking of 34 and 80. number 23 of the titans defense failed to follow bowers on the coverage and chose instead to follow 57 towards mendoza, this was the definite weak point in the defense because bowers was left uncovered and 23 had no chance to reach mendoza before 57.
+> q1, 10:48, raiders, 3rd down. 
