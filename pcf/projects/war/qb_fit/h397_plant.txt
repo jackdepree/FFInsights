@@ -1,0 +1,17 @@
+rows: 74 QB-seasons with a new team or play caller, 49 quarterbacks, 2017-2024; spread of points a dropback 0.116
+
+== H397, planted points a dropback for one standard deviation of fit -> how often the rule passes
+  +0.000: 2% of 500 (mean measured +0.0001)
+  +0.010: 13% of 500 (mean measured +0.0101)
+  +0.020: 38% of 500 (mean measured +0.0208)
+  +0.030: 68% of 500 (mean measured +0.0304)
+  +0.040: 91% of 500 (mean measured +0.0405)
+  +0.050: 98% of 500 (mean measured +0.0512)
+
+== I1545, planted less squared error from the three skills -> how often the rule passes (60 rows scored, 2019-2024)
+  0.0%: passes 0% of 300 (mean gain measured -15.58%)
+  0.4%: passes 0% of 300 (mean gain measured -14.44%)
+  2.0%: passes 0% of 300 (mean gain measured -12.38%)
+  4.0%: passes 0% of 300 (mean gain measured -9.67%)
+  8.0%: passes 0% of 300 (mean gain measured -5.47%)
+  16.0%: passes 7% of 300 (mean gain measured +3.52%)
