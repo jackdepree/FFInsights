@@ -1,0 +1,17 @@
+real first games of a new starter: 796; called by Saturday: 64%. Calls: 716, right 72%; by {'chance': 328, 'depth chart': 308, 'injury or roster': 80}
+flagged team games (change at most 8 games old), Saturday: {'qb': 2440, 'hc': 1022, 'oc': 1512, 'dc': 1360, 'ol': 1630, 'wr': 303}
+  as N21 had them: {'qb': 2559, 'hc': 1022, 'oc': 1472, 'dc': 1320, 'ol': 1630, 'wr': 303}
+test 2016-2024: 2,476 games; over Elo +0.32% (-0.02 to +0.66); copies' best +0.09%
+  by season: 16:+0.96 17:+0.17 18:+1.06 19:-0.16 20:+0.23 21:+0.87 22:-1.05 23:-0.03 24:+0.77
+earlier 2011-2015: 1,335 games; over Elo -0.26% (-0.79 to +0.23); copies' best +0.07%
+  by season: 11:-0.65 12:-0.26 13:-0.47 14:-0.11 15:+0.21
+  games with a qb flag (1,209): +0.78% (+0.12 to +1.42)
+  games with a hc flag (534): +0.16% (-0.69 to +1.04)
+  games with a oc flag (733): +0.16% (-0.41 to +0.75)
+  games with a dc flag (680): +0.44% (-0.21 to +1.06)
+  games with a ol flag (1,129): +0.42% (-0.08 to +0.92)
+  games with a wr flag (206): +0.38% (-1.96 to +2.60)
+beside the closing spread: Elo plus the shift misses by 168.5, Elo alone 169.1, the spread 162.5
+  the shift added to the spread (fit on earlier seasons): -0.03% (-0.10 to +0.05)
+
+PASS RULE (2016-2024 interval above 0, beats 19 copies, 2011-2015 not below 0): no (gain +0.32%)
