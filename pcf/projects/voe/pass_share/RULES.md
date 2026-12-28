@@ -61,3 +61,36 @@ Does VOE share a targeted pass by **learned** shares, or by a **flat half each**
 | Learned shares ship (I1596) | 10% |
 | I1625 / I1626 / I1650 can be seen | 40% / 25% / 20% |
 | The mission ends at half each | 90% |
+
+---
+
+# Additions after the CEO's answers (2026-12-28, 18:40)
+Written while stage 1's planted check was running and **before any real answer was opened** (the designer's branch at 713b2855). They don't change what stages 1 and 2 decide.
+
+> "When a backup quarterback takes over, the passing game shifts simultaneously toward shorter throws, more screens, and fewer reads—which acts as a major structural confounder in a simple starter-versus-backup causal test. Because play-callers immediately shrink the playbook to protect the backup, a naive comparison of the same receivers with and without the starter attributes scheme simplification directly to the quarterback's individual talent. In causal terms, the coach's play-calling response is a post-treatment mediator: the backup QB causes the coach to call simpler plays, which in turn changes the receivers' target depth, volume, and efficiency. The receiver should definitely share the blame—and on a catchable pass that bounces off his hands, the fault belongs primarily to the receiver (typically 80%–90%), not the quarterback. Yes—on a standard completion, the receiver should take 90% to 100% of the negative value from a lost fumble, while the quarterback keeps his full credit for generating the catch-point EPA."
+
+## 1. The shrunken playbook (I1625)
+The CEO is right that this is a step between the quarterback and the result. The design already removes the part every backup gets alike (its free intercept). What is left is the part that grows with the size of the drop-off: a worse backup gets a smaller playbook.
+
+I1625 is therefore read **two ways, both reported, each planted first:**
+- **Everything:** as designed. It includes what the coach changed because of the quarterback.
+- **Same kind of throw:** the same comparison within bands of throw depth (behind the line, 0-9, 10-19, 20+) and target position. With charting (2022-2024), screens are also held apart, as a side line.
+
+How to read them:
+- The distance between the two is the part that runs through the kind of throw. It is a coach's choice and a quarterback's choice mixed together, because a quarterback also picks where to throw. **So neither reading is "his talent" alone,** and we don't call them limits.
+- **I1650 is the best check we have on this,** because in a mid-game exit the plan was built for the starter. If it can be seen, it is reported directly beside both.
+- Fewer reads can't be held the same before 2022. Say so.
+- **Don't print how screens, reads or depth change with a backup.** That is H407, which waits for the CEO's confidence.
+
+## 2. Interceptions, settled by the CEO
+**The receiver shares them.** The "all to the passer" line is still printed.
+
+## 3. A ball off the receiver's hands
+The CEO's rule: the fault is 80% to 90% the receiver's. We use **85% receiver, 15% passer** on a charted drop, interceptions included. This is a rule of credit, not a claim to test.
+- Drops are charted from 2022 only: 51 of 1,235 interceptions in 2022-2024 were charted as drops.
+- So it can't enter stages 1 and 2, which need the same rule in every season. **Report it as a side line:** the ten receivers and ten passers it moves most, and the gain or loss in forecasting 2023 and 2024.
+
+## 4. A lost fumble after the catch
+The CEO's rule: 90% to 100% of the cost to the receiver, and the passer's credit untouched. We charge **all of it to the man who fumbled** (599 of the 620 were the receiver) and none to the passer. The cost is the play's real EPA less its value as a kept catch.
+- This closes a hole: today nobody pays.
+- Side line only, for the new VOE version. It doesn't enter stages 1 and 2.
