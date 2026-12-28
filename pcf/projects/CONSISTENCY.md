@@ -881,3 +881,22 @@ Season's mean taken out, sneaks left out ([`war/qb_fit/TESTS.md`](war/qb_fit/TES
 |---|---|---|---|---|---|
 | Designed QB runs, share of plays inside the 20 | team offense | week +0.66 (0.60 to 0.71), season +0.49 (0.41 to 0.57) | same QB, new caller +0.49; same caller, new QB -0.06 | trait, the quarterback's | F1591 |
 | Designed QB runs, share of all plays | team offense | week +0.90 (0.89 to 0.92), season +0.66 (0.60 to 0.72) | same QB, new caller +0.53; same caller, new QB -0.01 | trait, the quarterback's | F1591 |
+## More data (2026-12-28)
+| Pressure rate faced, filled | more-data (I1549) | a quarterback's guessed pressured share of dropbacks, 2016-2019 (150+) | not measured | 0.53 (85 pairs; true rate 0.33) | trait | Can't see | [`more-data/RESULTS.md`](more-data/RESULTS.md) |
+| Pressure rate made, filled | more-data (I1549) | a team's guessed pressured share of opponents' dropbacks, 2016-2019 | not measured | 0.39 (96 pairs; true rate 0.38) | trait | Can't see | [`more-data/RESULTS.md`](more-data/RESULTS.md) |
+| Hits plus sacks a dropback, faced | more-data (I1549) | the plain count beside it | not measured | 0.47 | trait | Baseline | [`more-data/RESULTS.md`](more-data/RESULTS.md) |
+| Hits plus sacks a dropback, made | more-data (I1549) | the plain count beside it | not measured | 0.35 | trait | Baseline | [`more-data/RESULTS.md`](more-data/RESULTS.md) |
+Whose trait is it, college beside NFL (movers' year-to-year link / stayers'; standardized within season, level and position).
+College movers keep less in receiving and defense and about the same in rushing share; one measurement, not tested (F1623).
+| Stat | College movers / stayers | NFL movers / stayers |
+|---|---|---|
+| Carry share | 0.22 / 0.44 | 0.26 / 0.54 |
+| Catch share | 0.09 / 0.48 | 0.29 / 0.52 |
+| Receiving yard share | 0.02 / 0.47 | 0.30 / 0.50 |
+| Yards per catch | 0.07 / 0.41 | 0.26 / 0.38 |
+| Yards per carry | 0.30 / 0.44 | 0.04 / 0.18 |
+| Completion % | 0.09 / 0.49 | 0.27 / 0.52 |
+| Tackle share | 0.24 / 0.44 | 0.36 / 0.43 |
+| Tackles-for-loss share | 0.16 / 0.35 | 0.26 / 0.39 |
+| Sack share | 0.14 / 0.30 | 0.43 / 0.46 |
+| Passes-defended share | 0.13 / 0.29 | 0.32 / 0.40 |

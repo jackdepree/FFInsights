@@ -1,0 +1,218 @@
+{
+ "counts": {
+  "pass_share": {
+   "college": {
+    "movers": 109,
+    "stayers": 930
+   },
+   "nfl": {
+    "movers": 72,
+    "stayers": 355
+   }
+  },
+  "completion_pct": {
+   "college": {
+    "movers": 109,
+    "stayers": 930
+   },
+   "nfl": {
+    "movers": 72,
+    "stayers": 355
+   }
+  },
+  "pass_yards_att": {
+   "college": {
+    "movers": 109,
+    "stayers": 930
+   },
+   "nfl": {
+    "movers": 72,
+    "stayers": 355
+   }
+  },
+  "pass_td_rate": {
+   "college": {
+    "movers": 109,
+    "stayers": 930
+   },
+   "nfl": {
+    "movers": 72,
+    "stayers": 355
+   }
+  },
+  "int_rate": {
+   "college": {
+    "movers": 109,
+    "stayers": 930
+   },
+   "nfl": {
+    "movers": 72,
+    "stayers": 355
+   }
+  },
+  "carry_share": {
+   "college": {
+    "movers": 174,
+    "stayers": 2536
+   },
+   "nfl": {
+    "movers": 128,
+    "stayers": 603
+   }
+  },
+  "yards_carry": {
+   "college": {
+    "movers": 174,
+    "stayers": 2536
+   },
+   "nfl": {
+    "movers": 128,
+    "stayers": 603
+   }
+  },
+  "rush_td_rate": {
+   "college": {
+    "movers": 174,
+    "stayers": 2536
+   },
+   "nfl": {
+    "movers": 128,
+    "stayers": 603
+   }
+  },
+  "catch_share": {
+   "college": {
+    "movers": 198,
+    "stayers": 3132
+   },
+   "nfl": {
+    "movers": 327,
+    "stayers": 1541
+   }
+  },
+  "rec_yard_share": {
+   "college": {
+    "movers": 198,
+    "stayers": 3132
+   },
+   "nfl": {
+    "movers": 327,
+    "stayers": 1541
+   }
+  },
+  "yards_catch": {
+   "college": {
+    "movers": 198,
+    "stayers": 3132
+   },
+   "nfl": {
+    "movers": 327,
+    "stayers": 1541
+   }
+  },
+  "rec_td_rate": {
+   "college": {
+    "movers": 198,
+    "stayers": 3132
+   },
+   "nfl": {
+    "movers": 327,
+    "stayers": 1541
+   }
+  },
+  "tackle_share": {
+   "college": {
+    "movers": 532,
+    "stayers": 7129
+   },
+   "nfl": {
+    "movers": 749,
+    "stayers": 3175
+   }
+  },
+  "solo_frac": {
+   "college": {
+    "movers": 532,
+    "stayers": 7129
+   },
+   "nfl": {
+    "movers": 749,
+    "stayers": 3175
+   }
+  },
+  "tfl_share": {
+   "college": {
+    "movers": 532,
+    "stayers": 7129
+   },
+   "nfl": {
+    "movers": 668,
+    "stayers": 2668
+   }
+  },
+  "sack_share": {
+   "college": {
+    "movers": 532,
+    "stayers": 7129
+   },
+   "nfl": {
+    "movers": 749,
+    "stayers": 3175
+   }
+  },
+  "pd_share": {
+   "college": {
+    "movers": 532,
+    "stayers": 7129
+   },
+   "nfl": {
+    "movers": 749,
+    "stayers": 3175
+   }
+  },
+  "int_share": {
+   "college": {
+    "movers": 530,
+    "stayers": 7101
+   },
+   "nfl": {
+    "movers": 749,
+    "stayers": 3175
+   }
+  },
+  "hurry_share": {
+   "college": {
+    "movers": 532,
+    "stayers": 7078
+   },
+   "nfl": {
+    "movers": 749,
+    "stayers": 3175
+   }
+  }
+ },
+ "used": [
+  "pass_share",
+  "completion_pct",
+  "pass_yards_att",
+  "pass_td_rate",
+  "int_rate",
+  "carry_share",
+  "yards_carry",
+  "rush_td_rate",
+  "catch_share",
+  "rec_yard_share",
+  "yards_catch",
+  "rec_td_rate",
+  "tackle_share",
+  "solo_frac",
+  "tfl_share",
+  "sack_share",
+  "pd_share",
+  "int_share",
+  "hurry_share"
+ ],
+ "line": 0.387719298245614,
+ "found": 0.30225,
+ "nothing_planted": 0.045
+}

@@ -1,0 +1,64 @@
+{
+ "B": {
+  "auc": 0.6915649122536207,
+  "plays": 71017,
+  "A:qb": {
+   "n": 85,
+   "found_0.3": 0.07,
+   "found_1": 0.12
+  },
+  "B:qb": {
+   "n": 1737,
+   "found_0.3": 0.32,
+   "found_1": 0.67
+  },
+  "A:rush": {
+   "n": 96,
+   "found_0.3": 0.07,
+   "found_1": 0.12
+  },
+  "B:rush": {
+   "n": 1917,
+   "found_0.3": 0.35,
+   "found_1": 0.71
+  }
+ },
+ "C_rookies": {
+  "rookies": 1869,
+  "matched": 0.8855002675227395,
+  "voe": {
+   "tested": 1446,
+   "found_0.2": 0.075,
+   "found_1": 0.56,
+   "found_3": 0.93
+  },
+  "war": {
+   "tested": 1235,
+   "found_0.2": 0.09,
+   "found_1": 0.485,
+   "found_3": 0.905
+  }
+ },
+ "C_movers": {
+  "college:rec_yard_share": {
+   "movers": 198,
+   "movers_link": 0.020635946410825782,
+   "stayers_link": 0.4671434738286504
+  },
+  "college:tackle_share": {
+   "movers": 532,
+   "movers_link": 0.23778534973304852,
+   "stayers_link": 0.44380953401491996
+  },
+  "nfl:rec_yard_share": {
+   "movers": 327,
+   "movers_link": 0.2996701489209642,
+   "stayers_link": 0.4989906561909371
+  },
+  "nfl:tackle_share": {
+   "movers": 749,
+   "movers_link": 0.3603702909885681,
+   "stayers_link": 0.4338824468520597
+  }
+ }
+}
