@@ -1,0 +1,24 @@
+fact,value
+rush man-plays,12529
+rush man-plays with two or more names,5515
+rush credit,17442.0
+rush credit if each man is counted once a play,12504.0
+sack man-plays (full or half),5828
+sack man-plays that also carry his quarterback hit,5515
+VOE plays,134809
+WAR plays,134809
+WAR plays with no on-field list (no player value),0
+points on those,0.0
+run or pass plays with a penalty tacked on (paid to the skill man),1962
+fumble plays,2205
+points on fumble plays,-5853.607657707389
+"correlation of the two prices, play by play",0.9340449002047221
+"hits bonus: points on the board, 2021-2024",10775.278026760667
+hits bonus: size (absolute points),11203.207920043053
+"pass-rush season_points of DL and LB (absolute), 2021-2024",13186.225459822135
+"smallest sizing spread of any season (0 would switch sizing off, F1523)",0.20496417023254623
+hits multiplier 2021-2024,"{2021: 0.75, 2022: 0.7, 2023: 0.7, 2024: 0.68}"
+player-seasons with both labels,8165
+player-seasons VOE and WAR put in different position groups,1
+"in-season replacement from 2023, as shipped","{'QB': -0.172, 'RB': -0.158, 'TE': 0.059, 'WR': 0.059}"
+"in-season replacement from 2023, within position","{'QB': -0.172, 'RB': -0.16, 'TE': 0.101, 'WR': 0.084}"

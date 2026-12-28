@@ -1,0 +1,602 @@
+key,name,grp,team,v0,r0,v1,r1,up,dv,mend,value
+00-0034869:o,Sam Darnold,QB,MIN,0.7035,33,0.4992,62,-29,-0.2043,one share a target (war_forward only),war_forward
+00-0033858:o,Jonnu Smith,TE,MIA,0.7783,21,0.6998,34,-13,-0.0785,one share a target (war_forward only),war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.7462,24,11,0.0592,one share a target (war_forward only),war_forward
+00-0034753:o,Mark Andrews,TE,BAL,0.7150,30,0.6428,40,-10,-0.0721,one share a target (war_forward only),war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.7019,33,10,0.0840,one share a target (war_forward only),war_forward
+00-0036389:o,Jalen Hurts,QB,PHI,0.5080,60,0.8189,23,37,0.3110,quarterback keeps half his run (war_forward; war_season has it),war_forward
+00-0030565:o,Geno Smith,QB,SEA,0.4860,66,0.5935,46,20,0.1076,quarterback keeps half his run (war_forward; war_season has it),war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.8895,16,19,0.2025,quarterback keeps half his run (war_forward; war_season has it),war_forward
+00-0039910:o,Jayden Daniels,QB,WAS,0.7184,29,1.0898,11,18,0.3714,quarterback keeps half his run (war_forward; war_season has it),war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.8152,25,18,0.1973,quarterback keeps half his run (war_forward; war_season has it),war_forward
+00-0034869:o,Sam Darnold,QB,MIN,0.7035,33,0.8415,20,13,0.1380,quarterback keeps half his run (war_forward; war_season has it),war_forward
+00-0036264:o,Jordan Love,QB,GB,0.6834,36,0.7862,26,10,0.1028,quarterback keeps half his run (war_forward; war_season has it),war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8764,38,-0.0147,918,-880,-0.8911,no hits bonus on top of plus-minus,war_season
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7611,47,0.0310,568,-521,-0.7300,no hits bonus on top of plus-minus,war_season
+00-0033868:d,Myles Garrett,DL,CLE,0.8178,44,0.0533,459,-415,-0.7644,no hits bonus on top of plus-minus,war_season
+00-0037249:d,Nik Bonitto,LB,DEN,0.8523,40,0.1351,261,-221,-0.7172,no hits bonus on top of plus-minus,war_season
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7459,50,0.1648,218,-168,-0.5810,no hits bonus on top of plus-minus,war_season
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8248,43,0.1802,196,-153,-0.6446,no hits bonus on top of plus-minus,war_season
+00-0035248:d,Zach Allen,DL,DEN,1.2197,23,0.2181,167,-144,-1.0016,no hits bonus on top of plus-minus,war_season
+00-0033886:d,T.J. Watt,LB,PIT,1.0848,28,0.2459,146,-118,-0.8389,no hits bonus on top of plus-minus,war_season
+00-0039363:o,Isaac Guerendo,RB,SF,0.6186,69,0.6186,50,19,0.0000,no hits bonus on top of plus-minus,war_season
+00-0039915:o,Ladd McConkey,WR,LAC,0.6534,65,0.6534,48,17,0.0000,no hits bonus on top of plus-minus,war_season
+00-0035676:o,A.J. Brown,WR,PHI,0.6468,66,0.6468,49,17,0.0000,no hits bonus on top of plus-minus,war_season
+00-0038555:o,Tank Bigsby,RB,JAX,0.6794,61,0.6794,46,15,0.0000,no hits bonus on top of plus-minus,war_season
+00-0038797:o,Emanuel Wilson,RB,GB,0.6769,62,0.6769,47,15,0.0000,no hits bonus on top of plus-minus,war_season
+00-0036900:o,Ja'Marr Chase,WR,CIN,0.6866,60,0.6866,45,15,0.0000,no hits bonus on top of plus-minus,war_season
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8769,15,-0.0172,943,-928,-0.8941,no hits bonus on top of plus-minus,war_forward
+00-0036932:d,Micah Parsons,DL,DAL,0.5788,50,-0.0058,870,-820,-0.5846,no hits bonus on top of plus-minus,war_forward
+00-0039047:d,Derick Hall,LB,SEA,0.6780,37,0.0249,598,-561,-0.6531,no hits bonus on top of plus-minus,war_forward
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7677,22,0.0366,502,-480,-0.7311,no hits bonus on top of plus-minus,war_forward
+00-0031933:d,Leonard Williams,DL,SEA,0.7088,32,0.0441,466,-434,-0.6648,no hits bonus on top of plus-minus,war_forward
+00-0033868:d,Myles Garrett,DL,CLE,0.8160,19,0.0625,379,-360,-0.7535,no hits bonus on top of plus-minus,war_forward
+00-0036940:d,Odafe Oweh,LB,BAL,0.6581,39,0.0678,362,-323,-0.5903,no hits bonus on top of plus-minus,war_forward
+00-0033546:d,Dalvin Tomlinson,DL,CLE,0.5870,46,0.0668,367,-321,-0.5202,no hits bonus on top of plus-minus,war_forward
+00-0039852:d,Jared Verse,LB,LA,0.6321,42,0.0720,349,-307,-0.5601,no hits bonus on top of plus-minus,war_forward
+00-0034825:d,Arden Key,LB,TEN,0.5796,48,0.0831,318,-270,-0.4965,no hits bonus on top of plus-minus,war_forward
+00-0037192:d,George Karlaftis,DL,KC,0.6972,34,0.0914,299,-265,-0.6058,no hits bonus on top of plus-minus,war_forward
+00-0035717:d,Nick Bosa,DL,SF,0.7330,26,0.1029,270,-244,-0.6300,no hits bonus on top of plus-minus,war_forward
+00-0034302:d,Frankie Luvu,LB,WAS,0.5796,49,0.0991,280,-231,-0.4806,no hits bonus on top of plus-minus,war_forward
+00-0036914:d,Greg Rousseau,DL,BUF,0.7113,31,0.1083,259,-228,-0.6031,no hits bonus on top of plus-minus,war_forward
+00-0031565:d,Danielle Hunter,DL,HOU,0.6609,38,0.1321,209,-171,-0.5288,no hits bonus on top of plus-minus,war_forward
+00-0035316:d,Kaden Elliss,LB,ATL,0.6354,41,0.1385,202,-161,-0.4969,no hits bonus on top of plus-minus,war_forward
+00-0039068:d,Yaya Diaby,LB,TB,0.7318,27,0.1451,186,-159,-0.5867,no hits bonus on top of plus-minus,war_forward
+00-0031360:d,Kyle Van Noy,LB,BAL,0.7201,28,0.1473,181,-153,-0.5727,no hits bonus on top of plus-minus,war_forward
+00-0037249:d,Nik Bonitto,LB,DEN,0.8811,14,0.1593,166,-152,-0.7218,no hits bonus on top of plus-minus,war_forward
+00-0039137:d,Byron Young,LB,LA,0.5857,47,0.1422,191,-144,-0.4435,no hits bonus on top of plus-minus,war_forward
+00-0035272:d,Andrew Van Ginkel,LB,MIN,0.7534,24,0.1848,145,-121,-0.5686,no hits bonus on top of plus-minus,war_forward
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7810,20,0.1943,137,-117,-0.5867,no hits bonus on top of plus-minus,war_forward
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8633,17,0.2124,123,-106,-0.6509,no hits bonus on top of plus-minus,war_forward
+00-0035248:d,Zach Allen,DL,DEN,1.2126,3,0.2557,90,-87,-0.9570,no hits bonus on top of plus-minus,war_forward
+00-0033886:d,T.J. Watt,LB,PIT,1.1372,5,0.2898,79,-74,-0.8474,no hits bonus on top of plus-minus,war_forward
+00-0035149:o,Nick Allegretti,OL,WAS,0.3678,121,0.3722,50,71,0.0044,no hits bonus on top of plus-minus,war_forward
+00-0036618:o,Sam Cosmi,OL,WAS,0.3796,115,0.3841,49,66,0.0045,no hits bonus on top of plus-minus,war_forward
+00-0034829:o,Mike Gesicki,TE,CIN,0.3883,113,0.3847,48,65,-0.0036,no hits bonus on top of plus-minus,war_forward
+00-0035668:o,David Edwards,OL,BUF,0.3983,108,0.4030,45,63,0.0048,no hits bonus on top of plus-minus,war_forward
+00-0035679:o,Connor McGovern,OL,BUF,0.3951,109,0.3998,46,63,0.0047,no hits bonus on top of plus-minus,war_forward
+00-0023459:o,Aaron Rodgers,QB,NYJ,0.3910,110,0.3884,47,63,-0.0026,no hits bonus on top of plus-minus,war_forward
+00-0033904:o,Dion Dawkins,OL,BUF,0.4023,106,0.4071,44,62,0.0048,no hits bonus on top of plus-minus,war_forward
+00-0029604:o,Kirk Cousins,QB,ATL,0.4106,102,0.4079,43,59,-0.0027,no hits bonus on top of plus-minus,war_forward
+00-0038548:o,O'Cyrus Torrence,OL,BUF,0.4165,98,0.4214,40,58,0.0050,no hits bonus on top of plus-minus,war_forward
+00-0029592:o,Kevin Zeitler,OL,DET,0.4138,99,0.4188,41,58,0.0049,no hits bonus on top of plus-minus,war_forward
+00-0033923:o,Kareem Hunt,RB,KC,0.4192,96,0.4136,42,54,-0.0055,no hits bonus on top of plus-minus,war_forward
+00-0036880:o,Penei Sewell,OL,DET,0.4246,90,0.4297,39,51,0.0051,no hits bonus on top of plus-minus,war_forward
+00-0039040:o,De'Von Achane,RB,MIA,0.4382,86,0.4324,38,48,-0.0058,no hits bonus on top of plus-minus,war_forward
+00-0036894:o,Pat Freiermuth,TE,PIT,0.4391,84,0.4350,37,47,-0.0041,no hits bonus on top of plus-minus,war_forward
+00-0038597:o,Chase Brown,RB,CIN,0.4461,82,0.4403,36,46,-0.0059,no hits bonus on top of plus-minus,war_forward
+00-0036555:o,Chuba Hubbard,RB,CAR,0.4678,74,0.4617,34,40,-0.0061,no hits bonus on top of plus-minus,war_forward
+00-0038996:o,Tucker Kraft,TE,GB,0.4649,75,0.4606,35,40,-0.0043,no hits bonus on top of plus-minus,war_forward
+00-0035112:o,Patrick Mekari,OL,BAL,0.4750,69,0.4806,33,36,0.0057,no hits bonus on top of plus-minus,war_forward
+00-0031280:o,Derek Carr,QB,NO,0.4920,64,0.4887,30,34,-0.0032,no hits bonus on top of plus-minus,war_forward
+00-0030565:o,Geno Smith,QB,SEA,0.4860,66,0.4828,32,34,-0.0032,no hits bonus on top of plus-minus,war_forward
+00-0035276:d,Blake Cashman,LB,MIN,0.6096,44,0.2954,77,-33,-0.3142,no hits bonus on top of plus-minus,war_forward
+00-0037744:o,Trey McBride,TE,ARI,0.4966,62,0.4920,29,33,-0.0046,no hits bonus on top of plus-minus,war_forward
+00-0032965:o,Ronnie Stanley,OL,BAL,0.5090,58,0.5151,26,32,0.0061,no hits bonus on top of plus-minus,war_forward
+00-0037825:o,Tyler Linderbaum,OL,BAL,0.5080,59,0.5141,27,32,0.0061,no hits bonus on top of plus-minus,war_forward
+00-0036389:o,Jalen Hurts,QB,PHI,0.5080,60,0.5046,28,32,-0.0033,no hits bonus on top of plus-minus,war_forward
+00-0033553:o,James Conner,RB,ARI,0.4929,63,0.4865,31,32,-0.0065,no hits bonus on top of plus-minus,war_forward
+00-0038118:o,Daniel Faalele,OL,BAL,0.5137,56,0.5198,25,31,0.0061,no hits bonus on top of plus-minus,war_forward
+00-0037248:o,James Cook,RB,BUF,0.5890,45,0.5812,24,21,-0.0077,no hits bonus on top of plus-minus,war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.6138,23,20,-0.0041,no hits bonus on top of plus-minus,war_forward
+00-0026498:o,Matthew Stafford,QB,LA,0.6468,40,0.6425,22,18,-0.0043,no hits bonus on top of plus-minus,war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.6825,20,15,-0.0045,no hits bonus on top of plus-minus,war_forward
+00-0036264:o,Jordan Love,QB,GB,0.6834,36,0.6789,21,15,-0.0045,no hits bonus on top of plus-minus,war_forward
+00-0034869:o,Sam Darnold,QB,MIN,0.7035,33,0.6989,19,14,-0.0046,no hits bonus on top of plus-minus,war_forward
+00-0039910:o,Jayden Daniels,QB,WAS,0.7184,29,0.7136,17,12,-0.0047,no hits bonus on top of plus-minus,war_forward
+00-0034753:o,Mark Andrews,TE,BAL,0.7150,30,0.7083,18,12,-0.0066,no hits bonus on top of plus-minus,war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8764,38,-0.0147,921,-883,-0.8911,ALL MENDS (the reading),war_season
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7611,47,0.0310,572,-525,-0.7300,ALL MENDS (the reading),war_season
+00-0033868:d,Myles Garrett,DL,CLE,0.8178,44,0.0533,461,-417,-0.7644,ALL MENDS (the reading),war_season
+00-0037249:d,Nik Bonitto,LB,DEN,0.8523,40,0.1351,260,-220,-0.7172,ALL MENDS (the reading),war_season
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7459,50,0.1648,220,-170,-0.5810,ALL MENDS (the reading),war_season
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8248,43,0.1802,201,-158,-0.6446,ALL MENDS (the reading),war_season
+00-0035248:d,Zach Allen,DL,DEN,1.2197,23,0.2181,166,-143,-1.0016,ALL MENDS (the reading),war_season
+00-0033886:d,T.J. Watt,LB,PIT,1.0848,28,0.2459,148,-120,-0.8389,ALL MENDS (the reading),war_season
+00-0034753:o,Mark Andrews,TE,BAL,0.5591,88,0.6742,47,41,0.1151,ALL MENDS (the reading),war_season
+00-0039363:o,Isaac Guerendo,RB,SF,0.6186,69,0.6186,50,19,0.0000,ALL MENDS (the reading),war_season
+00-0039915:o,Ladd McConkey,WR,LAC,0.6534,65,0.6493,48,17,-0.0041,ALL MENDS (the reading),war_season
+00-0035676:o,A.J. Brown,WR,PHI,0.6468,66,0.6433,49,17,-0.0035,ALL MENDS (the reading),war_season
+00-0038555:o,Tank Bigsby,RB,JAX,0.6794,61,0.6794,45,16,0.0000,ALL MENDS (the reading),war_season
+00-0038797:o,Emanuel Wilson,RB,GB,0.6769,62,0.6769,46,16,0.0000,ALL MENDS (the reading),war_season
+00-0036900:o,Ja'Marr Chase,WR,CIN,0.6866,60,0.7231,44,16,0.0365,ALL MENDS (the reading),war_season
+00-0033357:o,Taysom Hill,TE,NO,-0.0579,1073,0.5564,25,1048,0.6143,ALL MENDS (the reading),war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8769,15,-0.0168,944,-929,-0.8937,ALL MENDS (the reading),war_forward
+00-0036932:d,Micah Parsons,DL,DAL,0.5788,50,-0.0057,871,-821,-0.5844,ALL MENDS (the reading),war_forward
+00-0039047:d,Derick Hall,LB,SEA,0.6780,37,0.0245,600,-563,-0.6536,ALL MENDS (the reading),war_forward
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7677,22,0.0359,513,-491,-0.7318,ALL MENDS (the reading),war_forward
+00-0031933:d,Leonard Williams,DL,SEA,0.7088,32,0.0431,477,-445,-0.6658,ALL MENDS (the reading),war_forward
+00-0033868:d,Myles Garrett,DL,CLE,0.8160,19,0.0611,393,-374,-0.7549,ALL MENDS (the reading),war_forward
+00-0036940:d,Odafe Oweh,LB,BAL,0.6581,39,0.0665,373,-334,-0.5916,ALL MENDS (the reading),war_forward
+00-0033546:d,Dalvin Tomlinson,DL,CLE,0.5870,46,0.0653,376,-330,-0.5217,ALL MENDS (the reading),war_forward
+00-0039852:d,Jared Verse,LB,LA,0.6321,42,0.0706,360,-318,-0.5615,ALL MENDS (the reading),war_forward
+00-0034825:d,Arden Key,LB,TEN,0.5796,48,0.0815,333,-285,-0.4981,ALL MENDS (the reading),war_forward
+00-0037192:d,George Karlaftis,DL,KC,0.6972,34,0.0893,312,-278,-0.6079,ALL MENDS (the reading),war_forward
+00-0035717:d,Nick Bosa,DL,SF,0.7330,26,0.1006,282,-256,-0.6324,ALL MENDS (the reading),war_forward
+00-0034302:d,Frankie Luvu,LB,WAS,0.5796,49,0.0971,292,-243,-0.4825,ALL MENDS (the reading),war_forward
+00-0036914:d,Greg Rousseau,DL,BUF,0.7113,31,0.1058,267,-236,-0.6055,ALL MENDS (the reading),war_forward
+00-0031565:d,Danielle Hunter,DL,HOU,0.6609,38,0.1291,217,-179,-0.5318,ALL MENDS (the reading),war_forward
+00-0039068:d,Yaya Diaby,LB,TB,0.7318,27,0.1423,198,-171,-0.5895,ALL MENDS (the reading),war_forward
+00-0035316:d,Kaden Elliss,LB,ATL,0.6354,41,0.1358,210,-169,-0.4996,ALL MENDS (the reading),war_forward
+00-0031360:d,Kyle Van Noy,LB,BAL,0.7201,28,0.1445,192,-164,-0.5756,ALL MENDS (the reading),war_forward
+00-0037249:d,Nik Bonitto,LB,DEN,0.8811,14,0.1562,171,-157,-0.7249,ALL MENDS (the reading),war_forward
+00-0039137:d,Byron Young,LB,LA,0.5857,47,0.1394,202,-155,-0.4463,ALL MENDS (the reading),war_forward
+00-0035272:d,Andrew Van Ginkel,LB,MIN,0.7534,24,0.1812,149,-125,-0.5721,ALL MENDS (the reading),war_forward
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7810,20,0.1905,142,-122,-0.5905,ALL MENDS (the reading),war_forward
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8633,17,0.2083,125,-108,-0.6550,ALL MENDS (the reading),war_forward
+00-0035248:d,Zach Allen,DL,DEN,1.2126,3,0.2499,97,-94,-0.9627,ALL MENDS (the reading),war_forward
+00-0034345:o,Frank Ragnow,OL,DET,0.3596,128,0.3841,50,78,0.0245,ALL MENDS (the reading),war_forward
+00-0033886:d,T.J. Watt,LB,PIT,1.1372,5,0.2842,82,-77,-0.8530,ALL MENDS (the reading),war_forward
+00-0039233:o,Roger Rosengarten,OL,BAL,0.3639,123,0.3886,48,75,0.0248,ALL MENDS (the reading),war_forward
+00-0035149:o,Nick Allegretti,OL,WAS,0.3678,121,0.3928,47,74,0.0250,ALL MENDS (the reading),war_forward
+00-0036618:o,Sam Cosmi,OL,WAS,0.3796,115,0.4054,46,69,0.0258,ALL MENDS (the reading),war_forward
+00-0033904:o,Dion Dawkins,OL,BUF,0.4023,106,0.4297,40,66,0.0274,ALL MENDS (the reading),war_forward
+00-0035668:o,David Edwards,OL,BUF,0.3983,108,0.4254,42,66,0.0271,ALL MENDS (the reading),war_forward
+00-0035679:o,Connor McGovern,OL,BUF,0.3951,109,0.4220,43,66,0.0269,ALL MENDS (the reading),war_forward
+00-0038548:o,O'Cyrus Torrence,OL,BUF,0.4165,98,0.4448,37,61,0.0284,ALL MENDS (the reading),war_forward
+00-0029592:o,Kevin Zeitler,OL,DET,0.4138,99,0.4420,38,61,0.0282,ALL MENDS (the reading),war_forward
+00-0036880:o,Penei Sewell,OL,DET,0.4246,90,0.4535,36,54,0.0289,ALL MENDS (the reading),war_forward
+00-0033923:o,Kareem Hunt,RB,KC,0.4192,96,0.4090,45,51,-0.0101,ALL MENDS (the reading),war_forward
+00-0038996:o,Tucker Kraft,TE,GB,0.4649,75,0.5154,29,46,0.0506,ALL MENDS (the reading),war_forward
+00-0039040:o,De'Von Achane,RB,MIA,0.4382,86,0.4276,41,45,-0.0106,ALL MENDS (the reading),war_forward
+00-0038597:o,Chase Brown,RB,CIN,0.4461,82,0.4354,39,43,-0.0108,ALL MENDS (the reading),war_forward
+00-0036894:o,Pat Freiermuth,TE,PIT,0.4391,84,0.4095,44,40,-0.0296,ALL MENDS (the reading),war_forward
+00-0036389:o,Jalen Hurts,QB,PHI,0.5080,60,0.6709,21,39,0.1629,ALL MENDS (the reading),war_forward
+00-0035112:o,Patrick Mekari,OL,BAL,0.4750,69,0.5073,30,39,0.0323,ALL MENDS (the reading),war_forward
+00-0036555:o,Chuba Hubbard,RB,CAR,0.4678,74,0.4565,35,39,-0.0113,ALL MENDS (the reading),war_forward
+00-0035276:d,Blake Cashman,LB,MIN,0.6096,44,0.2896,80,-36,-0.3200,ALL MENDS (the reading),war_forward
+00-0032965:o,Ronnie Stanley,OL,BAL,0.5090,58,0.5437,27,31,0.0347,ALL MENDS (the reading),war_forward
+00-0037825:o,Tyler Linderbaum,OL,BAL,0.5080,59,0.5426,28,31,0.0346,ALL MENDS (the reading),war_forward
+00-0037744:o,Trey McBride,TE,ARI,0.4966,62,0.5068,31,31,0.0102,ALL MENDS (the reading),war_forward
+00-0033553:o,James Conner,RB,ARI,0.4929,63,0.4810,32,31,-0.0119,ALL MENDS (the reading),war_forward
+00-0031280:o,Derek Carr,QB,NO,0.4920,64,0.4681,33,31,-0.0239,ALL MENDS (the reading),war_forward
+00-0038118:o,Daniel Faalele,OL,BAL,0.5137,56,0.5487,26,30,0.0350,ALL MENDS (the reading),war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.7837,15,28,0.1659,ALL MENDS (the reading),war_forward
+00-0039910:o,Jayden Daniels,QB,WAS,0.7184,29,1.0450,7,22,0.3266,ALL MENDS (the reading),war_forward
+00-0037248:o,James Cook,RB,BUF,0.5890,45,0.5747,23,22,-0.0142,ALL MENDS (the reading),war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.8292,14,21,0.1422,ALL MENDS (the reading),war_forward
+00-0030565:o,Geno Smith,QB,SEA,0.4860,66,0.3879,49,17,-0.0981,ALL MENDS (the reading),war_forward
+00-0036264:o,Jordan Love,QB,GB,0.6834,36,0.6820,20,16,-0.0014,ALL MENDS (the reading),war_forward
+00-0026498:o,Matthew Stafford,QB,LA,0.6468,40,0.5708,24,16,-0.0760,ALL MENDS (the reading),war_forward
+00-0034753:o,Mark Andrews,TE,BAL,0.7150,30,0.7284,17,13,0.0134,ALL MENDS (the reading),war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8764,38,-0.0147,920,-882,-0.8911,QB run: all his,war_season
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7611,47,0.0310,573,-526,-0.7300,QB run: all his,war_season
+00-0033868:d,Myles Garrett,DL,CLE,0.8178,44,0.0533,462,-418,-0.7644,QB run: all his,war_season
+00-0037249:d,Nik Bonitto,LB,DEN,0.8523,40,0.1351,261,-221,-0.7172,QB run: all his,war_season
+00-0039851:o,Drake Maye,QB,NE,0.2339,269,0.6756,49,220,0.4417,QB run: all his,war_season
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7459,50,0.1648,221,-171,-0.5810,QB run: all his,war_season
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8248,43,0.1802,202,-159,-0.6446,QB run: all his,war_season
+00-0035248:d,Zach Allen,DL,DEN,1.2197,23,0.2181,166,-143,-1.0016,QB run: all his,war_season
+00-0033886:d,T.J. Watt,LB,PIT,1.0848,28,0.2459,147,-119,-0.8389,QB run: all his,war_season
+00-0039164:o,Anthony Richardson,QB,IND,0.4735,108,0.9043,32,76,0.4309,QB run: all his,war_season
+00-0036945:o,Justin Fields,QB,PIT,0.5366,94,0.7918,41,53,0.2552,QB run: all his,war_season
+00-0034753:o,Mark Andrews,TE,BAL,0.5591,88,0.6742,50,38,0.1151,QB run: all his,war_season
+00-0036900:o,Ja'Marr Chase,WR,CIN,0.6866,60,0.7231,45,15,0.0365,QB run: all his,war_season
+00-0038555:o,Tank Bigsby,RB,JAX,0.6794,61,0.6794,47,14,0.0000,QB run: all his,war_season
+00-0038797:o,Emanuel Wilson,RB,GB,0.6769,62,0.6769,48,14,0.0000,QB run: all his,war_season
+00-0029604:o,Kirk Cousins,QB,ATL,0.8967,35,0.6820,46,-11,-0.2146,QB run: all his,war_season
+00-0033357:o,Taysom Hill,TE,NO,-0.0579,1073,0.5651,26,1047,0.6230,QB run: all his,war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8769,15,-0.0170,942,-927,-0.8939,QB run: all his,war_forward
+00-0036932:d,Micah Parsons,DL,DAL,0.5788,50,-0.0057,870,-820,-0.5845,QB run: all his,war_forward
+00-0039047:d,Derick Hall,LB,SEA,0.6780,37,0.0246,606,-569,-0.6534,QB run: all his,war_forward
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7677,22,0.0361,515,-493,-0.7316,QB run: all his,war_forward
+00-0031933:d,Leonard Williams,DL,SEA,0.7088,32,0.0434,477,-445,-0.6654,QB run: all his,war_forward
+00-0033868:d,Myles Garrett,DL,CLE,0.8160,19,0.0616,396,-377,-0.7545,QB run: all his,war_forward
+00-0036940:d,Odafe Oweh,LB,BAL,0.6581,39,0.0669,372,-333,-0.5912,QB run: all his,war_forward
+00-0033546:d,Dalvin Tomlinson,DL,CLE,0.5870,46,0.0658,376,-330,-0.5212,QB run: all his,war_forward
+00-0039852:d,Jared Verse,LB,LA,0.6321,42,0.0711,360,-318,-0.5610,QB run: all his,war_forward
+00-0034825:d,Arden Key,LB,TEN,0.5796,48,0.0821,333,-285,-0.4976,QB run: all his,war_forward
+00-0037192:d,George Karlaftis,DL,KC,0.6972,34,0.0900,313,-279,-0.6072,QB run: all his,war_forward
+00-0035717:d,Nick Bosa,DL,SF,0.7330,26,0.1014,280,-254,-0.6316,QB run: all his,war_forward
+00-0034302:d,Frankie Luvu,LB,WAS,0.5796,49,0.0978,295,-246,-0.4818,QB run: all his,war_forward
+00-0036914:d,Greg Rousseau,DL,BUF,0.7113,31,0.1067,267,-236,-0.6047,QB run: all his,war_forward
+00-0031565:d,Danielle Hunter,DL,HOU,0.6609,38,0.1301,217,-179,-0.5308,QB run: all his,war_forward
+00-0039068:d,Yaya Diaby,LB,TB,0.7318,27,0.1433,196,-169,-0.5886,QB run: all his,war_forward
+00-0035316:d,Kaden Elliss,LB,ATL,0.6354,41,0.1367,210,-169,-0.4987,QB run: all his,war_forward
+00-0031360:d,Kyle Van Noy,LB,BAL,0.7201,28,0.1455,193,-165,-0.5746,QB run: all his,war_forward
+00-0037249:d,Nik Bonitto,LB,DEN,0.8811,14,0.1573,173,-159,-0.7239,QB run: all his,war_forward
+00-0039137:d,Byron Young,LB,LA,0.5857,47,0.1403,203,-156,-0.4453,QB run: all his,war_forward
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7810,20,0.1918,143,-123,-0.5892,QB run: all his,war_forward
+00-0035272:d,Andrew Van Ginkel,LB,MIN,0.7534,24,0.1825,147,-123,-0.5709,QB run: all his,war_forward
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8633,17,0.2097,127,-110,-0.6536,QB run: all his,war_forward
+00-0035248:d,Zach Allen,DL,DEN,1.2126,3,0.2518,99,-96,-0.9608,QB run: all his,war_forward
+00-0039157:o,Cody Mauch,OL,TB,0.3496,133,0.3882,50,83,0.0386,QB run: all his,war_forward
+00-0034345:o,Frank Ragnow,OL,DET,0.3596,128,0.3993,48,80,0.0397,QB run: all his,war_forward
+00-0036976:o,Spencer Brown,OL,BUF,0.3593,129,0.3989,49,80,0.0396,QB run: all his,war_forward
+00-0033886:d,T.J. Watt,LB,PIT,1.1372,5,0.2861,83,-78,-0.8511,QB run: all his,war_forward
+00-0039233:o,Roger Rosengarten,OL,BAL,0.3639,123,0.4040,47,76,0.0401,QB run: all his,war_forward
+00-0035149:o,Nick Allegretti,OL,WAS,0.3678,121,0.4083,46,75,0.0406,QB run: all his,war_forward
+00-0036618:o,Sam Cosmi,OL,WAS,0.3796,115,0.4214,42,73,0.0419,QB run: all his,war_forward
+00-0035668:o,David Edwards,OL,BUF,0.3983,108,0.4422,38,70,0.0439,QB run: all his,war_forward
+00-0035679:o,Connor McGovern,OL,BUF,0.3951,109,0.4386,39,70,0.0436,QB run: all his,war_forward
+00-0033904:o,Dion Dawkins,OL,BUF,0.4023,106,0.4466,37,69,0.0444,QB run: all his,war_forward
+00-0038548:o,O'Cyrus Torrence,OL,BUF,0.4165,98,0.4624,33,65,0.0459,QB run: all his,war_forward
+00-0029592:o,Kevin Zeitler,OL,DET,0.4138,99,0.4595,34,65,0.0456,QB run: all his,war_forward
+00-0036880:o,Penei Sewell,OL,DET,0.4246,90,0.4714,32,58,0.0468,QB run: all his,war_forward
+00-0033923:o,Kareem Hunt,RB,KC,0.4192,96,0.4102,44,52,-0.0089,QB run: all his,war_forward
+00-0036389:o,Jalen Hurts,QB,PHI,0.5080,60,0.8647,12,48,0.3568,QB run: all his,war_forward
+00-0038996:o,Tucker Kraft,TE,GB,0.4649,75,0.5235,29,46,0.0587,QB run: all his,war_forward
+00-0039040:o,De'Von Achane,RB,MIA,0.4382,86,0.4288,41,45,-0.0093,QB run: all his,war_forward
+00-0038597:o,Chase Brown,RB,CIN,0.4461,82,0.4366,40,42,-0.0095,QB run: all his,war_forward
+00-0035112:o,Patrick Mekari,OL,BAL,0.4750,69,0.5273,28,41,0.0524,QB run: all his,war_forward
+00-0036894:o,Pat Freiermuth,TE,PIT,0.4391,84,0.4159,43,41,-0.0232,QB run: all his,war_forward
+00-0036555:o,Chuba Hubbard,RB,CAR,0.4678,74,0.4578,35,39,-0.0100,QB run: all his,war_forward
+00-0035276:d,Blake Cashman,LB,MIN,0.6096,44,0.2916,81,-37,-0.3180,QB run: all his,war_forward
+00-0032965:o,Ronnie Stanley,OL,BAL,0.5090,58,0.5652,25,33,0.0561,QB run: all his,war_forward
+00-0038118:o,Daniel Faalele,OL,BAL,0.5137,56,0.5703,24,32,0.0566,QB run: all his,war_forward
+00-0037825:o,Tyler Linderbaum,OL,BAL,0.5080,59,0.5640,27,32,0.0560,QB run: all his,war_forward
+00-0037744:o,Trey McBride,TE,ARI,0.4966,62,0.5148,30,32,0.0182,QB run: all his,war_forward
+00-0033553:o,James Conner,RB,ARI,0.4929,63,0.4824,31,32,-0.0105,QB run: all his,war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.7816,16,27,0.1638,QB run: all his,war_forward
+00-0039910:o,Jayden Daniels,QB,WAS,0.7184,29,1.2281,3,26,0.5097,QB run: all his,war_forward
+00-0037248:o,James Cook,RB,BUF,0.5890,45,0.5764,23,22,-0.0126,QB run: all his,war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.8230,14,21,0.1361,QB run: all his,war_forward
+00-0036264:o,Jordan Love,QB,GB,0.6834,36,0.5914,21,15,-0.0920,QB run: all his,war_forward
+00-0034753:o,Mark Andrews,TE,BAL,0.7150,30,0.7398,17,13,0.0248,QB run: all his,war_forward
+00-0034869:o,Sam Darnold,QB,MIN,0.7035,33,0.4091,45,-12,-0.2944,QB run: all his,war_forward
+00-0036442:o,Joe Burrow,QB,CIN,1.1526,4,0.7882,15,-11,-0.3644,QB run: all his,war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8764,38,-0.0147,921,-883,-0.8911,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7611,47,0.0310,572,-525,-0.7300,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0033868:d,Myles Garrett,DL,CLE,0.8178,44,0.0533,458,-414,-0.7644,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0037249:d,Nik Bonitto,LB,DEN,0.8523,40,0.1351,253,-213,-0.7172,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7459,50,0.1648,206,-156,-0.5810,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8248,43,0.1802,185,-142,-0.6446,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0035248:d,Zach Allen,DL,DEN,1.2197,23,0.2181,160,-137,-1.0016,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0039163:o,C.J. Stroud,QB,HOU,0.3676,161,0.6490,47,114,0.2813,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0033886:d,T.J. Watt,LB,PIT,1.0848,28,0.2459,139,-111,-0.8389,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0036971:o,Trevor Lawrence,QB,JAX,0.5220,98,0.6554,46,52,0.1333,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0036972:o,Mac Jones,QB,JAX,0.5263,95,0.6146,50,45,0.0883,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0036945:o,Justin Fields,QB,PIT,0.5366,94,0.6160,49,45,0.0794,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0038579:o,Aidan O'Connell,QB,LV,0.5824,77,0.6637,45,32,0.0813,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0039363:o,Isaac Guerendo,RB,SF,0.6186,69,0.6186,48,21,0.0000,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0038555:o,Tank Bigsby,RB,JAX,0.6794,61,0.6794,43,18,0.0000,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0038797:o,Emanuel Wilson,RB,GB,0.6769,62,0.6769,44,18,0.0000,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0037840:o,Kyren Williams,RB,LA,0.7377,52,0.7377,42,10,0.0000,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0036963:o,Amon-Ra St. Brown,WR,DET,1.0312,30,0.7609,40,-10,-0.2703,pass split: passer 0.62 (split.py's repeat share),war_season
+00-0033357:o,Taysom Hill,TE,NO,-0.0579,1073,0.6749,22,1051,0.7328,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8769,15,-0.0170,946,-931,-0.8939,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036932:d,Micah Parsons,DL,DAL,0.5788,50,-0.0057,878,-828,-0.5845,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039047:d,Derick Hall,LB,SEA,0.6780,37,0.0246,599,-562,-0.6534,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7677,22,0.0361,507,-485,-0.7316,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0031933:d,Leonard Williams,DL,SEA,0.7088,32,0.0434,471,-439,-0.6654,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033868:d,Myles Garrett,DL,CLE,0.8160,19,0.0616,387,-368,-0.7544,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036940:d,Odafe Oweh,LB,BAL,0.6581,39,0.0669,369,-330,-0.5912,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033546:d,Dalvin Tomlinson,DL,CLE,0.5870,46,0.0658,374,-328,-0.5212,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039852:d,Jared Verse,LB,LA,0.6321,42,0.0711,356,-314,-0.5610,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0034825:d,Arden Key,LB,TEN,0.5796,48,0.0821,326,-278,-0.4976,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0037192:d,George Karlaftis,DL,KC,0.6972,34,0.0900,308,-274,-0.6072,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035717:d,Nick Bosa,DL,SF,0.7330,26,0.1014,272,-246,-0.6316,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0034302:d,Frankie Luvu,LB,WAS,0.5796,49,0.0978,286,-237,-0.4818,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036914:d,Greg Rousseau,DL,BUF,0.7113,31,0.1067,262,-231,-0.6047,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0031565:d,Danielle Hunter,DL,HOU,0.6609,38,0.1302,218,-180,-0.5307,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039068:d,Yaya Diaby,LB,TB,0.7318,27,0.1433,195,-168,-0.5885,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035316:d,Kaden Elliss,LB,ATL,0.6354,41,0.1367,207,-166,-0.4987,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0031360:d,Kyle Van Noy,LB,BAL,0.7201,28,0.1455,192,-164,-0.5746,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0037249:d,Nik Bonitto,LB,DEN,0.8811,14,0.1573,172,-158,-0.7238,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039137:d,Byron Young,LB,LA,0.5857,47,0.1404,201,-154,-0.4453,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035272:d,Andrew Van Ginkel,LB,MIN,0.7534,24,0.1825,149,-125,-0.5709,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7810,20,0.1919,137,-117,-0.5892,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8633,17,0.2097,125,-108,-0.6535,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035248:d,Zach Allen,DL,DEN,1.2126,3,0.2519,96,-93,-0.9607,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0034345:o,Frank Ragnow,OL,DET,0.3596,128,0.3814,50,78,0.0218,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033886:d,T.J. Watt,LB,PIT,1.1372,5,0.2862,81,-76,-0.8510,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039233:o,Roger Rosengarten,OL,BAL,0.3639,123,0.3859,49,74,0.0221,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035149:o,Nick Allegretti,OL,WAS,0.3678,121,0.3901,48,73,0.0223,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036618:o,Sam Cosmi,OL,WAS,0.3796,115,0.4026,47,68,0.0230,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035668:o,David Edwards,OL,BUF,0.3983,108,0.4224,43,65,0.0241,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035679:o,Connor McGovern,OL,BUF,0.3951,109,0.4190,44,65,0.0239,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033904:o,Dion Dawkins,OL,BUF,0.4023,106,0.4267,42,64,0.0244,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0023459:o,Aaron Rodgers,QB,NYJ,0.3910,110,0.4048,46,64,0.0138,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0038548:o,O'Cyrus Torrence,OL,BUF,0.4165,98,0.4417,38,60,0.0252,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0029592:o,Kevin Zeitler,OL,DET,0.4138,99,0.4389,39,60,0.0251,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036880:o,Penei Sewell,OL,DET,0.4246,90,0.4504,37,53,0.0257,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033923:o,Kareem Hunt,RB,KC,0.4192,96,0.4090,45,51,-0.0102,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039040:o,De'Von Achane,RB,MIA,0.4382,86,0.4275,41,45,-0.0106,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0038996:o,Tucker Kraft,TE,GB,0.4649,75,0.4890,32,43,0.0241,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0038597:o,Chase Brown,RB,CIN,0.4461,82,0.4353,40,42,-0.0108,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036389:o,Jalen Hurts,QB,PHI,0.5080,60,0.7162,19,41,0.2082,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035112:o,Patrick Mekari,OL,BAL,0.4750,69,0.5037,30,39,0.0288,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036555:o,Chuba Hubbard,RB,CAR,0.4678,74,0.4564,35,39,-0.0114,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035276:d,Blake Cashman,LB,MIN,0.6096,44,0.2917,79,-35,-0.3179,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0031280:o,Derek Carr,QB,NO,0.4920,64,0.4924,31,33,0.0004,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0032965:o,Ronnie Stanley,OL,BAL,0.5090,58,0.5399,28,30,0.0309,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0037825:o,Tyler Linderbaum,OL,BAL,0.5080,59,0.5388,29,30,0.0308,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033553:o,James Conner,RB,ARI,0.4929,63,0.4810,33,30,-0.0120,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0030565:o,Geno Smith,QB,SEA,0.4860,66,0.4518,36,30,-0.0341,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0038118:o,Daniel Faalele,OL,BAL,0.5137,56,0.5448,27,29,0.0311,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.7995,15,28,0.1816,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0037744:o,Trey McBride,TE,ARI,0.4966,62,0.4695,34,28,-0.0271,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.8558,12,23,0.1688,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0039910:o,Jayden Daniels,QB,WAS,0.7184,29,1.0647,7,22,0.3464,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0037248:o,James Cook,RB,BUF,0.5890,45,0.5747,26,19,-0.0143,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0036264:o,Jordan Love,QB,GB,0.6834,36,0.7261,18,18,0.0427,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0026498:o,Matthew Stafford,QB,LA,0.6468,40,0.6320,23,17,-0.0148,pass split: passer 0.62 (split.py's repeat share),war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8764,38,-0.0147,919,-881,-0.8911,price: VOE's smoothed EPA over situation,war_season
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7611,47,0.0310,574,-527,-0.7300,price: VOE's smoothed EPA over situation,war_season
+00-0033868:d,Myles Garrett,DL,CLE,0.8178,44,0.0533,459,-415,-0.7644,price: VOE's smoothed EPA over situation,war_season
+00-0037249:d,Nik Bonitto,LB,DEN,0.8523,40,0.1351,257,-217,-0.7172,price: VOE's smoothed EPA over situation,war_season
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7459,50,0.1648,210,-160,-0.5810,price: VOE's smoothed EPA over situation,war_season
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8248,43,0.1802,191,-148,-0.6446,price: VOE's smoothed EPA over situation,war_season
+00-0035248:d,Zach Allen,DL,DEN,1.2197,23,0.2181,155,-132,-1.0016,price: VOE's smoothed EPA over situation,war_season
+00-0033886:d,T.J. Watt,LB,PIT,1.0848,28,0.2459,136,-108,-0.8389,price: VOE's smoothed EPA over situation,war_season
+00-0037256:o,Rachaad White,RB,TB,0.4550,117,0.5583,46,71,0.1033,price: VOE's smoothed EPA over situation,war_season
+00-0036893:o,Najee Harris,RB,PIT,0.8111,45,0.3127,105,-60,-0.4984,price: VOE's smoothed EPA over situation,war_season
+00-0034753:o,Mark Andrews,TE,BAL,0.5591,88,0.5931,39,49,0.0339,price: VOE's smoothed EPA over situation,war_season
+00-0038579:o,Aidan O'Connell,QB,LV,0.5824,77,0.5341,48,29,-0.0482,price: VOE's smoothed EPA over situation,war_season
+00-0037840:o,Kyren Williams,RB,LA,0.7377,52,0.9555,24,28,0.2178,price: VOE's smoothed EPA over situation,war_season
+00-0033858:o,Jonnu Smith,TE,MIA,0.6087,72,0.5583,45,27,-0.0504,price: VOE's smoothed EPA over situation,war_season
+00-0035676:o,A.J. Brown,WR,PHI,0.6468,66,0.5850,40,26,-0.0618,price: VOE's smoothed EPA over situation,war_season
+00-0036912:o,DeVonta Smith,WR,PHI,0.6079,73,0.5362,47,26,-0.0717,price: VOE's smoothed EPA over situation,war_season
+00-0039915:o,Ladd McConkey,WR,LAC,0.6534,65,0.5733,42,23,-0.0800,price: VOE's smoothed EPA over situation,war_season
+00-0023459:o,Aaron Rodgers,QB,NYJ,1.0024,32,0.5318,49,-17,-0.4706,price: VOE's smoothed EPA over situation,war_season
+00-0033288:o,George Kittle,TE,SF,0.7574,48,0.6974,34,14,-0.0601,price: VOE's smoothed EPA over situation,war_season
+00-0033699:o,Austin Ekeler,RB,WAS,0.7474,49,0.6875,35,14,-0.0598,price: VOE's smoothed EPA over situation,war_season
+00-0039910:o,Jayden Daniels,QB,WAS,2.7549,5,1.5228,18,-13,-1.2322,price: VOE's smoothed EPA over situation,war_season
+00-0033897:o,Joe Mixon,RB,HOU,0.8303,42,0.5029,55,-13,-0.3274,price: VOE's smoothed EPA over situation,war_season
+00-0038797:o,Emanuel Wilson,RB,GB,0.6769,62,0.5296,50,12,-0.1473,price: VOE's smoothed EPA over situation,war_season
+00-0029604:o,Kirk Cousins,QB,ATL,0.8967,35,0.9511,25,10,0.0544,price: VOE's smoothed EPA over situation,war_season
+00-0033357:o,Taysom Hill,TE,NO,-0.0579,1073,0.4259,41,1032,0.4838,price: VOE's smoothed EPA over situation,war_forward
+00-0033935:d,Trey Hendrickson,DL,CIN,0.8769,15,-0.0170,932,-917,-0.8939,price: VOE's smoothed EPA over situation,war_forward
+00-0036932:d,Micah Parsons,DL,DAL,0.5788,50,-0.0057,868,-818,-0.5845,price: VOE's smoothed EPA over situation,war_forward
+00-0039047:d,Derick Hall,LB,SEA,0.6780,37,0.0247,621,-584,-0.6533,price: VOE's smoothed EPA over situation,war_forward
+00-0039142:d,Will McDonald IV,LB,NYJ,0.7677,22,0.0362,534,-512,-0.7315,price: VOE's smoothed EPA over situation,war_forward
+00-0031933:d,Leonard Williams,DL,SEA,0.7088,32,0.0435,493,-461,-0.6653,price: VOE's smoothed EPA over situation,war_forward
+00-0033868:d,Myles Garrett,DL,CLE,0.8160,19,0.0618,402,-383,-0.7543,price: VOE's smoothed EPA over situation,war_forward
+00-0036940:d,Odafe Oweh,LB,BAL,0.6581,39,0.0671,378,-339,-0.5910,price: VOE's smoothed EPA over situation,war_forward
+00-0033546:d,Dalvin Tomlinson,DL,CLE,0.5870,46,0.0660,385,-339,-0.5210,price: VOE's smoothed EPA over situation,war_forward
+00-0039852:d,Jared Verse,LB,LA,0.6321,42,0.0713,364,-322,-0.5608,price: VOE's smoothed EPA over situation,war_forward
+00-0037192:d,George Karlaftis,DL,KC,0.6972,34,0.0903,314,-280,-0.6070,price: VOE's smoothed EPA over situation,war_forward
+00-0034825:d,Arden Key,LB,TEN,0.5796,48,0.0823,328,-280,-0.4974,price: VOE's smoothed EPA over situation,war_forward
+00-0035717:d,Nick Bosa,DL,SF,0.7330,26,0.1017,286,-260,-0.6313,price: VOE's smoothed EPA over situation,war_forward
+00-0034302:d,Frankie Luvu,LB,WAS,0.5796,49,0.0981,297,-248,-0.4816,price: VOE's smoothed EPA over situation,war_forward
+00-0036914:d,Greg Rousseau,DL,BUF,0.7113,31,0.1070,274,-243,-0.6044,price: VOE's smoothed EPA over situation,war_forward
+00-0031565:d,Danielle Hunter,DL,HOU,0.6609,38,0.1305,214,-176,-0.5304,price: VOE's smoothed EPA over situation,war_forward
+00-0035316:d,Kaden Elliss,LB,ATL,0.6354,41,0.1371,207,-166,-0.4983,price: VOE's smoothed EPA over situation,war_forward
+00-0039068:d,Yaya Diaby,LB,TB,0.7318,27,0.1436,192,-165,-0.5882,price: VOE's smoothed EPA over situation,war_forward
+00-0031360:d,Kyle Van Noy,LB,BAL,0.7201,28,0.1458,188,-160,-0.5743,price: VOE's smoothed EPA over situation,war_forward
+00-0039137:d,Byron Young,LB,LA,0.5857,47,0.1407,198,-151,-0.4450,price: VOE's smoothed EPA over situation,war_forward
+00-0037249:d,Nik Bonitto,LB,DEN,0.8811,14,0.1577,164,-150,-0.7235,price: VOE's smoothed EPA over situation,war_forward
+00-0037840:o,Kyren Williams,RB,LA,0.3021,167,0.3705,50,117,0.0684,price: VOE's smoothed EPA over situation,war_forward
+00-0036952:d,Jonathon Cooper,LB,DEN,0.7810,20,0.1923,126,-106,-0.5887,price: VOE's smoothed EPA over situation,war_forward
+00-0035272:d,Andrew Van Ginkel,LB,MIN,0.7534,24,0.1829,129,-105,-0.5705,price: VOE's smoothed EPA over situation,war_forward
+00-0036224:d,Jonathan Greenard,LB,MIN,0.8633,17,0.2102,111,-94,-0.6531,price: VOE's smoothed EPA over situation,war_forward
+00-0032395:o,Graham Glasgow,OL,DET,0.3462,137,0.4216,45,92,0.0754,price: VOE's smoothed EPA over situation,war_forward
+00-0039157:o,Cody Mauch,OL,TB,0.3496,133,0.4258,42,91,0.0761,price: VOE's smoothed EPA over situation,war_forward
+00-0032381:o,Taylor Decker,OL,DET,0.3472,134,0.4228,43,91,0.0756,price: VOE's smoothed EPA over situation,war_forward
+00-0036132:o,Ben Bredeson,OL,TB,0.3466,135,0.4221,44,91,0.0755,price: VOE's smoothed EPA over situation,war_forward
+00-0034345:o,Frank Ragnow,OL,DET,0.3596,128,0.4380,39,89,0.0783,price: VOE's smoothed EPA over situation,war_forward
+00-0036976:o,Spencer Brown,OL,BUF,0.3593,129,0.4376,40,89,0.0783,price: VOE's smoothed EPA over situation,war_forward
+00-0035248:d,Zach Allen,DL,DEN,1.2126,3,0.2526,91,-88,-0.9601,price: VOE's smoothed EPA over situation,war_forward
+00-0035149:o,Nick Allegretti,OL,WAS,0.3678,121,0.4479,36,85,0.0801,price: VOE's smoothed EPA over situation,war_forward
+00-0039233:o,Roger Rosengarten,OL,BAL,0.3639,123,0.4431,38,85,0.0793,price: VOE's smoothed EPA over situation,war_forward
+00-0036618:o,Sam Cosmi,OL,WAS,0.3796,115,0.4623,34,81,0.0827,price: VOE's smoothed EPA over situation,war_forward
+00-0035668:o,David Edwards,OL,BUF,0.3983,108,0.4850,31,77,0.0867,price: VOE's smoothed EPA over situation,war_forward
+00-0035679:o,Connor McGovern,OL,BUF,0.3951,109,0.4811,32,77,0.0860,price: VOE's smoothed EPA over situation,war_forward
+00-0033904:o,Dion Dawkins,OL,BUF,0.4023,106,0.4899,30,76,0.0876,price: VOE's smoothed EPA over situation,war_forward
+00-0033886:d,T.J. Watt,LB,PIT,1.1372,5,0.2869,79,-74,-0.8504,price: VOE's smoothed EPA over situation,war_forward
+00-0038548:o,O'Cyrus Torrence,OL,BUF,0.4165,98,0.5072,28,70,0.0907,price: VOE's smoothed EPA over situation,war_forward
+00-0029592:o,Kevin Zeitler,OL,DET,0.4138,99,0.5040,29,70,0.0901,price: VOE's smoothed EPA over situation,war_forward
+00-0034829:o,Mike Gesicki,TE,CIN,0.3883,113,0.3922,47,66,0.0038,price: VOE's smoothed EPA over situation,war_forward
+00-0036880:o,Penei Sewell,OL,DET,0.4246,90,0.5171,25,65,0.0925,price: VOE's smoothed EPA over situation,war_forward
+00-0035112:o,Patrick Mekari,OL,BAL,0.4750,69,0.5784,18,51,0.1034,price: VOE's smoothed EPA over situation,war_forward
+00-0032965:o,Ronnie Stanley,OL,BAL,0.5090,58,0.6199,14,44,0.1109,price: VOE's smoothed EPA over situation,war_forward
+00-0037825:o,Tyler Linderbaum,OL,BAL,0.5080,59,0.6186,15,44,0.1106,price: VOE's smoothed EPA over situation,war_forward
+00-0038118:o,Daniel Faalele,OL,BAL,0.5137,56,0.6256,13,43,0.1119,price: VOE's smoothed EPA over situation,war_forward
+00-0038996:o,Tucker Kraft,TE,GB,0.4649,75,0.4622,35,40,-0.0026,price: VOE's smoothed EPA over situation,war_forward
+00-0036894:o,Pat Freiermuth,TE,PIT,0.4391,84,0.3990,46,38,-0.0401,price: VOE's smoothed EPA over situation,war_forward
+00-0035276:d,Blake Cashman,LB,MIN,0.6096,44,0.2923,78,-34,-0.3173,price: VOE's smoothed EPA over situation,war_forward
+00-0036389:o,Jalen Hurts,QB,PHI,0.5080,60,0.5112,27,33,0.0032,price: VOE's smoothed EPA over situation,war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.6642,11,24,-0.0228,price: VOE's smoothed EPA over situation,war_forward
+00-0036264:o,Jordan Love,QB,GB,0.6834,36,0.6136,16,20,-0.0698,price: VOE's smoothed EPA over situation,war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.5182,24,19,-0.0997,price: VOE's smoothed EPA over situation,war_forward
+00-0039361:o,Bucky Irving,RB,TB,0.7337,25,0.6867,8,17,-0.0470,price: VOE's smoothed EPA over situation,war_forward
+00-0034869:o,Sam Darnold,QB,MIN,0.7035,33,0.3885,48,-15,-0.3150,price: VOE's smoothed EPA over situation,war_forward
+00-0037744:o,Trey McBride,TE,ARI,0.4966,62,0.3732,49,13,-0.1234,price: VOE's smoothed EPA over situation,war_forward
+00-0034753:o,Mark Andrews,TE,BAL,0.7150,30,0.5540,19,11,-0.1610,price: VOE's smoothed EPA over situation,war_forward
+00-0034869:o,Sam Darnold,QB,MIN,0.7035,33,0.4642,79,-46,-0.2393,rushers' hits bonus kept,war_forward
+00-0036389:o,Jalen Hurts,QB,PHI,0.5080,60,0.6783,37,23,0.1704,rushers' hits bonus kept,war_forward
+00-0039732:o,Bo Nix,QB,DEN,0.6179,43,0.7924,21,22,0.1746,rushers' hits bonus kept,war_forward
+00-0039910:o,Jayden Daniels,QB,WAS,0.7184,29,1.0566,9,20,0.3382,rushers' hits bonus kept,war_forward
+00-0033858:o,Jonnu Smith,TE,MIA,0.7783,21,0.6535,40,-19,-0.1249,rushers' hits bonus kept,war_forward
+00-0035228:o,Kyler Murray,QB,ARI,0.6870,35,0.8384,19,16,0.1514,rushers' hits bonus kept,war_forward
+00-0026498:o,Matthew Stafford,QB,LA,0.6468,40,0.5771,51,-11,-0.0697,rushers' hits bonus kept,war_forward
+00-0036442:o,Joe Burrow,QB,CIN,1.4282,21,-0.9523,1146,-1125,-2.3806,VOE: one share a target,voe_war
+00-0034855:o,Baker Mayfield,QB,TB,1.4836,20,-0.6725,1130,-1110,-2.1561,VOE: one share a target,voe_war
+00-0036355:o,Justin Herbert,QB,LAC,1.0262,38,-0.7502,1135,-1097,-1.7765,VOE: one share a target,voe_war
+00-0033873:o,Patrick Mahomes,QB,KC,1.9158,11,-0.2705,1097,-1086,-2.1863,VOE: one share a target,voe_war
+00-0034869:o,Sam Darnold,QB,MIN,0.8525,50,-0.7302,1134,-1084,-1.5827,VOE: one share a target,voe_war
+00-0036212:o,Tua Tagovailoa,QB,MIA,2.4605,6,0.0946,287,-281,-2.3659,VOE: one share a target,voe_war
+00-0036264:o,Jordan Love,QB,GB,1.8145,13,0.1758,157,-144,-1.6386,VOE: one share a target,voe_war
+00-0036389:o,Jalen Hurts,QB,PHI,2.2571,7,0.2180,122,-115,-2.0391,VOE: one share a target,voe_war
+00-0033886:d,T.J. Watt,LB,PIT,0.5123,94,0.5123,23,71,0.0000,VOE: one share a target,voe_war
+00-0035713:d,Brian Burns,LB,NYG,0.4985,96,0.4985,25,71,0.0000,VOE: one share a target,voe_war
+00-0035248:d,Zach Allen,DL,DEN,0.4693,101,0.4693,31,70,0.0000,VOE: one share a target,voe_war
+00-0037249:d,Nik Bonitto,LB,DEN,0.4918,98,0.4918,28,70,0.0000,VOE: one share a target,voe_war
+00-0027969:d,Cameron Heyward,DL,PIT,0.4937,97,0.4937,27,70,0.0000,VOE: one share a target,voe_war
+00-0031933:d,Leonard Williams,DL,SEA,0.4655,103,0.4655,34,69,0.0000,VOE: one share a target,voe_war
+00-0033281:d,Marlon Humphrey,DB,BAL,0.4674,102,0.4674,33,69,0.0000,VOE: one share a target,voe_war
+00-0039141:d,Brian Branch,DB,DET,0.5429,88,0.5429,19,69,0.0000,VOE: one share a target,voe_war
+00-0037237:d,Derek Stingley Jr.,DB,HOU,0.4597,105,0.4597,36,69,0.0000,VOE: one share a target,voe_war
+00-0033868:d,Myles Garrett,DL,CLE,0.4536,106,0.4536,38,68,0.0000,VOE: one share a target,voe_war
+00-0035272:d,Andrew Van Ginkel,LB,MIN,0.4347,109,0.4347,41,68,0.0000,VOE: one share a target,voe_war
+00-0034856:d,Denzel Ward,DB,CLE,0.4342,110,0.4342,42,68,0.0000,VOE: one share a target,voe_war
+00-0038121:d,Alontae Taylor,DB,NO,0.4074,115,0.4074,47,68,0.0000,VOE: one share a target,voe_war
+00-0033935:d,Trey Hendrickson,DL,CIN,0.6302,78,0.6302,15,63,0.0000,VOE: one share a target,voe_war
+00-0037834:o,Brock Purdy,QB,SF,2.5451,5,0.3411,66,-61,-2.2040,VOE: one share a target,voe_war
+00-0033357:o,Taysom Hill,TE,NO,0.5247,92,0.4598,35,57,-0.0649,VOE: one share a target,voe_war
+00-0033106:o,Jared Goff,QB,DET,3.8903,3,0.3832,54,-51,-3.5071,VOE: one share a target,voe_war
+00-0039361:o,Bucky Irving,RB,TB,0.7136,67,0.6231,16,51,-0.0904,VOE: one share a target,voe_war
+00-0039139:o,Jahmyr Gibbs,RB,DET,0.9054,48,0.7816,8,40,-0.1238,VOE: one share a target,voe_war
+00-0032764:o,Derrick Henry,RB,BAL,1.1592,32,1.0769,4,28,-0.0823,VOE: one share a target,voe_war
+00-0039915:o,Ladd McConkey,WR,LAC,1.0121,40,0.3752,55,-15,-0.6369,VOE: one share a target,voe_war
+00-0031588:o,Stefon Diggs,WR,HOU,0.8624,49,0.3462,63,-14,-0.5162,VOE: one share a target,voe_war
+00-0036261:o,Brandon Aiyuk,WR,SF,0.9630,45,0.3650,59,-14,-0.5980,VOE: one share a target,voe_war
+00-0037261:o,Khalil Shakir,WR,BUF,1.0587,36,0.4008,49,-13,-0.6579,VOE: one share a target,voe_war
+00-0039893:o,Brian Thomas Jr.,WR,JAX,0.9515,46,0.3657,57,-11,-0.5858,VOE: one share a target,voe_war
+00-0039337:o,Malik Nabers,WR,NYG,0.9251,47,0.3656,58,-11,-0.5595,VOE: one share a target,voe_war
+00-0036442:o,Joe Burrow,QB,CIN,1.4282,21,-0.9523,1146,-1125,-2.3806,VOE: ALL MENDS,voe_war
+00-0034855:o,Baker Mayfield,QB,TB,1.4836,20,-0.6725,1130,-1110,-2.1561,VOE: ALL MENDS,voe_war
+00-0036355:o,Justin Herbert,QB,LAC,1.0262,38,-0.7502,1135,-1097,-1.7765,VOE: ALL MENDS,voe_war
+00-0033873:o,Patrick Mahomes,QB,KC,1.9158,11,-0.2705,1097,-1086,-2.1863,VOE: ALL MENDS,voe_war
+00-0034869:o,Sam Darnold,QB,MIN,0.8525,50,-0.7302,1134,-1084,-1.5827,VOE: ALL MENDS,voe_war
+00-0036212:o,Tua Tagovailoa,QB,MIA,2.4605,6,0.0946,247,-241,-2.3659,VOE: ALL MENDS,voe_war
+00-0036264:o,Jordan Love,QB,GB,1.8145,13,0.1758,136,-123,-1.6386,VOE: ALL MENDS,voe_war
+00-0036389:o,Jalen Hurts,QB,PHI,2.2571,7,0.2180,108,-101,-2.0391,VOE: ALL MENDS,voe_war
+00-0038121:d,Alontae Taylor,DB,NO,0.4074,115,0.3936,43,72,-0.0139,VOE: ALL MENDS,voe_war
+00-0035248:d,Zach Allen,DL,DEN,0.4693,101,0.4470,31,70,-0.0222,VOE: ALL MENDS,voe_war
+00-0034856:d,Denzel Ward,DB,CLE,0.4342,110,0.4011,41,69,-0.0331,VOE: ALL MENDS,voe_war
+00-0027969:d,Cameron Heyward,DL,PIT,0.4937,97,0.4522,30,67,-0.0415,VOE: ALL MENDS,voe_war
+00-0033357:o,Taysom Hill,TE,NO,0.5247,92,0.4598,27,65,-0.0649,VOE: ALL MENDS,voe_war
+00-0035713:d,Brian Burns,LB,NYG,0.4985,96,0.4376,34,62,-0.0609,VOE: ALL MENDS,voe_war
+00-0033886:d,T.J. Watt,LB,PIT,0.5123,94,0.4326,35,59,-0.0796,VOE: ALL MENDS,voe_war
+00-0039141:d,Brian Branch,DB,DET,0.5429,88,0.4411,33,55,-0.1018,VOE: ALL MENDS,voe_war
+00-0037834:o,Brock Purdy,QB,SF,2.5451,5,0.3411,59,-54,-2.2040,VOE: ALL MENDS,voe_war
+00-0033935:d,Trey Hendrickson,DL,CIN,0.6302,78,0.4622,26,52,-0.1680,VOE: ALL MENDS,voe_war
+00-0039361:o,Bucky Irving,RB,TB,0.7136,67,0.6231,15,52,-0.0904,VOE: ALL MENDS,voe_war
+00-0033106:o,Jared Goff,QB,DET,3.8903,3,0.3832,47,-44,-3.5071,VOE: ALL MENDS,voe_war
+00-0037248:o,James Cook,RB,BUF,0.5390,90,0.3838,46,44,-0.1552,VOE: ALL MENDS,voe_war
+00-0039139:o,Jahmyr Gibbs,RB,DET,0.9054,48,0.7816,8,40,-0.1238,VOE: ALL MENDS,voe_war
+00-0032764:o,Derrick Henry,RB,BAL,1.1592,32,1.0769,4,28,-0.0823,VOE: ALL MENDS,voe_war
+00-0039918:o,Caleb Williams,QB,CHI,-1.1382,1151,1.6079,28,1123,2.7460,"option: VOE column, one replacement rule alone",voe_war
+00-0023459:o,Aaron Rodgers,QB,NYJ,-1.0017,1147,1.5572,30,1117,2.5589,"option: VOE column, one replacement rule alone",voe_war
+00-0030565:o,Geno Smith,QB,SEA,-0.2565,1109,2.3499,20,1089,2.6063,"option: VOE column, one replacement rule alone",voe_war
+00-0039851:o,Drake Maye,QB,NE,-0.3265,1115,1.3337,37,1078,1.6603,"option: VOE column, one replacement rule alone",voe_war
+00-0039163:o,C.J. Stroud,QB,HOU,-0.1346,1085,2.4322,19,1066,2.5668,"option: VOE column, one replacement rule alone",voe_war
+00-0036971:o,Trevor Lawrence,QB,JAX,-0.1705,1093,1.1815,42,1051,1.3519,"option: VOE column, one replacement rule alone",voe_war
+00-0034771:o,Mason Rudolph,QB,TEN,-0.1248,1082,1.0321,47,1035,1.1569,"option: VOE column, one replacement rule alone",voe_war
+00-0026158:o,Joe Flacco,QB,IND,-0.0899,1067,1.0802,45,1022,1.1701,"option: VOE column, one replacement rule alone",voe_war
+00-0039732:o,Bo Nix,QB,DEN,0.1196,296,2.8208,17,279,2.7012,"option: VOE column, one replacement rule alone",voe_war
+00-0038542:o,Bijan Robinson,RB,ATL,0.2356,178,1.0229,48,130,0.7873,"option: VOE column, one replacement rule alone",voe_war
+00-0026498:o,Matthew Stafford,QB,LA,0.5690,85,3.0937,15,70,2.5247,"option: VOE column, one replacement rule alone",voe_war
+00-0029604:o,Kirk Cousins,QB,ATL,0.6422,74,2.8796,16,58,2.2374,"option: VOE column, one replacement rule alone",voe_war
+00-0035228:o,Kyler Murray,QB,ARI,0.7271,65,3.3519,14,51,2.6248,"option: VOE column, one replacement rule alone",voe_war
+00-0033077:o,Dak Prescott,QB,DAL,0.6822,72,1.9077,23,49,1.2254,"option: VOE column, one replacement rule alone",voe_war
+00-0039910:o,Jayden Daniels,QB,WAS,0.8356,52,3.4577,13,39,2.6222,"option: VOE column, one replacement rule alone",voe_war
+00-0030506:o,Travis Kelce,TE,KC,1.0670,35,0.7670,74,-39,-0.3000,"option: VOE column, one replacement rule alone",voe_war
+00-0034869:o,Sam Darnold,QB,MIN,0.8525,50,3.5511,12,38,2.6986,"option: VOE column, one replacement rule alone",voe_war
+00-0037744:o,Trey McBride,TE,ARI,1.0145,39,0.7209,77,-38,-0.2935,"option: VOE column, one replacement rule alone",voe_war
+00-0031280:o,Derek Carr,QB,NO,0.7842,57,2.2969,21,36,1.5127,"option: VOE column, one replacement rule alone",voe_war
+00-0036407:o,Jerry Jeudy,WR,CLE,0.9993,41,0.7762,72,-31,-0.2231,"option: VOE column, one replacement rule alone",voe_war
+00-0038543:o,Jaxon Smith-Njigba,WR,SEA,0.9734,43,0.7763,71,-28,-0.1971,"option: VOE column, one replacement rule alone",voe_war
+00-0039337:o,Malik Nabers,WR,NYG,0.9251,47,0.7411,75,-28,-0.1839,"option: VOE column, one replacement rule alone",voe_war
+00-0036355:o,Justin Herbert,QB,LAC,1.0262,38,3.5799,11,27,2.5536,"option: VOE column, one replacement rule alone",voe_war
+00-0034960:o,Jakobi Meyers,WR,LV,1.0295,37,0.8424,64,-27,-0.1871,"option: VOE column, one replacement rule alone",voe_war
+00-0039361:o,Bucky Irving,RB,TB,0.7136,67,1.1963,41,26,0.4827,"option: VOE column, one replacement rule alone",voe_war
+00-0035640:o,DK Metcalf,WR,SEA,0.9888,42,0.8171,67,-25,-0.1717,"option: VOE column, one replacement rule alone",voe_war
+00-0034827:o,DJ Moore,WR,CHI,1.1711,31,0.9495,56,-25,-0.2215,"option: VOE column, one replacement rule alone",voe_war
+00-0034753:o,Mark Andrews,TE,BAL,1.1916,30,0.9758,54,-24,-0.2158,"option: VOE column, one replacement rule alone",voe_war
+00-0039893:o,Brian Thomas Jr.,WR,JAX,0.9515,46,0.7764,70,-24,-0.1750,"option: VOE column, one replacement rule alone",voe_war
+00-0039064:o,Zay Flowers,WR,BAL,0.9697,44,0.7951,68,-24,-0.1746,"option: VOE column, one replacement rule alone",voe_war
+00-0031588:o,Stefon Diggs,WR,HOU,0.8624,49,0.7718,73,-24,-0.0905,"option: VOE column, one replacement rule alone",voe_war
+00-0039915:o,Ladd McConkey,WR,LAC,1.0121,40,0.8584,63,-23,-0.1537,"option: VOE column, one replacement rule alone",voe_war
+00-0033858:o,Jonnu Smith,TE,MIA,1.1981,29,1.0000,50,-21,-0.1982,"option: VOE column, one replacement rule alone",voe_war
+00-0039146:o,Jayden Reed,WR,GB,1.0952,34,0.9516,55,-21,-0.1437,"option: VOE column, one replacement rule alone",voe_war
+00-0037261:o,Khalil Shakir,WR,BUF,1.0587,36,0.9397,57,-21,-0.1190,"option: VOE column, one replacement rule alone",voe_war
+00-0034348:o,Courtland Sutton,WR,DEN,1.2154,28,1.0183,49,-21,-0.1971,"option: VOE column, one replacement rule alone",voe_war
+00-0037247:o,George Pickens,WR,PIT,1.1414,33,0.9786,53,-20,-0.1628,"option: VOE column, one replacement rule alone",voe_war
+00-0030279:o,Keenan Allen,WR,CHI,1.2280,26,1.0518,46,-20,-0.1762,"option: VOE column, one replacement rule alone",voe_war
+00-0031408:o,Mike Evans,WR,TB,1.2632,25,1.1209,44,-19,-0.1424,"option: VOE column, one replacement rule alone",voe_war
+00-0035659:o,Terry McLaurin,WR,WAS,1.5694,18,1.3743,36,-18,-0.1951,"option: VOE column, one replacement rule alone",voe_war
+00-0036912:o,DeVonta Smith,WR,PHI,1.6656,16,1.4961,34,-18,-0.1695,"option: VOE column, one replacement rule alone",voe_war
+00-0036613:o,Jaylen Waddle,WR,MIA,1.3645,23,1.1977,40,-17,-0.1668,"option: VOE column, one replacement rule alone",voe_war
+00-0036261:o,Brandon Aiyuk,WR,SF,0.9630,45,0.8878,62,-17,-0.0752,"option: VOE column, one replacement rule alone",voe_war
+00-0036358:o,CeeDee Lamb,WR,DAL,1.7145,15,1.5437,32,-17,-0.1708,"option: VOE column, one replacement rule alone",voe_war
+00-0036900:o,Ja'Marr Chase,WR,CIN,1.9572,10,1.7350,26,-16,-0.2222,"option: VOE column, one replacement rule alone",voe_war
+00-0036410:o,Tee Higgins,WR,CIN,1.4008,22,1.2671,38,-16,-0.1337,"option: VOE column, one replacement rule alone",voe_war
+00-0036554:o,Nico Collins,WR,HOU,1.4977,19,1.3907,35,-16,-0.1070,"option: VOE column, one replacement rule alone",voe_war
+00-0033921:o,Chris Godwin,WR,TB,1.2278,27,1.1430,43,-16,-0.0847,"option: VOE column, one replacement rule alone",voe_war
+00-0039139:o,Jahmyr Gibbs,RB,DET,0.9054,48,1.5088,33,15,0.6034,"option: VOE column, one replacement rule alone",voe_war
+00-0033288:o,George Kittle,TE,SF,1.9065,12,1.6478,27,-15,-0.2587,"option: VOE column, one replacement rule alone",voe_war
+00-0036322:o,Justin Jefferson,WR,MIN,2.0139,9,1.7975,24,-15,-0.2164,"option: VOE column, one replacement rule alone",voe_war
+00-0030035:o,Adam Thielen,WR,CAR,1.3437,24,1.2530,39,-15,-0.0907,"option: VOE column, one replacement rule alone",voe_war
+00-0033040:o,Tyreek Hill,WR,MIA,1.7942,14,1.6043,29,-15,-0.1899,"option: VOE column, one replacement rule alone",voe_war
+00-0036963:o,Amon-Ra St. Brown,WR,DET,3.0026,4,2.7855,18,-14,-0.2171,"option: VOE column, one replacement rule alone",voe_war
+00-0035676:o,A.J. Brown,WR,PHI,2.2022,8,2.0380,22,-14,-0.1641,"option: VOE column, one replacement rule alone",voe_war
+00-0039075:o,Puka Nacua,WR,LA,1.6471,17,1.5441,31,-14,-0.1030,"option: VOE column, one replacement rule alone",voe_war
+00-0034855:o,Baker Mayfield,QB,TB,1.4836,20,4.2929,7,13,2.8093,"option: VOE column, one replacement rule alone",voe_war
+00-0036442:o,Joe Burrow,QB,CIN,1.4282,21,4.2296,9,12,2.8014,"option: VOE column, one replacement rule alone",voe_war
+00-0023459:o,Aaron Rodgers,QB,NYJ,-1.0017,1147,1.1167,21,1126,2.1183,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039918:o,Caleb Williams,QB,CHI,-1.1382,1151,0.9787,28,1123,2.1169,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039164:o,Anthony Richardson,QB,IND,-0.6052,1135,1.2163,20,1115,1.8215,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033662:o,Cooper Rush,QB,DAL,-0.4745,1126,0.9597,29,1097,1.4342,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0031503:o,Jameis Winston,QB,CLE,-0.7569,1137,0.6133,42,1095,1.3703,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039851:o,Drake Maye,QB,NE,-0.3265,1115,1.0962,22,1093,1.4228,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0030565:o,Geno Smith,QB,SEA,-0.2565,1109,0.7020,39,1070,0.9585,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039163:o,C.J. Stroud,QB,HOU,-0.1346,1085,1.0142,27,1058,1.1489,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0034771:o,Mason Rudolph,QB,TEN,-0.1248,1082,0.9156,31,1051,1.0404,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0026158:o,Joe Flacco,QB,IND,-0.0899,1067,0.7147,37,1030,0.8046,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0037840:o,Kyren Williams,RB,LA,0.0284,523,0.9432,30,493,0.9148,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039917:o,Michael Penix Jr.,QB,ATL,0.0678,397,0.5557,47,350,0.4879,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0038128:o,Malik Willis,QB,GB,0.0821,365,0.5102,49,316,0.4281,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033293:o,Aaron Jones,RB,MIN,0.0889,351,0.5553,48,303,0.4664,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039732:o,Bo Nix,QB,DEN,0.1196,296,2.3372,8,288,2.2176,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0034844:o,Saquon Barkley,RB,PHI,0.1697,224,0.8876,32,192,0.7179,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0038542:o,Bijan Robinson,RB,ATL,0.2356,178,1.0329,26,152,0.7973,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033553:o,James Conner,RB,ARI,0.2234,185,0.7856,34,151,0.5622,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036407:o,Jerry Jeudy,WR,CLE,0.9993,41,0.1859,161,-120,-0.8134,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039337:o,Malik Nabers,WR,NYG,0.9251,47,0.1810,165,-118,-0.7441,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039893:o,Brian Thomas Jr.,WR,JAX,0.9515,46,0.1900,158,-112,-0.7615,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0038543:o,Jaxon Smith-Njigba,WR,SEA,0.9734,43,0.1925,154,-111,-0.7809,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039915:o,Ladd McConkey,WR,LAC,1.0121,40,0.2209,135,-95,-0.7912,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039064:o,Zay Flowers,WR,BAL,0.9697,44,0.2161,139,-95,-0.7535,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0034960:o,Jakobi Meyers,WR,LV,1.0295,37,0.2338,131,-94,-0.7957,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039040:o,De'Von Achane,RB,MIA,0.3581,125,0.7693,35,90,0.4112,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0035640:o,DK Metcalf,WR,SEA,0.9888,42,0.2301,132,-90,-0.7587,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0034827:o,DJ Moore,WR,CHI,1.1711,31,0.2661,116,-85,-0.9049,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039146:o,Jayden Reed,WR,GB,1.0952,34,0.2817,110,-76,-0.8135,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0037261:o,Khalil Shakir,WR,BUF,1.0587,36,0.2814,112,-76,-0.7773,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0034348:o,Courtland Sutton,WR,DEN,1.2154,28,0.2981,102,-74,-0.9172,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0037247:o,George Pickens,WR,PIT,1.1414,33,0.2915,104,-71,-0.8499,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0026498:o,Matthew Stafford,QB,LA,0.5690,85,1.6678,16,69,1.0988,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0031588:o,Stefon Diggs,WR,HOU,0.8624,49,0.2553,118,-69,-0.6071,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0037744:o,Trey McBride,TE,ARI,1.0145,39,0.2872,107,-68,-0.7272,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0030279:o,Keenan Allen,WR,CHI,1.2280,26,0.3285,94,-68,-0.8995,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0030506:o,Travis Kelce,TE,KC,1.0670,35,0.3118,97,-62,-0.7552,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036261:o,Brandon Aiyuk,WR,SF,0.9630,45,0.2896,106,-61,-0.6734,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036613:o,Jaylen Waddle,WR,MIA,1.3645,23,0.3705,81,-58,-0.9940,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0037248:o,James Cook,RB,BUF,0.5390,90,0.8124,33,57,0.2734,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0029604:o,Kirk Cousins,QB,ATL,0.6422,74,1.4711,18,56,0.8289,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0035228:o,Kyler Murray,QB,ARI,0.7271,65,2.2116,10,55,1.4846,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0031408:o,Mike Evans,WR,TB,1.2632,25,0.3738,79,-54,-0.8894,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0034753:o,Mark Andrews,TE,BAL,1.1916,30,0.3591,83,-53,-0.8325,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033858:o,Jonnu Smith,TE,MIA,1.1981,29,0.3815,78,-49,-0.8167,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036410:o,Tee Higgins,WR,CIN,1.4008,22,0.4234,71,-49,-0.9774,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033921:o,Chris Godwin,WR,TB,1.2278,27,0.3994,75,-48,-0.8284,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039910:o,Jayden Daniels,QB,WAS,0.8356,52,2.6009,5,47,1.7654,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039361:o,Bucky Irving,RB,TB,0.7136,67,1.0823,23,44,0.3688,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0035659:o,Terry McLaurin,WR,WAS,1.5694,18,0.4471,60,-42,-1.1223,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0030035:o,Adam Thielen,WR,CAR,1.3437,24,0.4354,66,-42,-0.9083,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0034869:o,Sam Darnold,QB,MIN,0.8525,50,1.9106,12,38,1.0581,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036912:o,DeVonta Smith,WR,PHI,1.6656,16,0.4955,50,-34,-1.1702,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033077:o,Dak Prescott,QB,DAL,0.6822,72,0.7082,38,34,0.0260,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036900:o,Ja'Marr Chase,WR,CIN,1.9572,10,0.6085,43,-33,-1.3488,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036554:o,Nico Collins,WR,HOU,1.4977,19,0.4865,52,-33,-1.0112,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0031280:o,Derek Carr,QB,NO,0.7842,57,1.0473,25,32,0.2631,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036322:o,Justin Jefferson,WR,MIN,2.0139,9,0.6260,41,-32,-1.3879,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033040:o,Tyreek Hill,WR,MIA,1.7942,14,0.5591,45,-31,-1.2352,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036358:o,CeeDee Lamb,WR,DAL,1.7145,15,0.5566,46,-31,-1.1579,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039139:o,Jahmyr Gibbs,RB,DET,0.9054,48,1.3556,19,29,0.4502,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0033288:o,George Kittle,TE,SF,1.9065,12,0.6367,40,-28,-1.2698,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0035676:o,A.J. Brown,WR,PHI,2.2022,8,0.7375,36,-28,-1.4647,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0039075:o,Puka Nacua,WR,LA,1.6471,17,0.5688,44,-27,-1.0782,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036355:o,Justin Herbert,QB,LAC,1.0262,38,1.7487,15,23,0.7225,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0036963:o,Amon-Ra St. Brown,WR,DET,3.0026,4,1.0480,24,-20,-1.9546,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0032764:o,Derrick Henry,RB,BAL,1.1592,32,1.6361,17,15,0.4769,option: VOE ALL MENDS plus one replacement rule,voe_war
+00-0026498:o,Matthew Stafford,QB,LA,0.5690,85,1.1986,40,45,0.6296,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0039910:o,Jayden Daniels,QB,WAS,0.8356,52,2.1771,15,37,1.3415,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0033077:o,Dak Prescott,QB,DAL,0.6822,72,1.1554,46,26,0.4732,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0032764:o,Derrick Henry,RB,BAL,1.1592,32,0.9808,57,-25,-0.1784,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0035228:o,Kyler Murray,QB,ARI,0.7271,65,1.1811,41,24,0.4540,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0031280:o,Derek Carr,QB,NO,0.7842,57,1.2827,34,23,0.4985,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0036355:o,Justin Herbert,QB,LAC,1.0262,38,1.9104,20,18,0.8842,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0039139:o,Jahmyr Gibbs,RB,DET,0.9054,48,0.8617,64,-16,-0.0437,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0039146:o,Jayden Reed,WR,GB,1.0952,34,1.0954,48,-14,0.0002,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0034348:o,Courtland Sutton,WR,DEN,1.2154,28,1.1810,42,-14,-0.0343,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0037247:o,George Pickens,WR,PIT,1.1414,33,1.1072,47,-14,-0.0342,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0036442:o,Joe Burrow,QB,CIN,1.4282,21,3.1311,9,12,1.7029,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0039337:o,Malik Nabers,WR,NYG,0.9251,47,0.9374,59,-12,0.0123,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0034960:o,Jakobi Meyers,WR,LV,1.0295,37,1.0775,49,-12,0.0480,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0034855:o,Baker Mayfield,QB,TB,1.4836,20,2.8231,10,10,1.3395,"what-if, not a mend: VOE at raw EPA",voe_war
+00-0036355:o,Justin Herbert,QB,LAC,1.0262,38,0.7898,54,-16,-0.2364,"what-if, not a mend: VOE quarterback half his run",voe_war
+00-0036389:o,Jalen Hurts,QB,PHI,2.2571,7,1.3675,20,-13,-0.8896,"what-if, not a mend: VOE quarterback half his run",voe_war
+00-0034869:o,Sam Darnold,QB,MIN,0.8525,50,0.7530,61,-11,-0.0995,"what-if, not a mend: VOE quarterback half his run",voe_war

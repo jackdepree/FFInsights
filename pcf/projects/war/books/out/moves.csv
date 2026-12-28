@@ -1,0 +1,30 @@
+mend,value,top 50 moving 10+ places,leaving the top 50,players moving 10+ places,mean absolute move in top 50,largest value change (wins)
+one share a target (war_forward only),war_season,0,0,1,0.1600,0.0130
+one share a target (war_forward only),war_forward,5,1,427,2.8400,0.2043
+quarterback keeps half his run (war_forward; war_season has it),war_season,0,0,0,0.0000,0.0009
+quarterback keeps half his run (war_forward; war_season has it),war_forward,5,2,61,4.8000,0.3714
+"other runners paid (receivers, tight ends)",war_season,0,0,176,0.1600,0.6195
+"other runners paid (receivers, tight ends)",war_forward,0,0,135,0.4400,0.3376
+aborted snaps to the team,war_season,0,0,1,0.0000,0.0886
+aborted snaps to the team,war_forward,0,0,1,0.3600,0.0239
+no hits bonus on top of plus-minus,war_season,8,8,951,53.5800,1.0016
+no hits bonus on top of plus-minus,war_forward,34,26,1057,148.5400,0.9570
+one replacement rule: per share of a touch,war_season,0,0,9,0.2800,0.1463
+one replacement rule: per share of a touch,war_forward,0,0,0,0.0000,0.0000
+ALL MENDS (the reading),war_season,8,8,982,54.0200,1.0016
+ALL MENDS (the reading),war_forward,33,26,1042,152.9200,0.9627
+QB run: all his,war_season,9,8,994,55.2000,1.0060
+QB run: all his,war_forward,34,26,1045,153.4000,0.9608
+pass split: passer 0.62 (split.py's repeat share),war_season,9,9,990,53.9400,1.0016
+pass split: passer 0.62 (split.py's repeat share),war_forward,32,26,1037,151.8400,0.9607
+price: VOE's smoothed EPA over situation,war_season,15,10,999,56.7600,1.2322
+price: VOE's smoothed EPA over situation,war_forward,32,26,1067,152.6400,0.9601
+rushers' hits bonus kept,war_season,0,0,147,0.4800,0.5603
+rushers' hits bonus kept,war_forward,6,2,243,4.2200,0.6119
+VOE: one share a target,voe_war,18,16,952,128.5400,3.5071
+VOE: a sack counted once,voe_war,0,0,799,0.0000,0.2528
+VOE: ALL MENDS,voe_war,12,11,790,125.3800,3.5071
+"option: VOE column, one replacement rule alone",voe_war,41,17,630,17.6600,2.8093
+option: VOE ALL MENDS plus one replacement rule,voe_war,40,27,1063,47.5400,2.2176
+"what-if, not a mend: VOE at raw EPA",voe_war,10,6,624,5.8600,1.9529
+"what-if, not a mend: VOE quarterback half his run",voe_war,3,2,12,1.9200,1.0237

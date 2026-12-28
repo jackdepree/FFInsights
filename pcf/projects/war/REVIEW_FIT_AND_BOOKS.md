@@ -1,6 +1,6 @@
 # Review: quarterback fit and the points check (2026-12-28)
 
-The strategy chat's review of two Sonnet sessions. Branches, neither merged: `claude/qb-fit-hunches-e374c0` (656008c8) and `claude/voe-war-books-434a11` (63e4900a).
+The strategy chat's review of two Sonnet sessions. Branches, merged into local main 2026-12-28: `claude/qb-fit-hunches-e374c0` (656008c8) and `claude/voe-war-books-434a11` (63e4900a).
 
 ## Quarterback fit: accepted
 - **H398, proposed held, in points of share.** Rebuilt a third time from raw plays with my own quarterback-run rule: the spread between offenses is 3.43 points inside the 20 against 1.86 elsewhere (the session: 3.30 and 1.83). In proportion to how often each zone sees such a run, the gap is not wider near the goal line.

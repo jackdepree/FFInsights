@@ -1,0 +1,12 @@
+mend,QB,RB,WR,TE,OL,DL,LB,DB,hits
+one share a target (war_forward only),0.3689,0.4144,0.2517,1.1497,1.2714,0.9749,1.1730,0.8534,0.6884
+quarterback keeps half his run (war_forward; war_season has it),0.2716,0.4081,0.0835,0.6255,1.2141,0.9685,1.2100,0.8307,0.6802
+"other runners paid (receivers, tight ends)",0.2546,0.4095,0.0724,0.6185,1.2592,0.9671,1.2173,0.8265,0.6789
+aborted snaps to the team,0.2558,0.4037,0.0852,0.6352,1.2519,0.9676,1.2145,0.8281,0.6794
+no hits bonus on top of plus-minus,0.2532,0.4042,0.0805,0.6334,1.2598,1.1724,1.1787,0.8914,
+one replacement rule: per share of a touch,0.2549,0.4095,0.0841,0.6394,1.2450,0.9679,1.2133,0.8288,0.6796
+ALL MENDS (the reading),0.3745,0.3996,0.1600,1.0803,1.3297,1.1459,1.1558,0.9015,
+QB run: all his,0.3265,0.4008,0.1653,1.0973,1.3822,1.1548,1.1637,0.8980,
+pass split: passer 0.62 (split.py's repeat share),0.3483,0.3996,0.1739,1.2592,1.3204,1.1551,1.1639,0.8979,
+price: VOE's smoothed EPA over situation,0.3377,0.3878,0.3025,0.9341,1.5161,1.1581,1.1666,0.8967,
+rushers' hits bonus kept,0.3786,0.4070,0.1702,1.0756,1.3064,0.9734,1.1818,0.8477,0.6862
