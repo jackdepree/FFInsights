@@ -166,6 +166,24 @@ def repeat_gain(fixed: pl.DataFrame, learned: pl.DataFrame, draws: int = 500, se
     return rows
 
 
+def final_board(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:
+    """The board (`old`, run's file) with the split columns (`new`) joined, `war_season` replaced by
+    the split value where there is one (`war_whole` keeps run's), and the flags computed on that."""
+    from pcf.experts.war import board as B
+
+    if "war_whole" in old.columns:  # a rerun: start from the whole-credit column again
+        old = old.with_columns(war_season=c("war_whole"))
+    keep = [x for x in old.columns if x not in ADDED]
+    board = old.select(keep).join(new, on=["name", "grp", "team"], how="left")
+    board = board.with_columns(
+        war_whole=c("war_season"),
+        war_season=pl.when(c("war_split_runs_half").is_not_null())
+        .then(c("war_split_runs_half"))
+        .otherwise(c("war_season")),
+    )
+    return B.flags(board).sort("war_forward", descending=True)
+
+
 def main() -> None:
     """The 2024 board's split season value, with the repeat check and the football check."""
     from pcf.experts.war import board as B
@@ -214,18 +232,16 @@ def main() -> None:
         )
         .select("name", "grp", "team", *ADDED)
     )
-    old = pl.read_csv(path)
-    if "war_whole" in old.columns:  # a rerun: start from the whole-credit column again
-        old = old.with_columns(war_season=c("war_whole"))
-    keep = [x for x in old.columns if x not in ADDED]
-    board = old.select(keep).join(new, on=["name", "grp", "team"], how="left")
-    board = board.with_columns(
-        war_whole=c("war_season"),
-        war_season=pl.when(c("war_split_runs_half").is_not_null())
-        .then(c("war_split_runs_half"))
-        .otherwise(c("war_season")),
-    ).sort("war_forward", descending=True)
+    board = final_board(pl.read_csv(path), new)
     board.write_csv(path, float_precision=3)
+    lines.append(
+        f"{board.height} players with 200+ plays, {int(board['flag'].sum())} where WAR (final season value) and VOE disagree by 40+ percentile points"
+    )
+    flagged = board.filter(c("flag")).select("name", "grp", "war_season", "voe_war", "disagree")
+    with pl.Config(tbl_rows=10, float_precision=2, tbl_width_chars=120):
+        lines.append("the biggest disagreements (WAR above VOE, then below):")
+        lines.append(str(flagged.sort("disagree", descending=True).head(8)))
+        lines.append(str(flagged.sort("disagree").head(8)))
     for g in ("QB", "WR", "TE", "RB"):
         x = board.filter(c("grp") == g)
         lines.append(
