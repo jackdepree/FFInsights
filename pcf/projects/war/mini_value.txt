@@ -1,0 +1,15 @@
+offense: mini against VOE +0.012% (-0.080 to +0.118) -> passes
+   mini against nothing -0.038% (-0.078 to +0.003)
+   2020: -0.400%
+   2021: -0.113%
+   2022: +0.201%
+   2023: +0.006%
+   2024: +0.401%
+defense: mini against VOE -0.482% (-0.759 to -0.212) -> FAILS
+   mini against nothing -0.007% (-0.088 to +0.079)
+   2020: +0.037%
+   2021: -2.097%
+   2022: -0.226%
+   2023: -0.161%
+   2024: +0.247%
+offense column, mini with VOE: r 0.589 (4222 unit-games)
