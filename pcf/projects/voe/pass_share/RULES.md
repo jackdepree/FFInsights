@@ -102,3 +102,21 @@ Run it in stage 4, after I1625 is read. It replaces the "don't print" line above
 - **Planted first, each part:** 0.3 yards shorter, +1.5 points of screens, +3 points of first reads. Ranges resample teams. Under 60% found, that part stays closed.
 - **Held:** all three have their 90% range on the CEO's side of zero. **Failed:** any part's range is wholly on the other side, or a part that could be seen is shown to be under a third of its planted size. **Anything else: unclear,** naming the parts that were shown.
 - The throws' length was seen before (F390, −0.20 yards), so it is a repeat, not new support. Say so.
+
+## 6. What carries comes first (the CEO, 2026-12-28)
+> "With all of these beliefs and splits, we want to prioritize the ones that carry from team to team and from game to game more than the plain rule."
+
+Added before any real answer was opened. It makes a win harder, never easier. "The plain rule" is a flat half each for a pass, and the whole sack to the passer for a sack.
+
+**Two measures for every split,** each against the plain rule on the same men and games:
+1. **Team to team:** how well a man's value a play before a move lines up with his value a play after it, for men who changed teams.
+2. **Game to game:** how well his value a play in odd games lines up with even games of the same season.
+
+Both use correlation, because a smaller share makes smaller numbers and would look steadier for no reason. Ranges resample players. Passers and receivers are shown apart, with positions beside.
+
+**Team to team counts first.** A split can look steady from game to game only because the man keeps the same coach, line and teammates.
+
+**What it changes:**
+- **The deciding test (stage 2)** gets one more condition. Learned shares ship only if they also carry at least as well as half each from team to team, and from game to game, for passers and for receivers (the middle estimate at or above zero difference). The planted check runs the whole rule, this condition included.
+- **The credit rules** (drops 85/15, fumbles, and later the sack splits) are compared the same way. One that carries better than the plain rule, with its 80% range above zero on team to team, goes first in line for the new version. One that ties or can't be seen stays a side line.
+- **Steady isn't the same as right.** A split that carries but doesn't forecast isn't shipped for carrying alone.

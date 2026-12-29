@@ -35,3 +35,10 @@ So the kinds of sack that matter most to the CEO need **a person watching**. Thr
 - Sacks per dropback follow the quarterback more than the line (F20), and a lineman who moves keeps little of his sack rate (F42).
 - An earlier split: the pressure is about half the quarterback's, and what happens after the pressure is his (F33, F40). On the new provider's charting since 2023 that second part doesn't repeat (F45), so it isn't settled.
 - These lean against a line share as large as 60% to 80%, taken over **all** sacks. Quick sacks could still differ: nobody has separated them.
+
+## The order, by what should carry (the CEO's priority, 2026-12-28)
+"We want to prioritize the ones that carry from team to team and from game to game more than the plain rule." The plain rule here: the whole sack to the passer. The order is a judgement from past findings; the splits haven't been tested.
+1. **H412, leaving a clean pocket.** Mostly the quarterback's, and his sacks go with him to a new team (F20). Two of its three pieces are in our data.
+2. **H408 and H409, shotgun against under center.** Testable by formation, without "quick". The line's part should go to **the line as a unit:** a lineman who moves keeps only 0% to 26% of his sack numbers (F42).
+3. **H410, holding the ball.** Probably carries well, but it needs charting by hand.
+4. **H411, the free rusher.** Needs charting by hand, and a mistake in calling the protection may belong to that week's plan more than to any man.
