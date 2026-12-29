@@ -10,3 +10,23 @@ Written before the answer of the stage named. Each takes the reading that makes 
 5. **Planted total spread and how much of it lasts** are set so the planted full-credit season means match the real ones in spread and in season-to-season repeat (average of passers, 200+ targets, and receivers, 50+). Passers and receivers share one pair of numbers per part.
 6. **Noise** is the real part values with whole team-games reordered inside each season.
 7. **Ranges on real shares:** refit on 100 simulations from the fitted spreads (parametric bootstrap).
+
+## Stage 2 (before any real forecast)
+8. **The plant first uses the true shares.** That is the most the test could ever see, so under 60% closes the answer. At 60% or more it is rerun with shares estimated in each synthetic season, and so is the null, before anything real is opened.
+9. **A pair counts only if both men have pooled history**, so rookies are out.
+10. **The outcome forecast** is the pair's mean after the season's average targeted pass is taken off.
+21. **What carries** (RULES additions, point 6): a man's value a play is the mean of his credit over his targets. Seasons 2019-2024, each with the shares learned before it. Team to team: the season before a change of main team against the season after. Game to game: his odd against his even games. At least 10 targets on each side; the correlation is weighted by the harmonic mean of the two counts. The same rows are used for both rules.
+
+## Stage 3 (before any real causal slope)
+11. **Ratings** are each part from the three seasons before (weights 1, .5, .25), shrunk with 200 targets (passer) or 60 (receiver). A man with no history gets the average of low-volume players before. 2016 absences are left out: nothing earlier to rate from.
+12. **A design is read for each part apart,** and its plant is judged per part: a part under 60% stays closed while the other may open.
+13. **The planted effect** is size x the man's real rating, plus a drifting rest, on whole team-game noise. After the catch it sits on completions only.
+14. **I1625 controls:** the other games' pass defense of each opponent, home, and usual linemen missing. Its zero checks are the team's yards before contact a carry (2018 on) and the starter's own last four games against the four before.
+15. **I1650's zero check** can't use yards before contact (it isn't recorded by half a game). It uses the team's EPA a run, after less before.
+16. **I1627:** completions 2017-2024 (2016 has no earlier passer). "Usual" is the season's mean for the down, distance band and field band. The passer is rated on the three seasons before with other receivers, shrunk with 200 catches. Held: air yards (1-yard steps), location, time to throw (quarter-second steps, with its own step for not recorded).
+17. **I1627's plant** is a total effect of 0.44 with 55% through depth. It is found if the total's 90% range and the share's 90% range both exclude zero.
+18. **I1627's zero check** takes receiver-seasons whose next season's main passer was not yet theirs, and asks whether that passer's rating moves this season's catches, with the current passer's rating held.
+20. **I1625 is read two ways** (RULES additions). "Same kind of throw" keeps the same receivers and compares each one's targets within a depth band (behind the line, 0-9, 10-19, 20+, not recorded); position is fixed with the receiver. A receiver-band is used when both passers threw it. The screen side line (2022-2024) gives screens their own kind. How the mix changes with a backup is never counted or printed (H407).
+
+## Stage 4 (before any real hunch or twin)
+19. **"Told from 50/50"** is a likelihood-ratio test at the 80% level on the share fit. **"A man's spread has zero in its range"** is the same test for dropping his two terms.
