@@ -1,0 +1,9 @@
+4420 team-games, 567 season columns
+fd forward   +0.0025 (SE 0.0017); SD of run result 0.220
+   in SDs of the held result +0.023; E-value 1.17
+fd backward  -0.0057 (SE 0.0016); SD of run result 0.227
+fd forward - backward +0.0081 (SE 0.0024)
+epa forward   +0.0125 (SE 0.0052); SD of run result 0.220
+   in SDs of the held result +0.038; E-value 1.22
+epa backward  -0.0231 (SE 0.0048); SD of run result 0.227
+epa forward - backward +0.0356 (SE 0.0072)

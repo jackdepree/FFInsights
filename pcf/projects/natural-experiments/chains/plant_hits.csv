@@ -1,0 +1,4 @@
+world,total,throw,decision,depth,throw_harm_bigger,decision_harm_bigger,total_seen
+throw world,-0.19,-0.148,-0.047,-0.0,1.0,0.0,1.0
+decision world,-0.223,-0.081,-0.145,0.0,0.0,1.0,1.0
+nothing,0.0,0.001,-0.001,-0.0,0.04,0.065,0.1
