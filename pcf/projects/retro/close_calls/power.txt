@@ -1,0 +1,11 @@
+H407: size/se 1.58; 2025 alone finds it 21%; pooled 56% (formula 56%); even if the old data were one season 70%
+H336: size/se 1.57; 2025 alone finds it 21%; pooled 55% (formula 56%); even if the old data were one season 69%
+H357: size/se 1.45; 2025 alone finds it 11%; pooled 45% (formula 45%); even if the old data were one season 63%
+H335: size/se 1.51; 2025 alone finds it 12%; pooled 47% (formula 48%); even if the old data were one season 67%
+H299: size/se 1.51; 2025 alone finds it 20%; pooled 53% (formula 53%); even if the old data were one season 67%
+H416: size/se 1.25; 2025 alone finds it 10%; pooled 37% (formula 37%); even if the old data were one season 53%
+H202: size/se 1.29; 2025 alone finds it 11%; pooled 38% (formula 39%); even if the old data were one season 55%
+H306: size/se 1.41; 2025 alone finds it 19%; pooled 48% (formula 48%); even if the old data were one season 61%
+H309: size/se 1.12; 2025 alone finds it 15%; pooled 35% (formula 35%); even if the old data were one season 45%
+
+For 80% on the pool, size/se(old) of 1.55 needs 1.6 times the old data again. None of these gets there with one part-season.
