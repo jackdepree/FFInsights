@@ -35,6 +35,12 @@ def one_play(n_rush: int, dr: dict, q: np.ndarray, knobs: dict) -> dict:
         free = sum(1 << r for r in range(n_rush) if f["free"][0, r])
         packed.append([np.rint(pos * 100).astype(int).ravel().tolist(), free, links])
 
+    # light smoothing for the eye only (0.15 s): bodies pushed apart can tremble a few inches
+    xy = np.array([p[0] for p in packed], float)
+    xy[1:-1] = (xy[:-2] + 2 * xy[1:-1] + xy[2:]) / 4
+    for p, row in zip(packed, np.rint(xy).astype(int), strict=True):
+        p[0] = row.tolist()
+
     time = float(out["time"][0])
     caption = []
     for r in range(n_rush):
@@ -69,7 +75,7 @@ def main() -> None:
     g = np.random.default_rng(SEED)
     sizes = g.choice(list(SHARES), N_PLAYS, p=list(SHARES.values()))
     plays = [one_play(int(n), sim.draws(1, SEED + 1 + i), q, knobs) for i, n in enumerate(sizes)]
-    data = dict(build="v1", step=sim.FIXED["dt"], R=round(knobs["R"], 2), plays=plays)
+    data = dict(build="v1b", step=sim.FIXED["dt"], R=round(knobs["R"], 2), plays=plays)
     html = (HERE / "viewer_template.html").read_text(encoding="utf-8")
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
     (HERE / "viewer.html").write_text(html, encoding="utf-8", newline="\n")

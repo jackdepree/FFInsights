@@ -13,7 +13,7 @@
   h1 { font-size:18px; margin:0 0 4px; }
   p { margin:4px 0; }
   .sub { color:var(--sub); font-size:13px; }
-  canvas { width:100%; display:block; background:#2f6b3a; border-radius:8px; margin-top:8px; }
+  canvas { width:100%; min-width:280px; max-width:calc(62vh * 18 / 17); margin-left:auto; margin-right:auto; display:block; background:#2f6b3a; border-radius:8px; margin-top:8px; }
   .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
   button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
   button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
@@ -44,7 +44,7 @@
     <button class="speed" data-s="0.2">&frac15;&times;</button>
     <span id="clock"></span>
   </div>
-  <p class="sub">White: blockers. Blue: quarterback. Orange: rushers (yellow ring once free). A white bar joins men who are blocking each other. The dashed circle is how near a rusher must get to count as pressure. Grid lines are 1 yard; the thick blue line is the line of scrimmage.</p>
+  <p class="sub">White: blockers. Blue: quarterback. Orange: rushers (yellow ring once free). A white bar joins men who are blocking each other. The dashed circle is how near a rusher must get to count as pressure. Grid lines are 1 yard; the thick blue line is the line of scrimmage. Movement is lightly smoothed for the eye.</p>
   <div class="card"><strong id="outcome"></strong><ul id="caption"></ul></div>
   <div class="row">
     <button class="verdict" data-v="believable">Believable</button>
@@ -65,7 +65,7 @@ const $ = id => document.getElementById(id);
 const cv = $("field"), ctx = cv.getContext("2d");
 let p = 0, t = 0, playing = true, speed = 1, last = null, hold = 0;
 // the field shown, in yards
-const X0 = -9, X1 = 9, Y0 = -12, Y1 = 7;
+const X0 = -9, X1 = 9, Y0 = -11.5, Y1 = 5.5;
 const play = () => DATA.plays[p];
 const nFrames = () => play().frames.length;
 

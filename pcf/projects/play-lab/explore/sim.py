@@ -426,6 +426,16 @@ def run(
             rows_c = rows_c[np.unique(row)]
         rp, bp = allp[:, :NR], allp[:, NR:]
 
+        # the QB has a body too: once pressured he gives ground rather than let a man stand in him
+        # (free rushers are left out, since reaching him is the sack die)
+        hot = ~done & np.isfinite(t_press)
+        if hot.any():
+            solid = np.concatenate([(pres & ~free) | missed, np.ones((n, NB), bool)], 1)
+            away = qb[:, None] - allp
+            d = np.sqrt((away * away).sum(-1)) + 1e-6
+            over = np.where(solid & hot[:, None], np.maximum(f["body"] - d, 0), 0)
+            qb = (qb + (away * (over / d)[..., None]).sum(1)).astype(F)
+
     for name, val in (("t_press", t_press), ("t_sack", t_sack), ("release", release),
                       ("t_win", t_win), ("first", t_reach), ("t_miss", t_miss)):
         final[name][ids] = val
