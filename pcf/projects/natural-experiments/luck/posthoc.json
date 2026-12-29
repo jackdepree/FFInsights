@@ -1,0 +1,40 @@
+{
+ "as_registered": [
+  -2.0,
+  -3.16,
+  -0.85,
+  1979
+ ],
+ "run_fumbles": [
+  -2.43,
+  -4.32,
+  -0.55,
+  988
+ ],
+ "catch_fumbles": [
+  -1.69,
+  -3.01,
+  -0.37,
+  991
+ ],
+ "later_score_held": [
+  -1.23,
+  -2.43,
+  -0.04,
+  1979
+ ],
+ "run_fumbles_later_score_held": [
+  -0.96,
+  -2.9,
+  0.99,
+  988
+ ],
+ "catch_fumbles_later_score_held": [
+  -1.61,
+  -2.96,
+  -0.25,
+  991
+ ],
+ "later_score_lost_minus_kept": -4.003,
+ "later_pass_share_lost_minus_kept": 0.034
+}

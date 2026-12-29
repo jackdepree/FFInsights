@@ -1,0 +1,639 @@
+{
+ "int": {
+  "after": {
+   "C": {
+    "gap": -0.78,
+    "low": -2.261,
+    "high": 0.701,
+    "clears": false,
+    "by_game": [
+     -1.949,
+     0.388
+    ],
+    "p": 0.1894,
+    "n": [
+     966,
+     1074
+    ],
+    "rest_mean": -0.802,
+    "trimmed": {
+     "q10": [
+      -2.915,
+      2.168
+     ],
+     "q20": [
+      -4.829,
+      3.869
+     ],
+     "q30": [
+      -6.715,
+      5.476
+     ]
+    }
+   },
+   "R": {
+    "gap": -0.014,
+    "low": -0.051,
+    "high": 0.023,
+    "clears": false,
+    "by_game": [
+     -0.045,
+     0.017
+    ],
+    "p": 0.3478,
+    "n": [
+     919,
+     1038
+    ],
+    "rest_mean": -0.005,
+    "trimmed": {
+     "q10": [
+      -0.076,
+      0.041
+     ],
+     "q20": [
+      -0.116,
+      0.078
+     ],
+     "q30": [
+      -0.156,
+      0.115
+     ]
+    }
+   }
+  },
+  "before": {
+   "C": {
+    "gap": -0.902,
+    "low": -2.136,
+    "high": 0.332,
+    "clears": false,
+    "by_game": [
+     -1.922,
+     0.118
+    ],
+    "p": 0.0715,
+    "n": [
+     1005,
+     1110
+    ],
+    "rest_mean": 1.878
+   },
+   "R": {
+    "gap": -0.007,
+    "low": -0.043,
+    "high": 0.028,
+    "clears": false,
+    "by_game": [
+     -0.038,
+     0.023
+    ],
+    "p": 0.6167,
+    "n": [
+     980,
+     1089
+    ],
+    "rest_mean": 0.004
+   }
+  },
+  "rows": {
+   "D": [
+    0.821,
+    0.833
+   ],
+   "C": [
+    0.891,
+    0.891
+   ],
+   "R": [
+    0.848,
+    0.861
+   ],
+   "I": [
+    0.821,
+    0.833
+   ]
+  },
+  "before_the_play": {
+   "std_gaps": {
+    "down": -0.033,
+    "togo": 0.096,
+    "yardline": 0.036,
+    "score": -0.004,
+    "clock": -0.077,
+    "spread": -0.062,
+    "depth": 0.3,
+    "middle": 0.085,
+    "rushers": -0.007,
+    "pressure": 0.093,
+    "shotgun": 0.015,
+    "play_action": 0.062
+   },
+   "clears_family": {
+    "depth": 0.3
+   },
+   "fails": [
+    "depth"
+   ]
+  }
+ },
+ "fumble": {
+  "after": {
+   "D": {
+    "gap": 0.211,
+    "low": -0.135,
+    "high": 0.556,
+    "clears": false,
+    "by_game": [
+     -0.065,
+     0.487
+    ],
+    "p": 0.1394,
+    "n": [
+     1963,
+     2108
+    ],
+    "rest_mean": -0.254
+   },
+   "C": {
+    "gap": -0.0,
+    "low": -0.965,
+    "high": 0.965,
+    "clears": false,
+    "by_game": [
+     -0.793,
+     0.792
+    ],
+    "p": 1.0,
+    "n": [
+     2061,
+     2232
+    ],
+    "rest_mean": -0.873
+   },
+   "R": {
+    "gap": -0.025,
+    "low": -0.053,
+    "high": 0.003,
+    "clears": false,
+    "by_game": [
+     -0.048,
+     -0.002
+    ],
+    "p": 0.0355,
+    "n": [
+     2020,
+     2166
+    ],
+    "rest_mean": 0.017
+   }
+  },
+  "before": {
+   "D": {
+    "gap": 0.166,
+    "low": -0.152,
+    "high": 0.484,
+    "clears": false,
+    "by_game": [
+     -0.101,
+     0.433
+    ],
+    "p": 0.2174,
+    "n": [
+     1992,
+     2230
+    ],
+    "rest_mean": -0.106
+   },
+   "C": {
+    "gap": 0.509,
+    "low": -0.381,
+    "high": 1.4,
+    "clears": false,
+    "by_game": [
+     -0.205,
+     1.224
+    ],
+    "p": 0.1699,
+    "n": [
+     2041,
+     2286
+    ],
+    "rest_mean": 0.551
+   },
+   "R": {
+    "gap": 0.003,
+    "low": -0.022,
+    "high": 0.028,
+    "clears": false,
+    "by_game": [
+     -0.018,
+     0.024
+    ],
+    "p": 0.7591,
+    "n": [
+     2038,
+     2276
+    ],
+    "rest_mean": 0.009
+   }
+  },
+  "rows": {
+   "D": [
+    0.881,
+    0.843
+   ],
+   "C": [
+    0.925,
+    0.892
+   ],
+   "R": [
+    0.907,
+    0.866
+   ]
+  },
+  "before_the_play": {
+   "std_gaps": {
+    "down": 0.009,
+    "togo": -0.007,
+    "yardline": 0.02,
+    "score": -0.04,
+    "clock": 0.016,
+    "spread": -0.062
+   },
+   "clears_family": {},
+   "fails": []
+  },
+  "by_type": {
+   "run": {
+    "D": 0.158,
+    "C": 0.896,
+    "R": 0.002
+   },
+   "catch": {
+    "D": 0.18,
+    "C": -1.011,
+    "R": -0.034
+   },
+   "sack": {
+    "D": 0.39,
+    "C": 0.574,
+    "R": -0.03
+   },
+   "snap": {
+    "D": 0.033,
+    "C": -1.155,
+    "R": -0.033
+   }
+  }
+ },
+ "line": {
+  "got_there": {
+   "at1": {
+    "run": 975,
+    "pass": 702,
+    "penalty": 579,
+    "drive start or other": 35
+   },
+   "at2": {
+    "run": 608,
+    "pass": 524,
+    "penalty": 169,
+    "drive start or other": 27
+   }
+  },
+  "all": {
+   "balance": {
+    "std_gaps": {
+     "penalty": 0.308,
+     "passed": -0.185,
+     "ran": -0.065,
+     "started_from": -0.101,
+     "second_down": -0.101,
+     "score": -0.062,
+     "clock": -0.058,
+     "spread": -0.057,
+     "team_pass": 0.067,
+     "team_epa": -0.041
+    },
+    "clears_family": {
+     "penalty": 0.308,
+     "passed": -0.185,
+     "started_from": -0.101,
+     "second_down": -0.101
+    },
+    "fails": [
+     "penalty",
+     "passed",
+     "started_from",
+     "second_down"
+    ]
+   },
+   "readings": {
+    "call": {
+     "gap": -13.76,
+     "low": -17.706,
+     "high": -9.815,
+     "clears": true,
+     "by_game": [
+      -16.886,
+      -10.634
+     ],
+     "p": 0.0005,
+     "n": [
+      2291,
+      1328
+     ],
+     "rest_mean": 38.554
+    },
+    "touchdown": {
+     "gap": 11.602,
+     "low": 7.307,
+     "high": 15.898,
+     "clears": true,
+     "by_game": [
+      8.221,
+      14.983
+     ],
+     "p": 0.0005,
+     "n": [
+      2291,
+      1328
+     ],
+     "rest_mean": 44.654
+    },
+    "runpass1": {
+     "gap": 2.759,
+     "low": -3.444,
+     "high": 8.961,
+     "clears": false,
+     "by_game": [
+      -1.943,
+      7.46
+     ],
+     "p": 0.2829,
+     "n": [
+      1708,
+      583
+     ],
+     "rest_mean": 53.688,
+     "raw_td_run_pass": [
+      56.6,
+      53.7
+     ],
+     "e_value": 1.28
+    },
+    "runpass2": {
+     "gap": -1.046,
+     "low": -8.104,
+     "high": 6.012,
+     "clears": false,
+     "by_game": [
+      -6.52,
+      4.428
+     ],
+     "p": 0.6942,
+     "n": [
+      816,
+      512
+     ],
+     "rest_mean": 44.727,
+     "raw_td_run_pass": [
+      44.6,
+      44.7
+     ],
+     "e_value": 1.18
+    }
+   },
+   "plays": [
+    2291,
+    1328
+   ],
+   "call_share_pass": [
+    25.4,
+    38.6
+   ],
+   "td_share": [
+    55.9,
+    44.7
+   ]
+  },
+  "no_penalty": {
+   "balance": {
+    "std_gaps": {
+     "passed": -0.088,
+     "ran": 0.088,
+     "started_from": -0.09,
+     "second_down": 0.025,
+     "score": -0.073,
+     "clock": -0.039,
+     "spread": -0.08,
+     "team_pass": 0.062,
+     "team_epa": -0.043
+    },
+    "clears_family": {},
+    "fails": []
+   },
+   "readings": {
+    "call": {
+     "gap": -14.215,
+     "low": -18.592,
+     "high": -9.837,
+     "clears": true,
+     "by_game": [
+      -17.643,
+      -10.786
+     ],
+     "p": 0.0005,
+     "n": [
+      1677,
+      1132
+     ],
+     "rest_mean": 38.339
+    },
+    "touchdown": {
+     "gap": 10.649,
+     "low": 5.954,
+     "high": 15.344,
+     "clears": true,
+     "by_game": [
+      6.913,
+      14.385
+     ],
+     "p": 0.0005,
+     "n": [
+      1677,
+      1132
+     ],
+     "rest_mean": 45.406
+    },
+    "runpass1": {
+     "gap": 0.719,
+     "low": -6.322,
+     "high": 7.76,
+     "clears": false,
+     "by_game": [
+      -4.916,
+      6.355
+     ],
+     "p": 0.8001,
+     "n": [
+      1267,
+      410
+     ],
+     "rest_mean": 54.878,
+     "raw_td_run_pass": [
+      56.0,
+      54.9
+     ],
+     "e_value": 1.13
+    },
+    "runpass2": {
+     "gap": 0.754,
+     "low": -6.872,
+     "high": 8.381,
+     "clears": false,
+     "by_game": [
+      -5.097,
+      6.605
+     ],
+     "p": 0.8141,
+     "n": [
+      698,
+      434
+     ],
+     "rest_mean": 44.7,
+     "raw_td_run_pass": [
+      45.8,
+      44.7
+     ],
+     "e_value": 1.15
+    }
+   },
+   "plays": [
+    1677,
+    1132
+   ],
+   "call_share_pass": [
+    24.4,
+    38.3
+   ],
+   "td_share": [
+    55.8,
+    45.4
+   ]
+  }
+ },
+ "inches": {
+  "made_missed": [
+   698,
+   1744
+  ],
+  "third_down": [
+   541,
+   1427
+  ],
+  "by_distance": {
+   "1.0": [
+    455,
+    1222,
+    0.271
+   ],
+   "2.0": [
+    150,
+    345,
+    0.303
+   ],
+   "3.0": [
+    93,
+    177,
+    0.344
+   ]
+  },
+  "by_play": {
+   "pass": [
+    105,
+    595,
+    0.15
+   ],
+   "run": [
+    593,
+    1149,
+    0.34
+   ]
+  },
+  "gaps": {
+   "std_gaps": {
+    "togo": 0.114,
+    "yardline": -0.066,
+    "score": -0.01,
+    "clock": 0.034,
+    "is_pass": -0.422,
+    "fourth": 0.107,
+    "spread": 0.008
+   },
+   "clears_family": {
+    "is_pass": -0.422
+   },
+   "fails": [
+    "is_pass"
+   ]
+  },
+  "extra_plays_per_made": [
+   1.24,
+   0.67,
+   1.81
+  ],
+  "units": 1800
+ },
+ "coach": {
+  "later": {
+   "gap": -2.002,
+   "low": -3.314,
+   "high": -0.69,
+   "clears": true,
+   "by_game": [
+    -3.158,
+    -0.846
+   ],
+   "p": 0.001,
+   "n": [
+    1084,
+    895
+   ],
+   "rest_mean": 0.58
+  },
+  "next": {
+   "gap": -0.523,
+   "low": -1.375,
+   "high": 0.328,
+   "clears": false,
+   "by_game": [
+    -1.25,
+    0.203
+   ],
+   "p": 0.1779,
+   "n": [
+    1142,
+    977
+   ],
+   "rest_mean": -0.875
+  },
+  "before": {
+   "gap": 0.733,
+   "low": -0.229,
+   "high": 1.694,
+   "clears": false,
+   "by_game": [
+    -0.085,
+    1.551
+   ],
+   "p": 0.0845,
+   "n": [
+    1101,
+    938
+   ],
+   "rest_mean": 1.306
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "int": {
+  "D": {
+   "planted": -0.5,
+   "found": 0.46,
+   "spread": 0.20535888968458027,
+   "rows": 1895
+  },
+  "C": {
+   "planted": -3.0,
+   "found": 1.0,
+   "spread": 0.6008244750354442,
+   "rows": 2040
+  },
+  "R": {
+   "planted": 0.1,
+   "found": 1.0,
+   "spread": 0.014999927345326182,
+   "rows": 1957
+  },
+  "I": {
+   "planted": -1.0,
+   "found": 0.435,
+   "spread": 0.4547806027969832,
+   "rows": 1895
+  },
+  "false_alarms": 0.08,
+  "bar": 2.4651337455940285
+ },
+ "fumble": {
+  "D": {
+   "planted": -0.5,
+   "found": 0.9,
+   "spread": 0.144290355964022,
+   "rows": 4071
+  },
+  "C": {
+   "planted": -3.0,
+   "found": 1.0,
+   "spread": 0.40299268026599305,
+   "rows": 4293
+  },
+  "R": {
+   "planted": 0.1,
+   "found": 1.0,
+   "spread": 0.011846888849207943,
+   "rows": 4186
+  },
+  "false_alarms": 0.04,
+  "bar": 2.3944007105301224
+ },
+ "line": {
+  "call": {
+   "planted": -8.0,
+   "found": 1.0,
+   "spread": 1.575632701697498,
+   "rows": 3619
+  },
+  "touchdown": {
+   "planted": 8.0,
+   "found": 0.99,
+   "spread": 1.7155144577698755,
+   "rows": 3619
+  },
+  "runpass1": {
+   "planted": 8.0,
+   "found": 0.755,
+   "spread": 2.477144830108344,
+   "rows": 2291
+  },
+  "runpass2": {
+   "planted": 8.0,
+   "found": 0.665,
+   "spread": 2.8186920675433185,
+   "rows": 1328
+  },
+  "extra_yard": {
+   "planted": 8.0,
+   "found": 0.355,
+   "spread": 3.674196574668117,
+   "rows": null
+  },
+  "false_alarms": 0.05,
+  "bar": 2.50394928338066
+ },
+ "inches": {
+  "pressure": {
+   "planted": -1.0,
+   "found": 0.105,
+   "spread": 0.8553488451204748,
+   "rows": 1790
+  },
+  "ypc": {
+   "planted": 0.1,
+   "found": 0.03,
+   "spread": 0.1316778192595784,
+   "rows": 1746
+  },
+  "backup": {
+   "planted": 0.5,
+   "found": 0.095,
+   "spread": 0.5446371248349493,
+   "rows": 1800
+  },
+  "false_alarms": 0.075,
+  "bar": 2.4044802279423507
+ },
+ "coach": {
+  "later": {
+   "planted": -3.0,
+   "found": 0.995,
+   "spread": 0.5896327497733082,
+   "rows": 1979
+  },
+  "next": {
+   "planted": -2.0,
+   "found": 1.0,
+   "spread": 0.38266424064251886,
+   "rows": 2119
+  },
+  "false_alarms": 0.04,
+  "bar": 2.2256323608967024
+ },
+ "market": {
+  "next": {
+   "planted": -0.5,
+   "found": 0.45,
+   "spread": 0.2747662660857379,
+   "rows": 4446
+  },
+  "false_alarms": 0.075,
+  "bar": 1.9787837769999739
+ }
+}
