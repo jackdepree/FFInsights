@@ -1,6 +1,6 @@
 # VOE version 4, second try: half each, the average quarterback at zero (2026-12-29)
 
-**It passes its gates: no worse shown, and a pass is paid once.** It is not shown to be better than version 3 on the seasons that gate it. Nothing is registered and no run is saved; version 3 stays until the CEO says.
+**It passes its gates: no worse shown, and a pass is paid once.** It is not shown to be better than version 3 on the seasons that gate it. **Registered as VOE version 4 on 2026-12-29** (run `58c3a11cf3ff476eafdaf7abafe5bfc7`), after the CEO's "Yes you may merge"; WAR stays on version 3.
 
 On the roster-change test (can last season's player values, added up over this season's roster, forecast the team?) offense goes from **+11.94% to +12.31%** on 2019-2024: +0.37 points (90% −1.29 to +2.06), a tie. **This was not a fresh test:** a look after the first try's failure had already come close to it. On 2017-2018 it is higher by +4.97 points (+2.04 to +8.20), a range that clears zero, but that is two seasons on the side reading.
 
