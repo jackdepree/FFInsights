@@ -29,3 +29,22 @@
 - **I1672, the third expert:** a grid of who leans on whom. It earns its place only if taking out the help makes a rating carry better to a new team, the CEO's first priority.
 
 **Traps:** coaches rest linemen in chosen spots. Good coverage also makes the quarterback hold the ball, so time to throw belongs to both groups. The pressure flag is blank or biased on sacks before 2023 (F34).
+
+## Who suffers when the rush is late (the CEO, 2026-12-28)
+> "The slot cornerback suffers the most when the pass rush is late, followed closely by the outside cornerback, while the deep safety suffers the least.
+> A slot corner operates in the middle of the field with two-way leverage—meaning the receiver can break either inside or outside with no sideline to act as an extra defender. When a quarterback gets 3.5+ seconds in a clean pocket, no cornerback can mirror double moves and scramble-drill breaks indefinitely in open space.
+>
+> Over the past ten years (2016–2026), the 2021 Chicago Bears, 2021 San Francisco 49ers, 2024 New York Giants, and 2018 Arizona Cardinals are the clearest examples of secondaries whose top-10 passing yardage rankings were heavily inflated by their pass rush.
+>
+> When evaluating historical defenses, the statistical "tell" for a secondary being carried by its front is a top-10 ranking in net passing yards allowed paired with a high sack rate, alongside poor underlying coverage metrics (high opponent completion percentage, low interception totals, or high passing touchdowns allowed"
+
+Logged as **H413** (the order) and **H414** (the tell). No test until the CEO gives a confidence in each. The four teams' numbers haven't been looked up.
+
+**What the data can pick out:**
+- **Slot corner: only partly.** Depth charts name a nickel corner for 0 teams in 2016, 7 in 2021 and 17 in 2024. The stand-in is the corner who comes on when a third one does. Who covered whom on a play isn't in free data; the side, depth and middle of the field of each throw are.
+- **3.5+ seconds in a clean pocket:** time to throw is there for passes, 99% filled in 2022-2024. It is blank on nearly all sacks, so this reads throws only.
+- **The tell:** every part is in the play-by-play.
+
+**Readings fixed before any number, for H414:** top 10 in net passing yards allowed a game; sack rate in the top 10; and at least two of these three worse than the league average: completion percentage, interceptions and passing touchdowns allowed. The four named teams are reported apart, because they were picked with their results known.
+
+**The rival explanation (I1673):** a team that often trails faces fewer throws, so its yards look low with no help from the rush.
