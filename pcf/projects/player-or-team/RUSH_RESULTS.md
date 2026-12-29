@@ -20,7 +20,7 @@ Rules written before any result: [`RUSH_RULES.md`](RUSH_RULES.md). Code: [`rush_
 | H413: slot worse than outside, outside worse than safety | **2%** for both gaps (25% and 9% each) | closed | **Can't see it** | 15% the whole order |
 | H414: tell teams slip more next season | **54%** at 8 yards (9%) | closed | **Can't see it** | 55% they slip more; 25% shown to be the rush |
 | H414: the slip is bigger where sacks fell | **12%** (12%) | closed | **Can't see it** | part of the 25% |
-| I1673: their low yards are throws faced more than sacks | none | throws +19.5, sacks +1.4 yards a game; difference +18 (+13 to +23) | **Held** | 50%; share 55% (80% 25 to 80). Measured 93% |
+| I1673: their low yards are fewer plays faced more than sacks (corrected after review) | none | fewer dropbacks +15.5, sacks +5.4 yards a game; difference +10 (+5 to +15) | **Held** | 50%; share 55% (80% 25 to 80). Measured 74% |
 
 ## Part 1: what the failed checks mean
 - **Shotgun.** Behind the worse rush the offense lines up under center more. The offense may answer who came on, or coaches send backups on for run-like spots that down and distance don't show.
@@ -52,28 +52,28 @@ Only deep throws do better for the offense when held long (+0.05 points, -0.00 t
 ## Part 3: the tell
 247 top-10 pass defenses with a next season, 28 of them fit the tell. Too few for an 8-yard slip (found 54%), and only 6 of the 28 did not lose sack rate, so "it was the rush" can't be seen at all.
 
-**Where their low yards come from** (net passing yards a game below the league):
+**Where their low yards come from** (net passing yards a game below the league; **corrected after review**). The first split counted throws faced, so the throws a sack takes away were booked as "fewer throws" and sacks showed only their 1.4 yards lost. This one counts dropbacks faced (throws plus sacks) and gives sacks both ([`split_dropbacks.py`](rush_secondary/split_dropbacks.py)):
 
-| | Below average | Fewer throws faced | Fewer yards a throw | Sacks |
+| | Below average | Fewer dropbacks faced | Fewer yards a throw | Sacks |
 |---|---|---|---|---|
-| Tell teams | 20.4 | +19.5 | -0.4 | +1.4 |
-| Other top 10 | 26.4 | +9.2 | +16.4 | +0.9 |
+| Tell teams | 20.4 | +15.5 | -0.4 | +5.4 |
+| Other top 10 | 26.4 | +7.1 | +16.4 | +2.9 |
 
-The tell teams' ranking is nearly all **throws they never faced**. Sacks give them 1.4 yards. They trail a bit more (37% of snaps against 32%).
+The tell teams' ranking is mostly **dropbacks they never faced**. Sacks give them 5.4 yards (4.4 to 6.4), about a quarter. They trail a bit more (37% of snaps against 32%).
 
 **The CEO's four** (all four fit the tell; picked with their results known, so left out of both groups):
 
-| Team | Yards below league | From throws faced, a throw, sacks | Next season, against the league |
+| Team | Yards below league | From fewer dropbacks, a throw, sacks | Next season, against the league |
 |---|---|---|---|
-| 2018 Cardinals | 34 | +21, +8, +4 | 81 yards worse |
-| 2021 Bears | 37 | +45, -14, +6 | 37 worse |
-| 2021 49ers | 22 | +17, 0, +6 | 26 worse |
-| 2024 Giants | 7 | +22, -17, +1 | 2025 is closed |
+| 2018 Cardinals | 34 | +15, +8, +11 | 81 yards worse |
+| 2021 Bears | 37 | +36, -14, +15 | 37 worse |
+| 2021 49ers | 22 | +11, 0, +11 | 26 worse |
+| 2024 Giants | 7 | +18, -17, +6 | 2025 is closed |
 
 All three with a next season got worse and lost sack rate. Any top-10 team tends to give yards back, and these three were chosen, so this is not evidence for the tell.
 
 ## Rebuilt
-In separate code ([`rebuild.py`](rush_secondary/rebuild.py), [`standin_rebuild.py`](rush_secondary/standin_rebuild.py)): hit or sack -0.0143, points a throw +0.0186, a dropback +0.0258, shotgun -0.0172, play before +0.0199, all matching. Part 3 from the nflverse weekly team file instead of play-by-play: 28 tell teams, 20.0 yards below, throws +19.0, sacks +1.4. The stand-in counts match exactly. The "can't see it" shares also match a paper check from each shuffled spread (Part 1 about 75%, H413 about 25% a gap, H414 about 54%).
+In separate code ([`rebuild.py`](rush_secondary/rebuild.py), [`standin_rebuild.py`](rush_secondary/standin_rebuild.py)): hit or sack -0.0143, points a throw +0.0186, a dropback +0.0258, shotgun -0.0172, play before +0.0199, all matching. Part 3 from the nflverse weekly team file instead of play-by-play: 28 tell teams, 20.4 yards below, throws +19.5, sacks lost yards +1.4 (the first, uncorrected split; the rebuild first read 20.0 because the team file has a row with no opponent, now dropped). The stand-in counts match exactly. The "can't see it" shares also match a paper check from each shuffled spread (Part 1 about 75%, H413 about 25% a gap, H414 about 54%).
 
 One fix made before any Part 3 number was opened: my planted-check code used too narrow a range on half its draws. It read 56% found; fixed, 54%.
 
@@ -81,11 +81,11 @@ One fix made before any Part 3 number was opened: my planted-check code used too
 - **The Part 1 number may be all selection.** The checks show coaches and offenses reacting to who is on. A rush that comes on after big gains, with tired defensive backs, would look just like this.
 - **A worse rush means fewer sacks,** so its throws include some that would have been sacks. That should push points a throw the other way or muddy it.
 - **The range on points a throw clears zero by about a third of its width**, and the check finds a real effect of this size only 7 times in 10.
-- **I1673's "fewer throws"** could partly be the rush's own work (quick stops mean fewer drives that pass). Sack yards alone can't show that.
+- **I1673's "fewer dropbacks"** could partly be the rush's own work (quick stops mean fewer drives that pass). The split gives sacks only the throws they take away directly.
 
 ## What I'd doubt
 That the 0.019 is the rush's doing. I'd put it at **55%** that most of it is real, given that holding the visible selection barely moved it and it sits near the size expected. A cleaner test uses rushers who are out **before kickoff** (I1680).
 
 ## Proposed verdicts (the CEO closes)
 - **H413: can't see it.** Free data can't tell a slot corner from an outside one by where the ball went, and the gaps expected are too small to find.
-- **H414: can't see it.** Too few teams fit the tell. Beside it, and not the hunch itself: their low yardage is mostly throws never faced (I1673).
+- **H414: can't see it.** Too few teams fit the tell. Beside it, and not the hunch itself: their low yardage is mostly dropbacks never faced, with sacks about a quarter (I1673, corrected after review).

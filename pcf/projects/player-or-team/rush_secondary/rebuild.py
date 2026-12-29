@@ -81,7 +81,7 @@ run(d, "shotgun", U)
 run(d, "before", U)
 
 # Part 3 from nflverse's weekly team stats, an independent source
-w = pl.concat([pl.read_parquet(glob.glob(f"{N}/team_stats/season={y}/*.parquet")[0], columns=["season", "season_type", "opponent_team", "game_id", "attempts", "completions", "passing_yards", "passing_tds", "passing_interceptions", "sacks_suffered", "sack_yards_lost"]) for y in range(1999, 2025)], how="vertical_relaxed").filter(pl.col("season_type") == "REG")
+w = pl.concat([pl.read_parquet(glob.glob(f"{N}/team_stats/season={y}/*.parquet")[0], columns=["season", "season_type", "opponent_team", "game_id", "attempts", "completions", "passing_yards", "passing_tds", "passing_interceptions", "sacks_suffered", "sack_yards_lost"]) for y in range(1999, 2025)], how="vertical_relaxed").filter((pl.col("season_type") == "REG") & pl.col("opponent_team").is_not_null())
 t = w.group_by("season", "opponent_team").agg(g=pl.len(), att=pl.col("attempts").sum(), comp=pl.col("completions").sum(), yds=pl.col("passing_yards").sum(), td=pl.col("passing_tds").sum(), it=pl.col("passing_interceptions").sum(), sk=pl.col("sacks_suffered").sum(), sy=pl.col("sack_yards_lost").sum().abs())
 t = t.with_columns(net=(pl.col("yds") - pl.col("sy")) / pl.col("g"), sr=pl.col("sk") / (pl.col("sk") + pl.col("att")), cp=pl.col("comp") / pl.col("att"), ig=pl.col("it") / pl.col("g"), tg=pl.col("td") / pl.col("g"))
 m = lambda c: pl.col(c).mean().over("season")  # noqa: E731
