@@ -23,8 +23,8 @@ def motion(n_rush: int, knobs: dict, q: np.ndarray, plays: int = 1500, seed: int
     top[:, :6] = sim.TOP.max() * (1 + f["speed_bonus"] * 4)
     kinds = [spot[2] for spot in sim.FRONTS[n_rush]]
     top[:, :n_rush] = sim.TOP[kinds] * (1 + f["speed_bonus"] * out["traits_r"][:, :n_rush, 0])
-    top[:, 6:11] = f["block_speed"]
-    top[:, 11] = f["back_speed"]
+    hand = [f["block_speed"]] * 5 + [f["back_speed"]]
+    top[:, 6:12] = getattr(sim2, "BLOCK_TOP", hand)  # sim3 takes them from the combine
     top[:, 12] = f["qb_speed"]
     jolt = np.linalg.norm(vel[1:] - vel[:-1], axis=-1) / f["dt"]
     jolt = np.where((moved & live[1:])[..., None], jolt, 0)

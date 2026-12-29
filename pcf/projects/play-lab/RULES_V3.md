@@ -41,3 +41,8 @@ Knobs: the seven plus `bust` (0 to 0.4) and `snap` (0 to 0.5).
 Speed, step (under 1 point at 3 to 6 rushers), sight and no running through hold on the kept settings (a failing setting is dropped; more than 1 in 5 failing sinks it). Then kept settings committed, the Ravens file opened once by `explore/ravens.py` (scored as `V2_BRIEF.md`), 3/5/6 numbers reported (seen before), and 20 new plays.
 
 **If nothing fits:** stop, say what is missing, leave the file sealed.
+
+## Changed after the first property checks, before any tuning run
+**A missed man cannot be blocked on that play.** This replaces "his assigned blocker and helper take him once one has had him in view for 0.75 s". As first written, the man who missed him still stood in his path and took him as he arrived: with a bust in every play, 99% of missed men were blocked at 0.8 to 1.0 s, and `bust` at 0.1 moved pressure under 2.0 s by 0.5 points. Sliding the lineman a width aside, then also keeping him shallow, fixed the interior and not the edge. So now: nobody gets hold of him; a lineman who has seen him for 0.75 s still turns and chases, and bodies still cannot pass through each other.
+
+This goes further than the brief's "runs free until someone sees him and reacts": here the reaction cannot end his run, only the quarterback's throw or escape can. The strategy chat or CEO can veto it. Nothing was compared with a real number to choose it.

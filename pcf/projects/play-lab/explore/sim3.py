@@ -38,7 +38,7 @@ FIX2 = dict(
     field=-0.17,  # sees ahead and beside: cosine of 100 degrees from straight downfield
     hide=0.35,  # yd, a body this near the line of sight hides the man
     back=0.65,  # a blocker sliding or backpedalling: share of his running speed
-    late=0.75,  # s from first seeing an unblocked rusher to taking him
+    late=0.75,  # s from first seeing an unblocked rusher to turning after him
 )
 N = NR + NB + 1  # rushers, blockers, QB
 
@@ -263,8 +263,7 @@ def run(
                     seen[..., slot] = np.where(look & vis, t, seen[..., slot])
 
         # ---- contact and dice (as version 1) ----
-        # an unblocked man can be taken only once someone has seen him for a while
-        known = ~loose0 | (t >= seen.min(-1) + g["late"])
+        known = ~loose0  # a missed block is missed: nobody gets hold of him this play
         d_pr = bp[rows, pr_i] - rp
         met = pres & ~free & live[:, None] & ((d_pr * d_pr).sum(-1) < f["engage"] ** 2) & known
         beat = met & quick  # first contact, and he is through
@@ -401,7 +400,7 @@ def run(
         pos = pos + (old + new) * F(dt / 2)
         vel = new
 
-    now = (t_press, t_sack, release, t_win, first_r, t_miss)
+    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean)
     for name, val in zip(keep_names, now, strict=True):
         final[name][ids] = val
     t_press, t_sack = final["t_press"], final["t_sack"]
