@@ -1,0 +1,37 @@
+# Who owns a sack (brainstorm, 2026-12-28)
+
+**Why now.** VOE gives the passer every sack whole. Sharing completions and not sacks sends most passers below zero (`war/books/BOOKS.md`: from +13.8 wins to −26.4).
+
+## The CEO's splits, in their words
+> "For a quick sack, I think it depends on shotgun or under center. For a shotgun play call, I am 30% confident that 60% of the blame goes to the oline and 30% goes to the quarterback and the 10% goes to the play caller. When the qb is under center I am 20% confident that 80% of the sack credit goes to the oline and 10% to the quarter back and 10% to the play caller. Those percentages were for a quick sack. After four seconds, I would shift about 40% more blame onto the quarterback for both under center and shotgun alignments."
+
+> "Free Rusher (Unblocked Blitz): Quarterback: 45% | Offensive Line: 35% | Play Call: 15% | Receivers: 5%. Why: An unblocked blitzer is almost always a protection identification error, not a physical blocking loss. Before the snap, the quarterback and center are jointly responsible for setting the "Mike" point and sliding the protection toward overload looks. How to shift the split: Give the bulk of the blame to the QB if he failed to recognize an obvious pre-snap mugged linebacker or failed to throw his built-in "hot" route (which is the receivers' 5% share—running the hot adjustment cleanly). Shift the bulk of the blame to the Offensive Line (or RB) if the protection call was right, but a guard turned the wrong way on a twist or a running back missed his blitz pickup assignment. The play call takes 15% if the offense called a pure play-action dropback with no hot answers into a zero-blitz tendency."
+
+> "Scramble Gone Wrong (Leaving a Clean Pocket): Quarterback: 85% | Receivers: 10% | Offensive Line: 5% | Play Call: 0%. Why: When a quarterback bails out of a clean, well-formed pocket early ("ghost pressure") and runs straight into a stagnant pass rusher who had already been washed past the arc, the quarterback manufactured the sack himself. The minor shares: The receivers take 10% if the quarterback initially hesitated because his primary reads were covered, and the offensive line takes 5% because once a QB leaves the launch point, blockers can no longer see where he is to maintain leverage."
+
+| Sack | Quarterback | Line | Play call | Receivers | Row |
+|---|---|---|---|---|---|
+| Quick, shotgun | 30 | 60 | 10 | 0 | H408 |
+| Quick, under center | 10 | 80 | 10 | 0 | H409 |
+| After 4 seconds, shotgun (our reading: the 40 points come from the line) | 70 | 20 | 10 | 0 | H410 |
+| After 4 seconds, under center (same reading) | 50 | 40 | 10 | 0 | H410 |
+| Free rusher | 45 | 35 | 15 | 5 | H411 |
+| Left a clean pocket | 85 | 5 | 0 | 10 | H412 |
+
+They also named players: "Sam Darnold leads the NFL in self-inflicted sacks among full-time starters (11 QB-fault sacks, or 3.4% of his dropbacks), while rookie Fernando Mendoza holds the highest rate of turning pressure into sacks (36.0%). On the flip side, Deshaun Watson and Justin Herbert absorb the highest volume of sacks that actually belong to their offensive lines". **Not checked:** these are this season's numbers, and no test reads 2026.
+
+## What our data can pick out (row counts only, regular season)
+| Needed | What we have |
+|---|---|
+| Shotgun or under center | Yes, charted 2022-2024: 3,389 shotgun sacks, 543 under center. Formation is also there from 2016 |
+| **How long he held the ball** | **No.** Time to throw is blank on sacks: 73 filled of 4,021 in 2022-2024, none before 2023. "Quick" and "four seconds" can't be told apart |
+| Free rusher | Not marked. Blitzers and rushers are counted, but not who went unblocked |
+| Left the pocket | Yes, charted 2022-2024. "Clean" only roughly, from the pressure flag, and that is blank on sacks before 2023 |
+| The charters' own view | `is_qb_fault_sack`, filled on all 4,021 sacks 2022-2024. Its values have not been looked at |
+
+So the kinds of sack that matter most to the CEO need **a person watching**. Three extra answers on each sack in the CEO's charting would do it: seconds held (under 2.5, 2.5 to 4, over 4), whether the rusher was blocked, and whether the pocket was clean.
+
+## What we already know, against and for
+- Sacks per dropback follow the quarterback more than the line (F20), and a lineman who moves keeps little of his sack rate (F42).
+- An earlier split: the pressure is about half the quarterback's, and what happens after the pressure is his (F33, F40). On the new provider's charting since 2023 that second part doesn't repeat (F45), so it isn't settled.
+- These lean against a line share as large as 60% to 80%, taken over **all** sacks. Quick sacks could still differ: nobody has separated them.
