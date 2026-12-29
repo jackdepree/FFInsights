@@ -34,3 +34,6 @@ Say the game once; after that the quarter, clock and seconds are enough. A numbe
 | `words` | Anything else they said, word for word |
 
 **Who may use it:** the play lab. Times from 2025 and 2026 games are kept but not used in tests, like the rest of those seasons.
+
+## What came in (2026-12-29)
+116 sacks, each matched to one real play in [`matched.csv`](matched.csv): **all 48** by the 2024 Commanders (playoffs included) and **all 68** by the 2025 Broncos in the regular season. Every down the CEO named agrees with the play-by-play. Complete seasons, so not picked, but only two defenses. 2025 stays out of tests. The CEO's own sheet is on branch `claude/sack-times-492d34`.
