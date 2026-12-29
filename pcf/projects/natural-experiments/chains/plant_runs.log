@@ -1,0 +1,19 @@
+4420 team-games; 1531 with play action
+{'test': 'total fd2 planted 0.01', 'found': np.float64(1.0), 'mean': 0.010011223182486482}
+{'test': 'total fd2 nothing', 'found': np.float64(0.11), 'mean': 1.1223182647824888e-05}
+{'test': 'total epa2 planted 0.02', 'found': np.float64(0.97), 'mean': 0.019852344555525044}
+{'test': 'total epa2 nothing', 'found': np.float64(0.15), 'mean': -0.00014765544415177776}
+{'test': 'breakaway planted 0.01', 'found': np.float64(1.0), 'mean': 0.009956394890977866}
+{'test': 'breakaway nothing', 'found': np.float64(0.075), 'mean': -4.36051088716275e-05}
+third: one unit of third2 goes with -0.0073 of first-down share
+{'test': 'path third planted 0.004', 'found': np.float64(1.0), 'mean': 0.003971342892297621}
+{'test': 'path third nothing', 'found': np.float64(0.065), 'mean': -2.8713565965627053e-05}
+box: one unit of box2 goes with +0.0559 of first-down share
+{'test': 'path box planted 0.0015', 'found': np.float64(0.985), 'mean': 0.0015025495242381823}
+{'test': 'path box nothing', 'found': np.float64(0.055), 'mean': 2.5102996116514267e-06}
+play action: one unit of pa_rate goes with +0.1241 of first-down share
+{'test': 'path play action planted 0.0015', 'found': np.float64(0.97), 'mean': 0.0015183662091914811}
+{'test': 'path play action nothing', 'found': np.float64(0.06), 'mean': 1.7799047455702647e-05}
+36993 drives
+{'test': 'drive planted 0.01', 'found': np.float64(1.0), 'mean': 0.00996903929009932}
+{'test': 'drive nothing', 'found': np.float64(0.13), 'mean': -3.694139808241252e-05}
