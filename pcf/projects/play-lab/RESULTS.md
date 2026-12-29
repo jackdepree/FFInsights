@@ -6,7 +6,7 @@
 - **The four faults are fixed, with one near miss on the step test.** No body goes over its top speed, speed never changes faster than 30 yd/s², nobody runs through a blocker, and a lineman moves for a man only once he has seen him.
 - **No setting fits, so part A fails.** About 18,000 settings were tried. None matched the seven four-man numbers and the three sack times within two error bars. None matched even the seven four-man numbers.
 - **What is missing is quick pressure.** Under the closest setting nothing is pressured before 2.15 s. In real life 5.7% of throws under 2.0 s are pressured, and 14.2% from 2.0 to 2.5 s.
-- **So version 1's fit leaned on movement no player has.** Version 1 had 30 settings within two bars on the seven numbers. Its sim pressured 8.3% of throws under 2.0 s; version 1.1 pressures none.
+- **So version 1's fit leaned on movement no player has, for blocked rushers** (14 to 17 yd/s). Its free rusher speeds, kept in 1.1, were far too slow (an edge rusher took 6.6 s for 40 yards; combine median 4.7): see [`REVIEW_V1_1.md`](REVIEW_V1_1.md). Version 1 had 30 settings within two bars on the seven numbers. Its sim pressured 8.3% of throws under 2.0 s; version 1.1 pressures none.
 - **Sack times are about right.** 10th, 50th and 90th percentile: sim 2.75, 3.1, 4.0 s; Commanders 2024 2.4, 3.2, 4.7 s. All within their (wide) error bars.
 - **Part B (real weights and speeds) was not run, and the Ravens file was not opened.** The rules said so before any run. It is still the fresh test for a later version.
 

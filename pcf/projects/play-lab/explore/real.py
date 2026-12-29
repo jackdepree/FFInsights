@@ -57,6 +57,7 @@ def dropbacks(season: int) -> pl.DataFrame:
         pressure=pl.col("was_pressure").cast(pl.Float64).fill_null(0).eq(1) | (pl.col("sack") == 1),
         charted=pl.col("was_pressure").is_not_null() | (pl.col("sack") == 1),
         time=pl.col("time_to_throw").cast(pl.Float64).fill_nan(None),
+        air=pl.col("air_yards").cast(pl.Float64).fill_nan(None),
         season=pl.lit(season),
     ).filter(pl.col("charted"))
 
