@@ -30,3 +30,8 @@ Written before the answer of the stage named. Each takes the reading that makes 
 
 ## Stage 4 (before any real hunch or twin)
 19. **"Told from 50/50"** is a likelihood-ratio test at the 80% level on the share fit. **"A man's spread has zero in its range"** is the same test for dropping his two terms.
+
+## Stage 3, after the plants (no causal slope opened)
+22. **A null that fires too often also closes a reading.** The design allows a planted zero to be "found" about 10% of the time; I1625 (everything, throw and catch) was found 20% of the time at zero and 60% with the effect, so it stays closed.
+23. **H407 runs although I1625 closed.** "After I1625 is read" is taken as: after its verdict, here "can't see it".
+24. **H407's first read** is `read_thrown` = "1" among throws with a value. Designed throws (DES), second reads, checkdowns and scramble drills are not first reads, which is the harder reading for the hunch. Blank: 379 throws in 2022, none after.
