@@ -68,9 +68,12 @@ def one_setting(args):
     knobs, own_q = args
     dr = sim.draws(PLAYS, SEED)
     q = throws()
-    main = [sim.summary(sim.run(n, dr, q, knobs))[0, :7] for n in (3, 4, 5, 6)]
+    sc = json.loads((OUT / "tune.json").read_text())["scramble"]
+    main = [sim.summary(sim.run(n, dr, q, knobs), scramble=sc)[0, :7] for n in (3, 4, 5, 6)]
     own = [
-        sim.summary(sim.run(n, dr, np.array(own_q[str(n)], np.float32), knobs))[0, :7]
+        sim.summary(
+            sim.run(n, dr, np.array(own_q[str(n)], np.float32), knobs), scramble=sc
+        )[0, :7]
         for n in (3, 4, 5, 6)
     ]
     return np.array([main, own])

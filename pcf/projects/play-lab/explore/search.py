@@ -23,7 +23,7 @@ RANGES = dict(  # (low, high, on a log scale)
 )
 SCREEN_PLAYS, KEEP_PLAYS = 1000, 10000
 SCREEN_SEED, KEEP_SEED = 11, 12
-SLACK = 1.6  # screening is looser than the final rule because 1,000 plays are noisy
+SLACK = 1.9  # screening is looser than the final rule because 1,000 plays are noisy
 
 
 def settings(n: int = N_SETTINGS, seed: int = 5) -> np.ndarray:
@@ -48,7 +48,7 @@ def evaluate(args) -> np.ndarray:
     m = len(block)
     big = {k: np.concatenate([v] * m) for k, v in dr.items()}
     knobs = {name: np.repeat(block[:, i], n_plays) for i, name in enumerate(RANGES)}
-    return summary(run(4, big, q, knobs), (m, n_plays))[:, :7]
+    return summary(run(4, big, q, knobs), (m, n_plays), t["scramble"])[:, :7]
 
 
 def misses(rows: np.ndarray) -> np.ndarray:

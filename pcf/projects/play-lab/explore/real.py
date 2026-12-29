@@ -104,8 +104,12 @@ def tune() -> None:
     times = np.sort(a["time"][~np.isnan(a["time"])])
     q = np.quantile(times, np.linspace(0.0005, 0.9995, 1000))
     OUT.mkdir(parents=True, exist_ok=True)
+    run = ~a["sack"].astype(bool) & ~main["throw"].to_numpy()
+    hot = a["pressure"].astype(bool) & ~a["sack"].astype(bool)
+    scramble = [run[hot].mean(), run[~a["pressure"].astype(bool)].mean()]
     res = dict(
         n=main.height,
+        scramble=scramble,
         target=target.tolist(),
         se=se.tolist(),
         tol=tol.tolist(),
@@ -115,6 +119,7 @@ def tune() -> None:
     )
     (OUT / "tune.json").write_text(json.dumps(res))
     names = ["pressure", "sack", "<2.0", "2.0-2.5", "2.5-3.0", "3.0-4.0", "4.0+"]
+    print("scramble share, pressured and not", np.round(scramble, 3))
     print("dropbacks", main.height, "throw median", np.median(times).round(2))
     for i, nm in enumerate(names):
         print(

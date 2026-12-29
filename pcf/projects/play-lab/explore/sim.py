@@ -387,8 +387,15 @@ def run(
         if near_b.any():
             for b in range(NB):
                 unit_b = gap_b[:, :, b] / gd[:, :, b, None]
-                inward = np.maximum((rv * unit_b).sum(-1), 0) * near_b[:, :, b]
-                rv = (rv - unit_b * inward[..., None]).astype(F)
+                inward = (rv * unit_b).sum(-1)
+                turn_ = near_b[:, :, b] & (inward > 0)
+                if not turn_.any():
+                    continue
+                # keep his speed, point it along the blocker's side (the side he is already on)
+                tan = np.stack([-unit_b[..., 1], unit_b[..., 0]], -1)
+                tan *= np.where((rv * tan).sum(-1) >= 0, F(1), F(-1))[..., None]
+                speed_ = np.sqrt((rv * rv).sum(-1))[..., None]
+                rv = np.where(turn_[..., None], tan * speed_, rv).astype(F)
 
         moving = ~done[:, None, None]
         rp = rp + np.where((blocked | missed)[..., None], rv, (rv0 + rv) / 2) * moving * F(dt)
@@ -447,10 +454,13 @@ def run(
 BINS = np.array([0, 2.0, 2.5, 3.0, 4.0, np.inf])
 
 
-def summary(out: dict, shape: tuple[int, int] | None = None) -> np.ndarray:
+def summary(
+    out: dict, shape: tuple[int, int] | None = None, scramble: tuple[float, float] = (0.0, 0.0)
+) -> np.ndarray:
     """Pressure rate, sack rate, five curve bins and the five bins' play counts.
 
-    With ``shape=(settings, plays)`` gives one row per setting.
+    With ``shape=(settings, plays)`` gives one row per setting. ``scramble`` is the share of
+    pressured and of unpressured non-sack plays that are runs, which the curve leaves out.
     """
     shape = shape or (1, len(out["sack"]))
     pr = out["pressure"].reshape(shape)
@@ -460,7 +470,8 @@ def summary(out: dict, shape: tuple[int, int] | None = None) -> np.ndarray:
     counts = []
     for lo, hi in zip(BINS[:-1], BINS[1:], strict=True):
         m = (tm >= lo) & (tm < hi) & ~sk
-        c = m.sum(1)
-        cols.append((pr & m).sum(1) / np.maximum(c, 1))
+        hot = (pr & m).sum(1) * (1 - scramble[0])
+        c = hot + (~pr & m).sum(1) * (1 - scramble[1])
+        cols.append(hot / np.maximum(c, 1))
         counts.append(c)
     return np.stack(cols + counts, 1)
