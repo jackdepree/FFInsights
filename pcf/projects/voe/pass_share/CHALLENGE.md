@@ -103,3 +103,47 @@ The rest would be readings beside an answer they can't change.
 throw depth within 0.1 yards; screens and first reads within 0.5 points; each correlation change
 within 0.01 with the same sign. A miss is traced before it is called wrong. Own code, written from
 RULES.md, DESIGN.md and explore/READINGS.md; no script in explore/ is imported or copied.
+
+Passer / receiver / design. "Mine, their flag" sets the first down at expected yards as they did:
+only if the catch point reached the line. "Mine, first try" sets it from catch point plus expected
+yards, which is how DESIGN.md words it ("the flag set from each"). READINGS.md records neither.
+
+| Stage 1, 2016-2024 | Theirs | Mine, their flag | Agrees? | Mine, first try |
+|---|---|---|---|---|
+| Throw and catch | .52 / .38 / .10 | .50 / .40 / .10 | yes | .43 / .46 / .12 |
+| After the catch | .16 / .81 / .03 | .20 / .77 / .03 | yes (.04) | .25 / .67 / .08 |
+| After catch, step in the throw part | .22 / .68 / .11 | .22 / .69 / .10 | yes | .19 / .70 / .11 |
+
+- **The miss was traced to the flag.** Depth bands (0-4, 5-9 against 0-9) move nothing over .003.
+- **Their reading is the better one** of RULES' "the first down goes with the after-catch part".
+  But under the other, **the passer drops below the receiver on throw and catch.** The table is
+  firmer on "half each for now" than on who gets more.
+- **"Learned shares can't ship" holds under both, through the test windows.** With their flag, my
+  all-season move is only .08 (theirs .13), but the 2016-2020 window moves .14. With the other flag,
+  moves reach .22.
+
+| H407, backup less usual (90%, teams / whole absences) | Theirs | Mine | Agrees? |
+|---|---|---|---|
+| Throw depth, yards | -0.61 (-0.86, -0.39), 103 | -0.58 (-0.84, -0.34 / -0.84, -0.32), 104 | yes |
+| Screens, points | +0.5 (-0.8, +1.9), 39 | +0.3 (-0.8, +1.7 / -1.0, +1.7), 40 | yes |
+| First reads, points | +2.3 (-0.1, +4.7), 39 | +2.6 (+0.4, +4.9 / +0.2, +5.0), 40 | yes (.3) |
+
+- **Throw depth still clears zero** resampling whole absences (team-seasons). Ranges barely widen.
+- **First reads are on the line.** I adjust the situation with boosted trees, they with a straight
+  fit on bands; mine clears zero and theirs doesn't. Screens aren't shown either way, so the verdict ("unclear") stands. Don't say first reads showed nothing.
+
+| Receivers, change in carry | Theirs | Mine | Agrees? |
+|---|---|---|---|
+| Drops, team to team / game to game | +.005 / -.006 | +.006 / -.006 | yes |
+| Fumbles, team to team / game to game | +.027 / -.018 | +.026 / -.018 | yes |
+
+- Mine match on moves too (121; 335 against 336) once windows are lined up. **Two window notes:**
+  "Drops (2022-2024)" game to game uses 2023-24 only (with 2022: -.007). Fumbles count moves from 2018 to 2019 on. On all of 2016-2024 the fumble rule's team-to-team range clears zero (+.003 to
+  +.051) while game to game gets worse (-.022); READINGS 21 rules that window out.
+
+**What RESULTS.md should add or soften** (read 2026-12-28, uncommitted):
+1. **Must add:** the flag choice, in RESULTS and READINGS, with the first-try row above.
+2. "No forecast of this kind can see the difference" holds **at the planted sizes**, not any size.
+3. H407: "only the shorter throws are shown" is right by its rule; add that first reads are close.
+The rest of the numbers bear it out. Stage 2 and every closed answer stayed closed;
+I did not check their planted tests. Own code and my own price fit; 2025 not read in any number.
