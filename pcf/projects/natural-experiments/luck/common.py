@@ -60,7 +60,9 @@ def design(d):
         "down": d.down.fillna(0),
         "togo": pd.cut(d.ydstogo, [-1, 1, 2, 3, 6, 9, 10, 99], labels=False),
         "field": pd.cut(d.yardline_100, [-1, 3, 10, 20, 35, 50, 65, 80, 90, 100], labels=False),
-        "score": pd.cut(d.score_differential, [-99, -15, -9, -4, -1, 0, 3, 8, 14, 99], labels=False),
+        "score": pd.cut(
+            d.score_differential, [-99, -15, -9, -4, -1, 0, 3, 8, 14, 99], labels=False
+        ),
         "clock": d.qtr * 10 + (d.half_seconds_remaining <= 120),
         "season": d.season,
     }
@@ -82,7 +84,10 @@ def minus_others(d, r, key):
     """Take off the season average of `key` with the play's own game left out."""
     t = pd.DataFrame({"s": d.season, "k": d[key], "g": d.game_id, "r": r})
     season = t.groupby(["s", "k"]).r.transform("sum"), t.groupby(["s", "k"]).r.transform("count")
-    game = t.groupby(["s", "k", "g"]).r.transform("sum"), t.groupby(["s", "k", "g"]).r.transform("count")
+    game = (
+        t.groupby(["s", "k", "g"]).r.transform("sum"),
+        t.groupby(["s", "k", "g"]).r.transform("count"),
+    )
     n = season[1] - game[1]
     return (t.r - (season[0] - game[0]) / n.where(n >= 20)).to_numpy()
 

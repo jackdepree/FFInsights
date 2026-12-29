@@ -39,9 +39,7 @@ def bounce(which, after=True, q=None):
         x = c.event_x(ev, "kind")
         strata = ev.season.astype(str) + ev.kind
         w = c.windows(p, v, ev, "Rp", False, after)
-    return {
-        n: item(w[n], x, ev["T"], strata, SIZES_1[n], ev.game_id) for n in w.columns
-    }, ev
+    return {n: item(w[n], x, ev["T"], strata, SIZES_1[n], ev.game_id) for n in w.columns}, ev
 
 
 # ---------- test 2 ----------
@@ -160,7 +158,12 @@ def defense_games(p):
     ids["backup"] = (1 - ids.starter.fillna(0)) * 100
     drop = d.qb_dropback == 1
     d["pressure"] = np.where(drop, ((d.was_pressure == True) | (d.sack == 1)) * 100.0, np.nan)  # noqa: E712
-    run = (d.play_type == "run") & (d.qb_dropback != 1) & (d.rush_attempt == 1) & (d.aborted_play != 1)
+    run = (
+        (d.play_type == "run")
+        & (d.qb_dropback != 1)
+        & (d.rush_attempt == 1)
+        & (d.aborted_play != 1)
+    )
     d["ypc"] = np.where(run, d.yards_gained, np.nan)
     out = {}
     for qtr in (1, 4):
@@ -299,8 +302,13 @@ def market():
         rows.append(
             pd.DataFrame(
                 dict(
-                    game_id=g.game_id, season=g.season, week=g.week, team=g[side], opp=g[other],
-                    ats=sign * (g.result - g.spread_line), line=sign * g.spread_line,
+                    game_id=g.game_id,
+                    season=g.season,
+                    week=g.week,
+                    team=g[side],
+                    opp=g[other],
+                    ats=sign * (g.result - g.spread_line),
+                    line=sign * g.spread_line,
                 )  # fmt: skip
             )
         )

@@ -1,0 +1,70 @@
+{
+ "int C after": [
+  -0.78,
+  0.596
+ ],
+ "int R after": [
+  -0.014,
+  0.016
+ ],
+ "int C before": [
+  -0.902,
+  0.52
+ ],
+ "int R before": [
+  -0.007,
+  0.015
+ ],
+ "fumble D after": [
+  0.211,
+  0.141
+ ],
+ "fumble C after": [
+  -0.0,
+  0.404
+ ],
+ "fumble R after": [
+  -0.025,
+  0.012
+ ],
+ "fumble D before": [
+  0.166,
+  0.136
+ ],
+ "fumble C before": [
+  0.509,
+  0.365
+ ],
+ "fumble R before": [
+  0.003,
+  0.011
+ ],
+ "line call": [
+  -14.25,
+  1.775
+ ],
+ "line touchdown": [
+  10.615,
+  1.899
+ ],
+ "line runpass1": [
+  0.708,
+  2.848
+ ],
+ "line runpass2": [
+  0.886,
+  2.941
+ ],
+ "inches made, one short": [
+  698,
+  1744
+ ],
+ "inches extra plays per made": [
+  1.241,
+  0.29
+ ],
+ "coach later": [
+  -2.002,
+  0.59
+ ]
+}
