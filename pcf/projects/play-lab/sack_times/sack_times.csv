@@ -9,3 +9,26 @@ list_n,season,week,away,home,quarter,clock,qb,seconds,stop_rule,again,unsure,wor
 ,2025,,,,1,09:30,,4.84,hands,,0,"Chargers game. 3rd down and 3 yards to go."
 ,2025,,,,1,04:45,,2.27,hands,,0,"Chargers game. First down."
 ,2025,,,,1,03:26,,3.62,hands,,0,"Chargers game. Third down, 11 yards to go. 3.62 seconds to sack (first hands)."
+,2025,,,,3,03:38,,2.68,hands,,0,"Chargers game. First down."
+,2025,,,,4,08:35,,2.09,hands,,0,"Chargers game. 3rd down."
+,2025,,CIN,DEN,2,01:25,,4.64,hands,,0,
+,2025,,CIN,DEN,3,04:35,,2.73,hands,,0,
+,2025,,CIN,DEN,4,12:04,,3.41,hands,,0,Second down
+,2025,,DEN,PHI,1,01:23,Hurts,8.25,,,1,"Hurts technically never got touched on this play because he ran out of bounds behind the line of scrimmage. But he got 8.25 seconds. Someone was about to touch him. 96 was about to touch him and push him out of bounds."
+,2025,,DEN,PHI,2,09:15,Hurts,5.79,,,1,"Second down. Hurts did the same thing. He ran out of bounds. Someone pushed him. He got 5.79 seconds."
+,2025,,DEN,PHI,2,02:30,Hurts,5.76,hands,,0,Third down and 13
+,2025,,DEN,PHI,3,03:30,,3.44,hands,,0,Third down and 15 yards to go
+,2025,,DEN,PHI,4,12:00,,3.86,hands,,0,3rd down and 13 yards to go
+,2025,,DEN,PHI,4,01:00,,3.35,hands,,0,First down
+,2025,,DEN,NYJ,1,12:25,Justin Fields,7.04,hands,,0,Second down and 13 yards to go
+,2025,,DEN,NYJ,2,09:15,,4.58,hands,,0,First down
+,2025,,DEN,NYJ,2,08:30,,4.00,hands,,0,Third down and 9 yards to go
+,2025,,DEN,NYJ,2,00:40,,4.30,hands,,0,Second down and 6 yards to go
+,2025,,DEN,NYJ,3,03:30,,3.60,hands,,0,Third down and 5 yards to go
+,2025,,DEN,NYJ,3,00:20,,3.60,hands,,0,Third down and 6 yards to go
+,2025,,DEN,NYJ,4,04:20,,2.23,hands,,0,Third down and 10 yards to go
+,2025,,DEN,NYJ,4,01:55,,2.74,hands,,0,First down
+,2025,,DEN,NYJ,4,01:12,,2.57,hands,,0,Fourth down and 8 yards to go
+,2025,,NYG,DEN,2,10:40,,3.59,hands,,0,First down
+,2025,,NYG,DEN,3,08:43,,4.51,hands,,0,First down
+,2025,,NYG,DEN,3,08:00,,6.30,hands,,0,Second down and 9 yards to go
