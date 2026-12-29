@@ -111,3 +111,9 @@ Planted: −0.5 points. Claude: 8% it clears; 35% the planted check passes; midd
 ## Sources checked
 
 Gauriot and Page (above); Lee, "Training, Wages, and Sample Selection", Review of Economic Studies 76(3), 2009 (trimming bounds); Cattaneo, Frandsen and Titiunik, "Randomization Inference in the Regression Discontinuity Design", Journal of Causal Inference, 2015 (local randomization). Records and abstracts checked, not full texts.
+
+## Added after the planted checks, before any real gap was opened
+
+Planted results (`plant.json`): **can't see it** for the interception test's depth (46% found) and interceptable rate (44%), the extra yard's worth to runs against passes (36%), all three H417 readings (11%, 3%, 10%) and the betting line (45%). Those stay closed. All others passed.
+
+One thing is added for H417, because its outcomes stay closed: **how big is the dose?** The defense's extra plays in quarters 1-3 per one more made instead of missed, with the same things held. It is arithmetic about the drive, not the fourth quarter the hunch is about.
