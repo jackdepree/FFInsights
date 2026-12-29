@@ -1,0 +1,24 @@
+team-seasons with two or more starting quarterbacks, 2017-2024: 159; stints 387; games 2629
+stints by a man with no past value: 74 (409 games)
+
+all: 159 team-seasons, 387 stints
+  A, version 3: slope +0.48 (90% +0.19 to +0.77); walk-forward 2019-2024 gain over no gap +1.4%; slopes used +0.40 to +0.63
+  A, first try: slope -0.28 (90% -0.76 to +0.18); walk-forward 2019-2024 gain over no gap -0.2%; slopes used -0.49 to +0.09
+  A, this version: slope +0.80 (90% +0.33 to +1.28); walk-forward 2019-2024 gain over no gap +2.1%; slopes used +0.65 to +1.06
+  B, this version against version 3: can't see it (12%): not opened
+  B, this version against first try: can't see it (20%): not opened
+  B, first try against version 3: can't see it (26%): not opened
+
+every starter has a past value: 92 team-seasons, 209 stints
+  A, version 3: slope +0.37 (90% +0.02 to +0.70); walk-forward 2019-2024 gain over no gap +1.4%; slopes used +0.21 to +0.46
+  A, first try: slope +0.00 (90% -0.59 to +0.59); walk-forward 2019-2024 gain over no gap -3.3%; slopes used -0.51 to +0.13
+  A, this version: slope +0.63 (90% +0.05 to +1.19); walk-forward 2019-2024 gain over no gap +2.4%; slopes used +0.38 to +0.73
+  B, this version against version 3: can't see it (11%): not opened
+  B, this version against first try: can't see it (11%): not opened
+  B, first try against version 3: can't see it (18%): not opened
+
+a starter has none: 67 team-seasons, 178 stints
+  A: can't see it (60%): not opened
+  B, this version against version 3: can't see it (9%): not opened
+  B, this version against first try: can't see it (7%): not opened
+  B, first try against version 3: can't see it (12%): not opened
