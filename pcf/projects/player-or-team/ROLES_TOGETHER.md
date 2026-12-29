@@ -2,7 +2,7 @@
 
 > "Is there a complimentary expert for voe and war to make a trilogy? Should we explore the association between a player's own role's dependence on the performance of the other roles on a given play? I mean to say, does a defensive line's poor performance measured by voe and war translate into the fact that a given role among the defensive backs carries less responsibility or that we can't untangle the two roles and their respective performances?"
 
-**Status:** a proposal. Nothing has run, and it isn't an approved project. This would be a new direction for `player-or-team`, whose question ([`KICKOFF.md`](KICKOFF.md)) is already "how much of a defender's value is his, and how much is the team around him?"
+**Status:** the CEO approved the first test (I1671, with H413 and H414) on 2026-12-28. The third expert (I1672) is still a proposal, not an approved project. This would be a new direction for `player-or-team`, whose question ([`KICKOFF.md`](KICKOFF.md)) is already "how much of a defender's value is his, and how much is the team around him?"
 
 ## The third question
 - **VOE:** did he do his job?
@@ -38,7 +38,7 @@
 >
 > When evaluating historical defenses, the statistical "tell" for a secondary being carried by its front is a top-10 ranking in net passing yards allowed paired with a high sack rate, alongside poor underlying coverage metrics (high opponent completion percentage, low interception totals, or high passing touchdowns allowed"
 
-Logged as **H413** (the order) and **H414** (the tell). No test until the CEO gives a confidence in each. The four teams' numbers haven't been looked up.
+Logged as **H413** (the order) and **H414** (the tell). The CEO's confidence, 2026-12-28, before any test: "H413; 10%. H414; 30%." The four teams' numbers haven't been looked up.
 
 **What the data can pick out:**
 - **Slot corner: only partly.** Depth charts name a nickel corner for 0 teams in 2016, 7 in 2021 and 17 in 2024. The stand-in is the corner who comes on when a third one does. Who covered whom on a play isn't in free data; the side, depth and middle of the field of each throw are.
