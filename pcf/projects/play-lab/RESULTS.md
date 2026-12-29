@@ -7,6 +7,7 @@
 - **On rush sizes it was not tuned to, it is far better than "same as four" and no better than a straight line in the number of rushers** for pressure rate. The average miss over 3, 5 and 6 rushers was 2.1 points (sim), 1.3 (line) and 10.3 (same as four). Sacks: 0.6, 0.1, 2.0. So **the sim did not beat the plain rule on pressure or sacks.**
 - **It did beat both on when the pressure comes:** 5.2 points average miss on pressure by time to throw, against 7.3 for the line and 12.8 for same as four.
 - **It fits the four-man numbers only just.** Of about 12,000 knob settings, one matches all seven within one error bar; 30 within two. Those 30 are the ones used.
+- **The CEO watched the plays:** 14 believable, 2 unsure, 3 wrong of 19 ([`CEO_PLAYS.md`](CEO_PLAYS.md)). Their eye found a fault no test did: **a held rusher has no speed limit** and can drive a blocker at 14 to 17 yards a second.
 - **The motion is not believable everywhere.** To fit, linemen have to be driven backwards at 2 to 3 yards a second, which looks about twice too fast. This is the first thing to judge in the [viewer](explore/viewer.html).
 - **A fault found after scoring: with 5 or 6 rushers the answer depends on the time step.** Halving it moves pressure by 4 to 5 points, against a rule of under 1. At the finer, more accurate step the sim **beats the straight line on nothing**: pressure 3.0 points average miss against 1.3, and its win on timing shrinks to a tie (6.6 against 7.3). Read this as the honest result.
 
@@ -62,7 +63,7 @@ A tie goes to the plain rule. A second forecast that used each rush size's own t
 | I1756 | They disagree on which costs more, bad tackle or 0.3 s | 40% | tackle in 30% of settings | tackle in all 30 | failed |
 | I1757 | 2018 and 2022 have the same shape | 85% | gap 6 (3-10) | 5.1 | held |
 | I1758 | Halving the step moves pressure under 1 point | 85% | 0.4 (0.1-1.2) | four-man: median 0.6, worst 1.02; but 5 points at 5 and 6 rushers | held on four-man as worded, failed in spirit |
-| I1759 | The CEO marks half of 20 plays believable | 25% | 6 of 20 | not watched yet | open |
+| I1759 | The CEO marks half of 20 plays believable | 25% | 6 of 20 | 14 of 19 believable (one play unanswered) | held, far above what was expected |
 
 The two misses on disagreement (I1755, I1756) are weaker than they look: 30 settings that crowd in one corner can't disagree much. It is not evidence that free data pins these numbers down.
 
@@ -110,7 +111,9 @@ Same random numbers, one change, four rushers. **These are facts about our rules
 | Hold times | throws, sacks and scrambles at real shares | Sack and scramble times come from about 100 charted plays |
 
 ## Where it looks wrong
-From watching plays before the test numbers were opened.
+From watching plays before the test numbers were opened, and then the CEO's verdicts.
+- **Held rushers can move impossibly fast** (no limit on the push speed), and a stood-up man stops dead. This is behind most of what the CEO flagged.
+- **Linemen react at the snap to men they couldn't see** (CEO, play 16).
 - **Blocked rushers walk linemen back fast.** The v0 the fit wants is the cause.
 - **A beaten-free rusher turns like a heavy object** and can swing wide (one of the 20 plays shows it). No agility trait exists. Of freed rushers, 9% move over 1 yd farther from the QB at some point (some of that is the QB dropping), 5% over 2 yd, 0.2% swing wider than 6 yd.
 - **The pocket has no shape:** the QB doesn't step up or slide, and there are no stunts, slides or chips.
@@ -163,7 +166,7 @@ The line is clearly closer than the finer sim on pressure and sacks (80% range o
 - What would test it harder: a second season of forecasts is spent; a fair new test needs a number not yet opened (for example sack yards, or time to sack on charted plays).
 
 ## What to build next
-**First: make the step size not matter** for 5 and 6 rushers, and add that to the tests as a rule. Then re-tune. The 5 and 6-man numbers are no longer unseen, so a new version's forecasts of them don't count as fresh.
+**Also first: give the push a speed limit** (no faster than the rusher can run), with a test on top speed for every body. Then **make the step size not matter** for 5 and 6 rushers, and add that to the tests as a rule. Then re-tune. The 5 and 6-man numbers are no longer unseen, so a new version's forecasts of them don't count as fresh.
 
 Version 2 is designed in `TRAITS.md` (branch `pcf/retro-15`). These are suggestions, not results. Version 1 missed, on numbers it was not tuned to:
 
@@ -183,7 +186,7 @@ Weights and combine speeds are unlikely to fix the rush-size numbers by themselv
 - **Mass: medium to large.** Weighting who gives way in a collision is a few lines. Real momentum on contact is not: a blocked rusher's movement is currently set directly (push speed v0), so it would have to be rebuilt from forces, and everything re-tuned.
 - New traits need their random numbers drawn after the existing ones, so old plays stay the same.
 
-Also worth doing: let the CEO watch version 1 first (I1759), since their eye is the cheapest test of the motion.
+The CEO's eye is the cheapest test of the motion: show them each new version.
 
 ## Terms
 - **Pressure:** a rusher within R yards of the QB before the ball leaves. Real pressure is the participation flag, with sacks counted.
