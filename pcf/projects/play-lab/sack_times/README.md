@@ -37,3 +37,5 @@ Say the game once; after that the quarter, clock and seconds are enough. A numbe
 
 ## What came in (2026-12-29)
 116 sacks, each matched to one real play in [`matched.csv`](matched.csv): **all 48** by the 2024 Commanders (playoffs included) and **all 68** by the 2025 Broncos in the regular season. Every down the CEO named agrees with the play-by-play. Complete seasons, so not picked, but only two defenses. 2025 stays out of tests. The CEO's own sheet is on branch `claude/sack-times-492d34`.
+
+**Added the same day: the 2023 Ravens,** all 60 regular-season sacks. No clocks were given, so they are matched by game and order: the counts agree in all 17 games, but the order itself can't be checked. Rows 125 and 127 were heard as "code scheme" and are the Colts, whose five sacks need them. They are in `matched_ravens_2023_SEALED.csv` (made by `match_ravens.py`) and **stay sealed as the fresh test for the play lab's next version** ([`V2_BRIEF.md`](../V2_BRIEF.md)).
