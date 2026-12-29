@@ -1,0 +1,157 @@
+reading,span,rows,what,world,planted,found,mean
+lead_out,long,4158,run_over,planted,-0.3,1.0,-0.29795
+lead_out,long,4158,third_dist,planted,0.1,0.34,0.09606
+lead_out,long,4158,moved,planted,-0.003,0.165,-0.00278
+line_out,long,4158,run_over,planted,-0.3,1.0,-0.30161
+line_out,long,4158,third_dist,planted,0.1,0.86,0.1037
+line_out,long,4158,moved,planted,-0.003,0.44,-0.003
+lead_out,long,4158,run_over,nothing,-0.0,0.115,0.00205
+lead_out,long,4158,third_dist,nothing,0.0,0.11,-0.00394
+lead_out,long,4158,moved,nothing,-0.0,0.095,0.00022
+line_out,long,4158,run_over,nothing,-0.0,0.125,-0.00161
+line_out,long,4158,third_dist,nothing,0.0,0.11,0.0037
+line_out,long,4158,moved,nothing,-0.0,0.105,0.0
+deciding,long,288,third-down distance,planted,-0.15,1.0,-0.15061
+deciding,long,288,later-dropback distance,planted,-0.15,1.0,-0.15024
+deciding,long,288,gained before third down,planted,0.008,0.99,0.00797
+deciding,long,288,total,planted,0.004,0.775,0.00404
+deciding,long,288,distance,planted,0.002,1.0,0.002
+deciding,long,288,box,planted,0.0005,1.0,0.0005
+deciding,long,288,third-down distance,nothing,-0.0,0.12,-0.00061
+deciding,long,288,later-dropback distance,nothing,-0.0,0.11,-0.00024
+deciding,long,288,gained before third down,nothing,0.0,0.085,-3e-05
+deciding,long,288,total,nothing,0.0,0.09,4e-05
+deciding,long,288,distance,nothing,0.0,0.085,0.0
+deciding,long,288,box,nothing,0.0,0.09,-0.0
+deciding,short,96,third-down distance,planted,-0.15,0.675,-0.14369
+deciding,short,96,later-dropback distance,planted,-0.15,0.815,-0.13948
+deciding,short,96,gained before third down,planted,0.008,0.38,0.00771
+deciding,short,96,total,planted,0.004,0.16,0.00377
+deciding,short,96,distance,planted,0.002,0.415,0.00178
+deciding,short,96,box,planted,0.0005,0.0,0.0005
+deciding,short,96,"play action, how often",planted,0.0005,0.37,0.00049
+deciding,short,96,"play action, how well",planted,0.002,0.17,0.00202
+deciding,short,96,play action,planted,0.0025,0.275,0.00251
+deciding,short,96,distance less box,planted,0.0015,0.0,0.00128
+deciding,short,96,distance less play action,planted,-0.0005,0.06,-0.00073
+deciding,short,96,box less play action,planted,-0.002,0.06,-0.00201
+deciding,short,96,third-down distance,nothing,-0.0,0.035,0.00631
+deciding,short,96,later-dropback distance,nothing,-0.0,0.035,0.01052
+deciding,short,96,gained before third down,nothing,0.0,0.065,-0.00029
+deciding,short,96,total,nothing,0.0,0.06,-0.00023
+deciding,short,96,distance,nothing,0.0,0.055,-0.00022
+deciding,short,96,box,nothing,0.0,0.0,-0.0
+deciding,short,96,"play action, how often",nothing,0.0,0.07,-1e-05
+deciding,short,96,"play action, how well",nothing,0.0,0.07,2e-05
+deciding,short,96,play action,nothing,0.0,0.045,1e-05
+deciding,short,96,distance less box,nothing,0.0,0.045,-0.00022
+deciding,short,96,distance less play action,nothing,-0.0,0.04,-0.00023
+deciding,short,96,box less play action,nothing,-0.0,0.05,-1e-05
+no run rate,long,288,third-down distance,planted,-0.15,1.0,-0.1508
+no run rate,long,288,later-dropback distance,planted,-0.15,1.0,-0.15021
+no run rate,long,288,gained before third down,planted,0.008,0.99,0.00798
+no run rate,long,288,total,planted,0.004,0.785,0.00405
+no run rate,long,288,distance,planted,0.002,1.0,0.00201
+no run rate,long,288,box,planted,0.0005,1.0,0.0005
+no run rate,long,288,third-down distance,nothing,-0.0,0.11,-0.0008
+no run rate,long,288,later-dropback distance,nothing,-0.0,0.105,-0.00021
+no run rate,long,288,gained before third down,nothing,0.0,0.07,-2e-05
+no run rate,long,288,total,nothing,0.0,0.11,5e-05
+no run rate,long,288,distance,nothing,0.0,0.09,1e-05
+no run rate,long,288,box,nothing,0.0,0.06,-0.0
+no run rate,short,96,third-down distance,planted,-0.15,0.69,-0.144
+no run rate,short,96,later-dropback distance,planted,-0.15,0.795,-0.13955
+no run rate,short,96,gained before third down,planted,0.008,0.39,0.00772
+no run rate,short,96,total,planted,0.004,0.175,0.00379
+no run rate,short,96,distance,planted,0.002,0.41,0.00178
+no run rate,short,96,box,planted,0.0005,0.0,0.0005
+no run rate,short,96,"play action, how often",planted,0.0005,0.345,0.00049
+no run rate,short,96,"play action, how well",planted,0.002,0.2,0.00202
+no run rate,short,96,play action,planted,0.0025,0.305,0.00251
+no run rate,short,96,distance less box,planted,0.0015,0.005,0.00128
+no run rate,short,96,distance less play action,planted,-0.0005,0.06,-0.00073
+no run rate,short,96,box less play action,planted,-0.002,0.09,-0.00201
+no run rate,short,96,third-down distance,nothing,-0.0,0.04,0.006
+no run rate,short,96,later-dropback distance,nothing,-0.0,0.035,0.01045
+no run rate,short,96,gained before third down,nothing,0.0,0.05,-0.00028
+no run rate,short,96,total,nothing,0.0,0.06,-0.00021
+no run rate,short,96,distance,nothing,0.0,0.05,-0.00022
+no run rate,short,96,box,nothing,0.0,0.0,-0.0
+no run rate,short,96,"play action, how often",nothing,0.0,0.055,-1e-05
+no run rate,short,96,"play action, how well",nothing,0.0,0.07,2e-05
+no run rate,short,96,play action,nothing,0.0,0.08,1e-05
+no run rate,short,96,distance less box,nothing,0.0,0.05,-0.00022
+no run rate,short,96,distance less play action,nothing,-0.0,0.045,-0.00023
+no run rate,short,96,box less play action,nothing,-0.0,0.075,-1e-05
+first downs not held,long,288,third-down distance,planted,-0.15,1.0,-0.15038
+first downs not held,long,288,later-dropback distance,planted,-0.15,1.0,-0.15002
+first downs not held,long,288,gained before third down,planted,0.008,0.975,0.00791
+first downs not held,long,288,total,planted,0.004,0.72,0.00399
+first downs not held,long,288,distance,planted,0.002,0.995,0.002
+first downs not held,long,288,box,planted,0.0005,1.0,0.0005
+first downs not held,long,288,third-down distance,nothing,-0.0,0.1,-0.00038
+first downs not held,long,288,later-dropback distance,nothing,-0.0,0.105,-2e-05
+first downs not held,long,288,gained before third down,nothing,0.0,0.1,-9e-05
+first downs not held,long,288,total,nothing,0.0,0.105,-1e-05
+first downs not held,long,288,distance,nothing,0.0,0.085,-0.0
+first downs not held,long,288,box,nothing,0.0,0.09,-0.0
+first downs not held,short,96,third-down distance,planted,-0.15,0.685,-0.14364
+first downs not held,short,96,later-dropback distance,planted,-0.15,0.84,-0.14008
+first downs not held,short,96,gained before third down,planted,0.008,0.365,0.00772
+first downs not held,short,96,total,planted,0.004,0.14,0.00378
+first downs not held,short,96,distance,planted,0.002,0.415,0.0018
+first downs not held,short,96,box,planted,0.0005,0.0,0.0005
+first downs not held,short,96,"play action, how often",planted,0.0005,0.39,0.00049
+first downs not held,short,96,"play action, how well",planted,0.002,0.185,0.00203
+first downs not held,short,96,play action,planted,0.0025,0.27,0.00251
+first downs not held,short,96,distance less box,planted,0.0015,0.005,0.0013
+first downs not held,short,96,distance less play action,planted,-0.0005,0.06,-0.00071
+first downs not held,short,96,box less play action,planted,-0.002,0.065,-0.00201
+first downs not held,short,96,third-down distance,nothing,-0.0,0.035,0.00636
+first downs not held,short,96,later-dropback distance,nothing,-0.0,0.03,0.00992
+first downs not held,short,96,gained before third down,nothing,0.0,0.06,-0.00028
+first downs not held,short,96,total,nothing,0.0,0.065,-0.00022
+first downs not held,short,96,distance,nothing,0.0,0.035,-0.0002
+first downs not held,short,96,box,nothing,0.0,0.0,0.0
+first downs not held,short,96,"play action, how often",nothing,0.0,0.07,-1e-05
+first downs not held,short,96,"play action, how well",nothing,0.0,0.05,3e-05
+first downs not held,short,96,play action,nothing,0.0,0.04,1e-05
+first downs not held,short,96,distance less box,nothing,0.0,0.035,-0.0002
+first downs not held,short,96,distance less play action,nothing,-0.0,0.04,-0.00021
+first downs not held,short,96,box less play action,nothing,-0.0,0.04,-1e-05
+franchise not held,long,288,third-down distance,planted,-0.15,1.0,-0.14964
+franchise not held,long,288,later-dropback distance,planted,-0.15,1.0,-0.14824
+franchise not held,long,288,gained before third down,planted,0.008,0.995,0.00819
+franchise not held,long,288,total,planted,0.004,0.805,0.00405
+franchise not held,long,288,distance,planted,0.002,0.99,0.00196
+franchise not held,long,288,box,planted,0.0005,1.0,0.0005
+franchise not held,long,288,third-down distance,nothing,-0.0,0.085,0.00036
+franchise not held,long,288,later-dropback distance,nothing,-0.0,0.095,0.00176
+franchise not held,long,288,gained before third down,nothing,0.0,0.095,0.00019
+franchise not held,long,288,total,nothing,0.0,0.115,5e-05
+franchise not held,long,288,distance,nothing,0.0,0.1,-4e-05
+franchise not held,long,288,box,nothing,0.0,0.12,0.0
+franchise not held,short,96,third-down distance,planted,-0.15,0.945,-0.14808
+franchise not held,short,96,later-dropback distance,planted,-0.15,1.0,-0.1485
+franchise not held,short,96,gained before third down,planted,0.008,0.715,0.00786
+franchise not held,short,96,total,planted,0.004,0.365,0.00386
+franchise not held,short,96,distance,planted,0.002,0.785,0.00196
+franchise not held,short,96,box,planted,0.0005,0.0,0.0005
+franchise not held,short,96,"play action, how often",planted,0.0005,0.745,0.00048
+franchise not held,short,96,"play action, how well",planted,0.002,0.575,0.00199
+franchise not held,short,96,play action,planted,0.0025,0.735,0.00247
+franchise not held,short,96,distance less box,planted,0.0015,0.005,0.00146
+franchise not held,short,96,distance less play action,planted,-0.0005,0.105,-0.00051
+franchise not held,short,96,box less play action,planted,-0.002,0.085,-0.00197
+franchise not held,short,96,third-down distance,nothing,-0.0,0.135,0.00192
+franchise not held,short,96,later-dropback distance,nothing,-0.0,0.11,0.0015
+franchise not held,short,96,gained before third down,nothing,0.0,0.145,-0.00014
+franchise not held,short,96,total,nothing,0.0,0.14,-0.00014
+franchise not held,short,96,distance,nothing,0.0,0.135,-4e-05
+franchise not held,short,96,box,nothing,0.0,0.0,0.0
+franchise not held,short,96,"play action, how often",nothing,0.0,0.1,-2e-05
+franchise not held,short,96,"play action, how well",nothing,0.0,0.135,-1e-05
+franchise not held,short,96,play action,nothing,0.0,0.13,-3e-05
+franchise not held,short,96,distance less box,nothing,0.0,0.135,-4e-05
+franchise not held,short,96,distance less play action,nothing,-0.0,0.12,-1e-05
+franchise not held,short,96,box less play action,nothing,-0.0,0.13,3e-05
