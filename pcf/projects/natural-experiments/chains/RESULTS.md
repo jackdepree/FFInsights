@@ -8,6 +8,8 @@
 
 **The run game (H416): there was no clear total effect to split.** An offense that ran better than usual in the first half did not clearly move the chains more often on second-half dropbacks. Points per dropback rose a little. So the third downs, men in the box and play action shares were not opened. Claude proposes **unclear**.
 
+**Later the same day, on the same drive** ([`same_drive/RESULTS.md`](same_drive/RESULTS.md)): a good run helps the next dropback in the series almost all through the shorter distance. Claude now proposes **held** for H416 there; the halves result below stands as unclear.
+
 ## Claims
 
 | Claim | Result | Verdict |

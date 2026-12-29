@@ -144,7 +144,9 @@ def team_games(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     t = t[(t.off_games >= 3) & (t.def_games >= 1)].copy()
     t["x"] = t.x / t.x.std()
     other = t.merge(
-        g[["game_id", "posteam", "moved"]].rename(columns={"posteam": "defteam", "moved": "theirs"}),
+        g[["game_id", "posteam", "moved"]].rename(
+            columns={"posteam": "defteam", "moved": "theirs"}
+        ),
         on=["game_id", "defteam"],
     )
     other = other.drop(columns="moved").rename(columns={"theirs": "moved"})

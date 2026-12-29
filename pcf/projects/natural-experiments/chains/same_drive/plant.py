@@ -1,5 +1,5 @@
 """The plants (RULES.md): the run result is shuffled inside the offense-game (the season for (c)),
-then a known size is put into each target. Nothing here reads how real runs go with later passing."""
+then a known size is put into each target. Nothing here reads how real runs go with passing."""
 
 import numpy as np
 import pandas as pd
@@ -13,7 +13,9 @@ SIZES = {
     "before": (0.006, 0.003, 0.0015, 0.0015),
     "next_any": (0.008, 0.0, 0.0015, 0.0015),  # beside (b); selected
 }
-SHOWN = ["total", "distance", "box", "play action", "distance less box", "distance less play action"]
+SHOWN = [
+    "total", "distance", "box", "play action", "distance less box", "distance less play action",
+]
 
 
 def shuffle(rng, groups: np.ndarray) -> np.ndarray:
