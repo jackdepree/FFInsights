@@ -7,8 +7,10 @@
 data_dir = "data"
 
 [seasons]
-# docs/VALIDATION.md section 1. The vault now rolls week by week
-# (decision 0157); until that seal is built, this keeps all of 2025 closed.
+# docs/VALIDATION.md section 1. The vault rolls week by week (decisions 0157, 0158):
+# `vault` is the season that is opening, and each of its weeks opens once the same week of
+# `live` is fully played, worked out from the schedule's dates (pcf/core/vault.py).
+# Don't move these by hand before `live`'s successor season starts.
 first_train = 2006
 first_report = 2016
 vault = 2025
