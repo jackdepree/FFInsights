@@ -1269,6 +1269,15 @@ projects:
       cadence: in_season
       known_at: before kickoff
 
+  - id: play-lab
+    name: Play lab (a physical simulation of one play)
+    phase: 2
+    status: exploring  # started 2026-12-29 on the CEO's word: "I think we should totally do this. We can start small."
+    horizon: now
+    cadence: [retrospective]
+    depends_on: [data-layer]
+    summary: "One play built from its players: bodies that move on a field, traits, jobs, and dice at each contact, so every true cause is known. Not the game simulator, which copies whole real plays. A test bench for causal methods and what-if questions, not a forecaster. Step 1 is the pocket (rushers against blockers), tuned on four-man rushes and judged on three, five and six. Kickoff: projects/play-lab/KICKOFF.md"
+
   - id: outcome-distributions
     name: Outcome distributions
     phase: 2
