@@ -20,6 +20,8 @@ A small football world where 22 players have traits and jobs, move on a field, a
 **Analogies.** A wind tunnel: the model plane isn't the plane, but you can change one wing and see what moves. A driving test course: we built the hazards, so we know whether the driver saw them.
 
 ## The design
+The CEO's traits and version 2 are in [`TRAITS.md`](TRAITS.md).
+
 1. **The field** is a flat grid of yards. Time moves in steps of a twentieth of a second. No visuals are needed for the numbers; a simple page with moving dots is for the CEO's eye.
 2. **Bodies.** Each player has a place, a direction, a weight, a top speed and a burst. Movement is physics, not dice.
 3. **Traits.** A few per role, on one scale (0 is average, 1 is a clearly good starter). Start with invented players.
