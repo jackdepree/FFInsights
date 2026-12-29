@@ -51,3 +51,12 @@ Real weights (momentum) and combine speeds, one addition at a time, re-tuned the
 | I1765 | The sim beats the Commanders rule on the Ravens' sack times | 25% | sim gap minus plain gap +0.1 s | -0.1 to +0.4 |
 | I1766 | The CEO calls more than 14 of the 20 new plays believable | 45% | 14 | 10 to 18 |
 | I1767 | Real weights and speeds bring an untuned number closer (if part B runs) | 35% | -0.3 points of average miss | -2 to +0.5 |
+
+## Settled while building, before any tuning run
+From property checks only; no real number was compared.
+
+| Choice | Why |
+|---|---|
+| A man closes on another no faster than he could stop from at 8 yd/s², starting 3 yd out | At 12 yd/s², and starting later, rushers occasionally passed within 0.3 yd of a blocker |
+| Contacts are settled one pair at a time, and the man doing the charging is the one stopped | When a beaten rusher took the whole correction, a chasing blocker ran through him |
+| No rule giving a rusher back his speed as he slides round a man | It put back the closing speed the contact had just removed |
