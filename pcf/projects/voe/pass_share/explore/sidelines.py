@@ -20,9 +20,9 @@ DROP_TO_RECEIVER = 0.85
 
 
 def names() -> dict:
-    w = C.read("roster_week")
-    col = next(x for x in ("full_name", "player_name", "display_name") if x in w.columns)
-    return dict(w.drop_nulls(col).sort("season").group_by("gsis_id", maintain_order=True).agg(c(col).last()).iter_rows())
+    p = C.read("play/pbp")
+    cols = [p.select(id=c(f"{x}_player_id"), name=c(f"{x}_player_name")) for x in ("passer", "receiver")]
+    return dict(pl.concat(cols).drop_nulls().unique("id", keep="last", maintain_order=True).iter_rows())
 
 
 def movers(f: pl.DataFrame, change: np.ndarray, role: str, who: dict) -> list:
