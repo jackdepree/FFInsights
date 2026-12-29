@@ -1,0 +1,73 @@
+box, fake effects: {'long': [0.0058], 'short': [-0.0006, 0.0502]}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'total', 'world': 'planted', 'planted': 0.05, 'found': np.float64(1.0), 'mean': np.float64(0.04937610156029227)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'distance', 'world': 'planted', 'planted': 0.05, 'found': np.float64(1.0), 'mean': np.float64(0.050054449973334546)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'box', 'world': 'planted', 'planted': 0.002, 'found': np.float64(0.0), 'mean': np.float64(0.001999966733422797)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'play action', 'world': 'planted', 'planted': 0.002, 'found': np.float64(1.0), 'mean': np.float64(0.0020189538182489065)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'distance less box', 'world': 'planted', 'planted': 0.048, 'found': np.float64(1.0), 'mean': np.float64(0.048054483239911745)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'distance less play action', 'world': 'planted', 'planted': 0.048, 'found': np.float64(1.0), 'mean': np.float64(0.048035496155085636)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.105), 'mean': np.float64(-0.0006238984397077278)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.13), 'mean': np.float64(5.4449973334546574e-05)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.0), 'mean': np.float64(-3.326657720253086e-08)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'play action', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.125), 'mean': np.float64(1.8953818248907073e-05)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'distance less box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.135), 'mean': np.float64(5.448323991174912e-05)}
+{'reading': 'same', 'span': 'short', 'rows': 17247, 'what': 'distance less play action', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.135), 'mean': np.float64(3.549615508563952e-05)}
+{'reading': 'same', 'span': 'long', 'rows': 51076, 'what': 'total', 'world': 'planted', 'planted': 0.05, 'found': np.float64(1.0), 'mean': np.float64(0.04991562931622396)}
+{'reading': 'same', 'span': 'long', 'rows': 51076, 'what': 'distance', 'world': 'planted', 'planted': 0.05, 'found': np.float64(1.0), 'mean': np.float64(0.049966889722489506)}
+{'reading': 'same', 'span': 'long', 'rows': 51076, 'what': 'box', 'world': 'planted', 'planted': 0.002, 'found': np.float64(1.0), 'mean': np.float64(0.0020013348183547195)}
+{'reading': 'same', 'span': 'long', 'rows': 51076, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.125), 'mean': np.float64(-8.437068377603547e-05)}
+{'reading': 'same', 'span': 'long', 'rows': 51076, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.115), 'mean': np.float64(-3.311027751048227e-05)}
+{'reading': 'same', 'span': 'long', 'rows': 51076, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.085), 'mean': np.float64(1.334818354720081e-06)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'total', 'world': 'planted', 'planted': 0.008, 'found': np.float64(0.26), 'mean': np.float64(0.008268343216440356)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'distance', 'world': 'planted', 'planted': 0.0, 'found': np.float64(0.12), 'mean': np.float64(0.0001541137491213812)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'box', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(0.0), 'mean': np.float64(0.0015003762657224856)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'play action', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(0.985), 'mean': np.float64(0.0014587490605354745)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'distance less box', 'world': 'planted', 'planted': -0.0015, 'found': np.float64(0.0), 'mean': np.float64(-0.0013462625166011043)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'distance less play action', 'world': 'planted', 'planted': -0.0015, 'found': np.float64(0.245), 'mean': np.float64(-0.0013046353114140935)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.07), 'mean': np.float64(0.00026834321644035386)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.12), 'mean': np.float64(0.0001541137491213812)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.0), 'mean': np.float64(3.762657224852832e-07)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'play action', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.1), 'mean': np.float64(-4.125093946452581e-05)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'distance less box', 'world': 'nothing', 'planted': -0.0, 'found': np.float64(0.12), 'mean': np.float64(0.00015373748339889593)}
+{'reading': 'next', 'span': 'short', 'rows': 2978, 'what': 'distance less play action', 'world': 'nothing', 'planted': -0.0, 'found': np.float64(0.13), 'mean': np.float64(0.000195364688585907)}
+{'reading': 'next', 'span': 'long', 'rows': 8976, 'what': 'total', 'world': 'planted', 'planted': 0.008, 'found': np.float64(0.485), 'mean': np.float64(0.007824034896310094)}
+{'reading': 'next', 'span': 'long', 'rows': 8976, 'what': 'distance', 'world': 'planted', 'planted': 0.0, 'found': np.float64(0.13), 'mean': np.float64(-1.5031899082340681e-06)}
+{'reading': 'next', 'span': 'long', 'rows': 8976, 'what': 'box', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(1.0), 'mean': np.float64(0.0014971081989844034)}
+{'reading': 'next', 'span': 'long', 'rows': 8976, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.13), 'mean': np.float64(-0.00017596510368990664)}
+{'reading': 'next', 'span': 'long', 'rows': 8976, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.13), 'mean': np.float64(-1.5031899082340681e-06)}
+{'reading': 'next', 'span': 'long', 'rows': 8976, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.075), 'mean': np.float64(-2.8918010155967927e-06)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'total', 'world': 'planted', 'planted': 0.006, 'found': np.float64(0.835), 'mean': np.float64(0.005868689908562241)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'distance', 'world': 'planted', 'planted': 0.003, 'found': np.float64(1.0), 'mean': np.float64(0.0029754108798279565)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'box', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(0.0), 'mean': np.float64(0.001499401143625375)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'play action', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(1.0), 'mean': np.float64(0.0014946548935084053)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'distance less box', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(0.0), 'mean': np.float64(0.0014760097362025815)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'distance less play action', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(0.71), 'mean': np.float64(0.0014807559863195515)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.11), 'mean': np.float64(-0.00013131009143776018)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.12), 'mean': np.float64(-2.4589120172043745e-05)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.0), 'mean': np.float64(-5.988563746249597e-07)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'play action', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.1), 'mean': np.float64(-5.345106491594934e-06)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'distance less box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.115), 'mean': np.float64(-2.3990263797418787e-05)}
+{'reading': 'before', 'span': 'short', 'rows': 1342, 'what': 'distance less play action', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.105), 'mean': np.float64(-1.9244013680448793e-05)}
+{'reading': 'before', 'span': 'long', 'rows': 3870, 'what': 'total', 'world': 'planted', 'planted': 0.006, 'found': np.float64(1.0), 'mean': np.float64(0.006000569421348474)}
+{'reading': 'before', 'span': 'long', 'rows': 3870, 'what': 'distance', 'world': 'planted', 'planted': 0.003, 'found': np.float64(1.0), 'mean': np.float64(0.0029897423888464864)}
+{'reading': 'before', 'span': 'long', 'rows': 3870, 'what': 'box', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(1.0), 'mean': np.float64(0.0015003284440949284)}
+{'reading': 'before', 'span': 'long', 'rows': 3870, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.055), 'mean': np.float64(5.6942134847561e-07)}
+{'reading': 'before', 'span': 'long', 'rows': 3870, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.105), 'mean': np.float64(-1.0257611153513114e-05)}
+{'reading': 'before', 'span': 'long', 'rows': 3870, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.09), 'mean': np.float64(3.2844409492866656e-07)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'total', 'world': 'planted', 'planted': 0.008, 'found': np.float64(0.55), 'mean': np.float64(0.0076411958583492865)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'distance', 'world': 'planted', 'planted': 0.0, 'found': np.float64(0.07), 'mean': np.float64(7.15249474182489e-05)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'box', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(0.0), 'mean': np.float64(0.001500323705388182)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'play action', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(1.0), 'mean': np.float64(0.0015126410366548798)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'distance less box', 'world': 'planted', 'planted': -0.0015, 'found': np.float64(0.0), 'mean': np.float64(-0.001428798757969933)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'distance less play action', 'world': 'planted', 'planted': -0.0015, 'found': np.float64(0.48), 'mean': np.float64(-0.0014411160892366306)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.095), 'mean': np.float64(-0.0003588041416507147)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.07), 'mean': np.float64(7.15249474182489e-05)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.0), 'mean': np.float64(3.237053881815557e-07)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'play action', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.07), 'mean': np.float64(1.2641036654879381e-05)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'distance less box', 'world': 'nothing', 'planted': -0.0, 'found': np.float64(0.065), 'mean': np.float64(7.120124203006736e-05)}
+{'reading': 'next_any', 'span': 'short', 'rows': 12923, 'what': 'distance less play action', 'world': 'nothing', 'planted': -0.0, 'found': np.float64(0.07), 'mean': np.float64(5.8883910763369546e-05)}
+{'reading': 'next_any', 'span': 'long', 'rows': 38203, 'what': 'total', 'world': 'planted', 'planted': 0.008, 'found': np.float64(0.92), 'mean': np.float64(0.007908063919323704)}
+{'reading': 'next_any', 'span': 'long', 'rows': 38203, 'what': 'distance', 'world': 'planted', 'planted': 0.0, 'found': np.float64(0.095), 'mean': np.float64(-3.2822306153335077e-06)}
+{'reading': 'next_any', 'span': 'long', 'rows': 38203, 'what': 'box', 'world': 'planted', 'planted': 0.0015, 'found': np.float64(1.0), 'mean': np.float64(0.001500716351464631)}
+{'reading': 'next_any', 'span': 'long', 'rows': 38203, 'what': 'total', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.125), 'mean': np.float64(-9.193608067629326e-05)}
+{'reading': 'next_any', 'span': 'long', 'rows': 38203, 'what': 'distance', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.095), 'mean': np.float64(-3.2822306153335077e-06)}
+{'reading': 'next_any', 'span': 'long', 'rows': 38203, 'what': 'box', 'world': 'nothing', 'planted': 0.0, 'found': np.float64(0.085), 'mean': np.float64(7.163514646314878e-07)}

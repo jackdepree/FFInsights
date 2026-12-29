@@ -54,6 +54,10 @@ Nothing planted runs beside each. **Under 60% found: that reading stays closed, 
 - (b) total +0.003 (−0.006 to 0.012); about zero: 45%.
 - (c) total +0.004 (−0.005 to 0.014).
 
+## Which seasons decide (added while writing the plants, before any result)
+
+The three paths are compared, and box and play action read, on 2022-2024 (same plays). Box "above zero" is read on 2016-2024, its longest.
+
 ## Verdict wording
 
 - **Holds:** (a) distance is above box and above play action (both differences above zero) and at least three times the larger of them; box's interval is above zero; play action's is inside ±0.003.
