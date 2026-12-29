@@ -32,3 +32,22 @@ list_n,season,week,away,home,quarter,clock,qb,seconds,stop_rule,again,unsure,wor
 ,2025,,NYG,DEN,2,10:40,,3.59,hands,,0,First down
 ,2025,,NYG,DEN,3,08:43,,4.51,hands,,0,First down
 ,2025,,NYG,DEN,3,08:00,,6.30,hands,,0,Second down and 9 yards to go
+,2025,,NYG,DEN,4,01:50,,2.70,hands,,0,First down
+,2025,,,,1,06:35,,4.26,hands,,0,"Cowboys game. Third down and 5 yards to go."
+,2025,,,,4,12:20,,4.01,hands,,0,"Cowboys game. First down."
+,2025,,DEN,HOU,1,11:30,,4.85,hands,,0,First down
+,2025,,DEN,HOU,1,08:10,,3.81,hands,,0,Third down and 5 yards to go
+,2025,,DEN,HOU,2,07:55,,4.27,hands,,0,Third down and goal
+,2025,,DEN,HOU,2,00:22,,3.15,hands,,0,First down
+,2025,,LV,DEN,1,10:00,,4.44,hands,,0,Third down and 3 yards to go
+,2025,,LV,DEN,2,14:55,,2.62,hands,,0,Third down and 12 yards to go
+,2025,,LV,DEN,2,06:00,,2.25,hands,,0,Fourth down and 5 yards to go
+,2025,,LV,DEN,2,02:40,,3.81,hands,,0,First down
+,2025,,LV,DEN,2,02:30,,2.78,hands,,0,Third down and 6 yards to go
+,2025,,LV,DEN,4,09:25,,2.97,hands,,0,Third down
+,2025,,KC,DEN,2,02:00,,4.16,hands,,0,Third down and 1 yard to go
+,2025,,KC,DEN,2,00:00,,3.41,hands,,0,"Last play, fourth down and 6 yards to go"
+,2025,,KC,DEN,4,03:50,,3.09,hands,,0,Third down and 10 yards to go
+,2025,,DEN,WAS,2,06:40,,2.54,hands,,0,First down
+,2025,,DEN,WAS,4,04:08,,3.93,hands,,0,Second down and 9 yards to go
+,2025,,DEN,LV,2,08:40,,3.08,hands,,0,Second down and 5 yards to go
