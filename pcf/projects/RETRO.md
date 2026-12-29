@@ -102,6 +102,7 @@ Eight, leaning on VOE and WAR: [`dreams16/opus.md`](retro/dreams16/opus.md). The
 - **W74, can we see it? Accepted and in force** (the CEO, 2026-12-26: "I accept all three workflows"). Before a hunch or idea is tested, plant an effect of the size we expect. If the test can't find it, say so and look for a better test, rather than run it and call it unclear.
 
 - **W75: the autopilot, accepted** (the CEO, 2026-12-26: "Please start building the autopilot"). Code finds the gaps and runs the tests, Claude writes the cards and reasons about results, the CEO reads one page a week. Plan: [`autopilot/PLAN.md`](autopilot/PLAN.md).
+- **W76: the vault moves to 2026, and 2025 opens. The CEO's rule** (2026-12-29: "I think we should make a new rule. We can open 2025 because we have data from 2026 right now. 2026 would become our new vault."). Details and limits: [decision 0157](../docs/decisions/0157-vault-2026.md).
 
 ### What it cost
 About $272 at list prices since retro 15 (33 sessions, two days). The strategy chat was 34% and the build chat 12%, so 46% together, against half at retro 15.

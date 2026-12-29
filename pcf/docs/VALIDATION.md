@@ -25,23 +25,28 @@ What every model must show before it's done. Each item links to its section.
 
 ## 1. Seasons: development, vault and live
 
-Every time we check a model against test seasons and then tweak it, those seasons get a little less honest. So the most recent finished season is locked away until the end.
+Every time we check a model against test seasons and then tweak it, those seasons get a little less honest. So the newest season is locked away until the end.
 
-| Use | Seasons (as of 2026-10-30) | Rule |
+| Use | Seasons (as of 2026-12-29) | Rule |
 |---|---|---|
-| **Training** | 2006 → 2024 | Recency-weighted (below). A brief may start later when its data does (participation 2016, FTN 2022). |
-| **Reported backtest** | 2016 → 2024 | The walk-forward results we compare models on |
-| **The vault** | **2025** | Opened once per project, at the end (below) |
-| **Live** | **2026** → | The prediction ledger. The truest test of all. |
+| **Training** | 2006 → 2025 | Recency-weighted (below). A brief may start later when its data does (participation 2016, FTN 2022). |
+| **Reported backtest** | 2016 → 2025 | The walk-forward results we compare models on |
+| **The vault** | **2026** | Opened once per project, at the end, and not before the Super Bowl (below) |
+| **Live** | **2026** → | The prediction ledger, which keeps scoring forecasts made before kickoff. The truest test of all. |
 
 **The vault rules:**
 - A project opens the vault **once, during `validating`**, after the model is final. Never during exploring or building.
 - The result is **reported whether good or bad**, in the scorecard and RESULTS.md.
 - If the model changes after the vault is opened, its scorecard says **"vault spent"**, and the live ledger becomes its only honest test.
 - Opening the vault is logged in MLflow (tag `vault_opened`, with the date), so it can't happen quietly.
-- **It rolls forward every February,** after the Super Bowl: the season just finished becomes the vault, and the old vault joins training and the reported backtest.
+- **It rolls forward late each season** (W76, the CEO, 2026-12-29: "I think we should make a new rule. We can open 2025 because we have data from 2026 right now. 2026 would become our new vault."), once Week 16 is played: the season under way becomes the vault, and the old vault joins training and the reported backtest. It used to roll in February. [Decision 0157](decisions/0157-vault-2026.md).
+- **2026 can't be opened until after the Super Bowl,** when its data is complete.
+- **2026 is only partly unseen.** The ledger has scored live forecasts on it, and `player-opportunity` read its games once. A project whose forecasts or inputs were changed after seeing 2026 results says so beside its vault result.
+- **An old result is rerun on 2025 alone first,** with odds written before, and reported before 2025 is pooled with the other seasons. All the unsettled results are picked and listed before any is run, so we don't keep only the ones that turn out well.
+- **Projects already frozen for 2025** (`team-capital`, `fantasy-projections`, `outcome-distributions`, `game-simulator`) keep 2025 as their one-time test, on the CEO's word.
+- **The code still seals 2025** (`config.toml`, `vault = 2025`) until the switch is built and tested: the four frozen scripts and the live checks read that setting.
 
-**Who has used the 2025 vault** (each project's registry entry and RESULTS hold the result; MLflow holds the tag): schemes-v2 (2026-11-10), team-efficiency (2026-11-14), context-live (2026-11-17), context-retro (2026-11-22), opportunity-quality (2026-11-22), td-expert (2026-11-24). Kept closed: the crude forecaster (the CEO, 2026-11-19) and availability (the CEO, 2026-11-25: "Keep it closed, actually"; its pre-registered odds stay unscored in `projects/availability/REVIEW.md`), and stabilization (2026-11-26: not opened in its build, pending the CEO; its odds and pass rules are written in `projects/stabilization/RESULTS.md`).
+**Who used 2025 as their vault** (each project's registry entry and RESULTS hold the result; MLflow holds the tag): schemes-v2 (2026-11-10), team-efficiency (2026-11-14), context-live (2026-11-17), context-retro (2026-11-22), opportunity-quality (2026-11-22), td-expert (2026-11-24). Kept closed: the crude forecaster (the CEO, 2026-11-19) and availability (the CEO, 2026-11-25: "Keep it closed, actually"; its pre-registered odds stay unscored in `projects/availability/REVIEW.md`), and stabilization (2026-11-26: not opened in its build, pending the CEO; its odds and pass rules are written in `projects/stabilization/RESULTS.md`).
 
 **Props are the exception.** Prop history is deep only from 2024, and 2025 weeks 14–22 are missing. So for props:
 - development uses 2022–2025, with 2022–23 marked sparse and the missing weeks excluded;

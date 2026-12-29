@@ -7,7 +7,8 @@
 data_dir = "data"
 
 [seasons]
-# docs/VALIDATION.md section 1. The vault rolls forward every February.
+# docs/VALIDATION.md section 1. The rule moved the vault to 2026 on 2026-12-29
+# (decision 0157); this setting follows once the switch is built and tested.
 first_train = 2006
 first_report = 2016
 vault = 2025
