@@ -96,3 +96,10 @@ Backs, tight ends and receivers are targeted at different depths. Without a posi
 2. **The deciding test, with the two-slope rung and the honest plant.** If it can't see the expected gain, say so and ship half each.
 
 The rest would be readings beside an answer they can't change.
+
+## Rebuild of the opened numbers (2026-12-28)
+
+**What counts as agreeing, written before any number was computed:** each share within 0.05;
+throw depth within 0.1 yards; screens and first reads within 0.5 points; each correlation change
+within 0.01 with the same sign. A miss is traced before it is called wrong. Own code, written from
+RULES.md, DESIGN.md and explore/READINGS.md; no script in explore/ is imported or copied.
