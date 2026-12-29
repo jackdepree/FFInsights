@@ -51,3 +51,24 @@ list_n,season,week,away,home,quarter,clock,qb,seconds,stop_rule,again,unsure,wor
 ,2025,,DEN,WAS,2,06:40,,2.54,hands,,0,First down
 ,2025,,DEN,WAS,4,04:08,,3.93,hands,,0,Second down and 9 yards to go
 ,2025,,DEN,LV,2,08:40,,3.08,hands,,0,Second down and 5 yards to go
+,2025,,DEN,LV,2,07:22,,3.82,hands,,0,Third down and 8 yards to go
+,2025,,DEN,LV,2,00:05,,3.15,hands,,0,Fourth down and 3 yards to go
+,2025,,DEN,LV,4,03:05,,2.78,hands,,0,First down
+,2025,,GB,DEN,3,05:40,,3.39,hands,,0,Third down and 10 yards to go
+,2025,,GB,DEN,4,03:58,,3.80,hands,,0,Second down and 8 yards to go
+,2025,,GB,DEN,4,02:30,,3.37,hands,,0,Fourth down and 10 yards to go
+,2025,,JAX,DEN,1,04:08,,5.25,hands,,0,Third down and 4 yards to go
+,2025,,JAX,DEN,1,10:30,,4.10,hands,,0,Third down and 8 yards to go
+,2025,,JAX,DEN,2,11:55,,2.75,hands,,0,Third down and 15 yards to go
+,2025,,JAX,DEN,4,10:25,,3.90,hands,,0,Third down and 10 yards to go
+,2025,,JAX,DEN,4,05:10,,4.88,hands,,0,Second down and 6 yards to go
+,2025,,DEN,KC,3,13:15,,5.25,hands,,0,First down
+,2025,,,,2,09:00,,3.40,hands,,0,"Chargers game. First down."
+,2025,,,,3,06:55,,2.75,hands,,0,"Chargers game. Third down, 8 yards to go."
+,2025,,,,4,13:25,,2.85,hands,,0,"Chargers game. First down."
+,2025,,,,4,09:55,,2.95,hands,,0,"Chargers game. First down."
+,2024,,WAS,TB,3,05:41,,0.56,hands,,1,"Washington Commanders at Tampa Bay, first game of 2024. Third down, 3 yards to go. Time under 1 second, flagged unsure."
+,2024,,NYG,WAS,3,13:35,,3.71,hands,,0,First down
+,2024,,,,2,06:34,,2.85,hands,,0,"Bengals game. First down and goal."
+,2024,,,,3,09:15,,3.93,hands,,0,"Bengals game. First down."
+,2024,3,,,2,05:59,,4.47,hands,,0,"Arizona Cardinals game, week 3. Second down and 10 yards to go."
