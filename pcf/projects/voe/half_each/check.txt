@@ -1,0 +1,7 @@
+books: 156,659 targeted passes, largest gap 0.0e+00; once +21942.4, today +43884.8
+carry, qb, version 3: team to team 0.082 (33 pairs); game to game 0.474 (302 pairs)
+carry, qb, version 4: team to team 0.167 (33 pairs); game to game 0.515 (302 pairs)
+carry, receiver, version 3: team to team 0.058 (104 pairs); game to game 0.169 (1058 pairs)
+carry, receiver, version 4: team to team 0.058 (104 pairs); game to game 0.169 (1058 pairs)
+roster test, offense 2019-2024: version 3 +11.94%, version 4 +8.61%, 4 less 3 -3.321 (90% -6.184 to -0.360)
+roster test, offense 2017-2018: version 3 -1.32%, version 4 +1.97%, 4 less 3 +3.286 (90% -4.605 to +10.818)
