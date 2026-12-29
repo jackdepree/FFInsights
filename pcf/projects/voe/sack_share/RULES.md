@@ -38,6 +38,17 @@ Written and committed **before any outcome was compared, any effect planted or t
 - **Ranges** (80%) on an opened share: the real estimate less the spread of its errors over the planted draws.
 - H412's outcome is a sack outside the pocket per dropback, so a passer who often leaves it carries that.
 
+## Second round: added 2026-12-29, after the first planted checks, before any real answer
+The first round's planted checks all fell short: I1670 54% (needs 60%), H408 14%, H409 16%, H412 57%. **Those stay closed.** The charter says to look for a better test; these two ask less of the same data. They were chosen knowing the planted results and nothing about the real link, and are reported as second choices.
+
+| Test | Asks | Planted (quarterback / line / caller) | Null | Found means |
+|---|---|---|---|---|
+| S1, the quarterback's share of all sacks | only the number VOE needs; line and caller stay unsplit ("team side") | 50 / 35 / 15 | nothing planted | the quarterback's share within 0.10 of the truth in 60% of draws |
+| S2, H412: is the quarterback more than half outside the pocket | more than line and caller together, so more than either | 75 / 17 / 8 | 50 / 40 / 10 | share less 0.5 above the null's 90th percentile in 60% |
+
+- Each is planted for three fits: the three-owner REML, a two-owner REML (quarterback against team side), and the two-owner movers fit with the leave-one-out correction. **The first that passes, in that order, is the one opened;** the others that pass are printed beside.
+- S2 decides H412 only one way: **held** if shown above half; else unclear.
+
 ## Verdicts
 - **H408** held if the line's share is shown to be the largest; failed if another owner's is shown larger than the line's by the same bar; else unclear. Proposed wording leans on formation only: **"quick" can't be timed.** The 60/30/10 figures are read only against the range.
 - **H409** held if the line's share under center is shown larger than from shotgun; failed if shown smaller; else unclear.
