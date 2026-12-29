@@ -1,0 +1,50 @@
+reading,span,what,point,lo,hi,rows
+same,short,total,0.20553,0.19202,0.21904,17247
+same,short,distance,0.19446,0.19175,0.19717,17247
+same,short,play action,0.00199,0.00131,0.00267,17247
+same,short,distance less box,0.19449,0.19179,0.19719,17247
+same,short,distance less play action,0.19247,0.18975,0.19519,17247
+same,short,epa,0.0059,-0.03301,0.0448,17247
+same,short,"play action, down not held",0.00548,0.00431,0.00664,17247
+same,short,total less distance,0.01107,-0.00232,0.02445,17247
+same,short,"rest, box inside it",0.00908,-0.00431,0.02247,17247
+same,long,total,0.19561,0.18798,0.20324,51076
+same,long,distance,0.19302,0.19133,0.19471,51076
+same,long,box,0.00034,0.0002,0.00048,51076
+same,long,epa,0.01495,-0.0079,0.03779,51076
+same,long,total less distance,0.00259,-0.00501,0.0102,51076
+same,long,rest but play action,0.00225,-0.00536,0.00986,51076
+same,long,distance less box,0.19268,0.19099,0.19437,51076
+same,long,"box, down not held",0.00187,0.00122,0.00252,51076
+next,short,play action,-0.00027,-0.00113,0.00058,2978
+next,long,box,-1e-05,-0.00013,0.0001,8976
+before,short,total,0.00895,0.00512,0.01279,1342
+before,short,distance,-0.00161,-0.00268,-0.00054,1342
+before,short,play action,0.00041,0.00016,0.00066,1342
+before,short,distance less play action,-0.00202,-0.00314,-0.0009,1342
+before,short,epa,0.02882,0.01801,0.03964,1342
+before,short,"play action, down not held",0.00036,0.00012,0.00061,1342
+before,short,total less distance,0.01056,0.00686,0.01427,1342
+before,short,"rest, box inside it",0.01015,0.00649,0.01382,1342
+before,long,total,0.00655,0.00429,0.00882,3870
+before,long,distance,-0.0006,-0.00123,4e-05,3870
+before,long,box,0.0002,0.0001,0.0003,3870
+before,long,epa,0.02457,0.0174,0.03175,3870
+before,long,total less distance,0.00715,0.00496,0.00933,3870
+before,long,rest but play action,0.00695,0.00477,0.00912,3870
+before,long,distance less box,-0.0008,-0.00145,-0.00014,3870
+before,long,"box, down not held",0.0002,9e-05,0.0003,3870
+next_any,short,play action,-8e-05,-0.00045,0.00029,12923
+next_any,long,total,0.00258,-0.00165,0.0068,38203
+next_any,long,box,6e-05,1e-05,0.0001,38203
+next_any,long,epa,0.00318,-0.00819,0.01456,38203
+zero check for same,short,total,0.00756,0.00171,0.0134,14591
+zero check for same,long,total,0.00445,0.00066,0.00825,42433
+zero check for next,short,total,-0.0086,-0.02472,0.00752,2534
+zero check for next,long,total,-0.00486,-0.01489,0.00517,7375
+zero check for before,short,total,0.00052,-0.00373,0.00478,1342
+zero check for before,long,total,-0.00343,-0.00592,-0.00094,3870
+"same, third downs alone",short,total,0.16502,0.1373,0.19274,5853
+"same, third downs alone",short,distance,0.14575,0.14077,0.15074,5853
+"same, third downs alone",long,total,0.15105,0.13558,0.16652,17780
+"same, third downs alone",long,distance,0.15011,0.14708,0.15315,17780

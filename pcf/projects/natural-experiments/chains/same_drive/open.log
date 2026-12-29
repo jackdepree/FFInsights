@@ -1,0 +1,114 @@
+effects long: [0.0058] +/- [0.002]
+effects short: [-0.0006, 0.0502] +/- [0.004, 0.0091]
+
+== same [short] rows 17247
+                      what  point      lo     hi
+                     total 0.2055  0.1920 0.2190
+                  distance 0.1945  0.1918 0.1972
+               play action 0.0020  0.0013 0.0027
+         distance less box 0.1945  0.1918 0.1972
+ distance less play action 0.1925  0.1898 0.1952
+                       epa 0.0059 -0.0330 0.0448
+play action, down not held 0.0055  0.0043 0.0066
+       total less distance 0.0111 -0.0023 0.0244
+       rest, box inside it 0.0091 -0.0043 0.0225
+
+== same [long] rows 51076
+                what  point      lo     hi
+               total 0.1956  0.1880 0.2032
+            distance 0.1930  0.1913 0.1947
+                 box 0.0003  0.0002 0.0005
+                 epa 0.0149 -0.0079 0.0378
+ total less distance 0.0026 -0.0050 0.0102
+rest but play action 0.0023 -0.0054 0.0099
+   distance less box 0.1927  0.1910 0.1944
+  box, down not held 0.0019  0.0012 0.0025
+
+== next [short] rows 2978
+       what   point      lo     hi
+play action -0.0003 -0.0011 0.0006
+
+== next [long] rows 8976
+what  point      lo     hi
+ box   -0.0 -0.0001 0.0001
+
+== before [short] rows 1342
+                      what   point      lo      hi
+                     total  0.0090  0.0051  0.0128
+                  distance -0.0016 -0.0027 -0.0005
+               play action  0.0004  0.0002  0.0007
+ distance less play action -0.0020 -0.0031 -0.0009
+                       epa  0.0288  0.0180  0.0396
+play action, down not held  0.0004  0.0001  0.0006
+       total less distance  0.0106  0.0069  0.0143
+       rest, box inside it  0.0102  0.0065  0.0138
+
+== before [long] rows 3870
+                what   point      lo      hi
+               total  0.0066  0.0043  0.0088
+            distance -0.0006 -0.0012  0.0000
+                 box  0.0002  0.0001  0.0003
+                 epa  0.0246  0.0174  0.0317
+ total less distance  0.0071  0.0050  0.0093
+rest but play action  0.0069  0.0048  0.0091
+   distance less box -0.0008 -0.0014 -0.0001
+  box, down not held  0.0002  0.0001  0.0003
+
+== next_any [short] rows 12923
+       what   point      lo     hi
+play action -0.0001 -0.0004 0.0003
+
+== next_any [long] rows 38203
+ what  point      lo     hi
+total 0.0026 -0.0017 0.0068
+  box 0.0001  0.0000 0.0001
+  epa 0.0032 -0.0082 0.0146
+
+== zero check for same [short] rows 14591
+ what  point     lo     hi
+total 0.0076 0.0017 0.0134
+
+== zero check for same [long] rows 42433
+ what  point     lo     hi
+total 0.0045 0.0007 0.0082
+
+== zero check for next [short] rows 2534
+ what   point      lo     hi
+total -0.0086 -0.0247 0.0075
+
+== zero check for next [long] rows 7375
+ what   point      lo     hi
+total -0.0049 -0.0149 0.0052
+
+== zero check for before [short] rows 1342
+ what  point      lo     hi
+total 0.0005 -0.0037 0.0048
+
+== zero check for before [long] rows 3870
+ what   point      lo      hi
+total -0.0034 -0.0059 -0.0009
+
+== same, third downs alone [short] rows 5853
+    what  point     lo     hi
+   total 0.1650 0.1373 0.1927
+distance 0.1458 0.1408 0.1507
+
+== same, third downs alone [long] rows 17780
+    what  point     lo     hi
+   total 0.1511 0.1356 0.1665
+distance 0.1501 0.1471 0.1532
+
+anchors 80481 ; SD of the run result in yards: 6.22
+never needed a later dropback (run moved the chains, none came):
+x
+worst third    0.009
+middle         0.053
+best third     0.437
+dtype: float64
+short of the sticks: share with a later dropback, by run result
+best third     0.551
+middle         0.779
+worst third    0.863
+Name: seen, dtype: float64
+response 0.669 (longer) 0.853 (shorter); halves per SD: +0.1545;
+Lee bounds per SD: -0.0097 to +0.4046

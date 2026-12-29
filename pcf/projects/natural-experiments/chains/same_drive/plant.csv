@@ -1,0 +1,73 @@
+reading,span,rows,what,world,planted,found,mean
+same,short,17247,total,planted,0.05,1.0,0.0494
+same,short,17247,distance,planted,0.05,1.0,0.0501
+same,short,17247,box,planted,0.002,0.0,0.002
+same,short,17247,play action,planted,0.002,1.0,0.002
+same,short,17247,distance less box,planted,0.048,1.0,0.0481
+same,short,17247,distance less play action,planted,0.048,1.0,0.048
+same,short,17247,total,nothing,0.0,0.105,-0.0006
+same,short,17247,distance,nothing,0.0,0.13,0.0001
+same,short,17247,box,nothing,0.0,0.0,-0.0
+same,short,17247,play action,nothing,0.0,0.125,0.0
+same,short,17247,distance less box,nothing,0.0,0.135,0.0001
+same,short,17247,distance less play action,nothing,0.0,0.135,0.0
+same,long,51076,total,planted,0.05,1.0,0.0499
+same,long,51076,distance,planted,0.05,1.0,0.05
+same,long,51076,box,planted,0.002,1.0,0.002
+same,long,51076,total,nothing,0.0,0.125,-0.0001
+same,long,51076,distance,nothing,0.0,0.115,-0.0
+same,long,51076,box,nothing,0.0,0.085,0.0
+next,short,2978,total,planted,0.008,0.26,0.0083
+next,short,2978,distance,planted,0.0,0.12,0.0002
+next,short,2978,box,planted,0.0015,0.0,0.0015
+next,short,2978,play action,planted,0.0015,0.985,0.0015
+next,short,2978,distance less box,planted,-0.0015,0.0,-0.0013
+next,short,2978,distance less play action,planted,-0.0015,0.245,-0.0013
+next,short,2978,total,nothing,0.0,0.07,0.0003
+next,short,2978,distance,nothing,0.0,0.12,0.0002
+next,short,2978,box,nothing,0.0,0.0,0.0
+next,short,2978,play action,nothing,0.0,0.1,-0.0
+next,short,2978,distance less box,nothing,-0.0,0.12,0.0002
+next,short,2978,distance less play action,nothing,-0.0,0.13,0.0002
+next,long,8976,total,planted,0.008,0.485,0.0078
+next,long,8976,distance,planted,0.0,0.13,-0.0
+next,long,8976,box,planted,0.0015,1.0,0.0015
+next,long,8976,total,nothing,0.0,0.13,-0.0002
+next,long,8976,distance,nothing,0.0,0.13,-0.0
+next,long,8976,box,nothing,0.0,0.075,-0.0
+before,short,1342,total,planted,0.006,0.835,0.0059
+before,short,1342,distance,planted,0.003,1.0,0.003
+before,short,1342,box,planted,0.0015,0.0,0.0015
+before,short,1342,play action,planted,0.0015,1.0,0.0015
+before,short,1342,distance less box,planted,0.0015,0.0,0.0015
+before,short,1342,distance less play action,planted,0.0015,0.71,0.0015
+before,short,1342,total,nothing,0.0,0.11,-0.0001
+before,short,1342,distance,nothing,0.0,0.12,-0.0
+before,short,1342,box,nothing,0.0,0.0,-0.0
+before,short,1342,play action,nothing,0.0,0.1,-0.0
+before,short,1342,distance less box,nothing,0.0,0.115,-0.0
+before,short,1342,distance less play action,nothing,0.0,0.105,-0.0
+before,long,3870,total,planted,0.006,1.0,0.006
+before,long,3870,distance,planted,0.003,1.0,0.003
+before,long,3870,box,planted,0.0015,1.0,0.0015
+before,long,3870,total,nothing,0.0,0.055,0.0
+before,long,3870,distance,nothing,0.0,0.105,-0.0
+before,long,3870,box,nothing,0.0,0.09,0.0
+next_any,short,12923,total,planted,0.008,0.55,0.0076
+next_any,short,12923,distance,planted,0.0,0.07,0.0001
+next_any,short,12923,box,planted,0.0015,0.0,0.0015
+next_any,short,12923,play action,planted,0.0015,1.0,0.0015
+next_any,short,12923,distance less box,planted,-0.0015,0.0,-0.0014
+next_any,short,12923,distance less play action,planted,-0.0015,0.48,-0.0014
+next_any,short,12923,total,nothing,0.0,0.095,-0.0004
+next_any,short,12923,distance,nothing,0.0,0.07,0.0001
+next_any,short,12923,box,nothing,0.0,0.0,0.0
+next_any,short,12923,play action,nothing,0.0,0.07,0.0
+next_any,short,12923,distance less box,nothing,-0.0,0.065,0.0001
+next_any,short,12923,distance less play action,nothing,-0.0,0.07,0.0001
+next_any,long,38203,total,planted,0.008,0.92,0.0079
+next_any,long,38203,distance,planted,0.0,0.095,-0.0
+next_any,long,38203,box,planted,0.0015,1.0,0.0015
+next_any,long,38203,total,nothing,0.0,0.125,-0.0001
+next_any,long,38203,distance,nothing,0.0,0.095,-0.0
+next_any,long,38203,box,nothing,0.0,0.085,0.0
