@@ -1,0 +1,121 @@
+
+## main: rush  {'rows': 513798, 'units': 14704, 'men': 505, 'off_share': 0.302, 'level_on': 0.3344}
+- voe: planted 100%, false 10%; slope +0.801 (90% +0.609 to +0.993) -> too big; per spread [0.0172, np.float64(0.0131), np.float64(0.0213)]; gap spread 0.0215; above 200/200 shuffles
+- war: planted 100%, false 9%; slope +0.495 (90% +0.406 to +0.585) -> too big; per spread [0.0169, 0.0139, 0.02]; gap spread 0.0342; above 200/200 shuffles
+- VOE minus WAR, per spread: [0.0003, -0.0018, 0.0024]; converted slopes: [0.3058, 0.165, 0.4467]; gaps correlate 0.897
+- both together, per spread: {'voe': [np.float64(0.0092), np.float64(0.0025), np.float64(0.0159)], 'war': [np.float64(0.0088), np.float64(0.0022), np.float64(0.0154)]}
+- unrelated group, voe, per spread: [0.02, np.float64(-0.0289), np.float64(0.0688)] zero (333188 rows)
+- unrelated group, war, per spread: [-0.0101, -0.0484, 0.0282] zero (333188 rows)
+
+## main: tackle  {'rows': 11495, 'units': 354, 'men': 126, 'off_share': 0.179, 'level_on': 0.3397}
+- war: planted found 14%, false alarms 8% -> CAN'T SEE IT (gap spread 0.0085)
+- unrelated group, war, per spread: [0.5391, 0.1174, 0.9608] NOT ZERO (1962 rows)
+
+## main: corner  {'rows': 39661, 'units': 1237, 'men': 183, 'off_share': 0.166, 'level_on': 0.3827}
+- voe: planted found 46%, false alarms 9% -> CAN'T SEE IT (gap spread 1.0000)
+- war: planted found 43%, false alarms 6% -> CAN'T SEE IT (gap spread 1.0000)
+- unrelated group, voe, per spread: [-0.5364, -0.9813, -0.0915] NOT ZERO (12190 rows)
+- unrelated group, war, per spread: [0.022, -0.593, 0.637] zero (12190 rows)
+
+## main: receiver  {'rows': 322498, 'units': 9781, 'men': 384, 'off_share': 0.198, 'level_on': 0.1329}
+- voe: planted 98%, false 8%; slope +0.667 (90% +0.225 to +1.110) -> sized; per spread [0.0187, np.float64(0.0063), np.float64(0.0311)]; gap spread 0.0281; above 198/200 shuffles
+- war: planted 100%, false 6%; slope +0.275 (90% -0.081 to +0.632) -> nothing shown, and too big; per spread [0.0102, -0.003, 0.0233]; gap spread 0.0369; above 194/200 shuffles
+- VOE minus WAR, per spread: [0.0086, -0.005, 0.0221]; converted slopes: [0.3922, -0.027, 0.8113]; gaps correlate 0.346
+- both together, per spread: {'voe': [np.float64(0.0182), np.float64(0.0054), np.float64(0.031)], 'war': [np.float64(0.0014), np.float64(-0.0142), np.float64(0.017)]}
+- unrelated group, voe, per spread: [0.0336, np.float64(-0.0132), np.float64(0.0804)] zero (229017 rows)
+- unrelated group, war, per spread: [0.0188, -0.0204, 0.0579] zero (229017 rows)
+
+## main: back  {'rows': 62340, 'units': 2784, 'men': 136, 'off_share': 0.299, 'level_on': 4.101}
+- voe: planted found 26%, false alarms 10% -> CAN'T SEE IT (gap spread 0.0486)
+- war: planted 100%, false 7%; slope +0.003 (90% -0.090 to +0.096) -> nothing shown, and too big; per spread [0.0025, -0.0762, 0.0811]; gap spread 0.8422; above 105/200 shuffles
+- unrelated group, voe, per spread: [-0.1051, np.float64(-0.268), np.float64(0.0578)] zero (89948 rows)
+- unrelated group, war, per spread: [-0.0727, np.float64(-0.1969), np.float64(0.0516)] zero (89948 rows)
+
+## main: rund  {'rows': 375121, 'units': 16251, 'men': 631, 'off_share': 0.285, 'level_on': 4.0037}
+- voe: planted found 25%, false alarms 10% -> CAN'T SEE IT (gap spread 0.0256)
+- war: planted 100%, false 8%; slope +0.111 (90% -0.161 to +0.384) -> nothing shown, and too big; per spread [0.0152, -0.022, 0.0523]; gap spread 0.1365; above 153/200 shuffles
+- unrelated group, voe, per spread: [-0.0197, np.float64(-0.0969), np.float64(0.0574)] zero (539072 rows)
+- unrelated group, war, per spread: [-0.055, -0.1224, 0.0124] zero (539072 rows)
+
+## main: depth  {'rows': 12531, 'units': 982, 'men': 177, 'off_share': 0.21, 'level_on': 7.7024}
+- voe: planted found 38%, false alarms 10% -> CAN'T SEE IT (gap spread 1.0000)
+- war: planted found 34%, false alarms 8% -> CAN'T SEE IT (gap spread 1.0000)
+
+## hurt: rush  {'rows': 26451, 'units': 997, 'men': 427, 'off_share': 0.588, 'level_on': 0.3285}
+- voe: planted 78%, false 9%; slope +0.811 (90% +0.113 to +1.510) -> sized; per spread [0.017, np.float64(0.0024), np.float64(0.0316)]; gap spread 0.0209; above 195/200 shuffles
+- war: planted 100%, false 8%; slope +0.783 (90% +0.439 to +1.127) -> sized; per spread [0.027, np.float64(0.0151), np.float64(0.0388)]; gap spread 0.0345; above 200/200 shuffles
+
+## hurt: tackle  {'rows': 13726, 'units': 383, 'men': 146, 'off_share': 0.558, 'level_on': 0.3234}
+- war: planted found 26%, false alarms 10% -> CAN'T SEE IT (gap spread 0.0091)
+
+## hurt: corner  {'rows': 10589, 'units': 342, 'men': 143, 'off_share': 0.549, 'level_on': 0.3871}
+- voe: planted found 22%, false alarms 8% -> CAN'T SEE IT (gap spread 1.0000)
+- war: planted found 20%, false alarms 10% -> CAN'T SEE IT (gap spread 1.0000)
+
+## hurt: receiver  {'rows': 20239, 'units': 729, 'men': 306, 'off_share': 0.57, 'level_on': 0.1302}
+- voe: planted found 33%, false alarms 8% -> CAN'T SEE IT (gap spread 0.0306)
+- war: planted found 52%, false alarms 5% -> CAN'T SEE IT (gap spread 0.0402)
+
+## hurt: back  {'rows': 6154, 'units': 340, 'men': 110, 'off_share': 0.538, 'level_on': 4.1498}
+- voe: planted found 4%, false alarms 8% -> CAN'T SEE IT (gap spread 0.0464)
+- war: planted 100%, false 12%; slope +0.092 (90% -0.250 to +0.435) -> nothing shown, and too big; per spread [0.0726, -0.1963, 0.3415]; gap spread 0.7849; above 150/200 shuffles
+
+## hurt: rund  {'rows': 22299, 'units': 1222, 'men': 517, 'off_share': 0.554, 'level_on': 4.1205}
+- voe: planted found 4%, false alarms 8% -> CAN'T SEE IT (gap spread 0.0261)
+- war: planted found 50%, false alarms 10% -> CAN'T SEE IT (gap spread 0.1305)
+
+## whole: rush  {'rows': 211294, 'units': 466, 'men': 247, 'off_share': 0.3, 'level_on': 0.3348}
+- voe: planted 100%, false 8%; slope +0.417 (90% +0.002 to +0.832) -> too big; per spread [0.0086, np.float64(0.0), np.float64(0.0172)]; gap spread 0.0207; above 189/200 shuffles
+- war: planted 100%, false 12%; slope +0.333 (90% +0.137 to +0.528) -> too big; per spread [0.0103, 0.0043, 0.0164]; gap spread 0.0310; above 200/200 shuffles
+
+## whole: tackle  {'rows': 168573, 'units': 322, 'men': 156, 'off_share': 0.332, 'level_on': 0.3246}
+C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\onoff-judge-137ddb\pcf\projects\war\onoff\judge.py:117: RuntimeWarning: All-NaN slice encountered
+  self.share = {k: np.where(np.isfinite(v := sh[k].to_numpy().astype(float)), v, np.nanmedian(v)) for k in ("tgt_share", "car_share", "plays_per_run")}
+- war: planted found 60%, false alarms 10% -> CAN'T SEE IT (gap spread 0.0083)
+
+## whole: corner  {'rows': 115876, 'units': 240, 'men': 132, 'off_share': 0.314, 'level_on': 0.385}
+- voe: planted 71%, false 6%; slope -0.001 (90% -0.008 to +0.005) -> nothing shown; per spread [-0.0012, -0.008, 0.0055]; gap spread 1.0000; above 84/200 shuffles
+- war: planted 72%, false 8%; slope +0.002 (90% -0.006 to +0.009) -> nothing shown; per spread [0.0015, -0.0059, 0.0088]; gap spread 1.0000; above 132/200 shuffles
+
+## whole: receiver  {'rows': 210460, 'units': 452, 'men': 227, 'off_share': 0.278, 'level_on': 0.1359}
+- voe: planted 92%, false 8%; slope +0.424 (90% -0.065 to +0.912) -> nothing shown, and too big; per spread [0.0125, np.float64(-0.0019), np.float64(0.0269)]; gap spread 0.0295; above 190/200 shuffles
+- war: planted 99%, false 5%; slope +0.078 (90% -0.270 to +0.425) -> nothing shown, and too big; per spread [0.0023, np.float64(-0.0079), np.float64(0.0125)]; gap spread 0.0294; above 137/200 shuffles
+
+## whole: back  {'rows': 32707, 'units': 112, 'men': 55, 'off_share': 0.27, 'level_on': 4.1252}
+- voe: planted found 13%, false alarms 10% -> CAN'T SEE IT (gap spread 0.0442)
+- war: planted 100%, false 8%; slope +0.006 (90% -0.211 to +0.224) -> nothing shown, and too big; per spread [0.0037, -0.122, 0.1295]; gap spread 0.5792; above 100/200 shuffles
+
+## whole: rund  {'rows': 205496, 'units': 654, 'men': 340, 'off_share': 0.303, 'level_on': 3.9997}
+- voe: planted found 14%, false alarms 9% -> CAN'T SEE IT (gap spread 0.0260)
+- war: planted 99%, false 10%; slope +0.537 (90% +0.111 to +0.962) -> too big; per spread [0.0642, np.float64(0.0133), np.float64(0.1151)]; gap spread 0.1196; above 197/200 shuffles
+
+## whole|fake: rush  {'rows': 146800, 'units': 458, 'men': 243, 'off_share': 0.08, 'level_on': 0.3354}
+- voe: planted 82%, false 7%; slope +0.272 (90% -0.320 to +0.864) -> nothing shown, and too big; per spread [0.0057, np.float64(-0.0066), np.float64(0.018)]; gap spread 0.0208; above 151/200 shuffles
+- war: planted 100%, false 10%; slope +0.221 (90% -0.053 to +0.496) -> nothing shown, and too big; per spread [0.0069, -0.0017, 0.0155]; gap spread 0.0312; above 186/200 shuffles
+
+## whole|fake: tackle  {'rows': 111358, 'units': 305, 'men': 149, 'off_share': 0.11, 'level_on': 0.324}
+- war: planted found 40%, false alarms 8% -> CAN'T SEE IT (gap spread 0.0083)
+
+## whole|fake: corner  {'rows': 78618, 'units': 227, 'men': 124, 'off_share': 0.102, 'level_on': 0.3848}
+- voe: planted found 57%, false alarms 10% -> CAN'T SEE IT (gap spread 1.0000)
+- war: planted found 58%, false alarms 8% -> CAN'T SEE IT (gap spread 1.0000)
+
+## whole|fake: receiver  {'rows': 151825, 'units': 447, 'men': 224, 'off_share': 0.087, 'level_on': 0.1384}
+- voe: planted 62%, false 10%; slope -0.410 (90% -1.303 to +0.483) -> nothing shown, and too big; per spread [-0.0121, np.float64(-0.0385), np.float64(0.0143)]; gap spread 0.0296; above 38/200 shuffles
+- war: planted 78%, false 7%; slope -0.401 (90% -1.003 to +0.202) -> nothing shown, and too big; per spread [-0.0118, np.float64(-0.0296), np.float64(0.006)]; gap spread 0.0295; above 30/200 shuffles
+
+## whole|fake: back  {'rows': 23866, 'units': 112, 'men': 55, 'off_share': 0.078, 'level_on': 4.1054}
+- voe: planted found 13%, false alarms 10% -> CAN'T SEE IT (gap spread 0.0442)
+- war: planted 100%, false 10%; slope +0.260 (90% -0.029 to +0.549) -> nothing shown, and too big; per spread [0.1505, -0.0171, 0.3181]; gap spread 0.5792; above 193/200 shuffles
+
+## whole|fake: rund  {'rows': 141787, 'units': 642, 'men': 333, 'off_share': 0.084, 'level_on': 3.9932}
+- voe: planted found 12%, false alarms 10% -> CAN'T SEE IT (gap spread 0.0261)
+- war: planted 80%, false 10%; slope -0.201 (90% -0.950 to +0.548) -> nothing shown, and too big; per spread [-0.0241, -0.114, 0.0658]; gap spread 0.1201; above 58/200 shuffles
+
+## WAR not sized (season_points)
+- rush: {'power': 1.0, 'false': 0.08, 'open': True, 'slope': [0.5058, 0.4144, 0.5972], 'verdict': 'too big'}
+- tackle: {'power': 0.135, 'false': 0.075, 'open': False}
+- corner: {'power': 0.43, 'false': 0.055, 'open': False}
+- receiver: {'power': 1.0, 'false': 0.07, 'open': True, 'slope': [0.2249, 0.0677, 0.382], 'verdict': 'too big'}
+- back: {'power': 1.0, 'false': 0.06, 'open': True, 'slope': [-0.0082, -0.0625, 0.046], 'verdict': 'nothing shown, and too big'}
+- rund: {'power': 1.0, 'false': 0.08, 'open': True, 'slope': [0.1442, -0.136, 0.4244], 'verdict': 'nothing shown, and too big'}

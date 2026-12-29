@@ -137,6 +137,12 @@ def outcome_rows(plays: pl.DataFrame, table: str) -> pl.DataFrame:
     return plays.filter((c("play_type") == "run") & (c("qb_scramble") == 0))
 
 
+def placebo_rows(plays: pl.DataFrame, job: str) -> pl.DataFrame:
+    """The plays of the job's unrelated group (RULES.md). Side-dependent ones are cut in judge.py."""
+    table = {"rush": "run", "tackle": "run", "corner": "throw", "receiver": "run", "back": "att", "rund": "att"}[job]
+    return outcome_rows(plays, table)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     R = ratings()
@@ -169,6 +175,7 @@ def main() -> None:
                 grid = games.join(unit, on=["game_id", "team"])
                 grid = grid.join(men.select("pid", "game_id", "play_id", on=pl.lit(1)), on=["pid", "game_id", "play_id"], how="left").with_columns(off=1 - c("on").fill_null(0)).drop("on")
                 out_ids = outcome_rows(plays, table).select("game_id", "play_id")
+                z_ids = placebo_rows(plays, job).select("game_id", "play_id")
 
                 # main: between his first and last snap, a starter (on half or more) who sat 2+ plays
                 span = grid.filter(c("play_id").is_between(c("a"), c("b")))
@@ -215,13 +222,19 @@ def main() -> None:
                     w = w.with_columns(w=c("w") / c("w").sum().over("key")).select("key", "mate", "w")
                     who = d.select("key", "pid").unique().join(sh, on="pid", how="left")
                     parts["gap"].append(w.join(who, on="key").with_columns(job=pl.lit(job), design=pl.lit(name), season=pl.lit(season)))
-                    d = d.join(w.select("key").unique(), on="key", how="semi").join(out_ids, on=["game_id", "play_id"], how="semi")
+                    d = d.join(w.select("key").unique(), on="key", how="semi")
+                    d = d.join(out_ids.with_columns(is_y=pl.lit(True)), on=["game_id", "play_id"], how="left")
+                    d = d.join(z_ids.with_columns(is_z=pl.lit(True)), on=["game_id", "play_id"], how="left")
+                    d = d.with_columns(c("is_y", "is_z").fill_null(False)).filter(c("is_y") | c("is_z"))
                     d = d.join(plays.drop("season", "week", "posteam", "defteam"), on=["game_id", "play_id"], how="left")
                     keep = ["key", "pid", "game_id", "play_id", "team", "off", "down", "ydstogo", "yardline_100", "score_differential", "game_seconds_remaining",
-                            "o_rb", "o_te", "o_wr", "d_dl", "d_lb", "d_db", "press", "epa", "yards_gained", "air_yards", "pass_location", "run_location", "shotgun"]  # fmt: skip
+                            "o_rb", "o_te", "o_wr", "d_dl", "d_lb", "d_db", "press", "epa", "yards_gained", "air_yards", "pass_location", "run_location", "shotgun", "is_y", "is_z"]  # fmt: skip
                     d = d.with_columns(fake=c("fake") if name == "whole" else pl.lit(None, pl.Int32))
                     if job == "corner":
                         d = d.join(sides, on="pid")
+                    elif job == "tackle":
+                        lr = o.filter(c("position").is_in(["LT", "RT"])).group_by("gsis_id").agg(p=c("position").mode().sort().first())
+                        d = d.join(lr.select(pid="gsis_id", side_loc=pl.when(c("p") == "LT").then(pl.lit("left")).otherwise(pl.lit("right"))), on="pid", how="left")
                     else:
                         d = d.with_columns(side_loc=pl.lit(None, pl.Utf8))
                     parts[name].append(d.select(*keep, "fake", "side_loc", job=pl.lit(job), season=pl.lit(season)))

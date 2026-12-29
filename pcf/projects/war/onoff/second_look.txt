@@ -1,0 +1,6 @@
+rush voe, per spread of rank gap: +0.0177 (90% +0.0147 to +0.0207)
+rush war, per spread of rank gap: +0.0169 (90% +0.0138 to +0.0200)
+receiver voe, per spread of rank gap: +0.0157 (90% +0.0047 to +0.0267)
+receiver war, per spread of rank gap: +0.0095 (90% -0.0010 to +0.0201)
+back war, per spread of rank gap: +0.0113 (90% -0.0669 to +0.0894)
+rund war, per spread of rank gap: +0.0177 (90% -0.0190 to +0.0543)
