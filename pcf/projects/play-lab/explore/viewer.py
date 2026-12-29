@@ -69,17 +69,17 @@ def one_play(n_rush: int, dr: dict, q: np.ndarray, knobs: dict) -> dict:
     )
 
 
-def main() -> None:
-    knobs = middle_setting()
+def main(knobs=None, seed: int = SEED, build: str = "v1b", out: str = "viewer.html") -> None:
+    knobs = knobs or middle_setting()
     q = throws()
-    g = np.random.default_rng(SEED)
+    g = np.random.default_rng(seed)
     sizes = g.choice(list(SHARES), N_PLAYS, p=list(SHARES.values()))
-    plays = [one_play(int(n), sim.draws(1, SEED + 1 + i), q, knobs) for i, n in enumerate(sizes)]
-    data = dict(build="v1b", step=sim.FIXED["dt"], R=round(knobs["R"], 2), plays=plays)
+    plays = [one_play(int(n), sim.draws(1, seed + 1 + i), q, knobs) for i, n in enumerate(sizes)]
+    data = dict(build=build, step=sim.FIXED["dt"], R=round(knobs["R"], 2), plays=plays)
     html = (HERE / "viewer_template.html").read_text(encoding="utf-8")
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
-    (HERE / "viewer.html").write_text(html, encoding="utf-8", newline="\n")
-    print("plays", len(plays), "kB", (HERE / "viewer.html").stat().st_size // 1024)
+    (HERE / out).write_text(html, encoding="utf-8", newline="\n")
+    print("plays", len(plays), "kB", (HERE / out).stat().st_size // 1024)
     for i, pl in enumerate(plays):
         print(i + 1, len(pl["rushers"]), pl["outcome"])
 

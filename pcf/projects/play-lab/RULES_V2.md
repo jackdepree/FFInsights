@@ -60,3 +60,6 @@ From property checks only; no real number was compared.
 | A man closes on another no faster than he could stop from at 8 yd/s², starting 3 yd out | At 12 yd/s², and starting later, rushers occasionally passed within 0.3 yd of a blocker |
 | Contacts are settled one pair at a time, and the man doing the charging is the one stopped | When a beaten rusher took the whole correction, a chasing blocker ran through him |
 | No rule giving a rusher back his speed as he slides round a man | It put back the closing speed the contact had just removed |
+
+## Bet on the new viewer, written before the CEO watched it
+`explore/viewer2.html`, version 1.1 under the setting closest to fitting, seed 4026: **16 of 20 believable, 80% range 12 to 19.** Version 1 got 14 of 19. I1766 (made before any run: more than 14, 45%) is scored as it was written.

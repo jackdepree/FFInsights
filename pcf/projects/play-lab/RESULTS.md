@@ -1,3 +1,60 @@
+# Version 1.1: real speeds (2026-12-29)
+
+**Rules and bets:** [`RULES_V2.md`](RULES_V2.md) · **Code:** `explore/sim2.py`, `search2.py`, `part_a.py`, `test_sim2.py` · **Watch it:** [`explore/viewer2.html`](explore/viewer2.html)
+
+## In short
+- **The four faults are fixed, with one near miss on the step test.** No body goes over its top speed, speed never changes faster than 30 yd/s², nobody runs through a blocker, and a lineman moves for a man only once he has seen him.
+- **No setting fits, so part A fails.** About 18,000 settings were tried. None matched the seven four-man numbers and the three sack times within two error bars. None matched even the seven four-man numbers.
+- **What is missing is quick pressure.** Under the closest setting nothing is pressured before 2.15 s. In real life 5.7% of throws under 2.0 s are pressured, and 14.2% from 2.0 to 2.5 s.
+- **So version 1's fit leaned on movement no player has.** Version 1 had 30 settings within two bars on the seven numbers. Its sim pressured 8.3% of throws under 2.0 s; version 1.1 pressures none.
+- **Sack times are about right.** 10th, 50th and 90th percentile: sim 2.75, 3.1, 4.0 s; Commanders 2024 2.4, 3.2, 4.7 s. All within their (wide) error bars.
+- **Part B (real weights and speeds) was not run, and the Ravens file was not opened.** The rules said so before any run. It is still the fresh test for a later version.
+
+## The fixes, measured
+On the nine settings closest to fitting. Speed and crossing: 1,500 plays per setting and rush size. Step: 10,000.
+
+| Rushers | Halve the step: worst change in pressure / sack (points; rule under 1) | Over top speed | Worst speed change | Plays where a rusher passes within 0.3 yd of a blocker |
+|---|---|---|---|---|
+| 3 | 0.55 / 0.24 | none | 30 yd/s² | 0 |
+| 4 | **1.03** / 0.26 (one setting of nine) | none | 30 yd/s² | 0 |
+| 5 | 0.98 / 0.42 | none | 30 yd/s² | 0 |
+| 6 | 0.73 / 0.49 | none | 30 yd/s² | 0 |
+
+Version 1 moved 5.0 points at 5 rushers. The sight rule moves pressure by about half a point (0.44 at 4 rushers, 0.54 at 5).
+
+## The closest setting
+| Number (four rushers) | Real | Sim | Gap in error bars |
+|---|---|---|---|
+| Pressure | 27.7% | 23.9% | 2.5 |
+| Sack | 6.3% | 6.4% | 0.2 |
+| Pressured, thrown under 2.0 s | 5.7% | 0.0% | 1.4 |
+| 2.0 to 2.5 s | 14.2% | 3.5% | 2.7 |
+| 2.5 to 3.0 s | 20.9% | 24.0% | 0.8 |
+| 3.0 to 4.0 s | 29.1% | 36.0% | 1.7 |
+| 4.0 s and over | 62.6% | 58.7% | 1.0 |
+
+## The bets
+| Idea | Claim | Odds | What happened |
+|---|---|---|---|
+| I1760 | Part A passes as a whole | 35% | failed: nothing kept |
+| I1761 | The step test passes at every rush size | 70% | failed, narrowly: 1.03 at 4 rushers |
+| I1762 | Speed, burst and no-run-through pass | 85% | held: no breaks (burst was not tested apart from the 30 yd/s² limit) |
+| I1763 | Some setting fits pressure and sack times together | 40% | failed: closest worst miss 2.7 bars (expected 2.2) |
+| I1764 | Sight moves 5-rusher pressure by a point or more | 50% | failed: 0.5 |
+| I1765, I1767 | Ravens sack times; real weights and speeds | 25%, 35% | not tested |
+| I1766 | The CEO calls more than 14 of 20 believable | 45% | waiting for the CEO |
+
+## The case against
+- **The quick-pressure cause is a reading, not a test.** Several things changed at once (speed cap, braking, contact limit, closing speed, sight), and they were not switched off one at a time. Only sight was.
+- **The fit may fail for a hand-set number, not the idea.** The 8 yd/s² closing rate and 30 yd/s² contact limit were picked by me. They were not searched.
+- **The search was three rounds of random tries** on seven knobs. A small region that fits could have been missed, though the closest miss is far from two bars.
+- **The step test is on the closest settings, not kept ones,** since none were kept.
+
+## What would have to be added
+A way to get there early: a rush move that beats a man at the snap while keeping his speed, a free rusher from a missed assignment, or a looser meaning of pressure than "within this many yards". Each is a new rule, so it needs its own brief.
+
+---
+
 # Play lab step 1, the pocket: results
 
 **Date:** 2026-12-29 · **Rules and bets:** [`RULES.md`](RULES.md) · **Design:** [`KICKOFF.md`](KICKOFF.md) · **Code:** [`explore/`](explore/) · An exploration: no package code, no MLflow.

@@ -1,4 +1,4 @@
-"""Tune version 1.1: ``targets``, ``screen``, ``refine``, ``keep`` (../RULES_V2.md). Ravens not read."""
+"""Tune version 1.1: ``targets``, ``screen``, ``refine``, ``more``, ``keep`` (../RULES_V2.md). Ravens not read."""
 
 from __future__ import annotations
 
@@ -110,6 +110,14 @@ def settings(n: int = N_SETTINGS, seed: int = 5) -> np.ndarray:
     return np.stack(cols, 1)
 
 
+def first_sets() -> np.ndarray:
+    """The first round's settings, drawn with the first ranges."""
+    wide, RANGES["R"] = RANGES["R"], (1.0, 3.0, False)
+    out = settings()
+    RANGES["R"] = wide
+    return out
+
+
 def near_best(sets: np.ndarray, rows: np.ndarray, n: int, seed: int, best: int = 150) -> np.ndarray:
     miss = misses(rows)
     score = miss[:, :7].max(1) + 0.3 * miss[:, 7:].max(1)  # screen times are noisy
@@ -165,10 +173,21 @@ def main(stage: str) -> None:
         np.save(OUT / "refine2.npy", rows)
         np.save(OUT / "refine2_sets.npy", sets)
         report(rows, sets)
+    elif stage == "more":  # a third round, with the pressure radius allowed out to 4 yd
+        RANGES["R"] = (1.0, 4.0, False)
+        sets = np.concatenate([first_sets(), np.load(OUT / "refine2_sets.npy")])
+        rows = np.concatenate([np.load(OUT / "screen2.npy"), np.load(OUT / "refine2.npy")])
+        new = near_best(sets, rows, N_SETTINGS, 7)
+        rows = sweep(new, 1000, 11, 10, (4,), "more")
+        np.save(OUT / "more2.npy", rows)
+        np.save(OUT / "more2_sets.npy", new)
+        report(rows, new)
     else:
-        sets = np.concatenate([settings(), np.load(OUT / "refine2_sets.npy")])
+        sets = np.concatenate(
+            [first_sets(), np.load(OUT / "refine2_sets.npy"), np.load(OUT / "more2_sets.npy")]
+        )
         miss = misses(
-            np.concatenate([np.load(OUT / "screen2.npy"), np.load(OUT / "refine2.npy")])
+            np.concatenate([np.load(OUT / f"{a}2.npy") for a in ("screen", "refine", "more")])
         )
         score = miss[:, :7].max(1) + 0.3 * miss[:, 7:].max(1)
         ids = np.flatnonzero(miss[:, :7].max(1) <= SLACK)
