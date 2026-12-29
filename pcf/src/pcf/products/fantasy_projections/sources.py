@@ -11,6 +11,7 @@ from functools import partial
 from pathlib import Path
 
 from pcf.config import get_config
+from pcf.core.vault import today_et, window
 from pcf.data.gateway import END_OF_TIME, Gateway, TableSource, View, stored_outputs
 
 # project (or project/variant) -> pinned version, as the registry's history_runs name them
@@ -41,10 +42,10 @@ INPUTS = {**TABLES, **PINS}
 
 def outputs_reader(root: Path | None, last: int | None = None, runs: dict[str, str] | None = None):
     """The gateway's outputs callable: pinned histories from `root`/outputs, no season after
-    `last` (default: the one before the vault). `runs` names a saved run for a project in place of
-    its pin."""
+    `last` (default: the last season open from start to finish, so a partly open one is left
+    out). `runs` names a saved run for a project in place of its pin."""
     base = None if root is None else Path(root) / "outputs"
-    last = get_config().seasons.vault - 1 if last is None else last
+    last = window(today_et()).last_full if last is None else last
     read = partial(stored_outputs, root=base, last=last)
     named = runs or {}
 

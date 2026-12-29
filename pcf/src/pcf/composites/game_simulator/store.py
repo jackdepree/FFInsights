@@ -18,6 +18,7 @@ from pcf.data.gateway import Gateway, TableSource
 c = pl.col
 FIRST = 1999  # ratings of 2000 read 1999; no pool draws from it
 LAST = 2024
+VAULT = 2025  # its frozen one-time test is all of 2025 (decision 0158)
 EP_CACHE: dict = {}
 
 
@@ -58,7 +59,7 @@ def folder(vault: bool = False) -> Path:
 
 def build(open_vault: bool = False) -> Data:
     """Build and save the inputs. Without `open_vault` nothing from the vault season is read."""
-    last = get_config().seasons.vault if open_vault else LAST
+    last = VAULT if open_vault else LAST
     data = assemble(list(range(FIRST, last + 1)))
     out = folder(open_vault)
     out.mkdir(parents=True, exist_ok=True)

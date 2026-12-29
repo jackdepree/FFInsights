@@ -91,7 +91,6 @@ def vault_cmd(opened: bool) -> None:
         raise SystemExit(
             "The 2025 vault stays closed until the CEO says to open it (--the-ceo-says-open)."
         )
-    from pcf.config import get_config
     from pcf.core import tracking
 
     store.build(open_vault=True)
@@ -100,6 +99,6 @@ def vault_cmd(opened: bool) -> None:
     harness.run(specs, harness.WINDOWS["vault"], ["clean"], seeds)
     print(harness.show([harness.score("vault", s, seeds) for s in specs]))
     with tracking.attempt(
-        "game-simulator", name="vault", params={"season": get_config().seasons.vault}
+        "game-simulator", name="vault", params={"season": store.VAULT}
     ):
         tracking.mark_vault_opened("game-simulator")

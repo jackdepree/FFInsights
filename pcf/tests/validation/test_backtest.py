@@ -1,15 +1,18 @@
 """Walk-forward splits and the backtest runner, on the synthetic league."""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 
 import polars as pl
 import pytest
 
 from pcf.config import get_config
+from pcf.core import vault
 from pcf.validation import backtest
 from pcf.validation.splits import assert_walk_forward, steps
 from pcf.validation.toy import LastFour, RecentPoints
 
+from ..core import vault_world
 from . import world
 
 c = pl.col
@@ -78,7 +81,8 @@ def test_a_training_row_from_the_future_stops_the_walk():
         assert_walk_forward(train, at)
 
 
-def test_the_vault_stays_closed_unless_opened(gw):
+def test_the_vault_stays_closed_unless_opened(monkeypatch):
+    vault_world.use(monkeypatch)
     vault = get_config().seasons.vault
     with pytest.raises(backtest.VaultClosed):
         backtest.check_seasons([vault - 1, vault], open_vault=False)
@@ -86,6 +90,43 @@ def test_the_vault_stays_closed_unless_opened(gw):
     with pytest.raises(ValueError, match="live"):
         backtest.check_seasons([get_config().seasons.live], open_vault=True)
     assert backtest.test_seasons()[-1] == vault - 1
+
+
+def test_open_weeks_are_asked_for_and_the_default_seasons_don_t_move(monkeypatch):
+    vault_world.use(monkeypatch)
+    backtest.check_seasons([2025], open_vault=False, open_weeks=True)
+    assert backtest.test_seasons()[-1] == 2024
+    assert backtest.test_seasons(open_weeks=True)[-1] == 2025
+    assert backtest.test_seasons(open_vault=True)[-1] == 2025
+    with pytest.raises(ValueError, match="live"):
+        backtest.check_seasons([2026], open_vault=False, open_weeks=True)
+
+    vault_world.use(monkeypatch, vault_world.AFTER_SEASON)  # all of 2025 is open
+    backtest.check_seasons([2025], open_vault=False)
+    assert backtest.test_seasons()[-1] == 2024
+
+    monkeypatch.setattr(vault, "_load", lambda: (None, None))
+    assert backtest.test_seasons(open_weeks=True)[-1] == 2024
+    with pytest.raises(backtest.VaultClosed):
+        backtest.check_seasons([2025], open_vault=False, open_weeks=True)
+
+
+def test_an_open_weeks_backtest_scores_nothing_sealed(gw, monkeypatch):
+    """The synthetic league's 2023 plays the vault season, with three of its weeks open."""
+    seasons = replace(get_config().seasons, vault=2023, live=2024)
+    monkeypatch.setattr(backtest, "get_config", lambda: replace(get_config(), seasons=seasons))
+    monkeypatch.setattr(vault, "window", lambda today, *a: vault.Window(2023, 3, False))
+
+    with pytest.raises(backtest.VaultClosed):
+        backtest.run(RecentPoints(), gw, [2022, 2023])
+
+    part = backtest.run(RecentPoints(), gw, [2022, 2023], open_weeks=True)
+    assert part.open_weeks
+    steps_2023 = [s.week for s in part.steps if s.season == 2023]
+    assert steps_2023 == [1, 2, 3]
+    ids = part.history.filter(c("game_id").str.starts_with("2023"))["game_id"]
+    assert set(ids.str.slice(5, 2)) == {"01", "02", "03"}
+    assert not part.targets.filter(c("game_id").str.slice(0, 7) >= "2023_04").height
 
 
 def test_refit_once_a_season_uses_one_model_per_season(gw, bt):

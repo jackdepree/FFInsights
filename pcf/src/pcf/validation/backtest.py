@@ -16,13 +16,14 @@ from __future__ import annotations
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
 import polars as pl
 
 from pcf.config import get_config
+from pcf.core import vault
 from pcf.core.contract import COUNT_PARTS, OUTPUT_SCHEMA, SPIKE_PARTS, Expert, check_output
 from pcf.core.log import get_logger
 from pcf.data.gateway import END_OF_TIME, HISTORY, Gateway, for_expert
@@ -53,27 +54,62 @@ class Backtest:
     refit: str = "step"
     half_life: float | None = HALF_LIFE
     seconds: dict[str, float] = field(default_factory=dict)
+    open_weeks: bool = False
 
     @property
     def scored(self) -> pl.DataFrame:
         return self.history.filter(c("y").is_not_null())
 
 
-def test_seasons(open_vault: bool = False) -> list[int]:
-    """The reported backtest's seasons (2016-2024 as of 2026), plus the vault if opened."""
+def _window(today: date | None) -> vault.Window:
+    return vault.window(today or vault.today_et())
+
+
+def test_seasons(
+    open_vault: bool = False, open_weeks: bool = False, today: date | None = None
+) -> list[int]:
+    """The reported backtest's seasons. By default 2016-2024 whatever the date, so old numbers
+    reproduce. `open_weeks` adds the vault season (2025) if any of its weeks is open on `today`
+    (`run` then scores only those); `open_vault` adds all of it."""
     s = get_config().seasons
-    last = s.vault if open_vault else s.vault - 1
-    return list(range(s.first_report, last + 1))
+    add = open_vault or (open_weeks and _window(today).week > 0)
+    return list(range(s.first_report, (s.vault if add else s.vault - 1) + 1))
 
 
-def check_seasons(seasons: Sequence[int], open_vault: bool) -> None:
+def check_seasons(
+    seasons: Sequence[int],
+    open_vault: bool,
+    open_weeks: bool = False,
+    today: date | None = None,
+) -> None:
+    """Refuse the live season, and the vault season unless it is opened, fully open by `today`,
+    or the caller takes only its open weeks (`open_weeks`)."""
     s = get_config().seasons
     if any(x >= s.live for x in seasons):
         raise ValueError(f"season {s.live}+ is live: its test is the prediction ledger")
-    if s.vault in seasons and not open_vault:
-        raise VaultClosed(
-            f"{s.vault} is the vault: pass open_vault=True once, at validation (it's logged)"
-        )
+    if s.vault not in seasons or open_vault:
+        return
+    w = _window(today)
+    if w.full or (open_weeks and w.week):
+        return
+    hint = "ask for its open weeks (open_weeks=True), or " if w.week else ""
+    raise VaultClosed(
+        f"{s.vault} is the vault ({w.describe()}): {hint}pass open_vault=True once, at "
+        "validation (it's logged)"
+    )
+
+
+def _open_only(
+    every: Sequence[Step], outcomes: pl.DataFrame, gateway: Gateway, w: vault.Window
+) -> tuple[list[Step], pl.DataFrame]:
+    """The steps and outcomes that use no sealed week of the vault season. A season-level step
+    needs the whole season. An outcome must be known before the first sealed kickoff: a
+    rest-of-season total scored at an open week would include sealed games."""
+    kept = [s for s in every if s.season != w.vault or w.is_open(s.season, s.week)]
+    sealed = gateway.calendar.games.filter((c("season") == w.vault) & (c("week") > w.week))
+    if not w.full and sealed.height:
+        outcomes = outcomes.filter(c("known_at") < sealed["kickoff"].min())
+    return kept, outcomes
 
 
 def feature_history(
@@ -222,13 +258,20 @@ def run(
     half_life: float | None = HALF_LIFE,
     bulk: bool = False,
     run_id: str = "",
+    open_weeks: bool = False,
+    today: date | None = None,
 ) -> Backtest:
     """The expert's walk-forward backtest over `seasons` (default: the reported seasons after
     its first training season), training from `first_train` on (config's, or the expert's own
-    if later)."""
+    if later). `open_weeks` (without `open_vault`) lets the vault season's weeks open on `today`
+    be scored, and nothing after them; the default seasons stay 2016-2024."""
     first = max(get_config().seasons.first_train, expert.first_train or 0)
-    seasons = list(seasons or [s for s in test_seasons(open_vault) if s > first])
-    check_seasons(seasons, open_vault)
+    today = today or vault.today_et()
+    seasons = list(seasons or [s for s in test_seasons(open_vault, open_weeks, today) if s > first])
+    check_seasons(seasons, open_vault, open_weeks, today)
+    partial = None
+    if not open_vault and get_config().seasons.vault in seasons:
+        partial = _window(today)
     gateway = gateway or for_expert(expert)
     every = steps(
         gateway.calendar,
@@ -237,13 +280,16 @@ def run(
         expert.run,
         expert.event,
     )
+    outcomes = None
+    if partial:
+        every, outcomes = _open_only(every, targets(expert, gateway), gateway, partial)
     test = [s.index for s in every if s.season in seasons]
     timing = {}
     start = time.perf_counter()
     feats = feature_history(expert, gateway, every, bulk=bulk)
     timing["features"] = time.perf_counter() - start
     start = time.perf_counter()
-    outcomes = targets(expert, gateway)
+    outcomes = targets(expert, gateway) if outcomes is None else outcomes
     pred = walk(expert, feats, outcomes, every, test, refit, half_life)
     timing["walk"] = time.perf_counter() - start
     history = standard(expert, pred, run_id=run_id).join(
@@ -263,7 +309,10 @@ def run(
         timing["features"],
         timing["walk"],
     )
-    return Backtest(expert, every, test, feats, outcomes, history, refit, half_life, timing)
+    used = partial is not None and not partial.full
+    return Backtest(
+        expert, every, test, feats, outcomes, history, refit, half_life, timing, open_weeks=used
+    )
 
 
 def write_history(bt: Backtest, run_id: str, root: Path | None = None) -> Path:

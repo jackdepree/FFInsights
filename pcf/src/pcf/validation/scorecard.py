@@ -14,6 +14,8 @@ from typing import TYPE_CHECKING
 import polars as pl
 
 from pcf.config import get_config
+from pcf.core.vault import EASTERN
+from pcf.core.vault import window as vault_window
 from pcf.validation import calibration, scores
 from pcf.validation.misses import FLAG_LEVEL, LEVEL, MAX_FLAGGED, Misses
 
@@ -161,7 +163,10 @@ def render(v: Validation) -> str:
     expert = bt.expert
     kind = expert.kind
     vault = get_config().seasons.vault
+    sealed = vault_window(v.made.astimezone(EASTERN).date())
     vault_text = f"opened ({v.made:%Y-%m-%d})" if v.vault_opened else "closed"
+    # what was open the day this ran (VALIDATION.md §1: write the window down)
+    vault_note = f"{sealed.describe()}; it opens once, for the final check"
     summary = scores.summary(bt.scored, kind)
     main, readable = scores.MAIN[kind], scores.READABLE[kind]
     blocking = [ch for ch in v.checks if ch.blocking]
@@ -181,7 +186,7 @@ def render(v: Validation) -> str:
         _card(
             f"Main score ({main})", _fmt(summary[main]), f"{readable}: {_fmt(summary[readable])}"
         ),
-        _card(f"Vault ({vault})", vault_text, "it opens once, for the final check"),
+        _card(f"Vault ({vault})", vault_text, vault_note),
         _card("Versions tried", _fmt(v.versions_tried), "attempts in MLflow"),
         "</div>",
     ]
