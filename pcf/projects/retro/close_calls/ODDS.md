@@ -56,3 +56,8 @@ Each needs its old number reproduced and rebuilt a second way, so this session m
 (25). The rest of [`LIST.md`](LIST.md)'s measured list (H112, H165, H296, I432, I1720, I1522, I604, I745,
 I260) needs a larger rebuild and is **not measured**. That is a cut for the session's size, not a
 RULES.md drop, and it was made before 2025 was read.
+
+## Amendment, before the 2025 read
+
+12 rows are measured, not 25: H407, H335, H336, H357, H416, H161, H155, H184, I87, I681, I193, I1077
+([`LIST.md`](LIST.md), amendment). Their odds above and the I1542 odds are unchanged.

@@ -16,7 +16,7 @@ def frame() -> pl.DataFrame:
 
 
 def test_sealed_rows_dropped():
-    out = reader.keep(frame(), new=2025)
+    out = reader.keep(frame(), new=2025, last=16)
     assert out.select("season", "week").rows() == [(2023, 18), (2024, 22), (2025, 1), (2025, 16)]
 
 
@@ -40,6 +40,11 @@ def test_new_season_with_no_week_column_raises():
 def test_week_and_season_from_game_id():
     d = pl.DataFrame({"game_id": ["2024_17_A_B", "2025_16_A_B", "2025_17_A_B", "2026_01_A_B"]})
     assert reader.keep(d, new=2025)["game_id"].to_list() == ["2024_17_A_B", "2025_16_A_B"]
+
+
+def test_old_mode_keeps_all_of_2024_and_no_2025():
+    d = pl.DataFrame({"game_id": ["2024_18_A_B", "2025_01_A_B"]})
+    assert reader.keep(d, new=2025, last=0)["game_id"].to_list() == ["2024_18_A_B"]
 
 
 def test_no_way_to_tell_raises():

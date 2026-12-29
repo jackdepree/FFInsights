@@ -103,3 +103,30 @@ frozen fantasy build (both already in RULES.md).
 Measured: 9 tested hunches, 8 count-only hunches and 17 ideas (34 rows). The count is the share of
 measured rows that keep their direction on 2025 Weeks 1-16 alone, against 50%, with rows resampled by
 topic. A row whose number can't be computed (too few cases) is left out and named.
+
+## Amendment, before the 2025 read (2026-12-29)
+
+Written after the old numbers were reproduced ([`old.txt`](old.txt)) and the dry run on 2024
+([`dry_2024.txt`](dry_2024.txt)), and before any 2025 week was read.
+
+**Measured: 12 rows.** H407, H335, H336, H357, H416 (tested hunches), H161, H155, H184 (count only), I87,
+I681, I193, I1077. Every other row on this list is **not measured**: each needs its own build or harness
+rerun. That is a cut for the session's size, not a RULES.md drop. This replaces the "25" in ODDS.md.
+
+**Two corrections to the designs above.**
+- **H416** is the first-half against second-half test (`natural-experiments/chains/games.py`), which is
+  where its close result (+0.0022) comes from. The table named `team_runs`, whose result isn't close.
+- **I1247** is not measured: its first result is a play-level design with the line and caller held, not the
+  between-season yards a carry the table describes.
+
+**What "2025 alone" means where the table didn't say.**
+- **H161, H155:** pairs of 2024 and 2025 team-seasons.
+- **H357:** the best inside tackle is picked on his 2024 value.
+- **H184:** the split times of the games without a roughing call are averaged over 200 random draws (one
+  draw moves the number by about 0.02 seconds).
+- **I193:** backs who moved between 2024 and 2025.
+- **I1077:** the correlation between a coach's 2025 opening edge and the same coach's mean edge in earlier
+  seasons (2 or more). The first result was an odd-against-even split, which one season can't give.
+
+**Old numbers.** 11 of 12 match to the second figure or better. H184 gives -0.011 seconds against a first
+-0.018; the first is inside the range its random split times give (-0.030 to +0.004).

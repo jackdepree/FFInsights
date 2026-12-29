@@ -15,10 +15,11 @@ from pathlib import Path
 
 import polars as pl
 
-LAST_WEEK = 16
-NEW = int(os.environ.get("CC_NEW", "2024"))
-if NEW not in (2024, 2025):
-    raise RuntimeError(f"CC_NEW must be 2024 (dry run) or 2025, not {NEW}")
+MODE = os.environ.get("CC_NEW", "2024")
+if MODE not in ("old", "2024", "2025"):
+    raise RuntimeError(f"CC_NEW must be old, 2024 (dry run) or 2025, not {MODE}")
+# "old" reproduces first results: every season to 2024 in full, no 2025 row
+NEW, LAST_WEEK = (2025, 0) if MODE == "old" else (int(MODE), 16)
 DATA = Path(os.environ.get("PCF_DATA_DIR", "C:/Users/jacka/Documents/GitHub/FFInsights/pcf/data"))
 BANNED = ("pfr_season", "_backup", "vault")
 
@@ -43,7 +44,7 @@ def _week(names: list[str]) -> pl.Expr:
     return pl.lit(None, pl.Int32)
 
 
-def keep(frame: pl.LazyFrame | pl.DataFrame, new: int = NEW) -> pl.DataFrame:
+def keep(frame: pl.LazyFrame | pl.DataFrame, new: int = NEW, last: int = LAST_WEEK) -> pl.DataFrame:
     """The frame's open rows. Raises SealError on a new-season row with no week."""
     lf = frame.lazy()
     names = lf.collect_schema().names()
@@ -53,7 +54,9 @@ def keep(frame: pl.LazyFrame | pl.DataFrame, new: int = NEW) -> pl.DataFrame:
     kind = next((k for k in ("season_type", "game_type") if k in names), None)
     regular = pl.lit(True) if kind is None else (c(kind) == "REG")
     total = week.is_null() | (week == 0)
-    is_open = (season < new) | ((season == new) & (total | (regular & (week <= LAST_WEEK))))
+    if last == 0:
+        return lf.filter(season < new).collect()
+    is_open = (season < new) | ((season == new) & (total | (regular & (week <= last))))
     out = lf.filter(is_open).collect()
     bad = out.filter((season == new) & total)
     if bad.height:
@@ -86,7 +89,7 @@ def read(path: str, columns: list[str] | None = None, first: int | None = None, 
     out = []
     for f in _files(path):
         s = _season_of(f)
-        if s is not None and (s > NEW or (first is not None and s < first)):
+        if s is not None and (s > NEW or (s == NEW and LAST_WEEK == 0) or (first is not None and s < first)):
             continue
         lf = pl.scan_parquet(f)
         if rename:
