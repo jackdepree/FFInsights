@@ -69,6 +69,23 @@ def arrays(df: pl.DataFrame) -> dict:
     )
 
 
+def clock(df: pl.DataFrame) -> np.ndarray:
+    """1,000 quantiles of how long the ball was due to be held.
+
+    Throws alone run short: sacked and scrambled plays last longer but are mostly uncharted, so the
+    charted ones stand in for all of them, at their real share of dropbacks.
+    """
+    t = df["time"].fill_null(np.nan).to_numpy()
+    sack, throw = df["sack"].to_numpy(), df["throw"].to_numpy()
+    w = np.zeros(len(t))
+    for group in (throw, sack, ~sack & ~throw):
+        seen = group & ~np.isnan(t)
+        w[seen] = group.mean() / seen.sum()
+    order = np.argsort(t[w > 0])
+    cum = np.cumsum(w[w > 0][order])
+    return np.interp(np.linspace(0.0005, 0.9995, 1000), cum / cum[-1], t[w > 0][order])
+
+
 def numbers(a: dict, w: np.ndarray) -> np.ndarray:
     """Pressure rate, sack rate, five curve bins, five bin weights, under play weights w."""
     cols = [np.average(a["pressure"], weights=w), np.average(a["sack"], weights=w)]
@@ -101,8 +118,8 @@ def tune() -> None:
     season = {s: numbers(arrays(d), np.ones(d.height))[:7] for s, d in by.items()}
     floor = np.array([0.015, 0.007] + [0.04] * 5)
     tol = np.maximum.reduce([2 * se, np.abs(season[2023] - season[2024]), floor])
-    times = np.sort(a["time"][~np.isnan(a["time"])])
-    q = np.quantile(times, np.linspace(0.0005, 0.9995, 1000))
+    times = a["time"][~np.isnan(a["time"])]
+    q = clock(main)
     OUT.mkdir(parents=True, exist_ok=True)
     run = ~a["sack"].astype(bool) & ~main["throw"].to_numpy()
     hot = a["pressure"].astype(bool) & ~a["sack"].astype(bool)
@@ -121,6 +138,7 @@ def tune() -> None:
     names = ["pressure", "sack", "<2.0", "2.0-2.5", "2.5-3.0", "3.0-4.0", "4.0+"]
     print("scramble share, pressured and not", np.round(scramble, 3))
     print("dropbacks", main.height, "throw median", np.median(times).round(2))
+    print("clock quantiles 10/50/90", np.round(q[[100, 500, 900]], 2))
     for i, nm in enumerate(names):
         print(
             f"{nm:8} {100 * target[i]:5.1f} tol {100 * tol[i]:4.1f} | "
@@ -145,13 +163,12 @@ def test() -> None:
         w = mix[c] / (np.bincount(c, minlength=9) / d.height)[c]
         a = arrays(d)
         games = d["game_id"].to_numpy()
-        times = np.sort(a["time"][~np.isnan(a["time"])])
         res[k] = dict(
             n=d.height,
             real=numbers(a, w).tolist(),
             raw=numbers(a, np.ones(d.height)).tolist(),
             boot=boot(a, games, w, n=1000, seed=7).tolist(),
-            throw_q=np.quantile(times, np.linspace(0.0005, 0.9995, 1000)).tolist(),
+            throw_q=clock(d).tolist(),
         )
         print(k, "n", d.height, "reweighted", np.round(100 * np.array(res[k]["real"][:7]), 1))
         print(k, "raw       ", np.round(100 * np.array(res[k]["raw"][:7]), 1))

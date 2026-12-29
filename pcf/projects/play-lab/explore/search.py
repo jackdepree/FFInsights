@@ -1,4 +1,4 @@
-"""Keep every knob setting that matches the four-man numbers. ``python search.py screen`` then ``keep``."""
+"""Keep every knob setting that matches the four-man numbers. ``screen``, then ``refine``, then ``keep``."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ RANGES = dict(  # (low, high, on a log scale)
 )
 SCREEN_PLAYS, KEEP_PLAYS = 1000, 10000
 SCREEN_SEED, KEEP_SEED = 11, 12
-SLACK = 1.9  # screening is looser than the final rule because 1,000 plays are noisy
+SLACK = 1.8  # screening is looser than the final rule because 1,000 plays are noisy
 
 
 def settings(n: int = N_SETTINGS, seed: int = 5) -> np.ndarray:
@@ -69,6 +69,19 @@ def sweep(sets: np.ndarray, n_plays: int, seed: int, per_block: int, tag: str) -
     return np.concatenate([np.load(store / f"{i}.npy") for i in range(len(blocks))])
 
 
+def refine_settings(n: int = N_SETTINGS, best: int = 150, seed: int = 6) -> np.ndarray:
+    """New settings scattered around the closest ones of the first screen."""
+    worst = misses(np.load(OUT / "screen.npy")).max(1)
+    near = settings()[np.argsort(worst)[:best]]
+    g = np.random.default_rng(seed)
+    lo, hi, log = (np.array(x) for x in zip(*RANGES.values(), strict=True))
+    z = np.where(log, np.log(near), near)
+    lo_z, hi_z = np.where(log, np.log(lo), lo), np.where(log, np.log(hi), hi)
+    new = z[g.integers(0, best, n)] + g.normal(0, 0.06, (n, len(lo))) * (hi_z - lo_z)
+    new = np.clip(new, lo_z, hi_z)
+    return np.where(log, np.exp(new), new)
+
+
 def main(stage: str) -> None:
     t0 = time.time()
     sets = settings()
@@ -78,11 +91,19 @@ def main(stage: str) -> None:
         worst = misses(rows).max(1)
         print("screened", len(sets), "inside slack", int((worst <= SLACK).sum()))
         print("closest worst miss", round(float(worst.min()), 2), sets[worst.argmin()].round(3))
+    elif stage == "refine":
+        rows = sweep(refine_settings(), SCREEN_PLAYS, SCREEN_SEED, 10, "refine")
+        np.save(OUT / "refine.npy", rows)
+        worst = misses(rows).max(1)
+        print("refined", len(rows), "inside slack", int((worst <= SLACK).sum()), worst.min())
     else:
-        worst = misses(np.load(OUT / "screen.npy")).max(1)
+        sets = np.concatenate([sets, refine_settings()])
+        first, second = np.load(OUT / "screen.npy"), np.load(OUT / "refine.npy")
+        worst = misses(np.concatenate([first, second])).max(1)
         ids = np.flatnonzero(worst <= SLACK)
         rows = sweep(sets[ids], KEEP_PLAYS, KEEP_SEED, 1, "keep")
         ok = misses(rows).max(1) <= 1.0
+        print("closest after 10,000 plays", round(float(misses(rows).max(1).min()), 2))
         kept = [dict(zip(RANGES, s.tolist(), strict=True)) for s in sets[ids][ok]]
         (OUT / "kept.json").write_text(json.dumps(kept))
         np.save(OUT / "kept_rows.npy", rows[ok])
