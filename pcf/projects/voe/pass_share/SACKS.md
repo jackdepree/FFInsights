@@ -42,3 +42,21 @@ So the kinds of sack that matter most to the CEO need **a person watching**. Thr
 2. **H408 and H409, shotgun against under center.** Testable by formation, without "quick". The line's part should go to **the line as a unit:** a lineman who moves keeps only 0% to 26% of his sack numbers (F42).
 3. **H410, holding the ball.** Probably carries well, but it needs charting by hand.
 4. **H411, the free rusher.** Needs charting by hand, and a mistake in calling the protection may belong to that week's plan more than to any man.
+
+## Can we get time to sack? (checked 2026-12-28)
+The CEO: "Is there any way we can add time to sack into our data?"
+
+| Way | Verdict |
+|---|---|
+| Our play-by-play participation file | No. Time to throw is filled on 99% of passes that aren't sacks, 2022-2024, and on 73 of 4,021 sacks |
+| The game clock in play-by-play | No. It gives the clock at the snap, not when the play ended |
+| Pro Football Reference pocket time | By quarterback and season only, seconds until a throw or the pocket collapses. It doesn't say whether sacks count. Already cached; a weak backdrop, not a sack's time |
+| Next Gen Stats | They measure it, and publish single examples and averages. We found no file to download |
+| Big Data Bowl tracking (Kaggle) | Likely holds it for part of 2022, from memory, not confirmed. Experiments only by the CEO's rule, and they lean against Kaggle |
+| Guess it from yards lost, rushers and formation | Not yet. A guess can't be checked without some real times |
+| **A stopwatch on film** | **Yes.** Our own data, free, and it can be used live |
+
+**How many sacks are needed.** A rough sum, not a test: 200 timed sacks might give about 80 quick ones and 60 long ones. Comparing how often the charters called each the quarterback's fault (`is_qb_fault_sack`), a gap is good to about ±17 points, so the CEO's 40 points would stand out. The 200 must be picked at random from 2022-2024, not from memorable plays.
+- It would test H410 against the charters' judgement. It wouldn't show that a split carries from team to team: that needs far more sacks.
+- If the 200 work, they can also check whether a guess from the other columns is any good, which could then fill in the rest.
+- Not started. H410 also waits for the CEO's confidence.
