@@ -58,7 +58,7 @@ The defaults are in `docs/VALIDATION.md`. List only what's specific to this proj
 - **Failure looks like:** the results that would mean it didn't, or that it should be a dead end.
 - **No-noise target** (experts): the downstream target and simple baseline this expert is tested against. **CEO approves.**
 - **Baselines** (composites and products): which ones from VALIDATION.md section 6.
-- **Seasons:** training start, and the vault (2026, not opened before the Super Bowl; `docs/VALIDATION.md` section 1).
+- **Seasons:** training start, and the vault (the last season's worth of games, rolling weekly; name the last open week; `docs/VALIDATION.md` section 1).
 
 ## Inputs and outputs
 - **Inputs:** tables and expert outputs, each with its known-at rule.
