@@ -1,6 +1,6 @@
 # A worse rush and the same secondary: results (2026-12-28)
 
-**Short answer.** Behind a worse rush the same defensive backs did give up more: about **0.019 points a throw** and **0.026 a dropback** with sacks in, roughly 0.9 points a game. **But I can't call it shown.** Both checks that had to read zero moved, so coaches pick who rushes for the spot, and by the rules written first the answer is **unclear**. Who suffers most (slot, outside, safety) and the tell of a carried secondary are both **"can't see it"**.
+**Short answer.** Behind a worse rush the same defensive backs did give up more: about **0.019 points a throw** and **0.026 a dropback** with sacks in, roughly 0.9 points a game. **But I can't call it shown.** Both checks that had to read zero moved, so coaches pick who rushes for the spot, and by the rules written first the answer is **unclear**. Who suffers most (slot, outside, safety) and the tell of a carried secondary are both **"can't see it"** (closed unclear, 2026-12-29).
 
 Rules written before any result: [`RUSH_RULES.md`](RUSH_RULES.md). Code: [`rush_secondary/`](rush_secondary/). Outputs: `data/interim/rush_secondary/`.
 
@@ -86,6 +86,7 @@ One fix made before any Part 3 number was opened: my planted-check code used too
 ## What I'd doubt
 That the 0.019 is the rush's doing. I'd put it at **55%** that most of it is real, given that holding the visible selection barely moved it and it sits near the size expected. A cleaner test uses rushers who are out **before kickoff** (I1680).
 
-## Proposed verdicts (the CEO closes)
+## Verdicts: both **Unclear (can't see it)**
+H413 and H414, closed as proposed 2026-12-29 (W39) after the CEO's next reply: "Yes retry half each with the average qb set back to zero. What should we work on next?".
 - **H413: can't see it.** Free data can't tell a slot corner from an outside one by where the ball went, and the gaps expected are too small to find.
 - **H414: can't see it.** Too few teams fit the tell. Beside it, and not the hunch itself: their low yardage is mostly dropbacks never faced, with sacks about a quarter (I1673, corrected after review).
