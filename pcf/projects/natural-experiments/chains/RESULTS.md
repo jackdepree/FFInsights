@@ -10,6 +10,8 @@
 
 **Later the same day, on the same drive** ([`same_drive/RESULTS.md`](same_drive/RESULTS.md)): a good run helps the next dropback in the series almost all through the shorter distance. Claude now proposes **held** for H416 there; the halves result below stands as unclear.
 
+**A good running team** ([`team_runs/RESULTS.md`](team_runs/RESULTS.md), I1679): third downs only slightly shorter, and distance a small part of how much better those offenses pass.
+
 ## Claims
 
 | Claim | Result | Verdict |
