@@ -23,6 +23,7 @@ Written and committed **before any outcome was compared, any effect planted or t
 ## Planted first
 - The real link is shuffled away: whole team-games of residuals are dealt to other slots. Then lasting effects are added.
 - **Sizes.** Lasting variance of the three together: 2.0 points of squared sack rate (standard deviations of 1.0 point for the quarterback at half, taken from F20's repeat of 0.36). Team-season: 0.5. A halved and a doubled total are printed beside and decide nothing.
+- **H412's size** (added 2026-12-29, before anything was planted): a sack outside the pocket is rare (839 in 61,019 dropbacks, 1.4%, against 6.2% for all sacks), so its total is scaled by the rate: 2.0 x 1.4 / 6.2 = 0.45, the team-season 0.11.
 - **Planted shares** (quarterback / line / caller), Claude's middles:
 
 | Test | Planted | Null for false alarms | Found means |
