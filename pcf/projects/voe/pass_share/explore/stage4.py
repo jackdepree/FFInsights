@@ -118,7 +118,8 @@ def holes() -> None:
     out = {
         "fumbles lost after a catch": q.join(p.filter(c("fumble_lost") == 1, c("complete_pass") == 1), on=["game_id", "play_id"], how="semi").height,
         "throwaways charged to a receiver, 2022-2024": q.join(ftn.filter(c("is_throw_away")), on=["game_id", "play_id"], how="semi").height,
-        "pass interference plays with a receiver named": p.filter(c("penalty_type").str.contains("Pass Interference"), c("receiver_player_id").is_not_null()).height,
+        "pass interference penalties": p.filter(c("penalty_type").str.contains("Pass Interference")).height,
+        "of those, plays with no snap counted (no receiver named)": p.filter(c("penalty_type").str.contains("Pass Interference"), c("play_type") == "no_play").height,
         "of those, counted as targets here": q.join(p.filter(c("penalty_type").str.contains("Pass Interference")), on=["game_id", "play_id"], how="semi").height,
         "targets": q.height,
     }  # fmt: skip
