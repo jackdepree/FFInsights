@@ -1,0 +1,3 @@
+kept 9 of 12 = 75.0%; 90% range 57.1% to 91.7% (8 topics); passes: True
+hunches 7 of 8; ideas 2 of 4
+without the three near-zero rows (H155, H416, I1077): 6 of 9
