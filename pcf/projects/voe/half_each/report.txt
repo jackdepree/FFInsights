@@ -1,0 +1,247 @@
+== Also required
+  version 3 rebuilt from this branch equals the saved run dbad2fdd: 59,677 rows, every column (to 1e-12)
+  version 4's other rows (51,458) equal version 3's; passer and receiver rows keep their chances
+  receiver value, version 4 over version 3: 0.500000 to 0.500000 (6,678 rows)
+
+== Check 1: the books
+  targeted passes 156,659; largest gap between the two halves and the play: 0.0e+00; other credit that moved: 0 plays
+  summed raw credit of the two jobs on targeted passes, expected points over the situation:
+  season | the play once | today (both whole) | version 4 (passer + receiver)
+  2016 | +2673.5 | +5347.0 | +2673.5
+  2017 | +1683.9 | +3367.8 | +1683.9
+  2018 | +2842.3 | +5684.5 | +2842.3
+  2019 | +2657.0 | +5314.0 | +2657.0
+  2020 | +2809.1 | +5618.2 | +2809.1
+  2021 | +2252.0 | +4504.0 | +2252.0
+  2022 | +1979.4 | +3958.8 | +1979.4
+  2023 | +2207.3 | +4414.5 | +2207.3
+  2024 | +2838.0 | +5675.9 | +2838.0
+  all | +21942.4 | +43884.8 | +21942.4; an average targeted pass +0.1401
+
+== Check 2: carry (correlation of a man's credit a chance; 90% range of version 4 less version 3, players resampled)
+  measure | who | pairs (players) | version 3 | version 4 | difference
+  team to team | passers | 33 (22) | 0.082 | 0.167 | +0.085 (-0.001 to +0.160)
+  team to team | receivers | 104 (81) | 0.058 | 0.058 | +0.000 (+0.000 to +0.000)
+  team to team |   WR | 77 (60) | -0.123 | -0.123 | +0.000 (+0.000 to +0.000)
+  team to team |   TE | 21 (15) | 0.235 | 0.235 | +0.000 (+0.000 to +0.000)
+  team to team |   RB | 6 (6) | 0.504 | 0.504 | +0.000 (+0.000 to +0.000)
+  game to game | passers | 302 (87) | 0.474 | 0.515 | +0.041 (+0.011 to +0.068)
+  game to game | receivers | 1058 (391) | 0.169 | 0.169 | +0.000 (+0.000 to +0.000)
+  game to game |   WR | 697 (242) | 0.108 | 0.108 | +0.000 (+0.000 to +0.000)
+  game to game |   TE | 219 (78) | 0.142 | 0.142 | +0.000 (+0.000 to +0.000)
+  game to game |   RB | 141 (70) | -0.028 | -0.028 | +0.000 (+0.000 to +0.000)
+
+== Check 3: the roster-change test (gain over last season's team rate, 90% from teams)
+  2019-2024, offense: version 3 +11.94% (+5.0 to +18.8); version 4 +8.61% (+2.0 to +15.7); 4 less 3, points of last season's error -3.321 (-6.211 to -0.744)
+  2019-2024, defense: version 3 +4.63% (+1.2 to +8.1); version 4 +4.63% (+1.2 to +8.1); 4 less 3, points of last season's error +0.000 (-0.000 to +0.000)
+  2019-2024, both sides: version 3 +8.28% (+4.1 to +12.5); version 4 +6.62% (+2.6 to +10.8)
+  2017-2018, offense: version 3 -1.32% (-22.2 to +18.4); version 4 +1.97% (-13.6 to +17.3); 4 less 3, points of last season's error +3.286 (-4.696 to +10.687)
+  2017-2018, defense: version 3 +3.65% (-4.3 to +10.4); version 4 +3.65% (-4.3 to +10.4); 4 less 3, points of last season's error -0.000 (-0.000 to +0.000)
+  2017-2018, both sides: version 3 +1.16% (-9.7 to +11.5); version 4 +2.81% (-5.8 to +11.1)
+  offense per season, version 3: 2019: +2.9, 2020: +23.0, 2021: +23.7, 2022: +12.4, 2023: +10.4, 2024: +3.2
+  offense per season, version 4: 2019: +4.5, 2020: +27.0, 2021: +13.5, 2022: +7.8, 2023: +2.0, 2024: +1.2
+
+== Check 4: who moves, 2024 (total expected points of his offense jobs, pooled three seasons; rank within position)
+
+  QB: 79 players; summed total +253 -> -1476
+    biggest rises (points, version 3 -> 4; rank):
+      D.Thompson-Robinson CLE: -38.2 -> -25.6 (+12.6); 71 -> 55
+      B.Zappe CLE: -29.5 -> -22.3 (+7.2); 68 -> 51
+      S.Howell SEA: -55.0 -> -50.5 (+4.5); 76 -> 69
+      A.Richardson IND: -21.7 -> -17.8 (+3.9); 65 -> 42
+      S.Rattler NO: -28.6 -> -24.9 (+3.7); 67 -> 54
+      T.Boyle MIA: -8.9 -> -6.8 (+2.1); 51 -> 32
+      D.Mills HOU: -13.0 -> -11.3 (+1.6); 55 -> 37
+      S.Thompson MIA: -6.2 -> -5.5 (+0.7); 48 -> 30
+      M.White BUF: -2.3 -> -1.7 (+0.6); 39 -> 24
+      D.Lock NYG: -18.6 -> -18.0 (+0.6); 62 -> 44
+      C.Tune ARI: -1.7 -> -1.4 (+0.4); 37 -> 22
+      D.Watson CLE: -63.0 -> -62.6 (+0.3); 77 -> 73
+      T.Bagent CHI: -1.7 -> -1.4 (+0.3); 36 -> 23
+      B.Allen SF: -1.5 -> -1.3 (+0.2); 35 -> 21
+      K.Allen PIT: -0.8 -> -0.5 (+0.2); 33 -> 16
+    biggest falls (points, version 3 -> 4; rank):
+      J.Goff DET: +139.7 -> +15.4 (-124.3); 3 -> 3
+      L.Jackson BAL: +150.7 -> +51.3 (-99.4); 1 -> 2
+      J.Burrow CIN: +51.3 -> -39.6 (-90.9); 10 -> 67
+      T.Tagovailoa MIA: +88.4 -> +3.9 (-84.4); 5 -> 6
+      J.Allen BUF: +148.3 -> +65.4 (-82.9); 2 -> 1
+      P.Mahomes KC: +68.8 -> -13.9 (-82.7); 7 -> 38
+      B.Mayfield TB: +53.3 -> -28.6 (-81.8); 9 -> 59
+      J.Hurts PHI: +81.1 -> +1.3 (-79.8); 6 -> 7
+      B.Purdy SF: +91.4 -> +12.1 (-79.3); 4 -> 4
+      J.Herbert LAC: +36.9 -> -32.5 (-69.4); 11 -> 63
+      G.Smith SEA: -9.2 -> -75.5 (-66.3); 52 -> 77
+      S.Darnold MIN: +30.6 -> -31.8 (-62.4); 12 -> 62
+      J.Love GB: +65.2 -> +6.7 (-58.5); 8 -> 5
+      C.Stroud HOU: -4.8 -> -62.3 (-57.5); 45 -> 72
+      M.Stafford LA: +20.4 -> -33.5 (-53.9); 18 -> 64
+    top 10, version 3 | version 4:
+      1. L.Jackson +150.7 | J.Allen +65.4
+      2. J.Allen +148.3 | L.Jackson +51.3
+      3. J.Goff +139.7 | J.Goff +15.4
+      4. B.Purdy +91.4 | B.Purdy +12.1
+      5. T.Tagovailoa +88.4 | J.Love +6.7
+      6. J.Hurts +81.1 | T.Tagovailoa +3.9
+      7. P.Mahomes +68.8 | J.Hurts +1.3
+      8. J.Love +65.2 | J.Milton +0.8
+      9. B.Mayfield +53.3 | M.Mariota +0.7
+      10. J.Burrow +51.3 | T.McKee +0.4
+
+  RB: 149 players; summed total -576 -> -546
+    biggest rises (points, version 3 -> 4; rank):
+      T.Pollard TEN: -38.8 -> -31.6 (+7.2); 149 -> 147
+      C.Hubbard CAR: -17.5 -> -11.4 (+6.2); 134 -> 123
+      M.Sanders CAR: -18.6 -> -13.8 (+4.7); 135 -> 131
+      J.Williams DEN: -36.2 -> -31.6 (+4.6); 148 -> 146
+      J.Taylor IND: -31.3 -> -26.9 (+4.5); 142 -> 142
+      A.Kamara NO: -30.1 -> -25.8 (+4.3); 141 -> 141
+      K.Williams LA: +1.0 -> +5.1 (+4.1); 25 -> 11
+      D.Singletary NYG: -15.6 -> -11.8 (+3.8); 131 -> 124
+      R.Stevenson NE: -33.0 -> -29.3 (+3.7); 144 -> 143
+      A.Mattison LV: -33.7 -> -30.1 (+3.6); 146 -> 144
+      T.Etienne JAX: -36.1 -> -33.1 (+3.0); 147 -> 149
+      Z.Charbonnet SEA: -15.4 -> -12.5 (+2.9); 129 -> 125
+      J.Dobbins LAC: -3.0 -> -0.1 (+2.8); 101 -> 53
+      T.Tracy NYG: -16.2 -> -13.5 (+2.7); 133 -> 129
+      J.Ford CLE: -15.8 -> -13.3 (+2.5); 132 -> 128
+    biggest falls (points, version 3 -> 4; rank):
+      R.White TB: -6.3 -> -14.0 (-7.7); 112 -> 132
+      S.Perine KC: +11.7 -> +5.1 (-6.5); 6 -> 10
+      D.Achane MIA: +12.9 -> +7.2 (-5.6); 5 -> 7
+      J.Cook BUF: +19.4 -> +15.1 (-4.3); 4 -> 4
+      A.Jones MIN: +3.2 -> -0.7 (-3.9); 16 -> 72
+      Ty.Johnson BUF: +7.5 -> +3.9 (-3.6); 11 -> 13
+      J.Gibbs DET: +32.5 -> +29.0 (-3.5); 2 -> 2
+      J.Hill BAL: +7.6 -> +4.4 (-3.3); 9 -> 12
+      A.Ekeler WAS: +1.8 -> -1.4 (-3.2); 21 -> 84
+      B.Irving TB: +25.6 -> +23.2 (-2.4); 3 -> 3
+      C.Brown CIN: -2.0 -> -4.4 (-2.3); 88 -> 106
+      A.Abdullah LV: +1.8 -> -0.5 (-2.3); 22 -> 69
+      D.Montgomery DET: +5.5 -> +3.2 (-2.3); 13 -> 16
+      D.Henry BAL: +41.6 -> +39.4 (-2.2); 1 -> 1
+      R.Mostert MIA: -2.8 -> -4.5 (-1.7); 100 -> 107
+    top 10, version 3 | version 4:
+      1. D.Henry +41.6 | D.Henry +39.4
+      2. J.Gibbs +32.5 | J.Gibbs +29.0
+      3. B.Irving +25.6 | B.Irving +23.2
+      4. J.Cook +19.4 | J.Cook +15.1
+      5. D.Achane +12.9 | B.Robinson +9.8
+      6. S.Perine +11.7 | J.Conner +8.6
+      7. B.Robinson +8.5 | D.Achane +7.2
+      8. J.Conner +8.0 | C.McCaffrey +7.1
+      9. J.Hill +7.6 | S.Barkley +6.2
+      10. C.McCaffrey +7.5 | S.Perine +5.1
+
+  WR: 238 players; summed total +2475 -> +1240
+    biggest rises (points, version 3 -> 4; rank):
+      E.Moore CLE: -27.7 -> -13.9 (+13.7); 238 -> 238
+      J.Mingo CAR: -16.6 -> -8.3 (+8.3); 237 -> 237
+      T.Franklin DEN: -10.3 -> -5.2 (+5.1); 236 -> 236
+      C.Tillman CLE: -8.1 -> -4.1 (+4.1); 235 -> 235
+      C.Samuel BUF: -6.7 -> -3.4 (+3.4); 234 -> 234
+      J.Polk NE: -6.5 -> -3.3 (+3.3); 233 -> 233
+      Di.Johnson CAR: -6.3 -> -3.1 (+3.2); 232 -> 232
+      P.Campbell PHI: -4.3 -> -2.2 (+2.2); 231 -> 231
+      X.Hutchinson HOU: -3.9 -> -1.9 (+1.9); 230 -> 230
+      T.Thornton NE: -3.4 -> -1.7 (+1.7); 229 -> 229
+      V.Jefferson PIT: -3.1 -> -1.5 (+1.5); 228 -> 228
+      W.Robinson NYG: -3.0 -> -1.5 (+1.5); 227 -> 227
+      M.Tipton NO: -2.8 -> -1.4 (+1.4); 226 -> 226
+      J.Brooks DAL: -2.7 -> -1.4 (+1.4); 225 -> 225
+      D.Turner LV: -2.6 -> -1.2 (+1.3); 224 -> 222
+    biggest falls (points, version 3 -> 4; rank):
+      A.St. Brown DET: +107.8 -> +54.0 (-53.9); 1 -> 1
+      A.Brown PHI: +79.1 -> +39.5 (-39.5); 2 -> 2
+      J.Jefferson MIN: +72.3 -> +36.2 (-36.2); 3 -> 3
+      J.Chase CIN: +70.3 -> +35.1 (-35.2); 4 -> 4
+      T.Hill MIA: +64.4 -> +32.1 (-32.3); 5 -> 5
+      C.Lamb DAL: +61.6 -> +30.8 (-30.8); 6 -> 6
+      D.Smith PHI: +59.8 -> +29.9 (-29.9); 7 -> 7
+      P.Nacua LA: +59.2 -> +29.9 (-29.3); 8 -> 8
+      T.McLaurin WAS: +56.4 -> +28.2 (-28.2); 9 -> 9
+      N.Collins HOU: +53.8 -> +26.9 (-26.9); 10 -> 10
+      T.Higgins CIN: +50.3 -> +25.2 (-25.2); 11 -> 11
+      J.Waddle MIA: +49.0 -> +24.5 (-24.5); 12 -> 12
+      A.Thielen CAR: +48.3 -> +24.1 (-24.1); 13 -> 13
+      M.Evans TB: +45.4 -> +22.7 (-22.7); 14 -> 14
+      K.Allen CHI: +44.1 -> +22.1 (-22.0); 15 -> 16
+    top 10, version 3 | version 4:
+      1. A.St. Brown +107.8 | A.St. Brown +54.0
+      2. A.Brown +79.1 | A.Brown +39.5
+      3. J.Jefferson +72.3 | J.Jefferson +36.2
+      4. J.Chase +70.3 | J.Chase +35.1
+      5. T.Hill +64.4 | T.Hill +32.1
+      6. C.Lamb +61.6 | C.Lamb +30.8
+      7. D.Smith +59.8 | D.Smith +29.9
+      8. P.Nacua +59.2 | P.Nacua +29.9
+      9. T.McLaurin +56.4 | T.McLaurin +28.2
+      10. N.Collins +53.8 | N.Collins +26.9
+
+  TE: 130 players; summed total +721 -> +368
+    biggest rises (points, version 3 -> 4; rank):
+      D.Njoku CLE: -4.6 -> -2.3 (+2.3); 130 -> 130
+      G.Dulcich DEN: -3.3 -> -1.7 (+1.7); 129 -> 129
+      I.Thomas CAR: -2.2 -> -1.1 (+1.1); 128 -> 128
+      I.Smith HOU: -2.0 -> -1.0 (+1.0); 127 -> 127
+      H.Hurst LAC: -1.8 -> -0.9 (+0.9); 126 -> 126
+      H.Bryant LV: -1.7 -> -0.9 (+0.9); 125 -> 125
+      K.Granson IND: -1.4 -> -0.7 (+0.7); 124 -> 123
+      C.Woerner ATL: -1.4 -> -0.7 (+0.7); 123 -> 124
+      M.Pruitt PIT: -0.9 -> -0.5 (+0.5); 122 -> 122
+      J.Ruckert NYJ: -0.8 -> -0.4 (+0.4); 121 -> 121
+      L.Musgrave GB: -0.7 -> -0.4 (+0.4); 120 -> 120
+      L.Farrell JAX: -0.7 -> -0.3 (+0.3); 119 -> 119
+      J.Bates WAS: -0.7 -> -0.3 (+0.3); 118 -> 118
+      N.Vannett TEN: -0.5 -> -0.3 (+0.3); 117 -> 117
+      Co.Heyward PIT: -0.5 -> -0.3 (+0.2); 116 -> 116
+    biggest falls (points, version 3 -> 4; rank):
+      G.Kittle SF: +68.5 -> +34.2 (-34.2); 1 -> 1
+      J.Smith MIA: +43.0 -> +21.5 (-21.5); 2 -> 2
+      M.Andrews BAL: +42.8 -> +21.4 (-21.4); 3 -> 3
+      T.Kelce KC: +38.3 -> +19.2 (-19.2); 4 -> 4
+      T.McBride ARI: +36.4 -> +18.2 (-18.2); 5 -> 5
+      H.Henry NE: +29.5 -> +14.7 (-14.7); 6 -> 7
+      P.Freiermuth PIT: +27.7 -> +13.8 (-13.8); 7 -> 8
+      T.Kraft GB: +27.3 -> +13.7 (-13.6); 8 -> 9
+      S.LaPorta DET: +27.0 -> +13.5 (-13.5); 9 -> 10
+      C.Kmet CHI: +24.2 -> +12.1 (-12.1); 10 -> 11
+      T.Hockenson MIN: +22.9 -> +11.4 (-11.4); 11 -> 12
+      M.Gesicki CIN: +22.6 -> +11.3 (-11.3); 12 -> 13
+      I.Likely BAL: +20.9 -> +10.5 (-10.5); 13 -> 14
+      D.Goedert PHI: +20.2 -> +10.1 (-10.1); 14 -> 15
+      B.Bowers LV: +19.4 -> +9.7 (-9.7); 15 -> 16
+    top 10, version 3 | version 4:
+      1. G.Kittle +68.5 | G.Kittle +34.2
+      2. J.Smith +43.0 | J.Smith +21.5
+      3. M.Andrews +42.8 | M.Andrews +21.4
+      4. T.Kelce +38.3 | T.Kelce +19.2
+      5. T.McBride +36.4 | T.McBride +18.2
+      6. H.Henry +29.5 | T.Hill +17.1
+      7. P.Freiermuth +27.7 | H.Henry +14.7
+      8. T.Kraft +27.3 | P.Freiermuth +13.8
+      9. S.LaPorta +27.0 | T.Kraft +13.7
+      10. C.Kmet +24.2 | S.LaPorta +13.5
+
+  the average value a chance by position, 2024 (weighted by chances): version 3, version 4, and the other reading (not built)
+    qb job, QB: -0.0049, -0.0587, -0.1074
+    receiver job, WR: +0.1431, +0.0716, +0.0231
+    receiver job, TE: +0.1109, +0.0555, +0.0123
+    receiver job, RB: -0.0115, -0.0058, -0.0425
+
+== Check 5: replacement level for the pass jobs (a target, expected points; men under 200 targets thrown / 50 caught in the three seasons before)
+  season | basis | QB (all) | WR (all) | TE (all) | RB (all)
+  2019 | version 4 | -0.021 (+0.069) | +0.017 (+0.087) | +0.045 (+0.083) | -0.027 (+0.003)
+  2019 | season's average off | -0.091 (-0.000) | -0.054 (+0.018) | -0.028 (+0.015) | -0.097 (-0.065)
+  2020 | version 4 | -0.026 (+0.070) | +0.030 (+0.092) | +0.043 (+0.080) | -0.041 (-0.001)
+  2020 | season's average off | -0.095 (-0.000) | -0.039 (+0.022) | -0.025 (+0.011) | -0.109 (-0.071)
+  2021 | version 4 | -0.019 (+0.080) | +0.036 (+0.109) | +0.063 (+0.088) | -0.031 (-0.009)
+  2021 | season's average off | -0.100 (-0.000) | -0.045 (+0.028) | -0.018 (+0.008) | -0.111 (-0.090)
+  2022 | version 4 | +0.002 (+0.073) | +0.009 (+0.102) | +0.017 (+0.077) | -0.024 (-0.015)
+  2022 | season's average off | -0.071 (-0.000) | -0.065 (+0.028) | -0.056 (+0.003) | -0.098 (-0.088)
+  2023 | version 4 | -0.010 (+0.067) | -0.004 (+0.096) | +0.040 (+0.068) | -0.031 (-0.023)
+  2023 | season's average off | -0.076 (+0.000) | -0.072 (+0.029) | -0.027 (+0.002) | -0.099 (-0.090)
+  2024 | version 4 | -0.021 (+0.061) | -0.007 (+0.087) | +0.045 (+0.068) | -0.042 (-0.026)
+  2024 | season's average off | -0.082 (+0.000) | -0.068 (+0.026) | -0.016 (+0.007) | -0.103 (-0.087)
+
+== Gates: check 1 passes, check 2 passes, check 3 FAILS

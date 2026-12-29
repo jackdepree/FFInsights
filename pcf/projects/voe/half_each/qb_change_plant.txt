@@ -1,0 +1,20 @@
+team-seasons with two or more starting quarterbacks, 2017-2024: 159; stints 387; games 2629
+stints by a man with no past value: 74 (409 games)
+
+all: 159 team-seasons, 387 stints (123 team-seasons in 2019-2024)
+  A, a true slope of 0.8 on version 3's gap is found: 100%
+  B, this version against version 3, the true one is found to be better: 12%
+  B, this version against first try, the true one is found to be better: 20%
+  B, first try against version 3, the true one is found to be better: 26%
+
+every starter has a past value: 92 team-seasons, 209 stints (71 team-seasons in 2019-2024)
+  A, a true slope of 0.8 on version 3's gap is found: 99%
+  B, this version against version 3, the true one is found to be better: 11%
+  B, this version against first try, the true one is found to be better: 11%
+  B, first try against version 3, the true one is found to be better: 18%
+
+a starter has none: 67 team-seasons, 178 stints (52 team-seasons in 2019-2024)
+  A, a true slope of 0.8 on version 3's gap is found: 60%
+  B, this version against version 3, the true one is found to be better: 9%
+  B, this version against first try, the true one is found to be better: 7%
+  B, first try against version 3, the true one is found to be better: 12%
