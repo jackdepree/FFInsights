@@ -14,11 +14,12 @@ from sim import draws, run, summary
 N_SETTINGS = 6000
 RANGES = dict(  # (low, high, on a log scale)
     lw=(0.01, 1.0, True),
-    v0=(0.1, 2.0, False),
-    R=(1.0, 2.5, False),
+    v0=(0.1, 3.0, False),
+    R=(1.0, 3.0, False),
     lr=(0.3, 10.0, True),
     k=(0.2, 1.2, False),
     d=(0.1, 0.9, False),
+    ps=(0.05, 1.0, False),
 )
 SCREEN_PLAYS, KEEP_PLAYS = 1000, 10000
 SCREEN_SEED, KEEP_SEED = 11, 12

@@ -15,8 +15,8 @@ LINE_X = [-3.0, -1.5, 0.0, 1.5, 3.0]
 SET_Y = np.array([-2.2, -1.6, -1.4, -1.6, -2.2, -4.5], F)  # where each blocker sets up
 T_MAX = 8.0
 
-# The six searched knobs (RULES.md). Defaults are only a starting point.
-KNOBS = dict(lw=0.15, v0=0.7, R=1.6, lr=2.0, k=0.6, d=0.4)
+# The seven searched knobs (RULES.md). Defaults are only a starting point.
+KNOBS = dict(lw=0.15, v0=0.7, R=1.6, lr=2.0, k=0.6, d=0.4, ps=0.5)
 
 # Everything fixed by hand.
 FIXED = dict(
@@ -65,6 +65,7 @@ def draws(n: int, seed: int) -> dict:
         e_lose=np.cumsum(g.exponential(size=(n, NR, 24)), axis=2).astype(F),
         u_t=g.random(n).astype(F),
         e_esc=g.exponential(size=n).astype(F),
+        u_sack=g.random((n, NR)).astype(F),  # does the rusher who reaches him bring him down
         side=(g.random(n) < 0.5),
     )
 
@@ -235,7 +236,10 @@ def run(
     E_win, E_lose, E_esc = dr["e_win"], dr["e_lose"], dr["e_esc"]
     R, lr, dd_ = K["R"], K["lr"][:, 0], K["d"]
     prim0, helper0 = prim, helper
-    final = dict(t_press=t_press.copy(), t_sack=t_sack.copy(), release=release.copy(),
+    U, ps = dr["u_sack"], K["ps"]
+    missed = np.zeros((n, NR), bool)  # reached the QB and whiffed; he is out of the play
+    t_miss = np.full((n, NR), np.inf, F)
+    final = dict(t_miss=t_miss.copy(), t_press=t_press.copy(), t_sack=t_sack.copy(), release=release.copy(),
                  t_win=t_win_init(n), first=np.full(n, -1))
     frames = [] if record else None
 
@@ -244,17 +248,17 @@ def run(
         t = s * dt
         if not record and s % 4 == 0 and done.sum() > 0.25 * len(done):
             for name, val in (("t_press", t_press), ("t_sack", t_sack), ("release", release),
-                              ("t_win", t_win), ("first", t_reach)):
+                              ("t_win", t_win), ("first", t_reach), ("t_miss", t_miss)):
                 final[name][ids] = val
             keep = ~done
             (ids, rp, rv, bp, bv, qb, qv, pres, pr_i, hl_i, has_h, prim, helper, rate_win,
              rate_lose, push, top_r, acc_r, free, latched, h_latched, stun, cum_w, cum_l, n_lose,
              t_win, t_reach, t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dd_,
-             side) = (x[keep] for x in (
+             side, U, ps, missed, t_miss) = (x[keep] for x in (
                 ids, rp, rv, bp, bv, qb, qv, pres, pr_i, hl_i, has_h, prim, helper, rate_win,
                 rate_lose, push, top_r, acc_r, free, latched, h_latched, stun, cum_w, cum_l,
                 n_lose, t_win, t_reach, t_press, t_sack, release, done, E_win, E_lose, E_esc, R,
-                lr, dd_, side))
+                lr, dd_, side, U, ps, missed, t_miss))
             n = len(ids)
             rows = np.arange(n)[:, None]
         # ---- has anything ended the play? ----
@@ -262,15 +266,18 @@ def run(
         to_qb = qb[:, None] - rp
         dist_q = np.sqrt((to_qb * to_qb).sum(-1))
         live = ~done
-        hit = live & (free & pres & (dist_q < f["sack"])).any(1)
+        reach = live[:, None] & free & pres & ~missed & (dist_q < f["sack"])
+        down = reach & (U < ps)
+        missed |= reach & ~down
+        t_miss = np.where(reach & ~down, t, t_miss).astype(F)
+        hit = down.any(1)
         near = pres & (dist_q < R)
         first = live & near.any(1) & np.isinf(t_press)
         if first.any():
             t_press[first] = t
             t_reach[first] = near[first].argmax(1)
-            release[first] = np.minimum(
-                release[first], t + E_esc[first] / lr[first]
-            )
+            # his timing is gone: he gets rid of it when he can, sooner or later than planned
+            release[first] = t + E_esc[first] / lr[first]
         t_sack[hit] = t
         done |= hit
         if record:
@@ -285,6 +292,7 @@ def run(
                     h_latched=h_latched.copy(),
                     stun=(stun > 0).copy(),
                     done=done.copy(),
+                    missed=missed.copy(),
                 )
             )
         if done.all():
@@ -336,7 +344,7 @@ def run(
         rv_new = _steer(rp, rv, want.astype(F), top_r, acc_r, dt)
         slow = np.where(stun > 0, F(0), push * np.where(h_latched, dd_, F(1)))
         rv = np.where(blocked[..., None], u * slow[..., None], rv_new).astype(F)
-        rv = np.where((~pres | done[:, None])[..., None], 0, rv)
+        rv = np.where((~pres | done[:, None] | missed)[..., None], 0, rv).astype(F)
 
         # Blockers: get between the man and the QB.
         b_goal = bp.copy()
@@ -372,8 +380,18 @@ def run(
         bv = (bv + dv * np.minimum(1.0, acc * dt / mag)[..., None]).astype(F)
         bv = np.where((~used_b[None] | done[:, None])[..., None], 0, bv).astype(F)
 
+        # a free rusher slides round a blocker he is touching instead of running into him
+        gap_b = bp[:, None] - rp[:, :, None]  # n, rusher, blocker, 2
+        gd = np.sqrt((gap_b * gap_b).sum(-1)) + 1e-6
+        near_b = (gd < f["body"] + 0.1) & free[:, :, None]
+        if near_b.any():
+            for b in range(NB):
+                unit_b = gap_b[:, :, b] / gd[:, :, b, None]
+                inward = np.maximum((rv * unit_b).sum(-1), 0) * near_b[:, :, b]
+                rv = (rv - unit_b * inward[..., None]).astype(F)
+
         moving = ~done[:, None, None]
-        rp = rp + np.where(blocked[..., None], rv, (rv0 + rv) / 2) * moving * F(dt)
+        rp = rp + np.where((blocked | missed)[..., None], rv, (rv0 + rv) / 2) * moving * F(dt)
         bp = bp + (bv0 + bv) * moving * F(dt / 2)
 
         # ---- nobody runs through anybody ----
@@ -402,7 +420,7 @@ def run(
         rp, bp = allp[:, :NR], allp[:, NR:]
 
     for name, val in (("t_press", t_press), ("t_sack", t_sack), ("release", release),
-                      ("t_win", t_win), ("first", t_reach)):
+                      ("t_win", t_win), ("first", t_reach), ("t_miss", t_miss)):
         final[name][ids] = val
     t_press, t_sack, release = final["t_press"], final["t_sack"], final["release"]
     t_win, t_reach, prim, helper = final["t_win"], final["first"], prim0, helper0
@@ -415,6 +433,7 @@ def run(
         t_press=t_press,
         first=t_reach,
         t_win=t_win,
+        t_miss=final["t_miss"],
         prim=prim,
         helper=helper,
         traits_r=tr,

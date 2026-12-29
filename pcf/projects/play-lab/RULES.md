@@ -59,6 +59,16 @@ Rates, not per-step chances: each contest has a random "amount of risk to use up
 
 Everything else above is fixed by hand and listed again in RESULTS. If no setting fits, the fixed ones may be changed and listed, as long as no 3-, 5- or 6-man outcome has been opened.
 
+## Changes after the first commit (all before any 3-, 5- or 6-man outcome was opened)
+Each one overrides the text above.
+
+| Change | Why |
+|---|---|
+| A pressured QB's release is now pressure time + the escape wait, sooner **or later** than planned (it could only be sooner) | None of 6,000 settings fit: the closest was 1.34 error bars off, and real pressured plays run long |
+| A free rusher who reaches the QB gets one die: a sack with chance p, otherwise he misses and is out of the play. **p is a seventh knob**, searched 0.05 to 1.0 | With every arrival a sack, a pressured QB could not hold on without sacks far above the real 6% |
+| Search ranges widened: v0 to 3.0 yd/s, R to 3.0 yd | The closest settings sat at the old edges |
+| Contact is made at exactly 1.1 yd however far the step carried the rusher; positions move by the average of the old and new speed; a free rusher slides along a blocker he touches | Halving the step moved pressure by up to 2.5 points, over the 1-point rule |
+
 ## Real numbers
 Regular season dropbacks from play-by-play joined to participation (2025 and 2026 never read). Spikes, kneels, two-point tries and plays wiped out by penalty are out. **A sack counts as a pressure.** Rushers = `number_of_pass_rushers`. The curve uses throws only (not sacks, not scrambles), since time to throw is blank on sacks: pressure rate in the bins under 2.0, 2.0-2.5, 2.5-3.0, 3.0-4.0, 4.0 s and over. The sim's curve is over its plays that weren't sacks (it has no separate scramble).
 
