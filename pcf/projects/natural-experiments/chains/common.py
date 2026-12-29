@@ -212,7 +212,8 @@ def split(p1: np.ndarray, p0: np.ndarray, v: np.ndarray) -> dict:
                 new = {slot[j] for j in s}
                 fs = [f1[i] if i in new else f0[i] for i in range(4)]
                 cond = fs[1] * fs[2] * fs[3]
-                cache[frozenset(s)] = (1 - fs[0]) * (cond * values[:4]).sum() + fs[0] * values[4, 0, 0]
+                thrown = (cond * values[:4]).sum()
+                cache[frozenset(s)] = (1 - fs[0]) * thrown + fs[0] * values[4, 0, 0]
         for j in range(4):
             others = [i for i in range(4) if i != j]
             for r in range(4):

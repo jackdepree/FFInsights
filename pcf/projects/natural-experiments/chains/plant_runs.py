@@ -129,9 +129,8 @@ def main():
             y = dr.fd.to_numpy() + tau * res
 
             def stat(w):
-                return (
-                    slopes(y, x[:, None], dfe, w * dw)[0] - slopes(y, later[:, None], dfe, w * dw)[0]
-                )
+                early = slopes(y, x[:, None], dfe, w * dw)[0]
+                return early - slopes(y, later[:, None], dfe, w * dw)[0]
 
             return stat, dr.g.to_numpy(), np.sign(tau)
 

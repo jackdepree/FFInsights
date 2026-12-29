@@ -1,0 +1,18 @@
+harm, throw minus rest      +0.1061 (+0.0704, +0.1372)
+harm, throw minus away      +0.1453 (+0.1235, +0.1664)
+harm, throw minus decision  +0.1265 (+0.1024, +0.1504)
+
+share of next dropbacks that are hit, by whether this throw was bad (uncatchable):
+same_drive  is_catchable_ball
+0.0         0                    0.1250
+            1                    0.1262
+1.0         0                    0.1422
+            1                    0.1752
+next hit, same drive (40300)       total     -0.1285 (-0.1475, -0.1097)
+next hit, same drive (40300)       decision  -0.0034 (-0.0059, -0.0009)
+next hit, same drive (40300)       throw     -0.0358 (-0.0461, -0.0257)
+next hit, same drive (40300)       rest      -0.0843 (-0.0995, -0.0699)
+next hit, a later drive (12074)    total     +0.0362 (-0.0444, +0.1144)
+next hit, a later drive (12074)    decision  +0.0494 (+0.0094, +0.0927)
+next hit, a later drive (12074)    throw     -0.0008 (-0.0321, +0.0323)
+next hit, a later drive (12074)    rest      -0.0196 (-0.0863, +0.0401)

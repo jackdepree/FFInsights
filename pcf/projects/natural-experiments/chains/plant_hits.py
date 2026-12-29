@@ -5,7 +5,7 @@ Nothing here reads how real hits go with any outcome.
 
 import numpy as np
 import pandas as pd
-from common import Chain, Z90, boot, controls, throws
+from common import Z90, Chain, boot, controls, throws
 
 DRAWS = 200
 WORLDS = {"throw world": (-0.15, -0.05), "decision world": (-0.08, -0.15), "nothing": (0.0, 0.0)}
