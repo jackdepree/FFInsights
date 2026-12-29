@@ -40,6 +40,8 @@
 
 Logged as **H413** (the order) and **H414** (the tell). The CEO's confidence, 2026-12-28, before any test: "H413; 10%. H414; 30%." The four teams' numbers haven't been looked up.
 
+**Closed:** H413 and H414 are both **Unclear (can't see it)**, closed as proposed 2026-12-29 (W39) after the CEO's next reply: "Yes retry half each with the average qb set back to zero. What should we work on next?". Results: [`RUSH_RESULTS.md`](RUSH_RESULTS.md).
+
 **What the data can pick out:**
 - **Slot corner: only partly.** Depth charts name a nickel corner for 0 teams in 2016, 7 in 2021 and 17 in 2024. The stand-in is the corner who comes on when a third one does. Who covered whom on a play isn't in free data; the side, depth and middle of the field of each throw are.
 - **3.5+ seconds in a clean pocket:** time to throw is there for passes, 99% filled in 2022-2024. It is blank on nearly all sacks, so this reads throws only.
