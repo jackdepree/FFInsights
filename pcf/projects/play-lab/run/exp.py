@@ -1,4 +1,5 @@
-"""Experiments A and B on every kept setting. Run: python exp.py a   (or b). Writes exp_a.txt / exp_b.txt and .json."""
+"""Experiments A and B on every kept setting. Run: python exp.py a   (or b). Writes exp_a.txt / exp_b.txt and .json.
+``python exp.py b 8602`` repeats on other plays and writes exp_b_8602.*."""
 
 from __future__ import annotations
 
@@ -73,13 +74,15 @@ def steps_b(res: dict, outcome: str) -> dict:
     return out
 
 
-def main(which: str) -> None:
+def main(which: str, seed: int | None = None) -> None:
+    tag = f"{which}_{seed}" if seed else which
+    seed = seed or (8600 if which == "a" else 8601)
     kept = json.loads((HERE / "search_kept.json").read_text())
     sets = {0: search.NOW} | {int(k): kept["settings"][k] for k in map(str, kept["kept"])}
     jobs, keys = [], []
     for k, setting in sets.items():
         for name, (add, kind, box) in conditions(which, setting).items():
-            jobs.append((k, setting, 8600 if which == "a" else 8601, N, add, kind, box))
+            jobs.append((k, setting, seed, N, add, kind, box))
             keys.append((k, name))
     with Pool(4) as pool:
         got = dict(zip(keys, pool.map(swap.condition, jobs, chunksize=1), strict=True))
@@ -87,11 +90,11 @@ def main(which: str) -> None:
     res = {k: {name: got[k, name] for name in conditions(which, sets[k])} for k in sets}
     out = {o: {k: steps(res[k], o) for k in sets} for o in ("yards", "success")}
     base = {o: {k: value(res[k]["base"], o) for k in sets} for o in ("yards", "success")}
-    (HERE / f"exp_{which}.json").write_text(json.dumps(dict(steps=out, base=base)))
-    report(which, sets, res, out, base, kept["kept"])
+    (HERE / f"exp_{tag}.json").write_text(json.dumps(dict(steps=out, base=base)))
+    report(which, tag, sets, res, out, base, kept["kept"])
 
 
-def report(which: str, sets: dict, res: dict, out: dict, base: dict, kept: list) -> None:
+def report(which: str, tag: str, sets: dict, res: dict, out: dict, base: dict, kept: list) -> None:
     lines = [f"experiment {which.upper()}: {N} plays a condition, {len(kept)} kept settings and the lab now. About the lab only.",
              f"base: lab now {base['yards'][0]:.2f} yd, {base['success'][0]:.1f}% of 4+; kept median "
              f"{median(base['yards'][k] for k in kept):.2f} yd, {median(base['success'][k] for k in kept):.1f}%"]
@@ -114,9 +117,9 @@ def report(which: str, sets: dict, res: dict, out: dict, base: dict, kept: list)
             d = [p[2] - q[2] for p, q in zip(res[0][x], res[0][y], strict=True)]
             lines.append(f"noise, lab now, {name}: standard error {stdev(d) / sqrt(len(d)) / (2 if name == 'line' else 1):.2f} yd")
     text = "\n".join(lines) + "\n"
-    (HERE / f"exp_{which}.txt").write_text(text, encoding="utf-8", newline="\n")
+    (HERE / f"exp_{tag}.txt").write_text(text, encoding="utf-8", newline="\n")
     print(text)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None)
