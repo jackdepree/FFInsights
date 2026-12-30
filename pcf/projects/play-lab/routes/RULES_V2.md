@@ -111,3 +111,62 @@ Drag catch fell 77.8 to 61.6% (I1899 met) and drag breakups plus interceptions r
 
 ## The one search (written before it runs)
 Version 1's six knobs, version 1's ranges, all three switches on, against the 12 targets. 500 random settings (600 plays a route), 400 near the best 40 (1,500 plays), the best 40 re-run (8,000 plays). A setting fits if all 12 are within two error bars. Smaller than version 1's search, to stay short of heavy runs.
+
+# Version 2.1 (rules and odds written before any of its code)
+
+The strategy chat held version 2's page: its faults would decide the CEO's grades. Three fixes and one fairer comparison, each a switch on top of version 2, which replays exactly without them. The receiver's jog on slants and quick outs stays as it is; it is only traced. Round two for man coverage: if neither headline number moves clearly (below), we stop.
+
+## Switch `SIT`: the off corner drives on the break
+
+| Part | Rule | Where the number comes from |
+|---|---|---|
+| **What they see** | The receiver as they were one reaction ago (version 1's read: good, neutral or poor) | Version 1 |
+| **A break is** | The receiver, as seen, heading more than 31 degrees off straight upfield (sideways speed over 0.6 of upfield speed, moving at 1 yard a second or more), or no longer going upfield (under 1 yard a second after 0.8 s) | Hand |
+| **What they do** | From then on they stop giving ground and run at the receiver's hip spot. Before it, they backpedal as before | Version 2's hip spot |
+
+This also fixes a fault found in the code: a slant runs at exactly 45 degrees, so the old test (sideways more than upfield) never saw it.
+
+## Switch `STAY`: the press corner feels the receiver stop
+
+| Part | Rule | Where the number comes from |
+|---|---|---|
+| **When** | Press corners only, while within 1.5 yards of the receiver and level with them or over the top | Version 2's arm's reach |
+| **What** | They will not run upfield faster than the receiver is running **now** (hands on, so no reaction delay). Sideways is unchanged | Hand |
+
+## Switch `FACE`: who can see the ball
+
+| Part | Rule | Where the number comes from |
+|---|---|---|
+| **Trailing** | The corner is between the receiver and the line: more than 0.5 yards shallower. A trailing corner never looks back | The task; 0.5 is version 2's |
+| **Otherwise they see the ball if** | they are within 1.5 yards, **or** they are facing the quarterback: still backpedalling, moving under 2 yards a second, or moving toward the quarterback's side of them | 1.5 is version 2's; 2 is hand |
+| **When** | Decided once, when the ball can first be seen, as in version 2 | Version 2 |
+
+## Which lab plays count as thrown
+
+Real throws went to receivers the quarterback liked; the lab throws every time. **Rule:** the quarterback has two looks at the same route and throws to the more open one. Lab play *i* is paired with play *i + n/2* of the same setting, and the one with the larger gap to the nearest defender **at the moment of release** is thrown. Half the plays count. There is no number in it to tune. It reads nothing from after the release. Gates and the search are shown with and without it; **the verdict below is on the thrown plays**, fixed now.
+
+## What counts as fixed, and as moved
+
+| Fault | Fixed when (closest setting of the 2.1 search) |
+|---|---|
+| Off corner backs up for ever | On hitch, quick out and slant, off corners are a median of 2.5 yards or less deeper than the receiver at arrival |
+| Press corner runs past a hitch | Median of how far they get beyond the receiver's deepest point is 1.5 yards or less |
+| Trailing is wrong | True by the rule; a test holds it |
+
+**Man coverage moves clearly** if the search's closest worst miss is 4.4 error bars or less (version 2: 5.4), **or** the lab's slant breakups exceed its quick out breakups by 3 points or more (version 2: −0.8; real: +10.3). If neither, no third round.
+
+## The search
+Version 2's, unchanged in size and ranges, with all six switches on, once with every play counted and once with thrown plays only.
+
+## Bets (I1901, a setting fits all 12: 10%)
+
+| Idea | Claim | Odds | Middle and 80% range |
+|---|---|---|---|
+| I1902 | `SIT`: off corners end 2.5 yards or less deeper than the receiver on a slant (median) | 80% | 1.2 yd (0 to 3) |
+| I1903 | `STAY`: the press corner gets 1.5 yards or less beyond a hitch (median) | 70% | 1.0 yd (0.3 to 2.5) |
+| I1904 | `SIT` takes 0.5 yards or more off the gap at arrival (default knobs, four routes) | 70% | falls 0.7 yd (0.2 to 1.4) |
+| I1905 | `FACE` adds 2 points or more of breakups (default knobs, four routes) | 55% | +2.5 points (−1 to 7) |
+| I1906 | At the closest setting, slant breakups exceed quick out breakups by 3 points or more | 30% | +1 point (−3 to +7) |
+| I1907 | The closest worst miss is 4.4 bars or less | 40% | 4.7 bars (3 to 6) |
+| I1908 | The thrown rule raises catches by 3 points or more (default knobs, four routes) | 70% | +4 points (1.5 to 7) |
+| I1909 | The jog is forced by real throw time against real catch depth, not by how the route is drawn | 70% | not a size |
