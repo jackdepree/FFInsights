@@ -2,3 +2,5 @@
 
 Game: 2025_w14_PHI_LAC (sealed, later game). Runner: Omarion Hampton, LAC offense. Rows match the CSV.
 
+1. First quarter, 10 minutes, 10 seconds remaining, first down. Amari Hampton gets the ball 1.20 seconds after the snap. This is a toss, so he didn't get the handoff. Hampton passes the line of scrimmage 3.13 seconds after the snap. The entire defensive line gets slowed down around the middle of the field. They're all moving to the left side of the field from the offense point of view because that's where Hampton was tossed the ball. Hampton is basically untouched until about 5 yards down the field. Number 39 and number 32 of the Philadelphia Eagles are trying to catch up to him from the middle of the field. Right now, I'm looking at it. He's 2 yards past the line of scrimmage, and he has about 5 yards between him and any other defender near him. Number 15, I think that's Ladd McConkey, is doing a good job blocking around the first down marker, 10 yards down the field. And Hampton doesn't get touched until 9 yards past the line of scrimmage where he gets bumped out of bounds.
+
