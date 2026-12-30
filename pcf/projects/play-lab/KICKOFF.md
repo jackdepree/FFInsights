@@ -60,6 +60,13 @@ Python and NumPy, already installed. Rust would run faster, but a pocket of ten 
 
 **Why the pocket first:** fewest men and simplest jobs, the most real numbers to check against, and it is where our real-data methods just hit a wall (nobody could split a sack between the line and the play caller, F1785 to F1788 and [`voe/sack_share/RESULTS.md`](../voe/sack_share/RESULTS.md)).
 
+## What's next (the CEO, 2026-12-29: "Then start the session to continue the play lab improvements and expansion.")
+A second session, in its own branch cut from the pocket's, does two things in this order:
+1. **Expansion, step 3's first piece:** one receiver against one defensive back. It doesn't need the pocket's result.
+2. **Improvement, version 1.3:** the quarterback reacts to a free rusher ([`QB_UNDER_PRESSURE.md`](QB_UNDER_PRESSURE.md)), once version 1.2's final settings and scores are committed.
+
+The pocket's session keeps version 1.2: its scores and 20 plays. Step 2 (the causal exam) comes after.
+
 ## The case against
 - Rules we wrote can only give back what we put in. "The lab says the tackle matters most" is about our rules until a real number we didn't tune agrees.
 - It can look right and be wrong inside. That is why step 1 is judged on numbers it wasn't tuned to.
