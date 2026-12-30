@@ -54,3 +54,16 @@ All 24 charted runs matched the play-by-play, with clocks within three seconds. 
 
 ## What stays unopened
 These rows are now for building. The stage 4 test in [`CAUSAL_MAP.md`](CAUSAL_MAP.md) uses the same table for **2025 Weeks 1-16**, leaving out the CEO's game. Nobody opens it before the lab is frozen.
+
+## What one more man in the box costs (2026-12-30, [`box_cost.py`](box_cost.py))
+31,328 non-quarterback runs, 2021-2024, 40+ yards of field, boxes of 6 to 8. Change for each extra man, 90% range by game.
+
+| Held fixed | Yards | Yards, counting no more than 5 | Stuffed (0 or less), points |
+|---|---|---|---|
+| Nothing | -0.29 (-0.37 to -0.20) | -0.22 (-0.25 to -0.19) | +2.6 (2.2 to 3.1) |
+| Extra blockers on the field | -0.27 (-0.37 to -0.18) | -0.22 (-0.25 to -0.18) | +2.8 (2.3 to 3.4) |
+| And down, distance, field, score, shotgun | -0.25 (-0.35 to -0.15) | -0.18 (-0.22 to -0.15) | +2.2 (1.6 to 2.7) |
+| And both teams that season | -0.26 (-0.37 to -0.15) | -0.17 (-0.20 to -0.13) | +2.0 (1.4 to 2.5) |
+
+- **The running lab's 2 yards is wrong**, and who loads the box and when doesn't explain the gap.
+- **Still not a pure cause:** a defense also moves a man in for reasons the plays don't show, and the offense can change the call at the line.
