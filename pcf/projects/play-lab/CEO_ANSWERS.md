@@ -12,3 +12,17 @@
 | When does the corner look for the ball in man? | Only once hip to hip with the receiver. If he trails, he never looks and plays the receiver's hands | Routes version 2 (it had him watching until the last half second in every case) |
 
 **Still open:** can a blocker recover and pick up a man he missed at the snap; what usually stops a drag against man coverage.
+
+## Running plays (2026-12-30)
+
+Pasted by the CEO in answer to three questions. **Supplied by the CEO, not measured in our data.** Used in the [running-play brief](RUN_BRIEF.md).
+
+| Question | Answer |
+|---|---|
+| How long does a back wait? | Commits about 2.75 to 3.0 s after the snap (1.2 to 1.8 s after the handoff). He presses the line at 75-80% speed so defenders declare, then cuts. Gap runs: almost at once behind the puller. Zone: 2-3 pressing steps, then upfield |
+| A linebacker fills the hole | **Cut back:** most common on zone, when he over-runs the play. **Lower the shoulder:** short yardage, gap runs, or a square fill; saves 2-4 yards. **Bounce outside:** last resort, rarely works inside |
+| Blocking when the back reaches the line | Front-side linemen moved 1 to 3 yards; a double team 1.5 to 2, or a sealed hip. The climbing lineman meets the linebacker 3 to 4 yards past the line |
+
+**One conflict, read by Claude:** the text gives 2.8 to 3.2 s "from handoff to crossing the line". With a commit at 2.75 to 3.0 s after the snap, that only fits if it is counted from the snap. The lab uses it that way until the CEO says otherwise.
+
+**Still open:** what a back reads first on an inside run.
