@@ -1,13 +1,16 @@
 """A copy of ../explore/sim3.py for the blitz fix. Version 1.2's own file is left as it was.
 
-Two added arguments, both for tests: ``start`` moves a rusher's starting spot, ``ghost`` lets one pass
-through every body. With neither, this is sim3 (test_sim4.py checks it).
+Added arguments: ``lane`` turns on the blitz fix (lane.py); for tests, ``start`` moves a rusher's
+starting spot and ``ghost`` lets one pass through every body. With none of them this is sim3
+(test_sim4.py checks it). Extra outputs: ``depth`` (yards behind the line at a sack), ``switches``
+and ``free_man`` (lane changes, and who was ever free).
 """
 
 from __future__ import annotations
 
 import numpy as np
 import sim
+from lane import aim
 from sim import (
     FIXED,
     LINE_X,
@@ -97,6 +100,7 @@ def run(
     record: bool = False,
     start: dict | None = None,
     ghost: tuple = (),
+    lane: bool = False,
 ) -> dict:
     """Simulate len(dr['u_t']) dropbacks. Same arguments and outputs as ``sim.run``."""
     f, g = FIXED, FIX2
@@ -194,7 +198,14 @@ def run(
     R, lr, dbl_k = K["R"], K["lr"][:, 0], K["d"]
     U, ps = dr["u_sack"], K["ps"]
     prim0, helper0 = prim, helper
-    keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean")
+    sack_y = np.full(n, np.nan, F)
+    held = np.full((n, NR), np.nan, F)
+    switches = np.zeros((n, NR), int)
+    free_man = np.zeros((n, NR), bool)
+    keep_names = (
+        "t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean",
+        "sack_y", "switches", "free_man",
+    )
     final = dict(
         t_press=t_press.copy(),
         t_sack=t_sack.copy(),
@@ -203,6 +214,9 @@ def run(
         first_r=first_r.copy(),
         t_miss=t_miss.copy(),
         clean=clean.copy(),
+        sack_y=sack_y.copy(),
+        switches=switches.copy(),
+        free_man=free_man.copy(),
     )
     frames = [] if record else None
 
@@ -210,18 +224,18 @@ def run(
     for s in range(steps + 1):
         t = s * dt
         if not record and s % 4 == 0 and done.sum() > 0.25 * len(done):
-            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean)
+            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, sack_y, switches, free_man)
             for name, val in zip(keep_names, now, strict=True):
                 final[name][ids] = val
             keep = ~done
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, sack_y, held, switches, free_man) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean))
+                t_miss, seen, loose0, quick, touched, clean, sack_y, held, switches, free_man))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -244,6 +258,7 @@ def run(
             clean[first] = ~touched[first, first_r[first]]
             release[first] = t + E_esc[first] / lr[first]
         t_sack[hit] = t
+        sack_y[hit] = -qb[hit, 1]
         done |= hit
         if record:
             frames.append(
@@ -313,6 +328,17 @@ def run(
         if ghost:  # a test: nothing to steer around
             turn[:, list(ghost)] = 0
         go = _unit(u + perp * np.clip(turn, -1.5, 1.5)[..., None]) * top[:, :NR, None]
+        if lane:  # a free man heads for a clear way through
+            row, who = np.nonzero((free | loose0) & pres & ~missed & live[:, None])
+            if len(row):
+                on_field = np.repeat(here[None, : NR + NB], len(row), 0)
+                on_field[np.arange(len(row)), who] = False
+                spot, held[row, who], changed = aim(
+                    pos[row, who], pos[row, : NR + NB], on_field, qb[row], held[row, who]
+                )
+                go[row, who] = _unit(spot - pos[row, who]) * top[row, who][:, None]
+                switches[row, who] += changed
+                free_man[row, who] = True
         slow = np.where(stun > 0, F(0), push * np.where(h_latched, dbl_k, F(1)))
         want[:, :NR] = np.where(blocked[..., None], u * slow[..., None], go)
         want[:, :NR] *= (pres & ~missed)[..., None]
@@ -412,7 +438,7 @@ def run(
         pos = pos + (old + new) * F(dt / 2)
         vel = new
 
-    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean)
+    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, sack_y, switches, free_man)
     for name, val in zip(keep_names, now, strict=True):
         final[name][ids] = val
     t_press, t_sack = final["t_press"], final["t_sack"]
@@ -427,6 +453,9 @@ def run(
         t_win=final["t_win"],
         t_miss=final["t_miss"],
         unblocked=final["clean"],
+        depth=final["sack_y"],
+        switches=final["switches"],
+        free_man=final["free_man"],
         prim=prim0,
         helper=helper0,
         traits_r=tr,

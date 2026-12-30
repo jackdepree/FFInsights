@@ -7,6 +7,7 @@ within pressure range of the QB, with the throw held back so nothing cuts the pl
 from __future__ import annotations
 
 import json
+import sys
 
 import numpy as np
 import sim3
@@ -31,15 +32,17 @@ def forced(n_rush, dr, bust):
 
 
 def main() -> None:
+    lane = "--lane" in sys.argv
     sim4._unblocked = forced
     kept = json.loads((OUT.parent / "play_lab_next" / "pocket" / "kept3.json").read_text())
     q = np.array([8.0], np.float32)
     dr = sim3.draws(N, 3)
     for label, kw in CASES.items():
-        med, early, never = [], [], []
+        med, early, never, swaps = [], [], [], []
         for knobs in [kept[i] for i in range(0, len(kept), 12)]:
             k = {**knobs, "lr": 1e-6, "ps": 0.0}  # play on: no throw, no sack
-            o = sim4.run(5, dr, q, k, record=True, **kw)
+            o = sim4.run(5, dr, q, k, record=True, lane=lane, **kw)
+            swaps.append(o["switches"][:, LB].mean())
             t = np.array([f["t"] for f in o["frames"]])
             near = np.stack(
                 [np.linalg.norm(f["r"][:, LB] - f["q"], axis=-1) < k["R"] for f in o["frames"]]
@@ -51,6 +54,7 @@ def main() -> None:
         print(
             f"{label:48} median arrival {np.median(med):.2f}s (settings {min(med):.2f}-{max(med):.2f})"
             f" | under 2.5s {100 * np.median(early):3.0f}% | never {100 * np.median(never):3.0f}%"
+            f" | lane changes {np.median(swaps):.2f}"
         )
 
 

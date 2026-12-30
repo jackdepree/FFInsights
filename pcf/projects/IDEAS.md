@@ -368,6 +368,7 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 
 | # | Idea | Result |
 |---|---|---|
+| I1817 | `project` `method` **With a lane rule alone, a free linebacker in the pocket sim reaches the QB in a median under 2.5 s** | **Failed** (2026-12-29, F1863): 3.05 s, from 4.60 (odds 65%), [`play-lab/blitz/RESULTS_BLITZ.md`](play-lab/blitz/RESULTS_BLITZ.md) |
 | I1810 | `project` `method` **Some one-on-one setting fits all eight man-coverage numbers** | **Failed** (2026-12-29, F1860): none of about 6,500, closest 3.5 error bars (odds 60%), [`play-lab/routes/RESULTS.md`](play-lab/routes/RESULTS.md) |
 | I1751 | `project` `method` **The sim beats both plain rules on 3/5/6 pressure rate** | **Failed** (2026-12-29, F1800): average miss 2.1 points against the line's 1.3, a tie, so the line wins (odds 25%), [`play-lab/RESULTS.md`](play-lab/RESULTS.md) |
 | I1752 | `project` `method` **It beats both on sack rate** | **Failed** (2026-12-29, F1800): 0.6 against 0.1, a tie (odds 25%), [`play-lab/RESULTS.md`](play-lab/RESULTS.md) |

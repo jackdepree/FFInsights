@@ -1,0 +1,5 @@
+as version 1.2 (2.2 wide, 4.5 deep)              median arrival 3.05s (settings 2.40-5.15) | under 2.5s   1% | never   8% | lane changes 4.32
+walked up (2.2 wide, at the line)                median arrival 5.10s (settings 4.25-inf) | under 2.5s   0% | never  14% | lane changes 4.77
+from depth, off the edge (5.8 wide, 4.5 deep)    median arrival 2.15s (settings 2.00-2.25) | under 2.5s  99% | never   0% | lane changes 2.19
+walked up off the edge (5.8 wide)                median arrival 1.70s (settings 1.60-1.85) | under 2.5s 100% | never   0% | lane changes 1.18
+as 1.2, but no body can stop him                 median arrival 1.85s (settings 1.75-2.05) | under 2.5s 100% | never   0% | lane changes 3.87
