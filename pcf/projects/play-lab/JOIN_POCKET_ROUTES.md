@@ -12,6 +12,14 @@
 
 The receivers lab sprints its routes, so its quick out is thrown at about 0.5 s against a real 2.0 (round three's `SETTLE` changes routes; the clock is not yet re-measured). **The join is not worth running until the throw time by route is near real:** hitch 2.3, quick out 2.0, slant 1.9, drag 2.7, go 2.5 s.
 
+**With version 1.9 (the choice under pressure), the pocket overrules like this:** at first pressure the quarterback picks one of four things, and the receivers must answer each.
+| Choice | What the receivers lab must give |
+|---|---|
+| Throw early (`quick` s later) | A route that can be thrown to before its break: the hot read. **This lab has one route per play, so the early throw goes to it, ready or not** |
+| Step or slide, then throw | The same route, from the new spot |
+| Bail | A throwaway or a run; no route needed until the scramble drill exists |
+| Holds | The planned route time, or a later one |
+
 ## What passes between them
 | From | To | What, per play | Exists today? |
 |---|---|---|---|
