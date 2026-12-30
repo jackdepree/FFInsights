@@ -248,3 +248,29 @@ def test_a_free_man_sees_the_back_and_a_blocked_one_need_not(monkeypatch):
     play.lost["NT"] = (0.0, -7.0, 0.0, 0.0)
     tackle.on = ["C"]
     assert play._sees_back(tackle) == (0.0, -7.0, 0.0, 0.0)
+
+
+def test_a_swap_of_nothing_changes_nothing():
+    import search
+    import swap
+
+    zero = {m: 0.0 for m in world.LINEMEN}
+    for i in range(24):
+        assert swap.replay(search.NOW, 5, i) == swap.replay(search.NOW, 5, i, add=zero)
+
+
+def test_a_swap_moves_no_other_dice():
+    import swap
+
+    a, b = swap.dice_for(5, 3), swap.dice_for(5, 3, {"LG": 1.0})
+    assert abs(b["strength"]["LG"] - a["strength"]["LG"] - 1.0) < 1e-12
+    b["strength"]["LG"] = a["strength"]["LG"]
+    assert a == b
+
+
+def test_strength_for_a_man_off_the_field_changes_no_play():
+    import search
+    import swap
+
+    for i in range(0, 24, 3):  # boxes of 6: there is no middle linebacker
+        assert swap.replay(search.NOW, 5, i) == swap.replay(search.NOW, 5, i, add={"MLB": 3.0})
