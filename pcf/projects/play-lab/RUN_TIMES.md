@@ -7,7 +7,7 @@
 ## What to watch
 - Every handoff to a running back in one game, both teams, in order. Not highlights: they are all good runs.
 - Skip quarterback runs, kneels, and runs where the camera is late.
-- Any 2023 or 2024 game. Nothing from 2025 Week 17 on, or from 2026: those are locked away for final tests.
+- Any game from 2023, 2024 or 2025 Weeks 1-16. Nothing from 2025 Week 17 on, or from 2026: those are locked away for final tests.
 - Two games is plenty. The first builds the lab. The second is kept unopened to test it.
 
 ## What to say for each run
