@@ -43,3 +43,14 @@ The table above called the running lab ready to use. It isn't.
 - **The lesson for every lab:** check each group by itself, not only the total or an average slope. Bars ask for each step.
 - **Pass rush:** nine settings frozen as 1.0, but weak: pressure on throws at 2 to 2.5 s is 35% against a real 12%, and five rushers bring less pressure than four.
 - **Coverage (12 players):** five receivers against seven defenders run and throw, but catches are 85% against 67%; go routes run past the deep safety.
+
+## Stopping point (Claude, 2026-12-30; the CEO can veto it)
+Each lab gets **one more round**, then building stops and the CEO sees what we have. No lab gets another rule without a reason from their eye or from a real number.
+
+| Lab | Last round | If it misses |
+|---|---|---|
+| Runs | Linebacker width in a box of 6 as a setting, searched together with the chance a defender misses (at most 40%) | It stays a testing ground for the tool. No claim about box counts or lanes |
+| Pass rush | The same freeze rule on 1.9's settings, which a design mistake left out. The pool changed after a result was seen, so it is re-run on fresh plays and marked | The better set stands, misses written down. No blitz questions |
+| Coverage | The quarterback's choice: 43% of throws go 20+ yards against about 10% | Its page is graded as it is |
+
+**What a real check already says:** backs on the same team and season differ by about 1 point in success rate (0 to 3), 2021-2024. The lab's two made-up backs differ by 34, so it can't say what reading the lane is worth.
