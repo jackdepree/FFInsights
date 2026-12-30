@@ -11,6 +11,7 @@ import shape3 as h3
 import shape4 as h4
 import shape5 as h5
 import shape6 as h6
+import shape7 as h7
 import sim
 from sim import (
     FIXED,
@@ -228,7 +229,12 @@ def run(
     AFTER = "after" in on
     planted = np.zeros((n, NR), bool)  # has planted and turned, once
     plant = np.zeros((n, NR), F)  # s the foot has been down
-    keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap", "t_esc")
+    COST, COUNTER = "cost" in on, "counter" in on
+    through = np.zeros((n, NR), F)  # until when getting through a block still slows him
+    lane_t = np.zeros((n, NR), F)  # s the inside has been open
+    t_counter = np.full((n, NR), np.inf, F)
+    quick_all = quick.copy()
+    keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap", "t_esc", "t_counter")
     final = dict(
         t_press=t_press.copy(),
         t_sack=t_sack.copy(),
@@ -240,6 +246,7 @@ def run(
         miss_at=miss_at.copy(),
         back_gap=back_gap.copy(),
         t_esc=t_esc.copy(),
+        t_counter=t_counter.copy(),
     )
     frames = [] if record else None
 
@@ -247,18 +254,18 @@ def run(
     for s in range(steps + 1):
         t = s * dt
         if not record and s % 4 == 0 and done.sum() > 0.25 * len(done):
-            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc)
+            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc, t_counter)
             for name, val in zip(keep_names, now, strict=True):
                 final[name][ids] = val
             keep = ~done
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant))
+                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -336,6 +343,7 @@ def run(
         beat = met & quick  # first contact, and he is through
         free |= beat
         t_win = np.where(beat, t, t_win)
+        through = np.where(beat, t + h7.THROUGH_FOR, through).astype(F)
         latched |= met & ~beat
         d_hl = bp[rows, hl_i] - rp
         near_h = (d_hl * d_hl).sum(-1) < (f["engage"] + 0.1) ** 2
@@ -366,6 +374,20 @@ def run(
         t_win = np.where(win, t, t_win)
         latched &= ~win
         h_latched &= ~win
+        through = np.where(win, t + h7.THROUGH_FOR, through).astype(F)
+        if COUNTER and t >= h7.CUT_AFTER:  # the blocker has set wide and left the inside
+            open_ = (kinds == 0) & latched & ~h_latched & ~free & live[:, None] & (dist_q < h7.CUT_NEAR)
+            open_ &= rp[..., 1] >= qb[:, None, 1] + h7.CUT_FRONT
+            open_ &= sign * (bp[rows, pr_i][..., 0] - rp[..., 0]) >= h7.CUT_WIDE
+            open_ &= h7.lane_clear(rp, qb, bp, pr_i, used_b)
+            lane_t = np.where(open_, lane_t + dt, 0).astype(F)
+            cut = open_ & (lane_t >= h7.CUT_FOR - 1e-6)
+            free |= cut
+            t_win = np.where(cut, t, t_win)
+            t_counter = np.where(cut, t, t_counter).astype(F)
+            latched &= ~cut
+            path = np.where(cut, 0, path)
+            through = np.where(cut, t + h7.THROUGH_FOR, through).astype(F)
         if TURN:  # carried behind him, he turns back and the blocker cannot turn with him
             back_in = (latched | h_latched) & ~free & (path == 1) & live[:, None]
             back_in &= rp[..., 1] <= qb[:, None, 1] - turn_at
@@ -434,6 +456,12 @@ def run(
             aim = np.where(outside[..., None], qb[:, None], spot_).astype(F)
             contain = _unit(aim - rp) * top[:, :NR, None]
             want[:, :NR] = np.where(his_side[..., None], contain, want[:, :NR])
+        if COST:  # getting through a block slows him, and he gathers himself near the QB
+            unheld_c = pres & ~((latched | h_latched) & ~free)
+            cap_r = np.where(unheld_c, h7.gather_cap(dist_q), np.inf)
+            cap_r = np.where(t < through - 1e-6, np.minimum(cap_r, h7.THROUGH_SPEED), cap_r)
+            sp_c = np.sqrt((want[:, :NR] ** 2).sum(-1)) + 1e-9
+            want[:, :NR] *= np.minimum(1, cap_r / sp_c)[..., None].astype(F)
         want[:, :NR] *= (pres & ~missed & ~gone)[..., None]
 
         b_goal = np.zeros_like(bp)
@@ -619,7 +647,7 @@ def run(
         pos = pos + (old + new) * F(dt / 2)
         vel = new
 
-    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc)
+    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc, t_counter)
     for name, val in zip(keep_names, now, strict=True):
         final[name][ids] = val
     t_press, t_sack = final["t_press"], final["t_sack"]
@@ -635,6 +663,8 @@ def run(
         t_miss=final["t_miss"],
         unblocked=final["clean"],
         t_esc=final["t_esc"],
+        t_counter=final["t_counter"],
+        quick=quick_all,
         miss_at=final["miss_at"],
         back_gap=final["back_gap"],
         loose0=loose0_all,
