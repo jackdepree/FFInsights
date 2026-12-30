@@ -1,3 +1,100 @@
+# Version 1.2: combine speeds and missed blocks (2026-12-29)
+
+**Rules and bets:** [`RULES_V3.md`](RULES_V3.md) · **Code:** `explore/sim3.py`, `search3.py`, `props3.py`, `off3.py`, `ravens.py`, `freeman.py` · **Watch it:** [`explore/viewer3.html`](explore/viewer3.html)
+
+## In short
+- **It fits four-man rushes and fails the blitz.** With 5 and 6 rushers the lab pressures 28% and 27% of dropbacks against a real 37% and 43%. Over 3, 5 and 6 rushers the average pressure miss is **9.0 points**, against 2.1 for version 1 and 1.3 for a straight line in the number of rushers. This limits both fresh scores below, which use each defense's real mix of rushers.
+- **Four-man fit:** 205 settings match all ten numbers within two error bars, with pressure under 2.0 s above 2%. 26 fail the step check (limit 41), so **179 are final**.
+- **Ravens 2023 (60 sacks): the plain rule wins clearly.** Lab gap 0.48 s, copying the Commanders 0.12 s.
+- **Broncos 2025 (63 sacks): the plain rule holds.** Lab 0.34 s, plain 0.28 s, a tie.
+- **`bust` (a missed block) is what creates quick pressure.** `snap` (an instant interior win) is not needed: drop it next time (a tie goes to the simpler version).
+
+## The two new knobs, switched off
+20 closest settings, 10,000 plays. Pressure under 2.0 s is on throws; real is 5.6%.
+
+| Case | Under 2.0 s, closest (middle of 20) | Worst miss, closest (middle), error bars | Still fit |
+|---|---|---|---|
+| As fitted | 7.6% (7.7%) | 0.8 (1.2) | 20 of 20 |
+| `bust` off | 0.0% (0.0%) | 4.4 (5.7) | 0 |
+| `snap` off | 7.6% (6.8%) | 0.8 (1.2) | 20 |
+| Both off | 0.0% (0.0%) | 4.4 (5.8) | 0 |
+
+All 205 fitting settings use `bust` (middle 0.18); 41% have `snap` under 0.01. So combine speeds alone do not give quick pressure.
+
+**The closest setting** (real is without throws behind the line):
+
+| | Pressure | Sack | <2.0 s | 2.0-2.5 | 2.5-3.0 | 3.0-4.0 | 4.0+ |
+|---|---|---|---|---|---|---|---|
+| Real | 29.0 | 7.5 | 5.6 | 11.9 | 19.3 | 27.9 | 62.1 |
+| Lab | 28.2 | 8.0 | 7.6 | 12.4 | 16.6 | 29.8 | 62.9 |
+
+## Your 65-75% unblocked split (never tuned to)
+Share of pressures before 2.0 s that come from a man no blocker had touched, on the real mix of 3 to 6 rushers: **middle of the final settings 72%, but anywhere from 37% to 100%** (10th to 90th). 22 of 179 land on 65-75%. Those 22 score no differently: Ravens 0.50 s against 0.48 for the rest, Broncos 0.34 against 0.34. The sack times cannot tell these settings apart.
+
+## The blitz
+Middle of the 179, per cent. Real numbers are 2023-2024, moved to the four-man mix of down and distance, all throws (seen before).
+
+| Rushers | Pressure real / lab | Sack real / lab |
+|---|---|---|
+| 3 | 21.0 / 18.2 | 4.6 / 4.7 |
+| 5 | 36.7 / 28.1 | 7.6 / 8.7 |
+| 6 | 43.0 / 27.4 | 9.4 / 8.6 |
+
+Leaving out throws behind the line makes it no better (10.2 points).
+
+**Why** (the strategy chat found it; repeated in [`explore/freeman.txt`](explore/freeman.txt), one named man left free, 1,500 plays, three settings): a free end pressures the QB in 59-83% of plays and a free interior man in 37-47%, but **a free linebacker in only 4-14%, never before 2.0 s, typically at 3.3 to 3.8 s.** At the first setting, 5 and 6 rushers leave someone free more often (38% and 51% of plays, against 22%), but pressure in those plays falls from 63% to 40% and 36%. The two cancel. Likely cause, **not proven**: the linebacker starts 4.5 yards deep behind men already engaged and cannot get through bodies. Nothing was changed after seeing this; it is version 1.3's job.
+
+## The fresh sack times
+The CEO unsealed both sets after 1.1. Script and odds were committed before either was opened, and each was opened once. Score: average gap between the 10/25/50/75/90th quantiles, in seconds.
+
+| | Ravens 2023 | Broncos 2025, Weeks 1-16 |
+|---|---|---|
+| Sacks / games | 60 / 17 | 63 / 15 |
+| Own mix, 3/4/5/6 rushers | 2/75/15/8% | 5/57/25/13% |
+| Lab gap (90% from games) | 0.48 (0.35-0.55) | 0.34 (0.31-0.49) |
+| Plain gap | 0.12 | 0.28 |
+| Lab minus plain (90% range) | **+0.37 (+0.15 to +0.38)** | **+0.06 (-0.14 to +0.23)** |
+| Settings closer than plain | 2 of 179 | 59 of 179 |
+
+| Sack times | Mean | 10th | 90th | Under 2.5 s | 4 s or more |
+|---|---|---|---|---|---|
+| Ravens | 3.42 | 2.51 | 4.24 | 10% | 22% |
+| Broncos | 3.72 | 2.55 | 4.87 | 10% | 33% |
+| Commanders 2024 (tuned on) | 3.41 | 2.43 | 4.66 | 13% | 15% |
+| Lab, Ravens mix | 3.54 | 1.85 | 5.15 | 13% | 27% |
+| Lab, Broncos mix | 3.55 | 1.85 | 5.20 | 13% | 28% |
+
+**The lab is too wide:** its fastest tenth arrives by 1.85 s, all three defenses' by 2.4 to 2.55 s. Both sets are now used up as fresh tests.
+
+## Still looks wrong
+- The blitz, above.
+- Sacks spread too far at both ends.
+- A QB can be pressured at 1.9 s and still throw "on time" at 5.7 s (new play 2): pressure redraws the release time and can stretch it.
+- The sight rule now moves pressure by 6.7 points at 4 rushers and 3.3 at 5 (1.1: about 0.5).
+
+## The bets
+| Idea | Claim | Odds | What happened |
+|---|---|---|---|
+| I1768 | Some setting fits, with quick pressure | 45% | held: 205 |
+| I1769 | Speeds alone leave under-2.0 s pressure at 2% or less | 80% | held: 0.0% |
+| I1770 | `bust` off costs 2+ points under 2.0 s | 55% | held: 7.6 |
+| I1771 | `snap` off costs 2+ points | 35% | failed: 0.0 |
+| I1772 | Both knobs are needed | 30% | failed: only `bust` |
+| I1773 | 65-75% unblocked without tuning | 15% | failed: 88% on the closest final setting (middle of all: 72%) |
+| I1774 | The four 1.1 fixes hold | 50% | held by the rule, not everywhere: step check failed on 26 of 205 (worst 2.7 points); no other breaks |
+| I1775 | Beats the plain rule, Ravens | 25% | failed: +0.37 s |
+| I1776 | 3/5/6 pressure miss 2.1 points or less | 20% | failed: 9.0 |
+| I1777 | Beats the plain rule, Broncos | 10% | failed: +0.06 s, a tie |
+| I1778 | The CEO-split settings score 0.05 s+ apart | 20% | failed: 0.02 and 0.00 |
+| I1766 | The CEO calls more than 14 of 20 believable | 30% now (middle 13, 10 to 17) | waiting for the CEO |
+
+## The case against
+- **The four-man fit is cheap.** 205 settings fit, spread across wide ranges of most knobs, and the sack-time error bars are wide (0.25 to 1.1 s). A fit is weak evidence the rules are right.
+- **The missed-block rule was my change, made before tuning** and going further than the brief: nobody can block a missed man on that play. `bust` carries the whole result, so the result leans on it. The strategy chat did not veto it; the CEO has not answered.
+- **The fresh test is not of the pocket rules alone.** With the blitz broken, a defense that rushes five or six often is scored through a fault.
+- **One defense each, one stopwatch,** matched by game and order. The plain rule is strong partly because the same person timed all three.
+- **The free-man cause is a reading.** Moving the linebacker and seeing the pressure come back would test it.
+
 # Version 1.1: real speeds (2026-12-29)
 
 **Rules and bets:** [`RULES_V2.md`](RULES_V2.md) · **Code:** `explore/sim2.py`, `search2.py`, `part_a.py`, `test_sim2.py` · **Watch it:** [`explore/viewer2.html`](explore/viewer2.html)
