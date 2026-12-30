@@ -60,6 +60,11 @@ SPEED_BREAKS = True  # a slow back breaks fewer tackles
 CREEP = True  # the CEO's free safety: under control until the back breaks free
 CUSHION_ONE, CUSHION_PLAY, CUSHION_BACK, SPLIT = 9.5, 7.5, 11.0, 4.0  # yd from the ball
 SEES_FREE = True  # from the handoff, a front or box man with no blocker on him sees the back
+# guesses with names so the settings search can move them (RULES_SEARCH.md)
+PUSH = 0.8  # yd/s an even block moves upfield
+SPREAD = 0.7  # spread of a man's strength from play to play
+TACKLE_P = 0.28  # chance a free man's try brings the back down
+FALL = 0.6  # yd the back falls forward at full speed
 OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
@@ -151,7 +156,7 @@ def draws(seed: int, i: int) -> dict:
     g = np.random.default_rng([seed, i])
     names = [*SPOTS, *FRONT, "LLB", "MLB", "RLB", "SS", "FS", *CORNERS, *SLOT, "S2"]
     d = dict(
-        strength={m: float(g.normal(0, 0.7)) for m in names},
+        strength={m: float(g.normal(0, SPREAD)) for m in names},
         shed={m: g.exponential(size=8).tolist() for m in names},
         whiff={m: float(g.random()) for m in names},
         tackle={m: g.random(8).tolist() for m in names},
@@ -162,7 +167,7 @@ def draws(seed: int, i: int) -> dict:
     )
     more = np.random.default_rng([seed, i, 17])  # its own stream, so the dice above stay as they were
     for m in ("TE2", "FB"):
-        d["strength"][m] = float(more.normal(0, 0.7))
+        d["strength"][m] = float(more.normal(0, SPREAD))
         d["whiff"][m] = float(more.random())
     d["whiff_more"] = {m: more.random(8).tolist() for m in [*names, "TE2", "FB"]}
     d["bodies"] = float(more.random())
@@ -610,7 +615,7 @@ class Play:
         dm = self.men[d]
         blockers = [self.men[b] for b in dm.on]
         off = sum(b.strength for b in blockers) / len(blockers)
-        vy = 0.8 + 0.6 * (off - dm.strength) + (0.8 if len(blockers) > 1 else 0.0)
+        vy = PUSH + 0.6 * (off - dm.strength) + (0.8 if len(blockers) > 1 else 0.0)
         vy = min(max(vy, -1.0), 2.5)
         toward = 1.0 if self.men["RB"].x > dm.x else -1.0
         guarded = any((b.x - dm.x) * toward > 0.15 for b in blockers)
@@ -741,7 +746,7 @@ class Play:
             else:
                 heading = back.speed + 1e-9
                 facing = ((m.x - back.x) * back.vx + (m.y - back.y) * back.vy) / (heading * (d + 1e-9))
-                p = 0.28 + (0.2 if facing < 0.5 else 0.0)
+                p = TACKLE_P + (0.2 if facing < 0.5 else 0.0)
                 if any(o != n and od < 1.5 and not men[o].on for od, o in close):
                     p -= 0.15
             k = min(self.tries[n], 7)
@@ -760,7 +765,7 @@ class Play:
                 self.broken.append((round(self.t, 2), n, held))
             else:
                 self.end = f"tackle:{n}"
-                fall = 2.0 + 2.0 * min(back.speed / back.top, 1.0) if square else 0.6 * back.speed / back.top
+                fall = 2.0 + 2.0 * min(back.speed / back.top, 1.0) if square else FALL * back.speed / back.top
                 if NO_HEAD_ON_FALL and not square and m.y > back.y:
                     fall = 0.0
                 self.yards = back.y + fall
