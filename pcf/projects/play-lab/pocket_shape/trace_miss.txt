@@ -1,0 +1,16 @@
+
+Play 3: ends 2.86 s, sack False | reach 0.9 yd | psf 0.405 ps 0.395
+  first try's die 0.601
+  t 0.00  distance 7.38  within reach False  down after a miss False  free True
+  t 2.35  distance 0.70  within reach True  down after a miss False  free True
+  t 2.65  distance 1.08  within reach False  down after a miss False  free True
+  time within reach: 0.30 s | first miss at 2.35 s, last miss at 2.35 s
+
+Play 5: ends 5.06 s, sack False | reach 0.9 yd | psf 0.405 ps 0.395
+  first try's die 0.909
+  t 0.00  distance 7.38  within reach False  down after a miss False  free True
+  t 3.80  distance 0.87  within reach True  down after a miss True  free True
+  t 4.25  distance 0.93  within reach False  down after a miss True  free True
+  t 4.35  distance 1.00  within reach False  down after a miss False  free True
+  t 4.50  distance 0.90  within reach True  down after a miss False  free True
+  time within reach: 1.10 s | first miss at 3.80 s, last miss at 5.05 s

@@ -68,6 +68,11 @@ def main() -> None:
         for r in np.flatnonzero(o["loose0"][0, :N_RUSH]):
             play["caption"][r] = f"Nobody blocked {play['rushers'][r]}."
         time, tp, c = float(o["time"][0]), float(o["t_press"][0]), int(o["choice"][0])
+        for r in range(N_RUSH):
+            first, last = float(o["miss_at"][0, r]), float(o["t_miss"][0, r])
+            if first <= time:
+                again = f", and again up to {last:.1f} s" if last - first > 0.1 and last <= time + 0.05 else ""
+                play["caption"].append(f"{play['rushers'][r]} reached him at {first:.1f} s and missed{again}.")
         if o["pressure"][0]:
             play["caption"].append(f"Pressure at {tp:.1f} s; the quarterback {('tries to ' + TRIES[c] if o["sack"][0] and c in TRIES else ENDS.get(c, 'throws'))}.")
         if not o["sack"][0] and o["pressure"][0]:
