@@ -25,8 +25,8 @@ HEAD = (f"{'':9}" + "".join(f"{k[:6]:>7}" for k in RANGES) + f"{'score':>7}{'5+ 
 
 def say(text: str) -> None:
     print(text, flush=True)
-    with open(HERE / "search25.txt", "a", encoding="utf-8", newline="\\n") as f:
-        f.write(text + "\\n")
+    with open(HERE / "search25.txt", "a", encoding="utf-8", newline="\n") as f:
+        f.write(text + "\n")
 
 
 def row(name: str, setting: dict, got: dict) -> str:
@@ -44,6 +44,7 @@ def main() -> None:
     start = perf_counter()
     with Pool(4) as pool:
         screen = pool.map(evaluate, [(s, SCREEN, 400) for s in sets], chunksize=1)
+        (HERE / "search25_screen.json").write_text(json.dumps([dict(setting=x, **r) for x, r in zip(sets, screen, strict=True)]))
         say(f"screen: {COUNT} settings, 400 plays a box, {(perf_counter() - start) / 60:.1f} min")
 
         def rerun(target: dict) -> dict:
@@ -55,7 +56,7 @@ def main() -> None:
         got = rerun(truth)
         order = list(got)
         place = order.index(PLANT) + 1 if PLANT in order else None
-        say(f"\\nplant: setting {PLANT} {{{', '.join(f'{k} {v:.2f}' for k, v in sets[PLANT].items())}}}; "
+        say(f"\nplant: setting {PLANT} {{{', '.join(f'{k} {v:.2f}' for k, v in sets[PLANT].items())}}}; "
             f"place after the re-run: {place or 'not among the ' + str(BEST)}; the first six scores "
             + ", ".join(f"{score(got[k]['fit'], truth):.2f}" for k in order[:6]))
         if not place or place > TOP:
@@ -66,13 +67,13 @@ def main() -> None:
         now = pool.apply(evaluate, ((NOW, RERUN, 2000),))
         again = dict(zip(first, pool.map(evaluate, [(sets[k], CONFIRM, 2000) for k in first], chunksize=1), strict=True))
     passing = [k for k in first if not misses(again[k]["fit"])]
-    say(f"\\nreal targets, 2000 plays a box; {(perf_counter() - start) / 60:.1f} min in all")
+    say(f"\nreal targets, 2000 plays a box; {(perf_counter() - start) / 60:.1f} min in all")
     say("real: 5+ 40/36/31, stuffed 14.5/16.7/20.0, cost 0.26; short tackles line 58.9, LB 21.4, CB 8.0, S 11.1")
     say(HEAD)
     say(row("lab now", NOW, now))
     for k, v in got.items():
         say(row(f"set {k}", sets[k], v))
-    say(f"\\nmeet every bar on the re-run: {first or 'none'}")
+    say(f"\nmeet every bar on the re-run: {first or 'none'}")
     if again:
         say("the same settings on a third set of plays:")
         say(HEAD)
