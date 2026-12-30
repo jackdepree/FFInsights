@@ -32,3 +32,12 @@ Six plays, **seed 8310**, none picked, the same buttons.
 | I1857: 30+ under 4% | 45% | 4.3% (2% to 8%) |
 | I1858: at 10 yd, a free man is ahead on over half of plays | 90% | 80% (62 to 92) |
 | I1859: after 10, down within 5 more, passes (43 to 67%) | 40% | 50% (30 to 72) |
+
+## The count, before the gate: the rules fail it
+Seed 31338, 1,500 plays ([`count_v19.txt`](count_v19.txt)). Free men ahead at 10 yards: **none on 63%** (1.8 on the
+same plays: 92%). Only 216 backs reach 5 yards (1.8: 472). The gate has **not** been run.
+
+Why ([`why_v19.txt`](why_v19.txt)): on every one of those plays where a last man left his post, the first time it was
+for "help near the back", not reach: typically 10.5 yd away with the back still at the line. In traffic some free
+defender is always within 2.5 yd of the back, so rule 1 as written hardly ever operates. It is my wording that is
+wrong. Nothing has been changed since the count.

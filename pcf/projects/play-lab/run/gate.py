@@ -1,4 +1,4 @@
-"""The picture gate (RULES_V1_8.md), then each of its rules off. Run: python gate.py"""
+"""The picture gate (RULES_V1_9.md), then each of its rules off. Run: python gate.py"""
 
 from __future__ import annotations
 
@@ -11,10 +11,11 @@ import world
 from back import KINDS, run_play
 from world import FRONT, LINEMEN, T_HANDOFF, draws
 
-GATE_SEED, COMPARE_SEED, N = 8209, 8401, 3000
+GATE_SEED, COMPARE_SEED, N = 8210, 8401, 3000
 WORKERS = 4
-ON = dict(LAST_LINE=True, COME_OFF=True)
-OFF = {"last": dict(LAST_LINE=False), "come": dict(COME_OFF=False), "both": dict(LAST_LINE=False, COME_OFF=False)}
+ON = dict(LAST_LINE=False, COME_OFF=True, LAST_MAN=True, FAR_CUT=True)
+OFF = {"last": dict(LAST_MAN=False), "far": dict(FAR_CUT=False), "both": dict(LAST_MAN=False, FAR_CUT=False),
+       "v18": dict(LAST_LINE=True, LAST_MAN=False, FAR_CUT=False)}
 GROUP = dict(NT="linemen", DT="linemen", LE="linemen", RE="linemen", LLB="inside LB", MLB="inside LB", RLB="inside LB",
              LCB="corner", RCB="corner", NB="corner", FS="safety", S2="safety", SS="safety")
 # who makes the tackle in real runs: linemen with edge, inside LB, corner, safety (REAL_RUNS.md)
@@ -262,11 +263,11 @@ def tacklers(got: list) -> None:
 
 
 def switches() -> None:
-    print(f"\nswitches off one at a time, seed {GATE_SEED}, same luck (both off is version 1.7)")
+    print(f"\nswitches off one at a time, seed {GATE_SEED}, same luck (v1.8 is as it was)")
     keys = ["stuffed6", "stuffed7", "stuffed8", "median6", "median7", "median8", "five", "ten", "thirty", "after5", "after10"]
     print(f"{'':12}" + "".join(f"{k:>9}" for k in keys))
     base = None
-    for label, off in (("all on", ""), ("last off", "last"), ("come off", "come"), ("both off", "both")):
+    for label, off in (("all on", ""), ("last off", "last"), ("far off", "far"), ("both off", "both"), ("as 1.8", "v18")):
         got = plays(off)
         s = summary(got)
         print(f"{label:12}" + "".join(f"{s[k]:9.0f}" if k.startswith("median") else f"{s[k]:9.1%}" for k in keys))

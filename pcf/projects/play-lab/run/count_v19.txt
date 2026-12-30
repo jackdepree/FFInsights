@@ -1,0 +1,8 @@
+1.9: 103 of 1500 plays went 30+ (all boxes equal)
+  at  5 yd:  216 plays; free men ahead: none 4%, one 59%, two or more 37%
+  at 10 yd:  128 plays; free men ahead: none 63%, one 34%, two or more 3%
+  at 20 yd:  107 plays; free men ahead: none 93%, one 7%, two or more 0%
+1.8: 154 of 1500 plays went 30+ (all boxes equal)
+  at  5 yd:  472 plays; free men ahead: none 1%, one 20%, two or more 79%
+  at 10 yd:  169 plays; free men ahead: none 92%, one 8%, two or more 0%
+  at 20 yd:  157 plays; free men ahead: none 96%, one 4%, two or more 0%

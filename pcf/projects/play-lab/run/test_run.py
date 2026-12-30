@@ -168,9 +168,27 @@ def test_a_linebacker_who_sees_the_back_shades_toward_him(monkeypatch):
     assert vx > 1.0 and vy == -3.0
 
 
-def test_a_deep_safety_stays_deep_while_the_back_is_behind_the_line():
+def test_a_deep_safety_stays_deep_while_the_back_is_behind_the_line(monkeypatch):
+    monkeypatch.setattr(world, "LAST_LINE", True)
     play = Play("zone", 7, draws(9, 2))
     play.t = 1.0
     play.men["RB"].y = -3.0
     play._defense("FS")
     assert play.men["FS"].goal[1] >= world.SAFE_DEPTH
+
+
+def test_the_last_man_stays_in_front_and_goes_when_the_back_is_near():
+    play = Play("zone", 7, draws(9, 3))
+    play.t = 1.5
+    back, safety = play.men["RB"], play.men["FS"]
+    back.x, back.y, back.vx, back.vy = 0.0, 2.0, 0.0, 9.0
+    safety.x, safety.y = 2.0, 5.0
+    for name, m in play.men.items():
+        if not m.offense and name != "FS":
+            m.x, m.y = 20.0, -5.0  # nobody else near
+    assert play._last() == "FS"
+    vx, vy = play._last_man("FS")
+    assert vy > 0 and vx < 0  # giving ground and coming square
+    assert (vx**2 + vy**2) ** 0.5 <= world.CONTROL * safety.top + 1e-6
+    safety.y = 4.0
+    assert play._last_man("FS") is None

@@ -1,0 +1,5 @@
+81 plays reach 10 with no free man ahead
+  last man passed without a try: 56%
+  last man missed (broken tackle or lunge): 43%
+  last man is blocked: 1%
+the first time a last man left his post: {'help near the back': '100%'} median distance 10.5 back depth 0.1

@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_8.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -37,10 +37,15 @@ BODY_SHARE = {6: (0.35, 0.0), 7: (0.75, 0.0), 8: (1.0, 0.19)}  # chance of a fir
 EXTRA = True  # the man left over is the farthest from the run, and cannot commit early
 WAIT = 0.25  # s after the handoff he still stands his ground
 RETRY = True  # a missed block is tried again with a fresh die
-LAST_LINE = True  # the deep safety stays deep until the back is past the line
+LAST_LINE = False  # 1.8, off since 1.9: the deep safety stays deep until the back is past the line
 SAFE_DEPTH = 10.0  # yd, the shallowest he aims before then
 COME_OFF = True  # a held man comes off his block when the back gets near, past the line
 OFF_REACH, OFF_RATE = 5.0, 1.5  # yd, and chance a second of beating an even block then
+LAST_MAN = True  # the deepest free man ahead of the back stays in front of him
+CUSHION, CONTROL, ATTACK = 5.0, 0.7, 3.0  # yd he keeps, part of top speed, yd at which he goes
+HELP, LAST_FLOOR, DEEPER = 2.5, 8.0, 2.0  # yd: help near the back, his floor, a new last man
+FAR_CUT = True  # the far corner runs to a point downfield of the back
+FAR_AHEAD, FAR_NEAR = 12.0, 3.0  # yd
 OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
@@ -222,6 +227,7 @@ def _round_bodies(
 
 class Play:
     def __init__(self, run: str, box: int, dice: dict):
+        self.last: str | None = None  # the last man, while there is one
         self.run_call, self.box, self.dice, self.aim = run, box, dice, AIM[run]
         self.extras = sum(dice["bodies"] < p for p in BODY_SHARE[box]) if BODIES else 0
         spots = lineup(box, self.extras)
@@ -443,6 +449,45 @@ class Play:
         dm.goal = (bx + 0.4 * bvx + 0.6 * sum(flow) / len(flow), 1.0)
         return _toward(dm, *dm.goal, 0.75 * dm.top)
 
+    def _last(self) -> str | None:
+        """The deepest free defender ahead of the back, kept until another is well deeper."""
+        back, t = self.men["RB"], self.t
+        able = {n: m.y for n, m in self.men.items() if not m.offense and not m.on and t >= m.cool and m.y > back.y}
+        if not able:
+            self.last = None
+            return None
+        deep = max(able, key=able.get)
+        if self.last not in able or able[deep] > able[self.last] + DEEPER:
+            self.last = deep
+        return self.last
+
+    def _last_man(self, n: str) -> tuple | None:
+        """Square to the back and in control; None once it is time to go and get him."""
+        dm, back = self.men[n], self.men["RB"]
+        if hypot(back.x - dm.x, back.y - dm.y) <= ATTACK or any(
+            not m.offense and not m.on and k != n and hypot(back.x - m.x, back.y - m.y) <= HELP
+            for k, m in self.men.items()
+        ):
+            return None
+        x, y = back.x + 0.3 * back.vx, back.y + CUSHION
+        if back.y < 0:
+            y = max(y, LAST_FLOOR)
+        dm.goal = (max(-26.0, min(26.0, x)), y)
+        vx, vy = back.vx + 2.0 * (dm.goal[0] - dm.x), back.vy + 2.0 * (y - dm.y)
+        cap = CONTROL * dm.top
+        k = min(1.0, cap / (hypot(vx, vy) + 1e-9))
+        return vx * k, vy * k
+
+    def _far_cut(self, n: str) -> tuple | None:
+        dm, back = self.men[n], self.men["RB"]
+        if dm.role != "corner" or back.y <= 0 or hypot(back.x - dm.x, back.y - dm.y) <= FAR_NEAR:
+            return None
+        other = [m for k, m in self.men.items() if k != n and m.role == "corner" and not m.offense]
+        if any(abs(m.x - back.x) > abs(dm.x - back.x) for m in other):
+            return None
+        dm.goal = (max(-26.0, min(26.0, back.x + back.vx)), back.y + FAR_AHEAD)
+        return _toward(dm, *dm.goal, dm.top, stop=False)
+
     def _corner(self, dm: Man) -> tuple:
         """Read late, set the edge outside the back, then tackle from outside in."""
         back, t = self.men["RB"], self.t
@@ -532,6 +577,7 @@ class Play:
 
     def wants(self, back_want: tuple) -> dict:
         men, want = self.men, {}
+        last = self._last() if LAST_MAN and self.t >= T_HANDOFF else None
         for n, m in men.items():
             if n == "RB":
                 want[n] = back_want
@@ -542,7 +588,14 @@ class Play:
             elif m.offense:
                 want[n] = self._blocker(n)
             else:
-                v = self._defense(n)
+                v = None
+                if self.t >= T_HANDOFF:
+                    if LAST_MAN and n == last:
+                        v = self._last_man(n)
+                    if v is None and FAR_CUT:
+                        v = self._far_cut(n)
+                if v is None:
+                    v = self._defense(n)
                 if self.t >= T_HANDOFF:
                     v = _round_bodies(m, v, men, "RB", 3.0, ROUND_WIDE)
                 elif self.t >= 0.6:
