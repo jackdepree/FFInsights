@@ -170,3 +170,12 @@ Version 2's, unchanged in size and ranges, with all six switches on, once with e
 | I1907 | The closest worst miss is 4.4 bars or less | 40% | 4.7 bars (3 to 6) |
 | I1908 | The thrown rule raises catches by 3 points or more (default knobs, four routes) | 70% | +4 points (1.5 to 7) |
 | I1909 | The jog is forced by real throw time against real catch depth, not by how the route is drawn | 70% | not a size |
+
+## `STAY`, round two (written before its code; measured round one first)
+Round one did not fix the fault: the press corner still gets a median 2.2 yards past a hitch (fixed is 1.5). Traced on one play: the corner is beaten off the line, is still **behind** the receiver when the receiver throttles down, and passes them at speed, so a rule for a corner already over the top never bites.
+
+**New wording, replacing round one:** while within 1.5 yards of the receiver, on either side, a press corner's upfield speed is at most the receiver's upfield speed now, plus the speed they could still stop from before passing the hip spot (square root of 2 × 8 × yards short of it; 8 is version 1's figure for closing on a body). No new number. This is the last round for this switch.
+
+| Idea | Claim | Odds | Middle and 80% range |
+|---|---|---|---|
+| I1910 | `STAY` round two: the press corner gets 1.5 yards or less beyond a hitch (median, closest setting) | 55% | 1.4 yd (0.8 to 2.1) |
