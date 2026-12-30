@@ -104,6 +104,7 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 | I1876 | `project` `method` **All seven gate lines pass (pocket shape 1.6, one run)** | play-lab pocket shape 1.6, 2026-12-30 | [`play-lab/pocket_shape/RULES_SHAPE8.md`](play-lab/pocket_shape/RULES_SHAPE8.md) | Claude, 2026-12-30 (before any code): 8%. Middle 6 of 7, 80% 5 to 6 | **Home: the 1.6 gate run** · open |
 | I1877 | `project` `method` **In the replay of 1.4's play 5 the unblocked left tackle now sacks by 3.5 s** | play-lab pocket shape 1.6, 2026-12-30 | [`play-lab/pocket_shape/RULES_SHAPE8.md`](play-lab/pocket_shape/RULES_SHAPE8.md) | Claude, 2026-12-30 (before any code): 65% | **Home: the 1.6 replay** · open |
 | I1878 | `project` `method` **The CEO calls 4 or more of the 6 pocket-shape 1.6 plays believable** | play-lab pocket shape 1.6, 2026-12-30 | [`play-lab/pocket_shape/RULES_SHAPE8.md`](play-lab/pocket_shape/RULES_SHAPE8.md) | Claude, 2026-12-30 (before any code): 55%. Middle 4, 80% 3 to 5 | **Home: the CEO's review of the 1.6 page** · open |
+| I1879 | `project` `method` **At least one of the 400 searched settings fits all seven four-man numbers under pocket 1.6** | play-lab pocket shape 1.6, 2026-12-30 | [`play-lab/pocket_shape/RULES_REFIT.md`](play-lab/pocket_shape/RULES_REFIT.md) | Claude, 2026-12-30 (before any code): 35%. Middle 0, 80% 0 to 10 settings | **Home: the 1.6 refit run** · open |
 
 ## Graduated
 

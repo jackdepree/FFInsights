@@ -35,3 +35,11 @@ def test_blocked_plays_are_unchanged():
     none = ~a["loose0"].any(1)
     for key in ("sack", "time", "t_press"):
         np.testing.assert_array_equal(a[key][none], b[key][none])
+
+def test_a_sack_needs_a_free_man_at_the_qb():
+    o = _run(shape8.CHANGES)
+    t = np.array([f["t"] for f in o["frames"]])
+    for i in np.flatnonzero(o["sack"]):
+        f = o["frames"][int(np.searchsorted(t, o["time"][i] - 1e-6))]
+        d = np.linalg.norm(f["r"][i, :4] - np.ravel(f["q"]).reshape(-1, 2)[i], axis=-1)
+        assert (f["free"][i, :4] & (d < 1.0)).any()

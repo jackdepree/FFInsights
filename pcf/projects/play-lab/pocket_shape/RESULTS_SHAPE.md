@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-30 · **Rules:** [`RULES_SHAPE.md`](RULES_SHAPE.md) · **Code:** `sim5.py` (from 1.2's `sim3.py`), `shape.py`, `gate.py`, `why_failed.py` · An exploration: no package code.
 
+> **Correction (2026-12-30).** Until version 1.6 a rusher with no blocker could never sack (about one play in five has one). **Every pocket sack rate and sack time below from before 1.6 is too low or was measured with that bug**, as were the fitted settings. The numbers are left as they were written. The picture-gate lines barely move with the fix.
+
 ## In short
 - **The gate failed twice, so this stops.** No page of plays, no re-tune, no sack yards opened.
 - **Run 1 got close: 3 of 4.** Blocked edges rode deep (6.8 yd at 2.5 s), finished near the quarterback (2.7 yd) and half got behind him. They were still squeezed inside: 2.2 yd wide, needing 3.3.
