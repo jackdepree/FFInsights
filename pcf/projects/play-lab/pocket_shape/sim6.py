@@ -7,6 +7,7 @@ from __future__ import annotations
 import numpy as np
 import shape as h
 import shape2 as h2
+import shape3 as h3
 import sim
 from sim import (
     FIXED,
@@ -188,6 +189,7 @@ def run(
     U, ps = dr["u_sack"], K["ps"]
     prim0, helper0 = prim, helper
     PATH, RIDE, MOVE, SET, PAST, AGAIN, QBM = (c in on for c in h2.CHANGES)
+    PUSH, RIDDEN = "push" in on, "ridden" in on
     d5 = h2.draws(n, 1) if "u_slight" not in dr else dr
     path = h2.pick_path(d5["u_path"], kind) if PATH else np.zeros((n, NR), int)
     again_u = d5["u_again"]
@@ -199,6 +201,7 @@ def run(
     kinds = kind
     m_all = w * (sp - feet) + (1 - w) * (po - stren)
     ride_speed = (h.CONTACT * np.exp(h.K * m_all / 2)).astype(F)
+    push_in = (h3.PUSH_EVEN * np.exp(h.K * m_all / 2)).astype(F)
     width = np.where(
         (kind[None] == 0) & MOVE, np.clip(h.CORNER - 0.5 * (sp - feet), 1.5, 3.5), h.CORNER
     ).astype(F)
@@ -371,6 +374,9 @@ def run(
         slow = np.where(stun > 0, F(0), push * np.where(h_latched, dbl_k, F(1)))
         if RIDE:
             slow = np.where(stun > 0, F(0), np.minimum(ride_speed, top[:, :NR]) * np.where(h_latched, dbl_k, F(1)))
+        if PUSH:  # only a man going around rides fast; anyone else pushes
+            drive = np.minimum(push_in, top[:, :NR]) * np.where(h_latched, dbl_k, F(1))
+            slow = np.where((path == 1) | (stun > 0), slow, drive)
         want[:, :NR] = np.where(blocked[..., None], u_path_ * slow[..., None], go)
         want[:, :NR] *= (pres & ~missed)[..., None]
 
@@ -421,7 +427,11 @@ def run(
             far_q = np.sqrt((rel_q * rel_q).sum(-1)) + 1e-9
             saw |= rel_q[..., 1] / far_q >= g["field"]
             goal_q, moving = h.qb_goal(qb, rp, saw & pres & ~missed, f["qb_set"])
-            stepped |= goal_q[:, 1] > f["qb_set"] + 0.01  # one hitch step, and he stays there
+            if RIDDEN:  # only a held outside man he has seen, level with him or behind
+                ridden = (latched | h_latched) & ~free & (path == 1) & saw & pres & ~missed
+                stepped |= (ridden & (rp[..., 1] <= qb[:, None, 1])).any(1)
+            else:
+                stepped |= goal_q[:, 1] > f["qb_set"] + 0.01  # one hitch step, and he stays there
             goal_q[:, 1] = np.where(stepped, f["qb_set"] + h2.HITCH, f["qb_set"])
             moving |= stepped
             to_q = goal_q - qb
