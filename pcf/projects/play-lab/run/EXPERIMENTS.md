@@ -101,3 +101,8 @@ appear in both count. Yards, kept median, first run / fresh run. A positive numb
 See [`RESULTS_V2_3.md`](RESULTS_V2_3.md). The cause of the box-6 cliff was found (narrow linebackers), but widening
 them made the box of 6 worse than the box of 7. The switch is off; experiments A and B above still describe the lab.
 The box count remains unusable.
+
+## Version 2.4 and the real teammate check
+See [`RESULTS_V2_4.md`](RESULTS_V2_4.md). A miss chance can get boxes of 7 and 8 right but not the box of 6, so the lab
+stays at 2.2. Real teammate backs differ by about 1 point of success rate (at most 3), against about 34 between
+experiment A's reading and called-lane backs.
