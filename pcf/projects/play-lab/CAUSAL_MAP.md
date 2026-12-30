@@ -41,7 +41,7 @@
 | Running lab | 78 | 21 min on one core; about 5 on four |
 | Passing lab | 400 to 500 | about 4 min on one core |
 
-- **The running lab does one play at a time in plain Python.** Compiling its inner loop should make it many times faster (Claude's estimate: 20 to 50 times). Not tried. It needs one free package (numba).
+- **The running lab does one play at a time in plain Python.** Compiling its inner loop should make it many times faster (Claude's estimate: 20 to 50 times). The package it needs, numba, was installed 2026-12-30 (decision 0163); a stand-in for the slowest part ran 40 times faster. The lab itself is not converted yet.
 - **One trial experiment, version 1.2:** the left guard made much weaker (two standard deviations), 1,000 plays, same luck. Half the plays changed. The average moved +0.20 yards, give or take 0.68: **no answer.** The change in a play spreads 10.9 yards, mostly from the long runs that shouldn't exist. Seeing a third of a yard takes about 8,000 pairs. So 100,000 plays answers roughly six such questions, not every one.
 - So: fix the long runs first (they are most of the noise), then make it fast.
 

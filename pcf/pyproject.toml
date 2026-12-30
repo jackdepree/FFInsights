@@ -8,6 +8,7 @@ dependencies = [
     "duckdb>=2.0.0",
     "mlflow>=3.17.2",
     "nflreadpy>=0.1.5",
+    "numba>=0.68.1",
     "numpy>=2.5.4",
     "pandas>=3.1.0",
     "polars>=2.1.0",
