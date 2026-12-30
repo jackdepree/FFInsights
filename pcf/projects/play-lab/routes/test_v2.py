@@ -20,7 +20,7 @@ V1 = {
     ("drag", True): "2d58f969fd36", ("drag", False): "8b013f706894",
     ("go", True): "9dc241693bbf", ("go", False): "635e6f55812e",
 }
-ALL = frozenset({"attach"})
+ALL = frozenset({"attach", "wait"})
 
 
 @pytest.mark.parametrize(("route", "man"), CASES)

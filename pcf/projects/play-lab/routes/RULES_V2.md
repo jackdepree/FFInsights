@@ -79,3 +79,29 @@ Air yards on hitch, quick out and drag are then not fitted: a weak check, since 
 | I1895 | The gap at arrival falls by another 0.7 yards or more (default knobs, four routes) | 75% | falls 1.1 yd (0.4 to 1.9) |
 | I1896 | At version 1's closest knobs breakups rise from under 1% to 5% or more | 40% | 4% (1 to 10) |
 | I1897 | Median air yards are within 2 yards of real on hitch, quick out and drag | 55% | worst of the three off by 2 yd (1 to 5) |
+
+## Step 1 corrected, and step 2 measured
+**A fault in step 1 as written.** The hip spot (0.5 yards to the side, 0.3 over) is 0.58 yards from the receiver, inside the 0.7 the two bodies need. The defender shoved the receiver off the ball, and halving the time step moved go-route catches by 2 points. **Changed to 0.7 and 0.4**, and step 1 re-measured: the gap fell 3.61 to **3.16** yards (0.45, under the 0.5 bar) and breakups 10.7 to 10.1%. **On its own, step 1 missed both of its bars** (I1890 and I1891 failed).
+
+**Step 2** ([`gate_v2_step2.txt`](gate_v2_step2.txt)): gap 3.16 to 2.41 yards, breakups 10.1 to 26.6% (I1895 met). At the closest setting breakups stayed at 1.3% (I1896 failed). Median air yards 5.7, 3.7 and 5.5 against 6, 4 and 4 (I1897 held). Slant and quick out need a pace of 0.35 and 0.36 of top speed to land where real ones do (the solver's floor is 0.35, not stated above), and slant still lands 1.3 yards deep: **that is a jog, and a known fault.**
+
+**Is step 1 worth keeping?** With the patient quarterback on, the stick-with-him defender takes another 0.3 to 0.4 yards off the gap ([`gate_v2_ablation.txt`](gate_v2_ablation.txt)). Both switches are kept.
+
+## Step 3: one underneath defender (switch `HOLE`)
+Man coverage only.
+
+| Part | Rule | Where the number comes from |
+|---|---|---|
+| **When there** | On a share of man throws equal to the share that are Cover 1 with four or fewer rushers (0.47) | Data (input) |
+| **Where** | 9 yards toward the middle of where the receiver lined up, 4.5 yards deep (spread 1) | Hand |
+| **Who** | A linebacker: 40 of 4.65 | Combine |
+| **What they do** | Watches the quarterback. Holds the spot; when the receiver comes within 6 yards moving toward them, steps into the path at 60% speed. Sees the throw at once and breaks on the ball | Hand |
+| **At the ball** | Within 1.5 yards of it they get their own die, with the same play and interception knobs as the man defender. Bodies collide with the receiver | Version 1's rules |
+
+**Judged by** slant and drag: it "moves them" if their catch rate falls by 2 points or more.
+
+| Idea | Claim (default knobs) | Odds | Middle and 80% range |
+|---|---|---|---|
+| I1898 | Drag breakups plus interceptions rise by 3 points or more | 55% | +4 points (0.5 to 12) |
+| I1899 | Drag catch rate falls by 3 points or more | 55% | falls 4 points (1 to 10) |
+| I1900 | Hitch and quick out move by under 1 point | 90% | 0.1 (0 to 0.6) |

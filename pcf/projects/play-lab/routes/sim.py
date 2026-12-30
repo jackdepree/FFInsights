@@ -65,9 +65,11 @@ ATTACH = dict(
     press=0.35, press_cush=1.2,
     jam_good=0.30, jam_poor=0.25, hold_good=(0.35, 0.5), hold_neutral=(0.6, 0.25),  # share of top speed, s
     beaten=(0.3, 1.0),  # s more delay, for this long
-    back=0.5, flip=4.0, hip=(0.5, 0.3), gain=6.0,
+    back=0.5, flip=4.0, hip=(0.7, 0.4), gain=6.0,  # outside the two bodies (0.7)
     hip_near=1.5, hip_behind=0.5,  # yd: close enough to look for the ball
 )
+# RULES_V2.md step 2: share of top speed until the ball is in the air. Slant, out and go are solved.
+WAIT = dict(pace=dict(hitch=0.75, drag=0.75), out_wide=7.0, bounds=(0.35, 1.0))
 TRAITS = ("rq", "rr", "rh", "dq", "dx")  # receiver quickness, route, hands; defender quickness, reaction
 
 
@@ -126,13 +128,36 @@ def _route_want(shape, pos, broke, top, brake):
     return np.where(broke[:, None], then, want), broke
 
 
-def ideal(shape: str, rq: np.ndarray, dt: float, steps: int) -> tuple[np.ndarray, np.ndarray]:
+def route_pace(shape: str, inputs: dict) -> float:
+    """The share of top speed that puts an average receiver's median catch point where real ones are."""
+    if shape in WAIT["pace"]:
+        return WAIT["pace"][shape]
+    lo, hi = WAIT["bounds"]
+    T = float(np.median(inputs["times"][shape]))
+    qb = np.array(FIXED["qb"], F)
+    dt, steps = 0.025, 320
+    for _ in range(20):
+        mid = (lo + hi) / 2
+        path = ideal(shape, np.zeros(1, F), dt, steps, mid)[0][:, 0]
+        t = T + 1.0
+        for _ in range(4):
+            spot = path[min(int(round(t / dt)), steps)]
+            t = T + float(_len(spot - qb)) / FIXED["ball"]
+        if shape == "out":  # lateral: 7 yards to the outside
+            far = -spot[0] >= WAIT["out_wide"]
+        else:
+            far = spot[1] >= float(np.median(inputs["air"][shape]))
+        lo, hi = (lo, mid) if far else (mid, hi)
+    return (lo + hi) / 2
+
+
+def ideal(shape: str, rq: np.ndarray, dt: float, steps: int, pace: float = 1.0) -> tuple[np.ndarray, np.ndarray]:
     """The receiver's path with nobody on him, (steps + 1, n, 2), and when he broke.
     The throw is aimed along it."""
     n = len(rq)
     boost = 1 + FIXED["quick_bonus"] * rq
     burst, brake = FIXED["burst"] * boost, FIXED["brake"] * boost
-    top = np.full(n, FIXED["top"], F)
+    top = np.full(n, FIXED["top"] * pace, F)
     pos, vel = np.zeros((n, 2), F), np.zeros((n, 2), F)
     broke = np.zeros(n, bool)
     path = np.zeros((steps + 1, n, 2), F)
@@ -178,11 +203,15 @@ def run(
     air = np.asarray(inputs["air"][shape])
     i = np.minimum((dr["u_t"] * len(times)).astype(int), len(times) - 1)
     steps = int(round(8.0 / dt))
-    path, t_broke = ideal(shape, tr["rq"], dt, steps)
+    wait = "wait" in sw
+    pace = route_pace(shape, inputs) if wait else 1.0
+    path, t_broke = ideal(shape, tr["rq"], dt, steps, pace)
 
     qb = np.array(f["qb"], F)
     # the instant the ball arrives, between steps, so the step size can't move it
-    if shape == "go":  # a real throw's depth: the ball gets there when he does
+    if wait:  # set at the throw, in the loop
+        t_arr = np.full(n, 0.0)
+    elif shape == "go":  # a real throw's depth: the ball gets there when he does
         deep = np.maximum(air[i], 8.0)
         there = path[..., 1] >= deep[None]
         s1 = np.where(there.any(0), there.argmax(0), steps)
@@ -199,6 +228,14 @@ def run(
     T_throw = np.maximum(t_arr - dist / f["ball"], 0.3).astype(F)
     scale = K["err"] * (0.4 + 0.03 * dist)
     ball = spot + np.stack([dr["z_x"], dr["z_y"]], -1) * scale[:, None]
+    z = np.stack([dr["z_x"], dr["z_y"]], -1)
+    if wait:  # the ball leaves on a real clock; nothing about it is known until it does
+        T_throw = times[i].astype(F)
+        t_arr = np.full(n, np.inf, F)
+        s_arr = np.full(n, steps + 1)
+        frac = np.zeros((n, 1), F)
+        ball = np.zeros((n, 2), F)
+        flying = np.zeros(n, bool)
 
     cush = np.clip(cushion + f["cushion_sd"] * dr["z_cush"], 1.0, 10.0) + change.get("cushion", 0)
     lev = np.where(dr["inside"], 0.7, -0.7).astype(F)
@@ -244,6 +281,27 @@ def run(
     for s in range(steps + 1):
         t = s * dt
         hist_p[s], hist_v[s] = pr, vr
+        if wait:
+            go_now = ~flying & (t >= T_throw)
+            if go_now.any():
+                k = np.flatnonzero(go_now)
+
+                def along(tt, k=k):  # the route with nobody on him, at time tt
+                    x = np.clip(tt / dt, 0, steps - 1e-3)
+                    lo = np.floor(x).astype(int)
+                    w_ = (x - lo)[:, None].astype(F)
+                    return path[lo, k] * (1 - w_) + path[lo + 1, k] * w_
+
+                lead = along(np.full(len(k), t))
+                ta = np.full(len(k), t + 0.8, F)
+                for _ in range(4):
+                    aim = pr[k] + along(ta) - lead
+                    ta = (t + _len(aim - qb) / f["ball"]).astype(F)
+                ball[k] = aim + z[k] * (K["err"][k] * (0.4 + 0.03 * _len(aim - qb)))[:, None]
+                t_arr[k] = ta
+                s_arr[k] = np.clip(np.ceil(ta / dt - 1e-4).astype(int), 1, steps)
+                frac[k, 0] = np.clip(ta / dt - (s_arr[k] - 1), 0, 1)
+                flying = flying | go_now
         arrive = ~done & (s >= s_arr)
         if arrive.any():  # where they were at the instant, not at the step
             w_end = frac[arrive]
@@ -320,9 +378,12 @@ def run(
             pd = np.full_like(pd, 500)
 
         r_top = top
+        if wait:  # paced until the ball is in the air
+            r_top = np.where(thrown, top, top * F(pace)).astype(F)
+            want_r = _cap(want_r, r_top)
         if attach:  # the jam
-            r_top = np.where(jam_good & (t < a["hold_good"][1]), top * a["hold_good"][0], r_top)
-            r_top = np.where(jam_mid & (t < a["hold_neutral"][1]), top * a["hold_neutral"][0], r_top).astype(F)
+            r_top = np.where(jam_good & (t < a["hold_good"][1]), r_top * a["hold_good"][0], r_top)
+            r_top = np.where(jam_mid & (t < a["hold_neutral"][1]), r_top * a["hold_neutral"][0], r_top).astype(F)
             want_r = _cap(want_r, r_top)
 
         new_r = _accelerate(vr, want_r, r_burst, r_brake, dt)
