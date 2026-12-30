@@ -1,4 +1,4 @@
-"""The picture gate (RULES_V1_5.md), then rules 3 and 4 off one at a time. Run: python gate.py"""
+"""The picture gate (RULES_V1_6.md), then its two rules off. Run: python gate.py"""
 
 from __future__ import annotations
 
@@ -11,10 +11,9 @@ import world
 from back import KINDS, run_play
 from world import FRONT, LINEMEN, T_HANDOFF, draws
 
-GATE_SEED, COMPARE_SEED, N = 8206, 8401, 1000
+GATE_SEED, COMPARE_SEED, N = 8207, 8401, 1000
 WORKERS = 4
-OFF = {"early": ("EARLY", False), "lb beat": ("LB_BEAT", world.BEAT_RATE)}  # rules 3 and 4
-ON = {name: getattr(world, name) for name, _ in OFF.values()}
+OFF = {"eyes": ("EYES",), "climb": ("CLIMB",), "both": ("EYES", "CLIMB")}  # rules 1 and 2
 SECOND_LEVEL = ("lb", "corner", "safety")
 
 
@@ -85,17 +84,20 @@ class Watch:
 def one(job: tuple) -> dict:
     """Everything the gate needs from one play: plain values, so it can run in another process."""
     i, off = job
-    for name, value in ON.items():
-        setattr(world, name, value)
-    if off:
-        setattr(world, *OFF[off])
+    for name in OFF["both"]:
+        setattr(world, name, name not in OFF.get(off, ()))
     w = Watch()
     run = mix(i)[0]
     play, back = run_play(*mix(i), draws(GATE_SEED, i), "smart", w)
     hit = None
     if play.first_hit:
         y, n, how = play.first_hit
-        hit = (y, how, play.men[n].role in SECOND_LEVEL)
+        kind = how
+        if how == "never blocked" and n not in play.assigned:
+            kind = "extra box man" if n in FRONT or n in play.backers else "unassigned safety or corner"
+        elif how in ("never blocked", "left by his blocker"):
+            kind = "missed or late"
+        hit = (y, how, play.men[n].role in SECOND_LEVEL, kind)
     what = None
     x = play.line_x if play.line_x is not None else back.target
     if x is not None:
@@ -134,7 +136,7 @@ def gate() -> None:
     rows = [
         ("G1 linemen depth at 1.0 s (yd)", mean(d1), -0.2, 1.5, len(d1)),
         ("G2 linemen depth at 2.0 s (yd)", mean(d2), 0.5, 3.5, len(d2)),
-        ("G3 linebacker starts to fill, median (s)", median(fill), 0.35, 0.9, len(fill)),
+        ("G3 linebacker starts to fill (s), not a test", median(fill), 0.35, 0.9, len(fill)),
         ("G5 man-steps over top speed", sum(p["fast"] for p in got), 0, 0, N),
         ("G6 plays with a jammed free defender", mean(bool(p["jams"]) for p in got), 0.0, 0.05, N),
         ("G8 front-side lineman moved back, median (yd)", median(moved), 1.0, 3.0, len(moved)),
@@ -143,7 +145,10 @@ def gate() -> None:
     ]
     print(f"\ngate: seed {GATE_SEED}, {N} plays, press 5.5 yd/s")
     for name, value, lo, hi, n in rows:
-        print(f"{name:44} {value:7.3f}  range {lo} to {hi}  n {n:5}  {'PASS' if lo <= value <= hi else 'FAIL'}")
+        mark = "----" if "not a test" in name else "PASS" if lo <= value <= hi else "FAIL"
+        print(f"{name:44} {value:7.3f}  range {lo} to {hi}  n {n:5}  {mark}")
+    passed = sum(lo <= v <= hi for name, v, lo, hi, _ in rows if "not a test" not in name)
+    print(f"passed {passed} of 7")
     print(f"reached the line {len(line) / N:.1%} (median {median(line):.2f} s), zone plant median {median(plants):.2f} s")
     print(f"mean {mean(yards):.2f}  median {median(yards):.2f}  stuffed {mean(y <= 0 for y in yards):.1%}"
           f"  10+ {mean(y >= 10 for y in yards):.1%}  30+ {mean(y >= 30 for y in yards):.1%}")
@@ -162,41 +167,52 @@ def gate() -> None:
             print(f"choice, {run:4} {label:8} n {len(w):4}: {shares}")
 
 
+def targets(got: list) -> tuple:
+    hits = [p["hit"] for p in got if p["hit"]]
+    return mean(h[0] <= 0 for h in hits), mean(h[2] and h[1] == "never blocked" for h in hits)
+
+
 def beside(got: list) -> None:
-    """Next to the CEO's 18 timed runs: reported, not gated."""
+    """Next to the CEO's timed runs (RULES_V1_6.md): reported, not gated."""
     line = [p["line"] for p in got if p["line"]]
     hits = [p["hit"] for p in got if p["hit"]]
     y = [h[0] for h in hits]
-    second = [h for h in hits if h[2]]
+    behind, free = targets(got)
     print(f"\nbeside the CEO's runs           lab        CEO")
-    print(f"handoff (s)                  {T_HANDOFF:7.2f}       0.87 (median 0.81)")
-    print(f"snap to line, median (s)     {median(line):7.2f}       2.05 (mean 2.00; lab mean {mean(line):.2f})")
+    print(f"handoff (s)                  {T_HANDOFF:7.2f}       0.86 (median 0.81)")
+    print(f"snap to line, median (s)     {median(line):7.2f}       2.04")
     print(f"first hit, median (yd)       {median(y):7.2f}       1.0")
-    print(f"first hit, mean (yd)         {mean(y):7.2f}       1.9")
-    print(f"first hit at or behind line  {mean(v <= 0 for v in y):7.0%}       29% (5 of 17)")
-    print(f"first hit, second level, beat a block   {sum(h[1] == 'beat a block' for h in second) / len(hits):5.0%}   24% (4 of 17)")
-    print(f"first hit, second level, never blocked  {sum(h[1] == 'never blocked' for h in second) / len(hits):5.0%}   18% (3 of 17)")
-    for how in ("still blocked", "left by his blocker"):
-        print(f"first hit, second level, {how:20} {sum(h[1] == how for h in second) / len(hits):5.0%}")
-    print(f"never hit at all {1 - len(hits) / len(got):.0%}; first hit by a lineman {1 - len(second) / len(hits):.0%} of hits")
+    print(f"first hit, mean (yd)         {mean(y):7.2f}       1.75")
+    print(f"first hit at or behind line  {behind:7.0%}       33% (6 of 18)   clearly closer is 46% or less: {'YES' if behind <= 0.46 else 'NO'}")
+    print(f"second level, never got hold {free:7.0%}       16% (3 of 19)   clearly closer is 43% or less: {'YES' if free <= 0.43 else 'NO'}")
+    print("who made the first hit, all levels:")
+    for kind in ("extra box man", "unassigned safety or corner", "missed or late", "beat a block", "still blocked"):
+        second = sum(h[3] == kind and h[2] for h in hits) / len(hits)
+        print(f"  {kind:28} {mean(h[3] == kind for h in hits):5.0%}   (of it, linebacker or defensive back {second:.0%})")
+    for box in (6, 7, 8):
+        b = [p["hit"] for p in got if p["hit"] and p["box"] == box]
+        print(f"  box {box}: extra box man {mean(h[3] == 'extra box man' for h in b):4.0%}, missed or late {mean(h[3] == 'missed or late' for h in b):4.0%}")
+    print(f"never hit at all {1 - len(hits) / len(got):.0%}")
 
 
 def switches() -> None:
-    print(f"\nrules 3 and 4 off one at a time, seed {GATE_SEED}, same luck")
-    print(f"{'':12} {'stuffed':>8} {'30+':>7} {'median':>7} {'mean':>6} {'30+ gap/zone':>14}")
-    for label, off in (("all on", ""), ("3 off", "early"), ("4 off", "lb beat")):
+    print(f"\nrules 1 and 2 off, seed {GATE_SEED}, same luck (both off is version 1.5)")
+    print(f"{'':10} {'stuffed':>8} {'30+':>6} {'median':>7} {'zone cut':>9} {'at/behind':>10} {'never held':>11}")
+    base = None
+    for label, off in (("all on", ""), ("1 off", "eyes"), ("2 off", "climb"), ("both off", "both")):
         got = plays(off)
         y = [p["yards"] for p in got]
-        g, z = ([p["yards"] >= 30 for p in got if p["run"] == r] for r in ("gap", "zone"))
-        print(f"{label:12} {mean(v <= 0 for v in y):8.1%} {mean(v >= 30 for v in y):7.1%} {median(y):7.2f} {mean(y):6.2f}"
-              f" {mean(g):6.1%}/{mean(z):.1%}")
-    base = [p["yards"] for p in plays()]
-    for label, off in (("3 off", "early"), ("4 off", "lb beat")):
-        other = [p["yards"] for p in plays(off)]
+        zone = [p["what"] == "cut back" for p in got if p["run"] == "zone" and p["what"]]
+        behind, free = targets(got)
+        print(f"{label:10} {mean(v <= 0 for v in y):8.1%} {mean(v >= 30 for v in y):6.1%} {median(y):7.2f} {mean(zone):9.0%}"
+              f" {behind:10.0%} {free:11.0%}")
+        if base is None:
+            base = y
+            continue
         for name, test in (("30+", lambda v: v >= 30), ("stuffed", lambda v: v <= 0)):
-            d = [test(o) - test(b) for o, b in zip(other, base, strict=True)]
+            d = [test(o) - test(b) for o, b in zip(y, base, strict=True)]
             se = (sum((v - mean(d)) ** 2 for v in d) / (len(d) - 1) / len(d)) ** 0.5
-            print(f"{label} minus all on, {name}: {mean(d):+.1%} (95% {mean(d) - 1.96 * se:+.1%} to {mean(d) + 1.96 * se:+.1%})")
+            print(f"    minus all on, {name}: {mean(d):+.1%} (95% {mean(d) - 1.96 * se:+.1%} to {mean(d) + 1.96 * se:+.1%})")
 
 
 def compare() -> None:

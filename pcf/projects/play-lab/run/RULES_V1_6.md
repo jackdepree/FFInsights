@@ -51,3 +51,6 @@ Six plays, **seed 8307**, none picked, the same buttons.
 | I1846: zone cutback 20% or more in the gate run | 85% | 32% (24 to 40) |
 | I1847: passes all seven lines | 5% | 5 of 7 (5 to 6) |
 | 30+ runs at most 5% | 10% | 9% (7% to 12%) |
+
+## Added before the gate
+Rule 1's sideways speed is 2 yd/s for each yard he is off the spot, up to 4, as in the trace.

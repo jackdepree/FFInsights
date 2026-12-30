@@ -1,4 +1,4 @@
-"""Write viewer_run_v15.html (six plays, seed 8306) and positions_v15.txt. Run: python page.py"""
+"""Write viewer_run_v16.html (six plays, seed 8307) and positions_v16.txt. Run: python page.py"""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from gate import mix
 from world import SAFETIES, T_HANDOFF, assignments, draws
 
 HERE = Path(__file__).parent
-BUILD, SEED, N_PLAYS = "run-v1.5", 8306, 6
+BUILD, SEED, N_PLAYS = "run-v1.6", 8307, 6
 AT = (0.5, 1.0, 1.5, 2.5, 3.0)
 SWAP = dict(LT="RT", RT="LT", LG="RG", RG="LG", LE="RE", RE="LE", LLB="RLB", RLB="LLB", WL="WR", WR="WL", LCB="RCB", RCB="LCB")
 WORDS = dict(
@@ -93,9 +93,9 @@ def main() -> None:
     html = (HERE / "viewer_template.html").read_text(encoding="utf-8")
     assert html.count("/*DATA*/null") == 1
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
-    (HERE / "viewer_run_v15.html").write_text(html, encoding="utf-8", newline="\n")
-    (HERE / "positions_v15.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
-    print("page kB", (HERE / "viewer_run_v15.html").stat().st_size // 1024)
+    (HERE / "viewer_run_v16.html").write_text(html, encoding="utf-8", newline="\n")
+    (HERE / "positions_v16.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
+    print("page kB", (HERE / "viewer_run_v16.html").stat().st_size // 1024)
     for p in plays:
         print(p["run"], p["box"], p["outcome"])
 

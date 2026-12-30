@@ -134,3 +134,17 @@ def test_linebackers_step_downhill_before_the_handoff():
     play.t = 0.6
     for n in ("LLB", "MLB", "RLB"):
         assert play._defense(n)[1] == -3.0
+
+
+def test_the_double_team_is_left_by_one_second():
+    for i in range(20):
+        play, _ = run_play("zone", 7, draws(9, i))
+        assert play.climbed == set(play.climb) or play.t < 1.0, (i, play.climbed)
+
+
+def test_a_linebacker_who_sees_the_back_shades_toward_him():
+    play = Play("zone", 7, draws(9, 1))
+    play.t = 0.6
+    play.men["RB"].x, play.men["RB"].y = 10.0, -2.0  # out where he can be seen
+    vx, vy = play._defense("RLB")
+    assert vx > 1.0 and vy == -3.0

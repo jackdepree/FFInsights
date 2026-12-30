@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_5.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_6.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -28,6 +28,10 @@ LB_BEAT = 0.35  # the same for a linebacker
 EARLY = True  # linebackers step downhill on the linemen's first move
 FIRST_MOVE = 0.2  # s before their read that they start
 EARLY_SPEED, EARLY_FLOOR = 3.0, 1.5  # yd/s downhill, and the y they stop at
+EYES = True  # in that step, one who sees the back shades toward where he is heading
+EYE_SPEED, EYE_GAIN = 4.0, 2.0  # most yd/s sideways, and yd/s per yard of error
+CLIMB = True  # the double-team helper leaves when his linebacker gets there
+SHOVE, ARRIVE, LEVEL, LATEST = 0.3, 2.5, 1.0, 1.0  # s of shove, yd to reach, yd of depth, s
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
 TAU = 1.4  # s to top speed
@@ -197,6 +201,7 @@ class Play:
         self.unblocked_snap = [n for n in FRONT if n not in self.take.values()]
         if run == "gap":
             self.unblocked_snap.append("RE")  # the puller's man: nobody has him at the snap
+        self.assigned = {*self.take.values(), *self.climb.values()}  # who has a blocker at the snap
         self.beaten: set = set()  # (blocker, defender) pairs that are over
         self.since: dict = {}  # when a blocker got hold
         self.cum: dict = {n: 0.0 for n in self.men}
@@ -272,9 +277,15 @@ class Play:
             if d == lb or b in self.climbed:  # one climb each
                 continue
             partner = any(o != b for o in men[d].on)
-            near = hypot(men[lb].x - men[d].x, men[lb].y - men[d].y) < 3.5 or men[lb].y < 3.0
-            held = b in self.since and men[b].on and t - self.since[b] >= 0.5
-            if t >= 1.4 or (held and near and partner):
+            if CLIMB:
+                shoved = b in self.since and men[b].on and t - self.since[b] >= SHOVE - 1e-9
+                there = hypot(men[lb].x - men[b].x, men[lb].y - men[b].y) < ARRIVE or men[lb].y - men[b].y < LEVEL
+                go = t >= LATEST - 1e-9 or (shoved and partner and there)
+            else:
+                near = hypot(men[lb].x - men[d].x, men[lb].y - men[d].y) < 3.5 or men[lb].y < 3.0
+                held = b in self.since and men[b].on and t - self.since[b] >= 0.5
+                go = t >= 1.4 or (held and near and partner)
+            if go:
                 self.release(b)
                 self.take[b] = lb
                 self.climbed.add(b)
@@ -356,7 +367,14 @@ class Play:
             dm.goal = (dm.x, dm.y)
             return 0.0, -0.5
         if early and t < T_HANDOFF:  # downhill on the linemen's first move, ball or no ball
-            return self._flow_step(dm, EARLY_SPEED, EARLY_FLOOR)
+            v = self._flow_step(dm, EARLY_SPEED, EARLY_FLOOR)
+            if not EYES or blind:
+                return v
+            flow = [m.vx for k, m in self.men.items() if k in LINEMEN and not (k == "LG" and self.run_call == "gap")]
+            gx = bx + 0.4 * bvx + 0.6 * sum(flow) / len(flow)
+            vx = max(-EYE_SPEED, min(EYE_SPEED, EYE_GAIN * (gx - dm.x)))
+            dm.goal = (dm.x + vx, dm.goal[1])
+            return vx, v[1]
         if blind or (n in self.dark and t - self.dark[n] < REACT - 1e-9):
             if BLIND == "hold":
                 dm.goal = (dm.x, dm.y)
