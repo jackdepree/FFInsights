@@ -8,3 +8,5 @@ Game: 2025_w14_PHI_LAC (sealed, later game). Runner: Omarion Hampton, LAC offens
 
 3. First quarter, 2 minutes, 40 seconds remaining. Second down, 30 yards to go. Omarion Hampton gets the ball 1.02 seconds after the snap. He gets tackled and touched almost immediately, 1.5 seconds after the snap, about 3 yards behind the line of scrimmage. Number 90 goes unblocked right through the middle of the offensive line and tackles him.
 
+4. Second quarter, 14 minutes, 41 seconds remaining. First down, 10 yards to go. Amari Hampton gets the pitch 0.90 seconds after the snap. He passes the line of scrimmage 2.21 seconds after the snap. The offensive line does a great job of setting the edge. The defensive line has no one near the edge of the field, or edge of the offensive line, sorry. So Omarion Hampton easily skirts by the offensive line. No one is even near him to tackle him. He just goes about 8 yards, but before even being touched, he easily gets the first down until he's tackled by 2 people.
+
