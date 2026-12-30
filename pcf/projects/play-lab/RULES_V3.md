@@ -46,3 +46,20 @@ Speed, step (under 1 point at 3 to 6 rushers), sight and no running through hold
 **A missed man cannot be blocked on that play.** This replaces "his assigned blocker and helper take him once one has had him in view for 0.75 s". As first written, the man who missed him still stood in his path and took him as he arrived: with a bust in every play, 99% of missed men were blocked at 0.8 to 1.0 s, and `bust` at 0.1 moved pressure under 2.0 s by 0.5 points. Sliding the lineman a width aside, then also keeping him shallow, fixed the interior and not the edge. So now: nobody gets hold of him; a lineman who has seen him for 0.75 s still turns and chases, and bodies still cannot pass through each other.
 
 This goes further than the brief's "runs free until someone sees him and reacts": here the reaction cannot end his run, only the quarterback's throw or escape can. The strategy chat or CEO can veto it. Nothing was compared with a real number to choose it.
+
+## Scoring the fresh defenses (written before either file was opened)
+The CEO unsealed two sets on 2026-12-29 ("Can you please unseal the ravens sack times and the broncos sack times?", said to the strategy chat). This replaces "2025 stays closed" for that one file of Broncos times only. Nothing has compared either set with any version.
+
+- **Which settings:** those that fit and pass the properties, committed as `explore/kept3.json`. If more than 1 in 5 fail, 1.2 is sunk; both are still opened and the scores labelled "failed version, for information".
+- **Script:** `explore/ravens.py`. Ravens first, then the Broncos, one opening each, never pooled.
+- **Plays used:** sacks over 1 second. Broncos: `sack_times/matched.csv`, 2025, DEN on defense, Weeks 1-16 only.
+- **Score:** average gap between the 10/25/50/75/90th quantiles, in seconds, with each defense's own mix of rushers on those sacks (3 to 6). The lab's gap is the middle over the final settings.
+- **Broncos rush mix:** their own 2025 charted rushers, only the game, play and rusher-count columns of those games. If more than 1 in 10 of the sacks have no count, the 2024 league mix.
+- **Plain rule:** the Commanders' 2024 spread, unchanged. The lab beats it only if the 90% range of (lab gap minus plain gap), resampling games, is wholly below zero. A tie goes to the plain rule.
+- **No retuning** on either set.
+
+| Bet (Claude) | Confidence | Middle | 80% range |
+|---|---|---|---|
+| I1775 Ravens: the lab beats the plain rule (registered before; unchanged) | 25% | lab minus plain +0.1 s | -0.15 to +0.4 |
+| I1777 Broncos: the lab beats the plain rule | 10% | lab minus plain +0.07 s | -0.1 to +0.3 |
+| I1778 The settings on the CEO's 65-75% unblocked split score 0.05 s or more apart from the rest, on either defense | 20% | 0.02 s | 0 to 0.08 |

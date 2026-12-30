@@ -91,6 +91,8 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 | I1774 | `project` `method` **The four 1.1 fixes still hold on kept settings at combine speeds** | play-lab 1.2, 2026-12-29 | [`play-lab/RULES_V3.md`](play-lab/RULES_V3.md) | Claude, 2026-12-29 (before any 1.2 run): 50%. Middle worst step shift 0.9 points, 80% 0.5 to 2.5 | **Home: play-lab 1.2** (running) · open |
 | I1775 | `project` `method` **The 1.2 sim beats the Commanders rule on the Ravens sack times, if opened** | play-lab 1.2, 2026-12-29 | [`play-lab/RULES_V3.md`](play-lab/RULES_V3.md) | Claude, 2026-12-29 (before any 1.2 run): 25%. Middle sim gap minus plain gap +0.1 s, 80% -0.15 to +0.4 | **Home: play-lab 1.2** (running) · open |
 | I1776 | `project` `method` **3, 5 and 6-rusher pressure misses average 2.1 points (version 1) or less** | play-lab 1.2, 2026-12-29 | [`play-lab/RULES_V3.md`](play-lab/RULES_V3.md) | Claude, 2026-12-29 (before any 1.2 run): 20%. Middle 4 points, 80% 1.5 to 8 | **Home: play-lab 1.2** (running) · open |
+| I1777 | `project` `method` **The 1.2 sim beats the Commanders rule on the Broncos 2025 sack times** | play-lab 1.2, 2026-12-29 | [`play-lab/RULES_V3.md`](play-lab/RULES_V3.md) | Claude, 2026-12-29 (before either file was opened): 10%. Middle lab minus plain +0.07 s, 80% -0.1 to +0.3 | **Home: play-lab 1.2** (running) · open |
+| I1778 | `project` `method` **Settings on the CEO's 65-75% unblocked split score 0.05 s or more apart from the rest** | play-lab 1.2, 2026-12-29 | [`play-lab/RULES_V3.md`](play-lab/RULES_V3.md) | Claude, 2026-12-29 (before either file was opened): 20%. Middle 0.02 s, 80% 0 to 0.08 | **Home: play-lab 1.2** (running) · open |
 
 ## Graduated
 
