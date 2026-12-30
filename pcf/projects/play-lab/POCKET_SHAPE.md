@@ -5,6 +5,8 @@
 ## The CEO, word for word
 > I am noticing that the pocket seems very tight and very far away from the quarterback. A lot of times the pocket will collapse, but there isn't exactly pressure onto the quarterback because then it becomes the quarterback's job to move within the pocket and stay calm and not get hit. So I think the pocket mechanics are a little different. I think the offensive line is almost too good in the sense that they hold their ground really, really well. from what I see watching all these SAC plays and charting the times, I'm seeing that a lot of times the tackles will let the edge defender or edge pass rusher go all the way around them and even all the way make a half circle behind the quarterback. But in these simulations that I'm seeing, these 20 plays, they all stop about 2 to 3 yards away from the line of scrimmage, where in reality, usually not always, but the edge rusher will be given more room to use by the tackle, because the tackle isn't necessarily just trying to hold them in one spot. The tackle is just trying to keep them away from the quarterback. And so if the tackle decides that, hey, they're going on the outside, instead of trying to bull rush me straight ahead, they're going on the outside, they're trying to hit the edge, they're going to go around me, I'm just going to give them room to keep going around, but so far around that they're going to go around the quarterback too.
 
+**Answered since (2026-12-30):** the path mix, the depth behind the quarterback and the time after a miss are in [`CEO_ANSWERS.md`](CEO_ANSWERS.md), and replace "asked of the CEO" below.
+
 ## The lab does what they saw
 Strategy chat's check, version 1.2, four rushers, throw held back, 1,500 plays at each of three final settings:
 
