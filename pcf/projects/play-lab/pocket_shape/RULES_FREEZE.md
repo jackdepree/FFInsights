@@ -36,3 +36,18 @@ The strategy chat's call, under the CEO's direction that the first version "does
 The first planted setting (combination 75) has 1.9% quick pressure, under the rule's own 2% floor, so it could never be kept: **the check was badly built.** And every combination got a new `q` and `after`, so **1.9's closest settings (`q` 0.5, `after` 0, both inside the new ranges) are not in the pool.** Two checks, neither of which alters the frozen set:
 1. [`check13.py`](check13.py) `plant`: a second planted setting, chosen the same way but with quick pressure above 2%. Claude's odds that it is kept: **75%**.
 2. `check13.py old`: 1.9's ten best screen settings, as they were, at 20,000 plays (seed 14) under the same two drops. Claude's odds that one of them beats the frozen set's best worst miss: **90%** (1.9's own longer run had 2.5 bars).
+
+## The second freeze run (2026-12-30): **the pool changes after a result was seen**
+The strategy chat's technical call (not an answer from the CEO). **Why:** the first run gave every combination a new random `q` and `after`, so 1.9's closest settings were never in it, and [`check13.txt`](check13.txt) showed they fit much better. The first set (nine) stays on record as **1.0-first** ([`pocket_1.0-first.json`](pocket_1.0-first.json)).
+
+- **Pool, 69:** 1.9's 60 best by its screen's worst miss, as they were (`q` 0.5, `after` 0), and the nine of 1.0-first.
+- **Same rule and drops, unchanged.** Every one is run again at 20,000 plays on a fresh seed (**15**) and ranked only on that run.
+- **Planted:** the first 1.9 member with 6-10% sacks, 24-34% pressure and quick pressure above 2% on its screen, played with seed 99, is the fake target.
+- **Code:** [`freeze14.py`](freeze14.py). No new settings.
+
+| | Bet (Claude, before the run) | Odds |
+|---|---|---|
+| I1974 | At least 10 of the 69 survive the drops | 95% |
+| I1975 | The planted member is kept | 85% |
+| I1976 | The middle version's worst miss is 3.5 bars or less | 70% |
+| I1977 | Play 3's uncounted sack is a missing rule, not a bug | 65% |
