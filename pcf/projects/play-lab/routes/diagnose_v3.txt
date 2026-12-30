@@ -12,6 +12,12 @@ closest any setting gets, worst miss in bars, on only some of the numbers:
   out alone       0.20   settings within 2 bars: 109
   slant alone     0.26   settings within 2 bars: 16
   drag alone      0.96   settings within 2 bars: 13
+  hitch + out     2.05   settings within 2 bars: 0
+  hitch + slant   3.45   settings within 2 bars: 0
+  hitch + drag    2.63   settings within 2 bars: 0
+  out + slant     3.45   settings within 2 bars: 0
+  out + drag      2.43   settings within 2 bars: 0
+  slant + drag    4.97   settings within 2 bars: 0
 largest slant minus quick out breakups in any setting: +7.1 points (real +10.3)
 settings where it is +5 or more: 16, of which slant breakups over 8%: 15
 best setting is at the end of the range for reach: 0.3

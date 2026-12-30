@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 
 import numpy as np
@@ -26,6 +27,10 @@ def main() -> None:
     }
     groups |= {f"without {r}": [n for n in NAMES if not n.startswith(r)] for r in ("hitch", "out", "slant", "drag")}
     groups |= {f"{r} alone": [n for n in NAMES if n.startswith(r)] for r in ("hitch", "out", "slant", "drag")}
+    groups |= {
+        f"{a} + {b}": [n for n in NAMES if n.startswith((a, b))]
+        for a, b in itertools.combinations(("hitch", "out", "slant", "drag"), 2)
+    }
     for name, keys in groups.items():
         worst = m[:, [NAMES.index(k) for k in keys]].max(1)
         print(f"  {name:14} {worst.min():5.2f}   settings within 2 bars: {int((worst <= 2).sum())}")

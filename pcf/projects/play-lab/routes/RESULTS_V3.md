@@ -5,7 +5,7 @@
 ## In short
 - **Both bars are missed, so it stops here.** The best of 1,800 settings misses its worst number by **5.26 error bars** (bar: 3; round two: 4.48). Slants are broken up **1.8 points** more than quick outs (bar: 5; real: 10.3).
 - **The receiver now runs at full speed and sits where real ones catch it,** and the catch depths match.
-- **What is missing is a difference between the routes.** Each route's three numbers can be matched on their own. Slant and drag cannot be matched together.
+- **What is missing is a difference between the routes.** Each route's three numbers can be matched on their own. Slant and drag together miss by 5.0 bars, nearly as much as all twelve.
 
 ## The numbers, best setting and the kept ones
 | Route | Caught: real / lab | Picked | Broken up |
@@ -32,6 +32,8 @@ From [`diagnose_v3.txt`](diagnose_v3.txt), over the screen and refine settings:
 | All but slant, or all but drag | 3.6, 3.5 |
 | Catches alone | 3.9 |
 | Breakups alone | 4.3 |
+| Any two routes but slant with drag | 2.1 to 3.5 |
+| **Slant with drag** | **5.0** |
 | All twelve | 5.3 |
 
 - **Real slants are broken up far more than drags (16.8 against 9.6); the lab has it the other way round** (10.9 against 15.8). Both are inward routes. One set of rules for hands and the ball cannot give both.
@@ -43,7 +45,7 @@ From [`diagnose_v3.txt`](diagnose_v3.txt), over the screen and refine settings:
 ## The switches, one at a time ([`gate_v3.txt`](gate_v3.txt))
 | Switch | What it did |
 |---|---|
-| `spot` | Slants where the defender is nearer the ball: caught 38 to 24% (default knobs). Fixes play 6 |
+| `spot` | Slants where the defender is nearer the ball: caught 38 to 24% (default knobs). Aimed at play 6 |
 | `turn` | Nothing until searched; kept settings turn 0.6 to 1.0 s before the ball arrives (version 2: 0.5) |
 | `lane` | 0 to 2% of throws get a hand on them |
 | `settle` | Catch depths right (6.4, 4.4, 7.2, 4.1 against 6, 4, 6, 4). It also moved catches and breakups the most, and not toward the real ones |
@@ -52,7 +54,7 @@ From [`diagnose_v3.txt`](diagnose_v3.txt), over the screen and refine settings:
 
 ## The case against
 - **"Each route alone fits" is the best of 1,800 noisy runs** per route, so it flatters the lab. The gap between under 1 bar alone and 5.3 together is large all the same.
-- **The result is worse than round two's 4.48.** Round two's lab had a jogging receiver, which was wrong but helped the fit. I did not switch the new rules off one at a time to find which costs most.
+- **The result is worse than round two's 4.48.** Round two's lab had a jogging receiver, which was wrong. I did not search with the new rules switched off one at a time, so I don't know which costs the most.
 - **Three of the four rules carry hand figures** (the settle spots, the lane's reach and height), none searched.
 - **One search, one seed.**
 
