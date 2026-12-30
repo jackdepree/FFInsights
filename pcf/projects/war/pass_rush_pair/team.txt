@@ -1,0 +1,4 @@
+voe   slope of the team's change on the newcomers' promise (1 = delivered): +0.345 (-0.269 to +0.947); planted slope 1 found 92%, false alarms 6%; promise spread 0.73 pressure points over 192 team-seasons, 359 newcomers
+war   slope of the team's change on the newcomers' promise (1 = delivered): +0.366 (-0.276 to +1.027); planted slope 1 found 88%, false alarms 6%; promise spread 0.74 pressure points over 192 team-seasons, 359 newcomers
+pair  slope of the team's change on the newcomers' promise (1 = delivered): +0.357 (-0.261 to +1.002); planted slope 1 found 92%, false alarms 6%; promise spread 0.75 pressure points over 192 team-seasons, 359 newcomers
+bar   slope of the team's change on the newcomers' promise (1 = delivered): +0.296 (-0.308 to +0.889); planted slope 1 found 98%, false alarms 7%; promise spread 0.80 pressure points over 192 team-seasons, 359 newcomers

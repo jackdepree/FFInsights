@@ -1,0 +1,56 @@
+
+# no OLB at all
+
+### movers: 188 rows, 125 players
+  voe   r +0.357 (+0.262 to +0.448)   [hs 0.347; pfr 0.368]
+  war   r +0.340 (+0.245 to +0.435)   [hs 0.343; pfr 0.338]
+  half  r +0.355 (+0.262 to +0.448)   [hs 0.350; pfr 0.359]
+  pair  r +0.345 (+0.251 to +0.438)   [hs 0.341; pfr 0.349]
+  bar   r +0.423 (+0.333 to +0.509)   [hs 0.417; pfr 0.429]
+  top   r +0.418 (+0.327 to +0.506)   [hs 0.412; pfr 0.424]
+  pair minus better: -0.012 (-0.036 to +0.001)   [hs -0.006; pfr -0.019]
+  half minus better: -0.003 (-0.022 to +0.005)   [hs +0.004; pfr -0.009]
+  pair minus bar: -0.078 (-0.115 to -0.037)   [hs -0.076; pfr -0.080]
+  better minus bar: -0.065 (-0.100 to -0.023)   [hs -0.070; pfr -0.061]
+  top minus bar: -0.005 (-0.018 to +0.008)   [hs -0.004; pfr -0.005]
+
+### all men: 762 rows, 252 players
+  voe   r +0.495 (+0.426 to +0.553)   [hs 0.475; pfr 0.516]
+  war   r +0.486 (+0.423 to +0.538)   [hs 0.471; pfr 0.500]
+  half  r +0.500 (+0.434 to +0.555)   [hs 0.482; pfr 0.517]
+  pair  r +0.495 (+0.429 to +0.551)   [hs 0.477; pfr 0.513]
+  bar   r +0.543 (+0.481 to +0.595)   [hs 0.523; pfr 0.563]
+  top   r +0.541 (+0.480 to +0.593)   [hs 0.522; pfr 0.560]
+  pair minus better: -0.000 (-0.012 to +0.006)   [hs +0.002; pfr -0.003]
+  half minus better: +0.004 (-0.005 to +0.009)   [hs +0.007; pfr +0.002]
+  pair minus bar: -0.048 (-0.065 to -0.033)   [hs -0.047; pfr -0.050]
+  better minus bar: -0.048 (-0.063 to -0.030)   [hs -0.049; pfr -0.047]
+  top minus bar: -0.002 (-0.008 to +0.005)   [hs -0.001; pfr -0.002]
+
+# OLB only with 5%+ PFR pressures a pass snap that season (2017: 4%+ hit-or-sack)
+
+### movers: 231 rows, 153 players
+  voe   r +0.340 (+0.262 to +0.412)   [hs 0.321; pfr 0.358]
+  war   r +0.306 (+0.217 to +0.386)   [hs 0.296; pfr 0.317]
+  half  r +0.330 (+0.247 to +0.403)   [hs 0.315; pfr 0.345]
+  pair  r +0.315 (+0.229 to +0.390)   [hs 0.300; pfr 0.329]
+  bar   r +0.387 (+0.302 to +0.461)   [hs 0.379; pfr 0.396]
+  top   r +0.367 (+0.280 to +0.444)   [hs 0.359; pfr 0.375]
+  pair minus better: -0.025 (-0.054 to +0.001)   [hs -0.021; pfr -0.029]
+  half minus better: -0.010 (-0.029 to +0.005)   [hs -0.006; pfr -0.013]
+  pair minus bar: -0.073 (-0.121 to -0.025)   [hs -0.078; pfr -0.067]
+  better minus bar: -0.048 (-0.084 to -0.009)   [hs -0.057; pfr -0.038]
+  top minus bar: -0.020 (-0.038 to -0.001)   [hs -0.019; pfr -0.021]
+
+### all men: 918 rows, 316 players
+  voe   r +0.469 (+0.410 to +0.526)   [hs 0.449; pfr 0.489]
+  war   r +0.462 (+0.407 to +0.515)   [hs 0.445; pfr 0.479]
+  half  r +0.476 (+0.420 to +0.530)   [hs 0.457; pfr 0.495]
+  pair  r +0.465 (+0.409 to +0.519)   [hs 0.447; pfr 0.484]
+  bar   r +0.525 (+0.472 to +0.575)   [hs 0.508; pfr 0.542]
+  top   r +0.519 (+0.467 to +0.569)   [hs 0.503; pfr 0.536]
+  pair minus better: -0.004 (-0.017 to +0.003)   [hs -0.002; pfr -0.006]
+  half minus better: +0.006 (-0.003 to +0.010)   [hs +0.007; pfr +0.005]
+  pair minus bar: -0.060 (-0.079 to -0.041)   [hs -0.061; pfr -0.059]
+  better minus bar: -0.056 (-0.072 to -0.037)   [hs -0.059; pfr -0.053]
+  top minus bar: -0.006 (-0.013 to +0.001)   [hs -0.005; pfr -0.006]
