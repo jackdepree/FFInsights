@@ -1008,3 +1008,5 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 | I1965 | `project` `method` **Lab depths of throw are within 2 yd on 6 of 8 routes** | Failed (odds 55%): 4, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
 | I1966 | `project` `method` **5,000 twelve-man plays take under a minute** | Held (odds 90%): 4 to 8 s, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
 | I1967 | `project` `method` **The lab overall catch rate is within 8 points of real** | Failed (odds 45%): 85 against 67, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1968 | `project` `method` **With deep coverage, ending routes, passes that miss and moving zone men, the lab meets all three bars** | Failed in the lab (odds 8%): 8 of 16 catch rates within 8 points, [`play-lab/routes/RESULTS_V41.md`](play-lab/routes/RESULTS_V41.md) |
+| I1969 | `project` `method` **With those four rules, go routes are caught within 15 points of real in both coverages** | Held in the lab (odds 20%): -6 man, -13 zone, [`play-lab/routes/RESULTS_V41.md`](play-lab/routes/RESULTS_V41.md) |

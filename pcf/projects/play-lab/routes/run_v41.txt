@@ -1,0 +1,21 @@
+real: caught 67.1  picked 2.0
+version 4       4/16   go  +60  +56   broken up slant/drag/out 25.4/ 2.9/ 8.8   caught 85.2  picked 0.1  >45yd  0.0  away 0.0  out of reach  2.9
+top             5/16   go  +16   +4   broken up slant/drag/out 25.4/ 3.4/ 8.8   caught 78.0  picked 1.1  >45yd  0.0  away 0.0  out of reach  2.4
+end             2/16   go  +43  +44   broken up slant/drag/out 20.6/ 8.1/ 4.8   caught 84.7  picked 0.2  >45yd  0.0  away 0.0  out of reach  0.2
+miss           10/16   go   +6   +1   broken up slant/drag/out 24.4/ 4.1/ 9.4   caught 63.9  picked 0.8  >45yd  0.3  away 0.0  out of reach 25.1
+lean            3/16   go  +60  +56   broken up slant/drag/out 18.5/ 3.4/ 9.1   caught 85.5  picked 0.2  >45yd  0.0  away 0.0  out of reach  2.9
+all four        8/16   go   -6  -13   broken up slant/drag/out 17.1/ 8.7/ 4.4   caught 59.2  picked 2.0  >45yd  0.3  away 0.0  out of reach 29.2
+40-yard rule: top+end+miss without it throw 0.29% past 45 yd -> removed
+final           8/16   go   -6  -13   broken up slant/drag/out 17.1/ 8.7/ 4.4   caught 59.2  picked 2.0  >45yd  0.3  away 0.0  out of reach 29.2
+
+final, by route: lab caught % (lab minus real)
+  hitch    | man   57.3 (  -9) n 1259 | zone  74.3 (  -6) n 1402
+  out      | man   84.2 ( +13) n 2197 | zone  92.2 ( +13) n 1817
+  slant    | man   68.0 (  +5) n 927 | zone  74.2 (  -0) n 1276
+  drag     | man   62.9 (  -1) n 396 | zone  69.8 (  -6) n 341
+  in       | man   70.1 ( +13) n 531 | zone  79.3 ( +15) n 184
+  deepout  | man   62.8 (  +9) n 188 | zone  50.0 (  -6) n 4
+  go       | man   25.4 (  -6) n 1568 | zone  25.0 ( -13) n 2122
+  swing    | man   89.9 ( +10) n 189 | zone  91.1 (  +7) n 158
+
+bars: cells MISSED  go MET  slant MET

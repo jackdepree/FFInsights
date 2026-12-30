@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+
 import full
 import numpy as np
+import pytest
 
 DATA = full.inputs()
 N = 2000
@@ -63,3 +66,30 @@ def test_combinations():
     w = np.array(DATA["weights"])
     assert np.isclose(w.sum(), 1) and w.min() > 0.02
     assert all(len(c[0]) == 5 and sorted(c[1]) == sorted(full.MEN) for c in full.CONCEPTS.values())
+
+
+PRINT = {True: "6ca1b882f9c4", False: "1b834f16bfba"}  # version 4, before 4.1's code
+
+
+@pytest.mark.parametrize("man", [True, False])
+def test_version_4_replays(man):
+    o = go(man, n=1000)
+    keys = ("complete", "pick", "broken_up", "target", "spot", "T")
+    got = hashlib.sha256(b"".join(np.ascontiguousarray(o[k]).tobytes() for k in keys)).hexdigest()
+    assert got[:12] == PRINT[man]
+
+
+@pytest.mark.parametrize("man", [True, False])
+def test_the_four_switches_run_and_keep_the_luck(man):
+    for k in sorted(full.ALL):
+        o = go(man, n=600, sw=frozenset({k}))
+        assert o["done"].all() and np.isfinite(o["end_d"]).all()
+        assert not (o["complete"] & o["away"]).any()
+    on = go(man, n=600, sw=full.ALL)
+    assert np.array_equal(on["concept"], go(man, n=600)["concept"])
+
+
+def test_passes_miss_more_the_deeper_they_go():
+    o = go(False, n=6000, sw=frozenset({"miss"}))
+    short, deep = o["air"] < 5, o["air"] > 18
+    assert (~o["catchable"])[deep].mean() > (~o["catchable"])[short].mean() + 0.1

@@ -28,3 +28,8 @@
 18. **Held out:** 2023-2024 post and corner, all of 2021-2022, NGS separation. Fitted and judged: eight routes, man and zone, 2023-2024.
 19. **The quarterback's clock is drawn from real throw times;** he takes the first open read, else the most open. No throw past 40 yd.
 20. **Knobs stay at hand defaults and no search** until the rules look right. Bar missed: 12 of 16 catch rates off.
+
+## Version 4.1 (same day, `RULES_V41.md`, `RESULTS_V41.md`)
+21. **Four switches** (`top`, `end`, `miss`, `lean`); all off replays version 4. All four stay on, not the best-scoring subset.
+22. **Pass error fitted to untouched incompletions only:** 0.63 + 0.092 x depth yd. The 40-yard rule is removed.
+23. **No search yet:** the quarterback's deep throwing and the never-fired throwaway come first.

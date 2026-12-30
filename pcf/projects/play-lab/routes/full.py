@@ -54,6 +54,11 @@ ZONE_DEEP = {0: -17.0, 5: 0.0, 3: 17.0}  # defender: the middle of his third
 ZONE_UNDER = {1: (-13.0, 7.0), 6: (-4.5, 8.0), 4: (4.5, 8.0), 2: (13.0, 7.0)}
 ZONE = dict(reach=8.0, lean=0.8, roam=7.0, deep_floor=12.0, over=3.0, pace=0.75)
 LB_TOP = HOLE["top"]
+# RULES_V41.md: the four switches, read only when they are on
+TOP = dict(over=3.0, ahead=1.0, turn=6.0, start=9.0, gain=2.5)
+END = dict(after=2.0, back=0.35, away=3.0)
+LEAN = dict(ahead=0.6, closing=4.0)
+ALL = frozenset({"top", "end", "miss", "lean"})
 
 
 def draws(n: int, seed: int) -> dict:
@@ -81,10 +86,19 @@ def mix_weights(mix: dict) -> np.ndarray:
 def inputs() -> dict:
     t = json.loads((Path(__file__).parent / "real_v4.json").read_text())
     t["weights"] = mix_weights(t["mix"]).tolist()
+    later = Path(__file__).parent / "real_v41.json"
+    if later.exists():
+        v = json.loads(later.read_text())
+        t["times41"] = v["times"]
+    fit = Path(__file__).parent / "miss_v41.json"
+    if fit.exists():
+        t["miss"] = json.loads(fit.read_text())
     return t
 
 
-def tracks(route: np.ndarray, start: np.ndarray, inward: np.ndarray, deeper: np.ndarray):
+def tracks(
+    route: np.ndarray, start: np.ndarray, inward: np.ndarray, deeper: np.ndarray, end: bool = False
+):
     """Each receiver's path, (STEPS + 1, n, 5, 2), and when he made his first break."""
     n = len(route)
     k = max(len(w) for w, _ in ROUTES.values())
@@ -110,6 +124,9 @@ def tracks(route: np.ndarray, start: np.ndarray, inward: np.ndarray, deeper: np.
     top = np.full(len(r), FIXED["top"], F)
     burst, brake = np.full(len(r), FIXED["burst"], F), np.full(len(r), FIXED["brake"], F)
     rows = np.arange(len(r))
+    set_ready = np.full(len(r), np.inf, F)
+    for name, sec in READY.items():
+        set_ready[r == NAMES.index(name)] = sec
     path = np.zeros((STEPS + 1, len(r), 2), F)
     path[0] = pos
     for s in range(1, STEPS + 1):
@@ -128,6 +145,11 @@ def tracks(route: np.ndarray, start: np.ndarray, inward: np.ndarray, deeper: np.
         speed = np.where(final, np.minimum(speed, np.sqrt(2 * brake * 0.5 * dist)), speed)
         want = to / (dist[:, None] + 1e-6) * speed[:, None]
         want[np.abs(pos[:, 0] + want[:, 0] * 0.2) > WIDE, 0] = 0
+        if end:  # finished: he works back toward the quarterback
+            since = s * DT - np.where(np.isfinite(set_ready), set_ready, t_break)
+            home = np.array((0.0, -7.0), F) - pos
+            home = home / (_len(home)[:, None] + 1e-6) * (END["back"] * top)[:, None]
+            want = np.where((since > END["after"])[:, None], home, want)
         new = _accelerate(vel, want.astype(F), burst, brake, DT).astype(F)
         pos = pos + (vel + new) * F(DT / 2)
         vel = new
@@ -161,6 +183,8 @@ def play(
     t_throw: np.ndarray | None = None,
     qb: np.ndarray | tuple = (0.0, -7.0),
     record: bool = False,
+    sw: frozenset = frozenset(),
+    far: float | None = None,
 ) -> dict:
     """Play len(dr['u_clock']) passes in one coverage: Cover 1 (``man``) or Cover 3.
 
@@ -168,6 +192,8 @@ def play(
     clock) is always returned."""
     f, a = FIXED, ATTACH
     K = {**KNOBS, **(knobs or {})}
+    top_sw, end_sw, miss_sw, lean_sw = (k in sw for k in ("top", "end", "miss", "lean"))
+    far = READ["far"] if far is None else far
     n = len(dr["u_clock"])
     rows = np.arange(n)
     qb = np.broadcast_to(np.asarray(qb, F), (n, 2))
@@ -182,7 +208,7 @@ def play(
     start[:, 4, 0] *= np.where(dr["u_side"] < 0.5, -1, 1)
     inward = np.where(start[..., 0] > 0, -1.0, 1.0).astype(F)
     inward[:, 4] = np.where(start[:, 4, 0] > 0, -1, 1)  # for the back, "out" is his own side
-    path, ready = tracks(route, start, inward, 0.6 * dr["z_depth"])
+    path, ready = tracks(route, start, inward, 0.6 * dr["z_depth"], end_sw)
 
     # the jam (press, Cover 1): the receiver gets going late
     cush = np.clip(data.get("cushion", 6.23) + f["cushion_sd"] * dr["z_cush"], 1.0, 10.0).astype(F)
@@ -203,7 +229,7 @@ def play(
     vel[1:] = (path[1:] - path[:-1]) / F(DT)
 
     # the clock
-    times = np.asarray(data["times"], F)
+    times = np.asarray(data["times41" if end_sw else "times"], F)
     t_want = times[np.minimum((dr["u_clock"] * len(times)).astype(int), len(times) - 1)]
     t_want = np.clip(t_want, 0.8, 5.5).astype(F)
     T = t_want if t_throw is None else np.asarray(t_throw, F)
@@ -219,7 +245,7 @@ def play(
         pd[:, 6] = (0.0, 6.0)
     else:
         for k, x0 in ZONE_DEEP.items():
-            pd[:, k] = (x0, 13.0 if k == 5 else 7.0)
+            pd[:, k] = (x0, 13.0 if k == 5 else TOP["start"] if top_sw else 7.0)
         for k, land in ZONE_UNDER.items():
             pd[:, k] = (land[0] * 0.85, 5.0)
     vd = np.zeros_like(pd)
@@ -248,6 +274,7 @@ def play(
     end_r = np.zeros((n, 2), F)
     end_d = np.zeros((n, 7, 2), F)
     frames = [] if record else None
+    away = np.zeros(n, bool)
 
     for s in range(STEPS):
         t = F(s * DT)
@@ -269,7 +296,7 @@ def play(
             # what he can see: the room each man has as he looks, not where the ball will land
             open_ = _len(pr[:, :, None] - pd[:, None]).min(-1) + READ["sd"] * dr["z_open"]
             is_ready = t >= ready - READ["early"]
-            in_arm = aim[..., 1] <= READ["far"]  # he won't throw it further than that
+            in_arm = aim[..., 1] <= far  # he won't throw it further than that
             is_ready &= in_arm
             seen_open = is_ready & (open_ >= READ["open"])
             in_order = np.take_along_axis(seen_open, order, 1)
@@ -279,7 +306,10 @@ def play(
             target = np.where(now, pick_to, target)
             spot = aim[rows, pick_to]
             dist = _len(spot - qb)
-            err = K["err"] * (0.4 + 0.03 * dist)
+            if miss_sw:  # the spread grows with the depth of the throw
+                err = data["miss"]["a"] + data["miss"]["b"] * np.maximum(spot[:, 1], 0)
+            else:
+                err = K["err"] * (0.4 + 0.03 * dist)
             thrown_to = spot + np.stack([dr["z_x"], dr["z_y"]], -1) * err[:, None]
             ball = np.where(now[:, None], thrown_to, ball).astype(F)
             t_arr = np.where(now, aim_t[rows, pick_to], t_arr).astype(F)
@@ -287,6 +317,12 @@ def play(
             can = np.minimum(0.5 * f["burst"] * np.maximum(dist / f["ball"] - 0.3, 0) ** 2, 2.5)
             miss = thrown_to - spot
             adj = np.where(now[:, None], _cap(miss, can.astype(F)), adj).astype(F)
+            if end_sw:  # nobody open late in the play: over the sideline
+                gone = now & (T >= END["away"]) & ~in_order.any(1)
+                ball = np.where(gone[:, None], np.array((30.0, 5.0), F), ball).astype(F)
+                t_arr = np.where(gone, t + F(0.8), t_arr).astype(F)
+                adj = np.where(gone[:, None], 0, adj).astype(F)
+                away |= gone
             thrown = thrown | now
 
         # ---- the ball arrives ----
@@ -362,11 +398,21 @@ def play(
             late_all = seen(np.full((n, 5), base, F))
             deep = late_all[..., 1].argmax(1)
             deepest = late_all[rows, deep]
+            over, gain, near_ = 4.0, 2.0, 2.0
+            if top_sw:
+                v_all = at_time(vel, np.full((n, 5), max(t - base, 0), F))
+                soon = late_all[..., 1] + v_all[..., 1] * TOP["ahead"]
+                deep = soon.argmax(1)
+                deepest = late_all[rows, deep].copy()
+                deepest[:, 1] = soon[rows, deep]
+                over, gain, near_ = TOP["over"], TOP["gain"], TOP["turn"]
             goal = np.stack(
-                [deepest[:, 0] * 0.6, np.maximum(14.0, deepest[:, 1] + 4.0)], -1
+                [deepest[:, 0] * 0.6, np.maximum(14.0, deepest[:, 1] + over)], -1
             ).astype(F)
-            want[:, 5] = (goal - pd[:, 5]) * 2.0
-            cap[:, 5] = np.where(pd[:, 5, 1] > deepest[:, 1] + 2, top[:, 5] * 0.65, top[:, 5])
+            want[:, 5] = (goal - pd[:, 5]) * gain
+            cap[:, 5] = np.where(
+                pd[:, 5, 1] > deepest[:, 1] + near_, top[:, 5] * 0.65, top[:, 5]
+            )
             # the spare man: the nearest receiver coming at him, else sit
             to = late_all - pd[:, None, 6]
             vel_now = vel[s]
@@ -380,6 +426,7 @@ def play(
             free = (5, 6)
         else:
             late_all = seen(np.full((n, 5), base, F))
+            vel_late = at_time(vel, np.full((n, 5), max(t - base, 0), F))
             ys, xs = late_all[..., 1], late_all[..., 0]
             for k, home_x in ZONE_DEEP.items():
                 if home_x == 0:
@@ -389,25 +436,41 @@ def play(
                 deep = np.where(mine, ys, -99).argmax(1)
                 has = mine.any(1)
                 threat = late_all[rows, deep]
+                if top_sw:  # where the deepest will be, not where he is
+                    soon = ys + vel_late[..., 1] * TOP["ahead"]
+                    deep = np.where(mine, soon, -99).argmax(1)
+                    threat = late_all[rows, deep].copy()
+                    threat[:, 1] = soon[rows, deep]
                 gx = np.where(has, 0.8 * threat[:, 0] + 0.2 * home_x, home_x)
                 gy = np.maximum(
                     ZONE["deep_floor"], np.where(has, threat[:, 1] + ZONE["over"], 0)
                 )
-                want[:, k] = (np.stack([gx, gy], -1) - pd[:, k]) * 1.5
+                gain, near_ = (TOP["gain"], TOP["turn"]) if top_sw else (1.5, 2.0)
+                want[:, k] = (np.stack([gx, gy], -1) - pd[:, k]) * gain
                 cap[:, k] = np.where(
-                    has & (threat[:, 1] > pd[:, k, 1] - 2), top[:, k], top[:, k] * 0.65
+                    has & (threat[:, 1] > pd[:, k, 1] - near_), top[:, k], top[:, k] * 0.65
                 )
             for k, land in ZONE_UNDER.items():
                 land = np.array(land, F)
                 d_land = _len(late_all - land)
                 mine = (d_land < ZONE["reach"]) & (ys < 15) & (ys > -5)
                 near_i = np.where(mine, d_land, 99).argmin(1)
-                threat = late_all[rows, near_i] + np.array((0.0, 1.0), F)
-                goal = land * (1 - ZONE["lean"]) + threat * ZONE["lean"]
+                lean, pace = ZONE["lean"], ZONE["pace"]
+                if lean_sw:  # the man coming into the area, and where he is going
+                    soon = late_all + vel_late * F(LEAN["ahead"])
+                    d_soon = _len(soon - land)
+                    mine = (d_soon < ZONE["reach"]) & (soon[..., 1] < 15) & (soon[..., 1] > -5)
+                    score = d_soon + np.where(d_soon < d_land, 0, LEAN["closing"])
+                    near_i = np.where(mine, score, 99).argmin(1)
+                    lean, pace = 1.0, 1.0
+                    threat = soon[rows, near_i] + np.array((0.0, 1.0), F)
+                else:
+                    threat = late_all[rows, near_i] + np.array((0.0, 1.0), F)
+                goal = land * (1 - lean) + threat * lean
                 goal = land + _cap(goal - land, ZONE["roam"])
                 goal = np.where(mine.any(1)[:, None], goal, land)
                 want[:, k] = (goal - pd[:, k]) * 2.5
-                cap[:, k] = top[:, k] * ZONE["pace"]
+                cap[:, k] = top[:, k] * pace
             free = range(7)
         for k in free:  # eyes on the quarterback: go to the ball once it is thrown
             want[:, k] = np.where(sees[:, None], drive[:, k], want[:, k])
@@ -436,9 +499,11 @@ def play(
             lane = np.where(may, np.minimum(lane, dist), lane)
 
     out = _resolve(dr, K, end_r, end_d, ball, target, man, hip, lane)
+    for k in ("complete", "pick", "broken_up", "dropped"):
+        out[k] = out[k] & ~away
     out.update(
         concept=concept, route=route[rows, target], target=target, t_want=t_want, T=T,
-        t_arr=t_arr, spot=ball, air=ball[:, 1], room=room, hip=hip, press=press, done=done,
+        t_arr=t_arr, spot=ball, air=ball[:, 1], room=room, hip=hip, press=press, done=done, away=away,
     )  # fmt: skip
     if record:
         out["frames"] = frames

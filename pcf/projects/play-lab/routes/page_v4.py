@@ -15,8 +15,8 @@ ROUTE = dict(out="quick out", deepout="deep out")
 QB = (0.0, -7.0)
 
 
-def one(dr: dict, k: int, man: bool, data: dict) -> tuple[dict, list[str]]:
-    o = full.play({n: v[k : k + 1] for n, v in dr.items()}, man, data, record=True)
+def one(dr: dict, k: int, man: bool, data: dict, **kw) -> tuple[dict, list[str]]:
+    o = full.play({n: v[k : k + 1] for n, v in dr.items()}, man, data, record=True, **kw)
     frames = o["frames"]
     xy = np.array([np.concatenate([f["r"][0], f["d"][0]]) for f in frames])
     ball = o["spot"][0]
@@ -27,7 +27,9 @@ def one(dr: dict, k: int, man: bool, data: dict) -> tuple[dict, list[str]]:
     route = routes[target]
     by = int(o["by"][0])
     end = (
-        "CAUGHT"
+        "THROWN AWAY"
+        if o["away"][0]
+        else "CAUGHT"
         if o["complete"][0]
         else "INTERCEPTED"
         if o["pick"][0]
