@@ -38,3 +38,6 @@ Six plays, **seed 8309**, none picked, the same buttons.
 | I1854: after 5, down within 5 more, passes | 65% | 66% (58 to 75) |
 | I1855: after 10, down within 5 more, passes | 15% | 24% (10 to 45) |
 | I1856: safeties make under 25% of tackles on gains of 1-2 (40% in the trace) | 70% | 15% (7 to 28) |
+
+## Added before the gate
+Under rule 1 the safety pulls up on his spot while he waits, rather than running through it at speed.

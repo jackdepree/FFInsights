@@ -166,3 +166,11 @@ def test_a_linebacker_who_sees_the_back_shades_toward_him(monkeypatch):
     play.men["RB"].x, play.men["RB"].y = 10.0, -2.0  # out where he can be seen
     vx, vy = play._defense("RLB")
     assert vx > 1.0 and vy == -3.0
+
+
+def test_a_deep_safety_stays_deep_while_the_back_is_behind_the_line():
+    play = Play("zone", 7, draws(9, 2))
+    play.t = 1.0
+    play.men["RB"].y = -3.0
+    play._defense("FS")
+    assert play.men["FS"].goal[1] >= world.SAFE_DEPTH

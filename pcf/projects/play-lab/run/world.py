@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_7.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_8.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -37,6 +37,10 @@ BODY_SHARE = {6: (0.35, 0.0), 7: (0.75, 0.0), 8: (1.0, 0.19)}  # chance of a fir
 EXTRA = True  # the man left over is the farthest from the run, and cannot commit early
 WAIT = 0.25  # s after the handoff he still stands his ground
 RETRY = True  # a missed block is tried again with a fresh die
+LAST_LINE = True  # the deep safety stays deep until the back is past the line
+SAFE_DEPTH = 10.0  # yd, the shallowest he aims before then
+COME_OFF = True  # a held man comes off his block when the back gets near, past the line
+OFF_REACH, OFF_RATE = 5.0, 1.5  # yd, and chance a second of beating an even block then
 OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
@@ -304,6 +308,9 @@ class Play:
                 continue
             off = sum(men[b].strength for b in dm.on) / len(dm.on)
             rate = (LB_BEAT if dm.role == "lb" else BEAT_RATE) * exp(0.8 * (dm.strength - off)) * (0.35 if len(dm.on) > 1 else 1.0)
+            back = men["RB"]
+            if COME_OFF and back.y > 0 and hypot(back.x - dm.x, back.y - dm.y) <= OFF_REACH:
+                rate = OFF_RATE * exp(0.8 * (dm.strength - off)) * (0.35 if len(dm.on) > 1 else 1.0)
             self.cum[d] += rate * DT
             if self.cum[d] >= self.dice["shed"][d][self.sheds[d]]:
                 for b in list(dm.on):
@@ -462,14 +469,15 @@ class Play:
             gx, gy = intercept(dm, back.x, back.y, back.vx, back.vy, most=1.5)
             if back.y < 0:
                 alley = not two or side == (1.0 if back.x >= 0 else -1.0)
-                gy = max(gy, 4.0 if alley else 8.0)
+                gy = max(gy, SAFE_DEPTH if LAST_LINE else 4.0 if alley else 8.0)
             near = hypot(back.x - dm.x, back.y - dm.y) < 6.0 or back.y > 0.0
             dm.goal = (max(-26.0, min(26.0, gx)), gy)
-            return _toward(dm, *dm.goal, dm.top if near else 0.75 * dm.top, stop=False)
+            hold = LAST_LINE and back.y < 0  # waiting: he pulls up on his spot
+            return _toward(dm, *dm.goal, dm.top if near else 0.75 * dm.top, stop=hold)
         if t < 0.6:
             dm.goal = (dm.x, dm.y)
             return 0.0, 0.0
-        dm.goal = (bx + (5.0 * side if two else 0.0), max(by + 7.0, 8.0))
+        dm.goal = (bx + (5.0 * side if two else 0.0), max(by + 7.0, SAFE_DEPTH if LAST_LINE else 8.0))
         return (bvx + 2.0 * (dm.goal[0] - dm.x), 2.0 * (dm.goal[1] - dm.y))
 
     def _blocker(self, n: str) -> tuple:
