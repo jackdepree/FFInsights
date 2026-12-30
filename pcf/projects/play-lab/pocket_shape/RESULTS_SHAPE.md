@@ -26,7 +26,7 @@
 | Comes again after a miss | 6.8 | 2.3 | 2.7 | 39% | 19% |
 | Quarterback moves | 6.8 | 2.2 | 2.7 | 51% | 23% |
 
-"Comes again" shows nothing here because the gate has no sacks, so nobody misses one. It is untested.
+"Comes again" shows nothing on these lines. (Corrected 2026-12-30: an earlier version said nobody misses in the gate. With sacks off, every free man who reaches him counts as a miss, so the rule was running; these lines did not move.)
 
 ## After run 2 ([`why_failed.txt`](why_failed.txt), one setting)
 | Edge rusher's path | A blocker gets hold of him by 2.5 s | Speed at 1.5 s |
