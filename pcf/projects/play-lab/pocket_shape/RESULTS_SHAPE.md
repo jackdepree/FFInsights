@@ -215,3 +215,34 @@ The strategy chat's proposal: let the end cross the tackle's face when the space
 | Play 2, right end (CEO: "basically no chance") | 2.60 | 3.18 | 3.63 |
 
 **It cannot tell them apart, so it stops here.** No rules, odds or code for 1.5, and no other measure was tried. The gap is open for most held ends (over 1.5 yd in 55 to 58% of 1,000 plays), because a tackle rides deep while the guard stays at his set depth.
+
+## Version 1.6 (2026-12-30): a rusher nobody blocks can sack
+Asked for by the CEO ("Fix it") after their 1.4 review, and by the strategy chat (which calls it 1.5; that number went to the stopped gap test). Rules and odds first ([`RULES_SHAPE8.md`](RULES_SHAPE8.md)), switch `loose`; with it off, 1.4 reproduces. The inside counter is off.
+
+**In short:** the bug is fixed, sacks now come out too high (8.7% against 6.3%), and no searched setting fits under the fixed rules. The late sacks are still missing.
+
+**The rule:** an unblocked rusher is free from the snap: same sack distance and tackle chance. A blocker who lets a man go already marks him free, so that case needed nothing (checked: no unheld, unfree rusher near the quarterback in 2,000 plays).
+
+**Sacks** (`sacks8.py`, [`sacks_1.6.txt`](sacks_1.6.txt)): same luck, same settings, real 2023-2024 throw times, 10,000 plays at each of ten.
+
+| | Sack rate | across settings | Sack time 10th, middle, 90th | With an unblocked man | without | before 2.4 s | 2.4-3.2 | 3.2-4.7 | later |
+|---|---|---|---|---|---|---|---|---|---|
+| Real, about | 6.3% | | 2.4, 3.2, 4.7 s | | | 0.6 | 2.5 | 2.5 | 0.6 |
+| 1.4 | 4.9% | 3.0 to 8.9 | 2.30, 2.45, 5.10 | 3.8% sacked | 5.2% | 1.4 | 2.6 | 0.1 | 0.8 |
+| 1.6 | 8.7% | 4.8 to 13.4 | 2.20, 2.45, 2.95 | 21.0% sacked | 5.2% | 2.8 | 5.0 | 0.1 | 0.8 |
+
+The last four columns are shares of all dropbacks. 21.1% of plays have an unblocked man, and all the new sacks come from them, early. **Timing got worse**, and 3.2 to 4.7 s is still 0.1%.
+
+**Gate, once: 6 of 7**, the same line failing ([`gate8_run1.txt`](gate8_run1.txt): passes behind 4.12 yd; depth alone 2.26). The other lines move by 0.01 at most.
+
+**Refit** ([`RULES_REFIT.md`](RULES_REFIT.md), `refit.py`, [`refit_1.6.txt`](refit_1.6.txt)). On the fit's clock 1.6 gives 9.2% sacks, outside 6.1 to 8.9 ([`fitrange_1.6.txt`](fitrange_1.6.txt); 1.4 gave 5.1, 1 of 10 inside). **None of the 400 settings fits all seven, so none were changed.** Within 2.6 bars, per number: pressure 98, sack 176, under 2 s 400, 2.0-2.5 s 400, 2.5-3.0 s 135, **3.0-4.0 s 9**, 4 s and more 51. The nearest setting gets pressure (27.8 vs 29.0) and sacks (7.4 vs 7.5) but **pressure from 2.5 to 4 s is about half of real** (9.4 vs 19.3, 15.1 vs 27.9). It is the same hole as the missing late sacks: a rusher who has not won early does not get there. A refit cannot close it; it needs a rule, and that is the next question, not decided here.
+
+**The replay** ([`replay_1.6.txt`](replay_1.6.txt)): 1.4's play 5 still has no sack by 3.5 s. The left tackle now tries at 2.2 s, misses (each try works 57% of the time), and an existing rule makes him get 2 yd away before trying again, so he stays on the quarterback.
+
+**The CEO's marks on 1.4's plays 4 and 6** (`look46.py`, [`look46_1.6.txt`](look46_1.6.txt); nothing changed). Edge rushers "too deep": at most 2.6 and 2.8 yd behind the quarterback in play 4, unchanged by the fix; 2.3 and 2.1 in play 6, then 2.8 and 0.6. "Inside push too little" (play 4): by 3.5 s the three inside blockers are 4.3 to 4.8 yd behind the line with the quarterback at 7.3, unchanged by the fix.
+
+**Page** ([`viewer_shape8.html`](viewer_shape8.html), seed 1606, cut at 3.5 s): play 6 has the unblocked rusher, play 4 the snap winner. None of the six ends in a sack. In play 6 the unblocked man ends beside the quarterback without one. Checked at phone width.
+
+**Earlier conclusions that could change.** Every pocket sack rate from 1.2 to 1.4, and the settings' fit, which was made with the bug in. 1.4's "not too high" (4.9%) no longer holds. **The blitz path most:** its free linebacker is an unblocked rusher ([`../blitz/RESULTS_BLITZ.md`](../blitz/RESULTS_BLITZ.md)); not re-run. Versions 1 and 1.1 have no unblocked rushers, so not the bug. Nothing outside `play-lab/` imports these simulators (the strategy chat's check).
+
+**Predictions:** sacks above 8.3% (80%) yes, 8.7 against a middle of 11. All seven gate lines (8%) no. Play 5's tackle sacks in the replay (65%) no. A setting fits under 1.6 (35%) no, 0. The CEO's verdicts (55%) wait on the page.
