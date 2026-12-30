@@ -326,6 +326,7 @@ def run(
                     stun=(stun > 0).copy(),
                     done=done.copy(),
                     missed=missed.copy(),
+                    cool=cool.copy(),
                 )
             )
         if done.all():
