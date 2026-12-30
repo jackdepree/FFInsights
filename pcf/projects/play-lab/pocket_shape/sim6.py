@@ -196,6 +196,7 @@ def run(
     prim0, helper0 = prim, helper
     PATH, RIDE, MOVE, SET, PAST, AGAIN, QBM = (c in on for c in h2.CHANGES)
     PUSH, RIDDEN = "push" in on, "ridden" in on
+    BEND = "bend" in on  # read here: the loop below reuses the name ``on``
     d5 = h2.draws(n, 1) if "u_slight" not in dr else dr
     path = h2.pick_path(d5["u_path"], kind) if PATH else np.zeros((n, NR), int)
     again_u = d5["u_again"]
@@ -418,6 +419,8 @@ def run(
         turn = (np.where(in_way, away, 0.0) * np.where(in_way, 1.6 - ahead, 0.0)).sum(-1)
         if PATH:
             held_ = (latched | h_latched) & ~free
+            if BEND:  # 1.7: a held man is not carried behind him before turning in
+                held_ = np.zeros_like(held_)
             spot, turned = h2.heading(rp, qb, path, turned | free, sign, width, held_, PAST, past_by)
             u_path_ = _unit(spot - rp)
         else:
