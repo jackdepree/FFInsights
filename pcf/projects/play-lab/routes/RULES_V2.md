@@ -58,3 +58,24 @@ Man coverage only. Zone is unchanged.
 | I1894 | The closest setting breaks up at least two thirds of the real share on the four routes (version 1: about none) | 65% | 0.9 of real (0.4 to 1.2) |
 
 Later steps add their rules and odds below, before their code.
+
+## Step 1, measured ([`gate_v2_step1.txt`](gate_v2_step1.txt))
+At the default knobs the gap on the four routes fell 3.61 to 3.07 yards (I1890, bar 0.5: met, only just) and breakups rose 10.7 to 11.6% (I1891, bar 2 points: missed; I1892 held). New: balls out of reach rose on slant and drag, because the throw is aimed where an unjammed receiver would be, early. Step 2 changes who aims and when. **The switch is kept.**
+
+## Step 2: a quarterback who waits (switch `WAIT`)
+
+| Part | Rule | Where the number comes from |
+|---|---|---|
+| **When** | The ball leaves at a real `time_to_throw` for that route, drawn with the same die as before, go routes included | Data (input) |
+| **Where** | At the throw the quarterback leads the receiver: from where the receiver actually is, along the rest of the route. The ball arrives after its flight at 22 yards a second | Version 1's ball speed |
+| **Route pace** | A receiver with time to fill cannot sprint the whole way. Until the ball is in the air they run at a share of top speed: **slant and go: the share that puts their median catch point at the median real air yards** (at median throw time); **quick out: the share that puts it 7 yards outside where they started** (1.5 inside the sideline); **hitch and drag: 0.75** | Air yards (input); 7 yards and 0.75 are hand |
+
+Air yards on hitch, quick out and drag are then not fitted: a weak check, since I have seen the real medians.
+
+**Judged by** the same numbers as step 1. It "moves them" if the gap falls by at least 0.5 yards on average and breakups rise.
+
+| Idea | Claim | Odds | Middle and 80% range |
+|---|---|---|---|
+| I1895 | The gap at arrival falls by another 0.7 yards or more (default knobs, four routes) | 75% | falls 1.1 yd (0.4 to 1.9) |
+| I1896 | At version 1's closest knobs breakups rise from under 1% to 5% or more | 40% | 4% (1 to 10) |
+| I1897 | Median air yards are within 2 yards of real on hitch, quick out and drag | 55% | worst of the three off by 2 yd (1 to 5) |
