@@ -148,6 +148,47 @@ One gate run, no fix ([`gate6_run1.txt`](gate6_run1.txt)): **fails, 6 of 7**; "p
 
 **Also not changed:** ours ride about 9 to 10 yd behind the line; the CEO put the invited depth at 7 to 9.
 
+## Version 1.4 (2026-12-30): the snap winner costs speed, and an inside counter
+The strategy chat's call, under the CEO's standing instruction; **the CEO has not answered the football question.** Rules, odds and seed first ([`RULES_SHAPE7.md`](RULES_SHAPE7.md)), two switches (`cost`, `counter`; 1.3f reproduces with both off).
+
+**In short:** the speed cost works and the counter does not. Plays 4 and 6 now end in sacks (2.45 and 2.50 s; both no-sack before). Sacks rose from 1.8% to 4.9% against a real 6.3%. The strategy chat is holding the 1.4 page, since the counter is hardly in it.
+
+**Sacks** (`sacks.py`, [`sacks_1.4.txt`](sacks_1.4.txt)): four rushers, real 2023-2024 throw times, the gate's ten settings, 10,000 plays each. The settings were fitted to older rules.
+
+| | Sack rate | across settings | Sack time 10th, middle, 90th | Snap-winner plays sacked | other plays sacked |
+|---|---|---|---|---|---|
+| Real | 6.3% | | 2.4, 3.2, 4.7 s (2024 Commanders) | | |
+| 1.3f | 1.8% | 1.0 to 2.9 | 1.65, 4.80, 5.71 s | 4.3% | 1.3% |
+| 1.4 | 4.9% | 3.0 to 9.0 | 2.30, 2.45, 5.20 s | 22.1% | 1.2% |
+| 1.4, no cost | 1.8% | 1.0 to 3.0 | 1.65, 4.80, 5.78 s | 4.3% | 1.3% |
+| 1.4, no counter | 4.9% | 3.0 to 8.9 | 2.30, 2.45, 5.10 s | 22.1% | 1.1% |
+
+Not too high, so nothing to tune down. **But the times bunch:** half of all sacks fall by 2.45 s and the 10th percentile is 2.30 s, because snap winners all arrive at about the same moment. Real sacks spread out more. A snap winner appears in 18% of plays.
+
+[`sacks_1.4_wrong_settings.txt`](sacks_1.4_wrong_settings.txt) is a first run that used every saved knob, not the four the rules named. It was stopped and its one line is not a result.
+
+**Gate, one run: 6 of 7** ([`gate7_run1.txt`](gate7_run1.txt)).
+
+| Line | 1.4 | without cost | without counter | must be |
+|---|---|---|---|---|
+| depth at 2.5 s | 6.12 | 6.12 | 6.12 | 4.5 to 8.5 |
+| width | 3.87 | 3.82 | 3.87 | 3.3 to 6.0 |
+| distance to QB | 4.88 | 4.83 | 4.88 | 2.5 to 5.5 |
+| share behind | 0.58 | 0.58 | 0.58 | 0.25 to 0.60 |
+| passes behind | **4.14 fail** | 4.08 fail | 4.14 fail | 1.5 to 3.5 |
+| interior depth | 2.81 | 2.81 | 2.81 | 2.0 to 4.5 |
+| QB home | 1.00 | 0.97 | 1.00 | 0.90 to 1.0 |
+
+Beside the failed line, as asked: depth alone behind the quarterback is 2.28 yd. The line is unchanged. The switch-off columns are measurements, not gate runs ([`switches_1.4.txt`](switches_1.4.txt)). The quarterback left the pocket by 4 s in 57% of plays, 50% without the cost.
+
+**The six reviewed plays, same luck** ([`replay_1.4.txt`](replay_1.4.txt)): plays 1, 2 and 3 are identical in all four variants. Play 4: the left tackle's snap winner goes from 1.4 yd to a sack at 2.45 s. Play 6: from 1.6 yd to a sack at 2.50 s. Both are the cost alone. Play 5 changes a little, no sack. **The counter fired in none, including play 1.**
+
+**Why the counter hardly fires.** It waits for the blocker to be 0.5 yd or more wider than the end, and our tackles stay inside him. In 2,000 plays held to 3.5 s: that held in 1.1%, with a clear lane in 0.1%. It fired in 2 of the 40,000 plays drawn for the page. Held longer it appears (about 0.8% in the sack run, 11 to 18% if the ball is held 8 s), mostly after 4 s, when it is too late to matter.
+
+**Page** ([`viewer_shape7.html`](viewer_shape7.html), seed 1404, cut at 3.5 s): play 2 is the snap winner and play 6 has the counter (draw 10,221). Two of the six end in a sack. Checked at phone width: no overflow, no console errors.
+
+**Predictions:** all seven gate lines (8%) no. Snap-winner plays sack more than 1.3f (85%) yes, +17.8 points against a middle of +15. Sack rate 4.3 to 8.3% (30%) yes, at 4.9. Replay within 1.2 yd in plays 4 and 6 (60%) yes. The CEO's verdicts (45%) wait on a page review.
+
 ## Version 1.5 (2026-12-30): the gap test for a new counter, stopped before any rules
 The strategy chat's proposal: let the end cross the tackle's face when the space between his blocker and the next blocker inside is wide enough. Its condition: the space must be open on play 1's left and closed on play 2's right, from the CEO's words on the 1.3f plays. Numbers in [`gaps_1.5.txt`](gaps_1.5.txt) (`gaps.py`).
 

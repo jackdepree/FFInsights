@@ -1,0 +1,30 @@
+Play 1
+  1.3f            no sack | closest RDT 4.5 yd
+  1.4             no sack | closest RDT 4.5 yd
+  1.4 no cost     no sack | closest RDT 4.5 yd
+  1.4 no counter  no sack | closest RDT 4.5 yd
+Play 2
+  1.3f            no sack | closest LDT 3.3 yd
+  1.4             no sack | closest LDT 3.3 yd
+  1.4 no cost     no sack | closest LDT 3.3 yd
+  1.4 no counter  no sack | closest LDT 3.3 yd
+Play 3
+  1.3f            no sack | closest RDT 3.4 yd
+  1.4             no sack | closest RDT 3.4 yd
+  1.4 no cost     no sack | closest RDT 3.4 yd
+  1.4 no counter  no sack | closest RDT 3.4 yd
+Play 4
+  1.3f            no sack | closest LDT 1.4 yd | snap winner LDT: 1.4 yd at 1.9 s, ends 8.0 deep
+  1.4             SACK at 2.45 s | closest LDT 0.8 yd | snap winner LDT: 0.8 yd at 2.5 s, ends 7.5 deep
+  1.4 no cost     no sack | closest LDT 1.4 yd | snap winner LDT: 1.4 yd at 1.9 s, ends 8.0 deep
+  1.4 no counter  SACK at 2.45 s | closest LDT 0.8 yd | snap winner LDT: 0.8 yd at 2.5 s, ends 7.5 deep
+Play 5
+  1.3f            no sack | closest RDT 3.2 yd
+  1.4             no sack | closest LDT 3.2 yd
+  1.4 no cost     no sack | closest RDT 3.2 yd
+  1.4 no counter  no sack | closest LDT 3.2 yd
+Play 6
+  1.3f            no sack | closest RDT 1.6 yd | snap winner RDT: 1.6 yd at 1.9 s, ends 8.1 deep
+  1.4             SACK at 2.50 s | closest RDT 0.8 yd | snap winner RDT: 0.8 yd at 2.5 s, ends 7.6 deep
+  1.4 no cost     no sack | closest RDT 1.6 yd | snap winner RDT: 1.6 yd at 1.9 s, ends 8.1 deep
+  1.4 no counter  SACK at 2.50 s | closest RDT 0.8 yd | snap winner RDT: 0.8 yd at 2.5 s, ends 7.6 deep
