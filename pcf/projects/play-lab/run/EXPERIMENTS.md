@@ -2,6 +2,10 @@
 
 **Every answer here is about the lab, not about football.** The lab is frozen at 2.2.
 
+> **Practice runs of the tool, not findings** (strategy chat, 2026-12-30). The lab's overall numbers match real ones only
+> because errors in the boxes of 6, 7 and 8 cancel (5+ yards on 55 / 10 / 7% of runs, real 40 / 36 / 31%). Don't quote A
+> or B until each box is right by itself.
+
 ## Plain summary
 1. **The box count is badly wrong in the lab.** Mean yards fall about 2 for each extra man in the box; real runs
    fall about 0.3. No searched setting fixes it, so the lab needs a rule it doesn't have. Don't use the lab for

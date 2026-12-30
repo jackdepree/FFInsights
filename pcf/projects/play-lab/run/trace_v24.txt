@@ -1,0 +1,82 @@
+
+== lab now, 2000 plays a box, seed 8611. Real: mean 4.86/4.61/4.26, stuffed 14.5/16.7/20.0, 5+ 40/36/31
+                                               box 6   box 7   box 8
+mean yards                                      5.71    2.54    2.27
+stuffed                                          23%     19%     22%
+5+                                               57%     16%     13%
+runs that end before 5: the man who makes the play
+  no blocker given                                0%      8%     25%
+  blocker never got there                        30%     21%     26%
+  beat his block                                 38%     57%     39%
+  blocker left him                                0%      0%      0%
+  still blocked                                  32%     13%     10%
+  nobody (out of bounds, time)                    0%      0%      0%
+a free man's try (all plays)
+  tries a play                                  0.55    1.27    1.28
+  share of tries that end the run                57%     61%     64%
+  held man's tries a play                       0.21    0.15    0.12
+  share of those that end the run                71%     76%     73%
+free men within 2 yd of him a play              0.88    1.94    2.09
+  runs with one near that he ends                57%     84%     89%
+  runs with none near                            42%      6%      5%
+runs that get through (5+ reached)
+  plays                                         1077     205     175
+  no free man ever within 2 yd                   58%     24%     38%
+  a free man tried and missed                    21%     61%     43%
+  the 11 defenders when he gets through, a play:
+    no blocker given                            2.00    1.96    1.95
+    blocker never got there                     1.73    1.31    1.19
+    beat his block                              2.08    3.29    3.35
+    blocker left him                            0.01    0.00    0.00
+    still blocked                               5.18    4.44    4.50
+the same when the run ends short:
+    no blocker given                            2.00    1.98    1.98
+    blocker never got there                     2.31    1.75    1.86
+    beat his block                              1.44    2.38    1.92
+    blocker left him                            0.01    0.00    0.00
+    still blocked                               5.24    4.89    5.24
+tackler on short runs, top five
+  box 6: RE still blocked 30%; RE beat his block 23%; LLB blocker never got there 11%; RLB blocker never got there 10%; RCB blocker never got there 7%
+  box 7: DT beat his block 21%; NT beat his block 14%; MLB blocker never got there 10%; LE no blocker given 7%; RLB beat his block 7%
+  box 8: LE no blocker given 25%; DT beat his block 17%; MLB blocker never got there 10%; NT beat his block 9%; RLB blocker never got there 6%
+
+== set 103, 2000 plays a box, seed 8611. Real: mean 4.86/4.61/4.26, stuffed 14.5/16.7/20.0, 5+ 40/36/31
+                                               box 6   box 7   box 8
+mean yards                                      6.31    3.14    2.60
+stuffed                                          17%     17%     19%
+5+                                               64%     22%     15%
+runs that end before 5: the man who makes the play
+  no blocker given                                0%      9%     26%
+  blocker never got there                        32%     22%     26%
+  beat his block                                 48%     62%     40%
+  blocker left him                                1%      0%      0%
+  still blocked                                  19%      7%      8%
+  nobody (out of bounds, time)                    0%      0%      0%
+a free man's try (all plays)
+  tries a play                                  0.63    1.42    1.40
+  share of tries that end the run                52%     58%     60%
+  held man's tries a play                       0.11    0.08    0.09
+  share of those that end the run                72%     76%     76%
+free men within 2 yd of him a play              0.96    2.20    2.31
+  runs with one near that he ends                56%     87%     90%
+  runs with none near                            39%      3%      4%
+runs that get through (5+ reached)
+  plays                                         1186     229     172
+  no free man ever within 2 yd                   57%     13%     28%
+  a free man tried and missed                    23%     69%     55%
+  the 11 defenders when he gets through, a play:
+    no blocker given                            2.00    1.95    1.97
+    blocker never got there                     1.72    1.25    1.16
+    beat his block                              2.88    3.83    3.94
+    blocker left him                            0.03    0.00    0.00
+    still blocked                               4.38    3.97    3.92
+the same when the run ends short:
+    no blocker given                            2.00    1.97    1.97
+    blocker never got there                     2.27    1.81    1.93
+    beat his block                              2.06    2.88    2.31
+    blocker left him                            0.05    0.00    0.00
+    still blocked                               4.62    4.34    4.78
+tackler on short runs, top five
+  box 6: RE beat his block 31%; RE still blocked 17%; RLB blocker never got there 16%; DT beat his block 8%; RCB blocker never got there 8%
+  box 7: DT beat his block 23%; NT beat his block 17%; MLB blocker never got there 12%; LE no blocker given 8%; LE beat his block 7%
+  box 8: LE no blocker given 26%; DT beat his block 19%; MLB blocker never got there 12%; NT beat his block 10%; RLB blocker never got there 6%
