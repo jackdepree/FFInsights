@@ -1,0 +1,24 @@
+real: 20+ yd 13.1%  thrown away 4.1%  caught 67.1  picked 2.0
+
+same luck (seed 77), each switch on 4.1:
+4.1          20+ 43.5%   8/16  go   -6  -13  s/d/o 17.1/ 8.7/ 4.4  caught 59.2  picked 2.0  thrown away  0.0  throw 2.40s  loops man 3.8 zone 7.7
+sit for end  20+ 43.6%   7/16  go  -16  -26  s/d/o 17.1/ 7.7/ 4.3  caught 51.1  picked 3.7  thrown away  0.0  throw 2.40s  loops man 4.3 zone 7.4
+read         20+ 12.9%   3/16  go   -9  -14  s/d/o  3.9/ 6.5/ 1.5  caught 73.6  picked 0.9  thrown away  0.0  throw 1.75s  loops man 0.7 zone 0.5
+check        20+ 43.5%   8/16  go   -6  -13  s/d/o 17.1/ 8.7/ 4.4  caught 59.2  picked 2.0  thrown away  0.0  throw 2.40s  loops man 3.8 zone 7.7
+turn         20+ 43.6%   8/16  go   -6  -13  s/d/o 17.2/ 8.7/ 4.3  caught 59.2  picked 2.0  thrown away  0.0  throw 2.40s  loops man 3.8 zone 7.8
+4.2          20+ 13.8%   3/16  go   -9  -14  s/d/o  4.0/ 7.8/ 1.5  caught 73.7  picked 1.0  thrown away  5.5  throw 1.75s  loops man 0.7 zone 0.5
+
+fresh seed (90077), the verdict:
+4.2 fresh    20+ 13.7%   2/16  go   -9  -20  s/d/o  4.4/ 8.0/ 1.3  caught 73.1  picked 1.1  thrown away  5.0  throw 1.75s  loops man 0.7 zone 0.5
+
+by route, fresh: lab caught % (lab minus real), share of targets %
+  hitch    | man   50.1 ( -16) n  1451 | zone  91.5 ( +11) n   483 | share  9.7 real 19.6
+  out      | man   84.1 ( +13) n  1976 | zone  90.2 ( +11) n  3249 | share 28.1 real 21.8
+  slant    | man   80.5 ( +17) n  1238 | zone  88.9 ( +14) n  1763 | share 16.1 real  7.1
+  drag     | man   69.7 (  +6) n   588 | zone  64.6 ( -11) n   868 | share  7.8 real  7.9
+  in       | man   68.0 ( +11) n   438 | zone  70.5 (  +6) n  1501 | share 10.7 real 10.4
+  deepout  | man   64.7 ( +11) n   170 | zone  77.1 ( +21) n   109 | share  1.4 real  8.1
+  go       | man   21.9 (  -9) n  1016 | zone  17.8 ( -20) n   349 | share  6.9 real  9.2
+  swing    | man   93.5 ( +13) n   323 | zone  95.3 ( +11) n   296 | share  3.2 real  4.9
+
+bars (fresh): deep MET  cells MISSED  go MISSED  slant MISSED

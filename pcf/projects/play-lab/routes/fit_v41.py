@@ -14,12 +14,12 @@ HERE = Path(__file__).parent
 N = 10000
 
 
-def lab(data: dict, a: float, b: float, dr: dict) -> list[tuple[float, int]]:
+def lab(data: dict, a: float, b: float, dr: dict, sw: frozenset = full.ALL) -> list[tuple[float, int]]:
     """The lab's share nobody touched, by depth band, at the real man share."""
     d = dict(data, miss=dict(a=a, b=b))
     air, free, w = [], [], []
     for man, weight in ((True, data["man_share"]), (False, 1 - data["man_share"])):
-        o = full.play(dr, man, d, sw=full.ALL)
+        o = full.play(dr, man, d, sw=sw, far=np.inf if sw != full.ALL else None)
         k = ~o["away"]
         air.append(o["air"][k])
         free.append((~o["complete"] & ~o["broken_up"] & ~o["pick"])[k])

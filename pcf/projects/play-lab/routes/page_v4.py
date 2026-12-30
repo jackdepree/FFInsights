@@ -50,11 +50,14 @@ def one(dr: dict, k: int, man: bool, data: dict, **kw) -> tuple[dict, list[str]]
         f"{air:.0f} yd past the line. Room when thrown: {float(o['room'][0]):.1f} yd.",
         f"Nearest defender to him as it arrives: {near:.1f} yd.{' Hands on it' + who + '.' if who else ''}",
     ]
+    if o["away"][0]:  # nobody to throw to
+        caption[2] = f"Nobody open: thrown away at {throw:.1f} s."
+        caption[3] = "No receiver is thrown to."
     labels = list(full.MEN) + [d.rstrip("123") for d in full.DEF]
     every = np.concatenate([xy.reshape(-1, 2), ball[None], np.array([QB])])
     y1 = float(max(every[:, 1].max() + 2, 16.0))
     play = dict(
-        name=f"{'Cover 1' if man else 'Cover 3'}: {route}",
+        name=f"{'Cover 1' if man else 'Cover 3'}: {'thrown away' if o['away'][0] else route}",
         frames=np.rint(xy.reshape(len(frames), -1) * 100).astype(int).tolist(),
         labels=labels,
         target=target,

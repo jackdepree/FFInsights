@@ -33,3 +33,8 @@
 21. **Four switches** (`top`, `end`, `miss`, `lean`); all off replays version 4. All four stay on, not the best-scoring subset.
 22. **Pass error fitted to untouched incompletions only:** 0.63 + 0.092 x depth yd. The 40-yard rule is removed.
 23. **No search yet:** the quarterback's deep throwing and the never-fired throwaway come first.
+
+## Version 4.2 (same day, `RULES_V42.md`, `RESULTS_V42.md`)
+24. **The quarterback reads one man at a time;** room needed = 2 yd + 0.050 x depth, fitted to the 2021-2024 depth mix (all targeted passes but screens). Depth is fitted, not a check.
+25. **Only stopping routes work back** (`sit`). Kept though slightly worse on catch rates, as written in advance.
+26. **No search.** Three of four bars missed on a fresh seed; reported as is.

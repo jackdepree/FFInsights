@@ -59,6 +59,10 @@ TOP = dict(over=3.0, ahead=1.0, turn=6.0, start=9.0, gain=2.5)
 END = dict(after=2.0, back=0.35, away=3.0)
 LEAN = dict(ahead=0.6, closing=4.0)
 ALL = frozenset({"top", "end", "miss", "lean"})
+# RULES_V42.md: four more switches
+CHOICE = dict(gap=0.3, room=2.0)
+TURN = dict(side=5.5**2 / 3.0, at=1.5)  # yd/s^2 sideways, above this speed
+V42 = frozenset({"top", "miss", "lean", "sit", "read", "check", "turn"})
 
 
 def draws(n: int, seed: int) -> dict:
@@ -90,6 +94,10 @@ def inputs() -> dict:
     if later.exists():
         v = json.loads(later.read_text())
         t["times41"] = v["times"]
+    need = Path(__file__).parent / "need_v42.json"
+    if need.exists():
+        v = json.loads(need.read_text())
+        t["need"], t["miss42"] = v["g"], v["miss"]
     fit = Path(__file__).parent / "miss_v41.json"
     if fit.exists():
         t["miss"] = json.loads(fit.read_text())
@@ -97,7 +105,12 @@ def inputs() -> dict:
 
 
 def tracks(
-    route: np.ndarray, start: np.ndarray, inward: np.ndarray, deeper: np.ndarray, end: bool = False
+    route: np.ndarray,
+    start: np.ndarray,
+    inward: np.ndarray,
+    deeper: np.ndarray,
+    end: bool = False,
+    sit: bool = False,
 ):
     """Each receiver's path, (STEPS + 1, n, 5, 2), and when he made his first break."""
     n = len(route)
@@ -145,11 +158,12 @@ def tracks(
         speed = np.where(final, np.minimum(speed, np.sqrt(2 * brake * 0.5 * dist)), speed)
         want = to / (dist[:, None] + 1e-6) * speed[:, None]
         want[np.abs(pos[:, 0] + want[:, 0] * 0.2) > WIDE, 0] = 0
-        if end:  # finished: he works back toward the quarterback
+        if end or sit:  # finished: he works back toward the quarterback
             since = s * DT - np.where(np.isfinite(set_ready), set_ready, t_break)
             home = np.array((0.0, -7.0), F) - pos
             home = home / (_len(home)[:, None] + 1e-6) * (END["back"] * top)[:, None]
-            want = np.where((since > END["after"])[:, None], home, want)
+            done_ = (since > END["after"]) & (stops[r] | (not sit))  # sit: only if it stops
+            want = np.where(done_[:, None], home, want)
         new = _accelerate(vel, want.astype(F), burst, brake, DT).astype(F)
         pos = pos + (vel + new) * F(DT / 2)
         vel = new
@@ -173,6 +187,17 @@ def at_time(path: np.ndarray, t: np.ndarray) -> np.ndarray:
     return path[lo, i, j] * (1 - w) + path[lo + 1, i, j] * w
 
 
+def _turn(vel: np.ndarray, new: np.ndarray) -> np.ndarray:
+    """A man at speed can turn only so hard: cap the change across his heading."""
+    speed = _len(vel)
+    head = vel / (speed[..., None] + 1e-9)
+    dv = new - vel
+    along = (dv * head).sum(-1, keepdims=True) * head
+    across = dv - along
+    held = vel + along + _cap(across, F(TURN["side"] * DT))
+    return np.where((speed > TURN["at"])[..., None], held, new).astype(F)
+
+
 def play(
     dr: dict,
     man: bool,
@@ -193,7 +218,10 @@ def play(
     f, a = FIXED, ATTACH
     K = {**KNOBS, **(knobs or {})}
     top_sw, end_sw, miss_sw, lean_sw = (k in sw for k in ("top", "end", "miss", "lean"))
+    sit_sw, read_sw, check_sw, turn_sw = (k in sw for k in ("sit", "read", "check", "turn"))
     far = READ["far"] if far is None else far
+    g_need = data.get("need", 0.0) if read_sw else 0.0
+    spread = data["miss42"] if read_sw and "miss42" in data else data.get("miss")
     n = len(dr["u_clock"])
     rows = np.arange(n)
     qb = np.broadcast_to(np.asarray(qb, F), (n, 2))
@@ -208,7 +236,7 @@ def play(
     start[:, 4, 0] *= np.where(dr["u_side"] < 0.5, -1, 1)
     inward = np.where(start[..., 0] > 0, -1.0, 1.0).astype(F)
     inward[:, 4] = np.where(start[:, 4, 0] > 0, -1, 1)  # for the back, "out" is his own side
-    path, ready = tracks(route, start, inward, 0.6 * dr["z_depth"], end_sw)
+    path, ready = tracks(route, start, inward, 0.6 * dr["z_depth"], end_sw, sit_sw)
 
     # the jam (press, Cover 1): the receiver gets going late
     cush = np.clip(data.get("cushion", 6.23) + f["cushion_sd"] * dr["z_cush"], 1.0, 10.0).astype(F)
@@ -229,7 +257,7 @@ def play(
     vel[1:] = (path[1:] - path[:-1]) / F(DT)
 
     # the clock
-    times = np.asarray(data["times41" if end_sw else "times"], F)
+    times = np.asarray(data["times41" if end_sw or sit_sw else "times"], F)
     t_want = times[np.minimum((dr["u_clock"] * len(times)).astype(int), len(times) - 1)]
     t_want = np.clip(t_want, 0.8, 5.5).astype(F)
     T = t_want if t_throw is None else np.asarray(t_throw, F)
@@ -275,6 +303,10 @@ def play(
     end_d = np.zeros((n, 7, 2), F)
     frames = [] if record else None
     away = np.zeros(n, bool)
+    turn_i = np.zeros(n, int)  # which man in the order he is on
+    when = np.take_along_axis(np.minimum(ready, 6.0), order, 1)  # when he looks at each
+    for j in range(1, 5):
+        when[:, j] = np.maximum(when[:, j], when[:, j - 1] + CHOICE["gap"])
 
     for s in range(STEPS):
         t = F(s * DT)
@@ -286,8 +318,11 @@ def play(
         pr[..., 0] = np.clip(pr[..., 0], -FIELD, FIELD)
 
         # ---- the quarterback's read ----
-        now = ~thrown & (t >= T)
-        if now.any():
+        clock = ~thrown & (t >= T)
+        looking = np.zeros(n, bool)
+        if read_sw:
+            looking = ~thrown & ~clock & (turn_i < 5) & (t >= when[rows, np.minimum(turn_i, 4)])
+        if (clock | looking).any():
             aim_t = np.full((n, 5), t + 0.8, F)
             for _ in range(4):
                 aim = at_time(path, aim_t)
@@ -298,16 +333,31 @@ def play(
             is_ready = t >= ready - READ["early"]
             in_arm = aim[..., 1] <= far  # he won't throw it further than that
             is_ready &= in_arm
-            seen_open = is_ready & (open_ >= READ["open"])
+            enough = open_ >= CHOICE["room"] + g_need * np.maximum(aim[..., 1], 0)
+            seen_open = is_ready & ((open_ >= READ["open"]) & (enough | (not read_sw)))
             in_order = np.take_along_axis(seen_open, order, 1)
             first = order[rows, in_order.argmax(1)]
             score = np.where(is_ready, open_, open_ - 100 - 100 * ~in_arm)
             pick_to = np.where(in_order.any(1), first, score.argmax(1))
+            none = ~in_order.any(1)
+            now = clock
+            if read_sw:  # one man at a time; at the clock, the shortest throw
+                on = order[rows, np.minimum(turn_i, 4)]
+                take = looking & in_arm[rows, on] & enough[rows, on]
+                turn_i = turn_i + (looking & ~take)
+                short = _len(aim - qb[:, None]).argmin(1)
+                pick_to = np.where(take, on, short)
+                none = ~take & ~enough[rows, short]
+                now = clock | take
+            elif check_sw:
+                short = _len(aim - qb[:, None]).argmin(1)
+                pick_to = np.where(none, short, pick_to)
+                none = none & ~enough[rows, short]
             target = np.where(now, pick_to, target)
             spot = aim[rows, pick_to]
             dist = _len(spot - qb)
             if miss_sw:  # the spread grows with the depth of the throw
-                err = data["miss"]["a"] + data["miss"]["b"] * np.maximum(spot[:, 1], 0)
+                err = spread["a"] + spread["b"] * np.maximum(spot[:, 1], 0)
             else:
                 err = K["err"] * (0.4 + 0.03 * dist)
             thrown_to = spot + np.stack([dr["z_x"], dr["z_y"]], -1) * err[:, None]
@@ -317,12 +367,13 @@ def play(
             can = np.minimum(0.5 * f["burst"] * np.maximum(dist / f["ball"] - 0.3, 0) ** 2, 2.5)
             miss = thrown_to - spot
             adj = np.where(now[:, None], _cap(miss, can.astype(F)), adj).astype(F)
-            if end_sw:  # nobody open late in the play: over the sideline
-                gone = now & (T >= END["away"]) & ~in_order.any(1)
+            if end_sw or check_sw:  # nobody open late in the play: over the sideline
+                gone = clock & none if check_sw else now & (T >= END["away"]) & none
                 ball = np.where(gone[:, None], np.array((30.0, 5.0), F), ball).astype(F)
                 t_arr = np.where(gone, t + F(0.8), t_arr).astype(F)
                 adj = np.where(gone[:, None], 0, adj).astype(F)
                 away |= gone
+            T = np.where(now & read_sw, t, T).astype(F)  # when it left his hand
             thrown = thrown | now
 
         # ---- the ball arrives ----
@@ -472,12 +523,19 @@ def play(
                 want[:, k] = (goal - pd[:, k]) * 2.5
                 cap[:, k] = top[:, k] * pace
             free = range(7)
+        if turn_sw:  # heading for a spot: no faster than he can stop at it (want = gap x 2.5)
+            for k in free:
+                stop = np.sqrt(2 * brake[:, k] * _len(want[:, k]) / 2.5 + 0.01)
+                want[:, k] = _cap(want[:, k], stop)
         for k in free:  # eyes on the quarterback: go to the ball once it is thrown
             want[:, k] = np.where(sees[:, None], drive[:, k], want[:, k])
             cap[:, k] = np.where(sees, top[:, k], cap[:, k])
 
-        new = _accelerate(vd, _cap(want, cap).astype(F), burst, brake, DT).astype(F)
+        want = _cap(want, cap).astype(F)
+        new = _accelerate(vd, want, burst, brake, DT).astype(F)
         new = _cap(vd + _cap(new - vd, F(f["jolt"] * DT)), top).astype(F)
+        if turn_sw:
+            new = _turn(vd, new)
         new[done] = 0
         pd = pd + (np.where(done[:, None, None], 0, vd) + new) * F(DT / 2)
         vd = new

@@ -34,3 +34,6 @@ Judged on a **fresh seed**; the seed used for the switch-by-switch table is show
 | Go within 15 in both | 45% |
 | Throwaways between 2% and 7% | 30% |
 | Looping paths are at least halved | 55% |
+
+## Changed after the code first ran, before any catch rate
+The first depth target read 19% of passes at 20+ yards. That was wrong: 2021-2022 name routes differently, so matching 2023's names kept mostly deep routes from those years. The target is now **every targeted pass with a route, screens left out** (the lab has none).

@@ -93,3 +93,30 @@ def test_passes_miss_more_the_deeper_they_go():
     o = go(False, n=6000, sw=frozenset({"miss"}))
     short, deep = o["air"] < 5, o["air"] > 18
     assert (~o["catchable"])[deep].mean() > (~o["catchable"])[short].mean() + 0.1
+
+
+PRINT41 = {True: "bca75b90c720", False: "9fbd2c90457a"}  # version 4.1, before 4.2's code
+
+
+@pytest.mark.parametrize("man", [True, False])
+def test_version_41_replays(man):
+    o = go(man, n=1000, sw=full.ALL, far=np.inf)
+    keys = ("complete", "pick", "broken_up", "target", "spot", "T")
+    got = hashlib.sha256(b"".join(np.ascontiguousarray(o[k]).tobytes() for k in keys)).hexdigest()
+    assert got[:12] == PRINT41[man]
+
+
+@pytest.mark.parametrize("man", [True, False])
+def test_the_42_switches_run(man):
+    for k in ("sit", "read", "check", "turn"):
+        o = go(man, n=600, sw=frozenset({k}), far=np.inf)
+        assert o["done"].all() and np.isfinite(o["end_d"]).all()
+    o = go(man, n=600, sw=full.V42, far=np.inf)
+    assert o["done"].all() and (o["T"] <= o["t_want"] + full.DT).all()
+    assert not (o["complete"] & o["away"]).any()
+
+
+def test_a_fast_man_cannot_turn_on_the_spot():
+    vel = np.array([[8.0, 0.0]], full.F)
+    new = full._turn(vel, np.array([[8.0, 3.0]], full.F))
+    assert new[0, 1] <= full.TURN["side"] * full.DT + 1e-4
