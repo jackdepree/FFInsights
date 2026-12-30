@@ -9,6 +9,7 @@ import shape as h
 import shape2 as h2
 import shape3 as h3
 import shape4 as h4
+import shape5 as h5
 import sim
 from sim import (
     FIXED,
@@ -219,6 +220,10 @@ def run(
     stuck = np.zeros((n, NR), F)  # s spent getting nowhere with nobody holding him
     going = np.zeros((n, NR), F)  # s left of stepping round
     way = np.zeros((n, NR), F)
+    EARLY, ANCHORED, CHOOSE, SHALLOW_, CHASE = (c in on for c in ("early", "anchor", "choose", "shallow", "chase"))
+    past_by = h5.SHALLOW if SHALLOW_ else h2.PAST_QB
+    turn_at = h5.SHALLOW if SHALLOW_ else h4.TURN_AT
+    warn = np.zeros(n, F)  # s he has been under threat
     keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap", "t_esc")
     final = dict(
         t_press=t_press.copy(),
@@ -245,11 +250,11 @@ def run(
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way))
+                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -359,12 +364,12 @@ def run(
         h_latched &= ~win
         if TURN:  # carried behind him, he turns back and the blocker cannot turn with him
             back_in = (latched | h_latched) & ~free & (path == 1) & live[:, None]
-            back_in &= rp[..., 1] <= qb[:, None, 1] - h4.TURN_AT
+            back_in &= rp[..., 1] <= qb[:, None, 1] - turn_at
             free |= back_in
             t_win = np.where(back_in, t, t_win)
             latched &= ~back_in
             h_latched &= ~back_in
-        if OUT_:
+        if OUT_ and not CHASE:  # with chase he turns and comes from behind instead
             gone |= pres & (rp[..., 1] <= qb[:, None, 1] - h4.OUT_AT)
             gone &= ~(qb[:, None, 1] - rp[..., 1] <= h4.BACK_AT)
         lose = (not MOVE) & contest & ~win & (cum_l >= np.take_along_axis(E_lose, n_lose[..., None], 2)[..., 0])
@@ -385,7 +390,7 @@ def run(
         turn = (np.where(in_way, away, 0.0) * np.where(in_way, 1.6 - ahead, 0.0)).sum(-1)
         if PATH:
             held_ = (latched | h_latched) & ~free
-            spot, turned = h2.heading(rp, qb, path, turned | free, sign, width, held_, PAST)
+            spot, turned = h2.heading(rp, qb, path, turned | free, sign, width, held_, PAST, past_by)
             u_path_ = _unit(spot - rp)
         else:
             u_path_ = u
@@ -472,6 +477,31 @@ def run(
                 there = here[None, :-1]
                 crowd = there & (far_o < h4.CROWD) & (rel_o[..., 1] > -0.3)
                 shove = -(crowd * rel_o[..., 0] / far_o).sum(-1)
+                if EARLY:  # he moves on what is coming, not on who has arrived
+                    held_q = (latched | h_latched) & ~free
+                    danger, level_edge = h5.threats(qb, vel[:, -1], pos, vel, here, kinds, pres, missed | gone, held_q)
+                    warn = np.where(danger.any(1) & ~done, warn + dt, 0).astype(F)
+                    ready = warn >= h5.REACT - 1e-6
+                    shove = -(danger * rel_o[..., 0] / far_o).sum(-1)
+                    side_to = qb[:, 0] + np.clip(shove, -1, 1) * h5.SLIDE
+                    goal_q[:, 0] = np.where(ready, side_to, goal_q[:, 0])
+                    stepped |= ready & level_edge.any(1)
+                    goal_q[:, 1] = np.where(stepped, f["qb_set"] + h2.HITCH, f["qb_set"])
+                    crowd = crowd & False
+                    moving |= ready
+                    if CHOOSE:
+                        step_y = f["qb_set"] + h2.HITCH
+                        xs = np.stack(
+                            [np.clip(qb[:, 0] + d_, -h5.ANCHOR, h5.ANCHOR) for d_ in (0, -h5.SLIDE, h5.SLIDE)], 1
+                        )
+                        ys = np.stack([np.full(n, y_, F) for y_ in (step_y, f["qb_set"], f["qb_set"])], 1)
+                        spots = np.stack([xs, ys], -1).astype(F)
+                        unheld_ = pres & ~missed & ~gone & ~held_q
+                        space, near_r = h5.roomy(spots, pos, vel, here, unheld_)
+                        best = np.where(space, near_r, -1).argmax(1)
+                        take = ready & space.any(1)
+                        goal_q = np.where(take[:, None], spots[np.arange(n), best], goal_q)
+                        stepped |= take & (best == 0)
                 goal_q[:, 0] = np.where(
                     crowd.any(1), qb[:, 0] + np.clip(shove, -1, 1) * h4.CROWD_STEP, goal_q[:, 0]
                 )
@@ -483,8 +513,18 @@ def run(
                 lean = (np.where(there & (far_o < h4.POCKET), rel_o[..., 0], 0)).sum(-1)
                 pick = np.where(left & right, np.where(lean > 0, -1.0, 1.0), np.where(left, -1.0, 1.0))
                 leave = (t >= h4.ESCAPE_AFTER) & closing_in & (left | right) & (esc == 0) & ~done
+                if CHOOSE:  # only when no spot has space, to the side with fewer men
+                    live_r = pres & ~missed & ~gone
+                    on_l, on_r = live_r & (rel_q[..., 0] < -0.5), live_r & (rel_q[..., 0] > 0.5)
+                    near_l = np.where(on_l, far_q, 99).min(1)
+                    near_r_ = np.where(on_r, far_q, 99).min(1)
+                    more = on_l.sum(1) - on_r.sum(1)
+                    pick = np.where(more > 0, 1.0, np.where(more < 0, -1.0, np.where(near_l >= near_r_, -1.0, 1.0)))
+                    leave = (t >= h4.ESCAPE_AFTER) & ready & ~space.any(1) & (esc == 0) & ~done
                 esc = np.where(leave, pick, esc).astype(F)
                 t_esc = np.where(leave, t, t_esc).astype(F)
+                if ANCHORED:
+                    goal_q[:, 0] = np.clip(goal_q[:, 0], -h5.ANCHOR, h5.ANCHOR)
                 goal_q[:, 0] = np.where(esc != 0, esc * h4.ESCAPE_X, goal_q[:, 0])
                 moving |= esc != 0
             to_q = goal_q - qb
@@ -495,7 +535,7 @@ def run(
             want[:, -1] = _unit(to_q) * speed[:, None]
 
         if PAST:  # he has to slow to turn the corner
-            turn_y = h2.turn_depth(qb, path, (latched | h_latched) & ~free, True)
+            turn_y = h2.turn_depth(qb, path, (latched | h_latched) & ~free, True, past_by)
             at_corner = (path == 1) & (np.abs(rp[..., 1] - turn_y) < h2.TURN_ZONE)
             sp_ = np.sqrt((want[:, :NR] ** 2).sum(-1))
             cut = np.where(at_corner, np.minimum(1, h2.TURN_SPEED / (sp_ + 1e-9)), 1)

@@ -29,14 +29,14 @@ def pick_path(u_path, kind):
     return np.where(kind[None] == 0, path, 0)
 
 
-def turn_depth(qb, path, held, past):
+def turn_depth(qb, path, held, past, by=PAST_QB):
     """The y at which an outside man turns for the QB; a held one is carried deeper."""
-    deep = qb[:, None, 1] - PAST_QB if past else qb[:, None, 1] + 1.0
+    deep = qb[:, None, 1] - by if past else qb[:, None, 1] + 1.0
     return np.where(held & past, deep, qb[:, None, 1] + 1.0)
 
 
-def heading(rp, qb, path, turned, sign, width, held, past):
-    depth = turn_depth(qb, path, held, past)
+def heading(rp, qb, path, turned, sign, width, held, past, by=PAST_QB):
+    depth = turn_depth(qb, path, held, past, by)
     cy = depth - (1.0 if past else 0.5)
     corner = np.stack([qb[:, None, 0] + sign * width, np.broadcast_to(cy, sign.shape)], -1)
     inner = np.stack([sign * 1.0, np.full(sign.shape, -1.5, F)], -1)
