@@ -46,6 +46,8 @@ The receivers lab steps at 0.025 s and the pocket at 0.05 s. The one-pass order 
 - **No pressure from coverage.** A covered receiver does not make the sack rate rise until the quarterback can wait on them.
 - **22 players** (version 1.0's first line) needs the other routes and defenders; this is 1 receiver + 2 defenders + the 10 in the pocket.
 
+**Pocket 1.0's timing (2026-12-30):** as frozen, pressure at 2 to 2.5 s is 35% against a real 12% (`pocket_shape/RESULTS_SHAPE.md`). Until that is fixed, don't read anything from the join that rests on when pressure arrives.
+
 ## Traps
 - **Counting pressure twice.** Real time to throw already includes hurried throws. If the route sets the time, the pocket must not also be fitted with the real list: refit its sack and pressure numbers after the join.
 - **Hiding the join's error in settings.** Hold out sack rate by route and completion under pressure; search neither.

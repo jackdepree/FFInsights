@@ -360,3 +360,63 @@ Too much pressure on the earlier balls and too little on the later ones. A guess
 **The choices, closest combination:** of pressured plays, throws early 37%, steps 18%, bails 33%, holds 11%, and 26% end in a sack. Real quarterbacks scramble or throw it away on 18% of pressured plays. The lab's "bail" is not the same thing (it can end in a sack), but 33% is what the midpoint of the CEO's two lists gives, and an average NFL starter may sit nearer the good end.
 
 **The case against:** two combinations out of 1,000 is too few to say what the lab does; the 26% is one of them, picked after the fact. The choice's odds are the middles of the CEO's ranges plus my judgments for blocked pressure, none of them searched.
+
+## Pocket 1.0, frozen (2026-12-30): 9 settings, none within the bars
+Rules: [`RULES_FREEZE.md`](RULES_FREEZE.md), committed before the run. Numbers: [`search13.txt`](search13.txt), [`pocket_1.0.json`](pocket_1.0.json). No new movement rules.
+
+**Nine settings survived the two drops** (10 were wanted), so all nine are kept. Their worst miss runs from 4.1 to 7.9 error bars; the middle version (combination 875) is at 5.75. The screen's best looked like 2.9 bars at 2,000 plays and fell back at 20,000: it had been lucky.
+
+### The misses, in football units (middle version; four rushers unless said)
+| What | Lab | Real | What it means for using the lab |
+|---|---|---|---|
+| Pressure, all dropbacks | 33% | 29% | 4 points too much |
+| Pressure when the ball goes under 2 s | 3% | 6% | Quick pressure about half |
+| 2 to 2.5 s | **35%** | 12% | **Far too early: don't use it for when pressure arrives** |
+| 2.5 to 3 s | 13% | 19% | Too little, the other side of the same miss |
+| 3 to 4 s | 24% | 28% | Close |
+| 4 s and later | 73% | 62% | Long plays break down too often |
+| Sacks | 7.8% | 7.5% | Right |
+| Sacks per pressure | 24% | 26% | Right |
+| Sack times, 10th / 50th / 90th | 2.20 / 3.15 / 5.20 s | 2.43 / 3.20 / 4.66 s | Middle right; fast sacks a bit early, slow ones late |
+| Held out: ball-out time under pressure | 2.86 s (all nine: 2.25 to 3.99) | 3.30 s | The set doesn't agree with itself |
+| Held out: five rushers, pressure | 28% | 37% | **A blitz brings less pressure than four men: don't ask it about blitzing** |
+| Held out: five rushers, sacks | 6.4% | 9.0% | The same |
+
+A rusher comes completely free on 23% of the middle version's plays (7 to 26% across the set).
+
+**Don't ask pocket 1.0:** when in a play pressure arrives (above all 2 to 3 s); why late wins happen; anything about five or six rushers; how often a man comes free; what a given quarterback does under pressure (the choice odds are the CEO's lists and Claude's judgment, not fitted to plays). **It can be used for:** overall sack rate and sacks per pressure with four rushers, and as moving bodies for the next layer to stand on.
+
+### The gate and the page
+[`gate11.py`](gate11.py) on the middle version, run once: **6 of 7**. Rusher width fails at 3.30 against a floor of 3.3, the line 1.8 also failed ([`gate11.txt`](gate11.txt)). The choice is switched off for the gate, which holds the ball for 8 s.
+
+[`viewer_pocket10.html`](viewer_pocket10.html): two sacks, a clean throw, an early throw, a step up and a bail ([`page11.txt`](page11.txt)). Claude's check of each:
+
+| Play | What happens | Claude's read |
+|---|---|---|
+| 1 | Left end unblocked, thrown at 2.0 s | Fine |
+| 2 | Clean, thrown at 2.3 s | Fine |
+| 3 | Left end unblocked, within 0.4 yd of the quarterback at 2.5 s, no sack; step up | **Looks like a sack that wasn't counted** |
+| 4 | Right tackle man unblocked, sack 2.3 s | Fine |
+| 5 | Left end unblocked, quarterback drifts 12 yd right and back, the end on him; ball goes at 5.1 s | **Looks wrong** |
+| 6 | Right end unblocked, sack 2.3 s | Fine |
+
+Five of the six plays have a free rusher. The plays were picked by how they end, and most pressured endings in this version start with a free man.
+
+**The case against freezing this:** the set is worse than settings already found. See the two checks below.
+
+### The two checks added after the freeze ([`check13.txt`](check13.txt))
+Both written with odds before they ran; neither changed the frozen set.
+
+- **The search can recover a planted setting.** The second plant (quick pressure above 2%) was kept, first of 16. The first one could never have been (Claude's mistake). Odds 75%: held.
+- **1.9's own closest settings are much better than the frozen set** (`q` 0.5, `after` 0, 20,000 plays). Eight of its screen's ten best pass both drops, with worst misses of 2.4 to 3.8 bars; the frozen set's best is 4.1 and its middle 5.75. Odds 90%: held.
+
+| | Pressure | Sacks | Per pressure | Quick | 2 to 2.5 s | 2.5 to 3 s | 3 to 4 s | 4 s+ | Worst miss |
+|---|---|---|---|---|---|---|---|---|---|
+| Real | 29 | 7.5 | 26% | 6 | 12 | 19 | 28 | 62 | |
+| Frozen 1.0, middle | 33 | 7.8 | 24% | 3 | 35 | 13 | 24 | 73 | 5.75 |
+| 1.9 combination 116 | 31 | 7.9 | 26% | 8 | 23 | 12 | 28 | 71 | 2.68 |
+| 1.9 combination 758 | 26 | 6.1 | 23% | 9 | 20 | 10 | 21 | 58 | 2.44 |
+
+**Why they were left out:** Claude gave every combination a new random `q` and `after` instead of also keeping each as it was. So the freeze compared 1,000 new mixes, and the settings already known to be close were lost.
+
+**Claude's recommendation, for the strategy chat to decide:** run the same committed rule (screen, best 60, same two drops, keep 30) on 1.9's 1,000 settings as they were, and make that pocket 1.0. It changes the pool after seeing results, which is why it hasn't been done. About 10 minutes, then the gate and the page again.

@@ -1,0 +1,12 @@
+1.9 combination 116 | worst miss 2.68 | passes the drops: True | pressure 30.7 sack 7.9 per 26% | by time [7.7, 22.6, 11.9, 28.2, 71.2] | sack times [2.35, 3.7, 6.1]
+1.9 combination 774 | worst miss 2.78 | passes the drops: False | pressure 27.4 sack 8.8 per 32% | by time [2.8, 20.4, 8.2, 22.6, 65.4] | sack times [2.35, 3.45, 5.85]
+1.9 combination 812 | worst miss 2.83 | passes the drops: True | pressure 25.9 sack 6.4 per 25% | by time [5.7, 15.8, 8.0, 24.5, 65.9] | sack times [2.3, 3.85, 6.25]
+1.9 combination 615 | worst miss 3.14 | passes the drops: True | pressure 29.4 sack 7.7 per 26% | by time [8.4, 16.7, 6.8, 30.6, 73.7] | sack times [2.3, 3.9, 6.05]
+1.9 combination 816 | worst miss 3.28 | passes the drops: True | pressure 29.5 sack 6.9 per 23% | by time [10.9, 25.0, 11.8, 24.0, 59.3] | sack times [2.3, 3.35, 5.1]
+1.9 combination 758 | worst miss 2.44 | passes the drops: True | pressure 26.1 sack 6.1 per 23% | by time [8.8, 19.6, 9.6, 21.1, 57.7] | sack times [2.3, 3.3, 5.4]
+1.9 combination 763 | worst miss 3.08 | passes the drops: True | pressure 30.1 sack 7.5 per 25% | by time [2.4, 24.2, 13.9, 23.1, 70.6] | sack times [2.2, 2.85, 5.05]
+1.9 combination 478 | worst miss 2.65 | passes the drops: False | pressure 30.3 sack 9.1 per 30% | by time [9.7, 17.7, 10.0, 29.6, 72.7] | sack times [2.35, 3.75, 6.05]
+1.9 combination 373 | worst miss 2.79 | passes the drops: True | pressure 29.1 sack 8.5 per 29% | by time [2.3, 19.1, 8.8, 22.4, 73.2] | sack times [2.2, 2.95, 5.3]
+1.9 combination 875 | worst miss 3.79 | passes the drops: True | pressure 33.1 sack 8.1 per 24% | by time [12.4, 27.0, 14.0, 28.6, 70.2] | sack times [2.35, 3.7, 5.9]
+  of 60: sack rate within 1.5: 19, per pressure within 6: 29, survive: 16
+second planted combination 282 | kept 16 | it is kept: True | its place 1
