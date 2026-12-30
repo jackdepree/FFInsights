@@ -68,9 +68,18 @@ The CEO unsealed both sets after 1.1. Script and odds were committed before eith
 
 ## Still looks wrong
 - The blitz, above.
+- **A rusher who misses the QB stands still for the rest of the play** (all three versions). Both of the CEO's unsure notes on the 1.2 plays trace to it ([`CEO_PLAYS.md`](CEO_PLAYS.md)).
 - Sacks spread too far at both ends.
 - A QB can be pressured at 1.9 s and still throw "on time" at 5.7 s (new play 2): pressure redraws the release time and can stretch it.
 - The sight rule now moves pressure by 6.7 points at 4 rushers and 3.3 at 5 (1.1: about 0.5).
+
+## What a next version needs
+- **A path for the blitz:** a free linebacker has to be able to reach the QB.
+- **A man who misses gathers himself and comes again.** A new rule with its own brief, not a change to 1.2.
+- **Viewing sets half pressured plays,** chosen by seed, with that stated on the page.
+
+## The CEO's verdicts on the 1.2 plays
+18 believable, 2 unsure, 0 wrong, of 20. Weaker than it looks: 17 were clean throws and only 1 a sack (6 of 19 last time), and both plays with pressure and no sack were marked unsure ([`CEO_PLAYS.md`](CEO_PLAYS.md)).
 
 ## The bets
 | Idea | Claim | Odds | What happened |
@@ -86,7 +95,7 @@ The CEO unsealed both sets after 1.1. Script and odds were committed before eith
 | I1776 | 3/5/6 pressure miss 2.1 points or less | 20% | failed: 9.0 |
 | I1777 | Beats the plain rule, Broncos | 10% | failed: +0.06 s, a tie |
 | I1778 | The CEO-split settings score 0.05 s+ apart | 20% | failed: 0.02 and 0.00 |
-| I1766 | The CEO calls more than 14 of 20 believable | 30% now (middle 13, 10 to 17) | waiting for the CEO |
+| I1766 | The CEO calls more than 14 of 20 believable | 30% now (middle 13, 10 to 17) | held: 18, on an easier set |
 
 ## The case against
 - **The four-man fit is cheap.** 205 settings fit, spread across wide ranges of most knobs, and the sack-time error bars are wide (0.25 to 1.1 s). A fit is weak evidence the rules are right.
