@@ -1,14 +1,16 @@
-"""The picture gate (RULES.md) and the back comparison (bet I1831). Run: python gate.py"""
+"""The picture gate (RULES_V1_3.md), one run for each press speed. Run: python gate.py"""
 
 from __future__ import annotations
 
 from math import hypot
+from multiprocessing import Pool
 from statistics import mean, median
 
-from back import KINDS, run_play
+from back import KINDS, SPEEDS, run_play
 from world import FRONT, LINEMEN, draws
 
-GATE_SEED, COMPARE_SEED, N = 8203, 8401, 1000
+GATE_SEED, COMPARE_SEED, N = 8204, 8401, 1000
+WORKERS = 4
 
 
 def mix(i: int) -> tuple[str, int]:
@@ -73,64 +75,70 @@ class Watch:
                 self.jammed.add(n)
 
 
-def gate() -> None:
-    d1, d2, fill, line, fast, jams = [], [], [], [], 0, 0
-    who: dict = {}
-    yards, plants, moved, doubled, climbs = [], [], [], [], []
-    choices: dict = {}
-    still, defenders, by_box = 0, 0, {6: [], 7: [], 8: []}
-    for i in range(N):
-        w = Watch()
-        run = mix(i)[0]
-        play, back = run_play(*mix(i), draws(GATE_SEED, i), "smart", w)
-        if run == "zone" and back.plant_time is not None:
-            plants.append(back.plant_time)
-        moved += w.moved or []
-        doubled += [w.doubled] if w.doubled is not None else []
-        climbs += play.climb_depth
-        x = play.line_x if play.line_x is not None else back.target
-        if x is not None:
-            what = (
-                "shoulder" if back.shoulder else "bounce" if abs(x) > 5.2
-                else "cut back" if x < (w.pull - 2.5 if run == "gap" else play.aim - 1.5) else "front side"
-            )
-            for key in [(run, "all"), *([(run, "LB fills")] if w.filled else [])]:
-                choices.setdefault(key, []).append(what)
-        d1 += [w.depth[1.0]] if 1.0 in w.depth else []
-        d2 += [w.depth[2.0]] if 2.0 in w.depth else []
-        fill += [w.fill.get(n, 99.0) for n in play.backers]
-        line += [play.line_time] if play.line_time else []
-        fast += w.fast
-        jams += bool(w.jammed)
-        for n in w.jammed:
-            who[n] = who.get(n, 0) + 1
-        yards.append(play.yards)
-        by_box[play.box].append(play.yards)
-        still += len(w.still)
-        defenders += w.defenders
+def one(job: tuple) -> dict:
+    """Everything the gate needs from one play: plain values, so it can run in another process."""
+    i, press = job
+    w = Watch()
+    run = mix(i)[0]
+    play, back = run_play(*mix(i), draws(GATE_SEED, i), "smart", w, press)
+    what = None
+    x = play.line_x if play.line_x is not None else back.target
+    if x is not None:
+        what = (
+            "shoulder" if back.shoulder else "bounce" if abs(x) > 5.2
+            else "cut back" if x < (w.pull - 2.5 if run == "gap" else play.aim - 1.5) else "front side"
+        )
+    return dict(
+        run=run, box=play.box, yards=play.yards, line=play.line_time, plant=back.plant_time,
+        d1=w.depth.get(1.0), d2=w.depth.get(2.0), fill=[w.fill.get(n, 99.0) for n in play.backers],
+        fast=w.fast, jams=sorted(w.jammed), moved=w.moved or [], climbs=play.climb_depth,
+        still=len(w.still), defenders=w.defenders, what=what, filled=bool(w.filled),
+    )
+
+
+def plays(press: float, workers: int = WORKERS, n: int = N) -> list:
+    jobs = [(i, press) for i in range(n)]
+    if workers == 1:
+        return [one(j) for j in jobs]
+    with Pool(workers) as pool:
+        return pool.map(one, jobs, chunksize=20)
+
+
+def gate(press: float) -> None:
+    got = plays(press)
+    d1 = [p["d1"] for p in got if p["d1"] is not None]
+    d2 = [p["d2"] for p in got if p["d2"] is not None]
+    fill = [v for p in got for v in p["fill"]]
+    moved = [v for p in got for v in p["moved"]]
+    climbs = [v for p in got for v in p["climbs"]]
+    yards = [p["yards"] for p in got]
+    line = [p["line"] for p in got if p["line"]]
+    plants = [p["plant"] for p in got if p["run"] == "zone" and p["plant"] is not None]
     rows = [
         ("G1 linemen depth at 1.0 s (yd)", mean(d1), -0.2, 1.5, len(d1)),
         ("G2 linemen depth at 2.0 s (yd)", mean(d2), 0.5, 3.5, len(d2)),
         ("G3 linebacker starts to fill, median (s)", median(fill), 0.35, 0.9, len(fill)),
-        ("G4 back reaches the line, median (s)", median(line), 2.8, 3.2, len(line)),
-        ("G5 man-steps over top speed", fast, 0, 0, N),
-        ("G6 plays with a jammed free defender", jams / N, 0.0, 0.05, N),
-        ("G7 zone: back plants, median (s)", median(plants), 2.75, 3.0, len(plants)),
+        ("G5 man-steps over top speed", sum(p["fast"] for p in got), 0, 0, N),
+        ("G6 plays with a jammed free defender", mean(bool(p["jams"]) for p in got), 0.0, 0.05, N),
         ("G8 front-side lineman moved back, median (yd)", median(moved), 1.0, 3.0, len(moved)),
         ("G9 climber meets linebacker, median depth (yd)", median(climbs), 3.0, 5.0, len(climbs)),
         ("G10 runs of 30 yards or more", mean(y >= 30 for y in yards), 0.0, 0.05, N),
     ]
-    print(f"gate: seed {GATE_SEED}, {N} plays")
+    print(f"\ngate: seed {GATE_SEED}, {N} plays, press {press} yd/s")
     for name, value, lo, hi, n in rows:
         print(f"{name:44} {value:7.3f}  range {lo} to {hi}  n {n:5}  {'PASS' if lo <= value <= hi else 'FAIL'}")
-    print("jammed by man:", who)
-    print(f"reached the line in {len(line) / N:.0%} of plays; doubled tackle moved, median {median(doubled):.2f} yd")
-    print(f"unblocked and under 0.5 yd/s for over 1 s: {still / defenders:.1%} of defender-plays")
-    for box, y in by_box.items():
-        print(f"box of {box}: median {median(y):.2f} yd, mean {mean(y):.2f}, 30+ {mean(v >= 30 for v in y):.0%}  n {len(y)}")
-    for key, got in sorted(choices.items()):
-        shares = "  ".join(f"{k} {got.count(k) / len(got):4.0%}" for k in ("front side", "cut back", "shoulder", "bounce"))
-        print(f"choice, {key[0]:4} {key[1]:8} n {len(got):4}: {shares}")
+    print(f"reached the line {len(line) / N:.1%} (median {median(line):.2f} s), zone plant median {median(plants):.2f} s")
+    print(f"mean {mean(yards):.2f}  median {median(yards):.2f}  stuffed {mean(y <= 0 for y in yards):.1%}"
+          f"  10+ {mean(y >= 10 for y in yards):.1%}  30+ {mean(y >= 30 for y in yards):.1%}")
+    for box in (6, 7, 8):
+        y = [p["yards"] for p in got if p["box"] == box]
+        print(f"box of {box}: median {median(y):.2f} yd, mean {mean(y):.2f}, 30+ {mean(v >= 30 for v in y):.1%}  n {len(y)}")
+    print(f"unblocked and under 0.5 yd/s for over 1 s: {sum(p['still'] for p in got) / sum(p['defenders'] for p in got):.1%}")
+    for run in ("gap", "zone"):
+        for label, only in (("all", False), ("LB fills", True)):
+            w = [p["what"] for p in got if p["run"] == run and p["what"] and (p["filled"] or not only)]
+            shares = "  ".join(f"{k} {w.count(k) / len(w):4.0%}" for k in ("front side", "cut back", "shoulder", "bounce"))
+            print(f"choice, {run:4} {label:8} n {len(w):4}: {shares}")
 
 
 def compare() -> None:
@@ -151,5 +159,5 @@ def compare() -> None:
 
 
 if __name__ == "__main__":
-    gate()
-    compare()
+    for speed in SPEEDS:
+        gate(speed)

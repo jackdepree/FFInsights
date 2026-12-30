@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md, RULES_V1_1.md, RULES_V1_2.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_3.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -23,6 +23,9 @@ BLIND = "flow"  # a linebacker who cannot see the back: "flow" with the linemen,
 REACT = 0.25  # s after the back shows before a man who was blind attacks
 CLOSE = 1.5  # yd/s toward the line while blind
 MIN_HOLD = 0.8  # s of contact before a block can be beaten
+BEAT_RATE = 0.09  # chance a second of beating an even block
+DEEPEST = -2.0  # y a blocker will go back to after the handoff
+LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
 TAU = 1.4  # s to top speed
 # Top speeds (yd/s): combine 40-yard medians by position, 2012-2024 (RULES.md)
 TOP = dict(edge=9.93, interior=9.20, lb=10.10, safety=10.36, tackle=8.89, guard=8.81, te=9.90, back=10.36, qb=8.0)
@@ -177,6 +180,8 @@ class Play:
         self.yards = None
         self.broken: list = []
         self.sheds_log: list = []
+        self.gap_to_back: dict = {}  # defender -> distance to the back one step ago
+        self.lunges: list = []  # (time, defender) of missed lunges
         self.line_time = None
         self.line_x = None
         self.shoulder = False  # the back has lowered it
@@ -216,7 +221,7 @@ class Play:
             if t - min(self.since[b] for b in dm.on) < MIN_HOLD - 1e-9:
                 continue
             off = sum(men[b].strength for b in dm.on) / len(dm.on)
-            rate = 0.18 * exp(0.8 * (dm.strength - off)) * (0.35 if len(dm.on) > 1 else 1.0)
+            rate = BEAT_RATE * exp(0.8 * (dm.strength - off)) * (0.35 if len(dm.on) > 1 else 1.0)
             self.cum[d] += rate * DT
             if self.cum[d] >= self.dice["shed"][d][self.sheds[d]]:
                 for b in list(dm.on):
@@ -250,6 +255,7 @@ class Play:
             free = [
                 (hypot(m.x - bm.x, m.y - bm.y), n) for n, m in men.items()
                 if not m.offense and not m.on and m.y > back.y and (b, n) not in self.beaten
+                and (t < T_HANDOFF or m.y >= DEEPEST)
             ]
             if free and min(free)[0] < 6.0:
                 self.take[b] = min(free)[1]
@@ -342,6 +348,7 @@ class Play:
             else:
                 bm.goal = (3.0, -1.5)
                 return _toward(bm, 3.0, -1.5, bm.top, stop=False)
+        floor = DEEPEST if t >= T_HANDOFF else -9.0
         d = self.take.get(n)
         if d is None or (n, d) in self.beaten:
             bm.goal = (bm.x, bm.y + 3.0)
@@ -349,11 +356,12 @@ class Play:
         dm = self.men[d]
         if n == "LG" and self.run_call == "gap":  # the kick-out: meet the end, from inside
             gx, gy = intercept(bm, dm.x - 0.4, dm.y, dm.vx, dm.vy)
+            gy = max(gy, floor)
             bm.goal = (gx, gy)
             return _toward(bm, gx, gy, bm.top, stop=False)
         side = 1.0 if self.aim > dm.x else -1.0
         gx = dm.x + 0.2 * dm.vx + 0.4 * side
-        gy = max(dm.y + 0.2 * dm.vy - 0.2, -0.3 if t < 0.6 else -9.0)
+        gy = max(dm.y + 0.2 * dm.vy - 0.2, -0.3 if t < 0.6 else floor)
         bm.goal = (gx, gy)
         v = _toward(bm, gx, gy, bm.top, stop=False)
         return v if t < T_HANDOFF else _round_bodies(bm, v, self.men, d)
@@ -460,6 +468,18 @@ class Play:
         for d, n in close:
             m = men[n]
             held = bool(m.on)
+            before = self.gap_to_back.get(n)
+            self.gap_to_back[n] = d
+            passing = before is not None and d > before and 1.0 <= d < LUNGE_REACH
+            if passing and not held and self.t >= m.cool and all(n != who for _, who in self.lunges):
+                if self.dice["tackle"][n][7] < LUNGE_P:
+                    self.end, self.yards = f"tackle:{n}", back.y + 1.0
+                    return
+                self.lunges.append((round(self.t, 2), n))
+                m.cool = self.t + LUNGE_MISS
+                m.vx *= 0.3
+                m.vy *= 0.3
+                continue
             if d >= (0.9 if held else 1.0) or self.t < m.cool:
                 continue
             if held:

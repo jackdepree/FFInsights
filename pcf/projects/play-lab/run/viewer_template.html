@@ -28,11 +28,15 @@
 <body>
 <main>
   <h1>Play lab: running plays</h1>
-  <p class="sub">Invented players, our own rules, not tuned to any real numbers. The back presses slower than a real one would, so that he reaches the line on time. Six plays, none picked by hand. Tap what you see; skipping is fine. Answers are saved in this browser.</p>
+  <p class="sub">Invented players, our own rules, not tuned to any real numbers. Each play is run twice, with two backs, A and B, on the same blocking and luck. Watch both, say which looks right, then answer the rest for the one you picked (for neither, the one you are watching). Six plays, none picked by hand. Tap what you see; skipping is fine. Answers are saved in this browser.</p>
   <div class="row">
     <button id="prev" aria-label="Previous play">&#9664;</button>
     <strong id="title"></strong>
     <button id="next" aria-label="Next play">&#9654;</button>
+  </div>
+  <div class="row" id="versions">
+    <button class="ver on" data-v="A">Back A</button>
+    <button class="ver" data-v="B">Back B</button>
   </div>
   <canvas id="field" aria-label="The play, seen from above"></canvas>
   <input type="range" id="scrub" min="0" value="0" aria-label="Time in the play">
@@ -57,6 +61,7 @@
 <script>
 const DATA = /*DATA*/null;
 const QUESTIONS = [
+  ["pick", "Which back looks right?", ["A", "B", "neither"], "picked"],
   ["believable", "Believable?", ["yes", "unsure", "no"], "believable"],
   ["upfield", "Did the line get upfield the right amount?", ["too little", "right", "too much"], "line upfield"],
   ["fill", "Did the linebackers fill the right way?", ["too slow", "right", "too fast"], "LB fill"],
@@ -74,7 +79,8 @@ const $ = id => document.getElementById(id);
 const cv = $("field"), ctx = cv.getContext("2d");
 let p = 0, t = 0, playing = true, speed = 1, last = null, hold = 0, showAim = false;
 const X0 = -12, X1 = 12, H = 25;
-const play = () => DATA.plays[p];
+let ver = "A";
+const play = () => ({ ...DATA.plays[p], ...DATA.plays[p].v[ver] });
 const nFrames = () => play().frames.length;
 
 function size() {
@@ -126,8 +132,9 @@ function draw() {
   $("clock").textContent = (t * DATA.step).toFixed(2) + " s";
   $("scrub").value = Math.round(t);
 }
-function show(n) {
-  p = (n + DATA.plays.length) % DATA.plays.length; t = 0; hold = 0; playing = true;
+function show(n, v = "A") {
+  p = (n + DATA.plays.length) % DATA.plays.length; t = 0; hold = 0; playing = true; ver = v;
+  document.querySelectorAll(".ver").forEach(b => b.classList.toggle("on", b.dataset.v === ver));
   const pl = play();
   $("title").textContent = "Play " + (p + 1) + " of " + DATA.plays.length + ": " + pl.run + ", box of " + pl.box;
   $("scrub").max = nFrames() - 1;
@@ -174,6 +181,7 @@ function report() {
     if (got.length) lines.push("Play " + (k + 1) + " (" + pl.run + ", box " + pl.box + "): " + got.join(" | "));
   });
   if (lines.length === 1) lines.push("(no answers yet)");
+  lines.push("Key (press speed, yd/s): " + DATA.plays.map((pl, k) => "play " + (k + 1) + " A=" + pl.key.A + " B=" + pl.key.B).join("; "));
   return lines.join("\n");
 }
 const pause = () => { playing = false; $("toggle").textContent = "Play"; };
@@ -186,6 +194,7 @@ $("back").onclick = () => { pause(); t = Math.max(0, Math.ceil(t) - 1); draw(); 
 $("fwd").onclick = () => { pause(); t = Math.min(nFrames() - 1, Math.floor(t) + 1); draw(); };
 $("scrub").oninput = e => { pause(); t = +e.target.value; draw(); };
 $("prev").onclick = () => show(p - 1);
+document.querySelectorAll(".ver").forEach(b => b.onclick = () => show(p, b.dataset.v));
 $("next").onclick = () => show(p + 1);
 $("next2").onclick = () => { show(p + 1); window.scrollTo(0, 0); };
 $("aim").onclick = () => { showAim = !showAim; $("aim").classList.toggle("on", showAim); draw(); };

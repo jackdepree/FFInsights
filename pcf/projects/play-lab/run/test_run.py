@@ -5,7 +5,8 @@ from __future__ import annotations
 from math import hypot
 
 import pytest
-from back import KINDS, Back, run_play
+from back import KINDS, SPEEDS, Back, run_play
+from gate import plays
 from world import MIN_HOLD, Play, assignments, draws
 
 
@@ -91,3 +92,17 @@ def test_a_blind_linebacker_still_steps_and_the_deep_safety_comes_down():
     vx, vy = play._defense("MLB")
     assert "MLB" in play.blind and vx > 0 and vy < 0
     assert play._defense("FS")[1] < 0
+
+
+def test_the_two_speeds_share_the_play_up_to_the_handoff():
+    rows = []
+    for press in SPEEDS:
+        got: list = []
+        run_play("gap", 7, draws(7, 1), "smart",
+                 lambda p, _, got=got: got.append([(m.x, m.y) for m in p.men.values()]) if p.t <= 1.2 else None, press)
+        rows.append(got)
+    assert rows[0] == rows[1]
+
+
+def test_four_processes_give_the_same_plays_as_one():
+    assert plays(SPEEDS[1], workers=4, n=60) == plays(SPEEDS[1], workers=1, n=60)

@@ -12,13 +12,16 @@ HIDE = 0.35
 NOISE = 0.35  # yd, sd of his guess of a lane's room
 SWITCH = 0.4  # a new lane must be this much better
 KINDS = ("smart", "called", "random", "all")
-PRESS = 2.75  # yd/s until he plants
+SPEEDS = (4.0, 5.5)  # yd/s until he plants: the two versions of 1.3
+PRESS = SPEEDS[0]
 MESH = 3.0  # yd/s to the handoff
 
 
 class Back:
-    def __init__(self, kind: str):
+    def __init__(self, kind: str, press: float = PRESS):
         assert kind in KINDS, kind
+        self.press = press
+        self.expect = None  # a free man the call says will be blocked
         self.kind = kind
         self.target = None  # x of the lane he is running for
         self.memory: dict = {}
@@ -64,7 +67,8 @@ class Back:
             s = length * frac
             tau = min(s / speed, 1.5)
             px, py = rb.x + ux * s, rb.y + uy * s
-            for mx, my, mvx, mvy, mate, held in self.memory.values():
+            for name, (mx, my, mvx, mvy, mate, held) in self.memory.items():
+                held = held or name == self.expect
                 d = hypot(px - mx - mvx * tau, py - my - mvy * tau)
                 if mate:
                     d -= 0.7
@@ -136,6 +140,8 @@ class Back:
 
     def want(self, play: Play) -> tuple:
         rb, t = play.men["RB"], play.t
+        # a gap back knows the puller has the end, until the end has beaten him
+        self.expect = "RE" if play.run_call == "gap" and ("LG", "RE") not in play.beaten else None
         if self.kind in ("smart", "all"):
             if round(t / DT) % 2 == 0:
                 self.see(play)
@@ -151,15 +157,13 @@ class Back:
             self.next_look = t + 0.3
         if self.plant_time is None and (rb.y >= -1.5 or t >= 2.9 - 1e-6 or self._near(play, 2.0)):
             self.plant_time = t
-            if self.kind in ("smart", "all") and play.run_call == "zone":
+            if self.kind in ("smart", "all"):
                 self.decide(play)
                 self._shoulder(play)
                 self.next_look = t + 0.3
         planted = self.plant_time is not None
-        looks = play.run_call == "zone" or rb.y > 0 or planted
-        if self.kind in ("smart", "all") and looks and not self.shoulder and t >= self.next_look - 1e-6:
-            if play.run_call == "zone" or rb.y > 0:  # a gap back keeps his lane to the line
-                self.decide(play)
+        if self.kind in ("smart", "all") and not self.shoulder and t >= self.next_look - 1e-6:
+            self.decide(play)
             if planted:
                 self._shoulder(play)
             self.next_look = t + (0.1 if self.kind == "all" else 0.3)
@@ -167,14 +171,16 @@ class Back:
             return 0.0, rb.top
         x = self.target
         y = max(rb.y + 3.0, 1.0)
-        speed = rb.top if planted else PRESS
+        speed = rb.top if planted else self.press
         dx, dy = x - rb.x, y - rb.y
         d = hypot(dx, dy) + 1e-9
         return speed * dx / d, speed * dy / d
 
 
-def run_play(run: str, box: int, dice: dict, kind: str = "smart", on_step=None) -> tuple[Play, Back]:
-    play, back = Play(run, box, dice), Back(kind)
+def run_play(
+    run: str, box: int, dice: dict, kind: str = "smart", on_step=None, press: float = PRESS
+) -> tuple[Play, Back]:
+    play, back = Play(run, box, dice), Back(kind, press)
     if on_step:
         on_step(play, back)
     while not play.end:
