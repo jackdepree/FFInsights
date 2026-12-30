@@ -198,6 +198,7 @@ def roster_all() -> pl.DataFrame:
 def h112():
     out = Path(tempfile.mkdtemp(prefix="cc_vac_"))
     vc = patch("vacated-opportunity/explore/vo_common.py", [
+        ("seasons=SEASONS, columns=None) -> pl.DataFrame:", "seasons=None, columns=None) -> pl.DataFrame:\n    seasons = seasons or SEASONS"),  # the default was bound to the old years
         ('return pl.concat([pl.read_parquet(T / path / f"season={s}" / "data.parquet", columns=columns) for s in seasons], how="diagonal_relaxed")',
          'return R.table(path, columns, first=min(seasons)).filter(c("season").cast(pl.Int32).is_in(list(seasons)) if columns is None or "season" in columns else True)'),
         ('pl.concat([pl.read_parquet(f) for f in (T / "team_game" / "schedule").rglob("*.parquet")], how="diagonal_relaxed")', 'R.table("team_game/schedule", first=2016)'),

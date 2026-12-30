@@ -1,0 +1,23 @@
+H299: 2025 alone -0.1463 on 9 cases; keeps its lean: no; his own, held: +0.45
+H306: 2025 alone +0.0065 on 114 cases; keeps its lean: no; 51 slender rows
+H309: 2025 alone +0.1143 on 9 cases; keeps its lean: yes; passers who changed team
+H296: 2025 alone +0.0758 on 125 cases; keeps its lean: yes; the QB's earlier quiet-star games, any season
+H215: 2025 alone +0.4611 on 24 cases; keeps its lean: yes; picks within 12 of the line; positive = the round-2 side plays more
+H165: 2025 alone +0.0961 on 23 cases; keeps its lean: yes; head coach kept
+H382: 2025 alone -0.0521 on 11127 cases; keeps its lean: yes; 90% -0.096 to -0.008
+H112: 2025 alone +0.0053 on 68 cases; keeps its lean: yes; 47 brought one in
+I432: 2025 alone +0.0115 on 240 cases; keeps its lean: yes; % less squared error on the margin
+I1242: 2025 alone +5.9008 on 30 cases; keeps its lean: yes; % less squared error forecasting his next season
+I745: 2025 alone +0.0163 on 25 cases; keeps its lean: yes; next season's EPA a snap per sd of surprise
+I1127: 2025 alone +0.0052 on 4950 cases; keeps its lean: yes; pressure rate (share) per 10 more offense plays
+I1720: 2025 alone -0.0065 on 453 cases; keeps its lean: no; second-half first downs a dropback per sd of first-half big-run part
+I942: 2025 alone -0.0096 on 480 cases; keeps its lean: no; EPA a dropback per absent starting DB, within team-season
+H202: 2025 alone +0.2902 on 233 cases; keeps its lean: yes; points beyond the spread per sd of the lineup edge
+I604: 2025 alone -0.6656 on 239 cases; keeps its lean: no; points against Elo per sd of depth (Elo rebuilt, simple form)
+I686: 2025 alone -0.9136 on 62 cases; keeps its lean: no; points beyond the spread per sd, weeks 1-4
+I30: 2025 alone +0.0231 on 8790 cases; keeps its lean: yes; second-half dropback EPA per 10 more first-half snaps faced, matchup held
+I441: 2025 alone +0.1086 on 480 cases; keeps its lean: yes; % less squared error on the front's run EPA (dline-play forecast left out)
+I1522: 2025 alone +2.0860 on 143 cases; keeps its lean: yes; % less squared error on next season's hit-or-sack rate
+I260: 2025 alone +0.1088 on 480 cases; keeps its lean: yes; % less squared error on the next game's pressure over expected (rebuilt)
+I1247: 2025 alone -0.0087 on 10259 cases; keeps its lean: no; points a carry per sd of the QB's own runs (1.8 a game); head coach as caller
+H321: 2025 alone -0.1531 on 19 cases; keeps its lean: no; corr(caller kept, QB changed; 12 pairs) less corr(QB kept, caller changed; 7 pairs), first-read share
