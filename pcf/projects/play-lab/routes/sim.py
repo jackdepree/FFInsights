@@ -70,6 +70,8 @@ ATTACH = dict(
 )
 # RULES_V2.md step 2: share of top speed until the ball is in the air. Slant, out and go are solved.
 WAIT = dict(pace=dict(hitch=0.75, drag=0.75), out_wide=7.0, bounds=(0.35, 1.0))
+# RULES_V2.md step 3: a free linebacker underneath
+HOLE = dict(x=9.0, y=4.5, y_sd=1.0, top=40 / (4.65 - 0.7), near=6.0, step=0.6)
 TRAITS = ("rq", "rr", "rh", "dq", "dx")  # receiver quickness, route, hands; defender quickness, reaction
 
 
@@ -82,6 +84,8 @@ def draws(n: int, seed: int) -> dict:
     out = dict(**u, **z, **tr, inside=g.random(n) < 0.5)
     g2 = np.random.default_rng([seed, 32])  # version 2's dice, so version 1's don't move
     out.update({k: g2.random(n).astype(F) for k in ("u_press", "u_jam")})
+    out.update({k: g2.random(n).astype(F) for k in ("u_hole", "u_hplay", "u_hpick")})
+    out["z_hole"] = g2.standard_normal(n).astype(F)
     return out
 
 
@@ -249,6 +253,17 @@ def run(
         jam_good = press & (dr["u_jam"] < np.clip(a["jam_good"] + jedge, 0.02, 0.9))
         jam_poor = press & (dr["u_jam"] > 1 - np.clip(a["jam_poor"] - jedge, 0.02, 0.9))
         jam_mid = press & ~jam_good & ~jam_poor
+    h = HOLE
+    hole = man and "hole" in sw
+    there = np.zeros(n, bool)
+    if hole:
+        there = dr["u_hole"] < inputs["hole_share"]
+        ph = np.stack([np.full(n, h["x"], F), (h["y"] + h["y_sd"] * dr["z_hole"]).astype(F)], -1)
+        ph = np.where(there[:, None], ph, F(500))
+        vh = np.zeros((n, 2), F)
+        h_top = np.full(n, h["top"], F)
+        h_burst = h_top / F(1.4)
+        h_end, prev_h = ph.copy(), ph
     hip = np.zeros(n, bool)
     looked = np.zeros(n, bool)
     pr, vr = np.zeros((n, 2), F), np.zeros((n, 2), F)
@@ -307,12 +322,16 @@ def run(
             w_end = frac[arrive]
             end["pr"][arrive] = prev_r[arrive] * (1 - w_end) + pr[arrive] * w_end
             end["pd"][arrive] = prev_d[arrive] * (1 - w_end) + pd[arrive] * w_end
+            if hole:
+                h_end[arrive] = prev_h[arrive] * (1 - w_end) + ph[arrive] * w_end
         done |= arrive
         if record:
             frames.append(
                 dict(t=t, r=pr.copy(), d=pd.copy(), vr=vr.copy(), vd=vd.copy(), done=done.copy(),
                      turned=turned.copy())
             )
+            if hole:
+                frames[-1].update(h=ph.copy(), vh=vh.copy())
         if done.all():
             break
 
@@ -407,6 +426,28 @@ def run(
         new_r = _cap(vr + _cap(new_r - vr, f["jolt"] * dt), r_top).astype(F)
         new_d = _cap(vd + _cap(new_d - vd, f["jolt"] * dt), top).astype(F)
         new_r[done], new_d[done] = 0, 0
+        if hole:  # eyes on the quarterback: holds, steps in front of a crosser, breaks on the throw
+            to_r = pr - ph
+            coming = (_len(to_r) < h["near"]) & ((to_r * vr).sum(-1) < 0)
+            want_h = np.where(coming[:, None], _cap((pr + vr * F(0.3) - ph) * F(3), h_top * h["step"]), 0)
+            want_h = np.where(thrown[:, None], _cap((ball - ph) / left[:, None], h_top), want_h).astype(F)
+            new_h = _accelerate(vh, want_h, h_burst, np.full(n, f["brake"], F), dt)
+            apart = ph - pr
+            dh = _len(apart) + 1e-9
+            nh = apart / dh[:, None]
+            room_h = dh - f["body"]
+            allow_h = np.where(room_h > 0, np.sqrt(2 * f["approach"] * np.maximum(room_h, 0)), room_h * 3.0)
+            over_h = np.maximum((new_r * nh).sum(-1) - (new_h * nh).sum(-1) - allow_h, 0)
+            new_r = new_r - nh * (over_h * 0.5)[:, None]
+            new_h = new_h + nh * (over_h * 0.5)[:, None]
+            new_r = _cap(vr + _cap(new_r - vr, f["jolt"] * dt), r_top).astype(F)
+            new_h = _cap(vh + _cap(new_h - vh, f["jolt"] * dt), h_top).astype(F)
+            new_h[done] = 0
+            vh_old = np.where(done[:, None], 0, vh)
+            prev_h = ph
+            ph = ph + (vh_old + new_h) * F(dt / 2)
+            vh = new_h
+
         vr_old = np.where(done[:, None], 0, vr)
         vd_old = np.where(done[:, None], 0, vd)
         prev_r, prev_d = pr, pd
@@ -416,7 +457,19 @@ def run(
 
     looks = hip if attach else np.ones(n, bool)
     extra = dict(press=press, jam_good=jam_good, jam_poor=jam_poor, hip=hip) if attach else {}
-    return dict(**_catch(end["pr"], end["pd"], ball, dr, tr, K, change, looks), **extra, spot=ball, air=ball[:, 1],
+    result = _catch(end["pr"], end["pd"], ball, dr, tr, K, change, looks)
+    if hole:  # the second man's own die, only if they are by the ball
+        d_h = _len(ball - h_end)
+        close = np.clip(1 - np.maximum(d_h - f["body"], 0) / K["reach"], 0, 1)
+        his = there & (d_h <= f["catch"]) & (dr["u_hplay"] < np.clip(K["pbu"] * close, 0, 1))
+        his_pick = his & (dr["u_hpick"] < np.clip(K["pick"] * 1.5, 0, 1))
+        result["pick"] = result["pick"] | (his_pick & ~result["broken_up"])
+        result["broken_up"] = (result["broken_up"] | his) & ~result["pick"]
+        result["complete"] = result["complete"] & ~his
+        result["dropped"] = result["dropped"] & ~his
+        result["sep"] = np.minimum(result["sep"], _len(h_end - end["pr"]))
+        extra.update(hole=there, hole_play=his)
+    return dict(**result, **extra, spot=ball, air=ball[:, 1],
                 T=T_throw, t_arr=t_arr, cushion=cush, t_break=t_break, good=good, poor=poor,
                 **({"frames": frames} if record else {}))
 

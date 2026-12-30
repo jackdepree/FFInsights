@@ -10,7 +10,10 @@ import hashlib
 import numpy as np
 import pytest
 import sim
+import test_sim
 from test_sim import CASES, play
+
+test_sim.INPUTS["hole_share"] = 0.5  # only version 2 reads it
 
 # version 1's outputs, taken before any version 2 code (n=2000, seed 3, stand-in inputs)
 V1 = {
@@ -20,7 +23,7 @@ V1 = {
     ("drag", True): "2d58f969fd36", ("drag", False): "8b013f706894",
     ("go", True): "9dc241693bbf", ("go", False): "635e6f55812e",
 }
-ALL = frozenset({"attach", "wait"})
+ALL = frozenset({"attach", "wait", "hole"})
 
 
 @pytest.mark.parametrize(("route", "man"), CASES)
@@ -58,3 +61,11 @@ def test_trailing_defender_never_intercepts():
     o = play("go", True, n=20000, sw=ALL, knobs=dict(pick=0.5, pbu=1.0))
     assert not (o["pick"] & ~o["hip"]).any()
     assert (o["pick"] & o["hip"]).any()
+
+
+def test_hole_only_moves_the_plays_it_is_on():
+    a = play("drag", True, n=5000, sw=ALL - {"hole"})
+    b = play("drag", True, n=5000, sw=ALL)
+    off = ~b["hole"]
+    assert np.array_equal(a["complete"][off], b["complete"][off])
+    assert np.allclose(a["sep"][off], b["sep"][off])

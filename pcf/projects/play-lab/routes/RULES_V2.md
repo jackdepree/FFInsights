@@ -105,3 +105,9 @@ Man coverage only.
 | I1898 | Drag breakups plus interceptions rise by 3 points or more | 55% | +4 points (0.5 to 12) |
 | I1899 | Drag catch rate falls by 3 points or more | 55% | falls 4 points (1 to 10) |
 | I1900 | Hitch and quick out move by under 1 point | 90% | 0.1 (0 to 0.6) |
+
+## Step 3, measured ([`gate_v2_step3.txt`](gate_v2_step3.txt))
+Drag catch fell 77.8 to 61.6% (I1899 met) and drag breakups plus interceptions rose 17.4 to 21.8% (I1898 met). Hitch and quick out did not move (I1900 met); slant barely did. **Known side effect:** drag balls out of reach rose 0.5 to 14.8%, because the linebacker bumps the receiver off the line the quarterback led them to. **The switch is kept.**
+
+## The one search (written before it runs)
+Version 1's six knobs, version 1's ranges, all three switches on, against the 12 targets. 500 random settings (600 plays a route), 400 near the best 40 (1,500 plays), the best 40 re-run (8,000 plays). A setting fits if all 12 are within two error bars. Smaller than version 1's search, to stay short of heavy runs.
