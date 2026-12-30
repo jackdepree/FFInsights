@@ -36,3 +36,11 @@ A page of 6 plays with an edge going around, throw held back, drawn by seed. **T
 | I1820 | `ride` moves the depth at 2.5 s more than any other change | 70% | +2.5 yd | +1 to +4 |
 | I1821 | With the die gone (`move`), interior rushers still beat their man by 4 s in at least a tenth of plays | 30% | 6% | 1 to 20% |
 | I1822 | After a re-tune (later), the ten four-man numbers still fit | 45% | | |
+
+## Run 1 (`gate_run1.txt`): failed, 3 of 4
+Depth 6.8, from the quarterback 2.65, behind 51%: pass. **Width 2.2 yd: fail** (needs 3.3 to 6.0). The "1.2 as it was" row in that file is **not exactly 1.2**: only three of 1.2's knobs are taken from its settings and the rest are defaults.
+
+## The one fix (written before run 2)
+The corner an outside rusher aims for was 2.5 yards beside the quarterback, inside where he starts (4.3), so he cut inward from the snap. **Now he goes up the field at his own starting width and turns at the quarterback's depth.** A faster edge against slower feet still turns tighter: start width plus (corner − 2.5), so 1.0 yard either way. Nothing else changes, and the gate lines stay.
+
+**Bet for run 2 (Claude):** all four pass, 65%. Width at 2.5 s: middle 3.8 yd, 80% 3.2 to 4.6.
