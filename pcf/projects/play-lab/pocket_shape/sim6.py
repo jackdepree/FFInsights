@@ -178,6 +178,8 @@ def run(
     seen = np.full((n, NR, 2), np.inf, F)  # when the man's blocker and helper first saw him
     loose0 = _unblocked(n_rush, dr, K["bust"]) & present
     loose0_all = loose0.copy()
+    if "loose" in on:  # 1.6 (RULES_SHAPE8.md): nobody took him, so he is free from the snap
+        free = loose0.copy()
     quick = (kind == 1) & (dr["u_snap"] < K["snap"]) & present & ~loose0
     touched = np.zeros((n, NR), bool)  # a blocker has had him
     clean = np.zeros(n, bool)  # pressure came from a man no blocker had touched
