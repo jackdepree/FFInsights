@@ -1,0 +1,1 @@
+722 {'sight': '60%', 'blind, sight within 3 yd': '19%', 'still turning': '12%', 'bodies turned him': '8%', 'his aim point is away from the back': '1%'}
