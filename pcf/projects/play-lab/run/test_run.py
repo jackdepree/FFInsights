@@ -233,3 +233,17 @@ def test_a_man_in_front_stops_the_back_where_he_is(monkeypatch):
             continue
         back, man = play.men["RB"], play.men[play.end.split(":")[1]]
         assert play.yards >= back.y - 1e-9 and (man.y <= back.y or play.yards == back.y)
+
+
+def test_a_free_man_sees_the_back_and_a_blocked_one_need_not(monkeypatch):
+    play = Play("zone", 7, draws(9, 3))
+    play.t = 2.0
+    back, tackle = play.men["RB"], play.men["NT"]
+    back.x, back.y, back.vx, back.vy = 6.0, 1.0, 4.0, 4.0
+    monkeypatch.setattr(play, "_clear", lambda *a: False)
+    play.lost["NT"] = (0.0, -7.0, 0.0, 0.0)
+    tackle.on = []
+    assert play._sees_back(tackle) == (6.0, 1.0, 4.0, 4.0)
+    play.lost["NT"] = (0.0, -7.0, 0.0, 0.0)
+    tackle.on = ["C"]
+    assert play._sees_back(tackle) == (0.0, -7.0, 0.0, 0.0)

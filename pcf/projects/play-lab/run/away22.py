@@ -66,5 +66,5 @@ def table(label: str, rows: list) -> None:
 if __name__ == "__main__":
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 8420
     with Pool(4) as pool:
-        for label, switches in (("2.1", {}), ("2.0", gate.NONE)):
+        for label, switches in (("2.2", {}), ("2.1", {"SEES_FREE": False}), ("2.0", gate.NONE)):
             table(label, pool.map(one, [(i, seed, switches) for i in range(N)], chunksize=20))

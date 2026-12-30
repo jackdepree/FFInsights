@@ -1,4 +1,4 @@
-"""The picture gate (RULES_V2_1.md), then its switches. Run: python gate.py"""
+"""The picture gate (RULES_V2_2.md), then its switch. Run: python gate.py"""
 
 from __future__ import annotations
 
@@ -14,10 +14,10 @@ from world import FRONT, LINEMEN, T_HANDOFF, draws
 GATE_SEED, COMPARE_SEED, N = 8212, 8401, 3000
 WORKERS = 4
 ON = dict(REAL_FINISH=True, LAST_LINE=True, COME_OFF=True, LAST_MAN=False, FAR_CUT=False,
-          NO_HEAD_ON_FALL=True, SPEED_BREAKS=True, CREEP=True)
+          NO_HEAD_ON_FALL=True, SPEED_BREAKS=True, CREEP=True, SEES_FREE=True)
 NEW = ("NO_HEAD_ON_FALL", "SPEED_BREAKS", "CREEP")
-NONE = dict.fromkeys(NEW, False)  # version 2.0
-OFF = {"none": NONE} | {f"only {k}": NONE | {k: True} for k in NEW} | {f"no {k}": {k: False} for k in NEW}
+NONE = dict.fromkeys((*NEW, "SEES_FREE"), False)  # version 2.0
+OFF = {"2.1": {"SEES_FREE": False}, "none": NONE} | {f"only {k}": NONE | {k: True} for k in NEW} | {f"no {k}": {k: False} for k in NEW}
 GROUP = dict(NT="linemen", DT="linemen", LE="linemen", RE="linemen", LLB="inside LB", MLB="inside LB", RLB="inside LB",
              LCB="corner", RCB="corner", NB="corner", FS="safety", S2="safety", SS="safety")
 # who makes the tackle in real runs: linemen with edge, inside LB, corner, safety (REAL_RUNS.md)
@@ -266,14 +266,14 @@ def tacklers(got: list) -> None:
 
 
 def switches() -> None:
-    print(f"\nswitches, seed {GATE_SEED}, same luck (none is version 2.0)")
+    print(f"\nthe switch, seed {GATE_SEED}, same luck (2.1 is with it off; none is version 2.0)")
     print(f"{'':24}{'stuffed6':>9}{'stuffed7':>9}{'stuffed8':>9}{'med6':>6}{'med7':>6}{'med8':>6}{'5+':>8}"
           f"{'tk line':>9}{'tk LB':>7}{'tk CB':>7}{'tk S':>7}")
-    for off in ("", "none", *(f"only {k}" for k in NEW), *(f"no {k}" for k in NEW)):
+    for off in ("", "2.1", "none"):
         got = plays(off)
         s = summary(got)
         short = [p for p in got if whole(p["yards"]) <= 4]
-        print(f"{off or 'all three':24}" + "".join(f"{s[f'stuffed{b}']:9.1%}" for b in SHARE)
+        print(f"{off or '2.2':24}" + "".join(f"{s[f'stuffed{b}']:9.1%}" for b in SHARE)
               + "".join(f"{s[f'median{b}']:6.0f}" for b in SHARE) + f"{s['five']:8.1%}"
               + "".join(f"{share(short, lambda p, g=g: p['who'] == g):{n}.1%}" for g, n in zip(SHORT, (9, 7, 7, 7), strict=True)))
 

@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md and RULES_V2_1.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md, RULES_V2_1.md and RULES_V2_2.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -59,6 +59,7 @@ NO_HEAD_ON_FALL = True  # brought down by a man in front, he gains no more
 SPEED_BREAKS = True  # a slow back breaks fewer tackles
 CREEP = True  # the CEO's free safety: under control until the back breaks free
 CUSHION_ONE, CUSHION_PLAY, CUSHION_BACK, SPLIT = 9.5, 7.5, 11.0, 4.0  # yd from the ball
+SEES_FREE = True  # from the handoff, a front or box man with no blocker on him sees the back
 OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
@@ -398,7 +399,8 @@ class Play:
 
     def _sees_back(self, dm: Man) -> tuple:
         back = self.men["RB"]
-        if not self._clear(dm, back.x, back.y, "RB"):
+        free = SEES_FREE and self.t >= T_HANDOFF and not dm.on and (dm.name in FRONT or dm.name in self.backers)
+        if not free and not self._clear(dm, back.x, back.y, "RB"):
             self.blind.add(dm.name)
             return self.lost.get(dm.name, (0.0, -4.5, 0.0, 0.0))
         self.blind.discard(dm.name)
