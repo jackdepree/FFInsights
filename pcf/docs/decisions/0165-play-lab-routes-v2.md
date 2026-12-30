@@ -15,3 +15,10 @@
 9. **Three more switches** (`sit`, `stay`, `face`); versions 1 and 2 replay exactly without them (tested). `stay` was reworded once, before its second code.
 10. **Thrown plays:** of two looks at a route, the more open at release. The verdict is read on these; every-play figures are shown beside them.
 11. **Stop on man coverage.** Neither bar set before was met (4.48 bars against 4.4; slant minus quick out breakups +0.9 against +3). No third round, no zone.
+
+## Round three (same day, stop lifted by the strategy chat; results `RESULTS_V3.md`)
+12. **Four switches** (`spot`, `turn`, `lane`, `settle`) and three more searched knobs. 2.1 replays exactly without them.
+13. **Balls batted at the line** are played at the real 1.1% and left out of the lab's rates, as the real targets leave them out.
+14. **The cut starts early** so that a route ends at its drawn depth (fixed after measuring, before the search).
+15. **Kept settings:** within 0.75 error bars of the best, at most 30. Five qualified.
+16. **Stop.** 5.26 bars against 3, slant minus quick out breakups +1.8 against +5. No page, no zone here.

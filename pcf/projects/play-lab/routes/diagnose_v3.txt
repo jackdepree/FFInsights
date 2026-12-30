@@ -1,0 +1,23 @@
+1800 settings (screen and refine; 600 and 1,500 plays, so noisier than the re-run)
+closest any setting gets, worst miss in bars, on only some of the numbers:
+  all twelve      5.27   settings within 2 bars: 0
+  catches only    3.92   settings within 2 bars: 0
+  breakups only   4.26   settings within 2 bars: 0
+  picks only      1.29   settings within 2 bars: 39
+  without hitch   4.97   settings within 2 bars: 0
+  without out     5.27   settings within 2 bars: 0
+  without slant   3.58   settings within 2 bars: 0
+  without drag    3.45   settings within 2 bars: 0
+  hitch alone     0.35   settings within 2 bars: 26
+  out alone       0.20   settings within 2 bars: 109
+  slant alone     0.26   settings within 2 bars: 16
+  drag alone      0.96   settings within 2 bars: 13
+largest slant minus quick out breakups in any setting: +7.1 points (real +10.3)
+settings where it is +5 or more: 16, of which slant breakups over 8%: 15
+best setting is at the end of the range for reach: 0.3
+slant breakups at the best setting, thrown plays (n 1118):
+  corner at the catch           91.9%
+  corner in the lane             3.1%
+  underneath man at the catch    0.1%
+  underneath man in the lane     4.9%
+lab slant throws batted at the line: 1.1%
