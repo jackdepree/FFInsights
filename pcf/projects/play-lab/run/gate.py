@@ -8,7 +8,7 @@ from statistics import mean, median
 from back import KINDS, run_play
 from world import FRONT, LINEMEN, draws
 
-GATE_SEED, COMPARE_SEED, N = 8202, 8401, 1000
+GATE_SEED, COMPARE_SEED, N = 8203, 8401, 1000
 
 
 def mix(i: int) -> tuple[str, int]:
@@ -28,9 +28,21 @@ class Watch:
         self.moved = None
         self.filled = None
         self.doubled = None
+        self.pull = None  # the puller's x when the back crosses
+        self.slow: dict = {}
+        self.still: set = set()
+        self.defenders = 0
 
     def __call__(self, play, back):
         men = play.men
+        self.defenders = sum(not m.offense for m in men.values())
+        if self.pull is None and (play.line_time is not None or play.end):
+            self.pull = men["LG"].x if play.pulled else FRONT["RE"][0] - 1.0
+        for n, m in men.items():
+            if not m.offense:
+                self.slow[n] = self.slow.get(n, 0) + 1 if not m.on and m.speed < 0.5 else 0
+                if self.slow[n] * 0.05 > 1.0:
+                    self.still.add(n)
         if self.moved is None and play.line_time is not None:
             front = ("DT", "RE") if play.run_call == "zone" else ("DT",)
             self.moved = [men[n].y - FRONT[n][1] for n in front]
@@ -66,6 +78,7 @@ def gate() -> None:
     who: dict = {}
     yards, plants, moved, doubled, climbs = [], [], [], [], []
     choices: dict = {}
+    still, defenders, by_box = 0, 0, {6: [], 7: [], 8: []}
     for i in range(N):
         w = Watch()
         run = mix(i)[0]
@@ -79,7 +92,7 @@ def gate() -> None:
         if x is not None:
             what = (
                 "shoulder" if back.shoulder else "bounce" if abs(x) > 5.2
-                else "cut back" if x < play.aim - 1.5 else "front side"
+                else "cut back" if x < (w.pull - 2.5 if run == "gap" else play.aim - 1.5) else "front side"
             )
             for key in [(run, "all"), *([(run, "LB fills")] if w.filled else [])]:
                 choices.setdefault(key, []).append(what)
@@ -92,6 +105,9 @@ def gate() -> None:
         for n in w.jammed:
             who[n] = who.get(n, 0) + 1
         yards.append(play.yards)
+        by_box[play.box].append(play.yards)
+        still += len(w.still)
+        defenders += w.defenders
     rows = [
         ("G1 linemen depth at 1.0 s (yd)", mean(d1), -0.2, 1.5, len(d1)),
         ("G2 linemen depth at 2.0 s (yd)", mean(d2), 0.5, 3.5, len(d2)),
@@ -109,6 +125,9 @@ def gate() -> None:
         print(f"{name:44} {value:7.3f}  range {lo} to {hi}  n {n:5}  {'PASS' if lo <= value <= hi else 'FAIL'}")
     print("jammed by man:", who)
     print(f"reached the line in {len(line) / N:.0%} of plays; doubled tackle moved, median {median(doubled):.2f} yd")
+    print(f"unblocked and under 0.5 yd/s for over 1 s: {still / defenders:.1%} of defender-plays")
+    for box, y in by_box.items():
+        print(f"box of {box}: median {median(y):.2f} yd, mean {mean(y):.2f}, 30+ {mean(v >= 30 for v in y):.0%}  n {len(y)}")
     for key, got in sorted(choices.items()):
         shares = "  ".join(f"{k} {got.count(k) / len(got):4.0%}" for k in ("front side", "cut back", "shoulder", "bounce"))
         print(f"choice, {key[0]:4} {key[1]:8} n {len(got):4}: {shares}")

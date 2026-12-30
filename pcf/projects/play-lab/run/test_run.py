@@ -6,7 +6,7 @@ from math import hypot
 
 import pytest
 from back import KINDS, Back, run_play
-from world import Play, assignments, draws
+from world import MIN_HOLD, Play, assignments, draws
 
 
 @pytest.mark.parametrize(("box", "free"), [(6, 0), (7, 1), (8, 2)])
@@ -61,3 +61,33 @@ def test_hidden_and_behind_men_are_not_seen():
     mlb.x = 0.0  # and hides again: he stays where he was last seen
     back.see(play)
     assert hypot(back.memory["MLB"][0] - 2.0, back.memory["MLB"][1] - 3.0) < 1e-9
+
+
+def test_no_block_is_beaten_before_the_minimum_hold():
+    for i in range(40):
+        first: dict = {}
+        seen = [0]
+
+        def watch(play, _, first=first, seen=seen):
+            for n, m in play.men.items():
+                if not m.offense and m.on:
+                    first.setdefault(n, play.t)
+            for t, d in play.sheds_log[seen[0] :]:
+                assert t - first[d] >= MIN_HOLD - 0.1, (d, t, first[d])
+            seen[0] = len(play.sheds_log)
+
+        run_play(("zone", "gap")[i % 2], 6 + i % 3, draws(5, i), "smart", watch)
+
+
+def test_a_blind_linebacker_still_steps_and_the_deep_safety_comes_down():
+    play = Play("zone", 7, draws(6, 0))
+    play.t = 1.5
+    mlb = play.men["MLB"]
+    for k in ("LT", "LG", "C", "RG", "RT"):
+        play.men[k].vx = 2.0
+    rb = play.men["RB"]
+    wall = play.men["NT"]
+    wall.x, wall.y = (rb.x + mlb.x) / 2, (rb.y + mlb.y) / 2
+    vx, vy = play._defense("MLB")
+    assert "MLB" in play.blind and vx > 0 and vy < 0
+    assert play._defense("FS")[1] < 0

@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md, RULES_V1_1.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md, RULES_V1_1.md, RULES_V1_2.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -19,6 +19,10 @@ T_MAX = 8.0
 T_HANDOFF = 1.2
 BODY, ENGAGE, HOLD = 0.7, 1.1, 0.8
 BRAKE, JOLT, APPROACH = 10.0, 30.0, 8.0
+BLIND = "flow"  # a linebacker who cannot see the back: "flow" with the linemen, or "hold"
+REACT = 0.25  # s after the back shows before a man who was blind attacks
+CLOSE = 1.5  # yd/s toward the line while blind
+MIN_HOLD = 0.8  # s of contact before a block can be beaten
 TAU = 1.4  # s to top speed
 # Top speeds (yd/s): combine 40-yard medians by position, 2012-2024 (RULES.md)
 TOP = dict(edge=9.93, interior=9.20, lb=10.10, safety=10.36, tackle=8.89, guard=8.81, te=9.90, back=10.36, qb=8.0)
@@ -166,6 +170,8 @@ class Play:
         self.pulled = False
         self.fill_start: dict = {}
         self.lost: dict = {}  # defender -> where he last saw the back
+        self.blind: set = set()  # defenders who cannot see the back right now
+        self.dark: dict = {}  # linebacker who was blind -> when the back showed (None: not yet)
         self.t = 0.0
         self.end = ""
         self.yards = None
@@ -207,6 +213,8 @@ class Play:
         for d, dm in men.items():  # beating a block
             if dm.offense or not dm.on:
                 continue
+            if t - min(self.since[b] for b in dm.on) < MIN_HOLD - 1e-9:
+                continue
             off = sum(men[b].strength for b in dm.on) / len(dm.on)
             rate = 0.18 * exp(0.8 * (dm.strength - off)) * (0.35 if len(dm.on) > 1 else 1.0)
             self.cum[d] += rate * DT
@@ -247,18 +255,34 @@ class Play:
                 self.take[b] = min(free)[1]
 
     # ---- what each man wants ----
-    def _sees_back(self, dm: Man) -> tuple:
-        back = self.men["RB"]
-        lx, ly = back.x - dm.x, back.y - dm.y
+    def _clear(self, dm: Man, x: float, y: float, skip: str) -> bool:
+        """No body within 0.4 yd of his line of sight to (x, y)."""
+        lx, ly = x - dm.x, y - dm.y
         length2 = lx * lx + ly * ly + 1e-9
         for o in self.men.values():
-            if o is dm or o.name in ("RB", "QB") or o.name in dm.on:
+            if o is dm or o.name in (skip, "QB") or o.name in dm.on:
                 continue
             along = ((o.x - dm.x) * lx + (o.y - dm.y) * ly) / length2
             if 0.05 < along < 0.95 and hypot(o.x - dm.x - along * lx, o.y - dm.y - along * ly) < 0.4:
-                return self.lost.get(dm.name, (0.0, -4.5, 0.0, 0.0))
+                return False
+        return True
+
+    def _sees_back(self, dm: Man) -> tuple:
+        back = self.men["RB"]
+        if not self._clear(dm, back.x, back.y, "RB"):
+            self.blind.add(dm.name)
+            return self.lost.get(dm.name, (0.0, -4.5, 0.0, 0.0))
+        self.blind.discard(dm.name)
         self.lost[dm.name] = (back.x, back.y, back.vx, back.vy)
         return self.lost[dm.name]
+
+    def _flow_step(self, dm: Man) -> tuple:
+        """Step with the linemen he can see and close slowly: no sight of the back needed."""
+        seen = [self.men[k].vx for k in LINEMEN if self._clear(dm, self.men[k].x, self.men[k].y, k)]
+        vx = sum(seen) / len(seen) if seen else 0.0
+        vy = -CLOSE if dm.y > 1.0 else 0.0
+        dm.goal = (dm.x + vx, max(dm.y - CLOSE, 1.0))
+        return vx, vy
 
     def _defense(self, n: str) -> tuple:
         dm, t = self.men[n], self.t
@@ -278,23 +302,37 @@ class Play:
             dm.goal = chase
             return _toward(dm, *chase, dm.top, stop=False)
         if n == "FS":
+            if t >= T_HANDOFF:  # from deep he always sees the ball: come down to where he can meet it
+                back = self.men["RB"]
+                goal = intercept(dm, back.x, back.y, back.vx, back.vy)
+                near = hypot(back.x - dm.x, back.y - dm.y) < 6.0 or back.y > 0.0
+                dm.goal = goal
+                return _toward(dm, *goal, dm.top if near else 0.75 * dm.top, stop=False)
             if t < 0.6:
                 dm.goal = (dm.x, dm.y)
                 return 0.0, 0.0
-            if by < 0.0:  # never stops: he mirrors the back's x from deep
-                dm.goal = (bx, max(by + 7.0, 8.0))
-                return (bvx + 2.0 * (bx - dm.x), 2.0 * (dm.goal[1] - dm.y))
-            dm.goal = chase
-            return _toward(dm, *chase, dm.top, stop=False)
+            dm.goal = (bx, max(by + 7.0, 8.0))
+            return (bvx + 2.0 * (bx - dm.x), 2.0 * (dm.goal[1] - dm.y))
+        blind = n in self.blind
+        if blind:
+            self.dark[n] = None
+        elif n in self.dark and self.dark[n] is None:
+            self.dark[n] = t
         if t < self.dice["read"][n]:  # read: a slow step
             dm.goal = (dm.x, dm.y)
             return 0.0, -0.5
-        if by > -1.5:
+        if blind or (n in self.dark and t - self.dark[n] < REACT - 1e-9):
+            if BLIND == "hold":
+                dm.goal = (dm.x, dm.y)
+                return 0.0, 0.0
+            return self._flow_step(dm)
+        self.dark.pop(n, None)
+        if dist < 6.0 or by > 0.0:
             dm.goal = chase
             return _toward(dm, *chase, dm.top, stop=False)
         flow = [m.vx for k, m in self.men.items() if k in LINEMEN and not (k == "LG" and self.run_call == "gap")]
-        dm.goal = (bx + 0.4 * bvx + 0.6 * sum(flow) / len(flow), 3.5)
-        return _toward(dm, *dm.goal, 0.45 * dm.top)
+        dm.goal = (bx + 0.4 * bvx + 0.6 * sum(flow) / len(flow), 1.0)
+        return _toward(dm, *dm.goal, 0.75 * dm.top)
 
     def _blocker(self, n: str) -> tuple:
         bm, t = self.men[n], self.t
