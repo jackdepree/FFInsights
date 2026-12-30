@@ -70,8 +70,8 @@ The smart back is 77% of the way from random to sees everything. Most of the gap
 ## What looks wrong (from the positions)
 1. **Defenders who cannot see the back stand still.** Linebackers sit at 3.5 yd and the safety at 8 yd, near
    the middle, from 1.5 to 3.0 s. When the back comes out, they start from a stop.
-2. **Free defenders inside 2 yd do not tackle him.** Play 4 at 3.0 s has three men within 2 yd and he goes on to
-   30.
+2. **A block can be lost almost at once.** In play 5 the defensive tackle beats his man at 0.2 s and makes the
+   tackle 2.2 yd behind the line.
 3. **Gap runs go inside, not behind the puller.** Play 2 crosses left of center on a run called right.
 4. **Some blocks drive men very far.** The left end in play 3 is 4 yd downfield by 3.0 s (backside, so not in
    G8).
