@@ -1,0 +1,9 @@
+1800 plays held to 5.0 s | men who missed at least once: 202
+missed and then within 0.9 yd for 0.5 s or more: 67 men (33% of those who missed), in 3.7% of plays
+  stretch starts 10/50/90: 2.4, 2.5, 3.9 s | longest stretch 10/50/90: 0.5, 0.5, 1.1 s
+  starting 0-2.4 s: 24%
+  starting 2.4-3.2 s: 61%
+  starting 3.2-4.0 s: 4%
+  starting 4.0-5.0 s: 10%
+  who: {'unblocked': 25, 'snap winner': 32, 'other': 10}
+sacks by 5 s: 19.2% of plays | of the plays with such a man, sacked 45%

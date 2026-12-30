@@ -279,3 +279,30 @@ After 3.2 s it is 0.9% in both: the late ones only come sooner. Still too many e
 **Predictions:** over 25% of late edge wins reach him (35%) yes, 74%, **but on 174 wins instead of 1,282**, so it is much less than it sounds. Sacks 3.2-4.7 s of 1.0% or more (20%) no, 0.8. Total above 8.7% (35%) yes, barely, 8.8 and inside the spread of settings. All seven gate lines (30%) no. Linebacker still 2.5 s or more (90%) yes, 2.55. The CEO's verdicts (55%) wait on the page.
 
 **What is missing:** a way for a blocked rusher to win late. It needs a football answer, not a number.
+
+## Version 1.8 (2026-12-30): a rusher who misses tries again
+Asked for by the strategy chat after it held the 1.7 page: a rusher who missed once stood on the quarterback. The CEO had flagged the same look on 1.4's play 5. Trace, then rules and odds ([`RULES_SHAPE10.md`](RULES_SHAPE10.md)), switch `retry`. Blocked rushers are not touched.
+
+**In short:** he now tries again, and it works as meant, but sacks go up to 9.7% (real 6.3%), no searched setting fits, and the gate is 6 of 7.
+
+**The rule:** after a miss he recovers for 0.55 s (the CEO's number for a slight whiff; using it for every miss is my judgment), then may try again if in reach, with no need to get 2 yd away. There are five dice per man, so five tries at most.
+
+**The trace** (1,800 plays held to 5 s; [`trace_miss_1.7.txt`](trace_miss_1.7.txt), [`trace_miss_1.8.txt`](trace_miss_1.8.txt)). In 1.7, 33% of men who missed then stayed within 0.9 yd for 0.5 s or more (3.7% of plays), mostly from 2.4 to 3.2 s, and only 2% of those plays ended in a sack. In 1.8, 45% do. The count of such men is unchanged (the recovery alone lasts 0.55 s); their longest stretch at the top tenth falls from 1.8 to 1.1 s.
+
+**Sacks** (`sacks10.py`, [`sacks_1.8.txt`](sacks_1.8.txt); same luck, real throw times, % of dropbacks, middle of ten settings).
+
+| | Total | before 2.4 s | 2.4-3.2 | 3.2-4.7 | later | by an unblocked man | a snap winner | another | Pressure |
+|---|---|---|---|---|---|---|---|---|---|
+| Real, about | 6.3 | 0.6 | 2.5 | 2.5 | 0.6 | | | | 29 |
+| 1.7 | 8.8 | 2.7 | 5.1 | 0.8 | 0.1 | 3.8 | 3.9 | 0.9 | 31.2 |
+| 1.8 | 9.7 | 2.7 | 5.8 | 1.1 | 0.1 | 4.4 | 4.3 | 0.9 | 31.2 |
+
+(The who columns are each their own middle, so they need not add to the total.) The extra sacks are all unblocked and snap-winning rushers, mostly from 2.4 to 3.2 s. **A blocked man who wins nothing early still almost never gets a sack:** 0.9%.
+
+**Refit** ([`RULES_REFIT2.md`](RULES_REFIT2.md), `refit10.py`, [`refit_1.8.txt`](refit_1.8.txt)). **None of the 400 settings fits, so none were changed.** Dropping any one of the ten numbers still leaves none. The number that stops it is **pressure at 4 s and later: 1 setting of 400 is within the bar** (1.6 had 51; which of 1.7 or 1.8 lost it was not checked), and only dropping it *together with* total pressure or the sack rate lets one or two settings pass. The nearest setting gets sacks (7.6 vs 7.5) and sack times (2.35, 3.05, 5.28 s) but pressure 23.2 vs 29, 2.5-3 s 7.4 vs 19.3, 3-4 s 16.9 vs 27.9, 4 s and later 47.9 vs 62.1. That is the missing late win by a blocked man, which waits for the CEO's answer. No setting should be used to hide it.
+
+**Gate, once: 6 of 7** ([`gate10_run1.txt`](gate10_run1.txt)): edge width 3.26 yd against a floor of 3.3, as in 1.7. Not tuned for.
+
+**Page** ([`viewer_shape10.html`](viewer_shape10.html), seed 1808, each play its own throw time: 3.4, 3.4, 2.5, 2.0, 4.73, 5.0 s). Play 6: an unblocked tackle misses, tries again and sacks at 2.8 s. Play 5 is a sack picked for it. Quarterbacks leave the pocket in five of six. Checked at phone width, no console errors. My picker first chose a "second try" that happened after its play's throw; fixed to the written rule and redrawn before anyone saw it.
+
+**Predictions:** sacks above 9.5% (55%) yes, 9.7. 3.2-4.7 s at 1.5% or more (10%) no, 1.1. All seven gate lines (15%) no. A setting fits (5%) no. The CEO's verdicts (55%) wait on the page.
