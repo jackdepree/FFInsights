@@ -246,3 +246,36 @@ The last four columns are shares of all dropbacks. 21.1% of plays have an unbloc
 **Earlier conclusions that could change.** Every pocket sack rate from 1.2 to 1.4, and the settings' fit, which was made with the bug in. 1.4's "not too high" (4.9%) no longer holds. **The blitz path most:** its free linebacker is an unblocked rusher ([`../blitz/RESULTS_BLITZ.md`](../blitz/RESULTS_BLITZ.md)); not re-run. Versions 1 and 1.1 have no unblocked rushers, so not the bug. Nothing outside `play-lab/` imports these simulators (the strategy chat's check).
 
 **Predictions:** sacks above 8.3% (80%) yes, 8.7 against a middle of 11. All seven gate lines (8%) no. Play 5's tackle sacks in the replay (65%) no. A setting fits under 1.6 (35%) no, 0. The CEO's verdicts (55%) wait on the page.
+
+## Version 1.7 (2026-12-30): a held edge rusher turns in at the quarterback's depth
+Asked for by the strategy chat after it held the 1.6 page: edge rushers ran straight past the quarterback. Trace first, then rules and odds ([`RULES_SHAPE9.md`](RULES_SHAPE9.md)), switch `bend`. **The CEO has not said how ends do this.** Nothing was tuned or refit.
+
+**In short:** edge rushers no longer finish deep behind the quarterback, but **there are no more late sacks than before**, and the gate is 6 of 7.
+
+**The trace of 1.6** ([`trace_edges_1.6.txt`](trace_edges_1.6.txt), 2,000 plays held to 5 s). 43% of held edge rushers passed the quarterback's depth still blocked. Every edge "win" at 2.5 s or later came from the carry (freed 1.5 yd behind him), was already past him, and 5% got back. It was never the whole late-sack gap: no inside rusher wins between 2 and 4 s.
+
+**The rule:** a held man on the outside path turns for him 1 yd in front of his depth. It also moves the corner point he aims at before that, to the quarterback's depth: the same path as a man nobody holds. My first test assumed nothing changed before the turn; that was wrong. A code bug (a variable reusing the switch list's name) first left the switch doing nothing; fixed before any number below.
+
+**The trace of 1.7** ([`trace_edges_1.7.txt`](trace_edges_1.7.txt)). Edge rushers sit level with him: at 3.5 s the middle man is 0.4 yd in front (1.6: 1.0 past), 2.0 yd to the side, still held (97% of those past his depth). **The tackle now simply holds them:** 95% of blocked edge rushers never win (1.6: 60%). The 174 late wins left (1.6: 1,282) reach him 74% of the time.
+
+**Sacks** (`sacks9.py`, [`sacks_1.7.txt`](sacks_1.7.txt); same luck, real throw times, % of dropbacks).
+
+| | Total | before 2.4 s | 2.4-3.2 | 3.2-4.7 | later | With an unblocked man | without | Pressure |
+|---|---|---|---|---|---|---|---|---|
+| Real, about | 6.3 | 0.6 | 2.5 | 2.5 | 0.6 | | | 29 |
+| 1.6 | 8.7 | 2.8 | 5.0 | 0.1 | 0.8 | 21.0% sacked | 5.2% | 27.8 |
+| 1.7 | 8.8 | 2.7 | 5.1 | 0.8 | 0.1 | 21.3% sacked | 5.2% | 31.2 |
+
+After 3.2 s it is 0.9% in both: the late ones only come sooner. Still too many early, too few late.
+
+**Unblocked men:** in 21.1% of plays, not changed. **Nothing we hold shows the real rate:** participation and FTN charting count rushers, blitzers and pressure, not who was left unblocked.
+
+**Gate, once: 6 of 7** ([`gate9_run1.txt`](gate9_run1.txt)). Edge width at 2.5 s fails: 3.26 yd against a floor of 3.3. Passes behind is now 1.91 (it failed in 1.6 at 4.12).
+
+**Blitz re-check** (`../blitz/why.py --loose`): with the unblocked linebacker counted free he takes 2.90 s, not 4.60, and 2.55 with the lane rule, not 3.05. Still misses the 2.5 s line. F1862, F1863 and I1817 are corrected.
+
+**Page** ([`viewer_shape9.html`](viewer_shape9.html), seed 1707, cut at 4.5 s; play 6 is a sack, picked for it). Edge rushers end between 0.4 yd in front of and 1.3 yd behind the quarterback, except those still well in front (1.6's page: up to 3.1 behind). Mostly they stand 2 to 4 yd to his side, held. In play 1 a rusher reaches him and misses. Quarterbacks leave the pocket in all six. Checked at phone width, no console errors.
+
+**Predictions:** over 25% of late edge wins reach him (35%) yes, 74%, **but on 174 wins instead of 1,282**, so it is much less than it sounds. Sacks 3.2-4.7 s of 1.0% or more (20%) no, 0.8. Total above 8.7% (35%) yes, barely, 8.8 and inside the spread of settings. All seven gate lines (30%) no. Linebacker still 2.5 s or more (90%) yes, 2.55. The CEO's verdicts (55%) wait on the page.
+
+**What is missing:** a way for a blocked rusher to win late. It needs a football answer, not a number.
