@@ -1,0 +1,55 @@
+
+gate: seed 8212, 3000 plays (1000 a box), press 5.5 yd/s
+G1 linemen depth at 1.0 s (yd)                     0.709  range -0.2 to 1.5  PASS
+G2 linemen depth at 2.0 s (yd)                     1.547  range 0.5 to 3.5  PASS
+G3 linebacker starts to fill (s), not a test       0.550  range 0.35 to 0.9  ----
+G5 man-steps over top speed                        0.000  range 0 to 0  PASS
+G6 plays with a jammed free defender               0.005  range 0 to 0.05  PASS
+G8 front-side lineman moved back, median (yd)      1.604  range 1 to 3  PASS
+G9 climber meets linebacker, depth (yd), not a test   2.126  range 3 to 5  ----
+stuffed, box of 6 (real 14.5%)                    21.600  range 9.5 to 19.5  FAIL
+stuffed, box of 7 (real 16.7%)                    19.200  range 11.7 to 21.7  PASS
+stuffed, box of 8 (real 20.0%)                    22.300  range 15 to 25  PASS
+median yd, box of 6 (real 4)                       5.000  range 3 to 5  PASS
+median yd, box of 7 (real 3)                       2.000  range 2 to 4  PASS
+median yd, box of 8 (real 3)                       1.000  range 2 to 4  FAIL
+5+ yards, overall % (real 37)                     34.975  range 31 to 43  PASS
+tackler on 4 yd or less, linemen % (real 58.9)    68.545  range 48.9 to 68.9  PASS
+tackler on 4 yd or less, inside LB % (real 21.4)  27.765  range 11.4 to 31.4  PASS
+tackler on 4 yd or less, corner % (real 8.0)       2.836  range -2 to 18  PASS
+tackler on 4 yd or less, safety % (real 11.1)      0.854  range 1.1 to 21.1  FAIL
+passed 13 of 16
+overall (weighted): stuffed 20.7%  median 2  5+ 35.0%  10+ 10.0%  30+ 1.1%
+by box 30+: 6: 1.8%  7: 0.5%  8: 0.8%
+climbers who get hold 62%; blockers a box 6: 6.33  7: 6.75  8: 7.18
+reached the line 82.2%; 170 plays a second on 4 processes
+
+beside the CEO's runs           lab        CEO
+handoff (s)                     0.85       0.86
+snap to line, median (s)        2.10       2.04
+first hit, median (yd)          0.71       1.0
+first hit at or behind line      32%       33%
+second level, never got hold     28%       16%
+who made the first hit, overall and by box:
+  extra box man                   6%    6:   0%  7:   7%  8:  24%
+  unassigned safety or corner     0%    6:   0%  7:   0%  8:   0%
+  missed or late                 29%    6:  32%  7:  26%  8:  30%
+  beat a block                   44%    6:  37%  7:  54%  8:  37%
+  still blocked                  21%    6:  32%  7:  12%  8:  10%
+
+who tackles, by gain: lab / real (linemen with edge, inside LB, corner, safety)
+  <=0    n  631   74% / 60%   25% / 21%    0% / 8%    0% / 10%
+  1-2    n 1014   67% / 61%   31% / 21%    1% / 8%    1% / 10%
+  3-4    n  477   57% / 56%   30% / 22%   12% / 8%    1% / 13%
+  5-9    n  637   15% / 38%    9% / 26%    5% / 14%    0% / 23%
+  10-19  n  179    0% / 15%    0% / 15%    0% / 20%    0% / 49%
+  20-29  n   31    0% / 7%    0% / 8%    0% / 27%    0% / 57%
+unblocked and under 0.5 yd/s for over 1 s: 3.3%
+choice, gap : front side  36%  cut back  25%  shoulder  13%  bounce  27%
+choice, zone: front side  69%  cut back   1%  shoulder  14%  bounce  16%
+
+the switch, seed 8212, same luck (2.1 is with it off; none is version 2.0)
+                         stuffed6 stuffed7 stuffed8  med6  med7  med8      5+  tk line  tk LB  tk CB   tk S
+2.2                         21.6%    19.2%    22.3%     5     2     1   35.0%    68.5%  27.8%   2.8%   0.9%
+2.1                         22.3%    16.8%    20.0%     5     2     2   37.7%    72.5%  24.3%   2.8%   0.4%
+none                        10.8%     9.2%    12.7%     5     3     2   44.2%    68.0%  25.1%   4.9%   2.0%

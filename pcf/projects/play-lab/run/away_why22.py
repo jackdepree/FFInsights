@@ -1,4 +1,4 @@
-"""What is behind the moving-away spells (2.1, seed 8420). Run: python away_why22.py"""
+"""What is behind the moving-away spells (current switches, seed 8420). Run: python away_why22.py"""
 import sys; sys.path.insert(0,'.')
 from collections import Counter
 from math import hypot, atan2, degrees
