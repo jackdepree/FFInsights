@@ -92,3 +92,8 @@ appear in both count. Yards, kept median, first run / fresh run. A positive numb
 | B: weak one hurts more than great one helps | 80% | Yes, slightly |
 | B: some position where one great man beats spreading | 65% | Yes |
 | B: zone playside matters more than backside | 70% | Partly: clear for the weak tackle only |
+
+## After these: version 2.3 tried to fix the box count and missed
+See [`RESULTS_V2_3.md`](RESULTS_V2_3.md). The cause of the box-6 cliff was found (narrow linebackers), but widening
+them made the box of 6 worse than the box of 7. The switch is off; experiments A and B above still describe the lab.
+The box count remains unusable.

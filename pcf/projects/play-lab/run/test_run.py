@@ -276,8 +276,10 @@ def test_strength_for_a_man_off_the_field_changes_no_play():
         assert swap.replay(search.NOW, 5, i) == swap.replay(search.NOW, 5, i, add={"MLB": 3.0})
 
 
-def test_a_six_man_box_is_as_wide_as_a_seven(monkeypatch):
-    six, seven = world.lineup(6), world.lineup(7)
-    assert six["LLB"] == seven["LLB"] and six["RLB"] == seven["RLB"]
-    monkeypatch.setattr(world, "WIDE_SIX", False)
-    assert world.lineup(6)["RLB"][0] == 1.8
+def test_the_wide_six_switch_is_off_and_moves_only_the_linebackers(monkeypatch):
+    narrow = world.lineup(6)
+    assert narrow["RLB"][0] == 1.8
+    monkeypatch.setattr(world, "WIDE_SIX", True)
+    wide, seven = world.lineup(6), world.lineup(7)
+    assert wide["LLB"] == seven["LLB"] and wide["RLB"] == seven["RLB"]
+    assert {n for n in wide if wide[n] != narrow[n]} == {"LLB", "RLB"}

@@ -60,7 +60,7 @@ SPEED_BREAKS = True  # a slow back breaks fewer tackles
 CREEP = True  # the CEO's free safety: under control until the back breaks free
 CUSHION_ONE, CUSHION_PLAY, CUSHION_BACK, SPLIT = 9.5, 7.5, 11.0, 4.0  # yd from the ball
 SEES_FREE = True  # from the handoff, a front or box man with no blocker on him sees the back
-WIDE_SIX = True  # in a box of 6 the two linebackers stand where a 7's outside two do
+WIDE_SIX = False  # tried in 2.3 and missed its bar (RESULTS_V2_3.md): 6-man box LBs at a 7's outside spots
 # guesses with names so the settings search can move them (RULES_SEARCH.md)
 PUSH = 0.8  # yd/s an even block moves upfield
 SPREAD = 0.7  # spread of a man's strength from play to play

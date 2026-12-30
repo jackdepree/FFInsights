@@ -1,0 +1,2 @@
+box 6, switch off stuffed 23%; by {'RE': '77%', 'LLB': '12%', 'RLB': '6%', 'DT': '2%', 'RCB': '2%'} {'still blocked': '58%', 'never blocked': '21%', 'had beaten a block': '20%'}
+box 6, switch on  stuffed 39%; by {'RE': '45%', 'LLB': '37%', 'DT': '8%', 'RLB': '6%', 'NT': '3%'} {'never blocked': '47%', 'still blocked': '42%', 'had beaten a block': '11%'}
