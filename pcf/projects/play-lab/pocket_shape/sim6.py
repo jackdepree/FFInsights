@@ -10,6 +10,7 @@ import shape2 as h2
 import shape3 as h3
 import shape4 as h4
 import shape5 as h5
+import shape6 as h6
 import sim
 from sim import (
     FIXED,
@@ -224,6 +225,9 @@ def run(
     past_by = h5.SHALLOW if SHALLOW_ else h2.PAST_QB
     turn_at = h5.SHALLOW if SHALLOW_ else h4.TURN_AT
     warn = np.zeros(n, F)  # s he has been under threat
+    AFTER = "after" in on
+    planted = np.zeros((n, NR), bool)  # has planted and turned, once
+    plant = np.zeros((n, NR), F)  # s the foot has been down
     keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap", "t_esc")
     final = dict(
         t_press=t_press.copy(),
@@ -250,11 +254,11 @@ def run(
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn))
+                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -414,6 +418,22 @@ def run(
             going = np.where(start, h4.ROUND_FOR, np.maximum(going - dt, 0)).astype(F)
             side_step = _unit(np.stack([way, 0.3 * u[..., 1]], -1)) * top[:, :NR, None]
             want[:, :NR] = np.where(((going > 0) & unheld)[..., None], side_step, want[:, :NR])
+        if AFTER:  # what an edge man does once he is past depends on the QB (the CEO's)
+            edge_ = (kinds == 0) & pres & ~blocked & ~missed & live[:, None]
+            rel_y = rp[..., 1] - qb[:, None, 1]
+            rolled = (esc != 0) & (t - t_esc >= h6.ROLL_REACT - 1e-6)
+            his_side = edge_ & rolled[:, None] & (sign == esc[:, None]) & (rel_y <= h6.ROLL_LEVEL)
+            turning = edge_ & ~his_side & ~planted & (rel_y <= -h6.PAST_AT)
+            slow_enough = np.sqrt((vel[:, :NR] ** 2).sum(-1)) < h6.PLANT_SPEED
+            plant = np.where(turning & slow_enough, plant + dt, plant).astype(F)
+            planted |= plant >= h6.PLANT - 1e-6
+            want[:, :NR] = np.where((turning & ~planted)[..., None], 0, want[:, :NR])
+            outside = sign * (rp[..., 0] - qb[:, None, 0]) >= h6.OUTSIDE_OK
+            spot_x = qb[:, None, 0] + sign * h6.OUTSIDE
+            spot_ = np.stack([spot_x, np.broadcast_to(qb[:, None, 1], spot_x.shape)], -1)
+            aim = np.where(outside[..., None], qb[:, None], spot_).astype(F)
+            contain = _unit(aim - rp) * top[:, :NR, None]
+            want[:, :NR] = np.where(his_side[..., None], contain, want[:, :NR])
         want[:, :NR] *= (pres & ~missed & ~gone)[..., None]
 
         b_goal = np.zeros_like(bp)
