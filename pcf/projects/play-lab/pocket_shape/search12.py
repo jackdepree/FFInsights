@@ -18,7 +18,7 @@ NAMES = (*s.NAMES, "hot", "bail")
 
 def combos() -> np.ndarray:
     g = np.random.default_rng(112)
-    return np.column_stack([_combos11(), g.uniform(0.1, 0.8, s.N), g.uniform(1.0, 3.5, s.N)])
+    return np.column_stack([_combos11()[:, :len(NAMES) - 2], g.uniform(0.1, 0.8, s.N), g.uniform(1.0, 3.5, s.N)])
 
 
 def play(rushers: int, knobs: np.ndarray, n: int, seed: int, q: np.ndarray, **kw) -> dict:
