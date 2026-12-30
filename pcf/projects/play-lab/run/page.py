@@ -1,4 +1,4 @@
-"""Write viewer_run_v19.html (six plays, seed 8310) and positions_v19.txt. Run: python page.py"""
+"""Write viewer_run_v20.html (six plays, seed 8311) and positions_v20.txt. Run: python page.py"""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from gate import mix
 from world import T_HANDOFF, draws
 
 HERE = Path(__file__).parent
-BUILD, SEED, N_PLAYS = "run-v1.9", 8310, 6
+BUILD, SEED, N_PLAYS = "run-v2.0", 8311, 6
 AT = (0.5, 1.0, 1.5, 2.5, 3.0)
 SWAP = dict(LT="RT", RT="LT", LG="RG", RG="LG", LE="RE", RE="LE", LLB="RLB", RLB="LLB", WL="WR", WR="WL", LCB="RCB", RCB="LCB")
 WORDS = dict(
@@ -66,13 +66,16 @@ def one_play(i: int) -> tuple[dict, list]:
     yards = play.yards
     if play.end.startswith("tackle"):
         how = f"Tackled by the {WORDS[seen_as(play.end.split(':')[1])]}"
-    else:
+    elif play.end != "drawn":
         how = dict(gone="Into the open, past 30 yards", time="Still up at 8 seconds").get(play.end, "Out of bounds")
+    if play.end == "drawn":
+        notes.append(f"{play.t:.1f} s: he reaches 5 yards and the play stops here. The {yards:.0f}-yard gain was drawn "
+                     "from real runs of 5+ yards, not played.")
     notes.sort(key=lambda s: float(s.split(" s:")[0]) if " s:" in s[:8] else -1)
     out = dict(
         run=RUNS[run], box=box, names=[seen_as(n) for n in play.men],
         offense=[m.offense for m in play.men.values()], frames=frames, caption=notes,
-        outcome=f"{how}, {yards:.1f} yards.",
+        outcome=f"Past 5 yards: {yards:.0f} yards, drawn from real runs." if play.end == "drawn" else f"{how}, {yards:.1f} yards.",
     )
     return out, shots
 
@@ -93,10 +96,14 @@ def main() -> None:
     data = dict(build=BUILD, step=0.05, handoff=T_HANDOFF, plays=plays)
     html = (HERE / "viewer_template.html").read_text(encoding="utf-8")
     assert html.count("/*DATA*/null") == 1
+    old = "Invented players, our own rules, not tuned to any real numbers."
+    assert html.count(old) == 1
+    html = html.replace(old, "Invented players, our own rules. <b>Judge each play only up to 5 yards past the line:</b> "
+                             "a run that gets there stops, and its final gain is drawn from real runs, not played.")
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
-    (HERE / "viewer_run_v19.html").write_text(html, encoding="utf-8", newline="\n")
-    (HERE / "positions_v19.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
-    print("page kB", (HERE / "viewer_run_v19.html").stat().st_size // 1024)
+    (HERE / "viewer_run_v20.html").write_text(html, encoding="utf-8", newline="\n")
+    (HERE / "positions_v20.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
+    print("page kB", (HERE / "viewer_run_v20.html").stat().st_size // 1024)
     for p in plays:
         print(p["run"], p["box"], p["outcome"])
 

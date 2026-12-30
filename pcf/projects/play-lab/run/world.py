@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md and RULES_V2_0.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -9,8 +9,11 @@ Movement and bodies are copied and simplified from the passing lab (``../pocket_
 
 from __future__ import annotations
 
+from bisect import bisect_right
 from dataclasses import dataclass, field
+from itertools import accumulate
 from math import atan2, cos, exp, hypot, sin, sqrt
+from pathlib import Path
 
 import numpy as np
 
@@ -37,16 +40,21 @@ BODY_SHARE = {6: (0.35, 0.0), 7: (0.75, 0.0), 8: (1.0, 0.19)}  # chance of a fir
 EXTRA = True  # the man left over is the farthest from the run, and cannot commit early
 WAIT = 0.25  # s after the handoff he still stands his ground
 RETRY = True  # a missed block is tried again with a fresh die
-LAST_LINE = False  # 1.8, off since 1.9: the deep safety stays deep until the back is past the line
+LAST_LINE = True  # 1.8, off in 1.9, on again in 2.0: the deep safety stays deep until the back is past the line
 SAFE_DEPTH = 10.0  # yd, the shallowest he aims before then
 COME_OFF = True  # a held man comes off his block when the back gets near, past the line
 OFF_REACH, OFF_RATE = 5.0, 1.5  # yd, and chance a second of beating an even block then
-LAST_MAN = True  # the deepest free man ahead of the back stays in front of him
+LAST_MAN = False  # 1.9, off since 2.0: the deepest free man ahead of the back stays in front of him
 CUSHION, CONTROL, ATTACK = 5.0, 0.7, 3.0  # yd he keeps, part of top speed, yd at which he goes
 HELP, LAST_FLOOR, DEEPER = 2.5, 8.0, 2.0  # yd: help near the back, his floor, a new last man
 HELP_REACH = 6.0  # yd, how near the back the last man must be for help to count
-FAR_CUT = True  # the far corner runs to a point downfield of the back
+FAR_CUT = False  # 1.9, off since 2.0: the far corner runs to a point downfield of the back
 FAR_AHEAD, FAR_NEAR = 12.0, 3.0  # yd
+REAL_FINISH = True  # past HAND_AT the gain is drawn from real runs (decision 0164)
+HAND_AT = 5.0  # yd
+_TABLE = [tuple(map(int, row.split(","))) for row in Path(__file__).with_name("real_gains.csv").read_text().split()[1:]]
+GAIN_YARDS = [g for g, _ in _TABLE]
+GAIN_UPTO = list(accumulate(n for _, n in _TABLE))
 OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
@@ -153,7 +161,13 @@ def draws(seed: int, i: int) -> dict:
         d["whiff"][m] = float(more.random())
     d["whiff_more"] = {m: more.random(8).tolist() for m in [*names, "TE2", "FB"]}
     d["bodies"] = float(more.random())
+    d["finish"] = float(np.random.default_rng([seed, i, 23]).random())
     return d
+
+
+def real_gain(u: float) -> float:
+    """The gain of the real run of 5+ yards that sits at share ``u`` of them, shortest first."""
+    return float(GAIN_YARDS[bisect_right(GAIN_UPTO, u * GAIN_UPTO[-1])])
 
 
 @dataclass
@@ -728,6 +742,9 @@ class Play:
         back = self.men["RB"]
         if self.line_time is None and back.y >= 0:
             self.line_time, self.line_x = self.t, back.x
+        if REAL_FINISH and self.t >= T_HANDOFF and back.y >= HAND_AT:
+            self.end, self.yards = "drawn", real_gain(self.dice["finish"])
+            return
         self.tackle()
         if not self.end:
             if back.y >= 30:

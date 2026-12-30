@@ -1,4 +1,4 @@
-"""The picture gate (RULES_V1_9.md), then each of its rules off. Run: python gate.py"""
+"""The picture gate (RULES_V2_0.md). Run: python gate.py"""
 
 from __future__ import annotations
 
@@ -11,17 +11,18 @@ import world
 from back import KINDS, run_play
 from world import FRONT, LINEMEN, T_HANDOFF, draws
 
-GATE_SEED, COMPARE_SEED, N = 8210, 8401, 3000
+GATE_SEED, COMPARE_SEED, N = 8211, 8401, 3000
 WORKERS = 4
-ON = dict(LAST_LINE=False, COME_OFF=True, LAST_MAN=True, FAR_CUT=True)
-OFF = {"last": dict(LAST_MAN=False), "far": dict(FAR_CUT=False), "both": dict(LAST_MAN=False, FAR_CUT=False),
-       "v18": dict(LAST_LINE=True, LAST_MAN=False, FAR_CUT=False)}
+ON = dict(REAL_FINISH=True, LAST_LINE=True, COME_OFF=True, LAST_MAN=False, FAR_CUT=False)
+OFF = {"played": dict(REAL_FINISH=False)}  # the lab plays on past 5 yards, as in 1.8
 GROUP = dict(NT="linemen", DT="linemen", LE="linemen", RE="linemen", LLB="inside LB", MLB="inside LB", RLB="inside LB",
              LCB="corner", RCB="corner", NB="corner", FS="safety", S2="safety", SS="safety")
 # who makes the tackle in real runs: linemen with edge, inside LB, corner, safety (REAL_RUNS.md)
 GAINS = (("<=0", -99, 0, (60, 21, 8, 10)), ("1-2", 1, 2, (61, 21, 8, 10)), ("3-4", 3, 4, (56, 22, 8, 13)),
          ("5-9", 5, 9, (38, 26, 14, 23)), ("10-19", 10, 19, (15, 15, 20, 49)), ("20-29", 20, 29, (7, 8, 27, 57)))
 SHARE = {6: 0.45, 7: 0.40, 8: 0.15}  # real shares of these three boxes
+# the first three rows above, weighted by their runs (5,370, 7,720, 7,812)
+SHORT = dict(zip(("linemen", "inside LB", "corner", "safety"), (58.9, 21.4, 8.0, 11.1), strict=True))
 REAL = {6: (14.5, 4), 7: (16.7, 3), 8: (20.0, 3)}  # stuffed %, median yd (REAL_RUNS.md)
 SECOND_LEVEL = ("lb", "corner", "safety")
 
@@ -208,11 +209,10 @@ def gate() -> None:
     rows += [(f"median yd, box of {b} (real {REAL[b][1]})", s[f"median{b}"], REAL[b][1] - 1, REAL[b][1] + 1) for b in SHARE]
     rows += [
         ("5+ yards, overall % (real 37)", 100 * s["five"], 31.0, 43.0),
-        ("10+ yards, overall % (real 11.5)", 100 * s["ten"], 7.5, 15.5),
-        ("30+ yards, overall % (real 1.2)", 100 * s["thirty"], 0.0, 3.0),
-        ("after 5 yd, down within 5 more % (real 69)", 100 * s["after5"], 59.0, 79.0),
-        ("after 10 yd, down within 5 more % (real 55)", 100 * s["after10"], 43.0, 67.0),
     ]
+    short = [p for p in got if whole(p["yards"]) <= 4]
+    rows += [(f"tackler on 4 yd or less, {g} % (real {v})", 100 * share(short, lambda p, g=g: p["who"] == g), v - 10, v + 10)
+             for g, v in SHORT.items()]
     print(f"\ngate: seed {GATE_SEED}, {N} plays ({N // 3} a box), press 5.5 yd/s")
     passed = 0
     for name, value, lo, hi in rows:
@@ -262,24 +262,6 @@ def tacklers(got: list) -> None:
                 for g, v in zip(("linemen", "inside LB", "corner", "safety"), real, strict=True)))
 
 
-def switches() -> None:
-    print(f"\nswitches off one at a time, seed {GATE_SEED}, same luck (v1.8 is as it was)")
-    keys = ["stuffed6", "stuffed7", "stuffed8", "median6", "median7", "median8", "five", "ten", "thirty", "after5", "after10"]
-    print(f"{'':12}" + "".join(f"{k:>9}" for k in keys))
-    base = None
-    for label, off in (("all on", ""), ("last off", "last"), ("far off", "far"), ("both off", "both"), ("as 1.8", "v18")):
-        got = plays(off)
-        s = summary(got)
-        print(f"{label:12}" + "".join(f"{s[k]:9.0f}" if k.startswith("median") else f"{s[k]:9.1%}" for k in keys))
-        if base is None:
-            base = got
-            continue
-        for name, test in (("stuffed", lambda p: whole(p["yards"]) <= 0), ("30+", lambda p: whole(p["yards"]) >= 30)):
-            d = [test(o) - test(b) for o, b in zip(got, base, strict=True)]
-            se = (sum((v - mean(d)) ** 2 for v in d) / (len(d) - 1) / len(d)) ** 0.5
-            print(f"    minus all on, {name}: {mean(d):+.1%} (95% {mean(d) - 1.96 * se:+.1%} to {mean(d) + 1.96 * se:+.1%})")
-
-
 def compare() -> None:
     got: dict = {k: [] for k in KINDS}
     for i in range(N):
@@ -299,4 +281,3 @@ def compare() -> None:
 
 if __name__ == "__main__":
     gate()
-    switches()

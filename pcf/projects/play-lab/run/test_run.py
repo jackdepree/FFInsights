@@ -199,3 +199,13 @@ def test_the_last_man_stays_in_front_and_goes_when_the_back_is_near():
     helper.x = 20.0
     safety.y = 4.0
     assert play._last_man("FS") is None
+
+
+def test_a_run_that_reaches_five_yards_takes_a_real_gain():
+    assert world.real_gain(0.0) == 5 and world.real_gain(0.999999) == world.GAIN_YARDS[-1]
+    for i in range(40):
+        play, _ = run_play("zone", 6, draws(9, i), "smart")
+        if play.end == "drawn":
+            assert play.men["RB"].y >= world.HAND_AT and play.yards == world.real_gain(play.dice["finish"])
+            return
+    raise AssertionError("no play reached 5 yards")
