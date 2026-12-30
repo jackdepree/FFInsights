@@ -130,3 +130,31 @@ rerun. That is a cut for the session's size, not a RULES.md drop. This replaces 
 
 **Old numbers.** 11 of 12 match to the second figure or better. H184 gives -0.011 seconds against a first
 -0.018; the first is inside the range its random split times give (-0.030 to +0.004).
+
+## Second amendment, before these rows' 2025 read (2026-12-29)
+
+The strategy chat asked for the whole list: 12 of 34, picked for being cheap, can't answer the question.
+**The other 22 rows are now measured, and H321 with a stand-in: 23 rows, 35 in all.** The "not measured"
+cut above is withdrawn. The 12 already read stay exactly as scored. No 2025 week has been read for any of
+the 23. No row is dropped after its 2025 number is seen.
+
+Code: [`rows_a.py`](rows_a.py), [`rows_b.py`](rows_b.py), [`rows_c.py`](rows_c.py). Old numbers:
+[`old2a.txt`](old2a.txt), [`old2b.txt`](old2b.txt), [`old2c.txt`](old2c.txt). The 2024 dry run:
+[`dry_2024_2a.txt`](dry_2024_2a.txt), [`dry_2024_2b.txt`](dry_2024_2b.txt),
+[`dry_2024_2c.txt`](dry_2024_2c.txt). Directions and topics are the ones in the tables above.
+
+**What differs from the first code on 2025** (the smallest honest version, fixed now):
+
+| Id | On 2025 |
+|---|---|
+| H321 | the head coach stands in for the play caller (no 2025 staff table). Pairs 2024 to 2025; fewer than 5 on either side and it is left out. On old seasons the stand-in gives +0.72 against +0.37 with the staff table |
+| I441 | the front's success is scored without the dline-play forecast (its history ends in 2024); weights from earlier seasons only |
+| I604 | margin against a simple Elo rebuilt from earlier games (the saved Elo history ends in 2024) |
+| I1247 | the head coach is the play caller |
+| I260 | rebuilt from plays on the build's definitions, with fixed pulls |
+| I1522 | pairs 2024 to 2025, fitted on earlier pairs |
+
+**Old numbers that don't match to the second figure.** H299 +0.27 against +0.29. I942 +0.010 against
++0.008. I1522 +1.36% against +1.41% (the first code, run again, gives 1.41; mine counts a few snaps
+differently). I260 +0.002% against +0.02% (both a tie). Each is the same direction and well inside the
+first result's range.

@@ -61,3 +61,26 @@ RULES.md drop, and it was made before 2025 was read.
 
 12 rows are measured, not 25: H407, H335, H336, H357, H416, H161, H155, H184, I87, I681, I193, I1077
 ([`LIST.md`](LIST.md), amendment). Their odds above and the I1542 odds are unchanged.
+
+## Odds for the other 23 rows (2026-12-29)
+
+The guesses above for H299, H202, H306, H309, H215, H382, I30, I441, I942, I1127, I1242, I1247 and I686
+were written before any 2025 week was read, and stand. **The ten below are new, and were written after
+the first 12 rows' 2025 results (9 kept) and after the 2024 dry run**, so they are not blind to either.
+
+| Id | Chance |
+|---|---|
+| H112 | 55% |
+| H165 | 60% |
+| H296 | 52% |
+| H321 | 60% |
+| I432 | 58% |
+| I1720 | 52% |
+| I1522 | 70% |
+| I604 | 65% |
+| I745 | 52% |
+| I260 | 45% |
+
+**How the count is settled, unchanged:** the share of measured rows keeping their direction on 2025
+alone, rows resampled by topic, 90% range above 50%. It is reported with the plain coin-flip chance of
+that many or more, and apart for the first 12 and the 23 added.
