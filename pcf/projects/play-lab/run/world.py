@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md and RULES_V2_0.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md and RULES_V2_1.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -55,6 +55,10 @@ HAND_AT = 5.0  # yd
 _TABLE = [tuple(map(int, row.split(","))) for row in Path(__file__).with_name("real_gains.csv").read_text().split()[1:]]
 GAIN_YARDS = [g for g, _ in _TABLE]
 GAIN_UPTO = list(accumulate(n for _, n in _TABLE))
+NO_HEAD_ON_FALL = True  # brought down by a man in front, he gains no more
+SPEED_BREAKS = True  # a slow back breaks fewer tackles
+CREEP = True  # the CEO's free safety: under control until the back breaks free
+CUSHION_ONE, CUSHION_PLAY, CUSHION_BACK, SPLIT = 9.5, 7.5, 11.0, 4.0  # yd from the ball
 OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
@@ -242,6 +246,7 @@ def _round_bodies(
 
 class Play:
     def __init__(self, run: str, box: int, dice: dict):
+        self.broke_free = False  # no free man of the front seven left ahead of the back
         self.last: str | None = None  # the last man, while there is one
         self.run_call, self.box, self.dice, self.aim = run, box, dice, AIM[run]
         self.extras = sum(dice["bodies"] < p for p in BODY_SHARE[box]) if BODIES else 0
@@ -521,11 +526,39 @@ class Play:
         dm.goal = (max(-26.0, min(26.0, gx)), gy)
         return _toward(dm, *dm.goal, dm.top, stop=False)
 
+    def _broke(self) -> bool:
+        """Past the line with no unblocked, recovered man of the front seven downfield; it stays so."""
+        back, t = self.men["RB"], self.t
+        if not self.broke_free and back.y > 0:
+            self.broke_free = not any(
+                (n in FRONT or n in self.backers) and not m.offense and not m.on and t >= m.cool and m.y > back.y
+                for n, m in self.men.items()
+            )
+        return self.broke_free
+
+    def _creep(self, dm: Man) -> tuple | None:
+        """Under control to his spot off the ball; None once it is time to go."""
+        back = self.men["RB"]
+        if self.broke_free or hypot(back.x - dm.x, back.y - dm.y) <= ATTACK:
+            return None
+        x, cushion = back.x, CUSHION_ONE
+        if "S2" in self.men:
+            side = 1.0 if self.home[dm.name] > 0 else -1.0
+            x += SPLIT * side
+            cushion = CUSHION_PLAY if side == (1.0 if back.x >= 0 else -1.0) else CUSHION_BACK
+        y = back.y + cushion
+        if back.y < 0:
+            y = max(y, SAFE_DEPTH)
+        dm.goal = (max(-26.0, min(26.0, x)), y)
+        return _toward(dm, *dm.goal, CONTROL * dm.top)
+
     def _safety(self, dm: Man, bx: float, by: float, bvx: float) -> tuple:
         """Stay over the top, then run to where the back will be."""
         back, t = self.men["RB"], self.t
         two = "S2" in self.men
         side = 1.0 if self.home[dm.name] > 0 else -1.0
+        if CREEP and t >= T_HANDOFF and (v := self._creep(dm)) is not None:
+            return v
         if t >= T_HANDOFF:  # from deep he always sees the ball
             gx, gy = intercept(dm, back.x, back.y, back.vx, back.vy, most=1.5)
             if back.y < 0:
@@ -593,6 +626,8 @@ class Play:
 
     def wants(self, back_want: tuple) -> dict:
         men, want = self.men, {}
+        if CREEP and self.t >= T_HANDOFF:
+            self._broke()
         last = self._last() if LAST_MAN and self.t >= T_HANDOFF else None
         for n, m in men.items():
             if n == "RB":
@@ -688,7 +723,8 @@ class Play:
             if passing and not held and self.t >= m.cool and all(n != who for _, who in self.lunges):
                 self._hit(n)
                 if self.dice["tackle"][n][7] < LUNGE_P:
-                    self.end, self.yards = f"tackle:{n}", back.y + 1.0
+                    ahead = NO_HEAD_ON_FALL and m.y > back.y
+                    self.end, self.yards = f"tackle:{n}", back.y + (0.0 if ahead else 1.0)
                     return
                 self.lunges.append((round(self.t, 2), n))
                 m.cool = self.t + LUNGE_MISS
@@ -711,6 +747,8 @@ class Play:
             square = self.shoulder and not held
             if square:
                 p = 0.15
+            if SPEED_BREAKS and not square:
+                p *= min(1.0, back.speed / back.top)
             if self.dice["tackle"][n][k] < p:
                 back.vx *= 0.55
                 back.vy *= 0.55
@@ -721,6 +759,8 @@ class Play:
             else:
                 self.end = f"tackle:{n}"
                 fall = 2.0 + 2.0 * min(back.speed / back.top, 1.0) if square else 0.6 * back.speed / back.top
+                if NO_HEAD_ON_FALL and not square and m.y > back.y:
+                    fall = 0.0
                 self.yards = back.y + fall
                 return
 

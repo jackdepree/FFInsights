@@ -1,4 +1,4 @@
-"""The picture gate (RULES_V2_0.md). Run: python gate.py"""
+"""The picture gate (RULES_V2_1.md), then its switches. Run: python gate.py"""
 
 from __future__ import annotations
 
@@ -11,10 +11,13 @@ import world
 from back import KINDS, run_play
 from world import FRONT, LINEMEN, T_HANDOFF, draws
 
-GATE_SEED, COMPARE_SEED, N = 8211, 8401, 3000
+GATE_SEED, COMPARE_SEED, N = 8212, 8401, 3000
 WORKERS = 4
-ON = dict(REAL_FINISH=True, LAST_LINE=True, COME_OFF=True, LAST_MAN=False, FAR_CUT=False)
-OFF = {"played": dict(REAL_FINISH=False)}  # the lab plays on past 5 yards, as in 1.8
+ON = dict(REAL_FINISH=True, LAST_LINE=True, COME_OFF=True, LAST_MAN=False, FAR_CUT=False,
+          NO_HEAD_ON_FALL=True, SPEED_BREAKS=True, CREEP=True)
+NEW = ("NO_HEAD_ON_FALL", "SPEED_BREAKS", "CREEP")
+NONE = dict.fromkeys(NEW, False)  # version 2.0
+OFF = {"none": NONE} | {f"only {k}": NONE | {k: True} for k in NEW} | {f"no {k}": {k: False} for k in NEW}
 GROUP = dict(NT="linemen", DT="linemen", LE="linemen", RE="linemen", LLB="inside LB", MLB="inside LB", RLB="inside LB",
              LCB="corner", RCB="corner", NB="corner", FS="safety", S2="safety", SS="safety")
 # who makes the tackle in real runs: linemen with edge, inside LB, corner, safety (REAL_RUNS.md)
@@ -203,7 +206,7 @@ def gate() -> None:
         ("G5 man-steps over top speed", sum(p["fast"] for p in got), 0, 0),
         ("G6 plays with a jammed free defender", mean(bool(p["jams"]) for p in got), 0.0, 0.05),
         ("G8 front-side lineman moved back, median (yd)", median(moved), 1.0, 3.0),
-        ("G9 climber meets linebacker, median depth (yd)", median(climbs), 3.0, 5.0),
+        ("G9 climber meets linebacker, depth (yd), not a test", median(climbs), 3.0, 5.0),
     ]
     rows += [(f"stuffed, box of {b} (real {REAL[b][0]}%)", 100 * s[f"stuffed{b}"], REAL[b][0] - 5, REAL[b][0] + 5) for b in SHARE]
     rows += [(f"median yd, box of {b} (real {REAL[b][1]})", s[f"median{b}"], REAL[b][1] - 1, REAL[b][1] + 1) for b in SHARE]
@@ -220,7 +223,7 @@ def gate() -> None:
         test = "not a test" not in name
         passed += ok and test
         print(f"{name:48} {value:7.3f}  range {lo:g} to {hi:g}  {('PASS' if ok else 'FAIL') if test else '----'}")
-    print(f"passed {passed} of 17")
+    print(f"passed {passed} of 16")
     line = [p["line"] for p in got if p["line"]]
     print(f"overall (weighted): stuffed {s['stuffed']:.1%}  median {s['median']}  5+ {s['five']:.1%}  10+ {s['ten']:.1%}  30+ {s['thirty']:.1%}")
     print(f"by box 30+: " + "  ".join(f"{b}: {s[f'thirty{b}']:.1%}" for b in SHARE))
@@ -262,6 +265,19 @@ def tacklers(got: list) -> None:
                 for g, v in zip(("linemen", "inside LB", "corner", "safety"), real, strict=True)))
 
 
+def switches() -> None:
+    print(f"\nswitches, seed {GATE_SEED}, same luck (none is version 2.0)")
+    print(f"{'':24}{'stuffed6':>9}{'stuffed7':>9}{'stuffed8':>9}{'med6':>6}{'med7':>6}{'med8':>6}{'5+':>8}"
+          f"{'tk line':>9}{'tk LB':>7}{'tk CB':>7}{'tk S':>7}")
+    for off in ("", "none", *(f"only {k}" for k in NEW), *(f"no {k}" for k in NEW)):
+        got = plays(off)
+        s = summary(got)
+        short = [p for p in got if whole(p["yards"]) <= 4]
+        print(f"{off or 'all three':24}" + "".join(f"{s[f'stuffed{b}']:9.1%}" for b in SHARE)
+              + "".join(f"{s[f'median{b}']:6.0f}" for b in SHARE) + f"{s['five']:8.1%}"
+              + "".join(f"{share(short, lambda p, g=g: p['who'] == g):{n}.1%}" for g, n in zip(SHORT, (9, 7, 7, 7), strict=True)))
+
+
 def compare() -> None:
     got: dict = {k: [] for k in KINDS}
     for i in range(N):
@@ -281,3 +297,4 @@ def compare() -> None:
 
 if __name__ == "__main__":
     gate()
+    switches()

@@ -209,3 +209,27 @@ def test_a_run_that_reaches_five_yards_takes_a_real_gain():
             assert play.men["RB"].y >= world.HAND_AT and play.yards == world.real_gain(play.dice["finish"])
             return
     raise AssertionError("no play reached 5 yards")
+
+
+def test_the_free_safety_stays_off_the_ball_until_the_back_breaks_free():
+    play = Play("zone", 7, draws(9, 3))
+    play.t = 2.0
+    back, safety = play.men["RB"], play.men["FS"]
+    back.x, back.y, back.vx, back.vy = 0.0, 2.0, 0.0, 0.0
+    safety.x, safety.y = 0.0, 8.0
+    assert not play._broke()
+    assert play._creep(safety)[1] > 0  # closer than his spot: he gives ground
+    assert abs(safety.goal[1] - (2.0 + world.CUSHION_ONE)) < 1e-6
+    for name, m in play.men.items():
+        if not m.offense and name != "FS":
+            m.y = -3.0  # the front seven are all behind him
+    assert play._broke() and play._creep(safety) is None
+
+
+def test_a_man_in_front_stops_the_back_where_he_is(monkeypatch):
+    for seed in range(60):
+        play, _ = run_play("zone", 8, draws(9, seed), "smart")
+        if not play.end.startswith("tackle") or play.shoulder:
+            continue
+        back, man = play.men["RB"], play.men[play.end.split(":")[1]]
+        assert play.yards >= back.y - 1e-9 and (man.y <= back.y or play.yards == back.y)
