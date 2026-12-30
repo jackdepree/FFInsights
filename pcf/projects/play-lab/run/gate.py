@@ -14,10 +14,10 @@ from world import FRONT, LINEMEN, T_HANDOFF, draws
 GATE_SEED, COMPARE_SEED, N = 8212, 8401, 3000
 WORKERS = 4
 ON = dict(REAL_FINISH=True, LAST_LINE=True, COME_OFF=True, LAST_MAN=False, FAR_CUT=False,
-          NO_HEAD_ON_FALL=True, SPEED_BREAKS=True, CREEP=True, SEES_FREE=True, WIDE_SIX=False, MISS_P=0.0)
+          NO_HEAD_ON_FALL=True, SPEED_BREAKS=True, CREEP=True, SEES_FREE=True, SIX_WIDTH=0.0, MISS_P=0.0)
 NEW = ("NO_HEAD_ON_FALL", "SPEED_BREAKS", "CREEP")
-NONE = dict.fromkeys((*NEW, "SEES_FREE", "WIDE_SIX"), False)  # version 2.0
-OFF = {"2.3": {"WIDE_SIX": True}, "2.1": {"SEES_FREE": False}, "none": NONE} | {f"only {k}": NONE | {k: True} for k in NEW} | {f"no {k}": {k: False} for k in NEW}
+NONE = dict.fromkeys((*NEW, "SEES_FREE"), False) | {"SIX_WIDTH": 0.0}  # version 2.0
+OFF = {"2.3": {"SIX_WIDTH": 1.0}, "2.1": {"SEES_FREE": False}, "none": NONE} | {f"only {k}": NONE | {k: True} for k in NEW} | {f"no {k}": {k: False} for k in NEW}
 GROUP = dict(NT="linemen", DT="linemen", LE="linemen", RE="linemen", LLB="inside LB", MLB="inside LB", RLB="inside LB",
              LCB="corner", RCB="corner", NB="corner", FS="safety", S2="safety", SS="safety")
 # who makes the tackle in real runs: linemen with edge, inside LB, corner, safety (REAL_RUNS.md)

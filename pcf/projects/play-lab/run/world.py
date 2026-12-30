@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md, RULES_V2_1.md, RULES_V2_2.md, RULES_V2_3.md and RULES_V2_4.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md, RULES_V2_1.md, RULES_V2_2.md, RULES_V2_3.md, RULES_V2_4.md and RULES_V2_5.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -60,7 +60,7 @@ SPEED_BREAKS = True  # a slow back breaks fewer tackles
 CREEP = True  # the CEO's free safety: under control until the back breaks free
 CUSHION_ONE, CUSHION_PLAY, CUSHION_BACK, SPLIT = 9.5, 7.5, 11.0, 4.0  # yd from the ball
 SEES_FREE = True  # from the handoff, a front or box man with no blocker on him sees the back
-WIDE_SIX = False  # tried in 2.3 and missed its bar (RESULTS_V2_3.md): 6-man box LBs at a 7's outside spots
+SIX_WIDTH = 0.0  # box-of-6 linebackers: 0 at 2.2's spots, 1 at a 7's outside two (2.3 tried 1 and missed)
 # guesses with names so the settings search can move them (RULES_SEARCH.md)
 MISS_P = 0.0  # 2.4: chance a defender misses the play: free or off his block he makes no tackle (a die, not a model)
 PUSH = 0.8  # yd/s an even block moves upfield
@@ -138,9 +138,10 @@ def assignments(run: str, box: int, extras: int = 0) -> tuple[dict, dict]:
 def lineup(box: int, extras: int = 0) -> dict:
     """Eleven men a side: where each starts."""
     spots = dict(SPOTS, **FRONT, **BACKERS[box], **CORNERS, FS=DEEP)
-    if box == 6 and WIDE_SIX:
+    if box == 6 and SIX_WIDTH:
         for n in ("LLB", "RLB"):
-            spots[n] = BACKERS[7][n]
+            (x6, y, role), x7 = BACKERS[6][n], BACKERS[7][n][0]
+            spots[n] = (x6 + SIX_WIDTH * (x7 - x6), y, role)
     if box < 8:
         spots.update(SLOT)
     if box == 6:

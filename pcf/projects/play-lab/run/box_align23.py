@@ -9,7 +9,7 @@ from world import draws, DT
 def one(job):
     var,box,i=job
     search.apply(search.NOW)
-    world.WIDE_SIX = False  # traced before the 2.3 switch
+    world.SIX_WIDTH = 0.0  # traced before the 2.3 switch
     orig=world.lineup
     def lu(b,e=0):
         s=orig(b,e)

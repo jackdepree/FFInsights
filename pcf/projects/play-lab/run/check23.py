@@ -21,7 +21,7 @@ N, SEED = 1000, 8503
 def one(job: tuple) -> dict:
     setting, wide = job
     search.apply(setting)
-    world.WIDE_SIX = wide
+    world.SIX_WIDTH = float(wide)
     rows: dict = {6: [], 7: [], 8: []}
     short: list = []
     for i in range(3 * N):

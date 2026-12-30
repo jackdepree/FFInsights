@@ -44,7 +44,7 @@ def _level_push(play, d, want):
 def one(job: tuple) -> tuple:
     var, i, add = job
     search.apply(search.NOW)
-    world.WIDE_SIX = False  # traced before the 2.3 switch
+    world.SIX_WIDTH = 0.0  # traced before the 2.3 switch
     world.LATEST = 0.6 if var == "leaves the double team at 0.6 s" else 1.0
     held, on_dt = [], [False]
     world.Play.move = _ghost_move if var == "tackle passes through his old pile" else _MOVE
