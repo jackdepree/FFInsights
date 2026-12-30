@@ -17,11 +17,16 @@ test_sim.INPUTS["hole_share"] = 0.5  # only version 2 reads it
 
 # version 1's outputs, taken before any version 2 code (n=2000, seed 3, stand-in inputs)
 V1 = {
-    ("hitch", True): "587525ddea7a", ("hitch", False): "630991f04da3",
-    ("out", True): "d51f0b4ec9f1", ("out", False): "aa559f8fbd85",
-    ("slant", True): "b0854c6620df", ("slant", False): "da650b4efdc5",
-    ("drag", True): "2d58f969fd36", ("drag", False): "8b013f706894",
-    ("go", True): "9dc241693bbf", ("go", False): "635e6f55812e",
+    ("hitch", True): "587525ddea7a",
+    ("hitch", False): "630991f04da3",
+    ("out", True): "d51f0b4ec9f1",
+    ("out", False): "aa559f8fbd85",
+    ("slant", True): "b0854c6620df",
+    ("slant", False): "da650b4efdc5",
+    ("drag", True): "2d58f969fd36",
+    ("drag", False): "8b013f706894",
+    ("go", True): "9dc241693bbf",
+    ("go", False): "635e6f55812e",
 }
 ALL = frozenset({"attach", "wait", "hole"})
 

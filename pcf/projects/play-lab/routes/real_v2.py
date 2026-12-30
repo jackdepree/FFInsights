@@ -19,7 +19,12 @@ LINE = ("DL", "DE", "DT", "NT", "EDGE")
 
 def linemen() -> list[str]:
     path = glob.glob(str(DATA / "raw/nflverse/players/**/*.parquet"), recursive=True)[0]
-    return pl.read_parquet(path).filter(pl.col("position").is_in(LINE))["gsis_id"].drop_nulls().to_list()
+    return (
+        pl.read_parquet(path)
+        .filter(pl.col("position").is_in(LINE))["gsis_id"]
+        .drop_nulls()
+        .to_list()
+    )
 
 
 def frame() -> pl.DataFrame:
@@ -37,9 +42,18 @@ def frame() -> pl.DataFrame:
             & pl.col("receiver_player_id").is_in(wr)
             & ~pl.col("pass_defense_1_player_id").is_in(dl).fill_null(False)
         )
-        part = read("participation", s).rename({"nflverse_game_id": "game_id"}).select(
-            "game_id", pl.col("play_id").cast(pl.Int64), "route", "defense_man_zone_type",
-            "defense_coverage_type", "number_of_pass_rushers", "time_to_throw",
+        part = (
+            read("participation", s)
+            .rename({"nflverse_game_id": "game_id"})
+            .select(
+                "game_id",
+                pl.col("play_id").cast(pl.Int64),
+                "route",
+                "defense_man_zone_type",
+                "defense_coverage_type",
+                "number_of_pass_rushers",
+                "time_to_throw",
+            )
         )
         j = pbp.with_columns(pl.col("play_id").cast(pl.Int64)).join(
             part, on=["game_id", "play_id"], how="inner", validate="1:1"
@@ -49,14 +63,19 @@ def frame() -> pl.DataFrame:
                 "game_id",
                 route=pl.col("route").replace_strict(name),
                 man=pl.col("defense_man_zone_type").replace_strict(
-                    {"MAN_COVERAGE": True, "ZONE_COVERAGE": False}, default=None, return_dtype=pl.Boolean
+                    {"MAN_COVERAGE": True, "ZONE_COVERAGE": False},
+                    default=None,
+                    return_dtype=pl.Boolean,
                 ),
                 cov="defense_coverage_type",
                 rushers="number_of_pass_rushers",
                 complete=pl.col("complete_pass").cast(pl.Float64),
                 pick=pl.col("interception").cast(pl.Float64),
-                pbu=((pl.col("incomplete_pass") == 1) & pl.col("pass_defense_1_player_id").is_not_null()
-                     & (pl.col("interception") == 0)).cast(pl.Float64),
+                pbu=(
+                    (pl.col("incomplete_pass") == 1)
+                    & pl.col("pass_defense_1_player_id").is_not_null()
+                    & (pl.col("interception") == 0)
+                ).cast(pl.Float64),
                 air=pl.col("air_yards").cast(pl.Float64),
                 time=pl.col("time_to_throw").cast(pl.Float64).fill_nan(None),
             )
@@ -89,7 +108,9 @@ def main() -> None:
     (OUT / "tune.json").write_text(json.dumps(res))
     for r in ROUTES:
         t, a = res["times"][r], res["air"][r]
-        print(f"{r:6} time {t[10]:.2f} {t[50]:.2f} {t[89]:.2f}  air quartiles {a[25]} {a[50]} {a[74]}")
+        print(
+            f"{r:6} time {t[10]:.2f} {t[50]:.2f} {t[89]:.2f}  air quartiles {a[25]} {a[50]} {a[74]}"
+        )
     for k, v in res["target"].items():
         print(f"{k:15} {100 * v:5.1f} +-{100 * res['tol'][k]:.1f}  n {res['n'][k.split('_')[0]]}")
     print("hole share", round(res["hole_share"], 2), "cushion", round(res["cushion"], 2))

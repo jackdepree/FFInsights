@@ -10,6 +10,8 @@ Version 2 (RULES_V2.md) is a set of switches passed as ``sw``; with none, versio
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 import numpy as np
 
 F = np.float32
@@ -62,17 +64,31 @@ FIXED = dict(
 )
 # RULES_V2.md step 1
 ATTACH = dict(
-    press=0.35, press_cush=1.2,
-    jam_good=0.30, jam_poor=0.25, hold_good=(0.35, 0.5), hold_neutral=(0.6, 0.25),  # share of top speed, s
+    press=0.35,
+    press_cush=1.2,
+    jam_good=0.30,
+    jam_poor=0.25,
+    hold_good=(0.35, 0.5),
+    hold_neutral=(0.6, 0.25),  # share of top speed, s
     beaten=(0.3, 1.0),  # s more delay, for this long
-    back=0.5, flip=4.0, hip=(0.7, 0.4), gain=6.0,  # outside the two bodies (0.7)
-    hip_near=1.5, hip_behind=0.5,  # yd: close enough to look for the ball
+    back=0.5,
+    flip=4.0,
+    hip=(0.7, 0.4),
+    gain=6.0,  # outside the two bodies (0.7)
+    hip_near=1.5,
+    hip_behind=0.5,  # yd: close enough to look for the ball
 )
 # RULES_V2.md step 2: share of top speed until the ball is in the air. Slant, out and go are solved.
 WAIT = dict(pace=dict(hitch=0.75, drag=0.75), out_wide=7.0, bounds=(0.35, 1.0))
 # RULES_V2.md step 3: a free linebacker underneath
 HOLE = dict(x=9.0, y=4.5, y_sd=1.0, top=40 / (4.65 - 0.7), near=6.0, step=0.6)
-TRAITS = ("rq", "rr", "rh", "dq", "dx")  # receiver quickness, route, hands; defender quickness, reaction
+TRAITS = (
+    "rq",
+    "rr",
+    "rh",
+    "dq",
+    "dx",
+)  # receiver quickness, route, hands; defender quickness, reaction
 
 
 def draws(n: int, seed: int) -> dict:
@@ -136,8 +152,14 @@ def route_pace(shape: str, inputs: dict) -> float:
     """The share of top speed that puts an average receiver's median catch point where real ones are."""
     if shape in WAIT["pace"]:
         return WAIT["pace"][shape]
+    return _solve_pace(
+        shape, float(np.median(inputs["times"][shape])), float(np.median(inputs["air"][shape]))
+    )
+
+
+@lru_cache(maxsize=None)
+def _solve_pace(shape: str, T: float, air: float) -> float:
     lo, hi = WAIT["bounds"]
-    T = float(np.median(inputs["times"][shape]))
     qb = np.array(FIXED["qb"], F)
     dt, steps = 0.025, 320
     for _ in range(20):
@@ -150,12 +172,14 @@ def route_pace(shape: str, inputs: dict) -> float:
         if shape == "out":  # lateral: 7 yards to the outside
             far = -spot[0] >= WAIT["out_wide"]
         else:
-            far = spot[1] >= float(np.median(inputs["air"][shape]))
+            far = spot[1] >= air
         lo, hi = (lo, mid) if far else (mid, hi)
     return (lo + hi) / 2
 
 
-def ideal(shape: str, rq: np.ndarray, dt: float, steps: int, pace: float = 1.0) -> tuple[np.ndarray, np.ndarray]:
+def ideal(
+    shape: str, rq: np.ndarray, dt: float, steps: int, pace: float = 1.0
+) -> tuple[np.ndarray, np.ndarray]:
     """The receiver's path with nobody on him, (steps + 1, n, 2), and when he broke.
     The throw is aimed along it."""
     n = len(rq)
@@ -327,8 +351,15 @@ def run(
         done |= arrive
         if record:
             frames.append(
-                dict(t=t, r=pr.copy(), d=pd.copy(), vr=vr.copy(), vd=vd.copy(), done=done.copy(),
-                     turned=turned.copy())
+                dict(
+                    t=t,
+                    r=pr.copy(),
+                    d=pd.copy(),
+                    vr=vr.copy(),
+                    vd=vd.copy(),
+                    done=done.copy(),
+                    turned=turned.copy(),
+                )
             )
             if hole:
                 frames[-1].update(h=ph.copy(), vh=vh.copy())
@@ -369,26 +400,34 @@ def run(
             goal = seen + np.stack([lev, np.where(turned, 0.4, cush)], -1).astype(F)
             chase = _cap(v_old + (goal - pd) * 3.0, top)
             if attach:  # at their hip, on the side he lined up
-                spot_h = seen + np.stack([np.sign(lev) * a["hip"][0], np.full(n, a["hip"][1], F)], -1)
+                spot_h = seen + np.stack(
+                    [np.sign(lev) * a["hip"][0], np.full(n, a["hip"][1], F)], -1
+                )
                 chase = _cap(v_old + (spot_h - pd) * a["gain"], top)
             # backpedalling: keeps his side of the man and gives ground no faster than he must
             give = np.stack(
                 [(seen[:, 0] + lev - pd[:, 0]) * 2.0, np.clip(v_old[:, 1] * 0.8, 0, top)], -1
             )
-            want_d = np.where(turned[:, None], chase, _cap(give, top * (a["back"] if attach else f["back"])))
+            want_d = np.where(
+                turned[:, None], chase, _cap(give, top * (a["back"] if attach else f["back"]))
+            )
         else:  # zone: stay on top of him to a landmark, eyes on the quarterback
             land = np.maximum(cush + 4.0, 10.0)
             goal = np.stack([seen[:, 0] * 0.6 + lev, np.maximum(land, seen[:, 1] + 3.0)], -1)
             turned |= pd[:, 1] - seen[:, 1] < 2.0
             want_d = (goal - pd) * 1.5
-            want_d = np.where(turned[:, None], _cap(want_d + v_old, top), _cap(want_d, top * f["back"]))
+            want_d = np.where(
+                turned[:, None], _cap(want_d + v_old, top), _cap(want_d, top * f["back"])
+            )
         drive = _cap((ball - pd) / left[:, None], top)
         if attach:  # they look back only hip to hip; trailing, they run at the man (the CEO)
             first = sees_ball & ~looked
             if first.any():
                 gap = pd - pr
                 behind = -(gap * vr).sum(-1) / (_len(vr) + 1e-6)
-                hip = np.where(first, (_len(gap) <= a["hip_near"]) & (behind <= a["hip_behind"]), hip)
+                hip = np.where(
+                    first, (_len(gap) <= a["hip_near"]) & (behind <= a["hip_behind"]), hip
+                )
                 looked = looked | first
             drive = np.where(hip[:, None], drive, _cap(v_old + (seen - pd) * a["gain"], top))
         want_d = np.where(sees_ball[:, None], drive, want_d).astype(F)
@@ -402,7 +441,9 @@ def run(
             want_r = _cap(want_r, r_top)
         if attach:  # the jam
             r_top = np.where(jam_good & (t < a["hold_good"][1]), r_top * a["hold_good"][0], r_top)
-            r_top = np.where(jam_mid & (t < a["hold_neutral"][1]), r_top * a["hold_neutral"][0], r_top).astype(F)
+            r_top = np.where(
+                jam_mid & (t < a["hold_neutral"][1]), r_top * a["hold_neutral"][0], r_top
+            ).astype(F)
             want_r = _cap(want_r, r_top)
 
         new_r = _accelerate(vr, want_r, r_burst, r_brake, dt)
@@ -429,14 +470,20 @@ def run(
         if hole:  # eyes on the quarterback: holds, steps in front of a crosser, breaks on the throw
             to_r = pr - ph
             coming = (_len(to_r) < h["near"]) & ((to_r * vr).sum(-1) < 0)
-            want_h = np.where(coming[:, None], _cap((pr + vr * F(0.3) - ph) * F(3), h_top * h["step"]), 0)
-            want_h = np.where(thrown[:, None], _cap((ball - ph) / left[:, None], h_top), want_h).astype(F)
+            want_h = np.where(
+                coming[:, None], _cap((pr + vr * F(0.3) - ph) * F(3), h_top * h["step"]), 0
+            )
+            want_h = np.where(
+                thrown[:, None], _cap((ball - ph) / left[:, None], h_top), want_h
+            ).astype(F)
             new_h = _accelerate(vh, want_h, h_burst, np.full(n, f["brake"], F), dt)
             apart = ph - pr
             dh = _len(apart) + 1e-9
             nh = apart / dh[:, None]
             room_h = dh - f["body"]
-            allow_h = np.where(room_h > 0, np.sqrt(2 * f["approach"] * np.maximum(room_h, 0)), room_h * 3.0)
+            allow_h = np.where(
+                room_h > 0, np.sqrt(2 * f["approach"] * np.maximum(room_h, 0)), room_h * 3.0
+            )
             over_h = np.maximum((new_r * nh).sum(-1) - (new_h * nh).sum(-1) - allow_h, 0)
             new_r = new_r - nh * (over_h * 0.5)[:, None]
             new_h = new_h + nh * (over_h * 0.5)[:, None]
@@ -469,9 +516,19 @@ def run(
         result["dropped"] = result["dropped"] & ~his
         result["sep"] = np.minimum(result["sep"], _len(h_end - end["pr"]))
         extra.update(hole=there, hole_play=his)
-    return dict(**result, **extra, spot=ball, air=ball[:, 1],
-                T=T_throw, t_arr=t_arr, cushion=cush, t_break=t_break, good=good, poor=poor,
-                **({"frames": frames} if record else {}))
+    return dict(
+        **result,
+        **extra,
+        spot=ball,
+        air=ball[:, 1],
+        T=T_throw,
+        t_arr=t_arr,
+        cushion=cush,
+        t_break=t_break,
+        good=good,
+        poor=poor,
+        **({"frames": frames} if record else {}),
+    )
 
 
 def _catch(pr, pd, ball, dr, tr, K, change, looks) -> dict:
@@ -490,5 +547,14 @@ def _catch(pr, pd, ball, dr, tr, K, change, looks) -> dict:
     pick = play & looks & (dr["u_pick"] < np.clip(K["pick"] * np.where(in_front, 1.5, 0.5), 0, 1))
     drop = dr["u_drop"] < f["drop"] * np.exp(-0.5 * tr["rh"])
     complete = catchable & ~play & ~drop
-    return dict(complete=complete, pick=pick, broken_up=play & ~pick, dropped=catchable & ~play & drop,
-                sep=sep, miss=d_r, catchable=catchable, end_r=pr, end_d=pd)
+    return dict(
+        complete=complete,
+        pick=pick,
+        broken_up=play & ~pick,
+        dropped=catchable & ~play & drop,
+        sep=sep,
+        miss=d_r,
+        catchable=catchable,
+        end_r=pr,
+        end_d=pd,
+    )
