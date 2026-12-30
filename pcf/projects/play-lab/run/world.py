@@ -363,10 +363,16 @@ class Play:
                 dx, dy = b.x - a.x, b.y - a.y
                 if abs(dx) < 2.5 and abs(dy) < 2.5 and b.name not in a.on:
                     d = hypot(dx, dy) + 1e-9
-                    near.append((a.name, b.name, dx / d, dy / d, d - BODY))
+                    # the back and a free tackler are meant to meet: stop them overlapping, no braking
+                    pair = (a, b) if a.name == "RB" else (b, a)
+                    meet = pair[0].name == "RB" and not pair[1].offense and not pair[1].on
+                    near.append((a.name, b.name, dx / d, dy / d, d - BODY, meet))
         for _ in range(3):
-            for i, j, nx, ny, room in near:
-                allow = sqrt(2 * APPROACH * room) if room > 0 else room * 3.0
+            for i, j, nx, ny, room, meet in near:
+                if room <= 0:
+                    allow = room * 3.0
+                else:
+                    allow = room / DT if meet else sqrt(2 * APPROACH * room)
                 over = (new[i][0] - new[j][0]) * nx + (new[i][1] - new[j][1]) * ny - allow
                 if over <= 0:
                     continue
