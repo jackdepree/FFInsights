@@ -22,4 +22,6 @@ The seven lines of [`RULES_SHAPE3.md`](RULES_SHAPE3.md) on the same plays. **One
 Seed **8353**, same rule as before: first 6 plays drawn with an edge rusher going outside, four rushers, the gate's first setting, sacks on, cut at 4.5 s. Made whether or not the gate passes; every man's depth printed and read.
 
 ## Bets (Claude, before any 1.3d run)
-All seven lines pass: **20%** (middle 5 of 7, 80% 4 to 6). The CEO calls 4 or more of 6 believable: **55%** (middle 4, 80% 2 to 5). Leaves the pocket by 4 s: middle 20%, 80% 5 to 45%. No registry ids: the range given to this session (I1810-I1829) is used up.
+All seven lines pass: **20%** (middle 5 of 7, 80% 4 to 6). The CEO calls 4 or more of 6 believable: **55%** (middle 4, 80% 2 to 5). Leaves the pocket by 4 s: middle 20%, 80% 5 to 45%. No registry ids when written: I1810-I1829 were used up.
+
+**Ids added after the run** (2026-12-30; the odds above were written and committed before it, 27f2c7f1): I1860 gate, I1861 the CEO's believable count, I1862 leaving the pocket.

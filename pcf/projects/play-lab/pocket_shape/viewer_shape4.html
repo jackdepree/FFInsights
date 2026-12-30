@@ -55,6 +55,18 @@
   <div class="row"><button class="ask" data-q="ground" data-v="yes">Yes</button><button class="ask" data-q="ground" data-v="no">No</button><button class="ask" data-q="ground" data-v="unsure">Unsure</button></div>
   <p>Does the quarterback move the way he should?</p>
   <div class="row"><button class="ask" data-q="qb" data-v="yes">Yes</button><button class="ask" data-q="qb" data-v="no">No</button><button class="ask" data-q="qb" data-v="unsure">Unsure</button></div>
+  <p>Edge rushers' depth</p>
+  <div class="row"><button class="ask" data-q="edge" data-v="too shallow">Too shallow</button><button class="ask" data-q="edge" data-v="right">Right</button><button class="ask" data-q="edge" data-v="too deep">Too deep</button></div>
+  <p>Inside push</p>
+  <div class="row"><button class="ask" data-q="inside" data-v="too little">Too little</button><button class="ask" data-q="inside" data-v="right">Right</button><button class="ask" data-q="inside" data-v="too much">Too much</button></div>
+  <p>When the QB moves</p>
+  <div class="row"><button class="ask" data-q="when" data-v="too early">Too early</button><button class="ask" data-q="when" data-v="right">Right</button><button class="ask" data-q="when" data-v="too late">Too late</button></div>
+  <p>Should the QB have left the pocket? (left and right as you see it)</p>
+  <div class="row"><button class="ask" data-q="leave" data-v="stay">Stay</button><button class="ask" data-q="leave" data-v="leave left">Leave left</button><button class="ask" data-q="leave" data-v="leave right">Leave right</button></div>
+  <p>Would he have thrown by now?</p>
+  <div class="row"><button class="ask" data-q="thrown" data-v="yes">Yes</button><button class="ask" data-q="thrown" data-v="no">No</button></div>
+  <p>What looks worst?</p>
+  <div class="row"><button class="ask" data-q="worst" data-v="rushers">Rushers</button><button class="ask" data-q="worst" data-v="linemen">Linemen</button><button class="ask" data-q="worst" data-v="QB">QB</button><button class="ask" data-q="worst" data-v="nothing">Nothing</button></div>
   <textarea id="notes" placeholder="What looked wrong? Plain words."></textarea>
   <div class="row"><button id="copy">Copy all answers</button><span class="sub" id="copied"></span></div>
   <textarea id="dump" hidden readonly></textarea>
@@ -180,16 +192,17 @@ document.querySelectorAll(".verdict").forEach(b => b.onclick = () => {
   document.querySelectorAll(".verdict").forEach(x => x.classList.toggle("on", x === b));
 });
 document.querySelectorAll(".ask").forEach(b => b.onclick = () => {
-  (answers[p] = answers[p] || {})[b.dataset.q] = b.dataset.v; save();
-  document.querySelectorAll(".ask[data-q=" + b.dataset.q + "]").forEach(x => x.classList.toggle("on", x === b));
+  const a = answers[p] = answers[p] || {}, q = b.dataset.q, off = a[q] === b.dataset.v;
+  if (off) delete a[q]; else a[q] = b.dataset.v; save();
+  document.querySelectorAll(".ask[data-q=" + b.dataset.q + "]").forEach(x => x.classList.toggle("on", !off && x === b));
 });
 $("notes").oninput = e => { (answers[p] = answers[p] || {}).notes = e.target.value; save(); };
 $("copy").onclick = async () => {
   const lines = ["Play lab pocket, build " + DATA.build];
   DATA.plays.forEach((pl, k) => {
     const a = answers[k];
-    if (a && (a.v || a.notes || a.ground || a.qb)) lines.push("Play " + (k + 1) + " (" + pl.rushers.length + " rushers, " + pl.end + "): " +
-      (a.v || "no verdict") + " | tackle ground: " + (a.ground || "-") + " | QB moves: " + (a.qb || "-") + (a.notes ? " | " + a.notes.replace(/\s+/g, " ") : ""));
+    if (a && Object.values(a).some(Boolean)) lines.push("Play " + (k + 1) + " (" + pl.rushers.length + " rushers, " + pl.end + "): " +
+      (a.v || "no verdict") + " | tackle ground: " + (a.ground || "-") + " | QB moves: " + (a.qb || "-") + [["edge", "Edge rushers' depth"], ["inside", "Inside push"], ["when", "When the QB moves"], ["leave", "Should the QB have left the pocket"], ["thrown", "Would he have thrown by now"], ["worst", "What looks worst"]].filter(([k]) => a[k]).map(([k, n]) => " | " + n + ": " + a[k]).join("") + (a.notes ? " | " + a.notes.replace(/\s+/g, " ") : ""));
   });
   if (lines.length === 1) lines.push("(no answers yet)");
   const text = lines.join("\n"), d = $("dump");

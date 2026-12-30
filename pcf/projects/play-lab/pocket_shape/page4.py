@@ -20,6 +20,41 @@ SEED, N_DRAWN, N_PLAYS, N_RUSH = 8353, 60, 6, 4
 THROW = 4.5  # s
 DEPTHS = (1.5, 2.5, 3.5)
 LEFT: list = []
+# more one-tap questions, all optional (the CEO asked for them, 2026-12-30)
+EXTRA = (
+    ("edge", "Edge rushers' depth", ("too shallow", "right", "too deep")),
+    ("inside", "Inside push", ("too little", "right", "too much")),
+    ("when", "When the QB moves", ("too early", "right", "too late")),
+    ("leave", "Should the QB have left the pocket? (left and right as you see it)", ("stay", "leave left", "leave right")),
+    ("thrown", "Would he have thrown by now?", ("yes", "no")),
+    ("worst", "What looks worst?", ("rushers", "linemen", "QB", "nothing")),
+)
+
+
+def _more_buttons(html: str) -> str:
+    """Add EXTRA under the earlier questions; a second tap clears an answer."""
+    rows = "".join(
+        f'  <p>{text}</p>\n  <div class="row">'
+        + "".join(f'<button class="ask" data-q="{key}" data-v="{v}">{v.capitalize() if v != "QB" else v}</button>' for v in options)
+        + "</div>\n"
+        for key, text, options in EXTRA
+    )
+    html = page._swap(html, '  <textarea id="notes"', rows + '  <textarea id="notes"')
+    html = page._swap(
+        html,
+        "  (answers[p] = answers[p] || {})[b.dataset.q] = b.dataset.v; save();\n",
+        "  const a = answers[p] = answers[p] || {}, q = b.dataset.q, off = a[q] === b.dataset.v;\n"
+        "  if (off) delete a[q]; else a[q] = b.dataset.v; save();\n",
+    )
+    html = page._swap(html, 'x.classList.toggle("on", x === b));\n});\n$("notes")', 'x.classList.toggle("on", !off && x === b));\n});\n$("notes")')
+    html = page._swap(html, "if (a && (a.v || a.notes || a.ground || a.qb))", "if (a && Object.values(a).some(Boolean))")
+    names = json.dumps([[key, text.split("?")[0].split(" (")[0]] for key, text, _ in EXTRA])
+    return page._swap(
+        html,
+        '(a.ground || "-") + " | QB moves: " + (a.qb || "-")',
+        '(a.ground || "-") + " | QB moves: " + (a.qb || "-") + '
+        + names + '.filter(([k]) => a[k]).map(([k, n]) => " | " + n + ": " + a[k]).join("")',
+    )
 
 
 def main() -> None:
@@ -61,6 +96,7 @@ def main() -> None:
         "The throw is held back (up to 8 seconds), and all six plays",
         f"The throw is held back to {THROW} seconds, where every play stops, and all six plays",
     )
+    html = _more_buttons(html)
     path = viewer.HERE.parent / "pocket_shape" / "viewer_shape4.html"
     path.write_text(html, encoding="utf-8", newline="\n")
 
