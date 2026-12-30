@@ -190,5 +190,12 @@ def test_the_last_man_stays_in_front_and_goes_when_the_back_is_near():
     vx, vy = play._last_man("FS")
     assert vy > 0 and vx < 0  # giving ground and coming square
     assert (vx**2 + vy**2) ** 0.5 <= world.CONTROL * safety.top + 1e-6
+    helper = play.men["MLB"]
+    helper.x, helper.y = 1.0, 2.0  # beside the back, but the last man is 10 yd off
+    safety.y = 12.0
+    assert play._last_man("FS") is not None
+    safety.y = 6.5  # within 6 yd: now the help counts
+    assert play._last_man("FS") is None
+    helper.x = 20.0
     safety.y = 4.0
     assert play._last_man("FS") is None

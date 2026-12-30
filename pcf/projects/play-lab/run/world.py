@@ -44,6 +44,7 @@ OFF_REACH, OFF_RATE = 5.0, 1.5  # yd, and chance a second of beating an even blo
 LAST_MAN = True  # the deepest free man ahead of the back stays in front of him
 CUSHION, CONTROL, ATTACK = 5.0, 0.7, 3.0  # yd he keeps, part of top speed, yd at which he goes
 HELP, LAST_FLOOR, DEEPER = 2.5, 8.0, 2.0  # yd: help near the back, his floor, a new last man
+HELP_REACH = 6.0  # yd, how near the back the last man must be for help to count
 FAR_CUT = True  # the far corner runs to a point downfield of the back
 FAR_AHEAD, FAR_NEAR = 12.0, 3.0  # yd
 OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
@@ -464,10 +465,11 @@ class Play:
     def _last_man(self, n: str) -> tuple | None:
         """Square to the back and in control; None once it is time to go and get him."""
         dm, back = self.men[n], self.men["RB"]
-        if hypot(back.x - dm.x, back.y - dm.y) <= ATTACK or any(
+        near = hypot(back.x - dm.x, back.y - dm.y)
+        if near <= ATTACK or (near <= HELP_REACH and any(
             not m.offense and not m.on and k != n and hypot(back.x - m.x, back.y - m.y) <= HELP
             for k, m in self.men.items()
-        ):
+        )):
             return None
         x, y = back.x + 0.3 * back.vx, back.y + CUSHION
         if back.y < 0:
