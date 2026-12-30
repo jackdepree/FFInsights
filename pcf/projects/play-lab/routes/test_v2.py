@@ -40,6 +40,17 @@ V2 = dict(
 V21 = ALL | {"sit", "stay", "face"}
 
 
+# version 2.1's, taken before any round-three code
+V21_PRINT = dict(
+    hitch="f909794f966b",
+    out="fe331f741b4e",
+    slant="bb8a14a3e879",
+    drag="cf860fccda15",
+    go="1ee13ece63f3",
+)
+V3 = V21 | {"spot", "turn", "lane", "settle"}
+
+
 def fingerprint(o):
     keys = ("complete", "pick", "broken_up", "sep", "spot", "T")
     return hashlib.sha1(b"".join(np.asarray(o[k]).tobytes() for k in keys)).hexdigest()[:12]
@@ -76,6 +87,38 @@ def test_step_halved(route):
     for key in ("complete", "pick", "broken_up"):
         assert abs(a[key].mean() - b[key].mean()) < 0.01, key
     assert abs(a["sep"].mean() - b["sep"].mean()) < 0.15
+
+
+@pytest.mark.parametrize("route", sim.ROUTES)
+def test_version_21_replays(route):
+    assert fingerprint(play(route, True, sw=V21)) == V21_PRINT[route]
+
+
+@pytest.mark.parametrize("route", sim.ROUTES)
+def test_round_three_motion_and_step_halved(route):
+    f = sim.FIXED
+    frames = play(route, True, sw=V3, record=True)["frames"]
+    for a, b in zip(frames[:-1], frames[1:], strict=True):
+        live = ~b["done"]
+        for v in ("vr", "vd"):
+            assert np.sqrt((b[v][live] ** 2).sum(-1)).max(initial=0) <= f["top"] + 0.01
+            step = np.sqrt(((b[v][live] - a[v][live]) ** 2).sum(-1)).max(initial=0)
+            assert step / f["dt"] <= f["jolt"] + 0.01
+    a = play(route, True, n=20000, sw=V3)
+    b = play(route, True, n=20000, sw=V3, dt=f["dt"] / 2)
+    for key in ("complete", "pick", "broken_up"):
+        assert abs(a[key].mean() - b[key].mean()) < 0.012, key
+
+
+def test_position_knobs_move_the_ball_the_right_way():
+    args = dict(n=20000, sw=V3 - {"lane"})
+    none = play("slant", True, knobs=dict(edge=0.0), **args)
+    full = play("slant", True, knobs=dict(edge=1.0), **args)
+    assert full["broken_up"][full["nearer"]].mean() > none["broken_up"][none["nearer"]].mean()
+    off = play("slant", True, n=20000, sw=V3, knobs=dict(lane=0.0))
+    on = play("slant", True, n=20000, sw=V3, knobs=dict(lane=1.0))
+    assert not off["lane_hit"].any() and on["lane_hit"].any()
+    assert not (on["complete"] & on["lane_hit"]).any()
 
 
 def test_trailing_defender_never_intercepts():

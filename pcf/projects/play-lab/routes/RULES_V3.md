@@ -57,3 +57,8 @@ The receiver runs at top speed (no jog) and sits down where real ones catch it. 
 | I1957 | Both bars are met | 12% | not a size |
 | I1958 | Kept settings turn earlier than 0.5 s (median `look` above 0.6) | 55% | 0.7 s (0.3 to 1.2) |
 | I1959 | All four interception numbers are within 2 bars at the best setting | 50% | not a size |
+
+## Fixed after measuring the switches, before the search
+**`SETTLE` did not do what its rule says on quick outs and drags.** A full-speed 90 degree cut drifts several yards upfield, so "break out at depth D" caught them 7.5 and 8.9 yards deep against 4 real. The break point is now set early enough that the route **ends** at D (read off the route run with nobody on it). After it, median catch depths are hitch 6.4 (real 6), quick out 4.4 (4), slant 7.2 (6), drag 4.1 (4): [`gate_v3.txt`](gate_v3.txt).
+
+**I1950 had the wrong starting point:** with default knobs the caught share where the defender is nearer was 38% on slants before `SPOT`, not two thirds (that was the 2.1 closest setting). With `SPOT` it is 24%.
