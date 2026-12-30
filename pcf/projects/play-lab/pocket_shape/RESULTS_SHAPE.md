@@ -332,3 +332,31 @@ Asked for by the strategy chat after it held the 1.7 page: a rusher who missed o
 **Planted check:** passed, weakly. The search kept the planted setting, and only that one.
 
 **The case against:** the sack-per-pressure figure comes from 2,000-play screens of settings chosen by their results, not from a fitted lab, and a different rule (pressure that starts earlier, say) might also close it. The visible miss was never looked at on a page.
+
+## Version 1.9: the quarterback chooses under pressure; still no setting fits (2026-12-30)
+
+[`RULES_SHAPE12.md`](RULES_SHAPE12.md), [`pressured.txt`](pressured.txt), [`search12.py`](search12.py), [`search12.txt`](search12.txt). 1,000 combinations in 14 minutes.
+
+**Result: 2 combinations pass the 2,000-play screen (within 2.6 bars on all ten), and neither holds at 10,000 plays (within 2.0).** So there is no pocket 1.0 and no page. The closest worst miss on the screen is 2.22 bars (1.0: 3.04; 1.8: 3.8). Planted check: passed (kept 2, the planted one among them).
+
+**Sacks per pressure came down, to the real level in places.**
+| | Sacks per pressure |
+|---|---|
+| Real, four rushers, no screens | 26% |
+| 1.0, where both 2.5-4 s windows are right | 53% |
+| 1.9, the same | 42% |
+| 1.9, the screen's closest combination, at 10,000 plays | 26% |
+
+**What blocks it now: pressure by time to throw, between 2 and 3 seconds.**
+| Ball out at | Real pressure | Closest (116) | Next (774) |
+|---|---|---|---|
+| 2 to 2.5 s | 11.9 | 22.3 | 20.1 |
+| 2.5 to 3 s | 19.3 | 12.3 | 9.3 |
+
+Too much pressure on the earlier balls and too little on the later ones. A guess, not tested: the early throw moves pressured balls forward, since the lab's first pressure comes at about 2 s and the ball goes a fraction later.
+
+**The held-out number:** the closest combination gets pressured balls out at 3.28 s (real 3.3).
+
+**The choices, closest combination:** of pressured plays, throws early 37%, steps 18%, bails 33%, holds 11%, and 26% end in a sack. Real quarterbacks scramble or throw it away on 18% of pressured plays. The lab's "bail" is not the same thing (it can end in a sack), but 33% is what the midpoint of the CEO's two lists gives, and an average NFL starter may sit nearer the good end.
+
+**The case against:** two combinations out of 1,000 is too few to say what the lab does; the 26% is one of them, picked after the fact. The choice's odds are the middles of the CEO's ranges plus my judgments for blocked pressure, none of them searched.
