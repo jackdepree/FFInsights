@@ -168,6 +168,7 @@ for (const [key, text, options] of QUESTIONS) {
     b.onclick = () => {
       const a = answers[p] = answers[p] || {};
       if (a[key] === v) delete a[key]; else a[key] = v;
+      if (key !== "pick") a.seen = ver;  // which back was on screen
       save();
       row.querySelectorAll("button").forEach(x => x.classList.toggle("on", a[key] === x.dataset.v));
     };
@@ -181,6 +182,7 @@ function report() {
     const a = answers[k] || {};
     const got = QUESTIONS.filter(q => a[q[0]]).map(q => q[3] + ": " + a[q[0]]);
     if (a.notes) got.push("notes: " + a.notes.replace(/\s+/g, " "));
+    if (got.length && !a.pick && a.seen) got.unshift("watching: " + a.seen);
     if (got.length) lines.push("Play " + (k + 1) + " (" + pl.run + ", box " + pl.box + "): " + got.join(" | "));
   });
   if (lines.length === 1) lines.push("(no answers yet)");
