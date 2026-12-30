@@ -308,3 +308,27 @@ Asked for by the strategy chat after it held the 1.7 page: a rusher who missed o
 **Predictions:** sacks above 9.5% (55%) yes, 9.7. 3.2-4.7 s at 1.5% or more (10%) no, 1.1. All seven gate lines (15%) no. A setting fits (5%) no. The CEO's verdicts (55%) wait on the page.
 
 **The CEO's review** ([`REVIEW_1.8.md`](REVIEW_1.8.md)): 5 of 6 believable (55% predicted for 4 or more: yes), play 2 unsure. Play 1: edge depth and inside push right. Play 3: inside push too little. Play 2: the unblocked left tackle "probably should be credited with a sack"; traced, a lost 57% die with nothing on screen to show why. The 1.6 and 1.7 pages were held and not graded.
+
+## Pocket 1.0: the search found no setting that fits (2026-12-30)
+
+[`RULES_SHAPE11.md`](RULES_SHAPE11.md), [`search11.py`](search11.py), [`search11.txt`](search11.txt), [`blocker11.txt`](blocker11.txt). Three new switches (late wins as a die, a searched first-try chance for unblocked men, a visible miss), then 1,000 combinations in 14 minutes on four processes.
+
+**Result: 0 of 1,000 are within 2.6 error bars on all ten numbers.** The closest misses its worst number by 3.04 bars (1.8's 400 settings: 3.8). So nothing is frozen: there is no pocket 1.0, no gate run, no held-out run and no page.
+
+**What blocks it: pressure turns into sacks about twice as often as it should.**
+| | Sacks per pressure |
+|---|---|
+| Real, four rushers, no screens | 26% (7.5 of 29.0) |
+| Lab, the 137 combinations that get pressure and both 2.5-4 s windows right | 53% (middle) |
+
+- Set the middle of the play right (pressure at 2.5-3 and 3-4 s) and sacks come out at 15% against 7.5.
+- Set pressure and total sacks right (6 combinations) and pressure at 2.5-3 s falls to 9% against 19.
+- No single number is the blocker: dropping pressure, sacks or 2.5-3 s lets only one combination through.
+
+**What is missing:** something a pressured quarterback does besides being sacked: throw it away, throw early, or get out. Real ball-carriers also run on 14% of pressured plays that are not sacks. That is a rule, not a setting, so the search cannot supply it.
+
+**The new settings:** the 50 nearest lean to fewer unblocked plays (middle 10% of plays; all 1,000, 18%) and a lower unblocked first try (0.58; all, 0.67). The late die's size hardly matters to the nearest (10th to 90th: 0.01 to 0.21).
+
+**Planted check:** passed, weakly. The search kept the planted setting, and only that one.
+
+**The case against:** the sack-per-pressure figure comes from 2,000-play screens of settings chosen by their results, not from a fitted lab, and a different rule (pressure that starts earlier, say) might also close it. The visible miss was never looked at on a page.
