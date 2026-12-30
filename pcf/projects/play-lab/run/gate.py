@@ -1,8 +1,8 @@
-"""The picture gate (RULES_V1_6.md), then its two rules off. Run: python gate.py"""
+"""The picture gate (RULES_V1_7.md), then each of its rules off. Run: python gate.py"""
 
 from __future__ import annotations
 
-from math import hypot
+from math import floor, hypot
 from multiprocessing import Pool
 from statistics import mean, median
 from time import perf_counter
@@ -11,9 +11,15 @@ import world
 from back import KINDS, run_play
 from world import FRONT, LINEMEN, T_HANDOFF, draws
 
-GATE_SEED, COMPARE_SEED, N = 8207, 8401, 1000
+GATE_SEED, COMPARE_SEED, N = 8208, 8401, 3000
 WORKERS = 4
-OFF = {"eyes": ("EYES",), "climb": ("CLIMB",), "both": ("EYES", "CLIMB")}  # rules 1 and 2
+ON = dict(BODIES=True, EXTRA=True, EYES=False, RETRY=True)
+OFF = {
+    "bodies": dict(BODIES=False), "extra": dict(EXTRA=False), "eyes": dict(EYES=True), "retry": dict(RETRY=False),
+    "all": dict(BODIES=False, EXTRA=False, EYES=True, RETRY=False),
+}
+SHARE = {6: 0.45, 7: 0.40, 8: 0.15}  # real shares of these three boxes
+REAL = {6: (14.5, 4), 7: (16.7, 3), 8: (20.0, 3)}  # stuffed %, median yd (REAL_RUNS.md)
 SECOND_LEVEL = ("lb", "corner", "safety")
 
 
@@ -39,11 +45,15 @@ class Watch:
         self.still: set = set()
         self.defenders = 0
         self.deep5 = False  # the back has got 5 yards downfield
+        self.got: set = set()  # climbers who have got hold of their linebacker
+        self.climbers = 0
 
     def __call__(self, play, back):
         men = play.men
         self.defenders = sum(not m.offense for m in men.values())
         self.deep5 = self.deep5 or men["RB"].y >= 5.0
+        self.climbers = len(play.climb)
+        self.got.update(b for b, lb in play.climb.items() if lb in men[b].on)
         if self.pull is None and (play.line_time is not None or play.end):
             self.pull = men["LG"].x if play.pulled else FRONT["RE"][0] - 1.0
         for n, m in men.items():
@@ -84,8 +94,8 @@ class Watch:
 def one(job: tuple) -> dict:
     """Everything the gate needs from one play: plain values, so it can run in another process."""
     i, off = job
-    for name in OFF["both"]:
-        setattr(world, name, name not in OFF.get(off, ()))
+    for name, value in {**ON, **OFF.get(off, {})}.items():
+        setattr(world, name, value)
     w = Watch()
     run = mix(i)[0]
     play, back = run_play(*mix(i), draws(GATE_SEED, i), "smart", w)
@@ -108,7 +118,7 @@ def one(job: tuple) -> dict:
     return dict(
         run=run, box=play.box, yards=play.yards, line=play.line_time, plant=back.plant_time,
         d1=w.depth.get(1.0), d2=w.depth.get(2.0), fill=[w.fill.get(n, 99.0) for n in play.backers],
-        fast=w.fast, jams=sorted(w.jammed), moved=w.moved or [], climbs=play.climb_depth,
+        got=len(w.got), climbers=w.climbers, extras=play.extras, fast=w.fast, jams=sorted(w.jammed), moved=w.moved or [], climbs=play.climb_depth,
         still=len(w.still), defenders=w.defenders, what=what, filled=bool(w.filled), deep5=w.deep5, hit=hit,
     )
 
@@ -121,6 +131,54 @@ def plays(off: str = "", workers: int = WORKERS, n: int = N) -> list:
         return pool.map(one, jobs, chunksize=20)
 
 
+def whole(y: float) -> int:
+    """Lab yards as a real run would be recorded."""
+    return floor(y + 0.5)
+
+
+def weigh(got: list) -> list:
+    """A weight for each play: its box's real share, split over that box's plays."""
+    n = {b: sum(p["box"] == b for p in got) for b in SHARE}
+    return [SHARE[p["box"]] / n[p["box"]] for p in got]
+
+
+def share(got: list, test) -> float:
+    """The weighted share of ``got`` that passes ``test``."""
+    w = weigh(got)
+    return sum(wi for wi, p in zip(w, got, strict=True) if test(p)) / sum(w)
+
+
+def wmedian(got: list, value) -> float:
+    pairs = sorted((value(p), w) for p, w in zip(got, weigh(got), strict=True))
+    half, run = sum(w for _, w in pairs) / 2, 0.0
+    for v, w in pairs:
+        run += w
+        if run >= half - 1e-12:
+            return v
+    return pairs[-1][0]
+
+
+def summary(got: list) -> dict:
+    """Overall (weighted) and per-box run results."""
+    out = dict(
+        stuffed=share(got, lambda p: whole(p["yards"]) <= 0), five=share(got, lambda p: whole(p["yards"]) >= 5),
+        ten=share(got, lambda p: whole(p["yards"]) >= 10), thirty=share(got, lambda p: whole(p["yards"]) >= 30),
+        median=wmedian(got, lambda p: whole(p["yards"])),
+    )
+    for b in SHARE:
+        y = [whole(p["yards"]) for p in got if p["box"] == b]
+        out[f"stuffed{b}"] = mean(v <= 0 for v in y)
+        out[f"median{b}"] = median(y)
+        out[f"thirty{b}"] = mean(v >= 30 for v in y)
+    out["climb"] = sum(p["got"] for p in got) / sum(p["climbers"] for p in got)
+    zone = [p for p in got if p["run"] == "zone" and p["what"]]
+    out["cut"] = share(zone, lambda p: p["what"] == "cut back")
+    hits = [p for p in got if p["hit"]]
+    out["behind"] = share(hits, lambda p: p["hit"][0] <= 0)
+    out["free"] = share(hits, lambda p: p["hit"][2] and p["hit"][1] == "never blocked")
+    return out
+
+
 def gate() -> None:
     start = perf_counter()
     got = plays()
@@ -130,87 +188,77 @@ def gate() -> None:
     fill = [v for p in got for v in p["fill"]]
     moved = [v for p in got for v in p["moved"]]
     climbs = [v for p in got for v in p["climbs"]]
-    yards = [p["yards"] for p in got]
-    line = [p["line"] for p in got if p["line"]]
-    plants = [p["plant"] for p in got if p["run"] == "zone" and p["plant"] is not None]
+    s = summary(got)
     rows = [
-        ("G1 linemen depth at 1.0 s (yd)", mean(d1), -0.2, 1.5, len(d1)),
-        ("G2 linemen depth at 2.0 s (yd)", mean(d2), 0.5, 3.5, len(d2)),
-        ("G3 linebacker starts to fill (s), not a test", median(fill), 0.35, 0.9, len(fill)),
-        ("G5 man-steps over top speed", sum(p["fast"] for p in got), 0, 0, N),
-        ("G6 plays with a jammed free defender", mean(bool(p["jams"]) for p in got), 0.0, 0.05, N),
-        ("G8 front-side lineman moved back, median (yd)", median(moved), 1.0, 3.0, len(moved)),
-        ("G9 climber meets linebacker, median depth (yd)", median(climbs), 3.0, 5.0, len(climbs)),
-        ("G10 runs of 30 yards or more", mean(y >= 30 for y in yards), 0.0, 0.05, N),
+        ("G1 linemen depth at 1.0 s (yd)", mean(d1), -0.2, 1.5),
+        ("G2 linemen depth at 2.0 s (yd)", mean(d2), 0.5, 3.5),
+        ("G3 linebacker starts to fill (s), not a test", median(fill), 0.35, 0.9),
+        ("G5 man-steps over top speed", sum(p["fast"] for p in got), 0, 0),
+        ("G6 plays with a jammed free defender", mean(bool(p["jams"]) for p in got), 0.0, 0.05),
+        ("G8 front-side lineman moved back, median (yd)", median(moved), 1.0, 3.0),
+        ("G9 climber meets linebacker, median depth (yd)", median(climbs), 3.0, 5.0),
     ]
-    print(f"\ngate: seed {GATE_SEED}, {N} plays, press 5.5 yd/s")
-    for name, value, lo, hi, n in rows:
-        mark = "----" if "not a test" in name else "PASS" if lo <= value <= hi else "FAIL"
-        print(f"{name:44} {value:7.3f}  range {lo} to {hi}  n {n:5}  {mark}")
-    passed = sum(lo <= v <= hi for name, v, lo, hi, _ in rows if "not a test" not in name)
-    print(f"passed {passed} of 7")
-    print(f"reached the line {len(line) / N:.1%} (median {median(line):.2f} s), zone plant median {median(plants):.2f} s")
-    print(f"mean {mean(yards):.2f}  median {median(yards):.2f}  stuffed {mean(y <= 0 for y in yards):.1%}"
-          f"  10+ {mean(y >= 10 for y in yards):.1%}  30+ {mean(y >= 30 for y in yards):.1%}")
-    five = [p["yards"] for p in got if p["deep5"]]
-    print(f"got 5 yards deep {len(five) / N:.1%}; of those, 30+ {mean(y >= 30 for y in five):.1%}")
-    print(f"{N / took:.0f} plays a second on {WORKERS} processes")
-    for box in (6, 7, 8):
-        y = [p["yards"] for p in got if p["box"] == box]
-        print(f"box of {box}: median {median(y):.2f} yd, mean {mean(y):.2f}, 30+ {mean(v >= 30 for v in y):.1%}  n {len(y)}")
+    rows += [(f"stuffed, box of {b} (real {REAL[b][0]}%)", 100 * s[f"stuffed{b}"], REAL[b][0] - 5, REAL[b][0] + 5) for b in SHARE]
+    rows += [(f"median yd, box of {b} (real {REAL[b][1]})", s[f"median{b}"], REAL[b][1] - 1, REAL[b][1] + 1) for b in SHARE]
+    rows += [
+        ("5+ yards, overall % (real 37)", 100 * s["five"], 31.0, 43.0),
+        ("10+ yards, overall % (real 11.5)", 100 * s["ten"], 7.5, 15.5),
+        ("30+ yards, overall % (real 1.2)", 100 * s["thirty"], 0.0, 3.0),
+    ]
+    print(f"\ngate: seed {GATE_SEED}, {N} plays ({N // 3} a box), press 5.5 yd/s")
+    passed = 0
+    for name, value, lo, hi in rows:
+        ok = lo - 1e-9 <= value <= hi + 1e-9
+        test = "not a test" not in name
+        passed += ok and test
+        print(f"{name:48} {value:7.3f}  range {lo:g} to {hi:g}  {('PASS' if ok else 'FAIL') if test else '----'}")
+    print(f"passed {passed} of 15")
+    line = [p["line"] for p in got if p["line"]]
+    print(f"overall (weighted): stuffed {s['stuffed']:.1%}  median {s['median']}  5+ {s['five']:.1%}  10+ {s['ten']:.1%}  30+ {s['thirty']:.1%}")
+    print(f"by box 30+: " + "  ".join(f"{b}: {s[f'thirty{b}']:.1%}" for b in SHARE))
+    print(f"climbers who get hold {s['climb']:.0%}; blockers a box " + "  ".join(
+        f"{b}: {6 + mean(p['extras'] for p in got if p['box'] == b):.2f}" for b in SHARE))
+    print(f"reached the line {len(line) / N:.1%}; {N / took:.0f} plays a second on {WORKERS} processes")
     beside(got)
     print(f"unblocked and under 0.5 yd/s for over 1 s: {sum(p['still'] for p in got) / sum(p['defenders'] for p in got):.1%}")
     for run in ("gap", "zone"):
-        for label, only in (("all", False), ("LB fills", True)):
-            w = [p["what"] for p in got if p["run"] == run and p["what"] and (p["filled"] or not only)]
-            shares = "  ".join(f"{k} {w.count(k) / len(w):4.0%}" for k in ("front side", "cut back", "shoulder", "bounce"))
-            print(f"choice, {run:4} {label:8} n {len(w):4}: {shares}")
-
-
-def targets(got: list) -> tuple:
-    hits = [p["hit"] for p in got if p["hit"]]
-    return mean(h[0] <= 0 for h in hits), mean(h[2] and h[1] == "never blocked" for h in hits)
+        w = [p for p in got if p["run"] == run and p["what"]]
+        print(f"choice, {run:4}: " + "  ".join(
+            f"{k} {share(w, lambda p, k=k: p['what'] == k):4.0%}" for k in ("front side", "cut back", "shoulder", "bounce")))
 
 
 def beside(got: list) -> None:
-    """Next to the CEO's timed runs (RULES_V1_6.md): reported, not gated."""
-    line = [p["line"] for p in got if p["line"]]
-    hits = [p["hit"] for p in got if p["hit"]]
-    y = [h[0] for h in hits]
-    behind, free = targets(got)
+    """Next to the CEO's timed runs: reported, not gated. Lab shares are weighted by real box shares."""
+    with_line = [p for p in got if p["line"]]
+    hits = [p for p in got if p["hit"]]
     print(f"\nbeside the CEO's runs           lab        CEO")
-    print(f"handoff (s)                  {T_HANDOFF:7.2f}       0.86 (median 0.81)")
-    print(f"snap to line, median (s)     {median(line):7.2f}       2.04")
-    print(f"first hit, median (yd)       {median(y):7.2f}       1.0")
-    print(f"first hit, mean (yd)         {mean(y):7.2f}       1.75")
-    print(f"first hit at or behind line  {behind:7.0%}       33% (6 of 18)   clearly closer is 46% or less: {'YES' if behind <= 0.46 else 'NO'}")
-    print(f"second level, never got hold {free:7.0%}       16% (3 of 19)   clearly closer is 43% or less: {'YES' if free <= 0.43 else 'NO'}")
-    print("who made the first hit, all levels:")
+    print(f"handoff (s)                  {T_HANDOFF:7.2f}       0.86")
+    print(f"snap to line, median (s)     {wmedian(with_line, lambda p: p['line']):7.2f}       2.04")
+    print(f"first hit, median (yd)       {wmedian(hits, lambda p: p['hit'][0]):7.2f}       1.0")
+    print(f"first hit at or behind line  {share(hits, lambda p: p['hit'][0] <= 0):7.0%}       33%")
+    print(f"second level, never got hold {share(hits, lambda p: p['hit'][2] and p['hit'][1] == 'never blocked'):7.0%}       16%")
+    print("who made the first hit, overall and by box:")
     for kind in ("extra box man", "unassigned safety or corner", "missed or late", "beat a block", "still blocked"):
-        second = sum(h[3] == kind and h[2] for h in hits) / len(hits)
-        print(f"  {kind:28} {mean(h[3] == kind for h in hits):5.0%}   (of it, linebacker or defensive back {second:.0%})")
-    for box in (6, 7, 8):
-        b = [p["hit"] for p in got if p["hit"] and p["box"] == box]
-        print(f"  box {box}: extra box man {mean(h[3] == 'extra box man' for h in b):4.0%}, missed or late {mean(h[3] == 'missed or late' for h in b):4.0%}")
-    print(f"never hit at all {1 - len(hits) / len(got):.0%}")
+        by = "  ".join(f"{b}: {mean(p['hit'][3] == kind for p in hits if p['box'] == b):4.0%}" for b in SHARE)
+        print(f"  {kind:28} {share(hits, lambda p, k=kind: p['hit'][3] == k):5.0%}    {by}")
 
 
 def switches() -> None:
-    print(f"\nrules 1 and 2 off, seed {GATE_SEED}, same luck (both off is version 1.5)")
-    print(f"{'':10} {'stuffed':>8} {'30+':>6} {'median':>7} {'zone cut':>9} {'at/behind':>10} {'never held':>11}")
+    print(f"\nswitches off one at a time, seed {GATE_SEED}, same luck (all off is version 1.6)")
+    keys = ["stuffed6", "stuffed7", "stuffed8", "median6", "median7", "median8", "five", "ten", "thirty", "climb", "cut", "behind", "free"]
+    print(f"{'':12}" + "".join(f"{k:>9}" for k in keys))
     base = None
-    for label, off in (("all on", ""), ("1 off", "eyes"), ("2 off", "climb"), ("both off", "both")):
+    for label, off in (("all on", ""), ("bodies off", "bodies"), ("extra off", "extra"), ("shading on", "eyes"),
+                       ("retry off", "retry"), ("all off", "all")):
         got = plays(off)
-        y = [p["yards"] for p in got]
-        zone = [p["what"] == "cut back" for p in got if p["run"] == "zone" and p["what"]]
-        behind, free = targets(got)
-        print(f"{label:10} {mean(v <= 0 for v in y):8.1%} {mean(v >= 30 for v in y):6.1%} {median(y):7.2f} {mean(zone):9.0%}"
-              f" {behind:10.0%} {free:11.0%}")
+        s = summary(got)
+        print(f"{label:12}" + "".join(f"{s[k]:9.0f}" if k.startswith("median") else f"{s[k]:9.1%}" for k in keys))
         if base is None:
-            base = y
+            base = got
             continue
-        for name, test in (("30+", lambda v: v >= 30), ("stuffed", lambda v: v <= 0)):
-            d = [test(o) - test(b) for o, b in zip(y, base, strict=True)]
+        for name, test, boxes in (("stuffed, boxes of 7 and 8", lambda p: whole(p["yards"]) <= 0, (7, 8)),
+                                  ("30+, all boxes", lambda p: whole(p["yards"]) >= 30, (6, 7, 8))):
+            d = [test(o) - test(b) for o, b in zip(got, base, strict=True) if b["box"] in boxes]
             se = (sum((v - mean(d)) ** 2 for v in d) / (len(d) - 1) / len(d)) ** 0.5
             print(f"    minus all on, {name}: {mean(d):+.1%} (95% {mean(d) - 1.96 * se:+.1%} to {mean(d) + 1.96 * se:+.1%})")
 

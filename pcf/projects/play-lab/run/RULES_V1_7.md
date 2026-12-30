@@ -13,9 +13,9 @@ runs, 2021-2024). Everything in `RULES.md` and `RULES_V1_1.md` to `RULES_V1_6.md
 | 2 | The man left over (`EXTRA`) is the farthest from the run | the backside end, then the box safety; the left tackle takes the backside linebacker instead. (1.6 left that linebacker) |
 | 2 | He cannot commit early | a box man nobody is assigned to stands his ground until **0.25 s** after the handoff, then chases. **Guess** |
 | 3 | 1.6's shading rule is **off** (`EYES = False`) | it was tuned to 1.4's cutback share, which nothing real supports |
-| 5 | A missed block can be tried again (`RETRY`) | a fresh die each try, as the 1 s wait intended. Linemen, tight ends and the fullback; receivers keep the fault |
+| 4 | A missed block can be tried again (`RETRY`) | a fresh die each try, as the 1 s wait intended. Linemen, tight ends and the fullback; receivers keep the fault |
 
-**Rule 5 is a plain bug fix**, found in the trace below: the code waited a second to try again but reused the same
+**Rule 4 is a plain bug fix**, found in the trace below: the code waited a second to try again but reused the same
 die, so no retry could ever succeed.
 
 ## Climb trace (before these rules; 1,000 plays, seed 8207, 1.6 without shading)
@@ -48,7 +48,7 @@ Lab yards are rounded to whole yards first, as real runs are recorded.
 15 lines. **These were aimed at, so passing them is not proof the lab is right.**
 
 ## Then: each switch off, one at a time
-Same 3,000 plays, same luck: rules 1, 2 and 5 off, and the shading of rule 3 back on. All four off is version 1.6.
+Same 3,000 plays, same luck: rules 1, 2 and 4 off, and the shading of rule 3 back on. All four off is version 1.6.
 Also reported: cutback share (no aim), the CEO's-runs lines, and who makes the first hit.
 
 ## Page
@@ -62,4 +62,4 @@ Six plays, **seed 8308**, none picked, the same buttons.
 | I1849: median within 1 yd in all three boxes | 15% | box of 6: 2.5 yd (1.5 to 3.5) |
 | I1850: 30+ runs 3% or less | 5% | 7% (5% to 10%) |
 | I1851: rule 2 off raises stuffed runs in boxes of 7 and 8 by 5 points or more | 35% | +3 points (-1 to +9) |
-| I1852: rule 5 raises the share of climbers who get hold by 8 points or more | 80% | +11 points (7 to 15) |
+| I1852: rule 4 raises the share of climbers who get hold by 8 points or more | 80% | +11 points (7 to 15) |

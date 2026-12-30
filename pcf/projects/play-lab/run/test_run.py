@@ -7,16 +7,32 @@ from math import hypot
 import pytest
 from back import KINDS, Back, run_play
 from gate import plays
+import world
 from world import MIN_HOLD, T_HANDOFF, Play, assignments, draws
 
 
-@pytest.mark.parametrize(("box", "free"), [(6, 0), (7, 1), (8, 2)])
+@pytest.mark.parametrize("extras", [0, 1, 2])
+@pytest.mark.parametrize("box", [6, 7, 8])
 @pytest.mark.parametrize("run", ["zone", "gap"])
-def test_box_count_leaves_free_men(run, box, free):
-    play = Play(run, box, draws(1, 0))
-    assert len(play.unblocked) == free
-    take, climb = assignments(run, box)
-    assert set(take.values()) | set(climb.values()) <= set(play.men)
+def test_the_box_men_left_over_are_box_minus_blockers(run, box, extras):
+    if extras > 1 and box < 8:
+        return
+    take, climb = assignments(run, box, extras)
+    men = world.lineup(box, extras)
+    assert set(take) <= set(men) and set(take.values()) | set(climb.values()) <= set(men)
+    boxed = {n for n in men if n in ("LE", "NT", "DT", "RE", "LLB", "MLB", "RLB", "SS")}
+    left = boxed - set(take.values()) - set(climb.values())
+    assert len(boxed) == box and len(left) == max(0, box - 6 - extras)
+    assert left <= {"LE", "SS"}
+
+
+def test_a_man_left_over_stands_until_after_the_handoff():
+    play = Play("zone", 7, {**draws(1, 1), "bodies": 1.0})  # no extra blocker: the end is left
+    assert "LE" not in play.assigned
+    play.t = 0.9
+    assert play._defense("LE") == (0.0, 0.0)
+    play.t = 1.2
+    assert play._defense("LE") != (0.0, 0.0)
 
 
 @pytest.mark.parametrize("kind", KINDS)
@@ -99,11 +115,12 @@ def test_four_processes_give_the_same_plays_as_one():
 
 
 @pytest.mark.parametrize("box", [6, 7, 8])
-def test_eleven_a_side_and_every_corner_has_a_receiver(box):
-    play = Play("zone", box, draws(8, 0))
-    assert sum(m.offense for m in play.men.values()) == 11
-    assert sum(not m.offense for m in play.men.values()) == 11
-    assert (play.take["WL"], play.take["WR"]) == ("LCB", "RCB")
+def test_eleven_a_side_whoever_is_on_the_field(box):
+    for u in (0.99, 0.5, 0.0):
+        play = Play("zone", box, {**draws(8, 0), "bodies": u})
+        assert sum(m.offense for m in play.men.values()) == 11
+        assert sum(not m.offense for m in play.men.values()) == 11
+        assert play.take["WR"] == "RCB" and len(play.backers) == box - 4
 
 
 def test_a_corner_reads_late_then_stays_outside_the_back():
@@ -142,7 +159,8 @@ def test_the_double_team_is_left_by_one_second():
         assert play.climbed == set(play.climb) or play.t < 1.0, (i, play.climbed)
 
 
-def test_a_linebacker_who_sees_the_back_shades_toward_him():
+def test_a_linebacker_who_sees_the_back_shades_toward_him(monkeypatch):
+    monkeypatch.setattr(world, "EYES", True)
     play = Play("zone", 7, draws(9, 1))
     play.t = 0.6
     play.men["RB"].x, play.men["RB"].y = 10.0, -2.0  # out where he can be seen

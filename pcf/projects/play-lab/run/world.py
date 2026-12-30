@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_6.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_7.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -28,10 +28,16 @@ LB_BEAT = 0.35  # the same for a linebacker
 EARLY = True  # linebackers step downhill on the linemen's first move
 FIRST_MOVE = 0.2  # s before their read that they start
 EARLY_SPEED, EARLY_FLOOR = 3.0, 1.5  # yd/s downhill, and the y they stop at
-EYES = True  # in that step, one who sees the back shades toward where he is heading
+EYES = False  # off since 1.7. In that step, one who sees the back shades toward where he is heading
 EYE_SPEED, EYE_GAIN = 4.0, 2.0  # most yd/s sideways, and yd/s per yard of error
 CLIMB = True  # the double-team helper leaves when his linebacker gets there
 SHOVE, ARRIVE, LEVEL, LATEST = 0.3, 2.5, 1.0, 1.0  # s of shove, yd to reach, yd of depth, s
+BODIES = True  # a second tight end or a fullback for a receiver
+BODY_SHARE = {6: (0.35, 0.0), 7: (0.75, 0.0), 8: (1.0, 0.19)}  # chance of a first, and a second, extra
+EXTRA = True  # the man left over is the farthest from the run, and cannot commit early
+WAIT = 0.25  # s after the handoff he still stands his ground
+RETRY = True  # a missed block is tried again with a fresh die
+OVERHANG = (-6.5, 3.0, "corner")  # the replaced receiver's man, outside the box
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
 TAU = 1.4  # s to top speed
@@ -70,11 +76,15 @@ SLOT = dict(NB=(-9.0, 4.0, "corner"))  # the slot defender, boxes of 6 and 7
 SAFETIES = ("FS", "S2")
 RECEIVERS = ("WL", "WR", "SL")
 LINEMEN = ("LT", "LG", "C", "RG", "RT")
+SPARES = ("TE2", "FB")  # the second tight end and the fullback
 AIM = dict(zone=1.5, gap=3.8)  # x at the line the play is called to
 
 
-def assignments(run: str, box: int) -> tuple[dict, dict]:
-    """Who each blocker takes, and which linebacker each double-team helper climbs to."""
+def assignments(run: str, box: int, extras: int = 0) -> tuple[dict, dict]:
+    """Who each blocker takes, and which linebacker each double-team helper climbs to.
+
+    ``extras`` is how many receivers have been swapped for a second tight end and a fullback.
+    """
     near = "LLB" if box == 6 else "MLB"
     if run == "zone":
         take = dict(LT="LE", LG="NT", C="NT", RG="DT", RT="DT", TE="RE")
@@ -83,23 +93,41 @@ def assignments(run: str, box: int) -> tuple[dict, dict]:
         take = dict(LT="LE", LG="RE", C="NT", RG="DT", RT="DT", TE="RLB")
         climb = dict(RT=near)
     take.update(WL="LCB", WR="RCB", SL="NB" if box < 8 else "FS")
+    over = {6: [], 7: ["LLB"], 8: ["SS", "LLB"]}[box]  # box men with nobody, five linemen and a tight end
+    if EXTRA and box >= 7:  # leave the backside end, not the backside linebacker
+        take["LT"] = "LLB"
+        over = {7: ["LE"], 8: ["SS", "LE"]}[box]
+    if box == 6:
+        over = ["NB"]
+    for receiver, spare, man in zip(("SL", "WL")[:extras], ("TE2", "FB"), over, strict=False):
+        del take[receiver]
+        take[spare] = man
     return take, climb
 
 
-def lineup(box: int) -> dict:
+def lineup(box: int, extras: int = 0) -> dict:
     """Eleven men a side: where each starts."""
     spots = dict(SPOTS, **FRONT, **BACKERS[box], **CORNERS, FS=DEEP)
     if box < 8:
         spots.update(SLOT)
     if box == 6:
         spots.update(FS=(7.0, 12.0, "safety"), S2=(-7.0, 12.0, "safety"))
+    if extras:  # the second tight end goes to the side of the man he takes
+        del spots["SL"]
+        spots["TE2"] = (5.8, -0.5, "te") if box == 8 else (-4.4, -0.5, "te")
+        if box < 8:
+            spots["NB"] = OVERHANG
+    if extras > 1:
+        del spots["WL"]
+        spots["FB"] = (-2.0, -4.5, "te")
+        spots["LCB"] = OVERHANG
     return spots
 
 
 def draws(seed: int, i: int) -> dict:
     g = np.random.default_rng([seed, i])
     names = [*SPOTS, *FRONT, "LLB", "MLB", "RLB", "SS", "FS", *CORNERS, *SLOT, "S2"]
-    return dict(
+    d = dict(
         strength={m: float(g.normal(0, 0.7)) for m in names},
         shed={m: g.exponential(size=8).tolist() for m in names},
         whiff={m: float(g.random()) for m in names},
@@ -109,6 +137,13 @@ def draws(seed: int, i: int) -> dict:
         lane=float(g.random()),
         mirror=bool(g.random() < 0.5),
     )
+    more = np.random.default_rng([seed, i, 17])  # its own stream, so the dice above stay as they were
+    for m in ("TE2", "FB"):
+        d["strength"][m] = float(more.normal(0, 0.7))
+        d["whiff"][m] = float(more.random())
+    d["whiff_more"] = {m: more.random(8).tolist() for m in [*names, "TE2", "FB"]}
+    d["bodies"] = float(more.random())
+    return d
 
 
 @dataclass
@@ -184,15 +219,18 @@ def _round_bodies(
 class Play:
     def __init__(self, run: str, box: int, dice: dict):
         self.run_call, self.box, self.dice, self.aim = run, box, dice, AIM[run]
-        spots = lineup(box)
+        self.extras = sum(dice["bodies"] < p for p in BODY_SHARE[box]) if BODIES else 0
+        spots = lineup(box, self.extras)
         self.men = {
-            n: Man(n, r, x, y, n in SPOTS, top=TOP[r], strength=dice["strength"][n])
+            n: Man(n, r, x, y, n in SPOTS or n in SPARES, top=TOP[r], strength=dice["strength"][n])
             for n, (x, y, r) in spots.items()
         }
         for n in RECEIVERS:
-            self.men[n].strength -= WEAK
+            if n in self.men:
+                self.men[n].strength -= WEAK
         self.home = {n: x for n, (x, _, _) in spots.items()}
-        self.take, self.climb = assignments(run, box)
+        self.take, self.climb = assignments(run, box, self.extras)
+        self.misses: dict = {}  # blocker -> blocks he has missed
         self.backers = [n for n in self.men if n in ("LLB", "MLB", "RLB", "SS")]
         self.unblocked = [
             n for n, m in self.men.items()
@@ -244,7 +282,11 @@ class Play:
                 continue
             if (d in (*self.backers, *SAFETIES) or b in RECEIVERS) and not dm.on:  # a block on the move can miss
                 p = 1 / (1 + exp(-(1.2 + bm.strength - dm.strength)))
-                if self.dice["whiff"][b] > p:
+                k = self.misses.get(b, 0)
+                fresh = RETRY and k and b not in RECEIVERS
+                die = self.dice["whiff_more"][b][min(k - 1, 7)] if fresh else self.dice["whiff"][b]
+                if die > p:
+                    self.misses[b] = k + 1
                     bm.cool = t + 1.0
                     continue
             if d == self.climb.get(b) and b not in self.counted and not dm.on:
@@ -291,7 +333,9 @@ class Play:
                 self.climbed.add(b)
 
         back = men["RB"]
-        for b in (*LINEMEN, "TE"):  # a free blocker takes the nearest free defender ahead of the back
+        for b in (*LINEMEN, "TE", *SPARES):  # a free blocker takes the nearest free defender ahead of the back
+            if b not in men:
+                continue
             bm = men[b]
             if bm.on or (b == "LG" and self.run_call == "gap" and not self.pulled):
                 continue
@@ -341,8 +385,12 @@ class Play:
         bx, by, bvx, bvy = self._sees_back(dm)
         dist = hypot(bx - dm.x, by - dm.y)
         chase = intercept(dm, bx, by, bvx, bvy)
+        free = EXTRA and n not in self.assigned and (n in FRONT or n in self.backers)
+        if free and t < T_HANDOFF + WAIT - 1e-9:  # the keep or the cutback might be his: he stands
+            dm.goal = (dm.x, dm.y)
+            return 0.0, 0.0
         if dm.role in ("edge", "interior"):
-            if n in self.unblocked_snap:  # the kicked end stays home until the back is near
+            if n in self.unblocked_snap and not free:  # the kicked end stays home until the back is near
                 back = self.men["RB"]
                 if hypot(back.x - dm.x, back.y - dm.y) > 4.0 and back.y < 0:
                     dm.goal = (FRONT[n][0] - 1.0, -0.5)
