@@ -325,7 +325,7 @@ Asked for by the strategy chat after it held the 1.7 page: a rusher who missed o
 - Set pressure and total sacks right (6 combinations) and pressure at 2.5-3 s falls to 9% against 19.
 - No single number is the blocker: dropping pressure, sacks or 2.5-3 s lets only one combination through.
 
-**What is missing:** something a pressured quarterback does besides being sacked: throw it away, throw early, or get out. Real ball-carriers also run on 14% of pressured plays that are not sacks. That is a rule, not a setting, so the search cannot supply it.
+**What is missing:** something a pressured quarterback does besides being sacked: throw it away, throw early, or get out. In the real data, the quarterback runs on 14% of pressured plays that are not sacks. That is a rule, not a setting, so the search cannot supply it.
 
 **The new settings:** the 50 nearest lean to fewer unblocked plays (middle 10% of plays; all 1,000, 18%) and a lower unblocked first try (0.58; all, 0.67). The late die's size hardly matters to the nearest (10th to 90th: 0.01 to 0.21).
 
