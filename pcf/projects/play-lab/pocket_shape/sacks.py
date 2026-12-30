@@ -29,16 +29,17 @@ def main() -> None:
     rate = 100 * real.arrays(main_)["sack"].astype(float).mean()
     print(f"real four-man sack rate {rate:.1f}% | real sack times (Commanders 2024) 2.4, 3.2, 4.7 s")
     kept = json.loads((real.OUT.parent / "play_lab_next" / "pocket" / "kept3.json").read_text())[::20][:10]
+    kept = [{k: s[k] for k in ("bust", "R", "d", "ps")} for s in kept]  # the gate's settings
     dr = dict(sim3.draws(PLAYS, 11), **shape2.draws(PLAYS, 11))
     for label, on in VERSIONS.items():
         rows = []
         for s in kept:
-            knobs = {k: v for k, v in s.items() if k in sim6.KNOBS}
-            o = sim6.run(4, dr, q, knobs, on=on)
+            o = sim6.run(4, dr, q, s, on=on)
             sack, snap = o["sack"], o["quick"].any(1)
             pct = np.percentile(o["time"][sack], (10, 50, 90))
+            after = sack[snap].mean() if snap.any() else np.nan
             rows.append(
-                [100 * sack.mean(), *pct, 100 * snap.mean(), 100 * sack[snap].mean(), 100 * sack[~snap].mean(),
+                [100 * sack.mean(), *pct, 100 * snap.mean(), 100 * after, 100 * sack[~snap].mean(),
                  100 * (o["t_counter"] < o["time"][:, None]).any(1).mean(), 100 * o["pressure"].mean()]
             )
         r = np.array(rows)
