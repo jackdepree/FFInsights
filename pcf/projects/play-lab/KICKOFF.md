@@ -65,6 +65,8 @@ A second session, in its own branch cut from the pocket's, does two things in th
 1. **Expansion, step 3's first piece:** one receiver against one defensive back. It doesn't need the pocket's result.
 2. **Improvement, version 1.3:** the quarterback reacts to a free rusher ([`QB_UNDER_PRESSURE.md`](QB_UNDER_PRESSURE.md)), once version 1.2's final settings and scores are committed.
 
+**Changed 2026-12-30:** version 1.3 is now the shape of the pocket, from the CEO's notes on 1.2's plays ([`POCKET_SHAPE.md`](POCKET_SHAPE.md)). The blitz path and the quarterback's decisions wait behind it.
+
 The pocket's session keeps version 1.2: its scores and 20 plays. Step 2 (the causal exam) comes after.
 
 ## The case against
