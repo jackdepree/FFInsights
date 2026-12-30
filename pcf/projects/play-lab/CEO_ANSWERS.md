@@ -26,3 +26,19 @@ Pasted by the CEO in answer to three questions. **Supplied by the CEO, not measu
 **One conflict, read by Claude:** the text gives 2.8 to 3.2 s "from handoff to crossing the line". With a commit at 2.75 to 3.0 s after the snap, that only fits if it is counted from the snap. The lab uses it that way until the CEO says otherwise.
 
 **Still open:** what a back reads first on an inside run.
+
+## An edge rusher past the quarterback (2026-12-30)
+
+Pasted by the CEO in answer to one question. **Supplied by the CEO, not measured in our data.**
+
+| What the quarterback does | What the rusher does |
+|---|---|
+| Stays or steps up (most common) | Plants his outside foot, turns back to the middle and chases from behind |
+| Rolls out to the rusher's side | Stops going upfield, gets outside him again and forces him back inside |
+| Escapes up the middle, past the line | Turns and sprints after him |
+
+Tackles invite speed rushers past the quarterback's depth, 7 to 9 yards behind the line. After that his rush angle is dead and only effort is left.
+
+## Why running plays broke for 30 yards (Claude, 2026-12-30)
+
+Version 1.3's defense has 7 to 9 men, not 11: the brief asked for a box and one safety. Of 130 runs that got 5 yards deep, 123 went 30 or more. Version 1.4 adds the corners, the slot defender and the receivers. Runs past 5 yards in versions 1 to 1.3 mean nothing, and neither do averages that include them.
