@@ -16,3 +16,5 @@ Game: 2025_w14_PHI_LAC (sealed, later game). Runner: Omarion Hampton, LAC offens
 
 7. Third quarter, 11 minutes, 50 seconds remaining, third down, 2 yards to go. Marion Hampton gets the ball 0.84 seconds after the snap. He passes the line of scrimmage 2.00 seconds after the ball is handed off. The offensive line basically gives him no room to run. Number 75 fails to block the defensive tackle. And Hampton gets stuffed at the line.
 
+8. Third quarter, 9 minutes remaining, 8 seconds remaining, first down, 10 yards to go. Amari Hampton gets the ball 1.03 seconds after the snap. The offensive line completely fails. Number 50 is going unblocked, rushing at Amari Hampton. Hampton gets to the line of scrimmage just as he's being tackled by 94 after 2.26 seconds after the snap.
+
