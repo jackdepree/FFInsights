@@ -6,3 +6,5 @@ Game: 2025_w14_PHI_LAC (sealed, later game). Runner: Omarion Hampton, LAC offens
 
 2. First quarter, 9 minutes, 30 seconds remaining, first down and goal. Marion Hampton gets the ball 1.08 seconds after the snap. Hampton doesn't pass the line of scrimmage until 2.35 seconds. The offensive line didn't give him too much room to work with. He only gets a 3-yard gain.
 
+3. First quarter, 2 minutes, 40 seconds remaining. Second down, 30 yards to go. Omarion Hampton gets the ball 1.02 seconds after the snap. He gets tackled and touched almost immediately, 1.5 seconds after the snap, about 3 yards behind the line of scrimmage. Number 90 goes unblocked right through the middle of the offensive line and tackles him.
+
