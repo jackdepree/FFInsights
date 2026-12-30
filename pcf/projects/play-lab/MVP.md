@@ -34,3 +34,12 @@
 | A | Line, back's choice of lane, or defenders in the box: which moves a run's yards most? | Yards by box count, 2021-2024 |
 | B | One great lineman or no weak one: which is worth more? | Lineman-out games (stage 5) |
 | C | Does VOE's method find the credit we know is true? (I1880, 35%) | None needed: the truth is known |
+
+## Correction: runs aren't at 1.0 yet (2026-12-30, evening)
+The table above called the running lab ready to use. It isn't.
+- **Its overall numbers were right for the wrong reason.** The back reaches 5 yards on 55 / 10 / 7% of runs against boxes of 6 / 7 / 8; real backs do on 40 / 36 / 31%. Too many in light boxes and too few in heavy ones cancel out.
+- **So experiments A and B are practice runs of the tool, not findings,** the lane result included. A lane is worth too much when one free man nearly always ends the run. They're re-run once each box is right by itself.
+- **The likely missing rule:** a free or beaten defender sometimes doesn't make the play (untraced). A marked dice roll may stand in for it.
+- **The lesson for every lab:** check each group by itself, not only the total or an average slope. Bars ask for each step.
+- **Pass rush:** nine settings frozen as 1.0, but weak: pressure on throws at 2 to 2.5 s is 35% against a real 12%, and five rushers bring less pressure than four.
+- **Coverage (12 players):** five receivers against seven defenders run and throw, but catches are 85% against 67%; go routes run past the deep safety.
