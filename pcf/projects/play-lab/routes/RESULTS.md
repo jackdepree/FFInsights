@@ -58,5 +58,7 @@ Two knobs sit on their floors (the defender's chance of a play, and its reach), 
 ## Next, if it goes on
 A version 2 with rules written first, one change at a time: a man defender who stays attached (turns earlier, or presses), then one underneath defender for the crossing routes, then a passer who waits. The held-back numbers are still fresh for it.
 
+From the CEO for a version 2 (2026-12-30; supplied by them, not measured in our data): a corner looks for the ball only once hip to hip with the receiver; if he trails, he never looks and plays the hands.
+
 ## Run it
 From `pcf/projects/play-lab/routes` with `PCF_DATA_DIR` set and `PYTHONPATH=.`: `real.py tune`, `search.py screen`, `search.py refine`, `search.py keep`, `diagnose.py`, `viewer.py`; tests with `pytest test_sim.py`. Outputs go to `data/interim/play_lab_next`.

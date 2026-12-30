@@ -40,3 +40,5 @@ The other five bets in the rules are untested.
 - **Start spots from the CEO.** How a blitzer usually comes may matter more than the path: in the table, only an off-the-edge start gets home.
 
 The quarterback's part was not started.
+
+For a next version, from the CEO (2026-12-30; supplied by them, not measured in our data): blitzing linebackers usually start 4 to 5 yards deep and go at or just before the snap, so 1.2's 4.5 yards stands, but he should have a running start aimed at an open gap. Walked-up middle looks are mostly third and medium or long.

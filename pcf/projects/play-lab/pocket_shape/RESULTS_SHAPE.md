@@ -54,3 +54,23 @@
 1. **A pass set:** from the snap the tackle moves back and out to stay between his man and the quarterback, at kick-slide speed, before any contact.
 2. **A corner that costs something:** a rusher at near top speed cannot turn tightly, so he should slow to turn or be carried past. Run 2's men reach 12 yards deep.
 3. **The CEO's path mix and recovery time,** still being asked.
+
+## Version 1.3b (2026-12-30): a new set of rules ([`RULES_SHAPE2.md`](RULES_SHAPE2.md)), a fail, and a page anyway
+Gate run 1 **fails, 3 of 5** ([`gate2_run1.txt`](gate2_run1.txt)). No second run was used. The 1.3 runs above stand.
+
+| Line | Run 1 | Must be | |
+|---|---|---|---|
+| Blocked edge depth at 2.5 s | 6.5 yd | 4.5 to 8.5 | pass |
+| Width from the center at 2.5 s | 3.9 yd | 3.3 to 6.0 | pass |
+| Distance from the quarterback at 2.5 s | 4.1 yd | 2.5 to 5.5 | pass |
+| Level with or behind him by 4 s | 68% | 25 to 60% | **fail** |
+| Outside men pass him, middle | 3.50 yd behind | 1.5 to 3.5 | **fail** |
+
+- **The pass set did its job:** a blocker gets hold of 100% of outside men by 2.5 s (0% with only path, ride and move).
+- **Missed rushers** (sacks on, [`misses_run1.txt`](misses_run1.txt)): 17% reach him again; middle 0.77 s after the miss. Not tuned to.
+- **A 6-play page was made despite the fail** ([`viewer_shape.html`](viewer_shape.html), rules in [`PAGE_SHAPE.md`](PAGE_SHAPE.md)), **on the strategy chat's word, not the CEO's.** The page doesn't say the gate failed.
+- **Seen on the page, not measured by the gate:** in 2 of the 6 plays the pocket drifts late. In play 5 the quarterback ends about 15 yd sideways and 22 yd back with blockers and rushers carried along; in play 1 about 12 yd back after 6 s. The gate looks at 2.5 s and 4 s and cannot see it. The page zooms out so it is visible. Not fixed, and no count of how often it happens.
+
+**Waiting for the CEO's eye, untested:** a hitch step only for a rusher ridden past (closer to their answer than run 1, which steps up for any wide rusher near his depth); a held man turning 1 yd behind the quarterback instead of 2.5.
+
+**The case against showing it:** three of five passing lines were measured with the throw held and at one moment each; a page can look right for two seconds and wrong after, as plays 1 and 5 may.
