@@ -1,0 +1,6 @@
+   H336 by share: play_action +0.70, screens +0.95, runs -0.28, deep -0.24
+H336, contracts before the season, old: +2.1677 on 336 games
+   H336 by share: play_action +3.04, screens +0.25, runs +0.86, deep +2.09
+H336, contracts before the season, 2024: +0.3379 on 84 games
+   H336 by share: play_action +1.67, screens +0.78, runs +0.40, deep -0.27
+H336, contracts before the season, 2025: +2.3250 on 123 games
