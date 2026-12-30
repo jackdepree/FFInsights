@@ -4,6 +4,8 @@ Yards and seconds. The line of scrimmage is y = 0, the receiver starts at x = 0,
 middle of the field. Every die is drawn up front (``draws``) and rolled once a play, never once a
 step, so two runs with one thing changed share their luck and the time step doesn't move the odds.
 Movement limits are the pocket's version 1.2 (``../explore/sim3.py``).
+
+Version 2 (RULES_V2.md) is a set of switches passed as ``sw``; with none, version 1 replays exactly.
 """
 
 from __future__ import annotations
@@ -58,6 +60,14 @@ FIXED = dict(
     react_bonus=0.04,  # s of delay per defender reaction point
     read_shift=0.12,  # odds of a good or poor read per point of difference
 )
+# RULES_V2.md step 1
+ATTACH = dict(
+    press=0.35, press_cush=1.2,
+    jam_good=0.30, jam_poor=0.25, hold_good=(0.35, 0.5), hold_neutral=(0.6, 0.25),  # share of top speed, s
+    beaten=(0.3, 1.0),  # s more delay, for this long
+    back=0.5, flip=4.0, hip=(0.5, 0.3), gain=6.0,
+    hip_near=1.5, hip_behind=0.5,  # yd: close enough to look for the ball
+)
 TRAITS = ("rq", "rr", "rh", "dq", "dx")  # receiver quickness, route, hands; defender quickness, reaction
 
 
@@ -67,7 +77,10 @@ def draws(n: int, seed: int) -> dict:
     u = {k: g.random(n).astype(F) for k in ("u_t", "u_read", "u_play", "u_pick", "u_drop")}
     z = {k: g.standard_normal(n).astype(F) for k in ("z_cush", "z_x", "z_y")}
     tr = {k: (g.standard_normal(n) * FIXED["trait_sd"]).astype(F) for k in TRAITS}
-    return dict(**u, **z, **tr, inside=g.random(n) < 0.5)
+    out = dict(**u, **z, **tr, inside=g.random(n) < 0.5)
+    g2 = np.random.default_rng([seed, 32])  # version 2's dice, so version 1's don't move
+    out.update({k: g2.random(n).astype(F) for k in ("u_press", "u_jam")})
+    return out
 
 
 def _len(v):
@@ -146,6 +159,7 @@ def run(
     dt: float | None = None,
     change: dict | None = None,
     record: bool = False,
+    sw: frozenset = frozenset(),
 ) -> dict:
     """Play len(dr['u_t']) throws to one route.
 
@@ -188,6 +202,18 @@ def run(
 
     cush = np.clip(cushion + f["cushion_sd"] * dr["z_cush"], 1.0, 10.0) + change.get("cushion", 0)
     lev = np.where(dr["inside"], 0.7, -0.7).astype(F)
+    a = ATTACH
+    attach = man and "attach" in sw
+    press = jam_good = jam_mid = jam_poor = np.zeros(n, bool)
+    if attach:
+        press = dr["u_press"] < a["press"]
+        cush = np.where(press, a["press_cush"], cush)
+        jedge = f["read_shift"] * (tr["dq"] - tr["rq"])
+        jam_good = press & (dr["u_jam"] < np.clip(a["jam_good"] + jedge, 0.02, 0.9))
+        jam_poor = press & (dr["u_jam"] > 1 - np.clip(a["jam_poor"] - jedge, 0.02, 0.9))
+        jam_mid = press & ~jam_good & ~jam_poor
+    hip = np.zeros(n, bool)
+    looked = np.zeros(n, bool)
     pr, vr = np.zeros((n, 2), F), np.zeros((n, 2), F)
     pd = np.stack([lev, np.maximum(cush, 0.9).astype(F)], -1)
     vd = np.zeros((n, 2), F)
@@ -246,6 +272,8 @@ def run(
         # ---- the defender: what he thinks the receiver is doing ----
         since = t - t_break
         lag = np.where((since >= 0) & (since < 0.8), lag_break, base)
+        if attach and t < a["beaten"][1]:
+            lag = lag + np.where(jam_poor, a["beaten"][0], 0)
         back_to = np.clip(s - lag / dt, 0, s)
         lo = np.floor(back_to).astype(int)
         hi = np.minimum(lo + 1, s)
@@ -260,14 +288,17 @@ def run(
             sees_ball = thrown & (vd[:, 1] < 0.6 * f["top"])  # not with his back to the throw
         if man:
             broken = (np.abs(v_old[:, 0]) > np.abs(v_old[:, 1])) | ((v_old[:, 1] < 1.0) & (t > 0.8))
-            turned |= (pd[:, 1] - seen[:, 1] < f["flip"]) | broken
+            turned |= (pd[:, 1] - seen[:, 1] < (a["flip"] if attach else f["flip"])) | broken
             goal = seen + np.stack([lev, np.where(turned, 0.4, cush)], -1).astype(F)
             chase = _cap(v_old + (goal - pd) * 3.0, top)
+            if attach:  # at their hip, on the side he lined up
+                spot_h = seen + np.stack([np.sign(lev) * a["hip"][0], np.full(n, a["hip"][1], F)], -1)
+                chase = _cap(v_old + (spot_h - pd) * a["gain"], top)
             # backpedalling: keeps his side of the man and gives ground no faster than he must
             give = np.stack(
                 [(seen[:, 0] + lev - pd[:, 0]) * 2.0, np.clip(v_old[:, 1] * 0.8, 0, top)], -1
             )
-            want_d = np.where(turned[:, None], chase, _cap(give, top * f["back"]))
+            want_d = np.where(turned[:, None], chase, _cap(give, top * (a["back"] if attach else f["back"])))
         else:  # zone: stay on top of him to a landmark, eyes on the quarterback
             land = np.maximum(cush + 4.0, 10.0)
             goal = np.stack([seen[:, 0] * 0.6 + lev, np.maximum(land, seen[:, 1] + 3.0)], -1)
@@ -275,10 +306,24 @@ def run(
             want_d = (goal - pd) * 1.5
             want_d = np.where(turned[:, None], _cap(want_d + v_old, top), _cap(want_d, top * f["back"]))
         drive = _cap((ball - pd) / left[:, None], top)
+        if attach:  # they look back only hip to hip; trailing, they run at the man (the CEO)
+            first = sees_ball & ~looked
+            if first.any():
+                gap = pd - pr
+                behind = -(gap * vr).sum(-1) / (_len(vr) + 1e-6)
+                hip = np.where(first, (_len(gap) <= a["hip_near"]) & (behind <= a["hip_behind"]), hip)
+                looked = looked | first
+            drive = np.where(hip[:, None], drive, _cap(v_old + (seen - pd) * a["gain"], top))
         want_d = np.where(sees_ball[:, None], drive, want_d).astype(F)
         if change.get("no_defender"):
             want_d = np.zeros_like(want_d)
             pd = np.full_like(pd, 500)
+
+        r_top = top
+        if attach:  # the jam
+            r_top = np.where(jam_good & (t < a["hold_good"][1]), top * a["hold_good"][0], r_top)
+            r_top = np.where(jam_mid & (t < a["hold_neutral"][1]), top * a["hold_neutral"][0], r_top).astype(F)
+            want_r = _cap(want_r, r_top)
 
         new_r = _accelerate(vr, want_r, r_burst, r_brake, dt)
         new_d = _accelerate(vd, want_d, d_burst, d_brake, dt)
@@ -298,7 +343,7 @@ def run(
         new_r = new_r - nrm * (over * share)[:, None]
         new_d = new_d + nrm * (over * (1 - share))[:, None]
 
-        new_r = _cap(vr + _cap(new_r - vr, f["jolt"] * dt), top).astype(F)
+        new_r = _cap(vr + _cap(new_r - vr, f["jolt"] * dt), r_top).astype(F)
         new_d = _cap(vd + _cap(new_d - vd, f["jolt"] * dt), top).astype(F)
         new_r[done], new_d[done] = 0, 0
         vr_old = np.where(done[:, None], 0, vr)
@@ -308,24 +353,27 @@ def run(
         pd = pd + (vd_old + new_d) * F(dt / 2)
         vr, vd = new_r, new_d
 
-    return dict(**_catch(end["pr"], end["pd"], ball, dr, tr, K, change), spot=ball, air=ball[:, 1],
+    looks = hip if attach else np.ones(n, bool)
+    extra = dict(press=press, jam_good=jam_good, jam_poor=jam_poor, hip=hip) if attach else {}
+    return dict(**_catch(end["pr"], end["pd"], ball, dr, tr, K, change, looks), **extra, spot=ball, air=ball[:, 1],
                 T=T_throw, t_arr=t_arr, cushion=cush, t_break=t_break, good=good, poor=poor,
                 **({"frames": frames} if record else {}))
 
 
-def _catch(pr, pd, ball, dr, tr, K, change) -> dict:
+def _catch(pr, pd, ball, dr, tr, K, change, looks) -> dict:
     """What happens when the ball arrives."""
     f = FIXED
     d_r, d_d, sep = _len(ball - pr), _len(ball - pd), _len(pr - pd)
     catchable = d_r <= f["catch"]
-    near = np.where(catchable, np.minimum(d_d, sep), d_d)
+    # one who never looked can only play the hands, so only their distance to the receiver counts
+    near = np.where(catchable, np.where(looks, np.minimum(d_d, sep), sep), d_d)
     close = np.clip(1 - np.maximum(near - f["body"], 0) / K["reach"], 0, 1)
     p_play = np.clip(K["pbu"] * close * np.exp(-0.2 * tr["rh"] * catchable), 0, 1)
     # an uncatchable ball is only the defender's if he can reach it
-    p_play = np.where(catchable | (d_d <= f["catch"]), p_play, 0)
+    p_play = np.where(catchable | ((d_d <= f["catch"]) & looks), p_play, 0)
     play = dr["u_play"] < p_play
     in_front = d_d < d_r
-    pick = play & (dr["u_pick"] < np.clip(K["pick"] * np.where(in_front, 1.5, 0.5), 0, 1))
+    pick = play & looks & (dr["u_pick"] < np.clip(K["pick"] * np.where(in_front, 1.5, 0.5), 0, 1))
     drop = dr["u_drop"] < f["drop"] * np.exp(-0.5 * tr["rh"])
     complete = catchable & ~play & ~drop
     return dict(complete=complete, pick=pick, broken_up=play & ~pick, dropped=catchable & ~play & drop,
