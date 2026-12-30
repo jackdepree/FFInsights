@@ -1,0 +1,20 @@
+plays counted: all
+screen: 500 settings, 219s, closest worst miss 4.29 bars, fit 0
+refine: 400 settings, 473s, closest worst miss 5.10 bars, fit 0
+keep: 40 settings, 245s, closest worst miss 4.78 bars, fit 0
+kept 0 | closest knobs {'err': 1.45, 'react': 0.29, 'bite': 0.32, 'pbu': 0.26, 'reach': 1.29, 'pick': 0.07}
+number          real   lab   miss in bars
+hitch_complete   67.0  65.4    1.3
+hitch_pick        1.5   0.7    2.1
+hitch_pbu        13.0  11.1    1.9
+out_complete     72.8  78.8    4.8
+out_pick          1.0   0.4    1.5
+out_pbu           6.5  10.9    4.3
+slant_complete   62.4  67.5    3.4
+slant_pick        2.2   0.8    3.0
+slant_pbu        16.8  13.0    3.4
+drag_complete    66.0  57.8    4.7
+drag_pick         1.8   0.5    2.6
+drag_pbu          9.6   7.0    2.2
+worst miss 4.78
+slant minus quick out breakups +2.1 points (real +10.3)

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play lab: receiver against coverage</title>
+<style>
+  :root { --bg:#f4f4f2; --ink:#1c1c1c; --sub:#5d5d5d; --card:#fff; --line:#d6d6d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17181a; --ink:#ececec; --sub:#a5a5a5; --card:#222427; --line:#3a3d42; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p { margin:4px 0; }
+  .sub { color:var(--sub); font-size:13px; }
+  canvas { width:100%; min-width:280px; margin-left:auto; margin-right:auto; display:block; background:#2f6b3a; border-radius:8px; margin-top:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+  button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
+  button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
+  input[type=range] { width:100%; }
+  textarea { width:100%; min-height:60px; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); margin-top:8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:8px; }
+  .card ul { margin:4px 0 0; padding-left:18px; }
+  .q { margin-top:12px; font-weight:600; }
+  #clock { font-variant-numeric:tabular-nums; font-weight:600; min-width:76px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Play lab: receiver against man coverage</h1>
+  <p class="sub"><strong>The lab does not match real football yet</strong>; these are its closest plays. Six plays: a drag and a press play were asked for, the rest drawn at real shares. Invented players, our own rules. Tap what you see; skipping is fine. Answers are saved in this browser.</p>
+  <div class="row">
+    <button id="prev">&#9664; Play</button>
+    <strong id="title"></strong>
+    <button id="next">Play &#9654;</button>
+  </div>
+  <canvas id="field" aria-label="The play, seen from above"></canvas>
+  <input type="range" id="scrub" min="0" value="0" aria-label="Time in the play">
+  <div class="row">
+    <button id="toggle">Pause</button>
+    <button id="back">Step &minus;</button>
+    <button id="fwd">Step +</button>
+    <button class="speed on" data-s="1">1&times;</button>
+    <button class="speed" data-s="0.5">&frac12;&times;</button>
+    <button class="speed" data-s="0.2">&frac15;&times;</button>
+    <span id="clock"></span>
+  </div>
+  <p class="sub">White W: receiver. Orange D: the man defender. Orange LB: a free linebacker, when there is one. Yellow: the ball (thrown from the quarterback, off the picture). The cross is where it comes down. Thick blue line: line of scrimmage; white line: sideline; grid lines 1 yard.</p>
+  <div class="card"><strong id="outcome"></strong><ul id="caption"></ul></div>
+  <div id="questions"></div>
+  <textarea id="notes" placeholder="What looked wrong? Plain words."></textarea>
+  <div class="row"><button id="copy">Copy all answers</button><span class="sub" id="copied"></span></div>
+  <textarea id="dump" hidden readonly></textarea>
+</main>
+<script>
+const DATA = {"build":"routes-v2.1","step":0.025,"qb":[14.0,-7.0],"sideline":-9.0,"plays":[{"name":"drag vs press man","frames":[[0,0,70,120],[0,0,70,120],[0,1,70,119],[0,2,70,118],[0,4,70,116],[0,6,70,114],[0,9,70,112],[0,12,70,109],[0,16,70,105],[0,20,70,102],[0,24,70,97],[-1,29,71,93],[-1,34,71,89],[-2,39,72,84],[-4,44,73,79],[-5,50,73,74],[-6,56,73,69],[-7,63,73,64],[-7,71,72,59],[-8,79,72,56],[-9,87,72,53],[-10,96,71,50],[-10,105,71,48],[-11,115,71,47],[-11,125,71,46],[-12,136,71,46],[-12,147,70,47],[-12,159,70,48],[-12,171,70,49],[-12,184,70,51],[-11,197,70,53],[-10,210,70,56],[-9,224,69,59],[-8,237,69,63],[-6,250,69,67],[-3,262,68,72],[0,274,68,77],[4,286,67,82],[8,297,67,88],[13,308,66,94],[18,319,66,101],[24,329,65,108],[31,339,65,116],[38,348,64,124],[45,358,64,133],[53,366,64,142],[61,375,64,151],[70,383,64,161],[79,391,64,171],[88,399,65,182],[98,407,66,193],[108,414,67,204],[119,421,69,216],[130,427,71,228],[141,434,73,240],[153,440,76,253],[165,445,78,266],[178,451,82,279],[191,456,85,292],[205,461,90,306],[218,466,94,319],[233,470,99,333],[247,474,105,347],[262,478,111,360],[278,482,117,374],[294,485,124,388],[310,488,131,402],[327,491,139,416],[344,493,147,430],[361,495,156,444],[379,497,165,457],[397,499,174,471],[416,500,184,484],[435,501,195,498],[455,502,205,511],[474,502,217,523],[494,503,228,536],[514,504,240,548],[534,504,252,560],[553,505,265,572],[573,505,278,583],[593,506,291,595],[613,506,305,605],[632,507,319,616],[652,508,333,626],[672,508,348,636],[691,509,363,645],[711,509,378,654],[731,510,393,663],[751,511,409,671],[770,511,425,679],[790,512,441,687],[810,512,458,694],[830,513,474,701],[849,514,491,708],[869,514,509,714],[889,515,526,720],[908,515,544,725],[928,516,562,730],[948,517,580,735],[968,517,598,739],[987,518,617,743],[1007,518,636,746],[1027,519,655,749],[1047,520,674,752],[1066,520,694,754],[1086,521,713,755],[1106,521,733,757],[1126,522,753,758],[1147,523,774,759],[1169,524,795,759],[1191,524,816,759],[1213,525,837,758],[1236,526,858,757],[1259,528,880,756],[1283,529,902,754],[1308,530,924,752],[1332,531,946,750],[1358,533,968,747],[1383,534,991,743]],"ball":[15.39,5.45],"box":[-9.5,17.9,-2.5,10.1],"throw":2.4,"arrive":2.96,"caption":["Route: drag. Coverage: man, press, nobody underneath.","Cushion at the snap: 1.2 yd, shaded inside. Jam: lost by the defender.","Ball thrown at 2.4 s, arrives at 3.0 s, 5 yd downfield.","At 2.7 s the defender can see the ball and turns to play it.","Gap to the nearest defender as the ball arrives: 4.4 yd. Ball 1.7 yd from the receiver."],"outcome":"Out of reach. Gap 4.4 yd.","end":"OUT OF REACH"},{"name":"go vs press man","frames":[[0,0,70,120],[0,0,70,120],[0,1,70,119],[0,2,70,118],[0,4,70,116],[0,6,70,114],[0,8,70,112],[0,11,70,109],[0,15,70,105],[0,19,70,101],[0,23,70,97],[-1,27,71,93],[-1,32,71,88],[-2,37,72,83],[-3,42,73,78],[-4,47,73,73],[-5,53,73,68],[-6,60,73,63],[-7,67,72,59],[-8,74,72,55],[-9,82,72,52],[-10,90,71,50],[-10,99,71,48],[-11,108,71,47],[-12,118,71,46],[-12,128,71,46],[-13,139,70,47],[-14,150,70,48],[-14,161,70,50],[-15,173,70,52],[-15,186,70,54],[-15,199,70,57],[-16,212,70,60],[-16,226,69,64],[-16,240,69,69],[-17,255,69,73],[-17,270,68,79],[-17,286,68,84],[-17,302,67,90],[-17,319,67,97],[-17,336,66,104],[-17,353,65,111],[-17,371,64,119],[-17,389,63,128],[-17,407,62,137],[-17,424,62,146],[-17,442,61,156],[-17,460,60,166],[-17,478,59,177],[-17,496,58,188],[-17,513,57,200],[-17,531,56,212],[-17,549,56,224],[-17,567,55,237],[-17,585,54,251],[-17,602,53,265],[-17,620,53,279],[-17,638,52,294],[-17,656,51,310],[-17,674,51,326],[-17,691,50,342],[-17,709,50,359],[-17,727,49,376],[-17,745,49,394],[-17,763,48,412],[-17,780,48,430],[-17,798,47,449],[-17,816,47,469],[-17,834,47,489],[-17,852,47,509],[-17,869,46,530],[-17,887,46,552],[-17,905,46,574],[-17,923,46,596],[-17,941,46,619],[-17,958,46,642],[-17,976,46,666],[-17,994,46,690],[-17,1012,46,714],[-17,1030,47,739],[-17,1047,47,765],[-17,1065,47,791],[-17,1083,48,817],[-17,1101,48,843],[-17,1119,48,870],[-17,1136,48,896],[-17,1154,49,922],[-17,1172,49,949],[-17,1190,49,975],[-17,1208,49,1001],[-17,1225,50,1028],[-17,1243,50,1054],[-17,1261,50,1080],[-17,1279,50,1107],[-17,1297,50,1133],[-18,1314,51,1159],[-18,1332,51,1186],[-20,1348,51,1212],[-21,1365,51,1238],[-24,1381,51,1265],[-26,1397,51,1291],[-29,1413,51,1317],[-31,1429,52,1343],[-33,1445,52,1370],[-36,1461,52,1396],[-38,1476,52,1422],[-41,1492,51,1448],[-43,1508,50,1474],[-46,1524,48,1499],[-48,1540,46,1525],[-51,1556,43,1550],[-53,1572,39,1574],[-56,1588,35,1598],[-58,1604,31,1622],[-61,1620,27,1645],[-63,1635,22,1668],[-66,1651,18,1689],[-68,1667,13,1711],[-71,1683,9,1731],[-73,1699,4,1751],[-76,1715,0,1771],[-78,1731,-5,1789],[-81,1747,-9,1808],[-83,1763,-13,1825],[-85,1779,-17,1842],[-88,1794,-22,1859],[-90,1810,-27,1875],[-93,1826,-32,1890],[-95,1842,-37,1905],[-98,1858,-43,1919],[-101,1874,-49,1932],[-104,1889,-55,1945],[-108,1903,-61,1958],[-113,1916,-68,1970],[-119,1928,-74,1981],[-126,1939,-81,1992],[-133,1949,-88,2002],[-140,1959,-96,2012],[-147,1969,-103,2022],[-155,1979,-110,2032],[-162,1990,-117,2043],[-169,2000,-124,2053],[-177,2010,-131,2063]],"ball":[-1.29,20.6],"box":[-9.5,8.5,-2.5,23.1],"throw":2.1,"arrive":3.54,"caption":["Route: go. Coverage: man, press, nobody underneath.","Cushion at the snap: 1.2 yd, shaded inside. Jam: lost by the defender.","Ball thrown at 2.1 s, arrives at 3.5 s, 21 yd downfield.","At 3.0 s the defender can see the ball and turns to play it.","Gap to the nearest defender as the ball arrives: 0.7 yd. Ball 0.7 yd from the receiver."],"outcome":"Caught. Gap 0.7 yd.","end":"CAUGHT"},{"name":"go vs press man","frames":[[0,0,70,120],[0,0,70,120],[0,1,70,119],[0,2,70,118],[0,4,70,116],[0,6,70,114],[0,8,70,112],[0,11,70,109],[0,14,70,106],[0,18,70,102],[0,22,70,98],[0,26,70,94],[-1,31,71,89],[-2,35,71,85],[-3,40,71,81],[-3,46,72,78],[-4,52,72,75],[-5,58,72,73],[-6,65,72,72],[-6,72,72,71],[-7,80,71,70],[-8,88,71,71],[-8,96,71,72],[-9,105,71,73],[-10,115,71,74],[-10,125,70,76],[-11,135,70,79],[-11,146,69,82],[-12,157,68,85],[-12,169,68,89],[-12,181,67,93],[-13,193,66,98],[-13,206,66,103],[-13,219,65,109],[-14,233,64,115],[-14,248,63,121],[-14,262,62,128],[-14,277,61,136],[-14,293,61,144],[-14,309,60,152],[-15,326,59,161],[-15,342,58,170],[-15,360,57,179],[-15,377,56,189],[-15,395,55,200],[-15,413,55,211],[-15,431,54,222],[-15,449,53,234],[-15,466,52,246],[-15,484,51,259],[-15,502,51,272],[-15,520,50,285],[-15,538,49,299],[-15,556,49,314],[-15,573,48,329],[-15,591,48,344],[-15,609,47,360],[-15,627,47,376],[-15,645,46,393],[-15,662,46,410],[-15,680,46,427],[-15,698,45,445],[-15,716,45,463],[-15,734,45,482],[-15,751,45,502],[-15,769,45,521],[-15,787,45,541],[-15,805,45,562],[-15,823,45,583],[-15,840,45,604],[-15,858,45,626],[-15,876,45,649],[-15,894,46,672],[-15,912,46,695],[-15,929,46,718],[-15,947,47,743],[-15,965,47,767],[-15,983,48,792],[-15,1001,48,817],[-15,1018,49,843],[-15,1036,49,870],[-15,1054,50,896],[-15,1072,50,922],[-15,1090,51,948],[-15,1107,51,975],[-15,1125,52,1001],[-15,1143,52,1027],[-15,1161,52,1054],[-15,1179,53,1080],[-15,1196,53,1106],[-15,1214,53,1133],[-15,1232,54,1159],[-15,1250,54,1185],[-15,1268,55,1210],[-15,1285,56,1236],[-15,1303,56,1262],[-16,1320,57,1288],[-17,1337,57,1314],[-19,1354,56,1339],[-21,1371,56,1364],[-23,1387,56,1388],[-26,1403,56,1412],[-29,1419,56,1435],[-31,1436,56,1458],[-34,1452,56,1479],[-36,1468,55,1501],[-39,1484,55,1522],[-42,1500,54,1542],[-44,1517,52,1562],[-47,1533,51,1582],[-49,1549,48,1601],[-52,1565,46,1620],[-54,1582,43,1638],[-57,1598,39,1656],[-60,1614,36,1673],[-62,1630,32,1690],[-65,1647,27,1707],[-67,1663,22,1722],[-70,1679,18,1738],[-72,1695,13,1753],[-75,1712,8,1767],[-78,1728,3,1781],[-80,1744,-1,1795],[-83,1760,-6,1809],[-85,1777,-11,1823],[-88,1793,-16,1837],[-91,1809,-21,1851],[-94,1825,-28,1865],[-98,1840,-34,1878],[-103,1855,-41,1892],[-108,1869,-48,1906],[-115,1883,-55,1919],[-122,1897,-63,1932],[-129,1910,-70,1946],[-136,1924,-77,1959],[-144,1937,-84,1973],[-151,1951,-91,1986],[-158,1964,-99,2000],[-165,1977,-106,2013],[-172,1991,-113,2027],[-180,2004,-120,2040],[-187,2018,-127,2054],[-194,2031,-134,2067]],"ball":[-1.3,20.59],"box":[-9.5,8.5,-2.5,23.2],"throw":2.1,"arrive":3.53,"caption":["Route: go. Coverage: man, press, nobody underneath.","Cushion at the snap: 1.2 yd, shaded inside. Jam: even.","Ball thrown at 2.1 s, arrives at 3.5 s, 21 yd downfield.","At 3.0 s the defender can see the ball and turns to play it.","Gap to the nearest defender as the ball arrives: 0.7 yd. Ball 0.7 yd from the receiver."],"outcome":"Broken up. Gap 0.7 yd.","end":"BROKEN UP"},{"name":"hitch vs off man","frames":[[0,0,70,726],[0,0,70,726],[0,1,70,726],[0,2,70,726],[0,4,70,726],[0,6,70,726],[0,8,70,726],[0,11,70,726],[0,15,70,726],[0,19,70,726],[0,23,70,726],[0,28,70,726],[0,33,70,726],[0,39,70,726],[0,45,70,726],[0,52,70,727],[0,59,70,729],[0,66,70,730],[0,74,70,732],[0,83,70,734],[0,92,70,737],[0,101,70,740],[0,111,70,744],[0,122,70,747],[0,132,70,752],[0,144,70,756],[0,155,70,761],[0,167,70,766],[0,180,70,772],[0,193,70,778],[0,207,70,784],[0,221,70,791],[0,235,70,798],[0,250,70,805],[0,266,70,813],[0,281,70,822],[0,298,70,830],[0,314,70,839],[0,332,70,848],[0,349,70,858],[0,368,70,868],[0,386,70,878],[0,405,70,889],[0,425,70,900],[0,444,70,912],[0,463,70,924],[0,481,70,936],[0,499,70,949],[0,516,70,962],[0,532,70,975],[0,548,70,988],[0,563,70,1001],[0,577,70,1014],[0,591,70,1027],[0,604,70,1041],[0,617,70,1053],[0,629,70,1066],[0,641,70,1077],[0,651,70,1088],[0,662,70,1098],[0,671,70,1108],[0,680,70,1117],[-1,689,70,1125],[-1,696,70,1132],[-1,704,70,1139],[-2,710,70,1146],[-2,716,70,1151],[-3,722,70,1156],[-3,726,70,1160],[-4,730,70,1164],[-4,734,70,1167],[-5,737,70,1169],[-6,739,70,1171],[-7,741,70,1172],[-7,742,70,1172],[-8,743,70,1173],[-9,742,70,1173],[-10,742,70,1175],[-11,741,70,1176],[-12,739,70,1178],[-12,737,70,1180],[-13,735,70,1181],[-14,732,70,1181],[-15,728,70,1181],[-16,724,70,1180],[-17,720,70,1179],[-18,715,70,1177],[-19,710,70,1175],[-19,704,70,1172],[-20,698,70,1168],[-21,691,70,1165],[-22,684,70,1160],[-23,677,70,1156],[-23,669,70,1150],[-24,660,70,1144],[-24,652,70,1138],[-25,644,69,1131],[-25,636,69,1124],[-26,629,69,1116],[-26,622,69,1108],[-26,615,68,1099],[-27,608,68,1090],[-27,602,67,1080],[-27,597,67,1070],[-28,591,66,1059],[-28,586,66,1048],[-28,581,65,1036],[-29,577,64,1024],[-29,572,64,1011],[-29,568,63,998],[-29,565,62,985],[-29,562,62,970],[-30,559,61,956],[-30,556,60,941],[-30,554,59,925],[-30,552,58,909],[-30,549,57,892],[-29,546,56,875],[-29,543,56,857],[-28,539,55,839],[-28,535,54,821],[-27,530,53,801],[-26,525,52,782],[-25,519,51,762],[-23,513,51,742],[-22,506,51,722],[-20,499,51,702],[-19,492,52,682],[-17,484,52,662],[-15,476,53,642],[-12,467,55,622],[-10,458,56,602],[-8,448,58,583],[-5,438,59,563],[-2,428,62,543],[1,417,64,523],[4,406,66,504],[7,394,69,484],[11,382,72,464],[14,369,75,445]],"ball":[0.75,1.93],"box":[-9.5,8.5,-2.5,14.3],"throw":2.6,"arrive":3.47,"caption":["Route: hitch. Coverage: man, off, nobody underneath.","Cushion at the snap: 7.3 yd, shaded inside.","Ball thrown at 2.6 s, arrives at 3.5 s, 2 yd downfield.","At 3.0 s the defender can see the ball and turns to play it.","Gap to the nearest defender as the ball arrives: 1.0 yd. Ball 1.9 yd from the receiver."],"outcome":"Out of reach. Gap 1.0 yd.","end":"OUT OF REACH"},{"name":"quick out vs off man","frames":[[0,0,70,788,900,209],[0,0,70,788,900,209],[0,1,70,788,900,209],[0,2,70,788,900,209],[0,3,70,788,900,209],[0,5,70,788,900,209],[0,7,70,788,900,209],[0,10,70,788,900,209],[0,13,70,788,900,209],[0,16,70,788,900,209],[0,20,70,788,900,209],[0,24,70,788,900,209],[0,29,70,788,900,209],[0,34,70,788,900,209],[0,39,70,788,900,209],[0,45,70,789,900,209],[0,51,70,790,900,209],[0,58,70,792,900,209],[0,65,70,794,900,209],[0,72,70,796,900,209],[0,80,70,798,900,209],[0,88,70,801,900,209],[0,97,70,804,900,209],[0,106,70,807,900,209],[0,115,70,811,900,209],[0,125,70,815,900,209],[0,134,70,820,900,209],[0,143,70,824,900,209],[0,153,70,829,900,209],[0,162,70,835,900,209],[0,172,70,840,900,209],[0,181,70,846,900,209],[0,190,70,852,900,209],[0,200,70,859,900,209],[0,209,70,866,900,209],[0,219,70,873,900,209],[0,228,70,881,900,209],[0,237,70,888,900,209],[0,247,70,896,900,209],[0,256,70,903,900,209],[0,265,70,910,900,209],[-1,274,70,917,900,209],[-2,283,70,923,900,209],[-3,291,70,928,900,209],[-5,298,70,933,900,209],[-7,306,70,937,900,209],[-9,313,70,942,900,209],[-12,319,70,946,900,209],[-15,325,70,951,900,209],[-19,331,70,957,900,209],[-23,337,70,962,900,209],[-27,342,70,968,900,209],[-32,346,70,975,900,209],[-37,351,70,981,900,209],[-42,355,70,988,900,209],[-48,358,70,996,900,209],[-54,362,70,1003,900,209],[-60,365,70,1011,900,209],[-66,368,70,1018,900,209],[-73,371,70,1026,900,209],[-80,373,70,1033,900,209],[-87,375,70,1041,900,209],[-95,377,70,1048,900,209],[-103,378,70,1056,900,209],[-111,380,70,1063,900,209],[-120,381,70,1071,900,209],[-128,381,70,1078,900,209],[-137,382,70,1086,900,209],[-147,382,70,1093,900,209],[-156,382,70,1101,900,209],[-165,382,70,1108,900,209],[-175,382,70,1116,900,209],[-184,382,70,1123,900,209],[-193,382,69,1130,900,209],[-203,382,68,1136,900,209],[-212,382,67,1142,900,209],[-222,382,66,1147,899,209],[-233,382,64,1151,898,210],[-244,382,63,1155,896,210],[-255,383,61,1158,894,210],[-266,383,59,1161,892,210],[-278,384,57,1163,889,211],[-291,384,55,1164,886,211],[-303,385,52,1165,882,212],[-316,386,50,1165,878,212],[-330,386,47,1165,873,213],[-344,387,44,1165,868,214],[-358,388,40,1164,862,214],[-373,389,36,1162,856,215],[-388,390,32,1161,850,216],[-403,392,28,1159,843,217],[-419,393,24,1156,835,218],[-436,394,19,1154,827,219],[-452,396,14,1150,819,220],[-469,397,8,1147,810,221],[-486,399,3,1143,801,222],[-504,400,-3,1139,792,224],[-521,402,-10,1134,781,225],[-538,403,-16,1129,771,226],[-555,405,-23,1124,760,228],[-573,406,-30,1118,749,229],[-590,408,-37,1111,737,231],[-607,409,-45,1105,724,232],[-624,411,-53,1098,712,234],[-641,412,-61,1091,698,236]],"ball":[-6.32,4.11],"box":[-9.5,11.5,-2.5,14.2],"throw":1.6,"arrive":2.59,"caption":["Route: quick out. Coverage: man, off, with a free linebacker underneath.","Cushion at the snap: 7.9 yd, shaded inside.","Ball thrown at 1.6 s, arrives at 2.6 s, 4 yd downfield.","At 2.1 s the defender can see the ball and turns to play it.","Gap to the nearest defender as the ball arrives: 8.9 yd. Ball 0.0 yd from the receiver."],"outcome":"Caught. Gap 8.9 yd.","end":"CAUGHT"},{"name":"slant vs off man","frames":[[0,0,70,661],[0,0,70,661],[0,1,70,661],[0,2,70,661],[0,4,70,661],[0,6,70,661],[0,8,70,661],[0,11,70,661],[0,14,70,661],[0,18,70,661],[0,23,70,661],[0,27,70,661],[0,33,70,661],[0,38,70,661],[0,44,70,662],[0,51,70,662],[0,58,70,663],[0,65,70,665],[0,73,70,666],[0,82,70,668],[0,90,70,671],[0,99,70,674],[0,109,70,677],[0,118,70,680],[0,127,70,684],[0,136,70,688],[0,146,70,693],[0,155,70,698],[0,164,70,703],[0,173,70,709],[0,182,70,715],[0,192,70,721],[0,201,70,728],[0,210,70,735],[0,219,70,742],[0,228,70,750],[0,238,70,757],[0,247,70,764],[0,256,70,772],[0,265,70,779],[0,274,70,787],[0,284,70,794],[0,293,70,801],[0,302,70,809],[0,311,70,816],[1,320,70,823],[2,329,70,831],[4,337,70,838],[7,345,70,845],[10,353,70,853],[14,361,70,860],[17,369,70,868],[22,376,70,875],[27,383,70,882],[32,390,70,890],[37,397,70,897],[44,404,70,904],[50,410,70,912],[56,417,71,919],[63,423,72,926],[69,430,73,932],[76,436,75,939],[82,443,77,945],[89,449,79,951],[96,456,82,957],[102,462,85,963],[109,469,88,968],[115,476,91,972],[122,482,95,976],[128,489,98,980],[135,495,101,982],[141,502,105,984],[148,508,108,986],[154,515,112,987],[161,521,116,987],[167,528,120,987],[174,534,124,986],[180,541,129,985],[187,547,133,984],[193,554,137,982],[200,560,142,980],[206,567,147,977],[213,573,152,974],[219,580,157,971],[226,586,162,967],[232,593,168,962],[239,599,173,957],[245,606,179,952],[252,612,185,947],[258,619,191,940],[265,625,198,934],[271,632,205,927],[277,639,212,920],[283,646,219,913],[289,654,226,906],[294,661,234,899],[299,669,241,894],[304,677,248,889],[308,686,255,885],[313,694,261,882],[317,702,268,879],[322,710,275,876],[326,718,281,873],[330,725,288,871],[335,732,295,869],[339,738,301,866],[344,744,307,864],[349,750,314,863],[353,755,320,861],[358,760,326,860],[363,765,333,858],[368,770,339,858],[373,774,345,857],[378,778,350,856]],"ball":[3.52,8.38],"box":[-9.5,8.5,-2.5,12.4],"throw":2.0,"arrive":2.81,"caption":["Route: slant. Coverage: man, off, nobody underneath.","Cushion at the snap: 6.6 yd, shaded inside.","Ball thrown at 2.0 s, arrives at 2.8 s, 8 yd downfield.","At 2.3 s the defender can see the ball and turns to play it.","Gap to the nearest defender as the ball arrives: 0.9 yd. Ball 0.7 yd from the receiver."],"outcome":"Caught. Gap 0.9 yd.","end":"CAUGHT"}]};
+const QUESTIONS = [
+  ["believable", "Believable?", ["yes", "unsure", "no"], "believable"],
+  ["coverage", "Was the coverage right?", ["too loose", "right", "too tight"], "coverage"],
+  ["speed", "Did the receiver run the route at the right speed?", ["too slow", "right", "too fast"], "route speed"],
+  ["turn", "When did the defender turn for the ball?", ["too early", "right", "too late", "should not have"], "turn for ball"],
+  ["ball", "Was the throw right?", ["too early", "right", "too late", "bad spot"], "throw"],
+  ["result", "Is the result what should happen there?", ["yes", "unsure", "no"], "result"],
+  ["worst", "What looks worst?", ["release", "defender", "linebacker", "route", "throw", "nothing"], "worst"],
+];
+const KEY = "playlab-routes-" + DATA.build;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const cv = $("field"), ctx = cv.getContext("2d");
+let p = 0, t = 0, playing = true, speed = 1, last = null, hold = 0, view = null;
+const play = () => DATA.plays[p];
+const nFrames = () => play().frames.length;
+
+// fit the picture to the play, same scale both ways
+function size() {
+  const [x0, x1, y0, y1] = play().box, w = cv.clientWidth, r = window.devicePixelRatio || 1;
+  const s = Math.min(w / (x1 - x0), Math.max(320, window.innerHeight * 0.62) / (y1 - y0));
+  const h = (y1 - y0) * s, pad = (w - (x1 - x0) * s) / 2;
+  view = { s, w, h, X: x => pad + (x - x0) * s, Y: y => (y1 - y) * s, x0: x0 - pad / s, x1: x1 + pad / s, y0, y1 };
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + "px";
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  draw();
+}
+function draw() {
+  const pl = play(), { s, w, h, X, Y, x0, x1, y0, y1 } = view;
+  const i = Math.min(Math.floor(t), nFrames() - 1), j = Math.min(i + 1, nFrames() - 1), a = t - i;
+  const f = pl.frames[i], g = pl.frames[j];
+  const at = k => [(f[k] + (g[k] - f[k]) * a) / 100, (f[k + 1] + (g[k + 1] - f[k + 1]) * a) / 100];
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineWidth = 1;
+  const every = s < 9 ? 5 : 1;
+  for (let y = Math.ceil(y0); y <= y1; y += 1) {
+    if (y % every) continue;
+    ctx.strokeStyle = y % 5 === 0 ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.12)";
+    ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(w, Y(y)); ctx.stroke();
+  }
+  for (let x = Math.ceil(x0); x <= x1; x += 1) {
+    if (x % every) continue;
+    ctx.strokeStyle = "rgba(255,255,255,.08)";
+    ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), h); ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "11px system-ui"; ctx.textAlign = "right";
+  for (let y = 0; y <= y1; y += 5) ctx.fillText(y === 0 ? "line" : "+" + y + " yd", w - 4, Y(y) - 3);
+  ctx.strokeStyle = "#7db4ff"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(w, Y(0)); ctx.stroke();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(X(DATA.sideline), 0); ctx.lineTo(X(DATA.sideline), h); ctx.stroke();
+
+  // trails
+  for (const [k, col] of [[0, "rgba(245,245,245,.45)"], [2, "rgba(242,140,40,.55)"]]) {
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
+    for (let n = 0; n <= i; n++) ctx[n ? "lineTo" : "moveTo"](X(pl.frames[n][k] / 100), Y(pl.frames[n][k + 1] / 100));
+    ctx.stroke();
+  }
+  const [bx, by] = pl.ball;
+  ctx.strokeStyle = "#ffe84a"; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.moveTo(X(bx) - 5, Y(by) - 5); ctx.lineTo(X(bx) + 5, Y(by) + 5);
+  ctx.moveTo(X(bx) + 5, Y(by) - 5); ctx.lineTo(X(bx) - 5, Y(by) + 5); ctx.stroke();
+
+  const dot = (pos, label, fill) => {
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), Math.max(7, .4 * s), 0, 7); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "bold 10px system-ui"; ctx.fillText(label, X(pos[0]), Y(pos[1])); ctx.textBaseline = "alphabetic";
+  };
+  dot(at(0), "W", "#f5f5f5");
+  dot(at(2), "D", "#f28c28");
+  if (f.length > 4) dot(at(4), "LB", "#f28c28");
+  const now = t * DATA.step;
+  if (now >= pl.throw) {
+    const u = Math.min(1, (now - pl.throw) / Math.max(pl.arrive - pl.throw, .05));
+    const x = DATA.qb[0] + (bx - DATA.qb[0]) * u, y = DATA.qb[1] + (by - DATA.qb[1]) * u;
+    ctx.fillStyle = "#ffe84a"; ctx.beginPath(); ctx.ellipse(X(x), Y(y), 5, 3.5, 0, 0, 7); ctx.fill();
+  }
+  if (i === nFrames() - 1) {
+    ctx.fillStyle = "#fff"; ctx.font = "bold 15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(pl.end, w / 2, 20);
+  }
+  $("clock").textContent = now.toFixed(2) + " s";
+  $("scrub").value = Math.round(t);
+}
+function show(n) {
+  p = (n + DATA.plays.length) % DATA.plays.length; t = 0; hold = 0; playing = true;
+  const pl = play();
+  $("title").textContent = "Play " + (p + 1) + " of " + DATA.plays.length + ": " + pl.name;
+  $("scrub").max = nFrames() - 1;
+  $("outcome").textContent = pl.outcome;
+  $("caption").replaceChildren(...pl.caption.map(c => Object.assign(document.createElement("li"), { textContent: c })));
+  const a = answers[p] || {};
+  $("notes").value = a.notes || "";
+  document.querySelectorAll(".ans").forEach(b => b.classList.toggle("on", a[b.dataset.q] === b.dataset.v));
+  $("toggle").textContent = "Pause";
+  size();
+}
+function frame(now) {
+  if (last !== null && playing) {
+    const dt = Math.min(now - last, 100) / 1000;
+    if (t >= nFrames() - 1) { hold += dt; if (hold > 1.5) { t = 0; hold = 0; } }
+    else t = Math.min(nFrames() - 1, t + dt * speed / DATA.step);
+    draw();
+  }
+  last = now;
+  requestAnimationFrame(frame);
+}
+const pause = () => { playing = false; $("toggle").textContent = "Play"; };
+$("toggle").onclick = () => {
+  if (playing) return pause();
+  if (t >= nFrames() - 1) t = 0;
+  playing = true; hold = 0; $("toggle").textContent = "Pause";
+};
+$("back").onclick = () => { pause(); t = Math.max(0, Math.ceil(t) - 1); draw(); };
+$("fwd").onclick = () => { pause(); t = Math.min(nFrames() - 1, Math.floor(t) + 1); draw(); };
+$("scrub").oninput = e => { pause(); t = +e.target.value; draw(); };
+$("prev").onclick = () => show(p - 1);
+$("next").onclick = () => show(p + 1);
+document.querySelectorAll(".speed").forEach(b => b.onclick = () => {
+  speed = +b.dataset.s;
+  document.querySelectorAll(".speed").forEach(x => x.classList.toggle("on", x === b));
+});
+for (const [key, text, options] of QUESTIONS) {
+  const head = Object.assign(document.createElement("p"), { className: "q", textContent: text });
+  const row = Object.assign(document.createElement("div"), { className: "row" });
+  for (const v of options) {
+    const b = Object.assign(document.createElement("button"), { className: "ans", textContent: v[0].toUpperCase() + v.slice(1) });
+    b.dataset.q = key; b.dataset.v = v;
+    b.onclick = () => {
+      const a = answers[p] = answers[p] || {};
+      if (a[key] === v) delete a[key]; else a[key] = v;
+      save();
+      row.querySelectorAll("button").forEach(x => x.classList.toggle("on", a[key] === x.dataset.v));
+    };
+    row.append(b);
+  }
+  $("questions").append(head, row);
+}
+$("notes").oninput = e => { (answers[p] = answers[p] || {}).notes = e.target.value; save(); };
+$("copy").onclick = async () => {
+  const lines = ["Play lab receiver against coverage, build " + DATA.build];
+  DATA.plays.forEach((pl, k) => {
+    const a = answers[k] || {};
+    const got = QUESTIONS.filter(q => a[q[0]]).map(q => q[3] + ": " + a[q[0]]);
+    if (a.notes) got.push("notes: " + a.notes.replace(/\s+/g, " "));
+    if (got.length) lines.push("Play " + (k + 1) + " (" + pl.name + ", " + pl.end + "): " + got.join(" | "));
+  });
+  if (lines.length === 1) lines.push("(no answers yet)");
+  const text = lines.join("\n"), d = $("dump");
+  d.hidden = false; d.value = text; d.rows = Math.min(12, lines.length + 1);
+  try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it into the chat."; }
+  catch (e) {
+    d.focus(); d.select(); d.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    $("copied").textContent = ok ? "Copied. Paste it into the chat." : "Press and hold the text below, then copy it.";
+  }
+};
+window.addEventListener("resize", size);
+show(0); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -29,14 +29,30 @@ V1 = {
     ("go", False): "635e6f55812e",
 }
 ALL = frozenset({"attach", "wait", "hole"})
+# version 2's man-coverage outputs, taken before any version 2.1 code (same inputs)
+V2 = dict(
+    hitch="bf331ffb1984",
+    out="807e0b619f5f",
+    slant="4cbabcc831ab",
+    drag="d397472ae7c0",
+    go="c50f799429f3",
+)
+V21 = ALL | {"sit", "stay", "face"}
+
+
+def fingerprint(o):
+    keys = ("complete", "pick", "broken_up", "sep", "spot", "T")
+    return hashlib.sha1(b"".join(np.asarray(o[k]).tobytes() for k in keys)).hexdigest()[:12]
 
 
 @pytest.mark.parametrize(("route", "man"), CASES)
 def test_version_1_replays(route, man):
-    o = play(route, man)
-    keys = ("complete", "pick", "broken_up", "sep", "spot", "T")
-    got = hashlib.sha1(b"".join(np.asarray(o[k]).tobytes() for k in keys)).hexdigest()[:12]
-    assert got == V1[route, man]
+    assert fingerprint(play(route, man)) == V1[route, man]
+
+
+@pytest.mark.parametrize("route", sim.ROUTES)
+def test_version_2_replays(route):
+    assert fingerprint(play(route, True, sw=ALL)) == V2[route]
 
 
 @pytest.mark.parametrize("route", sim.ROUTES)
@@ -74,3 +90,39 @@ def test_hole_only_moves_the_plays_it_is_on():
     off = ~b["hole"]
     assert np.array_equal(a["complete"][off], b["complete"][off])
     assert np.allclose(a["sep"][off], b["sep"][off])
+
+
+@pytest.mark.parametrize("route", sim.ROUTES)
+def test_version_21_motion_and_trailing(route):
+    f = sim.FIXED
+    o = play(route, True, sw=V21, record=True)
+    for a, b in zip(o["frames"][:-1], o["frames"][1:], strict=True):
+        live = ~b["done"]
+        for v in ("vr", "vd"):
+            assert np.sqrt((b[v][live] ** 2).sum(-1)).max(initial=0) <= f["top"] + 0.01
+            step = np.sqrt(((b[v][live] - a[v][live]) ** 2).sum(-1)).max(initial=0)
+            assert step / f["dt"] <= f["jolt"] + 0.01
+    # whoever looked back was not between the receiver and the line when the ball could be seen
+    when = o["T"] + f["see_ball"]
+    k = np.ceil(np.maximum(when, o["t_arr"] - f["late_look"]) / f["dt"] - 1e-6).astype(int)
+    k = np.minimum(k, len(o["frames"]) - 1)
+    rows = np.arange(len(k))
+    r = np.stack([x["r"] for x in o["frames"]])[k, rows]
+    d = np.stack([x["d"] for x in o["frames"]])[k, rows]
+    assert not (o["hip"] & (d[:, 1] - r[:, 1] < -sim.ATTACH["hip_behind"] - 0.3)).any()
+
+
+def test_thrown_keeps_one_of_each_pair():
+    gap = np.random.default_rng(1).random((3, 1000))
+    m = sim.thrown(gap)
+    assert (m.sum(-1) == 500).all() and (m[:, :500] != m[:, 500:]).all()
+    assert gap[m].mean() > gap.mean()
+
+
+@pytest.mark.parametrize("route", sim.ROUTES)
+def test_version_21_step_halved(route):
+    a = play(route, True, n=20000, sw=V21)
+    b = play(route, True, n=20000, sw=V21, dt=sim.FIXED["dt"] / 2)
+    for key in ("complete", "pick", "broken_up"):
+        assert abs(a[key].mean() - b[key].mean()) < 0.01, key
+    assert abs(a["sep"].mean() - b["sep"].mean()) < 0.15

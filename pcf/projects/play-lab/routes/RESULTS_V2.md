@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-30 · **Rules and odds:** [`RULES_V2.md`](RULES_V2.md) · **Code:** [`sim.py`](sim.py) (switches), [`real_v2.py`](real_v2.py), [`gate_v2.py`](gate_v2.py), [`search_v2.py`](search_v2.py), [`diagnose_v2.py`](diagnose_v2.py), [`page_v2.py`](page_v2.py) · **Watch it:** [`viewer_v2.html`](viewer_v2.html) · An exploration: no package code.
 
+**Later:** three of the faults below were fixed in [version 2.1](RESULTS_V21.md); man coverage still fits no setting.
+
 ## In short
 - **The defender now matters.** They break up 7 to 12% of throws in the closest setting, against about 1% in version 1. Real is 6.5 to 17%.
 - **It still does not match football.** No setting matches all 12 real numbers (caught, intercepted, broken up on four routes against man). The closest misses its worst number by 5.4 error bars.

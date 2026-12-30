@@ -81,6 +81,8 @@ ATTACH = dict(
 # RULES_V2.md step 2: share of top speed until the ball is in the air. Slant, out and go are solved.
 WAIT = dict(pace=dict(hitch=0.75, drag=0.75), out_wide=7.0, bounds=(0.35, 1.0))
 # RULES_V2.md step 3: a free linebacker underneath
+# version 2.1 (RULES_V2.md): the break as seen, and facing the quarterback
+LATE = dict(turn=0.6, moving=1.0, stopped=1.0, after=0.8, slow=2.0)
 HOLE = dict(x=9.0, y=4.5, y_sd=1.0, top=40 / (4.65 - 0.7), near=6.0, step=0.6)
 TRAITS = (
     "rq",
@@ -290,6 +292,9 @@ def run(
         h_end, prev_h = ph.copy(), ph
     hip = np.zeros(n, bool)
     looked = np.zeros(n, bool)
+    sit, stay, face = (attach and k in sw for k in ("sit", "stay", "face"))
+    drove = np.zeros(n, bool)
+    gap_release = np.full(n, np.nan, F)
     pr, vr = np.zeros((n, 2), F), np.zeros((n, 2), F)
     pd = np.stack([lev, np.maximum(cush, 0.9).astype(F)], -1)
     vd = np.zeros((n, 2), F)
@@ -366,6 +371,12 @@ def run(
         if done.all():
             break
 
+        new_out = np.isnan(gap_release) & (t >= T_throw)
+        if new_out.any():  # how open they are as the ball leaves
+            gap_now = _len(pd - pr)
+            if hole:
+                gap_now = np.minimum(gap_now, _len(ph - pr))
+            gap_release = np.where(new_out, gap_now, gap_release).astype(F)
         thrown = t >= T_throw + f["see_ball"]
         left = np.maximum(t_arr - t, dt)
 
@@ -397,6 +408,13 @@ def run(
         if man:
             broken = (np.abs(v_old[:, 0]) > np.abs(v_old[:, 1])) | ((v_old[:, 1] < 1.0) & (t > 0.8))
             turned |= (pd[:, 1] - seen[:, 1] < (a["flip"] if attach else f["flip"])) | broken
+            if sit:  # they see the break one reaction late, stop giving ground and drive
+                late = LATE
+                cut = (np.abs(v_old[:, 0]) > late["turn"] * v_old[:, 1]) & (
+                    _len(v_old) >= late["moving"]
+                )
+                drove |= cut | ((v_old[:, 1] < late["stopped"]) & (t > late["after"]))
+                turned |= drove
             goal = seen + np.stack([lev, np.where(turned, 0.4, cush)], -1).astype(F)
             chase = _cap(v_old + (goal - pd) * 3.0, top)
             if attach:  # at their hip, on the side he lined up
@@ -425,12 +443,19 @@ def run(
             if first.any():
                 gap = pd - pr
                 behind = -(gap * vr).sum(-1) / (_len(vr) + 1e-6)
-                hip = np.where(
-                    first, (_len(gap) <= a["hip_near"]) & (behind <= a["hip_behind"]), hip
-                )
+                sees = (_len(gap) <= a["hip_near"]) & (behind <= a["hip_behind"])
+                if face:  # trailing is between the receiver and the line
+                    facing = ~turned | (_len(vd) < LATE["slow"]) | ((vd * (qb - pd)).sum(-1) > 0)
+                    sees = (gap[:, 1] >= -a["hip_behind"]) & ((_len(gap) <= a["hip_near"]) | facing)
+                hip = np.where(first, sees, hip)
                 looked = looked | first
             drive = np.where(hip[:, None], drive, _cap(v_old + (seen - pd) * a["gain"], top))
         want_d = np.where(sees_ball[:, None], drive, want_d).astype(F)
+        if stay:  # hands on: never faster upfield than they could stop from at the hip
+            on = press & (_len(pd - pr) <= a["hip_near"])
+            short = np.maximum(pr[:, 1] + a["hip"][1] - pd[:, 1], 0)
+            most = np.maximum(vr[:, 1], 0) + np.sqrt(2 * f["approach"] * short)
+            want_d[:, 1] = np.where(on, np.minimum(want_d[:, 1], most), want_d[:, 1])
         if change.get("no_defender"):
             want_d = np.zeros_like(want_d)
             pd = np.full_like(pd, 500)
@@ -525,6 +550,7 @@ def run(
         t_arr=t_arr,
         cushion=cush,
         t_break=t_break,
+        gap_release=gap_release,
         good=good,
         poor=poor,
         **({"frames": frames} if record else {}),
@@ -558,3 +584,10 @@ def _catch(pr, pd, ball, dr, tr, K, change, looks) -> dict:
         end_r=pr,
         end_d=pd,
     )
+
+
+def thrown(gap_release: np.ndarray) -> np.ndarray:
+    """Which plays are thrown: of two looks at the route (i and i + n/2), the more open one."""
+    half = gap_release.shape[-1] // 2
+    first = gap_release[..., :half] >= gap_release[..., half : 2 * half]
+    return np.concatenate([first, ~first], -1)

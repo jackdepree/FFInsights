@@ -10,3 +10,8 @@
 6. **Fixed after measuring:** the man defender's target spot was inside the receiver's body; moved just outside it.
 7. **One search** of version 1's six knobs, smaller than version 1's (900 settings) to avoid heavy runs before the speed-up.
 8. **Zone not built and nothing held back opened,** because man coverage fits no setting.
+
+## Version 2.1 (same day; results `RESULTS_V21.md`)
+9. **Three more switches** (`sit`, `stay`, `face`); versions 1 and 2 replay exactly without them (tested). `stay` was reworded once, before its second code.
+10. **Thrown plays:** of two looks at a route, the more open at release. The verdict is read on these; every-play figures are shown beside them.
+11. **Stop on man coverage.** Neither bar set before was met (4.48 bars against 4.4; slant minus quick out breakups +0.9 against +3). No third round, no zone.
