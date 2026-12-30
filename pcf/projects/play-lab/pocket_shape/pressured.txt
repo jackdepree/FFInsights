@@ -1,0 +1,17 @@
+2021 dropbacks 10577, pressure 33.2%, sacks per pressure 21.0% {'sack': 21.0, 'scramble': 0.0, 'throwaway': 0.0, 'thrown': 79.0} (no throwaway flag)
+2022 dropbacks 10395, pressure 33.2%, sacks per pressure 21.2% {'sack': 21.2, 'scramble': 0.0, 'throwaway': 7.6, 'thrown': 71.2} 
+2023 dropbacks 12108, pressure 28.7%, sacks per pressure 26.6% {'sack': 26.6, 'scramble': 10.7, 'throwaway': 8.0, 'thrown': 54.7} 
+2024 dropbacks 11497, pressure 29.2%, sacks per pressure 25.3% {'sack': 25.3, 'scramble': 9.8, 'throwaway': 7.9, 'thrown': 57.0} 
+
+pressured, 2023-2024, n 6835
+  kind        share  has time  time 25/50/75     out of pocket | share of that kind by time: <2, 2-2.5, 2.5-3, 3-4, 4+
+  sack        26.0%       3%   [2.65 2.9  3.5 ]      24%  | [11, 11, 30, 26, 23]
+  scramble    10.2%       5%   [3.94 4.8  5.82]      90%  | [0, 3, 3, 22, 72]
+  throwaway    8.0%      99%   [3.7 4.6 5.7]      76%  | [0, 3, 7, 20, 70]
+  thrown      55.8%      99%   [2.5 3.1 4. ]      33%  | [6, 15, 22, 30, 27]
+
+clean, 2023-2024, n 16770
+  kind        share  has time  time 25/50/75     out of pocket | share of that kind by time: <2, 2-2.5, 2.5-3, 3-4, 4+
+  scramble     5.1%       5%   [3.   3.96 4.8 ]      92%  | [7, 5, 12, 27, 49]
+  throwaway    1.2%      99%   [2.7  3.85 4.97]      46%  | [4, 12, 15, 25, 44]
+  thrown      93.7%     100%   [2.  2.4 3. ]       7%  | [24, 28, 23, 20, 5]
