@@ -26,6 +26,29 @@ Of runs that gain 5 or more, 3.2% go 30 or more.
 - **Offenses answer with bodies:** on average there is about one blocker for each man in the box.
 - **Our 30+ limit was a guess, and too loose:** 5% allowed, 1.2% real.
 
+## Who makes the tackle, and where runs end
+Nearly the same runs (any box count). The first tackler credited, by his listed position. Runs with nobody credited are "none", mostly touchdowns.
+
+| Gain | Runs | Linemen | Edge / outside LB | Inside LB | Corner | Safety | None |
+|---|---|---|---|---|---|---|---|
+| 0 or less | 5,370 | 42% | 18% | 21% | 8% | 10% | 0% |
+| 1-2 | 7,720 | 44% | 17% | 21% | 8% | 10% | 0% |
+| 3-4 | 7,812 | 40% | 16% | 22% | 8% | 13% | 0% |
+| 5-9 | 8,498 | 24% | 14% | 26% | 14% | 23% | 0% |
+| 10-19 | 2,967 | 7% | 8% | 15% | 20% | 49% | 0% |
+| 20-29 | 498 | 2% | 5% | 8% | 27% | 57% | 0% |
+| 30+ | 403 | 1% | 3% | 5% | 27% | 38% | 26% |
+
+| Once he has gained | Ends within the next 5 yards |
+|---|---|
+| 5 | 69% |
+| 10 | 55% |
+| 15 | 48% |
+| 20 | 36% |
+
+- **Tackles come in layers:** linemen to about 4 yards, linebackers and safeties from 5 to 9, safeties and corners after that.
+- **It is hard to stay loose:** even at 10 yards, more than half are down within 5 more.
+
 ## The CEO's game (MIA at NYJ, 2025 Week 14)
 All 24 charted runs matched the play-by-play, with clocks within three seconds. Boxes: six on 4 runs, seven on 11, eight on 9. The mean gain was 4.5 yards.
 
