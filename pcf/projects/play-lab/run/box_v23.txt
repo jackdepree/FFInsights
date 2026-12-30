@@ -1,0 +1,50 @@
+
+lab now: 2000 plays a box, seed 8610, the same dice in each box
+box                                       6        7        8
+mean yards                             6.19     2.67     2.14
+reaches 5 yards                         55%      10%       7%
+yards when stopped short, mean         1.00     1.76     1.51
+stuffed                                 22%      20%      24%
+second tight end / fullback            0.35     0.75     1.18
+plays with an unassigned man             0%     100%     100%
+free men within 8 yd at the line       1.29     1.60     2.01
+no free man there at all                21%      12%       6%
+first defender meets him, median yd      0.1      0.8      0.6
+nobody touches him before 5             42%       4%       4%
+NB apart when back is 3 yd             14.5      6.2      nan
+LCB apart when back is 3 yd            21.1     14.3      8.8
+RCB apart when back is 3 yd             7.6     12.1     12.8
+FS apart when back is 3 yd              6.1      7.3      7.5
+S2 apart when back is 3 yd              9.8      nan      nan
+short tackles: linemen                  72%      65%      69%
+short tackles: inside LB                23%      33%      25%
+short tackles: corner                    5%       2%       1%
+short tackles: safety                    0%       0%       4%
+  box 6: unassigned nobody; first to him RE 61%, RLB 13%, LLB 9%, RCB 7%, DT 7%
+  box 7: unassigned NB 75%, LE 25%; first to him DT 26%, RLB 18%, NT 18%, MLB 13%, LE 13%
+  box 8: unassigned LE 82%, LCB 18%; first to him LE 26%, DT 20%, RLB 17%, MLB 12%, NT 11%
+
+set 103: 2000 plays a box, seed 8610, the same dice in each box
+box                                       6        7        8
+mean yards                             6.96     2.86     2.42
+reaches 5 yards                         61%       9%       8%
+yards when stopped short, mean         1.42     2.10     1.83
+stuffed                                 16%      17%      21%
+second tight end / fullback            0.35     0.75     1.18
+plays with an unassigned man             0%     100%     100%
+free men within 8 yd at the line       1.59     1.81     1.89
+no free man there at all                16%      10%       9%
+first defender meets him, median yd      0.5      0.9      0.7
+nobody touches him before 5             47%       2%       3%
+NB apart when back is 3 yd             14.7      7.5      nan
+LCB apart when back is 3 yd            21.0     14.4     10.2
+RCB apart when back is 3 yd             7.8     12.6     12.8
+FS apart when back is 3 yd              6.2      7.5      7.5
+S2 apart when back is 3 yd              9.9      nan      nan
+short tackles: linemen                  67%      64%      66%
+short tackles: inside LB                27%      34%      28%
+short tackles: corner                    6%       2%       1%
+short tackles: safety                    0%       0%       5%
+  box 6: unassigned nobody; first to him RE 57%, RLB 17%, LLB 9%, RCB 8%, DT 5%
+  box 7: unassigned NB 75%, LE 25%; first to him DT 26%, RLB 18%, MLB 17%, NT 17%, LE 13%
+  box 8: unassigned LE 82%, LCB 18%; first to him LE 27%, DT 19%, MLB 16%, RLB 15%, NT 10%
