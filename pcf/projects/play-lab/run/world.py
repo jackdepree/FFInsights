@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md, RULES_V2_1.md, RULES_V2_2.md and RULES_V2_3.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md, RULES_V2_1.md, RULES_V2_2.md, RULES_V2_3.md and RULES_V2_4.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -62,6 +62,7 @@ CUSHION_ONE, CUSHION_PLAY, CUSHION_BACK, SPLIT = 9.5, 7.5, 11.0, 4.0  # yd from 
 SEES_FREE = True  # from the handoff, a front or box man with no blocker on him sees the back
 WIDE_SIX = False  # tried in 2.3 and missed its bar (RESULTS_V2_3.md): 6-man box LBs at a 7's outside spots
 # guesses with names so the settings search can move them (RULES_SEARCH.md)
+MISS_P = 0.0  # 2.4: chance a defender misses the play: free or off his block he makes no tackle (a die, not a model)
 PUSH = 0.8  # yd/s an even block moves upfield
 SPREAD = 0.7  # spread of a man's strength from play to play
 TACKLE_P = 0.28  # chance a free man's try brings the back down
@@ -176,6 +177,8 @@ def draws(seed: int, i: int) -> dict:
     d["whiff_more"] = {m: more.random(8).tolist() for m in [*names, "TE2", "FB"]}
     d["bodies"] = float(more.random())
     d["finish"] = float(np.random.default_rng([seed, i, 23]).random())
+    miss = np.random.default_rng([seed, i, 29])
+    d["miss"] = {m: float(miss.random()) for m in [*names, "TE2", "FB"]}
     return d
 
 
@@ -730,6 +733,8 @@ class Play:
             held = bool(m.on)
             before = self.gap_to_back.get(n)
             self.gap_to_back[n] = d
+            if not held and self.dice["miss"][n] < MISS_P:  # wrong gap or bad angle: he is not in this play
+                continue
             passing = before is not None and d > before and 1.0 <= d < LUNGE_REACH
             if passing and not held and self.t >= m.cool and all(n != who for _, who in self.lunges):
                 self._hit(n)

@@ -283,3 +283,10 @@ def test_the_wide_six_switch_is_off_and_moves_only_the_linebackers(monkeypatch):
     wide, seven = world.lineup(6), world.lineup(7)
     assert wide["LLB"] == seven["LLB"] and wide["RLB"] == seven["RLB"]
     assert {n for n in wide if wide[n] != narrow[n]} == {"LLB", "RLB"}
+
+
+def test_a_man_who_misses_the_play_makes_no_free_tackle(monkeypatch):
+    monkeypatch.setattr(world, "MISS_P", 1.0)
+    for i in range(30):
+        play, _ = run_play("zone", 7, world.draws(5, i))
+        assert not play.lunges and all(held for _, _, held in play.broken)
