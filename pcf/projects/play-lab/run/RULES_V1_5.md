@@ -56,3 +56,6 @@ Six plays, **seed 8306**, none picked, one back, no A or B, the same buttons.
 | I1842: turning rule 3 off adds 2 points or more of 30+ runs | 40% | +1 point (-1 to +5) |
 | I1843: turning rule 4 off lowers stuffed runs by 2 points or more | 25% | -1 point (-3 to 0) |
 | 30+ runs at most 5% | 15% | 10% (7% to 14%) |
+
+## Fixed before the gate
+The quarterback starts 3 yd deep, not 1.5: from 1.5 he was still 1.6 yd from the back at the handoff.

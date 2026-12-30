@@ -5,9 +5,9 @@ from __future__ import annotations
 from math import hypot
 
 import pytest
-from back import KINDS, SPEEDS, Back, run_play
+from back import KINDS, Back, run_play
 from gate import plays
-from world import MIN_HOLD, Play, assignments, draws
+from world import MIN_HOLD, T_HANDOFF, Play, assignments, draws
 
 
 @pytest.mark.parametrize(("box", "free"), [(6, 0), (7, 1), (8, 2)])
@@ -38,7 +38,7 @@ def test_same_dice_same_play_and_same_blocking_before_the_handoff():
     for kind in KINDS:
         rows = []
         run_play("gap", 8, draws(3, 1), kind,
-                 lambda p, _, rows=rows: rows.append([(m.x, m.y) for m in p.men.values()]) if p.t <= 1.0 else None)
+                 lambda p, _, rows=rows: rows.append([(m.x, m.y) for m in p.men.values()]) if p.t <= T_HANDOFF else None)
         seen[kind] = rows
     assert all(seen[k] == seen["smart"] for k in KINDS)
 
@@ -94,18 +94,8 @@ def test_a_blind_linebacker_still_steps_and_the_deep_safety_comes_down():
     assert play._defense("FS")[1] < 0
 
 
-def test_the_two_speeds_share_the_play_up_to_the_handoff():
-    rows = []
-    for press in SPEEDS:
-        got: list = []
-        run_play("gap", 7, draws(7, 1), "smart",
-                 lambda p, _, got=got: got.append([(m.x, m.y) for m in p.men.values()]) if p.t <= 1.2 else None, press)
-        rows.append(got)
-    assert rows[0] == rows[1]
-
-
 def test_four_processes_give_the_same_plays_as_one():
-    assert plays(SPEEDS[1], workers=4, n=60) == plays(SPEEDS[1], workers=1, n=60)
+    assert plays(workers=4, n=60) == plays(workers=1, n=60)
 
 
 @pytest.mark.parametrize("box", [6, 7, 8])
@@ -124,3 +114,23 @@ def test_a_corner_reads_late_then_stays_outside_the_back():
     play.t = 1.5
     play._defense("RCB")
     assert corner.goal[0] >= 7.0 and corner.goal[0] > play.men["RB"].x
+
+
+def test_the_quarterback_meets_the_back_at_the_handoff():
+    for run in ("zone", "gap"):
+        gap: list = []
+
+        def watch(play, _, gap=gap):
+            if play.t == T_HANDOFF:
+                rb, qb = play.men["RB"], play.men["QB"]
+                gap.append(hypot(rb.x - qb.x, rb.y - qb.y))
+
+        run_play(run, 7, draws(9, 0), "smart", watch)
+        assert gap and gap[0] < 1.2, gap
+
+
+def test_linebackers_step_downhill_before_the_handoff():
+    play, _ = Play("zone", 7, draws(9, 1)), None
+    play.t = 0.6
+    for n in ("LLB", "MLB", "RLB"):
+        assert play._defense(n)[1] == -3.0

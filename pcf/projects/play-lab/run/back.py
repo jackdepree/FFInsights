@@ -12,8 +12,7 @@ HIDE = 0.35
 NOISE = 0.35  # yd, sd of his guess of a lane's room
 SWITCH = 0.4  # a new lane must be this much better
 KINDS = ("smart", "called", "random", "all")
-SPEEDS = (4.0, 5.5)  # yd/s until he plants: the two versions of 1.3
-PRESS = SPEEDS[0]
+PRESS = 5.5  # yd/s until he plants: the one the CEO picked
 MESH = 3.0  # yd/s to the handoff
 
 
@@ -155,7 +154,7 @@ class Back:
             else:
                 self.decide(play)
             self.next_look = t + 0.3
-        if self.plant_time is None and (rb.y >= -1.5 or t >= 2.9 - 1e-6 or self._near(play, 2.0)):
+        if self.plant_time is None and (rb.y >= -1.5 or t >= T_HANDOFF + 1.7 - 1e-6 or self._near(play, 2.0)):
             self.plant_time = t
             if self.kind in ("smart", "all"):
                 self.decide(play)

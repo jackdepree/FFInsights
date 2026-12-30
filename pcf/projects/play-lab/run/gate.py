@@ -1,4 +1,4 @@
-"""The picture gate (RULES_V1_4.md), one run for each press speed. Run: python gate.py"""
+"""The picture gate (RULES_V1_5.md), then rules 3 and 4 off one at a time. Run: python gate.py"""
 
 from __future__ import annotations
 
@@ -7,11 +7,15 @@ from multiprocessing import Pool
 from statistics import mean, median
 from time import perf_counter
 
-from back import KINDS, SPEEDS, run_play
-from world import FRONT, LINEMEN, draws
+import world
+from back import KINDS, run_play
+from world import FRONT, LINEMEN, T_HANDOFF, draws
 
-GATE_SEED, COMPARE_SEED, N = 8205, 8401, 1000
+GATE_SEED, COMPARE_SEED, N = 8206, 8401, 1000
 WORKERS = 4
+OFF = {"early": ("EARLY", False), "lb beat": ("LB_BEAT", world.BEAT_RATE)}  # rules 3 and 4
+ON = {name: getattr(world, name) for name, _ in OFF.values()}
+SECOND_LEVEL = ("lb", "corner", "safety")
 
 
 def mix(i: int) -> tuple[str, int]:
@@ -80,10 +84,18 @@ class Watch:
 
 def one(job: tuple) -> dict:
     """Everything the gate needs from one play: plain values, so it can run in another process."""
-    i, press = job
+    i, off = job
+    for name, value in ON.items():
+        setattr(world, name, value)
+    if off:
+        setattr(world, *OFF[off])
     w = Watch()
     run = mix(i)[0]
-    play, back = run_play(*mix(i), draws(GATE_SEED, i), "smart", w, press)
+    play, back = run_play(*mix(i), draws(GATE_SEED, i), "smart", w)
+    hit = None
+    if play.first_hit:
+        y, n, how = play.first_hit
+        hit = (y, how, play.men[n].role in SECOND_LEVEL)
     what = None
     x = play.line_x if play.line_x is not None else back.target
     if x is not None:
@@ -95,21 +107,21 @@ def one(job: tuple) -> dict:
         run=run, box=play.box, yards=play.yards, line=play.line_time, plant=back.plant_time,
         d1=w.depth.get(1.0), d2=w.depth.get(2.0), fill=[w.fill.get(n, 99.0) for n in play.backers],
         fast=w.fast, jams=sorted(w.jammed), moved=w.moved or [], climbs=play.climb_depth,
-        still=len(w.still), defenders=w.defenders, what=what, filled=bool(w.filled), deep5=w.deep5,
+        still=len(w.still), defenders=w.defenders, what=what, filled=bool(w.filled), deep5=w.deep5, hit=hit,
     )
 
 
-def plays(press: float, workers: int = WORKERS, n: int = N) -> list:
-    jobs = [(i, press) for i in range(n)]
+def plays(off: str = "", workers: int = WORKERS, n: int = N) -> list:
+    jobs = [(i, off) for i in range(n)]
     if workers == 1:
         return [one(j) for j in jobs]
     with Pool(workers) as pool:
         return pool.map(one, jobs, chunksize=20)
 
 
-def gate(press: float) -> None:
+def gate() -> None:
     start = perf_counter()
-    got = plays(press)
+    got = plays()
     took = perf_counter() - start
     d1 = [p["d1"] for p in got if p["d1"] is not None]
     d2 = [p["d2"] for p in got if p["d2"] is not None]
@@ -129,7 +141,7 @@ def gate(press: float) -> None:
         ("G9 climber meets linebacker, median depth (yd)", median(climbs), 3.0, 5.0, len(climbs)),
         ("G10 runs of 30 yards or more", mean(y >= 30 for y in yards), 0.0, 0.05, N),
     ]
-    print(f"\ngate: seed {GATE_SEED}, {N} plays, press {press} yd/s")
+    print(f"\ngate: seed {GATE_SEED}, {N} plays, press 5.5 yd/s")
     for name, value, lo, hi, n in rows:
         print(f"{name:44} {value:7.3f}  range {lo} to {hi}  n {n:5}  {'PASS' if lo <= value <= hi else 'FAIL'}")
     print(f"reached the line {len(line) / N:.1%} (median {median(line):.2f} s), zone plant median {median(plants):.2f} s")
@@ -141,12 +153,50 @@ def gate(press: float) -> None:
     for box in (6, 7, 8):
         y = [p["yards"] for p in got if p["box"] == box]
         print(f"box of {box}: median {median(y):.2f} yd, mean {mean(y):.2f}, 30+ {mean(v >= 30 for v in y):.1%}  n {len(y)}")
+    beside(got)
     print(f"unblocked and under 0.5 yd/s for over 1 s: {sum(p['still'] for p in got) / sum(p['defenders'] for p in got):.1%}")
     for run in ("gap", "zone"):
         for label, only in (("all", False), ("LB fills", True)):
             w = [p["what"] for p in got if p["run"] == run and p["what"] and (p["filled"] or not only)]
             shares = "  ".join(f"{k} {w.count(k) / len(w):4.0%}" for k in ("front side", "cut back", "shoulder", "bounce"))
             print(f"choice, {run:4} {label:8} n {len(w):4}: {shares}")
+
+
+def beside(got: list) -> None:
+    """Next to the CEO's 18 timed runs: reported, not gated."""
+    line = [p["line"] for p in got if p["line"]]
+    hits = [p["hit"] for p in got if p["hit"]]
+    y = [h[0] for h in hits]
+    second = [h for h in hits if h[2]]
+    print(f"\nbeside the CEO's runs           lab        CEO")
+    print(f"handoff (s)                  {T_HANDOFF:7.2f}       0.87 (median 0.81)")
+    print(f"snap to line, median (s)     {median(line):7.2f}       2.05 (mean 2.00; lab mean {mean(line):.2f})")
+    print(f"first hit, median (yd)       {median(y):7.2f}       1.0")
+    print(f"first hit, mean (yd)         {mean(y):7.2f}       1.9")
+    print(f"first hit at or behind line  {mean(v <= 0 for v in y):7.0%}       29% (5 of 17)")
+    print(f"first hit, second level, beat a block   {sum(h[1] == 'beat a block' for h in second) / len(hits):5.0%}   24% (4 of 17)")
+    print(f"first hit, second level, never blocked  {sum(h[1] == 'never blocked' for h in second) / len(hits):5.0%}   18% (3 of 17)")
+    for how in ("still blocked", "left by his blocker"):
+        print(f"first hit, second level, {how:20} {sum(h[1] == how for h in second) / len(hits):5.0%}")
+    print(f"never hit at all {1 - len(hits) / len(got):.0%}; first hit by a lineman {1 - len(second) / len(hits):.0%} of hits")
+
+
+def switches() -> None:
+    print(f"\nrules 3 and 4 off one at a time, seed {GATE_SEED}, same luck")
+    print(f"{'':12} {'stuffed':>8} {'30+':>7} {'median':>7} {'mean':>6} {'30+ gap/zone':>14}")
+    for label, off in (("all on", ""), ("3 off", "early"), ("4 off", "lb beat")):
+        got = plays(off)
+        y = [p["yards"] for p in got]
+        g, z = ([p["yards"] >= 30 for p in got if p["run"] == r] for r in ("gap", "zone"))
+        print(f"{label:12} {mean(v <= 0 for v in y):8.1%} {mean(v >= 30 for v in y):7.1%} {median(y):7.2f} {mean(y):6.2f}"
+              f" {mean(g):6.1%}/{mean(z):.1%}")
+    base = [p["yards"] for p in plays()]
+    for label, off in (("3 off", "early"), ("4 off", "lb beat")):
+        other = [p["yards"] for p in plays(off)]
+        for name, test in (("30+", lambda v: v >= 30), ("stuffed", lambda v: v <= 0)):
+            d = [test(o) - test(b) for o, b in zip(other, base, strict=True)]
+            se = (sum((v - mean(d)) ** 2 for v in d) / (len(d) - 1) / len(d)) ** 0.5
+            print(f"{label} minus all on, {name}: {mean(d):+.1%} (95% {mean(d) - 1.96 * se:+.1%} to {mean(d) + 1.96 * se:+.1%})")
 
 
 def compare() -> None:
@@ -167,5 +217,5 @@ def compare() -> None:
 
 
 if __name__ == "__main__":
-    for speed in SPEEDS:
-        gate(speed)
+    gate()
+    switches()

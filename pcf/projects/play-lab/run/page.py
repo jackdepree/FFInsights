@@ -1,4 +1,4 @@
-"""Write viewer_run_v14.html (six plays at both speeds, seed 8305) and positions_v14.txt. Run: python page.py"""
+"""Write viewer_run_v15.html (six plays, seed 8306) and positions_v15.txt. Run: python page.py"""
 
 from __future__ import annotations
 
@@ -6,13 +6,12 @@ import json
 from math import hypot
 from pathlib import Path
 
-import numpy as np
-from back import SPEEDS, run_play
+from back import run_play
 from gate import mix
-from world import SAFETIES, assignments, draws
+from world import SAFETIES, T_HANDOFF, assignments, draws
 
 HERE = Path(__file__).parent
-BUILD, SEED, N_PLAYS = "run-v1.4", 8305, 6
+BUILD, SEED, N_PLAYS = "run-v1.5", 8306, 6
 AT = (0.5, 1.0, 1.5, 2.5, 3.0)
 SWAP = dict(LT="RT", RT="LT", LG="RG", RG="LG", LE="RE", RE="LE", LLB="RLB", RLB="LLB", WL="WR", WR="WL", LCB="RCB", RCB="LCB")
 WORDS = dict(
@@ -25,7 +24,7 @@ WORDS = dict(
 RUNS = dict(zone="Inside zone", gap="Gap run, guard pulls")
 
 
-def one_play(i: int, press: float) -> tuple[dict, list]:
+def one_play(i: int) -> tuple[dict, list]:
     run, box = mix(i)
     dice = draws(SEED, i)
     flip = -1 if dice["mirror"] else 1
@@ -45,7 +44,7 @@ def one_play(i: int, press: float) -> tuple[dict, list]:
             rows = [(seen_as(n), flip * m.x, m.y, m.speed, [seen_as(o) for o in m.on]) for n, m in play.men.items()]
             shots.append((play.t, rows))
 
-    play, back = run_play(run, box, dice, "smart", keep, press)
+    play, back = run_play(run, box, dice, "smart", keep)
     taken = assignments(run, box)[0].values()
     free = [WORDS[seen_as(n)] for n in (*play.unblocked, *SAFETIES) if n in play.men and n not in taken]
     side = "left" if dice["mirror"] else "right"
@@ -79,32 +78,26 @@ def one_play(i: int, press: float) -> tuple[dict, list]:
 
 def main() -> None:
     plays, text = [], []
-    flips = np.random.default_rng([SEED, 99]).random(N_PLAYS) < 0.5  # which speed is A
     for i in range(N_PLAYS):
-        order = SPEEDS[::-1] if flips[i] else SPEEDS
-        versions, key = {}, {}
-        for label, press in zip("AB", order, strict=True):
-            play, shots = one_play(i, press)
-            versions[label] = {k: play[k] for k in ("frames", "caption", "outcome")}
-            key[label] = press
-            text.append(f"\nPlay {i + 1} {label} (press {press}): {play['run']}, box {play['box']}. {play['outcome']}")
-            text += ["  " + c for c in play["caption"]]
-            for t, rows in shots:
-                text.append(f"  t = {t:.2f} s  (name x, depth; speed; * = locked with)")
-                back = next(r for r in rows if r[0] == "RB")
-                for name, x, y, speed, on in rows:
-                    near = f"  {hypot(x - back[1], y - back[2]):4.1f} from back" if name != "RB" else ""
-                    text.append(f"    {name:4} {x:6.1f} {y:6.1f}  {speed:4.1f} yd/s {'* ' + ','.join(on) if on else '':14}{near}")
-        plays.append(dict({k: play[k] for k in ("run", "box", "names", "offense")}, v=versions, key=key))
-    data = dict(build=BUILD, step=0.05, plays=plays)
+        play, shots = one_play(i)
+        text.append(f"\nPlay {i + 1}: {play['run']}, box {play['box']}. {play['outcome']}")
+        text += ["  " + c for c in play["caption"]]
+        for t, rows in shots:
+            text.append(f"  t = {t:.2f} s  (name x, depth; speed; * = locked with)")
+            back = next(r for r in rows if r[0] == "RB")
+            for name, x, y, speed, on in rows:
+                near = f"  {hypot(x - back[1], y - back[2]):4.1f} from back" if name != "RB" else ""
+                text.append(f"    {name:4} {x:6.1f} {y:6.1f}  {speed:4.1f} yd/s {'* ' + ','.join(on) if on else '':14}{near}")
+        plays.append(play)
+    data = dict(build=BUILD, step=0.05, handoff=T_HANDOFF, plays=plays)
     html = (HERE / "viewer_template.html").read_text(encoding="utf-8")
     assert html.count("/*DATA*/null") == 1
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
-    (HERE / "viewer_run_v14.html").write_text(html, encoding="utf-8", newline="\n")
-    (HERE / "positions_v14.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
-    print("page kB", (HERE / "viewer_run_v14.html").stat().st_size // 1024)
+    (HERE / "viewer_run_v15.html").write_text(html, encoding="utf-8", newline="\n")
+    (HERE / "positions_v15.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
+    print("page kB", (HERE / "viewer_run_v15.html").stat().st_size // 1024)
     for p in plays:
-        print(p["run"], p["box"], {k: f"{p['key'][k]}: {v['outcome']}" for k, v in p["v"].items()})
+        print(p["run"], p["box"], p["outcome"])
 
 
 if __name__ == "__main__":

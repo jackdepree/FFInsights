@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_4.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_5.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -16,7 +16,7 @@ import numpy as np
 
 DT = 0.05
 T_MAX = 8.0
-T_HANDOFF = 1.2
+T_HANDOFF = 0.85  # s from the snap
 BODY, ENGAGE, HOLD = 0.7, 1.1, 0.8
 BRAKE, JOLT, APPROACH = 10.0, 30.0, 8.0
 BLIND = "flow"  # a linebacker who cannot see the back: "flow" with the linemen, or "hold"
@@ -24,6 +24,10 @@ REACT = 0.25  # s after the back shows before a man who was blind attacks
 CLOSE = 1.5  # yd/s toward the line while blind
 MIN_HOLD = 0.8  # s of contact before a block can be beaten
 BEAT_RATE = 0.09  # chance a second of beating an even block
+LB_BEAT = 0.35  # the same for a linebacker
+EARLY = True  # linebackers step downhill on the linemen's first move
+FIRST_MOVE = 0.2  # s before their read that they start
+EARLY_SPEED, EARLY_FLOOR = 3.0, 1.5  # yd/s downhill, and the y they stop at
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
 TAU = 1.4  # s to top speed
@@ -42,8 +46,8 @@ SPOTS = dict(
     RG=(1.5, -0.5, "guard"),
     RT=(3.0, -0.5, "tackle"),
     TE=(4.4, -0.5, "te"),
-    QB=(0.0, -1.5, "qb"),
-    RB=(0.0, -8.0, "back"),
+    QB=(0.0, -3.0, "qb"),
+    RB=(0.0, -7.0, "back"),
     WL=(-18.0, -0.5, "receiver"),
     WR=(18.0, -0.5, "receiver"),
     SL=(-9.0, -1.0, "receiver"),
@@ -208,6 +212,8 @@ class Play:
         self.yards = None
         self.broken: list = []
         self.sheds_log: list = []
+        self.was_blocked: set = set()  # defenders a blocker has got hold of
+        self.first_hit = None  # (back's y, defender, how he got there)
         self.gap_to_back: dict = {}  # defender -> distance to the back one step ago
         self.lunges: list = []  # (time, defender) of missed lunges
         self.line_time = None
@@ -241,6 +247,7 @@ class Play:
                 self.climb_depth.append(dm.y)
             bm.on.append(d)
             dm.on.append(b)
+            self.was_blocked.add(d)
             self.since[b] = t
 
         for d, dm in men.items():  # beating a block
@@ -249,7 +256,7 @@ class Play:
             if t - min(self.since[b] for b in dm.on) < MIN_HOLD - 1e-9:
                 continue
             off = sum(men[b].strength for b in dm.on) / len(dm.on)
-            rate = BEAT_RATE * exp(0.8 * (dm.strength - off)) * (0.35 if len(dm.on) > 1 else 1.0)
+            rate = (LB_BEAT if dm.role == "lb" else BEAT_RATE) * exp(0.8 * (dm.strength - off)) * (0.35 if len(dm.on) > 1 else 1.0)
             self.cum[d] += rate * DT
             if self.cum[d] >= self.dice["shed"][d][self.sheds[d]]:
                 for b in list(dm.on):
@@ -310,12 +317,12 @@ class Play:
         self.lost[dm.name] = (back.x, back.y, back.vx, back.vy)
         return self.lost[dm.name]
 
-    def _flow_step(self, dm: Man) -> tuple:
+    def _flow_step(self, dm: Man, close: float = CLOSE, floor: float = 1.0) -> tuple:
         """Step with the linemen he can see and close slowly: no sight of the back needed."""
         seen = [self.men[k].vx for k in LINEMEN if self._clear(dm, self.men[k].x, self.men[k].y, k)]
         vx = sum(seen) / len(seen) if seen else 0.0
-        vy = -CLOSE if dm.y > 1.0 else 0.0
-        dm.goal = (dm.x + vx, max(dm.y - CLOSE, 1.0))
+        vy = -close if dm.y > floor else 0.0
+        dm.goal = (dm.x + vx, max(dm.y - close, floor))
         return vx, vy
 
     def _defense(self, n: str) -> tuple:
@@ -344,14 +351,17 @@ class Play:
             self.dark[n] = None
         elif n in self.dark and self.dark[n] is None:
             self.dark[n] = t
-        if t < self.dice["read"][n]:  # read: a slow step
+        early = EARLY and dm.role == "lb"
+        if t < self.dice["read"][n] - (FIRST_MOVE if early else 0.0):  # read: a slow step
             dm.goal = (dm.x, dm.y)
             return 0.0, -0.5
+        if early and t < T_HANDOFF:  # downhill on the linemen's first move, ball or no ball
+            return self._flow_step(dm, EARLY_SPEED, EARLY_FLOOR)
         if blind or (n in self.dark and t - self.dark[n] < REACT - 1e-9):
             if BLIND == "hold":
                 dm.goal = (dm.x, dm.y)
                 return 0.0, 0.0
-            return self._flow_step(dm)
+            return self._flow_step(dm, EARLY_SPEED, EARLY_FLOOR) if early else self._flow_step(dm)
         self.dark.pop(n, None)
         if dist < 6.0 or by > 0.0:
             dm.goal = chase
@@ -452,7 +462,7 @@ class Play:
             if n == "RB":
                 want[n] = back_want
             elif n == "QB":
-                want[n] = _toward(m, 0.0, -4.3, 5.0) if self.t < T_HANDOFF else _toward(m, -3.0, -5.0, 3.0)
+                want[n] = _toward(m, 0.0, -4.8, 6.0) if self.t < T_HANDOFF else _toward(m, -3.0, -5.0, 3.0)
             elif m.on:
                 continue
             elif m.offense:
@@ -533,6 +543,7 @@ class Play:
             self.gap_to_back[n] = d
             passing = before is not None and d > before and 1.0 <= d < LUNGE_REACH
             if passing and not held and self.t >= m.cool and all(n != who for _, who in self.lunges):
+                self._hit(n)
                 if self.dice["tackle"][n][7] < LUNGE_P:
                     self.end, self.yards = f"tackle:{n}", back.y + 1.0
                     return
@@ -543,6 +554,7 @@ class Play:
                 continue
             if d >= (0.9 if held else 1.0) or self.t < m.cool:
                 continue
+            self._hit(n)
             if held:
                 p = 0.8
             else:
@@ -568,6 +580,17 @@ class Play:
                 fall = 2.0 + 2.0 * min(back.speed / back.top, 1.0) if square else 0.6 * back.speed / back.top
                 self.yards = back.y + fall
                 return
+
+    def _hit(self, n: str) -> None:
+        """Note the first tackle try or lunge, and how that defender got there."""
+        if self.first_hit is None:
+            how = (
+                "still blocked" if self.men[n].on
+                else "beat a block" if any(d == n for _, d in self.sheds_log)
+                else "left by his blocker" if n in self.was_blocked
+                else "never blocked"
+            )
+            self.first_hit = (self.men["RB"].y, n, how)
 
     def step(self, back_want: tuple) -> None:
         self._blocks()
