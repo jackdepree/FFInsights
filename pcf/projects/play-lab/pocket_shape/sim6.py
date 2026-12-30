@@ -8,6 +8,7 @@ import numpy as np
 import shape as h
 import shape2 as h2
 import shape3 as h3
+import shape4 as h4
 import sim
 from sim import (
     FIXED,
@@ -211,7 +212,14 @@ def run(
     miss_at = np.full((n, NR), np.nan, F)
     back_gap = np.full((n, NR), np.nan, F)  # first return after a miss
     stepped = np.zeros(n, bool)
-    keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap")
+    TURN, OUT_, ESC, AROUND = (c in on for c in ("turn", "out", "escape", "around"))
+    gone = np.zeros((n, NR), bool)  # too far behind him to matter
+    esc = np.zeros(n, F)  # 0 in the pocket, else the side he left by
+    t_esc = np.full(n, np.inf, F)
+    stuck = np.zeros((n, NR), F)  # s spent getting nowhere with nobody holding him
+    going = np.zeros((n, NR), F)  # s left of stepping round
+    way = np.zeros((n, NR), F)
+    keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap", "t_esc")
     final = dict(
         t_press=t_press.copy(),
         t_sack=t_sack.copy(),
@@ -222,6 +230,7 @@ def run(
         clean=clean.copy(),
         miss_at=miss_at.copy(),
         back_gap=back_gap.copy(),
+        t_esc=t_esc.copy(),
     )
     frames = [] if record else None
 
@@ -229,18 +238,18 @@ def run(
     for s in range(steps + 1):
         t = s * dt
         if not record and s % 4 == 0 and done.sum() > 0.25 * len(done):
-            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap)
+            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc)
             for name, val in zip(keep_names, now, strict=True):
                 final[name][ids] = val
             keep = ~done
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped))
+                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -348,6 +357,16 @@ def run(
         t_win = np.where(win, t, t_win)
         latched &= ~win
         h_latched &= ~win
+        if TURN:  # carried behind him, he turns back and the blocker cannot turn with him
+            back_in = (latched | h_latched) & ~free & (path == 1) & live[:, None]
+            back_in &= rp[..., 1] <= qb[:, None, 1] - h4.TURN_AT
+            free |= back_in
+            t_win = np.where(back_in, t, t_win)
+            latched &= ~back_in
+            h_latched &= ~back_in
+        if OUT_:
+            gone |= pres & (rp[..., 1] <= qb[:, None, 1] - h4.OUT_AT)
+            gone &= ~(qb[:, None, 1] - rp[..., 1] <= h4.BACK_AT)
         lose = (not MOVE) & contest & ~win & (cum_l >= np.take_along_axis(E_lose, n_lose[..., None], 2)[..., 0])
         stun = np.where(lose, f["stun"], stun)
         n_lose = np.minimum(n_lose + lose, 23)
@@ -378,7 +397,19 @@ def run(
             drive = np.minimum(push_in, top[:, :NR]) * np.where(h_latched, dbl_k, F(1))
             slow = np.where((path == 1) | (stun > 0), slow, drive)
         want[:, :NR] = np.where(blocked[..., None], u_path_ * slow[..., None], go)
-        want[:, :NR] *= (pres & ~missed)[..., None]
+        if AROUND:  # a man nobody holds who is getting nowhere steps sideways out of the jam
+            far_off = np.sqrt(((qb[:, None] - rp) ** 2).sum(-1)) > 2.0
+            unheld = pres & ~blocked & ~missed & ~gone & far_off & (t > 0.8)
+            slow_ = np.sqrt((vel[:, :NR] ** 2).sum(-1)) < h4.STUCK_SPEED
+            stuck = np.where(unheld & slow_, stuck + dt, 0).astype(F)
+            start = (stuck > h4.STUCK_FOR) & (going <= 0)
+            near_b = ((bp[:, None] - rp[:, :, None]) ** 2).sum(-1) < 1.5**2
+            mid = (near_b * bp[:, None, :, 0]).sum(-1) / np.maximum(near_b.sum(-1), 1)
+            way = np.where(start, np.where(rp[..., 0] >= mid, 1.0, -1.0), way).astype(F)
+            going = np.where(start, h4.ROUND_FOR, np.maximum(going - dt, 0)).astype(F)
+            side_step = _unit(np.stack([way, 0.3 * u[..., 1]], -1)) * top[:, :NR, None]
+            want[:, :NR] = np.where(((going > 0) & unheld)[..., None], side_step, want[:, :NR])
+        want[:, :NR] *= (pres & ~missed & ~gone)[..., None]
 
         b_goal = np.zeros_like(bp)
         b_goal[:, :5, 0] = LINE_X
@@ -434,9 +465,32 @@ def run(
                 stepped |= goal_q[:, 1] > f["qb_set"] + 0.01  # one hitch step, and he stays there
             goal_q[:, 1] = np.where(stepped, f["qb_set"] + h2.HITCH, f["qb_set"])
             moving |= stepped
+            if ESC:
+                others = pos[:, :-1]
+                rel_o = others - qb[:, None]
+                far_o = np.sqrt((rel_o * rel_o).sum(-1)) + 1e-9
+                there = here[None, :-1]
+                crowd = there & (far_o < h4.CROWD) & (rel_o[..., 1] > -0.3)
+                shove = -(crowd * rel_o[..., 0] / far_o).sum(-1)
+                goal_q[:, 0] = np.where(
+                    crowd.any(1), qb[:, 0] + np.clip(shove, -1, 1) * h4.CROWD_STEP, goal_q[:, 0]
+                )
+                moving |= crowd.any(1)
+                closing_in = (there & (far_o < h4.POCKET)).sum(-1) >= 2
+                threat = pres & ~missed & ~gone & (far_q < h4.OPEN)
+                left = ~(threat & (rel_q[..., 0] < -0.5)).any(1)
+                right = ~(threat & (rel_q[..., 0] > 0.5)).any(1)
+                lean = (np.where(there & (far_o < h4.POCKET), rel_o[..., 0], 0)).sum(-1)
+                pick = np.where(left & right, np.where(lean > 0, -1.0, 1.0), np.where(left, -1.0, 1.0))
+                leave = (t >= h4.ESCAPE_AFTER) & closing_in & (left | right) & (esc == 0) & ~done
+                esc = np.where(leave, pick, esc).astype(F)
+                t_esc = np.where(leave, t, t_esc).astype(F)
+                goal_q[:, 0] = np.where(esc != 0, esc * h4.ESCAPE_X, goal_q[:, 0])
+                moving |= esc != 0
             to_q = goal_q - qb
             far = np.sqrt((to_q * to_q).sum(-1))
             top_q = np.where(moving, h.QB_MOVE, f["qb_speed"])
+            top_q = np.where(esc != 0, h4.ESCAPE_SPEED, top_q)
             speed = np.minimum(np.minimum(top_q, far * 3.0), np.sqrt(2 * g["brake"] * far))
             want[:, -1] = _unit(to_q) * speed[:, None]
 
@@ -505,7 +559,7 @@ def run(
         pos = pos + (old + new) * F(dt / 2)
         vel = new
 
-    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap)
+    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc)
     for name, val in zip(keep_names, now, strict=True):
         final[name][ids] = val
     t_press, t_sack = final["t_press"], final["t_sack"]
@@ -520,6 +574,7 @@ def run(
         t_win=final["t_win"],
         t_miss=final["t_miss"],
         unblocked=final["clean"],
+        t_esc=final["t_esc"],
         miss_at=final["miss_at"],
         back_gap=final["back_gap"],
         loose0=loose0_all,
