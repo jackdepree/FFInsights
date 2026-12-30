@@ -54,3 +54,12 @@ Each lab gets **one more round**, then building stops and the CEO sees what we h
 | Coverage | The quarterback's choice: 43% of throws go 20+ yards against about 10% | Its page is graded as it is |
 
 **What a real check already says:** backs on the same team and season differ by about 1 point in success rate (0 to 3), 2021-2024. The lab's two made-up backs differ by 34, so it can't say what reading the lane is worth.
+
+## How the last round ended (2026-12-30)
+| Lab | Version | Result | Use it for |
+|---|---|---|---|
+| Runs | 2.2 | **Missed.** The planted check failed (80th of 300), so the search never counted. On the noisy screen no setting missed fewer than three of eight bars | Believable plays, and testing whether a method finds what we planted. Not box counts, lanes, sizes in yards, tacklers or long runs |
+| Pass rush | 1.0, 30 settings | Four rushers: pressure 29%, sacks 7.6%, sacks per pressure 26%, all as real. Pressure at 2 to 2.5 s is 22% against 12% | Simple questions on four-man rushes. Not blitzes or early pressure |
+| Coverage | 4.2 | **Missed.** Throw depth is right (fitted); 2 of 16 catch rates are within 8 points; the ball leaves at 1.75 s against 2.5 | Whether plays look like football. No rates |
+
+Building has stopped. The CEO grades pocket 1.0 and coverage 4.2 next. Experiment C (I1880) goes ahead on runs, because there the truth is ours and the lab needn't match real yards.
