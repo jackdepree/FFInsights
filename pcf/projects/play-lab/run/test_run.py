@@ -96,7 +96,8 @@ def test_no_block_is_beaten_before_the_minimum_hold():
         run_play(("zone", "gap")[i % 2], 6 + i % 3, draws(5, i), "smart", watch)
 
 
-def test_a_blind_linebacker_still_steps_and_the_deep_safety_comes_down():
+def test_a_blind_linebacker_still_steps_and_the_deep_safety_comes_down(monkeypatch):
+    monkeypatch.setattr(world, "SEES_FREE", False)  # the sight rule itself
     play = Play("zone", 7, draws(6, 0))
     play.t = 1.5
     mlb = play.men["MLB"]
