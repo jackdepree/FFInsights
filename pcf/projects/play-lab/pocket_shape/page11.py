@@ -80,7 +80,7 @@ def main() -> None:
             play["end"] = "BALL GONE"
         plays.append(play)
 
-    data = dict(build="pocket 1.0", step=sim.FIXED["dt"], R=round(knobs["R"], 2), plays=plays)
+    data = dict(build="pocket 1.0b", step=sim.FIXED["dt"], R=round(knobs["R"], 2), plays=plays)
     html = page._template().replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
     html = page._swap(
         html,

@@ -420,3 +420,57 @@ Both written with odds before they ran; neither changed the frozen set.
 **Why they were left out:** Claude gave every combination a new random `q` and `after` instead of also keeping each as it was. So the freeze compared 1,000 new mixes, and the settings already known to be close were lost.
 
 **Claude's recommendation, for the strategy chat to decide:** run the same committed rule (screen, best 60, same two drops, keep 30) on 1.9's 1,000 settings as they were, and make that pocket 1.0. It changes the pool after seeing results, which is why it hasn't been done. About 10 minutes, then the gate and the page again.
+
+## Pocket 1.0, second freeze (2026-12-30): 30 settings. **This replaces the nine**
+**The pool changed after results were seen**, on the strategy chat's technical call (not the CEO's): the first pool had lost 1.9's closest settings because Claude gave every combination a new random `q` and `after`. Rules and odds were committed before the run ([`RULES_FREEZE.md`](RULES_FREEZE.md)); [`freeze14.txt`](freeze14.txt), [`pocket_1.0.json`](pocket_1.0.json). The nine stay on record as 1.0-first.
+
+37 of 69 passed the two drops; the best 30 are kept (28 from 1.9, 2 from 1.0-first). Worst miss 2.35 to 5.57 bars; **none is within 2.0 bars on all ten numbers.** The middle version (1.9 combination 816) is at 3.31, against 5.75 before.
+
+### The misses, in football units (four rushers unless said)
+| What | Middle version | The 30, low to high (median) | Real | What it means |
+|---|---|---|---|---|
+| Pressure, all dropbacks | 30% | 21 to 36 (29) | 29% | Right on average; a single setting can be 8 points off |
+| Sacks | 6.9% | 6.1 to 9.0 (7.6) | 7.5% | Right |
+| Sacks per pressure | 23% | 22 to 31 (26) | 26% | Right |
+| Pressure, ball out under 2 s | 11% | 2 to 25 (9) | 6% | Unsettled |
+| 2 to 2.5 s | **25%** | 6 to 34 (22) | 12% | **About double: too early** |
+| 2.5 to 3 s | 12% | 5 to 22 (10) | 19% | About half |
+| 3 to 4 s | 24% | 14 to 36 (22) | 28% | A little low |
+| 4 s and later | 58% | 46 to 78 (57) | 62% | Close |
+| Sack time 10th / 50th / 90th | 2.3 / 3.4 / 5.0 s | medians 2.3 / 3.4 / 5.1 | 2.4 / 3.2 / 4.7 s | Close |
+| Held out: ball out under pressure | 2.9 s | 2.5 to 4.0 (3.2) | 3.3 s | Close on the median; the set disagrees |
+| Held out: five rushers, pressure | | 18 to 30 (24) | 37% | **Wrong way: less than four rushers** |
+| Held out: five rushers, sacks | | 5.0 to 7.6 (6.4) | 9.0% | Low |
+| A rusher completely free | 19% of plays | 5 to 24 (17) | not measured | Ask a football person |
+
+### What 1.0 can and can't be asked
+**Can, with four rushers, using all 30 and reporting the spread:**
+- How often a dropback ends in pressure or a sack, and sacks per pressure.
+- Roughly how late sacks happen.
+- As bodies for the next layer (routes, throws) to move against.
+
+**Can't:**
+- **Blitzes**, or anything with five or six rushers.
+- **When pressure arrives**, above all between 2 and 3 s, and anything that rests on it (which routes beat the rush).
+- **Why** a late win happens (it is a die roll).
+- How often a man comes free, or what a free man does to a quarterback: how often he gets him down is a searched number, not a football rule.
+- What a particular quarterback does under pressure.
+
+### Gate and page (middle version)
+**Gate 6 of 7**, run once; rusher width 3.30 against a floor of 3.3 again ([`gate11.txt`](gate11.txt)). [`viewer_pocket10.html`](viewer_pocket10.html) (build "pocket 1.0b"; [`page11.txt`](page11.txt)) captions every missed try.
+
+| Play | What happens | Claude's read |
+|---|---|---|
+| 1 | Clean, thrown at 2.0 s | Fine |
+| 2 | Left end free; quarterback bails, ball gone at 3.5 s with the end 1 yd away | Believable as a throwaway |
+| 3 | Pressure at 3.8 s, step up, ball at 4.6 s; a held right end ends 0.6 yd from him | **Crowded: a blocked man can't sack** |
+| 4 | Right tackle man free, thrown early at 2.1 s | Fine |
+| 5 | Quarterback backs out 10 yd wide and 13 deep; the tackle man reaches him at 3.4 s, misses repeatedly, sacks at 5.6 s | **Looks wrong** |
+| 6 | Left end free, quarterback bails, sack at 3.8 s | Fine, though he backs up a long way |
+
+### The two faults in 1.0-first's plays 3 and 5: no bug
+[`trace_miss.txt`](trace_miss.txt). The free end reached him and lost the die: one try in play 3, three in play 5. **What is missing** is a football rule, and none was added: how often a free man who reaches the quarterback gets him down (head on, `psf`, is 0.70 in the median kept setting and 0.40 to 0.93 across them), and whether a man who stays in contact keeps getting tries or simply has him. A small thing seen in passing: from a fifth try on, the die repeats the fourth.
+
+**The CEO's review of 1.0-first** ([`REVIEW_1.0.md`](REVIEW_1.0.md)): 3 of 6 believable; a free end who gets there should sack. That is the third review to say so. Claude has asked how often.
+
+**The case against:** the set was widened after seeing results; the 30 disagree a lot on timing; and ten numbers chosen from 69 settings at the same 20,000 plays will look a little better here than on new dice.

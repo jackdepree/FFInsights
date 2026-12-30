@@ -1,0 +1,44 @@
+drawn numbers [1, 12, 22, 26, 45, 65] | planned throws [2.0, 2.36, 3.9, 2.1, 2.0, 3.8]
+kB 65
+
+Play 1: Clean pocket; ball thrown at 2.0 s. LT held LE. LG with help from C held LDT. RG held RDT. RT held RE.
+  1.5s: QB  0.0, 7.9 LE -1.6, 1.1 LDT -0.9, 1.2 RDT  0.8, 1.7 RE  4.2, 3.8 LT -1.5, 1.9 LG -0.8, 2.0 C -0.1, 1.7 RG  0.7, 2.5 RT  3.7, 4.3 | nearest RE 5.9
+  2.0s: QB  0.0, 8.0 LE -1.5, 1.7 LDT -0.9, 1.4 RDT  0.7, 2.4 RE  4.1, 5.7 LT -1.4, 2.4 LG -0.8, 2.2 C -0.1, 1.9 RG  0.6, 3.2 RT  3.5, 6.2 | nearest RE 4.7
+  2.0s: QB  0.0, 8.0 LE -1.5, 1.7 LDT -0.9, 1.4 RDT  0.7, 2.4 RE  4.1, 5.7 LT -1.4, 2.4 LG -0.8, 2.2 C -0.1, 1.9 RG  0.6, 3.2 RT  3.5, 6.2 | nearest RE 4.7
+  2.0s: QB  0.0, 8.0 LE -1.5, 1.7 LDT -0.9, 1.4 RDT  0.7, 2.4 RE  4.1, 5.7 LT -1.4, 2.4 LG -0.8, 2.2 C -0.1, 1.9 RG  0.6, 3.2 RT  3.5, 6.2 | nearest RE 4.7
+  fastest frame-to-frame 4.9 yd/s | QB travels 3.0 yd
+
+Play 2: No sack; the ball goes at 3.5 s (bails: thrown away or run). Nobody blocked LE. LG held LDT. RG with help from C held RDT. RT held RE. Pressure at 1.9 s; the quarterback bails: thrown away or run.
+  1.5s: QB  0.0, 7.9 LE -1.2, 3.4 LDT -0.8, 1.8 RDT  1.0, 1.3 RE  2.5, 2.0 LT -2.3, 1.7 LG -0.7, 2.6 C  0.2, 1.8 RG  0.9, 2.0 RT  2.2, 2.7 | nearest LE 4.6
+  2.5s: QB  1.8, 8.8 LE  0.7, 7.7 LDT -0.5, 3.3 RDT  0.9, 1.8 RE  1.9, 3.8 LT -0.9, 4.9 LG -0.3, 4.0 C  0.2, 2.3 RG  1.0, 2.6 RT  1.8, 4.6 | nearest LE 1.6
+  3.5s: QB  5.2,10.9 LE  4.3,10.3 LDT  0.3, 4.5 RDT  1.1, 2.4 RE  2.4, 5.7 LT  3.2, 9.5 LG  0.7, 5.2 C  0.6, 2.9 RG  1.4, 3.1 RT  2.7, 6.4 | nearest LE 1.1
+  3.5s: QB  5.2,10.9 LE  4.3,10.3 LDT  0.3, 4.5 RDT  1.1, 2.4 RE  2.4, 5.7 LT  3.2, 9.5 LG  0.7, 5.2 C  0.6, 2.9 RG  1.4, 3.1 RT  2.7, 6.4 | nearest LE 1.1
+  fastest frame-to-frame 7.1 yd/s | QB travels 9.0 yd
+
+Play 3: No sack; the ball goes at 4.6 s (steps up). LT held LE. LG with help from C held LDT. RG held RDT. RT held RE. Pressure at 3.8 s; the quarterback steps up.
+  1.5s: QB  0.0, 7.9 LE -4.4, 3.6 LDT -0.9, 1.1 RDT  0.8, 1.8 RE  4.9, 3.3 LT -3.9, 4.2 LG -0.8, 1.9 C -0.1, 1.6 RG  0.7, 2.6 RT  4.4, 3.8 | nearest LE 6.1
+  2.5s: QB  0.0, 8.0 LE -4.3, 7.2 LDT -0.9, 1.5 RDT  0.6, 3.2 RE  5.0, 5.6 LT -3.6, 7.5 LG -0.8, 2.3 C -0.1, 2.0 RG  0.5, 4.0 RT  4.3, 6.0 | nearest LE 4.4
+  3.5s: QB  1.3, 8.0 LE -1.6, 8.0 LDT -0.8, 1.9 RDT  0.5, 4.6 RE  4.7, 7.5 LT -0.9, 8.1 LG -0.6, 2.6 C  0.1, 2.3 RG  0.6, 5.4 RT  4.1, 7.8 | nearest LE 2.9
+  4.7s: QB  2.8, 6.3 LE  1.1, 7.5 LDT -0.6, 2.2 RDT  1.5, 5.9 RE  3.0, 6.9 LT  1.7, 7.1 LG -0.2, 2.9 C  0.4, 2.6 RG  2.1, 6.3 RT  2.3, 6.9 | nearest RE 0.7
+  fastest frame-to-frame 5.3 yd/s | QB travels 7.5 yd
+
+Play 4: No sack; the ball goes at 2.1 s (throws early). LT held LE. LG held LDT. Nobody blocked RDT. RT held RE. Pressure at 2.0 s; the quarterback throws early.
+  1.5s: QB  0.0, 7.9 LE -4.6, 3.2 LDT -0.8, 1.8 RDT  0.6, 2.8 RE  2.7, 1.6 LT -4.0, 3.8 LG -0.7, 2.6 C  0.3, 1.6 RG  1.0, 1.7 RT  2.3, 2.3 | nearest RDT 5.2
+  2.1s: QB -0.1, 8.0 LE -4.6, 4.7 LDT -0.7, 2.7 RDT  0.2, 5.6 RE  2.4, 2.2 LT -4.0, 5.2 LG -0.6, 3.5 C  0.0, 3.2 RG  0.5, 3.8 RT  2.1, 3.0 | nearest RDT 2.4
+  2.1s: QB -0.1, 8.0 LE -4.6, 4.7 LDT -0.7, 2.7 RDT  0.2, 5.6 RE  2.4, 2.2 LT -4.0, 5.2 LG -0.6, 3.5 C  0.0, 3.2 RG  0.5, 3.8 RT  2.1, 3.0 | nearest RDT 2.4
+  2.1s: QB -0.1, 8.0 LE -4.6, 4.7 LDT -0.7, 2.7 RDT  0.2, 5.6 RE  2.4, 2.2 LT -4.0, 5.2 LG -0.6, 3.5 C  0.0, 3.2 RG  0.5, 3.8 RT  2.1, 3.0 | nearest RDT 2.4
+  fastest frame-to-frame 5.4 yd/s | QB travels 3.1 yd
+
+Play 5: Sack at 5.6 s. First pressure: LDT at 1.9 s. LT held LE. LDT beat LG at 0.8 s. RG with help from C held RDT. RT held RE. LDT reached him at 3.4 s and missed, and again up to 5.1 s. Pressure at 1.9 s; the quarterback tries to bail.
+  1.5s: QB  0.0, 7.9 LE -1.3, 1.2 LDT  0.3, 3.3 RDT  1.0, 1.2 RE  1.6, 1.1 LT -1.1, 2.0 LG -0.5, 2.8 C  0.2, 1.7 RG  0.9, 2.0 RT  1.5, 1.8 | nearest LDT 4.6
+  2.5s: QB -1.4, 8.7 LE -1.1, 2.9 LDT -0.5, 7.6 RDT  0.9, 1.8 RE  1.5, 2.0 LT -1.0, 3.6 LG  0.8, 5.8 C  0.0, 2.2 RG  0.7, 2.5 RT  1.3, 2.8 | nearest LDT 1.4
+  3.5s: QB -4.8,10.7 LE -1.5, 4.5 LDT -4.1,10.3 RDT  0.7, 2.3 RE  0.9, 3.3 LT -1.8, 5.2 LG -2.9, 9.7 C -0.3, 2.7 RG  0.3, 3.0 RT  0.5, 3.9 | nearest LDT 0.8
+  5.6s: QB -9.5,12.6 LE -3.8, 7.1 LDT -9.5,12.3 RDT -0.1, 3.1 RE -1.1, 5.3 LT -4.3, 7.7 LG -8.8,12.1 C -1.2, 3.5 RG -0.5, 3.7 RT -1.7, 5.8 | nearest LDT 0.3
+  fastest frame-to-frame 5.8 yd/s | QB travels 13.7 yd
+
+Play 6: Sack at 3.8 s. First pressure: LE at 1.9 s. Nobody blocked LE. LG held LDT. RG with help from C held RDT. RT held RE. Pressure at 1.9 s; the quarterback tries to bail.
+  1.5s: QB  0.0, 7.9 LE -1.2, 3.5 LDT -0.8, 1.7 RDT  1.0, 1.2 RE  4.4, 3.4 LT -2.3, 1.7 LG -0.7, 2.5 C  0.2, 1.7 RG  0.9, 2.0 RT  3.9, 4.0 | nearest LE 4.6
+  2.5s: QB  1.8, 8.8 LE  0.7, 7.7 LDT -0.5, 3.1 RDT  0.9, 1.8 RE  4.9, 6.4 LT -0.8, 5.1 LG -0.3, 3.8 C  0.2, 2.3 RG  1.0, 2.6 RT  4.2, 6.9 | nearest LE 1.6
+  3.5s: QB  5.2,10.9 LE  4.3,10.3 LDT  0.2, 4.3 RDT  1.1, 2.3 RE  6.9, 8.6 LT  3.2, 9.6 LG  0.6, 4.9 C  0.5, 2.7 RG  1.4, 3.0 RT  6.4, 9.2 | nearest LE 1.1
+  3.9s: QB  6.3,11.6 LE  5.6,11.1 LDT  0.5, 4.6 RDT  1.2, 2.4 RE  7.7, 9.3 LT  4.7,10.5 LG  0.9, 5.3 C  0.7, 2.9 RG  1.5, 3.1 RT  7.3, 9.9 | nearest LE 0.8
+  fastest frame-to-frame 7.0 yd/s | QB travels 10.3 yd

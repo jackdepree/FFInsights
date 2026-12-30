@@ -1,0 +1,11 @@
+1.0 middle             1.5s depth  3.4 width 4.2 from QB  6.4 | 2.5s depth  6.1 width 3.3 from QB  4.8 | 3.5s depth  7.3 width 1.7 from QB  3.3 | behind  47% | inside man beaten  13% | outside held 100% | passes 1.9 yd behind
+  left the pocket by 4 s: 88% of plays
+  interior blocked depth 2.5s 2.21 | QB within 3 yd at 4s 99%
+  depth   6.12 (settings 6.12 to 6.12) must be 4.5 to 8.5: pass
+  width   3.30 (settings 3.30 to 3.30) must be 3.3 to 6.0: FAIL
+  dist    4.82 (settings 4.82 to 4.82) must be 2.5 to 5.5: pass
+  behind  0.47 (settings 0.47 to 0.47) must be 0.25 to 0.6: pass
+  past    1.85 (settings 1.85 to 1.85) must be 1.5 to 3.5: pass
+  inner   2.21 (settings 2.21 to 2.21) must be 2.0 to 4.5: pass
+  qb home  0.99 (settings 0.99 to 0.99) must be 0.9 to 1.0: pass
+GATE FAILS (6 of 7)
