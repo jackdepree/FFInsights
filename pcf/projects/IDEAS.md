@@ -104,6 +104,7 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 | I1824 | `project` `method` **The five-line pocket-shape gate passes within two tries** | play-lab pocket shape 1.3b, 2026-12-30 | [`play-lab/pocket_shape/RULES_SHAPE2.md`](play-lab/pocket_shape/RULES_SHAPE2.md) | Claude, 2026-12-30 (before any run): 35% | **Home: play-lab pocket shape 1.3b** (running) · open |
 | I1825 | `project` `method` **With a pass set, a blocker gets hold of at least 80% of outside rushers by 2.5 s** | play-lab pocket shape 1.3b, 2026-12-30 | [`play-lab/pocket_shape/RULES_SHAPE2.md`](play-lab/pocket_shape/RULES_SHAPE2.md) | Claude, 2026-12-30 (before any run): 65%. Middle 85%, 80% 60 to 98% | **Home: play-lab pocket shape 1.3b** (running) · open |
 | I1826 | `project` `method` **Under 30% of rushers who miss the QB reach him again** | play-lab pocket shape 1.3b, 2026-12-30 | [`play-lab/pocket_shape/RULES_SHAPE2.md`](play-lab/pocket_shape/RULES_SHAPE2.md) | Claude, 2026-12-30 (before any run): 35%. Middle 45%, 80% 20 to 70% | **Home: play-lab pocket shape 1.3b** (running) · open |
+| I1827 | `project` `method` **The CEO calls 4 or more of the 6 pocket-shape 1.3b plays believable** | play-lab pocket shape 1.3b, 2026-12-30 | [`play-lab/pocket_shape/PAGE_SHAPE.md`](play-lab/pocket_shape/PAGE_SHAPE.md) | Claude, 2026-12-30 (before any play was drawn): 5%. Middle 1 of 6, 80% 0 to 3 | **Home: the CEO's review of the 6-play page** · open |
 
 ## Graduated
 
