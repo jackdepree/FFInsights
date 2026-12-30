@@ -20,3 +20,5 @@ Game: 2025_w14_PHI_LAC (sealed, later game). Runner: Omarion Hampton, LAC offens
 
 9. This next play might be labeled a pass because it looked almost like it was forward, but it was basically just a pitch. So it's kind of like a running play. This is the third quarter, 7 minutes, 48 seconds remaining, third down, 2 yards to go. Hampton gets the ball 0.97 seconds after the snap. He gets touched at 3.37 seconds after the snap, behind the line of scrimmage, about 1 yard.
 
+10. Fourth quarter, 9 minutes remaining, first down, 10 yards to go. Amarian Hampton gets the ball 0.91 seconds after the snap. Passes the line of scrimmage 2.40 seconds after the snap. Offensive line basically gave him nowhere to go.
+
