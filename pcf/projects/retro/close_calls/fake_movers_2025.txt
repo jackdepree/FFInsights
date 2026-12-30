@@ -1,0 +1,3 @@
+H299: movers given another mover's new team; real -0.146, fake mean +0.010, 90% -1.769 to +2.069; at or above the real one in 50%
+H309: movers given another passer's earlier rate; real +0.114, fake mean +0.006, 90% -0.367 to +0.370; at or above the real one in 31%
+H321: next-season partners shuffled in both groups; real -0.153, fake mean +0.017, 90% -0.826 to +0.848; at or above the real one in 63%
