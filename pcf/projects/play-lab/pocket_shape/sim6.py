@@ -252,6 +252,7 @@ def run(
     PICK = "decide" in on  # 1.9 (RULES_SHAPE12.md): he picks what to do at first pressure
     knob = lambda k, d: np.broadcast_to(np.asarray(K.get(k, d), F).reshape(-1), (n,)).astype(F)
     q_dec, q_hot, q_bail = knob("q", 0.5), knob("hot", 0.3), knob("bail", 2.0)
+    q_after = knob("after", 0.0)  # added to every pressured ball (RULES_FREEZE.md)
     u_choice = dr["u_choice"] if PICK else np.zeros(n, F)
     e_bail = dr["e_bail"] if PICK else np.zeros(n, F)
     act = np.full(n, -1)  # 0 throws early, 1 steps or slides, 2 bails, 3 holds
@@ -286,11 +287,11 @@ def run(
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by, late_r, psf, e_late, lateh, u_dodge, past_until, past_dir, step_until, step_dir, q_dec, q_hot, q_bail, u_choice, e_bail, act, move_to) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by, late_r, psf, e_late, lateh, u_dodge, past_until, past_dir, step_until, step_dir, q_dec, q_hot, q_bail, u_choice, e_bail, act, move_to, q_after) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by, late_r, psf, e_late, lateh, u_dodge, past_until, past_dir, step_until, step_dir, q_dec, q_hot, q_bail, u_choice, e_bail, act, move_to))
+                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by, late_r, psf, e_late, lateh, u_dodge, past_until, past_dir, step_until, step_dir, q_dec, q_hot, q_bail, u_choice, e_bail, act, move_to, q_after))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -365,7 +366,6 @@ def run(
                 act[i] = c
                 away = np.where(qb[i, 0] >= pos[i, j, 0], 1.0, -1.0)
                 hot_i = q_hot[i]
-                release[i[c == 0]] = np.minimum(T[ids[i[c == 0]]], t + hot_i[c == 0])
                 release[i[c == 1]] = t + 0.5 + hot_i[c == 1]
                 move_to[i[c == 1]] = qb[i[c == 1]] + np.stack([away[c == 1], np.ones((c == 1).sum())], -1)
                 b = i[c == 2]
@@ -374,6 +374,9 @@ def run(
                 new_esc = b[esc[b] == 0]
                 esc[new_esc] = away[c == 2][esc[b] == 0]
                 t_esc[new_esc] = t
+                release[first] += q_after[first]
+                early = i[c == 0]
+                release[early] = np.minimum(T[ids[early]], t + hot_i[c == 0] + q_after[early])
         t_sack[hit] = t
         sack_by = np.where(hit, down.argmax(1), sack_by)
         done |= hit

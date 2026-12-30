@@ -1,0 +1,14 @@
+
+combination 116 (hot 0.18 s, lr 0.35)
+  off pressured balls [150, 446, 307, 693, 1420] | clean [3533, 3567, 3459, 2801, 501] | pressured share [4.1, 11.1, 8.2, 19.8, 73.9]
+  on  pressured balls [323, 1147, 513, 1213, 1363] | clean [3533, 3567, 3459, 2801, 501] | pressured share [8.4, 24.3, 12.9, 30.2, 73.1]
+  balls at 2-2.5 with it off (348): with it on {'<2': 37, '2-2.5': 225, '2.5-3': 41, '3-4': 32, '4+': 13}
+  balls at 2.5-3 with it off (267): with it on {'<2': 15, '2-2.5': 94, '2.5-3': 99, '3-4': 38, '4+': 21}
+  balls at 2-2.5 with it on (531): came from {'<2': 35, '2-2.5': 225, '2.5-3': 94, '3-4': 86, '4+': 91}
+
+combination 774 (hot 0.24 s, lr 0.37)
+  off pressured balls [76, 387, 239, 568, 1042] | clean [3644, 3689, 3582, 3024, 590] | pressured share [2.0, 9.5, 6.3, 15.8, 63.8]
+  on  pressured balls [115, 1039, 353, 975, 1227] | clean [3644, 3689, 3582, 3024, 590] | pressured share [3.1, 22.0, 9.0, 24.4, 67.5]
+  balls at 2-2.5 with it off (271): with it on {'<2': 9, '2-2.5': 211, '2.5-3': 31, '3-4': 14, '4+': 6}
+  balls at 2.5-3 with it off (192): with it on {'<2': 0, '2-2.5': 78, '2.5-3': 75, '3-4': 25, '4+': 14}
+  balls at 2-2.5 with it on (413): came from {'<2': 20, '2-2.5': 211, '2.5-3': 78, '3-4': 68, '4+': 36}
