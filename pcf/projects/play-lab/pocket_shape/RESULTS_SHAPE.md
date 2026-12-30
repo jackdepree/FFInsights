@@ -306,3 +306,5 @@ Asked for by the strategy chat after it held the 1.7 page: a rusher who missed o
 **Page** ([`viewer_shape10.html`](viewer_shape10.html), seed 1808, each play its own throw time: 3.4, 3.4, 2.5, 2.0, 4.73, 5.0 s). Play 6: an unblocked tackle misses, tries again and sacks at 2.8 s. Play 5 is a sack picked for it. Quarterbacks leave the pocket in five of six. Checked at phone width, no console errors. My picker first chose a "second try" that happened after its play's throw; fixed to the written rule and redrawn before anyone saw it.
 
 **Predictions:** sacks above 9.5% (55%) yes, 9.7. 3.2-4.7 s at 1.5% or more (10%) no, 1.1. All seven gate lines (15%) no. A setting fits (5%) no. The CEO's verdicts (55%) wait on the page.
+
+**The CEO's review** ([`REVIEW_1.8.md`](REVIEW_1.8.md)): 5 of 6 believable (55% predicted for 4 or more: yes), play 2 unsure. Play 1: edge depth and inside push right. Play 3: inside push too little. Play 2: the unblocked left tackle "probably should be credited with a sack"; traced, a lost 57% die with nothing on screen to show why. The 1.6 and 1.7 pages were held and not graded.
