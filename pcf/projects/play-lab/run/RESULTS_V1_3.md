@@ -1,5 +1,8 @@
 # Running plays, version 1.3: results (2026-12-30)
 
+**Correction (version 1.4):** the line below saying defenders do not go round other men is wrong. They did, with the
+blockers' rule; it has no heading past 80 degrees, which is why the safety stuck.
+
 Rules: [`RULES_V1_3.md`](RULES_V1_3.md), committed before any code. Code committed before the gate. The gate ran
 once for each speed, on 4 processes, with no fix after it. Full output: [`gate_v13.txt`](gate_v13.txt).
 Page for review: `viewer_run_v13.html`. Play-by-play positions: `positions_v13.txt`.

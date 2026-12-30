@@ -1,0 +1,14 @@
+== C:/Users/jacka/AppData/Local/Temp/claude/s/521938162766/scratchpad/v13
+4.0 second look on : gap 30+ 22.2%  stuffed 27.8%  median  0.95  mean  7.15  n 500
+4.0 second look off: gap 30+ 11.4%  stuffed 36.0%  median  0.56  mean  3.91  n 500
+   30+ added by the second look: +10.8% (95% +7.1% to +14.5%)
+5.5 second look on : gap 30+ 21.8%  stuffed 16.4%  median  1.58  mean  7.60  n 500
+5.5 second look off: gap 30+ 18.2%  stuffed 20.6%  median  1.57  mean  6.54  n 500
+   30+ added by the second look: +3.6% (95% -0.5% to +7.7%)
+== C:/Users/jacka/Documents/GitHub/FFInsights/.claude/worktrees/play-lab-run-9fed33/pcf/projects/play-lab/run
+4.0 second look on : gap 30+ 10.4%  stuffed 29.4%  median  1.33  mean  4.37  n 500
+4.0 second look off: gap 30+  9.8%  stuffed 38.8%  median  0.81  mean  3.70  n 500
+   30+ added by the second look: +0.6% (95% -2.9% to +4.1%)
+5.5 second look on : gap 30+ 12.0%  stuffed 20.6%  median  1.84  mean  5.35  n 500
+5.5 second look off: gap 30+  8.8%  stuffed 29.0%  median  1.32  mean  3.99  n 500
+   30+ added by the second look: +3.2% (95% -0.3% to +6.7%)

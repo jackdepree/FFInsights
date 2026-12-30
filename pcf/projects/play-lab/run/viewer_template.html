@@ -122,7 +122,7 @@ function draw() {
   pl.names.forEach((name, k) => {
     const pos = at(k), ball = name === (t * DATA.step >= 1.2 ? "RB" : "QB");
     ctx.fillStyle = name === "RB" ? "#ffe84a" : pl.offense[k] ? "#f5f5f5" : "#f28c28";
-    ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), Math.max(6, .38 * s), 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), Math.max(5, .38 * s), 0, 7); ctx.fill();
     if (ball) { ctx.strokeStyle = "#7a3b12"; ctx.lineWidth = 3; ctx.stroke(); }
     ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.font = "bold " + Math.max(6.5, Math.min(12, .32 * s)) + "px system-ui";
