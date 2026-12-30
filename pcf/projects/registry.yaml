@@ -1276,7 +1276,7 @@ projects:
     horizon: now
     cadence: [retrospective]
     depends_on: [data-layer]
-    summary: "One play built from its players: bodies that move on a field, traits, jobs, and dice at each contact, so every true cause is known. Not the game simulator, which copies whole real plays. A test bench for causal methods and what-if questions, not a forecaster. Step 1 is the pocket (rushers against blockers), tuned on four-man rushes and judged on three, five and six. Kickoff: projects/play-lab/KICKOFF.md"
+    summary: "One play built from its players: bodies that move on a field, traits, jobs, and dice at each contact, so every true cause is known. Not the game simulator, which copies whole real plays. A test bench for causal methods and what-if questions, not a forecaster. Step 1 is the pocket (rushers against blockers), tuned on four-man rushes and judged on three, five and six. Kickoff: projects/play-lab/KICKOFF.md. One receiver against one defensive back (routes/) was tried 2026-12-29 and does not fit real numbers yet"
 
   - id: outcome-distributions
     name: Outcome distributions

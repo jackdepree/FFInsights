@@ -328,5 +328,5 @@ def _catch(pr, pd, ball, dr, tr, K, change) -> dict:
     pick = play & (dr["u_pick"] < np.clip(K["pick"] * np.where(in_front, 1.5, 0.5), 0, 1))
     drop = dr["u_drop"] < f["drop"] * np.exp(-0.5 * tr["rh"])
     complete = catchable & ~play & ~drop
-    return dict(complete=complete, pick=pick, sep=sep, miss=d_r, catchable=catchable,
-                end_r=pr, end_d=pd)
+    return dict(complete=complete, pick=pick, broken_up=play & ~pick, dropped=catchable & ~play & drop,
+                sep=sep, miss=d_r, catchable=catchable, end_r=pr, end_d=pd)
