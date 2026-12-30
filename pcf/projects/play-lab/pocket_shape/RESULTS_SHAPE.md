@@ -116,3 +116,25 @@ One gate run, no fix ([`gate4_run1.txt`](gate4_run1.txt)): **fails, 6 of 7.** Ou
 **The jam fix works** on the two plays that had it (seed 7241, plays 1 and 4): the unblocked man now gets round, though in one he then runs past. None of the six new plays has a jam.
 
 **The case against:** four rules changed at once, so no page verdict can say which one helped.
+
+## Version 1.3e (2026-12-30): move earlier, leave less, pass shallower, cut at 3.5 s ([`RULES_SHAPE5.md`](RULES_SHAPE5.md))
+One gate run, no fix ([`gate5_run1.txt`](gate5_run1.txt)): **fails, 6 of 7**, on the same line. Outside men pass 4.06 yd from him (1.5 to 3.5); 1.3d was 4.25.
+
+| | 1.3d | 1.3e |
+|---|---|---|
+| Leaves the pocket by 4 s | 58% | 54% |
+| Within 3 yd of his spot at 4 s, if he stayed | | 97% |
+| Matches the CEO's stay or leave (six 1.3d plays, same luck, [`check_ceo.txt`](check_ceo.txt)) | 2 of 6 | 3 of 6 |
+
+- **He still leaves far too often** (54%; the CEO's figure was 15 to 25% of dropbacks, not the same count). The new test, "no spot has space", is met about as easily as the old one.
+- **The check:** he now takes the CEO's side in plays 1, 2 and 3. He still leaves in two of the three plays where they said stay (4 and 6).
+- **The shallower edge barely moved the gate line.** That line is the closest straight-line distance while behind him, so it includes how wide the man is. By depth alone, at 3.5 s on the page the outside men are mostly about 1 to 3 yd behind him.
+
+**The page** ([`viewer_shape5.html`](viewer_shape5.html), seed 9461; depths in [`depths_1.3e.txt`](depths_1.3e.txt)). What looks wrong:
+- **Inside men who win the snap run 10 yd deep** (plays 4 and 6) before turning back, and a lineman follows them.
+- **In plays with no one free and no one close he does not move at all** (plays 1, 3, 5: x stays 0.0).
+- **No sack and no pressure close to him by 3.5 s** in any of six: the nearest man ends 2.8 to 4.5 yd away.
+
+**The crash** (`record=False`): one per-play array (`push_in`) was not cut down. Fixed; a test checks both ways give identical results. Plays a second, one core, 1,500 plays: held to 8 s 439 (recording, the only way that ran) to 483 without a record; throws from 1.5 to 4.5 s, 677 to **1,211**.
+
+**The case against:** five switches changed at once, so no verdict can say which helped, and 6 of 6 believable on 1.3d leaves little room to show a gain.
