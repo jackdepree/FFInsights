@@ -1,0 +1,54 @@
+
+gate: seed 8207, 1000 plays, press 5.5 yd/s
+G1 linemen depth at 1.0 s (yd)                 0.465  range -0.2 to 1.5  n  1000  PASS
+G2 linemen depth at 2.0 s (yd)                 1.125  range 0.5 to 3.5  n   674  PASS
+G3 linebacker starts to fill (s), not a test   0.600  range 0.35 to 0.9  n  2999  ----
+G5 man-steps over top speed                    0.000  range 0 to 0  n  1000  PASS
+G6 plays with a jammed free defender           0.002  range 0.0 to 0.05  n  1000  PASS
+G8 front-side lineman moved back, median (yd)   1.693  range 1.0 to 3.0  n   865  PASS
+G9 climber meets linebacker, median depth (yd)   1.903  range 3.0 to 5.0  n   679  FAIL
+G10 runs of 30 yards or more                   0.099  range 0.0 to 0.05  n  1000  FAIL
+passed 5 of 7
+reached the line 59.4% (median 2.20 s), zone plant median 1.75 s
+mean 4.23  median 1.73  stuffed 33.6%  10+ 10.3%  30+ 9.9%
+got 5 yards deep 11.9%; of those, 30+ 83.2%
+202 plays a second on 4 processes
+box of 6: median 2.62 yd, mean 4.25, 30+ 5.1%  n 334
+box of 7: median 0.24 yd, mean 2.69, 30+ 6.6%  n 333
+box of 8: median 0.59 yd, mean 5.75, 30+ 18.0%  n 333
+
+beside the CEO's runs           lab        CEO
+handoff (s)                     0.85       0.86 (median 0.81)
+snap to line, median (s)        2.20       2.04
+first hit, median (yd)         -0.76       1.0
+first hit, mean (yd)           -0.33       1.75
+first hit at or behind line      68%       33% (6 of 18)   clearly closer is 46% or less: NO
+second level, never got hold     78%       16% (3 of 19)   clearly closer is 43% or less: NO
+who made the first hit, all levels:
+  extra box man                  55%   (of it, linebacker or defensive back 55%)
+  unassigned safety or corner    16%   (of it, linebacker or defensive back 16%)
+  missed or late                  8%   (of it, linebacker or defensive back 8%)
+  beat a block                    7%   (of it, linebacker or defensive back 1%)
+  still blocked                  15%   (of it, linebacker or defensive back 0%)
+  box 6: extra box man   0%, missed or late  10%
+  box 7: extra box man  82%, missed or late   6%
+  box 8: extra box man  83%, missed or late   8%
+never hit at all 1%
+unblocked and under 0.5 yd/s for over 1 s: 0.4%
+choice, gap  all      n  500: front side  33%  cut back  39%  shoulder  18%  bounce  11%
+choice, gap  LB fills n  268: front side  19%  cut back  58%  shoulder  14%  bounce   9%
+choice, zone all      n  500: front side  41%  cut back  39%  shoulder  10%  bounce  11%
+choice, zone LB fills n  244: front side  52%  cut back  30%  shoulder  11%  bounce   7%
+
+rules 1 and 2 off, seed 8207, same luck (both off is version 1.5)
+            stuffed    30+  median  zone cut  at/behind  never held
+all on        33.6%   9.9%    1.73       39%        68%         78%
+1 off         20.2%   7.6%    1.96        1%        60%         72%
+    minus all on, 30+: -2.3% (95% -4.6% to +0.0%)
+    minus all on, stuffed: -13.4% (95% -16.7% to -10.1%)
+2 off         34.0%   9.9%    1.71       37%        68%         78%
+    minus all on, 30+: +0.0% (95% -1.4% to +1.4%)
+    minus all on, stuffed: +0.4% (95% -1.5% to +2.3%)
+both off      22.6%   7.3%    1.90        1%        61%         71%
+    minus all on, 30+: -2.6% (95% -4.8% to -0.4%)
+    minus all on, stuffed: -11.0% (95% -14.3% to -7.7%)

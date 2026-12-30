@@ -29,6 +29,9 @@ Positions: `positions_v15.txt`. One back, 5.5 yd/s (a working choice).
 
 The times now match. **Who makes the first hit does not.**
 
+> **Correction (2026-12-30, version 1.6).** The claim below that climbing linemen leave at 1.4 s is wrong: they left
+> at a median 0.95 s. See [`RESULTS_V1_6.md`](RESULTS_V1_6.md).
+
 **Why (traced after the gate, nothing changed).** A linebacker is got hold of on only 41% of his chances. Climbing
 linemen still leave their double team at 1.4 s, a time I did not move when the handoff moved up, and linebackers now
 step down before they arrive. Some are free by design: with seven or eight in the box nobody is assigned to one or
