@@ -397,7 +397,7 @@ A rusher comes completely free on 23% of the middle version's plays (7 to 26% ac
 | 2 | Clean, thrown at 2.3 s | Fine |
 | 3 | Left end unblocked, within 0.4 yd of the quarterback at 2.5 s, no sack; step up | **Looks like a sack that wasn't counted** |
 | 4 | Right tackle man unblocked, sack 2.3 s | Fine |
-| 5 | Left end unblocked, quarterback drifts 12 yd right and back, the end on him; ball goes at 5.1 s | **Looks wrong** |
+| 5 | Left end unblocked, quarterback drifts 8 yd right and 4 back, the end on him; ball goes at 5.1 s | **Looks wrong** |
 | 6 | Right end unblocked, sack 2.3 s | Fine |
 
 Five of the six plays have a free rusher. The plays were picked by how they end, and most pressured endings in this version start with a free man.
