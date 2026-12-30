@@ -1,6 +1,6 @@
 # Version 1.9: what the quarterback does under pressure (rules and odds, before any code)
 
-The strategy chat's brief under the CEO's standing instruction. The CEO's answer of 2026-12-29 is in `QB_UNDER_PRESSURE.md` (main). One switch, `choose`, on top of pocket 1.0's switches; off reproduces 1.0.
+The strategy chat's brief under the CEO's standing instruction. The CEO's answer of 2026-12-29 is in `QB_UNDER_PRESSURE.md` (main). One switch, `decide` (`choose` was already taken), on top of pocket 1.0's switches; off reproduces 1.0.
 
 ## Step 1: what real quarterbacks did ([`pressured.py`](pressured.py), [`pressured.txt`](pressured.txt))
 Four rushers, screens left out, regular season. **2023-2024 only:** 2021-2022 keep no scrambles with their rushers, and 2021 has no throwaway flag.
