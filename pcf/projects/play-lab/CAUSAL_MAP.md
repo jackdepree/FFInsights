@@ -57,7 +57,7 @@
 
 **Stop rule:** if stage 4 or 5 fails twice, the lab stays a testing ground for VOE and WAR (stage 3) and makes no claims about real players.
 
-**No large runs before stage 2.** Pages need a few thousand plays at most.
+**No large runs before stage 2.** Pages need a few thousand plays at most. **Lifted for the running lab, 2026-12-30:** see [`MVP.md`](MVP.md).
 
 ## Odds (Claude, before any of it is built)
 | Idea | Odds | Middle (80% range) |
