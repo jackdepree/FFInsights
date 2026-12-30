@@ -24,3 +24,5 @@ Game: 2025_w14_PHI_LAC (sealed, later game). Runner: Omarion Hampton, LAC offens
 
 11. Fourth quarter, 8 minutes, 20 seconds remaining, second down, 7 yards to go. Hampton gets the ball 1.11 seconds after the snap. Hampton passes the line of scrimmage 3.48 seconds after the snap. He moves all the way to the right side. Pretty decent blocking. Number 97 and number 55 get into the backfield, but Hampton is fast enough to work around them and picks up about 4 yards.
 
+12. Overtime, 9 minutes, 16 seconds remaining, first down, 10 yards to go. Hampton gets the ball 1.16 seconds after the snap. He passes the line of scrimmage 2.60 seconds after the snap. He has tons of room because the entire defensive line bunches up in the exact center of the field where the ball was snapped. The offensive line originally made a pass pocket formation and then swooped around and squished all the defenders into one big pile. Now Hampton has plenty of room to run. All he has to do is beat the safety. He doesn't get touched until 13 yards after the line of scrimmage.
+
