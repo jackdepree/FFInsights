@@ -1,0 +1,10 @@
+I432: old +0.0484 on 2367 cases (first published +nan); % less squared error on the margin
+I1242: old +1.1293 on 403 cases (first published +1.1300); % less squared error forecasting his next season
+I745: old +0.0028 on 557 cases (first published +0.0030); next season's EPA a snap per sd of surprise
+I1127: fourth-quarter pressure rate, 2016-2024, 45710 dropbacks
+I1127: old +0.0062 on 45710 cases (first published +0.0060); pressure rate (share) per 10 more offense plays
+I1720: old +0.0017 on 4420 cases (first published +0.0017); second-half first downs a dropback per sd of first-half big-run part
+I942: old +0.0101 on 4734 cases (first published +0.0080); EPA a dropback per absent starting DB, within team-season
+H202: old +0.2401 on 2328 cases (first published +0.2400); points beyond the spread per sd of the lineup edge
+I604: old +0.3198 on 1474 cases (first published +0.3200); points against Elo per sd of depth
+I686: old +0.4448 on 502 cases (first published +0.4400); points beyond the spread per sd, weeks 1-4
