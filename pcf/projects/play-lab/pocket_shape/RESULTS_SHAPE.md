@@ -74,3 +74,30 @@ Gate run 1 **fails, 3 of 5** ([`gate2_run1.txt`](gate2_run1.txt)). No second run
 **Waiting for the CEO's eye, untested:** a hitch step only for a rusher ridden past (closer to their answer than run 1, which steps up for any wide rusher near his depth); a held man turning 1 yd behind the quarterback instead of 2.5.
 
 **The case against showing it:** three of five passing lines were measured with the throw held and at one moment each; a page can look right for two seconds and wrong after, as plays 1 and 5 may.
+
+## Version 1.3c (2026-12-30): the middle no longer caves ([`RULES_SHAPE3.md`](RULES_SHAPE3.md))
+Made for a new fault (every blocked man rode at 3.5 yd/s) and a departure from the CEO's answer (the hitch step). **Not** a second try at 1.3b, whose fail stands. One run, no fix ([`gate3_run1.txt`](gate3_run1.txt)): **fails, 6 of 7.**
+
+| Line | 1.3c | Must be | | 1.3b |
+|---|---|---|---|---|
+| Blocked edge depth at 2.5 s | 6.1 yd | 4.5 to 8.5 | pass | 6.5 |
+| Width from the center at 2.5 s | 3.9 yd | 3.3 to 6.0 | pass | 3.9 |
+| Distance from the quarterback at 2.5 s | 4.9 yd | 2.5 to 5.5 | pass | 4.1 |
+| Level with or behind him by 4 s | 58% | 25 to 60% | pass | 68% |
+| Outside men pass him, middle | **4.2 yd behind** | 1.5 to 3.5 | **fail** | 3.5 |
+| Blocked interior depth at 2.5 s | 2.8 yd | 2.0 to 4.5 | pass | |
+| Quarterback within 3 yd of his spot at 4 s | 95% | 90% or more | pass | |
+
+"Passes behind" got worse, with the held man's turn untouched: the quarterback now mostly steps up and holds, so the same ride ends farther behind him.
+
+**The page** ([`viewer_shape3.html`](viewer_shape3.html), seed 7241, plays cut at 4.5 s). Every man's depth: [`depths_1.3c.txt`](depths_1.3c.txt). What looks wrong on reading them:
+- **A rusher nobody blocked barely moves** (plays 1 and 4, RDT): 2.4 yd deep at 2.5 s, 3.9 at 4.5 s, about 4 yd short of the quarterback. He is not held; he steers into the center's and right guard's bodies and cannot get round. Traced; it happens with 1.3c's switches off too, so it is an older movement fault. The caption says "Nobody blocked RDT", which makes it easy to see. Not fixed.
+- **Outside men go deep:** the left end is 9 to 11.5 yd deep at 3.5 s with the quarterback at 7 to 8.
+- **Interior men keep coming:** 1.5 to 3.0 yd at 2.5 s, then 3.5 to 6.3 at 3.5 s; in plays 2 and 5 one is about 1.5 to 2 yd from the quarterback by then.
+- **No sack in any of the six,** and all six quarterbacks end a step up (7.0 to 7.4 deep), two of them about 2 yd to a side.
+
+The interior number is `PUSH_EVEN = 1.4` in [`shape3.py`](shape3.py), ready to change when the CEO says how deep.
+
+**A trap found:** "throw held back to N seconds" does not stop a pressured play at N. Earlier pages ran to 8 s, as they said; this page cuts at 4.5 itself.
+
+**The case against:** the interior number is arithmetic with no evidence behind it, and it was judged by a range written the same day by the people who chose it.
