@@ -1,0 +1,6 @@
+I30: 2024 alone -0.0403 on 8959 cases; keeps its lean: no; second-half dropback EPA per 10 more first-half snaps faced, matchup held
+I441: 2024 alone +0.9912 on 480 cases; keeps its lean: yes; % less squared error on the front's run EPA (dline-play forecast left out)
+I1522: 2024 alone +3.4313 on 149 cases; keeps its lean: yes; % less squared error on next season's hit-or-sack rate
+I260: 2024 alone -0.3870 on 480 cases; keeps its lean: no; % less squared error on the next game's pressure over expected (rebuilt)
+I1247: 2024 alone +0.0252 on 10237 cases; keeps its lean: yes; points a carry per sd of the QB's own runs (2.4 a game); head coach as caller
+H321: 2024 alone +0.4354 on 13 cases; keeps its lean: yes; corr(caller kept, QB changed; 8 pairs) less corr(QB kept, caller changed; 5 pairs), first-read share

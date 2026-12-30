@@ -1,0 +1,14 @@
+H407: 2025 alone +5.4126 on 10 cases; keeps its lean: yes
+H335: 2025 alone +3.0314 on 4516 cases; keeps its lean: yes
+   H336 by share: play_action +1.22, screens +1.18, runs -0.28, deep +0.06
+H336: 2025 alone +2.6112 on 127 cases; keeps its lean: yes
+H357: 2025 alone +1.3852 on 27 cases; keeps its lean: no
+H416: 2025 alone +0.0013 on 453 cases; keeps its lean: yes
+H161: 2025 alone +0.1337 on 25 cases; keeps its lean: yes
+H155: 2025 alone +0.0092 on 32 cases; keeps its lean: yes
+   H184 control draws: -0.1052 to +0.0496
+H184: 2025 alone -0.0420 on 72 cases; keeps its lean: yes
+I87: 2025 alone +1.4226 on 101 cases; keeps its lean: no
+I681: 2025 alone +0.7494 on 233 cases; keeps its lean: yes
+I193: 2025 alone -0.3464 on 4 cases; keeps its lean: no
+I1077: 2025 alone +0.0071 on 24 cases; keeps its lean: yes

@@ -1,0 +1,15 @@
+H407: +5.5962 points (10 team-seasons)
+   H407 (the usual passer's own games called missed) fake: mean +0.164, 90% -5.105 to +5.362; at or past the real one in 4%
+H335: +2.4744 percent per SD (4516 player-weeks)
+H336: +2.7043 points (206 games with one out)
+   H336 (out games moved within the segment) fake: mean +0.016, 90% -2.967 to +3.119; at or past the real one in 8%
+H357: +1.3852 points (27 tackles)
+   H357 (his on-field marks shuffled) fake: mean +0.018, 90% -1.809 to +1.871; at or past the real one in 12%
+H416: +0.0013 (453 team-games)
+H161: +0.1296 (25 team pairs)
+H155: +0.0092 (plain r +0.576, trimmed +0.585, 32 defenses)
+H184: -0.0437 (74 offense-games)
+I87: +1.4226 (101 games)
+I681: +0.7638 (233 games)
+I193: -0.3464 (4 moves)
+I1077: +0.0071 (24 coaches)

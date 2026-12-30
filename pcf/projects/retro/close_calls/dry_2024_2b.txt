@@ -1,0 +1,10 @@
+I432: 2024 alone +0.3057 on 240 cases; keeps its lean: yes; % less squared error on the margin
+I1242: 2024 alone +2.1874 on 27 cases; keeps its lean: yes; % less squared error forecasting his next season
+I745: 2024 alone -0.0079 on 25 cases; keeps its lean: no; next season's EPA a snap per sd of surprise
+I1127: fourth-quarter pressure rate, 2016-2024, 4999 dropbacks
+I1127: 2024 alone -0.0248 on 4999 cases; keeps its lean: no; pressure rate (share) per 10 more offense plays
+I1720: 2024 alone -0.0038 on 448 cases; keeps its lean: no; second-half first downs a dropback per sd of first-half big-run part
+I942: 2024 alone +0.0390 on 480 cases; keeps its lean: yes; EPA a dropback per absent starting DB, within team-season
+H202: 2024 alone +0.7062 on 235 cases; keeps its lean: yes; points beyond the spread per sd of the lineup edge
+I604: 2024 alone +1.0169 on 231 cases; keeps its lean: yes; points against Elo per sd of depth (Elo rebuilt, simple form)
+I686: 2024 alone +0.8238 on 63 cases; keeps its lean: yes; points beyond the spread per sd, weeks 1-4

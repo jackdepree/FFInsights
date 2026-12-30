@@ -1,0 +1,8 @@
+H299: 2024 alone +0.2588 on 8 cases; keeps its lean: yes; his own, held: -0.07
+H306: 2024 alone -0.0156 on 113 cases; keeps its lean: yes; 46 slender rows
+H309: 2024 alone +0.0356 on 6 cases; keeps its lean: yes; passers who changed team
+H296: 2024 alone -0.0046 on 101 cases; keeps its lean: no; the QB's earlier quiet-star games, any season
+H215: 2024 alone +0.0954 on 24 cases; keeps its lean: yes; picks within 12 of the line; positive = the round-2 side plays more
+H112: 2024 alone +0.0063 on 76 cases; keeps its lean: yes; 54 brought one in
+H165: 2024 alone +0.2444 on 21 cases; keeps its lean: yes; head coach kept
+H382: 2024 alone -0.0486 on 12592 cases; keeps its lean: yes; 90% -0.099 to +0.002

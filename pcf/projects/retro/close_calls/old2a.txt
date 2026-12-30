@@ -1,0 +1,8 @@
+H299: old +0.2721 on 68 cases (first published +0.2900); his own, held: +0.43
+H306: old -0.0102 on 565 cases (first published -0.0090); 256 slender rows
+H309: old +0.5464 on 12 cases (first published +0.5500); passers who changed team
+H296: old +0.0435 on 1196 cases (first published +0.0380); the QB's earlier quiet-star games, any season
+H215: old +0.1232 on 288 cases (first published +0.1230); picks within 12 of the line; positive = the round-2 side plays more
+H112: old +0.0095 on 619 cases (first published +0.0095); 444 brought one in
+H165: old +0.0815 on 403 cases (first published +0.0800); head coach kept
+H382: old -0.0140 on 86194 cases (first published -0.0140); 90% -0.034 to +0.006
