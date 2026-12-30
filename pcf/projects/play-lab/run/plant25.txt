@@ -1,0 +1,15 @@
+planted setting 11: place 80 of 300 in the screen (needed 20 to be re-run), screen score 0.47; 20th best 0.31
+its eight targets, truth (3,000 a box) / screen (400 a box): five6 46.5/49.8, five7 16.4/16.5, five8 11.8/11.2, stf6 23.2/21.2, stf7 20.0/18.8, stf8 22.1/24.0, cost67 2.3/2.9, cost78 0.4/0.5
+  SIX_WIDTH  planted 0.13, the 20 closest span 0.19 to 0.55
+  MISS_P     planted 0.00, the 20 closest span 0.00 to 0.22
+  BEAT_RATE  planted 0.12, the 20 closest span 0.03 to 0.20
+  LB_BEAT    planted 0.47, the 20 closest span 0.17 to 0.80
+  TACKLE_P   planted 0.30, the 20 closest span 0.21 to 0.59
+
+screen only, 400 plays a box, against the real bars (noisy; not the confirmed test):
+  settings meeting all eight bars: 0; missing one: 0; missing two: 0
+  fewest bars missed by any setting: 3 (by 17 settings)
+  the closest of those, set 69: SIX_WIDTH 0.83, MISS_P 0.40, BEAT_RATE 0.11, LB_BEAT 0.43, TACKLE_P 0.59
+    five6 35.2, five7 26.5, five8 19.0, stf6 25.0, stf7 13.2, stf8 17.5, cost67 0.7, cost78 0.5 | misses ['5+ box 7', '5+ box 8', 'stuffed box 6']
+  settings missing each bar: 5+ box 6 158, 5+ box 7 300, 5+ box 8 300, stuffed box 6 278, stuffed box 7 0, stuffed box 8 3, cost 6-7 238, cost 7-8 0
+  settings meeting the box-6 bars and the 6-to-7 cost together: 0

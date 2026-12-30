@@ -1,0 +1,4 @@
+screen: 300 settings, 400 plays a box, 23.8 min
+
+plant: setting 11 {SIX_WIDTH 0.13, MISS_P 0.00, BEAT_RATE 0.12, LB_BEAT 0.47, TACKLE_P 0.30}; place after the re-run: not among the 20; the first six scores 0.18, 0.21, 0.23, 0.26, 0.29, 0.32
+STOP: the planted setting is not in the best 5

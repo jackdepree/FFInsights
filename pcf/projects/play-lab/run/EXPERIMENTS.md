@@ -106,3 +106,7 @@ The box count remains unusable.
 See [`RESULTS_V2_4.md`](RESULTS_V2_4.md). A miss chance can get boxes of 7 and 8 right but not the box of 6, so the lab
 stays at 2.2. Real teammate backs differ by about 1 point of success rate (at most 3), against about 34 between
 experiment A's reading and called-lane backs.
+
+## The last round (2.5) and what the lab is for now
+2.5 stopped at its planted check and nothing came near the bars ([`RESULTS_V2_5.md`](RESULTS_V2_5.md)). The lab stays at
+2.2. What it can and can't be asked: [`LAB_USE.md`](LAB_USE.md).
