@@ -197,6 +197,7 @@ def run(
     PATH, RIDE, MOVE, SET, PAST, AGAIN, QBM = (c in on for c in h2.CHANGES)
     PUSH, RIDDEN = "push" in on, "ridden" in on
     BEND = "bend" in on  # read here: the loop below reuses the name ``on``
+    RETRY = "retry" in on
     d5 = h2.draws(n, 1) if "u_slight" not in dr else dr
     path = h2.pick_path(d5["u_path"], kind) if PATH else np.zeros((n, NR), int)
     again_u = d5["u_again"]
@@ -216,6 +217,7 @@ def run(
     slight_u = d5["u_slight"]
     cool = np.zeros((n, NR), bool)  # just missed: can't try again until he has been away
     miss_at = np.full((n, NR), np.nan, F)
+    again_at = np.full((n, NR), -np.inf, F)  # 1.8: when a man who missed may try again
     back_gap = np.full((n, NR), np.nan, F)  # first return after a miss
     stepped = np.zeros(n, bool)
     TURN, OUT_, ESC, AROUND = (c in on for c in ("turn", "out", "escape", "around"))
@@ -237,7 +239,7 @@ def run(
     lane_t = np.zeros((n, NR), F)  # s the inside has been open
     t_counter = np.full((n, NR), np.inf, F)
     quick_all = quick.copy()
-    keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap", "t_esc", "t_counter")
+    keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean", "miss_at", "back_gap", "t_esc", "t_counter", "sack_by")
     final = dict(
         t_press=t_press.copy(),
         t_sack=t_sack.copy(),
@@ -250,25 +252,27 @@ def run(
         back_gap=back_gap.copy(),
         t_esc=t_esc.copy(),
         t_counter=t_counter.copy(),
+        sack_by=np.full(n, -1),
     )
+    sack_by = np.full(n, -1)  # the rusher who made the sack
     frames = [] if record else None
 
     steps = int(round(T_MAX / dt))
     for s in range(steps + 1):
         t = s * dt
         if not record and s % 4 == 0 and done.sum() > 0.25 * len(done):
-            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc, t_counter)
+            now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc, t_counter, sack_by)
             for name, val in zip(keep_names, now, strict=True):
                 final[name][ids] = val
             keep = ~done
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter))
+                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -283,6 +287,8 @@ def run(
             missed &= ~up
             down_until = np.where(up, np.inf, down_until).astype(F)
             cool &= ~(dist_q > h2.REARM)
+        if RETRY:  # 1.8 (RULES_SHAPE10.md): he recovers, then tries again if in reach
+            cool = t < again_at - 1e-4
         reach = live[:, None] & free & pres & ~missed & ~cool & (dist_q < f["sack"])
         k_ = np.clip(tries - 1, 0, 3)[..., None]
         die = np.where(tries > 0, np.take_along_axis(again_u, k_, 2)[..., 0], U)
@@ -299,6 +305,7 @@ def run(
             cool |= miss  # a slight one too, until the wait ends
             cool &= ~(missed & (t + dt >= down_until))
             tries += miss
+            again_at = np.where(miss, t + h2.SLIGHT_WAIT, again_at).astype(F)
         else:
             missed |= miss
         hit = down.any(1)
@@ -311,6 +318,7 @@ def run(
             clean[first] = ~touched[first, first_r[first]]
             release[first] = t + E_esc[first] / lr[first]
         t_sack[hit] = t
+        sack_by = np.where(hit, down.argmax(1), sack_by)
         done |= hit
         if record:
             frames.append(
@@ -653,7 +661,7 @@ def run(
         pos = pos + (old + new) * F(dt / 2)
         vel = new
 
-    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc, t_counter)
+    now = (t_press, t_sack, release, t_win, first_r, t_miss, clean, miss_at, back_gap, t_esc, t_counter, sack_by)
     for name, val in zip(keep_names, now, strict=True):
         final[name][ids] = val
     t_press, t_sack = final["t_press"], final["t_sack"]
@@ -670,6 +678,7 @@ def run(
         unblocked=final["clean"],
         t_esc=final["t_esc"],
         t_counter=final["t_counter"],
+        sack_by=final["sack_by"],
         quick=quick_all,
         miss_at=final["miss_at"],
         back_gap=final["back_gap"],
