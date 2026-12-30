@@ -147,3 +147,13 @@ One gate run, no fix ([`gate6_run1.txt`](gate6_run1.txt)): **fails, 6 of 7**; "p
 **The page ([`viewer_shape6.html`](viewer_shape6.html)) is almost the same as 1.3e's.** Same seed, and no man differs by more than 0.3 yd: the rusher gets past at about 2.5 to 3 s, the plant takes about a second, and the page stops at 3.5 s. Held to 5 s the rule does change some of those six plays (an edge man ends nearer him in plays 2 and 6). **So one review covers both pages**, and this one cannot judge the new rule. Depths: [`depths_1.3f.txt`](depths_1.3f.txt).
 
 **Also not changed:** ours ride about 9 to 10 yd behind the line; the CEO put the invited depth at 7 to 9.
+
+## Version 1.5 (2026-12-30): the gap test for a new counter, stopped before any rules
+The strategy chat's proposal: let the end cross the tackle's face when the space between his blocker and the next blocker inside is wide enough. Its condition: the space must be open on play 1's left and closed on play 2's right, from the CEO's words on the 1.3f plays. Numbers in [`gaps_1.5.txt`](gaps_1.5.txt) (`gaps.py`).
+
+| Gap inside the end's blocker, yd (body edge to body edge) | 1.0 s | 1.5 s | 2.0 s |
+|---|---|---|---|
+| Play 1, left end (CEO: room to cut inside) | 2.60 | 2.97 | 3.43 |
+| Play 2, right end (CEO: "basically no chance") | 2.60 | 3.18 | 3.63 |
+
+**It cannot tell them apart, so it stops here.** No rules, odds or code for 1.5, and no other measure was tried. The gap is open for most held ends (over 1.5 yd in 55 to 58% of 1,000 plays), because a tackle rides deep while the guard stays at his set depth.
