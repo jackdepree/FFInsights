@@ -1,0 +1,35 @@
+who makes the tackle, by gain (weighted by real box shares)
+  gain  runs  linemen  in LB  corner  safety  none
+   <=0   333      59%    40%      1%      0%    0%
+   1-2  1004      34%    22%      4%     40%    0%
+   3-4   870      19%    16%     10%     56%    0%
+   5-9   451      14%    12%     19%     54%    0%
+ 10-19    37      12%     0%     51%     37%    0%
+ 20-29    14       0%     0%     53%     37%   10%
+   30+   291       0%     0%      0%      0%  100%
+
+ends within the next 5 yards (real: 69, 55, 48, 36%)
+  from  5: 58%  (793 runs)
+  from 10: 5%  (342 runs)
+  from 15: 5%  (321 runs)
+  from 20: 3%  (305 runs)
+
+runs of 30+: 291. Why nobody caught him:
+  nobody close enough                    34%
+  only blocked men were close enough     31%
+  got there and missed                   16%
+  bad angle                              12%
+  within a yard, no try                   5%
+  stopped chasing                         1%
+  a free man ever within a yard after 5: 9%
+
+each defender when the back crosses 5, on those runs
+     group  held  yd away  ahead  deg off the cut-off line  could reach  closest  blind
+   linemen   78%      5.3     2%                        38           0%      5.4    40%
+ inside LB   66%      5.9     4%                        58           1%      6.3    55%
+    corner   43%      7.4    21%                        22          11%      4.3    17%
+    safety   20%      3.0    17%                        31           7%      3.0    15%
+
+after a broken tackle or a missed lunge (2817 of them)
+  broke  n 1700: nearest other free man 2.1 yd; another man gets a try 90%, after median 0.40 s; gains 2.6 yd more (median)
+  lunge  n 1117: nearest other free man 2.1 yd; another man gets a try 85%, after median 0.40 s; gains 2.8 yd more (median)
