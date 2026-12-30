@@ -22,3 +22,5 @@ Game: 2025_w14_PHI_LAC (sealed, later game). Runner: Omarion Hampton, LAC offens
 
 10. Fourth quarter, 9 minutes remaining, first down, 10 yards to go. Amarian Hampton gets the ball 0.91 seconds after the snap. Passes the line of scrimmage 2.40 seconds after the snap. Offensive line basically gave him nowhere to go.
 
+11. Fourth quarter, 8 minutes, 20 seconds remaining, second down, 7 yards to go. Hampton gets the ball 1.11 seconds after the snap. Hampton passes the line of scrimmage 3.48 seconds after the snap. He moves all the way to the right side. Pretty decent blocking. Number 97 and number 55 get into the backfield, but Hampton is fast enough to work around them and picks up about 4 yards.
+
