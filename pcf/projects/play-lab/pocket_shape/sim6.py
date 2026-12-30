@@ -198,6 +198,7 @@ def run(
     PUSH, RIDDEN = "push" in on, "ridden" in on
     BEND = "bend" in on  # read here: the loop below reuses the name ``on``
     RETRY = "retry" in on
+    LATE, HEADON, DODGE = (c in on for c in ("late", "headon", "dodge"))  # 1.0 (RULES_SHAPE11.md)
     d5 = h2.draws(n, 1) if "u_slight" not in dr else dr
     path = h2.pick_path(d5["u_path"], kind) if PATH else np.zeros((n, NR), int)
     again_u = d5["u_again"]
@@ -218,6 +219,15 @@ def run(
     cool = np.zeros((n, NR), bool)  # just missed: can't try again until he has been away
     miss_at = np.full((n, NR), np.nan, F)
     again_at = np.full((n, NR), -np.inf, F)  # 1.8: when a man who missed may try again
+    late_r = K["late"][:, 0] if LATE else np.zeros(n, F)  # per second, in an even match
+    psf = K["psf"] if HEADON else K["ps"]  # the first try of a man nobody blocked
+    e_late = dr["e_late"] if LATE else np.zeros((n, NR), F)
+    lateh = np.zeros((n, NR), F)  # the late die, run so far
+    u_dodge = dr["u_dodge"] if DODGE else np.zeros((n, NR, 5), F)
+    past_until = np.zeros((n, NR), F)  # he carries on past until then
+    past_dir = np.zeros((n, NR, 2), F)
+    step_until = np.zeros(n, F)  # the QB steps aside until then
+    step_dir = np.zeros((n, 2), F)
     back_gap = np.full((n, NR), np.nan, F)  # first return after a miss
     stepped = np.zeros(n, bool)
     TURN, OUT_, ESC, AROUND = (c in on for c in ("turn", "out", "escape", "around"))
@@ -268,11 +278,11 @@ def run(
             (ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push, top,
              burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r, t_press,
              t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed, t_miss,
-             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by) = (x[keep] for x in (
+             seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by, late_r, psf, e_late, lateh, u_dodge, past_until, past_dir, step_until, step_dir) = (x[keep] for x in (
                 ids, pos, vel, pres, pr_i, hl_i, has_h, prim, helper, rate_win, rate_lose, push,
                 top, burst, free, latched, h_latched, stun, cum_w, cum_l, n_lose, t_win, first_r,
                 t_press, t_sack, release, done, E_win, E_lose, E_esc, R, lr, dbl_k, U, ps, missed,
-                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by))
+                t_miss, seen, loose0, quick, touched, clean, path, again_u, sign, turned, down_until, tries, saw, ride_speed, width, slight_u, cool, miss_at, back_gap, stepped, gone, esc, t_esc, stuck, going, way, push_in, warn, planted, plant, through, lane_t, t_counter, again_at, sack_by, late_r, psf, e_late, lateh, u_dodge, past_until, past_dir, step_until, step_dir))
             n = len(ids)
             rows = np.arange(n)[:, None]
         rp, bp, qb = pos[:, :NR], pos[:, NR : NR + NB], pos[:, -1]
@@ -292,7 +302,8 @@ def run(
         reach = live[:, None] & free & pres & ~missed & ~cool & (dist_q < f["sack"])
         k_ = np.clip(tries - 1, 0, 3)[..., None]
         die = np.where(tries > 0, np.take_along_axis(again_u, k_, 2)[..., 0], U)
-        down = reach & (die < ps)
+        need = np.where((tries == 0) & loose0, psf, ps) if HEADON else ps
+        down = reach & (die < need)
         miss = reach & ~down
         back = reach & np.isfinite(miss_at) & np.isnan(back_gap)
         back_gap = np.where(back, t - miss_at, back_gap).astype(F)
@@ -308,6 +319,19 @@ def run(
             again_at = np.where(miss, t + h2.SLIGHT_WAIT, again_at).astype(F)
         else:
             missed |= miss
+        if DODGE and miss.any():  # half the time he carries on past, half the time the QB steps
+            coin = np.take_along_axis(u_dodge, np.clip(tries - 1, 0, 4)[..., None], 2)[..., 0] < 0.5
+            past = miss & coin
+            past_until = np.where(past, t + 0.3, past_until).astype(F)
+            past_dir = np.where(past[..., None], _unit(vel[:, :NR] + 1e-6), past_dir).astype(F)
+            stepping = miss & ~coin
+            who = stepping.argmax(1)
+            away = _unit(qb - rp[np.arange(n), who] + 1e-6)
+            side_ = np.stack([-away[:, 1], away[:, 0]], -1)
+            side_ *= np.where((side_[:, 0] * away[:, 0]) < 0, -1.0, 1.0)[:, None]
+            some = stepping.any(1)
+            step_until = np.where(some, t + 0.3, step_until).astype(F)
+            step_dir = np.where(some[:, None], side_, step_dir).astype(F)
         hit = down.any(1)
         held_off = (latched | h_latched) & ~free
         near = pres & (dist_q < np.where(QBM & held_off, np.minimum(R, h.BLOCKED_PRESSURE), R))
@@ -407,6 +431,16 @@ def run(
             t_win = np.where(back_in, t, t_win)
             latched &= ~back_in
             h_latched &= ~back_in
+        if LATE and t >= 2.5 - 1e-4:  # a stand-in: no rule says how he does it
+            stuck_on = (latched | h_latched) & ~free & live[:, None] & pres
+            rate = late_r[:, None] * (ride_speed / h.CONTACT) ** 2  # exp(h.K x the matchup margin)
+            lateh = np.where(stuck_on, lateh + rate * dt, lateh).astype(F)
+            slip = stuck_on & (lateh >= e_late)
+            free |= slip
+            t_win = np.where(slip, t, t_win)
+            latched &= ~slip
+            h_latched &= ~slip
+            through = np.where(slip, t + h7.THROUGH_FOR, through).astype(F)
         if OUT_ and not CHASE:  # with chase he turns and comes from behind instead
             gone |= pres & (rp[..., 1] <= qb[:, None, 1] - h4.OUT_AT)
             gone &= ~(qb[:, None, 1] - rp[..., 1] <= h4.BACK_AT)
@@ -602,6 +636,10 @@ def run(
             sp_ = np.sqrt((want[:, :NR] ** 2).sum(-1))
             cut = np.where(at_corner, np.minimum(1, h2.TURN_SPEED / (sp_ + 1e-9)), 1)
             want[:, :NR] *= cut[..., None]
+
+        if DODGE:
+            want[:, :NR] = np.where((t < past_until)[..., None], past_dir * top[:, :NR, None], want[:, :NR])
+            want[:, -1] = np.where((t < step_until)[:, None], step_dir * 3.5, want[:, -1])
 
         # ---- speeding up, braking, turning ----
         dv = want - vel
