@@ -44,3 +44,11 @@ Pass attempts to any eligible receiver, regular season, no sacks or spikes, line
 | I1965 | Median depth of throw is within 2 yards of real on 6 of the 8 | 55% | 6 of 8 (4 to 8) |
 | I1966 | 5,000 plays of one coverage take under 60 s on one process | 90% | 15 s (5 to 45) |
 | I1967 | The lab's catch rate over all throws is within 8 points of real | 45% | off by 9 points (2 to 20) |
+
+## Changed after the first run (two faults in how the rules were written; no knob tuned)
+1. **The quarterback judged room wrongly.** It compared where the receiver would be with roughly where the defenders stood, so every deep route looked wide open (median 10 yards of room). He now takes the room each man has as he looks.
+2. **Slants never sat down** and were caught 23 yards downfield. They now sit at about 8 yards, and the angle route sits the same way.
+3. **Small geometry:** routes still running at the end of their points now carry straight on (they circled), nobody runs over the sideline, a ball past it is out of bounds, and the drag runs flatter.
+
+The first run, before any of these: catch rate 82.5% against 67.2 real; slants, drags and quick outs broken up 10.3, 3.5 and 6.7% of the time.
+4. **Added when the first page was checked:** the quarterback does not throw a ball that would land more than 40 yards downfield (*hand*). Deep routes stayed live however long he held, and two of six plays were thrown 45 and 66 yards.

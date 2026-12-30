@@ -1000,3 +1000,11 @@ Each line: the claim, where it came from (a CEO hunch, a project's misses, a dis
 | I1957 | `project` `method` **Both of round three's bars are met** | Failed (odds 12%), [`play-lab/routes/RESULTS_V3.md`](play-lab/routes/RESULTS_V3.md) |
 | I1958 | `project` `method` **Kept settings turn the man corner for the ball earlier than 0.6 s before it arrives** | Held (odds 55%): 0.74 s, weakly identified, [`play-lab/routes/RESULTS_V3.md`](play-lab/routes/RESULTS_V3.md) |
 | I1959 | `project` `method` **All four interception numbers fit at the best setting** | Failed (odds 50%): drag double the real rate, [`play-lab/routes/RESULTS_V3.md`](play-lab/routes/RESULTS_V3.md) |
+| I1960 | `project` `method` **Untuned, every catch rate of the twelve-man lab is within 8 points of real** | Failed (odds 3%): 12 of 16 off, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1961 | `project` `method` **In the lab slants are broken up more than drags and quick outs** | Held in the lab (odds 40%): 24, 4 and 9%, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1962 | `project` `method` **The lab catches more against zone than man** | Held (odds 70%): +3.7 points, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1963 | `project` `method` **Lab throw times by route are within 0.4 s of real on 6 of 8** | Failed (odds 25%): 4, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1964 | `project` `method` **Lab target shares are within 5 points on 6 of 8 routes** | Held (odds 45%): 7, the route mix being an input, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1965 | `project` `method` **Lab depths of throw are within 2 yd on 6 of 8 routes** | Failed (odds 55%): 4, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1966 | `project` `method` **5,000 twelve-man plays take under a minute** | Held (odds 90%): 4 to 8 s, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |
+| I1967 | `project` `method` **The lab overall catch rate is within 8 points of real** | Failed (odds 45%): 85 against 67, [`play-lab/routes/RESULTS_V4.md`](play-lab/routes/RESULTS_V4.md) |

@@ -22,3 +22,9 @@
 14. **The cut starts early** so that a route ends at its drawn depth (fixed after measuring, before the search).
 15. **Kept settings:** within 0.75 error bars of the best, at most 30. Five qualified.
 16. **Stop.** 5.26 bars against 3, slant minus quick out breakups +1.8 against +5. No page, no zone here.
+
+## Version 4: five against seven (same day, `RULES_V4.md`, `RESULTS_V4.md`)
+17. **One-on-one tuning is left;** version 4 is a new file, `full.py`, with five receivers and seven coverage defenders.
+18. **Held out:** 2023-2024 post and corner, all of 2021-2022, NGS separation. Fitted and judged: eight routes, man and zone, 2023-2024.
+19. **The quarterback's clock is drawn from real throw times;** he takes the first open read, else the most open. No throw past 40 yd.
+20. **Knobs stay at hand defaults and no search** until the rules look right. Bar missed: 12 of 16 catch rates off.
