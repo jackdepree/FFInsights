@@ -200,7 +200,9 @@ A play has 0.20 snap winners on average. **21.5% of them get the sack.** The res
 
 **The counter, set aside.** No rule about where the men stand can separate the CEO's two plays. The strategy chat checked both ends on the 1.3e page (the 1.3f plays the CEO saw differ from it by 0.3 yd at most): close to mirror images from 1.0 to 3.4 s, each end about 4.5 to 5 yd wide with his tackle 0.5 to 0.8 yd inside him and slightly deeper. So a tackle's position is no better than the gap. The CEO saw something positions don't show, or judged the two sides differently. **Don't hunt for a threshold.** The strategy chat is asking the CEO how often an end tries it; with a number it would become a choice made at that rate, with a chance to fail.
 
-**Predictions:** all seven gate lines (8%) no. Snap-winner plays sack more than 1.3f (85%) yes, +17.8 points against a middle of +15. Sack rate 4.3 to 8.3% (30%) yes, at 4.9. Replay within 1.2 yd in plays 4 and 6 (60%) yes. The CEO's verdicts (45%) wait on a page review.
+**Predictions:** all seven gate lines (8%) no. Snap-winner plays sack more than 1.3f (85%) yes, +17.8 points against a middle of +15. Sack rate 4.3 to 8.3% (30%) yes, at 4.9. Replay within 1.2 yd in plays 4 and 6 (60%) yes. The CEO calls 4 or more believable (45%) yes: plays 1, 2, 3 and 6 ([`REVIEW_1.4.md`](REVIEW_1.4.md)).
+
+**Found by the CEO's review: a rusher nobody blocks can never sack**, in every version so far. The sack figures above are all too low by an unmeasured amount. Not fixed; see [`REVIEW_1.4.md`](REVIEW_1.4.md).
 
 ## Version 1.5 (2026-12-30): the gap test for a new counter, stopped before any rules
 The strategy chat's proposal: let the end cross the tackle's face when the space between his blocker and the next blocker inside is wide enough. Its condition: the space must be open on play 1's left and closed on play 2's right, from the CEO's words on the 1.3f plays. Numbers in [`gaps_1.5.txt`](gaps_1.5.txt) (`gaps.py`).
