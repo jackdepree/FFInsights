@@ -5,7 +5,7 @@ The strategy chat's brief under the CEO's standing instruction ([`../MVP.md`](..
 ## Three switches (each off reproduces 1.8)
 | Switch | Rule | Status |
 |---|---|---|
-| `late` | A rusher still blocked at 2.5 s or later wins on a die: chance per second `late` x exp(0.51 x the matchup margin the lab already uses for how hard he pushes). He is then free, like any other winner. | **A stand-in.** No experiment may ask why a late win happens. If the CEO says how it happens, their answer replaces it |
+| `late` | A rusher still blocked at 2.5 s or later wins on a die: chance per second `late` x exp(0.6 x the matchup margin the lab already uses for how hard he pushes). He is then free, like any other winner. | **A stand-in.** No experiment may ask why a late win happens. If the CEO says how it happens, their answer replaces it |
 | `headon` | The first try of a man nobody blocked succeeds with chance `psf`, not `ps`. "Head on" is read as every unblocked man's first try (a judgment) | The CEO: play 2 "probably should be credited with a sack". No number given, so it is searched |
 | `dodge` | After a miss, for 0.3 s: half the time the rusher carries on past, in the direction he was going; half the time the quarterback steps sideways, away from him, at 3.5 yd/s | **A stand-in for a picture**, and a judgment |
 
