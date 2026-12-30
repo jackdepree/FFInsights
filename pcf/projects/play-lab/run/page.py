@@ -1,4 +1,4 @@
-"""Write viewer_run_v13.html (six plays at both speeds, seed 8304) and positions_v13.txt. Run: python page.py"""
+"""Write viewer_run_v14.html (six plays at both speeds, seed 8305) and positions_v14.txt. Run: python page.py"""
 
 from __future__ import annotations
 
@@ -9,16 +9,18 @@ from pathlib import Path
 import numpy as np
 from back import SPEEDS, run_play
 from gate import mix
-from world import draws
+from world import SAFETIES, assignments, draws
 
 HERE = Path(__file__).parent
-BUILD, SEED, N_PLAYS = "run-v1.3", 8304, 6
+BUILD, SEED, N_PLAYS = "run-v1.4", 8305, 6
 AT = (0.5, 1.0, 1.5, 2.5, 3.0)
-SWAP = dict(LT="RT", RT="LT", LG="RG", RG="LG", LE="RE", RE="LE", LLB="RLB", RLB="LLB")
+SWAP = dict(LT="RT", RT="LT", LG="RG", RG="LG", LE="RE", RE="LE", LLB="RLB", RLB="LLB", WL="WR", WR="WL", LCB="RCB", RCB="LCB")
 WORDS = dict(
     LT="left tackle", LG="left guard", C="center", RG="right guard", RT="right tackle", TE="tight end",
     LE="left end", NT="nose tackle", DT="defensive tackle", RE="right end", LLB="left linebacker",
     MLB="middle linebacker", RLB="right linebacker", SS="down safety", FS="deep safety", RB="back",
+    WL="left receiver", WR="right receiver", SL="slot receiver", LCB="left corner", RCB="right corner",
+    NB="slot defender", S2="second safety",
 )
 RUNS = dict(zone="Inside zone", gap="Gap run, guard pulls")
 
@@ -44,11 +46,12 @@ def one_play(i: int, press: float) -> tuple[dict, list]:
             shots.append((play.t, rows))
 
     play, back = run_play(run, box, dice, "smart", keep, press)
-    free = [WORDS[seen_as(n)] for n in play.unblocked]
+    taken = assignments(run, box)[0].values()
+    free = [WORDS[seen_as(n)] for n in (*play.unblocked, *SAFETIES) if n in play.men and n not in taken]
     side = "left" if dice["mirror"] else "right"
     notes = [
         f"Called: {RUNS[run].lower()}, to the {side}.",
-        f"Box of {box}. Nobody is assigned to: {', '.join([*free, 'deep safety'])}.",
+        f"Box of {box}. Nobody is assigned to: {', '.join(free) or 'nobody'}.",
     ]
     if back.plant_time is not None:
         notes.append(f"{back.plant_time:.1f} s: the back plants and goes.")
@@ -97,9 +100,9 @@ def main() -> None:
     html = (HERE / "viewer_template.html").read_text(encoding="utf-8")
     assert html.count("/*DATA*/null") == 1
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
-    (HERE / "viewer_run_v13.html").write_text(html, encoding="utf-8", newline="\n")
-    (HERE / "positions_v13.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
-    print("page kB", (HERE / "viewer_run_v13.html").stat().st_size // 1024)
+    (HERE / "viewer_run_v14.html").write_text(html, encoding="utf-8", newline="\n")
+    (HERE / "positions_v14.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
+    print("page kB", (HERE / "viewer_run_v14.html").stat().st_size // 1024)
     for p in plays:
         print(p["run"], p["box"], {k: f"{p['key'][k]}: {v['outcome']}" for k, v in p["v"].items()})
 

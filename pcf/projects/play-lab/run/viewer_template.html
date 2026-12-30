@@ -13,7 +13,7 @@
   h1 { font-size:18px; margin:0 0 4px; }
   p { margin:4px 0; }
   .sub { color:var(--sub); font-size:13px; }
-  canvas { width:100%; max-width:calc(66vh * 24 / 25); margin:8px auto 0; display:block; background:#2f6b3a; border-radius:8px; }
+  canvas { width:100%; max-width:calc(66vh * 42 / 33); margin:8px auto 0; display:block; background:#2f6b3a; border-radius:8px; }
   .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center; }
   button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
   button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
@@ -47,6 +47,7 @@
     <button class="speed on" data-s="1">1&times;</button>
     <button class="speed" data-s="0.5">&frac12;&times;</button>
     <button class="speed" data-s="0.25">&frac14;&times;</button>
+    <button id="zoom">Close up</button>
     <button id="aim">Show where the back is aiming</button>
     <span id="clock"></span>
   </div>
@@ -67,6 +68,7 @@ const QUESTIONS = [
   ["fill", "Did the linebackers fill the right way?", ["too slow", "right", "too fast"], "LB fill"],
   ["lane", "Did the back pick the right lane?", ["yes", "close", "no"], "right lane"],
   ["cut", "When did the back make his cut?", ["early", "right", "late"], "cut"],
+  ["dbs", "Did the corners and safeties do their job?", ["too soft", "right", "too good"], "corners and safeties"],
   ["tackles", "Were the tackles right?", ["too easy", "right", "too hard"], "tackles"],
   ["decided", "Who decided this play?", ["line", "back", "defense"], "decided by"],
   ["worst", "What looks worst?", ["line", "linebackers", "back", "tackling", "nothing"], "worst"],
@@ -78,7 +80,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); }
 const $ = id => document.getElementById(id);
 const cv = $("field"), ctx = cv.getContext("2d");
 let p = 0, t = 0, playing = true, speed = 1, last = null, hold = 0, showAim = false;
-const X0 = -12, X1 = 12, H = 25;
+let X0 = -21, X1 = 21;  // the whole width, or close up
+const H = 33;
 let ver = "A";
 const play = () => ({ ...DATA.plays[p], ...DATA.plays[p].v[ver] });
 const nFrames = () => play().frames.length;
@@ -95,8 +98,8 @@ function draw() {
   const f = pl.frames[i], g = pl.frames[j];
   const at = k => [(f[0][2 * k] + (g[0][2 * k] - f[0][2 * k]) * a) / 100, (f[0][2 * k + 1] + (g[0][2 * k + 1] - f[0][2 * k + 1]) * a) / 100];
   const rb = at(pl.names.indexOf("RB"));
-  const y0 = Math.max(-9, rb[1] - 12), y1 = y0 + H;
-  const cx = Math.max(-14, Math.min(14, Math.abs(rb[0]) > 9 ? rb[0] - Math.sign(rb[0]) * 9 : 0));
+  const hy = H * (X1 - X0) / 42, y0 = Math.max(-9, rb[1] - 12), y1 = y0 + hy;
+  const edge = X1 - 6, cx = Math.max(-18, Math.min(18, Math.abs(rb[0]) > edge ? rb[0] - Math.sign(rb[0]) * edge : 0));
   const X = x => (x - cx - X0) * s, Y = y => (y1 - y) * s;
   ctx.clearRect(0, 0, w, h);
   ctx.lineWidth = 1;
@@ -119,11 +122,11 @@ function draw() {
   pl.names.forEach((name, k) => {
     const pos = at(k), ball = name === (t * DATA.step >= 1.2 ? "RB" : "QB");
     ctx.fillStyle = name === "RB" ? "#ffe84a" : pl.offense[k] ? "#f5f5f5" : "#f28c28";
-    ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), .38 * s, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), Math.max(6, .38 * s), 0, 7); ctx.fill();
     if (ball) { ctx.strokeStyle = "#7a3b12"; ctx.lineWidth = 3; ctx.stroke(); }
     ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "bold " + Math.max(7, Math.min(12, .32 * s)) + "px system-ui";
-    ctx.fillText(name.endsWith("LB") ? "LB" : name, X(pos[0]), Y(pos[1])); ctx.textBaseline = "alphabetic";
+    ctx.font = "bold " + Math.max(6.5, Math.min(12, .32 * s)) + "px system-ui";
+    ctx.fillText(name.endsWith("LB") ? "LB" : name.endsWith("CB") ? "CB" : ["WL", "WR", "SL"].includes(name) ? "WR" : name === "S2" ? "S" : name, X(pos[0]), Y(pos[1])); ctx.textBaseline = "alphabetic";
   });
   if (i === nFrames() - 1) {
     ctx.fillStyle = "#fff"; ctx.font = "bold 14px system-ui"; ctx.textAlign = "center";
@@ -197,6 +200,7 @@ $("prev").onclick = () => show(p - 1);
 document.querySelectorAll(".ver").forEach(b => b.onclick = () => show(p, b.dataset.v));
 $("next").onclick = () => show(p + 1);
 $("next2").onclick = () => { show(p + 1); window.scrollTo(0, 0); };
+$("zoom").onclick = () => { const close = X1 > 12; X0 = close ? -12 : -21; X1 = -X0; $("zoom").classList.toggle("on", close); draw(); };
 $("aim").onclick = () => { showAim = !showAim; $("aim").classList.toggle("on", showAim); draw(); };
 document.querySelectorAll(".speed").forEach(b => b.onclick = () => {
   speed = +b.dataset.s;

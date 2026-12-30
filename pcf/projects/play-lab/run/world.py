@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_3.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_4.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -27,8 +27,13 @@ BEAT_RATE = 0.09  # chance a second of beating an even block
 DEEPEST = -2.0  # y a blocker will go back to after the handoff
 LUNGE_REACH, LUNGE_P, LUNGE_MISS = 1.8, 0.35, 1.5  # yd, chance, s lost on a miss
 TAU = 1.4  # s to top speed
+RELEASE, WEAK = 0.5, 1.0  # s a receiver runs before blocking; how much weaker he is at it
+CORNER_LATE = 0.4  # s a corner reads run after a linebacker would
+EDGE_OUT, EDGE_MIN = 3.0, 7.0  # yd outside the back, and never inside this x, while setting the edge
+ROUND = (0, 20, -20, 40, -40, 60, -60, 80, -80)  # headings tried to get round a body
+ROUND_WIDE = (*ROUND, 100, -100, 120, -120)  # free defenders after the handoff
 # Top speeds (yd/s): combine 40-yard medians by position, 2012-2024 (RULES.md)
-TOP = dict(edge=9.93, interior=9.20, lb=10.10, safety=10.36, tackle=8.89, guard=8.81, te=9.90, back=10.36, qb=8.0)
+TOP = dict(edge=9.93, interior=9.20, lb=10.10, safety=10.36, tackle=8.89, guard=8.81, te=9.90, back=10.36, qb=8.0, receiver=10.5, corner=10.5)
 
 SPOTS = dict(
     LT=(-3.0, -0.5, "tackle"),
@@ -39,6 +44,9 @@ SPOTS = dict(
     TE=(4.4, -0.5, "te"),
     QB=(0.0, -1.5, "qb"),
     RB=(0.0, -8.0, "back"),
+    WL=(-18.0, -0.5, "receiver"),
+    WR=(18.0, -0.5, "receiver"),
+    SL=(-9.0, -1.0, "receiver"),
 )
 FRONT = dict(
     LE=(-3.9, 0.6, "edge"), NT=(-0.5, 0.6, "interior"), DT=(2.0, 0.6, "interior"), RE=(4.9, 0.6, "edge")
@@ -49,6 +57,10 @@ BACKERS = {
 }
 BACKERS[8] = dict(BACKERS[7], SS=(6.0, 6.0, "safety"))
 DEEP = (0.0, 12.0, "safety")
+CORNERS = dict(LCB=(-18.0, 5.0, "corner"), RCB=(18.0, 5.0, "corner"))
+SLOT = dict(NB=(-9.0, 4.0, "corner"))  # the slot defender, boxes of 6 and 7
+SAFETIES = ("FS", "S2")
+RECEIVERS = ("WL", "WR", "SL")
 LINEMEN = ("LT", "LG", "C", "RG", "RT")
 AIM = dict(zone=1.5, gap=3.8)  # x at the line the play is called to
 
@@ -62,12 +74,23 @@ def assignments(run: str, box: int) -> tuple[dict, dict]:
     else:
         take = dict(LT="LE", LG="RE", C="NT", RG="DT", RT="DT", TE="RLB")
         climb = dict(RT=near)
+    take.update(WL="LCB", WR="RCB", SL="NB" if box < 8 else "FS")
     return take, climb
+
+
+def lineup(box: int) -> dict:
+    """Eleven men a side: where each starts."""
+    spots = dict(SPOTS, **FRONT, **BACKERS[box], **CORNERS, FS=DEEP)
+    if box < 8:
+        spots.update(SLOT)
+    if box == 6:
+        spots.update(FS=(7.0, 12.0, "safety"), S2=(-7.0, 12.0, "safety"))
+    return spots
 
 
 def draws(seed: int, i: int) -> dict:
     g = np.random.default_rng([seed, i])
-    names = [*SPOTS, *FRONT, "LLB", "MLB", "RLB", "SS", "FS"]
+    names = [*SPOTS, *FRONT, "LLB", "MLB", "RLB", "SS", "FS", *CORNERS, *SLOT, "S2"]
     return dict(
         strength={m: float(g.normal(0, 0.7)) for m in names},
         shed={m: g.exponential(size=8).tolist() for m in names},
@@ -107,13 +130,13 @@ def _toward(m: Man, x: float, y: float, speed: float, stop: bool = True) -> tupl
     return dx / d * s, dy / d * s
 
 
-def intercept(dm, x: float, y: float, vx: float, vy: float) -> tuple[float, float]:
-    """Where to run to meet a man moving at (vx, vy), going flat out: at most 3 s ahead."""
+def intercept(dm, x: float, y: float, vx: float, vy: float, most: float = 3.0) -> tuple[float, float]:
+    """Where to run to meet a man moving at (vx, vy), going flat out: at most ``most`` s ahead."""
     rx, ry = x - dm.x, y - dm.y
     a = vx * vx + vy * vy - dm.top * dm.top
     b = 2 * (rx * vx + ry * vy)
     c = rx * rx + ry * ry
-    lead = 3.0
+    lead = most
     if abs(a) < 1e-6:
         if b < 0:
             lead = -c / b
@@ -121,27 +144,29 @@ def intercept(dm, x: float, y: float, vx: float, vy: float) -> tuple[float, floa
         times = [t for t in ((-b - sqrt(disc)) / (2 * a), (-b + sqrt(disc)) / (2 * a)) if t > 0]
         if times:
             lead = min(times)
-    lead = min(lead, 3.0)
+    lead = min(lead, most)
     return x + vx * lead, y + vy * lead
 
 
-def _round_bodies(m: Man, want: tuple, men: dict, skip: str) -> tuple[float, float]:
-    """Of nine headings, the one with most room that still gets closer."""
+def _round_bodies(
+    m: Man, want: tuple, men: dict, skip: str, reach: float = 1.8, headings: tuple = ROUND
+) -> tuple[float, float]:
+    """Of the headings tried, the one with most room that still gets closer."""
     s = hypot(*want)
     if s < 0.3:
         return want
     base = atan2(want[1], want[0])
-    near = [o for o in men.values() if o is not m and o.name not in (skip, "QB") and abs(o.x - m.x) < 2.2 and abs(o.y - m.y) < 2.2]
+    near = [o for o in men.values() if o is not m and o.name not in (skip, "QB") and abs(o.x - m.x) < reach + 0.4 and abs(o.y - m.y) < reach + 0.4]
     best, best_score = want, -9e9
-    for deg in (0, 20, -20, 40, -40, 60, -60, 80, -80):
+    for deg in headings:
         a = base + deg * 0.0174533
         ux, uy = cos(a), sin(a)
         hit = 0.0
         for o in near:
             ahead = (o.x - m.x) * ux + (o.y - m.y) * uy
             side = abs((o.x - m.x) * -uy + (o.y - m.y) * ux)
-            if 0 < ahead < 1.8 and side < 0.75:
-                hit = max(hit, 1.8 - ahead)
+            if 0 < ahead < reach and side < 0.75:
+                hit = max(hit, reach - ahead)
         score = cos(deg * 0.0174533) - 0.9 * hit
         if score > best_score + 1e-9:
             best, best_score = (ux * s, uy * s), score
@@ -151,16 +176,19 @@ def _round_bodies(m: Man, want: tuple, men: dict, skip: str) -> tuple[float, flo
 class Play:
     def __init__(self, run: str, box: int, dice: dict):
         self.run_call, self.box, self.dice, self.aim = run, box, dice, AIM[run]
-        spots = dict(SPOTS, **FRONT, **BACKERS[box], FS=DEEP)
+        spots = lineup(box)
         self.men = {
             n: Man(n, r, x, y, n in SPOTS, top=TOP[r], strength=dice["strength"][n])
             for n, (x, y, r) in spots.items()
         }
+        for n in RECEIVERS:
+            self.men[n].strength -= WEAK
+        self.home = {n: x for n, (x, _, _) in spots.items()}
         self.take, self.climb = assignments(run, box)
         self.backers = [n for n in self.men if n in ("LLB", "MLB", "RLB", "SS")]
         self.unblocked = [
             n for n, m in self.men.items()
-            if not m.offense and n != "FS" and n not in {*self.take.values(), *self.climb.values()}
+            if not m.offense and n not in SAFETIES and n not in {*self.take.values(), *self.climb.values()}
         ]
         self.unblocked_snap = [n for n in FRONT if n not in self.take.values()]
         if run == "gap":
@@ -203,7 +231,7 @@ class Play:
                 continue
             if hypot(bm.x - dm.x, bm.y - dm.y) >= ENGAGE or len(dm.on) >= 2:
                 continue
-            if d in (*self.backers, "FS") and not dm.on:  # a block on the move can miss
+            if (d in (*self.backers, *SAFETIES) or b in RECEIVERS) and not dm.on:  # a block on the move can miss
                 p = 1 / (1 + exp(-(1.2 + bm.strength - dm.strength)))
                 if self.dice["whiff"][b] > p:
                     bm.cool = t + 1.0
@@ -307,18 +335,10 @@ class Play:
                 return _toward(dm, x0, -1.0, 0.6 * dm.top, stop=False)
             dm.goal = chase
             return _toward(dm, *chase, dm.top, stop=False)
-        if n == "FS":
-            if t >= T_HANDOFF:  # from deep he always sees the ball: come down to where he can meet it
-                back = self.men["RB"]
-                goal = intercept(dm, back.x, back.y, back.vx, back.vy)
-                near = hypot(back.x - dm.x, back.y - dm.y) < 6.0 or back.y > 0.0
-                dm.goal = goal
-                return _toward(dm, *goal, dm.top if near else 0.75 * dm.top, stop=False)
-            if t < 0.6:
-                dm.goal = (dm.x, dm.y)
-                return 0.0, 0.0
-            dm.goal = (bx, max(by + 7.0, 8.0))
-            return (bvx + 2.0 * (bx - dm.x), 2.0 * (dm.goal[1] - dm.y))
+        if dm.role == "corner":
+            return self._corner(dm)
+        if n in SAFETIES:
+            return self._safety(dm, bx, by, bvx)
         blind = n in self.blind
         if blind:
             self.dark[n] = None
@@ -340,6 +360,42 @@ class Play:
         dm.goal = (bx + 0.4 * bvx + 0.6 * sum(flow) / len(flow), 1.0)
         return _toward(dm, *dm.goal, 0.75 * dm.top)
 
+    def _corner(self, dm: Man) -> tuple:
+        """Read late, set the edge outside the back, then tackle from outside in."""
+        back, t = self.men["RB"], self.t
+        if t < self.dice["read"][dm.name] + CORNER_LATE:
+            dm.goal = (dm.x, dm.y + 3.0)
+            return 0.0, 1.0
+        side = 1.0 if self.home[dm.name] > 0 else -1.0
+        d = hypot(back.x - dm.x, back.y - dm.y)
+        if back.y < 0 and d > 5.0:
+            dm.goal = (side * max(side * back.x + EDGE_OUT, EDGE_MIN), 1.0)
+            return _toward(dm, *dm.goal, 0.75 * dm.top)
+        gx, gy = intercept(dm, back.x, back.y, back.vx, back.vy)
+        if d > 2.5:
+            gx += 1.5 * side
+        dm.goal = (max(-26.0, min(26.0, gx)), gy)
+        return _toward(dm, *dm.goal, dm.top, stop=False)
+
+    def _safety(self, dm: Man, bx: float, by: float, bvx: float) -> tuple:
+        """Stay over the top, then run to where the back will be."""
+        back, t = self.men["RB"], self.t
+        two = "S2" in self.men
+        side = 1.0 if self.home[dm.name] > 0 else -1.0
+        if t >= T_HANDOFF:  # from deep he always sees the ball
+            gx, gy = intercept(dm, back.x, back.y, back.vx, back.vy, most=1.5)
+            if back.y < 0:
+                alley = not two or side == (1.0 if back.x >= 0 else -1.0)
+                gy = max(gy, 4.0 if alley else 8.0)
+            near = hypot(back.x - dm.x, back.y - dm.y) < 6.0 or back.y > 0.0
+            dm.goal = (max(-26.0, min(26.0, gx)), gy)
+            return _toward(dm, *dm.goal, dm.top if near else 0.75 * dm.top, stop=False)
+        if t < 0.6:
+            dm.goal = (dm.x, dm.y)
+            return 0.0, 0.0
+        dm.goal = (bx + (5.0 * side if two else 0.0), max(by + 7.0, 8.0))
+        return (bvx + 2.0 * (dm.goal[0] - dm.x), 2.0 * (dm.goal[1] - dm.y))
+
     def _blocker(self, n: str) -> tuple:
         bm, t = self.men[n], self.t
         if n == "LG" and self.run_call == "gap" and not self.pulled:  # behind the line, then out
@@ -348,6 +404,9 @@ class Play:
             else:
                 bm.goal = (3.0, -1.5)
                 return _toward(bm, 3.0, -1.5, bm.top, stop=False)
+        if n in RECEIVERS and t < RELEASE:  # off the line before he blocks
+            bm.goal = (bm.x, bm.y + 3.0)
+            return 0.0, 0.6 * bm.top
         floor = DEEPEST if t >= T_HANDOFF else -9.0
         d = self.take.get(n)
         if d is None or (n, d) in self.beaten:
@@ -400,7 +459,9 @@ class Play:
                 want[n] = self._blocker(n)
             else:
                 v = self._defense(n)
-                if self.t >= 0.6:
+                if self.t >= T_HANDOFF:
+                    v = _round_bodies(m, v, men, "RB", 3.0, ROUND_WIDE)
+                elif self.t >= 0.6:
                     v = _round_bodies(m, v, men, "RB")
                 want[n] = v
         for n, m in men.items():

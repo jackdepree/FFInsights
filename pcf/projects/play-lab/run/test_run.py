@@ -106,3 +106,21 @@ def test_the_two_speeds_share_the_play_up_to_the_handoff():
 
 def test_four_processes_give_the_same_plays_as_one():
     assert plays(SPEEDS[1], workers=4, n=60) == plays(SPEEDS[1], workers=1, n=60)
+
+
+@pytest.mark.parametrize("box", [6, 7, 8])
+def test_eleven_a_side_and_every_corner_has_a_receiver(box):
+    play = Play("zone", box, draws(8, 0))
+    assert sum(m.offense for m in play.men.values()) == 11
+    assert sum(not m.offense for m in play.men.values()) == 11
+    assert (play.take["WL"], play.take["WR"]) == ("LCB", "RCB")
+
+
+def test_a_corner_reads_late_then_stays_outside_the_back():
+    play = Play("zone", 7, draws(8, 1))
+    corner = play.men["RCB"]
+    play.t = 0.3
+    assert play._defense("RCB") == (0.0, 1.0)
+    play.t = 1.5
+    play._defense("RCB")
+    assert corner.goal[0] >= 7.0 and corner.goal[0] > play.men["RB"].x

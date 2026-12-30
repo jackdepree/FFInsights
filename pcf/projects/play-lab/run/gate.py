@@ -1,15 +1,16 @@
-"""The picture gate (RULES_V1_3.md), one run for each press speed. Run: python gate.py"""
+"""The picture gate (RULES_V1_4.md), one run for each press speed. Run: python gate.py"""
 
 from __future__ import annotations
 
 from math import hypot
 from multiprocessing import Pool
 from statistics import mean, median
+from time import perf_counter
 
 from back import KINDS, SPEEDS, run_play
 from world import FRONT, LINEMEN, draws
 
-GATE_SEED, COMPARE_SEED, N = 8204, 8401, 1000
+GATE_SEED, COMPARE_SEED, N = 8205, 8401, 1000
 WORKERS = 4
 
 
@@ -34,10 +35,12 @@ class Watch:
         self.slow: dict = {}
         self.still: set = set()
         self.defenders = 0
+        self.deep5 = False  # the back has got 5 yards downfield
 
     def __call__(self, play, back):
         men = play.men
         self.defenders = sum(not m.offense for m in men.values())
+        self.deep5 = self.deep5 or men["RB"].y >= 5.0
         if self.pull is None and (play.line_time is not None or play.end):
             self.pull = men["LG"].x if play.pulled else FRONT["RE"][0] - 1.0
         for n, m in men.items():
@@ -92,7 +95,7 @@ def one(job: tuple) -> dict:
         run=run, box=play.box, yards=play.yards, line=play.line_time, plant=back.plant_time,
         d1=w.depth.get(1.0), d2=w.depth.get(2.0), fill=[w.fill.get(n, 99.0) for n in play.backers],
         fast=w.fast, jams=sorted(w.jammed), moved=w.moved or [], climbs=play.climb_depth,
-        still=len(w.still), defenders=w.defenders, what=what, filled=bool(w.filled),
+        still=len(w.still), defenders=w.defenders, what=what, filled=bool(w.filled), deep5=w.deep5,
     )
 
 
@@ -105,7 +108,9 @@ def plays(press: float, workers: int = WORKERS, n: int = N) -> list:
 
 
 def gate(press: float) -> None:
+    start = perf_counter()
     got = plays(press)
+    took = perf_counter() - start
     d1 = [p["d1"] for p in got if p["d1"] is not None]
     d2 = [p["d2"] for p in got if p["d2"] is not None]
     fill = [v for p in got for v in p["fill"]]
@@ -130,6 +135,9 @@ def gate(press: float) -> None:
     print(f"reached the line {len(line) / N:.1%} (median {median(line):.2f} s), zone plant median {median(plants):.2f} s")
     print(f"mean {mean(yards):.2f}  median {median(yards):.2f}  stuffed {mean(y <= 0 for y in yards):.1%}"
           f"  10+ {mean(y >= 10 for y in yards):.1%}  30+ {mean(y >= 30 for y in yards):.1%}")
+    five = [p["yards"] for p in got if p["deep5"]]
+    print(f"got 5 yards deep {len(five) / N:.1%}; of those, 30+ {mean(y >= 30 for y in five):.1%}")
+    print(f"{N / took:.0f} plays a second on {WORKERS} processes")
     for box in (6, 7, 8):
         y = [p["yards"] for p in got if p["box"] == box]
         print(f"box of {box}: median {median(y):.2f} yd, mean {mean(y):.2f}, 30+ {mean(v >= 30 for v in y):.1%}  n {len(y)}")
