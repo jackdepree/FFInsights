@@ -41,3 +41,25 @@ Why ([`why_v19.txt`](why_v19.txt)): on every one of those plays where a last man
 for "help near the back", not reach: typically 10.5 yd away with the back still at the line. In traffic some free
 defender is always within 2.5 yd of the back, so rule 1 as written hardly ever operates. It is my wording that is
 wrong. Nothing has been changed since the count.
+
+## Amendment 1 (committed before the code change and before any rerun)
+Agreed by the strategy session. I had seen the count (no free man ahead at 10 yd on 63%; 216 of 1,500 reach 5 yd)
+and **no gate line**. This is the only change to the rules in 1.9.
+
+| | Rule 1, when he attacks because of help |
+|---|---|
+| Written | another free defender is within 2.5 yd of the back |
+| What it did | fired in line traffic on every failing play, with the last man typically 10.5 yd away |
+| Now | the same, **and the last man is within 6 yd of the back** (**guess**; no other value will be tried) |
+
+The count is repeated on seed 31338 and on a fresh seed, **31339**, which decides: the gate runs only if, among
+plays where the back reaches 10 yd, more than half have a free man ahead. If not, stop and write it up.
+
+| Bet | Original | After the amendment (middle, 80% range) |
+|---|---|---|
+| Fresh count passes | | 40% |
+| Lines passed, of 17 | 12 (10 to 14) | 12 (10 to 14) |
+| 30+ above 6% (the stop) | 30% | 30% |
+| I1857: 30+ under 4% | 45%, 4.3% (2 to 8) | 40%, 4.5% (2 to 8) |
+| I1858: free man ahead at 10 on over half | 90%, 80% (62 to 92) | 40%, 47% (38 to 65) |
+| I1859: after 10, down within 5 more, passes | 40%, 50% (30 to 72) | 35%, 40% (20 to 65) |
