@@ -58,23 +58,24 @@ def _more_buttons(html: str) -> str:
     )
 
 
+# the inside counter is left off (RESULTS_SHAPE.md, 1.4)
+ON = tuple(c for c in shape7.CHANGES if c != "counter")
+
+
 def main() -> None:
     kept = json.loads((OUT.parent / "play_lab_next" / "pocket" / "kept3.json").read_text())
     knobs = {**{k: kept[0][k] for k in ("bust", "R", "d", "ps")}, "lr": 1e-6}
     dice = dict(sim3.draws(N_DRAWN, SEED), **shape2.draws(N_DRAWN, SEED))
     drawn = [{k: v[i : i + 1] for k, v in dice.items()} for i in range(N_DRAWN)]
-    o = sim6.run(N_RUSH, dice, np.array([THROW], np.float32), knobs, on=shape7.CHANGES)
-    countered = (o["t_counter"] <= np.minimum(THROW, o["time"])[:, None]).any(1)
+    o = sim6.run(N_RUSH, dice, np.array([THROW], np.float32), knobs, on=ON)
     snap = int(np.flatnonzero(o["quick"].any(1))[0])
-    cut = next(int(i) for i in np.flatnonzero(countered) if i != snap)
-    print("plays with a counter:", int(countered.sum()), "of", N_DRAWN, "| first is draw", cut + 1)
-    others = [i for i, d in enumerate(drawn) if i not in (snap, cut) and page._outside(d)]
-    chosen = sorted([snap, cut, *others[: N_PLAYS - 2]])
-    print("snap winner: play", chosen.index(snap) + 1, "| counter: play", chosen.index(cut) + 1)
+    others = [i for i, d in enumerate(drawn) if i != snap and page._outside(d)]
+    chosen = sorted([snap, *others[: N_PLAYS - 1]])
+    print("snap winner: play", chosen.index(snap) + 1)
 
     def run(n_rush, dr, q, kn, record=False):
         """1.4, cut at the throw: a pressured play would otherwise run on."""
-        o = sim6.run(n_rush, dr, q, kn, record=record, on=shape7.CHANGES)
+        o = sim6.run(n_rush, dr, q, kn, record=record, on=ON)
         LEFT.append(float(o["t_esc"][0]))
         o["frames"] = [f for f in o["frames"] if f["t"] <= THROW + 1e-6]
         o["pressure"] &= o["t_press"] <= THROW
@@ -107,8 +108,8 @@ def main() -> None:
     html = page._swap(
         html,
         "and all six plays were picked because an edge rusher goes outside.",
-        "and the six plays were picked to include a rusher who wins at the snap and an end who cuts "
-        "inside; the other four because an edge rusher goes outside.",
+        "and the six plays were picked to include a rusher who wins at the snap; the other five "
+        "because an edge rusher goes outside. No end has a move that cuts inside in this build.",
     )
     html = _more_buttons(html)
     path = viewer.HERE.parent / "pocket_shape" / "viewer_shape7.html"

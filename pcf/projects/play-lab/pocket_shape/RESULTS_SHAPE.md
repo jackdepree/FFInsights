@@ -151,7 +151,7 @@ One gate run, no fix ([`gate6_run1.txt`](gate6_run1.txt)): **fails, 6 of 7**; "p
 ## Version 1.4 (2026-12-30): the snap winner costs speed, and an inside counter
 The strategy chat's call, under the CEO's standing instruction; **the CEO has not answered the football question.** Rules, odds and seed first ([`RULES_SHAPE7.md`](RULES_SHAPE7.md)), two switches (`cost`, `counter`; 1.3f reproduces with both off).
 
-**In short:** the speed cost works and the counter does not. Plays 4 and 6 now end in sacks (2.45 and 2.50 s; both no-sack before). Sacks rose from 1.8% to 4.9% against a real 6.3%. The strategy chat is holding the 1.4 page, since the counter is hardly in it.
+**In short:** the speed cost works and the counter does not. Plays 4 and 6 now end in sacks (2.45 and 2.50 s; both no-sack before). Sacks rose from 1.8% to 4.9% against a real 6.3%. The counter is left switched off, and the page was remade without it.
 
 **Sacks** (`sacks.py`, [`sacks_1.4.txt`](sacks_1.4.txt)): four rushers, real 2023-2024 throw times, the gate's ten settings, 10,000 plays each. The settings were fitted to older rules.
 
@@ -185,7 +185,20 @@ Beside the failed line, as asked: depth alone behind the quarterback is 2.28 yd.
 
 **Why the counter hardly fires.** It waits for the blocker to be 0.5 yd or more wider than the end, and our tackles stay inside him. In 2,000 plays held to 3.5 s: that held in 1.1%, with a clear lane in 0.1%. It fired in 2 of the 40,000 plays drawn for the page. Held longer it appears (about 0.8% in the sack run, 11 to 18% if the ball is held 8 s), mostly after 4 s, when it is too late to matter.
 
-**Page** ([`viewer_shape7.html`](viewer_shape7.html), seed 1404, cut at 3.5 s): play 2 is the snap winner and play 6 has the counter (draw 10,221). Two of the six end in a sack. Checked at phone width: no overflow, no console errors.
+**Where the missing sacks are** (`trace_sacks.py`, [`trace_sacks_1.4.txt`](trace_sacks_1.4.txt); a trace, nothing changed; counter off, 2,000 plays per setting, 5.1% sacks). The real column is rough: the 2024 Commanders' sack times spread over the league's 6.3%.
+
+| Sacks as a share of all dropbacks | before 2.4 s | 2.4 to 3.2 s | 3.2 to 4.7 s | after 4.7 s |
+|---|---|---|---|---|
+| Real, about | 0.6% | 2.5% | 2.5% | 0.6% |
+| 1.4 | 1.6% | 2.6% | **0.1%** | 0.7% |
+
+**The late, ordinary sacks are missing.** The ball is still held at 3.2 s in 21.5% of plays and at 4.7 s in 6%, but almost none of those in between end in a sack: a rusher who has not won early does not get home. Snap winners give 4.2 of the 5.1 points, other edge rushers 0.8, other inside rushers about none.
+
+A play has 0.20 snap winners on average. **21.5% of them get the sack.** The rest: the ball goes before 2.4 s and they never reach him (50.6%), they reach him and the tackle attempt fails (14.6%), the ball is held longer and they still don't reach him (4.9%, closest about 1.0 yd), or another man gets the sack (1.5%).
+
+**The page** ([`viewer_shape7.html`](viewer_shape7.html), seed 1404, cut at 3.5 s, counter off): play 2 is the snap winner, the other five have an edge rusher going outside. Two of the six end in a sack. The first version had the counter on and a sixth play picked for it (draw 10,221); without the counter that pick has no reason, so draw 8 takes its place. Plays 1 to 5 are identical in both. Checked at phone width: no overflow, no console errors.
+
+**The counter, set aside.** No rule about where the men stand can separate the CEO's two plays. The strategy chat checked both ends on the 1.3e page (the 1.3f plays the CEO saw differ from it by 0.3 yd at most): close to mirror images from 1.0 to 3.4 s, each end about 4.5 to 5 yd wide with his tackle 0.5 to 0.8 yd inside him and slightly deeper. So a tackle's position is no better than the gap. The CEO saw something positions don't show, or judged the two sides differently. **Don't hunt for a threshold.** The strategy chat is asking the CEO how often an end tries it; with a number it would become a choice made at that rate, with a chance to fail.
 
 **Predictions:** all seven gate lines (8%) no. Snap-winner plays sack more than 1.3f (85%) yes, +17.8 points against a middle of +15. Sack rate 4.3 to 8.3% (30%) yes, at 4.9. Replay within 1.2 yd in plays 4 and 6 (60%) yes. The CEO's verdicts (45%) wait on a page review.
 

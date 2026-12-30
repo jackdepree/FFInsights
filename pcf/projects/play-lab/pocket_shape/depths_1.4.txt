@@ -1,6 +1,5 @@
-plays with a counter: 2 of 40000 | first is draw 10221
-snap winner: play 2 | counter: play 6
-drawn numbers [1, 2, 3, 4, 6, 10221] | kB 57
+snap winner: play 2
+drawn numbers [1, 2, 3, 4, 6, 8] | kB 57
 
 Play 1: No sack; the ball goes at 3.5 s. LT held LE. LG with help from C held LDT. RG held RDT. RE beat RT at 3.4 s.
   1.5s depth: QB  7.9 LE  1.8 LDT  1.4 RDT  1.6 RE  3.4 LT  2.6 LG  2.2 C  1.9 RG  2.4 RT  4.0 | nearest to QB RE 6.2, QB x 0.0
@@ -32,8 +31,8 @@ Play 5: No sack; the ball goes at 3.5 s. LT held LE. Nobody blocked LDT. RG with
   3.5s depth: QB  9.0 LE  9.8 LDT  8.9 RDT  4.6 RE  7.7 LT  9.7 LG  8.4 C  5.1 RG  5.2 RT  8.3 | nearest to QB LDT 0.3, QB x 5.9
   end 3.5s: QB at x 5.9, depth 9.0
 
-Play 6: No sack; the ball goes at 3.5 s. LE beat LT at 3.3 s. LG with help from C held LDT. RG held RDT. Nobody blocked RE. The quarterback left the pocket at 2.2 s.
-  1.5s depth: QB  7.9 LE  2.4 LDT  1.5 RDT  1.6 RE  5.5 LT  3.2 LG  2.3 C  2.0 RG  2.4 RT  4.3 | nearest to QB RE 4.5, QB x 0.0
-  2.5s depth: QB  7.9 LE  5.1 LDT  2.6 RDT  2.7 RE  9.0 LT  5.8 LG  3.4 C  3.0 RG  3.5 RT  8.9 | nearest to QB LE 2.9, QB x -2.0
-  3.5s depth: QB  7.2 LE  6.7 LDT  3.4 RDT  3.6 RE  9.1 LT  7.1 LG  4.0 C  3.4 RG  4.1 RT  9.0 | nearest to QB LE 2.5, QB x -5.9
-  end 3.5s: QB at x -5.9, depth 7.2
+Play 6: No sack; the ball goes at 3.5 s. LE beat LT at 2.6 s. LG held LDT. RG with help from C held RDT. Nobody blocked RE.
+  1.5s depth: QB  7.9 LE  4.0 LDT  1.9 RDT  1.8 RE  5.7 LT  4.6 LG  2.6 C  2.3 RG  2.6 RT  4.2 | nearest to QB RE 5.4, QB x 0.0
+  2.5s depth: QB  7.3 LE  8.3 LDT  3.4 RDT  3.2 RE  9.3 LT  8.4 LG  4.2 C  3.7 RG  4.0 RT  9.3 | nearest to QB LE 3.9, QB x 0.0
+  3.5s depth: QB  7.7 LE  9.5 LDT  4.7 RDT  4.7 RE  9.0 LT  9.6 LG  5.4 C  4.9 RG  5.4 RT  9.2 | nearest to QB RDT 3.1, QB x 0.2
+  end 3.5s: QB at x 0.2, depth 7.7
