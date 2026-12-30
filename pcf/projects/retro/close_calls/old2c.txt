@@ -1,0 +1,6 @@
+I30: old +0.0080 on 90103 cases (first published +0.0080); second-half dropback EPA per 10 more first-half snaps faced, matchup held
+I441: old +0.2832 on 4702 cases (first published +0.2500); % less squared error on the front's run EPA (dline-play forecast left out); with it, as first run: +0.2508
+I1522: old +1.3568 on 785 cases (first published +1.4100); % less squared error on next season's hit-or-sack rate
+I260: old +0.0019 on 3710 cases (first published +0.0200); % less squared error on the next game's pressure over expected (rebuilt)
+I1247: old +0.0051 on 101498 cases (first published +0.0050); points a carry per sd of the QB's own runs (2.2 a game)
+H321: old +0.7240 on 25 cases (first published +0.3600); corr(caller kept, QB changed; 18 pairs) less corr(QB kept, caller changed; 7 pairs), first-read share; with the staff table (head coach and coordinator): +0.3665 on 16+10
