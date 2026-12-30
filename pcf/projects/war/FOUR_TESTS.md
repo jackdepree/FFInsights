@@ -2,6 +2,17 @@
 
 2026-12-30. Rules, committed before any result: [`FOUR_TESTS_RULES.md`](FOUR_TESTS_RULES.md). Code: [`four_tests/`](four_tests/). Seasons through 2024.
 
+## Plain summary
+
+**Nothing held. Nothing changes in VOE or WAR, and no range is narrowed.**
+
+| Test | Verdict | Size |
+|---|---|---|
+| I1548: when VOE and WAR agree on a player, does the rating hold up better? | **can't see it** | A planted 4% smaller miss was found 54% of the time; real number not computed |
+| I1690: WAR's receiver gap rebuilt from EPA a target x target share | **can't see it** | With VOE's in, a planted +0.003 EPA a throw was found 10% of the time. Alone (labelled): rebuilt +0.015, WAR +0.010, VOE +0.019, not told apart |
+| I1543: cap any one play at 4 points | **failed** | -0.18% of next season's error removed (-0.51 to +0.15); team changers -1.00% (-1.73 to -0.27) |
+| I1544: leave out decided plays | **can't see it** | A planted 0.4% was found 15% of the time; weekly forecast -0.13% (-0.42 to +0.15) |
+
 ## 1. I1548, does agreement make a rating hold up: can't see it
 
 **The real number was never computed.** A planted effect of the expected size (players the two models agree on miss 4% less than players they split on) was found in 54% of 200 draws, under the 60% bar. With nothing planted it raised an alarm in 14%.
@@ -16,6 +27,7 @@
 - **What it could see:** an effect of about 6% would be found most of the time (my arithmetic from the spread of the planted draws, not a planted run).
 - **The published range:** not opened, so nothing says the gap could narrow it, or that it couldn't.
 - **This is not a "no".** It is too few player-seasons for an effect this small. About twice as many rating seasons would settle it.
+- **Case against stopping here:** the planted check was close (54-58% against a 60% bar), so a looser bar would have opened it. The bar was set before.
 - **The two ratings' correlations** inside a position (rank scores): QB 0.88, WR 0.82, TE 0.80, DL 0.77, RB 0.74, LB 0.73, DB 0.11. So on offense there is little disagreement to work with, and defensive backs supply most of the wide gaps.
 
 ## 2. I1690, WAR's receiver gap rebuilt from EPA a target times target share: can't see it
@@ -64,3 +76,51 @@
 **Case against the reading "the rebuild is better than WAR's":** the difference holds zero; it was found on plays already used to pick this rebuild as the thing to try (F1712); and whole games, which the coaches choose less than single snaps, show nothing.
 
 **Change if it had held:** none is proposed. No WAR version is built.
+
+## 3. I1543, cap any one play at 4 points in WAR's player values: failed
+
+6,352 of 295,328 plays (2.2%) are over 4 points either way. The rebuild from uncapped plays matches the saved WAR run to 0.000000000000001 EPA a play, values and weekly forecast both.
+
+**Planted:** a gain of 0.4% was found in 62% of 200 draws (bar 60%); a signal worth nothing raised an alarm in 6%. A narrow pass.
+
+**Next season's value from capped against today's ratings.** 4,890 player pairs, 1,746 players, rating seasons 2018-2023. Plus is good: the share of squared error capping removes. 90% range.
+
+| | Pairs | Error removed |
+|---|---|---|
+| **All positions** | 4,890 | **-0.18%** (-0.51 to +0.15) |
+| Changed teams | 1,134 | **-1.00%** (-1.73 to -0.27) |
+| Same team | 3,756 | +0.08% (-0.28 to +0.43) |
+| QB | 182 | +0.10% (-1.30 to +1.42) |
+| RB | 286 | -0.41% (-1.53 to +0.59) |
+| WR | 579 | -0.25% (-0.71 to +0.24) |
+| TE | 335 | +0.63% (-0.22 to +1.54) |
+| OL | 949 | +0.21% (-0.19 to +0.61) |
+| DL | 887 | +0.51% (+0.25 to +0.76) |
+| LB | 645 | -0.34% (-1.10 to +0.37) |
+| DB | 1,027 | -1.89% (-3.81 to -0.15) |
+| Without LB and DB (labelled, not in the rules) | 3,218 | +0.18% (-0.05 to +0.40) |
+
+- **By season:** 2018 -0.85, 2019 -0.54, 2020 +0.05, 2021 +0.24, 2022 +0.19, 2023 -0.17%. No range clears zero.
+- **Team to team: worse.** **Game to game: better.** A capped rating from odd weeks sits closer to today's rating from even weeks: +0.39% (0.20 to 0.57), and the reverse +0.41% (0.17 to 0.66), same players, same season. So capping steadies a rating inside a season without telling us more about the next one, and less about a player who moves.
+- **It barely reorders anyone:** rank agreement of capped with today's is 0.99 to 1.00 in every position.
+- **Weekly forecast** (2020-2024, 5,372 unit-games): +0.05% (-0.02 to +0.12), a tie. The planted 0.4% was found every time, but a change worth nothing also raised an alarm in 29% (capping shifts the forecast's level a little), so read a small plus here with care.
+
+**Verdict: failed** (pooled estimate below zero; top of the range +0.15%, under the +0.4% that was asked). Nothing changes in WAR.
+
+**Case against the verdict**
+- **LB and DB are judged unfairly against capping.** Their values pool three seasons, so two of the three seasons behind the target are also behind the rating, big plays included. That favours the uncapped rating. Without them the figure is +0.18%, still short of 0.4% and still not clear of zero.
+- **DL alone clears zero** (+0.51%). One position of eight can do that by luck, and no cap for one position was asked before the result.
+- **One cap size.** 3 or 6 points was not tried.
+- **Capped receivers were the lead** (F1011: capped points travel better with movers). That was points a snap for receivers; this is WAR's season value.
+
+## 4. I1544, leave out plays already decided: can't see it
+
+46,035 of 295,328 plays (15.6%) have the offense's win chance under 5% or over 95%. Same 4,890 pairs as I1543, a second try on them.
+
+**Planted:** a gain of 0.4% was found in 15% of draws at the 95% level this second try needs (25% at 90%). Dropping a sixth of the plays moves every rating so much that the likely error is about 0.54%, more than the gain looked for. **The real season-to-season number was never computed.**
+
+**Weekly forecast (labelled; it can't change the verdict).** Its own planted check passed (0.4% found 88% of the time, alarms 4%): **-0.13%** (-0.42 to +0.15), a tie leaning worse. By season: -0.14, +0.42, -0.16, -0.64 (the one range wholly below zero), -0.19%.
+
+**Case against:** "can't see it" is about next season's value only. A gain smaller than about 1% could be there. The row's own expected size was -0.1%, so nothing suggests looking harder.
+
+**Change if either had held:** none is proposed.
