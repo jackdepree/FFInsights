@@ -6,9 +6,9 @@ The question: results that lean held with a range just past zero. Are they real?
 
 ## The answer
 
-**9 of 12 rows kept their direction on 2025 (75%, 90% range 57% to 92%).** That passes I1542's written
-rule: the leans are, as a group, more than luck. It is weak evidence. Counted plainly, 9 or more heads in
-12 coin flips happens about 7% of the time.
+**Partial: 12 of 34 rows.** 9 of the 12 kept their direction on 2025 (75%). A plain coin does that well
+about 7% of the time, so this doesn't show the leans are more than luck. The topic-resampled range
+(57% to 92%) is narrower than the doubt. The other 22 rows are being measured.
 
 **No single hunch or idea is settled by this.** One season can't see any of them.
 
