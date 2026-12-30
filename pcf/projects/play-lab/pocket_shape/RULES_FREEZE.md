@@ -31,3 +31,8 @@ The strategy chat's call, under the CEO's direction that the first version "does
 | I1971 | At least 10 settings survive the two drops | 70% |
 | I1972 | The middle version's worst miss is 2.5 bars or less | 45% |
 | I1973 | The CEO calls 5 or more of the 6 pocket 1.0 plays believable | 40% |
+
+## Added after the freeze run (2026-12-30), changing nothing in it
+The first planted setting (combination 75) has 1.9% quick pressure, under the rule's own 2% floor, so it could never be kept: **the check was badly built.** And every combination got a new `q` and `after`, so **1.9's closest settings (`q` 0.5, `after` 0, both inside the new ranges) are not in the pool.** Two checks, neither of which alters the frozen set:
+1. [`check13.py`](check13.py) `plant`: a second planted setting, chosen the same way but with quick pressure above 2%. Claude's odds that it is kept: **75%**.
+2. `check13.py old`: 1.9's ten best screen settings, as they were, at 20,000 plays (seed 14) under the same two drops. Claude's odds that one of them beats the frozen set's best worst miss: **90%** (1.9's own longer run had 2.5 bars).
