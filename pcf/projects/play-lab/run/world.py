@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Every rule is in RULES.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md, RULES_V1_1.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -16,7 +16,7 @@ import numpy as np
 
 DT = 0.05
 T_MAX = 8.0
-T_HANDOFF = 1.0
+T_HANDOFF = 1.2
 BODY, ENGAGE, HOLD = 0.7, 1.1, 0.8
 BRAKE, JOLT, APPROACH = 10.0, 30.0, 8.0
 TAU = 1.4  # s to top speed
@@ -31,7 +31,7 @@ SPOTS = dict(
     RT=(3.0, -0.5, "tackle"),
     TE=(4.4, -0.5, "te"),
     QB=(0.0, -1.5, "qb"),
-    RB=(0.0, -7.5, "back"),
+    RB=(0.0, -8.0, "back"),
 )
 FRONT = dict(
     LE=(-3.9, 0.6, "edge"), NT=(-0.5, 0.6, "interior"), DT=(2.0, 0.6, "interior"), RE=(4.9, 0.6, "edge")
@@ -155,6 +155,9 @@ class Play:
             n for n, m in self.men.items()
             if not m.offense and n != "FS" and n not in {*self.take.values(), *self.climb.values()}
         ]
+        self.unblocked_snap = [n for n in FRONT if n not in self.take.values()]
+        if run == "gap":
+            self.unblocked_snap.append("RE")  # the puller's man: nobody has him at the snap
         self.beaten: set = set()  # (blocker, defender) pairs that are over
         self.since: dict = {}  # when a blocker got hold
         self.cum: dict = {n: 0.0 for n in self.men}
@@ -169,6 +172,11 @@ class Play:
         self.broken: list = []
         self.sheds_log: list = []
         self.line_time = None
+        self.line_x = None
+        self.shoulder = False  # the back has lowered it
+        self.climb_depth: list = []  # linebacker's depth when a climber first got hold
+        self.climbed: set = set()  # climbers who have left their double team
+        self.counted: set = set()  # climbers whose linebacker is in climb_depth
 
     # ---- blocks ----
     def release(self, blocker: str) -> None:
@@ -189,6 +197,9 @@ class Play:
                 if self.dice["whiff"][b] > p:
                     bm.cool = t + 1.0
                     continue
+            if d == self.climb.get(b) and b not in self.counted and not dm.on:
+                self.counted.add(b)
+                self.climb_depth.append(dm.y)
             bm.on.append(d)
             dm.on.append(b)
             self.since[b] = t
@@ -210,7 +221,7 @@ class Play:
 
         for b, lb in list(self.climb.items()):  # leaving a double team
             d = self.take[b]
-            if d == lb:
+            if d == lb or b in self.climbed:  # one climb each
                 continue
             partner = any(o != b for o in men[d].on)
             near = hypot(men[lb].x - men[d].x, men[lb].y - men[d].y) < 3.5 or men[lb].y < 3.0
@@ -218,6 +229,7 @@ class Play:
             if t >= 1.4 or (held and near and partner):
                 self.release(b)
                 self.take[b] = lb
+                self.climbed.add(b)
 
         back = men["RB"]
         for b in (*LINEMEN, "TE"):  # a free blocker takes the nearest free defender ahead of the back
@@ -254,6 +266,11 @@ class Play:
         dist = hypot(bx - dm.x, by - dm.y)
         chase = intercept(dm, bx, by, bvx, bvy)
         if dm.role in ("edge", "interior"):
+            if n in self.unblocked_snap:  # the kicked end stays home until the back is near
+                back = self.men["RB"]
+                if hypot(back.x - dm.x, back.y - dm.y) > 4.0 and back.y < 0:
+                    dm.goal = (FRONT[n][0] - 1.0, -0.5)
+                    return _toward(dm, *dm.goal, 0.6 * dm.top)
             if t < 0.6:  # get off the ball into his gap
                 x0 = FRONT[n][0]
                 dm.goal = (x0, -1.0)
@@ -264,20 +281,20 @@ class Play:
             if t < 0.6:
                 dm.goal = (dm.x, dm.y)
                 return 0.0, 0.0
-            if by < 2.0:
-                dm.goal = (bx * 0.8, max(by + 6.0, 8.0))
-                return _toward(dm, *dm.goal, 0.5 * dm.top)
+            if by < 0.0:  # never stops: he mirrors the back's x from deep
+                dm.goal = (bx, max(by + 7.0, 8.0))
+                return (bvx + 2.0 * (bx - dm.x), 2.0 * (dm.goal[1] - dm.y))
             dm.goal = chase
             return _toward(dm, *chase, dm.top, stop=False)
         if t < self.dice["read"][n]:  # read: a slow step
             dm.goal = (dm.x, dm.y)
             return 0.0, -0.5
-        if dist < 6.0 or by > 0.0:
+        if by > -1.5:
             dm.goal = chase
             return _toward(dm, *chase, dm.top, stop=False)
-        cross = 0.6 * (bx + 0.4 * bvx) + 0.4 * self.aim
-        dm.goal = (cross, 1.0)
-        return _toward(dm, cross, 1.0, 0.75 * dm.top)
+        flow = [m.vx for k, m in self.men.items() if k in LINEMEN and not (k == "LG" and self.run_call == "gap")]
+        dm.goal = (bx + 0.4 * bvx + 0.6 * sum(flow) / len(flow), 3.5)
+        return _toward(dm, *dm.goal, 0.45 * dm.top)
 
     def _blocker(self, n: str) -> tuple:
         bm, t = self.men[n], self.t
@@ -417,6 +434,9 @@ class Play:
                     p -= 0.15
             k = min(self.tries[n], 7)
             self.tries[n] += 1
+            square = self.shoulder and not held
+            if square:
+                p = 0.15
             if self.dice["tackle"][n][k] < p:
                 back.vx *= 0.55
                 back.vy *= 0.55
@@ -426,7 +446,8 @@ class Play:
                 self.broken.append((round(self.t, 2), n, held))
             else:
                 self.end = f"tackle:{n}"
-                self.yards = back.y + 0.6 * back.speed / back.top
+                fall = 2.0 + 2.0 * min(back.speed / back.top, 1.0) if square else 0.6 * back.speed / back.top
+                self.yards = back.y + fall
                 return
 
     def step(self, back_want: tuple) -> None:
@@ -435,7 +456,7 @@ class Play:
         self.t = round(self.t + DT, 2)
         back = self.men["RB"]
         if self.line_time is None and back.y >= 0:
-            self.line_time = self.t
+            self.line_time, self.line_x = self.t, back.x
         self.tackle()
         if not self.end:
             if back.y >= 30:

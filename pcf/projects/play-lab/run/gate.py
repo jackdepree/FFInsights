@@ -6,9 +6,9 @@ from math import hypot
 from statistics import mean, median
 
 from back import KINDS, run_play
-from world import LINEMEN, draws
+from world import FRONT, LINEMEN, draws
 
-GATE_SEED, COMPARE_SEED, N = 8201, 8401, 1000
+GATE_SEED, COMPARE_SEED, N = 8202, 8401, 1000
 
 
 def mix(i: int) -> tuple[str, int]:
@@ -25,9 +25,18 @@ class Watch:
         self.fast = 0
         self.stuck: dict = {}
         self.jammed: set = set()
+        self.moved = None
+        self.filled = None
+        self.doubled = None
 
-    def __call__(self, play, _back):
+    def __call__(self, play, back):
         men = play.men
+        if self.moved is None and play.line_time is not None:
+            front = ("DT", "RE") if play.run_call == "zone" else ("DT",)
+            self.moved = [men[n].y - FRONT[n][1] for n in front]
+            self.doubled = men["DT"].y - FRONT["DT"][1]
+        if self.filled is None and back.plant_time is not None:
+            self.filled = any(abs(men[n].x - play.aim) < 1.5 and men[n].y < 3.5 for n in play.backers)
         if play.t in (1.0, 2.0) and not play.end:
             self.depth[play.t] = mean(men[n].y for n in LINEMEN)
         for n in play.backers:
@@ -55,10 +64,25 @@ class Watch:
 def gate() -> None:
     d1, d2, fill, line, fast, jams = [], [], [], [], 0, 0
     who: dict = {}
-    yards = []
+    yards, plants, moved, doubled, climbs = [], [], [], [], []
+    choices: dict = {}
     for i in range(N):
         w = Watch()
-        play, _ = run_play(*mix(i), draws(GATE_SEED, i), "smart", w)
+        run = mix(i)[0]
+        play, back = run_play(*mix(i), draws(GATE_SEED, i), "smart", w)
+        if run == "zone" and back.plant_time is not None:
+            plants.append(back.plant_time)
+        moved += w.moved or []
+        doubled += [w.doubled] if w.doubled is not None else []
+        climbs += play.climb_depth
+        x = play.line_x if play.line_x is not None else back.target
+        if x is not None:
+            what = (
+                "shoulder" if back.shoulder else "bounce" if abs(x) > 5.2
+                else "cut back" if x < play.aim - 1.5 else "front side"
+            )
+            for key in [(run, "all"), *([(run, "LB fills")] if w.filled else [])]:
+                choices.setdefault(key, []).append(what)
         d1 += [w.depth[1.0]] if 1.0 in w.depth else []
         d2 += [w.depth[2.0]] if 2.0 in w.depth else []
         fill += [w.fill.get(n, 99.0) for n in play.backers]
@@ -72,15 +96,22 @@ def gate() -> None:
         ("G1 linemen depth at 1.0 s (yd)", mean(d1), -0.2, 1.5, len(d1)),
         ("G2 linemen depth at 2.0 s (yd)", mean(d2), 0.5, 3.5, len(d2)),
         ("G3 linebacker starts to fill, median (s)", median(fill), 0.35, 0.9, len(fill)),
-        ("G4 back reaches the line, median (s)", median(line), 1.4, 2.4, len(line)),
+        ("G4 back reaches the line, median (s)", median(line), 2.8, 3.2, len(line)),
         ("G5 man-steps over top speed", fast, 0, 0, N),
         ("G6 plays with a jammed free defender", jams / N, 0.0, 0.05, N),
+        ("G7 zone: back plants, median (s)", median(plants), 2.75, 3.0, len(plants)),
+        ("G8 front-side lineman moved back, median (yd)", median(moved), 1.0, 3.0, len(moved)),
+        ("G9 climber meets linebacker, median depth (yd)", median(climbs), 3.0, 5.0, len(climbs)),
+        ("G10 runs of 30 yards or more", mean(y >= 30 for y in yards), 0.0, 0.05, N),
     ]
     print(f"gate: seed {GATE_SEED}, {N} plays")
     for name, value, lo, hi, n in rows:
         print(f"{name:44} {value:7.3f}  range {lo} to {hi}  n {n:5}  {'PASS' if lo <= value <= hi else 'FAIL'}")
     print("jammed by man:", who)
-    print(f"reached the line in {len(line) / N:.0%} of plays; 30+ yards {mean(y >= 30 for y in yards):.0%}")
+    print(f"reached the line in {len(line) / N:.0%} of plays; doubled tackle moved, median {median(doubled):.2f} yd")
+    for key, got in sorted(choices.items()):
+        shares = "  ".join(f"{k} {got.count(k) / len(got):4.0%}" for k in ("front side", "cut back", "shoulder", "bounce"))
+        print(f"choice, {key[0]:4} {key[1]:8} n {len(got):4}: {shares}")
 
 
 def compare() -> None:

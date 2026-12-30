@@ -12,6 +12,8 @@ HIDE = 0.35
 NOISE = 0.35  # yd, sd of his guess of a lane's room
 SWITCH = 0.4  # a new lane must be this much better
 KINDS = ("smart", "called", "random", "all")
+PRESS = 2.75  # yd/s until he plants
+MESH = 3.0  # yd/s to the handoff
 
 
 class Back:
@@ -24,6 +26,8 @@ class Back:
         self.next_look = T_HANDOFF
         self.cut_time = None  # first time he left the called lane
         self.hidden: set = set()
+        self.plant_time = None
+        self.shoulder = False
 
     def see(self, play: Play) -> None:
         """Update where he thinks everyone is. A hidden man stays where last seen."""
@@ -105,6 +109,31 @@ class Back:
             self.cut_time = play.t
         self.looks += 1
 
+    def _near(self, play: Play, reach: float):
+        """The nearest seen free defender ahead within ``reach``, or None."""
+        rb = play.men["RB"]
+        found = [
+            (hypot(x - rb.x, y - rb.y), x, y)
+            for x, y, _, _, mate, held in (self.memory.values() if self.kind in ("smart", "all") else
+                                           [(m.x, m.y, m.vx, m.vy, m.offense, bool(m.on)) for n, m in play.men.items() if n not in ("RB", "QB")])
+            if not mate and not held and y > rb.y and hypot(x - rb.x, y - rb.y) < reach
+        ]
+        return min(found) if found else None
+
+    def _shoulder(self, play: Play) -> None:
+        rb = play.men["RB"]
+        man = self._near(play, 2.5)
+        if man is None or self.target is None:
+            return
+        dx, dy = self.target - rb.x, max(rb.y + 3.0, 1.0) - rb.y
+        h = hypot(dx, dy) + 1e-9
+        off = abs((man[1] - rb.x) * -dy / h + (man[2] - rb.y) * dx / h)
+        lanes = [rb.x + o for o in OFFSETS] + [play.aim]
+        best = max(self.room(rb, x, max(rb.y + 3.0, 1.0))[0] for x in lanes)
+        if off < 0.75 and best < 0:
+            self.shoulder = play.shoulder = True
+            self.target = man[1]
+
     def want(self, play: Play) -> tuple:
         rb, t = play.men["RB"], play.t
         if self.kind in ("smart", "all"):
@@ -113,20 +142,32 @@ class Back:
         if t < T_HANDOFF - 1e-6:  # to the handoff, along the called track
             dx, dy = play.aim - rb.x, -rb.y
             d = hypot(dx, dy)
-            return 6.0 * dx / d, 6.0 * dy / d
-        if self.kind == "called":
-            self.target = play.aim
-        elif t >= self.next_look - 1e-6:
-            self.decide(play)
+            return MESH * dx / d, MESH * dy / d
+        if self.target is None:  # the handoff
+            if self.kind == "called":
+                self.target = play.aim
+            else:
+                self.decide(play)
+            self.next_look = t + 0.3
+        if self.plant_time is None and (rb.y >= -1.5 or t >= 2.9 - 1e-6 or self._near(play, 2.0)):
+            self.plant_time = t
+            if self.kind in ("smart", "all") and play.run_call == "zone":
+                self.decide(play)
+                self._shoulder(play)
+                self.next_look = t + 0.3
+        planted = self.plant_time is not None
+        looks = play.run_call == "zone" or rb.y > 0 or planted
+        if self.kind in ("smart", "all") and looks and not self.shoulder and t >= self.next_look - 1e-6:
+            if play.run_call == "zone" or rb.y > 0:  # a gap back keeps his lane to the line
+                self.decide(play)
+            if planted:
+                self._shoulder(play)
             self.next_look = t + (0.1 if self.kind == "all" else 0.3)
-        if self.kind in ("called", "random"):
-            if rb.y > 0.5:
-                return 0.0, rb.top
-            x, y = self.target, 1.0
-            speed = rb.top
-        else:
-            x, y = self.target, max(rb.y + 3.0, 1.0)
-            speed = rb.top if (self.cut_time is not None or rb.y >= -1.0) else 0.75 * rb.top
+        if self.kind in ("called", "random") and rb.y > 0.5:
+            return 0.0, rb.top
+        x = self.target
+        y = max(rb.y + 3.0, 1.0)
+        speed = rb.top if planted else PRESS
         dx, dy = x - rb.x, y - rb.y
         d = hypot(dx, dy) + 1e-9
         return speed * dx / d, speed * dy / d

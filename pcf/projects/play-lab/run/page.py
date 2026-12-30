@@ -1,4 +1,4 @@
-"""Write viewer_run.html (six plays, seed 8301, no choosing) and positions.txt. Run: python page.py"""
+"""Write viewer_run_v11.html (six plays, seed 8302, no choosing) and positions_v11.txt. Run: python page.py"""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from gate import mix
 from world import draws
 
 HERE = Path(__file__).parent
-BUILD, SEED, N_PLAYS = "run-v1", 8301, 6
-AT = (0.5, 1.0, 1.5, 2.5)
+BUILD, SEED, N_PLAYS = "run-v1.1", 8302, 6
+AT = (0.5, 1.0, 1.5, 2.5, 3.0)
 SWAP = dict(LT="RT", RT="LT", LG="RG", RG="LG", LE="RE", RE="LE", LLB="RLB", RLB="LLB")
 WORDS = dict(
     LT="left tackle", LG="left guard", C="center", RG="right guard", RT="right tackle", TE="tight end",
@@ -49,6 +49,10 @@ def one_play(i: int) -> tuple[dict, list]:
         f"Called: {RUNS[run].lower()}, to the {side}.",
         f"Box of {box}. Nobody is assigned to: {', '.join([*free, 'deep safety'])}.",
     ]
+    if back.plant_time is not None:
+        notes.append(f"{back.plant_time:.1f} s: the back plants and goes.")
+    if back.shoulder:
+        notes.append("The back lowered his shoulder.")
     for t, d, held in play.broken:
         notes.append(f"{t:.1f} s: the back stays up through {'an arm from' if held else 'a hit by'} the {WORDS[seen_as(d)]}.")
     for t, d in play.sheds_log:
@@ -84,9 +88,9 @@ def main() -> None:
     html = (HERE / "viewer_template.html").read_text(encoding="utf-8")
     assert html.count("/*DATA*/null") == 1
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
-    (HERE / "viewer_run.html").write_text(html, encoding="utf-8", newline="\n")
-    (HERE / "positions.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
-    print("page kB", (HERE / "viewer_run.html").stat().st_size // 1024)
+    (HERE / "viewer_run_v11.html").write_text(html, encoding="utf-8", newline="\n")
+    (HERE / "positions_v11.txt").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
+    print("page kB", (HERE / "viewer_run_v11.html").stat().st_size // 1024)
     for p in plays:
         print(p["run"], p["box"], p["outcome"])
 
