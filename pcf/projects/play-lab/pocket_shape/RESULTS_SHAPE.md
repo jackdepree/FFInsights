@@ -138,3 +138,12 @@ One gate run, no fix ([`gate5_run1.txt`](gate5_run1.txt)): **fails, 6 of 7**, on
 **The crash** (`record=False`): one per-play array (`push_in`) was not cut down. Fixed; a test checks both ways give identical results. Plays a second, one core, 1,500 plays: held to 8 s 439 (recording, the only way that ran) to 483 without a record; throws from 1.5 to 4.5 s, 677 to **1,211**.
 
 **The case against:** five switches changed at once, so no verdict can say which helped, and 6 of 6 believable on 1.3d leaves little room to show a gain.
+
+## Version 1.3f (2026-12-30): what the edge rusher does once he is past him ([`RULES_SHAPE6.md`](RULES_SHAPE6.md))
+The CEO answered after the 1.3e gate had run, so 1.3e stands as recorded. The rule is **supplied by the CEO, not measured in our data**: with the quarterback in the pocket the rusher plants and chases from behind; if the quarterback rolls his way he gets outside and forces him back in. The third case (up the middle past the line) is **not built**.
+
+One gate run, no fix ([`gate6_run1.txt`](gate6_run1.txt)): **fails, 6 of 7**; "passes behind" 4.08 (1.3e 4.06). Leaves by 4 s: 50% (1.3e 54%).
+
+**The page ([`viewer_shape6.html`](viewer_shape6.html)) is almost the same as 1.3e's.** Same seed, and no man differs by more than 0.3 yd: the rusher gets past at about 2.5 to 3 s, the plant takes about a second, and the page stops at 3.5 s. Held to 5 s the rule does change some of those six plays (an edge man ends nearer him in plays 2 and 6). **So one review covers both pages**, and this one cannot judge the new rule. Depths: [`depths_1.3f.txt`](depths_1.3f.txt).
+
+**Also not changed:** ours ride about 9 to 10 yd behind the line; the CEO put the invited depth at 7 to 9.
