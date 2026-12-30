@@ -1,5 +1,7 @@
 # The 6-play page for 1.3b (written 2026-12-30, before any play was drawn)
 
+**Not shown to the CEO** (2026-12-30): the middle of the pocket caves in on these plays. Its bet (I1827) is closed as not judged. See [`RULES_SHAPE3.md`](RULES_SHAPE3.md).
+
 Gate run 1 is a **fail, 3 of 5**, and stays one. The page is made anyway **on the strategy chat's word**, not the CEO's: the gate stands in for the CEO's eye, its ranges are ours, the two misses are small, and more edits after two failed 1.3 runs would be fitting to our own lines.
 
 **Drawn by rule, with no looking and swapping**
