@@ -1,4 +1,4 @@
-"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md, RULES_V2_1.md and RULES_V2_2.md.
+"""One running play: the men, the blocks, the defense and the tackle. Rules: RULES.md and RULES_V1_1.md to RULES_V1_9.md RULES_V2_0.md, RULES_V2_1.md, RULES_V2_2.md and RULES_V2_3.md.
 
 Units are yards and seconds. The line of scrimmage is y = 0 and the offense moves toward +y. Every
 play is built going right; ``mirror`` only flips it on screen. All dice are drawn before the play
@@ -60,6 +60,7 @@ SPEED_BREAKS = True  # a slow back breaks fewer tackles
 CREEP = True  # the CEO's free safety: under control until the back breaks free
 CUSHION_ONE, CUSHION_PLAY, CUSHION_BACK, SPLIT = 9.5, 7.5, 11.0, 4.0  # yd from the ball
 SEES_FREE = True  # from the handoff, a front or box man with no blocker on him sees the back
+WIDE_SIX = True  # in a box of 6 the two linebackers stand where a 7's outside two do
 # guesses with names so the settings search can move them (RULES_SEARCH.md)
 PUSH = 0.8  # yd/s an even block moves upfield
 SPREAD = 0.7  # spread of a man's strength from play to play
@@ -136,6 +137,9 @@ def assignments(run: str, box: int, extras: int = 0) -> tuple[dict, dict]:
 def lineup(box: int, extras: int = 0) -> dict:
     """Eleven men a side: where each starts."""
     spots = dict(SPOTS, **FRONT, **BACKERS[box], **CORNERS, FS=DEEP)
+    if box == 6 and WIDE_SIX:
+        for n in ("LLB", "RLB"):
+            spots[n] = BACKERS[7][n]
     if box < 8:
         spots.update(SLOT)
     if box == 6:

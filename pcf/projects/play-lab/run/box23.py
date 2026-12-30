@@ -22,6 +22,7 @@ OUTSIDE = ("NB", "LCB", "RCB", "FS", "S2")
 def one(job: tuple) -> dict:
     setting, box, i = job
     search.apply(setting)
+    world.WIDE_SIX = False  # traced before the 2.3 switch
     seen: dict = {}
 
     def watch(play, _):

@@ -274,3 +274,10 @@ def test_strength_for_a_man_off_the_field_changes_no_play():
 
     for i in range(0, 24, 3):  # boxes of 6: there is no middle linebacker
         assert swap.replay(search.NOW, 5, i) == swap.replay(search.NOW, 5, i, add={"MLB": 3.0})
+
+
+def test_a_six_man_box_is_as_wide_as_a_seven(monkeypatch):
+    six, seven = world.lineup(6), world.lineup(7)
+    assert six["LLB"] == seven["LLB"] and six["RLB"] == seven["RLB"]
+    monkeypatch.setattr(world, "WIDE_SIX", False)
+    assert world.lineup(6)["RLB"][0] == 1.8
