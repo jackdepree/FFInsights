@@ -101,6 +101,7 @@ def run(
     start: dict | None = None,
     ghost: tuple = (),
     lane: bool = False,
+    loose: bool = False,  # count a man nobody blocks as free (the 2026-12-30 bug fix; pocket 1.6)
 ) -> dict:
     """Simulate len(dr['u_t']) dropbacks. Same arguments and outputs as ``sim.run``."""
     f, g = FIXED, FIX2
@@ -183,6 +184,8 @@ def run(
     seen = np.full((n, NR, 2), np.inf, F)  # when the man's blocker and helper first saw him
     loose0 = _unblocked(n_rush, dr, K["bust"]) & present
     quick = (kind == 1) & (dr["u_snap"] < K["snap"]) & present & ~loose0
+    if loose:
+        free = loose0.copy()
     touched = np.zeros((n, NR), bool)  # a blocker has had him
     clean = np.zeros(n, bool)  # pressure came from a man no blocker had touched
 

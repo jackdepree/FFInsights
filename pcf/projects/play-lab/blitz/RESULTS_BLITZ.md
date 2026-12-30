@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-29 · **Rules, locked before the run:** [`RULES_BLITZ.md`](RULES_BLITZ.md) · **Code:** `lane.py`, `sim4.py`, `why.py` · An exploration: no package code.
 
-> **Correction (2026-12-30).** `explore/sim3.py` and `sim4.py` never mark a rusher with no blocker as free, so he cannot sack, blockers do not go after him, and the quarterback and he are kept apart until there is pressure. Pocket sack rates from 1.2 on, including any behind this page, are too low. The arrival times here are distances, not sacks, but the unblocked linebacker they time is exactly the man affected: with the fix blockers would chase him, so **3.05 s and "bodies, not distance" could change**. Not re-run. See [`pocket_shape/RULES_SHAPE8.md`](../pocket_shape/RULES_SHAPE8.md).
+> **Correction (2026-12-30), re-run.** The simulator never marked a rusher with no blocker as free. With him marked free (`why.py --loose`, [`why_loose.txt`](why_loose.txt) and [`why_lane_loose.txt`](why_lane_loose.txt)), the version 1.2 start takes **2.90 s, not 4.60**, and with the lane rule **2.55 s, not 3.05**. The rule still misses the locked line of 2.5 s, by 0.05 s, so the stop stands. With no body able to stop him it is 1.80 to 1.85 s, so bodies still cost him, about 0.7 to 1.1 s instead of 1.2 to 2.8. **The numbers below are the old ones.** The traced play below was also made with the bug.
 
 ## In short
 - **The lane rule is not enough.** A free linebacker's median time to the quarterback went from 4.60 s to **3.05 s**. The locked line was under 2.5 s, so this stops here.
