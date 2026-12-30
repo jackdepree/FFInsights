@@ -101,3 +101,18 @@ The interior number is `PUSH_EVEN = 1.4` in [`shape3.py`](shape3.py), ready to c
 **A trap found:** "throw held back to N seconds" does not stop a pressured play at N. Earlier pages ran to 8 s, as they said; this page cuts at 4.5 itself.
 
 **The case against:** the interior number is arithmetic with no evidence behind it, and it was judged by a range written the same day by the people who chose it.
+
+## Version 1.3d (2026-12-30): the CEO's three fixes, plus the jam ([`RULES_SHAPE4.md`](RULES_SHAPE4.md))
+One gate run, no fix ([`gate4_run1.txt`](gate4_run1.txt)): **fails, 6 of 7.** Outside men pass 4.25 yd behind (1.5 to 3.5); the other six pass.
+
+**Leaving the pocket is far too common: 58% of held-throw plays by 4 s.** The CEO gave 15 to 25% of dropbacks. The two are not the same count (ours holds every throw to 4.5 s), but the gap is large. My bet was 20%. Not tuned.
+
+**The page** ([`viewer_shape4.html`](viewer_shape4.html), seed 8353; depths in [`depths_1.3d.txt`](depths_1.3d.txt)). What looks wrong:
+- **The crowding step has no limit** (my rule): each step restarts from where he now is, so he can drift 5 yd sideways without "leaving" (play 1).
+- **Blockers chase beaten or free rushers far downfield:** in plays 1 and 2 linemen end 9 to 11 yd deep.
+- **The turn rule barely shows:** the end breaks free at 2.25 yd behind, but momentum still carries him 3 to 4 yd past. The caption says he beat the tackle while he runs away from the play.
+- **No sack in any of six,** even with a free man 0.7 yd from the quarterback (play 1): a reach is only a chance.
+
+**The jam fix works** on the two plays that had it (seed 7241, plays 1 and 4): the unblocked man now gets round, though in one he then runs past. None of the six new plays has a jam.
+
+**The case against:** four rules changed at once, so no page verdict can say which one helped.
