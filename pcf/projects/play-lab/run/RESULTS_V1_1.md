@@ -1,5 +1,7 @@
 # Running plays, version 1.1: results
 
+**This page was not shown to the CEO** (2026-12-30): four of its six runs went 30 yards or more.
+
 2026-12-30. Rules and gate: [`RULES_V1_1.md`](RULES_V1_1.md), committed before the code. Output:
 [`gate_v11.txt`](gate_v11.txt). Page: [`viewer_run_v11.html`](viewer_run_v11.html) (six plays, seed 8302, none
 picked). Positions: [`positions_v11.txt`](positions_v11.txt). Version 1's results ([`RESULTS.md`](RESULTS.md))
