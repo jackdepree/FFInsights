@@ -201,7 +201,7 @@ def run(
     width = np.where(
         (kind[None] == 0) & MOVE, np.clip(h.CORNER - 0.5 * (sp - feet), 1.5, 3.5), h.CORNER
     ).astype(F)
-    width = np.broadcast_to(width, (n, NR))
+    width = np.abs(rp[..., 0]) + width - h.CORNER  # up the field at his own width, then turn
     keep_names = ("t_press", "t_sack", "release", "t_win", "first_r", "t_miss", "clean")
     final = dict(
         t_press=t_press.copy(),

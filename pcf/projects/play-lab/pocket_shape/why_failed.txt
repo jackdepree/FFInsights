@@ -1,0 +1,3 @@
+outside   2025 edge men | a blocker gets hold of him by 2.5 s:  15% | speed at 1.5 s: 9.8 yd/s
+through    543 edge men | a blocker gets hold of him by 2.5 s: 100% | speed at 1.5 s: 3.5 yd/s
+inside     269 edge men | a blocker gets hold of him by 2.5 s:  99% | speed at 1.5 s: 2.6 yd/s

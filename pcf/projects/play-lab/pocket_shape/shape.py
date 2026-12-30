@@ -7,7 +7,7 @@ import numpy as np
 F = np.float32
 CHANGES = ("path", "ride", "move", "again", "qb")
 MIX = (0.70, 0.20)  # edge rushers: outside, through; the rest go inside
-CORNER = 2.5  # yd to the QB's side that an outside rusher aims for
+CORNER = 2.5  # yd, the even-match corner; only its difference from this moves his path
 CONTACT = 3.5  # yd/s, a blocked man along his path in an even match
 K = 0.6  # how sharply the match-up moves that speed
 LOST = 1.5  # yd from his blocker and he is free
