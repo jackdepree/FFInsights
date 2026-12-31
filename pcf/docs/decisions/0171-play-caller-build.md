@@ -14,7 +14,9 @@
 5. **The fake-men band** is the 10th to 90th percentile of the side share over 200 draws.
 6. **The gate's fake men leave out the receiving team's own seasons,** as a real man's history does.
    Changed after the first gate run and before any real man was scored.
-7. **A tie with R0 ships "no signal",** not "weak": the brief says both, and the stricter one applies.
+7. **A side that only ties R0 is "weak"** if its gate passed and its share is outside the fake-men
+   band, "no signal" if it is worse than R0. The brief contradicts itself (its R1 row says "no
+   signal"); the build chat settled it before any score. The stricter reading is shown beside it.
 8. **A rung that fails the gate ships "no signal"** for its share and for "who calls".
 9. **The run is logged in an MLflow store inside the build's own data folder,** because the main data
    folder was read-only for this build. No model is registered.

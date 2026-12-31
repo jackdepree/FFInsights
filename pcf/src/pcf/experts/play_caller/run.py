@@ -202,7 +202,8 @@ def ladder_verdicts(res: dict, gate: dict, unit: str) -> dict:
 def habit_label(
     share: L.Shares, gate: dict, ships: str, res: dict, n_testable: int, unit: str
 ) -> dict:
-    """The side's label by the written rules; `alt` is the other reading of a tie with R0."""
+    """The side's label by the brief's label rules (the build chat, 2026-12-31): a side that only
+    ties R0 is "weak", one worse than R0 is "no signal". `alt` is the R1 row's stricter reading."""
     rung = "R1" if ships == "R0" else ships
     g = gate["sides"][unit][rung]
     lo, hi = g["band"]
@@ -213,7 +214,9 @@ def habit_label(
     if not g["pass"] or overlaps or np.isnan(width):
         return base | {"label": "no signal", "alt": "no signal"}
     if ships == "R0":
-        return base | {"label": "no signal", "alt": "weak"}
+        if verdict(res["test"]["R1_R0"]) == "below":  # worse than R0 isn't a tie
+            return base | {"label": "no signal", "alt": "no signal"}
+        return base | {"label": "weak", "alt": "no signal"}
     early = verdict(res["earlier"][f"{ships}_R0"])
     strong = width <= WIDTH and early == "above" and (unit != "def" or n_testable >= DEF_SAMPLE)
     label = "strong" if strong else "weak"

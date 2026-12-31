@@ -24,7 +24,7 @@
 - **I892** (claim: the DC-keyed card beats keyed to the team **or** head coach): both gains on all unit-seasons with intervals above zero. The after-a-DC-change subset is reported beside it.
 - **I893:** sign holds if R2's walk-forward share is lower under past-jobs offensive head coaches than defensive ones; the interval of the difference is reported.
 - **I894:** r(new OC, same head coach) minus r(new head coach), averaged over pass rate over expected and readability, above zero; interval reported.
-- **Labels:** the brief's written rules. **One conflict settled here, before any score:** the R1 row says a side that only ties R0 ships "no signal"; the label section says a tie is "weak". **The stricter one applies ("no signal")**; the other is shown beside it (asked of the build chat, 2026-12-31).
+- **Labels:** the brief's label rules. **The brief contradicts itself on a side that only ties R0** (the R1 row says "no signal", the label section says "weak"); the build chat settled it on 2026-12-31, before any real score: **"weak"** if the gate passed and the share's 80% interval sits outside the fake-men band. A side whose R1 is worse than R0 (interval wholly below zero) isn't a tie: "no signal". Such a side still ships R0 as its forecast and its share is never a forecast input. "Weak" never counts as passing the primary, which needs a gain above zero. The stricter "no signal" reading is shown beside it wherever the two differ. (This file first said the stricter one applied.)
 
 ## How the loose words are made exact
 
