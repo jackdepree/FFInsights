@@ -142,6 +142,8 @@ The CEO: "where can we point the autopilot next? I want to keep focusing on VOE 
 
 **Then** the cap on one play (I1543) with I1544, and WAR's biggest misses again. Before any forecast card: the visibility check gets its fix ([`REVIEW.md`](REVIEW.md)).
 
+**Run 2026-12-30** ([`war/FOUR_TESTS.md`](../war/FOUR_TESTS.md)): I1548, I1690 and I1544 can't see it; I1543 failed. Nothing changes in VOE or WAR.
+
 **Causal methods, by record.** Worked: the same man on and off in the same game (F1190), a missing quarterback against matched games (F633). Couldn't see the sizes we expect: double machine learning, causal forests, the wide search (they see about three times that size). Points a play were too noisy for corners, linemen and backs (I1294, I1296, I1298), so I1547 uses each job's own result.
 
 **Audits.** Worth it: they caught odds set too high, a visibility check that flatters, and cards run before they were committed. Next one after two more batches, not after each.
