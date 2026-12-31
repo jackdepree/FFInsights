@@ -1,6 +1,6 @@
 """Experiment C (I1880, RULES_C.md): does VOE's method find the worth we know is true?
 
-Run: python experiment_c.py time | truth SETTING | leagues SETTING N | equal N | planted N     SETTING: now, 103, 93
+Run: python experiment_c.py time | truth SETTING BATCH | combine SETTING | leagues SETTING N | equal N | planted N     SETTING: now, 103, 93
 Each writes c_<what>.json. Nothing of VOE's is read or written: its method is restated here.
 """
 
@@ -75,24 +75,46 @@ def pool_for(name: str):
 
 
 # ---- true worth ----
-def truth(name: str, n: int = 10000) -> None:
+def truth(name: str, batch: int = 0, n: int = 10000) -> None:
+    """One independent batch of plays for every position and level. ``combine`` averages the batches."""
     start(name)
     sd = world.SPREAD * sqrt(0.5)
-    boxes = np.random.default_rng(8950).choice(BOXES[0], size=n, p=BOXES[1])
+    boxes = np.random.default_rng(8950 + 10 * batch).choice(BOXES[0], size=n, p=BOXES[1])
     out: dict = {}
     with pool_for(name) as pool:
         for spot in SCORED:
             ys = []
             for level in LEVELS:
                 back = spot == "RB"
-                jobs = [(int(boxes[i]), ("zone", "gap")[i % 2], 8951, i, {} if back else {spot: level * sd},
+                jobs = [(int(boxes[i]), ("zone", "gap")[i % 2], 8951 + 1000 * batch, i, {} if back else {spot: level * sd},
                          level if back else 0.0) for i in range(n)]
                 ys.append(np.array([r[0] for r in pool.map(one, jobs, chunksize=100)], float))
             sign = -1.0 if spot in FRONT4 else 1.0
-            out[spot] = dict(worth=[sign * float((y - ys[2]).mean()) for y in ys],
-                             halves=[[sign * float((y - ys[2])[k::2].mean()) for y in ys] for k in (0, 1)])
+            out[spot] = dict(worth=[sign * float((y - ys[2]).mean()) for y in ys])
             print(spot, " ".join(f"{w:+.2f}" for w in out[spot]["worth"]), flush=True)
+    (HERE / f"c_truth_{name}_{batch}.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+
+
+def noise(batches: list) -> dict:
+    """How far the order of men would repeat: the correlation between batches, then for their mean."""
+    z = np.random.default_rng(0).standard_normal((len(SCORED), 20000))
+    men = [{s: np.interp(z[i], LEVELS, b[s]["worth"]) for i, s in enumerate(SCORED)} for b in batches]
+    out, k = {}, len(batches)
+    for g, spots in (("linemen", LINE), ("front", FRONT4), ("backs", ("RB",))):
+        v = [np.concatenate([m[s] for s in spots]) for m in men]
+        r = float(np.mean([spearmanr(v[i], v[j]).statistic for i in range(k) for j in range(i + 1, k)]))
+        out[g] = dict(one_batch=r, combined=k * r / (1 + (k - 1) * r))
+    return out
+
+
+def combine(name: str) -> None:
+    files = sorted(HERE.glob(f"c_truth_{name}_[0-9].json"))
+    batches = [json.loads(f.read_text()) for f in files]
+    out = {s: dict(worth=[float(v) for v in np.mean([b[s]["worth"] for b in batches], axis=0)]) for s in SCORED}
     (HERE / f"c_truth_{name}.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+    said = noise(batches)
+    (HERE / f"c_noise_{name}.json").write_text(json.dumps(said, indent=1), encoding="utf-8", newline="\n")
+    print(len(batches), "batches", {g: round(v["combined"], 2) for g, v in said.items()})
 
 
 # ---- the league ----
@@ -408,5 +430,5 @@ def timing() -> None:
 
 if __name__ == "__main__":
     what, args = sys.argv[1], sys.argv[2:]
-    dict(time=timing, truth=lambda: truth(args[0]), leagues=lambda: leagues(args[0], int(args[1])),
+    dict(time=timing, truth=lambda: truth(args[0], int(args[1])), combine=lambda: combine(args[0]), leagues=lambda: leagues(args[0], int(args[1])),
          equal=lambda: equal(int(args[0])), planted=lambda: planted(int(args[0])))[what]()

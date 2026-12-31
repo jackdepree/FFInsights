@@ -89,3 +89,10 @@ seen** beyond a code test on a league a sixth the size with a 20-play true worth
 - **Planted lineman** passes if the ridge, over four seasons, puts him first in at least 4 of 5 leagues; 2 or fewer
   fails; 3 adds leagues up to 10, where it needs 6.
 - The front's order is also reported within position, as an extra.
+
+## Change, 2026-12-30: how true worth's noise is measured, and more plays (before any league is scored)
+The first code measured noise by splitting the plays into every other one, which also split zone runs from gap runs.
+It measured zone against gap, not noise. Now noise comes from **independent batches** of 10,000 plays per position and
+strength: the order of men (strength drawn at random at each position) under one batch against another. A lineman's
+worth is small (under 1 yd a play across five sds), so this matters. **Add batches until the combined order repeats at
+0.90 or better for linemen and front, up to four batches;** say what was reached. The first batch is the one already run.
