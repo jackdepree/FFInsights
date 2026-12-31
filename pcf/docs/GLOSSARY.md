@@ -325,3 +325,9 @@
 - **Stack:** a quarterback with one or more of his own receivers or tight ends.
 - **Matched swap:** the same lineup with the stacked receiver swapped for one of like price and projection from another game.
 - **Top-1% rate:** how often a lineup reaches the score the best 1% of random valid lineups reached that week.
+
+## Play-caller (2026-12-31)
+
+- **Unit-season:** one team's offense, or its defense, in one season.
+- **Habit share:** 0 if a unit-season's calls follow the head coach's history, 1 if the coordinator's. Every share in v1 is labelled no signal.
+- **Coordinator blitz card:** a defensive coordinator's blitz rate over expected from his earlier seasons, at any team, pulled toward the league when thin.
