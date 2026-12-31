@@ -1,0 +1,3 @@
+pairs 967, movers 241
+movers, mean r: v4 0.376, plain 0.436, press 0.414
+plain less v4 +0.060; press less plain -0.022; press less v4 +0.038

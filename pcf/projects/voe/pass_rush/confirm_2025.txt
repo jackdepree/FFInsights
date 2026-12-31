@@ -1,0 +1,26 @@
+built 2016 9478
+built 2017 9588
+built 2018 9507
+built 2019 9480
+built 2020 9640
+built 2021 10396
+built 2022 10219
+built 2023 10335
+built 2024 10399
+built 2025 9066
+ratings from 2024, outcomes 2025 weeks 1-16
+
+A: movers, own rates: 37 rows
+  plain         r +0.550 (+0.219 to +0.792)
+  v4            r +0.583 (+0.303 to +0.782)
+  plain less v4: -0.033 (-0.120 to +0.046)
+
+A for all men: 145 rows
+  plain         r +0.595 (+0.474 to +0.690)
+  v4            r +0.539 (+0.422 to +0.638)
+  plain less v4: +0.056 (+0.019 to +0.090)
+
+B: movers, his new team, on less off: 37 rows
+  plain         r +0.163 (-0.075 to +0.395)
+  v4            r +0.208 (+0.008 to +0.388)
+  plain less v4: -0.045 (-0.132 to +0.072)
