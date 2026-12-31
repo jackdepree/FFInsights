@@ -30,6 +30,7 @@ from pcf.core.seal import seal, unseal
 from pcf.data.gateway import history_run
 
 c = pl.col
+VAULT = 2025  # frozen: its one-time test is all of 2025 (decision 0158)
 MODELS = ("lasso", "ecr_blend")
 VOLUME = ("player-opportunity", "participation/trees_week", "participation/active")
 COMBOS = {
@@ -68,7 +69,7 @@ def main() -> None:
     args = ap.parse_args()
     season, runs = args.season, dict(r.split("=", 1) for r in args.runs)
     files = {n: getattr(args, n) for n in MODELS if getattr(args, n)}
-    vault = season >= get_config().seasons.vault
+    vault = season >= VAULT
     seal()
     if vault:
         if not args.open:

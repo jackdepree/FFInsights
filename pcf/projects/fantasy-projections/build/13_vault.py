@@ -36,6 +36,7 @@ from pcf.validation import backtest
 
 c = pl.col
 KEYS = ["gsis_id", "game_id"]
+VAULT = 2025  # frozen: its one-time test is all of 2025 (decision 0158)
 FIRST = 2019
 BAR_FIT = "ridge"  # frozen: the strongest of the three fits on 2022-2024
 BOX = {"box_lasso": Lasso, "rolling4": RollingAverage, "season_avg": SeasonAverage,
@@ -64,7 +65,7 @@ def main() -> None:
     ap.add_argument("--runs", nargs="*", default=[], help="project=run_id in place of a pin")
     args = ap.parse_args()
     season, runs = args.season, dict(r.split("=", 1) for r in args.runs)
-    vault = season >= get_config().seasons.vault
+    vault = season >= VAULT
     if vault and not args.open:
         raise SystemExit(f"{season} is the vault: pass --open (once, after review)")
     if vault:

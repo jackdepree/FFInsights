@@ -310,6 +310,7 @@ The tasks are set to wake the PC and to run as soon as possible after a missed s
 - [0004: MLflow for tracking and model reuse](decisions/0004-mlflow.md)
 - [0005: Collectors on Actions, modeling on the PC](decisions/0005-where-it-runs.md)
 - [0006: A rolling vault season and proper scores](decisions/0006-validation-vault.md)
+- [0158: The vault lock works by week](decisions/0158-weekly-vault-lock.md)
 - [0007: State snapshots are change logs](decisions/0007-state-change-logs.md)
 - [0008: Tables are saved as parts](decisions/0008-table-parts.md)
 - [0009: The champion changes only by merge](decisions/0009-champion-by-merge.md)

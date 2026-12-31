@@ -28,6 +28,9 @@ def info() -> None:
     """Show the resolved config. Key names are listed, never their values."""
     cfg = get_config()
     s = cfg.seasons
+    from pcf.core.vault import today_et, window
+
+    opened = window(today_et()).describe()
     print(f"pcf {__version__}")
     print(f"pcf folder:   {cfg.pcf_dir}")
     print(f"config file:  {cfg.config_file}")
@@ -38,7 +41,7 @@ def info() -> None:
             print(f"  {zone:<9} {_folder_size_mb(path):>10,.1f} MB")
     print(
         f"seasons:      train from {s.first_train}, report from {s.first_report}, "
-        f"vault {s.vault}, live {s.live}"
+        f"vault {s.vault} ({opened}), live {s.live}"
     )
     print(f"random seed:  {cfg.seed}")
     from pcf.data.sources.nflverse import data_version
@@ -124,6 +127,7 @@ def backtest(args: argparse.Namespace) -> None:
             expert,
             seasons=args.seasons,
             open_vault=args.open_vault,
+            open_weeks=args.open_weeks,
             baselines=baselines,
             shuffles=args.shuffles,
             refit=args.refit,
@@ -266,8 +270,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     bt.add_argument("--shuffles", type=int, default=100, help="signal-test refits (100, or 20)")
     bt.add_argument("--refit", choices=["step", "season"], default="step", help="refit every")
-    bt.add_argument(
+    vault = bt.add_mutually_exclusive_group()
+    vault.add_argument(
         "--open-vault", action="store_true", help="include the vault season (once, logged)"
+    )
+    vault.add_argument(
+        "--open-weeks",
+        action="store_true",
+        help="include the vault season's open weeks only (rolls weekly, not logged)",
     )
 
     ms = commands.add_parser("misses", help="where a saved model run misses, by the lens list")

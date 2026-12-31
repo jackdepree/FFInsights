@@ -80,7 +80,10 @@ def baseline_history(bt: backtest.Backtest, baseline: Expert, gateway: Gateway) 
         )
         return scores.row_losses(hist, baseline.kind)
     seasons = sorted({s.season for s in bt.steps if s.index in bt.test})
-    return backtest.run(baseline, gateway, seasons, open_vault=True).history
+    # an open-weeks run stays one for its baselines: they may not score a sealed week either
+    return backtest.run(
+        baseline, gateway, seasons, open_vault=not bt.open_weeks, open_weeks=bt.open_weeks
+    ).history
 
 
 def validate(
@@ -94,10 +97,13 @@ def validate(
     refit: str = "step",
     rules: Sequence[sanity.Rule] = (),
     seed: int | None = None,
+    open_weeks: bool = False,
 ) -> Validation:
     seed = get_config().seed if seed is None else seed
     gateway = gateway or for_expert(expert)
-    bt = backtest.run(expert, gateway, seasons, open_vault=open_vault, refit=refit)
+    bt = backtest.run(
+        expert, gateway, seasons, open_vault=open_vault, refit=refit, open_weeks=open_weeks
+    )
     tested = sorted({s.season for s in bt.steps if s.index in bt.test})
     keys = expert.keys()
     scored = bt.scored
