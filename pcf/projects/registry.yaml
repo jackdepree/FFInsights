@@ -1018,11 +1018,15 @@ projects:
   - id: scorekeeper
     name: Scorekeeper
     phase: 1
-    status: brief
+    status: validating  # built 2026-12-31 (RESULTS.md): held out, run-end share alone beats the raw rate; assisted gets worse; CEO review pending
     horizon: next
-    cadence: [retrospective, in_season]
+    cadence: [retrospective]
     depends_on: [data-layer, participation, timeline]
     summary: "Who recorded it (retro 10's pitch C, picked by the CEO 2026-12-08): stadium, season and team effects on every charted column (pass direction, air yards, yards after the catch, QB hits, participation's pressure, coverage and time to throw, FTN), from home and road contrasts, with a measurement-error correction; ships cleaned columns and a reliability per column and season. Joins F621, F522, F510, F643, F637, I511 and P35. Odds at the pitch: 80% a go, 30% a cleaned column moves a shipped forecast 0.2%+."
+    brief: projects/scorekeeper/BRIEF.md
+    interface:
+      inputs: play (pbp, participation, ftn), game schedule, player_game (pfr and ngs, the break table only)
+      outputs: "outputs/scorekeeper/rung3/<run_id>/history.parquet (crew_effect_<column> per stadium-season) and outputs/scorekeeper/plays_clean/<run_id>/<season>.parquet; use cleaned run_end and pass_middle only; ranges too narrow"
 
   - id: draft-slot
     name: Draft slot

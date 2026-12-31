@@ -928,3 +928,10 @@ Team-season calls over a situation model fit on earlier seasons only, neutral sn
 |---|---|---|---|---|
 | VOE and WAR pass-rush pair, weighted on past seasons (I1674) | player (DL, edge) | r 0.35, 0.56 (212, 632 pairs, 2018-2023) | n/a (a season rating) | consistent; no better than VOE (0.35, 0.55) or WAR (0.34, 0.57) alone |
 | Plain pass-rush stats: pulled pressure and hit rates a pass snap, half each | player (DL, edge) | r 0.46, 0.62 | n/a here (F1122) | consistent; the steadiest of the four |
+
+## scorekeeper: a stadium's lean on a charted column (2026-12-31)
+
+| Measure | Level | Season to season (movers, stayers) | Week to week | Verdict |
+|---|---|---|---|---|
+| Lean on run middle, run end, assisted tackles, pass middle | stadium-season | 0.84, 0.81, 0.75, 0.70 (2006-2024) | n/a (a season measure) | a trait of the stadium |
+| Lean on QB hits, passes defensed, receivers named | stadium-season | 0.25, 0.16, 0.28 | n/a | mostly noise |

@@ -65,7 +65,7 @@ COLUMNS: dict[str, Column] = {
         _col("box", c("defenders_in_box"), c("defenders_in_box").is_not_null(), 2016,
              "charting", "defteam"),
         # second readers for the break table: outcomes and FTN's film charting
-        _col("o_epa_pass", c("epa"), _DB & c("epa").is_not_null(), recorder="outcome"),
+        _col("o_success", c("epa") > 0, _DB & c("epa").is_not_null(), recorder="outcome"),
         _col("o_ypc", c("yards_gained"), _RUN, recorder="outcome"),
         _col("o_neg_run", c("yards_gained") < 0, _RUN, recorder="outcome"),
         _col("o_sack", c("sack").fill_null(0), _DB, recorder="outcome"),

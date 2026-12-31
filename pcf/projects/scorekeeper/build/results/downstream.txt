@@ -1,0 +1,25 @@
+C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\batches-n31-n23-n22-3fb780\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.634835e+03, tolerance: 1.083e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\batches-n31-n23-n22-3fb780\pcf\.venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:827: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.634731e+03, tolerance: 1.083e+03
+  model = cd_fast.enet_coordinate_descent_gram(
+raw over crude       squared error +0.007% [-0.065, +0.077]  range score +0.060% [-0.002, +0.124]  rows 10207
+    2019: +0.047%
+    2020: -0.002%
+    2021: -0.033%
+    2022: -0.001%
+    2023: -0.000%
+    2024: +0.034%
+cleaned over crude   squared error -0.009% [-0.051, +0.029]  range score -0.059% [-0.123, +0.003]  rows 10207
+    2019: -0.018%
+    2020: -0.000%
+    2021: +0.029%
+    2022: +0.051%
+    2023: -0.000%
+    2024: -0.119%
+cleaned over raw     squared error -0.016% [-0.092, +0.061]  range score -0.119% [-0.200, -0.042]  rows 10207
+    2019: -0.065%
+    2020: +0.002%
+    2021: +0.062%
+    2022: +0.052%
+    2023: +0.000%
+    2024: -0.152%

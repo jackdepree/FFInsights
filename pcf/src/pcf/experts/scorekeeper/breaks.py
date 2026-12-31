@@ -8,6 +8,9 @@ reader is then read the same way:
   relative change (a loose control can't rule anything out);
 - **moved** when its interval excludes 0.
 
+A reader must be a rate well above 0: a relative change of an average near 0 (EPA) means
+nothing, so pass outcomes are read with the share of dropbacks with EPA above 0.
+
 Verdict, from the column's tight readers: `recorder` when none moved; `recorder, flagged` when one
 moved by under a third of the column's relative change (too small to explain it); `football` when
 one moved more; `unclear (loose controls)` when no reader is tight.
@@ -23,10 +26,10 @@ DRAWS = 1000
 TIGHT = 0.5
 SMALL = 1 / 3
 READERS = {
-    "pass_middle": ["o_epa_pass"],
+    "pass_middle": ["o_success"],
     "pass_deep": ["ngs_air_yards", "o_incomplete"],
     "air_yards": ["ngs_air_yards", "o_incomplete"],
-    "yac": ["o_epa_pass"],
+    "yac": ["o_success"],
     "run_middle": ["o_ypc"],
     "run_end": ["o_ypc"],
     "tfl_run": ["o_neg_run"],
@@ -36,7 +39,7 @@ READERS = {
     "rec_named_inc": ["o_incomplete"],
     "ttt": ["ngs_ttt", "o_sack"],
     "pressure": ["pfr_pressure", "o_sack"],
-    "man": ["o_epa_pass"],
+    "man": ["o_success"],
     "box": ["o_ypc"],
 }
 
