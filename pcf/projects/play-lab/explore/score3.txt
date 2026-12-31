@@ -1,0 +1,19 @@
+python ravens.py ravens   (opened once, 2026-12-29)
+ravens: 60 sacks, 17 games; rushers missing 0%; mix 3/4/5/6 [0.02, 0.75, 0.15, 0.08] (own)
+quantiles 10/25/50/75/90: real [2.51, 2.81, 3.2, 3.7, 4.24] | plain [2.43, 2.86, 3.2, 3.67, 4.66] | lab (middle setting) [1.85, 2.9, 3.3, 4.1, 5.15]
+gap: lab 0.483s (settings 10th-90th 0.274-0.636; 90% from games 0.349-0.549) | plain 0.118s
+lab minus plain +0.365s, 90% range +0.145 to +0.381: plain rule holds; settings closer than plain 2/179
+on the 65-75% unblocked split: 22 settings, gap 0.498s; off it: 157, gap 0.478s
+ravens      mean 3.42s  10th 2.51  90th 4.24  under 2.5s 10%  4s or more 22%
+commanders  mean 3.41s  10th 2.43  90th 4.66  under 2.5s 13%  4s or more 15%
+lab         mean 3.54s  10th 1.85  90th 5.15  under 2.5s 13%  4s or more 27%
+
+python ravens.py broncos  (opened once, 2026-12-29)
+broncos: 63 sacks, 15 games; rushers missing 0%; mix 3/4/5/6 [0.05, 0.57, 0.25, 0.13] (own)
+quantiles 10/25/50/75/90: real [2.55, 2.82, 3.6, 4.26, 4.87] | plain [2.43, 2.86, 3.2, 3.67, 4.66] | lab (middle setting) [1.85, 2.9, 3.35, 4.1, 5.2]
+gap: lab 0.338s (settings 10th-90th 0.194-0.672; 90% from games 0.309-0.490) | plain 0.275s
+lab minus plain +0.063s, 90% range -0.141 to +0.231: plain rule holds; settings closer than plain 59/179
+on the 65-75% unblocked split: 22 settings, gap 0.339s; off it: 157, gap 0.338s
+broncos     mean 3.72s  10th 2.55  90th 4.87  under 2.5s 10%  4s or more 33%
+commanders  mean 3.41s  10th 2.43  90th 4.66  under 2.5s 13%  4s or more 15%
+lab         mean 3.55s  10th 1.85  90th 5.20  under 2.5s 13%  4s or more 28%

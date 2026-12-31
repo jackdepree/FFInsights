@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play lab: the pocket</title>
+<style>
+  :root { --bg:#f4f4f2; --ink:#1c1c1c; --sub:#5d5d5d; --card:#fff; --line:#d6d6d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17181a; --ink:#ececec; --sub:#a5a5a5; --card:#222427; --line:#3a3d42; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p { margin:4px 0; }
+  .sub { color:var(--sub); font-size:13px; }
+  canvas { width:100%; min-width:280px; max-width:calc(62vh * 18 / 17); margin-left:auto; margin-right:auto; display:block; background:#2f6b3a; border-radius:8px; margin-top:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+  button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
+  button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
+  input[type=range] { width:100%; }
+  textarea { width:100%; min-height:60px; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); margin-top:8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:8px; }
+  .card ul { margin:4px 0 0; padding-left:18px; }
+  #clock { font-variant-numeric:tabular-nums; font-weight:600; min-width:76px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Play lab: the pocket</h1>
+  <p class="sub">Invented players, our own rules. For each play, say whether it looks like football. Answers are saved in this browser.</p>
+  <div class="row">
+    <button id="prev">&#9664; Play</button>
+    <strong id="title"></strong>
+    <button id="next">Play &#9654;</button>
+  </div>
+  <canvas id="field" aria-label="The play, seen from above"></canvas>
+  <input type="range" id="scrub" min="0" value="0" aria-label="Time in the play">
+  <div class="row">
+    <button id="toggle">Pause</button>
+    <button id="back">Step &minus;</button>
+    <button id="fwd">Step +</button>
+    <button class="speed on" data-s="1">1&times;</button>
+    <button class="speed" data-s="0.5">&frac12;&times;</button>
+    <button class="speed" data-s="0.2">&frac15;&times;</button>
+    <span id="clock"></span>
+  </div>
+  <p class="sub">White: blockers. Blue: quarterback. Orange: rushers (yellow ring once free). A white bar joins men who are blocking each other. The dashed circle is how near a rusher must get to count as pressure. Grid lines are 1 yard; the thick blue line is the line of scrimmage. Movement is lightly smoothed for the eye.</p>
+  <div class="card"><strong id="outcome"></strong><ul id="caption"></ul></div>
+  <div class="row">
+    <button class="verdict" data-v="believable">Believable</button>
+    <button class="verdict" data-v="unsure">Unsure</button>
+    <button class="verdict" data-v="wrong">Wrong</button>
+  </div>
+  <textarea id="notes" placeholder="What looked wrong? Plain words."></textarea>
+  <div class="row"><button id="copy">Copy all answers</button><span class="sub" id="copied"></span></div>
+  <textarea id="dump" hidden readonly></textarea>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "playlab-pocket-" + DATA.build;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const cv = $("field"), ctx = cv.getContext("2d");
+let p = 0, t = 0, playing = true, speed = 1, last = null, hold = 0;
+// the field shown, in yards
+const X0 = -9, X1 = 9, Y0 = -11.5, Y1 = 5.5;
+const play = () => DATA.plays[p];
+const nFrames = () => play().frames.length;
+
+function size() {
+  const w = cv.clientWidth, h = w * (Y1 - Y0) / (X1 - X0), r = window.devicePixelRatio || 1;
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + "px";
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  draw();
+}
+function draw() {
+  const pl = play(), w = cv.clientWidth, s = w / (X1 - X0);
+  const X = x => (x - X0) * s, Y = y => (Y1 - y) * s;
+  const i = Math.min(Math.floor(t), nFrames() - 1), j = Math.min(i + 1, nFrames() - 1), a = t - i;
+  const f = pl.frames[i], g = pl.frames[j];
+  const at = k => [(f[0][k] + (g[0][k] - f[0][k]) * a) / 100, (f[0][k + 1] + (g[0][k + 1] - f[0][k + 1]) * a) / 100];
+  ctx.clearRect(0, 0, w, cv.clientHeight);
+  ctx.lineWidth = 1;
+  for (let y = Y0; y <= Y1; y++) {
+    ctx.strokeStyle = y % 5 === 0 ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.12)";
+    ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(w, Y(y)); ctx.stroke();
+  }
+  for (let x = X0; x <= X1; x++) {
+    ctx.strokeStyle = "rgba(255,255,255,.07)";
+    ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), cv.clientHeight); ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = "11px system-ui"; ctx.textAlign = "left";
+  for (let y = -10; y <= 5; y += 5) ctx.fillText(y === 0 ? "line" : (y > 0 ? "+" : "") + y + " yd", 4, Y(y) - 3);
+  ctx.strokeStyle = "#7db4ff"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(w, Y(0)); ctx.stroke();
+  // yard scale
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(X(5), Y(-11)); ctx.lineTo(X(8), Y(-11)); ctx.stroke();
+  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.fillText("3 yards", X(6.5), Y(-11) - 5);
+
+  const q = at(0);
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(X(q[0]), Y(q[1]), DATA.R * s, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  const nR = pl.rushers.length, nB = pl.blockers.length;
+  const rPos = k => at(2 + 2 * k), bPos = k => at(2 + 2 * nR + 2 * k);
+  ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = Math.max(2, .16 * s);
+  for (const [r, b] of f[2]) {
+    const u = rPos(r), v = bPos(b);
+    ctx.beginPath(); ctx.moveTo(X(u[0]), Y(u[1])); ctx.lineTo(X(v[0]), Y(v[1])); ctx.stroke();
+  }
+  const dot = (pos, label, fill, ink, ring) => {
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), .35 * s, 0, 7); ctx.fill();
+    if (ring) { ctx.strokeStyle = ring; ctx.lineWidth = 3; ctx.stroke(); }
+    ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "bold " + Math.max(8, Math.min(12, .29 * s)) + "px system-ui";
+    ctx.fillText(label, X(pos[0]), Y(pos[1])); ctx.textBaseline = "alphabetic";
+  };
+  for (let b = 0; b < nB; b++) dot(bPos(b), pl.blockers[b], "#f5f5f5", "#111");
+  for (let r = 0; r < nR; r++) dot(rPos(r), pl.rushers[r], "#f28c28", "#111", f[1] >> r & 1 ? "#ffe84a" : null);
+  dot(q, "QB", "#2563eb", "#fff");
+  if (i === nFrames() - 1) {
+    ctx.fillStyle = "#fff"; ctx.font = "bold 15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(pl.end, w / 2, 20);
+  }
+  $("clock").textContent = (t * DATA.step).toFixed(2) + " s";
+  $("scrub").value = Math.round(t);
+}
+function show(n) {
+  p = (n + DATA.plays.length) % DATA.plays.length; t = 0; hold = 0; playing = true;
+  const pl = play();
+  $("title").textContent = "Play " + (p + 1) + " of " + DATA.plays.length + ": " + pl.rushers.length + " rushers";
+  $("scrub").max = nFrames() - 1;
+  $("outcome").textContent = pl.outcome;
+  $("caption").replaceChildren(...pl.caption.map(c => Object.assign(document.createElement("li"), { textContent: c })));
+  const a = answers[p] || {};
+  $("notes").value = a.notes || "";
+  document.querySelectorAll(".verdict").forEach(b => b.classList.toggle("on", b.dataset.v === a.v));
+  $("toggle").textContent = "Pause";
+  draw();
+}
+function frame(now) {
+  if (last !== null && playing) {
+    const dt = Math.min(now - last, 100) / 1000;
+    if (t >= nFrames() - 1) { hold += dt; if (hold > 1.5) { t = 0; hold = 0; } }
+    else t = Math.min(nFrames() - 1, t + dt * speed / DATA.step);
+    draw();
+  }
+  last = now;
+  requestAnimationFrame(frame);
+}
+const pause = () => { playing = false; $("toggle").textContent = "Play"; };
+$("toggle").onclick = () => {
+  if (playing) return pause();
+  if (t >= nFrames() - 1) t = 0;
+  playing = true; hold = 0; $("toggle").textContent = "Pause";
+};
+$("back").onclick = () => { pause(); t = Math.max(0, Math.ceil(t) - 1); draw(); };
+$("fwd").onclick = () => { pause(); t = Math.min(nFrames() - 1, Math.floor(t) + 1); draw(); };
+$("scrub").oninput = e => { pause(); t = +e.target.value; draw(); };
+$("prev").onclick = () => show(p - 1);
+$("next").onclick = () => show(p + 1);
+document.querySelectorAll(".speed").forEach(b => b.onclick = () => {
+  speed = +b.dataset.s;
+  document.querySelectorAll(".speed").forEach(x => x.classList.toggle("on", x === b));
+});
+document.querySelectorAll(".verdict").forEach(b => b.onclick = () => {
+  (answers[p] = answers[p] || {}).v = b.dataset.v; save();
+  document.querySelectorAll(".verdict").forEach(x => x.classList.toggle("on", x === b));
+});
+$("notes").oninput = e => { (answers[p] = answers[p] || {}).notes = e.target.value; save(); };
+$("copy").onclick = async () => {
+  const lines = ["Play lab pocket, build " + DATA.build];
+  DATA.plays.forEach((pl, k) => {
+    const a = answers[k];
+    if (a && (a.v || a.notes)) lines.push("Play " + (k + 1) + " (" + pl.rushers.length + " rushers, " + pl.end + "): " +
+      (a.v || "no verdict") + (a.notes ? " | " + a.notes.replace(/\s+/g, " ") : ""));
+  });
+  if (lines.length === 1) lines.push("(no answers yet)");
+  const text = lines.join("\n"), d = $("dump");
+  d.hidden = false; d.value = text; d.rows = Math.min(12, lines.length + 1);
+  try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it into the chat."; }
+  catch (e) { d.select(); $("copied").textContent = "Select the text below and copy it."; }
+};
+window.addEventListener("resize", size);
+show(0); size(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

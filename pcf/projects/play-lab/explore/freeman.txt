@@ -1,0 +1,59 @@
+setting 0 {'lw': 0.129, 'v0': 1.047, 'R': 1.945, 'lr': 0.651, 'k': 0.709, 'd': 0.759, 'ps': 0.573, 'bust': 0.215, 'snap': 0.0}
+  4 rushers: pressure 28.0%, plays with a free man 22%, pressure in them 63%, in the rest 18%
+    LE   free: he pressures  83%, under 2.0 s  83%, median 1.90s
+    LDT  free: he pressures  46%, under 2.0 s  46%, median 1.70s
+    RDT  free: he pressures  45%, under 2.0 s  44%, median 1.75s
+    RE   free: he pressures  83%, under 2.0 s  83%, median 1.90s
+  5 rushers: pressure 26.5%, plays with a free man 38%, pressure in them 40%, in the rest 18%
+    LE   free: he pressures  81%, under 2.0 s  43%, median 1.90s
+    LDT  free: he pressures  47%, under 2.0 s  46%, median 1.65s
+    RDT  free: he pressures  46%, under 2.0 s  46%, median 1.65s
+    RE   free: he pressures  80%, under 2.0 s  41%, median 1.90s
+    LB   free: he pressures   5%, under 2.0 s   0%, median 3.75s
+  6 rushers: pressure 26.5%, plays with a free man 51%, pressure in them 36%, in the rest 17%
+    LE   free: he pressures  62%, under 2.0 s   0%, median 2.10s
+    LDT  free: he pressures  43%, under 2.0 s  43%, median 1.85s
+    RDT  free: he pressures  44%, under 2.0 s  44%, median 1.85s
+    RE   free: he pressures  61%, under 2.0 s   0%, median 2.10s
+    LB1  free: he pressures   9%, under 2.0 s   0%, median 3.35s
+    LB2  free: he pressures   9%, under 2.0 s   0%, median 3.30s
+setting 60 {'lw': 0.194, 'v0': 1.469, 'R': 1.537, 'lr': 1.275, 'k': 0.314, 'd': 0.818, 'ps': 0.569, 'bust': 0.166, 'snap': 0.0}
+  4 rushers: pressure 28.1%, plays with a free man 17%, pressure in them 63%, in the rest 21%
+    LE   free: he pressures  82%, under 2.0 s  81%, median 1.95s
+    LDT  free: he pressures  46%, under 2.0 s  45%, median 1.75s
+    RDT  free: he pressures  43%, under 2.0 s  43%, median 1.80s
+    RE   free: he pressures  82%, under 2.0 s  75%, median 1.95s
+  5 rushers: pressure 26.9%, plays with a free man 30%, pressure in them 41%, in the rest 21%
+    LE   free: he pressures  77%, under 2.0 s  42%, median 1.95s
+    LDT  free: he pressures  46%, under 2.0 s  46%, median 1.75s
+    RDT  free: he pressures  45%, under 2.0 s  44%, median 1.75s
+    RE   free: he pressures  77%, under 2.0 s  41%, median 1.95s
+    LB   free: he pressures   4%, under 2.0 s   0%, median 3.80s
+  6 rushers: pressure 24.5%, plays with a free man 41%, pressure in them 32%, in the rest 19%
+    LE   free: he pressures  61%, under 2.0 s   0%, median 2.15s
+    LDT  free: he pressures  41%, under 2.0 s  40%, median 1.95s
+    RDT  free: he pressures  42%, under 2.0 s  42%, median 1.95s
+    RE   free: he pressures  60%, under 2.0 s   0%, median 2.15s
+    LB1  free: he pressures   4%, under 2.0 s   0%, median 3.40s
+    LB2  free: he pressures   4%, under 2.0 s   0%, median 3.45s
+setting 150 {'lw': 0.089, 'v0': 0.131, 'R': 1.321, 'lr': 0.361, 'k': 0.389, 'd': 0.19, 'ps': 0.453, 'bust': 0.265, 'snap': 0.033}
+  4 rushers: pressure 28.3%, plays with a free man 27%, pressure in them 60%, in the rest 16%
+    LE   free: he pressures  74%, under 2.0 s  39%, median 1.95s
+    LDT  free: he pressures  42%, under 2.0 s  42%, median 1.80s
+    RDT  free: he pressures  41%, under 2.0 s  41%, median 1.80s
+    RE   free: he pressures  74%, under 2.0 s  37%, median 2.00s
+  5 rushers: pressure 28.4%, plays with a free man 46%, pressure in them 43%, in the rest 16%
+    LE   free: he pressures  71%, under 2.0 s  39%, median 1.95s
+    LDT  free: he pressures  44%, under 2.0 s  44%, median 1.75s
+    RDT  free: he pressures  43%, under 2.0 s  43%, median 1.75s
+    RE   free: he pressures  72%, under 2.0 s  37%, median 1.95s
+    LB   free: he pressures  14%, under 2.0 s   0%, median 3.55s
+  6 rushers: pressure 25.3%, plays with a free man 61%, pressure in them 31%, in the rest 16%
+    LE   free: he pressures  59%, under 2.0 s   0%, median 2.15s
+    LDT  free: he pressures  37%, under 2.0 s   2%, median 2.00s
+    RDT  free: he pressures  41%, under 2.0 s  39%, median 1.95s
+    RE   free: he pressures  59%, under 2.0 s   0%, median 2.15s
+    LB1  free: he pressures   6%, under 2.0 s   0%, median 3.75s
+    LB2  free: he pressures   5%, under 2.0 s   0%, median 3.75s
+sight rule, 4 rushers: pressure +6.72 points
+sight rule, 5 rushers: pressure +3.29 points
