@@ -1,0 +1,491 @@
+
+Play 1: Inside zone, box 6. Tackled by the left end, 1.2 yards.
+  Called: inside zone, to the left.
+  Box of 6. Nobody is assigned to: deep safety.
+  1.2 s: the left end beats the block.
+  t = 0.50 s  (name x, depth; speed; * = locked with)
+    RT      3.3   -0.2   0.8 yd/s * RE             7.3 from back
+    RG      0.9   -0.1   3.1 yd/s                  6.6 from back
+    C       0.0    0.2   1.8 yd/s * NT             6.8 from back
+    LG     -1.5    0.1   1.7 yd/s * DT             6.8 from back
+    LT     -2.4   -0.1   2.6 yd/s * DT             6.9 from back
+    TE     -4.4   -0.0   0.9 yd/s * LE             7.8 from back
+    QB     -0.0   -2.2   2.9 yd/s                  4.4 from back
+    RB     -0.2   -6.6   3.7 yd/s               
+    RE      3.8    0.5   1.1 yd/s * RT             8.1 from back
+    NT      0.4    1.0   1.7 yd/s * C              7.6 from back
+    DT     -1.9    0.8   1.6 yd/s * LG,LT          7.6 from back
+    LE     -4.8    0.7   0.8 yd/s * TE             8.6 from back
+    RLB     1.8    4.3   0.8 yd/s                 11.0 from back
+    LLB    -1.8    4.3   0.5 yd/s                 11.0 from back
+    FS     -0.0   12.0   0.0 yd/s                 18.6 from back
+  t = 1.00 s  (name x, depth; speed; * = locked with)
+    RT      3.3    0.3   1.0 yd/s * RE             5.9 from back
+    RG      0.4    0.8   1.1 yd/s * NT             4.9 from back
+    C      -0.2    1.1   1.3 yd/s                  5.1 from back
+    LG     -1.4    0.9   1.6 yd/s * DT             4.9 from back
+    LT     -2.1    0.9   1.7 yd/s * DT             5.0 from back
+    TE     -4.3    0.3   0.8 yd/s * LE             5.6 from back
+    QB     -0.0   -4.0   2.6 yd/s                  0.7 from back
+    RB     -0.7   -4.0   6.0 yd/s               
+    RE      3.7    1.0   1.1 yd/s * RT             6.6 from back
+    NT      0.1    1.6   1.2 yd/s * RG             5.7 from back
+    DT     -1.7    1.6   1.5 yd/s * LG,LT          5.7 from back
+    LE     -4.6    1.1   0.8 yd/s * TE             6.4 from back
+    RLB     1.1    3.2   4.2 yd/s                  7.4 from back
+    LLB    -1.6    3.3   3.4 yd/s                  7.4 from back
+    FS     -0.0   11.4   3.0 yd/s                 15.4 from back
+  t = 1.50 s  (name x, depth; speed; * = locked with)
+    RT      3.1    0.8   1.1 yd/s * RE             4.6 from back
+    RG     -0.0    1.0   0.4 yd/s * NT             2.0 from back
+    C      -0.6    1.5   0.6 yd/s                  2.1 from back
+    LG     -1.2    1.3   0.8 yd/s * DT             1.8 from back
+    LT     -2.2    1.7   1.0 yd/s                  2.4 from back
+    TE     -3.8    0.8   2.8 yd/s                  2.8 from back
+    QB      0.8   -4.8   2.9 yd/s                  4.8 from back
+    RB     -1.3   -0.5   5.6 yd/s               
+    RE      3.5    1.5   1.1 yd/s * RT             5.2 from back
+    NT     -0.2    2.1   0.9 yd/s * RG             2.8 from back
+    DT     -1.6    2.0   0.7 yd/s * LG             2.5 from back
+    LE     -4.1    1.5   2.7 yd/s                  3.5 from back
+    RLB     0.4    2.3   1.5 yd/s                  3.3 from back
+    LLB    -0.9    2.2   1.0 yd/s                  2.8 from back
+    FS     -0.0    9.2   5.2 yd/s                  9.7 from back
+  t = 2.50 s  (name x, depth; speed; * = locked with)
+    RT      2.8    1.8   1.1 yd/s * RE             4.6 from back
+    RG     -0.6    1.4   0.5 yd/s * NT             1.1 from back
+    C       0.8    1.4   2.5 yd/s                  2.5 from back
+    LG     -1.3    1.6   0.1 yd/s * DT             0.7 from back
+    LT     -1.6    2.2   1.5 yd/s                  1.2 from back
+    TE     -2.4    1.2   0.0 yd/s                  0.7 from back
+    QB      2.9   -5.0   0.3 yd/s                  7.6 from back
+    RB     -1.7    1.0   0.0 yd/s               
+    RE      3.1    2.5   1.1 yd/s * RT             5.1 from back
+    NT     -0.7    3.1   1.2 yd/s * RG             2.3 from back
+    DT     -1.7    2.9   1.2 yd/s * LG             1.9 from back
+    LE     -2.5    1.9   0.2 yd/s                  1.2 from back
+    RLB     0.0   -0.7   3.7 yd/s                  2.4 from back
+    LLB    -0.8    2.1   0.2 yd/s                  1.4 from back
+    FS      0.0    8.0   0.1 yd/s                  7.2 from back
+  t = 3.10 s  (name x, depth; speed; * = locked with)
+    RT      2.6    2.4   1.1 yd/s * RE             4.4 from back
+    RG     -1.0    1.4   1.3 yd/s * NT             0.7 from back
+    C       0.5   -0.3   3.6 yd/s                  2.6 from back
+    LG     -1.5    1.9   1.4 yd/s * DT             0.8 from back
+    LT     -1.3    2.6   1.4 yd/s                  1.5 from back
+    TE     -2.4    1.2   0.0 yd/s                  0.7 from back
+    QB      3.0   -5.0   0.0 yd/s                  7.7 from back
+    RB     -1.7    1.1   0.6 yd/s               
+    RE      2.9    3.1   1.1 yd/s * RT             5.0 from back
+    NT     -1.1    3.7   1.2 yd/s * RG             2.6 from back
+    DT     -1.7    3.5   0.8 yd/s * LG             2.3 from back
+    LE     -2.2    1.9   0.6 yd/s                  1.0 from back
+    RLB    -2.1   -0.3   3.7 yd/s                  1.5 from back
+    LLB    -0.8    2.1   0.4 yd/s                  1.3 from back
+    FS      0.0    8.0   0.0 yd/s                  7.1 from back
+
+Play 2: Gap run, guard pulls, box 7. Tackled by the left end, -2.7 yards.
+  Called: gap run, guard pulls, to the left.
+  Box of 7. Nobody is assigned to: right linebacker, deep safety.
+  0.3 s: the nose tackle beats the block.
+  t = 0.50 s  (name x, depth; speed; * = locked with)
+    RT      3.3   -0.2   0.5 yd/s * RE             7.5 from back
+    RG      0.7   -0.7   3.1 yd/s                  6.1 from back
+    C      -0.0   -0.1   1.2 yd/s                  6.6 from back
+    LG     -2.0    0.0   1.2 yd/s * DT             6.9 from back
+    LT     -2.7    0.1   2.6 yd/s                  7.2 from back
+    TE     -4.2    0.2   2.9 yd/s                  7.8 from back
+    QB     -0.0   -2.2   2.9 yd/s                  4.5 from back
+    RB     -0.4   -6.7   3.7 yd/s               
+    RE      3.8    0.4   0.8 yd/s * RT             8.3 from back
+    NT      0.4    0.5   0.5 yd/s                  7.3 from back
+    DT     -1.8    0.8   1.2 yd/s * LG             7.6 from back
+    LE     -5.0   -0.1   2.7 yd/s                  8.0 from back
+    RLB     3.0    4.3   0.7 yd/s                 11.5 from back
+    MLB    -0.0    4.3   0.5 yd/s                 11.0 from back
+    LLB    -3.4    4.2   1.2 yd/s                 11.3 from back
+    FS     -0.0   12.0   0.0 yd/s                 18.7 from back
+  t = 1.00 s  (name x, depth; speed; * = locked with)
+    RT      3.3    0.1   0.7 yd/s * RE             6.6 from back
+    RG     -1.6   -1.2   6.3 yd/s                  3.1 from back
+    C      -0.5    0.9   3.6 yd/s                  5.3 from back
+    LG     -1.7    0.9   1.8 yd/s * DT             5.3 from back
+    LT     -2.2    1.4   3.0 yd/s * DT             5.8 from back
+    TE     -3.7    2.0   3.3 yd/s                  6.7 from back
+    QB     -0.0   -4.0   2.6 yd/s                  1.6 from back
+    RB     -1.6   -4.3   6.0 yd/s               
+    RE      3.7    0.8   0.8 yd/s * RT             7.3 from back
+    NT      0.7   -0.1   2.3 yd/s                  4.8 from back
+    DT     -1.5    1.7   2.1 yd/s * LG,LT          6.1 from back
+    LE     -4.6   -2.0   5.0 yd/s                  3.8 from back
+    RLB     2.0    3.5   4.2 yd/s                  8.6 from back
+    MLB    -0.3    3.5   3.3 yd/s                  7.9 from back
+    LLB    -2.7    3.1   3.4 yd/s                  7.5 from back
+    FS     -0.0   11.4   3.0 yd/s                 15.8 from back
+  t = 1.35 s  (name x, depth; speed; * = locked with)
+    RT      3.2    0.3   0.8 yd/s * RE             6.7 from back
+    RG     -3.2   -1.7   3.9 yd/s                  1.3 from back
+    C      -0.8    1.7   1.8 yd/s                  5.0 from back
+    LG     -1.8    1.3   1.2 yd/s * DT             4.3 from back
+    LT     -2.2    1.9   1.2 yd/s                  4.8 from back
+    TE     -2.9    2.7   1.9 yd/s * LLB            5.6 from back
+    QB      0.4   -4.7   2.4 yd/s                  3.6 from back
+    RB     -2.7   -2.9   3.5 yd/s               
+    RE      3.5    1.0   0.8 yd/s * RT             7.4 from back
+    NT      0.3   -0.9   3.2 yd/s                  3.6 from back
+    DT     -1.6    2.1   1.0 yd/s * LG             5.1 from back
+    LE     -3.4   -3.4   5.4 yd/s                  0.8 from back
+    RLB     0.6    2.7   4.2 yd/s                  6.5 from back
+    MLB    -0.7    2.7   1.6 yd/s                  6.0 from back
+    LLB    -2.1    2.8   1.3 yd/s * TE             5.7 from back
+    FS     -0.0    9.9   5.2 yd/s                 13.1 from back
+
+Play 3: Inside zone, box 8. Tackled by the defensive tackle, -0.4 yards.
+  Called: inside zone, to the right.
+  Box of 8. Nobody is assigned to: left linebacker, down safety, deep safety.
+  1.4 s: the defensive tackle beats the block.
+  t = 0.50 s  (name x, depth; speed; * = locked with)
+    LT     -3.3    0.0   1.4 yd/s * LE             7.5 from back
+    LG     -0.8   -0.1   2.9 yd/s                  6.6 from back
+    C      -0.0    0.1   1.4 yd/s * NT             6.7 from back
+    RG      1.5   -0.2   0.7 yd/s * DT             6.6 from back
+    RT      2.4   -0.2   1.4 yd/s * DT             6.8 from back
+    TE      4.4    0.3   1.9 yd/s * RE             8.1 from back
+    QB      0.0   -2.2   2.9 yd/s                  4.4 from back
+    RB      0.2   -6.6   3.7 yd/s               
+    LE     -3.8    0.6   1.9 yd/s * LT             8.3 from back
+    NT     -0.4    0.9   1.3 yd/s * C              7.5 from back
+    DT      1.9    0.6   0.6 yd/s * RG,RT          7.4 from back
+    RE      4.8    1.0   1.8 yd/s * TE             8.9 from back
+    LLB    -3.0    4.3   0.8 yd/s                 11.3 from back
+    MLB     0.0    4.3   0.5 yd/s                 10.9 from back
+    RLB     3.4    4.3   0.8 yd/s                 11.3 from back
+    SS      6.0    5.8   0.5 yd/s                 13.7 from back
+    FS      0.0   12.0   0.0 yd/s                 18.6 from back
+  t = 1.00 s  (name x, depth; speed; * = locked with)
+    LT     -3.3    0.9   1.9 yd/s * LE             6.3 from back
+    LG     -0.2    0.8   2.2 yd/s * NT             4.9 from back
+    C       0.4    1.1   2.5 yd/s                  5.1 from back
+    RG      1.4    0.1   0.3 yd/s * DT             4.1 from back
+    RT      2.1    0.2   1.2 yd/s                  4.4 from back
+    TE      4.3    1.2   1.8 yd/s * RE             6.3 from back
+    QB      0.0   -4.0   2.6 yd/s                  0.7 from back
+    RB      0.7   -4.0   6.0 yd/s               
+    LE     -3.7    1.6   1.9 yd/s * LT             7.1 from back
+    NT     -0.1    1.6   1.3 yd/s * LG             5.6 from back
+    DT      1.7    0.8   0.4 yd/s * RG             4.9 from back
+    RE      4.6    1.9   1.8 yd/s * TE             7.1 from back
+    LLB    -2.1    3.4   4.3 yd/s                  7.9 from back
+    MLB     0.1    3.7   2.7 yd/s                  7.7 from back
+    RLB     2.6    3.2   4.2 yd/s                  7.5 from back
+    SS      5.3    4.9   4.0 yd/s                 10.0 from back
+    FS      0.0   11.4   3.0 yd/s                 15.4 from back
+  t = 1.50 s  (name x, depth; speed; * = locked with)
+    LT     -3.1    1.8   1.9 yd/s * LE             4.8 from back
+    LG      0.5    1.4   1.4 yd/s * NT             2.5 from back
+    C       0.9    1.9   1.7 yd/s * MLB            3.0 from back
+    RG      1.1    0.1   1.3 yd/s                  1.3 from back
+    RT      2.7    0.9   2.6 yd/s                  2.9 from back
+    TE      4.1    2.0   1.7 yd/s * RE             4.7 from back
+    QB     -0.8   -4.8   2.9 yd/s                  3.9 from back
+    RB      0.7   -1.2   3.7 yd/s               
+    LE     -3.5    2.5   1.9 yd/s * LT             5.6 from back
+    NT      0.2    2.1   1.2 yd/s * LG             3.3 from back
+    DT      1.5    0.7   1.1 yd/s                  2.1 from back
+    RE      4.4    2.7   1.8 yd/s * TE             5.4 from back
+    LLB    -0.7    1.9   4.1 yd/s                  3.4 from back
+    MLB     0.6    2.7   1.0 yd/s * C              3.9 from back
+    RLB     1.9    2.0   2.7 yd/s                  3.4 from back
+    SS      3.3    3.3   6.2 yd/s                  5.2 from back
+    FS      0.0    9.2   5.2 yd/s                 10.3 from back
+  t = 1.90 s  (name x, depth; speed; * = locked with)
+    LT     -3.0    2.6   1.9 yd/s * LE             4.9 from back
+    LG      0.6    1.8   1.2 yd/s * NT             2.3 from back
+    C       1.1    2.3   1.1 yd/s * MLB            2.8 from back
+    RG      0.5    0.2   1.8 yd/s                  0.7 from back
+    RT      2.0    1.1   4.8 yd/s * RLB            2.0 from back
+    TE      3.9    2.7   1.8 yd/s * RE             4.5 from back
+    QB     -2.0   -4.9   3.0 yd/s                  5.3 from back
+    RB      0.8   -0.5   0.4 yd/s               
+    LE     -3.3    3.3   1.9 yd/s * LT             5.6 from back
+    NT      0.3    2.5   1.0 yd/s * LG             3.0 from back
+    DT      1.6    0.0   2.7 yd/s                  0.9 from back
+    RE      4.3    3.4   1.8 yd/s * TE             5.2 from back
+    LLB    -0.5    0.4   3.9 yd/s                  1.5 from back
+    MLB     0.8    3.1   1.0 yd/s * C              3.5 from back
+    RLB     1.5    1.3   0.7 yd/s * RT             1.9 from back
+    SS      2.2    2.2   3.6 yd/s                  3.0 from back
+    FS     -0.0    7.9   1.2 yd/s                  8.4 from back
+
+Play 4: Gap run, guard pulls, box 6. Into the open, past 30 yards, 30.0 yards.
+  Called: gap run, guard pulls, to the right.
+  Box of 6. Nobody is assigned to: deep safety.
+  0.7 s: the left end beats the block.
+  4.1 s: the defensive tackle beats the block.
+  t = 0.50 s  (name x, depth; speed; * = locked with)
+    LT     -3.3   -0.4   0.5 yd/s * LE             7.3 from back
+    LG     -0.7   -0.7   3.1 yd/s                  6.1 from back
+    C      -0.0    0.0   1.1 yd/s * NT             6.7 from back
+    RG      2.0   -0.1   1.6 yd/s * DT             6.8 from back
+    RT      2.6    0.1   2.4 yd/s * DT             7.1 from back
+    TE      4.0    0.3   3.4 yd/s                  7.8 from back
+    QB      0.0   -2.2   2.9 yd/s                  4.5 from back
+    RB      0.4   -6.7   3.7 yd/s               
+    LE     -3.8    0.3   0.4 yd/s * LT             8.2 from back
+    NT     -0.4    0.8   1.0 yd/s * C              7.5 from back
+    DT      1.8    0.7   1.7 yd/s * RG,RT          7.5 from back
+    RE      5.0   -0.2   3.2 yd/s                  7.9 from back
+    LLB    -1.8    4.3   0.5 yd/s                 11.2 from back
+    RLB     1.8    4.3   0.5 yd/s                 11.0 from back
+    FS      0.0   12.0   0.0 yd/s                 18.7 from back
+  t = 1.00 s  (name x, depth; speed; * = locked with)
+    LT     -3.1   -0.3   1.9 yd/s                  6.2 from back
+    LG      1.6   -1.2   6.3 yd/s                  3.1 from back
+    C       0.1    0.5   1.0 yd/s * NT             5.0 from back
+    RG      1.6    0.5   0.9 yd/s * DT             4.8 from back
+    RT      1.9    1.2   3.4 yd/s * DT             5.5 from back
+    TE      3.0    2.1   3.0 yd/s                  6.6 from back
+    QB      0.0   -4.0   2.6 yd/s                  1.6 from back
+    RB      1.6   -4.3   6.0 yd/s               
+    LE     -3.3    0.4   2.4 yd/s                  6.8 from back
+    NT     -0.2    1.2   1.0 yd/s * C              5.8 from back
+    DT      1.5    1.4   1.7 yd/s * RG,RT          5.8 from back
+    RE      4.4   -2.3   5.3 yd/s                  3.5 from back
+    LLB    -1.1    3.5   3.9 yd/s                  8.3 from back
+    RLB     1.8    3.3   2.5 yd/s                  7.7 from back
+    FS      0.1   11.4   3.0 yd/s                 15.8 from back
+  t = 1.50 s  (name x, depth; speed; * = locked with)
+    LT     -1.4    0.3   5.0 yd/s                  4.8 from back
+    LG      3.6   -2.2   3.3 yd/s                  1.0 from back
+    C       0.3    0.9   0.9 yd/s * NT             4.1 from back
+    RG      1.9    0.6   0.3 yd/s * DT             3.1 from back
+    RT      1.9    1.3   0.5 yd/s                  3.8 from back
+    TE      2.2    2.8   1.2 yd/s                  5.3 from back
+    QB     -0.8   -4.8   2.9 yd/s                  4.1 from back
+    RB      2.6   -2.4   2.9 yd/s               
+    LE     -1.5    1.1   4.8 yd/s                  5.4 from back
+    NT     -0.0    1.7   1.0 yd/s * C              4.9 from back
+    DT      1.5    1.7   0.1 yd/s * RG             4.3 from back
+    RE      2.4   -3.9   4.4 yd/s                  1.5 from back
+    LLB     0.6    2.3   2.8 yd/s                  5.1 from back
+    RLB     1.6    2.4   0.2 yd/s                  4.9 from back
+    FS      0.5    9.2   5.2 yd/s                 11.8 from back
+  t = 2.50 s  (name x, depth; speed; * = locked with)
+    LT      1.2    0.5   1.8 yd/s                  3.2 from back
+    LG      1.9   -3.9   3.4 yd/s                  6.3 from back
+    C       0.4    1.2   0.1 yd/s * NT             3.8 from back
+    RG      1.9    0.6   0.0 yd/s * DT             2.6 from back
+    RT      2.0    1.3   0.2 yd/s                  2.2 from back
+    TE      2.5    2.0   0.7 yd/s                  1.6 from back
+    QB     -2.9   -5.0   0.3 yd/s                  9.9 from back
+    RB      4.1    1.9   6.5 yd/s               
+    LE     -0.3    1.4   0.2 yd/s                  4.4 from back
+    NT      0.4    2.6   1.1 yd/s * C              3.8 from back
+    DT      1.6    1.8   0.6 yd/s * RG             2.5 from back
+    RE      0.6   -1.5   4.9 yd/s                  4.8 from back
+    LLB     0.9    1.6   1.1 yd/s                  3.2 from back
+    RLB     2.0    2.5   1.1 yd/s                  2.2 from back
+    FS      0.9    8.0   1.6 yd/s                  6.9 from back
+  t = 5.80 s  (name x, depth; speed; * = locked with)
+    LT      2.4    3.4   1.0 yd/s * LLB           30.2 from back
+    LG      6.9   12.7   8.8 yd/s                 19.9 from back
+    C       2.2    4.8   1.0 yd/s * NT            29.0 from back
+    RG      2.7    8.2   4.4 yd/s                 25.9 from back
+    RT      1.7    3.4   1.0 yd/s * LLB           30.5 from back
+    TE     14.9   23.9   9.8 yd/s                  6.5 from back
+    QB     -3.0   -5.0   0.0 yd/s                 40.1 from back
+    RB     16.0   30.3   9.4 yd/s               
+    LE      9.8   13.2   9.9 yd/s                 18.3 from back
+    NT      1.9    5.5   1.0 yd/s * C             28.6 from back
+    DT      4.9   12.2   9.2 yd/s                 21.3 from back
+    RE     10.1   19.7   9.9 yd/s                 12.2 from back
+    LLB     2.1    4.1   1.0 yd/s * LT,RT         29.7 from back
+    RLB    15.4   24.4  10.1 yd/s                  6.0 from back
+    FS     15.1   28.2  10.4 yd/s                  2.3 from back
+
+Play 5: Inside zone, box 7. Into the open, past 30 yards, 30.0 yards.
+  Called: inside zone, to the left.
+  Box of 7. Nobody is assigned to: right linebacker, deep safety.
+  3.2 s: the right end beats the block.
+  t = 0.50 s  (name x, depth; speed; * = locked with)
+    RT      3.3   -0.4   0.7 yd/s * RE             7.1 from back
+    RG      0.9   -0.1   3.1 yd/s                  6.6 from back
+    C       0.0    0.4   2.3 yd/s * NT             7.0 from back
+    LG     -1.5    0.0   1.6 yd/s * DT             6.7 from back
+    LT     -2.4   -0.1   2.3 yd/s * DT             6.9 from back
+    TE     -4.4   -0.1   0.7 yd/s * LE             7.8 from back
+    QB     -0.0   -2.2   2.9 yd/s                  4.4 from back
+    RB     -0.2   -6.6   3.7 yd/s               
+    RE      3.8    0.2   0.5 yd/s * RT             7.9 from back
+    NT      0.4    1.1   2.3 yd/s * C              7.7 from back
+    DT     -1.9    0.8   1.4 yd/s * LG,LT          7.6 from back
+    LE     -4.8    0.7   0.6 yd/s * TE             8.6 from back
+    RLB     3.0    4.3   0.5 yd/s                 11.3 from back
+    MLB    -0.0    4.3   0.9 yd/s                 10.9 from back
+    LLB    -3.4    4.3   0.8 yd/s                 11.3 from back
+    FS     -0.0   12.0   0.0 yd/s                 18.6 from back
+  t = 1.00 s  (name x, depth; speed; * = locked with)
+    RT      3.3   -0.7   0.5 yd/s * RE             5.2 from back
+    RG      0.3    1.0   2.0 yd/s                  5.1 from back
+    C      -0.1    1.5   2.0 yd/s * NT             5.6 from back
+    LG     -1.4    0.7   0.8 yd/s * DT             4.7 from back
+    LT     -2.1    0.8   2.1 yd/s                  5.0 from back
+    TE     -4.3    0.2   0.6 yd/s * LE             5.5 from back
+    QB     -0.0   -4.0   2.6 yd/s                  0.7 from back
+    RB     -0.7   -4.0   6.0 yd/s               
+    RE      3.6    0.1   0.5 yd/s * RT             5.9 from back
+    NT      0.2    2.2   1.8 yd/s * C              6.3 from back
+    DT     -1.7    1.4   0.8 yd/s * LG             5.5 from back
+    LE     -4.6    0.9   0.6 yd/s * TE             6.3 from back
+    RLB     2.4    3.6   3.5 yd/s                  8.2 from back
+    MLB    -0.3    3.2   2.7 yd/s                  7.2 from back
+    LLB    -2.6    3.2   4.3 yd/s                  7.5 from back
+    FS     -0.0   11.4   3.0 yd/s                 15.4 from back
+  t = 1.50 s  (name x, depth; speed; * = locked with)
+    RT      3.1   -0.8   0.5 yd/s * RE             5.1 from back
+    RG      0.5    1.8   1.2 yd/s                  3.5 from back
+    C      -0.3    2.5   2.3 yd/s * MLB            3.5 from back
+    LG     -1.3    1.0   0.9 yd/s * DT             1.8 from back
+    LT     -2.2    1.5   0.9 yd/s * LLB            2.1 from back
+    TE     -4.1    0.5   0.6 yd/s * LE             2.4 from back
+    QB      0.8   -4.8   2.9 yd/s                  5.0 from back
+    RB     -2.0   -0.6   6.4 yd/s               
+    RE      3.5   -0.1   0.5 yd/s * RT             5.5 from back
+    NT      0.1    3.2   1.3 yd/s                  4.4 from back
+    DT     -1.6    1.7   0.9 yd/s * LG             2.4 from back
+    LE     -4.4    1.2   0.6 yd/s * TE             3.1 from back
+    RLB     1.0    2.7   2.0 yd/s                  4.5 from back
+    MLB    -1.0    2.3   0.7 yd/s * C              3.1 from back
+    LLB    -1.7    2.4   1.0 yd/s * LT             3.0 from back
+    FS     -0.0    9.2   5.2 yd/s                 10.0 from back
+  t = 2.50 s  (name x, depth; speed; * = locked with)
+    RT      2.8   -1.2   0.5 yd/s * RE             9.9 from back
+    RG     -0.8    3.5   1.7 yd/s * NT             4.4 from back
+    C      -1.5    3.0   0.9 yd/s * MLB            4.0 from back
+    LG     -1.6    1.7   0.6 yd/s * DT             4.6 from back
+    LT     -2.6    2.4   1.7 yd/s * LLB            3.5 from back
+    TE     -3.9    1.0   0.9 yd/s * LE             4.1 from back
+    QB      2.9   -5.0   0.3 yd/s                 12.7 from back
+    RB     -5.0    5.0   8.9 yd/s               
+    RE      3.1   -0.5   0.5 yd/s * RT             9.8 from back
+    NT     -0.5    4.2   1.7 yd/s * RG             4.5 from back
+    DT     -1.9    2.4   0.4 yd/s * LG             4.0 from back
+    LE     -4.3    1.7   0.9 yd/s * TE             3.3 from back
+    RLB    -0.5    1.5   4.8 yd/s                  5.7 from back
+    MLB    -1.5    3.8   1.7 yd/s * C              3.6 from back
+    LLB    -2.1    3.4   1.0 yd/s * LT             3.3 from back
+    FS     -1.1    7.5   4.0 yd/s                  4.6 from back
+  t = 5.05 s  (name x, depth; speed; * = locked with)
+    RT      2.2    4.1   4.4 yd/s                 28.6 from back
+    RG     -1.7    7.7   1.7 yd/s * NT            23.9 from back
+    C      -3.0    7.0   1.7 yd/s * MLB           24.2 from back
+    LG     -3.0    3.2   1.0 yd/s * DT            27.8 from back
+    LT     -3.4    5.2   1.2 yd/s * LLB           25.8 from back
+    TE     -5.7    2.3   0.9 yd/s * LE            28.3 from back
+    QB      3.0   -5.0   0.0 yd/s                 37.4 from back
+    RB     -9.4   30.3  10.4 yd/s               
+    RE     -1.0   -4.9   5.2 yd/s                 36.2 from back
+    NT     -1.4    8.4   1.7 yd/s * RG            23.3 from back
+    DT     -3.3    3.9   1.0 yd/s * LG            27.1 from back
+    LE     -6.1    3.0   0.9 yd/s * TE            27.5 from back
+    RLB    -7.7    9.1  10.1 yd/s                 21.3 from back
+    MLB    -3.3    7.7   1.7 yd/s * C             23.4 from back
+    LLB    -3.8    5.9   1.2 yd/s * LT            25.1 from back
+    FS     -8.2   25.3  10.4 yd/s                  5.1 from back
+
+Play 6: Gap run, guard pulls, box 8. Into the open, past 30 yards, 30.0 yards.
+  Called: gap run, guard pulls, to the left.
+  Box of 8. Nobody is assigned to: right linebacker, down safety, deep safety.
+  1.4 s: the back stays up through a hit by the left end.
+  1.9 s: the back stays up through a hit by the down safety.
+  2.6 s: the right end beats the block.
+  t = 0.50 s  (name x, depth; speed; * = locked with)
+    RT      3.3   -0.3   0.3 yd/s * RE             7.4 from back
+    RG      0.7   -0.7   3.1 yd/s                  6.1 from back
+    C       0.0    0.2   1.5 yd/s * NT             6.9 from back
+    LG     -2.0    0.1   1.3 yd/s * DT             6.9 from back
+    LT     -2.7    0.1   2.6 yd/s                  7.2 from back
+    TE     -4.2    0.2   2.9 yd/s                  7.8 from back
+    QB     -0.0   -2.2   2.9 yd/s                  4.5 from back
+    RB     -0.4   -6.7   3.7 yd/s               
+    RE      3.8    0.4   0.4 yd/s * RT             8.2 from back
+    NT      0.4    0.9   1.4 yd/s * C              7.6 from back
+    DT     -1.8    0.8   1.3 yd/s * LG             7.6 from back
+    LE     -5.0   -0.1   2.7 yd/s                  8.0 from back
+    RLB     3.0    4.3   0.5 yd/s                 11.5 from back
+    MLB    -0.0    4.3   0.8 yd/s                 10.9 from back
+    LLB    -3.4    4.2   1.5 yd/s                 11.3 from back
+    SS     -6.0    5.8   0.8 yd/s                 13.6 from back
+    FS     -0.0   12.0   0.0 yd/s                 18.7 from back
+  t = 1.00 s  (name x, depth; speed; * = locked with)
+    RT      3.3   -0.3   0.4 yd/s * RE             6.4 from back
+    RG     -1.6   -1.2   6.3 yd/s                  3.1 from back
+    C      -0.1    0.9   1.4 yd/s * NT             5.4 from back
+    LG     -1.7    1.0   1.9 yd/s * DT             5.3 from back
+    LT     -2.3    1.4   2.4 yd/s * DT             5.7 from back
+    TE     -3.6    2.0   3.7 yd/s                  6.7 from back
+    QB     -0.0   -4.0   2.6 yd/s                  1.6 from back
+    RB     -1.6   -4.3   6.0 yd/s               
+    RE      3.7    0.5   0.4 yd/s * RT             7.1 from back
+    NT      0.2    1.6   1.4 yd/s * C              6.2 from back
+    DT     -1.5    1.7   1.8 yd/s * LG,LT          6.1 from back
+    LE     -4.6   -2.0   5.0 yd/s                  3.8 from back
+    RLB     2.2    3.6   3.8 yd/s                  8.8 from back
+    MLB    -0.4    3.1   2.9 yd/s                  7.5 from back
+    LLB    -2.6    3.0   3.3 yd/s                  7.4 from back
+    SS     -5.3    4.7   4.5 yd/s                  9.7 from back
+    FS     -0.0   11.4   3.0 yd/s                 15.8 from back
+  t = 1.50 s  (name x, depth; speed; * = locked with)
+    RT      3.1   -0.2   0.4 yd/s * RE             6.6 from back
+    RG     -3.7   -2.1   3.4 yd/s                  0.9 from back
+    C      -0.3    1.6   1.4 yd/s * NT             5.0 from back
+    LG     -1.8    1.4   0.4 yd/s * DT             4.2 from back
+    LT     -2.3    1.9   0.3 yd/s                  4.7 from back
+    TE     -2.3    3.3   2.4 yd/s                  6.0 from back
+    QB      0.8   -4.8   2.9 yd/s                  4.3 from back
+    RB     -3.0   -2.7   1.9 yd/s               
+    RE      3.5    0.6   0.4 yd/s * RT             7.2 from back
+    NT      0.0    2.2   1.3 yd/s * C              5.8 from back
+    DT     -1.6    2.1   0.1 yd/s * LG             5.0 from back
+    LE     -3.0   -3.5   2.6 yd/s                  0.8 from back
+    RLB     0.3    3.1   4.2 yd/s                  6.6 from back
+    MLB    -0.9    2.4   0.6 yd/s                  5.4 from back
+    LLB    -2.0    2.6   0.0 yd/s                  5.3 from back
+    SS     -4.0    2.3   6.4 yd/s                  5.1 from back
+    FS     -0.6    9.4   5.2 yd/s                 12.3 from back
+  t = 2.50 s  (name x, depth; speed; * = locked with)
+    RT      2.8    0.0   0.4 yd/s * RE             8.2 from back
+    RG     -2.4   -3.3   3.0 yd/s                  4.0 from back
+    C      -0.7    2.9   2.4 yd/s * NT             5.9 from back
+    LG     -1.9    1.4   0.1 yd/s * DT             4.1 from back
+    LT     -2.2    2.0   0.1 yd/s                  4.1 from back
+    TE     -3.3    2.3   2.8 yd/s                  3.6 from back
+    QB      2.9   -5.0   0.3 yd/s                  9.4 from back
+    RB     -5.4   -0.6   5.9 yd/s               
+    RE      3.1    0.8   0.4 yd/s * RT             8.6 from back
+    NT     -0.5    3.6   1.5 yd/s * C              6.5 from back
+    DT     -1.5    2.1   0.4 yd/s * LG             4.7 from back
+    LE     -2.7   -1.7   3.3 yd/s                  2.9 from back
+    RLB    -2.9    3.3   4.0 yd/s                  4.7 from back
+    MLB    -0.8    1.9   2.1 yd/s                  5.3 from back
+    LLB    -2.0    2.6   0.1 yd/s                  4.7 from back
+    SS     -3.6   -1.5   2.3 yd/s                  2.0 from back
+    FS     -1.4    8.0   0.4 yd/s                  9.5 from back
+  t = 6.00 s  (name x, depth; speed; * = locked with)
+    RT    -11.0   10.1   8.9 yd/s                 20.7 from back
+    RG     -9.9   16.0   8.8 yd/s                 15.5 from back
+    C      -2.2    7.7   1.4 yd/s * NT            26.5 from back
+    LG     -2.9    4.7   1.1 yd/s * DT            28.7 from back
+    LT     -9.8   11.4   8.9 yd/s                 19.8 from back
+    TE    -11.0   22.6   9.9 yd/s                  9.2 from back
+    QB      3.0   -5.0   0.0 yd/s                 40.1 from back
+    RB    -16.5   30.0  10.4 yd/s               
+    RE     -7.4   11.3   9.1 yd/s                 20.9 from back
+    NT     -1.8    8.5   1.4 yd/s * C             26.1 from back
+    DT     -2.6    5.5   1.1 yd/s * LG            28.2 from back
+    LE    -14.6   26.1   9.9 yd/s                  4.3 from back
+    RLB   -16.5   26.3  10.1 yd/s                  3.8 from back
+    MLB   -11.7   18.7  10.1 yd/s                 12.3 from back
+    LLB   -11.6   24.1  10.1 yd/s                  7.7 from back
+    SS    -15.4   25.3  10.2 yd/s                  4.8 from back
+    FS    -14.3   29.2  10.4 yd/s                  2.3 from back

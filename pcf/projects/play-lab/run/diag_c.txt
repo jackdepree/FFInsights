@@ -1,0 +1,7 @@
+center at +5 sd: -0.24 yd a play (se 0.05)
+yards a play: sd 6.03; planted man on 1373 of 52992 plays in 4 seasons
+ridge, 0.00 yd added to his plays by hand: rank 303 of 412
+ridge, 0.25 yd added to his plays by hand: rank 169 of 412
+ridge, 0.50 yd added to his plays by hand: rank 56 of 412
+ridge, 1.00 yd added to his plays by hand: rank 3 of 412
+ridge, 2.00 yd added to his plays by hand: rank 1 of 412

@@ -1,0 +1,16 @@
+
+2.1: 2000 plays. Share of plays with such a man, by box:  6: 30.4%  7: 35.1%  8: 27.8%
+  position           box 6   box 7   box 8   (share of free men at that position)
+  nose/def tackle    13.1%    7.3%    4.8%
+  end                 0.3%    3.0%    1.6%
+  linebacker         11.8%   10.2%    8.9%
+  box safety             -       -    1.4%
+  why: old sight of the back 60%, other 40%
+
+2.0: 2000 plays. Share of plays with such a man, by box:  6: 32.8%  7: 37.6%  8: 31.1%
+  position           box 6   box 7   box 8   (share of free men at that position)
+  nose/def tackle    13.0%    7.6%    5.2%
+  end                 0.6%    4.1%    2.1%
+  linebacker         12.6%   11.3%    9.8%
+  box safety             -       -    1.5%
+  why: old sight of the back 60%, other 40%

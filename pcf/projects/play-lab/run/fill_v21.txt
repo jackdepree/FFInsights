@@ -1,0 +1,5 @@
+2.1, all plays: first step downhill 0.30 s; depth at the handoff 3.2 yd (start 4.5); when the back crosses the line: t 2.05 s, depth 2.8 yd, blocked 62%
+2.1, gap runs against 7: first step downhill 0.35 s; depth at the handoff 3.2 yd (start 4.5); when the back crosses the line: t 2.05 s, depth 3.2 yd, blocked 69%
+2.0, all plays: first step downhill 0.30 s; depth at the handoff 3.2 yd (start 4.5); when the back crosses the line: t 2.05 s, depth 2.8 yd, blocked 61%
+2.0, gap runs against 7: first step downhill 0.35 s; depth at the handoff 3.2 yd (start 4.5); when the back crosses the line: t 2.10 s, depth 3.2 yd, blocked 68%
+2.0, the play graded too slow (page seed 8311, play 2): first step downhill 0.35 s; depth at the handoff 3.3 yd (start 4.5); when the back crosses the line: t 2.00 s, depth 2.1 yd, blocked 33%

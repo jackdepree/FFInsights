@@ -1,0 +1,6 @@
+gap runs, 3000 plays, great right guard (+1.4) against the same total spread over five, lab now
+  as it is                           yards: great 2.84, spread 3.50, difference -0.66; right tackle gets the linebacker 26% / 43%
+  no upfield speed when he leaves    yards: great 3.01, spread 3.68, difference -0.67; right tackle gets the linebacker 30% / 44%
+  leaves the double team at 0.6 s    yards: great 2.73, spread 3.26, difference -0.53; right tackle gets the linebacker 25% / 44%
+  tackle passes through his old pile yards: great 3.10, spread 3.61, difference -0.51; right tackle gets the linebacker 46% / 61%
+  strength does not move the pile    yards: great 3.67, spread 3.99, difference -0.33; right tackle gets the linebacker 48% / 53%

@@ -1,0 +1,49 @@
+
+gate: seed 8211, 3000 plays (1000 a box), press 5.5 yd/s
+G1 linemen depth at 1.0 s (yd)                     0.711  range -0.2 to 1.5  PASS
+G2 linemen depth at 2.0 s (yd)                     1.505  range 0.5 to 3.5  PASS
+G3 linebacker starts to fill (s), not a test       0.550  range 0.35 to 0.9  ----
+G5 man-steps over top speed                        0.000  range 0 to 0  PASS
+G6 plays with a jammed free defender               0.002  range 0 to 0.05  PASS
+G8 front-side lineman moved back, median (yd)      1.603  range 1 to 3  PASS
+G9 climber meets linebacker, median depth (yd)     2.043  range 3 to 5  FAIL
+stuffed, box of 6 (real 14.5%)                     9.800  range 9.5 to 19.5  PASS
+stuffed, box of 7 (real 16.7%)                    10.400  range 11.7 to 21.7  FAIL
+stuffed, box of 8 (real 20.0%)                    12.900  range 15 to 25  FAIL
+median yd, box of 6 (real 4)                       5.000  range 3 to 5  PASS
+median yd, box of 7 (real 3)                       3.000  range 2 to 4  PASS
+median yd, box of 8 (real 3)                       2.000  range 2 to 4  PASS
+5+ yards, overall % (real 37)                     42.865  range 31 to 43  PASS
+tackler on 4 yd or less, linemen % (real 58.9)    64.944  range 48.9 to 68.9  PASS
+tackler on 4 yd or less, inside LB % (real 21.4)  28.084  range 11.4 to 31.4  PASS
+tackler on 4 yd or less, corner % (real 8.0)       5.313  range -2 to 18  PASS
+tackler on 4 yd or less, safety % (real 11.1)      1.660  range 1.1 to 21.1  PASS
+passed 14 of 17
+overall (weighted): stuffed 10.5%  median 4  5+ 42.9%  10+ 10.1%  30+ 1.2%
+by box 30+: 6: 1.9%  7: 0.6%  8: 0.5%
+climbers who get hold 65%; blockers a box 6: 6.35  7: 6.75  8: 7.19
+reached the line 89.5%; 222 plays a second on 4 processes
+
+beside the CEO's runs           lab        CEO
+handoff (s)                     0.85       0.86
+snap to line, median (s)        2.10       2.04
+first hit, median (yd)          0.64       1.0
+first hit at or behind line      32%       33%
+second level, never got hold     25%       16%
+who made the first hit, overall and by box:
+  extra box man                   7%    6:   0%  7:   8%  8:  27%
+  unassigned safety or corner     0%    6:   1%  7:   0%  8:   0%
+  missed or late                 25%    6:  25%  7:  25%  8:  27%
+  beat a block                   45%    6:  40%  7:  56%  8:  35%
+  still blocked                  22%    6:  35%  7:  11%  8:  11%
+
+who tackles, by gain: lab / real (linemen with edge, inside LB, corner, safety)
+  <=0    n  331   62% / 60%   37% / 21%    1% / 8%    0% / 10%
+  1-2    n  903   70% / 61%   25% / 21%    4% / 8%    0% / 10%
+  3-4    n  640   59% / 56%   27% / 22%   10% / 8%    5% / 13%
+  5-9    n  876   12% / 38%    9% / 26%    5% / 14%    7% / 23%
+  10-19  n  184    0% / 15%    0% / 15%    0% / 20%    0% / 49%
+  20-29  n   36    0% / 7%    0% / 8%    0% / 27%    0% / 57%
+unblocked and under 0.5 yd/s for over 1 s: 3.4%
+choice, gap : front side  40%  cut back  22%  shoulder  14%  bounce  24%
+choice, zone: front side  68%  cut back   1%  shoulder  15%  bounce  16%

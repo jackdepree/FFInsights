@@ -1,0 +1,24 @@
+gate: seed 8202, 1000 plays
+G1 linemen depth at 1.0 s (yd)                 0.466  range -0.2 to 1.5  n  1000  PASS
+G2 linemen depth at 2.0 s (yd)                 1.655  range 0.5 to 3.5  n   932  PASS
+G3 linebacker starts to fill, median (s)      99.000  range 0.35 to 0.9  n  2999  FAIL
+G4 back reaches the line, median (s)           3.100  range 2.8 to 3.2  n   630  PASS
+G5 man-steps over top speed                    0.000  range 0 to 0  n  1000  PASS
+G6 plays with a jammed free defender           0.051  range 0.0 to 0.05  n  1000  FAIL
+G7 zone: back plants, median (s)               2.550  range 2.75 to 3.0  n   496  FAIL
+G8 front-side lineman moved back, median (yd)   2.085  range 1.0 to 3.0  n   962  PASS
+G9 climber meets linebacker, median depth (yd)   3.507  range 3.0 to 5.0  n   661  PASS
+G10 runs of 30 yards or more                   0.359  range 0.0 to 0.05  n  1000  FAIL
+jammed by man: {'RLB': 14, 'DT': 18, 'LE': 3, 'NT': 6, 'RE': 1, 'MLB': 4, 'LLB': 4, 'SS': 2}
+reached the line in 63% of plays; doubled tackle moved, median 2.19 yd
+choice, gap  LB fills n   46: front side  24%  cut back  52%  shoulder  20%  bounce   4%
+choice, gap  all      n  500: front side  16%  cut back  70%  shoulder  12%  bounce   1%
+choice, zone LB fills n  182: front side  52%  cut back  24%  shoulder  13%  bounce  10%
+choice, zone all      n  500: front side  46%  cut back  25%  shoulder  10%  bounce  19%
+
+backs: seed 8401, 1000 plays, same blocking and dice (lab yards, not NFL yards)
+smart   mean 12.14  median  2.92  stuffed  33%  4+  46%  10+  40%
+called  mean  6.47  median  1.51  stuffed  37%  4+  28%  10+  20%
+random  mean  7.20  median  1.83  stuffed  36%  4+  32%  10+  23%
+all     mean 13.60  median  4.55  stuffed  30%  4+  52%  10+  45%
+I1831: (smart - random) / (sees everything - random) = 0.77

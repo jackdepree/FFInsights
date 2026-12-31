@@ -1,0 +1,11 @@
+G9: climber first gets hold of his linebacker (lined up 4.5 yd deep)
+  early downhill on : depth median 2.04 yd, at 1.40 s, 3 to 5 yd on 2%, under 3 on 98%  (n 2809)
+  early downhill off: depth median 2.96 yd, at 1.65 s, 3 to 5 yd on 46%, under 3 on 54%  (n 2663)
+
+stuffed (0 or less as recorded), early downhill on
+  box 6: stuffed 9.8%; tackled with his body at or behind the line 10.1%, of those recorded as a gain (fall forward) 10%; first hit at or behind 28.0%, of those stuffed 34%
+          fall forward on a tackle: median 0.42 yd
+  box 7: stuffed 10.4%; tackled with his body at or behind the line 10.4%, of those recorded as a gain (fall forward) 31%; first hit at or behind 16.8%, of those stuffed 48%
+          fall forward on a tackle: median 0.42 yd
+  box 8: stuffed 12.9%; tackled with his body at or behind the line 11.0%, of those recorded as a gain (fall forward) 28%; first hit at or behind 19.0%, of those stuffed 47%
+          fall forward on a tackle: median 0.41 yd

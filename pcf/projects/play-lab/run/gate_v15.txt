@@ -1,0 +1,44 @@
+
+gate: seed 8206, 1000 plays, press 5.5 yd/s
+G1 linemen depth at 1.0 s (yd)                 0.431  range -0.2 to 1.5  n  1000  PASS
+G2 linemen depth at 2.0 s (yd)                 1.084  range 0.5 to 3.5  n   733  PASS
+G3 linebacker starts to fill, median (s)       0.550  range 0.35 to 0.9  n  2999  PASS
+G5 man-steps over top speed                    0.000  range 0 to 0  n  1000  PASS
+G6 plays with a jammed free defender           0.003  range 0.0 to 0.05  n  1000  PASS
+G8 front-side lineman moved back, median (yd)   1.644  range 1.0 to 3.0  n  1043  PASS
+G9 climber meets linebacker, median depth (yd)   1.783  range 3.0 to 5.0  n   738  FAIL
+G10 runs of 30 yards or more                   0.088  range 0.0 to 0.05  n  1000  FAIL
+reached the line 69.0% (median 2.15 s), zone plant median 1.65 s
+mean 4.40  median 2.00  stuffed 21.2%  10+ 9.6%  30+ 8.8%
+got 5 yards deep 11.8%; of those, 30+ 74.6%
+142 plays a second on 4 processes
+box of 6: median 2.71 yd, mean 5.53, 30+ 10.5%  n 334
+box of 7: median 1.66 yd, mean 5.00, 30+ 11.7%  n 333
+box of 8: median 1.17 yd, mean 2.67, 30+ 4.2%  n 333
+
+beside the CEO's runs           lab        CEO
+handoff (s)                     0.85       0.87 (median 0.81)
+snap to line, median (s)        2.15       2.05 (mean 2.00; lab mean 2.20)
+first hit, median (yd)         -0.25       1.0
+first hit, mean (yd)            0.21       1.9
+first hit at or behind line      59%       29% (5 of 17)
+first hit, second level, beat a block      1%   24% (4 of 17)
+first hit, second level, never blocked    71%   18% (3 of 17)
+first hit, second level, still blocked           0%
+first hit, second level, left by his blocker     0%
+never hit at all 1%; first hit by a lineman 27% of hits
+unblocked and under 0.5 yd/s for over 1 s: 0.7%
+choice, gap  all      n  500: front side  52%  cut back  11%  shoulder  19%  bounce  18%
+choice, gap  LB fills n  282: front side  57%  cut back  18%  shoulder  18%  bounce   7%
+choice, zone all      n  500: front side  82%  cut back   2%  shoulder  13%  bounce   3%
+choice, zone LB fills n  212: front side  82%  cut back   2%  shoulder  12%  bounce   4%
+
+rules 3 and 4 off one at a time, seed 8206, same luck
+              stuffed     30+  median   mean   30+ gap/zone
+all on          21.2%    8.8%    2.00   4.40  11.6%/6.0%
+3 off           15.6%    9.4%    2.49   5.02  10.8%/8.0%
+4 off           21.1%    9.1%    1.99   4.50  12.0%/6.2%
+3 off minus all on, 30+: +0.6% (95% -1.7% to +2.9%)
+3 off minus all on, stuffed: -5.6% (95% -8.4% to -2.8%)
+4 off minus all on, 30+: +0.3% (95% -0.3% to +0.9%)
+4 off minus all on, stuffed: -0.1% (95% -0.3% to +0.1%)

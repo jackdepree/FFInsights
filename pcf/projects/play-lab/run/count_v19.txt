@@ -1,0 +1,16 @@
+seed 31338, 1.9: 134 of 1500 plays went 30+, 16% reach 5 yd (all boxes equal)
+  at  5 yd:  243 plays; free men ahead: none 1%, one 58%, two or more 41%
+  at 10 yd:  177 plays; free men ahead: none 25%, one 71%, two or more 3%
+  at 20 yd:  148 plays; free men ahead: none 82%, one 18%, two or more 1%
+seed 31338, 1.8: 154 of 1500 plays went 30+, 31% reach 5 yd (all boxes equal)
+  at  5 yd:  472 plays; free men ahead: none 1%, one 20%, two or more 79%
+  at 10 yd:  169 plays; free men ahead: none 92%, one 8%, two or more 0%
+  at 20 yd:  157 plays; free men ahead: none 96%, one 4%, two or more 0%
+seed 31339, 1.9: 119 of 1500 plays went 30+, 16% reach 5 yd (all boxes equal)
+  at  5 yd:  240 plays; free men ahead: none 0%, one 53%, two or more 46%
+  at 10 yd:  164 plays; free men ahead: none 24%, one 66%, two or more 9%
+  at 20 yd:  136 plays; free men ahead: none 80%, one 18%, two or more 2%
+seed 31339, 1.8: 151 of 1500 plays went 30+, 31% reach 5 yd (all boxes equal)
+  at  5 yd:  458 plays; free men ahead: none 1%, one 21%, two or more 78%
+  at 10 yd:  175 plays; free men ahead: none 87%, one 12%, two or more 1%
+  at 20 yd:  155 plays; free men ahead: none 91%, one 9%, two or more 0%

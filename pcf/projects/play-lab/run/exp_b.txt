@@ -1,0 +1,52 @@
+experiment B: 2000 plays a condition, 4 kept settings and the lab now. About the lab only.
+base: lab now 3.80 yd, 41.8% of 4+; kept median 4.37 yd, 48.2%
+
+yd                          lab now  kept median     low    high  above 0
+great zone LT                 -0.23        -0.20   -0.27   -0.14    0/4
+weak zone LT                  -0.03        -0.19   -0.30   -0.04    0/4
+great zone LG                 -0.18        -0.17   -0.22   -0.12    0/4
+weak zone LG                   0.09        -0.08   -0.11   -0.02    0/4
+great zone C                  -0.20        -0.16   -0.22   -0.05    0/4
+weak zone C                    0.05        -0.03   -0.14    0.11    1/4
+great zone RG                  0.08         0.10   -0.00    0.21    3/4
+weak zone RG                   0.30         0.15    0.05    0.26    4/4
+great zone RT                  0.08         0.18    0.09    0.23    4/4
+weak zone RT                   0.40         0.42    0.23    0.54    4/4
+great gap LT                  -0.11         0.09   -0.38    0.26    2/4
+weak gap LT                   -0.29        -0.35   -0.50   -0.05    0/4
+great gap LG                   0.38         0.50    0.37    0.75    4/4
+weak gap LG                    0.20         0.61    0.57    0.63    4/4
+great gap C                    0.00         0.27   -0.17    0.37    3/4
+weak gap C                     0.94         1.15    0.85    1.51    4/4
+great gap RG                  -0.73        -0.62   -1.32   -0.55    0/4
+weak gap RG                    0.04        -0.42   -0.51   -0.22    0/4
+great gap RT                  -0.31        -0.16   -0.66    0.09    2/4
+weak gap RT                   -0.28        -0.40   -0.54   -0.08    0/4
+great, all                    -0.12        -0.01   -0.26    0.08    2/4
+weak, all                      0.14         0.08    0.04    0.20    4/4
+weak - great                   0.26         0.08   -0.01    0.46    3/4
+
+points of success           lab now  kept median     low    high  above 0
+great zone LT                 -1.62        -2.80   -3.93   -2.26    0/4
+weak zone LT                  -2.53        -2.03   -6.03   -1.01    0/4
+great zone LG                 -1.22        -2.51   -3.51   -1.92    0/4
+weak zone LG                   0.05        -1.38   -2.64    0.04    1/4
+great zone C                  -2.55        -1.13   -1.91   -0.31    0/4
+weak zone C                   -0.73        -0.14   -2.86    2.22    1/4
+great zone RG                  0.92         1.24   -0.17    5.38    3/4
+weak zone RG                   2.55         1.46   -0.59    2.21    3/4
+great zone RT                  2.79         3.15    0.52    3.35    4/4
+weak zone RT                   2.68         3.50    2.35    8.54    4/4
+great gap LT                  -0.14         1.29   -4.52    2.49    3/4
+weak gap LT                   -3.08        -1.63   -3.75   -0.67    0/4
+great gap LG                   2.30         4.47    0.76    6.11    4/4
+weak gap LG                    1.99         4.75    1.66    4.80    4/4
+great gap C                    2.78         2.46    1.61    4.47    4/4
+weak gap C                     7.35        11.32   10.31   13.44    4/4
+great gap RG                  -7.06        -7.77  -12.37   -4.20    0/4
+weak gap RG                    0.80        -3.67   -5.69   -0.98    0/4
+great gap RT                  -3.45        -1.63   -6.61    0.47    1/4
+weak gap RT                   -1.65        -4.19   -6.39   -2.87    0/4
+great, all                    -0.72        -0.18   -2.36    0.43    2/4
+weak, all                      0.74         1.05   -0.87    1.57    3/4
+weak - great                   1.47         1.64   -1.30    3.13    3/4

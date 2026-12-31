@@ -1,0 +1,3 @@
+2.0 stuffed: box 6 11.2%  box 7 11.2%  box 8 13.6%
+only NO_HEAD_ON_FALL: box 6 12.0%  box 7 13.8%  box 8 15.8%; gap closed box 7 47%  box 8 34%  -> PASS
+only SPEED_BREAKS: box 6 19.9%  box 7 14.7%  box 8 18.2%; gap closed box 7 64%  box 8 72%  -> PASS

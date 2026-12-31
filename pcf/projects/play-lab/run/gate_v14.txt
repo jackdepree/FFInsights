@@ -1,0 +1,44 @@
+
+gate: seed 8205, 1000 plays, press 4.0 yd/s
+G1 linemen depth at 1.0 s (yd)                 0.450  range -0.2 to 1.5  n  1000  PASS
+G2 linemen depth at 2.0 s (yd)                 1.424  range 0.5 to 3.5  n   996  PASS
+G3 linebacker starts to fill, median (s)       2.050  range 0.35 to 0.9  n  2999  FAIL
+G5 man-steps over top speed                    0.000  range 0 to 0  n  1000  PASS
+G6 plays with a jammed free defender           0.004  range 0.0 to 0.05  n  1000  PASS
+G8 front-side lineman moved back, median (yd)   2.126  range 1.0 to 3.0  n   861  PASS
+G9 climber meets linebacker, median depth (yd)   2.738  range 3.0 to 5.0  n   973  FAIL
+G10 runs of 30 yards or more                   0.114  range 0.0 to 0.05  n  1000  FAIL
+reached the line 58.4% (median 2.75 s), zone plant median 2.15 s
+mean 4.89  median 1.52  stuffed 28.2%  10+ 13.4%  30+ 11.4%
+got 5 yards deep 16.7%; of those, 30+ 68.3%
+131 plays a second on 4 processes
+box of 6: median 3.13 yd, mean 7.15, 30+ 15.3%  n 334
+box of 7: median 0.94 yd, mean 5.31, 30+ 14.1%  n 333
+box of 8: median 0.71 yd, mean 2.22, 30+ 4.8%  n 333
+unblocked and under 0.5 yd/s for over 1 s: 0.2%
+choice, gap  all      n  500: front side  45%  cut back  27%  shoulder  18%  bounce  11%
+choice, gap  LB fills n  199: front side  26%  cut back  47%  shoulder  25%  bounce   2%
+choice, zone all      n  500: front side  43%  cut back  29%  shoulder  26%  bounce   2%
+choice, zone LB fills n  252: front side  36%  cut back  35%  shoulder  28%  bounce   2%
+
+gate: seed 8205, 1000 plays, press 5.5 yd/s
+G1 linemen depth at 1.0 s (yd)                 0.450  range -0.2 to 1.5  n  1000  PASS
+G2 linemen depth at 2.0 s (yd)                 1.414  range 0.5 to 3.5  n   975  PASS
+G3 linebacker starts to fill, median (s)       2.000  range 0.35 to 0.9  n  2999  FAIL
+G5 man-steps over top speed                    0.000  range 0 to 0  n  1000  PASS
+G6 plays with a jammed free defender           0.004  range 0.0 to 0.05  n  1000  PASS
+G8 front-side lineman moved back, median (yd)   1.870  range 1.0 to 3.0  n   960  PASS
+G9 climber meets linebacker, median depth (yd)   2.749  range 3.0 to 5.0  n   957  FAIL
+G10 runs of 30 yards or more                   0.112  range 0.0 to 0.05  n  1000  FAIL
+reached the line 65.9% (median 2.50 s), zone plant median 2.05 s
+mean 5.30  median 2.13  stuffed 24.3%  10+ 13.3%  30+ 11.2%
+got 5 yards deep 17.0%; of those, 30+ 65.9%
+135 plays a second on 4 processes
+box of 6: median 3.34 yd, mean 7.00, 30+ 12.9%  n 334
+box of 7: median 1.46 yd, mean 4.76, 30+ 11.7%  n 333
+box of 8: median 1.38 yd, mean 4.13, 30+ 9.0%  n 333
+unblocked and under 0.5 yd/s for over 1 s: 0.2%
+choice, gap  all      n  500: front side  47%  cut back  30%  shoulder  16%  bounce   7%
+choice, gap  LB fills n  202: front side  28%  cut back  50%  shoulder  20%  bounce   1%
+choice, zone all      n  500: front side  37%  cut back  38%  shoulder  24%  bounce   1%
+choice, zone LB fills n  276: front side  32%  cut back  40%  shoulder  26%  bounce   2%

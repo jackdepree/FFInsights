@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play lab: running plays</title>
+<style>
+  :root { --bg:#f4f4f2; --ink:#1c1c1c; --sub:#5d5d5d; --card:#fff; --line:#d6d6d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17181a; --ink:#ececec; --sub:#a5a5a5; --card:#222427; --line:#3a3d42; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p { margin:4px 0; }
+  .sub { color:var(--sub); font-size:13px; }
+  canvas { width:100%; max-width:calc(66vh * 42 / 33); margin:8px auto 0; display:block; background:#2f6b3a; border-radius:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center; }
+  button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
+  button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
+  input[type=range] { width:100%; }
+  textarea { width:100%; min-height:70px; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); margin-top:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:8px; }
+  .card ul { margin:4px 0 0; padding-left:18px; }
+  .q { margin-top:12px; font-weight:600; }
+  #clock { font-variant-numeric:tabular-nums; font-weight:600; min-width:64px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Play lab: running plays</h1>
+  <p class="sub">Invented players, our own rules, not tuned to any real numbers. Six plays, none picked by hand. Tap what you see; skipping is fine. Answers are saved in this browser.</p>
+  <div class="row">
+    <button id="prev" aria-label="Previous play">&#9664;</button>
+    <strong id="title"></strong>
+    <button id="next" aria-label="Next play">&#9654;</button>
+  </div>
+  <canvas id="field" aria-label="The play, seen from above"></canvas>
+  <input type="range" id="scrub" min="0" value="0" aria-label="Time in the play">
+  <div class="row">
+    <button id="toggle">Pause</button>
+    <button id="back">Step &minus;</button>
+    <button id="fwd">Step +</button>
+    <button class="speed on" data-s="1">1&times;</button>
+    <button class="speed" data-s="0.5">&frac12;&times;</button>
+    <button class="speed" data-s="0.25">&frac14;&times;</button>
+    <button id="zoom">Close up</button>
+    <button id="aim">Show where the back is aiming</button>
+    <span id="clock"></span>
+  </div>
+  <p class="sub">White: offense. Yellow: the back (he has the ball after the handoff). Orange: defense. A white bar joins men blocking each other. Grid lines are 1 yard; the thick blue line is the line of scrimmage. The view follows the back downfield.</p>
+  <div class="card"><strong id="outcome"></strong><ul id="caption"></ul></div>
+  <div id="questions"></div>
+  <textarea id="notes" placeholder="Notes: what looked wrong, or right? Plain words."></textarea>
+  <div class="row"><button id="copy">Copy all answers</button><span class="sub" id="copied"></span></div>
+  <textarea id="dump" hidden readonly></textarea>
+  <div class="row"><button id="next2">Next play &#9654;</button></div>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const QUESTIONS = [
+  ["believable", "Believable?", ["yes", "unsure", "no"], "believable"],
+  ["upfield", "Did the line get upfield the right amount?", ["too little", "right", "too much"], "line upfield"],
+  ["fill", "Did the linebackers fill the right way?", ["too slow", "right", "too fast"], "LB fill"],
+  ["lane", "Did the back pick the right lane?", ["yes", "close", "no"], "right lane"],
+  ["cut", "When did the back make his cut?", ["early", "right", "late"], "cut"],
+  ["dbs", "Did the corners and safeties do their job?", ["too soft", "right", "too good"], "corners and safeties"],
+  ["tackles", "Were the tackles right?", ["too easy", "right", "too hard"], "tackles"],
+  ["decided", "Who decided this play?", ["line", "back", "defense"], "decided by"],
+  ["worst", "What looks worst?", ["line", "linebackers", "back", "tackling", "nothing"], "worst"],
+];
+const KEY = "playlab-" + DATA.build;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const cv = $("field"), ctx = cv.getContext("2d");
+let p = 0, t = 0, playing = true, speed = 1, last = null, hold = 0, showAim = false;
+let X0 = -21, X1 = 21;  // the whole width, or close up
+const H = 33;
+const play = () => DATA.plays[p];
+const nFrames = () => play().frames.length;
+
+function size() {
+  const w = cv.clientWidth, h = w * H / (X1 - X0), r = window.devicePixelRatio || 1;
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + "px";
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  draw();
+}
+function draw() {
+  const pl = play(), w = cv.clientWidth, h = cv.clientHeight, s = w / (X1 - X0);
+  const i = Math.min(Math.floor(t), nFrames() - 1), j = Math.min(i + 1, nFrames() - 1), a = t - i;
+  const f = pl.frames[i], g = pl.frames[j];
+  const at = k => [(f[0][2 * k] + (g[0][2 * k] - f[0][2 * k]) * a) / 100, (f[0][2 * k + 1] + (g[0][2 * k + 1] - f[0][2 * k + 1]) * a) / 100];
+  const rb = at(pl.names.indexOf("RB"));
+  const hy = H * (X1 - X0) / 42, y0 = Math.max(-9, rb[1] - 12), y1 = y0 + hy;
+  const edge = X1 - 6, cx = Math.max(-18, Math.min(18, Math.abs(rb[0]) > edge ? rb[0] - Math.sign(rb[0]) * edge : 0));
+  const X = x => (x - cx - X0) * s, Y = y => (y1 - y) * s;
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineWidth = 1;
+  for (let y = Math.ceil(y0); y <= y1; y++) {
+    ctx.strokeStyle = y % 5 === 0 ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.12)";
+    ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(w, Y(y)); ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = "11px system-ui"; ctx.textAlign = "left";
+  for (let y = Math.ceil(y0 / 5) * 5; y <= y1; y += 5) ctx.fillText(y === 0 ? "line" : (y > 0 ? "+" : "") + y + " yd", 4, Y(y) - 3);
+  if (y0 < 0) { ctx.strokeStyle = "#7db4ff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(w, Y(0)); ctx.stroke(); }
+  if (showAim && f[2] !== null && t * DATA.step >= DATA.handoff) {
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = "#ffe84a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X(rb[0]), Y(rb[1])); ctx.lineTo(X(f[2] / 100), Y(Math.max(rb[1] + 3, 1))); ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = Math.max(2, .18 * s);
+  for (const [d, b] of f[1]) {
+    const u = at(d), v = at(b);
+    ctx.beginPath(); ctx.moveTo(X(u[0]), Y(u[1])); ctx.lineTo(X(v[0]), Y(v[1])); ctx.stroke();
+  }
+  pl.names.forEach((name, k) => {
+    const pos = at(k), ball = name === (t * DATA.step >= DATA.handoff ? "RB" : "QB");
+    ctx.fillStyle = name === "RB" ? "#ffe84a" : pl.offense[k] ? "#f5f5f5" : "#f28c28";
+    ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), Math.max(5, .38 * s), 0, 7); ctx.fill();
+    if (ball) { ctx.strokeStyle = "#7a3b12"; ctx.lineWidth = 3; ctx.stroke(); }
+    ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "bold " + Math.max(6.5, Math.min(12, .32 * s)) + "px system-ui";
+    ctx.fillText(name.endsWith("LB") ? "LB" : name.endsWith("CB") ? "CB" : ["WL", "WR", "SL"].includes(name) ? "WR" : name === "S2" ? "S" : name, X(pos[0]), Y(pos[1])); ctx.textBaseline = "alphabetic";
+  });
+  if (i === nFrames() - 1) {
+    ctx.fillStyle = "#fff"; ctx.font = "bold 14px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(pl.outcome, w / 2, 18);
+  }
+  $("clock").textContent = (t * DATA.step).toFixed(2) + " s";
+  $("scrub").value = Math.round(t);
+}
+function show(n) {
+  p = (n + DATA.plays.length) % DATA.plays.length; t = 0; hold = 0; playing = true;
+  const pl = play();
+  $("title").textContent = "Play " + (p + 1) + " of " + DATA.plays.length + ": " + pl.run + ", box of " + pl.box;
+  $("scrub").max = nFrames() - 1;
+  $("outcome").textContent = pl.outcome;
+  $("caption").replaceChildren(...pl.caption.map(c => Object.assign(document.createElement("li"), { textContent: c })));
+  const a = answers[p] || {};
+  $("notes").value = a.notes || "";
+  document.querySelectorAll(".ans").forEach(b => b.classList.toggle("on", a[b.dataset.q] === b.dataset.v));
+  $("toggle").textContent = "Pause";
+  draw();
+}
+function frame(now) {
+  if (last !== null && playing) {
+    const dt = Math.min(now - last, 100) / 1000;
+    if (t >= nFrames() - 1) { hold += dt; if (hold > 1.5) { t = 0; hold = 0; } }
+    else t = Math.min(nFrames() - 1, t + dt * speed / DATA.step);
+    draw();
+  }
+  last = now;
+  requestAnimationFrame(frame);
+}
+for (const [key, text, options] of QUESTIONS) {
+  const head = Object.assign(document.createElement("p"), { className: "q", textContent: text });
+  const row = Object.assign(document.createElement("div"), { className: "row" });
+  for (const v of options) {
+    const b = Object.assign(document.createElement("button"), { className: "ans", textContent: v[0].toUpperCase() + v.slice(1) });
+    b.dataset.q = key; b.dataset.v = v;
+    b.onclick = () => {
+      const a = answers[p] = answers[p] || {};
+      if (a[key] === v) delete a[key]; else a[key] = v;
+      save();
+      row.querySelectorAll("button").forEach(x => x.classList.toggle("on", a[key] === x.dataset.v));
+    };
+    row.append(b);
+  }
+  $("questions").append(head, row);
+}
+function report() {
+  const lines = ["Play lab running plays, build " + DATA.build];
+  DATA.plays.forEach((pl, k) => {
+    const a = answers[k] || {};
+    const got = QUESTIONS.filter(q => a[q[0]]).map(q => q[3] + ": " + a[q[0]]);
+    if (a.notes) got.push("notes: " + a.notes.replace(/\s+/g, " "));
+    if (got.length) lines.push("Play " + (k + 1) + " (" + pl.run + ", box " + pl.box + "): " + got.join(" | "));
+  });
+  if (lines.length === 1) lines.push("(no answers yet)");
+    return lines.join("\n");
+}
+const pause = () => { playing = false; $("toggle").textContent = "Play"; };
+$("toggle").onclick = () => {
+  if (playing) return pause();
+  if (t >= nFrames() - 1) t = 0;
+  playing = true; hold = 0; $("toggle").textContent = "Pause";
+};
+$("back").onclick = () => { pause(); t = Math.max(0, Math.ceil(t) - 1); draw(); };
+$("fwd").onclick = () => { pause(); t = Math.min(nFrames() - 1, Math.floor(t) + 1); draw(); };
+$("scrub").oninput = e => { pause(); t = +e.target.value; draw(); };
+$("prev").onclick = () => show(p - 1);
+$("next").onclick = () => show(p + 1);
+$("next2").onclick = () => { show(p + 1); window.scrollTo(0, 0); };
+$("zoom").onclick = () => { const close = X1 > 12; X0 = close ? -12 : -21; X1 = -X0; $("zoom").classList.toggle("on", close); draw(); };
+$("aim").onclick = () => { showAim = !showAim; $("aim").classList.toggle("on", showAim); draw(); };
+document.querySelectorAll(".speed").forEach(b => b.onclick = () => {
+  speed = +b.dataset.s;
+  document.querySelectorAll(".speed").forEach(x => x.classList.toggle("on", x === b));
+});
+$("notes").oninput = e => { (answers[p] = answers[p] || {}).notes = e.target.value; save(); };
+$("copy").onclick = async () => {
+  const text = report(), d = $("dump");
+  d.hidden = false; d.value = text; d.rows = Math.min(16, text.split("\n").length * 3);
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) {
+    d.focus(); d.select(); d.setSelectionRange(0, text.length);
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+  }
+  $("copied").textContent = ok ? "Copied. Paste it into the chat." : "Press and hold the text below, then copy it.";
+};
+window.addEventListener("resize", size);
+show(0); size(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
