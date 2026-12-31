@@ -1,0 +1,95 @@
+since 2026-12-26T19:46 UTC; list prices
+who                                            req  avg ctx  out k       $   $read  $write   $out rewr  $rewr
+STRATEGY                                       867     193k   1116  108.38   32.08   54.18  22.13   18  15.77
+BUILD                                          139     175k    142   21.57    4.50   14.23   2.83    9   6.75
+play-lab-next-29d3a8                           408     192k    608   21.37    7.63    7.65   6.08    2   0.85
+play-lab-run-9fed33                            314     191k    585   18.25    5.85    6.55   5.85    1   0.36
+close-calls-7d83fb                             221     190k    315   14.00    4.02    6.83   3.15    1   0.40
+batches-n31-n23-n22-3fb780                     212     190k    361   13.19    3.89    5.69   3.61    1   0.62
+batch-n28-6ca10e                               186     198k    328   11.06    3.58    4.20   3.28    0   0.00
+play-lab-pocket-70a7d6                         221     180k    302   11.00    3.87    4.12   3.02    2   0.79
+play-lab-routes-cda2e0                         185     190k    361   10.88    3.42    3.85   3.61    0   0.00
+onoff-judge-137ddb                             109     194k    214    7.26    2.04    3.08   2.14    0   0.00
+natural-experiments-176c01                     121     169k    211    7.03    1.98    2.94   2.11    0   0.00
+team-capital-build-7e24d1                      112     190k    176    6.84    2.05    3.03   1.76    0   0.00
+loop-lap1-search-8186e5                        114     180k    169    6.65    1.98    2.98   1.69    0   0.00
+outcome-distributions-build-210744              92     190k    155    5.54    1.69    2.30   1.55    0   0.00
+debate-tests-bb9063                             80     196k    164    5.53    1.51    2.38   1.64    0   0.00
+effect-chains-79552a                            80     183k    192    4.88    1.43    1.53   1.92    0   0.00
+voe-war-books-434a11                            52     201k    121    4.40    0.99    2.20   1.21    0   0.00
+more-data-513735                                61     178k    157    4.24    1.04    1.64   1.55    0   0.00
+war-voe-disagreements-12978f                    54     205k    120    3.93    1.06    1.67   1.20    0   0.00
+war-v8-307cc7                                   64     174k    104    3.57    1.08    1.45   1.04    0   0.00
+voe-half-each-3c1013                            47     184k    102    3.54    0.82    1.69   1.02    0   0.00
+coverage-hunches-3d858e                         47     165k    120    3.28    0.74    1.33   1.20    0   0.00
+autopilot-batch-one-48ce22                      48     180k     93    3.04    0.83    1.28   0.93    0   0.00
+debate-best-812085                              33     191k     40    2.89    0.58    1.91   0.40    2   0.99
+debate-limits-d337db                            50     176k     39    2.83    0.84    1.60   0.39    0   0.00
+voe-war-tests-5a54a8                            36     180k     72    2.76    0.61    1.43   0.72    0   0.00
+causal-backs-5fe173                             44     196k     92    2.63    0.84    0.88   0.92    0   0.00
+n30-absences-64b631                             41     159k     77    2.36    0.63    0.96   0.77    0   0.00
+sack-owner-8a1407                               37     178k     74    2.18    0.64    0.79   0.74    0   0.00
+planned-rest-6a711f                             30     187k     79    2.16    0.54    0.82   0.79    0   0.00
+qb-fit-hunches-e374c0                           33     193k     66    2.05    0.62    0.77   0.66    0   0.00
+causal-search-5c8803                            29     176k     80    2.03    0.49    0.74   0.80    0   0.00
+pass-rush-pair-644069                           28     178k     72    1.99    0.48    0.79   0.72    0   0.00
+batch-n19-f700ba                                25     187k     56    1.85    0.45    0.84   0.56    0   0.00
+lucky-bounces-348555                            29     151k     73    1.82    0.42    0.68   0.73    0   0.00
+weekly-vault-lock-cedda0                        28     184k     52    1.70    0.50    0.69   0.52    0   0.00
+screens-checkdowns-5c1ba4                       22     160k     59    1.62    0.33    0.70   0.59    0   0.00
+causal-neighbors-36d548                         21     164k     53    1.52    0.33    0.66   0.53    0   0.00
+sack-times-492d34                              175     131k     48    1.41    1.11    0.19   0.11    0   0.00
+run-times-e77644                               116     127k     76    1.12    0.67    0.27   0.18    1   0.08
+C--Users-jacka-Documents-GitHub-FFInsights      37     106k     22    0.31    0.15    0.12   0.04    1   0.08
+ALL                                           4648     183k   7346  334.63   98.31  151.62  84.69   38  26.69
+
+STRATEGY: characters put in the context by tool calls (5.6M)
+kind                                 calls  back k  sent k  share errors
+logs (Bash)                            255    1796     564    42%      8
+shell: git                             132     942     140    19%      3
+shell: read files                       56     478      22     9%      2
+shell: python                           92     297     154     8%     10
+SendMessage                            108      36     205     4%      1
+mcp__ccd_session__start_session         37      21     197     4%      0
+shell: tests                            55      44     133     3%      0
+WebFetch                                15     115       6     2%      3
+mcp__ccd_turn__wrap_up                 158      44      54     2%      0
+WebSearch                               24      86       4     2%      0
+mcp__ccd_session_mgmt__list_session      3      84       0     1%      0
+mcp__ccd_turn__update_plan             350      13      58     1%      0
+Write                                    3       1      24     0%      0
+mcp__Claude_Browser__javascript_too      6      18       2     0%      0
+
+BUILD: characters put in the context by tool calls (1.2M)
+kind                                 calls  back k  sent k  share errors
+logs (Bash)                             37     320      63    32%      0
+shell: git                              38     339      40    32%      0
+shell: read files                       21     208       9    18%      1
+shell: python                            9      61      18     7%      0
+mcp__ccd_session__start_session          6       4      33     3%      0
+mcp__ccd_session_mgmt__list_session      2      34       0     3%      0
+shell: tests                             5      18       5     2%      0
+SendMessage                             10       4      14     1%      0
+mcp__ccd_turn__wrap_up                  14       4       5     1%      0
+mcp__ccd_turn__update_plan              31       1       6     1%      0
+shell: other                             3       0       1     0%      0
+mcp__ccd_session_mgmt__send_message      1       0       1     0%      0
+ToolSearch                               7       0       0     0%      0
+MarkChapter                              2       0       0     0%      0
+
+sessions: characters put in the context by tool calls (26.5M)
+kind                                 calls  back k  sent k  share errors
+shell: read files                     1005    7382     268    29%     29
+logs (Bash)                            593    3597    1056    18%     14
+shell: python                         1046    2383    1823    16%     56
+Read                                   148    3000      24    11%      2
+Write                                  346      76    2756    11%      1
+shell: git                             534    1770     735     9%     16
+shell: tests                           197     278     583     3%      4
+mcp__Claude_Browser__browser_batch      40     109      32     1%      0
+Edit                                    81      36      73     0%      5
+mcp__ccd_turn__wrap_up                 203      49      58     0%      0
+mcp__ccd_turn__update_plan             612      22      84     0%      3
+Grep                                    22      61       5     0%      1
+mcp__visualize__read_me                  2      52       0     0%      0
+WebFetch                                 4      42       1     0%      0

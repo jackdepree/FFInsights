@@ -1,0 +1,5 @@
+# Retro 17's rehearsal: rules and odds, before any number (2026-12-31)
+
+1. **F1956 attacked** (finishing barely repeats, 0.07 inside a season). One season gives a man about 9 pressures a half, so luck could hide a real skill. Test: his sacks per pressure in odd seasons against even seasons, 2018-2024, front men with 40+ pressures on each side; and the true spread between men once luck is taken out. **Planted check:** men given a true spread of 6 points (standard deviation) must show a correlation clearly above zero in 80% of draws. **Claude's odds:** 60% that the career correlation is above zero (90% range); middle 0.20, 80% range 0.00 to 0.40. True spread between men: middle 4 points, 1 to 7.
+2. **Axiom 1 attacked** (efficiency mostly doesn't travel). Pass rushers' pressure rate for men who change teams against men who stay, back-to-back seasons, 200+ pass snaps each. **Odds:** 75% that movers keep at least 70% of the stayers' correlation. If so the axiom needs an exception in its wording.
+3. **F1 and F633** are not re-run: retro 16 did. **F1171** can't be without the harness.

@@ -299,7 +299,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     rp.add_argument("weeks", nargs="+", type=int, help="the live season's weeks")
     rp.add_argument("--no-push", action="store_true", help="write locally, don't push")
 
+    from pcf.core import brain
+
+    brain.parser(commands.add_parser("brain", help="look up, add and close hunches, ideas and findings"))
+
     args = parser.parse_args(argv)
+    if args.command == "brain":
+        return brain.run(args)
     if args.command == "ledger":
         ledger(args)
         return 0
