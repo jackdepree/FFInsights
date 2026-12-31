@@ -17,3 +17,23 @@ The page was [`viewer_pocket10-first.html`](viewer_pocket10-first.html), the mid
 - **Play 5:** the quarterback moved too early, and should have left to the right.
 
 Nothing in the model was changed on this review.
+
+# The CEO's review of pocket 1.0b (2026-12-30)
+
+The page was [`viewer_pocket10.html`](viewer_pocket10.html), the middle version of the second frozen set. Word for word:
+
+> Play lab pocket, build pocket 1.0b
+> Play 1 (4 rushers, THROWN CLEAN): unsure | tackle ground: - | QB moves: - | Inside push: too little
+> Play 2 (4 rushers, BALL GONE): believable | tackle ground: - | QB moves: - | Inside push: too little
+> Play 3 (4 rushers, BALL GONE): believable | tackle ground: yes | QB moves: yes
+> Play 4 (4 rushers, BALL GONE): believable | tackle ground: yes | QB moves: yes | Edge rushers' depth: right | Inside push: right
+> Play 5 (4 rushers, SACK): unsure | tackle ground: - | QB moves: - | At 3.25 seconds the qb should be getting rapped up by the defensive tackle, this means that the play might still be live but the qb has much less likely odds to throw the ball anywhere or at all.
+> Play 6 (4 rushers, SACK): believable | tackle ground: - | QB moves: - | Sometimes the qb should not run as far backwards as this play because he will want to avoid the extra lost yards if he thinks the sack is inevitable.
+
+## What it says
+- **4 of 6 believable** (plays 2, 3, 4, 6), 2 unsure (1, 5), none wrong. The first page had 3, with 2 wrong. Six plays from another setting, so this is not a measured gain.
+- **Missing rule 1, wrapped up** (play 5). A rusher who reaches him can have hold of him without the play ending: he is then much less likely to throw, or cannot. In the model a try is a sack or a miss, and a miss leaves the planned release as it was. The tackle reaches him at 3.4 s, misses until 5.1 s, and sacks at 5.6 s.
+- **Missing rule 2, going down** (play 6). When the sack looks certain, a quarterback should sometimes give up rather than lose more ground. The model has no such choice.
+- **Inside push too little** (plays 1, 2), as on the first page.
+
+Both rules are written down only. This was the lab's last building round, so nothing in the model was changed.
