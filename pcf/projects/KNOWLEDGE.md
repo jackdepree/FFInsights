@@ -743,6 +743,23 @@ Pay as a second opinion on who plays, and a contract forecaster ([`RESULTS.md`](
 - **Don't redo:** guaranteed money left beside pay; investment behind a veteran as a forecast input.
 - **Watch:** score any add-on to a saved forecast against that forecast refit without it.
 
+## play-caller v1 (2026-12-31)
+
+Whose habits a unit follows, head coach or coordinator ([`RESULTS.md`](play-caller/RESULTS.md)). Status: validating; 2025 vault closed.
+
+| Id | Finding | Strength | Where |
+|---|---|---|---|
+| `play-caller#F2040` | A blend of the two men's histories ties the unit's own last season on its calls (offense +0.7%, defense +1.1%; low power) | weak (a tie) | [`RESULTS.md`](play-caller/RESULTS.md) |
+| `play-caller#F2041` | A defense's blitz rate is better forecast from its coordinator's earlier seasons than from the team's last season (+11%, 1 to 19) | suggestive | [`RESULTS.md`](play-caller/RESULTS.md) |
+| `play-caller#F2042` | Cut to the coordinator's other teams, F2041 ties (+5%, -1 to +11) | suggestive | [`RESULTS.md`](play-caller/RESULTS.md) |
+| `play-caller#F2043` | An offense's pass rate over expected carries less through a new head coach (r 0.14) than a new OC (0.53) | suggestive, goes together | [`RESULTS.md`](play-caller/RESULTS.md) |
+| `play-caller#F2044` | A share made from two fitted weights can't be labelled: fake coaches give 0 to 1 | strong (method) | [`RESULTS.md`](play-caller/RESULTS.md) |
+| `play-caller#F2045` | Free data's calls don't say who calls the plays | strong (a limit) | [`RESULTS.md`](play-caller/RESULTS.md) |
+| `play-caller#F2046` | The coordinator blitz card adds nothing that counts to a team's yards (+0.26%) | suggestive | [`RESULTS.md`](play-caller/RESULTS.md) |
+
+- **Don't redo:** the pooled-calls blend on these 31 and 43 test unit-seasons; a share label built from a ratio of weights.
+- **Watch:** count walk-forward rows, not all-season rows, before setting odds.
+
 ## WAR version 8: VOE out of the forecast (2026-12-28, not switched in)
 
 | Id | Finding | Strength | Where |

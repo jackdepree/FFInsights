@@ -20,3 +20,9 @@
 8. **A rung that fails the gate ships "no signal"** for its share and for "who calls".
 9. **The run is logged in an MLflow store inside the build's own data folder,** because the main data
    folder was read-only for this build. No model is registered.
+
+## Added after the score (no rule changed)
+
+- **Two crash fixes between score runs,** after the first run had printed the offense ladder: the 2017-2018 blitz and box split now says "too few earlier seasons to fit" instead of failing, and rows with no team are dropped from the staff table. Neither touches the ladder's numbers.
+- **Checks added after I892 came out far above its expected size** (`projects/play-caller/after_checks.py`): the team's own long history, the card cut to other teams, and 19 shuffled cards. They change no verdict.
+- **Yardstick script:** reads the saved `team` board and maps old franchise codes in game ids.

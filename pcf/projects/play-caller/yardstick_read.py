@@ -15,6 +15,7 @@ import numpy as np
 import polars as pl
 
 from pcf.baselines.crude import yardstick as Y
+from pcf.experts.coaching_choices import data as CD
 from pcf.experts.play_caller import blitz as B
 from pcf.experts.play_caller import ladder as L
 from pcf.experts.play_caller.run import load
@@ -33,11 +34,14 @@ for s in range(2018, 2025):
     cards.append(pl.DataFrame({"season": s, "opp": rows["team"][b], "opp_dc_blitz": pred}))
 cards = pl.concat(cards)
 
-board = Y.load_board("team_yards_gained", "next")
+board = Y.load_board("team", "next")
 parts = c("game_id").str.split("_")
 frame = (
     board.features.select("game_id", "team", "season")
-    .with_columns(away=parts.list.get(2), home=parts.list.get(3))
+    # game ids keep a franchise's old code (OAK), the team column doesn't
+    .with_columns(
+        away=parts.list.get(2).replace(CD.FRANCHISE), home=parts.list.get(3).replace(CD.FRANCHISE)
+    )
     .with_columns(opp=pl.when(c("team") == c("home")).then("away").otherwise("home"))
     .join(cards, on=["season", "opp"], how="left")
     .select(*board.keys, "opp_dc_blitz")

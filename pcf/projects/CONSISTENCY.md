@@ -928,3 +928,5 @@ Team-season calls over a situation model fit on earlier seasons only, neutral sn
 |---|---|---|---|---|
 | VOE and WAR pass-rush pair, weighted on past seasons (I1674) | player (DL, edge) | r 0.35, 0.56 (212, 632 pairs, 2018-2023) | n/a (a season rating) | consistent; no better than VOE (0.35, 0.55) or WAR (0.34, 0.57) alone |
 | Plain pass-rush stats: pulled pressure and hit rates a pass snap, half each | player (DL, edge) | r 0.46, 0.62 | n/a here (F1122) | consistent; the steadiest of the four |
+| Offense pass rate over expected, by staff change (play-caller, F2043) | team (offense) | r 0.50 both kept, 0.53 new OC, 0.14 new head coach (258, 97, 120 pairs, 2006-2024) | n/a here | follows the head coach |
+| Offense readability, by staff change (play-caller, F2043) | team (offense) | r 0.55, 0.24, 0.17 (same pairs) | n/a here | falls with either change; the two changes tie |
