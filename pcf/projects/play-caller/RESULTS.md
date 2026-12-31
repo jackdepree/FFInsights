@@ -4,7 +4,7 @@
 
 ## In short
 
-Adding the head coach's and coordinator's histories **does not beat the unit's own last season** on the whole set of calls, on either side, so both sides ship the baseline and every habit share is labelled **"no signal"**. One narrower claim does hold: **a defense's blitz rate is better forecast from its coordinator's earlier seasons than from the team's last season** (11% less squared error; 16% after a coordinator change).
+Adding the head coach's and coordinator's histories **does not beat the unit's own last season** on the whole set of calls, on either side, so both sides ship the baseline and every habit share is labelled **"no signal"**. One narrower claim passed as run, and just misses with a staff-table error corrected (the review): **a defense's blitz rate is better forecast from its coordinator's earlier seasons than from the team's last season** (11% less squared error; 16% after a coordinator change). The review found that the gain after a change comes from dropping the old coordinator's number, not from knowing the new one's.
 
 The "no signal" labels come from a flaw in the label rule as much as from the football. **The flaw was found using fake coaches only, before any real score.** A habit share is one weight divided by the sum of two; with fake coaches both weights are near zero and the ratio lands anywhere from 0 to 1. No real share could ever stand outside that range on the two cheap rungs.
 
@@ -62,6 +62,23 @@ The blitz-card gain is mostly 2021 to 2023. In 2019 the two forecasts were ident
 | F2045 | The calls don't say who calls the plays | The latent class recovers 0.29 (offense) and 0.06 (defense) of a planted 0.50 difference. Under defensive head coaches the offense reads 0.39 "coordinator-called", short of the 0.70 asked | strong (as a limit of this data) | Both sides |
 | F2046 | The coordinator blitz card adds nothing that counts to the forecast of a team's yards | +0.26% of squared error (-0.07 to +0.63) | suggestive | Next game, 2019-2024 |
 
+## The review (the build chat, 2026-12-31, after the score)
+
+**I892 no longer holds, by a hair.** The staff table names Vic Fangio as Miami's 2022 defensive coordinator; it was Josh Boyer (the table's own end-of-season column says so, and Fangio came in 2023). With that one row corrected (`review_staff_fix.py`), the card beats the team's last season by +11.4% (0.1 to 20.5) but the head coach's by +12.9% (**-0.6** to 23.1), and the rule needs both above zero. It is the only defensive row from 2006 to 2024 where the opening and final names disagree with no change marked. The saved outputs and every number outside this section use the uncorrected table.
+
+What the gain means is also narrower than "the coordinator brings his blitz with him" (`review_checks.py`, uncorrected table; the corrected one reads the same within 4 points except where noted below):
+
+| Forecast of next season's blitz rate | All (160) | Coordinator stayed (112) | New coordinator (48) |
+|---|---|---|---|
+| Coordinator card over the team's last season | +11% (1 to 19) | +6% (0 to 12) | +16% (0 to 27) |
+| **No card: only trust last season less when the coordinator is new** | +5% (-2 to +11) | -6% (-11 to -1) | **+16% (6 to 24)** |
+| Coordinator card over that simple rule | +6% (-3 to +14) | +11% (6 to 17) | 0% (-18 to +14) |
+| The league's average over the team's last season | -28% | -81% | **+23% (6 to 35)** |
+
+- **After a change, the gain is forgetting the old coordinator, not knowing the new one.** The team's last season is then worse than the league's average, and the fitted card gives it a smaller weight. The card adds nothing beyond that.
+- **Whether a coordinator brings his blitz rate to a new team can't be told:** 18 cases on 2019-2024, card over the simple rule +2% (-36 to +21).
+- **When he stays, his own several seasons beat last season alone by about 6%** (4%, -2 to +11, with Miami corrected)**.** The simple rule loses there, because its slope for coordinators who stayed is fit on few early seasons.
+
 ## The habit shares (description only)
 
 One fit over all seasons, the coordinator's share from 0 to 1, 80% interval. All labelled **no signal**; 214 offensive and 237 defensive unit-seasons are testable, 295 and 287 are not (a man has no history elsewhere).
@@ -81,7 +98,7 @@ R3's offense share sits below its band, but R3 failed the gate, so it is still "
 
 | Idea | Result |
 |---|---|
-| I892, blitz rate belongs to the coordinator | **Held** as worded (F2041), with F2042 beside it |
+| I892, blitz rate belongs to the coordinator | Held as run (F2041); **just misses** with Miami 2022 corrected (the review) |
 | I893, coordinator's share smaller under offensive head coaches | The sign matches (0.00 against 0.21), so the written rule is met. **Not to be leaned on:** 18 and 4 unit-seasons, from a rung that failed its gate |
 | I894, offense carries less through a new head coach | **Held** (F2043) |
 | Yardstick read of the blitz card | Doesn't count (F2046), as expected. Report only |
@@ -147,5 +164,5 @@ As in the brief. Added: **coordinator blitz card:** the defensive coordinator's 
 
 ## Open questions for the CEO
 
-1. **Should the defensive coach card forecast blitz rate from the coordinator's seasons?** The brief's rule (re-key only on a strong label) says no. The blitz-rate result alone says it would help. My lean: try it in coaching-choices for blitz only, with the team-continuity split first.
+1. **Should the defensive coach card forecast blitz rate from the coordinator's seasons?** The brief's rule (re-key only on a strong label) says no. The blitz-rate result alone says it would help. The review's answer: no. After a change the card adds nothing over simply forgetting last season; test that simpler rule instead (I2122).
 2. **Is a version two worth it,** with the changed share and the hand list of known play-callers (I895)?

@@ -1452,8 +1452,8 @@ projects:
       interval: 80% per share and per forecast; once a season
       cadence: retrospective
       known_at: "March after the season"
-      model: "no champion: no rung beat the unit's own last season on calls (offense +0.7%, defense +1.1%, 2019-2024). The coordinator blitz card beats the team's last season by 11% (F2041), not saved as an output"
-      how_to_use: "Every habit share is labelled no signal; don't read one as a finding. No coach card is re-keyed. F2041 is a lead for a later build"
+      model: "no champion: no rung beat the unit's own last season on calls (offense +0.7%, defense +1.1%, 2019-2024). The coordinator blitz card beats the team's last season by 11% (F2041) but ties the head coach's once Miami 2022 is corrected; not saved as an output"
+      how_to_use: "Every habit share is labelled no signal; don't read one as a finding. No coach card is re-keyed. the staff table's Miami 2022 defensive coordinator is wrong (Fangio, should be Boyer), so rerun before use"
       feeds: nothing yet
 
   - id: play-caller-v2

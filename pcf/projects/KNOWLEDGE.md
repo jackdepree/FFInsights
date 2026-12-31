@@ -750,7 +750,7 @@ Whose habits a unit follows, head coach or coordinator ([`RESULTS.md`](play-call
 | Id | Finding | Strength | Where |
 |---|---|---|---|
 | `play-caller#F2040` | A blend of the two men's histories ties the unit's own last season on its calls (offense +0.7%, defense +1.1%; low power) | weak (a tie) | [`RESULTS.md`](play-caller/RESULTS.md) |
-| `play-caller#F2041` | A defense's blitz rate is better forecast from its coordinator's earlier seasons than from the team's last season (+11%, 1 to 19) | suggestive | [`RESULTS.md`](play-caller/RESULTS.md) |
+| `play-caller#F2041` | A defense's blitz rate is better forecast from its coordinator's earlier seasons than from the team's last season (+11%, 0 to 20 with Miami 2022 corrected; ties the head coach's); after a change the whole gain is dropping the old coordinator's number, not knowing the new one's | suggestive | [`RESULTS.md`](play-caller/RESULTS.md) |
 | `play-caller#F2042` | Cut to the coordinator's other teams, F2041 ties (+5%, -1 to +11) | suggestive | [`RESULTS.md`](play-caller/RESULTS.md) |
 | `play-caller#F2043` | An offense's pass rate over expected carries less through a new head coach (r 0.14) than a new OC (0.53) | suggestive, goes together | [`RESULTS.md`](play-caller/RESULTS.md) |
 | `play-caller#F2044` | A share made from two fitted weights can't be labelled: fake coaches give 0 to 1 | strong (method) | [`RESULTS.md`](play-caller/RESULTS.md) |
