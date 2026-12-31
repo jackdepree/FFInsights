@@ -1,0 +1,6 @@
+442221 dropbacks, 455 men, seasons 2019-2024; points of pressure per spread of the rating gap
+  v4            a true 0.9 a spread found 100%, nothing planted 4%
+  plain         a true 0.9 a spread found 100%, nothing planted 4%; a true gap over v4 of +0.1 found 70%, +0.2 found 99%, +0.4 found 100%
+  press         a true 0.9 a spread found 100%, nothing planted 4%; a true gap over v4 of +0.1 found 35%, +0.2 found 81%, +0.4 found 100%
+  press_n       a true 0.9 a spread found 100%, nothing planted 5%; a true gap over v4 of +0.1 found 34%, +0.2 found 82%, +0.4 found 100%
+  press_n_hold  a true 0.9 a spread found 100%, nothing planted 4%; a true gap over v4 of +0.1 found 33%, +0.2 found 81%, +0.4 found 100%
