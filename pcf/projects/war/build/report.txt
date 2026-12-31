@@ -11,7 +11,7 @@ read 2024
 ratings fit
 unit-games 8,444
 
-== the ladder at the weekly gate (rung 0: VOE's projection over last value and season to date) ==
+== the ladder at the weekly gate (rung 0: the base over last value and season to date) ==
   rung0_voe (n 8,444): partial r +0.044 (90% +0.027 to +0.068) -> PASSES; test 2020-24 +0.065 (90% +0.039 to +0.101); earlier 2017-19 +0.023 (90% -0.003 to +0.069)
     by season 2017 +0.013, 2018 -0.010, 2019 +0.033, 2020 +0.065, 2021 +0.123, 2022 +0.063, 2023 +0.116, 2024 +0.019
     walk-forward squared error removed +0.213% (90% +0.029 to +0.381)
@@ -62,7 +62,7 @@ unit-games 8,444
 
 shipped columns: ['uv0', 'std', 'Pv', 'Pg', 'P820', 'Pgu', 'qb']
 
-== the shipped forecast against VOE's alone (walk-forward, 2018-2024) ==
+== shipped forecast against uv0 + std + Pv (walk-forward, 2018-2024) ==
   gate WAR: squared error +0.299% lower (90% -0.038 to +0.648); mean absolute error 0.1606 -> 0.1604 EPA a play
   + rushers: squared error +0.429% lower (90% +0.035 to +0.833); mean absolute error 0.1606 -> 0.1603 EPA a play
   shipped: squared error +0.947% lower (90% +0.471 to +1.398); mean absolute error 0.1606 -> 0.1600 EPA a play
@@ -78,8 +78,8 @@ shipped columns: ['uv0', 'std', 'Pv', 'Pg', 'P820', 'Pgu', 'qb']
   I823 snapshot check: share of lineup weight with no contract signed by last season: 2017 12.6%, 2018 10.3%, 2019 10.1%, 2020 9.5%, 2021 9.2%, 2022 9.9%, 2023 9.0%, 2024 9.1%
     -> passes
   i823_contracts (n 8,444): partial r +0.039 (90% +0.022 to +0.056) -> PASSES; test 2020-24 +0.054 (90% +0.034 to +0.074); earlier 2017-19 +0.032 (90% +0.000 to +0.061)
-    by season 2017 +0.048, 2018 +0.014, 2019 +0.035, 2020 +0.062, 2021 +0.080, 2022 +0.068, 2023 +0.044, 2024 +0.044
-    walk-forward squared error removed +0.160% (90% -0.071 to +0.386)
+    by season 2017 +0.048, 2018 +0.014, 2019 +0.035, 2020 +0.063, 2021 +0.080, 2022 +0.068, 2023 +0.044, 2024 +0.044
+    walk-forward squared error removed +0.161% (90% -0.068 to +0.385)
   i809_leverage (n 8,444): partial r +0.001 (90% -0.017 to +0.019) -> fails; test 2020-24 -0.000 (90% -0.023 to +0.025); earlier 2017-19 +0.001 (90% -0.030 to +0.029)
     by season 2017 -0.013, 2018 +0.037, 2019 -0.028, 2020 -0.020, 2021 -0.011, 2022 +0.027, 2023 -0.009, 2024 +0.013
     walk-forward squared error removed +0.024% (90% -0.063 to +0.145)
@@ -164,16 +164,16 @@ shape: (9, 6)
   player values: a back's targets count 0.5 of the play beside his runs, the passer 0.5 on them (30,632 targets)
 
 == the contract as a skill prior (thin histories: grade under 0.5; forecast seasons 2020-2024) ==
-  against plain: squared error -4.68% lower (90% -7.96 to -1.36); 4,423 player-seasons, 1,975 players
-  against intercept: squared error -0.73% lower (90% -2.59 to +0.93); 4,423 player-seasons, 1,975 players
+  against plain: squared error -4.67% lower (90% -7.96 to -1.35); 4,423 player-seasons, 1,975 players
+  against intercept: squared error -0.73% lower (90% -2.59 to +0.95); 4,423 player-seasons, 1,975 players
   (the intercept alone against plain: -3.92%)
-    2020: against plain -5.97%, against intercept +1.44% (914)
-    2021: against plain -4.30%, against intercept -0.37% (912)
-    2022: against plain +4.83%, against intercept +5.25% (817)
-    2023: against plain -1.46%, against intercept -1.45% (866)
-    2024: against plain -11.97%, against intercept -4.49% (914)
-  (reported) full histories, grade 0.5+: against plain +0.77% (1,343)
-  (after the fact, not the rule) by group, against plain / against intercept: DB -0.1%/+0.0% (951), DL +0.0%/+0.0% (959), LB -0.1%/+0.1% (708), OL +0.5%/+0.1% (289), QB -15.7%/-2.9% (81), RB -3.9%/+0.0% (384), TE -1.4%/-1.4% (372), WR +0.8%/+0.4% (679)
+    2020: against plain -5.94%, against intercept +1.47% (914)
+    2021: against plain -4.31%, against intercept -0.38% (912)
+    2022: against plain +4.90%, against intercept +5.32% (817)
+    2023: against plain -1.47%, against intercept -1.46% (866)
+    2024: against plain -11.99%, against intercept -4.51% (914)
+  (reported) full histories, grade 0.5+: against plain +0.76% (1,343)
+  (after the fact, not the rule) by group, against plain / against intercept: DB -0.1%/+0.0% (951), DL +0.0%/+0.0% (959), LB -0.1%/+0.1% (708), OL +0.5%/+0.1% (289), QB -15.7%/-2.9% (81), RB -3.9%/+0.0% (384), TE -1.4%/-1.3% (372), WR +0.8%/+0.4% (679)
   -> next season's rates and ranges use the plain prior
   next-season rate ranges (5,766 pairs 2019-2024): q10-q90 holds 78.7%, above q50 50.4% -> passes
 shape: (13, 6)
@@ -224,7 +224,7 @@ shape: (13, 6)
   sized nearer 1 by (net of the placebo): +0.27 (90% -0.22 to +0.65) -> fails
   (reported) the sized sum as one gate column, 2018-2024: partial r +0.078 (90% +0.056 to +0.100); gate WAR's column on the same games: +0.075 (90% +0.053 to +0.094)
   points a win costs (team-seasons before 2024): 35.9
-  2024 board: 1157 players with 200+ plays, 155 where WAR and VOE disagree by 40+ percentile points
+  2024 board: 1157 players with 200+ plays (flags: war.split)
   top 15 by forward value:
 shape: (15, 11)
 ┌──────────────────┬─────┬──────┬──────┬─────────────┬────────────┬─────────┬───────┬───────────┬──────────┬──────────┐
@@ -232,19 +232,19 @@ shape: (15, 11)
 │ ---              ┆ --- ┆ ---  ┆ ---  ┆ ---         ┆ ---        ┆ ---     ┆ ---   ┆ ---       ┆ ---      ┆ ---      │
 │ str              ┆ str ┆ str  ┆ u32  ┆ f64         ┆ f64        ┆ f64     ┆ f64   ┆ f64       ┆ f64      ┆ f64      │
 ╞══════════════════╪═════╪══════╪══════╪═════════════╪════════════╪═════════╪═══════╪═══════════╪══════════╪══════════╡
-│ Lamar Jackson    ┆ QB  ┆ BAL  ┆ 1003 ┆ 1.46        ┆ 5.73       ┆ 4.20    ┆ 0.66  ┆ 0.11      ┆ 0.04     ┆ 0.23     │
-│ Jared Goff       ┆ QB  ┆ DET  ┆ 1066 ┆ 1.39        ┆ 5.47       ┆ 3.89    ┆ 0.69  ┆ 0.10      ┆ 0.04     ┆ 0.22     │
+│ Lamar Jackson    ┆ QB  ┆ BAL  ┆ 1003 ┆ 1.46        ┆ 5.73       ┆ 2.48    ┆ 0.66  ┆ 0.11      ┆ 0.04     ┆ 0.23     │
+│ Jared Goff       ┆ QB  ┆ DET  ┆ 1066 ┆ 1.39        ┆ 5.47       ┆ 2.14    ┆ 0.69  ┆ 0.10      ┆ 0.04     ┆ 0.22     │
 │ Zach Allen       ┆ DL  ┆ DEN  ┆ 905  ┆ 1.21        ┆ 1.22       ┆ 0.47    ┆ 0.53  ┆ 0.00      ┆ 0.00     ┆ 0.01     │
-│ Joe Burrow       ┆ QB  ┆ CIN  ┆ 1063 ┆ 1.15        ┆ 4.52       ┆ 1.43    ┆ 0.74  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
+│ Joe Burrow       ┆ QB  ┆ CIN  ┆ 1063 ┆ 1.15        ┆ 4.52       ┆ 0.93    ┆ 0.74  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
 │ T.J. Watt        ┆ LB  ┆ PIT  ┆ 885  ┆ 1.14        ┆ 1.08       ┆ 0.51    ┆ 0.46  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
-│ Derrick Henry    ┆ RB  ┆ BAL  ┆ 604  ┆ 1.10        ┆ 2.69       ┆ 1.16    ┆ 0.49  ┆ 0.08      ┆ 0.03     ┆ 0.13     │
-│ Saquon Barkley   ┆ RB  ┆ PHI  ┆ 771  ┆ 1.10        ┆ 2.68       ┆ 0.17    ┆ 0.52  ┆ 0.06      ┆ 0.02     ┆ 0.12     │
-│ Josh Allen       ┆ QB  ┆ BUF  ┆ 899  ┆ 1.09        ┆ 4.29       ┆ 4.13    ┆ 0.66  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
-│ Baker Mayfield   ┆ QB  ┆ TB   ┆ 1066 ┆ 1.07        ┆ 4.19       ┆ 1.48    ┆ 0.71  ┆ 0.08      ┆ 0.01     ┆ 0.19     │
-│ Jahmyr Gibbs     ┆ RB  ┆ DET  ┆ 620  ┆ 0.98        ┆ 2.39       ┆ 0.91    ┆ 0.46  ┆ 0.06      ┆ 0.02     ┆ 0.12     │
-│ George Kittle    ┆ TE  ┆ SF   ┆ 765  ┆ 0.97        ┆ 1.51       ┆ 1.91    ┆ 0.35  ┆ 0.03      ┆ -0.00    ┆ 0.06     │
-│ Brock Purdy      ┆ QB  ┆ SF   ┆ 886  ┆ 0.90        ┆ 3.52       ┆ 2.55    ┆ 0.66  ┆ 0.07      ┆ 0.00     ┆ 0.18     │
-│ Patrick Mahomes  ┆ QB  ┆ KC   ┆ 1027 ┆ 0.89        ┆ 3.47       ┆ 1.92    ┆ 0.71  ┆ 0.06      ┆ -0.01    ┆ 0.18     │
+│ Derrick Henry    ┆ RB  ┆ BAL  ┆ 604  ┆ 1.10        ┆ 2.69       ┆ 0.66    ┆ 0.49  ┆ 0.08      ┆ 0.03     ┆ 0.13     │
+│ Saquon Barkley   ┆ RB  ┆ PHI  ┆ 771  ┆ 1.10        ┆ 2.68       ┆ 0.11    ┆ 0.52  ┆ 0.06      ┆ 0.02     ┆ 0.12     │
+│ Josh Allen       ┆ QB  ┆ BUF  ┆ 899  ┆ 1.09        ┆ 4.29       ┆ 2.20    ┆ 0.66  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
+│ Baker Mayfield   ┆ QB  ┆ TB   ┆ 1066 ┆ 1.07        ┆ 4.19       ┆ 0.91    ┆ 0.71  ┆ 0.08      ┆ 0.01     ┆ 0.19     │
+│ Jahmyr Gibbs     ┆ RB  ┆ DET  ┆ 620  ┆ 0.98        ┆ 2.39       ┆ 0.65    ┆ 0.46  ┆ 0.06      ┆ 0.02     ┆ 0.12     │
+│ George Kittle    ┆ TE  ┆ SF   ┆ 765  ┆ 0.97        ┆ 1.51       ┆ 1.12    ┆ 0.35  ┆ 0.03      ┆ -0.00    ┆ 0.06     │
+│ Brock Purdy      ┆ QB  ┆ SF   ┆ 886  ┆ 0.90        ┆ 3.52       ┆ 1.66    ┆ 0.66  ┆ 0.07      ┆ 0.00     ┆ 0.18     │
+│ Patrick Mahomes  ┆ QB  ┆ KC   ┆ 1027 ┆ 0.89        ┆ 3.47       ┆ 1.03    ┆ 0.71  ┆ 0.06      ┆ -0.01    ┆ 0.18     │
 │ Nik Bonitto      ┆ LB  ┆ DEN  ┆ 667  ┆ 0.88        ┆ 0.85       ┆ 0.49    ┆ 0.39  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
 │ Trey Hendrickson ┆ DL  ┆ CIN  ┆ 783  ┆ 0.88        ┆ 0.88       ┆ 0.63    ┆ 0.50  ┆ -0.00     ┆ -0.00    ┆ 0.00     │
 └──────────────────┴─────┴──────┴──────┴─────────────┴────────────┴─────────┴───────┴───────────┴──────────┴──────────┘
@@ -255,15 +255,15 @@ shape: (10, 11)
 │ ---             ┆ --- ┆ ---  ┆ ---  ┆ ---         ┆ ---        ┆ ---     ┆ ---   ┆ ---       ┆ ---      ┆ ---      │
 │ str             ┆ str ┆ str  ┆ u32  ┆ f64         ┆ f64        ┆ f64     ┆ f64   ┆ f64       ┆ f64      ┆ f64      │
 ╞═════════════════╪═════╪══════╪══════╪═════════════╪════════════╪═════════╪═══════╪═══════════╪══════════╪══════════╡
-│ Lamar Jackson   ┆ QB  ┆ BAL  ┆ 1003 ┆ 1.46        ┆ 5.73       ┆ 4.20    ┆ 0.66  ┆ 0.11      ┆ 0.04     ┆ 0.23     │
-│ Jared Goff      ┆ QB  ┆ DET  ┆ 1066 ┆ 1.39        ┆ 5.47       ┆ 3.89    ┆ 0.69  ┆ 0.10      ┆ 0.04     ┆ 0.22     │
-│ Joe Burrow      ┆ QB  ┆ CIN  ┆ 1063 ┆ 1.15        ┆ 4.52       ┆ 1.43    ┆ 0.74  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
-│ Josh Allen      ┆ QB  ┆ BUF  ┆ 899  ┆ 1.09        ┆ 4.29       ┆ 4.13    ┆ 0.66  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
-│ Baker Mayfield  ┆ QB  ┆ TB   ┆ 1066 ┆ 1.07        ┆ 4.19       ┆ 1.48    ┆ 0.71  ┆ 0.08      ┆ 0.01     ┆ 0.19     │
-│ Brock Purdy     ┆ QB  ┆ SF   ┆ 886  ┆ 0.90        ┆ 3.52       ┆ 2.55    ┆ 0.66  ┆ 0.07      ┆ 0.00     ┆ 0.18     │
-│ Patrick Mahomes ┆ QB  ┆ KC   ┆ 1027 ┆ 0.89        ┆ 3.47       ┆ 1.92    ┆ 0.71  ┆ 0.06      ┆ -0.01    ┆ 0.18     │
-│ Justin Herbert  ┆ QB  ┆ LAC  ┆ 969  ┆ 0.86        ┆ 3.39       ┆ 1.03    ┆ 0.68  ┆ 0.06      ┆ -0.01    ┆ 0.18     │
-│ Tua Tagovailoa  ┆ QB  ┆ MIA  ┆ 673  ┆ 0.76        ┆ 2.96       ┆ 2.46    ┆ 0.62  ┆ 0.08      ┆ 0.01     ┆ 0.19     │
+│ Lamar Jackson   ┆ QB  ┆ BAL  ┆ 1003 ┆ 1.46        ┆ 5.73       ┆ 2.48    ┆ 0.66  ┆ 0.11      ┆ 0.04     ┆ 0.23     │
+│ Jared Goff      ┆ QB  ┆ DET  ┆ 1066 ┆ 1.39        ┆ 5.47       ┆ 2.14    ┆ 0.69  ┆ 0.10      ┆ 0.04     ┆ 0.22     │
+│ Joe Burrow      ┆ QB  ┆ CIN  ┆ 1063 ┆ 1.15        ┆ 4.52       ┆ 0.93    ┆ 0.74  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
+│ Josh Allen      ┆ QB  ┆ BUF  ┆ 899  ┆ 1.09        ┆ 4.29       ┆ 2.20    ┆ 0.66  ┆ 0.09      ┆ 0.02     ┆ 0.20     │
+│ Baker Mayfield  ┆ QB  ┆ TB   ┆ 1066 ┆ 1.07        ┆ 4.19       ┆ 0.91    ┆ 0.71  ┆ 0.08      ┆ 0.01     ┆ 0.19     │
+│ Brock Purdy     ┆ QB  ┆ SF   ┆ 886  ┆ 0.90        ┆ 3.52       ┆ 1.66    ┆ 0.66  ┆ 0.07      ┆ 0.00     ┆ 0.18     │
+│ Patrick Mahomes ┆ QB  ┆ KC   ┆ 1027 ┆ 0.89        ┆ 3.47       ┆ 1.03    ┆ 0.71  ┆ 0.06      ┆ -0.01    ┆ 0.18     │
+│ Justin Herbert  ┆ QB  ┆ LAC  ┆ 969  ┆ 0.86        ┆ 3.39       ┆ 0.59    ┆ 0.68  ┆ 0.06      ┆ -0.01    ┆ 0.18     │
+│ Tua Tagovailoa  ┆ QB  ┆ MIA  ┆ 673  ┆ 0.76        ┆ 2.96       ┆ 1.26    ┆ 0.62  ┆ 0.08      ┆ 0.01     ┆ 0.19     │
 │ Jayden Daniels  ┆ QB  ┆ WAS  ┆ 995  ┆ 0.72        ┆ 2.82       ┆ 0.84    ┆ 0.68  ┆ 0.05      ┆ -0.02    ┆ 0.16     │
 └─────────────────┴─────┴──────┴──────┴─────────────┴────────────┴─────────┴───────┴───────────┴──────────┴──────────┘
   top 8 DL by forward value:
@@ -330,37 +330,6 @@ shape: (8, 11)
 │ Kevin Zeitler    ┆ OL  ┆ DET  ┆ 1005 ┆ 0.41        ┆ 0.33       ┆ 0.00    ┆ 0.76  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
 │ Dion Dawkins     ┆ OL  ┆ BUF  ┆ 896  ┆ 0.40        ┆ 0.32       ┆ 0.00    ┆ 0.73  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
 └──────────────────┴─────┴──────┴──────┴─────────────┴────────────┴─────────┴───────┴───────────┴──────────┴──────────┘
-  the biggest disagreements (WAR above VOE, then below):
-shape: (8, 11)
-┌─────────────────┬─────┬──────┬──────┬─────────────┬────────────┬─────────┬───────┬───────────┬──────────┬──────────┐
-│ name            ┆ grp ┆ team ┆ n    ┆ war_forward ┆ war_season ┆ voe_war ┆ grade ┆ next_rate ┆ next_q10 ┆ next_q90 │
-│ ---             ┆ --- ┆ ---  ┆ ---  ┆ ---         ┆ ---        ┆ ---     ┆ ---   ┆ ---       ┆ ---      ┆ ---      │
-│ str             ┆ str ┆ str  ┆ u32  ┆ f64         ┆ f64        ┆ f64     ┆ f64   ┆ f64       ┆ f64      ┆ f64      │
-╞═════════════════╪═════╪══════╪══════╪═════════════╪════════════╪═════════╪═══════╪═══════════╪══════════╪══════════╡
-│ P.J. Locke      ┆ DB  ┆ DEN  ┆ 932  ┆ 0.30        ┆ 0.36       ┆ -0.26   ┆ 0.45  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
-│ Penei Sewell    ┆ OL  ┆ DET  ┆ 1095 ┆ 0.42        ┆ 0.34       ┆ -0.00   ┆ 0.77  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
-│ Jordan Poyer    ┆ DB  ┆ MIA  ┆ 903  ┆ 0.19        ┆ 0.23       ┆ -0.21   ┆ 0.44  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
-│ Taylor Decker   ┆ OL  ┆ DET  ┆ 856  ┆ 0.35        ┆ 0.28       ┆ -0.00   ┆ 0.72  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
-│ Ben Bredeson    ┆ OL  ┆ TB   ┆ 1069 ┆ 0.35        ┆ 0.28       ┆ -0.00   ┆ 0.77  ┆ 0.01      ┆ 0.00     ┆ 0.01     │
-│ Malik Hooker    ┆ DB  ┆ DAL  ┆ 995  ┆ 0.17        ┆ 0.20       ┆ -0.06   ┆ 0.47  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
-│ Joey Porter Jr. ┆ DB  ┆ PIT  ┆ 912  ┆ 0.20        ┆ 0.24       ┆ -0.03   ┆ 0.45  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
-│ Bryan Cook      ┆ DB  ┆ KC   ┆ 916  ┆ 0.12        ┆ 0.14       ┆ -0.09   ┆ 0.45  ┆ 0.00      ┆ -0.00    ┆ 0.01     │
-└─────────────────┴─────┴──────┴──────┴─────────────┴────────────┴─────────┴───────┴───────────┴──────────┴──────────┘
-shape: (8, 11)
-┌────────────────────┬─────┬──────┬──────┬─────────────┬────────────┬─────────┬───────┬───────────┬──────────┬──────────┐
-│ name               ┆ grp ┆ team ┆ n    ┆ war_forward ┆ war_season ┆ voe_war ┆ grade ┆ next_rate ┆ next_q10 ┆ next_q90 │
-│ ---                ┆ --- ┆ ---  ┆ ---  ┆ ---         ┆ ---        ┆ ---     ┆ ---   ┆ ---       ┆ ---      ┆ ---      │
-│ str                ┆ str ┆ str  ┆ u32  ┆ f64         ┆ f64        ┆ f64     ┆ f64   ┆ f64       ┆ f64      ┆ f64      │
-╞════════════════════╪═════╪══════╪══════╪═════════════╪════════════╪═════════╪═══════╪═══════════╪══════════╪══════════╡
-│ Mike Jackson       ┆ DB  ┆ CAR  ┆ 1118 ┆ -0.24       ┆ -0.29      ┆ 0.35    ┆ 0.50  ┆ -0.01     ┆ -0.01    ┆ -0.00    │
-│ Kerby Joseph       ┆ DB  ┆ DET  ┆ 999  ┆ -0.05       ┆ -0.06      ┆ 0.36    ┆ 0.47  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-│ Amani Hooker       ┆ DB  ┆ TEN  ┆ 798  ┆ -0.06       ┆ -0.07      ┆ 0.30    ┆ 0.41  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-│ Jaycee Horn        ┆ DB  ┆ CAR  ┆ 963  ┆ -0.04       ┆ -0.05      ┆ 0.27    ┆ 0.46  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-│ Renardo Green      ┆ DB  ┆ SF   ┆ 648  ┆ -0.03       ┆ -0.04      ┆ 0.22    ┆ 0.37  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-│ Christian Gonzalez ┆ DB  ┆ NE   ┆ 919  ┆ -0.04       ┆ -0.05      ┆ 0.16    ┆ 0.45  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-│ Derek Stingley Jr. ┆ DB  ┆ HOU  ┆ 960  ┆ -0.00       ┆ -0.01      ┆ 0.46    ┆ 0.46  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-│ Derwin James       ┆ DB  ┆ LAC  ┆ 924  ┆ -0.02       ┆ -0.03      ┆ 0.20    ┆ 0.45  ┆ -0.00     ┆ -0.01    ┆ 0.00     │
-└────────────────────┴─────┴──────┴──────┴─────────────┴────────────┴─────────┴───────┴───────────┴──────────┴──────────┘
   spread of forward value by group (sd of wins): QB 0.45, RB 0.27, TE 0.23, LB 0.22, DL 0.20, OL 0.15, DB 0.07, WR 0.04
   special teams gut check (points over expected, from their own kicks):
 shape: (8, 6)
@@ -388,15 +357,15 @@ shape: (8, 6)
     DL: 0.04, 0.20, 0.20, 0.11
     LB: 0.07, 0.21, 0.22, 0.11
     OL: 0.12, 0.12, 0.15, 0.00
-    QB: 1.76, 1.76, 0.45, 1.50
-    RB: 0.65, 0.65, 0.27, 0.44
-    TE: 0.36, 0.36, 0.23, 0.36
-    WR: 0.51, 0.51, 0.04, 0.58
+    QB: 1.76, 1.76, 0.45, 0.91
+    RB: 0.65, 0.65, 0.27, 0.27
+    TE: 0.36, 0.36, 0.23, 0.22
+    WR: 0.51, 0.51, 0.04, 0.34
   groups (not OL) whose forward spread is over twice VOE's: none
   OL: share of the war_forward spread between teams 73% (teams shuffled, 95th percentile 20%)
-  DL: share of the war_forward spread between teams 14% (teams shuffled, 95th percentile 21%)
+  DL: share of the war_forward spread between teams 14% (teams shuffled, 95th percentile 20%)
   OL: share of the war_season spread between teams 73% (teams shuffled, 95th percentile 20%)
-  DL: share of the war_season spread between teams 14% (teams shuffled, 95th percentile 21%)
+  DL: share of the war_season spread between teams 14% (teams shuffled, 95th percentile 20%)
 
 == stabilization (share of a rating expected to hold) ==
 shape: (9, 6)
@@ -416,4 +385,4 @@ shape: (9, 6)
 │ 2024   ┆ hits ┆ 0.478869 ┆ 146.117394 ┆ 159.012975  ┆ 3139  │
 └────────┴──────┴──────────┴────────────┴─────────────┴───────┘
 
-outputs: history 15,976 rows, units 7,420 rows, run 2793e2786d7645f1a76142f18ca3629c
+outputs: history 15,976 rows, units 7,420 rows, run no-log

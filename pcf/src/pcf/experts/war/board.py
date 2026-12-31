@@ -75,6 +75,22 @@ def ratings_table(
     return x.join(v, on=["pid", "season", "side"], how="left").drop("k")
 
 
+FLAG_GAP = 0.4  # percentile points within the position group
+
+
+def flags(board: pl.DataFrame) -> pl.DataFrame:
+    """`disagree`: his percentile by `war_season` within his group less his percentile by `voe_war`;
+    `flag`: 40+ points apart. Run it on the FINAL `war_season` (decision 0150). Both values are read
+    at the board's three printed decimals, so the flags can be recomputed from the file."""
+    pct = {
+        k: c(k).round(3).rank("average").over("grp") / pl.len().over("grp")
+        for k in ("war_season", "voe_war")
+    }
+    x = board.with_columns(disagree=pct["war_season"] - pct["voe_war"])
+    # rounded, so exactly 40 points (0.39999999999999997 in floats) counts
+    return x.with_columns(flag=c("disagree").abs().round(9) >= FLAG_GAP)
+
+
 PRIORS = ("plain", "intercept", "contract")
 
 

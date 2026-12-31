@@ -285,6 +285,37 @@ def voe(f_voe: pl.DataFrame, m: pl.DataFrame, raw: bool = False) -> pl.DataFrame
     return x.select(*KEYS, "v", "n", "grp") if raw else centre(x, "v").select(*KEYS, "v")
 
 
+# The play each of VOE's offense jobs is a chance on: job -> (play_type, the play's id column).
+JOB_PLAYS = {
+    "qb": ("pass", "passer_player_id"),
+    "receiver": ("pass", "receiver_player_id"),
+    "back": ("run", "rusher_player_id"),
+}
+
+
+def season_chances(f_voe: pl.DataFrame, plays: pl.DataFrame) -> pl.DataFrame:
+    """`f_voe` with the offense jobs' `chances` counted from this season's plays. VOE saves them
+    pooled over three seasons (at 1, 0.5 and 0.25), which is right for its rate and wrong as a
+    count of plays. Defense jobs aren't pooled, so theirs stay."""
+    now = pl.concat(
+        [
+            plays.filter((c("play_type") == kind) & c(who).is_not_null())
+            .group_by(gsis_id=c(who), season=c("season").cast(pl.Int32))
+            .agg(now=pl.len())
+            .with_columns(job=pl.lit(job))
+            for job, (kind, who) in JOB_PLAYS.items()
+        ]
+    )
+    x = f_voe.with_columns(c("season").cast(pl.Int32)).join(
+        now, on=["gsis_id", "season", "job"], how="left", maintain_order="left"
+    )
+    return x.with_columns(
+        chances=pl.when(c("job").is_in(list(JOB_PLAYS)))
+        .then(c("now").fill_null(0).cast(pl.Float64))
+        .otherwise(c("chances"))
+    ).drop("now")
+
+
 # ---------------------------------------------------------------- the stabilization point
 def halves(
     plays: pl.DataFrame, on: pl.DataFrame, m: pl.DataFrame, seasons, min_half: int = 30
