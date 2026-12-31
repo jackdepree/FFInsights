@@ -1,0 +1,57 @@
+
+== planted: 100 simulations ==
+held  c3-plain     mean gain +0.086  mean interval above 0 0.86  below 0 0.00  all four above 0.03  3+ above 0.18  a column above 0.44  any column below 0.02
+held  c4-plain     mean gain +0.109  mean interval above 0 0.82  below 0 0.00  all four above 0.00  3+ above 0.18  a column above 0.38  any column below 0.02
+held  c3-road3     mean gain +0.009  mean interval above 0 0.14  below 0 0.01  all four above 0.00  3+ above 0.00  a column above 0.10  any column below 0.12
+held  c4-road3     mean gain +0.032  mean interval above 0 0.24  below 0 0.00  all four above 0.00  3+ above 0.01  a column above 0.13  any column below 0.08
+held  c4-c3        mean gain +0.023  mean interval above 0 0.31  below 0 0.00  all four above 0.00  3+ above 0.00  a column above 0.17  any column below 0.13
+held  c4r3-road3   mean gain +0.038  mean interval above 0 0.43  below 0 0.00  all four above 0.00  3+ above 0.04  a column above 0.21  any column below 0.09
+early c3-plain     mean gain +0.075  mean interval above 0 0.99  below 0 0.00  all four above 0.16  3+ above 0.49  a column above 0.61  any column below 0.00
+early c4-plain     mean gain +0.088  mean interval above 0 0.93  below 0 0.00  all four above 0.04  3+ above 0.29  a column above 0.47  any column below 0.00
+early c3-road3     mean gain +0.001  mean interval above 0 0.08  below 0 0.08  all four above 0.00  3+ above 0.00  a column above 0.07  any column below 0.22
+early c4-road3     mean gain +0.015  mean interval above 0 0.22  below 0 0.02  all four above 0.00  3+ above 0.01  a column above 0.13  any column below 0.14
+early c4-c3        mean gain +0.013  mean interval above 0 0.34  below 0 0.01  all four above 0.00  3+ above 0.01  a column above 0.18  any column below 0.16
+early c4r3-road3   mean gain +0.026  mean interval above 0 0.43  below 0 0.00  all four above 0.00  3+ above 0.04  a column above 0.22  any column below 0.10
+all   c3-plain     mean gain +0.078  mean interval above 0 0.99  below 0 0.00  all four above 0.29  3+ above 0.69  a column above 0.73  any column below 0.00
+all   c4-plain     mean gain +0.093  mean interval above 0 0.96  below 0 0.00  all four above 0.17  3+ above 0.39  a column above 0.58  any column below 0.00
+all   c3-road3     mean gain +0.003  mean interval above 0 0.10  below 0 0.03  all four above 0.00  3+ above 0.00  a column above 0.09  any column below 0.18
+all   c4-road3     mean gain +0.019  mean interval above 0 0.31  below 0 0.01  all four above 0.00  3+ above 0.02  a column above 0.13  any column below 0.11
+all   c4-c3        mean gain +0.016  mean interval above 0 0.43  below 0 0.01  all four above 0.00  3+ above 0.01  a column above 0.21  any column below 0.11
+all   c4r3-road3   mean gain +0.029  mean interval above 0 0.61  below 0 0.00  all four above 0.01  3+ above 0.09  a column above 0.29  any column below 0.03
+weak qb_hit: cleaned beats raw held out 0.11
+weak pd_inc: cleaned beats raw held out 0.08
+weak rec_named_inc: cleaned beats raw held out 0.15
+shuffle: a column passes 0.69, all four 0.22
+crew changes: far share 0.0292, share of sims over 1% 1.00
+tenants closer than strangers: share of columns 1.00
+
+== nothing planted: 100 simulations ==
+held  c3-plain     mean gain -0.005  mean interval above 0 0.04  below 0 0.20  all four above 0.00  3+ above 0.00  a column above 0.06  any column below 0.42
+held  c4-plain     mean gain -0.002  mean interval above 0 0.03  below 0 0.15  all four above 0.00  3+ above 0.00  a column above 0.04  any column below 0.36
+held  c3-road3     mean gain +0.008  mean interval above 0 0.22  below 0 0.01  all four above 0.00  3+ above 0.02  a column above 0.12  any column below 0.09
+held  c4-road3     mean gain +0.011  mean interval above 0 0.19  below 0 0.00  all four above 0.00  3+ above 0.02  a column above 0.14  any column below 0.10
+held  c4-c3        mean gain +0.002  mean interval above 0 0.18  below 0 0.06  all four above 0.00  3+ above 0.00  a column above 0.12  any column below 0.20
+held  c4r3-road3   mean gain -0.001  mean interval above 0 0.02  below 0 0.12  all four above 0.00  3+ above 0.00  a column above 0.04  any column below 0.30
+early c3-plain     mean gain -0.004  mean interval above 0 0.01  below 0 0.27  all four above 0.00  3+ above 0.00  a column above 0.02  any column below 0.43
+early c4-plain     mean gain -0.002  mean interval above 0 0.01  below 0 0.24  all four above 0.00  3+ above 0.00  a column above 0.03  any column below 0.45
+early c3-road3     mean gain +0.006  mean interval above 0 0.21  below 0 0.02  all four above 0.00  3+ above 0.02  a column above 0.13  any column below 0.10
+early c4-road3     mean gain +0.008  mean interval above 0 0.34  below 0 0.00  all four above 0.00  3+ above 0.02  a column above 0.15  any column below 0.05
+early c4-c3        mean gain +0.002  mean interval above 0 0.22  below 0 0.02  all four above 0.00  3+ above 0.01  a column above 0.12  any column below 0.09
+early c4r3-road3   mean gain -0.001  mean interval above 0 0.05  below 0 0.18  all four above 0.00  3+ above 0.00  a column above 0.04  any column below 0.34
+all   c3-plain     mean gain -0.004  mean interval above 0 0.01  below 0 0.38  all four above 0.00  3+ above 0.00  a column above 0.02  any column below 0.48
+all   c4-plain     mean gain -0.002  mean interval above 0 0.00  below 0 0.26  all four above 0.00  3+ above 0.00  a column above 0.04  any column below 0.47
+all   c3-road3     mean gain +0.007  mean interval above 0 0.29  below 0 0.01  all four above 0.00  3+ above 0.02  a column above 0.12  any column below 0.11
+all   c4-road3     mean gain +0.009  mean interval above 0 0.44  below 0 0.00  all four above 0.00  3+ above 0.04  a column above 0.20  any column below 0.05
+all   c4-c3        mean gain +0.002  mean interval above 0 0.24  below 0 0.04  all four above 0.00  3+ above 0.02  a column above 0.15  any column below 0.10
+all   c4r3-road3   mean gain -0.001  mean interval above 0 0.02  below 0 0.17  all four above 0.00  3+ above 0.00  a column above 0.04  any column below 0.37
+weak qb_hit: cleaned beats raw held out 0.04
+weak pd_inc: cleaned beats raw held out 0.04
+weak rec_named_inc: cleaned beats raw held out 0.03
+shuffle: a column passes 0.06, all four 0.00
+crew changes: far share 0.0039, share of sims over 1% 0.00
+tenants closer than strangers: share of columns 0.05
+
+== break table ==
+recorder {'recorder': 0.86, 'recorder, flagged': 0.14}
+football {'football': 1.0}
+none {'football': 0.01, 'no break listed': 0.83, 'recorder': 0.02, 'unclear (loose controls)': 0.14}

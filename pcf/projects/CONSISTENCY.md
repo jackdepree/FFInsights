@@ -938,3 +938,10 @@ Team-season calls over a situation model fit on earlier seasons only, neutral sn
 | Position ambiguity: 1 minus the chance his usage gives his listed position | player | r 0.33 (all), movers 0.33, stayers 0.42 | n/a (a season measure) | consistent |
 | Team offense's position ambiguity, same coordinator | team | r 0.53 (103 pairs; 0.04 after a new coordinator) | n/a | consistent, partly personnel; the spread beyond chance is two team-seasons |
 | Team defense's position ambiguity, same coordinator | team | r 0.28 (117 pairs; 0.19 after a new one) | n/a | repeats a little; teams don't differ more than chance (safeties and corners offset) |
+
+## scorekeeper: a stadium's lean on a charted column (2026-12-31)
+
+| Measure | Level | Season to season (movers, stayers) | Week to week | Verdict |
+|---|---|---|---|---|
+| Lean on run middle, run end, assisted tackles, pass middle | stadium-season | 0.84, 0.81, 0.75, 0.70 (2006-2024) | n/a (a season measure) | a trait of the stadium |
+| Lean on QB hits, passes defensed, receivers named | stadium-season | 0.25, 0.16, 0.28 | n/a | mostly noise |

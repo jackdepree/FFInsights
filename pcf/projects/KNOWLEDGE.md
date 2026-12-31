@@ -774,3 +774,18 @@ Whose habits a unit follows, head coach or coordinator ([`RESULTS.md`](play-call
 
 - **Don't redo:** a small stand-in for VOE (I1598); holding the opponent weight back as S / (S + K) (I1640, F1638: 2020-24 gets worse).
 - **Watch:** check a removed input on the seasons before the test window too; the research script measured only 2020-24.
+
+## scorekeeper v1 (2026-12-31)
+
+| Id | Finding | Strength | Where |
+|---|---|---|---|
+| `scorekeeper#F2000` | A stadium's lean on run location, run end, assisted tackles and pass middle repeats (r 0.70-0.84); QB hits, passes defensed and receivers named barely do | strong | [`RESULTS.md`](scorekeeper/RESULTS.md) |
+| `scorekeeper#F2001` | Cleaned run-to-the-end share carries better to next season's road rate (+0.154 on 2021-24; +0.031, unclear, on 2010-20) | suggestive | [`RESULTS.md`](scorekeeper/RESULTS.md) |
+| `scorekeeper#F2002` | The same for pass-over-the-middle share (+0.100 on 2010-20; +0.044, unclear, on 2021-24) | suggestive | [`RESULTS.md`](scorekeeper/RESULTS.md) |
+| `scorekeeper#F2003` | Cleaned assisted share helped on 2010-20 and hurt on 2021-24, after a league-wide scoring change | suggestive | [`RESULTS.md`](scorekeeper/RESULTS.md) |
+| `scorekeeper#F2004` | A shrinkage model with crew resets predicts the team target worse than the last three seasons' lean | strong | [`RESULTS.md`](scorekeeper/RESULTS.md) |
+| `scorekeeper#F2005` | Road games x3 (the CEO's rule) carries better than the plain rate on the crew-marked columns (+0.051, 0.030 to 0.070, 2010-24); cleaning only ties it, so use the rule | suggestive | [`RESULTS.md`](scorekeeper/RESULTS.md) |
+| `scorekeeper#F2008` | Team run-middle and run-end shares add nothing to next-game rushing yards, raw or cleaned | strong | [`RESULTS.md`](scorekeeper/RESULTS.md) |
+
+- **Don't redo:** rung 4 as built; cleaning QB hits, passes defensed or receivers named for a team-season forecast.
+- **Watch:** its 80% ranges hold only 42-66%; a relative change of an average near zero means nothing.
