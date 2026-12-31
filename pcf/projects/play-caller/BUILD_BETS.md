@@ -39,7 +39,36 @@
 
 ## The power check
 
-Run after this file is committed and before any scored run: see the section added below (`gate.json`, `power` and `blitz_planted`).
+Run 2026-12-31 on fake men only, before any real man was scored (`gate.json`).
+
+**The gate.** R1 passes on both sides. R2 and R3 fail on both sides, each on the planted per-unit difference (planted 0.50; R2 recovered 0.08 on offense and -0.01 on defense, R3 0.29 and 0.06). So R2 and R3 can't ship a share, and "who calls" (R3) is "no signal" on both sides whatever its number. The mid-season detector passes (28 cuts; a planted shift found in 100% of draws, nothing in 5%).
+
+**The fake-men band** (10th to 90th percentile; draws with an undefined share, both weights under 0.05, are left out, as the brief's definition implies):
+
+| Side, rung | Band | Draws undefined |
+|---|---|---|
+| Offense R1 | 0.00 to 1.00 | 62% |
+| Offense R2 | 0.00 to 0.99 | 41% |
+| Offense R3 | 0.52 to 0.63 | 0% |
+| Defense R1 | 0.00 to 1.00 | 33% |
+| Defense R2 | 0.03 to 1.00 | 23% |
+| Defense R3 | 0.43 to 0.66 | 0% |
+
+**What this does to the labels and the primary, said before scoring.** Fake men give weights near zero, and a ratio of two near-zero weights can be anything, so R1's band covers the whole scale. Every share's interval overlaps it. **R1 and R2 can't earn "strong" or "weak" whatever the data say**, so the label part of the primary can't be seen for them; a "no signal" there is not a failure of the football claim. The primary still doesn't pass. The forecast part is testable without the share: R1 against R0 on defense, the 19 shuffled copies and the earlier seasons. I892 stands by itself. The rule stays as written; the R3 band is shown beside it.
+
+**Can the forecast test see the expected effect? No.** A habit of strength s adds s times a fake man's history to the real calls (40 draws each).
+
+| Planted strength | Offense R1 gain | Offense found | Defense R1 gain | Defense found |
+|---|---|---|---|---|
+| 0 | -0.1% | 2% | -1.0% | 2% |
+| 0.1 | +0.1% | 5% | -1.4% | 8% |
+| 0.2 | +0.2% | 10% | +0.0% | 2% |
+| 0.3 | +1.6% | 28% | +1.0% | 2% |
+| 0.45 | +3.8% | 50% | +1.3% | 18% |
+| 0.7 | +8.2% | 85% | +5.0% | 35% |
+| 1.0 | +13.2% | 90% | +9.8% | 57% |
+
+"Found" is the share of draws with the 90% interval above zero (beating the copies changes it by at most 2 points). At the brief's expected sizes (offense +0.4%, defense +0.8%) the test finds the effect about 1 time in 10 on offense and 1 in 40 on defense. **A tie here means "can't tell", not "no".** The I892 card against the team key: a planted 0.2 (gain +0.2%) is found in 8% of draws, 0.4 (gain +4.8%) in 30%; nothing planted, 0%. The cause is the sample: forecasts that use earlier seasons only leave 31 offensive and 43 defensive test unit-seasons.
 
 ## A change to the gate's fake men, made after its first run (no real man scored)
 
