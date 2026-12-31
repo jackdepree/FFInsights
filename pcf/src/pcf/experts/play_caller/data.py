@@ -148,7 +148,11 @@ def staff_table(games: pl.DataFrame, coords: pl.DataFrame) -> pl.DataFrame:
     the role changed mid-season or the season predates the staff table). `coords` is the
     coordinators table."""
     key = lambda x: c(x).map_elements(CD.person, return_dtype=pl.String)  # noqa: E731
-    g = games.group_by("team", "season").agg(hc=c("hc").first(), n_hc=c("hc").n_unique())
+    g = (
+        games.filter(c("team").is_not_null())  # plays with no team in possession
+        .group_by("team", "season")
+        .agg(hc=c("hc").first(), n_hc=c("hc").n_unique())
+    )
     t = coords.filter(c("season") <= LAST).select(
         "team",
         c("season").cast(pl.Int64),
