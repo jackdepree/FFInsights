@@ -19,6 +19,7 @@ import numpy as np
 import polars as pl
 
 from pcf import config
+from pcf.core import tracking
 from pcf.experts.coaching_choices import data as CD
 from pcf.experts.play_caller import blitz as B
 from pcf.experts.play_caller import data as D
@@ -252,9 +253,7 @@ def who_calls(
                          "share": float(share.share[pick].mean()), "q10": q10, "q90": q90}  # fmt: skip
         check = bool(out["ceo_or_jobs"]["share"] >= DHC_CHECK and out["ceo_or_jobs"]["q10"] > hi)
         out["dhc_check"] = check
-    if not g["pass"]:
-        label = "no signal" if overlaps else "weak"
-    elif overlaps:
+    if not g["pass"] or overlaps:  # the brief: a failed gate ships "no signal" at best
         label = "no signal"
     else:
         label = "checked" if check and width <= WIDTH else "weak"
@@ -477,14 +476,7 @@ def run_score(out: Path) -> None:
         gains.append({"unit": "def", "window": "test", "season": s["season"], "comparison": "I892 dc over team",
                       "gain_pct": s["gain"], "n": s["n"]})  # fmt: skip
     summary["I894"] = carry(d)
-    pl.concat(hist).write_parquet(out / "history.parquet")
-    pl.concat(shares).write_parquet(out / "shares.parquet")
-    if who:
-        pl.concat(who).write_parquet(out / "whocalls.parquet")
-    pl.DataFrame(gains).write_parquet(out / "gains.parquet")
-    (out / "summary.json").write_text(
-        json.dumps(summary, indent=1, default=float), encoding="utf-8"
-    )
+    folder = record(out, gate, summary, gains, hist, shares, who)
     say_(
         json.dumps(
             {k: summary[k] for k in ("I892", "I893", "I894", "H262")}, indent=1, default=float
@@ -492,7 +484,52 @@ def run_score(out: Path) -> None:
     )
     for u in D.UNITS:
         say_(u, json.dumps({k: v for k, v in summary[u].items() if k != "ladder"}, default=float))
-    (out / "checks.txt").write_text("\n".join(log), encoding="utf-8")
+    say_(f"outputs in {folder}")
+    (folder / "checks.txt").write_text("\n".join(log), encoding="utf-8")
+
+
+TAKEAWAYS = {
+    "R0": "the unit's own last season, one slope: the floor",
+    "R1": "keeps R0's own season and adds both men's histories, one set of weights a side",
+    "R2": "applies R1's blend; lets the two weights move with side, tenure and history length",
+    "R3": "applies R1's two histories; one class per unit-season instead of a blend",
+}
+
+
+def record(out: Path, gate: dict, summary: dict, gains: list, hist, shares, who) -> Path:
+    """One MLflow attempt in this worktree's store, and the outputs in a folder of its run id."""
+    tracking.use_store(out.parent / "mlflow")
+    history = pl.concat(hist)
+    with tracking.attempt(
+        ID, train_end=history["train_end"].max(), name="play-caller v1", params={"copies": COPIES}
+    ) as run:
+        for u in D.UNITS:
+            test = summary[u]["ladder"]["test"]
+            earlier = summary[u]["ladder"]["earlier"]
+            for rung, key in (("R0", None), ("R1", "R1_R0"), ("R2", "R2_R1"), ("R3", "R3_R2")):
+                with tracking.rung(f"{u}-{rung}", params={"side": u}) as step:
+                    tracking.log_metrics({"error": summary[u]["ladder"]["error"][rung]})
+                    if key:
+                        tracking.log_metrics({"gain_pct": test[key]["gain"],
+                                              "gain_q05": test[key]["q05"],
+                                              "earlier_pct": earlier[key]["gain"]})  # fmt: skip
+                    step.takeaways(TAKEAWAYS[rung])
+        tracking.log_checks(
+            {f"{u}_{k}": bool(v < 1e-9)
+             for u in D.UNITS for k, v in summary[u]["leakage_max_move"].items()}
+        )  # fmt: skip
+        folder = out.parent / run.info.run_id
+        folder.mkdir(parents=True, exist_ok=True)
+        history.write_parquet(folder / "history.parquet")
+        pl.concat(shares).write_parquet(folder / "shares.parquet")
+        if who:
+            pl.concat(who).write_parquet(folder / "whocalls.parquet")
+        pl.DataFrame(gains).write_parquet(folder / "gains.parquet")
+        (folder / "gate.json").write_text(json.dumps(gate, indent=1), encoding="utf-8")
+        (folder / "summary.json").write_text(
+            json.dumps(summary, indent=1, default=float), encoding="utf-8"
+        )
+    return folder
 
 
 def h262(rows: Rows, share: L.Shares) -> dict:
