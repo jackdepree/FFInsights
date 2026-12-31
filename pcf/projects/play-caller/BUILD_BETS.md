@@ -1,0 +1,42 @@
+# play-caller build: bets and rules, written before any scored run
+
+**Date:** 2026-12-31. Nothing here was chosen after seeing a score on the real men. What had been seen when this was written: the scored plays (identical to the exploration's), the row counts below, and a 4-draw timing run of the gate **with fake men only**.
+
+## Odds (the brief's, unchanged)
+
+| Test | Claude's odds | Middle and 80% range |
+|---|---|---|
+| R1 beats R0, defense | 50% | +0.8% of squared error (-1% to +3%) |
+| R1 beats R0, offense | 35% | +0.4% (-1.0% to +2%) |
+| R2 beats R1 | 20% | +0.2% (-0.5% to +1%) |
+| R3's forecast beats R2's | 15% | +0.1% (-0.5% to +0.6%) |
+| I892, DC card against the team key | 55% | +1.6% after a DC change (-1% to +5%), +0.4% on all (-0.5% to +1.5%) |
+| I893, share lower under offensive head coaches | 55% sign holds | 0.10 of share (-0.10 to +0.30) |
+| I894, offense carries less through a new head coach than a new OC | 70% sign holds | gap in r +0.15 (0.00 to +0.30) |
+| Yardstick read of the I892 forecast (report only) | 15% clears | +0.0% (-0.2% to +0.4%) |
+
+## Pass rules, as the claims are worded
+
+- **R1 (by side):** gain over R0 with a 90% interval above zero (teams resampled 1,000 times, test seasons 2019-2024), **and** above the best of 19 shuffled copies, **and** no reversal on the earlier seasons, **and** the planted gate passes. A side failing the first ships R0.
+- **R2:** gain over R1 with the interval above zero, above the best of 19 shuffled modifiers, no reversal, and the planted per-unit difference recovered. A tie ships R1.
+- **R3:** its forecast beats R2's with the interval above zero and no reversal. Otherwise it doesn't ship the habit share; it still runs for "who calls".
+- **The ladder:** the highest passing rung ships, never above a rung that failed below it.
+- **I892** (claim: the DC-keyed card beats keyed to the team **or** head coach): both gains on all unit-seasons with intervals above zero. The after-a-DC-change subset is reported beside it.
+- **I893:** sign holds if R2's walk-forward share is lower under past-jobs offensive head coaches than defensive ones; the interval of the difference is reported.
+- **I894:** r(new OC, same head coach) minus r(new head coach), averaged over pass rate over expected and readability, above zero; interval reported.
+- **Labels:** the brief's written rules. **One conflict settled here, before any score:** the R1 row says a side that only ties R0 ships "no signal"; the label section says a tie is "weak". **The stricter one applies ("no signal")**; the other is shown beside it (asked of the build chat, 2026-12-31).
+
+## How the loose words are made exact
+
+- **Walk-forward rows:** both men's histories from earlier seasons only, weights and repeats from earlier seasons only, at least 10 earlier unit-seasons to fit. Testable walk rows on 2019-2024: **offense 31, defense 43** (2012-2018: 27 and 66). The brief's 204 and 221 are for histories from all seasons, which only the description uses.
+- **The description (shares):** all seasons' histories and one fit over all testable unit-seasons (decision 0102 call 3): 214 offensive, 237 defensive. It attributes finished seasons; it is never a forecast input. The head coach's history also uses 1999-2005 (the brief: history start 1999).
+- **R0** has one slope on the shrunk own last season; R1 adds the two histories, weights in [0, 2], pooled over a side's measures, a unit-season counting once.
+- **R2's ridge penalty** is chosen on training seasons forecast from those before them, from {1, 3, 10, 30, 100, 1e6 (= R1)}.
+- **R3's forecast** can't use the season's own calls: a pair's chance comes from its earlier seasons together at the team, else the side's share fit on earlier seasons.
+- **The fake-men band:** the 10th to 90th percentile of the side share over 200 draws with fake men, draws with an undefined share left out. **The gate's recovered share** is the mean over 40 draws; R3's is its class share.
+- **"About its size"** for the planted per-unit difference (0.8 against 0.3, so 0.5): the mean recovered difference within 0.20 (offense) or 0.30 (defense), with the right sign in at least 90% of 20 draws.
+- **Intervals:** 90% for gains (docs/VALIDATION.md), 80% for shares (the brief).
+
+## The power check
+
+Run after this file is committed and before any scored run: see the section added below (`gate.json`, `power` and `blitz_planted`).
