@@ -1,0 +1,31 @@
+corners, 200+ coverage snaps: 796 man-seasons 2018-2024; 463 season pairs, 181 men, 113 moves
+
+== H400: rarely thrown at means covering well ==
+  planted +1%: found 6%; a plant of nothing passes 0% (pairs 463, test 2020-2023 305)
+  CAN'T SEE IT. The answer is not opened.
+  games he missed (H400, avoidance): 146 man-seasons, 101 men; planted correlation 0.10 found 26%, nothing 4%
+    CAN'T SEE IT. Not opened.
+
+== H401: man against two-high zone ==
+  man-seasons 695; throws in the two kinds 72,468 / 72,641
+  planted +0.05: found 11% (standard error of the gap 0.069); 379 pairs, 160 men
+  CAN'T SEE IT. The answer is not opened.
+
+== H402: a checkdown is a mark for the corners and safeties ==
+  planted +0.01 on the season-to-season link: found 8%; nothing passes 2% (567 test pairs, 260 men)
+  CAN'T SEE IT. The answer is not opened.
+
+== H403: a throw after a long hold ==
+  man-seasons 729; throws in the two kinds 158,900 / 65,472
+  planted +0.05: found 12% (standard error of the gap 0.064); 420 pairs, 166 men
+  CAN'T SEE IT. The answer is not opened.
+
+== H404: yards a coverage snap and completion over expected ==
+  planted +0.7%: found 4%; nothing passes 1% (463 pairs, 305 tested)
+  CAN'T SEE IT. The answer is not opened.
+  games he missed (H404, the two numbers): 146 man-seasons, 101 men; planted correlation 0.10 found 24%, nothing 4%
+    CAN'T SEE IT. Not opened.
+
+== I1620: one target rate against what coverage and time to throw give ==
+  planted +0.5%: found 29%; nothing passes 3% (463 pairs, 305 tested)
+  CAN'T SEE IT. The answer is not opened.

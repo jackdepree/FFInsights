@@ -1,0 +1,11 @@
+I1599: 15,108 known throws; top guess right 36.6% (truth re-read from the raw play-by-play)
+corners: 796 man-seasons; matched 100.0%; coverage snaps within 2% on 100.0%; targets equal on 100.0%; yards equal on 100.0%
+H400 plant +1%: found 5%
+H404 plant +0.7%: found 4% on 305 tested
+I1620 plant +0.5%: found 30% on 305 tested
+H401 plant gap 0.05: standard error 0.063, found 12% (463 pairs, shares of all snaps)
+H403 plant gap 0.05: standard error 0.068, found 11% (463 pairs, shares of all snaps)
+I1621 target rate: lift 70->90 +0.060, 95% about +0.015 to +0.106; plant +0.04 found 41%
+I1621 yards a coverage snap: lift 70->90 +0.082, 95% about +0.040 to +0.124; plant +0.04 found 46%
+H394 at 80%: +2.90 sacks per 100; 95% +2.66 to +3.13
+H394 at 86%: +3.21 sacks per 100; 95% +2.96 to +3.46

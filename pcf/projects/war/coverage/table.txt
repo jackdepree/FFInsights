@@ -1,0 +1,44 @@
+throws without a full defense listed, left out: 1 of 121,484
+throws 121,483; candidate rows 1,337,047; on-field men a throw 11.01
+PFR targets 124,444; charged to men never on the field for a throw: 107
+name weights chosen: pass defended 30, solo tackle 100, assist 5
+  totals match, completions: mean miss a defender-game 0.021 (mean total 1.16); corr 0.996
+  totals match, incompletions: mean miss a defender-game 0.004 (mean total 0.57); corr 0.998
+  totals match, yards: mean miss a defender-game 0.754 (mean total 13.00); corr 0.965
+  totals match, touchdowns: mean miss a defender-game 0.014 (mean total 0.08); corr 0.978
+
+completions with a solo tackler on the field list: 66,204
+  hard floor, tackled more than he was charged with: 16.8% of them
+  made by a man charged with no completion that game: 7.6%
+  table's own estimate of tackler = charged man: 72.3%
+  passes defended or intercepted by a man PFR charged with no target that game: 15.0%
+
+== grade: 15,108 incompletions with a pass defended or interception, names hidden ==
+  table                  36.6%  95% 35.8% to 37.4%; 80% 36.1% to 37.1%
+  model without totals   27.7%  95% 26.9% to 28.4%; 80% 27.2% to 28.2%
+  plain guess            24.8%  95% 24.1% to 25.6%; 80% 24.4% to 25.3%
+  table minus plain guess +11.8%  95% +11.0% to +12.6%
+  planted 66% against the plain guess: seen 100% of the time
+    2018: table 39.2%  plain 25.2%  (2,084 throws)
+    2019: table 38.0%  plain 26.0%  (2,147 throws)
+    2020: table 36.7%  plain 24.0%  (2,032 throws)
+    2021: table 34.6%  plain 25.0%  (2,190 throws)
+    2022: table 35.3%  plain 24.0%  (2,199 throws)
+    2023: table 35.6%  plain 24.2%  (2,272 throws)
+    2024: table 37.3%  plain 25.4%  (2,184 throws)
+  how sure against how often right:
+    top chance 0%-30%: said 26%, right 23% (2,109)
+    top chance 30%-50%: said 40%, right 32% (8,214)
+    top chance 50%-70%: said 58%, right 47% (3,611)
+    top chance 70%-90%: said 77%, right 62% (932)
+    top chance 90%-100%: said 97%, right 65% (242)
+
+are known throws a fair sample?  (known vs all other throws)
+  mean air yards: 11.51 vs 7.43
+  completion chance: 0.59 vs 0.68
+  to a WR: 0.69 vs 0.58
+  share of throws that are known: 12.4%
+  CB: share of known-throw defenders 45.2%, share of PFR targets 48.1%
+  S: share of known-throw defenders 23.0%, share of PFR targets 23.3%
+  LB: share of known-throw defenders 19.2%, share of PFR targets 26.8%
+  DL: share of known-throw defenders 12.5%, share of PFR targets 1.9%

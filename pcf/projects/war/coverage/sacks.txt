@@ -1,0 +1,22 @@
+== H394: sacks come easier when the offense must pass ==
+  pass chance 80%+: 44% of 180,605 dropbacks; planted +1.0 per 100 found 100%, nothing 2%
+    extra sacks per 100 dropbacks +2.90; 95% +2.66 to +3.13; 80% +2.74 to +3.06  (plain rates 7.97 vs 4.88; 364 passers)
+    by season: 2016 +2.92; 2017 +2.70; 2018 +3.08; 2019 +2.81; 2020 +2.57; 2021 +2.60; 2022 +3.24; 2023 +3.12; 2024 +3.03
+    verdict: held
+  pass chance 86%+: 37% of 180,605 dropbacks; planted +1.0 per 100 found 100%, nothing 1%
+    extra sacks per 100 dropbacks +3.21; 95% +2.97 to +3.46; 80% +3.05 to +3.38  (plain rates 8.39 vs 5.00; 364 passers)
+    by season: 2016 +3.04; 2017 +2.59; 2018 +3.65; 2019 +3.21; 2020 +2.85; 2021 +3.13; 2022 +3.64; 2023 +3.47; 2024 +3.31
+
+rusher snaps 811,470; dropbacks with the rusher count: 99%
+
+== I1597: a rusher's sacks counted against what the situation gives ==
+  planted +0.4%: found 33%; nothing passes 4% (818 pairs, 543 tested, 301 rushers)
+  CAN'T SEE IT. The answer is not opened.
+
+== H399: 5+ rushers against 4 or fewer ==
+  planted gap 0.05: found 11% (standard error 0.048); 951 pairs, 325 rushers
+  CAN'T SEE IT. The answer is not opened.
+
+== H399: pass 80%+ likely against not ==
+  planted gap 0.05: found 13% (standard error 0.044); 1105 pairs, 356 rushers
+  CAN'T SEE IT. The answer is not opened.
