@@ -110,6 +110,8 @@ Retro 16's T, U and V were all picked. T became WAR's quarterback seat and U the
 - **W. `translator`: one shared table for every expert.** Player or team, week, the rating in points a game, its range, and how well it carries to a new team. **Gap:** joining two experts takes custom code. **Feeds** VOE, WAR and the simulator. Go 80%; used downstream 65%. **Against:** some ratings lose meaning when forced into points.
 - **X. `pressure-chain`: one pass rush followed step by step.** Rush, time, hit, decision, throw, result, all inside one game. **Joins** I1678, F1802, F1942. **Feeds** VOE's pass rush and WAR's defense. Go 50%; downstream 35%. **Against:** we can't see who blocked whom.
 - **Y. `method-exam`: the play lab as an exam for credit methods.** Known credit goes in; VOE's and WAR's methods must find it, one job at a time. **Feeds** ranges in both. Go 65%; downstream 40%. **Against:** passing in the lab doesn't prove it on real plays.
+**W, X and Y are all picked** (the CEO, 2026-12-31: "I love all 3 expert proposals. I think we should start with the translator."). In the registry as `idea`.
+
 - **The tempting bad one: train VOE on a million play lab plays.** It would learn our assumptions and hand them back as findings.
 
 ### How we work: proposals
@@ -118,6 +120,16 @@ Retro 16's T, U and V were all picked. T became WAR's quarterback seat and U the
 - **W79: check what we can see before a session starts.** If the planted effect can't be found, the hunch is parked the same day, with what data would settle it.
 - **W80: a session reports once, at the end, in 15 lines or fewer,** unless it is blocked.
 - **W81: dreams go straight to the autopilot's cards,** where the visibility check and written rules replace the blind read that the last two retros skipped.
+
+**W77 to W81 are all accepted and in force** (the CEO, 2026-12-31: "I accept all workflow proposals").
+
+### More ways to be a brain (the CEO asked before closing the retro; proposed)
+Measured first, on the scripts and transcripts since retro 16.
+- **W82, muscle memory: one shared test kit.** Sessions wrote 474 new scripts (3.0 million characters). By a word search, 138 mention a planted check, 106 deal with movers, 88 shuffle, 75 draw resamples; 8 import our shared test code. Turn the most repeated tests into tested functions: did it follow him to a new team, does it repeat, can we see it, is the gain real. A script becomes a few lines, and every test uses the same math. Claude's odds that it halves the characters written per test: 60%.
+- **W83, surprise gets attention.** Every test already has odds and a range. A result inside its range is filed by code; only surprises, failures and blocks go to the Opus chat. It goes further than W80.
+- **W84, sleep.** Once a retro, boil the 858 findings down to one short page a topic (pass rush, quarterback, coverage): what we believe, how sure, what would change it. Sessions read the page; the rows stay as evidence. **Risk:** a tidy summary can hide a disagreement, so each line names its rows and conflicts are listed first.
+- **Smaller working memory, not proposed as a rule yet.** Keeping every chat under 120,000 tokens would save at most $35 of the $335, before the cost of restarting. Sessions already start at 79,000, so there is little room until that shrinks.
+- **The tempting bad one: a swarm of agents that talk to each other.** It looks like a brain, but each agent loads 79,000 tokens before it thinks, and talk between sessions is already a large cost.
 
 ### What we expected, and what went against it
 - **Expected:** combining pays; absences are hard to see.

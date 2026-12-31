@@ -265,7 +265,7 @@ def start(project: str, about: str = "", where: Path | None = None) -> str:
                 f"{p.relative_to(here).as_posix()} {p.stat().st_size / 4000:.0f}" for p in pages
             )
         )
-    topic = f"{project.replace('-', ' ')} {about}"
+    topic = f"{project.replace('-', ' ')} {about or entry.get('summary', '')}"
     mine = [
         r for r in everything(base) if r.open and re.search(rf"\b{re.escape(project)}\b", r.line)
     ]

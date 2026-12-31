@@ -116,6 +116,10 @@ Every rule below keeps its reason, date and the CEO's own words in [`docs/CHARTE
 
 **Football claims first.** The CEO states what's true about football. Claude then offers two or three ways to test it, **one of them exploratory**, with its assumptions and cost. A conditional claim ("A matters only when B") gets a **plain twin** as Claude's idea: does A help at all? The CEO's claim stays as worded.
 
+**The logs are read and written through `pcf brain`** (W77): `python -m pcf.cli brain show|find|start|next|add|close|changed|check|merge`. No whole-file reads, `grep` or one-off scripts for rows. A session starts from `brain start <project>`.
+
+**What gets a row** (W78). Claims about football or method. A simulator's building bets stay in its own project's file, odds first all the same.
+
 **Origin and kind.** Every idea carries where it came from (`project`, `retro N`, or `dream, retro N`) and its kind (`combine`, `range`, `column`, `cause`, `method`).
 
 **The yardstick.** `crude-forecaster` stands in for the products: what does an idea add to its forecast of yards? An expert's own no-noise target still decides whether it ships (rule k).
@@ -129,7 +133,7 @@ Every rule below keeps its reason, date and the CEO's own words in [`docs/CHARTE
 3. **Run the quick groups.** Work needing new features or harness runs becomes a named batch (W7).
 4. **Update the patterns.** A pattern is a hypothesis until it predicts verdicts in advance.
 5. **Rehearsal** (W10, W66): re-read the findings, mark contradicted ones unclear, re-run the two or three most leaned on, and try to break two axioms.
-6. **Dream** (W10, W25): at least 8 ideas from our own logs, tied to no project, at least one through each lens: (a) a pattern that pays, taken further; (b) a failed bet flipped; (c) two findings from different levels joined; (d) an analogy; (e) a settled finding attacked; (f) a long shot under 20%; (g) a free source we haven't read. Each has odds, a middle, an 80% range and a home (a dream batch `D<N>` if nothing fits). The floor stays while dreams pay at least half as often as project ideas. **Opus dreams, Sonnet writes the tests, a fresh session reads them blind** (W64): repeats, testable on free data, and test quality (0-2 each). 3 of 6 or less is rewritten or closed.
+6. **Dream** (W10, W25): at least 8 ideas from our own logs, tied to no project, at least one through each lens: (a) a pattern that pays, taken further; (b) a failed bet flipped; (c) two findings from different levels joined; (d) an analogy; (e) a settled finding attacked; (f) a long shot under 20%; (g) a free source we haven't read. Each has odds, a middle, an 80% range and a home (a dream batch `D<N>` if nothing fits). The floor stays while dreams pay at least half as often as project ideas. **Opus dreams; each dream becomes an autopilot card** (W81, replacing W64's blind read), with its rule written and the "can we see it?" check run before any answer is opened.
 7. **Pitch** (W34): at least three new experts or projects plus one tempting bad one, unranked. Each joins findings we hold, names its gap and method, says what it feeds and when, and carries odds. One brings a new source, target or design. The CEO picks; a pick enters the registry as `idea`, still goes through the kickoff, and its ideas go in the dream batch. A pitch names gaps and methods, never hunches. Score past pitches (picked, explored, used downstream); one not picked keeps its reason and can come back.
 8. **New ideas** from the patterns, and a prediction for every open idea and hunch.
 9. **Update [`FINDINGS.md`](projects/FINDINGS.md)**, and list what's proven but not shipped, each with a home (W68).
@@ -139,7 +143,7 @@ Every rule below keeps its reason, date and the CEO's own words in [`docs/CHARTE
 
 ### Sessions, loops and git
 
-**Two orchestrator chats** plan and manage. The **strategy chat** ([`STRATEGY.md`](STRATEGY.md)): brainstorms, kickoffs, hunches, explorations, briefs, retros. The **build chat** ([`BUILD.md`](BUILD.md)): builds, batches, reviews, spot-checks, merges. Sonnet sessions do the work, start from the project's files and a brief, and are archived once reviewed. The CEO talks only to the two orchestrators. **If you are an orchestrator, re-read your file after every compaction.** Files are the memory: every decision goes into the project's files as it's made, and a hunch that comes up mid-build is recorded there and then.
+**Two orchestrator chats** plan and manage. The **strategy chat** ([`STRATEGY.md`](STRATEGY.md)): brainstorms, kickoffs, hunches, explorations, briefs, retros. The **build chat** ([`BUILD.md`](BUILD.md)): builds, batches, reviews, spot-checks, merges. Sonnet sessions do the work, start from the project's files and a brief, and are archived once reviewed. A session reports once, at the end, in 15 lines or fewer, unless it is blocked (W80). The CEO talks only to the two orchestrators. **If you are an orchestrator, re-read your file after every compaction.** Files are the memory: every decision goes into the project's files as it's made, and a hunch that comes up mid-build is recorded there and then.
 
 **Discover, then confirm.** Discovery is cheap and open; its only bar is "is there any signal?" Confirmation is strict: the harness, held-out weeks, the vault. A discovery result is never proof, and the more we try, the more the vault and the versions-tried count matter.
 
@@ -165,7 +169,7 @@ Every new project gets an entry in [`projects/registry.yaml`](projects/registry.
    - **Earlier-seasons fits** for every fitted transform (W27).
    - **The obvious-input check:** each new trait beside the input most likely to carry it already.
    - **A planted check for every new null** (W37): it finds a known fake effect at about its size, and nothing when nothing is planted.
-   - **Can we see it?** (W74, accepted 2026-12-26) Before a hunch or idea is tested, plant an effect of the size we expect. If the test can't find it, say so and look for a better test; don't run it and call it unclear.
+   - **Can we see it?** (W74, accepted 2026-12-26) Before a hunch or idea is tested, plant an effect of the size we expect. If the test can't find it, say so and look for a better test; don't run it and call it unclear. **Run this check before a session starts** (W79): what we can't see is parked the same day, with the data that would settle it.
    - **Read the open ideas** and check any that fit the data.
    - **Infrastructure projects** get a light profile of the data they touch instead.
 3. **Brief:** a one-pager ([template](projects/_templates/BRIEF.md)) with the usual way, analogies, hunches, question, terms, assumptions, tests of success and failure, inputs, outputs and what it builds on. Read [`KNOWLEDGE.md`](projects/KNOWLEDGE.md) first.

@@ -127,3 +127,10 @@ Every new mini-project, sub-problem, feature, model or domain gets an entry in [
 
 Each project's notes live in `projects/<id>/`: `EXPLORATION.md`, `BRIEF.md`, `RESULTS.md`.
 
+## Retro 17's rules (accepted by the CEO, 2026-12-31: "I accept all workflow proposals")
+
+- **W77, `pcf brain` for the logs.** 345 lookups by id sent back 2.98 million characters in five days; the tool sends a quarter of that (decision 0168).
+- **W78, building bets stay in the lab.** Play lab bets were 168 of the 283 ideas closed since retro 16.
+- **W79, visibility before a session.** About 25 of the CEO's 41 closed hunches couldn't be settled.
+- **W80, one short report.** Session notes started 43% of the strategy chat's spending.
+- **W81, dreams go to autopilot cards.** It replaces W64's rule: "Opus dreams, Sonnet writes the tests, a fresh session reads them blind (W64): repeats, testable on free data, and test quality (0-2 each). 3 of 6 or less is rewritten or closed." Retros 16 and 17 skipped that read.

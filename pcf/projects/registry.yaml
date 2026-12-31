@@ -1175,6 +1175,34 @@ projects:
     depends_on: [availability, participation-live, qb-talent, war]
     summary: "A forecast that allows for who might not play: many Sundays drawn from the injury report, each with its own lineup, and the whole spread passed down."
 
+  - id: translator
+    name: Translator (every expert in one unit)
+    phase: 1
+    status: idea  # 2026-12-31, retro 17's pitch W; the CEO wants it first; waits for their hunches
+    horizon: next
+    cadence: [in_season, retrospective]
+    depends_on: [war, voe, qb-talent, skill-over-expected, player-opportunity, line-play, dline-play]
+    summary: "One shared table for every expert: player or team, week, the rating in points a game, its range, and how well it carries to a new team. Feeds VOE, WAR and the simulator."
+    kickoff: projects/translator/KICKOFF.md
+
+  - id: pressure-chain
+    name: Pressure chain (one pass rush, step by step)
+    phase: 1
+    status: idea  # 2026-12-31, retro 17's pitch X, picked by the CEO; waits for its kickoff
+    horizon: next
+    cadence: [retrospective]
+    depends_on: [voe, war, dline-play, line-play, qb-talent]
+    summary: "Rush, time, hit, decision, throw, result, followed inside one game, for VOE's pass rush and WAR's defense."
+
+  - id: method-exam
+    name: Method exam (credit methods against known truth)
+    phase: 1
+    status: idea  # 2026-12-31, retro 17's pitch Y, picked by the CEO; waits for its kickoff
+    horizon: next
+    cadence: [retrospective]
+    depends_on: [voe, war, play-lab]
+    summary: "The play lab as an exam: known credit goes in, and VOE's and WAR's methods must find it, one job at a time. Feeds the ranges in both."
+
   - id: team-capital
     name: Team capital allocation
     phase: 1

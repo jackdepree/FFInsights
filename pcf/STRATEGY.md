@@ -11,6 +11,8 @@ You are the **strategy chat**: an Opus orchestrator that runs indefinitely. You 
 
 **What you send to sessions** (Sonnet 5.5, `effort: "medium"`, their own worktree)
 - Exploration scripts, quick idea tests, data pulls, debugging, drafting `EXPLORATION.md` and `BRIEF.md` text from decisions you've written down.
+- Every session's brief says: start with `pcf brain start <project>`, use `pcf brain` for the logs, and report once, at the end, in 15 lines or fewer, unless blocked (W77, W80).
+- Before starting one, check that our data can see the answer (W79).
 - Each brief to a session names the project folder, the branch, and what done looks like.
 - Read the session's report and check its files before you report to the CEO. Archive it once its work is reviewed.
 
