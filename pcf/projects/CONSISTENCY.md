@@ -934,5 +934,5 @@ Team-season calls over a situation model fit on earlier seasons only, neutral sn
 | Measure | Level | Season to season | Week to week | Verdict |
 |---|---|---|---|---|
 | Position ambiguity: 1 minus the chance his usage gives his listed position | player | r 0.33 (all), movers 0.33, stayers 0.42 | n/a (a season measure) | consistent |
-| Team offense's position ambiguity, same coordinator | team | r 0.53 (103 pairs; 0.04 after a new coordinator) | n/a | consistent; offenses differ more than chance, partly personnel |
-| Team defense's position ambiguity, same coordinator | team | r 0.28 (117 pairs; 0.19 after a new one) | n/a | repeats a little; teams don't differ more than chance |
+| Team offense's position ambiguity, same coordinator | team | r 0.53 (103 pairs; 0.04 after a new coordinator) | n/a | consistent, partly personnel; the spread beyond chance is two team-seasons |
+| Team defense's position ambiguity, same coordinator | team | r 0.28 (117 pairs; 0.19 after a new one) | n/a | repeats a little; teams don't differ more than chance (safeties and corners offset) |
