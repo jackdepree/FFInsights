@@ -1,0 +1,10 @@
+first clearance per yard of depth -0.400
+spread 0.78 + 0.0700 x depth
+clearance per yard of depth -0.400
+depth band (yd)   real   lab
+   -99 to   0     8.8   11.5
+     0 to   5    28.8   38.0
+     5 to  10    26.3   29.2
+    10 to  15    13.4    1.8
+    15 to  20     9.5    3.5
+    20 to  99    13.1   16.0

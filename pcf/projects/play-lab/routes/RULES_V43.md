@@ -38,3 +38,8 @@ The four from 4.2 on a fresh seed. **The aim is the CEO calling 5 of 6 believabl
 **Now:** open means 4.2's room test (2.0 yd plus a fitted amount per yard of depth) **and** nobody can get to the ball's path **before the catch point** (25%, 50% and 75% of the way, where it is low enough to reach). "Far more open" compares room. The break rule and the choice placeholder are unchanged.
 
 This is the second and last round on this step. If it does not move the route mix, it is reported, not tuned.
+
+## The path test is stopped (written after the second try's scores, before the next code)
+The second try ([`run_v43_try2.txt`](run_v43_try2.txt)) did not move the route mix: swing 33% of targets (real 4.9%), 10 to 20 yd 5% of throws (real 23%), and the fit ran to the edge of its range. **Two rounds, so the step stops here.** `qb` stays in the code, off.
+
+**The page's quarterback is `pick`:** 4.2's idea of open (room), plus the two parts that never depended on the path test: no throw before the break, and the first in his order unless another is more than 5 yd more open (still the placeholder). So **4.3 = 4.2 + `mirror`, `rally`, `cut`, `pick`**. The risky-slant complaint (play 5) is therefore only partly answered. Depth and spread are refitted the same way, once.
