@@ -1,0 +1,11 @@
+a player's ambiguity repeats season to season r +0.335 (within position and season)
+team-season-sides 512; consecutive pairs with a named coordinator: 220 same, 152 changed
+team-season spread with nothing planted (sd, points of probability): offense 3.63, defense 5.92
+planted 0.0 (the coordinator's own sd: offense 0.00, defense 0.00 points): (a) 0%, (b) 19%, both 0%; mean r same +0.199, changed +0.169
+planted 0.2 (the coordinator's own sd: offense 1.81, defense 2.96 points): (a) 49%, (b) 61%, both 30%; mean r same +0.338, changed +0.136
+planted 0.3 (the coordinator's own sd: offense 2.37, defense 3.88 points): (a) 90%, (b) 84%, both 76%; mean r same +0.441, changed +0.127
+planted 0.5 (the coordinator's own sd: offense 3.63, defense 5.92 points): (a) 100%, (b) 99%, both 99%; mean r same +0.579, changed +0.093
+nothing planted, 400 draws: real variance is 0.93 of the copies' mean; (a) as the row words it passes 0.5%; with only the values shuffled (snaps stay in their slot) 5.5%
+team EPA a play: mean -0.004, sd 0.092
+epa read, planted partial r 0.15 (0.0128 EPA a play per sd): found 10%; nothing planted passes 0%; test rows 160
+margin read, planted 0.5 points of margin per sd of the home-minus-away gap: found 6%; nothing planted passes 0%; test rows 1343

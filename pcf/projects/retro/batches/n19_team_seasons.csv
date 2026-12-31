@@ -1,0 +1,513 @@
+team,season,side,amb,excess,dev,name,hc_name
+WAS,2021,defense,0.1664,-0.1314,-0.1468,Jack Del Rio,Ron Rivera
+DAL,2019,defense,0.2396,-0.1238,-0.1095,Rod Marinelli,Jason Garrett
+PHI,2018,defense,0.2149,-0.1116,-0.1144,Jim Schwartz,Doug Pederson
+PHI,2019,defense,0.2680,-0.1090,-0.0810,Jim Schwartz,Doug Pederson
+PHI,2017,defense,0.2758,-0.1064,-0.0829,Jim Schwartz,Doug Pederson
+CLE,2022,defense,0.2255,-0.1038,-0.0980,Joe Woods,Kevin Stefanski
+CAR,2018,defense,0.2317,-0.0999,-0.0975,Eric Washington,Ron Rivera
+ATL,2020,defense,0.1796,-0.0983,-0.1256,,Dan Quinn
+JAX,2020,defense,0.2118,-0.0955,-0.0934,Todd Wash,Doug Marrone
+HOU,2019,defense,0.2693,-0.0920,-0.0797,Romeo Crennel,Bill O'Brien
+CLE,2024,defense,0.2174,-0.0914,-0.0943,Jim Schwartz,Kevin Stefanski
+NO,2022,defense,0.2270,-0.0907,-0.0965,Ryan Nielsen,Dennis Allen
+PHI,2020,defense,0.2286,-0.0903,-0.0766,Jim Schwartz,Doug Pederson
+NYJ,2022,defense,0.2320,-0.0872,-0.0915,Jeff Ulbrich,Robert Saleh
+BAL,2018,defense,0.2515,-0.0864,-0.0777,Don Martindale,John Harbaugh
+TB,2017,defense,0.2853,-0.0856,-0.0734,Mike Smith,Dirk Koetter
+WAS,2024,defense,0.2331,-0.0841,-0.0786,Joe Whitt Jr.,Dan Quinn
+CIN,2021,defense,0.2295,-0.0836,-0.0836,Lou Anarumo,Zac Taylor
+WAS,2023,defense,0.2740,-0.0826,-0.0675,.mw-parser-output .plainlist ol,Ron Rivera
+TB,2020,defense,0.2311,-0.0819,-0.0741,Todd Bowles,Bruce Arians
+PHI,2023,defense,0.2779,-0.0777,-0.0635,Sean Desai,Nick Sirianni
+ATL,2017,defense,0.2918,-0.0764,-0.0669,Marquand Manuel,Dan Quinn
+JAX,2017,defense,0.2971,-0.0762,-0.0616,Todd Wash,Doug Marrone
+HOU,2021,defense,0.2262,-0.0745,-0.0869,Lovie Smith,David Culley
+DAL,2024,defense,0.2298,-0.0743,-0.0819,Mike Zimmer,Mike McCarthy
+JAX,2018,defense,0.2577,-0.0738,-0.0716,Todd Wash,Doug Marrone
+ATL,2019,defense,0.2967,-0.0693,-0.0524,,Dan Quinn
+IND,2022,defense,0.2581,-0.0680,-0.0655,Gus Bradley,Frank Reich
+NYG,2023,defense,0.2857,-0.0678,-0.0557,Don Martindale,Brian Daboll
+JAX,2021,defense,0.2676,-0.0673,-0.0455,Joe Cullen,Urban Meyer
+DET,2017,defense,0.3048,-0.0671,-0.0539,Teryl Austin,Jim Caldwell
+CAR,2022,defense,0.2676,-0.0664,-0.0560,Al Holcomb,Matt Rhule
+SF,2021,defense,0.2521,-0.0663,-0.0610,DeMeco Ryans,Kyle Shanahan
+NYG,2020,defense,0.2642,-0.0655,-0.0410,Patrick Graham,Joe Judge
+ARI,2018,defense,0.2865,-0.0643,-0.0428,Al Holcomb,Steve Wilks
+BAL,2020,defense,0.2514,-0.0637,-0.0538,Don Martindale,John Harbaugh
+JAX,2024,defense,0.2438,-0.0636,-0.0679,Ryan Nielsen,Doug Pederson
+CAR,2017,defense,0.3063,-0.0636,-0.0524,Steve Wilks,Ron Rivera
+DAL,2018,defense,0.2711,-0.0627,-0.0581,Rod Marinelli,Jason Garrett
+NO,2021,defense,0.2722,-0.0599,-0.0409,Dennis Allen,Sean Payton
+LAC,2023,defense,0.2981,-0.0597,-0.0433,Derrick Ansley,Brandon Staley
+PHI,2021,defense,0.2605,-0.0557,-0.0526,Jonathan Gannon,Nick Sirianni
+MIN,2023,defense,0.2925,-0.0557,-0.0489,Brian Flores,Kevin O'Connell
+HOU,2023,defense,0.3009,-0.0552,-0.0405,Matt Burke,DeMeco Ryans
+GB,2024,defense,0.2516,-0.0549,-0.0601,Jeff Hafley,Matt LaFleur
+NO,2019,defense,0.3037,-0.0546,-0.0453,Dennis Allen,Sean Payton
+DET,2024,defense,0.2601,-0.0544,-0.0516,Aaron Glenn,Dan Campbell
+LV,2017,defense,0.3112,-0.0532,-0.0475,Ken Norton Jr,Jack Del Rio
+NE,2023,defense,0.3027,-0.0529,-0.0387,,Bill Belichick
+MIN,2019,defense,0.3137,-0.0527,-0.0353,George Edwards,Mike Zimmer
+DET,2021,defense,0.2868,-0.0519,-0.0263,Aaron Glenn,Dan Campbell
+LV,2023,defense,0.3069,-0.0518,-0.0345,Patrick Graham,Josh McDaniels
+LA,2018,defense,0.2883,-0.0511,-0.0409,Wade Phillips,Sean McVay
+BUF,2017,defense,0.3176,-0.0508,-0.0410,Leslie Frazier,Sean McDermott
+SF,2023,defense,0.3063,-0.0501,-0.0351,Steve Wilks,Kyle Shanahan
+NYG,2024,defense,0.2792,-0.0500,-0.0325,Shane Bowen,Brian Daboll
+SF,2022,defense,0.2888,-0.0494,-0.0347,DeMeco Ryans,Kyle Shanahan
+NYJ,2019,defense,0.3038,-0.0484,-0.0452,Gregg Williams,Adam Gase
+KC,2024,defense,0.2640,-0.0480,-0.0477,Steve Spagnuolo,Andy Reid
+BUF,2019,defense,0.3147,-0.0473,-0.0344,Leslie Frazier,Sean McDermott
+DAL,2017,defense,0.3348,-0.0473,-0.0238,Rod Marinelli,Jason Garrett
+TB,2021,defense,0.2790,-0.0472,-0.0341,Todd Bowles,Bruce Arians
+TEN,2020,defense,0.2774,-0.0465,-0.0279,,Mike Vrabel
+LA,2023,defense,0.3058,-0.0459,-0.0356,Raheem Morris,Sean McVay
+NO,2020,defense,0.2983,-0.0453,-0.0069,Dennis Allen,Sean Payton
+TEN,2018,defense,0.2976,-0.0436,-0.0316,Dean Pees,Mike Vrabel
+SF,2020,defense,0.2697,-0.0435,-0.0355,Robert Saleh,Kyle Shanahan
+DET,2018,defense,0.2724,-0.0422,-0.0569,Paul Pasqualoni,Matt Patricia
+WAS,2022,defense,0.2896,-0.0419,-0.0339,Jack Del Rio,Ron Rivera
+MIA,2023,defense,0.3115,-0.0401,-0.0299,Vic Fangio,Mike McDaniel
+HOU,2024,defense,0.2664,-0.0401,-0.0453,Matt Burke,DeMeco Ryans
+MIN,2017,defense,0.3321,-0.0400,-0.0266,George Edwards,Mike Zimmer
+MIN,2021,defense,0.2784,-0.0395,-0.0347,Adam Zimmer,Mike Zimmer
+IND,2024,defense,0.2664,-0.0395,-0.0452,Gus Bradley,Shane Steichen
+ARI,2023,defense,0.3105,-0.0394,-0.0309,Nick Rallis,Jonathan Gannon
+LV,2022,defense,0.2903,-0.0393,-0.0332,Patrick Graham,Josh McDaniels
+PIT,2022,defense,0.3102,-0.0382,-0.0133,Teryl Austin,Mike Tomlin
+NE,2024,defense,0.2814,-0.0380,-0.0303,DeMarcus Covington,Jerod Mayo
+CIN,2024,defense,0.2661,-0.0376,-0.0456,Lou Anarumo,Zac Taylor
+LV,2024,defense,0.2714,-0.0362,-0.0403,Patrick Graham,Antonio Pierce
+JAX,2022,defense,0.3078,-0.0359,-0.0158,Mike Caldwell,Doug Pederson
+KC,2018,defense,0.2960,-0.0359,-0.0333,Bob Sutton,Andy Reid
+PHI,2022,defense,0.2936,-0.0348,-0.0300,Jonathan Gannon,Nick Sirianni
+NE,2017,defense,0.3543,-0.0347,-0.0043,Matt Patricia,Bill Belichick
+LAC,2020,defense,0.2730,-0.0347,-0.0323,Gus Bradley,Anthony Lynn
+MIN,2024,defense,0.3124,-0.0345,0.0007,Brian Flores,Kevin O'Connell
+IND,2020,defense,0.2733,-0.0338,-0.0319,Matt Eberflus,Frank Reich
+GB,2018,defense,0.2885,-0.0338,-0.0407,Mike Pettine,Mike McCarthy
+CIN,2019,defense,0.3364,-0.0326,-0.0126,Lou Anarumo,Zac Taylor
+DAL,2020,defense,0.2745,-0.0326,-0.0308,Mike Nolan,Mike McCarthy
+NO,2018,defense,0.3021,-0.0309,-0.0272,Dennis Allen,Sean Payton
+SEA,2017,defense,0.3435,-0.0307,-0.0152,Kris Richard,Pete Carroll
+CHI,2019,defense,0.3221,-0.0301,-0.0269,Chuck Pagano,Matt Nagy
+BAL,2019,defense,0.3225,-0.0288,-0.0266,Don Martindale,John Harbaugh
+BAL,2017,defense,0.3320,-0.0287,-0.0267,Dean Pees,John Harbaugh
+NE,2021,defense,0.3045,-0.0287,-0.0086,,Bill Belichick
+DAL,2021,defense,0.3010,-0.0280,-0.0121,Dan Quinn,Mike McCarthy
+NE,2018,defense,0.3158,-0.0268,-0.0135,,Bill Belichick
+SF,2019,defense,0.3330,-0.0266,-0.0160,Robert Saleh,Kyle Shanahan
+ATL,2023,defense,0.3272,-0.0266,-0.0142,Ryan Nielsen,Arthur Smith
+CAR,2020,defense,0.3096,-0.0265,0.0044,Phil Snow,Matt Rhule
+GB,2019,defense,0.3283,-0.0263,-0.0207,Mike Pettine,Matt LaFleur
+NYJ,2023,defense,0.3276,-0.0262,-0.0138,Jeff Ulbrich,Robert Saleh
+WAS,2017,defense,0.3244,-0.0260,-0.0343,Greg Manusky,Jay Gruden
+DET,2020,defense,0.3007,-0.0258,-0.0045,Cory Undlin,Matt Patricia
+KC,2021,defense,0.3014,-0.0250,-0.0117,Steve Spagnuolo,Andy Reid
+CHI,2017,defense,0.3242,-0.0248,-0.0345,Vic Fangio,John Fox
+NE,2022,defense,0.3258,-0.0241,0.0023,,Bill Belichick
+ATL,2024,defense,0.3051,-0.0240,-0.0066,Jimmy Lake,Raheem Morris
+KC,2022,defense,0.3064,-0.0239,-0.0171,Steve Spagnuolo,Andy Reid
+SEA,2024,defense,0.3015,-0.0232,-0.0102,Aden Durde,Mike Macdonald
+JAX,2019,defense,0.3104,-0.0221,-0.0387,Todd Wash,Doug Marrone
+LV,2019,defense,0.3520,-0.0218,0.0030,Paul Guenther,Jon Gruden
+ATL,2022,defense,0.3251,-0.0218,0.0016,Dean Pees,Arthur Smith
+CLE,2018,defense,0.2943,-0.0214,-0.0350,Gregg Williams,Hue Jackson
+MIA,2017,defense,0.3560,-0.0208,-0.0027,Matt Burke,Adam Gase
+CLE,2021,defense,0.3050,-0.0206,-0.0081,Joe Woods,Kevin Stefanski
+ARI,2024,defense,0.3143,-0.0205,0.0026,Nick Rallis,Jonathan Gannon
+DET,2023,defense,0.3337,-0.0193,-0.0077,Aaron Glenn,Dan Campbell
+DEN,2024,defense,0.3096,-0.0187,-0.0021,Vance Joseph,Sean Payton
+DET,2019,defense,0.3047,-0.0169,-0.0443,Paul Pasqualoni,Matt Patricia
+MIA,2020,defense,0.3012,-0.0169,-0.0041,Josh Boyer,Brian Flores
+SF,2017,defense,0.3627,-0.0146,0.0040,Robert Saleh,Kyle Shanahan
+LAC,2022,defense,0.3386,-0.0137,0.0150,Renaldo Hill,Brandon Staley
+LA,2021,defense,0.3130,-0.0133,-0.0001,Raheem Morris,Sean McVay
+TB,2023,defense,0.3372,-0.0131,-0.0042,,Todd Bowles
+CHI,2020,defense,0.3047,-0.0125,-0.0005,Chuck Pagano,Matt Nagy
+MIN,2020,defense,0.3024,-0.0118,-0.0028,Adam Zimmer,Mike Zimmer
+LA,2019,defense,0.3341,-0.0117,-0.0149,Wade Phillips,Sean McVay
+IND,2019,defense,0.3416,-0.0116,-0.0074,Matt Eberflus,Frank Reich
+LAC,2018,defense,0.3340,-0.0090,0.0047,Gus Bradley,Anthony Lynn
+BUF,2020,defense,0.3027,-0.0085,-0.0025,Leslie Frazier,Sean McDermott
+KC,2023,defense,0.3483,-0.0085,0.0069,Steve Spagnuolo,Andy Reid
+LA,2022,defense,0.3259,-0.0078,0.0024,Raheem Morris,Sean McVay
+NE,2019,defense,0.3602,-0.0072,0.0112,Greg Schiano,Bill Belichick
+SEA,2023,defense,0.3463,-0.0057,0.0049,Clint Hurtt,Pete Carroll
+JAX,2023,defense,0.3445,-0.0050,0.0031,Mike Caldwell,Doug Pederson
+DEN,2023,defense,0.3473,-0.0047,0.0059,Vance Joseph,Sean Payton
+BAL,2021,defense,0.3244,-0.0047,0.0113,Don Martindale,John Harbaugh
+BUF,2022,defense,0.3132,-0.0041,-0.0104,Leslie Frazier,Sean McDermott
+NYG,2022,defense,0.3464,-0.0035,0.0228,Don Martindale,Brian Daboll
+CHI,2023,defense,0.3516,-0.0032,0.0102,Alan Williams,Matt Eberflus
+NO,2023,defense,0.3543,-0.0031,0.0129,Joe Woods,Dennis Allen
+TB,2022,defense,0.3507,-0.0030,0.0272,,Todd Bowles
+LAC,2021,defense,0.3234,-0.0017,0.0103,Renaldo Hill,Brandon Staley
+ARI,2021,defense,0.3222,-0.0007,0.0091,Vance Joseph,Kliff Kingsbury
+LAC,2024,defense,0.3080,-0.0006,-0.0037,Jesse Minter,Jim Harbaugh
+GB,2022,defense,0.3429,-0.0005,0.0193,Joe Barry,Matt LaFleur
+DEN,2022,defense,0.3412,0.0002,0.0176,Ejiro Evero,Nathaniel Hackett
+HOU,2020,defense,0.3146,0.0005,0.0094,Anthony Weaver,Bill O'Brien
+IND,2023,defense,0.3572,0.0012,0.0158,Gus Bradley,Shane Steichen
+TB,2019,defense,0.3309,0.0016,-0.0181,Todd Bowles,Bruce Arians
+CLE,2023,defense,0.3576,0.0017,0.0162,Jim Schwartz,Kevin Stefanski
+CIN,2022,defense,0.3185,0.0019,-0.0051,Lou Anarumo,Zac Taylor
+MIA,2018,defense,0.3542,0.0029,0.0250,Matt Burke,Adam Gase
+CAR,2019,defense,0.3611,0.0038,0.0120,Eric Washington,Ron Rivera
+IND,2021,defense,0.3207,0.0043,0.0075,Matt Eberflus,Frank Reich
+PHI,2024,defense,0.3291,0.0047,0.0174,Vic Fangio,Nick Sirianni
+MIA,2024,defense,0.3251,0.0055,0.0134,Anthony Weaver,Mike McDaniel
+MIA,2022,defense,0.3446,0.0057,0.0210,Vic Fangio,Mike McDaniel
+NYJ,2021,defense,0.2933,0.0064,-0.0198,Jeff Ulbrich,Robert Saleh
+SEA,2018,defense,0.3441,0.0065,0.0149,Ken Norton Jr.,Pete Carroll
+DEN,2017,defense,0.3676,0.0067,0.0089,Joe Woods,Vance Joseph
+BUF,2024,defense,0.3129,0.0073,0.0012,Bobby Babich,Sean McDermott
+DAL,2023,defense,0.3656,0.0083,0.0242,Dan Quinn,Mike McCarthy
+WAS,2020,defense,0.3245,0.0088,0.0193,Jack Del Rio,Ron Rivera
+ARI,2019,defense,0.3472,0.0089,-0.0018,Vance Joseph,Kliff Kingsbury
+PIT,2023,defense,0.3637,0.0103,0.0223,Teryl Austin,Mike Tomlin
+ATL,2021,defense,0.3445,0.0103,0.0314,Dean Pees,Arthur Smith
+IND,2018,defense,0.3425,0.0108,0.0133,Matt Eberflus,Frank Reich
+ARI,2017,defense,0.3755,0.0120,0.0168,James Bettcher,Bruce Arians
+NYJ,2020,defense,0.3228,0.0141,0.0176,Gregg Williams,Adam Gase
+TB,2018,defense,0.3341,0.0143,0.0049,Mike Smith,Dirk Koetter
+CHI,2024,defense,0.3202,0.0149,0.0085,Eric Washington,Matt Eberflus
+GB,2017,defense,0.3810,0.0150,0.0223,Dom Capers,Mike McCarthy
+MIN,2018,defense,0.3495,0.0150,0.0202,George Edwards,Mike Zimmer
+TEN,2019,defense,0.3765,0.0150,0.0275,Dean Pees,Mike Vrabel
+LA,2024,defense,0.3503,0.0157,0.0386,Chris Shula,Sean McVay
+DAL,2022,defense,0.3533,0.0157,0.0298,Dan Quinn,Mike McCarthy
+ARI,2022,defense,0.3614,0.0163,0.0379,Vance Joseph,Kliff Kingsbury
+PIT,2018,defense,0.3364,0.0166,0.0071,Keith Butler,Mike Tomlin
+IND,2017,defense,0.3729,0.0171,0.0142,Ted Monachino,Chuck Pagano
+HOU,2022,defense,0.3333,0.0176,0.0097,,Lovie Smith
+LV,2021,defense,0.3372,0.0180,0.0241,Gus Bradley,Jon Gruden
+SEA,2021,defense,0.3567,0.0191,0.0436,Ken Norton Jr.,Pete Carroll
+HOU,2018,defense,0.3372,0.0200,0.0079,Romeo Crennel,Bill O'Brien
+MIA,2021,defense,0.3471,0.0206,0.0339,Josh Boyer,Brian Flores
+CAR,2021,defense,0.3496,0.0211,0.0365,Phil Snow,Matt Rhule
+MIA,2019,defense,0.3303,0.0213,-0.0187,Patrick Graham,Brian Flores
+LV,2020,defense,0.3297,0.0219,0.0245,,Jon Gruden
+KC,2020,defense,0.3475,0.0228,0.0423,Steve Spagnuolo,Andy Reid
+ARI,2020,defense,0.3423,0.0244,0.0371,Vance Joseph,Kliff Kingsbury
+NYG,2021,defense,0.3673,0.0259,0.0542,Patrick Graham,Joe Judge
+SEA,2022,defense,0.3705,0.0264,0.0470,Clint Hurtt,Pete Carroll
+BAL,2022,defense,0.3898,0.0271,0.0663,Mike Macdonald,John Harbaugh
+NYJ,2024,defense,0.3482,0.0274,0.0365,,Robert Saleh
+NO,2024,defense,0.3354,0.0275,0.0237,Joe Woods,Dennis Allen
+LAC,2017,defense,0.4137,0.0280,0.0550,Gus Bradley,Anthony Lynn
+KC,2017,defense,0.3926,0.0285,0.0339,Bob Sutton,Andy Reid
+HOU,2017,defense,0.3930,0.0294,0.0343,Mike Vrabel,Bill O'Brien
+TEN,2021,defense,0.3555,0.0299,0.0423,Shane Bowen,Mike Vrabel
+CLE,2020,defense,0.3322,0.0305,0.0269,Joe Woods,Kevin Stefanski
+GB,2021,defense,0.3575,0.0310,0.0444,Joe Barry,Matt LaFleur
+BAL,2023,defense,0.3767,0.0318,0.0353,Mike Macdonald,John Harbaugh
+BUF,2023,defense,0.3944,0.0331,0.0530,,Sean McDermott
+CHI,2018,defense,0.3671,0.0336,0.0379,Vic Fangio,Matt Nagy
+CLE,2017,defense,0.3961,0.0345,0.0375,Gregg Williams,Hue Jackson
+SEA,2020,defense,0.3684,0.0355,0.0632,Ken Norton Jr.,Pete Carroll
+TEN,2017,defense,0.3844,0.0360,0.0257,Dick LeBeau,Mike Mularkey
+GB,2023,defense,0.3853,0.0365,0.0439,Joe Barry,Matt LaFleur
+WAS,2019,defense,0.3852,0.0365,0.0362,Greg Manusky,Jay Gruden
+WAS,2018,defense,0.3830,0.0367,0.0537,Greg Manusky,Jay Gruden
+LV,2018,defense,0.3763,0.0370,0.0470,Paul Guenther,Jon Gruden
+TEN,2022,defense,0.3871,0.0386,0.0635,Shane Bowen,Mike Vrabel
+DEN,2021,defense,0.3661,0.0397,0.0530,Ed Donatell,Vic Fangio
+PIT,2017,defense,0.3923,0.0403,0.0336,Keith Butler,Mike Tomlin
+LA,2020,defense,0.3471,0.0419,0.0419,Brandon Staley,Sean McVay
+CIN,2017,defense,0.4113,0.0442,0.0526,Paul Guenther,Marvin Lewis
+CIN,2020,defense,0.3554,0.0445,0.0502,Lou Anarumo,Zac Taylor
+LAC,2019,defense,0.4036,0.0450,0.0545,Gus Bradley,Anthony Lynn
+TEN,2023,defense,0.4048,0.0466,0.0633,Shane Bowen,Mike Vrabel
+CHI,2021,defense,0.3790,0.0468,0.0659,Sean Desai,Matt Nagy
+TB,2024,defense,0.3861,0.0471,0.0744,,Todd Bowles
+NYG,2018,defense,0.3698,0.0486,0.0405,James Bettcher,Pat Shurmur
+NYG,2017,defense,0.4238,0.0488,0.0651,,Ben McAdoo
+DET,2022,defense,0.3823,0.0491,0.0588,Aaron Glenn,Dan Campbell
+NYG,2019,defense,0.3999,0.0503,0.0508,James Bettcher,Pat Shurmur
+NE,2020,defense,0.3737,0.0522,0.0685,,Bill Belichick
+NYJ,2017,defense,0.4119,0.0531,0.0532,Kacy Rodgers,Todd Bowles
+PIT,2020,defense,0.3678,0.0537,0.0626,Keith Butler,Mike Tomlin
+BUF,2018,defense,0.3994,0.0546,0.0701,Leslie Frazier,Sean McDermott
+CIN,2018,defense,0.3911,0.0556,0.0618,Teryl Austin,Marvin Lewis
+GB,2020,defense,0.3923,0.0601,0.0871,Mike Pettine,Matt LaFleur
+NO,2017,defense,0.4446,0.0602,0.0859,Dennis Allen,Sean Payton
+CHI,2022,defense,0.3924,0.0609,0.0689,Alan Williams,Matt Eberflus
+CAR,2024,defense,0.3878,0.0628,0.0761,Ejiro Evero,Dave Canales
+MIN,2022,defense,0.4133,0.0632,0.0898,Ed Donatell,Kevin O'Connell
+SF,2024,defense,0.3807,0.0688,0.0690,Nick Sorensen,Kyle Shanahan
+NYJ,2018,defense,0.3988,0.0709,0.0695,Kacy Rodgers,Todd Bowles
+DEN,2018,defense,0.4187,0.0731,0.0895,Joe Woods,Vance Joseph
+ATL,2018,defense,0.4055,0.0747,0.0762,Marquand Manuel,Dan Quinn
+KC,2019,defense,0.4339,0.0817,0.0849,Steve Spagnuolo,Andy Reid
+CIN,2023,defense,0.4408,0.0825,0.0994,Lou Anarumo,Zac Taylor
+BUF,2021,defense,0.4005,0.0861,0.0874,Leslie Frazier,Sean McDermott
+PIT,2019,defense,0.4371,0.0869,0.0881,Keith Butler,Mike Tomlin
+BAL,2024,defense,0.4334,0.0878,0.1217,Zach Orr,John Harbaugh
+TEN,2024,defense,0.4198,0.0894,0.1081,Dennard Wilson,Brian Callahan
+DEN,2019,defense,0.4322,0.0936,0.0831,Ed Donatell,Vic Fangio
+SF,2018,defense,0.4261,0.0990,0.0968,Robert Saleh,Kyle Shanahan
+DEN,2020,defense,0.3947,0.1009,0.0895,Ed Donatell,Vic Fangio
+PIT,2021,defense,0.4311,0.1018,0.1180,Keith Butler,Mike Tomlin
+LA,2017,defense,0.4633,0.1116,0.1046,Wade Phillips,Sean McVay
+CLE,2019,defense,0.4521,0.1135,0.1031,Steve Wilks,Freddie Kitchens
+PIT,2024,defense,0.4634,0.1282,0.1517,Teryl Austin,Mike Tomlin
+CAR,2023,defense,0.4884,0.1387,0.1470,Ejiro Evero,Frank Reich
+SEA,2019,defense,0.5243,0.1581,0.1752,Ken Norton Jr.,Pete Carroll
+DAL,2019,offense,0.0405,-0.0913,-0.0787,Kellen Moore,Jason Garrett
+CIN,2019,offense,0.0444,-0.0860,-0.0748,Brian Callahan,Zac Taylor
+NYJ,2019,offense,0.0574,-0.0766,-0.0619,Dowell Loggains,Adam Gase
+SEA,2019,offense,0.0550,-0.0753,-0.0642,Brian Schottenheimer,Pete Carroll
+TB,2023,offense,0.0262,-0.0700,-0.0673,Dave Canales,Todd Bowles
+CLE,2019,offense,0.0496,-0.0667,-0.0697,Todd Monken,Freddie Kitchens
+HOU,2019,offense,0.0654,-0.0666,-0.0539,Tim Kelly,Bill O'Brien
+CHI,2024,offense,0.0317,-0.0634,-0.0528,Shane Waldron,Matt Eberflus
+MIN,2017,offense,0.0628,-0.0623,-0.0556,Pat Shurmur,Mike Zimmer
+DET,2019,offense,0.0675,-0.0620,-0.0517,Darrell Bevell,Matt Patricia
+CIN,2021,offense,0.0229,-0.0585,-0.0558,Brian Callahan,Zac Taylor
+HOU,2018,offense,0.0329,-0.0568,-0.0622,,Bill O'Brien
+MIA,2017,offense,0.0720,-0.0567,-0.0464,Clyde Christensen,Adam Gase
+CAR,2024,offense,0.0397,-0.0555,-0.0448,Brad Idzik,Dave Canales
+PIT,2017,offense,0.0700,-0.0550,-0.0484,Todd Haley,Mike Tomlin
+NE,2019,offense,0.0850,-0.0537,-0.0343,Josh McDaniels,Bill Belichick
+WAS,2019,offense,0.0780,-0.0519,-0.0412,Kevin O'Connell,Jay Gruden
+LA,2023,offense,0.0462,-0.0516,-0.0472,Mike LaFleur,Sean McVay
+SEA,2017,offense,0.0774,-0.0511,-0.0409,Darrell Bevell,Pete Carroll
+CAR,2020,offense,0.0328,-0.0506,-0.0512,Joe Brady,Matt Rhule
+CIN,2018,offense,0.0433,-0.0504,-0.0518,Bill Lazor,Marvin Lewis
+CIN,2020,offense,0.0313,-0.0501,-0.0527,Brian Callahan,Zac Taylor
+LA,2018,offense,0.0527,-0.0499,-0.0424,Sean McVay,Sean McVay
+CHI,2019,offense,0.0713,-0.0496,-0.0480,Mark Helfrich,Matt Nagy
+NYG,2024,offense,0.0497,-0.0479,-0.0348,,Brian Daboll
+CLE,2020,offense,0.0364,-0.0478,-0.0476,Alex Van Pelt,Kevin Stefanski
+DAL,2017,offense,0.0770,-0.0466,-0.0414,Scott Linehan,Jason Garrett
+PIT,2022,offense,0.0384,-0.0459,-0.0447,Matt Canada,Mike Tomlin
+LA,2021,offense,0.0341,-0.0454,-0.0446,Kevin O'Connell,Sean McVay
+LV,2023,offense,0.0534,-0.0447,-0.0400,Mick Lombardi,Josh McDaniels
+LA,2017,offense,0.0893,-0.0445,-0.0291,Matt LaFleur,Sean McVay
+IND,2019,offense,0.0875,-0.0445,-0.0317,Nick Sirianni,Frank Reich
+DET,2017,offense,0.0928,-0.0436,-0.0256,Jim Bob Cooter,Jim Caldwell
+SEA,2018,offense,0.0496,-0.0430,-0.0455,Brian Schottenheimer,Pete Carroll
+LV,2017,offense,0.0908,-0.0426,-0.0275,Todd Downing,Jack Del Rio
+IND,2024,offense,0.0497,-0.0423,-0.0348,Jim Bob Cooter,Shane Steichen
+PIT,2021,offense,0.0425,-0.0417,-0.0362,Matt Canada,Mike Tomlin
+ATL,2020,offense,0.0394,-0.0416,-0.0446,Dirk Koetter,Dan Quinn
+CHI,2020,offense,0.0449,-0.0415,-0.0390,Bill Lazor,Matt Nagy
+HOU,2017,offense,0.0855,-0.0409,-0.0328,,Bill O'Brien
+ARI,2017,offense,0.0906,-0.0405,-0.0277,Harold Goodwin,Bruce Arians
+ARI,2019,offense,0.0945,-0.0403,-0.0248,,Kliff Kingsbury
+TEN,2018,offense,0.0500,-0.0402,-0.0451,Matt LaFleur,Mike Vrabel
+MIA,2018,offense,0.0587,-0.0399,-0.0363,Dowell Loggains,Adam Gase
+TB,2019,offense,0.0861,-0.0396,-0.0332,Byron Leftwich,Bruce Arians
+SEA,2023,offense,0.0642,-0.0390,-0.0293,Shane Waldron,Pete Carroll
+MIN,2018,offense,0.0617,-0.0382,-0.0334,John DeFilippo,Mike Zimmer
+JAX,2019,offense,0.0946,-0.0368,-0.0246,John DeFilippo,Doug Marrone
+CLE,2018,offense,0.0549,-0.0367,-0.0401,Todd Haley,Hue Jackson
+WAS,2022,offense,0.0494,-0.0357,-0.0337,Scott Turner,Ron Rivera
+JAX,2023,offense,0.0630,-0.0355,-0.0305,Press Taylor,Doug Pederson
+LA,2024,offense,0.0628,-0.0351,-0.0217,Mike LaFleur,Sean McVay
+ATL,2017,offense,0.0867,-0.0349,-0.0317,Steve Sarkisian,Dan Quinn
+CAR,2022,offense,0.0496,-0.0347,-0.0335,Ben McAdoo,Matt Rhule
+DAL,2023,offense,0.0638,-0.0347,-0.0297,Brian Schottenheimer,Mike McCarthy
+LAC,2019,offense,0.0880,-0.0330,-0.0312,,Anthony Lynn
+DET,2022,offense,0.0442,-0.0326,-0.0389,Ben Johnson,Dan Campbell
+PIT,2019,offense,0.0953,-0.0325,-0.0240,Randy Fichtner,Mike Tomlin
+BUF,2019,offense,0.0921,-0.0317,-0.0271,Brian Daboll,Sean McDermott
+PHI,2017,offense,0.1014,-0.0316,-0.0169,Frank Reich,Doug Pederson
+LA,2020,offense,0.0552,-0.0312,-0.0288,Kevin O'Connell,Sean McVay
+GB,2020,offense,0.0464,-0.0291,-0.0376,Nathaniel Hackett,Matt LaFleur
+NE,2022,offense,0.0583,-0.0287,-0.0248,,Bill Belichick
+NYJ,2017,offense,0.0952,-0.0286,-0.0232,John Morton,Todd Bowles
+DEN,2021,offense,0.0564,-0.0284,-0.0223,Pat Shurmur,Vic Fangio
+BUF,2018,offense,0.0700,-0.0281,-0.0251,Brian Daboll,Sean McDermott
+NYJ,2021,offense,0.0553,-0.0280,-0.0235,Mike LaFleur,Robert Saleh
+IND,2021,offense,0.0530,-0.0278,-0.0257,Marcus Brady,Frank Reich
+CLE,2021,offense,0.0582,-0.0277,-0.0205,Alex Van Pelt,Kevin Stefanski
+WAS,2024,offense,0.0653,-0.0274,-0.0192,Kliff Kingsbury,Dan Quinn
+ARI,2022,offense,0.0539,-0.0272,-0.0292,,Kliff Kingsbury
+LAC,2020,offense,0.0536,-0.0271,-0.0304,Shane Steichen,Anthony Lynn
+ATL,2018,offense,0.0683,-0.0266,-0.0268,Steve Sarkisian,Dan Quinn
+DEN,2024,offense,0.0687,-0.0263,-0.0158,Joe Lombardi,Sean Payton
+MIA,2022,offense,0.0532,-0.0262,-0.0299,Frank Smith,Mike McDaniel
+LA,2019,offense,0.1119,-0.0261,-0.0073,Sean McVay,Sean McVay
+TB,2017,offense,0.1001,-0.0257,-0.0183,Todd Monken,Dirk Koetter
+BUF,2021,offense,0.0544,-0.0254,-0.0243,Brian Daboll,Sean McDermott
+WAS,2021,offense,0.0579,-0.0253,-0.0209,Scott Turner,Ron Rivera
+ATL,2019,offense,0.0973,-0.0252,-0.0219,Dirk Koetter,Dan Quinn
+TB,2024,offense,0.0644,-0.0249,-0.0201,Liam Coen,Todd Bowles
+GB,2021,offense,0.0539,-0.0244,-0.0249,Nathaniel Hackett,Matt LaFleur
+DET,2018,offense,0.0739,-0.0243,-0.0212,Jim Bob Cooter,Matt Patricia
+MIN,2021,offense,0.0451,-0.0241,-0.0336,Klint Kubiak,Mike Zimmer
+CAR,2021,offense,0.0560,-0.0234,-0.0227,Joe Brady,Matt Rhule
+CLE,2024,offense,0.0714,-0.0231,-0.0131,Ken Dorsey,Kevin Stefanski
+LAC,2023,offense,0.0740,-0.0230,-0.0195,Kellen Moore,Brandon Staley
+SEA,2021,offense,0.0634,-0.0222,-0.0153,Shane Waldron,Pete Carroll
+NYJ,2020,offense,0.0625,-0.0220,-0.0214,Dowell Loggains,Adam Gase
+BUF,2023,offense,0.0758,-0.0220,-0.0177,Ken Dorsey,Sean McDermott
+DAL,2020,offense,0.0661,-0.0216,-0.0179,Kellen Moore,Mike McCarthy
+JAX,2020,offense,0.0638,-0.0216,-0.0202,Jay Gruden,Doug Marrone
+DAL,2024,offense,0.0692,-0.0215,-0.0154,Brian Schottenheimer,Mike McCarthy
+MIA,2024,offense,0.0634,-0.0214,-0.0212,Frank Smith,Mike McDaniel
+JAX,2024,offense,0.0691,-0.0212,-0.0154,Press Taylor,Doug Pederson
+TB,2018,offense,0.0806,-0.0209,-0.0145,Todd Monken,Dirk Koetter
+HOU,2022,offense,0.0670,-0.0203,-0.0161,Pep Hamilton,Lovie Smith
+ARI,2023,offense,0.0780,-0.0201,-0.0154,Drew Petzing,Jonathan Gannon
+DEN,2023,offense,0.0787,-0.0197,-0.0147,Joe Lombardi,Sean Payton
+LAC,2018,offense,0.0782,-0.0194,-0.0168,Ken Whisenhunt,Anthony Lynn
+CHI,2018,offense,0.0692,-0.0193,-0.0259,Mark Helfrich,Matt Nagy
+CAR,2017,offense,0.1032,-0.0187,-0.0151,Mike Shula,Ron Rivera
+LA,2022,offense,0.0710,-0.0187,-0.0121,Liam Coen,Sean McVay
+SEA,2024,offense,0.0752,-0.0186,-0.0093,Ryan Grubb,Mike Macdonald
+NYJ,2022,offense,0.0692,-0.0185,-0.0139,Mike LaFleur,Robert Saleh
+GB,2022,offense,0.0636,-0.0180,-0.0196,Adam Stenavich,Matt LaFleur
+LV,2022,offense,0.0658,-0.0177,-0.0173,Mick Lombardi,Josh McDaniels
+HOU,2023,offense,0.0804,-0.0174,-0.0130,Bobby Slowik,DeMeco Ryans
+DEN,2022,offense,0.0630,-0.0169,-0.0201,Justin Outten,Nathaniel Hackett
+BAL,2018,offense,0.0841,-0.0168,-0.0110,Marty Mornhinweg,John Harbaugh
+IND,2022,offense,0.0665,-0.0166,-0.0166,Marcus Brady,Frank Reich
+ATL,2024,offense,0.0772,-0.0162,-0.0073,Zac Robinson,Raheem Morris
+NYJ,2024,offense,0.0787,-0.0161,-0.0058,Nathaniel Hackett,Robert Saleh
+PHI,2024,offense,0.0733,-0.0158,-0.0112,Kellen Moore,Nick Sirianni
+PHI,2020,offense,0.0654,-0.0153,-0.0186,,Doug Pederson
+TEN,2021,offense,0.0657,-0.0146,-0.0130,Todd Downing,Mike Vrabel
+NE,2023,offense,0.0874,-0.0143,-0.0061,Bill O'Brien,Bill Belichick
+DAL,2021,offense,0.0649,-0.0141,-0.0138,Kellen Moore,Mike McCarthy
+PIT,2023,offense,0.0894,-0.0140,-0.0040,Matt Canada,Mike Tomlin
+LAC,2017,offense,0.1125,-0.0138,-0.0059,Ken Whisenhunt,Anthony Lynn
+DET,2024,offense,0.0782,-0.0131,-0.0063,Ben Johnson,Dan Campbell
+CAR,2018,offense,0.0889,-0.0121,-0.0062,Norv Turner,Ron Rivera
+JAX,2022,offense,0.0680,-0.0121,-0.0151,Press Taylor,Doug Pederson
+DEN,2018,offense,0.0847,-0.0119,-0.0104,Bill Musgrave,Vance Joseph
+DAL,2018,offense,0.0898,-0.0118,-0.0053,Scott Linehan,Jason Garrett
+NO,2023,offense,0.0832,-0.0115,-0.0102,Pete Carmichael,Dennis Allen
+GB,2017,offense,0.1162,-0.0113,-0.0021,Edgar Bennett,Mike McCarthy
+PHI,2022,offense,0.0777,-0.0108,-0.0054,Shane Steichen,Nick Sirianni
+CIN,2023,offense,0.0924,-0.0105,-0.0010,Brian Callahan,Zac Taylor
+NYG,2021,offense,0.0676,-0.0097,-0.0111,Jason Garrett,Joe Judge
+DEN,2017,offense,0.1190,-0.0097,0.0007,Mike McCoy,Vance Joseph
+ARI,2020,offense,0.0723,-0.0097,-0.0117,,Kliff Kingsbury
+GB,2023,offense,0.0878,-0.0092,-0.0056,Adam Stenavich,Matt LaFleur
+MIN,2024,offense,0.0775,-0.0078,-0.0071,Wes Phillips,Kevin O'Connell
+TB,2022,offense,0.0764,-0.0078,-0.0067,Byron Leftwich,Todd Bowles
+LAC,2021,offense,0.0794,-0.0077,0.0007,Joe Lombardi,Brandon Staley
+CIN,2017,offense,0.1167,-0.0076,-0.0017,Ken Zampese,Marvin Lewis
+MIA,2019,offense,0.1335,-0.0075,0.0143,Chad O'Shea,Brian Flores
+GB,2019,offense,0.1242,-0.0072,0.0050,Nathaniel Hackett,Matt LaFleur
+CAR,2019,offense,0.1235,-0.0071,0.0043,,Ron Rivera
+WAS,2018,offense,0.0969,-0.0069,0.0018,Matt Cavanaugh,Jay Gruden
+MIA,2023,offense,0.0854,-0.0069,-0.0080,Frank Smith,Mike McDaniel
+PIT,2020,offense,0.0796,-0.0065,-0.0044,Randy Fichtner,Mike Tomlin
+GB,2018,offense,0.0893,-0.0049,-0.0058,,Mike McCarthy
+WAS,2017,offense,0.1255,-0.0046,0.0071,Matt Cavanaugh,Jay Gruden
+DAL,2022,offense,0.0781,-0.0044,-0.0050,Kellen Moore,Mike McCarthy
+CLE,2022,offense,0.0782,-0.0037,-0.0049,Alex Van Pelt,Kevin Stefanski
+LV,2021,offense,0.0794,-0.0034,0.0006,Greg Olson,Jon Gruden
+SF,2023,offense,0.0864,-0.0032,-0.0071,Kyle Shanahan,Kyle Shanahan
+PIT,2024,offense,0.0872,-0.0031,0.0027,Arthur Smith,Mike Tomlin
+IND,2020,offense,0.0853,-0.0021,0.0013,Nick Sirianni,Frank Reich
+GB,2024,offense,0.0889,-0.0019,0.0043,Adam Stenavich,Matt LaFleur
+CIN,2022,offense,0.0765,-0.0015,-0.0066,Brian Callahan,Zac Taylor
+DEN,2020,offense,0.0832,-0.0012,-0.0008,Pat Shurmur,Vic Fangio
+CHI,2023,offense,0.0971,-0.0010,0.0037,Luke Getsy,Matt Eberflus
+JAX,2021,offense,0.0840,-0.0010,0.0053,Brian Schottenheimer,Urban Meyer
+BUF,2020,offense,0.0837,-0.0008,-0.0003,Brian Daboll,Sean McDermott
+BUF,2022,offense,0.0790,-0.0008,-0.0041,Ken Dorsey,Sean McDermott
+ARI,2018,offense,0.0987,-0.0007,0.0036,Mike McCoy,Steve Wilks
+NYG,2019,offense,0.1326,-0.0006,0.0134,Mike Shula,Pat Shurmur
+DET,2021,offense,0.0753,0.0002,-0.0034,Anthony Lynn,Dan Campbell
+CHI,2021,offense,0.0863,0.0013,0.0076,Bill Lazor,Matt Nagy
+LAC,2024,offense,0.0778,0.0014,-0.0067,Greg Roman,Jim Harbaugh
+DET,2023,offense,0.0997,0.0021,0.0063,Ben Johnson,Dan Campbell
+HOU,2024,offense,0.0953,0.0025,0.0108,Bobby Slowik,DeMeco Ryans
+PHI,2023,offense,0.1044,0.0031,0.0110,Brian Johnson,Nick Sirianni
+NYG,2018,offense,0.0969,0.0034,0.0018,Mike Shula,Pat Shurmur
+HOU,2021,offense,0.0866,0.0035,0.0078,Tim Kelly,David Culley
+NE,2024,offense,0.1017,0.0055,0.0172,Alex Van Pelt,Jerod Mayo
+PHI,2019,offense,0.1341,0.0056,0.0148,Mike Groh,Doug Pederson
+NYG,2017,offense,0.1312,0.0065,0.0129,Mike Sullivan,Ben McAdoo
+HOU,2020,offense,0.0916,0.0070,0.0076,Tim Kelly,Bill O'Brien
+TEN,2023,offense,0.1042,0.0072,0.0108,Tim Kelly,Mike Vrabel
+CAR,2023,offense,0.1084,0.0082,0.0149,Thomas Brown,Frank Reich
+NO,2021,offense,0.0878,0.0085,0.0091,Pete Carmichael Jr.,Sean Payton
+BUF,2024,offense,0.0948,0.0093,0.0102,Joe Brady,Sean McDermott
+MIA,2021,offense,0.0991,0.0096,0.0204,,Brian Flores
+TEN,2024,offense,0.0981,0.0100,0.0136,Nick Holz,Brian Callahan
+LV,2024,offense,0.0982,0.0105,0.0137,Luke Getsy,Antonio Pierce
+CLE,2023,offense,0.1110,0.0106,0.0176,Alex Van Pelt,Kevin Stefanski
+MIN,2020,offense,0.0946,0.0107,0.0106,,Mike Zimmer
+NO,2017,offense,0.1345,0.0108,0.0162,Pete Carmichael Jr.,Sean Payton
+TB,2021,offense,0.0929,0.0109,0.0142,Byron Leftwich,Bruce Arians
+JAX,2017,offense,0.1294,0.0113,0.0110,Nathaniel Hackett,Doug Marrone
+PHI,2021,offense,0.0948,0.0123,0.0161,Shane Steichen,Nick Sirianni
+NO,2020,offense,0.0842,0.0128,0.0002,Pete Carmichael Jr.,Sean Payton
+NYG,2023,offense,0.1111,0.0133,0.0177,Mike Kafka,Brian Daboll
+MIN,2022,offense,0.1028,0.0134,0.0197,Wes Phillips,Kevin O'Connell
+NE,2017,offense,0.1364,0.0138,0.0180,Josh McDaniels,Bill Belichick
+TB,2020,offense,0.0979,0.0140,0.0139,Byron Leftwich,Bruce Arians
+WAS,2023,offense,0.1122,0.0141,0.0187,Eric Bieniemy,Ron Rivera
+NYG,2022,offense,0.1007,0.0145,0.0176,Mike Kafka,Brian Daboll
+CHI,2022,offense,0.0889,0.0159,0.0058,Luke Getsy,Matt Eberflus
+IND,2017,offense,0.1484,0.0162,0.0300,Rob Chudzinski,Chuck Pagano
+KC,2023,offense,0.1166,0.0167,0.0232,Matt Nagy,Andy Reid
+IND,2023,offense,0.1162,0.0169,0.0227,Jim Bob Cooter,Shane Steichen
+LV,2020,offense,0.1027,0.0172,0.0188,Greg Olson,Jon Gruden
+NO,2022,offense,0.1018,0.0174,0.0187,Pete Carmichael Jr.,Dennis Allen
+NE,2020,offense,0.0931,0.0176,0.0092,Josh McDaniels,Bill Belichick
+LAC,2022,offense,0.0988,0.0181,0.0157,Joe Lombardi,Brandon Staley
+TEN,2020,offense,0.1038,0.0183,0.0198,Arthur Smith,Mike Vrabel
+ARI,2021,offense,0.1033,0.0184,0.0246,,Kliff Kingsbury
+DET,2020,offense,0.1028,0.0188,0.0188,,Matt Patricia
+NO,2019,offense,0.1344,0.0196,0.0152,Pete Carmichael Jr.,Sean Payton
+SEA,2022,offense,0.1049,0.0217,0.0218,Shane Waldron,Pete Carroll
+CIN,2024,offense,0.1136,0.0233,0.0291,Dan Pitcher,Zac Taylor
+ARI,2024,offense,0.1186,0.0234,0.0341,Drew Petzing,Jonathan Gannon
+NYJ,2023,offense,0.1284,0.0278,0.0350,Nathaniel Hackett,Robert Saleh
+KC,2024,offense,0.1187,0.0280,0.0341,Matt Nagy,Andy Reid
+LV,2018,offense,0.1252,0.0295,0.0301,Greg Olson,Jon Gruden
+KC,2019,offense,0.1678,0.0295,0.0485,Eric Bieniemy,Andy Reid
+SF,2017,offense,0.1536,0.0328,0.0353,Kyle Shanahan,Kyle Shanahan
+NYG,2020,offense,0.1161,0.0328,0.0321,Jason Garrett,Joe Judge
+PHI,2018,offense,0.1257,0.0335,0.0306,Mike Groh,Doug Pederson
+DEN,2019,offense,0.1571,0.0349,0.0379,Rich Scangarello,Vic Fangio
+SEA,2020,offense,0.1248,0.0349,0.0408,Brian Schottenheimer,Pete Carroll
+KC,2017,offense,0.1590,0.0365,0.0406,Matt Nagy,Andy Reid
+NO,2018,offense,0.1269,0.0366,0.0318,Pete Carmichael Jr.,Sean Payton
+TEN,2022,offense,0.1236,0.0398,0.0405,Todd Downing,Mike Vrabel
+NE,2021,offense,0.1187,0.0403,0.0399,Josh McDaniels,Bill Belichick
+SF,2024,offense,0.1301,0.0405,0.0456,Kyle Shanahan,Kyle Shanahan
+SF,2020,offense,0.1169,0.0411,0.0329,Kyle Shanahan,Kyle Shanahan
+NYJ,2018,offense,0.1340,0.0414,0.0389,Jeremy Bates,Todd Bowles
+ATL,2021,offense,0.1205,0.0414,0.0418,Dave Ragone,Arthur Smith
+MIN,2023,offense,0.1478,0.0425,0.0543,Wes Phillips,Kevin O'Connell
+BAL,2020,offense,0.1204,0.0438,0.0364,Greg Roman,John Harbaugh
+BAL,2019,offense,0.1757,0.0491,0.0565,Greg Roman,John Harbaugh
+ATL,2022,offense,0.1254,0.0497,0.0423,Dave Ragone,Arthur Smith
+KC,2018,offense,0.1513,0.0503,0.0562,Eric Bieniemy,Andy Reid
+TEN,2017,offense,0.1757,0.0525,0.0574,Terry Robiskie,Mike Mularkey
+WAS,2020,offense,0.1344,0.0531,0.0504,Scott Turner,Ron Rivera
+NE,2018,offense,0.1485,0.0534,0.0534,Josh McDaniels,Bill Belichick
+BAL,2023,offense,0.1508,0.0536,0.0574,Todd Monken,John Harbaugh
+IND,2018,offense,0.1508,0.0542,0.0557,Nick Sirianni,Frank Reich
+PIT,2018,offense,0.1519,0.0546,0.0568,Randy Fichtner,Mike Tomlin
+BAL,2017,offense,0.1817,0.0551,0.0633,Marty Mornhinweg,John Harbaugh
+SF,2021,offense,0.1321,0.0551,0.0534,Mike McDaniel,Kyle Shanahan
+NO,2024,offense,0.1451,0.0552,0.0606,Klint Kubiak,Dennis Allen
+JAX,2018,offense,0.1543,0.0560,0.0592,Nathaniel Hackett,Doug Marrone
+BUF,2017,offense,0.1768,0.0571,0.0585,Rick Dennison,Sean McDermott
+SF,2022,offense,0.1360,0.0604,0.0529,Kyle Shanahan,Kyle Shanahan
+MIA,2020,offense,0.1432,0.0635,0.0592,Chan Gailey,Brian Flores
+LV,2019,offense,0.1824,0.0636,0.0632,Greg Olson,Jon Gruden
+ATL,2023,offense,0.1663,0.0651,0.0729,Dave Ragone,Arthur Smith
+CHI,2017,offense,0.1760,0.0659,0.0577,Dowell Loggains,John Fox
+TEN,2019,offense,0.1938,0.0689,0.0746,Arthur Smith,Mike Vrabel
+KC,2020,offense,0.1591,0.0727,0.0752,Eric Bieniemy,Andy Reid
+BAL,2022,offense,0.1434,0.0727,0.0603,Greg Roman,John Harbaugh
+CLE,2017,offense,0.2001,0.0794,0.0817,,Hue Jackson
+KC,2021,offense,0.1689,0.0828,0.0901,Eric Bieniemy,Andy Reid
+BAL,2021,offense,0.1587,0.0835,0.0799,Greg Roman,John Harbaugh
+BAL,2024,offense,0.1717,0.0852,0.0872,Todd Monken,John Harbaugh
+KC,2022,offense,0.1859,0.1034,0.1028,Eric Bieniemy,Andy Reid
+SF,2018,offense,0.2007,0.1109,0.1056,Kyle Shanahan,Kyle Shanahan
+SF,2019,offense,0.3261,0.2013,0.2069,Kyle Shanahan,Kyle Shanahan
+MIN,2019,offense,0.3689,0.2438,0.2496,Kevin Stefanski,Mike Zimmer

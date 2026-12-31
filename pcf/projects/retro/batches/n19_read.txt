@@ -1,0 +1,95 @@
+== after the result: each side with only the values shuffled (999 copies) ==
+offense: variance 1.23 of the copies' mean, beats 992 of 999
+defense: variance 0.78 of the copies' mean, beats 1 of 999
+== after the result: offense repeat with one position left out (same / changed) ==
+  without QB: +0.52 (+0.35 to +0.64) / +0.07
+  without RB: +0.51 (+0.30 to +0.62) / +0.03
+  without WR: +0.33 (+0.23 to +0.44) / -0.02
+  without TE: +0.44 (+0.26 to +0.55) / +0.01
+  without OL: +0.55 (+0.34 to +0.66) / +0.13
+  without WR,TE: +0.30 (+0.12 to +0.50) / -0.03
+== after the result: offense ambiguity beside the team's personnel mix ==
+  ambiguity against heavy-set share r +0.52, against pass-snap share r -0.12; the two explain 28% of the offense's spread
+  heavy-set share itself: same coordinator +0.719 (+0.597 to +0.797), after a change +0.322
+  ambiguity: same coordinator +0.530 (+0.361 to +0.636), after a change +0.038
+  ambiguity with the mix taken out: same coordinator +0.327 (+0.127 to +0.513), after a change -0.017
+
+===== offense: team-seasons, by ambiguity beyond the position average (points) =====
+-- most blurred --
+  2019 MIN: +24.4 (ambiguity 37%); coordinator Kevin Stefanski, head coach Mike Zimmer. Garrett Bradbury (OL read as RB, 93%); Bisi Johnson (WR read as TE, 96%); Josh Kline (OL, 46%); Riley Reiff (OL, 38%)
+  2019 SF: +20.1 (ambiguity 33%); coordinator Kyle Shanahan, head coach Kyle Shanahan. Deebo Samuel Sr. (WR read as RB, 92%); Emmanuel Sanders (WR read as TE, 82%); Mike Person (OL, 35%); George Kittle (TE, 56%)
+  2018 SF: +11.1 (ambiguity 20%); coordinator Kyle Shanahan, head coach Kyle Shanahan. Kendrick Bourne (WR read as TE, 87%); Pierre Garcon (WR read as TE, 84%); Dante Pettis (WR read as TE, 68%); George Kittle (TE, 41%)
+  2022 KC: +10.3 (ambiguity 19%); coordinator Eric Bieniemy, head coach Andy Reid. JuJu Smith-Schuster (WR read as TE, 91%); Marquez Valdes-Scantling (WR read as TE, 78%); Justin Watson (WR read as TE, 79%); Travis Kelce (TE, 36%)
+  2024 BAL: +8.5 (ambiguity 17%); coordinator Todd Monken, head coach John Harbaugh. Rashod Bateman (WR read as TE, 85%); Patrick Ricard (RB read as TE, 82%); Mark Andrews (TE read as WR, 67%); Tylan Wallace (WR read as TE, 85%)
+  2021 BAL: +8.3 (ambiguity 16%); coordinator Greg Roman, head coach John Harbaugh. Rashod Bateman (WR read as TE, 75%); Mark Andrews (TE read as WR, 59%); Sammy Watkins (WR read as TE, 60%); Patrick Ricard (RB, 21%)
+-- cleanest --
+  2019 DAL: -9.1 (ambiguity 4%); coordinator Kellen Moore, head coach Jason Garrett. Randall Cobb (WR, 4%); Amari Cooper (WR, 10%); Michael Gallup (WR, 17%); Jason Witten (TE, 14%)
+  2019 CIN: -8.6 (ambiguity 4%); coordinator Brian Callahan, head coach Zac Taylor. Tyler Boyd (WR, 3%); Alex Erickson (WR, 2%); C.J. Uzomah (TE, 4%); Auden Tate (WR, 13%)
+  2019 NYJ: -7.7 (ambiguity 6%); coordinator Dowell Loggains, head coach Adam Gase. Jamison Crowder (WR, 9%); Robbie Chosen (WR, 13%); Ryan Griffin (TE, 15%); Vyncint Smith (WR, 7%)
+  2019 SEA: -7.5 (ambiguity 6%); coordinator Brian Schottenheimer, head coach Pete Carroll. Tyler Lockett (WR, 3%); DK Metcalf (WR, 9%); David Moore (WR, 2%); Malik Turner (WR, 13%)
+  2023 TB: -7.0 (ambiguity 3%); coordinator Dave Canales, head coach Todd Bowles. Chris Godwin Jr. (WR, 2%); Mike Evans (WR, 3%); Trey Palmer (WR, 2%); Cade Otton (TE, 14%)
+  2019 CLE: -6.7 (ambiguity 5%); coordinator Todd Monken, head coach Freddie Kitchens. Odell Beckham Jr. (WR, 4%); Jarvis Landry (WR, 20%); Demetrius Harris (TE, 8%); Damion Ratley (WR, 10%)
+-- coordinators with 3+ seasons (41) --
+  most blurred: Kyle Shanahan (SF, 7 seasons) +6.9. Deebo Samuel Sr. (WR read as RB, 50%, 5 seasons); Kendrick Bourne (WR read as TE, 66%, 4 seasons); Brandon Aiyuk (WR read as TE, 45%, 4 seasons)
+  most blurred: Eric Bieniemy (KC/WAS, 6 seasons) +5.9. Demarcus Robinson (WR read as TE, 82%, 4 seasons); Travis Kelce (TE read as WR, 49%, 5 seasons); Chris Conley (WR read as TE, 95%)
+  most blurred: Dave Ragone (ATL, 3 seasons) +5.2. Drake London (WR read as TE, 57%, 2 seasons); Kyle Pitts (TE read as WR, 46%, 3 seasons); Tajae Sharpe (WR read as TE, 77%)
+  most blurred: Greg Roman (BAL/LAC, 5 seasons) +5.0. Mark Andrews (TE read as WR, 61%, 4 seasons); Patrick Ricard (RB read as TE, 29%, 4 seasons); Miles Boykin (WR read as TE, 78%, 2 seasons)
+  most blurred: Arthur Smith (PIT/TEN, 3 seasons) +2.8. Van Jefferson (WR read as TE, 71%); Corey Davis (WR read as TE, 49%, 2 seasons); Anthony Firkser (TE read as WR, 77%)
+  cleanest: Kevin O'Connell (LA/WAS, 3 seasons) -4.3. Cooper Kupp (WR, 1%, 2 seasons); Robert Woods (WR, 6%, 2 seasons); Terry McLaurin (WR, 12%)
+  cleanest: Brian Callahan (CIN, 5 seasons) -4.1. Ja'Marr Chase (WR, 1%, 3 seasons); Tyler Boyd (WR, 12%, 5 seasons); C.J. Uzomah (TE, 9%, 2 seasons)
+  cleanest: Matt Canada (PIT, 3 seasons) -3.4. Diontae Johnson (WR, 1%, 3 seasons); George Pickens (WR, 2%, 2 seasons); Chase Claypool (WR, 1%, 2 seasons)
+  cleanest: Mike LaFleur (LA/NYJ, 4 seasons) -3.3. Puka Nacua (WR, 0%, 2 seasons); Cooper Kupp (WR, 2%, 2 seasons); Tutu Atwell (WR, 1%, 2 seasons)
+  cleanest: Pat Shurmur (DEN/MIN, 3 seasons) -3.1. Stefon Diggs (WR, 4%); Adam Thielen (WR, 15%); Jerry Jeudy (WR, 5%, 2 seasons)
+-- head coachs with 3+ seasons (44) --
+  most blurred: Kyle Shanahan (SF, 8 seasons) +6.7. Deebo Samuel Sr. (WR read as RB, 46%, 6 seasons); Brandon Aiyuk (WR read as TE, 42%, 5 seasons); Kendrick Bourne (WR read as TE, 66%, 4 seasons)
+  most blurred: John Harbaugh (BAL, 8 seasons) +5.3. Mark Andrews (TE read as WR, 57%, 7 seasons); Patrick Ricard (RB read as TE, 47%, 6 seasons); Rashod Bateman (WR read as TE, 72%, 3 seasons)
+  most blurred: Andy Reid (KC, 8 seasons) +5.2. Travis Kelce (TE read as WR, 49%, 8 seasons); Demarcus Robinson (WR read as TE, 83%, 5 seasons); Marquez Valdes-Scantling (WR read as TE, 78%, 2 seasons)
+  most blurred: Arthur Smith (ATL, 3 seasons) +5.2. Drake London (WR read as TE, 57%, 2 seasons); Kyle Pitts (TE read as WR, 46%, 3 seasons); Tajae Sharpe (WR read as TE, 77%)
+  most blurred: Jon Gruden (LV, 4 seasons) +2.7. Darren Waller (TE read as WR, 48%, 3 seasons); Tyrell Williams (WR read as TE, 83%); Bryan Edwards (WR read as TE, 49%, 2 seasons)
+  cleanest: Jason Garrett (DAL, 3 seasons) -5.0. Jason Witten (TE, 14%, 2 seasons); Randall Cobb (WR, 4%); Dez Bryant (WR, 15%)
+  cleanest: Adam Gase (MIA/NYJ, 4 seasons) -4.9. Jamison Crowder (WR, 6%, 2 seasons); DeVante Parker (WR, 8%, 2 seasons); Kenny Stills (WR, 20%, 2 seasons)
+  cleanest: Bill O'Brien (HOU, 4 seasons) -3.9. DeAndre Hopkins (WR, 8%, 3 seasons); Darren Fells (TE, 3%, 2 seasons); Will Fuller (WR, 18%, 4 seasons)
+  cleanest: Sean McVay (LA, 8 seasons) -3.8. Cooper Kupp (WR, 3%, 8 seasons); Robert Woods (WR, 6%, 5 seasons); Brandin Cooks (WR, 4%, 2 seasons)
+  cleanest: Matt Rhule (CAR, 3 seasons) -3.6. DJ Moore (WR, 2%, 3 seasons); Ian Thomas (TE, 8%, 3 seasons); Robbie Chosen (WR, 13%, 3 seasons)
+-- 2024, all teams, most to least --
+  BAL +8.5 (Todd Monken); NO +5.5 (Klint Kubiak); SF +4.1 (Kyle Shanahan); KC +2.8 (Matt Nagy); ARI +2.3 (Drew Petzing); CIN +2.3 (Dan Pitcher); LV +1.1 (Luke Getsy); TEN +1.0 (Nick Holz); BUF +0.9 (Joe Brady); NE +0.5 (Alex Van Pelt); HOU +0.3 (Bobby Slowik); LAC +0.1 (Greg Roman); GB -0.2 (Adam Stenavich); PIT -0.3 (Arthur Smith); MIN -0.8 (Wes Phillips); DET -1.3 (Ben Johnson); PHI -1.6 (Kellen Moore); NYJ -1.6 (Nathaniel Hackett); ATL -1.6 (Zac Robinson); SEA -1.9 (Ryan Grubb); JAX -2.1 (Press Taylor); MIA -2.1 (Frank Smith); DAL -2.1 (Brian Schottenheimer); CLE -2.3 (Ken Dorsey); TB -2.5 (Liam Coen); DEN -2.6 (Joe Lombardi); WAS -2.7 (Kliff Kingsbury); LA -3.5 (Mike LaFleur); IND -4.2 (Jim Bob Cooter); NYG -4.8 (none named); CAR -5.5 (Brad Idzik); CHI -6.3 (Shane Waldron)
+
+===== defense: team-seasons, by ambiguity beyond the position average (points) =====
+-- most blurred --
+  2019 SEA: +15.8 (ambiguity 52%); coordinator Ken Norton Jr., head coach Pete Carroll. Shaquill Griffin (CB read as S, 83%); Tre Flowers (CB read as S, 75%); Jadeveon Clowney (DL read as LB, 87%); Branden Jackson (DL read as LB, 87%)
+  2023 CAR: +13.9 (ambiguity 49%); coordinator Ejiro Evero, head coach Frank Reich. Derrick Brown (DL read as LB, 77%); Yetur Gross-Matos (LB read as DL, 81%); Troy Hill (CB read as S, 87%); Shy Tuttle (DL read as LB, 74%)
+  2024 PIT: +12.8 (ambiguity 46%); coordinator Teryl Austin, head coach Mike Tomlin. T.J. Watt (LB read as DL, 86%); Keeanu Benton (DL read as LB, 67%); Alex Highsmith (LB read as DL, 81%); Cameron Heyward (DL, 48%)
+  2019 CLE: +11.3 (ambiguity 45%); coordinator Steve Wilks, head coach Freddie Kitchens. Mack Wilson (LB read as S, 92%); Damarious Randall (CB read as S, 74%); Sheldon Richardson (DL read as LB, 67%); T.J. Carrie (CB read as S, 58%)
+  2017 LA: +11.2 (ambiguity 46%); coordinator Wade Phillips, head coach Sean McVay. Michael Brockers (DL read as LB, 88%); Trumaine Johnson (CB read as S, 53%); Tyrunn Walker (DL read as LB, 99%); Matt Longacre (LB read as DL, 71%)
+  2021 PIT: +10.2 (ambiguity 43%); coordinator Keith Butler, head coach Mike Tomlin. Cameron Heyward (DL read as LB, 85%); Arthur Maulet (CB read as LB, 100%); Alex Highsmith (LB read as DL, 56%); Cameron Sutton (CB, 38%)
+-- cleanest --
+  2021 WAS: -13.1 (ambiguity 17%); coordinator Jack Del Rio, head coach Ron Rivera. Jonathan Allen (DL, 5%); Kam Curl (S, 35%); Daron Payne (DL, 11%); Kendall Fuller (CB, 7%)
+  2019 DAL: -12.4 (ambiguity 24%); coordinator Rod Marinelli, head coach Jason Garrett. Jaylon Smith (LB, 1%); Jeff Heath (S, 39%); Xavier Woods (S, 45%); Maliek Collins (DL, 18%)
+  2018 PHI: -11.2 (ambiguity 21%); coordinator Jim Schwartz, head coach Doug Pederson. Malcolm Jenkins (S, 17%); Jordan Hicks (LB, 18%); Ronald Darby (CB, 3%); Michael Bennett (DL, 18%)
+  2019 PHI: -10.9 (ambiguity 27%); coordinator Jim Schwartz, head coach Doug Pederson. Rodney McLeod Jr. (S, 36%); Malcolm Jenkins (S, 47%); Avonte Maddox (CB, 5%); Derek Barnett (DL, 18%)
+  2017 PHI: -10.6 (ambiguity 28%); coordinator Jim Schwartz, head coach Doug Pederson. Malcolm Jenkins (S, 27%); Patrick Robinson (CB, 10%); Vinny Curry (DL, 13%); Beau Allen (DL, 6%)
+  2022 CLE: -10.4 (ambiguity 23%); coordinator Joe Woods, head coach Kevin Stefanski. John Johnson (S, 20%); Grant Delpit (S, 26%); Jeremiah Owusu-Koramoah (LB, 1%); Sione Takitaki (LB, 3%)
+-- coordinators with 3+ seasons (40) --
+  most blurred: Ed Donatell (DEN/MIN, 4 seasons) +7.4. Kareem Jackson (CB read as S, 70%, 2 seasons); Malik Reed (LB read as DL, 64%, 3 seasons); Shelby Harris (DL read as LB, 59%, 3 seasons)
+  most blurred: Ejiro Evero (CAR/DEN, 3 seasons) +6.7. Jaycee Horn (CB read as S, 69%, 2 seasons); Derrick Brown (DL read as LB, 77%); Shy Tuttle (DL read as LB, 59%, 2 seasons)
+  most blurred: Keith Butler (PIT, 5 seasons) +6.0. Mike Hilton (CB read as LB, 86%, 4 seasons); Cameron Heyward (DL read as LB, 63%, 5 seasons); Bud Dupree (LB read as DL, 47%, 4 seasons)
+  most blurred: Ken Norton Jr. (SEA, 4 seasons) +5.5. Tre Flowers (CB read as S, 42%, 4 seasons); Shaquill Griffin (CB read as S, 43%, 3 seasons); Ugo Amadi (S read as CB, 92%, 2 seasons)
+  most blurred: James Bettcher (ARI/NYG, 3 seasons) +3.7. Alec Ogletree (LB read as S, 85%, 2 seasons); Markus Golden (LB read as DL, 77%, 2 seasons); Chandler Jones (LB read as DL, 75%)
+  cleanest: Jim Schwartz (CLE/PHI, 6 seasons) -8.5. Malcolm Jenkins (S, 30%, 3 seasons); Jeremiah Owusu-Koramoah (LB, 1%, 2 seasons); Jordan Hicks (LB, 13%, 3 seasons)
+  cleanest: Rod Marinelli (DAL, 3 seasons) -7.8. Jaylon Smith (LB, 4%, 3 seasons); Jeff Heath (S read as CB, 38%, 3 seasons); Sean Lee (LB, 4%, 3 seasons)
+  cleanest: Todd Wash (JAX, 4 seasons) -6.7. Myles Jack (LB, 12%, 4 seasons); A.J. Bouye (CB, 14%, 3 seasons); Jalen Ramsey (CB, 11%, 2 seasons)
+  cleanest: Ryan Nielsen (ATL/JAX/NO, 3 seasons) -6.0. Kaden Elliss (LB, 12%, 2 seasons); Demario Davis (LB, 6%); Tyrann Mathieu (S, 31%)
+  cleanest: Jack Del Rio (WAS, 3 seasons) -5.5. Cole Holcomb (LB, 12%, 3 seasons); Jamin Davis (LB, 5%, 2 seasons); Kendall Fuller (CB, 11%, 3 seasons)
+-- head coachs with 3+ seasons (44) --
+  most blurred: Vic Fangio (DEN, 3 seasons) +7.8. Kareem Jackson (CB read as S, 70%, 2 seasons); Malik Reed (LB read as DL, 64%, 3 seasons); Shelby Harris (DL read as LB, 59%, 3 seasons)
+  most blurred: Mike Tomlin (PIT, 8 seasons) +5.0. Cameron Heyward (DL read as LB, 55%, 8 seasons); Mike Hilton (CB read as LB, 86%, 4 seasons); Alex Highsmith (LB read as DL, 54%, 5 seasons)
+  most blurred: Todd Bowles (NYJ/TB, 5 seasons) +3.1. Yaya Diaby (LB read as DL, 78%, 2 seasons); Joe Tryon-Shoyinka (LB read as DL, 58%, 3 seasons); Anthony Nelson (LB read as DL, 61%, 3 seasons)
+  most blurred: Pete Carroll (SEA, 7 seasons) +3.0. Tre Flowers (CB read as S, 42%, 4 seasons); Ugo Amadi (S read as CB, 92%, 2 seasons); Shaquill Griffin (CB read as S, 39%, 4 seasons)
+  most blurred: Matt Eberflus (CHI, 3 seasons) +2.4. Tremaine Edmunds (LB read as S, 89%, 2 seasons); Kyler Gordon (CB read as S, 57%, 3 seasons); Justin Jones (DL read as LB, 51%, 2 seasons)
+  cleanest: Jason Garrett (DAL, 3 seasons) -7.8. Jaylon Smith (LB, 4%, 3 seasons); Jeff Heath (S read as CB, 38%, 3 seasons); Sean Lee (LB, 4%, 3 seasons)
+  cleanest: Doug Pederson (JAX/PHI, 7 seasons) -7.5. Foyesade Oluokun (LB, 4%, 3 seasons); Malcolm Jenkins (S, 30%, 3 seasons); Ronald Darby (CB, 7%, 4 seasons)
+  cleanest: Doug Marrone (JAX, 4 seasons) -6.7. Myles Jack (LB, 12%, 4 seasons); A.J. Bouye (CB, 14%, 3 seasons); Jalen Ramsey (CB, 11%, 2 seasons)
+  cleanest: Ron Rivera (CAR/WAS, 7 seasons) -5.8. Luke Kuechly (LB, 1%, 3 seasons); Jamin Davis (LB, 4%, 3 seasons); Cole Holcomb (LB, 12%, 3 seasons)
+  cleanest: Dan Quinn (ATL/WAS, 5 seasons) -5.1. Foyesade Oluokun (LB, 2%, 3 seasons); Keanu Neal (S, 33%, 2 seasons); Grady Jarrett (DL, 21%, 4 seasons)
+-- 2024, all teams, most to least --
+  PIT +12.8 (Teryl Austin); TEN +8.9 (Dennard Wilson); BAL +8.8 (Zach Orr); SF +6.9 (Nick Sorensen); CAR +6.3 (Ejiro Evero); TB +4.7 (none named); NO +2.7 (Joe Woods); NYJ +2.7 (none named); LA +1.6 (Chris Shula); CHI +1.5 (Eric Washington); BUF +0.7 (Bobby Babich); MIA +0.6 (Anthony Weaver); PHI +0.5 (Vic Fangio); LAC -0.1 (Jesse Minter); DEN -1.9 (Vance Joseph); ARI -2.1 (Nick Rallis); SEA -2.3 (Aden Durde); ATL -2.4 (Jimmy Lake); MIN -3.5 (Brian Flores); LV -3.6 (Patrick Graham); CIN -3.8 (Lou Anarumo); NE -3.8 (DeMarcus Covington); IND -4.0 (Gus Bradley); HOU -4.0 (Matt Burke); KC -4.8 (Steve Spagnuolo); NYG -5.0 (Shane Bowen); DET -5.4 (Aaron Glenn); GB -5.5 (Jeff Hafley); JAX -6.4 (Ryan Nielsen); DAL -7.4 (Mike Zimmer); WAS -8.4 (Joe Whitt Jr.); CLE -9.1 (Jim Schwartz)

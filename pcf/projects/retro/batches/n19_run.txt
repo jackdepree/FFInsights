@@ -1,0 +1,55 @@
+
+== as written ==
+(a) spread of team-season ambiguity: 4.69 points against copies' mean 4.82, largest 5.09; beats 5 of 19
+    of 999 copies, the row's kind: beats 228; only the values shuffled: beats 69 (variance 0.90 of their mean)
+    offense: 4.03 against 3.76 (largest 4.00), beats 19 of 19
+    defense: 5.27 against 5.67 (largest 6.17), beats 0 of 19
+    by season, beats of 19 (spread / copies' mean): 2017 6 (0.93); 2018 11 (1.01); 2019 19 (1.23); 2020 7 (0.96); 2021 10 (0.97); 2022 0 (0.82); 2023 1 (0.82); 2024 4 (0.94)
+(b) coordinator: r same +0.365 (90% +0.237 to +0.467, 220 pairs), after a change +0.120 (152 pairs)
+    offense: same +0.530 (+0.357 to +0.650, 103), changed +0.038 (84)
+    defense: same +0.283 (+0.103 to +0.432, 117), changed +0.191 (68)
+    by season (S to S+1), same / changed: 2017 +0.09 / +0.27; 2018 +0.45 / -0.17; 2019 +0.52 / +0.32; 2020 +0.32 / +0.37; 2021 +0.51 / +0.38; 2022 +0.24 / +0.05; 2023 +0.30 / +0.06
+    2021-2024 only: same +0.362 (+0.174 to +0.526), changed +0.139
+(b) head coach: r same +0.263 (90% +0.144 to +0.364, 314 pairs), after a change +0.161 (60 pairs)
+    offense: same +0.344 (+0.144 to +0.531, 157), changed -0.067 (30)
+    defense: same +0.204 (+0.049 to +0.325, 157), changed +0.254 (30)
+RULE (as written): (a) fail; (b) pass -> H214 does not hold
+    head-coach version of (b): fail
+
+== side read: DE and OLB merged as EDGE ==
+(a) spread of team-season ambiguity: 4.63 points against copies' mean 4.76, largest 5.06; beats 5 of 19
+    of 999 copies, the row's kind: beats 146; only the values shuffled: beats 254 (variance 0.95 of their mean)
+    offense: 3.97 against 3.68 (largest 3.93), beats 19 of 19
+    defense: 5.20 against 5.74 (largest 6.12), beats 0 of 19
+    by season, beats of 19 (spread / copies' mean): 2017 2 (0.91); 2018 1 (0.90); 2019 19 (1.23); 2020 9 (1.01); 2021 2 (0.92); 2022 1 (0.81); 2023 9 (0.99); 2024 6 (0.95)
+(b) coordinator: r same +0.420 (90% +0.312 to +0.505, 220 pairs), after a change +0.159 (152 pairs)
+    offense: same +0.537 (+0.372 to +0.647, 103), changed +0.048 (84)
+    defense: same +0.361 (+0.242 to +0.465, 117), changed +0.248 (68)
+    by season (S to S+1), same / changed: 2017 +0.34 / +0.21; 2018 +0.45 / -0.05; 2019 +0.35 / +0.29; 2020 +0.61 / +0.20; 2021 +0.31 / -0.12; 2022 +0.44 / +0.24; 2023 +0.55 / +0.49
+    2021-2024 only: same +0.426 (+0.248 to +0.567), changed +0.223
+(b) head coach: r same +0.334 (90% +0.211 to +0.433, 314 pairs), after a change +0.032 (60 pairs)
+    offense: same +0.363 (+0.162 to +0.536, 157), changed -0.061 (30)
+    defense: same +0.309 (+0.196 to +0.403, 157), changed +0.061 (30)
+RULE (side read: DE and OLB merged as EDGE): (a) fail; (b) pass -> H214 does not hold
+    head-coach version of (b): pass
+
+== (c) whose is it ==
+players who changed team (1280 pairs): own last season r +0.326, the side's last season r +0.070; together, per point of his own +0.35 (+0.29 to +0.42), per point of the side's +0.23 (+0.05 to +0.43)
+players who stayed (4302 pairs): own last season r +0.424, the side's last season r +0.080; together, per point of his own +0.43 (+0.39 to +0.46), per point of the side's -0.10 (-0.19 to +0.00)
+coordinators who moved (34 pairs): r +0.201
+
+== outcome reads (walk-forward, targets 2020-2024; both were marked 'can't see' in the power check) ==
+next-season EPA a play, beside this season's: squared error removed +0.95% (90% -0.60 to +2.45), 160 rows; all-rows slope on ambiguity +0.1912 per 1.00; by season 2020 +0.33%, 2021 -0.03%, 2022 +1.64%, 2023 +0.73%, 2024 +1.97%
+game margin, beside Elo: squared error removed -0.82% (90% -1.49 to -0.21), 1343 rows; all-rows slope on ambiguity +7.7916 per 1.00; by season 2020 -4.97%, 2021 -0.01%, 2022 +0.22%, 2023 +0.33%, 2024 -0.05%
+
+== precision and recall by position, all teams 2017-2024 ==
+  CB  recall 0.84 precision 0.78 (1119 player-seasons)
+  DL  recall 0.87 precision 0.84 (1632 player-seasons)
+  LB  recall 0.70 precision 0.73 (1183 player-seasons)
+  OL  recall 1.00 precision 1.00 (1782 player-seasons)
+  QB  recall 0.99 precision 1.00 (346 player-seasons)
+  RB  recall 0.98 precision 0.96 (557 player-seasons)
+  S   recall 0.58 precision 0.65 (777 player-seasons)
+  TE  recall 0.84 precision 0.74 (629 player-seasons)
+  WR  recall 0.83 precision 0.91 (1113 player-seasons)
+  misses 1382 of 9138; most common (label -> read as): LB->DL 262, S->CB 253, DL->LB 209, WR->TE 176, CB->S 162, TE->WR 88, LB->S 81, S->LB 76, CB->LB 18, TE->RB 13

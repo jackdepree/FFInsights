@@ -928,3 +928,11 @@ Team-season calls over a situation model fit on earlier seasons only, neutral sn
 |---|---|---|---|---|
 | VOE and WAR pass-rush pair, weighted on past seasons (I1674) | player (DL, edge) | r 0.35, 0.56 (212, 632 pairs, 2018-2023) | n/a (a season rating) | consistent; no better than VOE (0.35, 0.55) or WAR (0.34, 0.57) alone |
 | Plain pass-rush stats: pulled pressure and hit rates a pass snap, half each | player (DL, edge) | r 0.46, 0.62 | n/a here (F1122) | consistent; the steadiest of the four |
+
+## Position ambiguity (batch N19, 2026-12-31)
+
+| Measure | Level | Season to season | Week to week | Verdict |
+|---|---|---|---|---|
+| Position ambiguity: 1 minus the chance his usage gives his listed position | player | r 0.33 (all), movers 0.33, stayers 0.42 | n/a (a season measure) | consistent |
+| Team offense's position ambiguity, same coordinator | team | r 0.53 (103 pairs; 0.04 after a new coordinator) | n/a | consistent, partly personnel; the spread beyond chance is two team-seasons |
+| Team defense's position ambiguity, same coordinator | team | r 0.28 (117 pairs; 0.19 after a new one) | n/a | repeats a little; teams don't differ more than chance (safeties and corners offset) |
