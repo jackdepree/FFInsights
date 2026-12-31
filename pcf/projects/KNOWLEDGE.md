@@ -699,6 +699,10 @@
 | `known-truths#F754` | The opponent averages out over a season: offense team-season effects with and without the defense's team-seasons correlate +0.989; the schedule is 2.2% of their variance | strong | [RESULTS.md](known-truths/RESULTS.md) |
 | `known-truths#F755` | A roster's arrivals minus departures add to Elo for next season, not to the closing line: point-in-time (week-1 rosters, models fit through the season before): next season's margin a game, beside this season's and Elo's week-1 rating, partial r +0.147 (+0.036 to +0.264); beside the closing spread in weeks 1-4, −0.004 (−0.089 to +0.083); the pooled two-way model's values do twice the player-only ridge's (+0.136 against +0.062) | suggestive (one test, point-in-time) | [RESULTS.md](known-truths/RESULTS.md) |
 | `known-truths#F756` | Jersey number isn't a zero control: r +0.185 with the outcome, +0.165 with position held; punter and alphabetical order are true zeros | strong (method) | [RESULTS.md](known-truths/RESULTS.md) |
+| `N19#F2080` | v2's codes name a player's depth-chart position 82-87% of the time walk-forward (safeties 58% recall, linebackers 70%) | strong | [N19.md](retro/batches/N19.md) |
+| `N19#F2081` | Position ambiguity doesn't vary across team-seasons more than chance pooled (5 of 19 copies); offense does (19 of 19), defense less than chance | strong pooled; side split suggestive | [N19.md](retro/batches/N19.md) |
+| `N19#F2082` | An offense's ambiguity stays with its coordinator (r 0.53, 0.04 after a change); part is personnel grouping (0.33 and -0.02 with it out) | suggestive | [N19.md](retro/batches/N19.md) |
+| `N19#F2083` | A moved player's ambiguity follows him (r 0.33) more than his new side's (0.07) | strong | [N19.md](retro/batches/N19.md) |
 
 ## game-simulator v1 (2026-12-26)
 

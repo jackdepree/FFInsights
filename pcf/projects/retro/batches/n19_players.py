@@ -5,8 +5,8 @@ seasons. Player level only: no team or coach is scored here."""
 
 from __future__ import annotations
 
-import numpy as np
 import n19_common as N
+import numpy as np
 import polars as pl
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression

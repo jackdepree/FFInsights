@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import sys
 
-import numpy as np
 import n19_common as N
+import numpy as np
 import polars as pl
 
 c = pl.col
@@ -125,7 +125,7 @@ def main() -> None:
     out(f"team EPA a play: mean {e_sd.mean():+.3f}, sd {e_sd.std():.3f}")
     for name, partial in (("epa", 0.15), ("margin", None)):
         found = quiet = 0
-        for k in range(REPS):
+        for _k in range(REPS):
             amb = base()
             t = teams.cells.select("team", "season", "side").with_columns(
                 dev=pl.Series(teams.dev(amb))
