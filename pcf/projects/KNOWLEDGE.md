@@ -766,4 +766,4 @@ Pay as a second opinion on who plays, and a contract forecaster ([`RESULTS.md`](
 | `scorekeeper#F2008` | Team run-middle and run-end shares add nothing to next-game rushing yards, raw or cleaned | strong | [`RESULTS.md`](scorekeeper/RESULTS.md) |
 
 - **Don't redo:** rung 4 as built; cleaning QB hits, passes defensed or receivers named for a team-season forecast.
-- **Watch:** its 80% ranges hold only 49-66%; a relative change of an average near zero means nothing.
+- **Watch:** its 80% ranges hold only 42-66%; a relative change of an average near zero means nothing.

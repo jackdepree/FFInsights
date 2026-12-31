@@ -23,7 +23,7 @@ and 4).
 | Check | Result |
 |---|---|
 | Signal against shuffled stadiums | run-end and pass-middle pass (100% of shuffles beaten); run-middle 70% and assisted 5% fail |
-| Calibration and range coverage | 80% ranges on a stadium's lean are too narrow: they hold 49-66% on the strong four |
+| Calibration and range coverage | 80% ranges on a stadium's lean are too narrow: they hold 42-66% on the strong four |
 | Leakage | pass: season y's effect uses earlier seasons only (test), reads only through the gateway (scan), 2025 refused |
 | Football sanity (CEO review) | pending; flag: cleaned assisted share in 2021 |
 | CEO spot-check | pending |
@@ -92,7 +92,7 @@ table is kept in [build/results/breaks_as_run.csv](build/results/breaks_as_run.c
 
 ## Where it misses
 
-- **Ranges too narrow** (80% holds 49-66% on the strong four): a stadium's observed lean also
+- **Ranges too narrow** (80% holds 42-66% on the strong four): a stadium's observed lean also
   moves with which stadiums its teams visit, which the sampling noise leaves out. Don't read
   q10-q90 as honest.
 - **After a league-wide break** (assisted 2021) old leans can be wrong in size.
