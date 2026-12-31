@@ -1,0 +1,29 @@
+
+slant: real median throw 1.90 s, catch depth 6 yd
+  full speed: ball arrives at 3.08 s with them 18.9 yd deep, -12.5 yd toward the sideline (sideline is 8.5 out)
+  to catch at 6 yd at full speed the ball must leave at 0.50 s
+  break at 1.0 yd: caught  17.4 yd deep, -15.2 yd outside
+  break at 2.0 yd: caught  17.9 yd deep, -13.8 yd outside
+  break at 3.5 yd: caught  18.9 yd deep, -12.5 yd outside
+  break at 5.0 yd: caught  20.0 yd deep, -11.6 yd outside
+  lab pace 0.35: 7.5 yd deep at 2.70 s, 9 yd run
+  real, quickest third: throw 1.6 s, depth 6 yd, caught 72%, n 603
+  real, middle third  : throw 1.9 s, depth 6 yd, caught 63%, n 586
+  real, slowest third : throw 2.3 s, depth 6 yd, caught 63%, n 521
+
+out: real median throw 2.00 s, catch depth 4 yd
+  full speed: ball arrives at 3.42 s with them 6.7 yd deep, +14.1 yd toward the sideline (sideline is 8.5 out)
+  break at 1.0 yd: caught   2.5 yd deep,  14.2 yd outside
+  break at 2.0 yd: caught   5.0 yd deep,  14.2 yd outside
+  break at 3.0 yd: caught   6.7 yd deep,  14.1 yd outside
+  break at 5.0 yd: caught   8.8 yd deep,  13.7 yd outside
+  lab pace 0.36: 3.6 yd deep at 3.07 s, 10 yd run
+  real, quickest third: throw 1.6 s, depth 4 yd, caught 80%, n 878
+  real, middle third  : throw 2.0 s, depth 4 yd, caught 78%, n 865
+  real, slowest third : throw 2.8 s, depth 4 yd, caught 73%, n 702
+
+jog check, 2.1 closest knobs, thrown plays: breakups, %
+  as solved (jog)        slant  11.4  quick out   9.8  gap +1.6
+  pace 0.50 of top speed slant   9.3  quick out   8.9  gap +0.4
+  pace 0.75 of top speed slant   5.2  quick out   6.6  gap -1.4
+  pace 1.00 of top speed slant   1.0  quick out   6.3  gap -5.3

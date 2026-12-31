@@ -1,0 +1,21 @@
+Of 900 searched settings, within two bars with one number left out:
+  {'hitch_complete': 0, 'hitch_pick': 0, 'hitch_pbu': 0, 'out_complete': 0, 'out_pick': 0, 'out_pbu': 0, 'slant_complete': 0, 'slant_pick': 0, 'slant_pbu': 0, 'drag_complete': 0, 'drag_pick': 0, 'drag_pbu': 0}
+  the four complete numbers alone: 0
+  the four pick numbers alone: 141
+  the four broken_up numbers alone: 0
+  planted: 92% of 200 planted targets have a fit, median 5
+
+closest setting, all throws / with the most tightly covered quarter removed
+route   caught        picked      broken up     | gap yd  under1.5  out of reach  press  hip
+hitch   69.4/75.2    1.5/ 0.2    8.8/ 3.5  |  2.31     48.8       16.5       35   27
+         press caught 73.0  broken up  6.3  gap 2.49
+         off   caught 67.5  broken up 10.1  gap 2.22
+out     77.9/83.9    1.4/ 0.3   12.2/ 6.1  |  1.91     51.9        4.3       35   26
+         press caught 75.1  broken up 13.7  gap 1.56
+         off   caught 79.3  broken up 11.4  gap 2.10
+slant   70.8/76.0    2.7/ 0.8   10.9/ 6.2  |  2.29     51.8       12.0       35   37
+         press caught 62.2  broken up 18.1  gap 0.99
+         off   caught 75.3  broken up  7.0  gap 2.98
+drag    58.7/67.8    1.5/ 0.6    7.3/ 4.4  |  2.21     49.8       29.8       35   13
+         press caught 59.5  broken up  6.6  gap 2.16
+         off   caught 58.3  broken up  7.7  gap 2.24

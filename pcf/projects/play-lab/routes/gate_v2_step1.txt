@@ -1,0 +1,33 @@
+real: hitch 67.0/1.5/13.0  out 72.8/1.0/6.5  slant 62.4/2.2/16.8  drag 66.0/1.8/9.6 (caught/picked/broken up)
+
+defaults knobs, switches none
+  route   caught  picked  broken  | gap yd  under1.5  out of reach | throw s  air yd  hip  press
+  hitch    78.0     1.0    15.3  |   3.53     26.6          1.3 |   1.22     6.7  nan   nan
+  out      83.5     0.8     9.2  |   3.61     15.0          2.0 |   0.53     5.2  nan   nan
+  slant    77.1     1.6    14.3  |   2.76     20.1          3.3 |   0.48     6.0  nan   nan
+  drag     89.2     0.4     3.9  |   4.53      6.8          1.4 |   0.92     5.5  nan   nan
+  average: gap 3.61 yd, within 1.5 yd 17.1%, broken up 10.7%
+
+defaults knobs, switches ('attach',)
+  route   caught  picked  broken  | gap yd  under1.5  out of reach | throw s  air yd  hip  press
+  hitch    71.1     0.5    21.6  |   2.58     40.7          3.0 |   1.22     6.7   16    35
+  out      81.1     0.2     8.9  |   3.16     15.6          5.3 |   0.53     5.2   12    35
+  slant    78.8     0.1     4.9  |   2.84     10.9         11.7 |   0.48     6.0   12    35
+  drag     85.0     0.1     5.1  |   4.08     10.2          5.0 |   0.92     5.5    8    35
+  average: gap 3.16 yd, within 1.5 yd 19.4%, broken up 10.1%
+
+closest knobs, switches none
+  route   caught  picked  broken  | gap yd  under1.5  out of reach | throw s  air yd  hip  press
+  hitch    68.8     0.7     1.4  |   3.01     34.0         25.5 |   1.22     6.6  nan   nan
+  out      68.2     0.5     0.7  |   3.05     22.1         27.0 |   0.53     5.2  nan   nan
+  slant    59.6     1.0     1.0  |   2.34     30.8         35.6 |   0.48     6.1  nan   nan
+  drag     70.8     0.2     0.3  |   4.15     11.3         24.6 |   0.92     5.4  nan   nan
+  average: gap 3.14 yd, within 1.5 yd 24.5%, broken up 0.9%
+
+closest knobs, switches ('attach',)
+  route   caught  picked  broken  | gap yd  under1.5  out of reach | throw s  air yd  hip  press
+  hitch    65.7     0.2     1.0  |   2.40     38.7         29.3 |   1.22     6.6   18    35
+  out      65.1     0.0     0.2  |   3.14     13.2         30.8 |   0.53     5.2    7    35
+  slant    54.0     0.0     0.1  |   2.92     14.9         42.8 |   0.48     6.1    7    35
+  drag     67.7     0.0     0.1  |   4.17      6.6         28.3 |   0.92     5.4    4    35
+  average: gap 3.15 yd, within 1.5 yd 18.4%, broken up 0.3%

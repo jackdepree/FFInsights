@@ -1,0 +1,28 @@
+real: 20+ yd 13.1%  caught 67.1  picked 2.0  thrown away 4.1%
+
+same luck (seed 77), each switch on 4.2:
+4.2          20+ 13.8%   3/16  go   -9  -14  s/d/o  4.0/ 7.8/ 1.5  caught 73.7  picked 1.0  thrown away  5.5  throw 1.75s  loops man 0.7 zone 0.5
+mirror       20+ 14.1%   3/16  go   -9  -14  s/d/o  4.0/ 7.9/ 1.2  caught 73.6  picked 0.9  thrown away  6.5  throw 1.75s  loops man 0.4 zone 0.5
+rally        20+ 13.8%   4/16  go   -5   -9  s/d/o  3.9/ 7.8/ 1.6  caught 74.0  picked 0.7  thrown away  5.5  throw 1.75s  loops man 0.7 zone 0.5
+cut          20+ 15.9%   3/16  go   -4  -12  s/d/o  3.7/ 7.9/ 1.6  caught 73.3  picked 1.0  thrown away  5.5  throw 1.75s  loops man 0.6 zone 0.2
+C:\Users\jacka\Documents\GitHub\FFInsights\.claude\worktrees\play-lab-routes-cda2e0\pcf\projects\play-lab\routes\run_v41.py:44: RuntimeWarning: Mean of empty slice
+  parts.append((w[c] * k.mean(), t["broken_up"][k].mean()))
+C:\Users\jacka\Documents\GitHub\FFInsights\pcf\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+qb           20+ 20.9%   4/16  go  +16   -2  s/d/o  nan/ 0.7/ 0.7  caught 78.8  picked 0.8  thrown away  3.5  throw 1.70s  loops man 1.0 zone 0.1
+4.3          20+ 20.9%   4/16  go  +22   +7  s/d/o  nan/ 0.5/ 0.3  caught 79.7  picked 0.5  thrown away  3.5  throw 1.70s  loops man 0.7 zone 0.0
+
+fresh seed (130077):
+4.3 fresh    20+ 20.7%   7/16  go  +26   +6  s/d/o  nan/ 0.6/ 0.3  caught 79.0  picked 0.6  thrown away  3.4  throw 1.70s  loops man 0.7 zone 0.0
+
+by route, fresh: lab caught % (lab minus real), share of targets %
+  hitch    | man   92.4 ( +26) n   787 | zone  94.2 ( +14) n   777 | share  8.1 real 19.6
+  out      | man   86.1 ( +15) n  1554 | zone  85.9 (  +6) n  2373 | share 20.7 real 21.8
+  slant    | man   83.3 ( +20) n   389 | zone   nan (+nan) n     0 | share  1.8 real  7.1
+  drag     | man   72.5 (  +8) n   753 | zone  69.7 (  -6) n   317 | share  5.4 real  7.9
+  in       | man   80.0 ( +23) n    60 | zone   nan (+nan) n     0 | share  0.3 real 10.4
+  deepout  | man   56.8 (  +3) n    88 | zone  60.0 (  +4) n     5 | share  0.4 real  8.1
+  go       | man   56.8 ( +26) n  1120 | zone  44.1 (  +6) n  1533 | share 13.9 real  9.2
+  swing    | man   87.4 (  +7) n  2633 | zone  88.6 (  +5) n  3297 | share 31.0 real  4.9
+
+bars (fresh): deep MISSED  cells MISSED  go MISSED  slant MISSED

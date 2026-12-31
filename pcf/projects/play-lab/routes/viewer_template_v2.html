@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play lab: receiver against coverage</title>
+<style>
+  :root { --bg:#f4f4f2; --ink:#1c1c1c; --sub:#5d5d5d; --card:#fff; --line:#d6d6d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17181a; --ink:#ececec; --sub:#a5a5a5; --card:#222427; --line:#3a3d42; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p { margin:4px 0; }
+  .sub { color:var(--sub); font-size:13px; }
+  canvas { width:100%; min-width:280px; margin-left:auto; margin-right:auto; display:block; background:#2f6b3a; border-radius:8px; margin-top:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+  button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
+  button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
+  input[type=range] { width:100%; }
+  textarea { width:100%; min-height:60px; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); margin-top:8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:8px; }
+  .card ul { margin:4px 0 0; padding-left:18px; }
+  .q { margin-top:12px; font-weight:600; }
+  #clock { font-variant-numeric:tabular-nums; font-weight:600; min-width:76px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Play lab: receiver against man coverage</h1>
+  <p class="sub"><strong>The lab does not match real football yet</strong>; these are its closest plays. Six plays, none picked by hand. Invented players, our own rules. Tap what you see; skipping is fine. Answers are saved in this browser.</p>
+  <div class="row">
+    <button id="prev">&#9664; Play</button>
+    <strong id="title"></strong>
+    <button id="next">Play &#9654;</button>
+  </div>
+  <canvas id="field" aria-label="The play, seen from above"></canvas>
+  <input type="range" id="scrub" min="0" value="0" aria-label="Time in the play">
+  <div class="row">
+    <button id="toggle">Pause</button>
+    <button id="back">Step &minus;</button>
+    <button id="fwd">Step +</button>
+    <button class="speed on" data-s="1">1&times;</button>
+    <button class="speed" data-s="0.5">&frac12;&times;</button>
+    <button class="speed" data-s="0.2">&frac15;&times;</button>
+    <span id="clock"></span>
+  </div>
+  <p class="sub">White W: receiver. Orange D: the man defender. Orange LB: a free linebacker, when there is one. Yellow: the ball (thrown from the quarterback, off the picture). The cross is where it comes down. Thick blue line: line of scrimmage; white line: sideline; grid lines 1 yard.</p>
+  <div class="card"><strong id="outcome"></strong><ul id="caption"></ul></div>
+  <div id="questions"></div>
+  <textarea id="notes" placeholder="What looked wrong? Plain words."></textarea>
+  <div class="row"><button id="copy">Copy all answers</button><span class="sub" id="copied"></span></div>
+  <textarea id="dump" hidden readonly></textarea>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const QUESTIONS = [
+  ["believable", "Believable?", ["yes", "unsure", "no"], "believable"],
+  ["coverage", "Was the coverage right?", ["too loose", "right", "too tight"], "coverage"],
+  ["speed", "Did the receiver run the route at the right speed?", ["too slow", "right", "too fast"], "route speed"],
+  ["turn", "When did the defender turn for the ball?", ["too early", "right", "too late", "should not have"], "turn for ball"],
+  ["ball", "Was the throw right?", ["too early", "right", "too late", "bad spot"], "throw"],
+  ["result", "Is the result what should happen there?", ["yes", "unsure", "no"], "result"],
+  ["worst", "What looks worst?", ["release", "defender", "linebacker", "route", "throw", "nothing"], "worst"],
+];
+const KEY = "playlab-routes-" + DATA.build;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const cv = $("field"), ctx = cv.getContext("2d");
+let p = 0, t = 0, playing = true, speed = 1, last = null, hold = 0, view = null;
+const play = () => DATA.plays[p];
+const nFrames = () => play().frames.length;
+
+// fit the picture to the play, same scale both ways
+function size() {
+  const [x0, x1, y0, y1] = play().box, w = cv.clientWidth, r = window.devicePixelRatio || 1;
+  const s = Math.min(w / (x1 - x0), Math.max(320, window.innerHeight * 0.62) / (y1 - y0));
+  const h = (y1 - y0) * s, pad = (w - (x1 - x0) * s) / 2;
+  view = { s, w, h, X: x => pad + (x - x0) * s, Y: y => (y1 - y) * s, x0: x0 - pad / s, x1: x1 + pad / s, y0, y1 };
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + "px";
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  draw();
+}
+function draw() {
+  const pl = play(), { s, w, h, X, Y, x0, x1, y0, y1 } = view;
+  const i = Math.min(Math.floor(t), nFrames() - 1), j = Math.min(i + 1, nFrames() - 1), a = t - i;
+  const f = pl.frames[i], g = pl.frames[j];
+  const at = k => [(f[k] + (g[k] - f[k]) * a) / 100, (f[k + 1] + (g[k + 1] - f[k + 1]) * a) / 100];
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineWidth = 1;
+  const every = s < 9 ? 5 : 1;
+  for (let y = Math.ceil(y0); y <= y1; y += 1) {
+    if (y % every) continue;
+    ctx.strokeStyle = y % 5 === 0 ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.12)";
+    ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(w, Y(y)); ctx.stroke();
+  }
+  for (let x = Math.ceil(x0); x <= x1; x += 1) {
+    if (x % every) continue;
+    ctx.strokeStyle = "rgba(255,255,255,.08)";
+    ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), h); ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "11px system-ui"; ctx.textAlign = "right";
+  for (let y = 0; y <= y1; y += 5) ctx.fillText(y === 0 ? "line" : "+" + y + " yd", w - 4, Y(y) - 3);
+  ctx.strokeStyle = "#7db4ff"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(w, Y(0)); ctx.stroke();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(X(DATA.sideline), 0); ctx.lineTo(X(DATA.sideline), h); ctx.stroke();
+
+  // trails
+  for (const [k, col] of [[0, "rgba(245,245,245,.45)"], [2, "rgba(242,140,40,.55)"]]) {
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
+    for (let n = 0; n <= i; n++) ctx[n ? "lineTo" : "moveTo"](X(pl.frames[n][k] / 100), Y(pl.frames[n][k + 1] / 100));
+    ctx.stroke();
+  }
+  const [bx, by] = pl.ball;
+  ctx.strokeStyle = "#ffe84a"; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.moveTo(X(bx) - 5, Y(by) - 5); ctx.lineTo(X(bx) + 5, Y(by) + 5);
+  ctx.moveTo(X(bx) + 5, Y(by) - 5); ctx.lineTo(X(bx) - 5, Y(by) + 5); ctx.stroke();
+
+  const dot = (pos, label, fill) => {
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(X(pos[0]), Y(pos[1]), Math.max(7, .4 * s), 0, 7); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "bold 10px system-ui"; ctx.fillText(label, X(pos[0]), Y(pos[1])); ctx.textBaseline = "alphabetic";
+  };
+  dot(at(0), "W", "#f5f5f5");
+  dot(at(2), "D", "#f28c28");
+  if (f.length > 4) dot(at(4), "LB", "#f28c28");
+  const now = t * DATA.step;
+  if (now >= pl.throw) {
+    const u = Math.min(1, (now - pl.throw) / Math.max(pl.arrive - pl.throw, .05));
+    const x = DATA.qb[0] + (bx - DATA.qb[0]) * u, y = DATA.qb[1] + (by - DATA.qb[1]) * u;
+    ctx.fillStyle = "#ffe84a"; ctx.beginPath(); ctx.ellipse(X(x), Y(y), 5, 3.5, 0, 0, 7); ctx.fill();
+  }
+  if (i === nFrames() - 1) {
+    ctx.fillStyle = "#fff"; ctx.font = "bold 15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(pl.end, w / 2, 20);
+  }
+  $("clock").textContent = now.toFixed(2) + " s";
+  $("scrub").value = Math.round(t);
+}
+function show(n) {
+  p = (n + DATA.plays.length) % DATA.plays.length; t = 0; hold = 0; playing = true;
+  const pl = play();
+  $("title").textContent = "Play " + (p + 1) + " of " + DATA.plays.length + ": " + pl.name;
+  $("scrub").max = nFrames() - 1;
+  $("outcome").textContent = pl.outcome;
+  $("caption").replaceChildren(...pl.caption.map(c => Object.assign(document.createElement("li"), { textContent: c })));
+  const a = answers[p] || {};
+  $("notes").value = a.notes || "";
+  document.querySelectorAll(".ans").forEach(b => b.classList.toggle("on", a[b.dataset.q] === b.dataset.v));
+  $("toggle").textContent = "Pause";
+  size();
+}
+function frame(now) {
+  if (last !== null && playing) {
+    const dt = Math.min(now - last, 100) / 1000;
+    if (t >= nFrames() - 1) { hold += dt; if (hold > 1.5) { t = 0; hold = 0; } }
+    else t = Math.min(nFrames() - 1, t + dt * speed / DATA.step);
+    draw();
+  }
+  last = now;
+  requestAnimationFrame(frame);
+}
+const pause = () => { playing = false; $("toggle").textContent = "Play"; };
+$("toggle").onclick = () => {
+  if (playing) return pause();
+  if (t >= nFrames() - 1) t = 0;
+  playing = true; hold = 0; $("toggle").textContent = "Pause";
+};
+$("back").onclick = () => { pause(); t = Math.max(0, Math.ceil(t) - 1); draw(); };
+$("fwd").onclick = () => { pause(); t = Math.min(nFrames() - 1, Math.floor(t) + 1); draw(); };
+$("scrub").oninput = e => { pause(); t = +e.target.value; draw(); };
+$("prev").onclick = () => show(p - 1);
+$("next").onclick = () => show(p + 1);
+document.querySelectorAll(".speed").forEach(b => b.onclick = () => {
+  speed = +b.dataset.s;
+  document.querySelectorAll(".speed").forEach(x => x.classList.toggle("on", x === b));
+});
+for (const [key, text, options] of QUESTIONS) {
+  const head = Object.assign(document.createElement("p"), { className: "q", textContent: text });
+  const row = Object.assign(document.createElement("div"), { className: "row" });
+  for (const v of options) {
+    const b = Object.assign(document.createElement("button"), { className: "ans", textContent: v[0].toUpperCase() + v.slice(1) });
+    b.dataset.q = key; b.dataset.v = v;
+    b.onclick = () => {
+      const a = answers[p] = answers[p] || {};
+      if (a[key] === v) delete a[key]; else a[key] = v;
+      save();
+      row.querySelectorAll("button").forEach(x => x.classList.toggle("on", a[key] === x.dataset.v));
+    };
+    row.append(b);
+  }
+  $("questions").append(head, row);
+}
+$("notes").oninput = e => { (answers[p] = answers[p] || {}).notes = e.target.value; save(); };
+$("copy").onclick = async () => {
+  const lines = ["Play lab receiver against coverage, build " + DATA.build];
+  DATA.plays.forEach((pl, k) => {
+    const a = answers[k] || {};
+    const got = QUESTIONS.filter(q => a[q[0]]).map(q => q[3] + ": " + a[q[0]]);
+    if (a.notes) got.push("notes: " + a.notes.replace(/\s+/g, " "));
+    if (got.length) lines.push("Play " + (k + 1) + " (" + pl.name + ", " + pl.end + "): " + got.join(" | "));
+  });
+  if (lines.length === 1) lines.push("(no answers yet)");
+  const text = lines.join("\n"), d = $("dump");
+  d.hidden = false; d.value = text; d.rows = Math.min(12, lines.length + 1);
+  try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it into the chat."; }
+  catch (e) {
+    d.focus(); d.select(); d.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    $("copied").textContent = ok ? "Copied. Paste it into the chat." : "Press and hold the text below, then copy it.";
+  }
+};
+window.addEventListener("resize", size);
+show(0); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

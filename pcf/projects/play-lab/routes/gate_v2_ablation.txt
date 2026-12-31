@@ -1,0 +1,14 @@
+defaults knobs, WAIT without ATTACH (ablation)
+  route   caught  picked  broken  | gap yd  under1.5  out of reach | throw s  air yd  hip  press
+  hitch    71.0     1.4    23.4  |   3.08     42.7          0.2 |   2.30     5.7  nan   nan
+  out      61.2     2.2    33.1  |   1.88     61.6          0.0 |   2.00     3.6  nan   nan
+  slant    85.2     0.8     9.1  |   3.53     15.4          0.0 |   1.90     7.4  nan   nan
+  drag     75.2     1.4    19.0  |   2.89     34.4          0.4 |   2.70     5.6  nan   nan
+  average: gap 2.84 yd, within 1.5 yd 38.5%, broken up 21.1%
+closest knobs, WAIT without ATTACH (ablation)
+  route   caught  picked  broken  | gap yd  under1.5  out of reach | throw s  air yd  hip  press
+  hitch    82.1     0.6     1.3  |   3.43     37.2         11.2 |   2.30     5.8  nan   nan
+  out      90.0     0.6     1.7  |   2.39     42.9          2.6 |   2.00     3.7  nan   nan
+  slant    85.8     0.4     0.9  |   3.30     20.2          8.0 |   1.90     7.5  nan   nan
+  drag     79.7     0.5     1.1  |   3.35     26.5         14.3 |   2.70     5.5  nan   nan
+  average: gap 3.12 yd, within 1.5 yd 31.7%, broken up 1.3%

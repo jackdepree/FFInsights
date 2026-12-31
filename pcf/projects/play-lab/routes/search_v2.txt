@@ -1,0 +1,18 @@
+screen: 500 settings, 144s, closest worst miss 6.21 bars, fit 0
+refine: 400 settings, 276s, closest worst miss 5.49 bars, fit 0
+keep: 40 settings, 155s, closest worst miss 5.38 bars, fit 0
+kept 0 | closest knobs {'err': 1.38, 'react': 0.25, 'bite': 0.09, 'pbu': 0.36, 'reach': 0.72, 'pick': 0.27}
+number          real   lab   miss in bars
+hitch_complete   67.0  69.0    1.5
+hitch_pick        1.5   1.4    0.4
+hitch_pbu        13.0   8.9    4.1
+out_complete     72.8  78.1    4.2
+out_pick          1.0   1.4    1.1
+out_pbu           6.5  11.9    5.4
+slant_complete   62.4  70.2    5.3
+slant_pick        2.2   2.6    0.9
+slant_pbu        16.8  11.1    5.1
+drag_complete    66.0  58.6    4.3
+drag_pick         1.8   1.5    0.7
+drag_pbu          9.6   7.2    2.0
+worst miss 5.38
