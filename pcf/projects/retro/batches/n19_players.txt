@@ -1,0 +1,8 @@
+player-seasons 10265; without a fine depth label 0
+EDGE player-seasons 1579 (from DL 895, from LB 684)
+[pos] log loss: logistic 0.3548, trees 0.3752; trees' gain 90% -0.0300 to -0.0107 -> logistic is used
+  logistic recovers position by season: 2017 0.832, 2018 0.863, 2019 0.822, 2020 0.862, 2021 0.867, 2022 0.841, 2023 0.848, 2024 0.854; all 0.849
+  trees recovers position by season: 2017 0.823, 2018 0.832, 2019 0.809, 2020 0.868, 2021 0.864, 2022 0.839, 2023 0.845, 2024 0.849; all 0.841
+[pos_edge] log loss: logistic 0.4551, trees 0.4870; trees' gain 90% -0.0420 to -0.0213 -> logistic is used
+  logistic recovers position by season: 2017 0.792, 2018 0.808, 2019 0.762, 2020 0.810, 2021 0.822, 2022 0.795, 2023 0.814, 2024 0.812; all 0.802
+  trees recovers position by season: 2017 0.790, 2018 0.765, 2019 0.746, 2020 0.811, 2021 0.807, 2022 0.818, 2023 0.800, 2024 0.814; all 0.794
