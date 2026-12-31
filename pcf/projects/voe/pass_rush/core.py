@@ -269,6 +269,12 @@ def values(g: pl.DataFrame, inf: pl.DataFrame, version: str, base: str = "press"
     return t.select("gsis_id", "season", v=(c("cr") - c("lr") * c("n")) / (c("n") + k), n=c("n").cast(pl.Float64)).sort("season", "gsis_id")
 
 
+def ratings(g: pl.DataFrame, base: str = "press", log: dict | None = None) -> dict[str, pl.DataFrame]:
+    """Every version's values. `base`: the credit the two adjusted versions sit on."""
+    inf = info(g)
+    return {v: values(g, inf, v, base, log=log) for v in VERSIONS}
+
+
 # ---------------------------------------------------------------- the movers' tables
 def z(col: str, over=("season", "grp")) -> pl.Expr:
     return (c(col) - c(col).mean().over(over)) / c(col).std().over(over)
