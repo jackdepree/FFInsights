@@ -1,1 +1,177 @@
 list_n,season,week,away,home,quarter,clock,qb,seconds,stop_rule,again,unsure,words
+,2025,,TEN,DEN,2,03:02,,3.69,hands,,0,
+,2025,,TEN,DEN,2,00:38,,1.78,hands,,0,third down
+,2025,,TEN,DEN,3,04:10,,3.65,hands,,0,First down
+,2025,,TEN,DEN,4,11:00,Cam Ward,4.46,hands,,0,second down
+,2025,,TEN,DEN,4,10:12,,3.02,hands,,0,3rd down and 24 yards to go
+,2025,,TEN,DEN,4,00:45,,2.87,hands,,0,4th down and 10 yards to go
+,2025,,,,3,06:50,,2,hands,,0,"Colts game. Second down. Technically, it was the time to first hands onto the quarterback. That's what I'm doing, but I'm going to say sack time."
+,2025,,,,1,09:30,,4.84,hands,,0,"Chargers game. 3rd down and 3 yards to go."
+,2025,,,,1,04:45,,2.27,hands,,0,"Chargers game. First down."
+,2025,,,,1,03:26,,3.62,hands,,0,"Chargers game. Third down, 11 yards to go. 3.62 seconds to sack (first hands)."
+,2025,,,,3,03:38,,2.68,hands,,0,"Chargers game. First down."
+,2025,,,,4,08:35,,2.09,hands,,0,"Chargers game. 3rd down."
+,2025,,CIN,DEN,2,01:25,,4.64,hands,,0,
+,2025,,CIN,DEN,3,04:35,,2.73,hands,,0,
+,2025,,CIN,DEN,4,12:04,,3.41,hands,,0,Second down
+,2025,,DEN,PHI,1,01:23,Hurts,8.25,,,1,"Hurts technically never got touched on this play because he ran out of bounds behind the line of scrimmage. But he got 8.25 seconds. Someone was about to touch him. 96 was about to touch him and push him out of bounds."
+,2025,,DEN,PHI,2,09:15,Hurts,5.79,,,1,"Second down. Hurts did the same thing. He ran out of bounds. Someone pushed him. He got 5.79 seconds."
+,2025,,DEN,PHI,2,02:30,Hurts,5.76,hands,,0,Third down and 13
+,2025,,DEN,PHI,3,03:30,,3.44,hands,,0,Third down and 15 yards to go
+,2025,,DEN,PHI,4,12:00,,3.86,hands,,0,3rd down and 13 yards to go
+,2025,,DEN,PHI,4,01:00,,3.35,hands,,0,First down
+,2025,,DEN,NYJ,1,12:25,Justin Fields,7.04,hands,,0,Second down and 13 yards to go
+,2025,,DEN,NYJ,2,09:15,,4.58,hands,,0,First down
+,2025,,DEN,NYJ,2,08:30,,4.00,hands,,0,Third down and 9 yards to go
+,2025,,DEN,NYJ,2,00:40,,4.30,hands,,0,Second down and 6 yards to go
+,2025,,DEN,NYJ,3,03:30,,3.60,hands,,0,Third down and 5 yards to go
+,2025,,DEN,NYJ,3,00:20,,3.60,hands,,0,Third down and 6 yards to go
+,2025,,DEN,NYJ,4,04:20,,2.23,hands,,0,Third down and 10 yards to go
+,2025,,DEN,NYJ,4,01:55,,2.74,hands,,0,First down
+,2025,,DEN,NYJ,4,01:12,,2.57,hands,,0,Fourth down and 8 yards to go
+,2025,,NYG,DEN,2,10:40,,3.59,hands,,0,First down
+,2025,,NYG,DEN,3,08:43,,4.51,hands,,0,First down
+,2025,,NYG,DEN,3,08:00,,6.30,hands,,0,Second down and 9 yards to go
+,2025,,NYG,DEN,4,01:50,,2.70,hands,,0,First down
+,2025,,,,1,06:35,,4.26,hands,,0,"Cowboys game. Third down and 5 yards to go."
+,2025,,,,4,12:20,,4.01,hands,,0,"Cowboys game. First down."
+,2025,,DEN,HOU,1,11:30,,4.85,hands,,0,First down
+,2025,,DEN,HOU,1,08:10,,3.81,hands,,0,Third down and 5 yards to go
+,2025,,DEN,HOU,2,07:55,,4.27,hands,,0,Third down and goal
+,2025,,DEN,HOU,2,00:22,,3.15,hands,,0,First down
+,2025,,LV,DEN,1,10:00,,4.44,hands,,0,Third down and 3 yards to go
+,2025,,LV,DEN,2,14:55,,2.62,hands,,0,Third down and 12 yards to go
+,2025,,LV,DEN,2,06:00,,2.25,hands,,0,Fourth down and 5 yards to go
+,2025,,LV,DEN,2,02:40,,3.81,hands,,0,First down
+,2025,,LV,DEN,2,02:30,,2.78,hands,,0,Third down and 6 yards to go
+,2025,,LV,DEN,4,09:25,,2.97,hands,,0,Third down
+,2025,,KC,DEN,2,02:00,,4.16,hands,,0,Third down and 1 yard to go
+,2025,,KC,DEN,2,00:00,,3.41,hands,,0,"Last play, fourth down and 6 yards to go"
+,2025,,KC,DEN,4,03:50,,3.09,hands,,0,Third down and 10 yards to go
+,2025,,DEN,WAS,2,06:40,,2.54,hands,,0,First down
+,2025,,DEN,WAS,4,04:08,,3.93,hands,,0,Second down and 9 yards to go
+,2025,,DEN,LV,2,08:40,,3.08,hands,,0,Second down and 5 yards to go
+,2025,,DEN,LV,2,07:22,,3.82,hands,,0,Third down and 8 yards to go
+,2025,,DEN,LV,2,00:05,,3.15,hands,,0,Fourth down and 3 yards to go
+,2025,,DEN,LV,4,03:05,,2.78,hands,,0,First down
+,2025,,GB,DEN,3,05:40,,3.39,hands,,0,Third down and 10 yards to go
+,2025,,GB,DEN,4,03:58,,3.80,hands,,0,Second down and 8 yards to go
+,2025,,GB,DEN,4,02:30,,3.37,hands,,0,Fourth down and 10 yards to go
+,2025,,JAX,DEN,1,04:08,,5.25,hands,,0,Third down and 4 yards to go
+,2025,,JAX,DEN,1,10:30,,4.10,hands,,0,Third down and 8 yards to go
+,2025,,JAX,DEN,2,11:55,,2.75,hands,,0,Third down and 15 yards to go
+,2025,,JAX,DEN,4,10:25,,3.90,hands,,0,Third down and 10 yards to go
+,2025,,JAX,DEN,4,05:10,,4.88,hands,,0,Second down and 6 yards to go
+,2025,,DEN,KC,3,13:15,,5.25,hands,,0,First down
+,2025,,,,2,09:00,,3.40,hands,,0,"Chargers game. First down."
+,2025,,,,3,06:55,,2.75,hands,,0,"Chargers game. Third down, 8 yards to go."
+,2025,,,,4,13:25,,2.85,hands,,0,"Chargers game. First down."
+,2025,,,,4,09:55,,2.95,hands,,0,"Chargers game. First down."
+,2024,,WAS,TB,3,05:41,,0.56,hands,,1,"Washington Commanders at Tampa Bay, first game of 2024. Third down, 3 yards to go. Time under 1 second, flagged unsure."
+,2024,,NYG,WAS,3,13:35,,3.71,hands,,0,First down
+,2024,,,,2,06:34,,2.85,hands,,0,"Bengals game. First down and goal."
+,2024,,,,3,09:15,,3.93,hands,,0,"Bengals game. First down."
+,2024,3,,,2,05:59,,4.47,hands,,0,"Arizona Cardinals game, week 3. Second down and 10 yards to go."
+,2024,3,,,2,00:30,,3.12,hands,,0,"Arizona Cardinals game, week 3. Fourth down and 1 yard to go."
+,2024,3,,,3,13:11,,3.20,hands,,0,"Arizona Cardinals game, week 3. Second down and 26 yards to go."
+,2024,3,,,3,03:25,,3.22,hands,,0,"Arizona Cardinals game, week 3. Second down and 5 yards to go."
+,2024,5,,,2,14:00,,2.86,hands,,0,"Browns game, week 5. Third down and 15 yards to go."
+,2024,,,,2,07:25,,3.07,hands,,1,"Said Rounds game, read as Browns (same game as the week 5 row before). Third down and 8 yards to go. Game unclear, flagged unsure."
+,2024,,,,2,01:57,,2.94,hands,,0,"Browns game. Third down and 5 yards to go."
+,2024,,,,3,13:09,,4.70,hands,,0,"Browns game. First down and goal."
+,2024,,,,3,05:55,,5.61,hands,,0,"Browns game. Second down and 1 yard to go."
+,2024,,,,4,15:00,,2.86,hands,,0,"Browns game. First down and 10 yards to go."
+,2024,,,,4,13:36,,2.84,hands,,0,"Browns game. Third down and 14 yards to go."
+,2024,,,,1,01:00,,3.54,hands,,0,"Ravens game. Third down and 9 yards to go."
+,2024,,,,3,09:12,,7.62,hands,,0,"Ravens game. Second down and 8 yards to go."
+,2024,,CAR,WAS,2,14:15,,2.88,hands,,0,"Carolina Panthers at Washington Commanders. Third down and 5 yards to go."
+,2024,,,,3,08:40,,6.18,hands,,0,"Panthers game. First down and 10 yards to go."
+,2024,,,,1,14:23,,2.91,hands,,0,"Chicago Bears game. Second down and 9 yards to go."
+,2024,,,,2,10:40,,3.40,hands,,0,"Chicago Bears game. First down and 10 yards to go."
+,2024,,,,2,01:10,,2.97,hands,,0,"Chicago Bears game. Third down and 12 yards to go."
+,2024,,WAS,NYG,1,08:20,,2.49,hands,,0,"Washington Commanders at New York Giants. First down and 10 yards to go."
+,2024,,,,3,10:05,,3.51,hands,,0,"Giants game. Second down and 9 yards to go."
+,2024,,PIT,WAS,1,06:35,,2.17,hands,,0,"Pittsburgh Steelers at Washington Commanders. First down and 10 yards to go."
+,2024,,,,3,10:50,,3.29,hands,,0,"Steelers game. First down and 10 yards to go."
+,2024,,,,3,02:10,,3.31,hands,,0,"Steelers game. Second down and 9 yards to go."
+,2024,11,WAS,PHI,1,06:20,,3.19,hands,,0,"Washington Commanders at Philadelphia Eagles, week 11. Third down and 8 yards to go."
+,2024,,,,2,13:42,,3.29,hands,,0,"Eagles game. First down and 10 yards to go."
+,2024,,,,4,01:30,,4.91,hands,,0,"Cowboys game against Washington. Second down and 12 yards to go."
+,2024,13,TEN,WAS,2,01:40,,3.74,hands,,0,"Tennessee Titans at Washington Commanders, week 13. First down."
+,2024,13,TEN,WAS,3,12:10,,2.94,hands,,0,"Titans game. Second down and 6 yards to go."
+,2024,,WAS,NO,1,13:10,,3.43,hands,,0,"Washington Commanders at New Orleans Saints. Third down and 13 yards to go."
+,2024,,WAS,NO,1,04:00,,2.57,hands,,0,"Saints game. First down."
+,2024,,WAS,NO,2,04:20,,3.74,hands,,0,"Saints game. Third down and 4 yards to go."
+,2024,15,PHI,WAS,3,12:25,,4.21,hands,,0,"Philadelphia Eagles at Washington Commanders, week 15. Third down and 3 yards to go."
+,2024,15,PHI,WAS,3,11:20,,3.49,hands,,0,"Eagles game. First down and 10 yards to go."
+,2024,15,PHI,WAS,3,03:55,,2.22,hands,,0,"Eagles game. Third down and 8 yards to go."
+,2024,15,PHI,WAS,4,04:45,,2.76,hands,,0,"Eagles game. Second down and 9 yards to go."
+,2024,,ATL,WAS,3,05:35,,3.09,hands,,0,"Atlanta Falcons at Washington Commanders. Third down and 5 yards to go."
+,2024,,ATL,WAS,4,10:55,,3.34,hands,,0,"Falcons game. Third down and 10 yards to go."
+,2024,,WAS,DAL,2,14:10,,2.37,hands,,0,"Washington Commanders at Dallas Cowboys. Second down and 7 yards to go."
+,2024,,WAS,DAL,3,09:30,,3.77,hands,,0,"Cowboys game. Third down and goal."
+,2024,,WAS,TB,3,05:20,,4.61,hands,,0,"Washington at Tampa Bay, wild card round. First down and goal. CEO believes this is the wild card game."
+,2024,,WAS,DET,1,01:00,,1.96,hands,,0,"Washington Commanders at Detroit Lions, divisional round. Third down and 1 yard to go."
+,2024,,WAS,DET,4,02:22,,3.11,hands,,0,"Lions game, divisional round. First down and 10 yards to go."
+,2024,,WAS,PHI,2,09:45,,1.93,hands,,0,"Washington Commanders at Philadelphia Eagles, playoffs. Third down and 6 yards to go."
+,2024,,WAS,PHI,3,14:11,,2.87,hands,,0,"Eagles game, playoffs. Second down and 12 yards to go."
+,2023,,,,,,,2.70,hands,,0,"Ravens 2023 regular season. Texans game, sack 1 of this game. Time only; no quarter or clock given."
+,2023,,,,,,,4.72,hands,,0,"Ravens 2023. Texans game, sack 2. Time only."
+,2023,,,,,,,3.39,hands,,0,"Ravens 2023. Texans game, sack 3. Time only."
+,2023,,,,,,,4.07,hands,,0,"Ravens 2023. Texans game, sack 4. Time only."
+,2023,,,,,,,3.66,hands,,0,"Ravens 2023. Texans game, sack 5. Time only."
+,2023,2,,,,,,3.70,hands,,0,"Ravens 2023. Bengals game, week 2, sack 1. Time only."
+,2023,3,,,,,,2.33,hands,,0,"Ravens 2023. Colts game, week 3, sack 1. Time only."
+,2023,3,,,,,,2.82,hands,,0,"Ravens 2023. Colts game, week 3, sack 2. Time only."
+,2023,,,,,,,2.64,hands,,1,"Ravens 2023. CEO said code scheme, sack 3 of the Colts game (likely Colts, unclear, flagged). Time only."
+,2023,3,,,,,,4.08,hands,,0,"Ravens 2023. Colts game, week 3, sack 4. Time only."
+,2023,,,,,,,3.58,hands,,1,"Ravens 2023. CEO said code scheme, sack 5 of the Colts game (likely Colts, unclear, flagged). Time only."
+,2023,4,,,,,,3.09,hands,,0,"Ravens 2023. Browns game, week 4, sack 1. Time only."
+,2023,4,,,,,,6.66,hands,,0,"Ravens 2023. Browns game, week 4, sack 2. Time only."
+,2023,4,,,,,,3.59,hands,,0,"Ravens 2023. Browns game, week 4, sack 3. Time only."
+,2023,4,,,,,,3.34,hands,,0,"Ravens 2023. Browns game, week 4, sack 4. Time only."
+,2023,5,,,,,,2.19,hands,,0,"Ravens 2023. Steelers game, week 5, sack 1. Time only."
+,2023,5,,,,,,3.38,hands,,0,"Ravens 2023. Steelers game, week 5, sack 2. Time only."
+,2023,5,,,,,,3.15,hands,,0,"Ravens 2023. Steelers game, week 5, sack 3. Time only."
+,2023,,,,,,,2.74,hands,,0,"Ravens 2023. Titans game, sack 1. Time only."
+,2023,,,,,,,2.73,hands,,0,"Ravens 2023. Titans game, sack 2. Time only."
+,2023,,,,,,,2.75,hands,,0,"Ravens 2023. Titans game, sack 3. Time only."
+,2023,,,,,,,4.17,hands,,0,"Ravens 2023. Titans game, sack 4. Time only."
+,2023,,,,,,,2.84,hands,,0,"Ravens 2023. Titans game, sack 5, by the Ravens. Time only."
+,2023,,,,,,,2.56,hands,,0,"Ravens 2023. Titans game, sack 6. Time only."
+,2023,,,,,,,2.52,hands,,0,"Ravens 2023. Lions game, sack 1, by the Ravens. Time only."
+,2023,,,,,,,3.05,hands,,0,"Ravens 2023. Lions game, sack 2. Time only."
+,2023,,,,,,,6.21,hands,,0,"Ravens 2023. Lions game, sack 3, by the Ravens. Time only."
+,2023,,,,,,,2.87,hands,,0,"Ravens 2023. Lions game, sack 4, by the Ravens. Time only."
+,2023,,,,,,,3.66,hands,,0,"Ravens 2023. Lions game, sack 5, by the Ravens. Time only."
+,2023,,,,,,,3.46,hands,,0,"Ravens 2023. Cardinals game, sack 1, by the Ravens. Time only."
+,2023,,,,,,,3.14,hands,,0,"Ravens 2023. Cardinals game, sack 2, by the Ravens. Time only."
+,2023,,,,,,,3.90,hands,,0,"Ravens 2023. Seahawks game, sack 1, by the Ravens. Time only."
+,2023,,,,,,,2.87,hands,,0,"Ravens 2023. Seahawks game, sack 2, by the Ravens. Time only."
+,2023,,,,,,,3.02,hands,,0,"Ravens 2023. Seahawks game, sack 3, by the Ravens. Time only."
+,2023,,,,,,,3.14,hands,,0,"Ravens 2023. Seahawks game, sack 4, by the Ravens. Time only."
+,2023,,,,,,,3.72,hands,,0,"Ravens 2023. Browns game, sack 1. Time only."
+,2023,,,,,,,2.08,hands,,0,"Ravens 2023. Browns game, sack 2. Time only."
+,2023,,,,,,,2.98,hands,,0,"Ravens 2023. Browns game, sack 3. Time only."
+,2023,,,,,,,3.08,hands,,0,"Ravens 2023. Browns game, sack 4. Time only."
+,2023,,,,,,,2.98,hands,,0,"Ravens 2023. Bengals game, sack 1, by the Ravens. Time only."
+,2023,,,,,,,2.32,hands,,0,"Ravens 2023. Bengals game, sack 2. Time only."
+,2023,,,,,,,4.04,hands,,0,"Ravens 2023. Bengals game, sack 3. Time only."
+,2023,,,,,,,7.09,hands,,0,"Ravens 2023. Bengals game, sack 4. Time only."
+,2023,,,,,,,3.17,hands,,0,"Ravens 2023. Bengals game, sack 5. Time only."
+,2023,,,,,,,4.01,hands,,0,"Ravens 2023. Chargers game, sack 1. Time only."
+,2023,,,,,,,3.22,hands,,0,"Ravens 2023. Chargers game, sack 2. Time only."
+,2023,,,,,,,3.31,hands,,0,"Ravens 2023. Chargers game, sack 3. Time only."
+,2023,,,,,,,3.67,hands,,0,"Ravens 2023. Rams game, sack 1. Time only."
+,2023,,,,,,,4.29,hands,,0,"Ravens 2023. Rams game, sack 2. Time only."
+,2023,,,,,,,4.76,hands,,0,"Ravens 2023. Jacksonville Jaguars game, sack 1. Time only."
+,2023,,,,,,,3.50,hands,,0,"Ravens 2023. 49ers game, sack 1. Time only."
+,2023,,,,,,,3.05,hands,,0,"Ravens 2023. 49ers game, sack 2. Time only."
+,2023,,,,,,,3.22,hands,,0,"Ravens 2023. 49ers game, sack 3. Time only."
+,2023,,,,,,,3.67,hands,,0,"Ravens 2023. 49ers game, sack 4. Time only."
+,2023,,,,,,,4.23,hands,,0,"Ravens 2023. Dolphins game, sack 1. Time only."
+,2023,,,,,,,4.02,hands,,0,"Ravens 2023. Dolphins game, sack 2. Time only."
+,2023,,,,,,,2.79,hands,,0,"Ravens 2023. Dolphins game, sack 3. Time only."
+,2023,,,,,,,2.45,hands,,0,"Ravens 2023. Steelers game in the final week, sack 1. Time only."
+,2023,,,,,,,2.68,hands,,0,"Ravens 2023. Steelers game in the final week, sack 2. Time only."
+,2023,,,,,,,2.10,hands,,0,"Ravens 2023. Steelers game in the final week, sack 3 and last sack of the 2023 season. Time only."
