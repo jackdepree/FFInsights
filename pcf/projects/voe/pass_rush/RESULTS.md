@@ -23,8 +23,8 @@ the thing that matters most. **No version wins, so there is no candidate version
 - **Paying pressures alone is worse.** A sack or a hit says something a pressure count does not.
 - **Adjusting for how many rushers were sent, or how long the quarterbacks held the ball, changes
   almost nothing.** We only have each man's pressures by game, not by play.
-- **The play lab could not give a verdict.** It passed its first safety check and failed its second,
-  so its ranking test was not run.
+- **The play lab's first test gave no verdict.** A rerun did: half and half beats pressures alone there
+  only if finishing is a big skill, which real rushers show only faintly ([below](#the-lab-again-with-finishing-as-a-skill-i2000)).
 
 The rules asked for a winner to be ahead on **both** movers' tests. `plain` is behind by 0.001 on the
 second. That is a tie, and ties go to the simpler version: VOE stays at version 4. `plain` is kept
@@ -93,6 +93,63 @@ not shrink the luck, and one reading across 64 men swings about ±0.12. I did no
 again, because the rule said stop. So the lab has said nothing either way about which credit ranks
 rushers best, and nothing from it went into VOE.
 
+## The lab again, with finishing as a skill (I2000)
+Run after the above, on the strategy chat's call, because the first lab test stopped at a weak check.
+Rules and odds first: [RULES_LAB2.md](RULES_LAB2.md). Simulator only; no number here is in VOE.
+
+**The answer.** Paying half for sacks ranks rushers better than pressures alone **only if finishing
+is a big skill, and only because a sack is worth about seven pressures that don't get home.**
+- **Everyone finishes alike:** pressures alone ranks them a little better, but not in every setting.
+- **A modest difference between men:** half and half leans ahead. Not settled.
+- **A large difference:** half and half ranks them clearly better.
+- **Real rushers show little finishing skill.** How often a man turns pressure into a sack barely
+  carries from his odd games to his even ones in the same season (0.07 edge, 0.06 interior). That
+  looks like the equal or modest lab, not the large one.
+- **So the lab does not explain the real result.** On real movers, pressures alone did worse than
+  half and half. Either something in hits and sacks matters that this lab lacks, or the pressure
+  charting is noisy next to hard counts, or finishing is bigger than one season shows.
+
+The lab as built had no finishing skill at all: a free rusher within reach gets the sack on one
+chance (`ps`) shared by every man. The three arms add it from outside.
+
+| Arm (two men in three finish, at `ps` 0.4) | sacks | pressures | half and half | half and half less pressures | ahead in |
+|---|---|---|---|---|---|
+| equal (all 40%) | 0.207 | 0.340 | 0.316 | -0.044 (-0.197 to +0.099) | 6 of 30 |
+| modest (29 to 52%) | 0.347 | 0.337 | 0.393 | +0.029 (-0.203 to +0.318) | 20 of 30 |
+| large (20 to 64%) | 0.509 | 0.333 | 0.536 | +0.192 (-0.103 to +0.518) | 27 of 30 |
+
+Rank correlation with what the man adds, edge and interior averaged, middle of 30 settings; the range
+is the lowest to highest setting, not a 90% range.
+
+| | edge: ahead in | interior: ahead in | sacks per pressure, odd against even (edge, interior) |
+|---|---|---|---|
+| equal | 9 of 30 | 5 of 30 | 0.04, 0.08 |
+| modest | 22 of 30 | 16 of 30 | 0.17, 0.11 |
+| large | 29 of 30 | 24 of 30 | 0.39, 0.27 |
+| real, 2018-2024 ([real_finish.txt](real_finish.txt)) | | | 0.07, 0.06 |
+
+The real figure is rough: PFR charts pressures differently, and a real rusher has about half as many
+a season as a lab man (my estimate, made afterwards), which pulls his figure down.
+
+**Checks** ([lab2_checks.txt](lab2_checks.txt)): both passed. One strong man raised team pressure in
+30 of 30 settings (edge +10.4 points, interior +2.3); all six equal-men readings were inside 0.061.
+
+**The case against**
+- It is a simulator, and its pressure timing is wrong. It has no quarterback hits, and only the first
+  man to pressure gets credit.
+- **The interior truth is weak:** the two halves of its own run agree at only 0.27 to 0.41 (edge 0.81
+  to 0.88). Read the edge row.
+- **The price of a sack decides it.** Price a sack as one pressure and half and half is ahead in only
+  9 or 10 of 30 settings in every arm, large included.
+- How big finishing would be in real men is not something the arms can tell.
+
+**For VOE:** nothing changes. It agrees that pressures belong beside sacks (half and half beat sacks
+alone in 29 of 30 settings with equal finishing, 18 to 29 of 30 across the arms). It says the worth
+of the sack half depends on finishing being a skill, which real seasons so far show only faintly.
+
+**Against the odds:** checks pass (70%) yes; pressures clearly better with equal finishing (70%) no,
+it only leaned; half and half clearly better when modest (20%) no, when large (60%) yes.
+
 ## The case against `plain`
 - **Part of the gain is a stat forecasting itself.** `plain` holds pressures, and half of test A's
   outcome is next season's pressures. Against that: it also forecasts hits and sacks better than v4,
@@ -141,6 +198,8 @@ the adjustment moved ratings in a useful direction. It barely moves them (they a
 | F1952 | Game-mix adjustments for rushers sent and hold time do nothing |
 | F1953 | A spread of VOE rating is 1.7 points of team pressure when the man sits, and pressure versions size it no better |
 | F1954 | The next-season defense test can't see a change of pass-rush credit |
+| F1955 | In the lab, half sacks beats pressures alone only if finishing is a big skill |
+| F1956 | A real rusher's sacks per pressure barely repeats within a season |
 
 ## Checks on the work
 - v4 as rebuilt here matches the saved run's values exactly (8,859 rows).
@@ -153,4 +212,5 @@ the adjustment moved ratings in a useful direction. It barely moves them (they a
 From `pcf/`, with `PYTHONPATH=src` and `PCF_DATA_DIR`: [`core.py`](core.py) (tables),
 [`planted.py`](planted.py), [`lab_run.sh`](lab_run.sh), [`steps.py`](steps.py) `<new> <simpler> <base>`,
 [`causal.py`](causal.py), [`shrink.py`](shrink.py), [`confirm.py`](confirm.py),
-[`rebuild.py`](rebuild.py).
+[`rebuild.py`](rebuild.py); [`lab2_run.sh`](lab2_run.sh) `checks|arms`, [`price.py`](price.py),
+[`real_finish.py`](real_finish.py).

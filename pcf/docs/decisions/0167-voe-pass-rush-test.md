@@ -13,3 +13,5 @@ and `RESULTS.md`.
 5. **The lab part stopped at its failed check.** The check was weak (30 settings on the same draws);
    it was not redrawn after seeing the result.
 6. **No new VOE version, no saved run.** WAR's pin on version 3 is untouched.
+7. **The lab was rerun as I2000** (the strategy chat's call) with its own dice per setting, a check
+   limit worked out beforehand, and finishing set by rescaling each man's dice. No lab file edited.
