@@ -68,3 +68,14 @@ What this says, stated before the scores:
 
 The columns were picked by the exploration using every season, held-out ones included. A pass on
 2021-2024 is held out for the fitting, not for the choice of columns.
+
+## Addendum on T9, written after the scored run
+
+The build chat's call on the downstream test arrived after it had run, so **this note was not
+written before scoring.** T9's row above (cleaned against raw on the crude forecast, 30% for
++0.2% or more) was committed before (fefc4589) and is unchanged.
+
+- **Why the brief's version can't be run:** line-play reads no run direction. Its run rating is
+  PFR's yards before contact.
+- **The 30% is the brief's,** set for a reader inside line-play. This isn't that reader.
+- Three versions are compared: the crude forecast without the shares, with raw, with cleaned.

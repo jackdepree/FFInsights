@@ -81,6 +81,21 @@ table is kept in [build/results/breaks_as_run.csv](build/results/breaks_as_run.c
 | F2007 | QB hits, passes defensed and receivers named gain nothing clear from cleaning | T6 | strong as a null at this size | team-season |
 | F2008 | A team's run-middle and run-end shares, raw or cleaned, add nothing to a player's next-game rushing yards | T9, 10,207 rows, 2019-2024 | strong | player-game |
 
+## Downstream (reported only, a build-chat call)
+
+The brief's version can't be run: line-play reads no run direction. The stand-in adds a team's
+run-middle and run-end shares (previous 8 games) to the crude forecast of a player's next-game
+rushing yards. The brief's 30% odds were set for line-play's reader, not this one.
+
+| Comparison | Squared error removed (90%) | Range score gain (90%) |
+|---|---|---|
+| Raw shares, against none | +0.007% [-0.065, +0.077] | +0.060% [-0.002, +0.124] |
+| Cleaned shares, against none | -0.009% [-0.051, +0.029] | -0.059% [-0.123, +0.003] |
+| Cleaned against raw | -0.016% [-0.092, +0.061] | -0.119% [-0.200, -0.042] |
+
+**Raw adds nothing clear over none, so the raw-against-cleaned comparison says little** about
+whether cleaning is worth anything downstream.
+
 ## The ladder
 
 | Rung | Method | Against the rung below | Takeaway |
