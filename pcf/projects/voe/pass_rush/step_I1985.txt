@@ -1,0 +1,66 @@
+press_n_hold against plain (adjusted versions sit on `plain`); S 2018-2023, 967 pairs, 241 movers
+  slope of a man's own rate on the game's mix, seasons to 2018: {'p_sent': 2.51, 'hold': 0.78}
+  slope of a man's own rate on the game's mix, seasons to 2020: {'p_sent': 2.51, 'hold': 0.51}
+  slope of a man's own rate on the game's mix, seasons to 2023: {'p_sent': 1.75, 'hold': 0.52}
+
+### A: movers, own rates: 241 rows, 161 players
+  press_n_hold  r +0.436 (+0.375 to +0.501)   [y_hs +0.417; y_pfr +0.455]
+  plain         r +0.436 (+0.371 to +0.505)   [y_hs +0.419; y_pfr +0.454]
+  v4            r +0.376 (+0.312 to +0.442)   [y_hs +0.356; y_pfr +0.396]
+  press_n_hold less plain: +0.000 (-0.007 to +0.007)
+  press_n_hold less v4: +0.060 (+0.021 to +0.097)
+  shuffled press_n_hold: +0.013 (95th of 200: +0.107)
+  press_n_hold less plain by outcome season: 2019 +0.003, 2020 -0.009, 2021 +0.015, 2022 -0.009, 2023 +0.002, 2024 +0.000
+
+### B: movers, his new team, on less off (pressure, points saved): 236 rows, 159 players
+  press_n_hold  r +0.098 (+0.017 to +0.180)   [d_press +0.149; d_points +0.046]
+  plain         r +0.099 (+0.020 to +0.181)   [d_press +0.148; d_points +0.050]
+  v4            r +0.100 (+0.016 to +0.183)   [d_press +0.138; d_points +0.062]
+  press_n_hold less plain: -0.002 (-0.008 to +0.005)
+  press_n_hold less v4: -0.002 (-0.034 to +0.027)
+  shuffled press_n_hold: +0.020 (95th of 200: +0.107)
+  press_n_hold less plain by outcome season: 2019 +0.004, 2020 -0.001, 2021 -0.003, 2022 -0.020, 2023 -0.009, 2024 +0.012
+
+### G: game to game, movers: 3270 rows, 161 players
+  press_n_hold  r +0.161 (+0.128 to +0.195)   [g_hs +0.150; g_pfr +0.172]
+  plain         r +0.161 (+0.128 to +0.195)   [g_hs +0.150; g_pfr +0.171]
+  v4            r +0.140 (+0.107 to +0.176)   [g_hs +0.130; g_pfr +0.151]
+  press_n_hold less plain: +0.000 (-0.002 to +0.002)
+  press_n_hold less v4: +0.020 (+0.006 to +0.034)
+  shuffled press_n_hold: -0.001 (95th of 200: +0.027)
+  press_n_hold less plain by outcome season: 2019 +0.003, 2020 -0.004, 2021 +0.008, 2022 -0.004, 2023 +0.003, 2024 -0.003
+
+### G: game to game, all: 13345 rows, 332 players
+  press_n_hold  r +0.228 (+0.201 to +0.254)   [g_hs +0.217; g_pfr +0.239]
+  plain         r +0.229 (+0.202 to +0.255)   [g_hs +0.218; g_pfr +0.240]
+  v4            r +0.213 (+0.186 to +0.238)   [g_hs +0.202; g_pfr +0.224]
+  press_n_hold less plain: -0.001 (-0.002 to -0.000)
+  press_n_hold less v4: +0.015 (+0.010 to +0.021)
+  shuffled press_n_hold: +0.001 (95th of 200: +0.015)
+
+### A for all men (reported): 967 rows, 332 players
+  press_n_hold  r +0.541 (+0.494 to +0.585)   [y_hs +0.517; y_pfr +0.565]
+  plain         r +0.544 (+0.496 to +0.588)   [y_hs +0.520; y_pfr +0.567]
+  v4            r +0.501 (+0.450 to +0.547)   [y_hs +0.477; y_pfr +0.525]
+  press_n_hold less plain: -0.003 (-0.006 to -0.001)
+  press_n_hold less v4: +0.040 (+0.027 to +0.054)
+  shuffled press_n_hold: +0.001 (95th of 200: +0.050)
+
+### A for stayers (reported): 726 rows, 308 players
+  press_n_hold  r +0.567 (+0.514 to +0.616)   [y_hs +0.542; y_pfr +0.593]
+  plain         r +0.571 (+0.517 to +0.619)   [y_hs +0.545; y_pfr +0.596]
+  v4            r +0.532 (+0.475 to +0.585)   [y_hs +0.506; y_pfr +0.557]
+  press_n_hold less plain: -0.004 (-0.006 to -0.001)
+  press_n_hold less v4: +0.036 (+0.021 to +0.050)
+  shuffled press_n_hold: +0.007 (95th of 200: +0.064)
+
+### C: next season's team defense, points of last season's error, 2019-2024
+  press_n_hold  +5.45 (+1.93 to +8.75)
+  plain         +5.49 (+1.86 to +8.75)
+  v4            +4.63 (+1.19 to +8.08)
+  press_n_hold less plain: -0.04 (-0.55 to +0.51)
+  press_n_hold less v4: +0.82 (-1.05 to +2.52)
+  press_n_hold less plain by season (3 of 6 better): 2019 -0.18, 2020 -0.54, 2021 +0.83, 2022 +0.03, 2023 +1.18, 2024 -1.04
+  shuffled press_n_hold over no pass-rush column: -0.87 (-2.73 to +1.13)
+
+RULES: press_n_hold is NOT kept over plain (A or B range above zero: False; any wholly below: False)
