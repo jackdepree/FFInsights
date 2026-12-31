@@ -64,7 +64,7 @@ The blitz-card gain is mostly 2021 to 2023. In 2019 the two forecasts were ident
 
 ## The review (the build chat, 2026-12-31, after the score)
 
-**I892 no longer holds, by a hair.** The staff table names Vic Fangio as Miami's 2022 defensive coordinator; it was Josh Boyer (the table's own end-of-season column says so, and Fangio came in 2023). With that one row corrected (`review_staff_fix.py`), the card beats the team's last season by +11.4% (0.1 to 20.5) but the head coach's by +12.9% (**-0.6** to 23.1), and the rule needs both above zero. It is the only defensive row from 2006 to 2024 where the opening and final names disagree with no change marked. The saved outputs and every number outside this section use the uncorrected table.
+**I892 no longer holds, by a hair.** The staff table names Vic Fangio as Miami's 2022 defensive coordinator; it was Josh Boyer (the table's own end-of-season column says so, and Fangio came in 2023). With that one row corrected (`review_staff_fix.py`), the card beats the team's last season by +11.4% (0.1 to 20.5) but the head coach's by +12.9% (**-0.6** to 23.1), and the rule needs both above zero. It is the only defensive row from 2006 to 2024 where the opening and final names disagree with no change marked. The numbers outside the review sections come from the first run, on the uncorrected table.
 
 What the gain means is also narrower than "the coordinator brings his blitz with him" (`review_checks.py`, uncorrected table; the corrected one reads the same within 4 points except where noted below):
 
@@ -78,6 +78,15 @@ What the gain means is also narrower than "the coordinator brings his blitz with
 - **After a change, the gain is forgetting the old coordinator, not knowing the new one.** The team's last season is then worse than the league's average, and the fitted card gives it a smaller weight. The card adds nothing beyond that.
 - **Whether a coordinator brings his blitz rate to a new team can't be told:** 18 cases on 2019-2024, card over the simple rule +2% (-36 to +21).
 - **When he stays, his own several seasons beat last season alone by about 6%** (4%, -2 to +11, with Miami corrected)**.** The simple rule loses there, because its slope for coordinators who stayed is fit on few early seasons.
+
+### The rerun on the corrected table (2026-12-31)
+
+The CEO had the Miami 2022 row corrected, in the table and in its builder. The whole build was rerun: run `56813cbfae3d4e1d8ddee6cf9dc92662` replaces `94c5ef9e515f4540b66d7cf6845a1778`. **No verdict changes.**
+
+- **The ladder and the gate are the same** past rounding (offense +0.7%, defense +1.1%; no rung passes), and every habit share is still "no signal". Defense's R1 share is 0.89 (0.73 to 1.00), was 0.91; R3's 0.75, was 0.79.
+- **I892 still just misses.** Over the team's last season +11.6% (0.5 to 20.7), over the head coach +13.1% (**-0.3** to 23.2), with 100,000 resamples. The build's own 1,000 resamples put that lower end at +0.1, which would pass; over 40 seeds of 2,000 resamples it is above zero in 8. The finer interval decides.
+- **After a coordinator change** the card still adds nothing to the simple rule: 0% (-19 to +16).
+- **The yards forecast** still doesn't count: +0.27% of squared error (-0.06 to +0.63).
 
 ## The habit shares (description only)
 

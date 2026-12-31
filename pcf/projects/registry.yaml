@@ -1442,13 +1442,13 @@ projects:
   - id: play-caller
     name: Who calls the plays
     phase: 1
-    status: validating  # built 2026-12-31; no rung beats the baseline; merged 2026-12-31; the CEO's spot-check, the vault and a rerun on the corrected staff table are open
+    status: validating  # built 2026-12-31; no rung beats the baseline; merged 2026-12-31; rerun the same day on the corrected staff table, no verdict changed; the CEO's spot-check and the vault are open
     horizon: next
     cadence: [retrospective]
     depends_on: [coaching-choices]
     summary: "Who calls the plays, the head coach or the coordinator, for each team-season and stretch within one, estimated from natural experiments (retro 12's pitch I, picked by the CEO 2026-12-17: \"i would like to kick off the play-caller expert to estimate who is calling the plays based on natural experiments\"). Causal: mid-season head-coach and coordinator changes (46, 14 and 8 team-seasons in the staff table, 2006-2024) and movers; exploratory: a latent class per team-season, checked on the CEO's labelled head coaches. Replaces the old parked tendencies entry (coaching-choices took that). Kickoff: the usual way, two analogies (the Federalist Papers' authorship, Bertrand and Schoar's managers with style) and the data menu; the CEO's hunches H262-H264, I891 (H264's plain twin). Doesn't wait for coaching-choices' merge (the CEO). Explored 2026-12-17 (EXPLORATION.md, go): free data shows whose habits a unit follows, not who holds the call sheet; the defense follows its coordinator, the offense leans to the head coach; H262 unclear, H263 held, H264 unclear (closed, W39), I891 killed, I892 to the build. The CEO widened the target to whose habits each unit follows, with who calls kept and labelled weak where it fails its checks (2026-12-17). Feeds the coach card's key and the simulator's calling policy."
     brief: projects/play-caller/BRIEF.md
-    history_runs: [94c5ef9e515f4540b66d7cf6845a1778]
+    history_runs: [56813cbfae3d4e1d8ddee6cf9dc92662]  # replaces 94c5ef9e515f4540b66d7cf6845a1778 (Miami 2022's coordinator was wrong)
     interface:
       inputs: "interim/coordinators, game.schedule, play.pbp and play.participation (defense, 2016 on) through the gateway; coaching-choices' situation model; the 2025 vault closed"
       outputs: "outputs/play-caller/<run_id>/: shares.parquet (season, team, unit, hc, coordinator, method, share_coordinator, q10, q90, label, thin_flag), history.parquet (walk-forward mean, q10, q50, q90, train_end), gains.parquet, gate.json, summary.json, checks.txt"
@@ -1457,7 +1457,7 @@ projects:
       cadence: retrospective
       known_at: "March after the season"
       model: "no champion: no rung beat the unit's own last season on calls (offense +0.7%, defense +1.1%, 2019-2024). The coordinator blitz card beats the team's last season by 11% (F2041) but ties the head coach's once Miami 2022 is corrected; not saved as an output"
-      how_to_use: "Every habit share is labelled no signal; don't read one as a finding. No coach card is re-keyed. the staff table's Miami 2022 defensive coordinator is wrong (Fangio, should be Boyer), so rerun before use"
+      how_to_use: "Every habit share is labelled no signal; don't read one as a finding. No coach card is re-keyed. Not published to the main data folder"
       feeds: nothing yet
 
   - id: play-caller-v2

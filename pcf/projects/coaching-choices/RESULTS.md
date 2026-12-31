@@ -163,3 +163,10 @@ All seasons and the matchup tests are in `gains.parquet` and [build_run.txt](bui
 2. **The gate failed pooled, but head-coach changes alone lean your way.** Do you want a retry that needs play-caller labels (a new source: who calls plays each season, by hand or from Wikipedia pages), or leave coaches as description?
 3. **For the simulator, a new head coach: the team's habits (what the numbers favour) or the coach's (your treatments frame)?**
 4. **Does the fourth-down grading look right to you?** In particular, going on 4th and 1 from a team's own 10 to 20.
+
+## Correction: Miami 2022's defensive coordinator (2026-12-31)
+
+The staff table named Vic Fangio; it was Josh Boyer. The table is corrected (the CEO, 2026-12-31). Defensive coordinators enter this build in two places only, and both were recomputed. **No verdict changes:** the gate, the head coach and offensive coordinator cards, the walk-forward history and the calling policy never read them.
+
+- **Coach card:** one row of 230 belongs to the wrong man. Miami's 2022 rate of five or more rushers (+8.1 points over expected, 693 dropbacks) is Boyer's, not Fangio's. The published `cards.parquet` still says Fangio.
+- **New defensive coordinators, five or more rushers (19 cases, already unclear):** readability gap +0.28 (-0.11 to +0.82), was +0.30; aggressiveness gap +0.36 (-0.23 to +0.78), was +0.13.
