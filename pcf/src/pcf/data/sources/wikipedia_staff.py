@@ -223,9 +223,22 @@ def parse(path: Path) -> dict:
     }  # fmt: skip
 
 
+# Season pages whose infobox names the wrong person: (team, season) -> the columns to correct.
+# MIA 2022 names Vic Fangio, hired in 2023; the same page's final staff box names Josh Boyer (the
+# CEO's word, 2026-12-31).
+CORRECTIONS: dict[tuple[str, int], dict[str, str]] = {
+    ("MIA", 2022): {"dc_open": "Josh Boyer", "dc": "Josh Boyer"},
+}
+
+
+def correct(row: dict) -> dict:
+    """The parsed row with its hand corrections, if it has any."""
+    return row | CORRECTIONS.get((row["team"], row["season"]), {})
+
+
 def table() -> pl.DataFrame:
-    """Every fetched team-season, parsed."""
-    rows = [parse(p) for p in sorted(raw_dir().glob("*.html"))]
+    """Every fetched team-season, parsed, with the hand corrections."""
+    rows = [correct(parse(p)) for p in sorted(raw_dir().glob("*.html"))]
     return pl.DataFrame(rows).sort("team", "season")
 
 
@@ -394,6 +407,7 @@ __all__ = [
     "career",
     "coach_links",
     "coach_stints",
+    "correct",
     "fetch",
     "fetch_coaches",
     "fill",

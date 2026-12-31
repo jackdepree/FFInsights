@@ -39,6 +39,13 @@ def test_mid_season_changes_are_flagged():
     assert r["dc_open"] == "Patrick Graham" and not r["dc_changed"]
 
 
+def test_a_wrong_infobox_name_is_corrected():
+    row = {"team": "MIA", "season": 2022, "dc_open": "Vic Fangio", "dc": "Vic Fangio", "oc": "x"}
+    assert W.correct(row) == row | {"dc_open": "Josh Boyer", "dc": "Josh Boyer"}
+    other = row | {"season": 2023}
+    assert W.correct(other) == other
+
+
 def test_infobox_only_page():
     r = W.parse(FIX / "2006_BAL.html")
     assert r["oc_final"] is None and r["dc_final"] is None  # no final staff box
