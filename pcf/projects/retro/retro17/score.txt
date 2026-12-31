@@ -1,0 +1,14 @@
+Counter({'0': 134, '1': 90, 'u': 55, '.5': 4}) no odds 8 closed earlier, left out: 16
+all                    all 283 couldn't tell  55 settled 220 held  88.0 =  40% odds  45% brier 0.180
+PLAY LAB               all 168 couldn't tell   9 settled 151 held  59.0 =  39% odds  44% brier 0.184
+cause                  all  23 couldn't tell  16 settled   7 held   4.0 =  57% odds  43% brier 0.131
+column                 all   1 couldn't tell   0 settled   1 held   0.0 =   0% odds  30% brier 0.090
+combine                all  10 couldn't tell   5 settled   5 held   3.0 =  60% odds  59% brier 0.079
+dream                  all   1 couldn't tell   0 settled   1 held   0.5 =  50% odds  45% brier 0.002
+method                 all  20 couldn't tell   7 settled  13 held   6.0 =  46% odds  53% brier 0.170
+other                  all  24 couldn't tell  12 settled  12 held   3.5 =  29% odds  40% brier 0.218
+project                all  36 couldn't tell   6 settled  30 held  12.0 =  40% odds  47% brier 0.187
+odds 0-25              all  74 couldn't tell  20 settled  54 held   4.0 =   7% odds  15% brier 0.077
+odds 26-40             all  66 couldn't tell  16 settled  50 held  15.0 =  30% odds  34% brier 0.200
+odds 41-60             all  70 couldn't tell  15 settled  55 held  27.5 =  50% odds  51% brier 0.234
+odds 61-100            all  65 couldn't tell   4 settled  61 held  41.5 =  68% odds  75% brier 0.206

@@ -1,12 +1,13 @@
+# ruff: noqa: E501
 """Where tokens go: cost by session and by kind of token, cache rewrites, and what each tool put in the context.
 
-Reads Claude Code's local transcripts, totals only. usage.py [since, UTC]. List prices as in loop/cost.py (read 2026-12-22)."""
+One script for every retro (each used to write its own). Reads Claude Code's local transcripts and prints totals only.
+From pcf/: python projects/retro/usage.py 2026-12-26T19:46   (UTC). List prices per million tokens, read 2026-12-22:
+input, 5-minute write, 1-hour write, cache read, output."""
 import collections, concurrent.futures as cf, glob, json, os, re, sys
 
-sys.path.insert(0, "projects/loop")
-from cost import PRICE  # noqa: E402
-
-SINCE = sys.argv[1] if len(sys.argv) > 1 else "2026-12-26T19:46"
+PRICE = {"opus": (4, 5, 8, .2, 20), "sonnet": (2, 2.5, 4, .1, 10), "haiku": (.1, .125, .2, .01, .5), "haiku_long": (.5, .625, 1, .05, 2.5)}
+SINCE = sys.argv[1] if len(sys.argv) > 1 else "2026-12-31T18:00"
 ROOT = os.path.expanduser("~/.claude/projects/")
 NAMES = {"464bd7da-2267-4d8f-a340-4eb8f6477482": "STRATEGY", "6601801e-4f4b-4355-a27e-f6737de233fd": "BUILD"}
 LOGS = re.compile(r"(HUNCHES|IDEAS|FINDINGS|RETRO|KNOWLEDGE|CONSISTENCY|NIGHT_BATCHES)\.md|registry\.yaml")

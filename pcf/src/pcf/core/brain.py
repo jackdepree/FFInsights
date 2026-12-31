@@ -1,4 +1,4 @@
-"""The project's memory, read and written a row at a time (`pcf brain`, decision 0173).
+"""The project's memory, read and written a row at a time (`pcf brain`, decision 0168).
 
 The logs (HUNCHES, IDEAS, FINDINGS) hold over 2,000 long rows. Reading them whole, or editing them with a
 one-off script, was the largest avoidable use of tokens (retro 17). Everything here prints little by default.
@@ -25,10 +25,52 @@ LOGS = {"H": "HUNCHES.md", "I": "IDEAS.md", "F": "FINDINGS.md"}
 ID = re.compile(r"\b([HIF]\d{1,4})\b")
 ROW = re.compile(r"^\| ([HIF]\d+) \|")
 PIPES = {"H": 14, "F": 9}  # open ideas have 7, closed ideas 4
-HUNCH = ("date who project usual bet ceo claude tested verdict size real pays").split()
-IDEA = "idea source how odds status".split()
-FINDING = "finding level consistent predicts where verdict source".split()
-STOP = set("a an and are as at be by for from has he his in is it its of on or that the their to was with".split())
+HUNCH = [
+    "date",
+    "who",
+    "project",
+    "usual",
+    "bet",
+    "ceo",
+    "claude",
+    "tested",
+    "verdict",
+    "size",
+    "real",
+    "pays",
+]
+IDEA = ["idea", "source", "how", "odds", "status"]
+FINDING = ["finding", "level", "consistent", "predicts", "where", "verdict", "source"]
+STOP = set(
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "by",
+        "for",
+        "from",
+        "has",
+        "he",
+        "his",
+        "in",
+        "is",
+        "it",
+        "its",
+        "of",
+        "on",
+        "or",
+        "that",
+        "the",
+        "their",
+        "to",
+        "was",
+        "with",
+    ]
+)
 
 
 @dataclass(frozen=True)
@@ -58,7 +100,7 @@ class Row:
             return plain(c[9]) + (f" Size: {plain(c[10])}" if c[10] else "")
         if self.id[0] == "F":
             return plain(f"{c[4]}. {c[6]}. {c[5]}")
-        return plain(f"{c[4]} {c[5]}" if self.section == "Open" else c[2])
+        return plain(f"{c[4]} {c[5]}" if self.section == "Open" else c[-1])
 
 
 def plain(text: str) -> str:
@@ -123,7 +165,9 @@ def show(ids: list[str], full: bool = False, where: Path | None = None) -> str:
         if files:
             out.append("  files: " + ", ".join(files))
         if links or cited:
-            out.append(f"  points to: {' '.join(links[:8]) or '-'}; pointed to by: {' '.join(cited[:8]) or '-'}")
+            out.append(
+                f"  points to: {' '.join(links[:8]) or '-'}; pointed to by: {' '.join(cited[:8]) or '-'}"
+            )
     return "\n".join(out)
 
 
@@ -158,18 +202,30 @@ def ranked(query: str, texts: list[str]) -> list[tuple[float, int]]:
     for i, d in enumerate(docs):
         s = sum(
             math.log(1 + (len(docs) - seen[w] + 0.5) / (seen[w] + 0.5))
-            * d[w] * 2.2 / (d[w] + 1.2 * (0.25 + 0.75 * size[i] / mean))
-            for w in ask if w in d
+            * d[w]
+            * 2.2
+            / (d[w] + 1.2 * (0.25 + 0.75 * size[i] / mean))
+            for w in ask
+            if w in d
         )
         if s:
             scores.append((s, i))
     return sorted(scores, key=lambda x: (-x[0], x[1]))
 
 
-def find(query: str, kinds: str = "HIFN", n: int = 8, only_open: bool = False, where: Path | None = None) -> str:
+def find(
+    query: str, kinds: str = "HIFN", n: int = 8, only_open: bool = False, where: Path | None = None
+) -> str:
     base = where or folder()
     rows = [r for r in everything(base) if r.id[0] in kinds and (r.open or not only_open)]
-    items = [(r.id + (" open" if r.open else ""), f"{r.claim} | {r.result}", f"{r.claim} {r.claim} {r.result}") for r in rows]
+    items = [
+        (
+            r.id + (" open" if r.open else ""),
+            f"{r.claim} | {r.result}",
+            f"{r.claim} {r.claim} {r.result}",
+        )
+        for r in rows
+    ]
     if "N" in kinds and not only_open:
         items += [(w, plain(t), plain(t)) for w, t in notes(base)]
     hits = ranked(query, [x[2] for x in items])
@@ -178,7 +234,11 @@ def find(query: str, kinds: str = "HIFN", n: int = 8, only_open: bool = False, w
         name, text, _ = items[i]
         claim, _, result = text.partition(" | ")
         lines.append(f"{name}: {clip(claim, 170)}" + (f" => {clip(result, 170)}" if result else ""))
-    return "\n".join(lines) + f"\n({len(hits)} rows match; `show ID` for one)" if lines else "nothing matches"
+    return (
+        "\n".join(lines) + f"\n({len(hits)} rows match; `show ID` for one)"
+        if lines
+        else "nothing matches"
+    )
 
 
 def start(project: str, about: str = "", where: Path | None = None) -> str:
@@ -191,12 +251,24 @@ def start(project: str, about: str = "", where: Path | None = None) -> str:
     if entry.get("depends_on"):
         out.append("reads: " + ", ".join(entry["depends_on"]))
     here = base / project
-    pages = sorted(here.rglob("*.md"), key=lambda p: -p.stat().st_mtime)[:8] if here.exists() else []
+    pages = (
+        sorted(
+            here.rglob("*.md"), key=lambda p: (len(p.relative_to(here).parts), -p.stat().st_size)
+        )[:8]
+        if here.exists()
+        else []
+    )
     if pages:
-        out.append("newest pages (thousand tokens): " + ", ".join(
-            f"{p.relative_to(here).as_posix()} {p.stat().st_size / 4000:.0f}" for p in pages))
+        out.append(
+            "main pages (thousand tokens): "
+            + ", ".join(
+                f"{p.relative_to(here).as_posix()} {p.stat().st_size / 4000:.0f}" for p in pages
+            )
+        )
     topic = f"{project.replace('-', ' ')} {about}"
-    mine = [r for r in everything(base) if r.open and re.search(rf"\b{re.escape(project)}\b", r.line)]
+    mine = [
+        r for r in everything(base) if r.open and re.search(rf"\b{re.escape(project)}\b", r.line)
+    ]
     if mine:
         out.append("open here: " + "; ".join(f"{r.id} {clip(r.claim, 90)}" for r in mine[:8]))
     out += ["## What we know", find(topic, "F", 8, where=base)]
@@ -247,7 +319,11 @@ def used(prefix: str) -> int:
     branches = git("for-each-ref", "--no-merged=HEAD", "--format=%(refname)", "refs/heads").split()
     for b in branches:
         try:
-            text = git("ls-tree", "--name-only", "--full-name", b, spot + "/") if prefix == "D" else git("grep", "-hoE", rf"^\| {prefix}[0-9]+ \|", b, "--", spot)
+            text = (
+                git("ls-tree", "--name-only", "--full-name", b, spot + "/")
+                if prefix == "D"
+                else git("grep", "-hoE", rf"^\| {prefix}[0-9]+ \|", b, "--", spot)
+            )
         except subprocess.CalledProcessError:
             continue
         top = max([top, *map(int, re.findall(pattern, text))])
@@ -269,7 +345,15 @@ def take(prefix: str, n: int = 1, who: str = "", book: Path | None = None) -> li
     try:
         held = json.loads(book.read_text()) if book.exists() else []
         first = 1 + max([used(prefix), *(h["last"] for h in held if h["kind"] == prefix)])
-        held.append({"kind": prefix, "first": first, "last": first + n - 1, "who": who, "on": time.strftime("%Y-%m-%d")})
+        held.append(
+            {
+                "kind": prefix,
+                "first": first,
+                "last": first + n - 1,
+                "who": who,
+                "on": time.strftime("%Y-%m-%d"),
+            }
+        )
         book.write_text(json.dumps(held, indent=1))
     finally:
         lock.unlink()
@@ -323,7 +407,9 @@ def add(kind: str, item: dict, where: Path | None = None) -> str:
     return i
 
 
-def close(i: str, outcome: str, verdict: str, real: str = "", pays: str = "", where: Path | None = None) -> str:
+def close(
+    i: str, outcome: str, verdict: str, real: str = "", pays: str = "", where: Path | None = None
+) -> str:
     """Close an idea (held, failed or unclear) or a hunch, keeping its odds and the tally right."""
     base = where or folder()
     path = base / LOGS[i[0]]
@@ -339,7 +425,11 @@ def close(i: str, outcome: str, verdict: str, real: str = "", pays: str = "", wh
         if odds and "odds" not in verdict.lower():
             verdict += f" Odds {odds[0]}."
         text = text.replace(row.line + "\n", "", 1)
-        text = insert(text, "Graduated" if outcome == "held" else "Killed", f"| {i} | {row.cells[1]} | {verdict} |")
+        text = insert(
+            text,
+            "Graduated" if outcome == "held" else "Killed",
+            f"| {i} | {row.cells[1]} | {verdict} |",
+        )
     else:
         if '"' not in verdict:
             raise ValueError("a hunch closes on the CEO's words: quote their reply (W39)")
@@ -368,11 +458,16 @@ def check(where: Path | None = None) -> list[str]:
     out = []
     for prefix, f in LOGS.items():
         rows = parse(load(base / f))
-        out += [f"{f}: {i} appears {n} times" for i, n in Counter(r.id for r in rows).items() if n > 1]
+        out += [
+            f"{f}: {i} appears {n} times" for i, n in Counter(r.id for r in rows).items() if n > 1
+        ]
         for r in rows:
-            want = PIPES.get(prefix) or (7 if r.section == "Open" else 4)
-            if r.line.count("|") != want:
-                out.append(f"{f}: {r.id} has {r.line.count('|')} pipes, not {want}")
+            # old closed ideas kept their open shape, so 4 to 7 pipes pass there
+            want = (
+                [PIPES[prefix]] if prefix in PIPES else [7] if r.section == "Open" else [4, 5, 6, 7]
+            )
+            if r.line.count("|") not in want:
+                out.append(f"{f}: {r.id} has {r.line.count('|')} pipes, not {want[0]}")
             if prefix == "I" and r.open and not re.search(r"\d+%|low|medium|high|—|-", r.cells[4]):
                 out.append(f"{f}: {r.id} is open with no odds")
     rows = parse(load(base / LOGS["H"]))

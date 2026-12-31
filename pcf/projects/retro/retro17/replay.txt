@@ -1,0 +1,1 @@
+345 lookups by id: 2,977,620 characters came back; `brain show` sends 752,282 (25%); median lookup 22%

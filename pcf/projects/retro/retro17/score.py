@@ -32,16 +32,19 @@ def first_rows():
             if o: got.setdefault(m[1], int(o[1]))
     return got
 FIRST = first_rows()
-old, new = closed(then("IDEAS.md")), closed(now("IDEAS.md")); rows = []
+old, new = closed(then("IDEAS.md")), closed(now("IDEAS.md")); rows = []; late = []
 for k, c in new.items():
     if k in old: continue
+    v = c[-2]  # older closed rows keep their open shape, with the verdict in the last cell
+    days = re.findall(r"2026-12-(\d\d)", v)
+    if days and max(map(int, days)) < 26: late.append(k); continue  # closed before retro 16, merged after it
     text = re.sub(r"[*`]", "", c[2]); tag = " ".join(text.split()[:3]).lower()
-    lab = "play-lab" in c[3]; kind = "PLAY LAB" if lab else next((x for x in ("cause", "method", "combine", "column", "range", "project", "dream") if re.search(rf"\b{x}\b", tag)), "other")
+    lab = "play-lab" in v; kind = "PLAY LAB" if lab else next((x for x in ("cause", "method", "combine", "column", "range", "project", "dream") if re.search(rf"\b{x}\b", tag)), "other")
     o = re.search(r"odds[^)]{0,60}?(\d+)%", text) or re.search(r"(\d+)%", text)
-    rows.append([k, odds(k, c[3], o), FIX.get(k, outcome(c[3])), kind, text[:90], re.sub(r"[*`]", "", c[3])[:150]])
+    rows.append([k, odds(k, v, o), FIX.get(k, outcome(v)), kind, text[:90], re.sub(r"[*`]", "", v)[:150]])
 if __name__ == "__main__":
     w = csv.writer(open(HERE / "ideas.csv", "w", newline="", encoding="utf8")); w.writerow("id odds outcome kind idea verdict".split()); w.writerows(rows)
-    print(collections.Counter(r[2] for r in rows), "no odds", sum(r[1] is None for r in rows))
+    print(collections.Counter(r[2] for r in rows), "no odds", sum(r[1] is None for r in rows), "closed earlier, left out:", len(late))
     def line(n, s):
         g = [r for r in s if r[2] not in "u?" and r[1] is not None]; u = sum(r[2] == "u" for r in s)
         if g: v = [float(r[2]) for r in g]; print(f"{n:22} all {len(s):3} couldn't tell {u:3} settled {len(g):3} held {sum(v):5.1f} = {sum(v)/len(v):4.0%} odds {sum(r[1] for r in g)/len(g):3.0f}% brier {sum((r[1]/100-x)**2 for r,x in zip(g,v))/len(v):.3f}")

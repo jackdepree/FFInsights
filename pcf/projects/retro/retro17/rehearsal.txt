@@ -1,0 +1,10 @@
+1. Sacks per pressure, odd seasons against even, 40+ pressures a side
+  edge: r +0.01 (90% -0.22 to +0.24), 55 men, share 0.283, true spread between men about 0.5 points; planted 6 points: r 0.54, found 100%; planted 3: r 0.22, found 57%; none: found 6%
+    pull toward average worth 8566 pressures
+  interior: r +0.18 (90% -0.22 to +0.51), 32 men, share 0.260, true spread between men about 2.9 points; planted 6 points: r 0.55, found 96%; planted 3: r 0.24, found 40%; none: found 4%
+    pull toward average worth 235 pressures
+2. Pressures a pass snap, season to season, 200+ snaps both years
+  edge, stayed: r +0.61 (90% +0.53 to +0.68), 254 pairs
+  edge, moved: r +0.50 (90% +0.35 to +0.63), 84 pairs
+  interior, stayed: r +0.66 (90% +0.59 to +0.72), 301 pairs
+  interior, moved: r +0.39 (90% +0.24 to +0.52), 85 pairs

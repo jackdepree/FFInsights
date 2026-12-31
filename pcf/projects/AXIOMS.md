@@ -8,7 +8,7 @@ The twelve lines are in [`CLAUDE.md`](../CLAUDE.md) ("Axioms"). This page says w
 
 | # | Evidence | How sure | What would break it | Last checked |
 |---|---|---|---|---|
-| 1 | F1 (movers keep most of target share and depth), F442 and F626 (values mostly don't follow a mover). Exceptions: a back's carry share stays with his backfield (F2); his yards after contact are his (F11). **Attacked at retro 16 and stronger:** depth of target follows a mover (0.60), yards beyond it don't (0.06) (F1173) | High for receivers | A bigger set of movers whose efficiency carries as well as their usage | 2026-12-26 |
+| 1 | F1 (movers keep most of target share and depth), F442 and F626 (values mostly don't follow a mover). Exceptions: a back's carry share stays with his backfield (F2); his yards after contact are his (F11). **Attacked at retro 16 and stronger:** depth of target follows a mover (0.60), yards beyond it don't (0.06) (F1173). **Attacked at retro 17, an exception for edge rushers:** their pressure rate moves with them (0.50 against 0.61 for stayers), interior men's less (0.39 against 0.66) (F1943) | High for receivers | A bigger set of movers whose efficiency carries as well as their usage | 2026-12-26 |
 | 2 | F53 (games played is most of the room in rest-of-season yards for QBs, about a quarter for backs and receivers), F15 (yards per carry is barely forecastable), F951. Past efficiency still earns a little work (F36) | High | An efficiency input that beats volume on the yardstick | 2026-12-22 |
 | 3 | F110 (shrinking beat the raw rate for 14 of 15 trait groups), F121 | High | A trait whose raw rate forecasts better on held-out seasons | 2026-12-22 |
 | 4 | P31: no team input has paid at the margin beside Elo or the market since retro 7; F585 | High | One input that clears beside both, in most seasons | 2026-12-22 |
@@ -23,5 +23,6 @@ The twelve lines are in [`CLAUDE.md`](../CLAUDE.md) ("Axioms"). This page says w
 
 ## Changes
 
+- 2026-12-31: retro 17 attacked 1 with pass rushers. Edge rushers are an exception; the axiom's wording is unchanged.
 - 2026-12-26: retro 16 attacked 1 and 11. Both held; no line changed.
 - 2026-12-22: first twelve (retro 14, W66).

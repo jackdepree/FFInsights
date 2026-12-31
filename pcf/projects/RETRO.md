@@ -22,6 +22,116 @@
 
 ---
 
+## Retro 17 (2026-12-31)
+
+**Why now:** five builds finished since retro 16 (fantasy-projections, game-simulator, team-capital, play-caller v1, scorekeeper v1). The CEO: "can you focus on always the causal methods and the play lab and how we can improve BOE and core ... how can we make this principal component football project easy for you, being Claude, to orchestrate and manage?" ("BOE and core" read as VOE and WAR.)
+
+**How it ran:** in the strategy chat. Ideas were scored by rule from their own rows, with nine fixed by hand ([`ideas.csv`](retro/retro17/ideas.csv)). The rehearsal's odds were committed before its numbers ([`RULES.md`](retro/retro17/RULES.md)).
+
+### In short
+- **WAR forecasts better than it did; VOE got cleaner, not better at forecasting.** WAR's gains came from putting our own experts into it and from knowing the opponent.
+- **Causal tests that compare plays inside one game settle questions. Tests built on absences and team changes mostly can't see.**
+- **The play lab has not improved VOE or WAR.** Its best use so far is testing our methods where the truth is known.
+- **61% of the CEO's closed hunches couldn't be answered with our data.** That is the biggest waste, ahead of anything a tool can save.
+- **Built: `pcf brain`,** which reads and writes the logs a row at a time. It sends back a quarter of the text.
+
+### The predictions, scored
+| | Closed | Couldn't tell | Settled | Held | Average odds |
+|---|---|---|---|---|---|
+| The CEO's hunches (counted by hand, about) | 41 | 25 | 16 | 7 (44%) | 37% |
+| Claude's ideas | 283 | 55 | 220 | 88 (40%) | 45% |
+| of which play lab building bets | 168 | 9 | 151 | 59 (39%) | 44% |
+
+Eight ideas had no odds on file, and 16 closed before retro 16 but merged after it are left out.
+
+**Claude's odds are close to right:** ideas given 25% or less held 7% of the time; 26-40%, 30%; 41-60%, 50%; above 60%, 68%. The top band is still a little high.
+
+### Causal methods
+23 cause ideas closed. 16 couldn't tell, and 4 of the 7 that settled held (two halves count as one).
+- **What settled:** half of what a hit costs a throw is the worse throw itself (I1678). Beyond the shorter distance, a good run earns nothing on the next pass (I1723). Losing an interior lineman mid-game costs about 0.29 yards a run (I1268, no comparison group).
+- **What couldn't:** planned rest, mid-game exits and lineup swaps, for lack of clean cases.
+- **So:** start from changes inside one game, and pool positions before asking about one.
+
+### The play lab
+$61 of the $335, 18%.
+- **It gave:** believable runs and pass rushes by the CEO's eye, and one real measurement (pressure rises with each extra rusher at the same hold time, F1802).
+- **It also tested a credit method against known truth (I2000).** Half sacks and half pressures beats pressures alone only if finishing is a big skill.
+- **The rehearsal then checked that skill on real careers.** For edge rushers it isn't there (F1942). Lab and real data together answered what neither could alone. That is the pattern to repeat.
+- **It hasn't given:** a joined 22-man pass play, a receivers lab that fits, or a gain in VOE or WAR.
+
+### VOE and WAR
+- **WAR:** version 5, quarterback seat, +1.18%. Version 6, knows the opponent, +9.60% of the defense's error. Version 7, backs' catches.
+- **VOE:** version 3, run defense. Version 4, half each on a pass, so no pass is paid twice.
+- **Not shown:** one pass rush rating from both, pressures alone, capping big plays, holding back the opponent step.
+- **Next for VOE:** I2030, credit hits and pressures but not finishing.
+- **Next for WAR:** I1277, opposing receivers who are out.
+
+### The backlog
+12 ideas closed: five we can't see, seven tied to a lab with no next version. 14 hunches have no verdict: H18, H141, H370, H371, H381, H385, H389 to H393, H395, H410, H411. H410 and H411 still need the CEO's confidence.
+
+**Proven, not shipped:** nothing new. I1277 is unrun, not proven.
+
+### Patterns
+- **P43 (combining pays more than one more column): holds, thin.** 3 of 5 against 0 of 1.
+- **P44 (results change in new designs): not counted this time.**
+- **P46 (at most 4 of the next 20 columns and methods hold): failed.** Already 6 of 14.
+- **P47 (under a fifth of hunches end unsettled): failed badly.** About 25 of 41. The check saves the run, not the session around it.
+- **P48 (new): the design decides whether we get an answer.** Of the next 10 cause tests, those inside one game settle at least twice as often as those built on absences or moves. Claude's odds: 65%.
+
+### Rehearsal ([`rehearsal.txt`](retro/retro17/rehearsal.txt))
+- **F1956 attacked, stronger for edge rushers.** Across careers, sacks per pressure repeat at +0.01 (-0.22 to +0.24). Claude gave 60% that a career would show some skill: wrong. For interior men it's unsettled (+0.18, -0.22 to +0.51).
+- **Axiom 1 attacked, one exception.** Edge rushers keep 82% of their season-to-season link after a move, interior men 59%. Claude's 75% that movers keep 70%: right for edge, wrong inside (F1943).
+- Only two were attacked. Retro 16's three were not re-run.
+
+### Where the tokens go
+$335 at list prices since retro 16: new text read in 45%, re-reading what's in memory 29%, writing 25%.
+- **Every session starts about 79,000 tokens full,** before it does anything. That standing load is 44% of all the text processed.
+- **The strategy chat is 32%.** Session notes started 43% of its spending ($47, 109 notes), against $60 for the CEO's own messages.
+- **Coming back after an idle hour, or after a compaction,** re-reads everything: $27, 8%.
+- **The logs were 42% of what this chat's tools read.**
+
+### The brain, as it stands
+| Part | In the project | State |
+|---|---|---|
+| Memory | hunches, ideas, findings, decisions | `pcf brain` finds one row without opening the book |
+| Reflexes | the vault lock, the visibility check, `brain check` | code only, no Claude |
+| Senses | the experts, each trained and tested alone | work apart |
+| Judgment | VOE and WAR, reading the experts | WAR reads our quarterback expert; most other seats don't |
+| Imagination | the play lab, the game simulator | tests methods; not wired in |
+| Attention | strategy and build chats | expensive; should see less |
+
+**The missing part is translation:** experts speak in different units (yards, points, rates), so joining two takes a custom script each time. Pitch W is that part.
+
+### Dreams
+Eight: [`dreams17/opus.md`](retro/dreams17/opus.md). Two earlier sets still wait for tests and a blind read. See W81.
+
+### Pitches (unranked; the CEO picks)
+Retro 16's T, U and V were all picked. T became WAR's quarterback seat and U the `shifts` tests; V is unbuilt.
+- **W. `translator`: one shared table for every expert.** Player or team, week, the rating in points a game, its range, and how well it carries to a new team. **Gap:** joining two experts takes custom code. **Feeds** VOE, WAR and the simulator. Go 80%; used downstream 65%. **Against:** some ratings lose meaning when forced into points.
+- **X. `pressure-chain`: one pass rush followed step by step.** Rush, time, hit, decision, throw, result, all inside one game. **Joins** I1678, F1802, F1942. **Feeds** VOE's pass rush and WAR's defense. Go 50%; downstream 35%. **Against:** we can't see who blocked whom.
+- **Y. `method-exam`: the play lab as an exam for credit methods.** Known credit goes in; VOE's and WAR's methods must find it, one job at a time. **Feeds** ranges in both. Go 65%; downstream 40%. **Against:** passing in the lab doesn't prove it on real plays.
+- **The tempting bad one: train VOE on a million play lab plays.** It would learn our assumptions and hand them back as findings.
+
+### How we work: proposals
+- **W77: every chat and session reads and writes the logs through `pcf brain`,** and a session starts from `brain start` instead of whole files.
+- **W78: the play lab's building bets stay in the lab's own file.** Only claims about football or method get a row in `IDEAS.md`. They were 59% of the ideas closed.
+- **W79: check what we can see before a session starts.** If the planted effect can't be found, the hunch is parked the same day, with what data would settle it.
+- **W80: a session reports once, at the end, in 15 lines or fewer,** unless it is blocked.
+- **W81: dreams go straight to the autopilot's cards,** where the visibility check and written rules replace the blind read that the last two retros skipped.
+
+### What we expected, and what went against it
+- **Expected:** combining pays; absences are hard to see.
+- **Against:** new methods held about half the time, far above the 1 in 8 retro 16 predicted. Claude expected some finishing skill over a career and found none for edge rushers.
+
+### The case against this retro
+- The CEO's hunches were counted by one reader, by hand.
+- `pcf brain`'s saving is a replay, not yet a week of real use. Lookups by id are only part of the cost: about 0.55 million tokens in five days, a few percent at most.
+- "Couldn't tell" may hide small real effects.
+- 55 edge men can't rule out a small finishing skill of 3 points or less.
+- P46 was scored on 14 bets, not the 20 it named.
+
+---
+
 ## Retro 16 (2026-12-26)
 
 **Why now:** four night batches since retro 15 (N20, N28, N29, D14), and the CEO: "can you start the next retro and report findings here?"

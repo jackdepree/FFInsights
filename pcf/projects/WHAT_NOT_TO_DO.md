@@ -17,6 +17,8 @@ What failed, and why. Read it before proposing or designing anything. The CEO as
 | A bad month to have a football reason | Good offenses' worst months match random order (F1023) | We pick the month because it was bad |
 | Trust or shared reps to raise efficiency | +0.007 points a target after 50 throws (F1024) | It changes who gets the ball, not how well it goes |
 | A fill-in to inherit the star's level | He plays like himself (F1010) | The role passes on, the skill doesn't |
+| A pass rusher's finishing (sacks per pressure) to repeat | 0.07 inside a season, 0.01 across an edge rusher's career (F1956, F1942) | A sack also needs the quarterback and the coverage |
+| Single absences to size a player's worth | 16 of 23 cause ideas since retro 16 couldn't tell | Too few clean games. Swaps inside one game settle more |
 | Simple angles to beat player prop lines | 35 tries, none held on the next season (F993) | The price has them |
 
 ## Modelling mistakes
