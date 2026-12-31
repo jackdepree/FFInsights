@@ -8,8 +8,8 @@
 Stadiums do lean on the charted columns, and the leans repeat. Taking them out helped on
 2010-2020, but **on the held-out seasons 2021-2024 it passed the brief's main test for one
 column of the four** (run to the end). Assisted-tackle share got clearly worse once cleaned.
-Use the cleaned version of run-to-the-end and pass-over-the-middle shares only; keep the rest as
-reliability and break information.
+**The review: use the CEO's rule, road games x3, for a team's season rate, and don't use a cleaned
+column by default.** Cleaning only ties that rule, and a tie goes to the simpler method (charter k).
 
 **Against the frame.** The brief expected the strong four to beat the plain rate. Run-middle and
 assisted didn't on 2021-2024, the shrinkage model (rung 4) was worse than the three-season mean,
@@ -43,6 +43,22 @@ Correlation with the team's next-season road-only rate, season means out. Gain =
 
 Gains by season: [build/results/gains_per_season.csv](build/results/gains_per_season.csv).
 Assisted's held-out loss is largest in 2021 (-.34), the season its league rate jumped 23%.
+
+## The review (the build chat, 2026-12-31, after the score)
+
+The numbers repeat exactly (`build/review_checks.py`). The build first recommended the cleaned run-end and pass-middle columns, because they beat the plain rate. The right bar is the simpler method that already does: the CEO's rule (road games count three times). Gains in correlation, 90% interval:
+
+| Column | Rule over plain, 2010-24 | Cleaned over the rule, 2010-24 | Cleaned over the rule, 2021-24 |
+|---|---|---|---|
+| Run up the middle | **+.040 [+.014, +.059]** | -.023 [-.055, +.008] | -.057 [-.122, +.011] |
+| Run to the end | +.018 [-.015, +.046] | +.036 [-.014, +.091] | +.087 [-.009, +.172] |
+| Assisted tackles | **+.075 [+.021, +.129]** | +.002 [-.050, +.050] | -.103 [-.210, +.011] |
+| Pass over the middle | **+.071 [+.034, +.107]** | +.014 [-.017, +.043] | +.024 [-.040, +.086] |
+| Mean of the four | **+.051 [+.030, +.070]** | +.007 [-.017, +.032] | -.012 [-.063, +.037] |
+
+- **Cleaning never clearly beats the rule,** on any column or span, so the rule is what to use for a team's season rate. On 2021-24 alone the rule's own gain over plain isn't clear either (+.025, -.008 to +.054).
+- **Run to the end is the one lead for cleaning.** It isn't one team, but without 2024 its held-out gain over plain is +.127 (-.008 to +.241).
+- **What the build ships:** the rule, the stadium-lean table and the break table. The cleaned plays are saved for a reader that needs a value per play, which must test them itself.
 
 ## Bets, scored
 
@@ -102,7 +118,7 @@ whether cleaning is worth anything downstream.
 |---|---|---|---|
 | 1 | plain rate | | |
 | 2 | road x3 (the CEO's) | better on 2010-20, tie on 2021-24 | road games carry less of the recorder |
-| 3 | last three seasons' lean, shrunk | tie with road x3; mean beats plain on 2010-20 | the champion |
+| 3 | last three seasons' lean, shrunk | tie with road x3; mean beats plain on 2010-20 | a tie, so rung 2 (the simpler) is what to use |
 | 4 | shrinkage model, breaks, crew changes | worse on the target | stop |
 
 ## Where it misses
@@ -159,7 +175,7 @@ team-season forecast; run shares as a next-game rushing input.
 | **Interval** | once a season |
 | **Cadence** | retrospective |
 | **Known at** | 1 September of season y, from seasons before y |
-| **How to use it** | cleaned run-end and pass-middle only; the other two are saved but not recommended; ranges too narrow |
+| **How to use it** | for a team's season rate, weight road games x3; read the lean and break tables as warnings; no cleaned column by default; ranges too narrow |
 | **Feeds** | nothing yet |
 
 ## Shipped experts that read a crew-linked column today
@@ -181,6 +197,6 @@ rating is PFR's yards before contact.
 
 ## Open questions for the CEO
 
-1. Cleaned run-end and pass-middle only, or park the cleaning and ship the tables alone?
+1. Settled by the tie rule unless the CEO objects: the road x3 rule and the tables ship; cleaned plays are saved, not recommended.
 2. Does a column moving with the stadium (not the team) change how you read any scheme number you
    use?

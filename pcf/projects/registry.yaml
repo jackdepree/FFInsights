@@ -1026,7 +1026,7 @@ projects:
     brief: projects/scorekeeper/BRIEF.md
     interface:
       inputs: play (pbp, participation, ftn), game schedule, player_game (pfr and ngs, the break table only)
-      outputs: "outputs/scorekeeper/rung3/<run_id>/history.parquet (crew_effect_<column> per stadium-season) and outputs/scorekeeper/plays_clean/<run_id>/<season>.parquet; use cleaned run_end and pass_middle only; ranges too narrow"
+      outputs: "outputs/scorekeeper/rung3/<run_id>/history.parquet (crew_effect_<column> per stadium-season) and outputs/scorekeeper/plays_clean/<run_id>/<season>.parquet; cleaning only ties the CEO's road x3 rule, so weight road games x3 for a team's season rate; no cleaned column by default; ranges too narrow"
 
   - id: draft-slot
     name: Draft slot

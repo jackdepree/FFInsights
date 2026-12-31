@@ -4,7 +4,7 @@
 
 1. **A stadium's lean** is the mean of its home team's offense and defense home-minus-road gaps,
    each season's league rate taken out; shared buildings average tenants; neutral sites left out.
-2. **Rung 3 is the champion** (rung 4 is worse on the target).
+2. **Rung 3 beats rung 4, but only ties the CEO's rule (rung 2), so the rule is what to use** (the review; charter k).
 3. **The main pass rule stayed as the brief words it** though the power check gave it 3%.
 4. **Tenants are tested against random same-season team pairs,** not sampling noise, which the
    dice showed rejects a truly shared crew.
