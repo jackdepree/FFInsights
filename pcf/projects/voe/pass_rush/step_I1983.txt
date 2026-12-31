@@ -1,0 +1,63 @@
+press against plain; S 2018-2023, 967 pairs, 241 movers
+
+### A: movers, own rates: 241 rows, 161 players
+  press         r +0.414 (+0.342 to +0.488)   [y_hs +0.389; y_pfr +0.440]
+  plain         r +0.436 (+0.371 to +0.505)   [y_hs +0.419; y_pfr +0.454]
+  v4            r +0.376 (+0.312 to +0.442)   [y_hs +0.356; y_pfr +0.396]
+  press less plain: -0.022 (-0.050 to +0.005)
+  press less v4: +0.038 (-0.025 to +0.094)
+  shuffled press: +0.020 (95th of 200: +0.118)
+  press less plain by outcome season: 2019 -0.099, 2020 +0.011, 2021 +0.014, 2022 +0.008, 2023 -0.013, 2024 -0.011
+
+### B: movers, his new team, on less off (pressure, points saved): 236 rows, 159 players
+  press         r +0.066 (-0.013 to +0.146)   [d_press +0.110; d_points +0.021]
+  plain         r +0.099 (+0.020 to +0.181)   [d_press +0.148; d_points +0.050]
+  v4            r +0.100 (+0.016 to +0.183)   [d_press +0.138; d_points +0.062]
+  press less plain: -0.034 (-0.059 to -0.010)
+  press less v4: -0.035 (-0.085 to +0.011)
+  shuffled press: +0.021 (95th of 200: +0.104)
+  press less plain by outcome season: 2019 -0.033, 2020 -0.041, 2021 -0.050, 2022 -0.048, 2023 +0.010, 2024 -0.064
+
+### G: game to game, movers: 3270 rows, 161 players
+  press         r +0.148 (+0.114 to +0.182)   [g_hs +0.135; g_pfr +0.160]
+  plain         r +0.161 (+0.128 to +0.195)   [g_hs +0.150; g_pfr +0.171]
+  v4            r +0.140 (+0.107 to +0.176)   [g_hs +0.130; g_pfr +0.151]
+  press less plain: -0.013 (-0.026 to -0.001)
+  press less v4: +0.007 (-0.018 to +0.029)
+  shuffled press: -0.001 (95th of 200: +0.028)
+  press less plain by outcome season: 2019 -0.067, 2020 +0.000, 2021 +0.003, 2022 +0.009, 2023 -0.008, 2024 +0.001
+
+### G: game to game, all: 13345 rows, 332 players
+  press         r +0.227 (+0.199 to +0.254)   [g_hs +0.214; g_pfr +0.241]
+  plain         r +0.229 (+0.202 to +0.255)   [g_hs +0.218; g_pfr +0.240]
+  v4            r +0.213 (+0.186 to +0.238)   [g_hs +0.202; g_pfr +0.224]
+  press less plain: -0.002 (-0.006 to +0.002)
+  press less v4: +0.014 (+0.006 to +0.023)
+  shuffled press: +0.000 (95th of 200: +0.014)
+
+### A for all men (reported): 967 rows, 332 players
+  press         r +0.538 (+0.486 to +0.584)   [y_hs +0.509; y_pfr +0.566]
+  plain         r +0.544 (+0.496 to +0.588)   [y_hs +0.520; y_pfr +0.567]
+  v4            r +0.501 (+0.450 to +0.547)   [y_hs +0.477; y_pfr +0.525]
+  press less plain: -0.006 (-0.015 to +0.003)
+  press less v4: +0.037 (+0.017 to +0.057)
+  shuffled press: +0.002 (95th of 200: +0.047)
+
+### A for stayers (reported): 726 rows, 308 players
+  press         r +0.568 (+0.510 to +0.619)   [y_hs +0.538; y_pfr +0.598]
+  plain         r +0.571 (+0.517 to +0.619)   [y_hs +0.545; y_pfr +0.596]
+  v4            r +0.532 (+0.475 to +0.585)   [y_hs +0.506; y_pfr +0.557]
+  press less plain: -0.003 (-0.016 to +0.010)
+  press less v4: +0.037 (+0.011 to +0.062)
+  shuffled press: +0.006 (95th of 200: +0.063)
+
+### C: next season's team defense, points of last season's error, 2019-2024
+  press         +5.30 (+1.09 to +8.97)
+  plain         +5.49 (+1.86 to +8.75)
+  v4            +4.63 (+1.19 to +8.08)
+  press less plain: -0.19 (-1.67 to +1.16)
+  press less v4: +0.67 (-2.53 to +3.45)
+  press less plain by season (3 of 6 better): 2019 -2.33, 2020 -0.63, 2021 +4.77, 2022 -5.09, 2023 +0.55, 2024 +1.58
+  shuffled press over no pass-rush column: -1.14 (-2.63 to +0.40)
+
+RULES: press is NOT kept over plain (A or B range above zero: False; any wholly below: True)
