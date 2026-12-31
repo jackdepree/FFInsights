@@ -71,3 +71,21 @@ Two kept search settings, 103 and 93, 10 leagues each, with their own true worth
 The lab is too all-or-nothing on free men: one beaten block usually ends the run. That should make a lineman's strength
 show **more** in yards than in football, so the lab likely **flatters** every method's order for linemen. Gains past
 5 yards are drawn from real runs and carry no one's strength, which pushes the other way.
+
+## Change, 2026-12-30: stages, for run time (before any league is scored)
+The full run needs about 5 hours, not 90 minutes. The strategy chat's call: main answer first. **No score has been
+seen** beyond a code test on a league a sixth the size with a 20-play true worth, whose numbers mean nothing.
+
+1. **Stage 1:** true worth for the lab as it is (all five strengths); the two checks with **5 leagues** each; **if
+   either fails, stop**; then the 20 leagues.
+2. **Stage 2,** only if stage 1 gives a clear order of methods: true worth and 10 leagues for each kept setting. A clear
+   order means the 20-league middles of the best methods for linemen differ by more than league-to-league luck.
+
+**The checks, made exact now:**
+- **Everyone equal** passes if every method's odd-against-even correlation, averaged over the leagues, is within 0.10
+  of 0, for linemen, backs and front. **The front is read within each position** (then averaged): a defensive end makes
+  more tackles for loss than a nose tackle at equal strength, which is where he lines up, not who he is. The pooled
+  number is reported too. If the average's standard error is over 0.05, add leagues, up to 10.
+- **Planted lineman** passes if the ridge, over four seasons, puts him first in at least 4 of 5 leagues; 2 or fewer
+  fails; 3 adds leagues up to 10, where it needs 6.
+- The front's order is also reported within position, as an extra.

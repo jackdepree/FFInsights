@@ -277,6 +277,21 @@ def whole(seasons: list, league: League) -> dict:
 
 
 # ---- scoring ----
+def saved(name: str) -> list:
+    """Leagues already finished, so a run that stopped carries on where it was."""
+    path = HERE / name
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def within(a: np.ndarray, b: np.ndarray, league: League, use: np.ndarray) -> float:
+    """Rank correlation inside each front position, averaged."""
+    out = []
+    for s in FRONT4:
+        m = use & (np.array(league.spot) == s)
+        if m.sum() > 2 and np.ptp(a[m]) > 0 and np.ptp(b[m]) > 0:
+            out.append(spearmanr(a[m], b[m]).statistic)
+    return float(np.mean(out)) if out else 0.0
+
 def true_worth(league: League, curves: dict) -> np.ndarray:
     return np.array([np.interp(z, LEVELS, curves[s]["worth"]) if s in curves else 0.0
                      for s, z in zip(league.spot, league.z, strict=True)])
@@ -294,6 +309,8 @@ def orders(m: dict, league: League, worth: np.ndarray) -> dict:
         for k in METHODS:
             v = m["values"][k][use]
             out[f"{g}|{k}"] = float(spearmanr(v, worth[use]).statistic) if len(v) > 2 and np.ptp(v) > 0 else 0.0
+            if g == "front":
+                out[f"front within position|{k}"] = within(m["values"][k], worth, league, mask & (m["n"] >= floor_))
     return out
 
 
@@ -315,9 +332,9 @@ def leagues(name: str, count: int) -> None:
     start(name)
     curves = json.loads((HERE / f"c_truth_{name}.json").read_text())
     sd = world.SPREAD * sqrt(0.5)
-    results, t0 = [], perf_counter()
+    results, t0 = saved(f"c_leagues_{name}.json"), perf_counter()
     with pool_for(name) as pool:
-        for number in range(count):
+        for number in range(len(results), count):
             league = League(number, sd)
             seasons = [play_season(pool, league, s) for s in range(SEASONS)]
             four = whole(seasons, league)
@@ -335,9 +352,9 @@ def leagues(name: str, count: int) -> None:
 def equal(count: int) -> None:
     """Every man the same: does any method's value repeat from odd games to even games?"""
     start("now")
-    results = []
+    results = saved("c_equal.json")
     with pool_for("now") as pool:
-        for number in range(count):
+        for number in range(len(results), count):
             league = League(100 + number, 0.0)
             seasons = [play_season(pool, league, s) for s in range(SEASONS)]
             halves = [whole([{k: v[d["week"] % 2 == h] for k, v in d.items()} for d in seasons], league) for h in (0, 1)]
@@ -347,6 +364,8 @@ def equal(count: int) -> None:
                 for k in METHODS:
                     a, b = (h["values"][k][use] for h in halves)
                     out[f"{g}|{k}"] = float(spearmanr(a, b).statistic) if len(a) > 2 and np.ptp(a) > 0 and np.ptp(b) > 0 else 0.0
+                    if g == "front":
+                        out[f"front within position|{k}"] = within(*(h["values"][k] for h in halves), league, use)
             results.append(out)
             (HERE / "c_equal.json").write_text(json.dumps(results), encoding="utf-8", newline="\n")
             print(f"equal league {number + 1}/{count}", flush=True)
@@ -356,9 +375,9 @@ def planted(count: int) -> None:
     """One center 5 sds better than average: where does each method put him among the linemen?"""
     start("now")
     sd = world.SPREAD * sqrt(0.5)
-    results = []
+    results = saved("c_planted.json")
     with pool_for("now") as pool:
-        for number in range(count):
+        for number in range(len(results), count):
             league = League(200 + number, sd, plant=5.0)
             seasons = [play_season(pool, league, s) for s in range(SEASONS)]
             four = whole(seasons, league)
