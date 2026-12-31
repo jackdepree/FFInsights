@@ -45,15 +45,15 @@ def slopes(rows: Rows) -> np.ndarray:
 
 
 def gate(rows: Rows, unit: str, rung: str, labels_def: np.ndarray, seed: int = 37,
-         draws: int = 40, band_draws: int = 200) -> dict:  # fmt: skip
+         draws: int = 40, band_draws: int = 200, make=fake) -> dict:  # fmt: skip
     """`rows`: attribution rows (all seasons). `labels_def`: the head coach is labelled
     defensive (the CEO's labels), for R2 and R3's planted per-unit difference."""
     rng = np.random.default_rng(seed)
-    band = np.array([estimate(fake(rows, rng), rung)[0] for _ in range(band_draws)])
+    band = np.array([estimate(make(rows, rng), rung)[0] for _ in range(band_draws)])
     lo, hi = np.nanquantile(band, BAND)
     out = {"band": [float(lo), float(hi)], "band_undefined": float(np.isnan(band).mean())}
 
-    nothing = [fake(rows, rng) for _ in range(draws)]
+    nothing = [make(rows, rng) for _ in range(draws)]
     share0 = np.array([estimate(r, rung)[0] for r in nothing])
     slope0 = np.mean([slopes(r) for r in nothing], 0)
     m0 = float(np.nanmean(share0))
@@ -65,7 +65,7 @@ def gate(rows: Rows, unit: str, rung: str, labels_def: np.ndarray, seed: int = 3
     }
     out["planted"] = {}
     for pi in SHARES_PLANTED:
-        got = np.array([estimate(plant(fake(rows, rng), 1.0, pi, rng), rung)[0]
+        got = np.array([estimate(plant(make(rows, rng), 1.0, pi, rng), rung)[0]
                         for _ in range(draws)])  # fmt: skip
         m = float(np.nanmean(got))
         out["planted"][str(pi)] = {
@@ -79,7 +79,7 @@ def gate(rows: Rows, unit: str, rung: str, labels_def: np.ndarray, seed: int = 3
         pi = np.where(labels_def, *DIFF_PLANTED)
         diffs = []
         for _ in range(20):
-            share = estimate(plant(fake(rows, rng), 1.0, pi, rng), rung)[1]
+            share = estimate(plant(make(rows, rng), 1.0, pi, rng), rung)[1]
             diffs.append(L._mean(share[labels_def]) - L._mean(share[~labels_def]))
         diffs = np.array(diffs)
         truth = DIFF_PLANTED[0] - DIFF_PLANTED[1]
@@ -95,7 +95,7 @@ def gate(rows: Rows, unit: str, rung: str, labels_def: np.ndarray, seed: int = 3
 
 
 def power(rows: Rows, seasons, pi: float, strengths, draws: int = 40, copies: int = 19,
-          seed: int = 74) -> list[dict]:  # fmt: skip
+          seed: int = 74, make=fake) -> list[dict]:  # fmt: skip
     """R1 against R0 on walk rows with fake men and a planted habit of each strength: the mean
     gain, how often its interval clears zero, and how often it also beats every shuffled copy."""
     rng = np.random.default_rng(seed)
@@ -103,7 +103,7 @@ def power(rows: Rows, seasons, pi: float, strengths, draws: int = 40, copies: in
     for s in strengths:
         gains, above, both = [], [], []
         for _ in range(draws):
-            planted = plant(fake(rows, rng), s, pi, rng)
+            planted = plant(make(rows, rng), s, pi, rng)
             w = L.walk(planted, seasons, rungs=("R0", "R1"))
             g, lo, _ = L.gain_interval(w.err("R1"), w.err("R0"), w.rows.team, draws=500)
             gains.append(g)
@@ -138,7 +138,8 @@ def stretch_z(plays: pl.DataFrame, unit: str, cuts: dict) -> dict:
     )
     col = "team" if unit == "off" else "dteam"
     keys = pl.DataFrame(
-        {"t": [t for t, _ in cuts], "s": [s for _, s in cuts]}, schema={"t": pl.String, "s": pl.Int64}
+        {"t": [t for t, _ in cuts], "s": [s for _, s in cuts]},
+        schema={"t": pl.String, "s": pl.Int64},
     )  # fmt: skip
     mine = plays.join(keys, left_on=[col, "season"], right_on=["t", "s"], how="semi")
     mine = mine.join(before.with_columns(early=pl.lit(True)), left_on=[col, "season", "game_id"],
@@ -149,7 +150,9 @@ def stretch_z(plays: pl.DataFrame, unit: str, cuts: dict) -> dict:
         v = D.unit_values(part, unit, STRETCH_PART).join(full, on=["season", "measure"])
         for t, s, m, z in v.select("team", "season", "measure",
                                    (c("v") - c("mu")) / c("sd")).iter_rows():  # fmt: skip
-            got.setdefault((t, s), np.full((2, len(ms)), np.nan))[early == "b", ms.index(m)] = z
+            got.setdefault((t, s), np.full((2, len(ms)), np.nan))[
+                int(early == "b"), ms.index(m)
+            ] = z
     return {k: a[1] - a[0] for k, a in got.items()}
 
 

@@ -40,3 +40,7 @@
 ## The power check
 
 Run after this file is committed and before any scored run: see the section added below (`gate.json`, `power` and `blitz_planted`).
+
+## A change to the gate's fake men, made after its first run (no real man scored)
+
+The first gate run (2026-12-31, stopped later by a code crash) failed "nothing planted" for every defensive rung: the slope on the fake coordinator's history was +0.11 against a limit of 0.10. The cause is how the fake man was built. His history was copied as it stood, so it could include seasons at the very team it was handed to, and a real man's history "elsewhere" never does. The fake man's history is now worked out for the receiving team, leaving that team's seasons out. On a fake-men diagnostic (200 draws, no real man) the defense's slope went from 0.103 to 0.052 (offense 0.006 to 0.002). The limits are unchanged. The 19 shuffled copies stay as the brief words them (a plain permutation), which can only make them harder to beat.

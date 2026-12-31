@@ -24,7 +24,7 @@ from pcf.experts.play_caller import blitz as B
 from pcf.experts.play_caller import data as D
 from pcf.experts.play_caller import gate as G
 from pcf.experts.play_caller import ladder as L
-from pcf.experts.play_caller.rows import Rows, Table, fake, shuffle_modifiers
+from pcf.experts.play_caller.rows import Rows, Table, fake, fake_elsewhere, shuffle_modifiers
 
 c = pl.col
 ID = "play-caller"
@@ -88,15 +88,18 @@ def run_gate(out: Path) -> None:
         rows = d["all"][u]
         isdef = labelled(rows, labels, "def")
         res["sides"][u] = {}
+        make = fake_elsewhere(d["tables"][u], rows, walk=False)
         for rung in ("R1", "R2", "R3"):
             t = time.time()
-            g = G.gate(rows, u, rung, isdef)
+            g = G.gate(rows, u, rung, isdef, make=make)
             res["sides"][u][rung] = g
             say(u, rung, json.dumps(g), f"({time.time() - t:.0f}s)")
     res["midseason"] = G.midseason(d["plays"], d["games"], d["tables"]["off"])
     say("midseason", res["midseason"])
     for u in D.UNITS:
-        res["power"][u] = G.power(d["walk"][u], TEST, EXPECTED_PI[u], POWER_STRENGTHS)
+        walk_rows = d["walk"][u]
+        make = fake_elsewhere(d["tables"][u], walk_rows, walk=True)
+        res["power"][u] = G.power(walk_rows, TEST, EXPECTED_PI[u], POWER_STRENGTHS, make=make)
         for row in res["power"][u]:
             say("power", u, row)
     br = B.table_rows(d["tables"]["def"])

@@ -150,6 +150,40 @@ def fake(rows: Rows, rng: np.random.Generator, which=("h", "c")) -> Rows:
     return rows.replace(**new)
 
 
+def fake_elsewhere(table: Table, rows: Rows, walk: bool):
+    """The gate's fake men: each row gets another same-season row's man, with that man's history
+    worked out for this row's team as a real man's is (never with this team's own seasons).
+    Returns `draw(rows, rng)` for rows in the same order as `rows`."""
+    n, m = len(rows), rows.z.shape[1]
+    h = {k: np.full((n, n, m), np.nan) for k in ("hh", "hco")}
+    c = {k: np.zeros((n, n, m)) for k in ("nh", "nc")}
+    for s in np.unique(rows.season):
+        at = np.flatnonzero(rows.season == s)
+        before = s if walk else None
+        for i in at:
+            for j in at:
+                team, tau = rows.team[i], rows.tau[i]
+                h["hh"][i, j], c["nh"][i, j] = table.history(
+                    rows.hc[j], team, rows.coord[j], tau, before
+                )
+                h["hco"][i, j], c["nc"][i, j] = table.history(
+                    rows.coord[j], team, rows.hc[j], tau, before
+                )
+
+    def draw(of: Rows, rng: np.random.Generator) -> Rows:
+        new = {}
+        for hist, count in (("hh", "nh"), ("hco", "nc")):
+            idx = np.arange(n)
+            for s in np.unique(rows.season):
+                at = np.flatnonzero(rows.season == s)
+                idx[at] = rng.permutation(at)
+            new[hist] = h[hist][np.arange(n), idx]
+            new[count] = c[count][np.arange(n), idx]
+        return of.replace(**new)
+
+    return draw
+
+
 def shuffle_modifiers(rows: Rows, rng: np.random.Generator) -> Rows:
     """R2's null: the modifier columns permuted among same-season units, histories untouched."""
     idx = np.arange(len(rows))

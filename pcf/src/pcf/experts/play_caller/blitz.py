@@ -58,17 +58,17 @@ def walk(rows: dict, seasons) -> dict:
             err[k].append((rows["z"][b] - np.column_stack([rows[x][b] for x in cols]) @ w) ** 2)
     i = np.concatenate(idx)
     out = {k: np.concatenate(v) for k, v in err.items()}
-    out.update(team=rows["team"][i], changed=rows["changed"][i], season=rows["season"][i])
+    out.update(club=rows["team"][i], changed=rows["changed"][i], season=rows["season"][i])
     return out
 
 
 def read(w: dict) -> dict:
     """The `dc` card's gain over the team's past and over the `hc` card, all and after a change."""
     out = {}
-    for name, keep in (("all", np.ones(len(w["team"]), bool)), ("after_change", w["changed"])):
+    for name, keep in (("all", np.ones(len(w["club"]), bool)), ("after_change", w["changed"])):
         out[name] = {"n": int(keep.sum())}
         for base in ("team", "hc"):
-            g = L.gain_interval(w["dc"][keep], w[base][keep], w["team"][keep])
+            g = L.gain_interval(w["dc"][keep], w[base][keep], w["club"][keep])
             out[name][f"over_{base}"] = {"gain": g[0], "q05": g[1], "q95": g[2]}
     return out
 
@@ -85,7 +85,7 @@ def planted(rows: dict, seasons, strength: float, draws: int = 40, seed: int = 8
             card[at] = rows["dc"][rng.permutation(at)]
         fake = {**rows, "dc": card, "z": rows["z"] + strength * card}
         w = walk(fake, seasons)
-        g = L.gain_interval(w["dc"], w["team"], w["team"], 500)
+        g = L.gain_interval(w["dc"], w["team"], w["club"], 500)
         gains.append(g[0])
         above.append(g[1] > 0)
     return {"strength": strength, "gain": float(np.mean(gains)), "found": float(np.mean(above))}

@@ -165,7 +165,7 @@ def staff_table(games: pl.DataFrame, coords: pl.DataFrame) -> pl.DataFrame:
 
 
 def past_jobs(coords: pl.DataFrame) -> dict[str, list[tuple[int, str]]]:
-    """Coach -> his coordinator jobs (season, "off" or "def") in the staff table, any name listed."""
+    """Coach -> his coordinator jobs (season, "off" or "def") in the staff table."""
     out: dict[str, list[tuple[int, str]]] = {}
     for r in coords.to_dicts():
         for side, cols in (("off", ("oc", "oc_final")), ("def", ("dc", "dc_final"))):
