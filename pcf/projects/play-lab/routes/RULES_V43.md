@@ -31,3 +31,10 @@ The four from 4.2 on a fresh seed. **The aim is the CEO calling 5 of 6 believabl
 | I1974 | With `qb`, the median throw is 2.0 s or later | 50% |
 | I1975 | With `qb`, 20+ yard throws land within 5 points of real | 55% |
 | I1976 | At least 12 of 16 cells within 8 points | 5% |
+
+## Amendment: `qb`, second try (written after the first try's scores, before the second's code)
+**The first try failed** ([`run_v43_try1.txt`](run_v43_try1.txt), [`need_v43_try1.txt`](need_v43_try1.txt)). The path test included the catch point and **replaced** the room test. In zone, 10 to 15 yd routes came out clear 11% of the time, the back's swing took 31% of targets (real 4.9%) and 10 to 20 yd throws all but vanished (2% against 23%).
+
+**Now:** open means 4.2's room test (2.0 yd plus a fitted amount per yard of depth) **and** nobody can get to the ball's path **before the catch point** (25%, 50% and 75% of the way, where it is low enough to reach). "Far more open" compares room. The break rule and the choice placeholder are unchanged.
+
+This is the second and last round on this step. If it does not move the route mix, it is reported, not tuned.
