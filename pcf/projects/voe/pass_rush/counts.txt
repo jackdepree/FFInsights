@@ -1,0 +1,45 @@
+2016 dropbacks 19993 sacks 1118 | pressure filled: sacks 0% other 97% | rushers filled: sacks 100% other 97% | time filled: sacks 0% other 97%
+     rushers sent, share %: 0:0.2 1:0.3 2:1.3 3:10.5 4:58.2 5:21.3 6:6.6 7:1.4 8:0.2
+2017 dropbacks 19355 sacks 1196 | pressure filled: sacks 0% other 96% | rushers filled: sacks 100% other 96% | time filled: sacks 0% other 96%
+     rushers sent, share %: 0:0.2 1:0.3 2:1.3 3:9.1 4:60.3 5:21.3 6:6.0 7:1.3 8:0.1
+2018 dropbacks 19669 sacks 1281 | pressure filled: sacks 0% other 96% | rushers filled: sacks 100% other 100% | time filled: sacks 0% other 96%
+     rushers sent, share %: 0:0.2 1:0.4 2:1.3 3:8.6 4:62.5 5:19.6 6:6.0 7:1.3 8:0.2
+     PFR rows 6997, games 256: pressures 5074, hurries 2376, hits 1307, sacks 1270; rows where pressures = hurries+hits+sacks 97%
+2019 dropbacks 19839 sacks 1276 | pressure filled: sacks 0% other 96% | rushers filled: sacks 100% other 100% | time filled: sacks 0% other 96%
+     rushers sent, share %: 0:0.1 1:0.4 2:1.4 3:9.5 4:59.5 5:21.0 6:6.3 7:1.5 8:0.2
+     PFR rows 6987, games 256: pressures 4722, hurries 1930, hits 1394, sacks 1269; rows where pressures = hurries+hits+sacks 96%
+2020 dropbacks 19932 sacks 1135 | pressure filled: sacks 0% other 95% | rushers filled: sacks 100% other 100% | time filled: sacks 0% other 95%
+     rushers sent, share %: 0:0.1 1:0.4 2:1.4 3:8.8 4:59.9 5:21.3 6:6.3 7:1.5 8:0.2
+     PFR rows 7273, games 256: pressures 4884, hurries 1872, hits 1783, sacks 1131; rows where pressures = hurries+hits+sacks 97%
+2021 dropbacks 20798 sacks 1244 | pressure filled: sacks 0% other 95% | rushers filled: sacks 100% other 100% | time filled: sacks 0% other 95%
+     rushers sent, share %: 0:0.2 1:0.5 2:1.8 3:8.4 4:62.7 5:20.0 6:5.1 7:1.2 8:0.1
+     PFR rows 8062, games 272: pressures 5192, hurries 2172, hits 1641, sacks 1232; rows where pressures = hurries+hits+sacks 97%
+2022 dropbacks 20210 sacks 1297 | pressure filled: sacks 0% other 95% | rushers filled: sacks 100% other 100% | time filled: sacks 0% other 95%
+     rushers sent, share %: 0:0.1 1:0.5 2:1.4 3:7.0 4:64.0 5:21.0 6:4.8 7:1.0 8:0.2
+     PFR rows 7517, games 271: pressures 4467, hurries 1399, hits 1629, sacks 1291; rows where pressures = hurries+hits+sacks 96%
+2023 dropbacks 20693 sacks 1410 | pressure filled: sacks 100% other 100% | rushers filled: sacks 100% other 100% | time filled: sacks 3% other 95%
+     rushers sent, share %: 0:0.4 1:0.1 2:0.1 3:4.0 4:70.3 5:19.0 6:5.3 7:0.8 8:0.1
+     PFR rows 7573, games 272: pressures 4608, hurries 1468, hits 1572, sacks 1398; rows where pressures = hurries+hits+sacks 96%
+2024 dropbacks 20116 sacks 1314 | pressure filled: sacks 100% other 100% | rushers filled: sacks 100% other 100% | time filled: sacks 2% other 94%
+     rushers sent, share %: 0:1.3 1:0.1 2:0.1 3:3.5 4:68.5 5:20.0 6:5.3 7:1.0 8:0.1
+     PFR rows 7632, games 272: pressures 4552, hurries 1546, hits 1565, sacks 1303; rows where pressures = hurries+hits+sacks 97%
+built 2016 9478
+built 2017 9588
+built 2018 9507
+built 2019 9480
+built 2020 9640
+built 2021 10396
+built 2022 10219
+built 2023 10335
+built 2024 10399
+
+counts (no outcome is compared with any rating)
+  2018: defender-games 9507, pass snaps with no PFR id 0.00%, front men with 150+ pass snaps 224
+  2019: defender-games 9480, pass snaps with no PFR id 0.00%, front men with 150+ pass snaps 227
+  2020: defender-games 9640, pass snaps with no PFR id 0.00%, front men with 150+ pass snaps 222
+  2021: defender-games 10396, pass snaps with no PFR id 0.00%, front men with 150+ pass snaps 226
+  2022: defender-games 10219, pass snaps with no PFR id 0.00%, front men with 150+ pass snaps 217
+  2023: defender-games 10335, pass snaps with no PFR id 0.00%, front men with 150+ pass snaps 217
+  2024: defender-games 10399, pass snaps with no PFR id 0.00%, front men with 150+ pass snaps 208
+  pairs S 2018-2023: 966; movers 241: {2018: 39, 2019: 42, 2020: 42, 2021: 44, 2022: 36, 2023: 38}
+  movers usable for the team outcome (150+ on, 50+ off): 236; median dropbacks off 213, on 299
