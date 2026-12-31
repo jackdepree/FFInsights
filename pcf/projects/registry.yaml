@@ -1175,6 +1175,16 @@ projects:
     depends_on: [availability, participation-live, qb-talent, war]
     summary: "A forecast that allows for who might not play: many Sundays drawn from the injury report, each with its own lineup, and the whole spread passed down."
 
+  - id: test-kit
+    name: Test kit (the tests we keep rewriting)
+    phase: 1
+    status: building  # 2026-12-31, W82, accepted by the CEO
+    horizon: now
+    cadence: [retrospective]
+    depends_on: [validation-harness]
+    summary: "Four shared tests (does it follow him, does it repeat, can we see it, is the gain real) that also say whether a result was expected (W83)."
+    brief: projects/test-kit/BRIEF.md
+
   - id: translator
     name: Translator (every expert in one unit)
     phase: 1

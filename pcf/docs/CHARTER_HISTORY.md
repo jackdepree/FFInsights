@@ -134,3 +134,4 @@ Each project's notes live in `projects/<id>/`: `EXPLORATION.md`, `BRIEF.md`, `RE
 - **W79, visibility before a session.** About 25 of the CEO's 41 closed hunches couldn't be settled.
 - **W80, one short report.** Session notes started 43% of the strategy chat's spending.
 - **W81, dreams go to autopilot cards.** It replaces W64's rule: "Opus dreams, Sonnet writes the tests, a fresh session reads them blind (W64): repeats, testable on free data, and test quality (0-2 each). 3 of 6 or less is rewritten or closed." Retros 16 and 17 skipped that read.
+- **W82, one shared test kit; W83, surprise gets attention; W84, sleep.** Proposed in retro 17 after the CEO asked for more ways to make PCF a brain; accepted by the CEO, 2026-12-31: "Accept all three".

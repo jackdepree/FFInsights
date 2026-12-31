@@ -271,6 +271,10 @@ def start(project: str, about: str = "", where: Path | None = None) -> str:
     ]
     if mine:
         out.append("open here: " + "; ".join(f"{r.id} {clip(r.claim, 90)}" for r in mine[:8]))
+    asked = set(words(topic))
+    for page in sorted((base / "topics").glob("*.md")):
+        if set(words(page.stem.replace("-", " "))) <= asked:
+            out.append(f"read first: topics/{page.name}, what we believe and where we disagree")
     out += ["## What we know", find(topic, "F", 8, where=base)]
     out += ["## What was tried", find(topic, "HI", 6, where=base)]
     out += ["## Decisions and lessons", find(topic, "N", 4, where=base)]

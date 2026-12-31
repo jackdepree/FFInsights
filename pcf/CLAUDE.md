@@ -118,6 +118,8 @@ Every rule below keeps its reason, date and the CEO's own words in [`docs/CHARTE
 
 **The logs are read and written through `pcf brain`** (W77): `python -m pcf.cli brain show|find|start|next|add|close|changed|check|merge`. No whole-file reads, `grep` or one-off scripts for rows. A session starts from `brain start <project>`.
 
+**Tests come from the shared kit** (W82, being built: [`test-kit/BRIEF.md`](projects/test-kit/BRIEF.md)). Once it is in `main`, a script writes its own movers, repeat, planted or gain test only if it says why.
+
 **What gets a row** (W78). Claims about football or method. A simulator's building bets stay in its own project's file, odds first all the same.
 
 **Origin and kind.** Every idea carries where it came from (`project`, `retro N`, or `dream, retro N`) and its kind (`combine`, `range`, `column`, `cause`, `method`).
@@ -136,14 +138,14 @@ Every rule below keeps its reason, date and the CEO's own words in [`docs/CHARTE
 6. **Dream** (W10, W25): at least 8 ideas from our own logs, tied to no project, at least one through each lens: (a) a pattern that pays, taken further; (b) a failed bet flipped; (c) two findings from different levels joined; (d) an analogy; (e) a settled finding attacked; (f) a long shot under 20%; (g) a free source we haven't read. Each has odds, a middle, an 80% range and a home (a dream batch `D<N>` if nothing fits). The floor stays while dreams pay at least half as often as project ideas. **Opus dreams; each dream becomes an autopilot card** (W81, replacing W64's blind read), with its rule written and the "can we see it?" check run before any answer is opened.
 7. **Pitch** (W34): at least three new experts or projects plus one tempting bad one, unranked. Each joins findings we hold, names its gap and method, says what it feeds and when, and carries odds. One brings a new source, target or design. The CEO picks; a pick enters the registry as `idea`, still goes through the kickoff, and its ideas go in the dream batch. A pitch names gaps and methods, never hunches. Score past pitches (picked, explored, used downstream); one not picked keeps its reason and can come back.
 8. **New ideas** from the patterns, and a prediction for every open idea and hunch.
-9. **Update [`FINDINGS.md`](projects/FINDINGS.md)**, and list what's proven but not shipped, each with a home (W68).
+9. **Sleep** (W84): boil the findings down to one short page a topic in [`projects/topics/`](projects/topics/), conflicts first, each line naming its rows. The rows stay the evidence. Then **update [`FINDINGS.md`](projects/FINDINGS.md)**, and list what's proven but not shipped, each with a home (W68).
 10. **How we're working:** ask the CEO, then propose changes for them to accept, edit or reject.
 
 **The findings table** holds one row per settled finding (what, level, how consistent, what it predicts, where it holds, where it came from) with a short summary on top. Every row names the work that holds its method. When two rows conflict, the one with the weaker trail is marked unclear and both say so. Every project's done step adds its rows.
 
 ### Sessions, loops and git
 
-**Two orchestrator chats** plan and manage. The **strategy chat** ([`STRATEGY.md`](STRATEGY.md)): brainstorms, kickoffs, hunches, explorations, briefs, retros. The **build chat** ([`BUILD.md`](BUILD.md)): builds, batches, reviews, spot-checks, merges. Sonnet sessions do the work, start from the project's files and a brief, and are archived once reviewed. A session reports once, at the end, in 15 lines or fewer, unless it is blocked (W80). The CEO talks only to the two orchestrators. **If you are an orchestrator, re-read your file after every compaction.** Files are the memory: every decision goes into the project's files as it's made, and a hunch that comes up mid-build is recorded there and then.
+**Two orchestrator chats** plan and manage. The **strategy chat** ([`STRATEGY.md`](STRATEGY.md)): brainstorms, kickoffs, hunches, explorations, briefs, retros. The **build chat** ([`BUILD.md`](BUILD.md)): builds, batches, reviews, spot-checks, merges. Sonnet sessions do the work, start from the project's files and a brief, and are archived once reviewed. A session reports once, at the end, in 15 lines or fewer, unless it is blocked (W80), and spells out only surprises, failures and blocks: a result inside its written range gets a count, not a paragraph (W83). The CEO talks only to the two orchestrators. **If you are an orchestrator, re-read your file after every compaction.** Files are the memory: every decision goes into the project's files as it's made, and a hunch that comes up mid-build is recorded there and then.
 
 **Discover, then confirm.** Discovery is cheap and open; its only bar is "is there any signal?" Confirmation is strict: the harness, held-out weeks, the vault. A discovery result is never proof, and the more we try, the more the vault and the versions-tried count matter.
 

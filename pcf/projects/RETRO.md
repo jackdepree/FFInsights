@@ -131,6 +131,8 @@ Measured first, on the scripts and transcripts since retro 16.
 - **Smaller working memory, not proposed as a rule yet.** Keeping every chat under 120,000 tokens would save at most $35 of the $335, before the cost of restarting. Sessions already start at 79,000, so there is little room until that shrinks.
 - **The tempting bad one: a swarm of agents that talk to each other.** It looks like a brain, but each agent loads 79,000 tokens before it thinks, and talk between sessions is already a large cost.
 
+**W82 to W84 are accepted** (the CEO, 2026-12-31: "Accept all three"). The kit's brief: [`test-kit/BRIEF.md`](test-kit/BRIEF.md). The first topic page: [`topics/pass-rush.md`](topics/pass-rush.md).
+
 ### What we expected, and what went against it
 - **Expected:** combining pays; absences are hard to see.
 - **Against:** new methods held about half the time, far above the 1 in 8 retro 16 predicted. Claude expected some finishing skill over a career and found none for edge rushers.
