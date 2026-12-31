@@ -86,6 +86,8 @@ def main():
         tot.update(c)
         print(f"{w[:43]:44}{c['n']:6}{c['ctx']/c['n']/1e3:8.0f}k{c['out']/1e3:7.0f}{c['$']:8.2f}{c['$read']:8.2f}{c['$fresh']:8.2f}{c['$out']:7.2f}{c['rewrites']:5}{c['$rewrite']:7.2f}")
     c = tot
+    if not c['n']:
+        return print('no requests since then')
     print(f"{'ALL':44}{c['n']:6}{c['ctx']/c['n']/1e3:8.0f}k{c['out']/1e3:7.0f}{c['$']:8.2f}{c['$read']:8.2f}{c['$fresh']:8.2f}{c['$out']:7.2f}{c['rewrites']:5}{c['$rewrite']:7.2f}")
     for g in ("STRATEGY", "BUILD", "sessions"):
         rows = sorted(((k, t) for (a, k), t in tools.items() if a == g), key=lambda x: -(x[1][1] + x[1][2]))
