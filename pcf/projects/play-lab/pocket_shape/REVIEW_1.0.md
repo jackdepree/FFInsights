@@ -11,7 +11,7 @@ The page was [`viewer_pocket10-first.html`](viewer_pocket10-first.html), the mid
 > Play 6 (4 rushers, SACK): believable | tackle ground: - | QB moves: -
 
 ## What it says
-- **3 of 6 believable** (plays 1, 4, 6), 2 wrong (2, 3), 1 unsure (5). I1973 (5 or more): failed.
+- **3 of 6 believable** (plays 1, 4, 6), 2 wrong (2, 3), 1 unsure (5). I1993 (5 or more): failed.
 - **A free end who gets to him should sack him** (play 3; play 5 "probably", or a broken tackle). Play 2 of the 1.8 review said the same of a tackle. What the model did ([`trace_miss.txt`](trace_miss.txt)): play 3, one try, missed on the die; play 5, three tries, all missed. The first try of an unblocked man succeeds with `psf`, which is 0.405 in this version, the bottom of the searched 0.4 to 0.95; later tries with `ps` 0.395.
 - **Inside push too little** (plays 1, 2); **edge rushers too deep** on the clean play (2).
 - **Play 5:** the quarterback moved too early, and should have left to the right.

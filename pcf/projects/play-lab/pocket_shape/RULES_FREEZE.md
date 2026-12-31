@@ -27,10 +27,10 @@ The strategy chat's call, under the CEO's direction that the first version "does
 ## Odds (Claude, 2026-12-30, before the run)
 | | Bet | Odds |
 |---|---|---|
-| I1970 | The planted combination is kept | 80% |
-| I1971 | At least 10 settings survive the two drops | 70% |
-| I1972 | The middle version's worst miss is 2.5 bars or less | 45% |
-| I1973 | The CEO calls 5 or more of the 6 pocket 1.0 plays believable | 40% |
+| I1990 | The planted combination is kept | 80% |
+| I1991 | At least 10 settings survive the two drops | 70% |
+| I1992 | The middle version's worst miss is 2.5 bars or less | 45% |
+| I1993 | The CEO calls 5 or more of the 6 pocket 1.0 plays believable | 40% |
 
 ## Added after the freeze run (2026-12-30), changing nothing in it
 The first planted setting (combination 75) has 1.9% quick pressure, under the rule's own 2% floor, so it could never be kept: **the check was badly built.** And every combination got a new `q` and `after`, so **1.9's closest settings (`q` 0.5, `after` 0, both inside the new ranges) are not in the pool.** Two checks, neither of which alters the frozen set:
@@ -47,7 +47,7 @@ The strategy chat's technical call (not an answer from the CEO). **Why:** the fi
 
 | | Bet (Claude, before the run) | Odds |
 |---|---|---|
-| I1974 | At least 10 of the 69 survive the drops | 95% |
-| I1975 | The planted member is kept | 85% |
-| I1976 | The middle version's worst miss is 3.5 bars or less | 70% |
-| I1977 | Play 3's uncounted sack is a missing rule, not a bug | 65% |
+| I1994 | At least 10 of the 69 survive the drops | 95% |
+| I1995 | The planted member is kept | 85% |
+| I1996 | The middle version's worst miss is 3.5 bars or less | 70% |
+| I1997 | Play 3's uncounted sack is a missing rule, not a bug | 65% |
