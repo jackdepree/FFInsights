@@ -165,6 +165,13 @@ def ladder_side(d: dict, unit: str, gains: list, say_) -> dict:
         out["measures"] = {}
         for name, keep, seasons in (("faced_proe", [2], EARLIER), ("charted", [0, 1], EARLIER_CHARTED),
                                     ("charted_test", [0, 1], TEST), ("faced_test", [2], TEST)):  # fmt: skip
+            usable = rows.mask(keep=keep).any(1)
+            before = [int((usable & (rows.season < s)).sum()) for s in seasons]
+            now = [int((usable & (rows.season == s)).sum()) for s in seasons]
+            if not any(b >= L.MIN_TRAIN and n for b, n in zip(before, now, strict=True)):
+                out["measures"][name] = {"n": 0, "note": "too few earlier seasons to fit",
+                                         "rows": now, "rows_before": before}  # fmt: skip
+                continue
             w = L.walk(rows, seasons, rungs=("R0", "R1"), keep=keep)
             out["measures"][name] = compare(w, "R1", "R0")
     out["per_measure"] = {}
