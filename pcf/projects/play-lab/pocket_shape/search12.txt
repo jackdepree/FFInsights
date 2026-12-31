@@ -1,0 +1,25 @@
+start 16:23:07
+screen done 16:35:32
+plantfine done 16:36:30
+planted combination 36 | kept 2 | it is kept: True
+its knobs {'lw': 0.085, 'v0': 0.124, 'R': 2.882, 'lr': 0.336, 'k': 0.776, 'd': 0.636, 'ps': 0.507, 'bust': 0.182, 'snap': 0.009, 'late': 0.015, 'psf': 0.866, 'hot': 0.163, 'bail': 1.245}
+the fake numbers [0.275, 0.075, 0.083, 0.241, 0.116, 0.216, 0.463, 2.3, 2.55, 4.24]
+fine done 16:36:44
+screen: 1000 run, 2 within 2.6 bars on all ten
+  within 2.6, per number: {'pressure': 361, 'sack': 261, 'under 2 s': 953, '2-2.5': 786, '2.5-3': 641, '3-4': 380, '4+': 147, 'sack time 10th': 1000, '50th': 536, '90th': 1000}
+fine: 2 run, 0 within 2.0 bars on all ten
+  within 2.0, per number: {'pressure': 2, 'sack': 1, 'under 2 s': 2, '2-2.5': 0, '2.5-3': 1, '3-4': 2, '4+': 2, 'sack time 10th': 2, '50th': 2, '90th': 2}
+  would pass with that one number dropped: {'pressure': 0, 'sack': 0, 'under 2 s': 0, '2-2.5': 1, '2.5-3': 0, '3-4': 0, '4+': 0, 'sack time 10th': 0, '50th': 0, '90th': 0}
+  nearest, combination 774 {'lw': 0.09, 'v0': 0.373, 'R': 2.805, 'lr': 0.37, 'k': 0.204, 'd': 0.306, 'ps': 0.447, 'bust': 0.062, 'snap': 0.055, 'late': 0.258, 'psf': 0.738, 'hot': 0.237, 'bail': 2.897}
+  its seven: [27.4, 9.0, 3.2, 20.1, 9.3, 22.1, 61.8] | sack times: [2.35, 3.35, 5.75]
+  its misses in bars: {'pressure': 1.1, 'sack': 2.1, 'under 2 s': 0.6, '2-2.5': 2.1, '2.5-3': 2.5, '3-4': 1.5, '4+': 0.1, 'sack time 10th': 0.2, '50th': 0.6, '90th': 1.0}
+kept: 0
+best worst miss 2.22 | within 3 bars 10 | within 4 20
+both middle windows within 2.6: 314 | sacks per pressure, middle 42% (1.0: 53%, real 26%)
+pressure and sack within 2.6: 40 | their 2.5-3: 11.7, 3-4: 20.9
+  nearest, combination 116 {'lw': 0.148, 'v0': 0.371, 'R': 3.05, 'lr': 0.348, 'k': 0.397, 'd': 0.181, 'ps': 0.333, 'bust': 0.15, 'snap': 0.023, 'late': 0.256, 'psf': 0.512, 'hot': 0.176, 'bail': 2.772}
+  its seven: [30.7, 7.6, 10.5, 20.5, 12.5, 31.1, 65.6] | sack times: [2.35, 3.75, 6.0]
+  its misses in bars: {'pressure': 1.2, 'sack': 0.0, 'under 2 s': 1.2, '2-2.5': 2.2, '2.5-3': 1.7, '3-4': 0.8, '4+': 0.9, 'sack time 10th': 0.2, '50th': 2.2, '90th': 1.2}
+closest: pressured ball-out time 3.28 s (real 3.3, held out)
+  of pressured plays: sacked 26% | no choice 0, throws early 37, steps 18, bails 33, holds 11
+end 16:36:57

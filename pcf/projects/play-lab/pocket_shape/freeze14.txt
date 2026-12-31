@@ -1,0 +1,26 @@
+start 17:38:31
+runs done 17:50:26
+planted 1.9:116
+  of 69: sack rate within 1.5: 40, per pressure within 6: 56, survive: 37
+  it is kept: True | its place 1
+the real target
+  of 69: sack rate within 1.5: 39, per pressure within 6: 56, survive: 37
+kept 30 | from 1.0-first: 2 | worst miss, best, middle, last: [2.35, 3.72, 5.57]
+within 2.0 bars on all ten: 0 | kept: 1.9:758 1.9:373 1.9:116 1.9:518 1.9:782 1.9:812 1.9:654 1.9:333 1.9:579 1.9:615 1.9:968 1.9:816 1.9:456 1.9:527 1.9:467 1.9:875 1.9:322 first:76 1.9:862 1.9:479 1.9:76 1.9:279 1.9:372 1.9:255 1.9:772 1.9:903 1.9:981 1.9:997 first:215 1.9:918
+  pressure        real  28.96 | kept low  20.66 middle  29.19 high  35.88 | middle miss 1.9 bars
+  sack            real   7.52 | kept low   6.05 middle   7.62 high   9.01 | middle miss 1.2 bars
+  under 2 s       real   5.58 | kept low   2.07 middle   8.60 high  25.10 | middle miss 0.8 bars
+  2-2.5           real  11.85 | kept low   5.71 middle  21.86 high  34.15 | middle miss 2.5 bars
+  2.5-3           real  19.34 | kept low   5.45 middle  10.36 high  21.63 | middle miss 2.2 bars
+  3-4             real  27.93 | kept low  14.30 middle  21.89 high  36.33 | middle miss 1.5 bars
+  4+              real  62.07 | kept low  46.39 middle  57.44 high  78.30 | middle miss 1.8 bars
+  sack time 10th  real   2.43 | kept low   2.20 middle   2.27 high   2.40 | middle miss 0.4 bars
+  50th            real   3.20 | kept low   2.50 middle   3.35 high   3.90 | middle miss 1.9 bars
+  90th            real   4.66 | kept low   3.90 middle   5.10 high   6.00 | middle miss 0.5 bars
+  sacks per pressure real 26.0 | kept 21.5 26.0 31.0
+middle version: 1.9:816 | worst miss 3.31 | seven [29.5, 6.9, 10.5, 25.1, 12.0, 24.4, 58.0] | times [2.3, 3.35, 5.04] | {'lw': 0.182, 'v0': 0.791, 'R': 3.194, 'lr': 0.785, 'k': 0.363, 'd': 0.312, 'ps': 0.455, 'bust': 0.188, 'snap': 0.008, 'late': 0.075, 'psf': 0.6, 'hot': 0.286, 'bail': 2.185, 'q': 0.5, 'after': 0.0}
+held out, pressured ball-out time: real 3.30 | kept 2.51 3.17 3.99 | middle 2.93
+plays with a free rusher: kept 5 17 24% | middle 19%
+five rushers pressure: real 37.3 | kept, low, middle, high [17.6, 23.5, 30.2]
+five rushers sack: real 9.0 | kept, low, middle, high [5.0, 6.4, 7.6]
+end 18:00:45

@@ -1,0 +1,14 @@
+1.2 as it was          1.5s depth  2.1 width 2.4 from QB  6.3 | 2.5s depth  3.0 width 2.0 from QB  5.5 | 3.5s depth  4.1 width 1.6 from QB  4.4 | behind  12% | inside man beaten  30% | outside held  99% | passes 0.7 yd behind
++ path                 1.5s depth  6.9 width 4.3 from QB  4.4 | 2.5s depth 12.5 width 1.7 from QB  5.1 | 3.5s depth 10.4 width 0.9 from QB  3.4 | behind  63% | inside man beaten  30% | outside held   0% | passes 2.6 yd behind
++ ride                 1.5s depth  6.9 width 4.3 from QB  4.4 | 2.5s depth 12.5 width 1.7 from QB  4.9 | 3.5s depth 10.5 width 0.6 from QB  2.5 | behind  68% | inside man beaten  30% | outside held   0% | passes 1.7 yd behind
++ move                 1.5s depth  6.7 width 3.9 from QB  4.9 | 2.5s depth 12.4 width 1.3 from QB  4.0 | 3.5s depth 10.3 width 0.7 from QB  1.6 | behind  73% | inside man beaten  18% | outside held  14% | passes 1.2 yd behind
++ set                  1.5s depth  3.4 width 4.1 from QB  6.1 | 2.5s depth  6.6 width 3.4 from QB  4.0 | 3.5s depth  8.5 width 1.4 from QB  2.2 | behind  34% | inside man beaten  19% | outside held 100% | passes 1.9 yd behind
++ past                 1.5s depth  3.4 width 4.2 from QB  6.1 | 2.5s depth  6.6 width 4.0 from QB  4.2 | 3.5s depth  9.6 width 3.5 from QB  3.9 | behind  55% | inside man beaten  19% | outside held 100% | passes 3.9 yd behind
++ again                1.5s depth  3.4 width 4.2 from QB  6.1 | 2.5s depth  6.5 width 4.0 from QB  4.2 | 3.5s depth  9.5 width 3.5 from QB  4.0 | behind  57% | inside man beaten  19% | outside held 100% | passes 4.0 yd behind
++ qb                   1.5s depth  3.4 width 4.2 from QB  6.1 | 2.5s depth  6.5 width 3.9 from QB  4.1 | 3.5s depth  9.1 width 3.1 from QB  3.5 | behind  68% | inside man beaten  23% | outside held 100% | passes 3.5 yd behind
+  depth   6.53 (settings 6.53 to 6.54) must be 4.5 to 8.5: pass
+  width   3.94 (settings 3.93 to 3.95) must be 3.3 to 6.0: pass
+  dist    4.05 (settings 4.00 to 4.11) must be 2.5 to 5.5: pass
+  behind  0.68 (settings 0.67 to 0.80) must be 0.25 to 0.6: FAIL
+  past    3.50 (settings 3.39 to 3.62) must be 1.5 to 3.5: FAIL
+GATE FAILS (3 of 5)

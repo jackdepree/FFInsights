@@ -1,0 +1,8 @@
+screen: 400 run, 0 within 2.6 bars on all seven
+  settings within the bar, per number: {'pressure': 154, 'sack': 104, 'under 2 s': 400, '2-2.5': 400, '2.5-3': 130, '3-4': 142, '4+': 1, 'sack time 10th': 400, '50th': 355, '90th': 400} | quick above 2%: 123
+  would pass with that one number dropped: {'pressure': 0, 'sack': 0, 'under 2 s': 0, '2-2.5': 0, '2.5-3': 0, '3-4': 0, '4+': 0, 'sack time 10th': 0, '50th': 0, '90th': 0}
+  nearest: {'lw': 0.191, 'v0': 0.1, 'R': 2.921, 'lr': 0.569, 'k': 0.401, 'd': 0.403, 'ps': 0.294, 'bust': 0.092, 'snap': 0.038}
+  its seven: [23.2, 7.6, 6.0, 11.2, 7.4, 16.9, 47.9] | sack times: [2.35, 3.05, 5.28]
+  its misses in bars: {'pressure': 3.8, 'sack': 0.1, 'under 2 s': 0.1, '2-2.5': 0.2, '2.5-3': 3.0, '3-4': 2.8, '4+': 3.5, 'sack time 10th': 0.2, '50th': 0.6, '90th': 0.6}
+fine: no settings to run
+pairs of numbers whose removal would let any setting pass: [('pressure', '4+', 1), ('sack', '4+', 2)]

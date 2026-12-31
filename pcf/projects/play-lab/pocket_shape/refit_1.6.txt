@@ -1,0 +1,6 @@
+screen: 400 run, 0 within 2.6 bars on all seven
+  settings within the bar, per number: [98, 176, 400, 400, 135, 9, 51] | quick above 2%: 122
+  nearest: {'lw': 0.124, 'v0': 0.1, 'R': 3.446, 'lr': 0.369, 'k': 0.259, 'd': 0.384, 'ps': 0.297, 'bust': 0.186, 'snap': 0.035}
+  its seven: [27.8, 7.4, 11.1, 10.6, 9.4, 15.1, 61.4] | misses in bars: [0.7, 0.2, 1.4, 0.3, 2.5, 3.2, 0.2]
+  its sack times 10/50/90: [2.2, 2.45, 5.6] | target: [2.43, 3.1950000000000003, 4.655]
+fine: no settings to run

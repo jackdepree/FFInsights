@@ -1,0 +1,40 @@
+start 16:45:38
+screen done 16:55:54
+plantfine done 17:02:31
+  of 60: sack rate within 1.5: 18, per pressure within 6: 28, survive: 10
+planted combination 75 | kept 10 | it is kept: False
+fine done 17:03:13
+  of 60: sack rate within 1.5: 14, per pressure within 6: 28, survive: 9
+kept 9 | worst miss, best, middle, last: [4.14, 6.16, 7.89]
+within 2.0 bars on all ten: 0
+  pressure        real  28.96 | kept low  20.82 middle  34.86 high  39.32 | middle miss 4.1 bars
+  sack            real   7.52 | kept low   6.31 middle   7.85 high   9.00 | middle miss 0.9 bars
+  under 2 s       real   5.58 | kept low   2.62 middle   5.88 high  29.92 | middle miss 0.6 bars
+  2-2.5           real  11.85 | kept low   5.50 middle  34.87 high  43.41 | middle miss 5.8 bars
+  2.5-3           real  19.34 | kept low   8.39 middle  12.94 high  17.10 | middle miss 1.6 bars
+  3-4             real  27.93 | kept low  15.17 middle  27.92 high  42.07 | middle miss 2.2 bars
+  4+              real  62.07 | kept low  53.14 middle  72.33 high  86.97 | middle miss 2.6 bars
+  sack time 10th  real   2.43 | kept low   2.20 middle   2.25 high   2.30 | middle miss 0.4 bars
+  50th            real   3.20 | kept low   2.50 middle   3.25 high   3.80 | middle miss 2.0 bars
+  90th            real   4.66 | kept low   4.45 middle   5.05 high   5.70 | middle miss 0.4 bars
+  sacks per pressure real 26.0 | kept 20.1 23.7 30.3
+  knob lw    0.064 0.087 0.186
+  knob v0    0.100 0.211 0.608
+  knob R     3.114 3.832 4.000
+  knob lr    0.300 0.363 0.520
+  knob k     0.339 0.756 0.794
+  knob d     0.307 0.733 0.780
+  knob ps    0.273 0.510 0.514
+  knob bust  0.067 0.215 0.261
+  knob snap  0.000 0.012 0.025
+  knob late  0.018 0.156 0.321
+  knob psf   0.405 0.587 0.913
+  knob hot   0.197 0.328 0.675
+  knob bail  1.329 2.483 3.452
+  knob q     0.526 0.706 0.920
+  knob after 0.007 0.132 0.615
+middle version: combination 875 | its worst miss 5.75 | {'lw': 0.186, 'v0': 0.424, 'R': 3.114, 'lr': 0.514, 'k': 0.539, 'd': 0.445, 'ps': 0.395, 'bust': 0.226, 'snap': 0.0, 'late': 0.194, 'psf': 0.405, 'hot': 0.197, 'bail': 2.928, 'q': 0.841, 'after': 0.311}
+held out, pressured ball-out time: real 3.30 | kept 2.25 2.86 3.99
+five rushers pressure: real 37.3 | kept, low, middle, high [18.2, 28.4, 32.7]
+five rushers sack: real 9.0 | kept, low, middle, high [5.0, 6.4, 7.5]
+end 17:06:05

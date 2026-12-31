@@ -1,0 +1,2 @@
+without cost: depth 6.12 | width 3.82 | dist 4.83 | behind 0.58 | past 4.08 | inner 2.81 | qb home 0.97 | deep 2.29 | left by 4 s 50%
+without counter: depth 6.12 | width 3.87 | dist 4.88 | behind 0.58 | past 4.14 | inner 2.81 | qb home 1.00 | deep 2.28 | left by 4 s 57%

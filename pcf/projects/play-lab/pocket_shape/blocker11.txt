@@ -1,0 +1,15 @@
+real [29.0, 7.5, 5.6, 11.9, 19.3, 27.9, 62.1] [2.43, 3.1950000000000003, 4.655]
+best worst miss 3.04 | within 3 bars 0 | within 4 8
+pressure and sack both within 2.6: 6
+  among them, 2.5-3: middle 9.2, highest 21.2, real 19.3
+  among them, 3-4: middle 21.5, highest 29.9, real 27.9
+  among them, 4+: middle 40.2, highest 58.3, real 62.1
+both middle windows within 2.6: 283
+  among them, pressure: lowest 17.9, middle 30.7, real 29.0
+  among them, sack: lowest 3.3, middle 16.2, real 7.5
+  among them, 4+: lowest 24.7, middle 44.0, real 62.1
+late: 50 nearest, middle 0.052 (10th 0.014, 90th 0.213); all 1,000, middle 0.063
+psf: 50 nearest, middle 0.582 (10th 0.435, 90th 0.862); all 1,000, middle 0.674
+bust: 50 nearest, middle 0.105 (10th 0.063, 90th 0.191); all 1,000, middle 0.181
+both middle windows and pressure within 2.6: 137 | their sack rate: lowest 6.0 middle 15.2 | sacks per pressure, middle 53 % (real 26 %)
+for scale, 1.8's 400 settings, best worst miss: 3.8

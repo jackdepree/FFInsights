@@ -1,0 +1,11 @@
+1.2 as it was          1.5s depth  2.1 width 2.4 from QB  6.3 | 2.5s depth  3.0 width 2.0 from QB  5.5 | 3.5s depth  4.1 width 1.6 from QB  4.4 | behind  12% | inside man beaten  30%
++ path                 1.5s depth  6.9 width 4.3 from QB  4.4 | 2.5s depth 12.6 width 1.7 from QB  5.1 | 3.5s depth 11.1 width 0.5 from QB  3.4 | behind  74% | inside man beaten  30%
++ ride                 1.5s depth  6.9 width 4.3 from QB  4.4 | 2.5s depth 12.6 width 1.7 from QB  4.9 | 3.5s depth 11.0 width 0.5 from QB  2.6 | behind  78% | inside man beaten  30%
++ move                 1.5s depth  6.8 width 4.0 from QB  4.7 | 2.5s depth 12.6 width 1.4 from QB  4.8 | 3.5s depth 10.7 width 0.6 from QB  1.7 | behind  82% | inside man beaten  19%
++ again                1.5s depth  6.8 width 4.0 from QB  4.7 | 2.5s depth 12.6 width 1.4 from QB  4.8 | 3.5s depth 10.7 width 0.6 from QB  1.6 | behind  82% | inside man beaten  19%
++ qb                   1.5s depth  6.8 width 4.0 from QB  4.7 | 2.5s depth 12.5 width 1.5 from QB  5.7 | 3.5s depth 10.4 width 0.8 from QB  3.4 | behind  86% | inside man beaten  25%
+  depth  12.53 (settings 12.52 to 12.53) must be 4.5 to 8.5: FAIL
+  width   1.54 (settings 1.54 to 1.55) must be 3.3 to 6.0: FAIL
+  dist    5.74 (settings 5.57 to 6.07) must be 2.5 to 5.5: FAIL
+  behind  0.86 (settings 0.84 to 0.90) must be 0.25 to 0.6: FAIL
+GATE FAILS (0 of 4)

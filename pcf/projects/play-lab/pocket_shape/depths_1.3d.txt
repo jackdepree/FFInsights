@@ -1,0 +1,37 @@
+drawn numbers [1, 3, 4, 5, 6, 8] | kB 73
+
+Play 1: No sack; the ball goes at 4.5 s. Nobody blocked LE. LDT beat LG at 0.8 s. RG with help from C held RDT. RE beat RT at 3.0 s.
+  1.5s depth: QB  7.9 LE  6.5 LDT  5.4 RDT  1.6 RE  3.9 LT  4.3 LG  4.0 C  2.1 RG  2.4 RT  4.4 | nearest to QB LDT 2.7, QB x -0.0
+  2.5s depth: QB  8.0 LE  9.6 LDT 10.7 RDT  2.9 RE  7.8 LT  9.0 LG  8.8 C  3.3 RG  3.6 RT  8.0 | nearest to QB LE 2.2, QB x -0.0
+  3.5s depth: QB  6.7 LE  6.6 LDT  9.5 RDT  4.1 RE 10.5 LT  7.2 LG 11.4 C  4.5 RG  4.8 RT 10.1 | nearest to QB LE 0.7, QB x 2.0
+  end 4.5s: QB at x 5.4, depth 6.5
+
+Play 2: No sack; the ball goes at 4.5 s. Nobody blocked LE. LG held LDT. RDT beat RG with help from C at 0.8 s. RE beat RT at 2.9 s. The quarterback left the pocket at 3.5 s.
+  1.5s depth: QB  7.9 LE  6.6 LDT  1.9 RDT  5.7 RE  4.0 LT  4.3 LG  2.6 C  3.5 RG  4.6 RT  4.5 | nearest to QB RDT 2.4, QB x 0.0
+  2.5s depth: QB  8.0 LE 10.1 LDT  3.5 RDT 11.1 RE  8.1 LT  9.3 LG  4.3 C  8.6 RG  9.1 RT  8.3 | nearest to QB RDT 3.2, QB x 1.2
+  3.5s depth: QB  7.0 LE 11.2 LDT  5.1 RDT  8.4 RE 10.8 LT 10.4 LG  5.8 C  9.8 RG 10.4 RT 10.2 | nearest to QB LDT 1.9, QB x 0.7
+  end 4.5s: QB at x -2.6, depth 7.0
+
+Play 3: No sack; the ball goes at 4.5 s. LE beat LT at 3.3 s. LG held LDT. RG with help from C held RDT. RE beat RT at 3.6 s. The quarterback left the pocket at 3.3 s.
+  1.5s depth: QB  7.9 LE  3.6 LDT  2.0 RDT  1.5 RE  3.4 LT  4.2 LG  2.8 C  2.0 RG  2.3 RT  4.0 | nearest to QB LDT 5.9, QB x 0.0
+  2.5s depth: QB  8.0 LE  7.0 LDT  3.9 RDT  2.4 RE  6.3 LT  7.3 LG  4.7 C  2.9 RG  3.2 RT  6.7 | nearest to QB LDT 4.2, QB x 0.0
+  3.5s depth: QB  7.1 LE 10.2 LDT  5.7 RDT  3.4 RE  9.2 LT  9.9 LG  6.5 C  3.9 RG  4.2 RT  9.0 | nearest to QB LDT 1.5, QB x -0.1
+  end 4.5s: QB at x -2.9, depth 7.7
+
+Play 4: No sack; the ball goes at 4.5 s. LT held LE. LG held LDT. RG with help from C held RDT. RE beat RT at 3.3 s.
+  1.5s depth: QB  7.9 LE  2.1 LDT  2.0 RDT  1.6 RE  3.6 LT  2.8 LG  2.8 C  2.1 RG  2.4 RT  4.2 | nearest to QB LDT 5.9, QB x 0.0
+  2.5s depth: QB  8.0 LE  4.0 LDT  3.8 RDT  2.7 RE  7.0 LT  4.7 LG  4.6 C  3.2 RG  3.5 RT  7.3 | nearest to QB LDT 4.2, QB x 0.0
+  3.5s depth: QB  7.3 LE  5.8 LDT  5.6 RDT  3.8 RE 10.3 LT  6.6 LG  6.4 C  4.3 RG  4.6 RT 10.0 | nearest to QB LDT 1.9, QB x 0.7
+  end 4.5s: QB at x 3.1, depth 7.0
+
+Play 5: No sack; the ball goes at 4.5 s. LE beat LT at 3.5 s. LG with help from C held LDT. RG held RDT. RE beat RT at 2.9 s. The quarterback left the pocket at 3.9 s.
+  1.5s depth: QB  7.9 LE  3.4 LDT  1.8 RDT  1.9 RE  4.0 LT  3.9 LG  2.6 C  2.3 RG  2.6 RT  4.5 | nearest to QB RE 5.8, QB x 0.0
+  2.5s depth: QB  8.0 LE  6.3 LDT  3.4 RDT  3.4 RE  8.2 LT  6.7 LG  4.1 C  3.7 RG  4.2 RT  8.4 | nearest to QB RE 4.1, QB x 0.0
+  3.5s depth: QB  7.0 LE  9.3 LDT  4.8 RDT  4.8 RE 10.9 LT  9.1 LG  5.5 C  5.0 RG  5.5 RT 10.5 | nearest to QB LDT 2.4, QB x 0.0
+  end 4.5s: QB at x -1.6, depth 7.3
+
+Play 6: No sack; the ball goes at 4.5 s. LT held LE. LG with help from C held LDT. RG held RDT. RE beat RT at 3.5 s. The quarterback left the pocket at 4.1 s.
+  1.5s depth: QB  7.9 LE  1.8 LDT  1.5 RDT  1.7 RE  3.4 LT  2.5 LG  2.3 C  2.0 RG  2.5 RT  4.0 | nearest to QB RDT 6.3, QB x 0.0
+  2.5s depth: QB  8.0 LE  3.2 LDT  2.5 RDT  2.9 RE  6.4 LT  4.0 LG  3.3 C  3.0 RG  3.7 RT  6.8 | nearest to QB RE 4.7, QB x 0.0
+  3.5s depth: QB  7.4 LE  4.7 LDT  3.5 RDT  4.1 RE  9.5 LT  5.4 LG  4.3 C  3.9 RG  4.9 RT  9.3 | nearest to QB LE 3.1, QB x 0.1
+  end 4.5s: QB at x 1.1, depth 7.0

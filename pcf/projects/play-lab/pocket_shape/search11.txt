@@ -1,0 +1,14 @@
+start 15:48:34
+screen done 16:02:13
+plantfine done 16:02:46
+planted combination 92 | kept 1 | it is kept: True
+its knobs {'lw': 0.206, 'v0': 1.405, 'R': 2.0, 'lr': 1.294, 'k': 0.245, 'd': 0.521, 'ps': 0.54, 'bust': 0.322, 'snap': 0.0, 'late': 0.014, 'psf': 0.436}
+the fake numbers [0.33, 0.1, 0.019, 0.3, 0.222, 0.284, 0.454, 2.2, 2.45, 4.1]
+fine done 16:02:48
+screen: 1000 run, 0 within 2.6 bars on all ten
+  within 2.6, per number: {'pressure': 361, 'sack': 169, 'under 2 s': 980, '2-2.5': 922, '2.5-3': 337, '3-4': 383, '4+': 129, 'sack time 10th': 1000, '50th': 562, '90th': 1000}
+  would pass the screen with that one number dropped: {'pressure': 1, 'sack': 1, 'under 2 s': 0, '2-2.5': 0, '2.5-3': 1, '3-4': 0, '4+': 0, 'sack time 10th': 0, '50th': 0, '90th': 0}
+  nearest, combination 197 {'lw': 0.191, 'v0': 0.1, 'R': 2.921, 'lr': 0.569, 'k': 0.401, 'd': 0.403, 'ps': 0.294, 'bust': 0.094, 'snap': 0.038, 'late': 0.081, 'psf': 0.554}
+  its seven: [25.4, 8.6, 6.2, 10.8, 7.2, 18.3, 58.3] | sack times: [2.3, 2.95, 5.55]
+  its misses in bars: {'pressure': 2.4, 'sack': 1.5, 'under 2 s': 0.2, '2-2.5': 0.3, '2.5-3': 3.0, '3-4': 2.4, '4+': 0.9, 'sack time 10th': 0.3, '50th': 1.0, '90th': 0.8}
+end 16:02:49

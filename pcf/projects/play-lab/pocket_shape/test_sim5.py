@@ -1,0 +1,37 @@
+"""sim5 with every change off is sim3; with them on, the movement rules still hold.
+
+Run from this folder with PYTHONPATH=../explore;.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+import shape
+import sim3
+import sim5
+
+Q = np.linspace(1.5, 4.5, 100, dtype=np.float32)
+
+
+@pytest.mark.parametrize("n_rush", [3, 4, 5, 6])
+def test_off_is_sim3(n_rush):
+    dr = sim3.draws(300, 5)
+    a, b = sim3.run(n_rush, dr, Q), sim5.run(n_rush, dr, Q)
+    for key in ("pressure", "sack", "time", "t_press"):
+        np.testing.assert_array_equal(a[key], b[key])
+
+
+@pytest.mark.parametrize("n_rush", [3, 4, 5, 6])
+def test_movement_rules_hold(n_rush):
+    dr = dict(sim3.draws(300, 6), **shape.draws5(300, 6))
+    f = sim5.run(n_rush, dr, Q, on=shape.CHANGES, record=True)["frames"]
+    pos = np.stack([np.concatenate([x["r"], x["b"]], 1) for x in f])
+    vel = np.stack([x["v"] for x in f])
+    assert np.sqrt((vel**2).sum(-1)).max() < 11.5
+    jolt = np.sqrt((np.diff(vel, axis=0) ** 2).sum(-1)) / sim3.FIXED["dt"]
+    live = ~np.stack([x["done"] for x in f])[1:]
+    assert jolt[live].max() <= sim3.FIX2["jolt"] + 0.01
+    gap = np.sqrt(((pos[:, :, :, None] - pos[:, :, None]) ** 2).sum(-1))
+    np.einsum("tnii->tni", gap)[:] = 9
+    assert np.quantile(gap.min((0, 2, 3)), 0.01) > 0.4

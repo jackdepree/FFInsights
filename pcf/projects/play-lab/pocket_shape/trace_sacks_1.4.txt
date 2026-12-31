@@ -1,0 +1,18 @@
+sack                                             5.1%
+by snap winner                                   4.2%
+by other edge                                    0.8%
+by other inside                                  0.0%
+sack at 0-2.4                                    1.6%
+sack at 2.4-3.2                                  2.6%
+sack at 3.2-4.7                                  0.1%
+sack at 4.7-99                                   0.7%
+ball still held at 2.4                           53.0%
+ball still held at 3.2                           21.5%
+ball still held at 4.7                           6.0%
+snap winners per play                            0.20
+sw gets the sack                                 21.5%
+sw: another man got it                           1.5%
+sw: reached him, no sack                         14.6%
+sw: ball gone before 2.4                         50.6%
+sw: ball gone later, never reached               4.9%
+sw: held past 2.4, never reached, closest (yd)   1.00

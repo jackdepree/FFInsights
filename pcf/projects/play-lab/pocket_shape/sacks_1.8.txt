@@ -1,0 +1,9 @@
+% of dropbacks, middle of ten settings. Real, about: 6.3 = 0.6 before 2.4 s, 2.5, 2.5, 0.6 later | pressure 29
+1.7 (before) sack 8.8% (settings 4.9 to 13.1) | before 2.4 2.7, 2.4-3.2 5.1, 3.2-4.7 0.8, later 0.1 | by unblocked 3.8, snap winner 3.9, other 0.9 | pressure 31.2
+    unblocked  : 1.51, 2.29, 0.06, 0.00
+    snap winner: 1.12, 2.75, 0.00, 0.00
+    other      : 0.00, 0.05, 0.71, 0.08
+1.8          sack 9.7% (settings 5.5 to 13.3) | before 2.4 2.7, 2.4-3.2 5.8, 3.2-4.7 1.1, later 0.1 | by unblocked 4.4, snap winner 4.3, other 0.9 | pressure 31.2
+    unblocked  : 1.51, 2.62, 0.16, 0.00
+    snap winner: 1.12, 3.13, 0.10, 0.00
+    other      : 0.00, 0.05, 0.74, 0.10

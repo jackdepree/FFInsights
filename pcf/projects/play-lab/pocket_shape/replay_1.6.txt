@@ -1,0 +1,18 @@
+Play 1
+  1.4  no sack         | closest LE 3.3 yd | unblocked: -
+  1.6  no sack         | closest LE 3.3 yd | unblocked: -
+Play 2
+  1.4  SACK at 2.50 s  | closest RDT 0.8 yd | unblocked: -
+  1.6  SACK at 2.50 s  | closest RDT 0.8 yd | unblocked: -
+Play 3
+  1.4  SACK at 2.30 s  | closest LDT 0.9 yd | unblocked: -
+  1.6  SACK at 2.30 s  | closest LDT 0.9 yd | unblocked: -
+Play 4
+  1.4  no sack         | closest LDT 3.3 yd | unblocked: -
+  1.6  no sack         | closest LDT 3.3 yd | unblocked: -
+Play 5
+  1.4  no sack         | closest LDT 0.2 yd | unblocked: LDT
+  1.6  no sack         | closest LDT 0.1 yd | unblocked: LDT
+Play 6
+  1.4  no sack         | closest RDT 3.1 yd | unblocked: RE
+  1.6  no sack         | closest RE 0.3 yd | unblocked: RE
