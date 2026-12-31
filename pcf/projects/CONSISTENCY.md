@@ -921,3 +921,10 @@ Team-season calls over a situation model fit on earlier seasons only, neutral sn
 | A referee's penalties a game, against the league that season (I685) | referee | r +0.30 (283 referee pairs, 8+ games each, 2006-2024) | n/a | consistent, a referee's trait; adds nothing to the closing total (−0.09 points a sd, a tie) |
 | A referee's home-minus-away penalty yards a game (I685) | referee | r +0.04 | n/a | noise |
 | A team's margin beyond the closing spread, odd weeks against even (market's first look) | team | r −0.015 within a season (829 team-seasons) | n/a | noise |
+
+## One pass-rush rating (war/pass_rush_pair, 2026-12-29)
+
+| Measure | Level | Season to season (movers, stayers) | Week to week | Verdict |
+|---|---|---|---|---|
+| VOE and WAR pass-rush pair, weighted on past seasons (I1674) | player (DL, edge) | r 0.35, 0.56 (212, 632 pairs, 2018-2023) | n/a (a season rating) | consistent; no better than VOE (0.35, 0.55) or WAR (0.34, 0.57) alone |
+| Plain pass-rush stats: pulled pressure and hit rates a pass snap, half each | player (DL, edge) | r 0.46, 0.62 | n/a here (F1122) | consistent; the steadiest of the four |

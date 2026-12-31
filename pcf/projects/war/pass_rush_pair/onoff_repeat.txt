@@ -1,0 +1,12 @@
+
+## all seasons (F1711 again): 513798 plays, 505 men
+  voe: alone +1.72 points a spread; with the other in +0.92 (+0.25 to +1.59); planted 0.9 found 72%
+  war: alone +1.69 points a spread; with the other in +0.88 (+0.22 to +1.54); planted 0.9 found 80%
+
+## odd seasons: 223825 plays, 389 men
+  voe: alone +1.42 points a spread; with the other in +1.04 (-0.02 to +2.10); planted 0.9 found 47%
+  war: alone +1.34 points a spread; with the other in +0.42 (-0.62 to +1.47); planted 0.9 found 32%
+
+## even seasons: 289973 plays, 466 men
+  voe: alone +1.94 points a spread; with the other in +0.92 (+0.04 to +1.79); planted 0.9 found 50%
+  war: alone +1.93 points a spread; with the other in +1.13 (+0.29 to +1.96); planted 0.9 found 60%

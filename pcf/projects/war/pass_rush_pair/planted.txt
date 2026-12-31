@@ -1,0 +1,50 @@
+ratings correlate 0.913 over 1175 pairs; the most a half-and-half truth can add over either: +0.0088 at r = 0.4
+share of a game's hit-or-sack rate that is the man's season: 0.100
+
+true advantage +0.0000 (VOE part 0.400, WAR's own part 0.000)
+  movers        pair: found 0%; measured -0.0045 (80% of runs -0.0152 to +0.0034)
+  movers        half: found 0%; measured -0.0089 (80% of runs -0.0266 to +0.0047)
+  all men       pair: found 0%; measured -0.0039 (80% of runs -0.0103 to -0.0004)
+  all men       half: found 0%; measured -0.0092 (80% of runs -0.0168 to -0.0016)
+  game to game  pair: found 0%; measured -0.0013 (80% of runs -0.0035 to +0.0002)
+  game to game  half: found 0%; measured -0.0031 (80% of runs -0.0065 to +0.0007)
+
+true advantage +0.0088 (VOE part 0.391, WAR's own part 0.083)
+  movers        pair: found 0%; measured -0.0042 (80% of runs -0.0180 to +0.0036)
+  movers        half: found 0%; measured -0.0001 (80% of runs -0.0123 to +0.0071)
+  all men       pair: found 0%; measured -0.0003 (80% of runs -0.0073 to +0.0051)
+  all men       half: found 0%; measured +0.0053 (80% of runs -0.0003 to +0.0085)
+  game to game  pair: found 0%; measured -0.0005 (80% of runs -0.0042 to +0.0016)
+  game to game  half: found 0%; measured +0.0012 (80% of runs -0.0012 to +0.0026)
+
+true advantage +0.0200 (VOE part 0.296, WAR's own part 0.269)
+  movers        pair: found 16%; measured +0.0153 (80% of runs -0.0131 to +0.0412)
+  movers        half: found 0%; measured -0.0343 (80% of runs -0.0492 to -0.0173)
+  all men       pair: found 50%; measured +0.0156 (80% of runs +0.0031 to +0.0303)
+  all men       half: found 0%; measured -0.0362 (80% of runs -0.0436 to -0.0292)
+  game to game  pair: found 26%; measured +0.0044 (80% of runs -0.0006 to +0.0116)
+  game to game  half: found 0%; measured -0.0117 (80% of runs -0.0151 to -0.0086)
+
+true advantage +0.0400 (VOE part 0.258, WAR's own part 0.306)
+  movers        pair: found 36%; measured +0.0398 (80% of runs -0.0064 to +0.0803)
+  movers        half: found 0%; measured -0.0460 (80% of runs -0.0624 to -0.0292)
+  all men       pair: found 91%; measured +0.0387 (80% of runs +0.0213 to +0.0581)
+  all men       half: found 0%; measured -0.0471 (80% of runs -0.0545 to -0.0394)
+  game to game  pair: found 66%; measured +0.0125 (80% of runs +0.0053 to +0.0209)
+  game to game  half: found 0%; measured -0.0151 (80% of runs -0.0191 to -0.0119)
+
+on the bar, true gain +0.000
+  movers        found 1%; measured -0.0082 (80% of runs -0.0244 to +0.0045)
+  all men       found 0%; measured -0.0075 (80% of runs -0.0169 to -0.0018)
+
+on the bar, true gain +0.015
+  movers        found 12%; measured +0.0089 (80% of runs -0.0151 to +0.0388)
+  all men       found 19%; measured +0.0064 (80% of runs -0.0079 to +0.0197)
+
+on the bar, true gain +0.030
+  movers        found 26%; measured +0.0274 (80% of runs -0.0088 to +0.0636)
+  all men       found 58%; measured +0.0207 (80% of runs +0.0060 to +0.0389)
+
+on the bar, true gain +0.060
+  movers        found 63%; measured +0.0738 (80% of runs +0.0265 to +0.1199)
+  all men       found 95%; measured +0.0541 (80% of runs +0.0329 to +0.0772)

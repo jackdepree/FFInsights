@@ -1,0 +1,151 @@
+seasons rated (S): 2018 to 2023; pairs 1011, movers 254
+
+## Weights fitted on past pairs only
+   {'S': 2018, 'w_voe': 0.095, 'w_war': 0.544, 'top_bar': 0.733, 'top_voe': -0.281, 'top_war': 0.19, 'train': 164}
+   {'S': 2019, 'w_voe': 0.344, 'w_war': 0.237, 'top_bar': 0.583, 'top_voe': -0.089, 'top_war': 0.112, 'train': 334}
+   {'S': 2020, 'w_voe': 0.347, 'w_war': 0.183, 'top_bar': 0.67, 'top_voe': -0.178, 'top_war': 0.079, 'train': 499}
+   {'S': 2021, 'w_voe': 0.347, 'w_war': 0.179, 'top_bar': 0.705, 'top_voe': -0.184, 'top_war': 0.045, 'train': 665}
+   {'S': 2022, 'w_voe': 0.334, 'w_war': 0.181, 'top_bar': 0.766, 'top_voe': -0.222, 'top_war': 0.015, 'train': 837}
+   {'S': 2023, 'w_voe': 0.298, 'w_war': 0.223, 'top_bar': 0.73, 'top_voe': -0.22, 'top_war': 0.049, 'train': 1008}
+rating correlations: {'voe_war': 0.9115381416673096, 'voe_bar': 0.9282341503228806, 'war_bar': 0.8850673685014835, 'pair_bar': 0.9153203595593578}
+
+# 1. Movers (the deciding test)
+
+### movers: 254 rows, 167 players
+  voe   r +0.363 (+0.281 to +0.438)   [hs 0.347; pfr 0.379]
+  war   r +0.308 (+0.215 to +0.393)   [hs 0.300; pfr 0.316]
+  half  r +0.344 (+0.258 to +0.420)   [hs 0.332; pfr 0.357]
+  pair  r +0.339 (+0.251 to +0.415)   [hs 0.328; pfr 0.350]
+  bar   r +0.449 (+0.364 to +0.523)   [hs 0.440; pfr 0.458]
+  top   r +0.443 (+0.355 to +0.519)   [hs 0.437; pfr 0.449]
+  pair minus better: -0.024 (-0.049 to +0.001)   [hs -0.019; pfr -0.029]
+  half minus better: -0.019 (-0.042 to +0.002)   [hs -0.015; pfr -0.022]
+  pair minus bar: -0.110 (-0.151 to -0.067)   [hs -0.112; pfr -0.108]
+  better minus bar: -0.086 (-0.122 to -0.049)   [hs -0.093; pfr -0.079]
+  top minus bar: -0.006 (-0.018 to +0.006)   [hs -0.003; pfr -0.009]
+
+### movers, edge: 129 rows, 83 players
+  voe   r +0.432 (+0.322 to +0.533)   [hs 0.398; pfr 0.466]
+  war   r +0.333 (+0.196 to +0.465)   [hs 0.309; pfr 0.357]
+  half  r +0.397 (+0.279 to +0.511)   [hs 0.366; pfr 0.427]
+  pair  r +0.404 (+0.287 to +0.518)   [hs 0.378; pfr 0.430]
+  bar   r +0.507 (+0.371 to +0.611)   [hs 0.489; pfr 0.525]
+  top   r +0.494 (+0.357 to +0.599)   [hs 0.483; pfr 0.504]
+  pair minus better: -0.028 (-0.070 to +0.014)   [hs -0.020; pfr -0.035]
+  half minus better: -0.035 (-0.072 to -0.003)   [hs -0.031; pfr -0.039]
+  pair minus bar: -0.103 (-0.176 to -0.024)   [hs -0.111; pfr -0.094]
+  better minus bar: -0.075 (-0.124 to -0.017)   [hs -0.091; pfr -0.059]
+  top minus bar: -0.013 (-0.032 to +0.004)   [hs -0.006; pfr -0.020]
+
+### movers, interior: 125 rows, 84 players
+  voe   r +0.298 (+0.178 to +0.395)   [hs 0.302; pfr 0.294]
+  war   r +0.292 (+0.169 to +0.403)   [hs 0.299; pfr 0.285]
+  half  r +0.299 (+0.181 to +0.402)   [hs 0.305; pfr 0.294]
+  pair  r +0.283 (+0.164 to +0.383)   [hs 0.288; pfr 0.278]
+  bar   r +0.392 (+0.278 to +0.490)   [hs 0.394; pfr 0.391]
+  top   r +0.393 (+0.274 to +0.494)   [hs 0.393; pfr 0.393]
+  pair minus better: -0.015 (-0.049 to -0.008)   [hs -0.015; pfr -0.016]
+  half minus better: +0.002 (-0.029 to +0.004)   [hs +0.003; pfr +0.000]
+  pair minus bar: -0.109 (-0.153 to -0.063)   [hs -0.106; pfr -0.113]
+  better minus bar: -0.094 (-0.131 to -0.035)   [hs -0.091; pfr -0.097]
+  top minus bar: +0.001 (-0.014 to +0.016)   [hs -0.001; pfr +0.002]
+
+# 2. Game to game
+
+### games, movers: 3446 rows, 167 players
+  voe   r +0.143 (+0.105 to +0.177)   [hs 0.134; pfr 0.152]
+  war   r +0.118 (+0.076 to +0.156)   [hs 0.112; pfr 0.123]
+  half  r +0.134 (+0.095 to +0.170)   [hs 0.127; pfr 0.142]
+  pair  r +0.131 (+0.092 to +0.167)   [hs 0.124; pfr 0.138]
+  bar   r +0.177 (+0.138 to +0.212)   [hs 0.170; pfr 0.185]
+  top   r +0.174 (+0.133 to +0.209)   [hs 0.168; pfr 0.181]
+  pair minus better: -0.011 (-0.023 to -0.001)   [hs -0.009; pfr -0.014]
+  half minus better: -0.008 (-0.019 to +0.001)   [hs -0.007; pfr -0.010]
+  pair minus bar: -0.046 (-0.063 to -0.028)   [hs -0.045; pfr -0.046]
+  better minus bar: -0.034 (-0.049 to -0.019)   [hs -0.036; pfr -0.033]
+  top minus bar: -0.003 (-0.008 to +0.002)   [hs -0.001; pfr -0.004]
+
+### games, all men: 13951 rows, 344 players
+  voe   r +0.210 (+0.175 to +0.243)   [hs 0.200; pfr 0.221]
+  war   r +0.199 (+0.166 to +0.231)   [hs 0.191; pfr 0.207]
+  half  r +0.209 (+0.176 to +0.242)   [hs 0.200; pfr 0.219]
+  pair  r +0.207 (+0.173 to +0.239)   [hs 0.197; pfr 0.216]
+  bar   r +0.237 (+0.204 to +0.268)   [hs 0.225; pfr 0.248]
+  top   r +0.237 (+0.204 to +0.268)   [hs 0.226; pfr 0.248]
+  pair minus better: -0.004 (-0.008 to +0.001)   [hs -0.003; pfr -0.004]
+  half minus better: -0.001 (-0.005 to +0.003)   [hs +0.000; pfr -0.002]
+  pair minus bar: -0.030 (-0.039 to -0.023)   [hs -0.028; pfr -0.032]
+  better minus bar: -0.027 (-0.034 to -0.020)   [hs -0.026; pfr -0.028]
+  top minus bar: +0.000 (-0.002 to +0.002)   [hs +0.000; pfr +0.000]
+
+# 3. All men
+
+### all men: 1011 rows, 344 players
+  voe   r +0.495 (+0.437 to +0.547)   [hs 0.473; pfr 0.517]
+  war   r +0.480 (+0.423 to +0.531)   [hs 0.462; pfr 0.498]
+  half  r +0.499 (+0.440 to +0.550)   [hs 0.479; pfr 0.519]
+  pair  r +0.491 (+0.433 to +0.544)   [hs 0.472; pfr 0.511]
+  bar   r +0.564 (+0.511 to +0.613)   [hs 0.542; pfr 0.586]
+  top   r +0.565 (+0.511 to +0.613)   [hs 0.544; pfr 0.586]
+  pair minus better: -0.003 (-0.015 to +0.005)   [hs -0.001; pfr -0.006]
+  half minus better: +0.004 (-0.006 to +0.010)   [hs +0.005; pfr +0.002]
+  pair minus bar: -0.073 (-0.093 to -0.054)   [hs -0.070; pfr -0.075]
+  better minus bar: -0.069 (-0.086 to -0.052)   [hs -0.069; pfr -0.070]
+  top minus bar: +0.001 (-0.005 to +0.006)   [hs +0.002; pfr +0.000]
+
+### all men, edge: 481 rows, 170 players
+  voe   r +0.478 (+0.391 to +0.544)   [hs 0.465; pfr 0.491]
+  war   r +0.442 (+0.355 to +0.515)   [hs 0.431; pfr 0.452]
+  half  r +0.474 (+0.389 to +0.541)   [hs 0.461; pfr 0.486]
+  pair  r +0.466 (+0.383 to +0.533)   [hs 0.456; pfr 0.477]
+  bar   r +0.559 (+0.478 to +0.622)   [hs 0.546; pfr 0.572]
+  top   r +0.557 (+0.477 to +0.621)   [hs 0.545; pfr 0.569]
+  pair minus better: -0.012 (-0.031 to +0.006)   [hs -0.010; pfr -0.014]
+  half minus better: -0.005 (-0.020 to +0.009)   [hs -0.004; pfr -0.006]
+  pair minus bar: -0.093 (-0.130 to -0.056)   [hs -0.090; pfr -0.095]
+  better minus bar: -0.081 (-0.111 to -0.048)   [hs -0.081; pfr -0.081]
+  top minus bar: -0.002 (-0.011 to +0.006)   [hs -0.001; pfr -0.003]
+
+### all men, interior: 530 rows, 174 players
+  voe   r +0.510 (+0.425 to +0.583)   [hs 0.480; pfr 0.539]
+  war   r +0.516 (+0.439 to +0.583)   [hs 0.491; pfr 0.540]
+  half  r +0.521 (+0.440 to +0.590)   [hs 0.494; pfr 0.549]
+  pair  r +0.514 (+0.432 to +0.585)   [hs 0.486; pfr 0.541]
+  bar   r +0.569 (+0.492 to +0.634)   [hs 0.538; pfr 0.599]
+  top   r +0.572 (+0.498 to +0.637)   [hs 0.543; pfr 0.602]
+  pair minus better: -0.002 (-0.018 to +0.005)   [hs -0.005; pfr +0.001]
+  half minus better: +0.006 (-0.007 to +0.008)   [hs +0.003; pfr +0.009]
+  pair minus bar: -0.055 (-0.072 to -0.038)   [hs -0.052; pfr -0.058]
+  better minus bar: -0.053 (-0.065 to -0.033)   [hs -0.047; pfr -0.059]
+  top minus bar: +0.004 (-0.003 to +0.010)   [hs +0.005; pfr +0.003]
+
+### stayers: 757 rows, 322 players
+  voe   r +0.529 (+0.467 to +0.584)   [hs 0.505; pfr 0.553]
+  war   r +0.525 (+0.465 to +0.576)   [hs 0.504; pfr 0.546]
+  half  r +0.539 (+0.478 to +0.590)   [hs 0.516; pfr 0.562]
+  pair  r +0.531 (+0.469 to +0.583)   [hs 0.509; pfr 0.554]
+  bar   r +0.594 (+0.535 to +0.642)   [hs 0.568; pfr 0.620]
+  top   r +0.597 (+0.538 to +0.645)   [hs 0.572; pfr 0.623]
+  pair minus better: +0.002 (-0.012 to +0.007)   [hs +0.003; pfr +0.000]
+  half minus better: +0.010 (-0.001 to +0.012)   [hs +0.011; pfr +0.009]
+  pair minus bar: -0.063 (-0.085 to -0.044)   [hs -0.059; pfr -0.067]
+  better minus bar: -0.065 (-0.082 to -0.043)   [hs -0.063; pfr -0.067]
+  top minus bar: +0.003 (-0.003 to +0.009)   [hs +0.004; pfr +0.003]
+
+## Per season (mean correlation; S = the rating season)
+  movers 2018 (n 39): voe 0.448 war 0.377 half 0.428 pair 0.395 bar 0.463 top 0.441
+  movers 2019 (n 43): voe 0.147 war 0.065 half 0.110 pair 0.118 bar 0.287 top 0.272
+  movers 2020 (n 45): voe 0.401 war 0.325 half 0.369 pair 0.381 bar 0.503 top 0.501
+  movers 2021 (n 48): voe 0.318 war 0.266 half 0.303 pair 0.310 bar 0.409 top 0.415
+  movers 2022 (n 37): voe 0.552 war 0.517 half 0.540 pair 0.545 bar 0.630 top 0.637
+  movers 2023 (n 42): voe 0.372 war 0.372 half 0.381 pair 0.380 bar 0.449 top 0.452
+  all 2018 (n 170): voe 0.537 war 0.480 half 0.527 pair 0.498 bar 0.571 top 0.561
+  all 2019 (n 165): voe 0.462 war 0.437 half 0.460 pair 0.462 bar 0.542 top 0.541
+  all 2020 (n 166): voe 0.521 war 0.509 half 0.524 pair 0.525 bar 0.586 top 0.589
+  all 2021 (n 172): voe 0.444 war 0.435 half 0.450 pair 0.450 bar 0.548 top 0.560
+  all 2022 (n 171): voe 0.516 war 0.545 half 0.542 pair 0.536 bar 0.562 top 0.561
+  all 2023 (n 167): voe 0.490 war 0.477 half 0.492 pair 0.493 bar 0.580 top 0.586
+
+## Does each rating repeat (season S against S+1, same measure)
+  movers (212): voe 0.35, war 0.34, half 0.35, pair 0.35, bar 0.46
+  stayers (632): voe 0.55, war 0.57, half 0.57, pair 0.56, bar 0.62
