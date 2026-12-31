@@ -1,0 +1,9 @@
+check 1, edge man +2: team pressure +0.104 (30 settings +0.065 to +0.122), rises in 30 of 30
+check 1, interior man +2: team pressure +0.023 (30 settings +0.013 to +0.045), rises in 30 of 30
+check 2, equal men, sack edge: odd against even r, mean over settings -0.004 (limit 0.061)
+check 2, equal men, sack interior: odd against even r, mean over settings +0.036 (limit 0.061)
+check 2, equal men, press edge: odd against even r, mean over settings -0.017 (limit 0.061)
+check 2, equal men, press interior: odd against even r, mean over settings +0.034 (limit 0.061)
+check 2, equal men, plain edge: odd against even r, mean over settings -0.024 (limit 0.061)
+check 2, equal men, plain interior: odd against even r, mean over settings +0.041 (limit 0.061)
+check 1 PASSED; check 2 PASSED

@@ -1,0 +1,60 @@
+
+equal finishing: team pressure 0.291, sacks per pressure 0.245
+  truth in points
+    sack  rank correlation: 0.207 | edge 0.325, interior 0.094
+    press rank correlation: 0.340 | edge 0.470, interior 0.259
+    plain rank correlation: 0.316 | edge 0.416, interior 0.184
+    half and half less pressures: -0.044 (30 settings -0.197 to +0.099); ahead in 6 of 30
+    half and half less sacks: +0.091 (30 settings -0.022 to +0.298); ahead in 29 of 30
+    half and half less pressures, edge: -0.029 (30 settings -0.172 to +0.127); ahead in 9 of 30
+    half and half less pressures, interior: -0.085 (30 settings -0.304 to +0.155); ahead in 5 of 30
+  labelled: a sack priced as one pressure
+    sack  rank correlation: 0.216 | edge 0.362, interior 0.104
+    press rank correlation: 0.342 | edge 0.493, interior 0.232
+    plain rank correlation: 0.298 | edge 0.460, interior 0.208
+    half and half less pressures: -0.060 (30 settings -0.187 to +0.157); ahead in 10 of 30
+    half and half less sacks: +0.085 (30 settings -0.041 to +0.295); ahead in 27 of 30
+    half and half less pressures, edge: -0.030 (30 settings -0.154 to +0.121); ahead in 10 of 30
+    half and half less pressures, interior: -0.084 (30 settings -0.308 to +0.302); ahead in 7 of 30
+  edge: truth, one half of its run against the other r 0.883; sacks per pressure, odd against even r +0.043
+  interior: truth, one half of its run against the other r 0.409; sacks per pressure, odd against even r +0.079
+
+modest finishing: team pressure 0.291, sacks per pressure 0.241
+  truth in points
+    sack  rank correlation: 0.347 | edge 0.469, interior 0.202
+    press rank correlation: 0.337 | edge 0.471, interior 0.223
+    plain rank correlation: 0.393 | edge 0.514, interior 0.276
+    half and half less pressures: +0.029 (30 settings -0.203 to +0.318); ahead in 20 of 30
+    half and half less sacks: +0.040 (30 settings -0.081 to +0.249); ahead in 22 of 30
+    half and half less pressures, edge: +0.041 (30 settings -0.181 to +0.292); ahead in 22 of 30
+    half and half less pressures, interior: +0.007 (30 settings -0.269 to +0.400); ahead in 16 of 30
+  labelled: a sack priced as one pressure
+    sack  rank correlation: 0.204 | edge 0.352, interior 0.078
+    press rank correlation: 0.331 | edge 0.471, interior 0.175
+    plain rank correlation: 0.261 | edge 0.422, interior 0.195
+    half and half less pressures: -0.059 (30 settings -0.268 to +0.189); ahead in 9 of 30
+    half and half less sacks: +0.099 (30 settings -0.037 to +0.249); ahead in 25 of 30
+    half and half less pressures, edge: -0.048 (30 settings -0.209 to +0.162); ahead in 9 of 30
+    half and half less pressures, interior: -0.099 (30 settings -0.464 to +0.263); ahead in 9 of 30
+  edge: truth, one half of its run against the other r 0.805; sacks per pressure, odd against even r +0.171
+  interior: truth, one half of its run against the other r 0.266; sacks per pressure, odd against even r +0.113
+
+large finishing: team pressure 0.291, sacks per pressure 0.239
+  truth in points
+    sack  rank correlation: 0.509 | edge 0.614, interior 0.415
+    press rank correlation: 0.333 | edge 0.431, interior 0.211
+    plain rank correlation: 0.536 | edge 0.620, interior 0.449
+    half and half less pressures: +0.192 (30 settings -0.103 to +0.518); ahead in 27 of 30
+    half and half less sacks: +0.021 (30 settings -0.086 to +0.198); ahead in 18 of 30
+    half and half less pressures, edge: +0.170 (30 settings -0.153 to +0.472); ahead in 29 of 30
+    half and half less pressures, interior: +0.129 (30 settings -0.221 to +0.674); ahead in 24 of 30
+  labelled: a sack priced as one pressure
+    sack  rank correlation: 0.177 | edge 0.301, interior 0.048
+    press rank correlation: 0.330 | edge 0.465, interior 0.172
+    plain rank correlation: 0.273 | edge 0.398, interior 0.195
+    half and half less pressures: -0.067 (30 settings -0.344 to +0.265); ahead in 10 of 30
+    half and half less sacks: +0.111 (30 settings -0.025 to +0.239); ahead in 29 of 30
+    half and half less pressures, edge: -0.087 (30 settings -0.305 to +0.235); ahead in 8 of 30
+    half and half less pressures, interior: -0.110 (30 settings -0.471 to +0.356); ahead in 9 of 30
+  edge: truth, one half of its run against the other r 0.846; sacks per pressure, odd against even r +0.394
+  interior: truth, one half of its run against the other r 0.395; sacks per pressure, odd against even r +0.266

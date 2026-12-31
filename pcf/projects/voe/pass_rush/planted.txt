@@ -1,0 +1,39 @@
+v4 against the saved run's rush values: 8859 rows, missing one side 0, largest gap 0.00e+00
+
+versions' rating correlations (movers):
+shape: (5, 5)
+┌──────────┬──────────┬──────────┬───────────┬────────────────┐
+│ z_v4     ┆ z_plain  ┆ z_press  ┆ z_press_n ┆ z_press_n_hold │
+│ ---      ┆ ---      ┆ ---      ┆ ---       ┆ ---            │
+│ f64      ┆ f64      ┆ f64      ┆ f64       ┆ f64            │
+╞══════════╪══════════╪══════════╪═══════════╪════════════════╡
+│ 1.0      ┆ 0.941455 ┆ 0.842535 ┆ 0.841975  ┆ 0.842168       │
+│ 0.941455 ┆ 1.0      ┆ 0.957918 ┆ 0.956672  ┆ 0.955579       │
+│ 0.842535 ┆ 0.957918 ┆ 1.0      ┆ 0.999184  ┆ 0.997302       │
+│ 0.841975 ┆ 0.956672 ┆ 0.999184 ┆ 1.0       ┆ 0.997887       │
+│ 0.842168 ┆ 0.955579 ┆ 0.997302 ┆ 0.997887  ┆ 1.0            │
+└──────────┴──────────┴──────────┴───────────┴────────────────┘
+
+A: movers, own rates: 241 rows; base correlation planted at 0.4
+  plain over v4 (ratings agree 0.941) | +0.00 found 6% | +0.02 found 34% | +0.05 found 80% | +0.10 found 100%
+  press over plain (ratings agree 0.958) | +0.00 found 9% | +0.02 found 36% | +0.05 found 92% | +0.10 found 100%
+  press_n over press (ratings agree 0.999) | +0.00 found 4% | +0.02 found 100% | +0.05 not possible | +0.10 not possible
+  press_n_hold over press_n (ratings agree 0.998) | +0.00 found 4% | +0.02 found 100% | +0.05 found 100% | +0.10 not possible
+
+B: movers, his team on against off: 236 rows; base correlation planted at 0.2
+  plain over v4 (ratings agree 0.940) | +0.00 found 10% | +0.02 found 28% | +0.05 found 70% | +0.10 found 100%
+  press over plain (ratings agree 0.958) | +0.00 found 6% | +0.02 found 32% | +0.05 found 82% | +0.10 found 100%
+  press_n over press (ratings agree 0.999) | +0.00 found 10% | +0.02 found 100% | +0.05 not possible | +0.10 not possible
+  press_n_hold over press_n (ratings agree 0.998) | +0.00 found 3% | +0.02 found 100% | +0.05 found 100% | +0.10 not possible
+
+G: movers, game to game: 3270 rows; base correlation planted at 0.15
+  plain over v4 (ratings agree 0.942) | +0.00 found 6% | +0.02 found 95% | +0.05 found 100% | +0.10 found 100%
+  press over plain (ratings agree 0.957) | +0.00 found 8% | +0.02 found 97% | +0.05 found 100% | +0.10 found 100%
+  press_n over press (ratings agree 0.999) | +0.00 found 6% | +0.02 found 100% | +0.05 not possible | +0.10 not possible
+  press_n_hold over press_n (ratings agree 0.998) | +0.00 found 6% | +0.02 found 100% | +0.05 found 100% | +0.10 not possible
+
+C: next season's team defense, made-up team rates; size = the planted part's share of last season's error
+  plain over v4 | +0 pt: found 3% (middle reading +0.1) | +1 pt: found 8% (middle reading +0.1) | +2 pt: found 8% (middle reading +0.2) | +4 pt: found 27% (middle reading +0.7)
+  press over plain | +0 pt: found 1% (middle reading +0.0) | +1 pt: found 6% (middle reading +0.0) | +2 pt: found 10% (middle reading +0.1) | +4 pt: found 19% (middle reading +0.4)
+  press_n over press | +0 pt: found 1% (middle reading +0.0) | +1 pt: found 1% (middle reading +0.0) | +2 pt: found 8% (middle reading +0.0) | +4 pt: found 9% (middle reading +0.1)
+  press_n_hold over press_n | +0 pt: found 1% (middle reading +0.0) | +1 pt: found 4% (middle reading -0.0) | +2 pt: found 6% (middle reading +0.0) | +4 pt: found 6% (middle reading +0.2)

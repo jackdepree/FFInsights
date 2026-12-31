@@ -1,0 +1,10 @@
+team pressure rate with equal men, median 0.281
+check 1, edge man +2: team pressure middle +0.104 (30 settings +0.070 to +0.118), rises in 30 of 30; his own share middle +0.105 (30 settings +0.030 to +0.136)
+check 1, interior man +2: team pressure middle +0.025 (30 settings +0.015 to +0.040), rises in 30 of 30; his own share middle +0.025 (30 settings +0.010 to +0.075)
+check 2, equal men, sack edge: odd against even r, mean over settings +0.026 (-0.25 to +0.25)
+check 2, equal men, sack interior: odd against even r, mean over settings -0.130 (-0.28 to +0.06)
+check 2, equal men, press edge: odd against even r, mean over settings +0.071 (-0.14 to +0.25)
+check 2, equal men, press interior: odd against even r, mean over settings -0.023 (-0.29 to +0.15)
+check 2, equal men, plain edge: odd against even r, mean over settings +0.099 (-0.09 to +0.24)
+check 2, equal men, plain interior: odd against even r, mean over settings -0.060 (-0.22 to +0.19)
+check 1 PASSED; check 2 FAILED
