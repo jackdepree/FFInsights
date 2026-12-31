@@ -63,6 +63,10 @@ ALL = frozenset({"top", "end", "miss", "lean"})
 CHOICE = dict(gap=0.3, room=2.0)
 TURN = dict(side=5.5**2 / 3.0, at=1.5)  # yd/s^2 sideways, above this speed
 V42 = frozenset({"top", "miss", "lean", "sit", "read", "check", "turn"})
+# RULES_V43.md: four switches for what the CEO saw
+V43 = V42 | {"mirror", "rally", "cut", "pick"}  # "qb" (the path test) failed and is off
+CUT = ((0.0, 45.0, 90.0, 180.0), (1.0, 0.70, 0.47, 0.20))  # degrees turned, share of top kept
+QB = dict(close=0.5, far=5.0, path=(0.25, 0.5, 0.75))
 
 
 def draws(n: int, seed: int) -> dict:
@@ -98,6 +102,10 @@ def inputs() -> dict:
     if need.exists():
         v = json.loads(need.read_text())
         t["need"], t["miss42"] = v["g"], v["miss"]
+    later = Path(__file__).parent / "need_v43.json"
+    if later.exists():
+        v = json.loads(later.read_text())
+        t["need43"], t["miss43"] = v["g"], v["miss"]
     fit = Path(__file__).parent / "miss_v41.json"
     if fit.exists():
         t["miss"] = json.loads(fit.read_text())
@@ -198,6 +206,41 @@ def _turn(vel: np.ndarray, new: np.ndarray) -> np.ndarray:
     return np.where((speed > TURN["at"])[..., None], held, new).astype(F)
 
 
+def _cut(vel, want, new, top, brake) -> np.ndarray:
+    """A hard change of direction is paid for in speed: slow along your heading, then turn."""
+    speed, aim = _len(vel), _len(want)
+    cos = (vel * want).sum(-1) / (speed * aim + 1e-9)
+    angle = np.degrees(np.arccos(np.clip(cos, -1, 1)))
+    keep = np.interp(angle, CUT[0], CUT[1]) * top
+    slow = (angle > 20) & (speed > keep) & (aim > 0.5)
+    planted = vel * np.maximum(1 - brake * DT / (speed + 1e-9), 0)[..., None]
+    return np.where(slow[..., None], planted, new).astype(F)
+
+
+def clearance(qb, aim, flight, pd, vd, top, react) -> np.ndarray:
+    """Yards to spare for each receiver, (n, 5): how far short of the ball's path the best placed
+    defender falls, where the ball is low enough to reach."""
+    there = pd + vd * F(react)
+    low = np.full(aim.shape[:2], np.inf, F)
+    for part in QB["path"]:
+        point = qb[:, None] + (aim - qb[:, None]) * F(part)  # short of the catch point
+        height = LANE["hand"] + 0.5 * LANE["gravity"] * flight**2 * part * (1 - part)
+        reach = FIXED["catch"] + QB["close"] * top[:, None] * np.maximum(part * flight - react, 0)[..., None]
+        short = (_len(point[:, :, None] - there[:, None]) - reach).min(-1)
+        low = np.where(height < LANE["high"], np.minimum(low, short), low)
+    return low
+
+
+def choose(clear, open_, order) -> np.ndarray:
+    """Between open men: the first in his order, unless another is far more open. Claude's
+    placeholder for the CEO's call (RULES_V43.md): swap this function."""
+    rows = np.arange(len(order))
+    first = order[rows, np.take_along_axis(open_, order, 1).argmax(1)]
+    best = np.where(open_, clear, -np.inf).argmax(1)
+    far = clear[rows, best] - clear[rows, first] > QB["far"]
+    return np.where(far & open_.any(1), best, first)
+
+
 def play(
     dr: dict,
     man: bool,
@@ -217,11 +260,16 @@ def play(
     clock) is always returned."""
     f, a = FIXED, ATTACH
     K = {**KNOBS, **(knobs or {})}
+    mirror_sw, rally_sw, cut_sw, qb_sw = (k in sw for k in ("mirror", "rally", "cut", "qb"))
+    pick_sw = qb_sw or "pick" in sw
     top_sw, end_sw, miss_sw, lean_sw = (k in sw for k in ("top", "end", "miss", "lean"))
     sit_sw, read_sw, check_sw, turn_sw = (k in sw for k in ("sit", "read", "check", "turn"))
     far = READ["far"] if far is None else far
     g_need = data.get("need", 0.0) if read_sw else 0.0
     spread = data["miss42"] if read_sw and "miss42" in data else data.get("miss")
+    if pick_sw:
+        g_need = data.get("need43", 0.0)
+        spread = data.get("miss43", data.get("miss"))
     n = len(dr["u_clock"])
     rows = np.arange(n)
     qb = np.broadcast_to(np.asarray(qb, F), (n, 2))
@@ -268,7 +316,7 @@ def play(
     if man:
         pd[:, :4, 0] = start[:, :4, 0] + lev[:, :4]
         pd[:, :4, 1] = cush
-        pd[:, 4] = np.stack([start[:, 4, 0] * 1.5, np.full(n, 4.5)], -1)
+        pd[:, 4] = np.stack([start[:, 4, 0] * (1.0 if mirror_sw else 1.5), np.full(n, 4.5)], -1)
         pd[:, 5] = (0.0, 13.0)
         pd[:, 6] = (0.0, 6.0)
     else:
@@ -330,18 +378,28 @@ def play(
                 aim_t = (t + flight).astype(F)
             # what he can see: the room each man has as he looks, not where the ball will land
             open_ = _len(pr[:, :, None] - pd[:, None]).min(-1) + READ["sd"] * dr["z_open"]
-            is_ready = t >= ready - READ["early"]
+            is_ready = t >= ready - (0 if pick_sw else READ["early"])
             in_arm = aim[..., 1] <= far  # he won't throw it further than that
             is_ready &= in_arm
             enough = open_ >= CHOICE["room"] + g_need * np.maximum(aim[..., 1], 0)
             seen_open = is_ready & ((open_ >= READ["open"]) & (enough | (not read_sw)))
+            if qb_sw:  # and nobody who can get into the ball's path before it gets there
+                seen_open &= clearance(qb, aim, aim_t - t, pd, vd, top, K["react"]) >= 0
             in_order = np.take_along_axis(seen_open, order, 1)
             first = order[rows, in_order.argmax(1)]
             score = np.where(is_ready, open_, open_ - 100 - 100 * ~in_arm)
             pick_to = np.where(in_order.any(1), first, score.argmax(1))
             none = ~in_order.any(1)
             now = clock
-            if read_sw:  # one man at a time; at the clock, the shortest throw
+            if pick_sw:
+                pick_to = choose(open_, seen_open, order)
+                none = ~seen_open.any(1)
+                take = looking & ~none
+                turn_i = turn_i + (looking & ~take)
+                short = np.where(is_ready, _len(aim - qb[:, None]), np.inf).argmin(1)
+                pick_to = np.where(none, short, pick_to)
+                now = clock | take
+            elif read_sw:  # one man at a time; at the clock, the shortest throw
                 on = order[rows, np.minimum(turn_i, 4)]
                 take = looking & in_arm[rows, on] & enough[rows, on]
                 turn_i = turn_i + (looking & ~take)
@@ -390,6 +448,11 @@ def play(
         sees = thrown & (t >= T + f["see_ball"] + base)
         left = np.maximum(t_arr - t, DT)[:, None, None]
         drive = _cap((ball[:, None] - pd) / left, top)
+        if rally_sw:  # full speed at the ball, braking only to stop on it
+            gap_b = ball[:, None] - pd
+            far_b = _len(gap_b)
+            drive = gap_b / (far_b[..., None] + 1e-6) * np.minimum(top, np.sqrt(2 * brake * far_b))[..., None]
+            can_get = far_b <= top * left[..., 0] + f["catch"]
 
         # ---- what each defender sees of each receiver: a little late ----
         def seen(lag, s=s):  # lag (n, 5)
@@ -429,6 +492,14 @@ def play(
             want[:, 4, 1] = np.where(
                 (pd[:, 4, 1] < 1.0) & ~thrown, np.maximum(want[:, 4, 1], 0), want[:, 4, 1]
             )
+            if mirror_sw:  # over the back, after him, never against the way he is going
+                goal4 = np.stack(
+                    [mine[:, 4, 0], np.maximum(mine[:, 4, 1] + a["hip"][1], 1.0)], -1
+                ).astype(F)
+                to4 = _cap(v_old[:, 4] + (goal4 - d5[:, 4]) * a["gain"], top[:, 4]).astype(F)
+                to4[:, 0] = np.where(to4[:, 0] * v_old[:, 4, 0] > 0, to4[:, 0], 0)
+                to4[:, 0] = np.where(np.abs(v_old[:, 4, 0]) < 0.5, 0, to4[:, 0])
+                want[:, 4] = to4
             # the target's man looks back only hip to hip
             is_man = target < 5
             di, ri = pd[rows, target], pr[rows, target]
@@ -527,6 +598,11 @@ def play(
             for k in free:
                 stop = np.sqrt(2 * brake[:, k] * _len(want[:, k]) / 2.5 + 0.01)
                 want[:, k] = _cap(want[:, k], stop)
+        if rally_sw and man:  # anyone who can get there, not only the man on the target
+            for k in range(5):
+                go_ = sees & can_get[:, k]
+                want[:, k] = np.where(go_[:, None], drive[:, k], want[:, k])
+                cap[:, k] = np.where(go_, top[:, k], cap[:, k])
         for k in free:  # eyes on the quarterback: go to the ball once it is thrown
             want[:, k] = np.where(sees[:, None], drive[:, k], want[:, k])
             cap[:, k] = np.where(sees, top[:, k], cap[:, k])
@@ -536,6 +612,8 @@ def play(
         new = _cap(vd + _cap(new - vd, F(f["jolt"] * DT)), top).astype(F)
         if turn_sw:
             new = _turn(vd, new)
+        if cut_sw:
+            new = _cut(vd, want, new, top, brake)
         new[done] = 0
         pd = pd + (np.where(done[:, None, None], 0, vd) + new) * F(DT / 2)
         vd = new

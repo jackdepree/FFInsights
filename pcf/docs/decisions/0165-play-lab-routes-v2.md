@@ -38,3 +38,8 @@
 24. **The quarterback reads one man at a time;** room needed = 2 yd + 0.050 x depth, fitted to the 2021-2024 depth mix (all targeted passes but screens). Depth is fitted, not a check.
 25. **Only stopping routes work back** (`sit`). Kept though slightly worse on catch rates, as written in advance.
 26. **No search.** Three of four bars missed on a fresh seed; reported as is.
+
+## Version 4.3 (2026-12-30, `RULES_V43.md`, `RESULTS_V43.md`)
+27. **Three movement switches** (`mirror`, `rally`, `cut`) are on: the back's man follows him, defenders run at the ball, a hard cut costs speed.
+28. **The path test is off** after two tries that did not move the route mix. The page uses `pick`: 4.2's room test, no throw before the break, and a comparison between open men.
+29. **"Far more open" (5 yd) is a placeholder for the CEO's call.** It sends the back far more balls than real; not tuned.

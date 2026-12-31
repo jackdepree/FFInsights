@@ -120,3 +120,36 @@ def test_a_fast_man_cannot_turn_on_the_spot():
     vel = np.array([[8.0, 0.0]], full.F)
     new = full._turn(vel, np.array([[8.0, 3.0]], full.F))
     assert new[0, 1] <= full.TURN["side"] * full.DT + 1e-4
+
+
+PRINT42 = {True: "2aee61e2441b", False: "d1f6df3dea1f"}  # version 4.2, before 4.3's code
+
+
+@pytest.mark.parametrize("man", [True, False])
+def test_version_42_replays(man):
+    o = go(man, n=1000, sw=full.V42, far=np.inf)
+    keys = ("complete", "pick", "broken_up", "target", "spot", "T")
+    got = hashlib.sha256(b"".join(np.ascontiguousarray(o[k]).tobytes() for k in keys)).hexdigest()
+    assert got[:12] == PRINT42[man]
+
+
+@pytest.mark.parametrize("man", [True, False])
+def test_the_43_switches_run(man):
+    for k in ("mirror", "rally", "cut", "qb", "pick"):
+        o = go(man, n=600, sw=full.V42 | {k}, far=np.inf)
+        assert o["done"].all() and np.isfinite(o["end_d"]).all()
+
+
+def test_the_choice_between_two_open_men():
+    order = np.array([[0, 1, 2, 3, 4]] * 2)
+    open_ = np.array([[False, True, False, True, False]] * 2)
+    clear = np.array([[0, 2, 0, 4, 0], [0, 2, 0, 9, 0]], full.F)
+    assert full.choose(clear, open_, order).tolist() == [1, 3]
+
+
+def test_a_hard_cut_costs_speed_and_a_straight_run_does_not():
+    top, brake = np.array([10.0], full.F), np.array([10.0], full.F)
+    vel = np.array([[9.0, 0.0]], full.F)
+    cut = full._cut(vel, np.array([[0.0, 9.0]], full.F), vel, top, brake)
+    assert cut[0, 0] < 9.0 and cut[0, 1] == 0
+    assert np.allclose(full._cut(vel, vel, vel, top, brake), vel)
